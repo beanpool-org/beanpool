@@ -326,7 +326,7 @@ export type ComplaintAnswer =
 
 /** The one answer every drop gets (the file header): the same words and code whatever the reason. */
 export const COMPLAINT_NOT_TAKEN = {
-    error: 'This community has not taken this complaint.',
+    error: word('This community has not taken this complaint.'),
     code: 'not_taken',
 } as const;
 
@@ -358,7 +358,7 @@ async function wentToSigner(recipientHome: string, from: NodeOrigin, now: number
  */
 export async function receiveComplaint(from: NodeOrigin, body: unknown, now = Date.now()): Promise<ComplaintAnswer> {
     const c = readComplaintBody(body);
-    if (!c) return { status: 400, body: { error: 'A complaint is { complaint: { v: 1, id, member, itemId, at, reason, words } }.', code: 'bad_complaint' } };
+    if (!c) return { status: 400, body: { error: word('A complaint is { complaint: { v: 1, id, member, itemId, at, reason, words } }.'), code: 'bad_complaint' } };
     const notTaken = { status: COMPLAINT_NOT_TAKEN_STATUS, body: { ...COMPLAINT_NOT_TAKEN } } as const;
     const origin = from.origin;
     // Counted by the community (its complaints' reporter, read on idx_abuse_reports_reporter), never from a disclosure.
@@ -402,7 +402,7 @@ export async function receiveComplaint(from: NodeOrigin, body: unknown, now = Da
     if (!sent || !isNodeMember(c.member)) return notTaken;
     const toSigner = await wentToSigner(sent.recipient_home, from, now);
     if (toSigner === 'busy') {
-        return { status: 503, body: { error: 'This server can\'t yet confirm that your server is the one this message went to. Please try again later.', code: 'busy' }, retryAfterSec: NODE_BUSY_RETRY_AFTER_SEC };
+        return { status: 503, body: { error: word('This server can\'t yet confirm that your server is the one this message went to. Please try again later.'), code: 'busy' }, retryAfterSec: NODE_BUSY_RETRY_AFTER_SEC };
     }
     if (!toSigner) return notTaken;
     // Asked again after the wait: the same community's complaint that came meanwhile may be on file now.

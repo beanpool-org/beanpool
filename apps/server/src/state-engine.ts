@@ -11193,7 +11193,7 @@ export function setMemberPreferences(publicKey: string, preferences: unknown): b
     const namesHome = Object.keys(body).some(isHomeKey);
     if (namesHome && !getActingMember(publicKey)) throw new Error(HOME_MEMBERS_ONLY_MESSAGE);
     if (Object.prototype.hasOwnProperty.call(body, SHOW_AS_CONNECTION_PREF) && !getActingMember(publicKey)) throw new Error(SHOW_AS_CONNECTION_MEMBERS_ONLY_MESSAGE);
-    // Turning it off is anyone's (the web app saves every switch at once); turning it on, a member's alone.
+    // Turning it off is anyone's (a visitor's row keeps its push switches); turning it on, a member's alone.
     if (body.notify_knocks === true && !getActingMember(publicKey)) throw new Error(KNOCK_PUSH_MEMBERS_ONLY_MESSAGE);
     const homeWrites = namesHome ? homePreferenceWrites(publicKey, body) : [];
     const nonHomeEntries = Object.entries(body).filter(([k]) => k !== 'eventReminderOffsets' && !isHomeKey(k));

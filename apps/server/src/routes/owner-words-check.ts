@@ -17,7 +17,7 @@
  */
 
 import Router from '@koa/router';
-import { OWNER_WORDS_CHECK_PATH, timestampOfSignedText } from '@beanpool/core';
+import { OWNER_WORDS_CHECK_PATH, timestampOfSignedText, word } from '@beanpool/core';
 import { isNodeOwner } from '../engine/node-roles.js';
 import {
     OWNER_WORDS_ATTESTATION, getOwnerWordsCheckedAt, listOwnerWordsStatus, recordOwnerWordsCheck,
@@ -32,7 +32,7 @@ function signerOf(ctx: any): string | null {
     const signer: string | undefined = ctx.state?.authSig?.signer;
     if (!signer) {
         ctx.status = 401;
-        ctx.body = { error: 'Sign this request with your member key.' };
+        ctx.body = { error: word('Sign this request with your member key.') };
         return null;
     }
     return signer;
@@ -62,7 +62,7 @@ export function createOwnerWordsCheckRoutes(deps: RouteDeps): Router {
         const checkedAt = timestampOfSignedText(String(authSig.payload));
         if (!Number.isFinite(checkedAt) || checkedAt <= 0) {
             ctx.status = 400;
-            ctx.body = { error: 'The signed request has no usable timestamp.' };
+            ctx.body = { error: word('The signed request has no usable timestamp.') };
             return;
         }
         recordOwnerWordsCheck({ memberPubkey: signer, checkedAt, signature: authSig.signature, signedPayload: authSig.payload });

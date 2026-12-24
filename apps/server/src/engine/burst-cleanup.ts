@@ -67,6 +67,7 @@ import { provenKeySpelling } from './member-key.js';
 import { bumpActivityVersion, bumpPostsVersion } from './versions.js';
 import { forumHideTally, hideTally, standingParts } from './auto-moderation.js';
 import { notifyPostsBack, notifyPostsHiddenForReview, type ModerationNoticeCallbacks } from './moderation-notices.js';
+import { word } from '@beanpool/core';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const iso = (ms: number) => new Date(ms).toISOString();
@@ -393,9 +394,9 @@ export function undoBurstHide(cb: ModerationNoticeCallbacks, actionId: string, n
     pruneOldActions(now);
     const action = db.prepare('SELECT id, kind, at, undone_at FROM burst_actions WHERE id = ?').get(actionId) as
         { id: string; kind: string; at: string; undone_at: string | null } | undefined;
-    if (!action) return { ok: false, status: 404, code: 'not_found', error: 'There is no such action here (an action is kept for 30 days).' };
-    if (action.kind !== 'hide') return { ok: false, status: 409, code: 'not_a_hide', error: 'Only a hide can be undone. A removal stays.' };
-    if (action.undone_at) return { ok: false, status: 409, code: 'already_undone', error: 'This hide was already undone.' };
+    if (!action) return { ok: false, status: 404, code: 'not_found', error: word('There is no such action here (an action is kept for 30 days).') };
+    if (action.kind !== 'hide') return { ok: false, status: 409, code: 'not_a_hide', error: word('Only a hide can be undone. A removal stays.') };
+    if (action.undone_at) return { ok: false, status: 409, code: 'already_undone', error: word('This hide was already undone.') };
     const reportsHide = getProfileSwitches().autoHideReports;
     const back: { id: string; author: string | null; live: boolean }[] = [];
     let keptHidden = 0;
@@ -468,7 +469,7 @@ export function undoBurstHide(cb: ModerationNoticeCallbacks, actionId: string, n
         }
         return true;
     })();
-    if (!done) return { ok: false, status: 409, code: 'already_undone', error: 'This hide was already undone.' };
+    if (!done) return { ok: false, status: 409, code: 'already_undone', error: word('This hide was already undone.') };
     announce(cb, 'post_updated', back.length);
     const perAuthor = new Map<string, number>();
     for (const b of back) if (b.author && b.live) perAuthor.set(b.author, (perAuthor.get(b.author) ?? 0) + 1);
@@ -493,7 +494,7 @@ export function removeBurst(prune: (pubkey: string) => void, anchor: string, key
     let removed = 0;
     const failed: { publicKey: string; error: string }[] = [];
     for (const k of keys) {
-        try { prune(k); removed++; } catch (e: any) { failed.push({ publicKey: k, error: e?.message || 'Could not remove this account' }); }
+        try { prune(k); removed++; } catch (e: any) { failed.push({ publicKey: k, error: e?.message || word('Could not remove this account') }); }
     }
     const id = crypto.randomUUID();
     db.prepare('INSERT INTO burst_actions (id, kind, at, by_role, anchor_pubkey, accounts, posts) VALUES (?, ?, ?, ?, ?, ?, 0)')

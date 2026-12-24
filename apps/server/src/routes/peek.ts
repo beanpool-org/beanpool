@@ -22,7 +22,7 @@
  */
 import Router from '@koa/router';
 import type Koa from 'koa';
-import { formatHundredths, isHundredths, COMMUNITY_CARD_WORDS, PEEK_WORDS, brandCssVariableMap, communityCardFacts, communityCardName, isPeekPostId, isPeekTicket, peekKindWord, WEB_INK_GROUNDS, type CommunityCard, type Lang } from '@beanpool/core';
+import { formatHundredths, isHundredths, COMMUNITY_CARD_WORDS, PEEK_WORDS, brandCssVariableMap, communityCardFacts, communityCardName, isPeekPostId, isPeekTicket, peekKindWord, WEB_INK_GROUNDS, type CommunityCard, type Lang, word } from '@beanpool/core';
 import type { MarketplacePost } from '@beanpool/engine';
 import { makePeekTicket, listPeekTickets, peekPost, stopPeekTicket, PeekError } from '../engine/peek-tickets.js';
 import { communityCard, cardLanguage, ACCOUNT_HINT_COOKIE, serveCommunityCardPage } from './community-card.js';
@@ -54,7 +54,7 @@ export function createPeekRoutes(_deps: RouteDeps): Router {
         const actor = ctx.state.actor as string | undefined;
         if (!actor) {
             ctx.status = 401;
-            ctx.body = { error: 'Authentication required' };
+            ctx.body = { error: word('Authentication required') };
             return;
         }
         const body = (ctx as any).requestBody || {};
@@ -71,7 +71,7 @@ export function createPeekRoutes(_deps: RouteDeps): Router {
         const actor = ctx.state.actor as string | undefined;
         if (!actor) {
             ctx.status = 401;
-            ctx.body = { error: 'Authentication required' };
+            ctx.body = { error: word('Authentication required') };
             return;
         }
         ctx.set('Cache-Control', 'private, no-store');
@@ -82,7 +82,7 @@ export function createPeekRoutes(_deps: RouteDeps): Router {
         const actor = ctx.state.actor as string | undefined;
         if (!actor) {
             ctx.status = 401;
-            ctx.body = { error: 'Authentication required' };
+            ctx.body = { error: word('Authentication required') };
             return;
         }
         const body = (ctx as any).requestBody || {};

@@ -785,7 +785,6 @@
   "Failed to delete": "நீக்குவதில் தோல்வி",
   "Failed to delete post as convenor": "ஒருங்கிணைப்பாளராகப் பதிவை நீக்குவதில் தோல்வி",
   "Failed to edit message": "செய்தியைத் திருத்துவதில் தோல்வி",
-  "Failed to fetch community enterprises": "சமூகக் கூட்டு முயற்சிகளைப் பெற முடியவில்லை",
   "Failed to finalise wind-up": "முடித்துக்கொள்ளும் செயல்முறையை இறுதி செய்ய முடியவில்லை",
   "Failed to generate identity. Please try again.": "அடையாளத்தை உருவாக்க முடியவில்லை. மீண்டும் முயலவும்.",
   "Failed to generate offline ticket": "ஆஃப்லைன் டிக்கெட்டை உருவாக்க முடியவில்லை",
@@ -1634,7 +1633,7 @@
   "Purple Bean": "ஊதா பீன்",
   "Purpose / Description": "நோக்கம் / விளக்கம்",
   "Purpose Statement": "நோக்க அறிக்கை",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "நோக்க அறிக்கை தேவை (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "நோக்க அறிக்கை தேவை",
   "Put {name} on Home": "{name}-ஐ முகப்பில் வை",
   "QR code to scan with BeanPool mobile app": "BeanPool மொபைல் செயலியால் ஸ்கேன் செய்ய வேண்டிய QR குறியீடு",
   "Quadratic Voting": "இருபடி வாக்களிப்பு (Quadratic Voting)",
@@ -4850,5 +4849,6 @@
   "Trade|Trades": {
     "one": "வர்த்தகங்கள்",
     "other": "வர்த்தகங்கள்"
-  }
+  },
+  "Remove {name} from your friends?": "உங்கள் நண்பர்களிலிருந்து {name} என்பவரை நீக்கவா?"
 }

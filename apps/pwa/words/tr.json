@@ -786,7 +786,6 @@
   "Failed to delete": "Silinemedi",
   "Failed to delete post as convenor": "Yönetici olarak gönderi silinemedi",
   "Failed to edit message": "Mesaj düzenlenemedi",
-  "Failed to fetch community enterprises": "Topluluk girişimleri alınamadı",
   "Failed to finalise wind-up": "Tasfiye tamamlanamadı",
   "Failed to generate identity. Please try again.": "Kimlik oluşturulamadı. Lütfen tekrar deneyin.",
   "Failed to generate offline ticket": "Çevrimdışı bilet oluşturulamadı",
@@ -1635,7 +1634,7 @@
   "Purple Bean": "Mor Fasulye",
   "Purpose / Description": "Amaç / Açıklama",
   "Purpose Statement": "Amaç Bildirimi",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Amaç bildirimi gereklidir",
+  "Purpose statement is required": "Amaç bildirimi gereklidir",
   "Put {name} on Home": "{name} öğesini Ana Sayfa'ya koy",
   "QR code to scan with BeanPool mobile app": "BeanPool mobil uygulamasıyla taranacak QR kodu",
   "Quadratic Voting": "Kuadratik Oylama",
@@ -4850,5 +4849,6 @@
   "Trade|Trades": {
     "one": "Takaslar",
     "other": "Takaslar"
-  }
+  },
+  "Remove {name} from your friends?": "{name} arkadaşlarından çıkarılsın mı?"
 }

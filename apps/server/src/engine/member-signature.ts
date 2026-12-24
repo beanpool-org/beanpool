@@ -744,7 +744,7 @@ export function verifyMemberSignature(parts: SignedRequestParts, opts: VerifyOpt
 
     const ts = Number(parts.timestamp);
     if (!parts.timestamp || !Number.isFinite(ts) || Math.abs(now - ts) > (opts.freshnessMs ?? SIGNATURE_FRESHNESS_MS)) {
-        return { ok: false, status: 401, error: 'Request timestamp is stale or invalid' };
+        return { ok: false, status: 401, error: word('Request timestamp is stale or invalid') };
     }
 
     if (typeof parts.nonce !== 'string' || parts.nonce.length < 1 || parts.nonce.length > MAX_NONCE_LENGTH) {
@@ -755,7 +755,7 @@ export function verifyMemberSignature(parts: SignedRequestParts, opts: VerifyOpt
         host: audience, method: parts.method, path: parts.path, timestamp: parts.timestamp, nonce: parts.nonce, body: parts.body,
     });
     if (!ed25519Verify(signedRequestBytes(text), parts.signature, signer, 'base64')) {
-        return { ok: false, status: 403, error: 'Invalid cryptographic signature' };
+        return { ok: false, status: 403, error: word('Invalid cryptographic signature') };
     }
 
     const refusal = audienceRefusal(audience, signer);
@@ -805,13 +805,13 @@ export function verifyStatementSignature(params: {
 }): { ok: true; audience: string } | SignatureRefusal {
     const { signature, pubKeyHex } = params;
     const signer = provenKeySpelling(pubKeyHex);
-    if (!signer) return { ok: false, status: 403, error: 'Invalid cryptographic signature' };
+    if (!signer) return { ok: false, status: 403, error: word('Invalid cryptographic signature') };
     if (params.signedFor === undefined || params.signedFor === null) {
-        return params.oldShapeTooOld ? oldShapeRefusal() : { ok: false, status: 403, error: 'Invalid cryptographic signature' };
+        return params.oldShapeTooOld ? oldShapeRefusal() : { ok: false, status: 403, error: word('Invalid cryptographic signature') };
     }
     const host = String(params.signedFor);
     if (!host || !ed25519Verify(signedRequestBytes(params.boundText(host)), signature, signer, 'base64-or-hex')) {
-        return { ok: false, status: 403, error: 'Invalid cryptographic signature' };
+        return { ok: false, status: 403, error: word('Invalid cryptographic signature') };
     }
     const refused = audienceRefusal(host, signer);
     if (refused) return refused;

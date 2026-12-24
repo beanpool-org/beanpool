@@ -252,7 +252,7 @@ async function getShopPhoto(ctx: Ctx): Promise<void> {
     const shopId = String(ctx.params.id ?? '');
     if (!shopPhotoKeyMatches(shopId, ctx.query.k)) {
         ctx.status = 404;
-        ctx.body = { error: 'Photo not found' };
+        ctx.body = { error: word('Photo not found') };
         return;
     }
     const result = await getAvatarService().getShopPhoto(shopId, { ifNoneMatch: ctx.get('If-None-Match') });
@@ -264,7 +264,7 @@ async function getShopPhoto(ctx: Ctx): Promise<void> {
     }
     if (result.status !== 200 || !result.buffer) {
         ctx.status = result.status;
-        ctx.body = { error: result.error || 'Photo not found' };
+        ctx.body = { error: result.error || word('Photo not found') };
         return;
     }
     ctx.status = 200;

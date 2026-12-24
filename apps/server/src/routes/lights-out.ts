@@ -78,7 +78,7 @@ export function createLightsOutRoutes(deps: RouteDeps): Router {
         const body = switchBody((ctx as any).requestBody);
         if (!body) {
             ctx.status = 400;
-            ctx.body = { error: 'Send { "on": true } or { "on": false }.' };
+            ctx.body = { error: word('Send { "on": true } or { "on": false }.') };
             return;
         }
         if (!(await requireFreshProof(ctx, body.code ?? ctx.get('x-fresh-proof'), body.on ? 'turn lights-out on' : 'turn lights-out off'))) return;

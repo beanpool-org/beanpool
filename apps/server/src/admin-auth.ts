@@ -7,6 +7,7 @@ import { logger } from './logger.js';
 import { logAddressTag } from './log-address.js';
 import { isNodeOwner, nodeRoleOf } from './engine/node-roles.js';
 import { looksLikeAutomationToken, verifyAutomationToken, noteAutomationTokenUse, isRefusedToEveryToken, isBackupsScopeRoute } from './automation-tokens.js';
+import { word } from '@beanpool/core';
 
 // The node has no admin password (Marty, 11 Nov 2026): an owner signs in with their key ("Sign in with your phone", the
 // app's Manage), a script with an owner's automation token. The one secret still checked here is an owner's break-glass
@@ -77,12 +78,12 @@ export async function checkAdminAuth(ctx: any): Promise<boolean> {
             if (hasCookieSession && isMutatingMethod && reqPath !== '/api/local/admin/csrf-token') {
                 if (!csrfHeader || !validateCsrfToken(ctx, keySessionToken)) {
                     ctx.status = 403;
-                    ctx.body = { error: 'Invalid or missing CSRF token' };
+                    ctx.body = { error: word('Invalid or missing CSRF token') };
                     return false;
                 }
             } else if (csrfHeader && !validateCsrfToken(ctx, keySessionToken)) {
                 ctx.status = 403;
-                ctx.body = { error: 'Invalid or expired CSRF token' };
+                ctx.body = { error: word('Invalid or expired CSRF token') };
                 return false;
             }
 
@@ -92,7 +93,7 @@ export async function checkAdminAuth(ctx: any): Promise<boolean> {
             clearAdminSessionCookie(ctx);
         } else {
             ctx.status = 401;
-            ctx.body = { error: sessionRes.error || 'Invalid or expired admin session', sessionExpired: true };
+            ctx.body = { error: sessionRes.error || word('Invalid or expired admin session'), sessionExpired: true };
             return false;
         }
     }
@@ -162,7 +163,7 @@ function checkAutomationToken(ctx: any, presented: string): boolean {
     const record = verifyAutomationToken(presented);
     if (!record) {
         ctx.status = 401;
-        ctx.body = { error: 'Invalid, revoked or expired automation token' };
+        ctx.body = { error: word('Invalid, revoked or expired automation token') };
         logger.warn('AUTH', 'Automation token refused', { route: `${method} ${reqPath}`, from: logAddressTag(ctx) });
         return false;
     }
@@ -175,7 +176,7 @@ function checkAutomationToken(ctx: any, presented: string): boolean {
         : typeof record.createdBy === 'string' && isNodeOwner(record.createdBy);
     if (!makerLive) {
         ctx.status = 401;
-        ctx.body = { error: 'Invalid, revoked or expired automation token' };
+        ctx.body = { error: word('Invalid, revoked or expired automation token') };
         logger.warn('AUTH', record.scope === 'agent' ? 'Automation token refused: its maker is no longer an owner or admin'
             : 'Automation token refused: its maker is no longer an owner', { tokenId: record.id, route: `${method} ${reqPath}` });
         return false;
@@ -221,7 +222,7 @@ async function checkBreakGlassCodeAuth(ctx: any): Promise<boolean> {
         // polling on, and counting those would slow the owner's own next sign-in. `sessionExpired` sends that manager
         // back to its sign-in card (App.tsx sessionEndedRef); a client that never signed in ignores it.
         ctx.status = 401;
-        ctx.body = { error: 'Not signed in: no admin session was sent', sessionExpired: true, notSignedIn: true };
+        ctx.body = { error: word('Not signed in: no admin session was sent'), sessionExpired: true, notSignedIn: true };
         return false;
     }
 
@@ -231,7 +232,7 @@ async function checkBreakGlassCodeAuth(ctx: any): Promise<boolean> {
         // polluting the brake or firing false "wrong sign-in codes" alerts, matching how recovery-code routes reject
         // typos before acquirePasswordAttempt (routes/takeover-envelope.ts, routes/backup.ts).
         ctx.status = 401;
-        ctx.body = { error: 'Invalid break-glass code' };
+        ctx.body = { error: word('Invalid break-glass code') };
         return false;
     }
 
@@ -265,7 +266,7 @@ async function checkBreakGlassCodeAuth(ctx: any): Promise<boolean> {
         // Progressive delay (cap 5s): tarpits a guesser without hard-locking.
         await new Promise(r => setTimeout(r, Math.min(adminAuthFailures * 250, 5000)));
         ctx.status = 401;
-        ctx.body = { error: 'Invalid break-glass code' };
+        ctx.body = { error: word('Invalid break-glass code') };
         return false;
     }
 
@@ -426,7 +427,7 @@ export async function requireFreshProof(ctx: any, _code: unknown, _action: strin
     }
     if (state.adminRole !== 'owner') {
         ctx.status = 403;
-        ctx.body = { error: 'Only an owner can make this change' };
+        ctx.body = { error: word('Only an owner can make this change') };
         return false;
     }
     if (state.isBreakGlassAuth) {
@@ -450,7 +451,7 @@ export async function requireFreshProof(ctx: any, _code: unknown, _action: strin
     }
     // No other credential is an owner's (checkAdminAuth): fail closed.
     ctx.status = 403;
-    ctx.body = { error: 'Only an owner can make this change' };
+    ctx.body = { error: word('Only an owner can make this change') };
     return false;
 }
 

@@ -167,6 +167,13 @@ interface Props {
      * a member came for from a copy on the global community (slice G4), which says so in its own words when it has gone.
      */
     sayWhenPostUnopened?: boolean | 'came-for';
+    /**
+     * A door on another tab named `openPostId` (a map card, a Home card, a chat's View Post...): Back from that listing says
+     * where it goes and takes the member back there, as the phone's Back from post/<id> does (lib/door-return.ts). Null, or a
+     * listing opened here, and Back stays in the Market. The way back is that listing's alone: once the Market has moved on from
+     * it, onLetGo, and App lets it go, so no later door (an event's Edit or Copy) carries it to another listing.
+     */
+    backTo?: { label: string; onBack: () => void; onLetGo?: () => void } | null;
     /** A finished trade to rate (a chat's "Rate your partner"): its rating form opens here; taken once, then `onReviewOpened`. */
     openReviewTxId?: string | null;
     /** The deal `openPostId` was opened for (Home, the header's needs-you icons): the listing opens at that deal (deals S4). */
@@ -313,7 +320,7 @@ const VIEW_COLUMN: Record<'grid' | 'list' | 'compact', string> = {
     compact: 'max-w-2xl',
 };
 
-export function MarketplacePage({ identity, marketClickCount = 0, openPostId, onPostOpened, sayWhenPostUnopened = false, openReviewTxId, openTxId, onReviewOpened, openSearch, onSearchOpened, onSaveSearch, onNavigate, onComposer, onOpenProfile, transactions: externalTransactions, onRefreshTransactions, isMember, visitor, openFilter, onFilterOpened }: Props) {
+export function MarketplacePage({ identity, marketClickCount = 0, openPostId, onPostOpened, sayWhenPostUnopened = false, backTo = null, openReviewTxId, openTxId, onReviewOpened, openSearch, onSearchOpened, onSaveSearch, onNavigate, onComposer, onOpenProfile, transactions: externalTransactions, onRefreshTransactions, isMember, visitor, openFilter, onFilterOpened }: Props) {
     // Asks the node nothing about people: no authors' ratings, faces, profiles or enterprises, and no member-only read.
     const isVisitor = !!visitor;
     const [posts, setPosts] = useState<MarketplacePost[]>([]);
@@ -603,6 +610,18 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const [selectedPost, setSelectedPost] = useState<MarketplacePost | null>(null);
     const selectedPostRef = useRef<MarketplacePost | null>(null);
     selectedPostRef.current = selectedPost;
+    // The listing a door on another tab opened (`backTo`): only its Back leaves the Market. Another listing opened from it, or
+    // the list, lets it go, and Back is the Market's own again.
+    const [doorPostId, setDoorPostId] = useState<string | null>(null);
+    useEffect(() => { if (doorPostId && selectedPost?.id !== doorPostId) setDoorPostId(null); }, [selectedPost?.id, doorPostId]);
+    const backOut = backTo && doorPostId && selectedPost?.id === doorPostId ? backTo : null;
+    const backLabel = backOut ? backOut.label : t('Back to Market');
+    // The Market has moved on from the door's listing (the list, a tag, another listing, a door's listing that never opened, or
+    // the Market come back to by its tab) once no door is opening one and it is not the one open: App's way back goes with it.
+    const backLeft = !!backTo && !openPostId && !backOut;
+    const letGoRef = useRef(backTo?.onLetGo);
+    letGoRef.current = backTo?.onLetGo;
+    useEffect(() => { if (backLeft) letGoRef.current?.(); }, [backLeft]);
     const [inactiveEnterprises, setInactiveEnterprises] = useState<Map<string, { paused: boolean; status: string; name: string }>>(new Map());
     // Every enterprise by name and state (the feed's statuses read), for "Buy for {enterprise}" on a listing (stall slice 2).
     const [enterpriseNames, setEnterpriseNames] = useState<EnterpriseStatus[]>([]);
@@ -625,11 +644,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 e.stopPropagation();
                 setSelectedPost(null);
                 setSelectedTxId(null);
+                backOut?.onBack();
             }
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [selectedPost, lightboxState?.isOpen, showCategoryPicker, showPricingGuide, showDealsModal]);
+    }, [selectedPost, lightboxState?.isOpen, showCategoryPicker, showPricingGuide, showDealsModal, backOut]);
 
     // Clear the last commission's message when a DIFFERENT listing is opened (review finding — a real bug).
     // `commissionResult` is page-level state, so commissioning listing A and then opening listing B showed A's
@@ -769,6 +789,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             const found = posts.find(p => p.id === openPostId);
             if (found) {
                 setSelectedPost(found);
+                setDoorPostId(found.id);
                 // At the deal the door named (a recurring listing's author has several): its row comes first. A door that
                 // names none leaves a pin as it is (a deal_open refusal's, on this listing).
                 if (openTxId) setSelectedTxId(openTxId);
@@ -794,7 +815,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 };
                 getMarketplacePosts({ id, types: CLIENT_POST_TYPES })
                     .then(rows => {
-                        if (rows[0]) { setPostLinkNotice(null); setSelectedPost(rows[0]); if (openTxId) setSelectedTxId(openTxId); onPostOpened?.(); return; }
+                        if (rows[0]) { setPostLinkNotice(null); setSelectedPost(rows[0]); setDoorPostId(rows[0].id); if (openTxId) setSelectedTxId(openTxId); onPostOpened?.(); return; }
                         return inLearnOr();
                     })
                     // A failed read is not an answer: say so, and let the next View Post ask again (review #1980 N1).
@@ -1623,7 +1644,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 post={selectedPost}
                 beans={visitor.beans}
                 distanceKm={distanceOf(selectedPost)}
-                onBack={() => setSelectedPost(null)}
+                onBack={() => { setSelectedPost(null); backOut?.onBack(); }}
+                backLabel={backLabel}
                 onJoin={visitor.onJoin}
                 pollsInformal={informalPolls}
             />
@@ -1638,7 +1660,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 post={selectedPost}
                 beans={false}
                 distanceKm={distanceOf(selectedPost)}
-                onBack={() => setSelectedPost(null)}
+                onBack={() => { setSelectedPost(null); backOut?.onBack(); }}
+                backLabel={backLabel}
                 onJoin={() => undefined}
                 footer={<ListingCopyFooter post={selectedPost} copy={listingCopy} reader={identity?.publicKey} onOpenChat={(id) => onNavigate?.('messages', id)} />}
             />
@@ -1705,10 +1728,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             setSelectedTxId(null);
                             setEditMode(false);
                             setEditPhotos([]);
+                            backOut?.onBack();
                         }}
                         className="mb-4 min-h-[48px] flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:hover:text-nature-400 font-bold transition-colors cursor-pointer"
                     >
-                        <span className="text-xl leading-none">←</span> {t('Back to Market')}
+                        <span className="text-xl leading-none">←</span> {backLabel}
                     </button>
                     <PostPinDetail
                         post={selectedPost}
@@ -1745,10 +1769,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             setSelectedTxId(null);
                             setEditMode(false);
                             setEditPhotos([]);
+                            backOut?.onBack();
                         }}
                         className="mb-4 flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:hover:text-nature-400 font-bold transition-colors cursor-pointer"
                     >
-                        <span className="text-xl leading-none">←</span> {t('Back to Market')}
+                        <span className="text-xl leading-none">←</span> {backLabel}
                     </button>
                     <PostPinDetail
                         post={selectedPost}
@@ -2183,10 +2208,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         setSelectedTxId(null);
                         setEditMode(false);
                         setEditPhotos([]);
+                        backOut?.onBack();
                     }}
                     className="mb-4 min-h-[48px] flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:hover:text-nature-400 font-bold transition-colors cursor-pointer"
                 >
-                    <span className="text-xl leading-none">←</span> {t('Back to Market')}
+                    <span className="text-xl leading-none">←</span> {backLabel}
                 </button>
                 <PostPinDetail
                     post={selectedPost}

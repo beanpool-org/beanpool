@@ -12,7 +12,7 @@
  */
 
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
-import { act, createElement, type ReactNode } from 'react';
+import { act, createElement, useEffect, type ReactNode } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -41,8 +41,14 @@ vi.mock('expo-haptics', () => ({
     NotificationFeedbackType: { Success: 'success', Warning: 'warning', Error: 'error' },
 }));
 
+const picked = vi.hoisted(() => ({ date: null as Date | null }));
 vi.mock('@react-native-community/datetimepicker', () => ({
-    default: () => null,
+    // Picks the day a case set (none: nothing), as soon as it opens. It knows no minimum or maximum, as a form left open
+    // past midnight doesn't: the form's own check is what refuses a day out of range.
+    default: function Picker({ onChange }: { onChange: (e: { type: string }, d?: Date) => void }) {
+        useEffect(() => { if (picked.date) onChange({ type: 'set' }, picked.date); }, []);
+        return null;
+    },
 }));
 
 vi.mock('../../app/ThemeContext', async () => {
@@ -107,8 +113,9 @@ vi.mock('@expo/vector-icons', () => ({
     MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }),
 }));
 
+const stored = vi.hoisted(() => ({ items: {} as Record<string, string> }));
 vi.mock('@react-native-async-storage/async-storage', () => ({
-    default: { getItem: vi.fn(async () => null), setItem: vi.fn(async () => {}), removeItem: vi.fn(async () => {}) },
+    default: { getItem: vi.fn(async (key: string) => stored.items[key] ?? null), setItem: vi.fn(async () => {}), removeItem: vi.fn(async () => {}) },
 }));
 
 vi.mock('expo-status-bar', () => ({
@@ -143,7 +150,7 @@ const alertsSaid = vi.hoisted(() => ({ list: [] as string[] }));
 
 vi.mock('react-native', () => {
     const el = (tag: string) => (props: Record<string, any>) => {
-        const { children, onPress, accessibilityLabel, accessibilityState, testID, placeholder, value, onChangeText, disabled } = props;
+        const { children, onPress, accessibilityLabel, accessibilityState, testID, placeholder, value, onChangeText, disabled, maxLength } = props;
         const attrs: Record<string, unknown> = {};
         if (testID) attrs['data-testid'] = testID;
         if (onPress && !disabled) attrs.onClick = () => onPress();
@@ -151,6 +158,7 @@ vi.mock('react-native', () => {
             attrs.onChange = (e: { target: { value: string } }) => onChangeText(e.target.value);
             attrs.onInput = (e: { target: { value: string } }) => onChangeText(e.target.value);
             attrs.value = value ?? '';
+            if (maxLength !== undefined) attrs.maxLength = maxLength;
         }
         if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
         if (accessibilityState?.selected !== undefined) attrs['aria-selected'] = String(accessibilityState.selected);
@@ -328,5 +336,90 @@ describe('Commons "+" across every pill opens StartSomethingSheet', () => {
         const src = fs.readFileSync(path.join(__dirname, '..', '..', 'app', '(tabs)', 'projects.tsx'), 'utf8');
         expect(src).toContain('StartSomethingSheet');
         expect(src).toContain('setShowStartSomething');
+    });
+});
+
+describe("the project form's goal and deadline: the web's rule, a day on the member's calendar (sweep B16: P40, S13)", () => {
+    const savedTz = process.env.TZ;
+    beforeEach(() => {
+        // 10:00 on 23 Dec 2026 in New York (UTC-5).
+        process.env.TZ = 'America/New_York';
+        vi.useFakeTimers({ toFake: ['Date'], now: new Date('2026-12-23T15:00:00.000Z') });
+        picked.date = null;
+        stored.items = {};
+        nav.params = { kind: 'bounded' };
+    });
+    afterEach(() => {
+        vi.useRealTimers();
+        picked.date = null;
+        stored.items = {};
+        if (savedTz === undefined) delete process.env.TZ; else process.env.TZ = savedTz;
+    });
+
+    // Compared as text, not by a selector: jsdom's selector engine misses a label with an emoji in it (🌱).
+    const byLabel = (label: string) => (Array.from(host!.querySelectorAll('[aria-label]')).find((el) => el.getAttribute('aria-label') === label) ?? null) as HTMLElement | null;
+    const press = async (el: Element | null, what: string) => { expect(el, what).toBeTruthy(); await act(async () => { (el as HTMLElement).click(); }); };
+    /** The form filled in, the day `day` picked at the time of day the picker happened to open, and Start pressed. */
+    const startProject = async (goal: string, day: Date | null) => {
+        await mount(createElement(ProposeProjectModal));
+        await type(byLabel('Enterprise name or project title'), 'Shade House');
+        await type(byLabel('Purpose statement'), 'Shade for seedlings');
+        await type(byLabel('Funding goal amount'), goal);
+        if (day) {
+            picked.date = day;
+            await press(byLabel('Select funding deadline date'), 'the deadline');
+        }
+        await press(host!.querySelector('button[aria-label="Choose a logo"]'), 'the logo');
+        await press(byLabel('Select test logo'), 'a logo');
+        await press(byLabel('Start the project 🌱'), 'Start');
+    };
+
+    it('2.50 Beans and 31 Dec picked at 09:15: sent as 250 hundredths and the start of 31 Dec there, never 09:15', async () => {
+        await startProject('2.50', new Date(2026, 11, 31, 9, 15));
+        expect(dbMock.createEnterpriseApi).toHaveBeenCalledTimes(1);
+        expect(dbMock.createEnterpriseApi).toHaveBeenCalledWith(expect.objectContaining({
+            lifecycle: 'bounded',
+            goalAmount_c: 250,
+            // 00:00 on 31 Dec in New York: the same as the web sends for the same day. It was 2026-12-31T14:15:00.000Z.
+            deadlineAt: '2026-12-31T05:00:00.000Z',
+        }));
+    });
+
+    it('the goal box holds a goal of 1000.50 Beans, as the web\'s does', async () => {
+        await mount(createElement(ProposeProjectModal));
+        const goal = byLabel('Funding goal amount') as HTMLInputElement;
+        expect(goal.maxLength).toBe(9);
+        expect(goal.maxLength).toBeGreaterThanOrEqual('1000.50'.length);
+        await type(goal, '1000.50');
+        picked.date = null;
+        await press(host!.querySelector('button[aria-label="Choose a logo"]'), 'the logo');
+        await press(byLabel('Select test logo'), 'a logo');
+        await type(byLabel('Enterprise name or project title'), 'Shade House');
+        await type(byLabel('Purpose statement'), 'Shade for seedlings');
+        await press(byLabel('Start the project 🌱'), 'Start');
+        expect(dbMock.createEnterpriseApi).toHaveBeenCalledWith(expect.objectContaining({ goalAmount_c: 100050, deadlineAt: null }));
+    });
+
+    // [the community's limit as the phone stored it, the goal typed, the day picked (year, month, day, hour, minute on the
+    // member's clock: made inside the case, once the zone is New York), the words shown]
+    const REFUSED: Array<[string | null, string, [number, number, number, number, number], string]> = [
+        ['30', '2.50', [2027, 1, 23, 9, 15], "A project's deadline can be at most 30 days away."],
+        [null, '2.50', [2027, 12, 24, 9, 15], "A project's deadline can be at most 365 days away."],
+        [null, '2.50', [2026, 12, 22, 23, 59], "A project's deadline can't be in the past."],
+        [null, '2.505', [2026, 12, 31, 9, 15], 'Type at most 2 decimals, like 12.5.'],
+    ];
+    for (const [limit, goal, [y, m, d, h, mi], words] of REFUSED) {
+        it(`refused: limit ${limit ?? 'unread'}, goal ${goal}, ${y}-${m}-${d}: "${words}"`, async () => {
+            if (limit) stored.items.beanpool_max_expiry_days = limit;
+            await startProject(goal, new Date(y, m - 1, d, h, mi));
+            expect(dbMock.createEnterpriseApi).not.toHaveBeenCalled();
+            expect(host!.textContent).toContain(words);
+        });
+    }
+
+    it("the community's last day and today are taken", async () => {
+        stored.items.beanpool_max_expiry_days = '30';
+        await startProject('2.50', new Date(2027, 0, 22, 23, 59));
+        expect(dbMock.createEnterpriseApi).toHaveBeenLastCalledWith(expect.objectContaining({ deadlineAt: '2027-01-22T05:00:00.000Z' }));
     });
 });

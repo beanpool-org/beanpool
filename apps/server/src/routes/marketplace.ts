@@ -145,7 +145,7 @@ router.get('/api/marketplace/posts/:id/photos/:orderNum', async (ctx) => {
     const keyed = !!photo && photoKeyRequiredFor(photo.audience_scope);
     if (!photo || (keyed && !photoKeyMatches(id, Number(orderNum), photo.updated_at, ctx.query.k))) {
         ctx.status = 404;
-        ctx.body = { error: 'Photo not found' };
+        ctx.body = { error: word('Photo not found') };
         return;
     }
     // A post hidden by reports (G3) shows its photos to its author and the moderators only, and only when they sign
@@ -155,7 +155,7 @@ router.get('/api/marketplace/posts/:id/photos/:orderNum', async (ctx) => {
         const viewer = ctx.state.actor as string | undefined;
         if (!viewer || (viewer !== hidden.author_pubkey && !nodeRoleOf(viewer))) {
             ctx.status = 404;
-            ctx.body = { error: 'Photo not found' };
+            ctx.body = { error: word('Photo not found') };
             return;
         }
     }
@@ -174,7 +174,7 @@ router.get('/api/marketplace/posts/:id/photos/:orderNum', async (ctx) => {
         const viewer = ctx.state.actor as string | undefined;
         if (!offListingPhotoShownTo(viewer)(id, photo.author_pubkey)) {
             ctx.status = 404;
-            ctx.body = { error: 'Photo not found' };
+            ctx.body = { error: word('Photo not found') };
             return;
         }
     }
@@ -216,7 +216,7 @@ router.get('/api/marketplace/posts/:id/photos/:orderNum', async (ctx) => {
                     .get(id, Number(orderNum), photo.storage_key);
                 if (!still) {
                     ctx.status = 404;
-                    ctx.body = { error: 'Photo not found' };
+                    ctx.body = { error: word('Photo not found') };
                     return;
                 }
             }
@@ -231,7 +231,7 @@ router.get('/api/marketplace/posts/:id/photos/:orderNum', async (ctx) => {
     }
     if (!served) {
         ctx.status = 404;
-        ctx.body = { error: 'Photo not found' };
+        ctx.body = { error: word('Photo not found') };
         return;
     }
 
@@ -328,7 +328,7 @@ router.get('/api/messages/:id/attachment', async (ctx) => {
             }
         }
         ctx.status = 404;
-        ctx.body = { error: 'Attachment not found' };
+        ctx.body = { error: word('Attachment not found') };
         return;
     }
     // `data` is the same base64 ciphertext whether it came from the row or from the store, and `nonce` never
@@ -346,7 +346,7 @@ router.get('/api/messages/:id/attachment', async (ctx) => {
                 .get(id, row.storage_key);
             if (!still) {
                 ctx.status = 404;
-                ctx.body = { error: 'Attachment not found' };
+                ctx.body = { error: word('Attachment not found') };
                 return;
             }
         }
@@ -359,7 +359,7 @@ router.get('/api/messages/:id/attachment', async (ctx) => {
     }
     if (data === null) {
         ctx.status = 404;
-        ctx.body = { error: 'Attachment not found' };
+        ctx.body = { error: word('Attachment not found') };
         return;
     }
     // A message's photo, as ciphertext: no cache keeps it, so a "delete for everyone" leaves no copy on the way.
@@ -873,7 +873,7 @@ router.post('/api/marketplace/posts', async (ctx) => {
     const actor = ctx.state?.actor as string | undefined;
     if (actor !== authorPublicKey) {
         ctx.status = 403;
-        ctx.body = { error: 'Post as an enterprise through its own route: POST /api/treasury/:treasury/{offer,need,event}' };
+        ctx.body = { error: word('Post as an enterprise through its own route: POST /api/treasury/:treasury/{offer,need,event}') };
         return;
     }
     if (type === 'offer' || type === 'need') {

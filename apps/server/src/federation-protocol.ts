@@ -21,6 +21,7 @@ import {
 } from './federation-settlement-exchange.js';
 import type { SettlementReceipt } from './federation-receipt.js';
 import type { ReceiptStatus } from './federation-settlement-state.js';
+import { word } from '@beanpool/core';
 
 const PROTOCOL = '/beanpool/federation/1.0.0';
 
@@ -165,17 +166,17 @@ export function settlementGateRefusal(
     //
     // Turning the flag off therefore means "accept no NEW cross-node trades", which is what it should mean.
     if (!enabled && action === SETTLE_PURCHASE) {
-        return { error: 'Cross-community settlement is not enabled on this node', code: SETTLEMENT_REFUSED_CODE };
+        return { error: word('Cross-community settlement is not enabled on this node'), code: SETTLEMENT_REFUSED_CODE };
     }
     if (nodeRole !== 'primary') {
-        return { error: 'This node is a backup replica and does not settle', code: SETTLEMENT_REFUSED_CODE };
+        return { error: word('This node is a backup replica and does not settle'), code: SETTLEMENT_REFUSED_CODE };
     }
     // Trust and identity are checked for EVERY action, flag or no flag.
     if (trustLevel !== 'peer') {
-        return { error: 'This connection is not a trading peer', code: SETTLEMENT_REFUSED_CODE };
+        return { error: word('This connection is not a trading peer'), code: SETTLEMENT_REFUSED_CODE };
     }
     if (!remotePeerId || remotePeerId === 'unknown') {
-        return { error: 'Settlement requires an identified peer' };
+        return { error: word('Settlement requires an identified peer') };
     }
     return null;
 }
@@ -215,7 +216,7 @@ async function routeSettlementAction(request: any, remotePeerId: string): Promis
             return { status: answerReceiptStatus(request.key, remotePeerId) };
 
         default:
-            return { error: 'Unknown settlement action' };
+            return { error: word('Unknown settlement action') };
     }
 }
 
@@ -265,7 +266,7 @@ export function registerFederationHandler(node: Libp2p): void {
             // 3. Route Action. A line between communities never comes this way: it goes through the mailbox, over
             // signed HTTPS (engine/relay-mail.ts, POST /api/relay/mail). The old `relay_message` action is deleted (X7)
             // and is answered as any unknown action is.
-            let response: any = { error: 'Unknown action' };
+            let response: any = { error: word('Unknown action') };
 
             // FED-06: ENABLE_PEER_CONNECTORS off means peer connectors do not function at all
             // (docs/federation-connector.md), inbound as well as outbound. Before this the flag stopped only our own
@@ -305,7 +306,7 @@ export function registerFederationHandler(node: Libp2p): void {
             // the request body. A peer that could name its own id would read another community's listings.
             else if (request.action === LIST_LISTINGS) {
                 if (trustLevel !== 'peer') {
-                    response = { error: 'This connection is not a trading peer' };
+                    response = { error: word('This connection is not a trading peer') };
                 } else {
                     const listings = listingsForPeer(remotePeerId);
                     response = { listings };

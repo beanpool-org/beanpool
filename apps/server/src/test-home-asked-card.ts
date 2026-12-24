@@ -12,6 +12,9 @@
  *   4. `steps.firstNeed`: false until the signer posts a Need (any status), their own and never another's; the card is kept
  *      up for the line only for an app that says `lands=first-need`, only after the first Offer, and only until the Need
  *   5. the answer holds nothing a lock screen should not: no author, no description and no place on a row
+ *   6. what a member blocked stays off their Home: Asked near you, New in the Market, Coming up and Decide's poll leave out
+ *      the posts of someone they blocked, for a member read for themselves and one given the read kept for anyone; only theirs
+ *      (bug + UX sweep, 23 Dec 2026, B7)
  *
  * Run: via scripts/run-server-suites.mjs (SERVER_SUITES_ONLY=test-home-asked-card)
  */
@@ -262,6 +265,48 @@ async function main(): Promise<void> {
     assert(text.length > 10 && !/Private description words|AskBen|AskCy|AskDee|AskEve|authorPublicKey|authorCallsign|lat"|lng"|description/.test(text),
         `a row names no author, gives no description and no place (${text.slice(0, 200)})`);
     assert(se.getMember(ana.pubKeyHex) !== undefined, 'setup sanity: the reader is a member');
+
+    // ── 6. Someone she blocked is not on her Home (bug + UX sweep, 23 Dec 2026, B7) ────────────────────────────────────────
+    // A block through the real route. Every Home list of others' posts leaves out his: his Need from Asked near you, his
+    // Offer from New in the Market, his event from Coming up, his poll from Decide, as both apps' Market already did. Hal,
+    // who has posted nothing, is given the read kept for anyone (home-listings.ts): it leaves them out for him too.
+    console.log('\n--- 6. What a member blocked stays off their Home ---');
+    const hal = makeIdentity('AskHal');
+    const inDays = (d: number, h = 0) => new Date(Date.now() + d * DAY + h * HOUR).toISOString();
+    const eventBy = (who: Id, title: string) => se.createPost('event', 'general', title, `${title} description`, 0, 'fixed', who.pubKeyHex,
+        -28.6, 153.5, TEST_PHOTOS, false, undefined, false, { eventStartAt: inDays(2), eventEndAt: inDays(2, 2) } as any)!.id;
+    const benEvent = eventBy(ben, 'Ben hosts a seed swap');
+    const cyEvent = eventBy(cy, 'Cy runs a repair cafe');
+    const benOffer = await post(ben, 'offer', { title: 'Ben offers fresh eggs', category: 'food' });
+    const benPoll = se.createPost('poll', 'general', 'Ben asks which day', 'Ben asks which day', 0, 'fixed', ben.pubKeyHex,
+        -28.6, 153.5, undefined, false, undefined, false, { pollOptions: [{ id: 'a', text: 'Sat' }, { id: 'b', text: 'Sun' }], durationDays: 3 } as any)!.id;
+    const homeOf = async (id: Id) => (await home(id, 'cards=market,events,asked,decide')).body?.cards ?? {};
+    const idsIn = (card: any): string[] => (card?.items ?? []).map((i: any) => i.id);
+    const sees = (cards: any) => ({
+        asked: idsIn(cards.asked).includes(n1), market: idsIn(cards.market).includes(benOffer),
+        events: idsIn(cards.events).includes(benEvent), poll: cards.decide?.poll?.id === benPoll,
+    });
+    const blockAs = (who: Id, path: '/api/blocks' | '/api/blocks/remove') => signed('POST', path, { targetPubkey: ben.pubKeyHex }, who);
+
+    for (const reader of [ana, hal]) {
+        const name = reader === ana ? 'Ana' : 'Hal (the kept read)';
+        const before = sees(await homeOf(reader));
+        assert(before.market && before.events && before.poll && (reader === hal || before.asked),
+            `${name}, before any block: Ben's Offer, event, poll${reader === ana ? ' and Need' : ''} are on their Home (${show(before)})`);
+        const blocked = await blockAs(reader, '/api/blocks');
+        assert(blocked.status === 200, `${name} blocks Ben through the real route (${blocked.status} ${blocked.error ?? ''})`);
+        const cards = await homeOf(reader);
+        const after = sees(cards);
+        assert(!after.asked && !after.market && !after.events && !after.poll,
+            `${name}, after blocking him: none of Ben's posts on any Home card (${show(after)})`);
+        assert(idsIn(cards.events).includes(cyEvent) && (reader === hal || idsIn(cards.asked).includes(n2)),
+            `${name}: everyone else's stay (${show({ events: idsIn(cards.events), asked: idsIn(cards.asked) })})`);
+    }
+    const cysView = sees(await homeOf(cy));
+    assert(cysView.asked && cysView.market && cysView.events, `a block is hers alone: Cy still sees Ben's posts (${show(cysView)})`);
+    const lifted = await blockAs(ana, '/api/blocks/remove');
+    const back = sees(await homeOf(ana));
+    assert(lifted.status === 200 && back.asked && back.market && back.events && back.poll, `unblocked, Ben's posts come back to Ana's Home (${show(back)})`);
 
     console.log(`\n${passed}/${run} passed`);
     process.exit(passed === run ? 0 : 1);

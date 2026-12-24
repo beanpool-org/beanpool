@@ -3036,5 +3036,7 @@
     "other": "Naghihintay ang iyong {beans} munggo mula kina {name} at {n} pang iba. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito."
   },
   "Share one thing you could offer first. Then ask for anything.": "Magbahagi muna ng isang bagay na maaari mong ialok. Pagkatapos, humingi ng kahit ano.",
-  "Not now": "Huwag muna"
+  "Not now": "Huwag muna",
+  "A project's deadline can't be in the past.": "Hindi puwedeng nasa nakaraan ang deadline ng isang proyekto.",
+  "A project's deadline can be at most {n} days away.": "Ang deadline ng isang proyekto ay hindi hihigit sa {n} araw mula ngayon."
 }

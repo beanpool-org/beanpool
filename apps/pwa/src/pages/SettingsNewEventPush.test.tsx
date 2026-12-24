@@ -54,7 +54,8 @@ async function openNotifications(node: Node) {
     vi.mocked(features.useCommunityInfo).mockReturnValue({ profile: 'local', features: featuresOf(node) } as any);
     render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
     fireEvent.click(screen.getByText('Notification Preferences'));
-    await screen.findByText('Event reminders');
+    // Read, or said not to be (a read that failed draws no switches, sweep B1).
+    await waitFor(() => expect(screen.queryByText('Loading preferences...')).toBeNull());
 }
 
 /** 320 px wide, text at 130 %, light or dark. */
@@ -87,7 +88,8 @@ describe('Settings → Notifications → When someone posts a new event (notific
     // in SettingsPage.tsx (the gate, the read, the toggle or the save's guard).
     const rows: Array<{ name: string; node: Node; kept: Record<string, string>; shown: boolean; checked?: 'true' | 'false'; readFails?: boolean }> = [
         { name: 'the node says newEventPush, the member never chose: shown, on', node: 'says-on', kept: {}, shown: true, checked: 'true' },
-        { name: "the node says newEventPush, the preferences read fails: shown, on (the node's own default)", node: 'says-on', kept: {}, shown: true, checked: 'true', readFails: true },
+        // Sweep B1 (S2): it was drawn on, the default shown as if read, and the next tap of any switch sent all seven.
+        { name: "the node says newEventPush, the preferences read fails: no switch, \"Couldn't load\" with Try again", node: 'says-on', kept: {}, shown: false, readFails: true },
         { name: "the node says newEventPush, the member left it on ('true'): shown, on", node: 'says-on', kept: { notify_new_events: 'true' }, shown: true, checked: 'true' },
         { name: "the node says newEventPush, the member turned it off ('false'): shown, off", node: 'says-on', kept: { notify_new_events: 'false' }, shown: true, checked: 'false' },
         { name: 'the node says newEventPush is off (the global community): no switch', node: 'says-off', kept: {}, shown: false },
@@ -102,6 +104,7 @@ describe('Settings → Notifications → When someone posts a new event (notific
                 await openNotifications(r.node);
                 const row = screen.queryByTestId('settings-notify-new-events');
                 if (!r.shown) {
+                    if (r.readFails) expect(screen.getByTestId('notif-read-failed')).toBeInTheDocument();
                     expect(row).toBeNull();
                     expect(screen.queryByText(SWITCH)).toBeNull();
                     expect(screen.queryByText(LINE)).toBeNull();
@@ -125,10 +128,10 @@ describe('Settings → Notifications → When someone posts a new event (notific
         }
     }
 
-    it('a tap saves notify_new_events off with the rest; a reload reads it back off; a second tap turns it on and a reload reads that', async () => {
+    it('a tap saves notify_new_events off, alone; a reload reads it back off; a second tap turns it on and a reload reads that', async () => {
         await openNotifications('says-on');
         fireEvent.click(screen.getByLabelText(SWITCH));
-        await waitFor(() => expect(api.updateNotificationPreferences).toHaveBeenCalledWith('me-pk', expect.objectContaining({ notify_new_events: false })));
+        await waitFor(() => expect(api.updateNotificationPreferences).toHaveBeenCalledWith('me-pk', { notify_new_events: false }));
         expect(screen.getByLabelText(SWITCH)).toHaveAttribute('aria-checked', 'false');
         expect(kept.notify_new_events).toBe('false');
 
@@ -149,7 +152,9 @@ describe('Settings → Notifications → When someone posts a new event (notific
         await waitFor(() => expect(screen.getByLabelText(SWITCH)).toHaveAttribute('aria-checked', 'false'));
         fireEvent.click(screen.getByLabelText('Direct messages notifications'));
         await waitFor(() => expect(api.updateNotificationPreferences).toHaveBeenCalled());
-        expect(vi.mocked(api.updateNotificationPreferences).mock.calls[0][1]).toEqual(expect.objectContaining({ notify_new_events: false }));
+        // Its own key alone (sweep B1): this one is not sent, so the community keeps it as the member set it.
+        expect(vi.mocked(api.updateNotificationPreferences).mock.calls[0][1]).toEqual({ notify_chat: false });
+        expect(kept.notify_new_events).toBe('false');
     });
 
     for (const node of ['says-off', 'older'] as const) {

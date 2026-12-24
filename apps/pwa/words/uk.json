@@ -806,7 +806,6 @@
   "Failed to delete": "Не вдалося видалити",
   "Failed to delete post as convenor": "Не вдалося видалити допис як організатор",
   "Failed to edit message": "Не вдалося відредагувати повідомлення",
-  "Failed to fetch community enterprises": "Не вдалося отримати підприємства спільноти",
   "Failed to finalise wind-up": "Не вдалося завершити ліквідацію",
   "Failed to generate identity. Please try again.": "Не вдалося створити обліковий запис. Спробуйте ще раз.",
   "Failed to generate offline ticket": "Не вдалося створити офлайн-квиток",
@@ -1685,7 +1684,7 @@
   "Purple Bean": "Фіолетовий біб",
   "Purpose / Description": "Мета / Опис",
   "Purpose Statement": "Формулювання мети",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Потрібно вказати мету діяльності (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "Потрібно вказати мету діяльності",
   "Put {name} on Home": "Додати {name} на Головну",
   "QR code to scan with BeanPool mobile app": "QR-код для сканування мобільним застосунком BeanPool",
   "Quadratic Voting": "Квадратичне голосування",
@@ -5196,5 +5195,6 @@
     "few": "Обміни",
     "many": "Обміни",
     "other": "Обміни"
-  }
+  },
+  "Remove {name} from your friends?": "Вилучити {name} з ваших друзів?"
 }

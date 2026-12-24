@@ -24,7 +24,7 @@
  */
 
 import Router from '@koa/router';
-import { OWNER_LOCK_OPEN_CHECK_PATH, timestampOfSignedText } from '@beanpool/core';
+import { OWNER_LOCK_OPEN_CHECK_PATH, timestampOfSignedText, word } from '@beanpool/core';
 import { requireAdminRole } from '../admin-auth.js';
 import { isNodeOwner } from '../engine/node-roles.js';
 import { recordOwnerLockOpen } from '../engine/owner-lock-opens.js';
@@ -106,12 +106,12 @@ export function createOwnerUnlockRoutes(deps: RouteDeps): Router {
         const signer: string | undefined = (ctx.state as any)?.authSig?.signer;
         if (!signer) {
             ctx.status = 401;
-            ctx.body = { error: 'Sign this request with your member key.' };
+            ctx.body = { error: word('Sign this request with your member key.') };
             return;
         }
         if (!isNodeOwner(signer)) {
             ctx.status = 403;
-            ctx.body = { error: "Only this community's owners report on its lock." };
+            ctx.body = { error: word("Only this community's owners report on its lock.") };
             return;
         }
         const body = bodyOf(ctx) as Record<string, unknown>;
@@ -126,7 +126,7 @@ export function createOwnerUnlockRoutes(deps: RouteDeps): Router {
         const checkedAt = timestampOfSignedText(String(authSig.payload));
         if (!Number.isFinite(checkedAt) || checkedAt <= 0) {
             ctx.status = 400;
-            ctx.body = { error: 'The signed request has no usable timestamp.' };
+            ctx.body = { error: word('The signed request has no usable timestamp.') };
             return;
         }
         recordOwnerLockOpen({

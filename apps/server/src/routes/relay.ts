@@ -62,6 +62,7 @@ import { logger } from '../logger.js';
 import { GroupLineReportError } from '../engine/group-chat-report.js';
 import { fileMessageReport } from './message-report.js';
 import { confirmGroupMail, groupItemStepsAway, heldGroupMailFor, isGroupItem, isGroupItemId, receiveGroupNotice, sendGroupItems } from '../engine/group-guest-home.js';
+import { word } from '@beanpool/core';
 
 /** The verified signer, when they are a member here who reads as one; else the route has answered 403. */
 function memberHere(ctx: any): string | null {
@@ -107,7 +108,7 @@ export function createRelayRoutes(): Router {
         const from = ctx.state.nodeOrigin as NodeOrigin | undefined;
         if (!from) {
             ctx.status = 401;
-            ctx.body = { error: 'This path takes only requests signed by a community\'s server.', code: 'node_signature_missing' };
+            ctx.body = { error: word('This path takes only requests signed by a community\'s server.'), code: 'node_signature_missing' };
             return;
         }
         const answer = receiveRelayItems(from.origin, ((ctx.request as any).body as { items?: unknown } | undefined)?.items);
@@ -162,7 +163,7 @@ export function createRelayRoutes(): Router {
         const payload = heldBlobFor(member, ctx.params.itemId);
         if (payload === null) {
             ctx.status = 404;
-            ctx.body = { error: 'Nothing waits for you by that id.', code: 'not_found' };
+            ctx.body = { error: word('Nothing waits for you by that id.'), code: 'not_found' };
             return;
         }
         ctx.body = { itemId: ctx.params.itemId, payload };
@@ -249,7 +250,7 @@ export function createRelayRoutes(): Router {
         const from = ctx.state.nodeOrigin as NodeOrigin | undefined;
         if (!from) {
             ctx.status = 401;
-            ctx.body = { error: 'This path takes only requests signed by a community\'s server.', code: 'node_signature_missing' };
+            ctx.body = { error: word('This path takes only requests signed by a community\'s server.'), code: 'node_signature_missing' };
             return;
         }
         const answer = receiveGroupNotice(from.origin, (ctx.request as any).body);
@@ -290,7 +291,7 @@ export function createRelayRoutes(): Router {
         const from = ctx.state.nodeOrigin as NodeOrigin | undefined;
         if (!from) {
             ctx.status = 401;
-            ctx.body = { error: 'This path takes only requests signed by a community\'s server.', code: 'node_signature_missing' };
+            ctx.body = { error: word('This path takes only requests signed by a community\'s server.'), code: 'node_signature_missing' };
             return;
         }
         const answer = await receiveComplaint(from, (ctx.request as any).body);

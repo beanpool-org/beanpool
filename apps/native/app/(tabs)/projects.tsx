@@ -8,7 +8,7 @@ import { CurrencyDisplay } from '../../components/CurrencyDisplay';
 import { useReaderFeatures } from '../../utils/use-reader-features';
 import { beansOn, showcaseMode } from '../../utils/node-profile';
 import { CommonsPreview } from '../../components/showcase/Previews';
-import { commonsSections, commonsSectionFor, commonsHeading, groupKindChips, commonsGroupRows, commonsGroupsEmpty, isProject, enterprisesOn, yoursRows, findHeading, yoursEmpty, type CommonsSection, type CommonsGroupRow, type GroupKind } from '../../utils/commons-sections';
+import { commonsSections, commonsSectionFor, commonsHeading, groupKindChips, commonsGroupRows, commonsGroupsEmpty, commonsFindFailed, isProject, enterprisesOn, yoursRows, findHeading, yoursEmpty, type CommonsSection, type CommonsGroupRow, type GroupKind } from '../../utils/commons-sections';
 import { CommonsInfoModal } from '../../components/CommonsInfoModal';
 import { DecideSection, proposeRefusal } from '../../components/DecideSection';
 import { ProposeDecisionModal } from '../../components/ProposeDecisionModal';
@@ -17,6 +17,7 @@ import { useYourGroups, yourGroupsStore } from '../../components/useYourGroups';
 import { chatHref, chatPicture, inviteLandingHref, yourGroupsPaneState } from '../../utils/your-groups';
 import { GroupDetailModal } from '../../components/GroupDetailModal';
 import { MemberAvatar } from '../../components/MemberAvatar';
+import { ReadFailed } from '../../components/ReadFailed';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useTheme, useStyles } from '../ThemeContext';
 import { palette } from '../../constants/colors';
@@ -82,8 +83,14 @@ export default function ProjectsScreen() {
         () => yoursRows(yourGroups, enterprises),
         [yourGroups, enterprises],
     );
-    // db.ts getBalance's answer: every figure whole hundredths of a Bean (`*_c`).
-    const [balanceState, setBalanceState] = useState<any>({ earnedCredit_c: 0, commons_c: 0 });
+    // db.ts getBalance's answer: every figure whole hundredths of a Bean (`*_c`). The pool is null until it has answered:
+    // a pool not known is drawn as a dash, never as 0 (B4 of the 23 Dec sweep).
+    const [balanceState, setBalanceState] = useState<any>({ earnedCredit_c: 0, commons_c: null });
+    // A read that failed is not an empty list (B4): each list keeps the copy it had, the empty card stays away, and
+    // ReadFailed says the community couldn't be reached, with Try again (a pull to refresh does the same).
+    const [enterprisesFailed, setEnterprisesFailed] = useState(false);
+    const [decisionsFailed, setDecisionsFailed] = useState(false);
+    const [groupsFailed, setGroupsFailed] = useState(false);
     // Commons → Tools (DESIGN-tool-template-fable.md §1.5): drawn only where this build has a tool this community can
     // have, so the row never leads to an empty screen. From the reader's features this screen already has: no read of its
     // own (the Tools screen asks each tool with the community's profile too).
@@ -243,16 +250,21 @@ export default function ProjectsScreen() {
 
         if (enterprisesPreview) {
             setEnterprises([]);
+            setEnterprisesFailed(false);
             setLoading(false);
         } else {
             try {
                 const list = await getTreasuries();
                 if (!latest()) return;
                 setEnterprises(list);
+                setEnterprisesFailed(false);
                 setLoading(false);
             } catch (err) {
-                console.error('[Commons] Failed loading enterprises:', err);
-                if (latest()) setLoading(false);
+                console.warn('[Commons] Failed loading enterprises:', err);
+                if (latest()) {
+                    setEnterprisesFailed(true);
+                    setLoading(false);
+                }
             }
         }
 
@@ -261,6 +273,7 @@ export default function ProjectsScreen() {
             setMyPoolVoting(samplePoolVoting());
             setNodeSaysCanPropose(null);
             setMembersList([]);
+            setDecisionsFailed(false);
         } else {
             try {
                 const decData = await getDecisions();
@@ -268,8 +281,10 @@ export default function ProjectsScreen() {
                 setDecisions(decData.decisions || []);
                 setMyPoolVoting(decData.myPoolVoting ?? null);
                 setNodeSaysCanPropose(decData.canPropose);
+                setDecisionsFailed(false);
             } catch (err) {
-                console.error('[Projects] Failed loading decisions:', err);
+                console.warn('[Projects] Failed loading decisions:', err);
+                if (latest()) setDecisionsFailed(true);
             }
 
             try {
@@ -285,13 +300,19 @@ export default function ProjectsScreen() {
 
         try {
             setLoadingGroups(true);
-            const g = await fetchGroups();
+            // The phone's own copy answers when the community can't (db.ts fetchGroups): shown, and said to be that.
+            let stale = false;
+            const g = await fetchGroups(undefined, { onStale: () => { stale = true; } });
             if (!latest()) return;
             setGroups(g || []);
+            setGroupsFailed(stale);
             setLoadingGroups(false);
         } catch (err) {
-            console.error('[Projects] Failed loading groups:', err);
-            if (latest()) setLoadingGroups(false);
+            console.warn('[Projects] Failed loading groups:', err);
+            if (latest()) {
+                setGroupsFailed(true);
+                setLoadingGroups(false);
+            }
         }
     }, [modesKnown, beansPreview, enterprisesPreview, decisionsPreview]);
 
@@ -340,6 +361,10 @@ export default function ProjectsScreen() {
         return commonsGroupRows(groupKind, groups, sorted, yourGroups, reader.effective);
     }, [groups, enterprises, yourGroups, groupKind, reader.effective]);
     const groupsEmpty = commonsGroupsEmpty(groupKind, reader.effective);
+    // The Find list is one list of groups and enterprises: a failed read of a list this chip draws says so over it, never
+    // its empty card; one this chip doesn't draw leaves the chip's own empty card alone (commonsFindFailed, as the web).
+    const findFailed = commonsFindFailed(groupKind, reader.effective, { groups: groupsFailed, enterprises: enterprisesFailed });
+    const poolKnown = isHundredths(balanceState.commons_c);
 
     const sheetRows = useMemo(() => startRows(reader.effective, {
         canPropose: canProposeDecision,
@@ -526,7 +551,9 @@ export default function ProjectsScreen() {
                             <View style={styles.statCard}>
                                 <Text style={styles.statCardLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{inCapitalsOf(t('Commons Pool'))}</Text>
                                 <View style={styles.statCardValueRow}>
-                                    <CurrencyDisplay amount={formatHundredths(isHundredths(balanceState.commons_c) ? balanceState.commons_c : 0)} style={styles.statCardAmount} />
+                                    {poolKnown
+                                        ? <CurrencyDisplay amount={formatHundredths(balanceState.commons_c)} style={styles.statCardAmount} />
+                                        : <Text style={styles.statCardAmount} testID="commons-pool-unknown">—</Text>}
                                 </View>
                             </View>
                             {showsDecide && !decisionsPreview && (
@@ -534,7 +561,8 @@ export default function ProjectsScreen() {
                                 {/* Half-width card: at 320dp and 1.3x text the label has ~110dp, room for two short words.
                                     What the credits are for goes in the hint, which wraps freely. */}
                                 <Text style={styles.statCardLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{inCapitalsOf(t('Voice credits'))}</Text>
-                                <Text style={styles.statCardAmount} numberOfLines={1}>{formatNumber(Math.floor(myPoolVoting?.voiceCredits ?? 0))}</Text>
+                                {/* Not known when the Decisions read failed: a dash, never 0 (B4). */}
+                                <Text style={styles.statCardAmount} numberOfLines={1}>{decisionsFailed && !myPoolVoting ? '—' : formatNumber(Math.floor(myPoolVoting?.voiceCredits ?? 0))}</Text>
                                 <Text style={styles.statCardHint}>
                                     {myPoolVoting && !myPoolVoting.hasCompletedTrade
                                         ? t('For money votes · opens after your first completed trade')
@@ -625,6 +653,7 @@ export default function ProjectsScreen() {
                                 onChangeView={setActiveDecideView}
                                 preview={decisionsPreview}
                                 features={reader.effective}
+                                readFailed={!decisionsPreview && decisionsFailed}
                             />
                         ) : (
                             <View style={{ gap: 12 }}>
@@ -679,13 +708,14 @@ export default function ProjectsScreen() {
                                     ))}
                                 </ScrollView>
                                 )}
+                                {findFailed && <ReadFailed onRetry={() => void loadData()} testID="commons-find-failed" />}
                                 {/* The enterprises are the list's own rows below (EnterpriseCard), as on the web's Commons. */}
                             </View>
                         )}
                     </View>
                 }
                 ListEmptyComponent={
-                    activeSection === 'decide' ? null : (loadingGroups || loading) ? (
+                    activeSection === 'decide' || findFailed ? null : (loadingGroups || loading) ? (
                         <View style={{ gap: 16 }}>
                             <View style={styles.skeletonCard}>
                                 <View style={styles.skeletonLineTitle} />
@@ -740,7 +770,7 @@ export default function ProjectsScreen() {
             <CommonsInfoModal
                 isOpen={showCommonsInfo}
                 onClose={() => setShowCommonsInfo(false)}
-                commonsBalance={balanceState.commons_c || 0}
+                commonsBalance={poolKnown ? balanceState.commons_c : undefined}
             />
 
             {showsDecide && !decisionsPreview && (

@@ -1,8 +1,8 @@
 /**
  * Settings → Notification Preferences → Forum (slice F5, scratch/fable-design/DESIGN-forums-fable.md §9): on until the
  * member turns it off, saved as `notify_forum`, and shown only where the community says `forumNotices` (core
- * forumNoticesOn). A community from before it refuses the key, so the web, which saves every switch at once, never sends
- * it there. The phone's row is the same switch (apps/native app/(tabs)/settings.tsx, testID settings-notify-forum).
+ * forumNoticesOn). A community from before it refuses the key, so the web never draws the switch there, and each switch
+ * saves its own key alone (sweep B1), so another switch never sends it. The phone's row is the same switch (apps/native app/(tabs)/settings.tsx, testID settings-notify-forum).
  */
 import { render, screen, fireEvent, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
@@ -44,14 +44,14 @@ beforeEach(() => {
 });
 
 describe('Settings → Notifications → Forum (slice F5)', () => {
-    it('where the community says forumNotices: the switch and its line, on by default; a tap saves notify_forum off with the rest', async () => {
+    it('where the community says forumNotices: the switch and its line, on by default; a tap saves notify_forum off, alone', async () => {
         await openNotifications(true);
         expect(screen.getByTestId('settings-notify-forum')).toBeInTheDocument();
         expect(screen.getByText('Replies in topics you follow, mentions, and first topics')).toBeInTheDocument();
         const toggle = screen.getByLabelText(SWITCH);
         expect(toggle).toHaveAttribute('aria-checked', 'true');
         fireEvent.click(toggle);
-        await waitFor(() => expect(api.updateNotificationPreferences).toHaveBeenCalledWith('me-pk', expect.objectContaining({ notify_forum: false, notify_chat: true })));
+        await waitFor(() => expect(api.updateNotificationPreferences).toHaveBeenCalledWith('me-pk', { notify_forum: false }));
         expect(screen.getByLabelText(SWITCH)).toHaveAttribute('aria-checked', 'false');
     });
 

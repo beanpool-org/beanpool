@@ -1506,7 +1506,7 @@
   "Permanently Delete Account": "खाता स्थायी रूप से हटाएं",
   "Permanently Delete Account & Node Data": "खाता और सर्वर डेटा स्थायी रूप से हटाएं",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "इस समुदाय नोड से आपके खाते को स्थायी रूप से हटा देता है। सक्रिय पोस्ट रद्द करता है, पुश टोकन साफ़ करता है, और साझा पूल के साथ आपके बैलेंस का निपटारा करता है। आपकी कुंजी इस ब्राउज़र से हट जाती है जब तक कि यह वेब ऐप जिस अन्य समुदाय को खोलता है वह अभी भी आपके पास न हो। फ़ोन ऐप, और अन्य समुदायों के वेब पते, अपनी स्वयं की प्रतिलिपि रखते हैं।",
-  "Phone app push notification settings": "फ़ोन ऐप पुश सूचना सेटिंग्स",
+  "Control push alerts by category": "श्रेणी के अनुसार पुश सूचनाएं नियंत्रित करें",
   "Phone, email, or WhatsApp": "फ़ोन, ईमेल, या व्हाट्सएप",
   "Photo failed to load": "फ़ोटो लोड नहीं हो सकी",
   "Photo message": "फ़ोटो संदेश",

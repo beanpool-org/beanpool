@@ -77,6 +77,7 @@ import { loadBlocklist, unblockUser, clearBlocklist, onBlocklistUpdated } from '
 import { clearSyncCursor } from '../lib/sync';
 import { WEB_COPY_CLEARS_LINE, anotherCopyMade, copyWordsForAMinute, leftTheWordsScreen } from '../lib/words-clipboard';
 import { ContactsSignOutNote } from '../components/ContactsSignOutNote';
+import { useOpensAtTop } from '../lib/opens-at-top';
 
 const PURGE_CONFIRM_WORD = 'DELETE';
 const BEANPOOL_DOMAIN = 'beanpool.org';
@@ -194,6 +195,8 @@ function LanguageRow() {
 export function SettingsPage({ identity, onIdentityUpdated, onBack, themePreference, onThemePreferenceChange, initialMode, initialGuidePage, onReRunSetup, nodeVersion, openOwnerWordsCheck, linkResult }: Props) {
     const [mode, setMode] = useState<'menu' | 'profile' | 'advanced' | 'seed' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area'>(initialMode || 'menu');
     const [guidePage, setGuidePage] = useState<string | null>(initialGuidePage ?? null);
+    // A subpage opens at its top, and Back puts the list where the member left it (lib/opens-at-top, sweep W31 = N13).
+    const pageTop = useOpensAtTop<HTMLDivElement, typeof mode>(mode, 'menu');
     const [shapeModalOpen, setShapeModalOpen] = useState(false);
     // Your area (design DESIGN-global-sync-by-area §3.5): only on a community that gives each member the listings near
     // their area. The line is the node's value (GET /api/community/me), with the town typed in this browser.
@@ -865,7 +868,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
     }
 
     return (
-        <div className="flex justify-center p-4 min-h-screen page-surface transition-colors">
+        <div ref={pageTop} className="flex justify-center p-4 min-h-screen page-surface transition-colors">
             <div className="max-w-3xl w-full mt-2 pb-32">
                 {/* Header */}
                 <div className="flex items-center mb-6">
@@ -1201,7 +1204,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     <span className="text-xl">🔔</span>
                                     <div className="flex-1">
                                         <div className="text-[15px] font-bold">{t('Notification Preferences')}</div>
-                                        <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Phone app push notification settings')}</div>
+                                        <div className="text-xs font-normal text-nature-500 dark:text-nature-300">{t('Control push alerts by category')}</div>
                                     </div>
                                     <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                                 </button>

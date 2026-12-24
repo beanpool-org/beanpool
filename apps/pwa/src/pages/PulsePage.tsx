@@ -37,6 +37,7 @@ import { PulseKnowledgeCard } from '../components/PulseKnowledgeCard';
 import { PulseNudges } from '../components/PulseNudges';
 import { ChannelsPage } from './ChannelsPage';
 import { PulseIntakePage } from './PulseIntakePage';
+import { useOpensAtTop } from '../lib/opens-at-top';
 
 /** The chip whose lane holds BeanPool's how-to videos (core's label, "How it works"): the quiet week's last line names it. */
 const LEARN_CHIP = CATEGORIES.find(c => c.id === 'learn') ?? CATEGORIES[0];
@@ -55,6 +56,8 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
     const addsHere = pulseAddsHere(profile);
     const [view, setView] = useState<'feed' | 'channels' | 'intake'>('feed');
     const [intakeParams, setIntakeParams] = useState<{ url?: string; channelId?: string }>({});
+    // Your channels and Add to Pulse open at their top, and Back puts the feed where the member left it (lib/opens-at-top).
+    const pageTop = useOpensAtTop<HTMLDivElement, typeof view>(view, 'feed');
 
     // Feed state
     const [lane, setLane] = useState<'neighbours' | 'local'>('neighbours');
@@ -65,6 +68,8 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
     const [refreshing, setRefreshing] = useState(false);
     const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    // Load more that didn't come back: said under the list, with the button to try again (sweep S14).
+    const [moreFailed, setMoreFailed] = useState(false);
 
     // Channels state for nudges
     const [memberChannels, setMemberChannels] = useState<MemberCreatorChannel[]>([]);
@@ -99,13 +104,18 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
 
             setItems(res.items || []);
             setNextCursor(res.nextCursor);
+            setMoreFailed(false);
         } catch (e: any) {
             if (activeCategoryRef.current === category) {
                 setError(e?.message || t('Could not load community feed.'));
             }
         } finally {
-            setLoading(false);
-            setRefreshing(false);
+            // Only the chip still chosen ends the wait: an earlier chip's answer coming in late left the new chip's read
+            // without its spinner, over the earlier chip's posts (sweep S14).
+            if (activeCategoryRef.current === category) {
+                setLoading(false);
+                setRefreshing(false);
+            }
         }
     }, [selectedCategory]);
 
@@ -132,6 +142,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
     const handleLoadMore = async () => {
         if (loadingMore || !nextCursor || loading || refreshing) return;
         setLoadingMore(true);
+        setMoreFailed(false);
 
         try {
             const res = await getPulseFeed({
@@ -149,13 +160,20 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
             setNextCursor(res.nextCursor);
         } catch (e: any) {
             console.warn('[PulsePage] Failed to load more items:', e);
+            if (activeCategoryRef.current === selectedCategory) setMoreFailed(true);
         } finally {
             setLoadingMore(false);
         }
     };
 
+    // A new chip shows its own posts or its spinner, never the chip before's posts under it.
     const handleSelectCategory = (cat: ChannelCategory | 'all') => {
         if (cat === selectedCategory) return;
+        activeCategoryRef.current = cat;
+        setItems([]);
+        setNextCursor(null);
+        setMoreFailed(false);
+        setLoading(true);
         setSelectedCategory(cat);
     };
 
@@ -229,17 +247,22 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
     // Sub-view renders
     if (view === 'channels') {
         return (
+            <>
+            <div ref={pageTop} hidden />
             <ChannelsPage
                 identity={identity}
                 onBack={() => setView('feed')}
                 onViewFeed={() => setView('feed')}
                 onSharePost={openIntakeWithParam}
             />
+            </>
         );
     }
 
     if (view === 'intake') {
         return (
+            <>
+            <div ref={pageTop} hidden />
             <PulseIntakePage
                 identity={identity}
                 initialUrl={intakeParams.url}
@@ -251,11 +274,12 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                     setView('feed');
                 }}
             />
+            </>
         );
     }
 
     return (
-        <div className="max-w-7xl mx-auto p-4 sm:p-6 pb-24 min-h-full">
+        <div ref={pageTop} className="max-w-7xl mx-auto p-4 sm:p-6 pb-24 min-h-full">
             {/* Header: Title, subtitle, refresh & channels actions */}
             <div className="mb-4">
                 <div className="flex flex-wrap items-center justify-between gap-x-3 gap-y-2 mb-1">
@@ -413,7 +437,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                         </p>
                         <button
                             type="button"
-                            onClick={() => setSelectedCategory('all')}
+                            onClick={() => handleSelectCategory('all')}
                             className="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-800 dark:text-nature-200 hover:bg-nature-50 dark:hover:bg-nature-700 cursor-pointer shadow-sm"
                         >
                             {t('Show all categories')}
@@ -444,7 +468,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                         )}
                         <button
                             type="button"
-                            onClick={() => setSelectedCategory('learn')}
+                            onClick={() => handleSelectCategory('learn')}
                             className="block mx-auto mt-5 min-h-[44px] max-w-sm bg-transparent border-0 p-0 text-xs sm:text-sm leading-relaxed text-link underline underline-offset-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
                         >
                             {/* The web has no Learn lane (and its "Learn" is the Local knowledge page): name the chip this opens. */}
@@ -487,6 +511,11 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                             >
                                 {loadingMore ? t('Loading more posts…') : t('Load more posts')}
                             </button>
+                            {moreFailed && !loadingMore && (
+                                <p role="alert" data-testid="pulse-more-failed" className="m-0 mt-2 text-xs sm:text-sm font-semibold text-bp-ink-danger break-words">
+                                    {t("Couldn't load more posts. Tap Load more posts to try again.")}
+                                </p>
+                            )}
                         </div>
                     )}
                 </div>

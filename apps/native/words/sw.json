@@ -904,7 +904,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Wewe ndiye Mlipwaji. Timiza masharti kama ilivyokubaliwa, kisha mwombe Mlipaji atoe mikopo yako. Utapokea kiasi halisi baada ya kutoa ada ya muamala ya 1.5% {owned} (inayobakizwa kusawazisha hazina).",
   "(100% community owned)": "(100% inamilikiwa na jumuiya)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Kumbuka: Ikiwa tangazo hili bado linaonekana hapa, bado hujapokea mikopo yako.",
-  "Failed to start chat.": "Imeshindwa kuanzisha gumzo.",
   "💬 Message {name}": "💬 Mtumie {name} ujumbe",
   "Cancels the transaction and returns the post to the market": "Hufuta muamala na kurudisha tangazo sokoni",
   "Cancel Transaction": "Ghairi Muamala",

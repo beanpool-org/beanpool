@@ -1483,7 +1483,7 @@
   "Permanently Delete Account": "永久刪除帳號",
   "Permanently Delete Account & Node Data": "永久刪除帳號與節點資料",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "永久從本社群伺服器清除你的帳號。取消有效刊登、清除推播權杖，並結清你與公共資金池的餘額。你的金鑰將從此瀏覽器中移除，除非此網頁應用程式開啟的另一個社群仍保有你的帳號。手機應用程式及其他社群的網址均會保留各自的副本。",
-  "Phone app push notification settings": "手機應用程式推播通知設定",
+  "Control push alerts by category": "依類別管理推播通知",
   "Phone, email, or WhatsApp": "電話、電子郵件或 WhatsApp",
   "Photo failed to load": "照片載入失敗",
   "Photo message": "相片訊息",

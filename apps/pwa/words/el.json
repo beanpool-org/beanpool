@@ -1505,7 +1505,7 @@
   "Permanently Delete Account": "Οριστική διαγραφή λογαριασμού",
   "Permanently Delete Account & Node Data": "Οριστική διαγραφή λογαριασμού & δεδομένων διακομιστή",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "Διαγράφει οριστικά τον λογαριασμό σου από αυτόν τον διακομιστή κοινότητας. Ακυρώνει τις ενεργές αναρτήσεις, εκκαθαρίζει τα διακριτικά push και τακτοποιεί το υπόλοιπό σου με τα Κοινά. Το κλειδί σου απομακρύνεται από αυτό το πρόγραμμα περιήγησης εκτός αν σε έχει ακόμα άλλη κοινότητα που ανοίγει αυτή η διαδικτυακή εφαρμογή. Η εφαρμογή τηλεφώνου και οι ιστοδιευθύνσεις άλλων κοινοτήτων διατηρούν το δικό τους αντίγραφο.",
-  "Phone app push notification settings": "Ρυθμίσεις ειδοποιήσεων push εφαρμογής τηλεφώνου",
+  "Control push alerts by category": "Έλεγχος ειδοποιήσεων push ανά κατηγορία",
   "Phone, email, or WhatsApp": "Τηλέφωνο, email ή WhatsApp",
   "Photo failed to load": "Αποτυχία φόρτωσης φωτογραφίας",
   "Photo message": "Μήνυμα φωτογραφίας",

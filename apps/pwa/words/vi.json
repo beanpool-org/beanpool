@@ -1483,7 +1483,7 @@
   "Permanently Delete Account": "Xóa tài khoản vĩnh viễn",
   "Permanently Delete Account & Node Data": "Xóa vĩnh viễn tài khoản & dữ liệu nút",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "Xóa vĩnh viễn tài khoản của bạn khỏi máy chủ cộng đồng này. Hủy các bài đăng đang hoạt động, xóa mã thông báo đẩy và tất toán số dư với Quỹ Commons. Khóa của bạn sẽ rời khỏi trình duyệt này trừ khi một cộng đồng khác mà ứng dụng web này mở vẫn có bạn. Ứng dụng điện thoại và địa chỉ web của các cộng đồng khác vẫn giữ bản sao riêng.",
-  "Phone app push notification settings": "Cài đặt thông báo đẩy ứng dụng điện thoại",
+  "Control push alerts by category": "Kiểm soát thông báo đẩy theo danh mục",
   "Phone, email, or WhatsApp": "Điện thoại, email, hoặc WhatsApp",
   "Photo failed to load": "Không tải được ảnh",
   "Photo message": "Tin nhắn hình ảnh",

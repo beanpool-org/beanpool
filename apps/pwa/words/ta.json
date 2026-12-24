@@ -1505,7 +1505,7 @@
   "Permanently Delete Account": "கணக்கை முழுமையாக நீக்கு",
   "Permanently Delete Account & Node Data": "கணக்கு & முனைத் தரவை முழுமையாக நீக்கு",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "இந்தச் சமூக முனையிலிருந்து உங்கள் கணக்கை நிரந்தரமாக நீக்குகிறது. செயலில் உள்ள இடுகைகளை ரத்து செய்கிறது, புஷ் டோக்கன்களை அழிக்கிறது மற்றும் பொது நிதிக் குழுவுடன் உங்கள் இருப்பைத் தீர்க்கிறது. இந்த இணையச் செயலி திறக்கும் மற்றொரு சமூகத்தில் நீங்கள் இல்லாவிட்டால் உங்கள் சாவி இந்த உலாவியை விட்டு நீங்கும். தொலைபேசி செயலியும், பிற சமூகங்களின் வலை முகவரிகளும் தங்களின் சொந்த நகலை வைத்திருக்கும்.",
-  "Phone app push notification settings": "தொலைபேசி செயலி புஷ் அறிவிப்பு அமைப்புகள்",
+  "Control push alerts by category": "வகை வாரியாக அறிவிப்புகளைக் கட்டுப்படுத்தவும்",
   "Phone, email, or WhatsApp": "தொலைபேசி, மின்னஞ்சல் அல்லது WhatsApp",
   "Photo failed to load": "புகைப்படத்தை ஏற்றுவதில் தோல்வி",
   "Photo message": "புகைப்படச் செய்தி",

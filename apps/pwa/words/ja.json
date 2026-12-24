@@ -1483,7 +1483,7 @@
   "Permanently Delete Account": "アカウントを完全に削除",
   "Permanently Delete Account & Node Data": "アカウントとノードのデータを完全に削除",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "このコミュニティノードからアカウントを完全に削除します。有効な投稿はキャンセルされ、プッシュ通知トークンは消去され、残高はコモンズプールと精算されます。このWebアプリで開く別のコミュニティに所属していない限り、鍵はこのブラウザから削除されます。スマートフォンアプリや他のコミュニティのWebアドレスでは各々の複製が保持されます。",
-  "Phone app push notification settings": "スマートフォンアプリのプッシュ通知設定",
+  "Control push alerts by category": "カテゴリ別にプッシュ通知を管理",
   "Phone, email, or WhatsApp": "電話番号、メール、またはWhatsApp",
   "Photo failed to load": "写真を読み込めませんでした",
   "Photo message": "写真メッセージ",

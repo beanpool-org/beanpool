@@ -1002,7 +1002,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Вы получатель. Выполните условия в точности по договорённости, затем попросите плательщика перевести кредиты. Вы получите сумму за вычетом комиссии 1,5% {owned} (идёт на балансировку фонда).",
   "(100% community owned)": "(100% в собственности сообщества)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Примечание: если это объявление всё ещё здесь, вы пока не получили кредиты.",
-  "Failed to start chat.": "Не удалось начать чат.",
   "💬 Message {name}": "💬 Написать {name}",
   "Cancels the transaction and returns the post to the market": "Отменяет сделку и возвращает объявление на рынок",
   "Cancel Transaction": "Отменить сделку",

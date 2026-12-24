@@ -1552,7 +1552,7 @@
   "Permanently Delete Account": "Удалить аккаунт навсегда",
   "Permanently Delete Account & Node Data": "Удалить аккаунт и данные с узла навсегда",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "Навсегда удаляет ваш аккаунт с этого узла сообщества. Отменяет активные публикации, удаляет токены push-уведомлений и производит расчёт баланса с Фондом общих проектов. Ваш ключ удаляется из этого браузера, если только вы не состоите в другом сообществе, открываемом в этом веб-приложении. Приложение для телефона и веб-адреса других сообществ сохраняют свои копии.",
-  "Phone app push notification settings": "Настройки push-уведомлений мобильного приложения",
+  "Control push alerts by category": "Управление push-уведомлениями по категориям",
   "Phone, email, or WhatsApp": "Телефон, эл. почта или WhatsApp",
   "Photo failed to load": "Не удалось загрузить фото",
   "Photo message": "Фотосообщение",

@@ -34,6 +34,7 @@ import { useTheme, useStyles } from './ThemeContext';
 import { anchorUrl as getAnchorUrl } from '../utils/node-post';
 import { getAllCommunityMembers, createDecision } from '../utils/db';
 import { namesListStyleSpec } from '../utils/names-list-style';
+import { namedPrintedPdf } from '../utils/recovery-kit';
 import {
     exceptionRows, departedRows, healthLogSections, readHealthTotals, readWaitingLines, totalsRows, notOnThisNode, exceptionsFailureText, HEALTH_COPY, type HealthExceptionsBody, type HealthLogSection, type HealthTotals,
 } from '../utils/community-health';
@@ -69,11 +70,11 @@ function say(text: string): string {
 }
 
 /**
- * names-debts.ts debtBeans() in the member's language: "12 Beans", "12.50 Beans", from whole hundredths of a Bean
- * (formatHundredths; one English form, as debtBeans() writes it). Anything but whole hundredths reads "—".
+ * names-debts.ts debtBeans() in the member's language: "1 Bean", "12 Beans", "12.50 Beans", from whole hundredths of a Bean
+ * (formatHundredths; the singular for one, as debtBeans() writes it). Anything but whole hundredths reads "—".
  */
 function beansWords(c: number): string {
-    return tn(c / 100, '{n} Beans', '{n} Beans', { n: formatHundredths(c) });
+    return tn(c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(c) });
 }
 
 export { ErrorBoundary };
@@ -657,7 +658,8 @@ export default function NamesListScreen() {
                         const Print = require('expo-print') as typeof import('expo-print');
                         const Sharing = require('expo-sharing') as typeof import('expo-sharing');
                         const FileSystem = require('expo-file-system/legacy') as typeof import('expo-file-system/legacy');
-                        const { uri } = await Print.printToFileAsync({ html });
+                        const printed = await Print.printToFileAsync({ html });
+                        const uri = await namedPrintedPdf(printed.uri, t('Names list'), FileSystem);
                         try {
                             await Sharing.shareAsync(uri, { mimeType: 'application/pdf', UTI: 'com.adobe.pdf', dialogTitle: t('Names list') });
                         } finally {
@@ -902,7 +904,7 @@ export default function NamesListScreen() {
                     <>
                         <Text style={styles.body}>
                             {tn(mode.body.settings.quietDays,
-                                'Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.',
+                                'Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.',
                                 'Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.',
                                 { pct: mode.body.settings.debtLinePct })}
                         </Text>

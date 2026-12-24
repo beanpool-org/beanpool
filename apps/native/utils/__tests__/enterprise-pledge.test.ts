@@ -232,7 +232,7 @@ describe("The phone's three deadline badges count with core's deadlineDaysRemain
         ['components/YoursEnterpriseRow.tsx', 'function getDaysRemaining('],
         ['app/treasury-detail.tsx', 'const getDaysRemaining = ('],
     ])('%s: no arithmetic of its own', (file, start) => {
-        const badge = slice(code(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf-8')), start, "tn(days, '{n} days left', '{n} days left')");
+        const badge = slice(code(fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf-8')), start, "tn(days, '{n} day left', '{n} days left')");
         expect(badge).toContain('const days = deadlineDaysRemaining(deadline);');
         expect(badge).toContain("if (days < 0) return { text: t('Expired'), expired: true };");
         expect(badge).toContain("if (days === 0) return { text: t('Ends today'), expired: false };");

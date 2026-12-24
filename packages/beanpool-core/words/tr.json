@@ -304,7 +304,7 @@
   "Save this search to Home": "Bu aramayı Ana Sayfa'ya kaydet",
   "Save the search \"{q}\" to Home": "\"{q}\" aramasını Ana Sayfa'ya kaydet",
   "The 1 vote came from a new or 12-word account": "1 oy yeni veya 12 kelimelik bir hesaptan geldi",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "Tüm {n} oy yeni veya 12 kelimelik hesaplardan geldi",
     "other": "Tüm {n} oy yeni veya 12 kelimelik hesaplardan geldi"
   },
@@ -344,16 +344,16 @@
   "Problem": "Sorun",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "Bu, topluluğuna değil BeanPool proje ekibine gider. Kişisel bilgileri dahil etme.",
   "Thank you — your suggestion has reached the BeanPool project team.": "Teşekkürler — önerin BeanPool proje ekibine ulaştı.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "Lütfen en az {n} karakter yaz.",
     "other": "Lütfen en az {n} karakter yaz."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "Lütfen {n} karakterin altında tut (şu anda {count}).",
     "other": "Lütfen {n} karakterin altında tut (şu anda {count})."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "Şu anda BeanPool projesine ulaşılamadı. Metnin hâlâ burada — lütfen daha sonra tekrar dene.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "Lütfen topluluk adını {n} karakterin altında tut.",
     "other": "Lütfen topluluk adını {n} karakterin altında tut."
   },
@@ -367,27 +367,27 @@
   "Member\u0004group role": "Üye",
   "Observer\u0004group role": "Gözlemci",
   "Make one of the observers a member first, then hand the lead to them.": "Önce gözlemcilerden birini üye yap, ardından liderliği ona devret.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "{name} {n} fasulye alır. %1.5 işlem ücreti ({fee} fasulye) Ortak'a gider.",
     "other": "{name} {n} fasulye alır. %1.5 işlem ücreti ({fee} fasulye) Ortak'a gider."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "40 veya 12.50 gibi fasulye cinsinden bir miktar gir.",
   "The amount must be more than 0 Beans.": "Miktar 0 fasulyeden fazla olmalıdır.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "Girişimde {n} fasulye var, bu yüzden bundan fazlasını ödeyemez.",
     "other": "Girişimde {n} fasulye var, bu yüzden bundan fazlasını ödeyemez."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "Bir sorumluya ödeme yapmak ücrettir ve ücret yalnızca girişimin masraflarının üzerinde kazandığı miktardan (kazanılan fazlalık) ödenir: şu anda {n} fasulye.",
     "other": "Bir sorumluya ödeme yapmak ücrettir ve ücret yalnızca girişimin masraflarının üzerinde kazandığı miktardan (kazanılan fazlalık) ödenir: şu anda {n} fasulye."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "Bir sorumluya ödeme yapmak ücrettir: yalnızca projenin kazandığı miktardan ödenir.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "Bir sorumluya ödeme yapmak ücrettir: yalnızca girişimin kazandığı miktardan ödenir.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "Bir sorumluya ödeme yapmak ücrettir: yalnızca projenin masraflarının üzerinde kazandığı miktardan ödenir, şu anda {n} fasulye.",
     "other": "Bir sorumluya ödeme yapmak ücrettir: yalnızca projenin masraflarının üzerinde kazandığı miktardan ödenir, şu anda {n} fasulye."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "Bir sorumluya ödeme yapmak ücrettir: yalnızca girişimin masraflarının üzerinde kazandığı miktardan ödenir, şu anda {n} fasulye.",
     "other": "Bir sorumluya ödeme yapmak ücrettir: yalnızca girişimin masraflarının üzerinde kazandığı miktardan ödenir, şu anda {n} fasulye."
   },
@@ -399,7 +399,7 @@
   "You're not in this group now. These are the votes you were part of.": "Şu anda bu grupta değilsin. Bunlar parçası olduğun oylamalardır.",
   "someone in the group": "gruptan biri",
   "someone": "biri",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "{name} adlı üyeye {n} fasulye öde",
     "other": "{name} adlı üyeye {n} fasulye öde"
   },
@@ -893,10 +893,6 @@
   "The line of {pct}% applies from {date}.": "Yüzde {pct} sınırı {date} tarihinden itibaren geçerlidir.",
   "The line of {days} applies from {date}.": "{days} sınırı {date} tarihinden itibaren geçerlidir.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "Kural {date} tarihinde başlar. O zamana kadar yalnızca bildirim başladığından beri onaylanan üyeler listelenir.",
-  "{n} days|{n} days": {
-    "one": "{n} gün",
-    "other": "{n} gün"
-  },
   "Calendar": "Takvim",
   "Nothing on {date}": "{date} tarihinde etkinlik yok",
   "Nothing on in {month}.": "{month} ayında etkinlik yok.",
@@ -1914,25 +1910,21 @@
   "{from} to {to} weeks": "{from} – {to} hafta",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "günde {n} fasulye",
     "other": "günde {n} fasulye"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "ayda {n} fasulye",
     "other": "ayda {n} fasulye"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "haftada {n} fasulye",
     "other": "haftada {n} fasulye"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "saatte {n} fasulye",
     "other": "saatte {n} fasulye"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} fasulye",
-    "other": "{n} fasulye"
   },
   "{n} Bean|{n} Beans": {
     "one": "{n} fasulye",
@@ -2393,7 +2385,7 @@
     "one": "Bir fasulye hediyesi bu borcun {gift} kadarını son {n} günde ödedi.",
     "other": "Bir fasulye hediyesi bu borcun {gift} kadarını son {n} günde ödedi."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "tanesi {n} fasulye",
     "other": "tanesi {n} fasulye"
   },
@@ -2423,13 +2415,13 @@
     "one": "{n} KALDI",
     "other": "{n} KALDI"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "ya da {count} adedin tamamı {n} fasulye",
     "other": "ya da {count} adedin tamamı {n} fasulye"
   },
   "How many would you like?": "Kaç tane istersin?",
   "Choose how many": "Adedi seç",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "{count} adedin tamamı {n} fasulye",
     "other": "{count} adedin tamamı {n} fasulye"
   },
@@ -2437,11 +2429,11 @@
     "one": "Tek tek almaktan {n} daha ucuz",
     "other": "Tek tek almaktan {n} daha ucuz"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = {n} fasulye",
     "other": "{count} × {price} = {n} fasulye"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "{n} fasulye şimdi güvencede tutuluyor. Sen serbest bıraktığında {name} {net} alır (1.5% topluluğa gider).",
     "other": "{n} fasulye şimdi güvencede tutuluyor. Sen serbest bıraktığında {name} {net} alır (1.5% topluluğa gider)."
   },
@@ -2454,11 +2446,11 @@
   "The price changed while you were looking. Check it and try again.": "Sen bakarken fiyat değişti. Kontrol edip tekrar dene.",
   "Choose a whole number, 1 or more.": "1 veya daha büyük bir tam sayı seç.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "Bu tek adımda alınır: «Teklifi Kabul Et» düğmesine dokun ve kaç tane istediğini seç.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ {date} tarihinde {count} aldın · {n} fasulye güvencede tutuluyor",
     "other": "✅ {date} tarihinde {count} aldın · {n} fasulye güvencede tutuluyor"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ {date} tarihinde {count} adedin tamamını aldın · {n} fasulye güvencede tutuluyor",
     "other": "✅ {date} tarihinde {count} adedin tamamını aldın · {n} fasulye güvencede tutuluyor"
   },
@@ -2466,11 +2458,11 @@
     "one": "{n} adet alıcılar için ayrıldı",
     "other": "{n} adet alıcılar için ayrıldı"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count} adet, {n} fasulye tutuluyor · {date} tarihinden beri",
     "other": "{name} · {count} adet, {n} fasulye tutuluyor · {date} tarihinden beri"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count} adedin tamamı, {n} fasulye tutuluyor · {date} tarihinden beri",
     "other": "{name} · {count} adedin tamamı, {n} fasulye tutuluyor · {date} tarihinden beri"
   },
@@ -2482,11 +2474,11 @@
     "one": "Hepsi {n} × {title}",
     "other": "Hepsi {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name}, \"{title}\" ilanından {count} aldı. {n} fasulye güvencede tutuluyor.",
     "other": "{name}, \"{title}\" ilanından {count} aldı. {n} fasulye güvencede tutuluyor."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name}, \"{title}\" ilanından {count} adedin tamamını aldı. {n} fasulye güvencede tutuluyor.",
     "other": "{name}, \"{title}\" ilanından {count} adedin tamamını aldı. {n} fasulye güvencede tutuluyor."
   },
@@ -2499,19 +2491,19 @@
   "HOW MANY DO YOU HAVE?": "KAÇ TANEN VAR?",
   "OR ALL OF THEM FOR (OPTIONAL)": "YA DA HEPSİ İÇİN (İSTEĞE BAĞLI)",
   "Leave this empty to sell them one by one only.": "Yalnızca tek tek satmak için boş bırak.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "{count} adedin tamamı {n} fasulye. Tek tek {total} tutar.",
     "other": "{count} adedin tamamı {n} fasulye. Tek tek {total} tutar."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Tek tek {count} adet {n} fasulye eder. Hepsi için fiyat bundan yüksek olamaz.",
     "other": "Tek tek {count} adet {n} fasulye eder. Hepsi için fiyat bundan yüksek olamaz."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "1.5% topluluğa gider. Her biri için {n} fasulye alırsın.",
     "other": "1.5% topluluğa gider. Her biri için {n} fasulye alırsın."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "1.5% topluluğa gider. Her biri için {n} fasulye ya da hepsi için {all} fasulye alırsın.",
     "other": "1.5% topluluğa gider. Her biri için {n} fasulye ya da hepsi için {all} fasulye alırsın."
   },

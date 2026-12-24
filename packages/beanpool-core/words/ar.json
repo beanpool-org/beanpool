@@ -372,7 +372,7 @@
   "Save this search to Home": "حفظ هذا البحث في الرئيسية",
   "Save the search \"{q}\" to Home": "حفظ البحث \"{q}\" في الرئيسية",
   "The 1 vote came from a new or 12-word account": "جاء الصوت الواحد من حساب جديد أو بـ 12 كلمة",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "zero": "جاءت كل الأصوات الـ {n} من حسابات جديدة أو بـ 12 كلمة",
     "one": "جاء الصوت من حساب جديد أو بـ 12 كلمة",
     "two": "جاء الصوتان من حسابات جديدة أو بـ 12 كلمة",
@@ -428,7 +428,7 @@
   "Problem": "مشكلة",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "يصل هذا إلى فريق مشروع BeanPool، وليس إلى مجتمعك. لا تُدرج تفاصيل شخصية.",
   "Thank you — your suggestion has reached the BeanPool project team.": "شكرًا لك — لقد وصل اقتراحك إلى فريق مشروع BeanPool.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "zero": "يرجى كتابة {n} حرف على الأقل.",
     "one": "يرجى كتابة حرف واحد على الأقل.",
     "two": "يرجى كتابة حرفين على الأقل.",
@@ -436,7 +436,7 @@
     "many": "يرجى كتابة {n} حرفًا على الأقل.",
     "other": "يرجى كتابة {n} حرف على الأقل."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "zero": "يرجى إبقاؤه أقل من {n} حرف (حاليًا {count}).",
     "one": "يرجى إبقاؤه أقل من حرف واحد (حاليًا {count}).",
     "two": "يرجى إبقاؤه أقل من حرفين (حاليًا {count}).",
@@ -445,7 +445,7 @@
     "other": "يرجى إبقاؤه أقل من {n} حرف (حاليًا {count})."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "تعذر الوصول إلى مشروع BeanPool في الوقت الحالي. نصك ما زال محفوظًا هنا — يرجى المحاولة مرة أخرى لاحقًا.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "zero": "يرجى إبقاء اسم المجتمع أقل من {n} حرف.",
     "one": "يرجى إبقاء اسم المجتمع أقل من حرف واحد.",
     "two": "يرجى إبقاء اسم المجتمع أقل من حرفين.",
@@ -463,7 +463,7 @@
   "Member\u0004group role": "عضو",
   "Observer\u0004group role": "مراقب",
   "Make one of the observers a member first, then hand the lead to them.": "اجعل أحد المراقبين عضوًا أولاً، ثم سلّم القيادة إليه.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "zero": "يتلقى {name} {n} فاصوليا. تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع.",
     "one": "يتلقى {name} فاصوليا واحدة ({n}). تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع.",
     "two": "يتلقى {name} فاصوليتين ({n}). تذهب رسوم التداول البالغة 1.5% ({fee} فاصوليا) إلى المشاع.",
@@ -473,7 +473,7 @@
   },
   "Enter an amount in Beans, like 40 or 12.50.": "أدخل مبلغًا بالفاصوليا، مثل 40 أو 12.50.",
   "The amount must be more than 0 Beans.": "يجب أن يكون المبلغ أكثر من 0 فاصوليا.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "zero": "تحتفظ المؤسسة بـ {n} فاصوليا، لذا لا يمكنها دفع أكثر من ذلك.",
     "one": "تحتفظ المؤسسة بفاصوليا واحدة ({n})، لذا لا يمكنها دفع أكثر من ذلك.",
     "two": "تحتفظ المؤسسة بفاصوليتين ({n})، لذا لا يمكنها دفع أكثر من ذلك.",
@@ -481,7 +481,7 @@
     "many": "تحتفظ المؤسسة بـ {n} فاصوليا، لذا لا يمكنها دفع أكثر من ذلك.",
     "other": "تحتفظ المؤسسة بـ {n} فاصوليا، لذا لا يمكنها دفع أكثر من ذلك."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "zero": "دفع مستحقات المسؤول هو أجر، والأجر لا يأتي إلا مما كسبته المؤسسة فوق تكاليفها (فائضها المكتسب): {n} فاصوليا الآن.",
     "one": "دفع مستحقات المسؤول هو أجر، والأجر لا يأتي إلا مما كسبته المؤسسة فوق تكاليفها (فائضها المكتسب): فاصوليا واحدة ({n}) الآن.",
     "two": "دفع مستحقات المسؤول هو أجر، والأجر لا يأتي إلا مما كسبته المؤسسة فوق تكاليفها (فائضها المكتسب): فاصوليتان ({n}) الآن.",
@@ -491,7 +491,7 @@
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "دفع مستحقات المشارك هو أجر: لا يأتي إلا مما كسبه المشروع.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "دفع مستحقات المسؤول هو أجر: لا يأتي إلا مما كسبته المؤسسة.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "zero": "دفع مستحقات المشارك هو أجر: لا يأتي إلا مما كسبه المشروع فوق تكاليفه، {n} فاصوليا الآن.",
     "one": "دفع مستحقات المشارك هو أجر: لا يأتي إلا مما كسبه المشروع فوق تكاليفه، فاصوليا واحدة ({n}) الآن.",
     "two": "دفع مستحقات المشارك هو أجر: لا يأتي إلا مما كسبه المشروع فوق تكاليفه، فاصوليتان ({n}) الآن.",
@@ -499,7 +499,7 @@
     "many": "دفع مستحقات المشارك هو أجر: لا يأتي إلا مما كسبه المشروع فوق تكاليفه، {n} فاصوليا الآن.",
     "other": "دفع مستحقات المشارك هو أجر: لا يأتي إلا مما كسبه المشروع فوق تكاليفه، {n} فاصوليا الآن."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "zero": "دفع مستحقات المسؤول هو أجر: لا يأتي إلا مما كسبته المؤسسة فوق تكاليفها، {n} فاصوليا الآن.",
     "one": "دفع مستحقات المسؤول هو أجر: لا يأتي إلا مما كسبته المؤسسة فوق تكاليفها، فاصوليا واحدة ({n}) الآن.",
     "two": "دفع مستحقات المسؤول هو أجر: لا يأتي إلا مما كسبته المؤسسة فوق تكاليفها، فاصوليتان ({n}) الآن.",
@@ -515,7 +515,7 @@
   "You're not in this group now. These are the votes you were part of.": "أنت لست في هذه المجموعة الآن. هذه هي التصويتات التي شاركت فيها.",
   "someone in the group": "شخص في المجموعة",
   "someone": "شخص ما",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "zero": "دفع {n} فاصوليا إلى {name}",
     "one": "دفع فاصوليا واحدة ({n}) إلى {name}",
     "two": "دفع فاصوليتين ({n}) إلى {name}",
@@ -1049,14 +1049,6 @@
   "The line of {pct}% applies from {date}.": "يسري خط {pct}% ابتداءً من {date}.",
   "The line of {days} applies from {date}.": "يسري خط {days} ابتداءً من {date}.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "تبدأ القاعدة في {date}. حتى ذلك الحين، لا يظهر إلا الأعضاء الذين تم تأكيدهم منذ بدء الإشعار.",
-  "{n} days|{n} days": {
-    "zero": "{n} يوم",
-    "one": "يوم واحد ({n})",
-    "two": "يومين ({n})",
-    "few": "{n} أيام",
-    "many": "{n} يومًا",
-    "other": "{n} يوم"
-  },
   "Calendar": "التقويم",
   "Nothing on {date}": "لا شيء في {date}",
   "Nothing on in {month}.": "لا شيء في {month}.",
@@ -2102,7 +2094,7 @@
   "{from} to {to} weeks": "{from} إلى {to} أسابيع",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "zero": "{n} فاصوليا في اليوم",
     "one": "فاصوليا واحدة في اليوم",
     "two": "فاصوليتان في اليوم",
@@ -2110,7 +2102,7 @@
     "many": "{n} فاصوليا في اليوم",
     "other": "{n} فاصوليا في اليوم"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "zero": "{n} فاصوليا في الشهر",
     "one": "فاصوليا واحدة في الشهر",
     "two": "فاصوليتان في الشهر",
@@ -2118,7 +2110,7 @@
     "many": "{n} فاصوليا في الشهر",
     "other": "{n} فاصوليا في الشهر"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "zero": "{n} فاصوليا في الأسبوع",
     "one": "فاصوليا واحدة في الأسبوع",
     "two": "فاصوليتان في الأسبوع",
@@ -2126,21 +2118,13 @@
     "many": "{n} فاصوليا في الأسبوع",
     "other": "{n} فاصوليا في الأسبوع"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "zero": "{n} فاصوليا في الساعة",
     "one": "فاصوليا واحدة في الساعة",
     "two": "فاصوليتان في الساعة",
     "few": "{n} فاصوليا في الساعة",
     "many": "{n} فاصوليا في الساعة",
     "other": "{n} فاصوليا في الساعة"
-  },
-  "{n} Beans|{n} Beans": {
-    "zero": "{n} فاصوليا",
-    "one": "فاصوليا واحدة",
-    "two": "فاصوليتان",
-    "few": "{n} فاصوليا",
-    "many": "{n} فاصوليا",
-    "other": "{n} فاصوليا"
   },
   "{n} Bean|{n} Beans": {
     "zero": "{n} فاصوليا",
@@ -2713,7 +2697,7 @@
     "many": "سدّدت هدية من الفاصوليا {gift} من هذا الدين خلال آخر {n} يومًا.",
     "other": "سدّدت هدية من الفاصوليا {gift} من هذا الدين خلال آخر {n} يوم."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "zero": "{n} فاصوليا للقطعة",
     "one": "{n} فاصوليا للقطعة",
     "two": "{n} فاصوليا للقطعة",
@@ -2771,7 +2755,7 @@
     "many": "بقي {n}",
     "other": "بقي {n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "zero": "أو الـ {count} كلها مقابل {n} فاصوليا",
     "one": "أو الـ {count} كلها مقابل {n} فاصوليا",
     "two": "أو الـ {count} كلها مقابل {n} فاصوليا",
@@ -2781,7 +2765,7 @@
   },
   "How many would you like?": "كم العدد المطلوب؟",
   "Choose how many": "اختر العدد",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "zero": "كل الـ {count} مقابل {n} فاصوليا",
     "one": "كل الـ {count} مقابل {n} فاصوليا",
     "two": "كل الـ {count} مقابل {n} فاصوليا",
@@ -2797,7 +2781,7 @@
     "many": "{n} أقل من شرائها واحدة واحدة",
     "other": "{n} أقل من شرائها واحدة واحدة"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "zero": "{count} × {price} = {n} فاصوليا",
     "one": "{count} × {price} = {n} فاصوليا",
     "two": "{count} × {price} = {n} فاصوليا",
@@ -2805,7 +2789,7 @@
     "many": "{count} × {price} = {n} فاصوليا",
     "other": "{count} × {price} = {n} فاصوليا"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "zero": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع).",
     "one": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع).",
     "two": "تُحفظ {n} فاصوليا بالأمانة الآن. يصل {net} إلى {name} عندما تُفرج عنها (1.5% يذهب إلى المجتمع).",
@@ -2826,7 +2810,7 @@
   "The price changed while you were looking. Check it and try again.": "تغيّر السعر أثناء تصفحك. راجعه وحاول مجددًا.",
   "Choose a whole number, 1 or more.": "اختر عددًا صحيحًا، 1 أو أكثر.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "يتم هذا في خطوة واحدة: اضغط «قبول العرض» واختر العدد.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "zero": "✅ أخذت {count} في {date} · {n} فاصوليا محفوظة بالأمانة",
     "one": "✅ أخذت {count} في {date} · {n} فاصوليا محفوظة بالأمانة",
     "two": "✅ أخذت {count} في {date} · {n} فاصوليا محفوظة بالأمانة",
@@ -2834,7 +2818,7 @@
     "many": "✅ أخذت {count} في {date} · {n} فاصوليا محفوظة بالأمانة",
     "other": "✅ أخذت {count} في {date} · {n} فاصوليا محفوظة بالأمانة"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "zero": "✅ أخذت كل الـ {count} في {date} · {n} فاصوليا محفوظة بالأمانة",
     "one": "✅ أخذت كل الـ {count} في {date} · {n} فاصوليا محفوظة بالأمانة",
     "two": "✅ أخذت كل الـ {count} في {date} · {n} فاصوليا محفوظة بالأمانة",
@@ -2850,7 +2834,7 @@
     "many": "{n} محجوزة للمشترين",
     "other": "{n} محجوزة للمشترين"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "zero": "{name} · {count} مقابل {n} فاصوليا محفوظة · منذ {date}",
     "one": "{name} · {count} مقابل {n} فاصوليا محفوظة · منذ {date}",
     "two": "{name} · {count} مقابل {n} فاصوليا محفوظة · منذ {date}",
@@ -2858,7 +2842,7 @@
     "many": "{name} · {count} مقابل {n} فاصوليا محفوظة · منذ {date}",
     "other": "{name} · {count} مقابل {n} فاصوليا محفوظة · منذ {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "zero": "{name} · كل الـ {count} مقابل {n} فاصوليا محفوظة · منذ {date}",
     "one": "{name} · كل الـ {count} مقابل {n} فاصوليا محفوظة · منذ {date}",
     "two": "{name} · كل الـ {count} مقابل {n} فاصوليا محفوظة · منذ {date}",
@@ -2882,7 +2866,7 @@
     "many": "الكل {n} × {title}",
     "other": "الكل {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "zero": "تم أخذ {count} من «{title}» بواسطة {name}. {n} فاصوليا محفوظة بالأمانة.",
     "one": "تم أخذ {count} من «{title}» بواسطة {name}. {n} فاصوليا محفوظة بالأمانة.",
     "two": "تم أخذ {count} من «{title}» بواسطة {name}. {n} فاصوليا محفوظة بالأمانة.",
@@ -2890,7 +2874,7 @@
     "many": "تم أخذ {count} من «{title}» بواسطة {name}. {n} فاصوليا محفوظة بالأمانة.",
     "other": "تم أخذ {count} من «{title}» بواسطة {name}. {n} فاصوليا محفوظة بالأمانة."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "zero": "تم أخذ كل الـ {count} من «{title}» بواسطة {name}. {n} فاصوليا محفوظة بالأمانة.",
     "one": "تم أخذ كل الـ {count} من «{title}» بواسطة {name}. {n} فاصوليا محفوظة بالأمانة.",
     "two": "تم أخذ كل الـ {count} من «{title}» بواسطة {name}. {n} فاصوليا محفوظة بالأمانة.",
@@ -2911,7 +2895,7 @@
   "HOW MANY DO YOU HAVE?": "كم عدد ما لديك؟",
   "OR ALL OF THEM FOR (OPTIONAL)": "أو الكل مقابل (اختياري)",
   "Leave this empty to sell them one by one only.": "اتركه فارغًا لبيعها واحدة واحدة فقط.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "zero": "كل الـ {count} مقابل {n} فاصوليا. وبالواحدة يبلغ المجموع {total}.",
     "one": "كل الـ {count} مقابل {n} فاصوليا. وبالواحدة يبلغ المجموع {total}.",
     "two": "كل الـ {count} مقابل {n} فاصوليا. وبالواحدة يبلغ المجموع {total}.",
@@ -2919,7 +2903,7 @@
     "many": "كل الـ {count} مقابل {n} فاصوليا. وبالواحدة يبلغ المجموع {total}.",
     "other": "كل الـ {count} مقابل {n} فاصوليا. وبالواحدة يبلغ المجموع {total}."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "zero": "بالواحدة، {count} تبلغ {n} فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك.",
     "one": "بالواحدة، {count} تبلغ {n} فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك.",
     "two": "بالواحدة، {count} تبلغ {n} فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك.",
@@ -2927,7 +2911,7 @@
     "many": "بالواحدة، {count} تبلغ {n} فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك.",
     "other": "بالواحدة، {count} تبلغ {n} فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "zero": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
     "one": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
     "two": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
@@ -2935,7 +2919,7 @@
     "many": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة.",
     "other": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "zero": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل.",
     "one": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل.",
     "two": "1.5% يذهب إلى المجتمع. تستلم {n} فاصوليا عن كل قطعة، أو {all} فاصوليا عن الكل.",

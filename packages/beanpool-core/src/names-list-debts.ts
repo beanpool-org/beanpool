@@ -57,9 +57,9 @@ export const SETTLE_UNANSWERED = 'Your community’s server didn’t answer, so 
 /** Whether a payment of `amount` covers what is left: one that does settles the debt as it is paid. */
 export const coversLeft = (amount: Hundredths, left: Hundredths | null): boolean => left !== null && amount >= left;
 
-/** A figure in these English words: "300 Beans", "12.50 Beans" (formatHundredths). */
+/** A figure in these English words: "300 Beans", "12.50 Beans", "1 Bean" (formatHundredths; sweep 23 Dec, A9: never "1 Beans"). */
 export function debtBeans(c: Hundredths): string {
-    return `${formatHundredths(c, 'en')} Beans`;
+    return `${formatHundredths(c, 'en')} ${c === 100 ? 'Bean' : 'Beans'}`;
 }
 
 const day = (iso: string | null) => {

@@ -34,7 +34,7 @@ export function pollVoteOriginsLine(totalVotes: number | null | undefined, fromN
     if (n === total) {
         return total === 1
             ? t('The 1 vote came from a new or 12-word account')
-            : tn(total, 'All {n} votes came from new or 12-word accounts', 'All {n} votes came from new or 12-word accounts');
+            : tn(total, 'The {n} vote came from a new or 12-word account', 'All {n} votes came from new or 12-word accounts');
     }
     return tn(n, '{n} of {total} votes came from a new or 12-word account', '{n} of {total} votes came from new or 12-word accounts', { total });
 }

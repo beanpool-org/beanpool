@@ -456,8 +456,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                 setActionFeedback({
                     type: 'success',
                     message: project
-                        ? tn(req, 'Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.', 'Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.', { count })
-                        : tn(req, 'Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.', 'Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.', { count })
+                        ? tn(req, 'Succession proposal submitted ({count} of {n} vote). Awaiting other collaborators.', 'Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.', { count })
+                        : tn(req, 'Succession proposal submitted ({count} of {n} vote). Awaiting other keepers.', 'Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.', { count })
                 });
             }
             setSelectedSuccessionCandidate('');
@@ -610,7 +610,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         if (days < 0) return { text: t('Expired'), expired: true };
         if (days === 0) return { text: t('Ends today'), expired: false };
         // English says "days" for every count, as it always has here; another language may not.
-        return { text: tn(days, '{n} days left', '{n} days left'), expired: false };
+        return { text: tn(days, '{n} day left', '{n} days left'), expired: false };
     };
 
     /**
@@ -1697,11 +1697,11 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 <p className="text-xs text-amber-900 dark:text-amber-200 leading-relaxed font-medium">
                                                                     {project
                                                                         ? (pauseDateFormatted
-                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit) }))
+                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.', { n: formatHundredths(heldCredit) }))
                                                                         : (pauseDateFormatted
-                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit) }))}
+                                                                            ? tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                                            : tn(heldCredit / 100, 'Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', 'Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.', { n: formatHundredths(heldCredit) }))}
                                                                 </p>
                                                                 <div className="flex gap-2 pt-1">
                                                                     <button
@@ -1835,8 +1835,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 <p className="text-xs text-red-900 dark:text-red-200 leading-relaxed font-semibold">
                                                                     {/* {n} is the amount from whole hundredths ("12.50"); the count, in Beans, only picks the form. */}
                                                                     {project
-                                                                        ? tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })
-                                                                        : tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })}
+                                                                        ? tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })
+                                                                        : tn(Math.max(0, balance) / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', { n: formatHundredths(Math.max(0, balance)), name })}
                                                                 </p>
                                                                 <div className="flex gap-2 pt-1">
                                                                     <button
@@ -2183,8 +2183,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         </div>
                                         <p className="text-sm sm:text-base font-bold text-amber-900 dark:text-amber-100 leading-snug">
                                             {pauseDateFormatted
-                                                ? tn(heldCredit / 100, 'Paused for the season. Credit held at {n} beans until {date}.', 'Paused for the season. Credit held at {n} beans until {date}.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
-                                                : tn(heldCredit / 100, 'Paused for the season. Credit held at {n} beans.', 'Paused for the season. Credit held at {n} beans.', { n: formatHundredths(heldCredit) })}
+                                                ? tn(heldCredit / 100, 'Paused for the season. Credit held at {n} bean until {date}.', 'Paused for the season. Credit held at {n} beans until {date}.', { n: formatHundredths(heldCredit), date: pauseDateFormatted })
+                                                : tn(heldCredit / 100, 'Paused for the season. Credit held at {n} bean.', 'Paused for the season. Credit held at {n} beans.', { n: formatHundredths(heldCredit) })}
                                         </p>
                                         <p className="text-xs text-amber-800 dark:text-amber-300">
                                             {t('Listings are paused and cannot be bought right now.')}

@@ -121,7 +121,8 @@ describe('the one live line under the price for all (§2.4)', () => {
     });
     it('is the design\'s words, in the member\'s language, one and many (red if the line is not through the words layer)', () => {
         expect(perItemLines.lotGood(20, c(5500), c(300))).toBe('All 20 for 5,500 Beans. One by one they come to 6,000.');
-        expect(perItemLines.lotGood(2, c(1), c(1))).toContain('All 2 for 1 Beans');
+        // One Bean, singular (sweep A9): this line pinned "All 2 for 1 Beans".
+        expect(perItemLines.lotGood(2, c(1), c(1))).toContain('All 2 for 1 Bean.');
     });
 });
 

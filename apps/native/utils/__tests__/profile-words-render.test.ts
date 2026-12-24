@@ -417,10 +417,12 @@ describe('in English nothing is bracketed, and the words are as they were', () =
         expect(bracketed(host)).toBe(0);
         for (const english of ['Trust Profile', '50% Reciprocity Health', 'Newcomer', '0 Trust Points', 'Member since 1 Mar 2026 · Active 3d ago',
             '⚠️ Mixed Track Record: Completed 4 trades with a 50% completion rate across 1 partner.', '👥 1 connection in common',
-            'Take the 60-second quiz to get tips for working with Kofi.', '⚡ Take 60s Quiz', 'Trades', 'Partners', 'Completion', 'Listings (2)', 'Reviews (2)',
+            'Take the 60-second quiz to get tips for working with Kofi.', '⚡ Take 60s Quiz', 'Trades', 'Partner', 'Completion', 'Listings (2)', 'Reviews (2)',
             'OVERALL', 'AS PROVIDER', 'OFFER', 'NEED', 'Active', 'Block Kofi', 'Blocking will instantly hide their content from your feed and notify moderation.', '📅 Joined 1 Mar 2026']) {
             expect(host.textContent, english).toContain(english);
         }
+        // One partner's tile says Partner, never "1 Partners" (sweep A9): 4 trades keep Trades.
+        expect(host.textContent, 'the tile for 1 partner').not.toContain('Partners');
     });
 
     // The vouching reset (R0): "vouch" is gone from the profile, and the inviter's line reads Invited by.

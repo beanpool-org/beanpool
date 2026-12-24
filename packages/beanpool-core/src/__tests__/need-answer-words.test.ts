@@ -24,7 +24,8 @@ describe('the button and the sentence under it', () => {
 
     it('a priced Need: the amount, the name, and when the Beans are theirs (the total in whole hundredths)', () => {
         expect(needAnswerLine(4000, 'Sam')).toBe("You'd do it for 40 Beans. Sam agrees, you do it, Sam confirms, and the Beans are yours.");
-        expect(needAnswerLine(100, 'Sam')).toBe("You'd do it for 1 Beans. Sam agrees, you do it, Sam confirms, and the Beans are yours.");
+        // One Bean, singular (sweep A9): this line pinned "for 1 Beans".
+        expect(needAnswerLine(100, 'Sam')).toBe("You'd do it for 1 Bean. Sam agrees, you do it, Sam confirms, and the Beans are yours.");
     });
 
     it("a total of a price times the quantity is the node's own figure (dealAmountFor), two decimals when not whole", () => {

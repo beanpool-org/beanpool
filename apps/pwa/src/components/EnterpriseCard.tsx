@@ -26,7 +26,7 @@ function getDaysRemaining(deadline: string | null | undefined): { text: string; 
     const days = deadlineDaysRemaining(deadline);
     if (days < 0) return { text: t('Expired'), expired: true };
     if (days === 0) return { text: t('Ends today'), expired: false };
-    return { text: tn(days, '{n} days left', '{n} days left'), expired: false };
+    return { text: tn(days, '{n} day left', '{n} days left'), expired: false };
 }
 
 export function EnterpriseCard({ treasury, onOpen, sample = false }: { treasury: Treasury; onOpen?: (publicKey: string) => void; sample?: boolean }) {

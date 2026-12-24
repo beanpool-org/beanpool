@@ -304,7 +304,7 @@
   "Save this search to Home": "Αποθήκευση αυτής της αναζήτησης στην Αρχική",
   "Save the search \"{q}\" to Home": "Αποθήκευση της αναζήτησης \"{q}\" στην Αρχική",
   "The 1 vote came from a new or 12-word account": "Η 1 ψήφος προήλθε από νέο λογαριασμό ή λογαριασμό 12 λέξεων",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "Και η {n} ψήφος προήλθε από νέο λογαριασμό ή λογαριασμό 12 λέξεων",
     "other": "Και οι {n} ψήφοι προήλθαν από νέους λογαριασμούς ή λογαριασμούς 12 λέξεων"
   },
@@ -344,16 +344,16 @@
   "Problem": "Πρόβλημα",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "Αυτό πηγαίνει στην ομάδα του έργου BeanPool, όχι στην κοινότητά σου. Μην συμπεριλάβεις προσωπικά στοιχεία.",
   "Thank you — your suggestion has reached the BeanPool project team.": "Ευχαριστούμε — η πρότασή σου έφτασε στην ομάδα του έργου BeanPool.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "Παρακαλώ γράψε τουλάχιστον {n} χαρακτήρα.",
     "other": "Παρακαλώ γράψε τουλάχιστον {n} χαρακτήρες."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "Παρακαλώ κράτησέ το κάτω από {n} χαρακτήρα (τώρα {count}).",
     "other": "Παρακαλώ κράτησέ το κάτω από {n} χαρακτήρες (τώρα {count})."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "Δεν ήταν δυνατή η επικοινωνία με το έργο BeanPool μόλις τώρα. Το κείμενό σου είναι ακόμα εδώ — παρακαλώ δοκίμασε ξανά αργότερα.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "Παρακαλώ κράτησε το όνομα της κοινότητας κάτω από {n} χαρακτήρα.",
     "other": "Παρακαλώ κράτησε το όνομα της κοινότητας κάτω από {n} χαρακτήρες."
   },
@@ -367,27 +367,27 @@
   "Member\u0004group role": "Μέλος",
   "Observer\u0004group role": "Παρατηρητής",
   "Make one of the observers a member first, then hand the lead to them.": "Κάνε πρώτα έναν από τους παρατηρητές μέλος και μετά ανάθεσέ του την ηγεσία.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "Ο/Η {name} λαμβάνει {n} φασόλι. Το τέλος συναλλαγής 1,5% ({fee} φασόλια) πηγαίνει στα Κοινά.",
     "other": "Ο/Η {name} λαμβάνει {n} φασόλια. Το τέλος συναλλαγής 1,5% ({fee} φασόλια) πηγαίνει στα Κοινά."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Εισάγαγε ένα ποσό σε φασόλια, όπως 40 ή 12,50.",
   "The amount must be more than 0 Beans.": "Το ποσό πρέπει να είναι μεγαλύτερο από 0 φασόλια.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "Το εγχείρημα διαθέτει {n} φασόλι, επομένως δεν μπορεί να πληρώσει περισσότερα από αυτό.",
     "other": "Το εγχείρημα διαθέτει {n} φασόλια, επομένως δεν μπορεί να πληρώσει περισσότερα από αυτά."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "Η πληρωμή υπευθύνου είναι αμοιβή και η αμοιβή προέρχεται μόνο από όσα έχει κερδίσει το εγχείρημα πέραν του κόστους του (το δεδουλευμένο πλεόνασμα): {n} φασόλι τώρα.",
     "other": "Η πληρωμή υπευθύνου είναι αμοιβή και η αμοιβή προέρχεται μόνο από όσα έχει κερδίσει το εγχείρημα πέραν του κόστους του (το δεδουλευμένο πλεόνασμα): {n} φασόλια τώρα."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "Η πληρωμή υπευθύνου είναι αμοιβή: μόνο από όσα έχει κερδίσει το έργο.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "Η πληρωμή υπευθύνου είναι αμοιβή: μόνο από όσα έχει κερδίσει το εγχείρημα.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "Η πληρωμή υπευθύνου είναι αμοιβή: μόνο από όσα έχει κερδίσει το έργο πέραν του κόστους του, {n} φασόλι τώρα.",
     "other": "Η πληρωμή υπευθύνου είναι αμοιβή: μόνο από όσα έχει κερδίσει το έργο πέραν του κόστους του, {n} φασόλια τώρα."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "Η πληρωμή υπευθύνου είναι αμοιβή: μόνο από όσα έχει κερδίσει το εγχείρημα πέραν του κόστους του, {n} φασόλι τώρα.",
     "other": "Η πληρωμή υπευθύνου είναι αμοιβή: μόνο από όσα έχει κερδίσει το εγχείρημα πέραν του κόστους του, {n} φασόλια τώρα."
   },
@@ -399,7 +399,7 @@
   "You're not in this group now. These are the votes you were part of.": "Δεν ανήκεις σε αυτή την ομάδα τώρα. Αυτές είναι οι ψηφοφορίες στις οποίες συμμετείχες.",
   "someone in the group": "κάποιος στην ομάδα",
   "someone": "κάποιος",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "Πληρωμή {n} φασολιού στον/στην {name}",
     "other": "Πληρωμή {n} φασολιών στον/στην {name}"
   },
@@ -893,10 +893,6 @@
   "The line of {pct}% applies from {date}.": "Το όριο του {pct}% ισχύει από {date}.",
   "The line of {days} applies from {date}.": "Το όριο «{days}» ισχύει από {date}.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "Ο κανόνας ξεκινά στις {date}. Μέχρι τότε, εμφανίζονται μόνο μέλη που επιβεβαιώθηκαν μετά την έναρξη της ειδοποίησης.",
-  "{n} days|{n} days": {
-    "one": "{n} ημέρα",
-    "other": "{n} ημέρες"
-  },
   "Calendar": "Ημερολόγιο",
   "Nothing on {date}": "Τίποτα στις {date}",
   "Nothing on in {month}.": "Τίποτα τον μήνα {month}.",
@@ -1914,25 +1910,21 @@
   "{from} to {to} weeks": "{from} έως {to} εβδομάδες",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "{n} φασόλι την ημέρα",
     "other": "{n} φασόλια την ημέρα"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "{n} φασόλι τον μήνα",
     "other": "{n} φασόλια τον μήνα"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "{n} φασόλι την εβδομάδα",
     "other": "{n} φασόλια την εβδομάδα"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "{n} φασόλι την ώρα",
     "other": "{n} φασόλια την ώρα"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} φασόλι",
-    "other": "{n} φασόλια"
   },
   "{n} Bean|{n} Beans": {
     "one": "{n} φασόλι",
@@ -2393,7 +2385,7 @@
     "one": "Ένα δώρο σε φασόλια πλήρωσε {gift} από αυτό το χρέος την τελευταία {n} ημέρα.",
     "other": "Ένα δώρο σε φασόλια πλήρωσε {gift} από αυτό το χρέος τις τελευταίες {n} ημέρες."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "{n} φασόλι το κομμάτι",
     "other": "{n} φασόλια το κομμάτι"
   },
@@ -2423,13 +2415,13 @@
     "one": "ΜΕΝΕΙ {n}",
     "other": "ΜΕΝΟΥΝ {n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "ή όλα τα {count} για {n} φασόλι",
     "other": "ή όλα τα {count} για {n} φασόλια"
   },
   "How many would you like?": "Πόσα θέλετε;",
   "Choose how many": "Επιλέξτε πόσα",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "Όλα τα {count} για {n} φασόλι",
     "other": "Όλα τα {count} για {n} φασόλια"
   },
@@ -2437,11 +2429,11 @@
     "one": "{n} φθηνότερα από ένα-ένα",
     "other": "{n} φθηνότερα από ένα-ένα"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = {n} φασόλι",
     "other": "{count} × {price} = {n} φασόλια"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "Τώρα σε καταπίστευμα: {n} φασόλι. Ο/Η {name} λαμβάνει {net} όταν κάνετε αποδέσμευση (το 1.5% πηγαίνει στην κοινότητα).",
     "other": "Τώρα σε καταπίστευμα: {n} φασόλια. Ο/Η {name} λαμβάνει {net} όταν κάνετε αποδέσμευση (το 1.5% πηγαίνει στην κοινότητα)."
   },
@@ -2454,11 +2446,11 @@
   "The price changed while you were looking. Check it and try again.": "Η τιμή άλλαξε όσο κοιτούσατε. Ελέγξτε την και δοκιμάστε ξανά.",
   "Choose a whole number, 1 or more.": "Επιλέξτε έναν ακέραιο αριθμό, 1 ή μεγαλύτερο.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "Το παίρνετε σε ένα βήμα: πατήστε «Αποδοχή Προσφοράς» και επιλέξτε πόσα.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ Πήρατε {count} στις {date} · {n} φασόλι σε καταπίστευμα",
     "other": "✅ Πήρατε {count} στις {date} · {n} φασόλια σε καταπίστευμα"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ Πήρατε όλα τα {count} στις {date} · {n} φασόλι σε καταπίστευμα",
     "other": "✅ Πήρατε όλα τα {count} στις {date} · {n} φασόλια σε καταπίστευμα"
   },
@@ -2466,11 +2458,11 @@
     "one": "{n} δεσμευμένο για αγοραστές",
     "other": "{n} δεσμευμένα για αγοραστές"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count} για {n} φασόλι δεσμευμένο · από {date}",
     "other": "{name} · {count} για {n} φασόλια δεσμευμένα · από {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · όλα τα {count} για {n} φασόλι δεσμευμένο · από {date}",
     "other": "{name} · όλα τα {count} για {n} φασόλια δεσμευμένα · από {date}"
   },
@@ -2482,11 +2474,11 @@
     "one": "Όλα τα {n} × {title}",
     "other": "Όλα τα {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "Ο/Η {name} πήρε {count} από «{title}». Σε καταπίστευμα: {n} φασόλι.",
     "other": "Ο/Η {name} πήρε {count} από «{title}». Σε καταπίστευμα: {n} φασόλια."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "Ο/Η {name} πήρε όλα τα {count} από «{title}». Σε καταπίστευμα: {n} φασόλι.",
     "other": "Ο/Η {name} πήρε όλα τα {count} από «{title}». Σε καταπίστευμα: {n} φασόλια."
   },
@@ -2499,19 +2491,19 @@
   "HOW MANY DO YOU HAVE?": "ΠΟΣΑ ΕΧΕΤΕ;",
   "OR ALL OF THEM FOR (OPTIONAL)": "Ή ΟΛΑ ΜΑΖΙ ΓΙΑ (ΠΡΟΑΙΡΕΤΙΚΟ)",
   "Leave this empty to sell them one by one only.": "Αφήστε το κενό για να πουλάτε μόνο ένα-ένα.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "Όλα τα {count} για {n} φασόλι. Ένα-ένα, το σύνολο είναι {total}.",
     "other": "Όλα τα {count} για {n} φασόλια. Ένα-ένα, το σύνολο είναι {total}."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Ένα-ένα, τα {count} κάνουν {n} φασόλι. Η τιμή για όλα δεν μπορεί να είναι υψηλότερη.",
     "other": "Ένα-ένα, τα {count} κάνουν {n} φασόλια. Η τιμή για όλα δεν μπορεί να είναι υψηλότερη."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "Το 1.5% πηγαίνει στην κοινότητα. Λαμβάνετε {n} φασόλι για κάθε κομμάτι.",
     "other": "Το 1.5% πηγαίνει στην κοινότητα. Λαμβάνετε {n} φασόλια για κάθε κομμάτι."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "Το 1.5% πηγαίνει στην κοινότητα. Λαμβάνετε {n} φασόλι για κάθε κομμάτι ή {all} για όλα.",
     "other": "Το 1.5% πηγαίνει στην κοινότητα. Λαμβάνετε {n} φασόλια για κάθε κομμάτι ή {all} για όλα."
   },

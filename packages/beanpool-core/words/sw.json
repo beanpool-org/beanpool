@@ -304,7 +304,7 @@
   "Save this search to Home": "Hifadhi utafutaji huu kwenye Nyumbani",
   "Save the search \"{q}\" to Home": "Hifadhi utafutaji \"{q}\" kwenye Nyumbani",
   "The 1 vote came from a new or 12-word account": "Kura 1 ilitoka kwa akaunti mpya au ya maneno 12",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "Kura zote {n} zilitoka kwa akaunti mpya au za maneno 12",
     "other": "Kura zote {n} zilitoka kwa akaunti mpya au za maneno 12"
   },
@@ -344,16 +344,16 @@
   "Problem": "Tatizo",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "Hii huenda kwa timu ya mradi wa BeanPool, si kwa jumuiya yako. Usijumuishe maelezo binafsi.",
   "Thank you — your suggestion has reached the BeanPool project team.": "Asante — pendekezo lako limefika kwa timu ya mradi wa BeanPool.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "Tafadhali andika angalau herufi {n}.",
     "other": "Tafadhali andika angalau herufi {n}."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "Tafadhali weka chini ya herufi {n} (sasa {count}).",
     "other": "Tafadhali weka chini ya herufi {n} (sasa {count})."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "Haikuweza kufikia mradi wa BeanPool sasa hivi. Maandishi yako bado yapo hapa — tafadhali jaribu tena baadaye.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "Tafadhali weka jina la jumuiya chini ya herufi {n}.",
     "other": "Tafadhali weka jina la jumuiya chini ya herufi {n}."
   },
@@ -367,27 +367,27 @@
   "Member\u0004group role": "Mwanachama",
   "Observer\u0004group role": "Mtazamaji",
   "Make one of the observers a member first, then hand the lead to them.": "Mteue mmoja wa watazamaji kuwa mwanachama kwanza, kisha umpe uongozi.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "{name} anapokea maharagwe {n}. Ada ya biashara ya 1.5% (maharagwe {fee}) huenda kwenye Mali za Pamoja.",
     "other": "{name} anapokea maharagwe {n}. Ada ya biashara ya 1.5% (maharagwe {fee}) huenda kwenye Mali za Pamoja."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "Weka kiasi katika Maharagwe, kama 40 au 12.50.",
   "The amount must be more than 0 Beans.": "Kiasi lazima kiwe zaidi ya Maharagwe 0.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "Biashara inashikilia maharagwe {n}, kwa hivyo haiwezi kulipa zaidi ya hayo.",
     "other": "Biashara inashikilia maharagwe {n}, kwa hivyo haiwezi kulipa zaidi ya hayo."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "Kumlipa msimamizi ni mshahara, na mshahara hutoka tu katika kile ambacho biashara imepata zaidi ya gharama zake (ziada iliyopatikana): maharagwe {n} sasa.",
     "other": "Kumlipa msimamizi ni mshahara, na mshahara hutoka tu katika kile ambacho biashara imepata zaidi ya gharama zake (ziada iliyopatikana): maharagwe {n} sasa."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "Kumlipa msimamizi ni mshahara: hutoka tu katika kile ambacho mradi umepata.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "Kumlipa msimamizi ni mshahara: hutoka tu katika kile ambacho biashara imepata.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "Kumlipa msimamizi ni mshahara: hutoka tu katika kile ambacho mradi umepata zaidi ya gharama zake, maharagwe {n} sasa.",
     "other": "Kumlipa msimamizi ni mshahara: hutoka tu katika kile ambacho mradi umepata zaidi ya gharama zake, maharagwe {n} sasa."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "Kumlipa msimamizi ni mshahara: hutoka tu katika kile ambacho biashara imepata zaidi ya gharama zake, maharagwe {n} sasa.",
     "other": "Kumlipa msimamizi ni mshahara: hutoka tu katika kile ambacho biashara imepata zaidi ya gharama zake, maharagwe {n} sasa."
   },
@@ -399,7 +399,7 @@
   "You're not in this group now. These are the votes you were part of.": "Hauko katika kikundi hiki sasa. Hizi ndizo kura ulizoshiriki.",
   "someone in the group": "mtu katika kikundi",
   "someone": "mtu fulani",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "Lipa maharagwe {n} kwa {name}",
     "other": "Lipa maharagwe {n} kwa {name}"
   },
@@ -893,10 +893,6 @@
   "The line of {pct}% applies from {date}.": "Kikomo cha {pct}% kinatumika kuanzia {date}.",
   "The line of {days} applies from {date}.": "Kikomo cha {days} kinatumika kuanzia {date}.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "Kanuni inaanza {date}. Hadi wakati huo, wanaoorodheshwa ni wanachama waliothibitishwa tangu notisi ilipoanza tu.",
-  "{n} days|{n} days": {
-    "one": "siku {n}",
-    "other": "siku {n}"
-  },
   "Calendar": "Kalenda",
   "Nothing on {date}": "Hakuna chochote tarehe {date}",
   "Nothing on in {month}.": "Hakuna chochote mwezi wa {month}.",
@@ -1914,25 +1910,21 @@
   "{from} to {to} weeks": "wiki {from} hadi {to}",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "Maharagwe {n} kwa siku",
     "other": "Maharagwe {n} kwa siku"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "Maharagwe {n} kwa mwezi",
     "other": "Maharagwe {n} kwa mwezi"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "Maharagwe {n} kwa wiki",
     "other": "Maharagwe {n} kwa wiki"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "Maharagwe {n} kwa saa",
     "other": "Maharagwe {n} kwa saa"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "Maharagwe {n}",
-    "other": "Maharagwe {n}"
   },
   "{n} Bean|{n} Beans": {
     "one": "Maharagwe {n}",
@@ -2393,7 +2385,7 @@
     "one": "Zawadi ya maharagwe ililipa {gift} ya deni hilo katika siku {n} iliyopita.",
     "other": "Zawadi ya maharagwe ililipa {gift} ya deni hilo katika siku {n} zilizopita."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "Maharagwe {n}/kimoja",
     "other": "Maharagwe {n}/kimoja"
   },
@@ -2423,13 +2415,13 @@
     "one": "BAKI {n}",
     "other": "BAKI {n}"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "au zote {count} kwa maharagwe {n}",
     "other": "au zote {count} kwa maharagwe {n}"
   },
   "How many would you like?": "Unataka ngapi?",
   "Choose how many": "Chagua idadi",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "Zote {count} kwa maharagwe {n}",
     "other": "Zote {count} kwa maharagwe {n}"
   },
@@ -2437,11 +2429,11 @@
     "one": "{n} chini kuliko moja moja",
     "other": "{n} chini kuliko moja moja"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = maharagwe {n}",
     "other": "{count} × {price} = maharagwe {n}"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "Maharagwe {n} yanawekwa kwa amana sasa. {name} atapokea {net} utakapoyatoa (1.5% huenda kwa jumuiya).",
     "other": "Maharagwe {n} yanawekwa kwa amana sasa. {name} atapokea {net} utakapoyatoa (1.5% huenda kwa jumuiya)."
   },
@@ -2454,11 +2446,11 @@
   "The price changed while you were looking. Check it and try again.": "Bei imebadilika ulipokuwa unaangalia. Iangalie na ujaribu tena.",
   "Choose a whole number, 1 or more.": "Chagua nambari kamili, 1 au zaidi.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "Hii inachukuliwa kwa hatua moja: gusa Kubali Ofa kisha chagua idadi.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ Umechukua {count} tarehe {date} · maharagwe {n} yameshikiliwa kwa amana",
     "other": "✅ Umechukua {count} tarehe {date} · maharagwe {n} yameshikiliwa kwa amana"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ Umechukua zote {count} tarehe {date} · maharagwe {n} yameshikiliwa kwa amana",
     "other": "✅ Umechukua zote {count} tarehe {date} · maharagwe {n} yameshikiliwa kwa amana"
   },
@@ -2466,11 +2458,11 @@
     "one": "{n} imewekwa kwa mnunuzi",
     "other": "{n} zimewekwa kwa wanunuzi"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count} kwa maharagwe {n} yameshikiliwa · tangu {date}",
     "other": "{name} · {count} kwa maharagwe {n} yameshikiliwa · tangu {date}"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · zote {count} kwa maharagwe {n} yameshikiliwa · tangu {date}",
     "other": "{name} · zote {count} kwa maharagwe {n} yameshikiliwa · tangu {date}"
   },
@@ -2482,11 +2474,11 @@
     "one": "Zote {n} × {title}",
     "other": "Zote {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} amechukua {count} kati ya \"{title}\". Maharagwe {n} yameshikiliwa kwa amana.",
     "other": "{name} amechukua {count} kati ya \"{title}\". Maharagwe {n} yameshikiliwa kwa amana."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} amechukua zote {count} za \"{title}\". Maharagwe {n} yameshikiliwa kwa amana.",
     "other": "{name} amechukua zote {count} za \"{title}\". Maharagwe {n} yameshikiliwa kwa amana."
   },
@@ -2499,19 +2491,19 @@
   "HOW MANY DO YOU HAVE?": "UNA NGAPI?",
   "OR ALL OF THEM FOR (OPTIONAL)": "AU ZOTE KWA (HIARI)",
   "Leave this empty to sell them one by one only.": "Acha tupu ili kuuza moja moja tu.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "Zote {count} kwa maharagwe {n}. Moja moja zinakuwa {total}.",
     "other": "Zote {count} kwa maharagwe {n}. Moja moja zinakuwa {total}."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Moja moja, {count} ni maharagwe {n}. Bei ya zote haiwezi kuwa juu zaidi ya hiyo.",
     "other": "Moja moja, {count} ni maharagwe {n}. Bei ya zote haiwezi kuwa juu zaidi ya hiyo."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "1.5% huenda kwa jumuiya. Unapokea maharagwe {n} kwa kila kimoja.",
     "other": "1.5% huenda kwa jumuiya. Unapokea maharagwe {n} kwa kila kimoja."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "1.5% huenda kwa jumuiya. Unapokea maharagwe {n} kwa kila kimoja, au maharagwe {all} kwa zote.",
     "other": "1.5% huenda kwa jumuiya. Unapokea maharagwe {n} kwa kila kimoja, au maharagwe {all} kwa zote."
   },

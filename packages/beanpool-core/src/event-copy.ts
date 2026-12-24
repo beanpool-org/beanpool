@@ -95,15 +95,15 @@ export function beansPriceWords(price: CopyPrice): string {
     if (!c) return t(FREE_PRICE_WORDS.short);
     const n = c / 100;
     const shown = { n: formatHundredths(c) };
-    if (!isPriceUnit(price.per)) return tn(n, '{n} Beans', '{n} Beans', shown);
+    if (!isPriceUnit(price.per)) return tn(n, '{n} Bean', '{n} Beans', shown);
     switch (price.per) {
-        case 'fixed': return tn(n, '{n} Beans', '{n} Beans', shown);
-        case 'hourly': return tn(n, '{n} Beans an hour', '{n} Beans an hour', shown);
-        case 'daily': return tn(n, '{n} Beans a day', '{n} Beans a day', shown);
-        case 'weekly': return tn(n, '{n} Beans a week', '{n} Beans a week', shown);
-        case 'monthly': return tn(n, '{n} Beans a month', '{n} Beans a month', shown);
-        case 'yearly': return tn(n, '{n} Beans a year', '{n} Beans a year', shown);
-        case 'per_kg': return tn(n, '{n} Beans a kilo', '{n} Beans a kilo', shown);
+        case 'fixed': return tn(n, '{n} Bean', '{n} Beans', shown);
+        case 'hourly': return tn(n, '{n} Bean an hour', '{n} Beans an hour', shown);
+        case 'daily': return tn(n, '{n} Bean a day', '{n} Beans a day', shown);
+        case 'weekly': return tn(n, '{n} Bean a week', '{n} Beans a week', shown);
+        case 'monthly': return tn(n, '{n} Bean a month', '{n} Beans a month', shown);
+        case 'yearly': return tn(n, '{n} Bean a year', '{n} Beans a year', shown);
+        case 'per_kg': return tn(n, '{n} Bean a kilo', '{n} Beans a kilo', shown);
         // The price for one (per-item.ts), in the card's own words: "300 Beans each in Byron".
         case 'each': return perItemLines.each(c);
         default: {

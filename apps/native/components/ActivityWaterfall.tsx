@@ -224,7 +224,7 @@ export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile
                             // What the deal paid, whole hundredths of a Bean (the node's amount_c); anything else says no figure.
                             const amount_c = isHundredths(item.metadata?.amount_c) && item.metadata.amount_c > 0 ? item.metadata.amount_c : null;
                             summaryText = amount_c !== null
-                                ? tn(amount_c / 100, '{actor} traded with {target} for {n} Beans', '{actor} traded with {target} for {n} Beans', { ...names, n: formatHundredths(amount_c) })
+                                ? tn(amount_c / 100, '{actor} traded with {target} for {n} Bean', '{actor} traded with {target} for {n} Beans', { ...names, n: formatHundredths(amount_c) })
                                 : t('{actor} traded with {target}', names);
                             content = (
                                 <Text style={[styles.itemText, { color: colors.text.body }]}>

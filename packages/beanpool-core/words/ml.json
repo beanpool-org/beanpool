@@ -304,7 +304,7 @@
   "Save this search to Home": "ഈ തിരയൽ ഹോമിൽ സേവ് ചെയ്യുക",
   "Save the search \"{q}\" to Home": "\"{q}\" എന്ന തിരയൽ ഹോമിൽ സേവ് ചെയ്യുക",
   "The 1 vote came from a new or 12-word account": "ഈ 1 വോട്ട് പുതിയതോ 12-വാക്ക് ഉള്ളതോ ആയ അക്കൗണ്ടിൽ നിന്നാണ് വന്നത്",
-  "All {n} votes came from new or 12-word accounts|All {n} votes came from new or 12-word accounts": {
+  "The {n} vote came from a new or 12-word account|All {n} votes came from new or 12-word accounts": {
     "one": "എല്ലാ {n} വോട്ടും പുതിയതോ 12-വാക്ക് ഉള്ളതോ ആയ അക്കൗണ്ടുകളിൽ നിന്നാണ് വന്നത്",
     "other": "എല്ലാ {n} വോട്ടുകളും പുതിയതോ 12-വാക്ക് ഉള്ളതോ ആയ അക്കൗണ്ടുകളിൽ നിന്നാണ് വന്നത്"
   },
@@ -344,16 +344,16 @@
   "Problem": "പ്രശ്നം",
   "This goes to the BeanPool project team, not to your community. Don't include personal details.": "ഇത് BeanPool പ്രോജക്റ്റ് ടീമിലേക്കാണ് പോകുന്നത്, നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയിലേക്കല്ല. വ്യക്തിഗത വിവരങ്ങൾ ഉൾപ്പെടുത്തരുത്.",
   "Thank you — your suggestion has reached the BeanPool project team.": "നന്ദി — നിങ്ങളുടെ നിർദ്ദേശം BeanPool പ്രോജക്റ്റ് ടീമിന് ലഭിച്ചു.",
-  "Please write at least {n} characters.|Please write at least {n} characters.": {
+  "Please write at least {n} character.|Please write at least {n} characters.": {
     "one": "ദയവായി കുറഞ്ഞത് {n} അക്ഷരമെങ്കിലും എഴുതുക.",
     "other": "ദയവായി കുറഞ്ഞത് {n} അക്ഷരങ്ങളെങ്കിലും എഴുതുക."
   },
-  "Please keep it under {n} characters ({count} now).|Please keep it under {n} characters ({count} now).": {
+  "Please keep it under {n} character ({count} now).|Please keep it under {n} characters ({count} now).": {
     "one": "ദയവായി ഇത് {n} അക്ഷരത്തിൽ താഴെയായി സൂക്ഷിക്കുക (ഇപ്പോൾ {count}).",
     "other": "ദയവായി ഇത് {n} അക്ഷരങ്ങൾക്ക് താഴെയായി സൂക്ഷിക്കുക (ഇപ്പോൾ {count})."
   },
   "Couldn't reach the BeanPool project just now. Your text is still here — please try again later.": "BeanPool പ്രോജക്റ്റുമായി ബന്ധപ്പെടാൻ ഇപ്പോൾ കഴിഞ്ഞില്ല. നിങ്ങളുടെ എഴുത്ത് ഇവിടെത്തന്നെയുണ്ട് — ദയവായി പിന്നീട് വീണ്ടും ശ്രമിക്കുക.",
-  "Please keep the community name under {n} characters.|Please keep the community name under {n} characters.": {
+  "Please keep the community name under {n} character.|Please keep the community name under {n} characters.": {
     "one": "ദയവായി കമ്മ്യൂണിറ്റിയുടെ പേര് {n} അക്ഷരത്തിൽ താഴെയായി സൂക്ഷിക്കുക.",
     "other": "ദയവായി കമ്മ്യൂണിറ്റിയുടെ പേര് {n} അക്ഷരങ്ങൾക്ക് താഴെയായി സൂക്ഷിക്കുക."
   },
@@ -367,27 +367,27 @@
   "Member\u0004group role": "അംഗം",
   "Observer\u0004group role": "നിരീക്ഷകൻ",
   "Make one of the observers a member first, then hand the lead to them.": "ആദ്യം നിരീക്ഷകരിലൊരാളെ അംഗമാക്കുക, തുടർന്ന് അവർക്ക് നേതൃത്വം നൽകുക.",
-  "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
+  "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.|{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.": {
     "one": "{name}-ന് {n} പയർ ലഭിക്കുന്നു. 1.5% വ്യാപാര ഫീസ് ({fee} പയർ) കോമൺസിലേക്ക് പോകുന്നു.",
     "other": "{name}-ന് {n} പയർ ലഭിക്കുന്നു. 1.5% വ്യാപാര ഫീസ് ({fee} പയർ) കോമൺസിലേക്ക് പോകുന്നു."
   },
   "Enter an amount in Beans, like 40 or 12.50.": "40 അല്ലെങ്കിൽ 12.50 പോലെ, പയറിൽ ഒരു തുക നൽകുക.",
   "The amount must be more than 0 Beans.": "തുക 0 പയറിലും കൂടുതലായിരിക്കണം.",
-  "The enterprise holds {n} Beans, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
+  "The enterprise holds {n} Bean, so it can't pay more than that.|The enterprise holds {n} Beans, so it can't pay more than that.": {
     "one": "സംരംഭത്തിൽ {n} പയർ ഉണ്ട്, അതിനാൽ അതിൽ കൂടുതൽ നൽകാൻ കഴിയില്ല.",
     "other": "സംരംഭത്തിൽ {n} പയർ ഉണ്ട്, അതിനാൽ അതിൽ കൂടുതൽ നൽകാൻ കഴിയില്ല."
   },
-  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
+  "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Bean now.|Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {n} Beans now.": {
     "one": "ഒരു സൂക്ഷിപ്പുകാരന് നൽകുന്നത് വേതനമാണ്, വേതനം വരുന്നത് ചെലവുകൾ കഴിഞ്ഞ് സംരംഭം നേടിയതിൽ നിന്ന് (അതിന്റെ മിച്ച വരുമാനം) മാത്രമാണ്: ഇപ്പോൾ {n} പയർ.",
     "other": "ഒരു സൂക്ഷിപ്പുകാരന് നൽകുന്നത് വേതനമാണ്, വേതനം വരുന്നത് ചെലവുകൾ കഴിഞ്ഞ് സംരംഭം നേടിയതിൽ നിന്ന് (അതിന്റെ മിച്ച വരുമാനം) മാത്രമാണ്: ഇപ്പോൾ {n} പയർ."
   },
   "Paying a keeper is a wage: only out of what the project has earned.": "ഒരു സൂക്ഷിപ്പുകാരന് നൽകുന്നത് വേതനമാണ്: പ്രോജക്റ്റ് നേടിയതിൽ നിന്ന് മാത്രം.",
   "Paying a keeper is a wage: only out of what the enterprise has earned.": "ഒരു സൂക്ഷിപ്പുകാരന് നൽകുന്നത് വേതനമാണ്: സംരംഭം നേടിയതിൽ നിന്ന് മാത്രം.",
-  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the project has earned above its costs, {n} Beans now.": {
     "one": "ഒരു സൂക്ഷിപ്പുകാരന് നൽകുന്നത് വേതനമാണ്: ചെലവുകൾ കഴിഞ്ഞ് പ്രോജക്റ്റ് നേടിയതിൽ നിന്ന് മാത്രം, ഇപ്പോൾ {n} പയർ.",
     "other": "ഒരു സൂക്ഷിപ്പുകാരന് നൽകുന്നത് വേതനമാണ്: ചെലവുകൾ കഴിഞ്ഞ് പ്രോജക്റ്റ് നേടിയതിൽ നിന്ന് മാത്രം, ഇപ്പോൾ {n} പയർ."
   },
-  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
+  "Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Bean now.|Paying a keeper is a wage: only out of what the enterprise has earned above its costs, {n} Beans now.": {
     "one": "ഒരു സൂക്ഷിപ്പുകാരന് നൽകുന്നത് വേതനമാണ്: ചെലവുകൾ കഴിഞ്ഞ് സംരംഭം നേടിയതിൽ നിന്ന് മാത്രം, ഇപ്പോൾ {n} പയർ.",
     "other": "ഒരു സൂക്ഷിപ്പുകാരന് നൽകുന്നത് വേതനമാണ്: ചെലവുകൾ കഴിഞ്ഞ് സംരംഭം നേടിയതിൽ നിന്ന് മാത്രം, ഇപ്പോൾ {n} പയർ."
   },
@@ -399,7 +399,7 @@
   "You're not in this group now. These are the votes you were part of.": "നിങ്ങൾ ഇപ്പോൾ ഈ ഗ്രൂപ്പിൽ ഇല്ല. നിങ്ങൾ ഭാഗമായിരുന്ന വോട്ടുകളാണിവ.",
   "someone in the group": "ഗ്രൂപ്പിലുള്ള ആരെങ്കിലും",
   "someone": "ആരെങ്കിലും",
-  "Pay {n} Beans to {name}|Pay {n} Beans to {name}": {
+  "Pay {n} Bean to {name}|Pay {n} Beans to {name}": {
     "one": "{name}-ന് {n} പയർ നൽകുക",
     "other": "{name}-ന് {n} പയർ നൽകുക"
   },
@@ -893,10 +893,6 @@
   "The line of {pct}% applies from {date}.": "{pct}% പരിധി {date} മുതൽ ബാധകമാണ്.",
   "The line of {days} applies from {date}.": "{days} പരിധി {date} മുതൽ ബാധകമാണ്.",
   "The rule starts on {date}. Until then, only members confirmed since the notice began are listed.": "ഈ നിയമം {date}-ന് ആരംഭിക്കും. അതുവരെ, അറിയിപ്പ് തുടങ്ങിയ ശേഷം സ്ഥിരീകരിച്ച അംഗങ്ങളെ മാത്രമേ പട്ടികയിൽ കാണിക്കൂ.",
-  "{n} days|{n} days": {
-    "one": "{n} ദിവസം",
-    "other": "{n} ദിവസം"
-  },
   "Calendar": "കലണ്ടർ",
   "Nothing on {date}": "{date}-ൽ പരിപാടികളൊന്നുമില്ല",
   "Nothing on in {month}.": "{month}-ൽ പരിപാടികളൊന്നുമില്ല.",
@@ -1914,25 +1910,21 @@
   "{from} to {to} weeks": "{from} മുതൽ {to} ആഴ്ച വരെ",
   "{from} · {door}": "{from} · {door}",
   "{from} – {to}": "{from} – {to}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "ദിവസത്തിൽ {n} പയർ",
     "other": "ദിവസത്തിൽ {n} പയർ"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "മാസത്തിൽ {n} പയർ",
     "other": "മാസത്തിൽ {n} പയർ"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "ആഴ്ചയിൽ {n} പയർ",
     "other": "ആഴ്ചയിൽ {n} പയർ"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "മണിക്കൂറിൽ {n} പയർ",
     "other": "മണിക്കൂറിൽ {n} പയർ"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} പയർ",
-    "other": "{n} പയർ"
   },
   "{n} Bean|{n} Beans": {
     "one": "{n} പയർ",
@@ -2393,7 +2385,7 @@
     "one": "പയറുകളുടെ ഒരു സമ്മാനം കഴിഞ്ഞ {n} ദിവസത്തിനുള്ളിൽ ആ കടത്തിൽ {gift} അടച്ചു.",
     "other": "പയറുകളുടെ ഒരു സമ്മാനം കഴിഞ്ഞ {n} ദിവസത്തിനുള്ളിൽ ആ കടത്തിൽ {gift} അടച്ചു."
   },
-  "{n} Beans each|{n} Beans each": {
+  "{n} Bean each|{n} Beans each": {
     "one": "ഒന്നിന് {n} പയർ",
     "other": "ഒന്നിന് {n} പയർ"
   },
@@ -2423,13 +2415,13 @@
     "one": "{n} ബാക്കി",
     "other": "{n} ബാക്കി"
   },
-  "or all {count} for {n} Beans|or all {count} for {n} Beans": {
+  "or all {count} for {n} Bean|or all {count} for {n} Beans": {
     "one": "അല്ലെങ്കിൽ എല്ലാ {count} എണ്ണവും {n} പയറിന്",
     "other": "അല്ലെങ്കിൽ എല്ലാ {count} എണ്ണവും {n} പയറിന്"
   },
   "How many would you like?": "എത്രയെണ്ണം വേണം?",
   "Choose how many": "എത്രയെണ്ണം വേണമെന്ന് തിരഞ്ഞെടുക്കുക",
-  "All {count} for {n} Beans|All {count} for {n} Beans": {
+  "All {count} for {n} Bean|All {count} for {n} Beans": {
     "one": "എല്ലാ {count} എണ്ണവും {n} പയറിന്",
     "other": "എല്ലാ {count} എണ്ണവും {n} പയറിന്"
   },
@@ -2437,11 +2429,11 @@
     "one": "ഒന്നൊന്നായി എടുക്കുന്നതിനേക്കാൾ {n} കുറവ്",
     "other": "ഒന്നൊന്നായി എടുക്കുന്നതിനേക്കാൾ {n} കുറവ്"
   },
-  "{count} × {price} = {n} Beans|{count} × {price} = {n} Beans": {
+  "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "one": "{count} × {price} = {n} പയർ",
     "other": "{count} × {price} = {n} പയർ"
   },
-  "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
+  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
     "one": "{n} പയർ ഇപ്പോൾ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name}-ന് {net} ലഭിക്കും (1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു).",
     "other": "{n} പയർ ഇപ്പോൾ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name}-ന് {net} ലഭിക്കും (1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു)."
   },
@@ -2454,11 +2446,11 @@
   "The price changed while you were looking. Check it and try again.": "നിങ്ങൾ നോക്കുന്നതിനിടെ വില മാറി. പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "Choose a whole number, 1 or more.": "1 അല്ലെങ്കിൽ അതിൽ കൂടുതലുള്ള ഒരു പൂർണ്ണസംഖ്യ തിരഞ്ഞെടുക്കുക.",
   "This is taken up in one step: tap Accept Offer and choose how many.": "ഇത് ഒറ്റ ഘട്ടത്തിൽ ഏറ്റെടുക്കാം: ഓഫർ സ്വീകരിക്കുക ടാപ്പ് ചെയ്ത് എത്രയെണ്ണം വേണമെന്ന് തിരഞ്ഞെടുക്കുക.",
-  "✅ You took up {count} on {date} · {n} Beans held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up {count} on {date} · {n} Bean held in trust|✅ You took up {count} on {date} · {n} Beans held in trust": {
     "one": "✅ നിങ്ങൾ {date}-ന് {count} എണ്ണം ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
     "other": "✅ നിങ്ങൾ {date}-ന് {count} എണ്ണം ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു"
   },
-  "✅ You took up all {count} on {date} · {n} Beans held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
+  "✅ You took up all {count} on {date} · {n} Bean held in trust|✅ You took up all {count} on {date} · {n} Beans held in trust": {
     "one": "✅ നിങ്ങൾ {date}-ന് എല്ലാ {count} എണ്ണവും ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
     "other": "✅ നിങ്ങൾ {date}-ന് എല്ലാ {count} എണ്ണവും ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു"
   },
@@ -2466,11 +2458,11 @@
     "one": "വാങ്ങുന്നവർക്കായി {n} മാറ്റിവെച്ചു",
     "other": "വാങ്ങുന്നവർക്കായി {n} മാറ്റിവെച്ചു"
   },
-  "{name} · {count} for {n} Beans held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
+  "{name} · {count} for {n} Bean held · since {date}|{name} · {count} for {n} Beans held · since {date}": {
     "one": "{name} · {count} എണ്ണം, {n} പയർ ട്രസ്റ്റിൽ · {date} മുതൽ",
     "other": "{name} · {count} എണ്ണം, {n} പയർ ട്രസ്റ്റിൽ · {date} മുതൽ"
   },
-  "{name} · all {count} for {n} Beans held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
+  "{name} · all {count} for {n} Bean held · since {date}|{name} · all {count} for {n} Beans held · since {date}": {
     "one": "{name} · എല്ലാ {count} എണ്ണം, {n} പയർ ട്രസ്റ്റിൽ · {date} മുതൽ",
     "other": "{name} · എല്ലാ {count} എണ്ണം, {n} പയർ ട്രസ്റ്റിൽ · {date} മുതൽ"
   },
@@ -2482,11 +2474,11 @@
     "one": "എല്ലാ {n} × {title}",
     "other": "എല്ലാ {n} × {title}"
   },
-  "{name} took {count} of \"{title}\". {n} Beans are held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took {count} of \"{title}\". {n} Bean is held in trust.|{name} took {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} \"{title}\"-ന്റെ {count} എണ്ണം ഏറ്റെടുത്തു. {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "{name} \"{title}\"-ന്റെ {count} എണ്ണം ഏറ്റെടുത്തു. {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
-  "{name} took all {count} of \"{title}\". {n} Beans are held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
+  "{name} took all {count} of \"{title}\". {n} Bean is held in trust.|{name} took all {count} of \"{title}\". {n} Beans are held in trust.": {
     "one": "{name} \"{title}\"-ന്റെ എല്ലാ {count} എണ്ണവും ഏറ്റെടുത്തു. {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "{name} \"{title}\"-ന്റെ എല്ലാ {count} എണ്ണവും ഏറ്റെടുത്തു. {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
@@ -2499,19 +2491,19 @@
   "HOW MANY DO YOU HAVE?": "നിങ്ങളുടെ കയ്യിൽ എത്രയുണ്ട്?",
   "OR ALL OF THEM FOR (OPTIONAL)": "അല്ലെങ്കിൽ എല്ലാത്തിനും കൂടി (ഓപ്ഷണൽ)",
   "Leave this empty to sell them one by one only.": "ഒന്നൊന്നായി മാത്രം വിൽക്കാൻ ഇത് ശൂന്യമായി വിടുക.",
-  "All {count} for {n} Beans. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
+  "All {count} for {n} Bean. One by one they come to {total}.|All {count} for {n} Beans. One by one they come to {total}.": {
     "one": "എല്ലാ {count} എണ്ണവും {n} പയറിന്. ഒന്നൊന്നായി വാങ്ങിയാൽ {total} ആകും.",
     "other": "എല്ലാ {count} എണ്ണവും {n} പയറിന്. ഒന്നൊന്നായി വാങ്ങിയാൽ {total} ആകും."
   },
-  "One by one, {count} come to {n} Beans. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
+  "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "ഒന്നൊന്നായി {count} എണ്ണത്തിന് {n} പയർ ആകും. എല്ലാത്തിനുമുള്ള വില ഇതിലും കൂടുതലാകാൻ പാടില്ല.",
     "other": "ഒന്നൊന്നായി {count} എണ്ണത്തിന് {n} പയർ ആകും. എല്ലാത്തിനുമുള്ള വില ഇതിലും കൂടുതലാകാൻ പാടില്ല."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
+  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
     "one": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും.",
     "other": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും."
   },
-  "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
+  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും കൂടി {all} പയർ ലഭിക്കും.",
     "other": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും കൂടി {all} പയർ ലഭിക്കും."
   },

@@ -358,6 +358,18 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
         expect(nav.pushed).toEqual([{ pathname: '/new-listing', params: { newPost: 'offer' } }]);
     });
 
+    it('the Events pill with no events: says so, and Start one opens the event form, not the chooser (sweep A11)', async () => {
+        net.answer = community({ getPosts: POSTS.filter((p) => p.type !== 'event') });
+        await renderIn('en');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === 'Events') ?? null, 'Events');
+        expect(host.textContent).toContain('No events coming up yet.');
+        expect(buttonHolding('+ Post a Deal')).toBeNull();
+        await click(buttonHolding('Start one ›'), 'Start one');
+        expect(chooser()).toBeNull();
+        expect(nav.pushed).toEqual([]);
+        expect(host.querySelector('[data-testid="event-form"]'), 'the event form is up').not.toBeNull();
+    });
+
     it('"+ Create First Post" (the empty community\'s activity list)', async () => {
         net.answer = community({ getPosts: [], getMarketplaceTransactions: [], signedGet: { status: 200, ok: true, json: async () => ({ feed: [] }) } });
         sync.landed = true;

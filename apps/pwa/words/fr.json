@@ -164,20 +164,20 @@
   "Added {when}": "Ajouté {when}",
   "Adding a sign-in was cancelled. Nothing changed.": "L'ajout d'une connexion a été annulé. Rien n'a changé.",
   "Adding {name} as a collaborator": "Ajout de {name} comme collaborateur",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "Ajout de {name} comme collaborateur, en soutenant avec {n} haricot",
     "other": "Ajout de {name} comme collaborateur, en soutenant avec {n} haricots"
   },
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "Ajout de {name} comme collaborateur, avec {n} haricot de soutien nominatif",
     "other": "Ajout de {name} comme collaborateur, avec {n} haricots de soutien nominatif"
   },
   "Adding {name} as a keeper": "Ajout de {name} comme gestionnaire",
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "Ajout de {name} comme gestionnaire, en soutenant avec {n} haricot",
     "other": "Ajout de {name} comme gestionnaire, en soutenant avec {n} haricots"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "Ajout de {name} comme gestionnaire, avec {n} haricot de soutien nominatif",
     "other": "Ajout de {name} comme gestionnaire, avec {n} haricots de soutien nominatif"
   },
@@ -269,7 +269,7 @@
   "Asked to join": "A demandé à rejoindre",
   "Asked today": "Demande envoyée aujourd'hui",
   "Asked yesterday": "Demande envoyée hier",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "Demande envoyée il y a {n} jour",
     "other": "Demande envoyée il y a {n} jours"
   },
@@ -299,7 +299,7 @@
   "Backing pledge: {amount}": "Promesse de soutien : {amount}",
   "Bad Debt Payouts:": "Règlement des dettes irrécouvrables :",
   "Balance": "Solde",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "Les soldes sont privés : seuls les membres pouvant voter voient le solde de {name} et toute dette éventuelle. Le fonds des Communs contient {n} haricot.",
     "other": "Les soldes sont privés : seuls les membres pouvant voter voient le solde de {name} et toute dette éventuelle. Le fonds des Communs contient {n} haricots."
   },
@@ -526,7 +526,7 @@
   "Completed or cancelled deals will show up here.": "Les accords terminés ou annulés apparaîtront ici.",
   "Completed · Closed": "Terminé · Clôturé",
   "Completed · Wound up": "Terminé · Clôturé",
-  "Confidence: {n} listings|Confidence: {n} listings": {
+  "Confidence: {n} listing|Confidence: {n} listings": {
     "one": "Indice de confiance : {n} annonce",
     "other": "Indice de confiance : {n} annonces"
   },
@@ -1019,7 +1019,7 @@
   "It couldn't be removed. Try again.": "Impossible de le supprimer. Réessayez.",
   "It does not hold beans and does not confer trust or voting standing.": "Il ne détient pas de haricots et ne confère ni confiance ni droit de vote.",
   "It does not hold beans and does not confer trust.": "Il ne détient pas de haricots et ne confère pas de confiance.",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "Elle détient {n} haricot actuellement.",
     "other": "Elle détient {n} haricots actuellement."
   },
@@ -1080,11 +1080,11 @@
   "Kept since {date}": "Copie conservée depuis le {date}",
   "Keys locked: an unknown date": "Clés verrouillées : date inconnue",
   "Keys locked: {date}": "Clés verrouillées : {date}",
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "GESTIONNAIRE PRINCIPAL INACTIF ({n} JOUR)",
     "other": "GESTIONNAIRE PRINCIPAL INACTIF ({n} JOURS)"
   },
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "RESPONSABLE INACTIF ({n} JOUR)",
     "other": "RESPONSABLE INACTIF ({n} JOURS)"
   },
@@ -1352,7 +1352,7 @@
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Rien n'est retenu tant que la personne qui prête n'a pas accepté. Les frais sont ensuite placés dans un Portefeuille de confiance temporaire, et une fois l'objet rendu, la personne qui prête les reçoit nets déduits des frais de transaction de 1,5 % {owned} pour financer le Fonds des Communs.",
   "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Rien n'est retenu tant que la personne qui prête n'a pas accepté. Ensuite, {total} B sont placés dans un Portefeuille de confiance, et une fois l'objet rendu, la personne qui prête reçoit {net} B (nets déduits des frais de transaction de 1,5 % {owned} pour financer le Fonds des Communs).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Rien n'est dû de part et d'autre pour l'instant, cela ouvrirait donc une nouvelle ardoise de haricots, dans la limite du plafond fixé pour ce lien.",
-  "Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
+  "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Rien n'est dû de part et d'autre pour l'instant, cela ouvrirait donc une nouvelle ardoise allant jusqu'à {n} haricot, dans la limite du plafond fixé pour ce lien.",
     "other": "Rien n'est dû de part et d'autre pour l'instant, cela ouvrirait donc une nouvelle ardoise allant jusqu'à {n} haricots, dans la limite du plafond fixé pour ce lien."
   },
@@ -1465,11 +1465,11 @@
   "Paused for season": "En pause saisonnière",
   "Paused for the season": "Suspendu pour la saison",
   "Paused for the season — posting new listings is disabled.": "Suspendu pour la saison — la création de nouvelles annonces est désactivée.",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "Suspendu pour la saison. Crédit maintenu à {n} haricot jusqu'au {date}.",
     "other": "Suspendu pour la saison. Crédit maintenu à {n} haricots jusqu'au {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "Suspendu pour la saison. Crédit maintenu à {n} haricot.",
     "other": "Suspendu pour la saison. Crédit maintenu à {n} haricots."
   },
@@ -1480,11 +1480,11 @@
   "Pay whom?": "Rémunérer qui ?",
   "Payment of Beans released to the provider.": "Paiement en haricots débloqué pour le prestataire.",
   "Payment of Beans released to you.": "Paiement en haricots débloqué en votre faveur.",
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Paiement de {n} haricot débloqué pour le prestataire.",
     "other": "Paiement de {n} haricots débloqué pour le prestataire."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "Paiement de {n} haricot débloqué en votre faveur.",
     "other": "Paiement de {n} haricots débloqué en votre faveur."
   },
@@ -1706,7 +1706,7 @@
   "Release the Beans once you receive your items.": "Débloquez les haricots dès réception de vos articles.",
   "Release payment of {amount} 🫘 for \"deal\"? This action cannot be reversed.": "Débloquer le paiement de {amount} 🫘 pour la transaction ? Cette action est irréversible.",
   "Release payment of {amount} 🫘 for \"{title}\"? This action cannot be reversed.": "Débloquer le paiement de {amount} 🫘 pour « {title} » ? Cette action est irréversible.",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "Débloquer {n} haricot pour le prestataire ? Cette action est définitive.",
     "other": "Débloquer {n} haricots pour le prestataire ? Cette action est définitive."
   },
@@ -1856,11 +1856,11 @@
   "Select an active keeper…": "Sélectionnez un gestionnaire actif…",
   "Select reason": "Sélectionner un motif",
   "Select recipient...": "Sélectionner le destinataire...",
-  "Select {name} for offer at {n} Beans per {unit}|Select {name} for offer at {n} Beans per {unit}": {
+  "Select {name} for offer at {n} Bean per {unit}|Select {name} for offer at {n} Beans per {unit}": {
     "one": "Sélectionner {name} pour une offre à {n} haricot par {unit}",
     "other": "Sélectionner {name} pour une offre à {n} haricots par {unit}"
   },
-  "Select {name} for offer at {n} Beans|Select {name} for offer at {n} Beans": {
+  "Select {name} for offer at {n} Bean|Select {name} for offer at {n} Beans": {
     "one": "Sélectionner {name} pour une offre à {n} haricot",
     "other": "Sélectionner {name} pour une offre à {n} haricots"
   },
@@ -1995,11 +1995,11 @@
   "Successfully swept {amount} 🫘 to the shared Commons pool.": "{amount} 🫘 transférés avec succès au fonds partagé des Communs.",
   "Succession passed! The lead keeper role moved to the candidate.": "Succession adoptée ! Le rôle de gestionnaire principal a été transmis au candidat.",
   "Succession passed! The leader role moved to the candidate.": "Succession adoptée ! Le rôle de responsable a été transmis au candidat.",
-  "Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.|Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.": {
+  "Succession proposal submitted ({count} of {n} vote). Awaiting other collaborators.|Succession proposal submitted ({count} of {n} votes). Awaiting other collaborators.": {
     "one": "Proposition de succession soumise ({count} voix sur {n}). En attente des autres collaborateurs.",
     "other": "Proposition de succession soumise ({count} voix sur {n}). En attente des autres collaborateurs."
   },
-  "Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.|Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.": {
+  "Succession proposal submitted ({count} of {n} vote). Awaiting other keepers.|Succession proposal submitted ({count} of {n} votes). Awaiting other keepers.": {
     "one": "Proposition de succession soumise ({count} voix sur {n}). En attente des autres gestionnaires.",
     "other": "Proposition de succession soumise ({count} voix sur {n}). En attente des autres gestionnaires."
   },
@@ -2088,11 +2088,11 @@
     "other": "Ce sont {n} mots. Tapez les 12, dans l'ordre."
   },
   "The 14 days ran out before a majority said yes.": "Les 14 jours sont écoulés avant qu'une majorité ne dise oui.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Le délai de grâce de 7 jours est écoulé. La finalisation reverse {n} haricot aux Communs, libère tous les collaborateurs et ferme définitivement {name}.",
     "other": "Le délai de grâce de 7 jours est écoulé. La finalisation reverse {n} haricots aux Communs, libère tous les collaborateurs et ferme définitivement {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Le délai de grâce de 7 jours est écoulé. La finalisation reverse {n} haricot aux Communs, libère tous les gestionnaires et ferme définitivement {name}.",
     "other": "Le délai de grâce de 7 jours est écoulé. La finalisation reverse {n} haricots aux Communs, libère tous les gestionnaires et ferme définitivement {name}."
   },
@@ -2363,7 +2363,6 @@
   "Total\u0004a price for the whole job": "Total",
   "Touches: {what}": "Concerne : {what}",
   "Trade Partners": "Partenaires d'échange",
-  "Trades": "Échanges",
   "Transaction Fee": "Frais de transaction",
   "Transactions": "Transactions",
   "Transfer": "Transfert",
@@ -2625,7 +2624,7 @@
   "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Vous êtes le prestataire. Remplissez les conditions convenues et le payeur libérera vos crédits (vous recevrez le montant net déduction faite des frais de 1,5 % {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Vous êtes le coordinateur principal de {group}. Transmettez d'abord la coordination principale à quelqu'un d'autre avant de pouvoir quitter le groupe.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Vous êtes le coordinateur principal de {group}. Faites d'abord d'un des observateurs un membre, puis confiez-lui la coordination.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "Votre solde est négatif de {n} haricot. Vendre ou recevoir des haricots vous permet de remonter, et dès que vous repassez au-dessus de zéro, vous pouvez dépenser ce que vous détenez.",
     "other": "Votre solde est négatif de {n} haricots. Vendre ou recevoir des haricots vous permet de remonter, et dès que vous repassez au-dessus de zéro, vous pouvez dépenser ce que vous détenez."
   },
@@ -2934,7 +2933,7 @@
   "{card} is already on Home": "{card} est déjà sur l'Accueil",
   "{card} removed. Add a card brings it back.": "{card} retirée. Ajouter une carte permet de la réafficher.",
   "{channel} will no longer appear on your profile.": "{channel} n'apparaîtra plus sur votre profil.",
-  "{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.|{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.": {
+  "{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.|{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.": {
     "one": "{community} doit à cette communauté {n} haricot de travail. Commander cette annonce en réclame une partie : les haricots proviennent des Communs et l'ardoise diminue.",
     "other": "{community} doit à cette communauté {n} haricots de travail. Commander cette annonce en réclame une partie : les haricots proviennent des Communs et l'ardoise diminue."
   },
@@ -3011,7 +3010,7 @@
   "{name} was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.": "Le compte {name} a été enregistré dans ce navigateur depuis un autre onglet ou une autre fenêtre ; rien n'a donc été remplacé ici. Un navigateur ne garde qu'un seul compte.",
   "{name} • Current: {price}": "{name} • Actuel : {price}",
   "{name}'s 12 words": "Les 12 mots de {name}",
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "Le solde de {name} est de −{n} haricot. L'exclure impute ce montant de {n} au fonds des Communs, qui contient actuellement {pool}.",
     "other": "Le solde de {name} est de −{n} haricots. L'exclure impute ce montant de {n} au fonds des Communs, qui contient actuellement {pool}."
   },
@@ -3026,16 +3025,11 @@
   "{name}, enterprise page": "{name}, page d'entreprise",
   "{name}, group info": "{name}, infos du groupe",
   "{name}: {emoji}": "{name} : {emoji}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} haricot retenu en fiducie.",
     "other": "{n} haricots retenus en fiducie."
   },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} haricot",
-    "other": "{n} haricots",
-    "many": "{n} de haricots"
-  },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} jour",
     "other": "{n} jours"
   },
@@ -3047,7 +3041,7 @@
     "one": "{n} session active",
     "other": "{n} sessions actives"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} crédit",
     "other": "{n} crédits"
   },
@@ -3059,14 +3053,6 @@
   "{n} day left|{n} days left": {
     "one": "reste {n} jour",
     "other": "restent {n} jours"
-  },
-  "{n} days left|{n} days left": {
-    "one": "{n} jour restant",
-    "other": "{n} jours restants"
-  },
-  "{n} days|{n} days": {
-    "one": "{n} jour",
-    "other": "{n} jours"
   },
   "{n} day|{n} days": {
     "one": "{n} jour",
@@ -3080,16 +3066,16 @@
     "one": "reste {n} heure",
     "other": "restent {n} heures"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "{n} heure estimée",
     "other": "{n} heures estimées"
   },
-  "{n} hours|{n} hours": {
+  "{n} hour|{n} hours": {
     "one": "{n} heure",
     "other": "{n} heures"
   },
   "{n} hr\u0004a number of hours": "{n} h",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} article et service de référence",
     "other": "{n} articles et services de référence"
   },
@@ -3118,7 +3104,7 @@
     "one": "{n} membre",
     "other": "{n} membres"
   },
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "{n} minute avant",
     "other": "{n} minutes avant"
   },
@@ -3242,11 +3228,11 @@
     "one": "{yes} oui, {no} non, sur {n} ayant le droit de vote.",
     "other": "{yes} oui, {no} non, sur {n} ayant le droit de vote."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} oui, {no} non. Nécessite {need} oui sur {n} collaborateur.",
     "other": "{yes} oui, {no} non. Nécessite {need} oui sur {n} collaborateurs."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} oui, {no} non. Nécessite {need} oui sur {n} gestionnaire.",
     "other": "{yes} oui, {no} non. Nécessite {need} oui sur {n} gestionnaires."
   },
@@ -3281,7 +3267,7 @@
   "▶️ Activate Offer": "▶️ Activer l'Offre",
   "★ For You": "★ Pour vous",
   "★ Starred For You": "★ Recommandé pour vous",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} avis)",
     "other": "★ {average} ({n} avis)"
   },
@@ -3415,7 +3401,7 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Envoyer des haricots (nécessite 1 échange réalisé)",
   "🔒 Send Beans (needs positive balance)": "🔒 Envoyer des haricots (nécessite un solde positif)",
   "🔒 This community's listings are for its members": "🔒 Les annonces de cette communauté sont réservées à ses membres",
-  "🔒 Trust Hold: {n} Beans|🔒 Trust Hold: {n} Beans": {
+  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
     "one": "🔒 Dépôt en fiducie : {n} haricot",
     "other": "🔒 Dépôt en fiducie : {n} haricots"
   },
@@ -4248,7 +4234,7 @@
   "{admin}, an admin, paused {name}.": "{admin}, administrateur, a mis {name} en pause.",
   "{admin}, an owner, paused {name} on {date}.": "{admin}, propriétaire, a mis {name} en pause le {date}.",
   "{admin}, an owner, paused {name}.": "{admin}, propriétaire, a mis {name} en pause.",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} haricot",
     "other": "{amount} haricots"
   },
@@ -4287,19 +4273,19 @@
   "{name}, leader, suspended": "{name}, responsable, suspendu",
   "{name}, see {name}'s profile": "{name}, voir le profil de {name}",
   "{name}, {role}": "{name}, {role}",
-  "{n} Beans a day|{n} Beans a day": {
+  "{n} Bean a day|{n} Beans a day": {
     "one": "{n} haricot par jour",
     "other": "{n} haricots par jour"
   },
-  "{n} Beans a month|{n} Beans a month": {
+  "{n} Bean a month|{n} Beans a month": {
     "one": "{n} haricot par mois",
     "other": "{n} haricots par mois"
   },
-  "{n} Beans a week|{n} Beans a week": {
+  "{n} Bean a week|{n} Beans a week": {
     "one": "{n} haricot par semaine",
     "other": "{n} haricots par semaine"
   },
-  "{n} Beans an hour|{n} Beans an hour": {
+  "{n} Bean an hour|{n} Beans an hour": {
     "one": "{n} haricot par heure",
     "other": "{n} haricots par heure"
   },
@@ -4566,19 +4552,19 @@
     "one": "La ligne de crédit retenue pour la pause se termine dans {n} jour",
     "other": "La ligne de crédit retenue pour la pause se termine dans {n} jours"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "La suspension saisonnière maintient votre ligne de crédit à {n} haricot jusqu'au {date} et suspend les annonces actives pour que les membres ne puissent pas acheter. Tout collaborateur peut reprendre à tout moment.",
     "other": "La suspension saisonnière maintient votre ligne de crédit à {n} haricots jusqu'au {date} et suspend les annonces actives pour que les membres ne puissent pas acheter. Tout collaborateur peut reprendre à tout moment."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "La suspension saisonnière maintient votre ligne de crédit à {n} haricot pendant 90 jours au plus et suspend les annonces actives pour que les membres ne puissent pas acheter. Tout collaborateur peut reprendre à tout moment.",
     "other": "La suspension saisonnière maintient votre ligne de crédit à {n} haricots pendant 90 jours au plus et suspend les annonces actives pour que les membres ne puissent pas acheter. Tout collaborateur peut reprendre à tout moment."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "La suspension saisonnière maintient votre ligne de crédit à {n} haricot jusqu'au {date} et suspend les annonces actives pour que les membres ne puissent pas acheter. Tout gestionnaire peut reprendre à tout moment.",
     "other": "La suspension saisonnière maintient votre ligne de crédit à {n} haricots jusqu'au {date} et suspend les annonces actives pour que les membres ne puissent pas acheter. Tout gestionnaire peut reprendre à tout moment."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "La suspension saisonnière maintient votre ligne de crédit à {n} haricot pendant 90 jours au plus et suspend les annonces actives pour que les membres ne puissent pas acheter. Tout gestionnaire peut reprendre à tout moment.",
     "other": "La suspension saisonnière maintient votre ligne de crédit à {n} haricots pendant 90 jours au plus et suspend les annonces actives pour que les membres ne puissent pas acheter. Tout gestionnaire peut reprendre à tout moment."
   },
@@ -4856,5 +4842,15 @@
   "You have an unfinished post on the map. Going on replaces it.": "Vous avez une publication non finalisée sur la carte. Continuer la remplacera.",
   "Go on": "Continuer",
   "You started a post earlier. Continue it, or start fresh?": "Vous avez commencé une publication plus tôt. Voulez-vous la continuer ou recommencer ?",
+  "Friend|Friends": {
+    "one": "Amis",
+    "many": "Amis",
+    "other": "Amis"
+  },
+  "Trade|Trades": {
+    "one": "Échanges",
+    "many": "Échanges",
+    "other": "Échanges"
+  },
   "Remove {name} from your friends?": "Retirer {name} de vos amis ?"
 }

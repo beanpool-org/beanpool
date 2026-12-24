@@ -23,7 +23,7 @@ export function requestQuantityWords(unit: DealQuantityUnit | null, isLoan: bool
     if (unit === 'month') return tn(n, '{n} month', '{n} months');
     if (unit === 'year') return tn(n, '{n} year', '{n} years');
     if (unit === 'kilo') return tn(n, '{n} kilo', '{n} kilos');
-    if (unit === 'hour') return tn(n, '{n} hours estimated', '{n} hours estimated');
+    if (unit === 'hour') return tn(n, '{n} hour estimated', '{n} hours estimated');
     return '';
 }
 

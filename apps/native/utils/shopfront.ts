@@ -139,8 +139,8 @@ export function listingPriceLine(l: ShopfrontListing, showsBeans: boolean): stri
         case 'weekly': return t('{amount} 🫘 a week', { amount });
         case 'monthly': return t('{amount} 🫘 a month', { amount });
         // Beans as a word, counted (tn), so a language with more plural forms inflects it (core beansPriceWords' keys).
-        case 'yearly': return tn(beansCount(l.price_c), '{n} Beans a year', '{n} Beans a year', { n: amount });
-        case 'per_kg': return tn(beansCount(l.price_c), '{n} Beans a kilo', '{n} Beans a kilo', { n: amount });
+        case 'yearly': return tn(beansCount(l.price_c), '{n} Bean a year', '{n} Beans a year', { n: amount });
+        case 'per_kg': return tn(beansCount(l.price_c), '{n} Bean a kilo', '{n} Beans a kilo', { n: amount });
         case 'fixed':
         case 'each':
             return t('{amount} 🫘', { amount });

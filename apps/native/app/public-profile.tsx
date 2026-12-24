@@ -1429,12 +1429,12 @@ export default function PublicProfileScreen() {
                             <View style={styles.statStrip} testID="trust-track-record">
                                 <View style={styles.statTile}>
                                     <Text style={styles.statTileNum} numberOfLines={1}>{trust.stats?.tradeCount ?? 0}</Text>
-                                    <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Trades')}</Text>
+                                    <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{tn(trust.stats?.tradeCount ?? 0, 'Trade', 'Trades')}</Text>
                                 </View>
                                 <View style={styles.statDivider} />
                                 <View style={styles.statTile}>
                                     <Text style={styles.statTileNum} numberOfLines={1}>{trust.stats?.uniquePartners ?? 0}</Text>
-                                    <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Partners')}</Text>
+                                    <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{tn(trust.stats?.uniquePartners ?? 0, 'Partner', 'Partners')}</Text>
                                 </View>
                                 <View style={styles.statDivider} />
                                 <View style={styles.statTile}>
@@ -1627,14 +1627,14 @@ export default function PublicProfileScreen() {
                             router.push({ pathname: '/(tabs)/people', params: { view: 'friends' } });
                         }}>
                             <Text style={styles.statTileNum} numberOfLines={1}>{friendsCount}</Text>
-                            <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Friends')}</Text>
+                            <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{tn(friendsCount, 'Friend', 'Friends')}</Text>
                         </Pressable>
                         {/* A count of deals: Beans, so not drawn where nobody makes one (the worldwide community). */}
                         {showsBeans && (<>
                         <View style={styles.statDivider} />
                         <View style={styles.statTile}>
                             <Text style={styles.statTileNum} numberOfLines={1}>{balanceInfo?.trustStats?.tradeCount ?? 0}</Text>
-                            <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Trades')}</Text>
+                            <Text style={styles.statTileLabel} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{tn(balanceInfo?.trustStats?.tradeCount ?? 0, 'Trade', 'Trades')}</Text>
                         </View>
                         </>)}
                     </View>

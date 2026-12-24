@@ -939,7 +939,7 @@
   "/ Dy\u0004price per day": "/день",
   "/ Wk\u0004price per week": "/тижд",
   "/ Mo\u0004price per month": "/міс",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "one": "({average}) • {n} відгук",
     "few": "({average}) • {n} відгуки",
     "many": "({average}) • {n} відгуків",
@@ -1057,13 +1057,13 @@
   "⏳ Pending Confirmation": "⏳ Очікує на підтвердження",
   "🤝 Accept Offer": "🤝 Прийняти пропозицію",
   "✋ Fulfillment Requests ({n})": "✋ Запити на виконання ({n})",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "one": "★ {average} ({n} відгук)",
     "few": "★ {average} ({n} відгуки)",
     "many": "★ {average} ({n} відгуків)",
     "other": "★ {average} ({n} відгуку)"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "one": "орієнтовно {n} година",
     "few": "орієнтовно {n} години",
     "many": "орієнтовно {n} годин",
@@ -1136,7 +1136,7 @@
   "Recent Activity": "Остання активність",
   "Member": "Учасник",
   "{actor} joined the community": "{actor} приєднався(-лася) до спільноти",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "one": "{actor} обмінявся(-лася) з {target} на {n} боб",
     "few": "{actor} обмінявся(-лася) з {target} на {n} боби",
     "many": "{actor} обмінявся(-лася) з {target} на {n} бобів",
@@ -1253,7 +1253,7 @@
     "other": "📊 Усього віддано {n} голосу"
   },
   "Hide voters list": "Сховати список виборців",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "one": "Переглянути список тих, хто голосував ({n} голос)",
     "few": "Переглянути список тих, хто голосував ({n} голоси)",
     "many": "Переглянути список тих, хто голосував ({n} голосів)",
@@ -1298,12 +1298,6 @@
   "Edit Your Review": "Редагувати свій відгук",
   "Deal Complete!": "Обмін завершено!",
   "How was your experience with {name}?": "Як пройшов обмін із {name}?",
-  "Rate {n} stars|Rate {n} stars": {
-    "one": "Оцінити в {n} зірку",
-    "few": "Оцінити в {n} зірки",
-    "many": "Оцінити в {n} зірок",
-    "other": "Оцінити в {n} зірки"
-  },
   "Review comment": "Коментар до відгуку",
   "Write a short review (optional)...": "Напишіть короткий відгук (необов'язково)...",
   "Skip for now": "Пропустити",
@@ -1466,7 +1460,7 @@
   "Remove {name} from your friends?": "Вилучити {name} з ваших друзів?",
   "Search callsign or public key": "Пошук за позивним або відкритим ключем",
   "🔍 Search callsign or public key...": "🔍 Пошук за позивним або відкритим ключем...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "one": "{n} учасник на цьому вузлі. Натисніть {add}, щоб додати в друзі.",
     "few": "{n} учасники на цьому вузлі. Натисніть {add}, щоб додати в друзі.",
     "many": "{n} учасників на цьому вузлі. Натисніть {add}, щоб додати в друзі.",
@@ -1535,7 +1529,7 @@
   "Send Photo": "Надіслати фото",
   "Permission needed": "Потрібен дозвіл",
   "Camera access is required.": "Потрібен доступ до камери.",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "one": "Виплатити {n} боб виконавцю? Цю дію не можна скасувати.",
     "few": "Виплатити {n} боби виконавцю? Цю дію не можна скасувати.",
     "many": "Виплатити {n} бобів виконавцю? Цю дію не можна скасувати.",
@@ -1547,7 +1541,7 @@
   "Could not release the Beans.": "Не вдалося виплатити боби.",
   "Keep": "Залишити",
   "Deal": "Обмін",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "one": "Виплатити {n} боб виконавцю? Ця дія остаточна.",
     "few": "Виплатити {n} боби виконавцю? Ця дія остаточна.",
     "many": "Виплатити {n} бобів виконавцю? Ця дія остаточна.",
@@ -1575,17 +1569,11 @@
   "Leave a review for {title}": "Залишити відгук про {title}",
   "Leave a review for deal": "Залишити відгук про обмін",
   "⭐ Review": "⭐ Відгук",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "one": "{n} біб / год",
     "few": "{n} боби / год",
     "many": "{n} бобів / год",
     "other": "{n} боба / год"
-  },
-  "{n} Beans|{n} Beans": {
-    "one": "{n} біб",
-    "few": "{n} боби",
-    "many": "{n} бобів",
-    "other": "{n} боба"
   },
   "⚠️ Action needed: release the Beans": "⚠️ Потрібна дія: виплатіть боби",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "Виплачуйте боби лише після того, як виконавець зробив те, про що ви домовилися. Цю дію не можна скасувати.",
@@ -1689,13 +1677,13 @@
     "many": "Надіслано {n} запрошень. Ви побачите людей тут, щойно вони приєднаються.",
     "other": "Надіслано {n} запрошень. Ви побачите людей тут, щойно вони приєднаються."
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "one": "Захист чату для {n} людини",
     "few": "Захист чату для {n} людей",
     "many": "Захист чату для {n} людей",
     "other": "Захист чату для {n} людей"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "one": "Захист чату для {n} людини… {done} із {n}",
     "few": "Захист чату для {n} людей… {done} із {n}",
     "many": "Захист чату для {n} людей… {done} із {n}",
@@ -1736,7 +1724,7 @@
   "Couldn't reach your community. Check your connection and try again.": "Не вдалося зв'язатися з вашою спільнотою. Перевірте з'єднання та спробуйте ще раз.",
   "Asked today": "Подано запит сьогодні",
   "Asked yesterday": "Подано запит учора",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "one": "Подано запит {n} день тому",
     "few": "Подано запит {n} дні тому",
     "many": "Подано запит {n} днів тому",
@@ -1859,19 +1847,19 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "Цей телефон знав це ім'я під іншим ключем, і новий ключ не підтвердив, що належав їм.",
   "From your community's admins: {text}": "Від адміністраторів вашої спільноти: {text}",
   "Notice: {text}": "Сповіщення: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} боб утримується в трасті.",
     "few": "{n} боби утримуються в трасті.",
     "many": "{n} бобів утримується в трасті.",
     "other": "{n} бобів утримується в трасті."
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "one": "Оплату на {n} боб переказано вам.",
     "few": "Оплату на {n} боби переказано вам.",
     "many": "Оплату на {n} бобів переказано вам.",
     "other": "Оплату на {n} бобів переказано вам."
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "one": "Оплату на {n} боб переказано виконавцю.",
     "few": "Оплату на {n} боби переказано виконавцю.",
     "many": "Оплату на {n} бобів переказано виконавцю.",
@@ -2483,7 +2471,7 @@
   "2 hours before": "за 2 години",
   "1 hour before": "за 1 годину",
   "30 minutes before": "за 30 хвилин",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "one": "за {n} хвилину",
     "few": "за {n} хвилини",
     "many": "за {n} хвилин",
@@ -2694,7 +2682,7 @@
   "Share a post to Pulse →": "Поділитися дописом у Пульсі →",
   "Confirm authentication to link a sign-in to your account.": "Підтвердьте автентифікацію, щоб прив’язати вхід до вашого облікового запису.",
   "Sign-in failed. Try again.": "Вхід не вдався. Спробуйте ще раз.",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "one": "Будь ласка, виберіть ім’я щонайменше з {n} символу.",
     "few": "Будь ласка, виберіть ім’я щонайменше з {n} символів.",
     "many": "Будь ласка, виберіть ім’я щонайменше з {n} символів.",
@@ -2843,7 +2831,7 @@
     "many": "{n} голосів",
     "other": "{n} голосів"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "one": "{n} бал",
     "few": "{n} бали",
     "many": "{n} балів",
@@ -2898,12 +2886,6 @@
     "many": "залишилося {n} год",
     "other": "залишилося {n} год"
   },
-  "{n} days left|{n} days left": {
-    "one": "залишився {n} день",
-    "few": "залишилося {n} дні",
-    "many": "залишилося {n} днів",
-    "other": "залишилося {n} днів"
-  },
   "Touches: {what}": "Стосується: {what}",
   "Not Logged In": "Не виконано вхід",
   "You must be connected with an active account to vote.": "Щоб голосувати, ви маєте підключитися з активним акаунтом.",
@@ -2933,13 +2915,13 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ У вас уже є відкрите рішення. Зачекайте на його завершення, перш ніж відкривати нове.",
   "No open decisions right now": "Зараз немає відкритих рішень",
   "Community decisions appear here when members propose binding actions.": "Рішення спільноти з'являються тут, коли учасники пропонують обов'язкові дії.",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "one": "Баланси приватні: лише учасники, які можуть голосувати, бачать баланс {name} та будь-який борг. Спільний фонд містить {n} біб.",
     "few": "Баланси приватні: лише учасники, які можуть голосувати, бачать баланс {name} та будь-який борг. Спільний фонд містить {n} боби.",
     "many": "Баланси приватні: лише учасники, які можуть голосувати, бачать баланс {name} та будь-який борг. Спільний фонд містить {n} бобів.",
     "other": "Баланси приватні: лише учасники, які можуть голосувати, бачать баланс {name} та будь-який борг. Спільний фонд містить {n} бобів."
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "one": "Баланс {name} становить −{n} біб. Вилучення спише цей {n} зі Спільного фонду, де зараз є {pool}.",
     "few": "Баланс {name} становить −{n} боби. Вилучення спише ці {n} зі Спільного фонду, де зараз є {pool}.",
     "many": "Баланс {name} становить −{n} бобів. Вилучення спише ці {n} зі Спільного фонду, де зараз є {pool}.",
@@ -2958,7 +2940,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "Підсумок: Так {yes} ({pct}%) · Ні {no}",
   "Needs {pct}%": "Потрібно {pct}%",
   "Support progress": "Прогрес підтримки",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "one": "Голосів: {count} (Вартість: {n} бал)",
     "few": "Голосів: {count} (Вартість: {n} бали)",
     "many": "Голосів: {count} (Вартість: {n} балів)",
@@ -3022,19 +3004,19 @@
   "Option {n}": "Варіант {n}",
   "Remove Option {n}": "Вилучити варіант {n}",
   "DURATION": "ТРИВАЛІСТЬ",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "one": "Тривалість {n} день, вибрано",
     "few": "Тривалість {n} дні, вибрано",
     "many": "Тривалість {n} днів, вибрано",
     "other": "Тривалість {n} днів, вибрано"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "one": "Тривалість {n} день",
     "few": "Тривалість {n} дні",
     "many": "Тривалість {n} днів",
     "other": "Тривалість {n} днів"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "one": "{n} день",
     "few": "{n} дні",
     "many": "{n} днів",
@@ -3557,7 +3539,7 @@
   "Your credit line is frozen": "Вашу кредитну лінію заморожено",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "Адміністратори вашої спільноти заморозили вашу кредитну лінію, тому наразі ви не можете витрачати в борг. Ви все ще можете продавати й отримувати боби, а також витрачати залишок понад нуль. Щоб дізнатися причину або відкрити лінію знову, зверніться до одного з адміністраторів.",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "Адміністратори вашої спільноти заморозили частину вашої кредитної лінії, надану підтвердженим учасникам; решта працює як раніше. Щоб дізнатися причину, зверніться до одного з адміністраторів.",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "one": "У вас заборгованість {n} боб. Продаж або отримання бобів відновлює баланс, а коли він перевищить нуль, ви зможете витрачати наявне.",
     "few": "У вас заборгованість {n} боби. Продаж або отримання бобів відновлює баланс, а коли він перевищить нуль, ви зможете витрачати наявне.",
     "many": "У вас заборгованість {n} бобів. Продаж або отримання бобів відновлює баланс, а коли він перевищить нуль, ви зможете витрачати наявне.",
@@ -3642,13 +3624,13 @@
   "Invalid Backing": "Неприпустима підтримка",
   "Please enter 0 or a positive number of standing beans.": "Будь ласка, введіть 0 або додатне число бобів рейтингу.",
   "Exceeds Available Standing": "Перевищує доступний рейтинг",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "one": "У вас є {n} біб рейтингу для підтримки цього проєкту.",
     "few": "У вас є {n} боби рейтингу для підтримки цього проєкту.",
     "many": "У вас є {n} бобів рейтингу для підтримки цього проєкту.",
     "other": "У вас є {n} боба рейтингу для підтримки цього проєкту."
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "one": "У вас є {n} біб рейтингу для підтримки цього підприємства.",
     "few": "У вас є {n} боби рейтингу для підтримки цього підприємства.",
     "many": "У вас є {n} бобів рейтингу для підтримки цього підприємства.",
@@ -3679,7 +3661,7 @@
   "Leader role has been transferred.": "Роль керівника передано.",
   "Lead keeper role has been transferred.": "Роль старшого доглядача передано.",
   "Succession Proposed 🌱": "Запропоновано зміну керівництва 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "one": "Пропозицію подано (враховано {count} з {n} голосу).",
     "few": "Пропозицію подано (враховано {count} з {n} голосів).",
     "many": "Пропозицію подано (враховано {count} з {n} голосів).",
@@ -3847,7 +3829,7 @@
   "Net change": "Чиста зміна",
   "Loading ledger records…": "Завантаження записів книги обліку…",
   "No transactions recorded for this period.": "Немає записів про транзакції за цей період.",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "one": "{flow}, {amount}, {what}, з {with}, {when}. Поточний баланс: {n} біб.",
     "few": "{flow}, {amount}, {what}, з {with}, {when}. Поточний баланс: {n} боби.",
     "many": "{flow}, {amount}, {what}, з {with}, {when}. Поточний баланс: {n} бобів.",
@@ -3963,7 +3945,7 @@
   "Nobody on the roll can be chosen for this.": "Нікого зі списку не можна обрати для цього.",
   "How many Beans?": "Скільки бобів?",
   "Amount in Beans": "Сума в бобах",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "one": "Зараз тут {n} біб.",
     "few": "Зараз тут {n} боби.",
     "many": "Зараз тут {n} бобів.",
@@ -4109,13 +4091,13 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Це підприємство згортає діяльність. Оголошення неактивні й недоступні для купівлі. Будь-який доглядач може зупинити це протягом 7-денного пільгового періоду.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7-денний пільговий період минув. Готово до завершення.",
   "Paused for the season": "Призупинено на сезон",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "one": "Призупинено на сезон. Кредит зафіксовано на рівні {n} біб до {date}.",
     "few": "Призупинено на сезон. Кредит зафіксовано на рівні {n} боби до {date}.",
     "many": "Призупинено на сезон. Кредит зафіксовано на рівні {n} бобів до {date}.",
     "other": "Призупинено на сезон. Кредит зафіксовано на рівні {n} боба до {date}."
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "one": "Призупинено на сезон. Кредит зафіксовано на рівні {n} біб.",
     "few": "Призупинено на сезон. Кредит зафіксовано на рівні {n} боби.",
     "many": "Призупинено на сезон. Кредит зафіксовано на рівні {n} бобів.",
@@ -4138,13 +4120,13 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Неможливо ліквідувати підприємство із дефіцитом ({amount} 🫘). Борг необхідно спершу врегулювати або списати.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Скасування ліквідації негайно повертає {name} до активного стану. Співавтори зберігають свої повноваження, а публікацію оголошень можна відновити.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Скасування ліквідації негайно повертає {name} до активного стану. Доглядачі зберігають свої повноваження, а публікацію оголошень можна відновити.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7-денний пільговий період минув. Завершення переказує {n} біб до Спільного, звільняє всіх співавторів і назавжди закриває {name}.",
     "few": "7-денний пільговий період минув. Завершення переказує {n} боби до Спільного, звільняє всіх співавторів і назавжди закриває {name}.",
     "many": "7-денний пільговий період минув. Завершення переказує {n} бобів до Спільного, звільняє всіх співавторів і назавжди закриває {name}.",
     "other": "7-денний пільговий період минув. Завершення переказує {n} боба до Спільного, звільняє всіх співавторів і назавжди закриває {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7-денний пільговий період минув. Завершення переказує {n} біб до Спільного, звільняє всіх доглядачів і назавжди закриває {name}.",
     "few": "7-денний пільговий період минув. Завершення переказує {n} боби до Спільного, звільняє всіх доглядачів і назавжди закриває {name}.",
     "many": "7-денний пільговий період минув. Завершення переказує {n} бобів до Спільного, звільняє всіх доглядачів і назавжди закриває {name}.",
@@ -4245,13 +4227,13 @@
   "A member": "Учасник",
   "Removing {name} as a collaborator": "Вилучення {name} зі співавторів",
   "Removing {name} as a keeper": "Вилучення {name} з доглядачів",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "one": "Додавання {name} співавтором, підтримка {n} біб",
     "few": "Додавання {name} співавтором, підтримка {n} боби",
     "many": "Додавання {name} співавтором, підтримка {n} бобів",
     "other": "Додавання {name} співавтором, підтримка {n} боба"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "one": "Додавання {name} доглядачем, підтримка {n} біб",
     "few": "Додавання {name} доглядачем, підтримка {n} боби",
     "many": "Додавання {name} доглядачем, підтримка {n} бобів",
@@ -4279,13 +4261,13 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "Старший доглядач схвалив вас. Ви станете доглядачем після закінчення 3-денного терміну заперечень від інших доглядачів ({time}).",
   "Their standing covers this pledge.": "Їхній рейтинг покриває цей внесок.",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "Їхній рейтинг зараз не покриває цей внесок, тому його поки що не можна схвалити.",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "one": "{yes} «так», {no} «ні». Потрібно {need} «так» від {n} співавтора.",
     "few": "{yes} «так», {no} «ні». Потрібно {need} «так» від {n} співавторів.",
     "many": "{yes} «так», {no} «ні». Потрібно {need} «так» від {n} співавторів.",
     "other": "{yes} «так», {no} «ні». Потрібно {need} «так» від {n} співавторів."
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "one": "{yes} «так», {no} «ні». Потрібно {need} «так» від {n} доглядача.",
     "few": "{yes} «так», {no} «ні». Потрібно {need} «так» від {n} доглядачів.",
     "many": "{yes} «так», {no} «ні». Потрібно {need} «так» від {n} доглядачів.",
@@ -4303,13 +4285,13 @@
   "The candidate is no longer an active keeper.": "Кандидат більше не є активним доглядачем.",
   "NEW LEADER CHOSEN AUTOMATICALLY": "НОВОГО КЕРІВНИКА ОБРАНО АВТОМАТИЧНО",
   "NEW LEAD CHOSEN AUTOMATICALLY": "НОВОГО СТАРШОГО ОБРАНО АВТОМАТИЧНО",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "one": "КЕРІВНИК НЕАКТИВНИЙ ({n} ДЕНЬ)",
     "few": "КЕРІВНИК НЕАКТИВНИЙ ({n} ДНІ)",
     "many": "КЕРІВНИК НЕАКТИВНИЙ ({n} ДНІВ)",
     "other": "КЕРІВНИК НЕАКТИВНИЙ ({n} ДНЯ)"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "one": "СТАРШИЙ ДОГЛЯДАЧ НЕАКТИВНИЙ ({n} ДЕНЬ)",
     "few": "СТАРШИЙ ДОГЛЯДАЧ НЕАКТИВНИЙ ({n} ДНІ)",
     "many": "СТАРШИЙ ДОГЛЯДАЧ НЕАКТИВНИЙ ({n} ДНІВ)",
@@ -4352,7 +4334,7 @@
   "This community already has an owner": "Ця спільнота вже має власника",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "Заявити права можна лише на сервер без власника. Попросіть його власника додати вас.",
   "This server has no claim code. Restart it to make one.": "Цей сервер не має коду підтвердження прав. Перезапустіть його, щоб створити код.",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "one": "Сервер зайнятий. Спробуйте знову через {n} секунду.",
     "few": "Сервер зайнятий. Спробуйте знову через {n} секунди.",
     "many": "Сервер зайнятий. Спробуйте знову через {n} секунд.",
@@ -4897,7 +4879,7 @@
   "From {address}": "З {address}",
   "On the computer, type {code}": "На комп’ютері введіть {code}",
   "Done ({time})": "Готово ({time})",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "one": "Забагато спроб із цієї мережі. Зачекайте {n} секунду і спробуйте знову.",
     "few": "Забагато спроб із цієї мережі. Зачекайте {n} секунди і спробуйте знову.",
     "many": "Забагато спроб із цієї мережі. Зачекайте {n} секунд і спробуйте знову.",
@@ -5407,8 +5389,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "Привіт! Пройдіть 60-секундне опитування про стиль роботи у профілі, щоб ми знали, як найкраще співпрацювати! ⚡",
   "💬 Nudge {name} in Chat": "💬 Нагадати {name} в чаті",
   "💬 Nudge Member in Chat": "💬 Нагадати в чаті",
-  "Trades": "Обміни",
-  "Partners": "Партнери",
   "Completion": "Успішність",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "one": "👥 {n} спільний зв'язок",
@@ -5491,7 +5471,7 @@
   "Show {place} on a map": "Показати {place} на карті",
   "Show on map": "Показати на карті",
   "NOTE FOR PEOPLE WHO ARE GOING": "ПРИМІТКА ДЛЯ ТИХ, ХТО ЙДЕ",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "one": "Хто йде, {n} відповідь",
     "few": "Хто йде, {n} відповіді",
     "many": "Хто йде, {n} відповідей",
@@ -5510,7 +5490,7 @@
   "2 hours": "2 години",
   "1 hour": "1 година",
   "30 minutes": "30 хвилин",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "one": "{n} хвилина",
     "few": "{n} хвилини",
     "many": "{n} хвилин",
@@ -5671,7 +5651,7 @@
   "Offer →": "Пропозиція →",
   "Report price estimate for {name}": "Поскаржитися на оцінку ціни для {name}",
   "💡 Community Pricing Guide": "💡 Довідник цін спільноти",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "Оцінено {n} товар і послугу",
     "few": "Оцінено {n} товари та послуги",
     "many": "Оцінено {n} товарів і послуг",
@@ -5757,7 +5737,7 @@
   },
   "Near {name}": "Поблизу {name}",
   "Near the place you typed": "Поблизу вказаного місця",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "one": "{amount} біб",
     "few": "{amount} боби",
     "many": "{amount} бобів",
@@ -5997,13 +5977,13 @@
   },
   "{name}, already invited": "{name}, вже запрошено",
   "A way back in if you lose this phone. It's linked to this same account.": "Спосіб відновити доступ у разі втрати цього телефону. Він прив'язаний до цього самого облікового запису.",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "one": "Додавання {name} співавтором, із {n} бобом іменної підтримки",
     "few": "Додавання {name} співавтором, із {n} бобами іменної підтримки",
     "many": "Додавання {name} співавтором, із {n} бобами іменної підтримки",
     "other": "Додавання {name} співавтором, із {n} бобами іменної підтримки"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "one": "Додавання {name} доглядачем, із {n} бобом іменної підтримки",
     "few": "Додавання {name} доглядачем, із {n} бобами іменної підтримки",
     "many": "Додавання {name} доглядачем, із {n} бобами іменної підтримки",
@@ -6293,7 +6273,7 @@
   "\"{title}\" stayed behind: {reason}": "\"{title}\" залишилося на місці: {reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name} приймає Потребу лише після того, як ви створите там Пропозицію. Створіть її, і вас запитають знову.",
   "Poll": "Опитування",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "one": "Лише підтверджені учасники, які перевищили {pct}% свого ліміту або в мінусі й без продажів {n} день. Їхні угоди ніколи не показуються.",
     "few": "Лише підтверджені учасники, які перевищили {pct}% свого ліміту або в мінусі й без продажів {n} дні. Їхні угоди ніколи не показуються.",
     "many": "Лише підтверджені учасники, які перевищили {pct}% свого ліміту або в мінусі й без продажів {n} днів. Їхні угоди ніколи не показуються.",
@@ -7348,25 +7328,25 @@
     "many": "Кредитна лінія, утримана для паузи, закінчується через {n} днів",
     "other": "Кредитна лінія, утримана для паузи, закінчується через {n} дня"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Сезонна пауза утримує вашу кредитну лінію на {n} бобі до {date} і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який співавтор може відновити в будь-який час.",
     "few": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до {date} і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який співавтор може відновити в будь-який час.",
     "many": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до {date} і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який співавтор може відновити в будь-який час.",
     "other": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до {date} і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який співавтор може відновити в будь-який час."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "one": "Сезонна пауза утримує вашу кредитну лінію на {n} бобі до 90 днів і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який співавтор може відновити в будь-який час.",
     "few": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до 90 днів і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який співавтор може відновити в будь-який час.",
     "many": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до 90 днів і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який співавтор може відновити в будь-який час.",
     "other": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до 90 днів і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який співавтор може відновити в будь-який час."
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Сезонна пауза утримує вашу кредитну лінію на {n} бобі до {date} і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який доглядач може відновити в будь-який час.",
     "few": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до {date} і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який доглядач може відновити в будь-який час.",
     "many": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до {date} і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який доглядач може відновити в будь-який час.",
     "other": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до {date} і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який доглядач може відновити в будь-який час."
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "one": "Сезонна пауза утримує вашу кредитну лінію на {n} бобі до 90 днів і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який доглядач може відновити в будь-який час.",
     "few": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до 90 днів і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який доглядач може відновити в будь-який час.",
     "many": "Сезонна пауза утримує вашу кредитну лінію на {n} бобах до 90 днів і призупиняє активні оголошення, щоб учасники не могли купувати. Будь-який доглядач може відновити в будь-який час.",
@@ -7671,6 +7651,24 @@
   "Photo failed to load": "Не вдалося завантажити фото",
   "Next ({n} of {count})": "Далі ({n} із {count})",
   "Posting here needs a photo you choose.": "Щоб публікувати тут, потрібне фото, яке ви оберете самі.",
+  "Friend|Friends": {
+    "one": "Друзі",
+    "few": "Друзі",
+    "many": "Друзі",
+    "other": "Друзі"
+  },
+  "Trade|Trades": {
+    "one": "Обміни",
+    "few": "Обміни",
+    "many": "Обміни",
+    "other": "Обміни"
+  },
+  "Partner|Partners": {
+    "one": "Партнери",
+    "few": "Партнери",
+    "many": "Партнери",
+    "other": "Партнери"
+  },
   "Delete this post": "Видалити цей допис",
   "Delete this post?": "Видалити цей допис?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" буде назавжди видалено з Пульсу.",

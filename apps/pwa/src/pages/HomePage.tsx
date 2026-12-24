@@ -322,7 +322,7 @@ const coarse = (n: number) => Math.round(n * 10) / 10;
  * (formatCount: "1.500" reads as 1.5 in pt and es).
  */
 function priceWords(price_c: number): string {
-    return tn(price_c / 100, '{n} Beans', '{n} Beans', { n: formatHundredths(price_c) });
+    return tn(price_c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(price_c) });
 }
 
 export interface HomeVisitor {

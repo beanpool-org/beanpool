@@ -509,7 +509,7 @@ export function claimOutcomeWords(outcome: ClaimOutcome, communityName: string):
         case 'braked':
             return outcome.retryAfter
                 // One English form for both, as node-claim.ts writes it ("Wait 1 seconds"): the other languages get theirs.
-                ? tn(outcome.retryAfter, 'Too many tries from this network. Wait {n} seconds and try again.', 'Too many tries from this network. Wait {n} seconds and try again.')
+                ? tn(outcome.retryAfter, 'Too many tries from this network. Wait {n} second and try again.', 'Too many tries from this network. Wait {n} seconds and try again.')
                 : t('Too many tries from this network. Wait a little and try again.');
         case 'check-again':
             return t("We couldn't confirm the claim yet. It may have worked. Check again in a minute, or from another network (Wi-Fi or mobile data).");

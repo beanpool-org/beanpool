@@ -11,12 +11,12 @@ import { formatHundredths, t, tn, word, type WordKey } from '@beanpool/core';
 import type { PaidToCommons, Repayment } from '../utils/names-debts';
 
 /**
- * names-debts.ts debtBeans(c): "12 Beans", "12.50 Beans", from whole hundredths of a Bean (formatHundredths), in the
- * member's numbers. Anything but whole hundredths reads "—", never a number.
+ * names-debts.ts debtBeans(c): "12 Beans", "12.50 Beans", "1 Bean", from whole hundredths of a Bean (formatHundredths), in
+ * the member's numbers. Anything but whole hundredths reads "—", never a number.
  */
 export function beansWords(c: number): string {
-    // One English form for every count, as names-debts.ts writes it; a language with more forms has them, read from the Beans.
-    return tn(c / 100, '{amount} Beans', '{amount} Beans', { amount: formatHundredths(c) });
+    // English says "1 Bean" for exactly one, as debtBeans writes it (sweep A9); a language with more forms has them, read from the Beans.
+    return tn(c / 100, '{amount} Bean', '{amount} Beans', { amount: formatHundredths(c) });
 }
 
 /** Words the screens show as they are: word() keys, t()'d where shown. */

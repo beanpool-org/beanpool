@@ -795,7 +795,7 @@
   "/ Dy\u0004price per day": "/ 日",
   "/ Wk\u0004price per week": "/ 週",
   "/ Mo\u0004price per month": "/ 月",
-  "({average}) • {n} Reviews|({average}) • {n} Reviews": {
+  "({average}) • {n} Review|({average}) • {n} Reviews": {
     "other": "({average}) • レビュー{n}件"
   },
   "Post not found. It may have been expired by the Network.": "投稿が見つかりません。期限切れとなった可能性があります。",
@@ -910,10 +910,10 @@
   "⏳ Pending Confirmation": "⏳ 確認待ち",
   "🤝 Accept Offer": "🤝 提案を受ける",
   "✋ Fulfillment Requests ({n})": "✋ 引き受け希望（{n}件）",
-  "★ {average} ({n} reviews)|★ {average} ({n} reviews)": {
+  "★ {average} ({n} review)|★ {average} ({n} reviews)": {
     "other": "★ {average}（レビュー{n}件）"
   },
-  "{n} hours estimated|{n} hours estimated": {
+  "{n} hour estimated|{n} hours estimated": {
     "other": "推定{n}時間"
   },
   "Offered to fulfill": "引き受けを申し出ました",
@@ -980,7 +980,7 @@
   "Recent Activity": "最近のアクティビティ",
   "Member": "メンバー",
   "{actor} joined the community": "{actor}さんがコミュニティに参加しました",
-  "{actor} traded with {target} for {n} Beans|{actor} traded with {target} for {n} Beans": {
+  "{actor} traded with {target} for {n} Bean|{actor} traded with {target} for {n} Beans": {
     "other": "{actor}が{target}と{n}豆で取引しました"
   },
   "{actor} traded with {target}": "{actor}さんが{target}さんと取引しました",
@@ -1079,7 +1079,7 @@
     "other": "📊 合計投票数: {n}票"
   },
   "Hide voters list": "投票者一覧を隠す",
-  "View voters list, {n} votes|View voters list, {n} votes": {
+  "View voters list, {n} vote|View voters list, {n} votes": {
     "other": "投票者一覧を表示（{n}票）"
   },
   "Hide voters ▲": "投票者を隠す ▲",
@@ -1115,9 +1115,6 @@
   "Edit Your Review": "レビューを編集",
   "Deal Complete!": "取引完了！",
   "How was your experience with {name}?": "{name}さんとの取引はいかがでしたか？",
-  "Rate {n} stars|Rate {n} stars": {
-    "other": "★{n}で評価"
-  },
   "Review comment": "レビューコメント",
   "Write a short review (optional)...": "簡単なレビューを書く（任意）...",
   "Skip for now": "今はスキップ",
@@ -1265,7 +1262,7 @@
   "Remove {name} from your friends?": "{name}さんを友達から削除しますか？",
   "Search callsign or public key": "コールサインまたは公開鍵を検索",
   "🔍 Search callsign or public key...": "🔍 コールサインまたは公開鍵を検索...",
-  "{n} members on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
+  "{n} member on this node. Tap {add} to follow as a friend.|{n} members on this node. Tap {add} to follow as a friend.": {
     "other": "このノードには{n}人のメンバーがいます。{add}をタップして友達としてフォローしましょう。"
   },
   "+ Add": "+ 追加",
@@ -1328,7 +1325,7 @@
   "Send Photo": "写真を送信",
   "Permission needed": "権限が必要です",
   "Camera access is required.": "カメラへのアクセスが必要です。",
-  "Release {n} Beans to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
+  "Release {n} Bean to the provider? This action cannot be undone.|Release {n} Beans to the provider? This action cannot be undone.": {
     "other": "提供者に{n}豆を支払いますか？この操作は元に戻せません。"
   },
   "Release": "支払う",
@@ -1337,7 +1334,7 @@
   "Could not release the Beans.": "豆を支払えませんでした。",
   "Keep": "保持する",
   "Deal": "取引",
-  "Release {n} Beans to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
+  "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "提供者に{n}豆を支払いますか？この決定は変更できません。"
   },
   "Cancel Deal": "取引をキャンセル",
@@ -1362,11 +1359,8 @@
   "Leave a review for {title}": "{title}のレビューを書く",
   "Leave a review for deal": "取引のレビューを書く",
   "⭐ Review": "⭐ 評価",
-  "{n} Beans / hr|{n} Beans / hr": {
+  "{n} Bean / hr|{n} Beans / hr": {
     "other": "{n}豆 / 時間"
-  },
-  "{n} Beans|{n} Beans": {
-    "other": "{n}豆"
   },
   "⚠️ Action needed: release the Beans": "⚠️ 操作が必要です：豆を支払ってください",
   "Only release the Beans once the provider has done what you agreed. This can't be undone.": "提供者が約束したことを終えてから、豆を支払ってください。この操作は元に戻せません。",
@@ -1461,10 +1455,10 @@
   "{n} invitation sent. You'll see people here as they join.|{n} invitations sent. You'll see people here as they join.": {
     "other": "{n}件の招待を送信しました。相手が参加するとここに表示されます。"
   },
-  "Securing the chat for {n} people|Securing the chat for {n} people": {
+  "Securing the chat for {n} person|Securing the chat for {n} people": {
     "other": "{n}人分のチャットを暗号化保護中"
   },
-  "Securing the chat for {n} people… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
+  "Securing the chat for {n} person… {done} of {n}|Securing the chat for {n} people… {done} of {n}": {
     "other": "{n}人分のチャットを暗号化保護中… {done} / {n}"
   },
   "Message {name}…": "{name}にメッセージ…",
@@ -1496,7 +1490,7 @@
   "Couldn't reach your community. Check your connection and try again.": "コミュニティに接続できませんでした。通信環境を確認してもう一度お試しください。",
   "Asked today": "今日申請",
   "Asked yesterday": "昨日申請",
-  "Asked {n} days ago|Asked {n} days ago": {
+  "Asked {n} day ago|Asked {n} days ago": {
     "other": "{n}日前に申請"
   },
   "from {node}": "{node}から",
@@ -1604,13 +1598,13 @@
   "This phone knew this name on another key, and the new key hasn't confirmed it was theirs.": "この端末はこの名前を別の鍵として認識していましたが、新しい鍵が本人のものであると確認されていません。",
   "From your community's admins: {text}": "コミュニティ管理者より: {text}",
   "Notice: {text}": "お知らせ: {text}",
-  "{n} Beans held in trust.|{n} Beans held in trust.": {
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "{n}豆が預かり中です。"
   },
-  "Payment of {n} Beans released to you.|Payment of {n} Beans released to you.": {
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
     "other": "{n}豆の支払いがあなたに実行されました。"
   },
-  "Payment of {n} Beans released to the provider.|Payment of {n} Beans released to the provider.": {
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
     "other": "{n}豆の支払いが提供者に実行されました。"
   },
   "🔒 {n} message from before you changed phones. Unlock →|🔒 {n} messages from before you changed phones. Unlock →": {
@@ -2195,7 +2189,7 @@
   "2 hours before": "2時間前",
   "1 hour before": "1時間前",
   "30 minutes before": "30分前",
-  "{n} minutes before|{n} minutes before": {
+  "{n} minute before|{n} minutes before": {
     "other": "{n}分前"
   },
   "Same as phone": "端末と同じ",
@@ -2373,7 +2367,7 @@
   "Share a post to Pulse →": "Pulseに投稿を共有 →",
   "Confirm authentication to link a sign-in to your account.": "アカウントにサインインを連携するには認証を行ってください。",
   "Sign-in failed. Try again.": "サインインに失敗しました。もう一度お試しください。",
-  "Please choose a name of at least {n} characters.|Please choose a name of at least {n} characters.": {
+  "Please choose a name of at least {n} character.|Please choose a name of at least {n} characters.": {
     "other": "名前は{n}文字以上にしてください。"
   },
   "Your join could not be completed. Please sign in and try again.": "参加を完了できませんでした。サインインしてもう一度お試しください。",
@@ -2516,7 +2510,7 @@
   "{n} vote|{n} votes": {
     "other": "{n}票"
   },
-  "{n} credits|{n} credits": {
+  "{n} credit|{n} credits": {
     "other": "{n}クレジット"
   },
   "HOW CREDITS ARE EARNED": "クレジットの獲得方法",
@@ -2562,9 +2556,6 @@
   "{n}h left|{n}h left": {
     "other": "残り{n}時間"
   },
-  "{n} days left|{n} days left": {
-    "other": "残り{n}日"
-  },
   "Touches: {what}": "対象：{what}",
   "Not Logged In": "ログインしていません",
   "You must be connected with an active account to vote.": "投票するには、有効なアカウントで接続している必要があります。",
@@ -2588,10 +2579,10 @@
   "ℹ️ You have an open decision. Wait for it to conclude before opening another.": "ℹ️ 進行中の決定がすでにあります。別の決定を提案する前に、現在の決定が終了するのをお待ちください。",
   "No open decisions right now": "現在進行中の決定はありません",
   "Community decisions appear here when members propose binding actions.": "メンバーが拘束力のあるアクションを提案すると、ここにコミュニティの決定が表示されます。",
-  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
+  "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "残高は非公開です：この決定に投票できるメンバーにのみ、{name}の残高と負債が表示されます。コモンズプールは{n}豆を保有しています。"
   },
-  "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
+  "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.|{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.": {
     "other": "{name}の残高は−{n}豆です。除名するとその{n}がコモンズプールから負担されます。現在のプール保有量は{pool}です。"
   },
   "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.": "{name}には負債がありません。除名してもコモンズプールへの負担はなく、現在のプール保有量は{pool}です。",
@@ -2607,7 +2598,7 @@
   "Tally: Yes {yes} ({pct}%) · No {no}": "集計：賛成 {yes}（{pct}%）· 反対 {no}",
   "Needs {pct}%": "必要：{pct}%",
   "Support progress": "賛成の進捗",
-  "Votes: {count} (Cost: {n} credits)|Votes: {count} (Cost: {n} credits)": {
+  "Votes: {count} (Cost: {n} credit)|Votes: {count} (Cost: {n} credits)": {
     "other": "投票数：{count}（コスト：{n}クレジット）"
   },
   "Decrease votes": "投票数を減らす",
@@ -2668,13 +2659,13 @@
   "Option {n}": "選択肢 {n}",
   "Remove Option {n}": "選択肢 {n} を削除",
   "DURATION": "期間",
-  "{n} Days duration, selected|{n} Days duration, selected": {
+  "{n} Day duration, selected|{n} Days duration, selected": {
     "other": "期間{n}日間、選択中"
   },
-  "{n} Days duration|{n} Days duration": {
+  "{n} Day duration|{n} Days duration": {
     "other": "期間{n}日間"
   },
-  "{n} Days|{n} Days": {
+  "{n} Day|{n} Days": {
     "other": "{n}日間"
   },
   "Open vote: members see who chose what": "記名投票: 誰が何を選んだかをメンバー全員が確認できます",
@@ -3144,7 +3135,7 @@
   "Your credit line is frozen": "信用枠が凍結されています",
   "Your community's admins have frozen your credit line, so for now you can't spend into debit. You can still sell and receive Beans, and spend what you hold above zero. To ask why, or to have it opened again, ask one of the admins.": "コミュニティの管理者によって信用枠が凍結されたため、現在はマイナス残高での利用ができません。豆の販売や受け取り、およびゼロを超える保有分の利用は引き続き可能です。理由の確認や再開の依頼は管理者にお問い合わせください。",
   "Your community's admins have frozen the part of your credit line that comes from being a confirmed member; the rest works as before. To ask why, ask one of the admins.": "コミュニティの管理者によって、承認済みメンバーとしての信用枠の一部が凍結されました（その他は従来どおり機能します）。理由については管理者にお問い合わせください。",
-  "You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
+  "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
     "other": "現在{n}個の豆のマイナスです。豆を販売または受け取ることで残高が回復し、ゼロを超えると保有分を使えるようになります。"
   },
   "Total\u0004price unit": "合計",
@@ -3226,10 +3217,10 @@
   "Invalid Backing": "無効な裏付けです",
   "Please enter 0 or a positive number of standing beans.": "0または正の実績豆数を入力してください。",
   "Exceeds Available Standing": "利用可能な実績を超えています",
-  "You have {n} Beans of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
+  "You have {n} Bean of standing available to back this project.|You have {n} Beans of standing available to back this project.": {
     "other": "このプロジェクトを支援するために利用可能な実績が{n}豆あります。"
   },
-  "You have {n} Beans of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
+  "You have {n} Bean of standing available to back this enterprise.|You have {n} Beans of standing available to back this enterprise.": {
     "other": "この事業体を支援するために利用可能な実績が{n}豆あります。"
   },
   "Request Submitted 🌱": "申請を提出しました 🌱",
@@ -3257,7 +3248,7 @@
   "Leader role has been transferred.": "リーダーの役割が引き継がれました。",
   "Lead keeper role has been transferred.": "代表運営者の役割が引き継がれました。",
   "Succession Proposed 🌱": "後継案が提案されました 🌱",
-  "Proposal submitted ({count} of {n} votes recorded).|Proposal submitted ({count} of {n} votes recorded).": {
+  "Proposal submitted ({count} of {n} vote recorded).|Proposal submitted ({count} of {n} votes recorded).": {
     "other": "提案が提出されました（{n}票中{count}票を記録）。"
   },
   "Proposal Failed": "提案に失敗しました",
@@ -3422,7 +3413,7 @@
   "Net change": "純変動",
   "Loading ledger records…": "台帳記録を読み込み中…",
   "No transactions recorded for this period.": "この期間の取引は記録されていません。",
-  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
+  "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} bean.|{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.": {
     "other": "{flow}、{amount}、{what}、相手：{with}、{when}。現在の残高 {n}豆。"
   },
   "{flow} · with {name}": "{flow} · 相手：{name}",
@@ -3532,7 +3523,7 @@
   "Nobody on the roll can be chosen for this.": "名簿内の誰もこれに選択できません。",
   "How many Beans?": "豆の数量は？",
   "Amount in Beans": "豆での数量",
-  "It holds {n} Beans now.|It holds {n} Beans now.": {
+  "It holds {n} Bean now.|It holds {n} Beans now.": {
     "other": "現在は{n}豆を保持しています。"
   },
   "Pay Ali for the stall repairs": "屋台の修理代をアリに支払う",
@@ -3666,10 +3657,10 @@
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "この事業体は恒久的な解散前の7日間の猶予期間中です。運営者はいつでも解散を取り消すことができます。",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7日間の猶予期間が経過しました。完了処理が可能です。",
   "Paused for the season": "シーズン休止中",
-  "Paused for the season. Credit held at {n} beans until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
+  "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
     "other": "シーズン休止中。{date}までクレジットは{n}豆に保持されます。"
   },
-  "Paused for the season. Credit held at {n} beans.|Paused for the season. Credit held at {n} beans.": {
+  "Paused for the season. Credit held at {n} bean.|Paused for the season. Credit held at {n} beans.": {
     "other": "シーズン休止中。クレジットは{n}豆に保持されます。"
   },
   "Listings are paused and cannot be bought right now.": "出品は一時停止中であり、現在は購入できません。",
@@ -3683,10 +3674,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "赤字（{amount} 🫘）の事業体は解散できません。先に負債を解決または償却する必要があります。",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "解散を取り消すと、直ちに{name}が有効な状態に戻ります。協力者はそのまま留任し、出品を再開できます。",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "解散を取り消すと、直ちに{name}が有効な状態に戻ります。運営者はそのまま留任し、出品を再開できます。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7日間の猶予期間が経過しました。完了処理により{n}豆がコモンズに移転され、すべての協力者が解放され、{name}は完全に終了します。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7日間の猶予期間が経過しました。完了処理により{n}豆がコモンズに移転され、すべての運営者が解放され、{name}は完全に終了します。"
   },
   "Project closed permanently.": "プロジェクトは完全に終了しました。",
@@ -3757,10 +3748,10 @@
   "A member": "メンバー",
   "Removing {name} as a collaborator": "{name}を協力者から外す処理",
   "Removing {name} as a keeper": "{name}を運営者から外す処理",
-  "Adding {name} as a collaborator, backing {n} beans|Adding {name} as a collaborator, backing {n} beans": {
+  "Adding {name} as a collaborator, backing {n} bean|Adding {name} as a collaborator, backing {n} beans": {
     "other": "{name}を協力者として追加（裏付け{n}豆）"
   },
-  "Adding {name} as a keeper, backing {n} beans|Adding {name} as a keeper, backing {n} beans": {
+  "Adding {name} as a keeper, backing {n} bean|Adding {name} as a keeper, backing {n} beans": {
     "other": "{name}を運営者として追加（裏付け{n}豆）"
   },
   "Adding {name} as a collaborator": "{name}を協力者として追加",
@@ -3785,10 +3776,10 @@
   "The lead keeper approved you. You become a keeper when the other keepers' 3-day objection window ends ({time}).": "代表運営者から承認されました。他の運営者による3日間の異議申し立て期間終了後（{time}）に運営者となります。",
   "Their standing covers this pledge.": "保有実績でこのプレッジをカバーできます。",
   "Their standing doesn't cover this pledge right now, so it can't be approved yet.": "現在の保有実績ではこのプレッジをカバーできないため、まだ承認できません。",
-  "{yes} yes, {no} no. Needs {need} yes of {n} collaborators.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} collaborator.|{yes} yes, {no} no. Needs {need} yes of {n} collaborators.": {
     "other": "賛成{yes}、反対{no}。協力者{n}名中{need}名の賛成が必要です。"
   },
-  "{yes} yes, {no} no. Needs {need} yes of {n} keepers.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
+  "{yes} yes, {no} no. Needs {need} yes of {n} keeper.|{yes} yes, {no} no. Needs {need} yes of {n} keepers.": {
     "other": "賛成{yes}、反対{no}。運営者{n}名中{need}名の賛成が必要です。"
   },
   "Open for 14 days: {time}.": "14日間受付：{time}。",
@@ -3803,10 +3794,10 @@
   "The candidate is no longer an active keeper.": "候補者はアクティブな運営者ではなくなりました。",
   "NEW LEADER CHOSEN AUTOMATICALLY": "新しいリーダーが自動的に選出されました",
   "NEW LEAD CHOSEN AUTOMATICALLY": "新しい代表が自動的に選出されました",
-  "LEADER INACTIVE ({n} DAYS)|LEADER INACTIVE ({n} DAYS)": {
+  "LEADER INACTIVE ({n} DAY)|LEADER INACTIVE ({n} DAYS)": {
     "other": "リーダー未活動（{n}日）"
   },
-  "LEAD KEEPER INACTIVE ({n} DAYS)|LEAD KEEPER INACTIVE ({n} DAYS)": {
+  "LEAD KEEPER INACTIVE ({n} DAY)|LEAD KEEPER INACTIVE ({n} DAYS)": {
     "other": "代表運営者未活動（{n}日）"
   },
   "{name} became leader automatically as the longest-serving collaborator. The other collaborators can choose someone else now. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days.": "{name}が最も古参の協力者として自動的にリーダーになりました。他の協力者は今すぐ別の人を選ぶことができます。他の協力者の過半数が賛成するとリーダー役が移行します。各提案は14日間有効です。",
@@ -3846,7 +3837,7 @@
   "This community already has an owner": "このコミュニティにはすでにオーナーがいます",
   "Only a server with no owner yet can be claimed. Ask its owner to make you one.": "まだオーナーがいないサーバーのみ所有権を取得できます。現在のオーナーに追加を依頼してください。",
   "This server has no claim code. Restart it to make one.": "このサーバーには取得コードがありません。再起動して生成してください。",
-  "The server is busy. Try again in {n} seconds.|The server is busy. Try again in {n} seconds.": {
+  "The server is busy. Try again in {n} second.|The server is busy. Try again in {n} seconds.": {
     "other": "サーバーが混み合っています。{n}秒後にもう一度お試しください。"
   },
   "The server is busy. Try again in a moment.": "サーバーが混み合っています。しばらくしてからもう一度お試しください。",
@@ -4358,7 +4349,7 @@
   "From {address}": "{address}から",
   "On the computer, type {code}": "コンピューターに{code}を入力してください",
   "Done ({time})": "完了（{time}）",
-  "Too many tries from this network. Wait {n} seconds and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
+  "Too many tries from this network. Wait {n} second and try again.|Too many tries from this network. Wait {n} seconds and try again.": {
     "other": "このネットワークからの試行回数が多すぎます。{n}秒待ってから再試行してください。"
   },
   "You are still a member of {names}.": "あなたは現在も{names}のメンバーです。",
@@ -4742,7 +4733,7 @@
   },
   "Near {name}": "{name}の近く",
   "Near the place you typed": "入力した場所の近く",
-  "{amount} Beans|{amount} Beans": {
+  "{amount} Bean|{amount} Beans": {
     "other": "{amount}豆"
   },
   "Pay the Commons": "コモンズに支払う",
@@ -4790,7 +4781,7 @@
   "Offer →": "オファー →",
   "Report price estimate for {name}": "{name}の目安価格を通報",
   "💡 Community Pricing Guide": "💡 コミュニティ価格ガイド",
-  "{n} items & services benchmarked|{n} items & services benchmarked": {
+  "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "{n}件の品物とサービスを調査"
   },
   "Close pricing guide": "価格ガイドを閉じる",
@@ -4827,7 +4818,7 @@
   "Show {place} on a map": "地図で{place}を表示",
   "Show on map": "地図で表示",
   "NOTE FOR PEOPLE WHO ARE GOING": "参加者への連絡事項",
-  "Who's going, {n} replies|Who's going, {n} replies": {
+  "Who's going, {n} reply|Who's going, {n} replies": {
     "other": "参加予定者（返答 {n}件）"
   },
   "Who's going ({n})": "参加予定者（{n}人）",
@@ -4843,7 +4834,7 @@
   "2 hours": "2時間前",
   "1 hour": "1時間前",
   "30 minutes": "30分前",
-  "{n} minutes|{n} minutes": {
+  "{n} minute|{n} minutes": {
     "other": "{n}分前"
   },
   "Off\u0004reminder": "オフ",
@@ -5178,8 +5169,6 @@
   "Hey there! Take the 60-second working style quiz on your profile so we can see how we work best together! ⚡": "こんにちは！プロフィールにある60秒のワークスタイル診断を受けて、お互いに一番息の合う協力の仕方を確かめてみませんか？⚡",
   "💬 Nudge {name} in Chat": "💬 チャットで{name}さんに声をかける",
   "💬 Nudge Member in Chat": "💬 チャットでメンバーに声をかける",
-  "Trades": "取引",
-  "Partners": "取引相手",
   "Completion": "完了率",
   "👥 {n} connection in common|👥 {n} connections in common": {
     "other": "👥 共通のつながり {n}人"
@@ -5338,10 +5327,10 @@
   },
   "{name}, already invited": "{name}（招待済み）",
   "A way back in if you lose this phone. It's linked to this same account.": "この端末を紛失した際の復元手段になります。この同じアカウントに連携されます。",
-  "Adding {name} as a collaborator, with {n} beans of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
+  "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
     "other": "{name}を協力者として追加（記名裏付け{n}豆）"
   },
-  "Adding {name} as a keeper, with {n} beans of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
+  "Adding {name} as a keeper, with {n} bean of named backing|Adding {name} as a keeper, with {n} beans of named backing": {
     "other": "{name}を運営者として追加（記名裏付け{n}豆）"
   },
   "Also add a sign-in": "サインインも追加",
@@ -5614,7 +5603,7 @@
   "\"{title}\" stayed behind: {reason}": "「{title}」は移せませんでした：{reason}",
   "{name} takes a Need once you have listed an Offer there. List one, and you will be asked again.": "{name}では、「ゆずれるもの」を投稿すると「求め」を受け付けます。1件投稿すると、もう一度確認します。",
   "Poll": "投票",
-  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
+  "Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} day. Their trades are never shown.|Only confirmed members, past {pct}% of their floor or in debit with no sale for {n} days. Their trades are never shown.": {
     "other": "確認済みメンバーのみ。下限の{pct}%を超えているか、{n}日間販売がなく借方残高にあるメンバーです。取引履歴は決して表示されません。"
   },
   "Stop taking questions": "質問の受け付けをやめる",
@@ -6607,16 +6596,16 @@
   "The credit line held for the pause ends in {n} day|The credit line held for the pause ends in {n} days": {
     "other": "休止中に保持されているクレジット枠は{n}日後に終了します"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "シーズン休止にすると、{date}までクレジット枠が{n}豆に保持され、メンバーが購入できないよう有効な出品が一時停止されます。協力者はいつでも再開できます。"
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any collaborator can resume at any time.": {
     "other": "シーズン休止にすると、最大90日間クレジット枠が{n}豆に保持され、メンバーが購入できないよう有効な出品が一時停止されます。協力者はいつでも再開できます。"
   },
-  "Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans until {date} and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "シーズン休止にすると、{date}までクレジット枠が{n}豆に保持され、メンバーが購入できないよう有効な出品が一時停止されます。運営者はいつでも再開できます。"
   },
-  "Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
+  "Pausing for the season holds your credit line at {n} bean for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.|Pausing for the season holds your credit line at {n} beans for up to 90 days and pauses active listings so members cannot buy. Any keeper can resume at any time.": {
     "other": "シーズン休止にすると、最大90日間クレジット枠が{n}豆に保持され、メンバーが購入できないよう有効な出品が一時停止されます。運営者はいつでも再開できます。"
   },
   "Resuming reactivates all listings and restores the credit line to normal daily calculation.": "再開するとすべての出品が再び有効になり、クレジット枠が通常の毎日計算に戻ります。",
@@ -6906,6 +6895,15 @@
   "Photo failed to load": "写真を読み込めませんでした",
   "Next ({n} of {count})": "次へ ({n}/{count})",
   "Posting here needs a photo you choose.": "ここで投稿するには、ご自分で選んだ写真が必要です。",
+  "Friend|Friends": {
+    "other": "フレンド"
+  },
+  "Trade|Trades": {
+    "other": "取引"
+  },
+  "Partner|Partners": {
+    "other": "取引相手"
+  },
   "Delete this post": "この投稿を削除",
   "Delete this post?": "この投稿を削除しますか？",
   "\"{title}\" will be permanently removed from The Pulse.": "「{title}」はパルスから完全に削除されます。",

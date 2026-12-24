@@ -1100,7 +1100,6 @@ function RootLayoutNav() {
                 <Stack.Screen name="apple-probe" />
                 <Stack.Screen name="google-probe" />
                 <Stack.Screen name="channels" />
-                <Stack.Screen name="pulse" />
             </Stack>
             </NavThemeProvider>
             {/* A tapped notification the phone can't trust: one calm line (utils/push-notice-check.ts). Inside the

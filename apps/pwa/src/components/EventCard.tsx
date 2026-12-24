@@ -24,7 +24,7 @@
 
 import { Fragment, useEffect, useState } from 'react';
 import { cardObjectPosition } from '../lib/photo-focus';
-import { copyCardLine, copyFromLine, eventCopyOf, eventNoticesComing, notifyEventLineWords, pinLive, t, upperCase, word, placeShownRoughly, PLACE_WORDS, type WordKey } from '@beanpool/core';
+import { copyCardLine, copyFromLine, eventCopyOf, eventNoticesComing, eventPageOffers, notifyEventLineWords, pinLive, t, upperCase, word, placeShownRoughly, PLACE_WORDS, type WordKey } from '@beanpool/core';
 import { getConversations, getMarketplacePosts, rsvpEvent, removeMarketplacePost, letInToEvent, type EventRsvpStatus, type MarketplacePost } from '../lib/api';
 import { onConversationRead } from '../lib/conversation-read';
 import type { BeanPoolIdentity } from '../lib/identity';
@@ -814,6 +814,8 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
     // A member's copy, on the global community (@beanpool/core eventCopyOf): no author, no Going, no chat. The door instead.
     const copy = eventCopyOf(p);
     const isOwnCopy = !!copy && !!identity && p.authorPublicKey === identity.publicKey;
+    // Once it has ended, nothing that looks ahead: no answer, no calendar entry, no reminder (core eventPageOffers, sweep A16).
+    const offers = eventPageOffers({ ended: eventStateOf(p) === 'ended', host: isHost, copy: !!copy });
     // The named line's words: what the node will still send for the answer as it is NOW (the day before only while that moment
     // is ahead, a change only to Going, nothing with the Marketplace switch off, nothing for an event cancelled, removed, not
     // active, hidden or ended). Going then Interested drops "hear if it changes"; nothing true to say draws no line, offers none.
@@ -988,7 +990,7 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
               * to the quiet row from 768 px, where the row under it is the rest of the page.
               */}
             <div data-testid="event-action" className={`flex flex-col gap-1.5 min-w-0 mb-1 ${hasPhoto ? 'md:col-start-2 md:row-start-2' : ''}`}>
-                {copy ? open && !isOwnCopy && <EventCopyDoor copy={copy} /> : <RsvpButtons rsvp={rsvp} page />}
+                {copy ? open && !isOwnCopy && <EventCopyDoor copy={copy} /> : (offers.answer || isHost) && <RsvpButtons rsvp={rsvp} page />}
                 {/* The named line under the answer, in the words true for the answer now; none while nothing is. */}
                 {!isHost && !copy && !!p.myRsvp && notify.draw(lineWords)}
                 {counts && (
@@ -1043,6 +1045,7 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
                   */}
                 <EventShareAndCalendar
                     post={p}
+                    calendar={offers.calendar}
                     lead={(chatWaiting || chatOpen) ? (
                         chatWaiting ? (
                             <button
@@ -1070,7 +1073,7 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
                 />
 
                 {/* 10. Remind me, and the note for people who are going: boxes. The host has no RSVP, so no reminder (decision 2). */}
-                {!isHost && !copy && <EventReminder post={p} identity={identity} myRsvp={p.myRsvp ?? null} choice={reminderChoice} />}
+                {offers.reminder && <EventReminder post={p} identity={identity} myRsvp={p.myRsvp ?? null} choice={reminderChoice} />}
                 {p.eventPrivateNote ? (
                     <div data-testid="event-private-note" className={PAGE_BOX}>
                         <p className={BOX_LABEL.event}>{t('Note for people who are going')}</p>

@@ -1128,7 +1128,8 @@ export default function PeopleScreen() {
             }
             const database = await getDb();
             
-            let sql = 'SELECT * FROM members WHERE public_key NOT LIKE \'escrow_%\' AND public_key NOT LIKE \'project_%\'';
+            // People only, as the node counts them (sweep A8): never an escrow or project wallet, nor the system account.
+            let sql = 'SELECT * FROM members WHERE public_key NOT LIKE \'escrow_%\' AND public_key NOT LIKE \'project_%\' AND public_key != \'SYSTEM\'';
             const params: any[] = [];
             
             if (query.trim()) {
@@ -1378,8 +1379,7 @@ export default function PeopleScreen() {
                                     <Text style={styles.infoText}>{communityListNote(listNote, searchQuery)}</Text>
                                 ) : profileKnown && !membersOnDemand && listedFor === '' && searchQuery.trim() === '' ? (
                                 <Text style={styles.infoText}>
-                                    {/* English writes one form for both; a language with more forms has them. */}
-                                    <Sentence text={tn(members.length, '{n} members on this node. Tap {add} to follow as a friend.', '{n} members on this node. Tap {add} to follow as a friend.')} parts={{ add: <Text style={styles.boldGreen}>{t('+ Add')}</Text> }} />
+                                    <Sentence text={tn(members.length, '{n} member on this node. Tap {add} to follow as a friend.', '{n} members on this node. Tap {add} to follow as a friend.')} parts={{ add: <Text style={styles.boldGreen}>{t('+ Add')}</Text> }} />
                                 </Text>
                                 ) : (
                                 // The node's profile not known yet, or its list not read yet on a community that says

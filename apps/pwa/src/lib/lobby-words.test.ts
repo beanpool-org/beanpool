@@ -17,7 +17,8 @@ const post = (over: Partial<MarketplacePost>): MarketplacePost => ({ id: 'p', ty
 describe('the lobby\'s terms, distance and notes', () => {
     it('in English as the lobby always wrote them', () => {
         expect(visitorPriceText(post({}), true)).toBe('5 Beans');
-        expect(visitorPriceText(post({ price_c: 100, priceType: 'hourly' }), true)).toBe('1 Beans an hour');
+        // One Bean, singular (sweep A9): this line pinned "1 Beans an hour".
+        expect(visitorPriceText(post({ price_c: 100, priceType: 'hourly' }), true)).toBe('1 Bean an hour');
         expect(visitorPriceText(post({ price_c: 0 }), true)).toBe('Free');
         expect(visitorPriceText(post({}), false)).toBe('Free, a swap, or ask');
         // An Offer priced for each one says its price, how many are left and the price for all of them (core per-item.ts, slice P2).
@@ -37,7 +38,7 @@ describe('the lobby\'s terms, distance and notes', () => {
 
     it('in Portuguese from a catalog that has them', () => {
         setLanguage('pt', [{
-            '{n} Beans a week|{n} Beans a week': { one: '{n} Bean por semana', other: '{n} Beans por semana' },
+            '{n} Bean a week|{n} Beans a week': { one: '{n} Bean por semana', other: '{n} Beans por semana' },
             'Free, a swap, or ask': 'Grátis, uma troca, ou pergunte',
             'about {km} km': 'a cerca de {km} km',
             "Visitors to this community can see this listing's photos and its rough area before they join.": 'Quem visita esta comunidade vê as fotos deste anúncio e a zona aproximada antes de entrar.',

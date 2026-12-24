@@ -851,10 +851,17 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 <span>{canSend ? t('Send Beans') : giftOpen ? t('Give part of your credit line') : earned <= 0 ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</span>
                             </button>}
                             {/* Not in preview: inviting is off on a node that previews Beans (global), and its Invites tab says so. */}
-                            {!preview && <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400">
-                                <span>✓</span>
+                            {/* A button in a button's shape (sweep A10): it opens People's Invites, as Home's invite card does. */}
+                            {!preview && <button
+                                type="button"
+                                data-testid="ledger-invite-members"
+                                onClick={() => onNavigate?.('people-invites')}
+                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-950/40"
+                                style={{ font: 'inherit' }}
+                            >
+                                <span aria-hidden="true">➕</span>
                                 <span>{t('Invite Members')}</span>
-                            </div>}
+                            </button>}
                         </div>
                     </div>
 

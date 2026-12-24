@@ -79,13 +79,13 @@ export function keeperChangeTitle(c: KeeperChangeLite, w: KeeperWords = ENTERPRI
     // Never "backing N" for a part: the rest, from a known grant, still backs the enterprise, unnamed.
     if (backing > 0 && c.namedBackingOnly) {
         return project
-            ? tn(n, 'Adding {name} as a collaborator, with {n} beans of named backing', 'Adding {name} as a collaborator, with {n} beans of named backing', shown)
-            : tn(n, 'Adding {name} as a keeper, with {n} beans of named backing', 'Adding {name} as a keeper, with {n} beans of named backing', shown);
+            ? tn(n, 'Adding {name} as a collaborator, with {n} bean of named backing', 'Adding {name} as a collaborator, with {n} beans of named backing', shown)
+            : tn(n, 'Adding {name} as a keeper, with {n} bean of named backing', 'Adding {name} as a keeper, with {n} beans of named backing', shown);
     }
     if (backing > 0) {
         return project
-            ? tn(n, 'Adding {name} as a collaborator, backing {n} beans', 'Adding {name} as a collaborator, backing {n} beans', shown)
-            : tn(n, 'Adding {name} as a keeper, backing {n} beans', 'Adding {name} as a keeper, backing {n} beans', shown);
+            ? tn(n, 'Adding {name} as a collaborator, backing {n} bean', 'Adding {name} as a collaborator, backing {n} beans', shown)
+            : tn(n, 'Adding {name} as a keeper, backing {n} bean', 'Adding {name} as a keeper, backing {n} beans', shown);
     }
     return project ? t('Adding {name} as a collaborator', { name }) : t('Adding {name} as a keeper', { name });
 }
@@ -193,8 +193,8 @@ export function successionTallyText(p: SuccessionLite, w: KeeperWords = ENTERPRI
     const of = p.totalEligible ?? 0;
     // Counted on the keepers, whose word takes the plural; English writes "keepers" for every count, as it always has.
     return isProject(w)
-        ? tn(of, '{yes} yes, {no} no. Needs {need} yes of {n} collaborators.', '{yes} yes, {no} no. Needs {need} yes of {n} collaborators.', values)
-        : tn(of, '{yes} yes, {no} no. Needs {need} yes of {n} keepers.', '{yes} yes, {no} no. Needs {need} yes of {n} keepers.', values);
+        ? tn(of, '{yes} yes, {no} no. Needs {need} yes of {n} collaborator.', '{yes} yes, {no} no. Needs {need} yes of {n} collaborators.', values)
+        : tn(of, '{yes} yes, {no} no. Needs {need} yes of {n} keeper.', '{yes} yes, {no} no. Needs {need} yes of {n} keepers.', values);
 }
 
 export function successionDeadlineText(p: SuccessionLite, now = Date.now()): string | null {
@@ -225,8 +225,8 @@ export function successionHeading(inactivity: { autoPromoted?: boolean; daysInac
     if (inactivity?.autoPromoted) return project ? t('NEW LEADER CHOSEN AUTOMATICALLY') : t('NEW LEAD CHOSEN AUTOMATICALLY');
     const days = Math.floor(inactivity?.daysInactive ?? 0);
     return project
-        ? tn(days, 'LEADER INACTIVE ({n} DAYS)', 'LEADER INACTIVE ({n} DAYS)')
-        : tn(days, 'LEAD KEEPER INACTIVE ({n} DAYS)', 'LEAD KEEPER INACTIVE ({n} DAYS)');
+        ? tn(days, 'LEADER INACTIVE ({n} DAY)', 'LEADER INACTIVE ({n} DAYS)')
+        : tn(days, 'LEAD KEEPER INACTIVE ({n} DAY)', 'LEAD KEEPER INACTIVE ({n} DAYS)');
 }
 
 export function successionExplainer(inactivity: { autoPromoted?: boolean; leadCallsign?: string | null } | null | undefined, w: KeeperWords = ENTERPRISE): string {

@@ -66,6 +66,18 @@ describe('shareBeansSign', () => {
         expect(calls[calls.length - 1]).toBe('delete file:///cache/Print/sign.pdf');
     });
 
+    it('shares the PDF under the sign\'s title, not the printer\'s random name, and deletes that copy (sweep A19)', async () => {
+        noCard();
+        const { modules, calls, FileSystem } = fakeModules();
+        const moved: Array<{ from: string; to: string }> = [];
+        FileSystem.moveAsync = vi.fn(async (o: { from: string; to: string }) => { moved.push(o); });
+        expect(await shareBeansSign('a4', COMMUNITY, modules)).toBe('done');
+        const named = 'file:///cache/Print/Beans%20accepted%20here.pdf';
+        expect(moved).toEqual([{ from: 'file:///cache/Print/sign.pdf', to: named }]);
+        expect(modules.Sharing.shareAsync).toHaveBeenCalledWith(named, expect.objectContaining({ mimeType: 'application/pdf' }));
+        expect(calls[calls.length - 1]).toBe(`delete ${named}`);
+    });
+
     it('the code is the community\'s own address, at its root, never beanpool.org; the page prints the same address', async () => {
         noCard();
         const { modules, asked, printed } = fakeModules();

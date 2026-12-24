@@ -20,7 +20,7 @@ import { t, tn, word, type WordKey } from './words.js';
  * by the node and by every name box on both apps; no screen or route writes a number of its own.
  *
  *   - MEMBER_NAME_MAX: the longest name a member gives themselves in their profile (engine/members.ts updateProfile
- *     refuses a longer one, 400 `callsign_too_long`). Settings and the profile wizard on both apps take this many.
+ *     keeps this many). Settings, the profile page and the profile wizard on both apps take this many, and say so.
  *   - JOIN_NAME_MAX: the longest name a join door keeps (an invite, an offline ticket, the open door, asking to join, a
  *     claim, the no-invite register). A door cuts a longer one there; the profile then takes up to MEMBER_NAME_MAX.
  *   - MEMBER_NAME_MIN: the shortest name either takes.

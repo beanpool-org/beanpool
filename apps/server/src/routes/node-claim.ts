@@ -32,7 +32,7 @@
  * statement's own signature is the proof.
  */
 import Router from '@koa/router';
-import { claimText } from '@beanpool/core';
+import { JOIN_NAME_MAX, claimText } from '@beanpool/core';
 import type { RouteDeps } from './types.js';
 import { clientLimiterKey } from '../client-ip.js';
 import { logAddressTag } from '../log-address.js';
@@ -153,7 +153,7 @@ export function createNodeClaimRoutes(deps: RouteDeps): Router {
             return refuse(ctx, 403, 'claim_wrong_code', 'That claim code is not right. Read it on the server again.');
         }
 
-        const callsign = String(body.callsign ?? '').trim().slice(0, 20);
+        const callsign = String(body.callsign ?? '').trim().slice(0, JOIN_NAME_MAX);
         const outcome = claimNode({ broadcast: deps.broadcast ?? (() => {}), pubkey: key, callsign, claim: pending, source: logAddressTag(source) });
         if (!outcome.ok) return refuse(ctx, outcome.status, outcome.code, outcome.error);
         ctx.body = { ok: true, role: 'owner', memberPubkey: outcome.memberPubkey, callsign: outcome.callsign, again: false };

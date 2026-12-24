@@ -174,6 +174,10 @@ async function main() {
         const toNobody = await add(a, nobody);
         assert(toNobody.status === 400 && toNobody.body?.code === 'not_member' && typeof toNobody.body?.error === 'string' && !hasRow(a, nobody),
             `A4: an add of a key that is no member here is refused as final, code not_member (${toNobody.status} ${toNobody.body?.code})`);
+        // The code names the person added only: adding yourself is refused with no code (nothing a phone sets aside).
+        const toSelf = await add(a, a);
+        assert(toSelf.status === 400 && toSelf.body?.code === undefined,
+            `A4: adding yourself is refused without not_member (${toSelf.status} ${toSelf.body?.code})`);
     }
 
     // A5 — 100 adds a day. The 101st is refused with when it lets up, and writes nothing. Adding someone already added

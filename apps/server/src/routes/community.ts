@@ -2578,10 +2578,14 @@ router.post('/api/friends/add', async (ctx) => {
         throw e;
     }
     if (!entry) {
-        // Final, as `blocked` is: sent again, this add is refused again (they left, or never were a member here). A
-        // phone's off-grid add reads the two codes to stop sending it (apps/native/utils/friends-mirror.ts).
+        // `not_member` when the person added is no member here (they left, never joined, or only a visitor's row): final,
+        // as `blocked` is, since sent again it is refused again, and a phone's off-grid add of them stops being sent
+        // (apps/native/utils/friends-mirror.ts). The signer's own row, or adding themselves, carries no code.
+        const friendNotHere = friendPubkey !== activeOwner && (!getMember(friendPubkey) || isVisitorKey(friendPubkey));
         ctx.status = 400;
-        ctx.body = { error: word('Failed — both must be registered members'), code: 'not_member' };
+        ctx.body = friendNotHere
+            ? { error: word('Failed — both must be registered members'), code: 'not_member' }
+            : { error: word('Failed — both must be registered members') };
         return;
     }
     ctx.body = { success: true, friend: entry };

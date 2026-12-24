@@ -10,7 +10,7 @@
  * Amounts are whole hundredths of a Bean (hundredths.ts), as the node sends them: `*_c` fields.
  */
 import { formatHundredths, hundredthsAsDecimalText, isHundredths, parseHundredths, type Hundredths } from './hundredths.js';
-import { t, tn, wordsFor, type UiLang } from './words.js';
+import { t, tn, word, wordn, wordsFor, type UiLang } from './words.js';
 
 /** A debt record as GET /api/names/debts sends it (engine/names-debts.ts DebtRecord). */
 export interface NamesDebt {
@@ -138,16 +138,40 @@ export function forgiveDebtFigures(params: unknown): ForgiveDebtFigures | null {
     return { owed_c, repaid_c };
 }
 
-/** Its title and description, in the member's language, or in `lang` (the English copy the phone sends with it). */
+/**
+ * The debt Decision's words, marked where they are written so the words tooling indexes them and a drafting round
+ * translates them (B18 r3: the conditional `say` the earlier copy drew them through was one the extractor cannot follow,
+ * so no catalog ever had them). The figure is a true pair: "1 Bean", "3 Beans" (#3457's key, in every core catalog).
+ */
+export const FORGIVE_DEBT_WORDS = {
+    title: word('Forgive a debt of {amount}'),
+    owed: word('A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.'),
+    owedRepaid: word('A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.'),
+    beans: wordn('{n} Bean', '{n} Beans'),
+} as const;
+
+/**
+ * Its title and description, in the member's language (the device's words), or in `lang` (the English copy the phone
+ * sends with it). Each branch draws the table through a name the words tooling follows (the imported t/tn, a const bound
+ * to wordsFor), and the B18 table holds the two branches to the same words.
+ */
 export function forgiveDebtDecisionWords(figures: ForgiveDebtFigures, lang?: UiLang): { title: string; description: string } {
-    const say = lang ? wordsFor(lang) : { t, tn };
-    const beans = (c: Hundredths) => say.tn(c / 100, '{n} Beans', '{n} Beans', { n: formatHundredths(c, lang) });
+    const W = FORGIVE_DEBT_WORDS;
+    const left = figures.owed_c - figures.repaid_c;
+    if (lang) {
+        const w = wordsFor(lang);
+        const beansIn = (c: Hundredths) => w.tn(c / 100, W.beans.one, W.beans.other, { n: formatHundredths(c, lang) });
+        const owedIn = beansIn(figures.owed_c);
+        return {
+            title: w.t(W.title, { amount: beansIn(left) }),
+            description: figures.repaid_c > 0 ? w.t(W.owedRepaid, { owed: owedIn, repaid: beansIn(figures.repaid_c) }) : w.t(W.owed, { owed: owedIn }),
+        };
+    }
+    const beans = (c: Hundredths) => tn(c / 100, W.beans.one, W.beans.other, { n: formatHundredths(c) });
     const owed = beans(figures.owed_c);
     return {
-        title: say.t('Forgive a debt of {amount}', { amount: beans(figures.owed_c - figures.repaid_c) }),
-        description: figures.repaid_c > 0
-            ? say.t('A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.', { owed, repaid: beans(figures.repaid_c) })
-            : say.t('A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.', { owed }),
+        title: t(W.title, { amount: beans(left) }),
+        description: figures.repaid_c > 0 ? t(W.owedRepaid, { owed, repaid: beans(figures.repaid_c) }) : t(W.owed, { owed }),
     };
 }
 

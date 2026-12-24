@@ -177,6 +177,8 @@ export default function PulseScreen() {
 
             setItems(pulseItemsOf(res));
             setNextCursor(res.nextCursor);
+            // A read that came back is the list now: an earlier Load more's failure is not said under it (as the web's).
+            setMoreFailed(false);
         } catch (e: any) {
             if (activeCategoryRef.current === category && activeLaneRef.current === currentLane) {
                 // utils/pulse.ts writes English (it signs requests): its sentences are translated here.
@@ -606,7 +608,10 @@ export default function PulseScreen() {
                     }
                     onViewableItemsChanged={handleViewableItemsChanged}
                     viewabilityConfig={viewabilityConfig}
-                    onEndReached={handleLoadMore}
+                    // After a page that didn't come back, Retry is the one way to ask again: the footer's height changes when
+                    // the failure line shows, and the list calls this again at once, which put the spinner back and sent
+                    // request after request while the member was still at the end (review of #3462).
+                    onEndReached={() => { if (!moreFailed) void handleLoadMore(); }}
                     onEndReachedThreshold={0.3}
                     ListEmptyComponent={renderEmptyState}
                     ListFooterComponent={renderFooter}

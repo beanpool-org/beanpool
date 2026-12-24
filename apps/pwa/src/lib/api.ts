@@ -46,7 +46,7 @@ import { wrapLng } from './listings-near';
 import { NOTICES_SEEN_EVENT, type HomeAnswer, type HomeCommunity } from './home-cards';
 import { ringProfileSaved } from './profile-saved';
 import { refuseIfNodeTooOld } from './node-version-gate';
-import { answerWait, isGatewayStatus, NO_ANSWER_WORDS, READ_TIMEOUT_MS } from './no-answer';
+import { answerWait, isGatewayStatus, isReadMethod, NO_ANSWER_WORDS, READ_TIMEOUT_MS } from './no-answer';
 import { isDmEncryptedNonce } from '@beanpool/core';
 import { noteAnsweredLocked } from './group-chat-keys';
 import { answerShowsLock } from './group-chat-lines';
@@ -102,7 +102,7 @@ export async function testNodeConnection(url: string): Promise<{ ok: boolean; ca
         // A node not known to run 1.4.0 (below it, or its version unread) is refused here, with the gate's line (lib/node-version-gate.ts).
         await refuseIfNodeTooOld(sanitized);
         // No answer within the read limit, or a fetch that throws, is the one line (lib/no-answer.ts), never "Failed to fetch".
-        const wait = answerWait(undefined, READ_TIMEOUT_MS);
+        const wait = answerWait('GET', undefined, READ_TIMEOUT_MS);
         try {
             const res = await wait.reach(fetch(`${sanitized}/api/community/info`, { cache: 'no-store', ...(wait.signal ? { signal: wait.signal } : {}) }));
             const latencyMs = Date.now() - start;
@@ -184,12 +184,13 @@ export async function signReEnrollAsk(code: string, privateKeyHex: string): Prom
 }
 
 // Base request helper with auth. `leaving`: a readable chat line's last ask (lib/group-hold.ts readableLineTo).
-// No answer (the fetch throws, a read past READ_TIMEOUT_MS, a gateway's page in the node's place) is thrown as one translated
-// line marked `offline`, never the browser's own words or a wait without end (lib/no-answer.ts, B5 of the 23 Dec sweep).
+// A READ with no answer (the fetch throws, past READ_TIMEOUT_MS, a gateway's page in the node's place) is thrown as one
+// translated line marked `offline`, never the browser's own words or a wait without end (lib/no-answer.ts, B5 of the 23 Dec
+// sweep). A WRITE's lost answer reaches its caller as it came, never "try again": the node may have done it.
 export async function request<T>(method: string, path: string, body?: any, signal?: AbortSignal, leaving?: () => void): Promise<T> {
-    const isRead = method.toUpperCase() === 'GET';
+    const isRead = isReadMethod(method);
     // One ask, signed afresh each time (a signature carries its own nonce, so an ask is never sent twice as it was), with
-    // its own time limit: the answer read, or the refusal the node made.
+    // its own wait (a read's time limit): the answer read, or the refusal the node made.
     const send = async (): Promise<{ answered: true; value: T } | { answered: false; refusal: Error }> => {
         const opts: RequestInit = {
             method,
@@ -224,14 +225,16 @@ export async function request<T>(method: string, path: string, body?: any, signa
 
         const baseUrl = getNodeApiUrl();
         if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
-        const wait = answerWait(signal, isRead ? READ_TIMEOUT_MS : null);
+        // A read's limit and no-answer line; a write gets the caller's own signal and every step as it came (lib/no-answer.ts).
+        const wait = answerWait(method, signal, READ_TIMEOUT_MS);
         if (wait.signal) opts.signal = wait.signal;
         try {
             // Nothing is awaited between it and the request.
             leaving?.();
-            const res = await wait.reach(fetch(`${baseUrl}${path}`, opts));
+            const asked = fetch(`${baseUrl}${path}`, opts);
+            const res = await wait.reach(asked);
             if (res.ok) return { answered: true, value: await wait.reach(res.json()) as T };
-            return { answered: false, refusal: await wait.reach(refusalError(res)) };
+            return { answered: false, refusal: await wait.reach(refusalError(res, method)) };
         } finally {
             wait.end();
         }
@@ -265,8 +268,9 @@ export async function signedFetch(method: string, path: string, body?: unknown, 
     }
     const baseUrl = getNodeApiUrl();
     if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
-    // A fetch that throws is said as no answer, as request() says it (lib/no-answer.ts); the caller's own abort stays its own.
-    return answerWait(signal, null).reach(fetch(`${baseUrl}${path}`, {
+    // A read's fetch that throws is said as no answer, as request() says it; a write's comes back as it came (lib/no-answer.ts).
+    // The caller's own abort stays its own. No limit here: the callers keep their own.
+    return answerWait(method, signal, null).reach(fetch(`${baseUrl}${path}`, {
         method, cache: 'no-cache', headers, ...(body === undefined ? {} : { body: bodyString }), ...(signal ? { signal } : {}),
     }));
 }
@@ -277,8 +281,8 @@ export const groupKeysNet = {
     post: (path: string, body: unknown, signal?: AbortSignal) => signedFetch('POST', path, body, signal),
 };
 
-/** What `request` throws for an answer that isn't ok. */
-async function refusalError(res: Response): Promise<Error> {
+/** What `request` throws for an answer that isn't ok, to an ask made with `method` (a read or a write: lib/no-answer.ts). */
+async function refusalError(res: Response, method: string): Promise<Error> {
     let unsaid = false;
     const err = await res.json().catch(() => { unsaid = true; return { error: res.statusText }; });
     // The network in front of the node is too busy (a 429 that is not the node's own JSON, such as Cloudflare's page): one
@@ -289,9 +293,12 @@ async function refusalError(res: Response): Promise<Error> {
         if (unsaid) (busy as Error & { unsaid?: boolean }).unsaid = true;
         return busy;
     }
-    // A gateway's page in the node's place (a proxy's 502, 503 or 504, a tunnel's 52x, no JSON): the node gave no answer, so
-    // its words are the no-answer line, marked `offline` (lib/no-answer.ts), never "Bad Gateway". Status and `unsaid` stay.
-    const gateway = unsaid && isGatewayStatus(res.status);
+    // A gateway's page in the node's place on a READ (a proxy's 502, 503 or 504, a tunnel's 52x, no JSON): the node gave no
+    // answer, so its words are the no-answer line, marked `offline` (lib/no-answer.ts), never "Bad Gateway". Status and
+    // `unsaid` stay. A WRITE's stays the refusal it was: the proxy may have passed it on and the node done it, so "try again"
+    // would invite a second post or payment. Its status (500 or more) is what lib/debts.ts unansweredPayment and core
+    // billAnswerLost read as "may have gone through".
+    const gateway = isReadMethod(method) && unsaid && isGatewayStatus(res.status);
     const error = new Error(gateway ? t(NO_ANSWER_WORDS.line) : (err.message || err.error || t('Request failed: {status}', { status: res.status })));
     if (gateway) (error as Error & { offline?: boolean }).offline = true;
     // An answer without JSON (a proxy's page): its words are only the status text. A screen may say it in its own.
@@ -373,8 +380,9 @@ export async function signedFetchWithKey(
 
     const baseUrl = getNodeApiUrl();
     if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
-    // A fetch that throws is said as no answer, as request() says it (lib/no-answer.ts); the caller's own abort stays its own.
-    return answerWait(signal, null).reach(fetch(`${baseUrl}${path}`, opts));
+    // A read's fetch that throws is said as no answer, as request() says it; a write's comes back as it came (lib/no-answer.ts).
+    // The caller's own abort stays its own. No limit here: the callers keep their own.
+    return answerWait(method, signal, null).reach(fetch(`${baseUrl}${path}`, opts));
 }
 
 function xorBytes(a: Uint8Array, b: Uint8Array): Uint8Array {
@@ -782,7 +790,7 @@ export type RedeemSigner = { publicKey: string; privateKey: string };
 async function redeemRequest<T>(path: string, body: Record<string, string>, signWith?: RedeemSigner): Promise<T> {
     if (!signWith) return request('POST', path, body);
     const res = await signedFetchWithKey('POST', path, body, signWith.privateKey, signWith.publicKey);
-    if (!res.ok) throw await refusalError(res);
+    if (!res.ok) throw await refusalError(res, 'POST');
     return res.json();
 }
 
@@ -4038,7 +4046,7 @@ export async function getHome(params: { cards?: readonly string[]; lat?: number;
     if (base) await refuseIfNodeTooOld(base, signal);
     const res = await fetch(`${base}${path}`, { method: 'GET', headers, cache: sameOrigin ? 'no-store' : 'no-cache', ...(signal ? { signal } : {}) });
     if (res.status === 304 && conditional) return { notModified: true, etag: etag! };
-    if (!res.ok) throw await refusalError(res);
+    if (!res.ok) throw await refusalError(res, 'GET');
     return { notModified: false, answer: await res.json() as HomeAnswer, etag: sameOrigin ? res.headers.get('ETag') : null };
 }
 

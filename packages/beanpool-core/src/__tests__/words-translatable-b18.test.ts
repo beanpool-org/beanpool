@@ -166,7 +166,19 @@ describe('a Decision to forgive a debt is worded from its figures in each reader
             'A member who left owed the Commons 300 Beans. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.'],
         ['some repaid', { owed_c: 30000, repaid_c: 5050 }, 'Forgive a debt of 249.50 Beans',
             'A member who left owed the Commons 300 Beans, and 50.50 Beans of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.'],
+        // One Bean (deciding review r3: the figure passed '{n} Beans' twice, so "Forgive a debt of 1 Beans").
+        ['one Bean owed, nothing repaid', { owed_c: 100, repaid_c: 0 }, 'Forgive a debt of 1 Bean',
+            'A member who left owed the Commons 1 Bean. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.'],
+        ['two owed, one Bean repaid, one left', { owed_c: 200, repaid_c: 100 }, 'Forgive a debt of 1 Bean',
+            'A member who left owed the Commons 2 Beans, and 1 Bean of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.'],
     ];
+    // The two branches (the reader's words, and an explicit language for the phone's English copy) are one wording.
+    it.each(wordRows)('%s: the reader\'s words and the English copy say the same, in English and the pseudo-locale', (_what, figures, title, description) => {
+        setLanguage('en');
+        expect(forgiveDebtDecisionWords(figures)).toEqual({ title, description });
+        setLanguage(PSEUDO_LANG);
+        expect(forgiveDebtDecisionWords(figures)).toEqual(forgiveDebtDecisionWords(figures, PSEUDO_LANG));
+    });
     it.each(wordRows)('%s: the English copy the phone sends, whatever the phone\'s language', (_what, figures, title, description) => {
         setLanguage(PSEUDO_LANG);
         expect(forgiveDebtDecisionWords(figures, 'en')).toEqual({ title, description });
@@ -178,6 +190,35 @@ describe('a Decision to forgive a debt is worded from its figures in each reader
         expect(bypassed(shown.description)).toBe('');
         setLanguage('en');
         expect(decisionShownWords({ effect: 'forgive_debt', title: 'x', description: 'y', params: figures })).toEqual({ title, description });
+    });
+
+    // From a real catalog, not only the pseudo-locale (which brackets any t() whether or not a catalog can ever hold it).
+    const coreCatalog = (lang: string) => JSON.parse(readFileSync(new URL(`../../words/${lang}.json`, import.meta.url), 'utf8')) as Catalog;
+    const TITLE = 'Forgive a debt of {amount}';
+    const OWED = 'A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.';
+    const OWED_REPAID = 'A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.';
+    it('in French, from core\'s own catalog: the title and description a French voter reads', () => {
+        setLanguage('fr', [coreCatalog('fr')]);
+        expect(decisionShownWords({ effect: 'forgive_debt', title: 'x', description: 'y', params: { owed_c: 100, repaid_c: 0 } })).toEqual({
+            title: 'Annuler une dette de 1 haricot',
+            description: 'Un membre parti devait 1 haricot aux Communs. L’annuler ne déplace aucun haricot : les Communs ont pris la dette à son départ. L’enregistrement reste, marqué comme annulé.',
+        });
+        expect(decisionShownTitle({ effect: 'forgive_debt', title: 'Forgive a debt of 249.50 Beans', params: { owed_c: 30000, repaid_c: 5050 } }))
+            .toBe('Annuler une dette de 249,50 haricots');
+    });
+    it('in every language, core\'s catalog holds the three sentences and the figure\'s pair, and a voter reads them from it', () => {
+        for (const lang of LANGS.filter(l => l !== 'en')) {
+            const catalog = coreCatalog(lang);
+            const pair = catalog[pluralKey('{n} Bean', '{n} Beans')] as Record<string, string> | undefined;
+            expect(pair, `${lang}: the Bean pair`).toBeTypeOf('object');
+            for (const k of [TITLE, OWED, OWED_REPAID]) expect(catalog[k], `${lang}: ${k}`).toBeTypeOf('string');
+            setLanguage(lang, [catalog]);
+            const beans = (c: number) => (pair![pluralCategory(lang, c / 100)] ?? pair!.other).replace('{n}', formatHundredths(c, lang));
+            const shown = decisionShownWords({ effect: 'forgive_debt', title: 'x', description: 'y', params: { owed_c: 30000, repaid_c: 5050 } });
+            expect(shown.title, lang).toBe((catalog[TITLE] as string).replace('{amount}', beans(24950)));
+            expect(shown.description, lang).toBe((catalog[OWED_REPAID] as string).replace('{owed}', beans(30000)).replace('{repaid}', beans(5050)));
+            expect(shown.title, lang).not.toContain('Forgive');
+        }
     });
 
     it('any other Decision, or one without readable figures, is shown as stored (a member\'s own words)', () => {

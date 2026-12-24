@@ -25,7 +25,7 @@ import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
 import { router, useLocalSearchParams, ErrorBoundary } from 'expo-router';
 import { leaveScreen } from '../utils/leave-screen';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { NAME_BOX_WORDS, notANameIn, t, tn, upperCase } from '@beanpool/core';
+import { JOIN_NAME_MAX, NAME_BOX_WORDS, notANameIn, t, tn, upperCase } from '@beanpool/core';
 import { claimOutcomeWords, keyLineWords } from '../components/key-lines';
 import { coreSettingsNextWords } from '../components/settings/settings-lines';
 import { CameraView, useCameraPermissions, type BarcodeScanningResult } from 'expo-camera';
@@ -667,7 +667,7 @@ export default function ClaimCommunityScreen() {
                         <TextInput
                             style={styles.input}
                             value={callsign}
-                            onChangeText={text => setCallsign(text.slice(0, 20))}
+                            onChangeText={text => setCallsign(text.slice(0, JOIN_NAME_MAX))}
                             placeholder={t('Your callsign')}
                             placeholderTextColor={placeholder}
                             autoCorrect={false}

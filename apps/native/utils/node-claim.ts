@@ -19,7 +19,7 @@
  * the POST, through `beforePost`). Nothing here makes, writes or takes off a key.
  */
 import {
-    CLAIM_SCRYPT, audienceOf, claimKeyFromCodeAsync, claimProof, claimText, signedRequestBytes, toBase64,
+    CLAIM_SCRYPT, JOIN_NAME_MAX, audienceOf, claimKeyFromCodeAsync, claimProof, claimText, signedRequestBytes, toBase64,
 } from '@beanpool/core';
 import { buildSignedHeaders, memberSigner } from './crypto';
 import { isPlainNodeAddress } from './node-url';
@@ -144,7 +144,7 @@ export async function buildClaimBody(req: ClaimRequest): Promise<Record<string, 
     const signature = toBase64(await memberSigner(req.identity.privateKey)(signedRequestBytes(claimText(host, req.codeId, publicKey, proof))));
     return {
         publicKey,
-        callsign: String(req.callsign ?? '').trim().slice(0, 20),
+        callsign: String(req.callsign ?? '').trim().slice(0, JOIN_NAME_MAX),
         codeId: req.codeId,
         signedFor: host,
         proof,

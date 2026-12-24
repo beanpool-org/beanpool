@@ -9,6 +9,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AvatarPickerSheet } from '../../components/AvatarPickerSheet';
 import { DOT } from '../../components/DotMark';
 import { updateCallsign, hasMnemonic } from '../../utils/identity';
+import { useNameAvailability } from '../../utils/use-name-availability';
 import { forgetCommunityPush, namesCopiesBeforeSignOut, signOutOfThisPhone } from '../../utils/account-leaves-phone';
 import { sameCommunity } from '../../utils/push-pins';
 import { NAMES_COPY, namesSignOutWords } from '../../utils/names-list';
@@ -77,7 +78,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords } from '@beanpool/core';
+import { ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -261,6 +262,11 @@ export default function SettingsScreen() {
         label: { fontSize: 11, fontWeight: 'bold', color: colors.text.secondary, letterSpacing: 1, marginBottom: 4, marginTop: 12 },
         value: { fontSize: 20, fontWeight: 'bold', color: colors.text.heading, marginBottom: 8 },
         sectionTitle: { fontSize: 18, fontWeight: 'bold', color: colors.text.heading, marginBottom: 16 },
+        // The line under Edit Profile's name box (core memberNameLine): under the box, before the next label.
+        nameLine: { fontSize: 13, fontWeight: '600', marginTop: -10, marginBottom: 8 },
+        nameLineRefused: { color: colors.feedback.danger.fg },
+        nameLineOk: { color: colors.feedback.success.fg },
+        nameLineQuiet: { color: colors.text.secondary, fontWeight: 'normal' },
         input: {
             backgroundColor: colors.surface.subtle, borderWidth: 1, borderColor: colors.border.default,
             borderRadius: 12, padding: 14, color: colors.text.heading, fontSize: 16, marginBottom: 16,
@@ -721,6 +727,12 @@ export default function SettingsScreen() {
         editedRef.current = { callsign: false, bio: false, contact: false, avatar: false };
         setEditCallsign(knownCallsignRef.current);
     }, [mode]);
+
+    // The line under Edit Profile's name box as the member types (core memberNameLine, the web's too; sweep B20): what the
+    // node would refuse (too short, too long, an invite or a web address), else whether this community says the name is
+    // free, asked once the field rests and only while the editor is open. The name it holds is left alone.
+    const nameAvailability = useNameAvailability(editCallsign, knownCallsignRef.current, identity, mode === 'profile');
+    const nameLine = memberNameLine(editCallsign, knownCallsignRef.current, nameAvailability);
 
     // Reads the profile from whichever node we are currently anchored to. `getDb()` is
     // keyed on `beanpool_anchor_url`, so this always resolves against the active node's
@@ -1307,6 +1319,13 @@ export default function SettingsScreen() {
         const notAName = renames ? notANameIn(newCallsign) : null;
         if (notAName) {
             Alert.alert(t('Error'), t(NAME_BOX_WORDS[notAName]));
+            return;
+        }
+        // The rest the line under the box says the node would refuse: too long, or held by another member here. A check
+        // still out, or one that could not answer, holds nothing back (core memberNameLine).
+        const refusedName = renames ? memberNameLine(newCallsign, knownCallsign, nameAvailability) : null;
+        if (refusedName?.blocksSave) {
+            Alert.alert(t('Error'), refusedName.text);
             return;
         }
         profileLoadSeqRef.current++;
@@ -2661,9 +2680,18 @@ export default function SettingsScreen() {
                         style={styles.input}
                         value={editCallsign}
                         onChangeText={(v) => { editedRef.current.callsign = true; setEditCallsign(v); }}
-                        maxLength={32}
+                        maxLength={MEMBER_NAME_MAX}
                         accessibilityLabel={t("Callsign")}
                     />
+                    {nameLine ? (
+                        <Text
+                            testID="name-line"
+                            accessibilityLiveRegion="polite"
+                            style={[styles.nameLine, nameLine.tone === 'refused' ? styles.nameLineRefused : nameLine.tone === 'ok' ? styles.nameLineOk : styles.nameLineQuiet]}
+                        >
+                            {nameLine.text}
+                        </Text>
+                    ) : null}
 
                     <Text style={styles.label}>{t("BIO")}</Text>
                     <TextInput

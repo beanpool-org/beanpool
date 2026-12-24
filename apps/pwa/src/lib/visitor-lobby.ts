@@ -59,7 +59,7 @@ export function visitorPriceText(post: Pick<MarketplacePost, 'price_c' | 'priceT
     const item = perItemOf(post);
     if (item) return perItemLine(item) ?? t(FREE_PRICE_WORDS.short);
     if (!post.price_c) return t(FREE_PRICE_WORDS.short);
-    // One English form for both ("1 Beans"), as the lobby always wrote it: the other languages get theirs. The figure is
+    // "1 Bean" for one, "Beans" for more; each language has its own forms. The figure is
     // whole hundredths, written as every figure is (formatHundredths); the plural form is read from its Beans.
     const n = post.price_c / 100;
     const shown = { n: formatHundredths(post.price_c) };

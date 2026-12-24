@@ -402,7 +402,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance, initialTab }
                         {[1, 2, 3, 5, 10].map(n => (
                             <View key={n} style={styles.qvRow2}>
                                 <Text style={styles.qvRowVotes}>{tn(n, '{n} vote', '{n} votes')}</Text>
-                                {/* English writes one form for both, as it always has. */}
+                                {/* "1 credit" for one, "credits" for more; a language with more forms has them. */}
                                 <Text style={styles.qvRowCost}>{tn(n * n, '{n} credit', '{n} credits')}</Text>
                             </View>
                         ))}

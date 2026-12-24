@@ -355,7 +355,7 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
                                     ]}
                                     accessibilityRole="button"
                                     accessibilityState={{ selected: days === choice }}
-                                    // English writes one form for both, as it always has (3, 7, 14, 30 or 90).
+                                    // "1 Day" would be the singular; the choices are 3, 7, 14, 30 or 90, so it reads "Days".
                                     accessibilityLabel={days === choice ? tn(choice, '{n} Day duration, selected', '{n} Days duration, selected') : tn(choice, '{n} Day duration', '{n} Days duration')}
                                 >
                                     <Text

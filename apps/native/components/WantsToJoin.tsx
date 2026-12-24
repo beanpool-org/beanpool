@@ -31,7 +31,7 @@ const KNOCK_WORDS = {
  */
 function requestMeta(r: JoinRequest): string {
     const days = joinRequestAge(r);
-    // English writes one form for both; the count is 2 or more here.
+    // The count is 2 or more here (today and yesterday have their own words), so it reads "days".
     const when = days === null ? '' : days === 0 ? t('Asked today') : days === 1 ? t('Asked yesterday') : tn(days, 'Asked {n} day ago', 'Asked {n} days ago');
     const from = r.fromNode ? t('from {node}', { node: r.fromNode }) : t('from the BeanPool app');
     return [when, from].filter(Boolean).join(' · ');

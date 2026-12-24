@@ -644,7 +644,7 @@ export default function TreasuryDetailScreen() {
         const days = deadlineDaysRemaining(deadline);
         if (days < 0) return { text: t('Expired'), expired: true };
         if (days === 0) return { text: t('Ends today'), expired: false };
-        // English has always said "days" for every count.
+        // "1 day left" for one, "days" for more.
         return { text: tn(days, '{n} day left', '{n} days left'), expired: false };
     };
 

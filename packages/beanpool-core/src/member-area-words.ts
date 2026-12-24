@@ -108,3 +108,14 @@ export function placelessListingNote(byArea: boolean, area: { lat: number; lng: 
     if (!byArea || area === undefined) return null;
     return area === null ? PLACELESS_NO_AREA_NOTE : PLACELESS_AT_AREA_NOTE;
 }
+
+const PLACELESS_NOTES = { atArea: PLACELESS_AT_AREA_NOTE, noArea: PLACELESS_NO_AREA_NOTE } as const;
+
+/**
+ * The same note as a form shows it, in the member's language, or null: both apps' poll forms draw it from here (the web
+ * showed the key itself, so English for everyone, until B18 r3). A table read, so the words tooling follows it.
+ */
+export function placelessListingNoteText(byArea: boolean, area: { lat: number; lng: number } | null | undefined): string | null {
+    if (!byArea || area === undefined) return null;
+    return t(PLACELESS_NOTES[area === null ? 'noArea' : 'atArea']);
+}

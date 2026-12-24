@@ -35,7 +35,7 @@ import { palette } from '../constants/colors';
 import { useIdentity } from '../app/IdentityContext';
 import { createPost, getPollNextStart, isOwnerOrAdminHere } from '../utils/db';
 import { pageSheetTopInset } from '../utils/modal-safe-area';
-import { placelessListingNote, POLL_DAYS_DEFAULT, pollDayChoices, pollOtherLines, pollWeekNotice, t, tn, type PollDays } from '@beanpool/core';
+import { placelessListingNoteText, POLL_DAYS_DEFAULT, pollDayChoices, pollOtherLines, pollWeekNotice, t, tn, type PollDays } from '@beanpool/core';
 import { useNodeProfile } from '../utils/use-node-profile';
 import { nearbyListingsOn, useMyArea } from '../utils/member-area';
 import { signedRequestWords } from './signed-request-lines';
@@ -82,7 +82,7 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
     const nodeProfile = useNodeProfile();
     const nodeHasOther = nodeProfile?.features?.pollOther === true;
     const byArea = nearbyListingsOn(nodeProfile?.features);
-    const placelessNote = placelessListingNote(byArea, useMyArea(visible && byArea, identity));
+    const placelessNote = placelessListingNoteText(byArea, useMyArea(visible && byArea, identity));
     // A member starts one community poll a week: asked each time the form opens, so a member who can't yet reads the day before typing a
     // word. Nothing is held back while it is asked, or when the node can't say (an older node, offline): the node checks at Create.
     const [waitUntil, setWaitUntil] = useState<number | null>(null);
@@ -407,7 +407,7 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
                             </Pressable>
                         )}
                         {placelessNote && (
-                            <Text style={styles.openVoteHint} testID="poll-placeless-note" accessibilityLiveRegion="polite">{t('📍 {note}', { note: t(placelessNote) })}</Text>
+                            <Text style={styles.openVoteHint} testID="poll-placeless-note" accessibilityLiveRegion="polite">{t('📍 {note}', { note: placelessNote })}</Text>
                         )}
                     </ScrollView>
                     )}

@@ -10,7 +10,7 @@
  */
 
 import { offerNeedSubmit } from '../lib/offer-need-submit';
-import { placelessListingNote, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
+import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
 import { POST_TYPE_LINES, upperCase, feeOf, formatHundredths, parseHundredths } from '@beanpool/core';
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
@@ -415,7 +415,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // poll is shown there, or, to an author with none, that members nearby won't see it in their list.
     const nearbyLimits = useNearbyLimits(!!identity && showNewPost && newPostType === 'poll');
     const pollAuthorArea = useMyArea(showNewPost && newPostType === 'poll' && nearbyLimits !== null);
-    const pollPlacelessNote = placelessListingNote(nearbyLimits !== null, pollAuthorArea);
+    const pollPlacelessNote = placelessListingNoteText(nearbyLimits !== null, pollAuthorArea);
     // A member starts one poll a week for the whole community: asked each time the Poll choice is open, so a member who can't yet
     // reads the day in place of the form (nothing is held back while it is asked, or where the node can't say; the node checks at
     // Create). A poll for one of the member's groups is not held to the week, so the notice stands only while the audience is

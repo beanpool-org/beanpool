@@ -406,6 +406,31 @@ export function extractFromSource(file, text) {
         return true;
     };
 
+    /** Collect `node` when it is a words call; true when it is one. */
+    const recordWordsCall = (node) => {
+        const fn = wordsFn(node.expression);
+        if (!fn) return false;
+        const concatenated = isFragment(node, isPlus);
+        const args = node.arguments;
+        const fromTable = (a) => { const e = unwrap(a); return !!e && (ts.isPropertyAccessExpression(e) || ts.isElementAccessExpression(e)); };
+        // t(KINDS[kind].body) takes a word() key; tn(n, line.key.one, line.key.other) the two keys of a wordn() pair.
+        const keyed = fn === 't' ? fromTable(args[0]) : fn === 'tn' && fromTable(args[1]) && fromTable(args[2]);
+        const call = fn === 'tn'
+            ? { fn, text: lit(args[1]), other: lit(args[2]), concatenated, at: at(node) }
+            : fn === 'wordn'
+                ? { fn, text: lit(args[0]), other: lit(args[1]), concatenated, at: at(node) }
+                : { fn, text: lit(args[0]), context: lit(args[fn === 'word' ? 1 : 2]) ?? undefined, concatenated, at: at(node) };
+        if (keyed) call.keyed = true;
+        if (isModuleLevel(node)) call.moduleLevel = true;
+        calls.push(call);
+        return true;
+    };
+    /** Inside a words call's arguments: only the words calls nested there (their strings are translated, not counted). */
+    const visitNested = (node) => {
+        if (ts.isCallExpression(node)) recordWordsCall(node);
+        ts.forEachChild(node, visitNested);
+    };
+
     const visit = (node) => {
         if (ts.isIdentifier(node)) {
             const sink = sinkOf(node, sf);
@@ -423,22 +448,11 @@ export function extractFromSource(file, text) {
             }
         }
         if (ts.isCallExpression(node)) {
-            const fn = wordsFn(node.expression);
-            if (fn) {
-                const concatenated = isFragment(node, isPlus);
-                const args = node.arguments;
-                const fromTable = (a) => { const e = unwrap(a); return !!e && (ts.isPropertyAccessExpression(e) || ts.isElementAccessExpression(e)); };
-                // t(KINDS[kind].body) takes a word() key; tn(n, line.key.one, line.key.other) the two keys of a wordn() pair.
-                const keyed = fn === 't' ? fromTable(args[0]) : fn === 'tn' && fromTable(args[1]) && fromTable(args[2]);
-                const call = fn === 'tn'
-                    ? { fn, text: lit(args[1]), other: lit(args[2]), concatenated, at: at(node) }
-                    : fn === 'wordn'
-                        ? { fn, text: lit(args[0]), other: lit(args[1]), concatenated, at: at(node) }
-                        : { fn, text: lit(args[0]), context: lit(args[fn === 'word' ? 1 : 2]) ?? undefined, concatenated, at: at(node) };
-                if (keyed) call.keyed = true;
-                if (isModuleLevel(node)) call.moduleLevel = true;
-                calls.push(call);
-                return; // what is inside t() is translated, not counted
+            if (recordWordsCall(node)) {
+                // What is inside t() is translated, not counted; but a words call in its values (t('Void: {reason}',
+                // { reason: r || t('Subject no longer exists') })) is a sentence of its own, and is collected (B18 r3).
+                for (const a of node.arguments) visitNested(a);
+                return;
             }
             const callee = calleeText(node.expression);
             if (callee && LOG_CALL.test(callee)) return;

@@ -333,11 +333,9 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                                                     @{p.callsign}
                                                 </div>
                                                 <div className="text-nature-500 dark:text-nature-400 mt-0.5">
-                                                    {t('{amount} Beans{raised} · {source}', {
-                                                        amount: formatHundredths(p.amount_c),
-                                                        raised: p.raised ? t(' (raised)') : '',
-                                                        source: p.byInvite ? t('by invite') : t('from profile'),
-                                                    })}
+                                                    {p.raised
+                                                        ? t('{amount} Beans (raised) · {source}', { amount: formatHundredths(p.amount_c), source: p.byInvite ? t('by invite') : t('from profile') })
+                                                        : t('{amount} Beans · {source}', { amount: formatHundredths(p.amount_c), source: p.byInvite ? t('by invite') : t('from profile') })}
                                                 </div>
                                             </div>
                                             <div className="text-right">

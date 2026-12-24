@@ -2908,6 +2908,15 @@
   "Payment of Beans released to the provider.": "Pembayaran kacang dilepaskan ke penyedia.",
   "Payment of Beans released to you.": "Pembayaran kacang dilepaskan kepadamu.",
   "Trust hold cancelled and funds refunded.": "Penahanan jaminan dibatalkan dan dana dikembalikan.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "other": "{n} kacang disimpan dalam jaminan."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "other": "Pembayaran sebesar {n} kacang dilepaskan kepadamu."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "other": "Pembayaran sebesar {n} kacang dilepaskan ke penyedia."
+  },
   "A project's deadline can't be in the past.": "Tenggat sebuah proyek tidak boleh di masa lalu.",
   "A project's deadline can be at most {n} days away.": "Tenggat sebuah proyek paling lama {n} hari dari sekarang."
 }

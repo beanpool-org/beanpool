@@ -3038,6 +3038,18 @@
   "Payment of Beans released to the provider.": "শিমের পেমেন্ট সেবাদাতাকে রিলিজ করা হয়েছে।",
   "Payment of Beans released to you.": "শিমের পেমেন্ট আপনাকে রিলিজ করা হয়েছে।",
   "Trust hold cancelled and funds refunded.": "আস্থার হেফাজত বাতিল করা হয়েছে এবং অর্থ ফেরত দেওয়া হয়েছে।",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n}টি শিম আস্থায় রাখা হয়েছে।",
+    "other": "{n}টি শিম আস্থায় রাখা হয়েছে।"
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "আপনাকে {n}টি শিমের পেমেন্ট রিলিজ করা হয়েছে।",
+    "other": "আপনাকে {n}টি শিমের পেমেন্ট রিলিজ করা হয়েছে।"
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "সেবাদাতাকে {n}টি শিমের পেমেন্ট রিলিজ করা হয়েছে।",
+    "other": "সেবাদাতাকে {n}টি শিমের পেমেন্ট রিলিজ করা হয়েছে।"
+  },
   "A project's deadline can't be in the past.": "একটি প্রকল্পের সময়সীমা অতীতে হতে পারে না।",
   "A project's deadline can be at most {n} days away.": "একটি প্রকল্পের সময়সীমা সর্বোচ্চ {n} দিন দূরে হতে পারে।"
 }

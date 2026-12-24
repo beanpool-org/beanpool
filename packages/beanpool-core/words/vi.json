@@ -2908,6 +2908,15 @@
   "Payment of Beans released to the provider.": "Khoản thanh toán bằng đậu đã được giải phóng cho bên cung cấp.",
   "Payment of Beans released to you.": "Khoản thanh toán bằng đậu đã được giải phóng cho bạn.",
   "Trust hold cancelled and funds refunded.": "Lệnh giữ uỷ thác đã bị hủy và tiền đã được hoàn lại.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "other": "{n} đậu được giữ uỷ thác."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "other": "Khoản thanh toán {n} đậu đã được giải phóng cho bạn."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "other": "Khoản thanh toán {n} đậu đã được giải phóng cho bên cung cấp."
+  },
   "A project's deadline can't be in the past.": "Hạn chót của dự án không thể ở trong quá khứ.",
   "A project's deadline can be at most {n} days away.": "Hạn chót của dự án chỉ được cách tối đa {n} ngày."
 }

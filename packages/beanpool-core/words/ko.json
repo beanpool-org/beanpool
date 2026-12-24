@@ -2908,6 +2908,15 @@
   "Payment of Beans released to the provider.": "제공자에게 콩 대금이 지급되었어요.",
   "Payment of Beans released to you.": "콩 대금이 나에게 지급되었어요.",
   "Trust hold cancelled and funds refunded.": "신뢰 보관이 취소되고 환불되었어요.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "other": "콩 {n}개가 안전하게 보관되었어요."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "other": "콩 {n}개 대금이 나에게 지급되었어요."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "other": "제공자에게 콩 {n}개 대금이 지급되었어요."
+  },
   "A project's deadline can't be in the past.": "프로젝트 마감일은 과거일 수 없어요.",
   "A project's deadline can be at most {n} days away.": "프로젝트 마감일은 최대 {n}일 뒤까지만 정할 수 있어요."
 }

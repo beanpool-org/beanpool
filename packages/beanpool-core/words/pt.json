@@ -3038,6 +3038,18 @@
   "Payment of Beans released to the provider.": "Pagamento de feijões liberado para o prestador.",
   "Payment of Beans released to you.": "Pagamento de feijões liberado para você.",
   "Trust hold cancelled and funds refunded.": "Retenção em custódia cancelada e valores reembolsados.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n} feijão retido em custódia.",
+    "other": "{n} feijões retidos em custódia."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "Pagamento de {n} feijão liberado para você.",
+    "other": "Pagamento de {n} feijões liberado para você."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "Pagamento de {n} feijão liberado para o prestador.",
+    "other": "Pagamento de {n} feijões liberado para o prestador."
+  },
   "A project's deadline can't be in the past.": "O prazo de um projeto não pode estar no passado.",
   "A project's deadline can be at most {n} days away.": "O prazo de um projeto pode ser de no máximo {n} dias a partir de hoje."
 }

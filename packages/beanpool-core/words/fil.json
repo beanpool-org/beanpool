@@ -3038,6 +3038,18 @@
   "Payment of Beans released to the provider.": "Pagbabayad ng munggo na na-release sa nagbigay.",
   "Payment of Beans released to you.": "Pagbabayad ng munggo na na-release sa iyo.",
   "Trust hold cancelled and funds refunded.": "Kinansela ang paghawak sa tiwala at naibalik ang pondo.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n} munggo na hawak sa tiwala.",
+    "other": "{n} munggo na hawak sa tiwala."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "Pagbabayad ng {n} munggo na na-release sa iyo.",
+    "other": "Pagbabayad ng {n} munggo na na-release sa iyo."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "Pagbabayad ng {n} munggo na na-release sa nagbigay.",
+    "other": "Pagbabayad ng {n} munggo na na-release sa nagbigay."
+  },
   "A project's deadline can't be in the past.": "Hindi puwedeng nasa nakaraan ang deadline ng isang proyekto.",
   "A project's deadline can be at most {n} days away.": "Ang deadline ng isang proyekto ay hindi hihigit sa {n} araw mula ngayon."
 }

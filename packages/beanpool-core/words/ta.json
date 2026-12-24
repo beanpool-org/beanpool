@@ -3038,6 +3038,18 @@
   "Payment of Beans released to the provider.": "பயறுகள் கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது.",
   "Payment of Beans released to you.": "பயறுகள் கட்டணம் உங்களுக்கு விடுவிக்கப்பட்டது.",
   "Trust hold cancelled and funds refunded.": "நம்பிக்கைப் பொறுப்பு ரத்து செய்யப்பட்டுத் தொகை திரும்ப வழங்கப்பட்டது.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n} பயறு நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளது.",
+    "other": "{n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "{n} பயறு கட்டணம் உங்களுக்கு விடுவிக்கப்பட்டது.",
+    "other": "{n} பயறுகள் கட்டணம் உங்களுக்கு விடுவிக்கப்பட்டது."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "{n} பயறு கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது.",
+    "other": "{n} பயறுகள் கட்டணம் வழங்குநருக்கு விடுவிக்கப்பட்டது."
+  },
   "A project's deadline can't be in the past.": "திட்டத்தின் காலக்கெடு கடந்த காலத்தில் இருக்கக் கூடாது.",
   "A project's deadline can be at most {n} days away.": "திட்டத்தின் காலக்கெடு அதிகபட்சம் {n} நாட்கள் தொலைவில் இருக்கலாம்."
 }

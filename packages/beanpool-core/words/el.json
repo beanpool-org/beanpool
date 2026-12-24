@@ -3038,6 +3038,18 @@
   "Payment of Beans released to the provider.": "Η πληρωμή φασολιών αποδεσμεύτηκε στον πάροχο.",
   "Payment of Beans released to you.": "Η πληρωμή φασολιών αποδεσμεύτηκε σε εσάς.",
   "Trust hold cancelled and funds refunded.": "Η δέσμευση καταπιστεύματος ακυρώθηκε και τα κεφάλαια επιστράφηκαν.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n} φασόλι σε καταπίστευμα.",
+    "other": "{n} φασόλια σε καταπίστευμα."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "Η πληρωμή {n} φασολιού αποδεσμεύτηκε σε εσάς.",
+    "other": "Η πληρωμή {n} φασολιών αποδεσμεύτηκε σε εσάς."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "Η πληρωμή {n} φασολιού αποδεσμεύτηκε στον πάροχο.",
+    "other": "Η πληρωμή {n} φασολιών αποδεσμεύτηκε στον πάροχο."
+  },
   "A project's deadline can't be in the past.": "Η προθεσμία ενός έργου δεν μπορεί να είναι στο παρελθόν.",
   "A project's deadline can be at most {n} days away.": "Η προθεσμία ενός έργου μπορεί να απέχει το πολύ {n} ημέρες."
 }

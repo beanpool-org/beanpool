@@ -3298,6 +3298,24 @@
   "Payment of Beans released to the provider.": "Оплату бобами переказано виконавцю.",
   "Payment of Beans released to you.": "Оплату бобами переказано вам.",
   "Trust hold cancelled and funds refunded.": "Трастове утримання скасовано, а кошти повернуто.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n} боб утримується в трасті.",
+    "few": "{n} боби утримуються в трасті.",
+    "many": "{n} бобів утримується в трасті.",
+    "other": "{n} бобів утримується в трасті."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "Оплату на {n} боб переказано вам.",
+    "few": "Оплату на {n} боби переказано вам.",
+    "many": "Оплату на {n} бобів переказано вам.",
+    "other": "Оплату на {n} бобів переказано вам."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "Оплату на {n} боб переказано виконавцю.",
+    "few": "Оплату на {n} боби переказано виконавцю.",
+    "many": "Оплату на {n} бобів переказано виконавцю.",
+    "other": "Оплату на {n} бобів переказано виконавцю."
+  },
   "A project's deadline can't be in the past.": "Строк проєкту не може бути в минулому.",
   "A project's deadline can be at most {n} days away.": "Строк проєкту може бути не далі ніж через {n} днів."
 }

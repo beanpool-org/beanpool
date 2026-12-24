@@ -3038,6 +3038,18 @@
   "Payment of Beans released to the provider.": "پھلیوں کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔",
   "Payment of Beans released to you.": "پھلیوں کی ادائیگی آپ کو جاری کر دی گئی۔",
   "Trust hold cancelled and funds refunded.": "امانت ہولڈ منسوخ کر دیا گیا اور رقم واپس کر دی گئی۔",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n} پھلی امانت میں محفوظ ہے۔",
+    "other": "{n} پھلیاں امانت میں محفوظ ہیں۔"
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "{n} پھلی کی ادائیگی آپ کو جاری کر دی گئی۔",
+    "other": "{n} پھلیوں کی ادائیگی آپ کو جاری کر دی گئی۔"
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "{n} پھلی کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔",
+    "other": "{n} پھلیوں کی ادائیگی فراہم کنندہ کو جاری کر دی گئی۔"
+  },
   "A project's deadline can't be in the past.": "پروجیکٹ کی آخری تاریخ ماضی میں نہیں ہو سکتی۔",
   "A project's deadline can be at most {n} days away.": "پروجیکٹ کی آخری تاریخ زیادہ سے زیادہ {n} دن دور ہو سکتی ہے۔"
 }

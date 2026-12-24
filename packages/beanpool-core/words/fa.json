@@ -3038,6 +3038,18 @@
   "Payment of Beans released to the provider.": "پرداخت لوبیا به ارائه‌دهنده آزاد شد.",
   "Payment of Beans released to you.": "پرداخت لوبیا به شما آزاد شد.",
   "Trust hold cancelled and funds refunded.": "نگهداری در امانت لغو شد و موجودی بازگردانده شد.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n} لوبیا در امانت نگهداری می‌شود.",
+    "other": "{n} لوبیا در امانت نگهداری می‌شود."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "پرداخت {n} لوبیا به شما آزاد شد.",
+    "other": "پرداخت {n} لوبیا به شما آزاد شد."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "پرداخت {n} لوبیا به ارائه‌دهنده آزاد شد.",
+    "other": "پرداخت {n} لوبیا به ارائه‌دهنده آزاد شد."
+  },
   "A project's deadline can't be in the past.": "مهلت یک پروژه نمی‌تواند در گذشته باشد.",
   "A project's deadline can be at most {n} days away.": "مهلت یک پروژه حداکثر می‌تواند {n} روز آینده باشد."
 }

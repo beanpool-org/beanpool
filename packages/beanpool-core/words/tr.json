@@ -3038,6 +3038,18 @@
   "Payment of Beans released to the provider.": "Fasulye ödemesi sağlayıcıya aktarıldı.",
   "Payment of Beans released to you.": "Fasulye ödemesi size aktarıldı.",
   "Trust hold cancelled and funds refunded.": "Güvence iptal edildi ve bakiye iade edildi.",
+  "{n} Bean held in trust.|{n} Beans held in trust.": {
+    "one": "{n} fasulye güvencede tutuluyor.",
+    "other": "{n} fasulye güvencede tutuluyor."
+  },
+  "Payment of {n} Bean released to you.|Payment of {n} Beans released to you.": {
+    "one": "{n} fasulye ödemesi size aktarıldı.",
+    "other": "{n} fasulye ödemesi size aktarıldı."
+  },
+  "Payment of {n} Bean released to the provider.|Payment of {n} Beans released to the provider.": {
+    "one": "{n} fasulye ödemesi sağlayıcıya aktarıldı.",
+    "other": "{n} fasulye ödemesi sağlayıcıya aktarıldı."
+  },
   "A project's deadline can't be in the past.": "Bir projenin son tarihi geçmişte olamaz.",
   "A project's deadline can be at most {n} days away.": "Bir projenin son tarihi en fazla {n} gün sonra olabilir."
 }

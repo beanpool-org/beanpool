@@ -7,13 +7,20 @@
  * Each table runs in English (the exact sentence) and in the pseudo-locale, where any letter outside a pseudo bracket
  * that isn't someone's own words is a sentence that bypassed t().
  */
+import { readFileSync } from 'node:fs';
 import { afterEach, describe, expect, it } from 'vitest';
 import {
     ARCHETYPES,
     DEAL_LINE_FIELDS,
+    DEAL_LINE_TYPES,
     DEFAULT_PRICING_CATALOG,
+    LANGS,
     PSEUDO_LANG,
     dealChatLine,
+    formatHundredths,
+    pluralCategory,
+    pluralKey,
+    type Catalog,
     decisionShownTitle,
     decisionShownWords,
     forgiveDebtDecisionWords,
@@ -89,6 +96,54 @@ describe('a deal line in its chat is drawn from its type and data (T5)', () => {
 
     it('a type it does not draw is left to the caller', () => {
         for (const type of ['STANDING_DEAL', 'BILL', 'member_joined', '', null, undefined]) expect(dealChatLine(type, { amount_c: 500 }, ME)).toBeNull();
+    });
+});
+
+describe('one Bean, 2.5 Beans and no figure: every deal line type says its count as #3457 made the web say it', () => {
+    // #3457 gave the web's inline copies true singulars ('1 Bean held in trust.'); the lines moved here, so here they are, for
+    // the web's chat and Home card and the phone's Home card alike (the phone's chat matches its English back to the same
+    // pairs: apps/native utils/chat-line-words.ts, held to these lines by its own test).
+    // [what, systemType, the line's data without its figure, its plural pair (null: no count in it), at 1, at 2.5, no figure]
+    const SETTLED = 'Ada settled the dispute: the Beans were split half and half.';
+    const rows: Array<[string, string, Record<string, unknown>, [string, string] | null, string, string, string]> = [
+        ['held in trust', 'ESCROW_FUNDED', {}, ['{n} Bean held in trust.', '{n} Beans held in trust.'],
+            '1 Bean held in trust.', '2.50 Beans held in trust.', 'Beans held in trust.'],
+        ['released, read by the provider', 'ESCROW_RELEASED', { sellerPubkey: ME }, ['Payment of {n} Bean released to you.', 'Payment of {n} Beans released to you.'],
+            'Payment of 1 Bean released to you.', 'Payment of 2.50 Beans released to you.', 'Payment of Beans released to you.'],
+        ['released, read by the buyer', 'ESCROW_RELEASED', { sellerPubkey: OTHER }, ['Payment of {n} Bean released to the provider.', 'Payment of {n} Beans released to the provider.'],
+            'Payment of 1 Bean released to the provider.', 'Payment of 2.50 Beans released to the provider.', 'Payment of Beans released to the provider.'],
+        ['cancelled', 'ESCROW_CANCELLED', {}, null,
+            'Trust hold cancelled and funds refunded.', 'Trust hold cancelled and funds refunded.', 'Trust hold cancelled and funds refunded.'],
+        ['a settled dispute', 'ESCROW_DISPUTE_RESOLVED', { resolution: 'split', resolvedByName: 'Ada' }, null, SETTLED, SETTLED, SETTLED],
+    ];
+    const coreCatalog = (lang: string) => JSON.parse(readFileSync(new URL(`../../words/${lang}.json`, import.meta.url), 'utf8')) as Catalog;
+
+    it('the table walks every deal line type', () => {
+        expect([...new Set(rows.map(r => r[1]))].sort()).toEqual([...DEAL_LINE_TYPES].sort());
+    });
+
+    it.each(rows)('%s: in English, 1 Bean, 2.50 Beans and no figure', (_what, type, data, _pair, one, twoAndHalf, none) => {
+        expect(dealChatLine(type, { ...data, amount_c: 100 }, ME)).toBe(one);
+        expect(dealChatLine(type, JSON.stringify({ ...data, amount_c: 250 }), ME)).toBe(twoAndHalf);
+        expect(dealChatLine(type, data, ME)).toBe(none);
+    });
+
+    // Core's own catalogs carry each pair (the web's and the phone's carry it too, for the lines they still write themselves):
+    // at 1 and at 2.5 the form each language's plural rule picks, from core's catalog alone, the figure in its own digits.
+    it.each(rows.filter(r => r[3] !== null))('%s: in every language, from core\'s own catalog, the form its count needs', (_what, type, data, pair) => {
+        const key = pluralKey(pair![0], pair![1]);
+        for (const lang of LANGS.filter(l => l !== 'en')) {
+            const catalog = coreCatalog(lang);
+            const forms = catalog[key] as Record<string, string> | undefined;
+            expect(forms, `${lang}: ${key}`).toBeTypeOf('object');
+            // The pair #3457 moved away from (the plural written twice) is gone, so no translation waits under a key nothing reads.
+            expect(Object.prototype.hasOwnProperty.call(catalog, pluralKey(pair![1], pair![1])), lang).toBe(false);
+            setLanguage(lang, [catalog]);
+            for (const c of [100, 250]) {
+                const form = forms![pluralCategory(lang, c / 100)] ?? forms!.other;
+                expect(dealChatLine(type, { ...data, amount_c: c }, ME), `${lang} ${c}`).toBe(form.replace('{n}', formatHundredths(c, lang)));
+            }
+        }
     });
 });
 

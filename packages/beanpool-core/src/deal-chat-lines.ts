@@ -87,13 +87,13 @@ export function dealChatLine(systemType: string | null | undefined, metadata: un
     const sum = isHundredths(c) && c > 0 ? { n: c / 100, values: { n: formatHundredths(c) } } : null;
     switch (systemType as DealLineType) {
         case 'ESCROW_FUNDED':
-            return sum ? tn(sum.n, '{n} Beans held in trust.', '{n} Beans held in trust.', sum.values) : t('Beans held in trust.');
+            return sum ? tn(sum.n, '{n} Bean held in trust.', '{n} Beans held in trust.', sum.values) : t('Beans held in trust.');
         case 'ESCROW_RELEASED': {
             const provider = textOf(meta.sellerPubkey) ?? textOf(seller);
             if (!!me && provider === me) {
-                return sum ? tn(sum.n, 'Payment of {n} Beans released to you.', 'Payment of {n} Beans released to you.', sum.values) : t('Payment of Beans released to you.');
+                return sum ? tn(sum.n, 'Payment of {n} Bean released to you.', 'Payment of {n} Beans released to you.', sum.values) : t('Payment of Beans released to you.');
             }
-            return sum ? tn(sum.n, 'Payment of {n} Beans released to the provider.', 'Payment of {n} Beans released to the provider.', sum.values) : t('Payment of Beans released to the provider.');
+            return sum ? tn(sum.n, 'Payment of {n} Bean released to the provider.', 'Payment of {n} Beans released to the provider.', sum.values) : t('Payment of Beans released to the provider.');
         }
         case 'ESCROW_CANCELLED':
             return t('Trust hold cancelled and funds refunded.');

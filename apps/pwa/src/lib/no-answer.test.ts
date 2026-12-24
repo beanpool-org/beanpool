@@ -69,15 +69,16 @@ const ROWS: Row[] = [
 async function outcomeOf(row: Row): Promise<Outcome> {
     fetchMock.mockImplementation((_url: string, init: RequestInit) => row.fetch(init));
     const controller = new AbortController();
-    let settled: { ok: true; value: unknown } | { ok: false; error: unknown } | null = null;
+    type Settled = { ok: true; value: unknown } | { ok: false; error: unknown };
+    const box: { settled: Settled | null } = { settled: null };
     request(row.method, '/api/anything', row.method === 'POST' ? { a: 1 } : undefined, controller.signal)
-        .then((value) => { settled = { ok: true, value }; }, (error) => { settled = { ok: false, error }; });
+        .then((value) => { box.settled = { ok: true, value }; }, (error) => { box.settled = { ok: false, error }; });
     if (row.abort) {
         await vi.advanceTimersByTimeAsync(10);
         controller.abort();
     }
     await vi.advanceTimersByTimeAsync(row.after ?? 10);
-    const done = settled as typeof settled;
+    const done = box.settled;
     if (!done) return { kind: 'still-waiting' };
     if (done.ok) return { kind: 'value', value: done.value };
     const e = done.error as { name?: string; message?: string; status?: number; offline?: boolean };

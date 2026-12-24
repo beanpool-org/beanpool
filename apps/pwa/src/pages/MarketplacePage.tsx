@@ -4596,7 +4596,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 // The whole Market, under no search, filter or picked distance: where the stamp is taken and the line may show.
                 const seenEligible = !visitor && !narrowed && searchResults === null && near?.from !== 'setting';
                 if (seenEligible) newestOnScreen.current = newestListed(unpinnedFiltered, orderNow) ?? newestOnScreen.current;
-                const examples = showExampleListings({ on: examplesOn, narrowed, failed: !!error, realInView: fillPending ? FILL_BELOW : filtered.length + fillRows.length })
+                const examples = showExampleListings({ on: examplesOn, narrowed, failed: !!error || !!loadError, realInView: fillPending ? FILL_BELOW : filtered.length + fillRows.length })
                     ? <ExampleListings narrow={narrowColumn} />
                     : null;
 

@@ -17,8 +17,11 @@ import { Modal, StatusBar, type ModalProps } from 'react-native';
  * flush sends the light style to the phone before React even draws the Modal (React's render is a later task), so the dialog
  * copies light icons. Closing (or unmounting) takes the entry off, so the screen under it reads its own bar again.
  * status-bar-every-screen.test.ts holds every dark Modal in the app to this.
+ *
+ * Android's Back reaches a Modal only through onRequestClose (it is its own window), so the type asks for it: without one, Back
+ * did nothing while the Modal showed (sweep 23 Dec, A3; utils/__tests__/android-back-table.test.ts holds every Modal to it).
  */
-export function LightBarModal({ visible = true, ...props }: ModalProps) {
+export function LightBarModal({ visible = true, ...props }: ModalProps & Required<Pick<ModalProps, 'onRequestClose'>>) {
     const [shown, setShown] = useState(false);
     useEffect(() => {
         if (!visible) {

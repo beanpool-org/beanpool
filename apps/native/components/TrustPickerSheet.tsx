@@ -30,7 +30,7 @@ interface TrustPickerSheetProps {
 export function TrustPickerSheet({ visible, selected, onSelect, onClose }: TrustPickerSheetProps) {
     const styles = useStyles(makeStyles);
     return (
-        <Modal visible={visible} transparent animationType="slide">
+        <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
             <Pressable style={styles.overlay} accessibilityRole="button" accessibilityLabel={t('Close')} onPress={onClose}>
                 <Pressable style={styles.sheet} accessibilityRole="button" onPress={e => e.stopPropagation()}>
                     {/* Handle bar */}

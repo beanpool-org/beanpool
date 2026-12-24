@@ -40,6 +40,8 @@ import { inSyncWith, remoteStatsFrom, type RemoteStats } from '../../utils/share
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
+import { settingsBack, type SettingsMode, type WipeStep } from '../../utils/in-screen-back';
+import { useInScreenBack } from '../../utils/use-in-screen-back';
 import { communitySwitched } from '../../utils/community-switch';
 import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
 import Constants from 'expo-constants';
@@ -328,7 +330,7 @@ export default function SettingsScreen() {
         // ─── Archetype Card ───
     }));
 
-    const [mode, setMode] = useState<'menu' | 'profile' | 'seed' | 'advanced' | 'wipe' | 'notifications' | 'diagnostics' | 'protection' | 'chatMemory' | 'copyProfile'>('menu');
+    const [mode, setMode] = useState<SettingsMode>('menu');
 
     // --- Protection state ---
     const [protectionResult, setProtectionResult] = useState<KeeperEnrolmentResult | null>(null);
@@ -1027,7 +1029,11 @@ export default function SettingsScreen() {
     const [ownerless, setOwnerless] = useState<OwnerlessServer | null>(null);
     const [changeConfirm, setChangeConfirm] = useState('');
     const [wipeConfirm, setWipeConfirm] = useState('');
-    const [wipeType, setWipeType] = useState<'options' | 'local' | 'purge'>('options');
+    const [wipeType, setWipeType] = useState<WipeStep>('options');
+    // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or from
+    // a delete or sign-out confirmation its two choices (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
+    const backStep = settingsBack({ mode, wipeType });
+    useInScreenBack(backStep ? () => { setMode(backStep.mode); setWipeType(backStep.wipeType); } : null);
     const [purgeConfirm, setPurgeConfirm] = useState('');
     // What Permanently Delete Account does on this phone (delete-here.ts): the other saved communities are asked as the
     // member opens it, so the screen and its confirmation say whether the key stays. Null while they are asked.
@@ -3663,7 +3669,8 @@ export default function SettingsScreen() {
             />
 
             {/* Step-by-Step Database Resync Progress Modal */}
-            <Modal visible={resyncModalVisible} transparent animationType="fade">
+            {/* Android's Back waits: the rebuild closes this itself when it ends, and it asks the member not to close the app. */}
+            <Modal visible={resyncModalVisible} transparent animationType="fade" onRequestClose={() => { /* stays until the rebuild ends */ }}>
                 <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.75)', justifyContent: 'center', alignItems: 'center', padding: 24 }}>
                     <View style={{ width: '100%', maxWidth: 340, backgroundColor: theme === 'dark' ? colors.surface.card : '#ffffff', borderRadius: 20, padding: 24, alignItems: 'center', borderWidth: 1, borderColor: colors.border.default, elevation: 10 }}>
                         <ActivityIndicator size="large" color={colors.brand.primary} style={{ marginBottom: 16 }} />

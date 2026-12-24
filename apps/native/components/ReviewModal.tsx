@@ -88,8 +88,9 @@ export function ReviewModal({ visible, txId, targetPubkey, targetCallsign, onClo
         }
     };
 
+    // Android's Back is Skip: closes it, except while the review is being sent (Skip is off then too).
     return (
-        <Modal visible={visible} transparent animationType="slide">
+        <Modal visible={visible} transparent animationType="slide" onRequestClose={() => { if (!submitting) onClose(); }}>
             <KeyboardAvoidingView
                 style={styles.overlay}
                 behavior="padding"

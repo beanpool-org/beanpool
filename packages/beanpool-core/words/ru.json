@@ -3308,5 +3308,7 @@
     "other": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться."
   },
   "Share one thing you could offer first. Then ask for anything.": "Сначала поделитесь чем-то одним, что вы могли бы предложить. Потом просите о чём угодно.",
-  "Not now": "Не сейчас"
+  "Not now": "Не сейчас",
+  "A project's deadline can't be in the past.": "Срок проекта не может быть в прошлом.",
+  "A project's deadline can be at most {n} days away.": "Срок проекта может быть не более чем через {n} дней."
 }

@@ -2912,5 +2912,7 @@
     "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
   },
   "Share one thing you could offer first. Then ask for anything.": "先分享一件你可以提供的事。然后想要什么都可以请求。",
-  "Not now": "暂不"
+  "Not now": "暂不",
+  "A project's deadline can't be in the past.": "项目的截止日期不能是过去的日期。",
+  "A project's deadline can be at most {n} days away.": "项目的截止日期最多只能在 {n} 天之后。"
 }

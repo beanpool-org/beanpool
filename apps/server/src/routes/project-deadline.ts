@@ -30,12 +30,12 @@ const DAY_MS = 1000 * 60 * 60 * 24;
 
 /**
  * How far before now a deadline may be and still be today for the member who sent it, in whatever time zone they are.
- * The server cannot know it, so "today" is today anywhere on Earth. The PWA's date field sends the chosen day as UTC
- * midnight (new Date('2026-10-09') is 2026-10-09T00:00:00.000Z), and so does a date alone; that day is still today at
- * UTC-12, the last place it ends, until 12:00 UTC the next day: 36 hours after that midnight. A date-time inside the
- * member's own day (the native picker) is never more than 25 hours old (a day with a clock change). So anything no
- * earlier than 36 hours before now is taken, and anything earlier is yesterday or before in every time zone. 24 hours
- * would not do: at 21:00 in New York (UTC-4) the PWA's "today" is already 25 hours old.
+ * The server cannot know it, so "today" is today anywhere on Earth. A date sent alone is read as UTC midnight
+ * (2026-10-09 is 2026-10-09T00:00:00.000Z); that day is still today at UTC-12, the last place it ends, until 12:00 UTC
+ * the next day: 36 hours after that midnight. Both apps send the start of the chosen day in the member's own zone (core
+ * project-form.ts projectDeadlineAt, sweep B16), which on that day is never more than 25 hours old (a day with a clock
+ * change). So anything no earlier than 36 hours before now is taken, and anything earlier is yesterday or before in every
+ * time zone. 24 hours would not do: at 21:00 in New York (UTC-4) a date alone for today is already 25 hours old.
  */
 const TODAY_ANYWHERE_MS = 36 * 60 * 60 * 1000;
 

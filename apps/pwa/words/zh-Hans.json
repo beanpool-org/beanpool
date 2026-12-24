@@ -1610,7 +1610,7 @@
   "Purple Bean": "紫色豆子",
   "Purpose / Description": "宗旨 / 描述",
   "Purpose Statement": "宗旨陈述",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "必须提供宗旨陈述（docs/the-commons.md §2.1）",
+  "Purpose statement is required": "必须提供宗旨陈述",
   "Put {name} on Home": "将 {name} 放到首页",
   "QR code to scan with BeanPool mobile app": "用 BeanPool 手机应用扫描的二维码",
   "Quadratic Voting": "二次方投票",

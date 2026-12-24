@@ -1,14 +1,15 @@
 /**
  * A pledge to a project past its deadline: refused over real HTTP before any money moves.
  *
- * A deadline is a day. The web sends UTC midnight at the start of the chosen day, the phone the chosen day at the time
- * its picker opened, and the node takes today's date (routes/project-deadline.ts). Pledges stop once that day is over:
- * from the moment the deadline badge says "Expired", a full day after the deadline's instant (core's isPastDeadline).
+ * A deadline is a day. Both apps send the instant the chosen day starts on the member's own calendar (core
+ * projectDeadlineAt), a date sent alone is read as UTC midnight, and the node takes today's date (routes/project-deadline.ts).
+ * Pledges stop once that day is over: from the moment the deadline badge says "Expired", a full day after the deadline's
+ * instant (core's isPastDeadline).
  *
  * Verifies:
  *  1. A pledge before the deadline is taken (200 OK), debits the backer, credits escrow, advances current_amount.
  *  2. On the end date pledges are still taken: a deadline an hour ago, and a project made with today's date exactly
- *     as the web sends it, through both doors.
+ *     as both apps send it, and as a date alone, through both doors.
  *  3. A pledge to a project whose deadline passed 25 hours ago is refused BEFORE any money moves:
  *     - POST /api/treasury/:treasury/pledge returns 409 { code: 'project_closed', error: "This project's deadline has passed: it takes no more pledges." }
  *     - POST /api/crowdfund/projects/:id/pledge returns 409 { code: 'project_closed', error: "This project's deadline has passed: it takes no more pledges." }
@@ -33,6 +34,7 @@ import { db } from './db/db.js';
 import { runLedgerAudit } from './engine/audit.js';
 import { SERVER_FAULT_TEXT } from './routes/member-error-text.js';
 import { setMemberPhoto } from '@beanpool/engine';
+import { localDay, projectDeadlineAt } from '@beanpool/core';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let BASE = '';
@@ -177,33 +179,42 @@ async function main(): Promise<void> {
             `${door} pledge on the end date moved 5 Beans from the backer to the project (backer ${before.backer} → ${after.backer}, raised ${before.raised} → ${after.raised})`);
     }
 
-    // ── 3b. A project made with today's date, exactly as the web sends it, takes pledges ─────
-    // ProjectsPage sends new Date(<the date field's day>).toISOString(): UTC midnight at the start of the day. Today's
-    // UTC date, so that midnight is always behind now (a date ahead of UTC's, east of it, would be in the future).
-    const creator2 = makeMember();
-    const webToday = new Date(new Date().toISOString().slice(0, 10)).toISOString();
-    const createdToday = await signedPost('/api/enterprise', {
-        name: 'Seed Swap',
-        purpose: 'Seeds for the spring',
-        lifecycle: 'bounded',
-        goalAmount_c: hc(100),
-        deadlineAt: webToday,
-    }, creator2);
-    assert(createdToday.status === 200, `project created with today's date as the web sends it, ${webToday} (status ${createdToday.status} ${createdToday.error ?? ''})`);
-    const todayId = createdToday.body?.publicKey as string;
-    const storedToday = (db.prepare('SELECT deadline_at FROM members WHERE public_key = ?').get(todayId) as any)?.deadline_at;
-    assert(storedToday === webToday, `its deadline is stored as sent (got ${storedToday})`);
-    for (const [door, path] of [
-        ['treasury', `/api/treasury/${todayId}/pledge`],
-        ['crowdfund', `/api/crowdfund/projects/${todayId}/pledge`],
-    ] as const) {
-        const before = moneyNow(backer.pubKeyHex, todayId);
-        const pledgeToday = await signedPost(path, { amount_c: hc(5), memo: `Pledge on the day it ends (${door})` }, backer);
-        assert(pledgeToday.status === 200 && pledgeToday.body?.success === true,
-            `${door} pledge to a project ending today is taken (got ${pledgeToday.status} ${pledgeToday.body?.code ?? ''})`);
-        const after = moneyNow(backer.pubKeyHex, todayId);
-        assert(before.backer - after.backer === hc(5) && after.escrow - before.escrow === hc(5) && after.raised - before.raised === hc(5),
-            `${door} pledge to a project ending today moved 5 Beans into its escrow (backer ${before.backer} → ${after.backer}, escrow ${before.escrow} → ${after.escrow})`);
+    // ── 3b. A project made with today's date takes pledges: as both apps send it, and as a date alone ─────
+    // Both apps send the start of the day picked on the member's own calendar (core projectDeadlineAt: the web's date field,
+    // the phone's picker; sweep B16, S13). An API client may send a date alone, read as UTC midnight: today's UTC date, so
+    // that midnight is always behind now (a date ahead of UTC's, east of it, would be in the future).
+    const todays: Array<[string, string]> = [
+        ['as both apps send it', projectDeadlineAt(localDay(new Date()))!],
+        ['as a date alone', new Date(new Date().toISOString().slice(0, 10)).toISOString()],
+    ];
+    // The first (both apps' project) is the one section 10 below turns back to.
+    let todayId = '';
+    for (const [how, sentToday] of todays) {
+        const creator2 = makeMember();
+        const createdToday = await signedPost('/api/enterprise', {
+            name: `Seed Swap ${how}`,
+            purpose: 'Seeds for the spring',
+            lifecycle: 'bounded',
+            goalAmount_c: hc(100),
+            deadlineAt: sentToday,
+        }, creator2);
+        assert(createdToday.status === 200, `project created with today's date ${how}, ${sentToday} (status ${createdToday.status} ${createdToday.error ?? ''})`);
+        const madeId = createdToday.body?.publicKey as string;
+        todayId ||= madeId;
+        const storedToday = (db.prepare('SELECT deadline_at FROM members WHERE public_key = ?').get(madeId) as any)?.deadline_at;
+        assert(storedToday === sentToday, `its deadline is stored as sent, ${how} (got ${storedToday})`);
+        for (const [door, path] of [
+            ['treasury', `/api/treasury/${madeId}/pledge`],
+            ['crowdfund', `/api/crowdfund/projects/${madeId}/pledge`],
+        ] as const) {
+            const before = moneyNow(backer.pubKeyHex, madeId);
+            const pledgeToday = await signedPost(path, { amount_c: hc(5), memo: `Pledge on the day it ends (${door}, ${how})` }, backer);
+            assert(pledgeToday.status === 200 && pledgeToday.body?.success === true,
+                `${door} pledge to a project ending today is taken, ${how} (got ${pledgeToday.status} ${pledgeToday.body?.code ?? ''})`);
+            const after = moneyNow(backer.pubKeyHex, madeId);
+            assert(before.backer - after.backer === hc(5) && after.escrow - before.escrow === hc(5) && after.raised - before.raised === hc(5),
+                `${door} pledge to a project ending today moved 5 Beans into its escrow, ${how} (backer ${before.backer} → ${after.backer}, escrow ${before.escrow} → ${after.escrow})`);
+        }
     }
 
     // ── 3c. Its end date over: the deadline's instant 25 hours ago ─────────────────────────────

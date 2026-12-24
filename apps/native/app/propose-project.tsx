@@ -16,7 +16,7 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { CurrencyDisplay } from '../components/CurrencyDisplay';
 import { palette } from '../constants/colors';
 import { useTheme, useStyles } from './ThemeContext';
-import { amountRefusalWords, formatDate, formatNumber, inCapitalsOf, isAmbiguousAmount, isHundredths, parseHundredths, t } from '@beanpool/core';
+import { DEFAULT_PROJECT_EXPIRY_DAYS, PROJECT_GOAL_MAX_CHARS, formatDate, formatNumber, inCapitalsOf, localDay, projectDeadlineAt, projectDeadlineRefusal, readProjectGoal, t } from '@beanpool/core';
 import { Sentence } from '../components/Sentence';
 import { signedRequestWords } from '../components/signed-request-lines';
 
@@ -75,7 +75,7 @@ export default function ProposeProjectModal() {
     const [validationToast, setValidationToast] = useState('');
     const keyboardVisible = useKeyboardState(s => s.isVisible);
 
-    const [maxExpiryDays, setMaxExpiryDays] = useState<number>(365);
+    const [maxExpiryDays, setMaxExpiryDays] = useState<number>(DEFAULT_PROJECT_EXPIRY_DAYS);
     useEffect(() => {
         AsyncStorage.getItem('beanpool_max_expiry_days').then(val => {
             if (val) setMaxExpiryDays(Number(val));
@@ -96,13 +96,15 @@ export default function ProposeProjectModal() {
         if (!lifecycle) errors.add('lifecycle');
         if (!title.trim() || title.trim().length < 2) errors.add('title');
         if (!description.trim()) errors.add('description');
-        // The goal in the language's decimal mark, to whole hundredths (core parseHundredths, never a float times 100): fr
-        // "12,5" is 1,250, not refused; "1.000", which could be a thousand, and a third decimal are refused in words that say so.
-        const goal = parseHundredths(goalAmount);
-        const goalValue = goal.ok ? goal.value : NaN;
-        if (lifecycle === 'bounded') {
-            if (!goalAmount.trim() || !isHundredths(goalValue) || goalValue <= 0) errors.add('goalAmount');
-        }
+        // The goal in the language's decimal mark, to whole hundredths, and the deadline as a day on the member's calendar,
+        // by the web's rule (core project-form.ts): fr "12,5" is 1,250, not refused; "1.000", which could be a thousand, and
+        // a third decimal are refused in words that say so.
+        const goal = readProjectGoal(goalAmount);
+        if (lifecycle === 'bounded' && !goal.ok) errors.add('goalAmount');
+        // The picker's Date carries the time of day it opened: only its day counts, sent as the start of that day here (S13).
+        const deadlineDay = lifecycle === 'bounded' && deadlineDate ? localDay(deadlineDate) : null;
+        const deadlineWhy = deadlineDay ? projectDeadlineRefusal(deadlineDay, maxExpiryDays) : null;
+        if (deadlineWhy) errors.add('deadline');
         setValidationErrors(errors);
         if (errors.size > 0) {
             if (errors.has('lifecycle')) {
@@ -110,16 +112,13 @@ export default function ProposeProjectModal() {
                 setTimeout(() => setValidationToast(''), 3000);
                 return;
             }
-            const goalWhy = lifecycle === 'bounded' && !goal.ok && (isAmbiguousAmount(goal.refusal) || goal.refusal === 'too-many-decimals') ? amountRefusalWords(goal.refusal) : null;
-            setValidationToast(goalWhy ?? t('⚠️ Please complete all required fields'));
+            const goalWhy = errors.has('goalAmount') && !goal.ok ? goal.words : null;
+            setValidationToast(goalWhy ?? deadlineWhy ?? t('⚠️ Please complete all required fields'));
             setTimeout(() => setValidationToast(''), 3000);
             return;
         }
 
-        let parsedDeadline = null;
-        if (lifecycle === 'bounded' && deadlineDate) {
-            parsedDeadline = deadlineDate.toISOString();
-        }
+        const parsedDeadline = deadlineDay ? projectDeadlineAt(deadlineDay) : null;
 
         submittingRef.current = true;
         setSubmitting(true);
@@ -130,7 +129,7 @@ export default function ProposeProjectModal() {
                 description: description.trim(),
                 lifecycle: lifecycle!,
                 // Whole hundredths of a Bean, as the node takes a project's goal (goalAmount_c).
-                goalAmount_c: lifecycle === 'bounded' ? goalValue : null,
+                goalAmount_c: lifecycle === 'bounded' && goal.ok ? goal.value : null,
                 deadlineAt: parsedDeadline,
                 photos,
                 avatar: photos.length > 0 ? photos[0] : undefined,
@@ -269,7 +268,7 @@ export default function ProposeProjectModal() {
                                     keyboardType="numeric"
                                     value={goalAmount}
                                     onChangeText={(v) => { setGoalAmount(v); if (validationErrors.has('goalAmount')) { const n = new Set(validationErrors); n.delete('goalAmount'); setValidationErrors(n); } }}
-                                    maxLength={6}
+                                    maxLength={PROJECT_GOAL_MAX_CHARS}
                                 />
                                 <Text style={styles.hint}>{t('Pledges are held safely in the enterprise account.')}</Text>
                             </View>
@@ -277,7 +276,7 @@ export default function ProposeProjectModal() {
                             <View style={styles.field}>
                                 <Text style={styles.label}>{t('FUNDING DEADLINE (OPTIONAL)')}</Text>
                                 <Pressable
-                                    style={[styles.input, { justifyContent: 'center' }]}
+                                    style={[styles.input, { justifyContent: 'center' }, fieldBorder('deadline')]}
                                     onPress={() => setShowPicker(true)}
                                     accessibilityRole="button"
                                     accessibilityLabel={deadlineDate ? t('Funding deadline: {date}', { date: formatDate(deadlineDate, 'day-month-year') }) : t('Select funding deadline date')}
@@ -298,13 +297,17 @@ export default function ProposeProjectModal() {
                                             setShowPicker(false);
                                             if (event.type === 'set' && selectedDate) {
                                                 setDeadlineDate(selectedDate);
+                                                if (validationErrors.has('deadline')) { const n = new Set(validationErrors); n.delete('deadline'); setValidationErrors(n); }
                                             }
                                         }}
                                     />
                                 )}
                                 {deadlineDate && (
                                     <Pressable
-                                        onPress={() => setDeadlineDate(null)}
+                                        onPress={() => {
+                                            setDeadlineDate(null);
+                                            if (validationErrors.has('deadline')) { const n = new Set(validationErrors); n.delete('deadline'); setValidationErrors(n); }
+                                        }}
                                         style={{ marginTop: 4 }}
                                         accessibilityRole="button"
                                         accessibilityLabel={t('Clear deadline')}

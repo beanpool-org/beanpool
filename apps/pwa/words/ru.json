@@ -1685,7 +1685,7 @@
   "Purple Bean": "Фиолетовый боб",
   "Purpose / Description": "Цель / Описание",
   "Purpose Statement": "Цель создания",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Необходимо указать цель создания",
+  "Purpose statement is required": "Необходимо указать цель создания",
   "Put {name} on Home": "Поместить {name} на Главную",
   "QR code to scan with BeanPool mobile app": "QR-код для сканирования мобильным приложением BeanPool",
   "Quadratic Voting": "Квадратичное голосование",

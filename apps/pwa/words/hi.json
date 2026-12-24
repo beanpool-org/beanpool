@@ -1635,7 +1635,7 @@
   "Purple Bean": "बैंगनी फली",
   "Purpose / Description": "उद्देश्य / विवरण",
   "Purpose Statement": "उद्देश्य विवरण",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "उद्देश्य विवरण आवश्यक है (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "उद्देश्य विवरण आवश्यक है",
   "Put {name} on Home": "{name} को होम पर रखें",
   "QR code to scan with BeanPool mobile app": "BeanPool मोबाइल ऐप से स्कैन करने के लिए QR कोड",
   "Quadratic Voting": "क्वाड्रैटिक वोटिंग",

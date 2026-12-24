@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
     getTreasuries, getBalance, type Treasury, type BalanceInfo,
-    createEnterprise,
+    createEnterprise, getMaxProjectExpiryDays,
     getDecisions, type DecisionWithTally, type MyPoolVoting,
     getCommonsBalance,
     getAllMembers, type MemberSummary,
@@ -23,7 +23,7 @@ import { decisionsOn } from '../lib/node-decisions';
 import { useMembersOnDemand } from '../lib/members-on-demand';
 import { modeFor, readerFeaturesOnce, readsOwn, useReadsOwn } from '../lib/features';
 import { type CommunityInfo } from '../lib/api';
-import { AVATAR_PICTURE, TOOLS, TOOL_SHELVES, formatHundredths, formatNumber, groupNameShown, parseHundredths, t, tn, toolsOnShelf, word, bundledGroupEmblem, type FeatureMode, type WordKey, type StartRowKey } from '@beanpool/core';
+import { AVATAR_PICTURE, DEFAULT_PROJECT_EXPIRY_DAYS, PROJECT_GOAL_MAX_CHARS, TOOLS, TOOL_SHELVES, formatHundredths, formatNumber, groupNameShown, projectDeadlineAt, projectDeadlineDays, projectDeadlineRefusal, readProjectGoal, t, tn, toolsOnShelf, word, bundledGroupEmblem, type FeatureMode, type WordKey, type StartRowKey } from '@beanpool/core';
 import { TOOL_APPS } from '../tools';
 import { ToolRow } from '../tools/ui';
 import { CommonsPreview, sampleCommonsBalance, sampleDecisions, samplePoolVoting } from '../components/ShowcasePreviews';
@@ -80,18 +80,6 @@ const GROUP_CHIPS: Array<{ key: GroupKind; label: WordKey }> = [
     { key: 'enterprises', label: word('🏛️ Enterprises') },
     { key: 'chat', label: word('👥 Chat groups') },
 ];
-
-/** Today in the member's own calendar, as a date field reads it (YYYY-MM-DD): a project can't end before it. */
-const localToday = (): string => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-
-/** The goal box's figure (Beans, as typed) to whole hundredths, or 0 when it isn't one (the create refuses 0). */
-function goalHundredths(v: number | ''): number {
-    const read = parseHundredths(String(v), 'en');
-    return read.ok ? read.value : 0;
-}
 
 export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enterprises', onNavigate, isMember, initialStart, onStartOpened }: Props) {
     const canLoadBalance = !!identity?.publicKey && isMember !== false && isMember !== null;
@@ -207,8 +195,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const [newTitle, setNewTitle] = useState('');
     const [newDescription, setNewDescription] = useState('');
     const [newLifecycle, setNewLifecycle] = useState<'' | 'ongoing' | 'bounded'>('bounded');
-    const [newGoal, setNewGoal] = useState<number | ''>('');
+    // The goal as typed (Beans, in the member's language) and the deadline as the date field gives it (YYYY-MM-DD, a day on
+    // the member's calendar): one rule with the phone, core project-form.ts.
+    const [newGoal, setNewGoal] = useState('');
     const [newDeadline, setNewDeadline] = useState('');
+    const [maxProjectDays, setMaxProjectDays] = useState(DEFAULT_PROJECT_EXPIRY_DAYS);
     const [newPhotos, setNewPhotos] = useState<string[]>([]);
     // A picked photo is being read or cropped; the form waits for it (handlePhotoUpload). Only the latest pick counts.
     const [preparingPhoto, setPreparingPhoto] = useState(false);
@@ -216,6 +207,26 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const cropper = usePictureCrop();
     const [creating, setCreating] = useState(false);
     const [createError, setCreateError] = useState<string | null>(null);
+    // The field a refusal is about, marked as the phone marks it (P39), and only while those words are the ones shown: the
+    // node's answer or a photo's that replaces them marks no field.
+    type FormField = 'title' | 'description' | 'goal' | 'deadline';
+    const [refusedField, setRefusedField] = useState<{ field: FormField; words: string } | null>(null);
+    const refuse = (words: string, field?: FormField) => {
+        setCreateError(words);
+        setRefusedField(field ? { field, words } : null);
+    };
+    const isBad = (field: FormField) => refusedField?.field === field && createError === refusedField.words;
+    const fieldBorder = (field: FormField) => (isBad(field) ? 'border-red-500' : 'border-nature-700');
+    // The days the date field offers: today to the community's limit, on the member's calendar.
+    const deadlineDays = projectDeadlineDays(maxProjectDays);
+
+    // The community's own limit for a deadline, read when the form is a project's (as the phone's sync reads it).
+    useEffect(() => {
+        if (!showNewModal || newLifecycle !== 'bounded') return;
+        let cancelled = false;
+        void getMaxProjectExpiryDays().then((days) => { if (!cancelled && days !== null) setMaxProjectDays(days); });
+        return () => { cancelled = true; };
+    }, [showNewModal, newLifecycle]);
 
     // Keyboard accessibility: Escape closes modal
     useEffect(() => {
@@ -367,30 +378,35 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         e.preventDefault();
         if (!identity || creating || preparingPhoto) return;
         if (!newLifecycle) {
-            setCreateError(t('Choose a project or an enterprise first'));
+            refuse(t('Choose a project or an enterprise first'));
             return;
         }
         if (!newTitle.trim()) {
-            setCreateError(t('Title is required'));
+            refuse(t('Title is required'), 'title');
             return;
         }
         if (!newDescription.trim()) {
-            setCreateError(t('Purpose statement is required (docs/the-commons.md §2.1)'));
+            refuse(t('Purpose statement is required'), 'description');
             return;
         }
-        if (newLifecycle === 'bounded' && goalHundredths(newGoal) <= 0) {
-            setCreateError(t('A project needs a goal in Beans'));
+        // The goal to whole hundredths in the member's language and the deadline as a day on their calendar, by the
+        // phone's rule (core project-form.ts): 2.50 Beans is 250, and 31 Dec is 31 Dec wherever they are.
+        const goal = readProjectGoal(newGoal);
+        if (newLifecycle === 'bounded' && !goal.ok) {
+            refuse(goal.words ?? t('A project needs a goal in Beans'), 'goal');
+            return;
+        }
+        const deadlineWhy = newLifecycle === 'bounded' && newDeadline ? projectDeadlineRefusal(newDeadline, maxProjectDays) : null;
+        if (deadlineWhy) {
+            refuse(deadlineWhy, 'deadline');
             return;
         }
         if (newPhotos.length < 1) {
-            setCreateError(t('Choose a logo'));
+            refuse(t('Choose a logo'));
             return;
         }
 
-        let deadlineAt = null;
-        if (newLifecycle === 'bounded' && newDeadline) {
-            deadlineAt = new Date(newDeadline).toISOString();
-        }
+        const deadlineAt = newLifecycle === 'bounded' && newDeadline ? projectDeadlineAt(newDeadline) : null;
 
         setCreating(true);
         setCreateError(null);
@@ -401,7 +417,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 description: newDescription.trim(),
                 lifecycle: newLifecycle,
                 // The goal typed in Beans, to whole hundredths by core's own reader (never a float times 100).
-                goalAmount_c: newLifecycle === 'bounded' ? goalHundredths(newGoal) : null,
+                goalAmount_c: newLifecycle === 'bounded' && goal.ok ? goal.value : null,
                 deadlineAt,
                 photos: newPhotos,
                 avatar: newPhotos.length > 0 ? newPhotos[0] : undefined,
@@ -1134,7 +1150,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     placeholder={t('e.g. Community Tool Shed or Shade House')}
                                     value={newTitle}
                                     onChange={(e) => setNewTitle(e.target.value)}
-                                    className="w-full bg-nature-800 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                    aria-invalid={isBad('title') || undefined}
+                                    className={`w-full bg-nature-800 border ${fieldBorder('title')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                 />
                             </div>
 
@@ -1149,7 +1166,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     placeholder={t("State clearly what this enterprise exists to do (e.g. 'We build and maintain a communal shade house by November')")}
                                     value={newDescription}
                                     onChange={(e) => setNewDescription(e.target.value)}
-                                    className="w-full bg-nature-800 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                    aria-invalid={isBad('description') || undefined}
+                                    className={`w-full bg-nature-800 border ${fieldBorder('description')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                 />
                             </div>
 
@@ -1157,30 +1175,40 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             {newLifecycle === 'bounded' && (
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
+                                        <label htmlFor="propose-goal" className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
                                             {t('Goal Amount (🫘 Beans)')}
                                         </label>
+                                        {/* Text, not a number box: a number box's step refused 2.50 and reads only the browser's
+                                            decimal mark. Read to whole hundredths in the member's language on Start (P40). */}
                                         <input
-                                            type="number"
+                                            id="propose-goal"
+                                            type="text"
+                                            inputMode="decimal"
+                                            autoComplete="off"
                                             required
-                                            min="1"
-                                            step="1"
+                                            maxLength={PROJECT_GOAL_MAX_CHARS}
                                             placeholder={t('e.g. {amount}', { amount: 500 })}
                                             value={newGoal}
-                                            onChange={(e) => setNewGoal(e.target.value === '' ? '' : Number(e.target.value))}
-                                            className="w-full bg-nature-800 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                            onChange={(e) => setNewGoal(e.target.value)}
+                                            aria-invalid={isBad('goal') || undefined}
+                                            className={`w-full bg-nature-800 border ${fieldBorder('goal')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
+                                        <label htmlFor="propose-deadline" className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
                                             {t('Deadline (Optional)')}
                                         </label>
+                                        {/* A day on the member's calendar, today to the community's limit, as the phone's picker
+                                            offers it; sent as the start of that day where they are (S13, P40). */}
                                         <input
+                                            id="propose-deadline"
                                             type="date"
-                                            min={localToday()}
+                                            min={deadlineDays.first}
+                                            max={deadlineDays.last}
                                             value={newDeadline}
                                             onChange={(e) => setNewDeadline(e.target.value)}
-                                            className="w-full bg-nature-800 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                            aria-invalid={isBad('deadline') || undefined}
+                                            className={`w-full bg-nature-800 border ${fieldBorder('deadline')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                         />
                                     </div>
                                 </div>

@@ -16,8 +16,9 @@
  *     alone, and an hour from now.
  *  3. On /update: a refused value leaves the stored deadline as it was; a valid one still updates it; '' clears it;
  *     leaving deadlineAt out leaves it as it is, and an expired project can still be edited without sending one.
- *  4. "Today" in every time zone, against a fixed clock: the PWA's date field sends the member's day as UTC midnight,
- *     which is still today at UTC-12 until 36 hours after it, so it is taken until then and refused after.
+ *  4. "Today" in every time zone, against a fixed clock: a date sent alone, or as its UTC midnight, is that day's UTC
+ *     midnight, which is still today at UTC-12 until 36 hours after it, so it is taken until then and refused after.
+ *     (Both apps send the start of the day in the member's own zone, core projectDeadlineAt: never older than 25 hours.)
  *
  * Run: node scripts/run-server-suites.mjs with SERVER_SUITES_ONLY=test-project-deadline-http
  */
@@ -247,10 +248,10 @@ async function main(): Promise<void> {
     console.log('── 4. "Today" in every time zone ──');
     const at = (iso: string) => Date.parse(iso);
     const read = (value: string, clock: string) => readProjectDeadline(value, maxDays, at(clock));
-    // 21:00 on 9 Oct in New York (UTC-4): the PWA's date field sends the member's 9 Oct as UTC midnight, 25 hours ago.
+    // 21:00 on 9 Oct in New York (UTC-4): the member's 9 Oct sent as its UTC midnight (as an API client may), 25 hours ago.
     const newYork = read('2026-10-09T00:00:00.000Z', '2026-10-10T01:00:00Z');
     assert('deadline' in newYork && newYork.deadline === '2026-10-09T00:00:00.000Z',
-        `today at 21:00 in New York, as the PWA sends it (UTC midnight, 25 h ago), is taken (got ${show(newYork)})`);
+        `today at 21:00 in New York, sent as UTC midnight (25 h ago), is taken (got ${show(newYork)})`);
     // 23:59 on 9 Oct at UTC-12, the last place 9 Oct is still today: its UTC midnight is 35 h 59 min ago.
     const lastPlace = read('2026-10-09', '2026-10-10T11:59:00Z');
     assert('deadline' in lastPlace && lastPlace.deadline === '2026-10-09T00:00:00.000Z',

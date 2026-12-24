@@ -95,9 +95,11 @@ describe('ProfilePage Save', () => {
         localStorage.setItem(COPY_KEY, JSON.stringify(newer));
         vi.mocked(api.getMemberProfile).mockRejectedValue(new Error('offline'));
         render(<ProfilePage identity={ME} onBack={() => {}} />);
-        await screen.findByText('Save Profile Changes');
-        await save();
-        expect(sentArchetypes()).toEqual([undefined]);
+        // No Save after a read that failed (sweep B1), so nothing of it is sent, and the browser keeps it.
+        await screen.findByTestId('profile-read-failed');
+        expect(screen.queryByText('Save Profile Changes')).toBeNull();
+        expect(api.updateMemberProfile).not.toHaveBeenCalled();
+        expect(readWorkingStyle(ME.publicKey)).not.toBeNull();
     });
 });
 
@@ -177,13 +179,11 @@ describe('the quiz on the web', () => {
         it('a row the node never showed: it stays here, as any result does', async () => {
             vi.mocked(api.getMemberProfile).mockRejectedValue(new Error('offline'));
             render(<ProfilePage identity={ME} onBack={() => {}} />);
-            await screen.findByText('Save Profile Changes');
-            vi.mocked(api.updateMemberProfile).mockRejectedValueOnce(new Error('offline'));
-            fireEvent.click(screen.getByText('⚡ Take 60s Quiz'));
-            fireEvent.click(await screen.findByText('Finish quiz'));
-            await waitFor(() => expect(api.updateMemberProfile).toHaveBeenCalledTimes(1));
-            await saveAgain(2);
-            expect(sentArchetypes()).toEqual([newerSent, undefined]);
+            // A read that failed offers no Save and no quiz here (sweep B1): nothing is sent until the community answers.
+            await screen.findByTestId('profile-read-failed');
+            expect(screen.queryByText('Save Profile Changes')).toBeNull();
+            expect(screen.queryByText('⚡ Take 60s Quiz')).toBeNull();
+            expect(api.updateMemberProfile).not.toHaveBeenCalled();
         });
     });
 

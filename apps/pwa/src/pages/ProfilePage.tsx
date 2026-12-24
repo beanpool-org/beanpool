@@ -12,7 +12,7 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { AvatarPresetPicker } from '../components/AvatarPresetPicker';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
 import { usePictureCrop } from '../components/PictureCropDialog';
-import { parseArchetype, ARCHETYPES, AVATAR_PICTURE, CONTACT_VALUE_LIMIT, notANameLine, t, word, type QuizResult } from '@beanpool/core';
+import { parseArchetype, ARCHETYPES, AVATAR_PICTURE, CONTACT_VALUE_LIMIT, notANameLine, profileChangesToSend, t, word, type ProfileFields, type QuizResult, type ReadState } from '@beanpool/core';
 import { adoptWorkingStyle, keepQuizResult, publishQuizResult, shownWorkingStyle, workingStyleToCarry } from '../lib/working-style';
 import { RemoveWorkingStyleButton } from '../components/RemoveWorkingStyleButton';
 
@@ -47,7 +47,11 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
     const [quizInitialMode, setQuizInitialMode] = useState<'quick' | 'deep'>('quick');
     const [saving, setSaving] = useState(false);
     const [saved, setSaved] = useState(false);
-    const [loading, setLoading] = useState(true);
+    // Whether the community has answered with this profile. Only a read profile is shown and saved: a read that failed says
+    // so with Try again and offers no Save, or a Save would send the empty form over the photo, bio and contact (sweep B1, S1).
+    const [readState, setReadState] = useState<ReadState>('loading');
+    // What the form showed as read: a Save sends only what differs from it (core profileChangesToSend).
+    const shownRef = useRef<ProfileFields | null>(null);
     const fileInputRef = useRef<HTMLInputElement>(null);
     const cameraInputRef = useRef<HTMLInputElement>(null);
     const savedTimer = useRef<ReturnType<typeof setTimeout> | undefined>(undefined);
@@ -58,23 +62,33 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
     }, []);
 
     async function loadProfile() {
+        setReadState('loading');
         try {
             const profile = await getMemberProfile(identity.publicKey, identity.publicKey);
-            if (profile) {
-                setAvatar(profile.avatar);
-                setBio(profile.bio || '');
-                if (profile.contact) {
-                    setContactValue(profile.contact.value);
-                    setContactVisibility(profile.contact.visibility);
-                }
-                setRowRead(true);
-                if (profile.archetype) {
-                    setArchetype(profile.archetype);
-                    adoptWorkingStyle(identity.publicKey, profile.archetype);
-                }
+            // The node answers every member's own profile (a new member's too, with nothing filled in): no profile is no read.
+            if (!profile) throw new Error('no profile');
+            const avatarRead = profile.avatar ?? null;
+            const bioRead = profile.bio || '';
+            const contactRead = profile.contact?.value
+                ? { value: profile.contact.value, visibility: profile.contact.visibility }
+                : null;
+            setAvatar(avatarRead);
+            setBio(bioRead);
+            if (contactRead) {
+                setContactValue(contactRead.value);
+                setContactVisibility(contactRead.visibility);
             }
-        } catch { /* first time */ }
-        setLoading(false);
+            shownRef.current = { avatar: avatarRead, bio: bioRead, contact: contactRead };
+            setRowRead(true);
+            if (profile.archetype) {
+                setArchetype(profile.archetype);
+                adoptWorkingStyle(identity.publicKey, profile.archetype);
+            }
+            setReadState('read');
+        } catch {
+            shownRef.current = null;
+            setReadState('failed');
+        }
     }
 
     async function handleSave() {
@@ -83,23 +97,31 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
             return;
         }
         // An invite or a web address is no name (core name-box.ts): said under the box, nothing sent. The name already held
-        // is sent back as it is, whatever it is (no conversion code).
+        // is not checked, whatever it is (no conversion code), and not sent.
         const notAName = callsign.trim() !== identity.callsign ? notANameLine(callsign) : null;
         setNameRefusal(notAName);
         if (notAName) return;
+        // Only what the member changed from what was read: the node keeps a field it is not sent, and reads null or '' as
+        // "clear it". Nothing read, nothing sent (the Save is not drawn then).
+        const changes = profileChangesToSend(shownRef.current, {
+            avatar,
+            bio,
+            contact: contactValue.trim() ? { value: contactValue.trim(), visibility: contactVisibility } : null,
+        });
+        if (!changes) return;
         setSaving(true);
         setSaved(false);
         try {
             const unsent = rowRead ? unsentArchetype : null;
             await updateMemberProfile(identity.publicKey, {
-                avatar,
-                bio,
-                contact: contactValue.trim()
-                    ? { value: contactValue.trim(), visibility: contactVisibility }
-                    : null,
-                callsign: callsign.trim() || undefined,
+                ...changes,
+                // The name too only when the member changed it: the box starts from this browser's copy of it, which the
+                // community may hold differently (renamed elsewhere), and a bio Save must not rename them back.
+                callsign: callsign.trim() && callsign.trim() !== identity.callsign ? callsign.trim() : undefined,
                 archetype: (unsent ?? (rowRead ? workingStyleToCarry(identity.publicKey, archetype) : null)) ?? undefined,
             });
+            // Taken: what the form shows is now what the community holds, so the next Save compares with it.
+            shownRef.current = { ...shownRef.current, ...changes };
             if (unsent) {
                 setArchetype(unsent);
                 setUnsentArchetype(null);
@@ -150,10 +172,36 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
             .catch(() => setAvatarUnread(true));
     }
 
-    if (loading) {
+    if (readState === 'loading') {
         return (
             <div className="p-8 text-center text-nature-500 font-medium animate-pulse">
                 {t('Loading profile...')}
+            </div>
+        );
+    }
+
+    // Not read: said, with Try again and Back, and no form to save (an empty one would wipe what the community holds).
+    if (readState === 'failed') {
+        return (
+            <div className="p-6 max-w-[480px] mx-auto min-h-full bg-white dark:bg-nature-900 transition-colors">
+                <div className="flex items-center gap-3 mb-6">
+                    <button
+                        onClick={onBack}
+                        className="bg-transparent border-none text-nature-600 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white text-sm cursor-pointer px-1 transition-colors font-semibold"
+                    >
+                        {t('← Back')}
+                    </button>
+                    <h2 className="min-w-0 text-xl font-bold text-nature-950 dark:text-white m-0 tracking-tight break-words">{t('Your Profile')}</h2>
+                </div>
+                <p role="alert" data-testid="profile-read-failed" className="m-0 mb-4 text-sm font-semibold text-bp-ink-danger break-words">
+                    {t("Couldn't load your profile. Check your connection and try again.")}
+                </p>
+                <button
+                    onClick={() => { void loadProfile(); }}
+                    className="w-full min-h-[44px] py-3 rounded-xl font-bold text-[15px] cursor-pointer bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover border-none shadow-md"
+                >
+                    {t('Try again')}
+                </button>
             </div>
         );
     }

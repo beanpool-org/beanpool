@@ -103,6 +103,9 @@ export * from './avatar-url.js';
 export * from './avatar-presets.js';
 export * from './last-photo-offer.js';
 export * from './profile-copy.js';
+// A value the app did not read is never saved back (sweep B1): a failed read offers no Save, a Save sends only what changed,
+// a switch saves its own key and goes back when the save fails (both apps).
+export * from './no-blind-save.js';
 export * from './picture-crop.js';
 export * from './list-photo-url.js';
 export * from './release-line-trade.js';

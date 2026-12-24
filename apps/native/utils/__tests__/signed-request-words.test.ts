@@ -166,7 +166,8 @@ describe('the screens that show them pass the message through the table (read fr
         expect(people).toContain("Alert.alert(t('Error'), signedRequestWords(e.message));");
         for (const src of [people, settings]) expect(src).toContain("Alert.alert(t('Redemption Failed'), welcomeLineWords(e.message));");
         expect(settings).toContain("e?.message ? signedRequestWords(e.message) : t('Please try again.')");
-        expect(settings).toContain("e?.message ? signedRequestWords(e.message) : t('Your community could not save that.')");
+        // The privacy and notification switches' "Not saved" is said in one place, the screen's on-the-spot saver (#3448).
+        expect(settings).toContain("Alert.alert(t('Not saved'), typeof said === 'string' && said ? signedRequestWords(said) : t('Your community could not save that.'));");
     });
 
     it("the wrong-community screen, an event's page and its next dates, and Talk's mute", () => {

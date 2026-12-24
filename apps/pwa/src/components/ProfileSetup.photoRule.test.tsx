@@ -82,15 +82,16 @@ async function openPhotoStep() {
 const next = () => screen.getByRole('button', { name: 'Next →' });
 const waitLine = () => screen.queryByTestId('photo-step-wait');
 
-type Row = { rule: 'on' | 'off'; picked: boolean; goesOn: boolean; saved: 'pick' | 'none' | 'nothing saved'; postGate: boolean; acceptGate: boolean | 'no deals' };
+type Row = { rule: 'on' | 'off'; picked: boolean; goesOn: boolean; saved: 'pick' | 'nothing saved'; postGate: boolean; acceptGate: boolean | 'no deals' };
 // Where Beans are off the server switches deals off too (config/node-profile.ts), so the take-up button is not there.
 const TABLE: Row[] = [
     { rule: 'on', picked: true, goesOn: true, saved: 'pick', postGate: true, acceptGate: true },
     // Next waits, and says why: nothing is saved, Done is never shown, and the member was never told Done.
     { rule: 'on', picked: false, goesOn: false, saved: 'nothing saved', postGate: false, acceptGate: false },
     { rule: 'off', picked: true, goesOn: true, saved: 'pick', postGate: true, acceptGate: 'no deals' },
-    // Next goes on with the default picture the step shows; the post gate asks for none here.
-    { rule: 'off', picked: false, goesOn: true, saved: 'none', postGate: true, acceptGate: 'no deals' },
+    // Next goes on with the default picture the step shows; the post gate asks for none here. The photo did not change, so
+    // Done sends none (sweep B1: a Save sends only what the member changed; it once sent `avatar: null` here).
+    { rule: 'off', picked: false, goesOn: true, saved: 'nothing saved', postGate: true, acceptGate: 'no deals' },
 ];
 
 describe('the web photo step: Next waits for a photo only where this community asks for one, and never sends the member round', () => {
@@ -116,7 +117,6 @@ describe('the web photo step: Next waits for a photo only where this community a
 
             const sent = vi.mocked(api.updateMemberProfile).mock.calls.map(c => (c[1] as { avatar?: string | null }).avatar ?? null);
             if (row.saved === 'nothing saved') expect(sent).toEqual([]);
-            else if (row.saved === 'none') expect(sent).toEqual([null]);
             else expect(sent).toEqual([expect.stringMatching(/^bundled:\/\//)]);
             expect(await postGateOpen()).toBe(row.postGate);
             if (row.acceptGate !== 'no deals') expect((await getProfileStatus(saved)).complete).toBe(row.acceptGate);

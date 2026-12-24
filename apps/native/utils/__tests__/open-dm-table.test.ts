@@ -32,7 +32,7 @@ function Probe() {
 beforeEach(async () => {
     alerts.said = [];
     root = createRoot(document.createElement('div'));
-    await act(async () => { root!.render(createElement(Probe)); });
+    await act(async () => { root!.render(createElement(Probe) as any); });
 });
 afterEach(async () => { await act(async () => { root?.unmount(); }); root = null; });
 

@@ -24,7 +24,7 @@ function Probe({ mode }: { mode: Mode }) {
     return null;
 }
 let root: Root;
-const show = async (mode: Mode) => { await act(async () => { root.render(createElement(Probe, { mode })); }); };
+const show = async (mode: Mode) => { await act(async () => { root.render(createElement(Probe, { mode }) as any); }); };
 const scrolledTo = (y: number) => onScroll({ nativeEvent: { contentOffset: { y } } });
 const frame = () => act(async () => { await new Promise((r) => requestAnimationFrame(() => r(null))); });
 

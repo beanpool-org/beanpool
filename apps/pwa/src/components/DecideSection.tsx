@@ -18,6 +18,7 @@ import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } fr
 import { SampleHeader, samplePoolVoting } from './ShowcasePreviews';
 import { Sentence } from './Sentence';
 import { JuryPanel, JuryTurnoutBox } from './JuryPanel';
+import { ReadFailed } from './ReadFailed';
 
 /**
  * What a Decision does, what it touches, where it ended and the history's filters, as the node names them: word() keys
@@ -60,6 +61,8 @@ interface Props extends LocalCommunityWays {
     onChangeView: (view: 'open' | 'history') => void;
     /** In preview mode (the global node): actions open the sheet, sample data is shown. */
     preview?: boolean;
+    /** The list's read failed: it says so with Try again (onRefresh), and no "No open decisions" card stands in for it. */
+    readFailed?: boolean;
 }
 
 export function DecideSection({
@@ -74,6 +77,7 @@ export function DecideSection({
     activeView,
     onChangeView,
     preview = false,
+    readFailed = false,
     onNearYou,
     onGuide,
 }: Props) {
@@ -291,6 +295,7 @@ export function DecideSection({
                     </div>
                 </div>
             )}
+            {readFailed && <ReadFailed onRetry={() => void onRefresh()} testId="decide-failed" />}
             {voteError && !preview && (
                 <div className="bg-red-50 dark:bg-red-500/10 border border-red-500/30 text-red-700 dark:text-red-300 text-sm p-3 rounded-xl flex items-center justify-between">
                     <span>{voteError}</span>
@@ -385,7 +390,7 @@ export function DecideSection({
 
                     {/* Decisions List */}
                     {openDecisions.length === 0 ? (
-                        <div className="bg-nature-900 border border-nature-800 rounded-2xl p-8 text-center text-nature-400 flex flex-col items-center gap-2">
+                        readFailed ? null : <div className="bg-nature-900 border border-nature-800 rounded-2xl p-8 text-center text-nature-400 flex flex-col items-center gap-2">
                             <span className="text-4xl opacity-40" aria-hidden="true">🗳️</span>
                             <div className="text-white font-bold text-base mt-2">{t('No open decisions right now')}</div>
                             <div className="text-sm max-w-md">
@@ -715,7 +720,7 @@ export function DecideSection({
                     </div>
 
                     {filteredPastDecisions.length === 0 ? (
-                        <div className="bg-nature-900 border border-nature-800 rounded-2xl p-8 text-center text-nature-400">
+                        readFailed ? null : <div className="bg-nature-900 border border-nature-800 rounded-2xl p-8 text-center text-nature-400">
                             <span className="text-3xl opacity-40" aria-hidden="true">📜</span>
                             <div className="text-white font-bold text-base mt-2">{t('No history records found')}</div>
                             <div className="text-sm mt-1">

@@ -786,7 +786,6 @@
   "Failed to delete": "Échec de la suppression",
   "Failed to delete post as convenor": "Impossible de supprimer la publication en tant que coordinateur",
   "Failed to edit message": "Impossible de modifier le message",
-  "Failed to fetch community enterprises": "Impossible de récupérer les entreprises de la communauté",
   "Failed to finalise wind-up": "Échec de la finalisation de la clôture",
   "Failed to generate identity. Please try again.": "Échec de la création de l'identité. Veuillez réessayer.",
   "Failed to generate offline ticket": "Impossible de générer le ticket hors ligne",

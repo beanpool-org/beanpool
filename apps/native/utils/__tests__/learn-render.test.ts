@@ -325,9 +325,16 @@ describe('where Learn is off or not yet known', () => {
         expect(all('learn-row-')).toHaveLength(0);
     });
 
-    it('still reads a copy that will not open as an empty Learn, never a crash', async () => {
+    // A copy that will not open was read as an empty Learn until the 23 Dec sweep (P44, B4): it now says so, as the web's does.
+    it('says a copy that will not open could not be read, with Try again, never an empty Learn and never a crash', async () => {
         h.pagesFails = true;
         await show(createElement(LearnScreen));
+        expect(q('learn-failed')?.textContent).toContain("Couldn't load Learn. Check your connection and try again.");
+        expect(q('learn-empty')).toBeNull();
+        h.pagesFails = false;
+        click(q('learn-failed')?.querySelector('button') ?? null);
+        await settle();
+        expect(q('learn-failed')).toBeNull();
         expect(q('learn-empty')).toBeTruthy();
     });
 });

@@ -14,6 +14,7 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { AvatarPresetPicker } from '../components/AvatarPresetPicker';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { DecideSection } from '../components/DecideSection';
+import { ReadFailed } from '../components/ReadFailed';
 import { ProposeDecisionModal } from '../components/ProposeDecisionModal';
 import { CreateGroupModal } from '../components/CreateGroupModal';
 import { GroupDetailModal } from '../components/GroupDetailModal';
@@ -88,7 +89,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const [treasuries, setTreasuries] = useState<Treasury[]>([]);
     const [balanceInfo, setBalanceInfo] = useState<BalanceInfo | null>(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    // A read that failed is not an empty list (B4 of the 23 Dec sweep): each list keeps the copy it had, its empty card
+    // stays away, and ReadFailed says the community couldn't be reached, with Try again.
+    const [treasuriesFailed, setTreasuriesFailed] = useState(false);
+    const [decisionsFailed, setDecisionsFailed] = useState(false);
+    const [groupsFailed, setGroupsFailed] = useState(false);
 
     // UI States
     // One Groups list holds projects, enterprises and chat groups (pick 7): a page asked for Enterprises opens on it.
@@ -146,7 +151,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     // The signer's voice credits for votes on community money — the number the node checks (answer H).
     const [myPoolVoting, setMyPoolVoting] = useState<MyPoolVoting | null>(null);
     const [nodeSaysCanPropose, setNodeSaysCanPropose] = useState<boolean | null>(null);
-    const [commonsBalance, setCommonsBalance] = useState<number>(0);
+    // The pool as the node said it; null while not known, which is never drawn as 0.
+    const [commonsBalance, setCommonsBalance] = useState<number | null>(null);
     const effectiveDecisions = decisionsMode === 'preview' ? sampleDecisions() : decisions;
     const effectiveMyPoolVoting = decisionsMode === 'preview' ? samplePoolVoting() : myPoolVoting;
     const effectiveCommonsBalance = decisionsMode === 'preview' ? sampleCommonsBalance() : commonsBalance;
@@ -242,34 +248,42 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     }, [showNewModal]);
 
     const fetchEnterprises = async () => {
+        // A read that fails answers null: the page keeps what it had and says so, never an empty list or a pool of 0.
+        const missed = (what: string) => (e: unknown) => {
+            console.warn(`[ProjectsPage] Failed to fetch ${what}:`, e);
+            return null;
+        };
         try {
             setLoading(true);
-            setError(null);
             // Enterprises and Decisions in preview (the global node) are Example Valley's: their lists, the reader's voice
             // credits and the pool the Decide tab spends are not asked (lib/features readsOwn). Elsewhere, as before.
             const [readsTreasuries, readsDecisions] = await Promise.all([readsOwn('enterprises'), readsOwn('decisions')]);
             const [tresData, decData, commonsData, membersData] = await Promise.all([
-                readsTreasuries && getTreasuries ? getTreasuries().catch((e) => {
-                    console.warn('[ProjectsPage] Failed to fetch treasuries:', e);
-                    return { treasuries: [] };
-                }) : { treasuries: [] },
-                readsDecisions && getDecisions ? getDecisions().catch(() => ({ decisions: [], myPoolVoting: null })) : { decisions: [], myPoolVoting: null },
-                readsDecisions && getCommonsBalance ? getCommonsBalance().catch(() => ({ balance_c: 0 })) : { balance_c: 0 },
+                readsTreasuries && getTreasuries ? getTreasuries().catch(missed('treasuries')) : { treasuries: [] },
+                readsDecisions && getDecisions ? getDecisions().catch(missed('decisions')) : { decisions: [], myPoolVoting: null },
+                readsDecisions && getCommonsBalance ? getCommonsBalance().catch(missed('the Commons pool')) : null,
                 // null, not [], when the directory couldn't be read (the node busy with heavy lists answers 503): the
                 // members list below keeps who it had, and the next fetch reads them again.
                 // Read only once the node has said it reads whole (the effect below reads them when it says so).
                 membersOnDemandRef.current !== false ? null : getAllMembers ? getAllMembers().catch(() => null) : null,
             ]);
-            setTreasuries(tresData.treasuries || []);
-            setDecisions(decData.decisions || []);
-            setMyPoolVoting(decData.myPoolVoting ?? null);
-            setNodeSaysCanPropose((decData as { canPropose?: boolean | null }).canPropose ?? null);
-            setCommonsBalance(commonsData.balance_c || 0);
+            setTreasuriesFailed(!tresData);
+            if (tresData) setTreasuries(tresData.treasuries || []);
+            setDecisionsFailed(!decData);
+            if (decData) {
+                setDecisions(decData.decisions || []);
+                setMyPoolVoting(decData.myPoolVoting ?? null);
+                setNodeSaysCanPropose((decData as { canPropose?: boolean | null }).canPropose ?? null);
+            }
+            if (typeof commonsData?.balance_c === 'number') setCommonsBalance(commonsData.balance_c);
             if (Array.isArray(membersData)) {
                 setAllMembersList((membersData as MemberSummary[]).map((m: MemberSummary) => ({ publicKey: m.publicKey, callsign: m.callsign, balance: (m as any).balance_c ?? 0 })));
             }
-        } catch (err: any) {
-            setError(err.message || t('Failed to fetch community enterprises'));
+        } catch (err: unknown) {
+            // Nothing was read (the features couldn't be asked): both lists say so, and keep what they had.
+            console.warn('[ProjectsPage] Failed to fetch the Commons:', err);
+            setTreasuriesFailed(true);
+            setDecisionsFailed(true);
         } finally {
             setLoading(false);
         }
@@ -446,8 +460,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         try {
             const list = await getGroups();
             setGroups(Array.isArray(list) ? list : []);
+            setGroupsFailed(false);
         } catch (e: any) {
+            // The groups it had stay; the Find list says the community couldn't be reached, never "No groups found".
             console.warn('[ProjectsPage] Failed to fetch groups:', e);
+            setGroupsFailed(true);
         } finally {
             setLoadingGroups(false);
         }
@@ -486,6 +503,10 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         fetchYours();
         fetchEnterprises();
         fetchGroups();
+    };
+    const retryFind = () => {
+        void fetchEnterprises();
+        void fetchGroups();
     };
 
     const { kept: yourKeptRows, groups: yourGroupRows } = useMemo(() => {
@@ -527,6 +548,13 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const findHeadingLine = { text: findHeading(groupCategoryFilter, communityInfo?.features) };
     const emptyFindLine = { text: findEmptyTitle(groupCategoryFilter, communityInfo?.features) };
     const emptyYoursLine = { text: yoursEmpty(communityInfo?.features) };
+    // The pool card: the reader's balance read says it, else the pool read, else the node's own info; a dash while none has.
+    const poolShown = balanceInfo?.commonsBalance_c ?? commonsBalance ?? communityInfo?.commonsBalance_c ?? null;
+    // The Find list (P42): one empty card for it, as the phone's commonsGroupsEmpty. Under All, the enterprises' card
+    // speaks for both lists, and only when both are read and empty; none where a read failed (ReadFailed says so).
+    const findFailed = (showChatGroups && groupsFailed) || (showEnterprises && treasuriesFailed);
+    const chatEmptyCard = !groupsFailed && !showEnterprises;
+    const enterprisesEmptyCard = beansOn && !treasuriesFailed && (!showChatGroups || (!groupsFailed && !loadingGroups && filteredGroups.length === 0));
 
     return (
         <div ref={scrollContainerRef} className="flex flex-col h-full relative" style={{ overflowY: 'auto', overflowX: 'hidden', paddingBottom: 'var(--bottom-nav-offset)' }}>
@@ -577,8 +605,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             <div className="text-[10px] font-bold uppercase tracking-wider text-nature-600 dark:text-nature-300">
                                 {t('Commons Pool')}
                             </div>
-                            <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate">
-                                {formatHundredths(balanceInfo?.commonsBalance_c ?? 0)} 🫘
+                            <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate" data-testid="commons-pool-figure">
+                                {poolShown === null ? '—' : `${formatHundredths(poolShown)} 🫘`}
                             </div>
                         </div>
                     )}
@@ -588,7 +616,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 {t('Voice credits')}
                             </div>
                             <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate">
-                                {Math.floor(myPoolVoting?.voiceCredits ?? 0)}
+                                {/* Not known when the Decisions read failed: a dash, never 0 (B4). */}
+                                {decisionsFailed && !myPoolVoting ? '—' : Math.floor(myPoolVoting?.voiceCredits ?? 0)}
                             </div>
                             <div className="text-[10px] text-nature-600 dark:text-nature-300 mt-0.5 leading-snug">
                                 {myPoolVoting && !myPoolVoting.hasCompletedTrade
@@ -638,8 +667,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                         decisions={effectiveDecisions}
                         myPoolVoting={effectiveMyPoolVoting}
                         identity={identity}
-                        commonsBalance={effectiveCommonsBalance}
+                        // Only a removal ballot whose node sent no pool reads this; every node sends commonsPool_c with it
+                        // (decisions-engine removalBalanceParams).
+                        commonsBalance={effectiveCommonsBalance ?? 0}
                         onRefresh={fetchEnterprises}
+                        readFailed={decisionsMode !== 'preview' && decisionsFailed}
                         onOpenPropose={() => {
                             if (!canProposeDecision) {
                                 alert(beansOn
@@ -933,13 +965,19 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                     </div>
                 </div>
 
+                {findFailed && (
+                    <div className="px-4 pt-2 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full">
+                        <ReadFailed onRetry={retryFind} testId="commons-find-failed" />
+                    </div>
+                )}
+
                 {showChatGroups && (
-                <div className="p-4 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full space-y-4" data-testid="commons-chat-groups">
+                <div className="p-4 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full space-y-4 empty:hidden" data-testid="commons-chat-groups">
 
                     {loadingGroups ? (
                         <div className="py-12 text-center text-sm text-nature-600 dark:text-nature-400">{t('Loading groups...')}</div>
                     ) : filteredGroups.length === 0 ? (
-                        <div className="text-center py-16 px-4 bg-white dark:bg-nature-950/40 rounded-2xl border border-nature-200 dark:border-nature-800/80">
+                        !chatEmptyCard ? null : <div className="text-center py-16 px-4 bg-white dark:bg-nature-950/40 rounded-2xl border border-nature-200 dark:border-nature-800/80">
                             <div className="text-4xl mb-3">👥</div>
                             <h3 className="text-base font-bold text-nature-950 dark:text-white mb-1">{t('No groups found')}</h3>
                             <p className="text-xs text-nature-600 dark:text-nature-400 max-w-xs mx-auto mb-4">
@@ -1026,12 +1064,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 )}
                 {!showEnterprises ? null : loading ? (
                 <div className="p-8 text-center text-nature-600 dark:text-nature-500">{t('Loading enterprises…')}</div>
-                ) : error ? (
-                    <div className="p-8 text-center text-red-700 dark:text-red-500">{error}</div>
                 ) : filteredEnterprises.length === 0 ? (
                     // Beans off (the global node): no enterprise can be proposed here, and the preview above already says
-                    // what a local community's Commons holds, so no empty state offering one.
-                    !beansOn ? null : (
+                    // what a local community's Commons holds, so no empty state offering one. Nor where a read failed, nor
+                    // under All while the groups above are listed (enterprisesEmptyCard).
+                    !enterprisesEmptyCard ? null : (
                     <div className="p-8 text-center text-nature-500 max-w-md mx-auto my-12">
                         <p className="text-4xl opacity-50 mb-3">🌱</p>
                         <p className="text-base font-bold text-nature-950 dark:text-white mb-1">{t(emptyFindLine.text)}</p>

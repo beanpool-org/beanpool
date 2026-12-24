@@ -69,7 +69,7 @@ import { LearnBody } from '../../components/home/LearnBody';
 import { ForumHomeBody } from '../../components/home/ForumHomeBody';
 import { ForumVisitorHomeBody } from '../../components/home/ForumVisitorHomeBody';
 import {
-    HOME_DOORBELL_SETTLE_MS, HOME_HINT_LINE, HOME_SAFETY_POLL_MS, NOT_ON_ACCOUNT_LINE, SKY_NO_PLACE_LINE, addCard, addedLine, arrangeCards, listOf, moveCardTo, searchCardFor, askPinned, canMoveCard, canRemoveCard, cardLabelName, cardOnNode, cardRowName,
+    HOME_DOORBELL_SETTLE_MS, HOME_HINT_LINE, HOME_SAFETY_POLL_MS, NOT_ON_ACCOUNT_LINE, NOTHING_TO_SHOW_LINE, SKY_NO_PLACE_LINE, addCard, addedLine, arrangeCards, listOf, moveCardTo, searchCardFor, askPinned, canMoveCard, canRemoveCard, cardLabelName, cardOnNode, cardRowName,
     canTailor, cardCaption, cardName, cardOrder, cardsToAsk, cardsToDraw, changeCardSettings, createDoorbellDebounce, dismissCommunityWelcome, dismissSafety, stampDismissed, homeCrowdFor, isHomeDoorbellFor,
     effectiveInterests, shownLayout, firstSteps, homeBeansPreview, interestChips, invitesForReader, localNeeds, marketForward, marketInOrder, mergeNeeds, moveCard,
     ownMarkedSave, pickLayout, pickerGroups, pinnedCards, rememberMarkSent, removeCard, removedLine, resetLayout, safetyWord, sameList, skyOf, starredFirst,
@@ -1327,8 +1327,20 @@ export default function HomeScreen() {
     // A card drawn as arriving (slice K7) is not on the member's list: with nothing to show it is not in the strip either.
     const idle = arrangeOn && answer ? arrangeCards(ordered, drawn, type => cardOnNode(type, answer, role), pins).filter(c => !drawn.some(d => d.id === c.id) && !isArrivingCard(shown, c.id)) : [];
     const tipsAllSeen = !!tips && !tips.dismissedAt && tipsList.length > 0 && allTipsSeen(tips, tipsList);
+    /**
+     * Add a card's line under a card on the list that draws nothing now (W1 of the 23 Dec 2026 sweep, as the web's): the strip's
+     * own words, Sun and moon's with why; Tips', all seen.
+     */
+    const waitingStatus = (): Parameters<typeof pickerGroups>[4] => {
+        const status: Record<string, typeof TIPS_ALL_SEEN> = tipsAllSeen ? { tips: TIPS_ALL_SEEN } : {};
+        for (const c of ordered) {
+            if (status[c.type] || homeCardType(c.type)?.multiple || drawn.some(d => d.id === c.id)) continue;
+            status[c.type] = c.type === 'sky' ? SKY_NO_PLACE_LINE : NOTHING_TO_SHOW_LINE;
+        }
+        return status;
+    };
     const picker = answer && tailor && addOpen
-        ? pickerGroups(answer, shown, role, pins, tipsAllSeen ? { tips: TIPS_ALL_SEEN } : {}, welcomeUp(answer, welcomeCtx) ? [] : ['start'])
+        ? pickerGroups(answer, shown, role, pins, waitingStatus(), welcomeUp(answer, welcomeCtx) ? [] : ['start'])
         : null;
 
     // ── The tour's Home side (DESIGN-getting-started-fable.md §2–§3) ──

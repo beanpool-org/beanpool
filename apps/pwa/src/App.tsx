@@ -366,6 +366,9 @@ export function App() {
     // Doors to the Market's filter (e.g. Home's "All events ›" opens the Events pill).
     const [openMarketFilter, setOpenMarketFilter] = useState<PostType | 'all' | 'for-you' | null>(null);
     const clearOpenMarketFilter = useCallback(() => setOpenMarketFilter(null), []);
+    // Doors to Commons → Decide (lib/home-cards.ts DECIDE_DOOR: Home's Decide card, a vote in Needs you, the bell), taken once.
+    const [openCommonsSection, setOpenCommonsSection] = useState<'decide' | null>(null);
+    const clearOpenCommonsSection = useCallback(() => setOpenCommonsSection(null), []);
     // The Market's "Save this search to Home": the search Home opens the saved search's dialog with, taken once.
     const [saveSearchToHome, setSaveSearchToHome] = useState<HomeSearchSettings | null>(null);
     const clearSaveSearch = useCallback(() => setSaveSearchToHome(null), []);
@@ -617,6 +620,18 @@ export function App() {
         if (tab === 'marketplace' && contextId === 'needs') {
             setActiveTab('marketplace');
             setOpenMarketFilter('need');
+            return;
+        }
+        // Home's Decide card → its polls line (lib/home-cards.ts POLLS_DOOR): the Market on its Polls pill, where polls live.
+        if (tab === 'marketplace' && contextId === 'polls') {
+            setActiveTab('marketplace');
+            setOpenMarketFilter('poll');
+            return;
+        }
+        // A Decision's door (DECIDE_DOOR): Commons on Decide, never on Groups, where no Decision is listed.
+        if (tab === 'projects' && contextId === 'decide') {
+            setActiveTab('projects');
+            setOpenCommonsSection('decide');
             return;
         }
         if (tab === 'map') {
@@ -1789,6 +1804,8 @@ export function App() {
                                     isMember={isGuest === null ? null : !isGuest}
                                     initialStart={projectsInitialStart}
                                     onStartOpened={() => setProjectsInitialStart(false)}
+                                    openSection={openCommonsSection}
+                                    onSectionOpened={clearOpenCommonsSection}
                                 />
                             )}
                         </>

@@ -853,17 +853,37 @@ export function dealsLine(d: NonNullable<HomeCards['deals']>): string {
 
 /** "1 Decision closes Fri · 2 polls open". */
 export function decideLine(d: NonNullable<HomeCards['decide']>, now: number = Date.now()): string {
-    const parts: string[] = [];
+    return decideDoorLines(d, now).map(l => l.text).join(' · ');
+}
+
+/**
+ * Where the Decide card's parts open (W2 of the 23 Dec 2026 sweep; the phone's DECIDE_HREF and POLLS_HREF): a Decision on
+ * Commons → Decide, never Commons' Groups; a poll in the Market's Polls, where polls live (Commons → Decide lists none).
+ * App.tsx navigateToTab reads each as (tab, contextId).
+ */
+export const DECIDE_DOOR = ['projects', 'decide'] as const;
+export const POLLS_DOOR = ['marketplace', 'polls'] as const;
+
+/** One part of the Decide card and the page it opens (the phone's utils/home-cards.ts decideLines). */
+export interface DecideDoorLine { id: 'decisions' | 'polls'; text: string; label: string; door: readonly [tab: string, contextId: string] }
+
+/** "1 Decision closes Fri" opens Decide; "2 polls open" opens the Market's Polls. Only the parts there are. */
+export function decideDoorLines(d: NonNullable<HomeCards['decide']>, now: number = Date.now()): DecideDoorLine[] {
+    const lines: DecideDoorLine[] = [];
     if (d.open > 0) {
         const closes = d.soonestClosesAt ? closesIn(d.soonestClosesAt, now) : '';
-        parts.push(d.open === 1
+        const text = d.open === 1
             ? (closes ? t('1 Decision {closes}', { closes }) : t('1 Decision'))
             : closes
                 ? tn(d.open, '{n} Decision open, the first {closes}', '{n} Decisions open, the first {closes}', { closes })
-                : tn(d.open, '{n} Decision open', '{n} Decisions open'));
+                : tn(d.open, '{n} Decision open', '{n} Decisions open');
+        lines.push({ id: 'decisions', text, label: t('{line}. Opens Commons.', { line: text }), door: DECIDE_DOOR });
     }
-    if (d.polls > 0) parts.push(d.pollsMore ? t('{n}+ polls open', { n: d.polls }) : tn(d.polls, '{n} poll open', '{n} polls open'));
-    return parts.join(' · ');
+    if (d.polls > 0) {
+        const text = d.pollsMore ? t('{n}+ polls open', { n: d.polls }) : tn(d.polls, '{n} poll open', '{n} polls open');
+        lines.push({ id: 'polls', text, label: t('{title}. Opens the Market.', { title: text }), door: POLLS_DOOR });
+    }
+    return lines;
 }
 
 /** Local: "Ana, Kofi and 3 more joined this week." Global: "14 people within 50 km joined this week." (no names, §13 Q4) */

@@ -2226,6 +2226,20 @@ describe('the card frame (F3)', () => {
         expect(api.saveHomePreferences).not.toHaveBeenCalled();
     });
 
+    it('Add a card: a card on the list that draws nothing now says so under "On Home" (W1 of the 23 Dec 2026 sweep); one drawn says nothing more', async () => {
+        // New in the Market drawn; Your groups and Sun and moon on the list with nothing to show (no groups card, no place).
+        nodeV2(answer(), v2(['market', 'groups', 'sky']));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-card-market');
+        expect(screen.queryByTestId('home-card-groups')).toBeNull();
+        expect(screen.queryByTestId('home-card-sky')).toBeNull();
+        fireEvent.click(screen.getByTestId('home-add-open'));
+        expect(screen.getByTestId('home-add-on-groups')).toHaveTextContent('On Home');
+        expect(screen.getByTestId('home-add-row-groups')).toHaveTextContent('Nothing to show now');
+        expect(screen.getByTestId('home-add-row-sky')).toHaveTextContent('Nothing to show now: no place is known.');
+        expect(screen.getByTestId('home-add-row-market')).not.toHaveTextContent('Nothing to show now');
+    });
+
     it('Add a card: the picker lists this node\'s types with On Home; the card goes first, is said, saved, then Home is read again', async () => {
         nodeV2(answer(), v2(['market', 'events']));
         render(<HomePage identity={ME} onNavigate={vi.fn()} />);
@@ -5535,7 +5549,8 @@ describe('the web app draws the cards real content (DESIGN-home-wide-and-content
         // Decide
         const decide = screen.getByRole('button', { name: /Compost bay/ });
         fireEvent.click(decide);
-        expect(nav).toHaveBeenCalledWith('projects');
+        // Commons on Decide, where the Decision is (W2 of the 23 Dec 2026 sweep), never its Groups.
+        expect(nav).toHaveBeenCalledWith('projects', 'decide');
 
         // Poll opens Market, accessible name includes closing time and opens the Market
         const poll = screen.getByTestId('home-decide-poll');
@@ -6328,5 +6343,76 @@ describe('credit someone gave them: Home\'s card (DESIGN-credit-unlock-offer-fab
         expect(vi.mocked(api.getMarketplacePosts)).toHaveBeenCalledWith({ author: ME.publicKey, type: 'offer' });
         // Thanked: kept on the account, and the card leaves Home.
         await waitFor(() => expect(screen.queryByTestId('home-gift-card')).toBeNull());
+    });
+});
+
+/**
+ * W2 of the 23 Dec 2026 bug + UX sweep: Home said "1 poll open", "Decide ›" opened Commons on Groups, and Commons' Decide said
+ * "No open decisions right now"; the poll lived in the Market's Polls. The invariant: every door of the Decide card lands where
+ * the line it is on said, as on the phone (DECIDE_HREF, POLLS_HREF): a Decision on Commons → Decide, a poll or a polls count in
+ * the Market. One table walks every shape the card takes, and the vote in Needs you.
+ */
+describe('Home: the Decide card\'s doors land where each line said (W2)', () => {
+    const soon = () => new Date(Date.now() + 3 * 86_400_000).toISOString();
+    const row = (id: string, title: string) => ({ id, title, closesAt: soon(), voted: false });
+    const poll = { id: 'pol-9', title: 'How much wood?', closesAt: '' };
+    type Shape = HomeAnswer['cards']['decide'];
+    const CASES: Array<{ name: string; decide: Shape; doors: Array<[RegExp | string, unknown[]]>; noDecideMore: boolean }> = [
+        {
+            name: 'one poll and no Decision (what the walk saw): the poll opens itself, and no "Decide ›" to a Decide that lists none',
+            decide: { open: 0, soonestClosesAt: null, polls: 1, pollsMore: false, items: [], poll: { ...poll, closesAt: soon() } },
+            doors: [['home-decide-poll', ['marketplace', 'pol-9']]], noDecideMore: true,
+        },
+        {
+            name: 'three polls and no Decision: the first poll opens itself, "3 polls open" opens the Market\'s Polls',
+            decide: { open: 0, soonestClosesAt: null, polls: 3, pollsMore: false, items: [], poll: { ...poll, closesAt: soon() } },
+            doors: [['home-decide-poll', ['marketplace', 'pol-9']], ['home-decide-polls', ['marketplace', 'polls']]], noDecideMore: true,
+        },
+        {
+            name: 'two Decisions and a poll: each Decision and "Decide ›" open Commons on Decide',
+            decide: { open: 2, soonestClosesAt: soon(), polls: 1, pollsMore: false, items: [row('d1', 'Compost bay'), row('d2', 'Bus shelter')], poll: { ...poll, closesAt: soon() } },
+            doors: [[/Compost bay/, ['projects', 'decide']], [/Bus shelter/, ['projects', 'decide']], ['home-decide-poll', ['marketplace', 'pol-9']], [/^Decide$/, ['projects', 'decide']]],
+            noDecideMore: false,
+        },
+        {
+            name: 'counts only (no rows sent): the Decisions line opens Decide, the polls line the Market\'s Polls',
+            decide: { open: 2, soonestClosesAt: soon(), polls: 3, pollsMore: false, items: [], poll: null },
+            doors: [['home-decide-decisions', ['projects', 'decide']], ['home-decide-polls', ['marketplace', 'polls']]], noDecideMore: true,
+        },
+        {
+            name: 'counts only, polls alone: one line, to the Market\'s Polls, never Commons',
+            decide: { open: 0, soonestClosesAt: null, polls: 2, pollsMore: true, items: [], poll: null },
+            doors: [['home-decide-polls', ['marketplace', 'polls']]], noDecideMore: true,
+        },
+    ];
+
+    for (const c of CASES) {
+        it(c.name, async () => {
+            vi.mocked(api.getHome).mockResolvedValue(fresh(answer({}, { decide: c.decide })));
+            const nav = vi.fn();
+            render(<HomePage identity={ME} onNavigate={nav} />);
+            const card = await screen.findByTestId('home-card-decide');
+            for (const [door, args] of c.doors) {
+                nav.mockClear();
+                const target = typeof door === 'string' ? within(card).getByTestId(door) : within(card).getByRole('button', { name: door });
+                fireEvent.click(target);
+                expect(nav).toHaveBeenCalledTimes(1);
+                expect(nav).toHaveBeenCalledWith(...args);
+            }
+            // Never Commons with no section: that is its Groups.
+            expect(nav).not.toHaveBeenCalledWith('projects');
+            if (c.noDecideMore) expect(within(card).queryByRole('button', { name: /^Decide$/ })).toBeNull();
+        });
+    }
+
+    it('a vote in Needs you opens Commons on Decide', async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(answer({}, {
+            needs: { items: [{ kind: 'vote', count: 1, accent: true, label: 'Vote closes tomorrow', target: { to: 'decide' } }] },
+        })));
+        const nav = vi.fn();
+        render(<HomePage identity={ME} onNavigate={nav} />);
+        const needs = await screen.findByTestId('home-card-needs');
+        fireEvent.click(within(needs).getByRole('button', { name: /Vote closes tomorrow/ }));
+        expect(nav).toHaveBeenCalledWith('projects', 'decide');
     });
 });

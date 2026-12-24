@@ -63,7 +63,7 @@ import { AskedCommunity } from '../components/AskedCommunity';
 import { AskToJoin } from '../components/AskToJoin';
 import {
     NOTICES_SEEN_EVENT, beansAmount, beansLines, cardTitle, closesIn, closesWords, communityFacts, communityLine, communityName, dealStatusLine, dealTitleLine,
-    askedFacts, dealsLine, decideLine, distanceText, enterpriseLatestLine, findBody, findListed, findOffersStart, frameOf, groupLastLine, homeEventRepeats, homeEventWhen, homeEventWhere, isHomeCardId,
+    askedFacts, dealsLine, decideLine, decideDoorLines, DECIDE_DOOR, distanceText, enterpriseLatestLine, findBody, findListed, findOffersStart, frameOf, groupLastLine, homeEventRepeats, homeEventWhen, homeEventWhere, isHomeCardId,
     joinedLine, monthSummaryLine, nearbyLine, notAnsweringLine, probationSentence, promiseLine, pulseByLine, searchCardFor, shownFrame, shownLayout, skyOf,
     pinnedFirst, starredFirst, stepLines, tierWords, toggleInterest, tourOverFor, usePhoneAppCardDue, wayBackOf, SKY_NO_PLACE_LINE, WELCOME_ALONE, GIFT_ROW,
     CHAT_CARD_WORDS, chatCardFor, chatLineText, chatLinesShown, type ChatOpeners,
@@ -906,13 +906,22 @@ function DecideBody({
     onNavigate: (page: string, contextId?: string) => void;
 }) {
     const items = d.items ?? [];
+    // One line per place (the phone's DecideBody, W2 of the 23 Dec 2026 sweep): Decisions open Commons → Decide, polls the
+    // Market's Polls, so "1 poll open" never lands on a Commons that lists no poll.
+    const lines = decideDoorLines(d, now);
     if (items.length === 0 && !d.poll) {
         return (
-            <HomeLine onClick={() => onNavigate('projects')} label={t('{line}. Opens Commons.', { line: decideLine(d, now) })}>
-                <span className="min-w-0 break-words">{decideLine(d, now)}</span>
-            </HomeLine>
+            <div>
+                {lines.map(l => (
+                    <HomeLine key={l.id} onClick={() => onNavigate(...l.door)} label={l.label} testId={`home-decide-${l.id}`}>
+                        <span className="min-w-0 break-words">{l.text}</span>
+                    </HomeLine>
+                ))}
+            </div>
         );
     }
+    // The polls count where the card's one poll row doesn't stand for every open poll (the phone's rule).
+    const pollsLine = d.polls > 1 || d.pollsMore || (!d.poll && d.polls > 0) ? lines.find(l => l.id === 'polls') : undefined;
 
     return (
         <div>
@@ -923,7 +932,7 @@ function DecideBody({
                 const sub = [when, votedStatus].filter(Boolean).join(' · ');
                 const label = sub ? t('{title} · {status}. Opens Commons.', { title: item.title, status: sub }) : t('{title}. Opens Commons.', { title: item.title });
                 return (
-                    <HomeLine key={item.id} onClick={() => onNavigate('projects')} label={label} testId="home-decide-item">
+                    <HomeLine key={item.id} onClick={() => onNavigate(...DECIDE_DOOR)} label={label} testId="home-decide-item">
                         <span className="min-w-0 flex-1">
                             <span className="block break-words font-semibold">{item.title}</span>
                             {sub && <span className="block text-xs text-text-secondary break-words">{sub}</span>}
@@ -950,7 +959,13 @@ function DecideBody({
                     </HomeLine>
                 );
             })()}
-            <HomeMore onClick={() => onNavigate('projects')} label={t('Decide')}>{t('Decide ›')}</HomeMore>
+            {pollsLine && (
+                <HomeLine onClick={() => onNavigate(...pollsLine.door)} label={pollsLine.label} testId="home-decide-polls">
+                    <span className="min-w-0 break-words">{pollsLine.text}</span>
+                </HomeLine>
+            )}
+            {/* Decide ›, only under Decisions (the phone's rule): with polls alone it would open a Decide that lists none. */}
+            {items.length > 0 && <HomeMore onClick={() => onNavigate(...DECIDE_DOOR)} label={t('Decide')}>{t('Decide ›')}</HomeMore>}
         </div>
     );
 }
@@ -2772,7 +2787,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 // On the deal itself (deals S4): a recurring listing's author lands on this one, as on the phone.
                 case 'deal': return onNavigate('marketplace', target.postId, target.txId);
                 case 'my-deals': return onNavigate('marketplace');
-                case 'decide': return onNavigate('projects');
+                case 'decide': return onNavigate(...DECIDE_DOOR);
                 case 'chat': return onNavigate('messages', target.conversationId);
                 case 'unread-messages': case 'your-groups': return onNavigate('messages');
                 // A keepers' vote is never in Commons → Decide: it lands on the enterprise, whose Decisions block lists it.
@@ -3610,7 +3625,19 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
         }),
         load: () => loadChatRows(publicKey),
     } : undefined;
-    const offered = pickerOpen && !isVisitor ? pickerGroups(frameOf(a), shownLayout(a, layout, { tourOver }), null, pins, tipsAllSeen ? { tips: t('All tips seen') } : {}) : null;
+    /**
+     * Add a card's line under a card that is on Home's list but draws nothing now (W1 of the 23 Dec 2026 sweep): "On Home" alone
+     * read as a promise the screen didn't keep. The Arrange strip's own words, Sun and moon's with why; Tips', all seen.
+     */
+    const waitingStatus = (): Partial<Record<string, string>> => {
+        const status: Partial<Record<string, string>> = tipsAllSeen ? { tips: t('All tips seen') } : {};
+        for (const c of listOf(shownLayout(a, layout, { tourOver }))) {
+            if (status[c.type] || homeCardType(c.type)?.multiple || drawnNow(c)) continue;
+            status[c.type] = c.type === 'sky' ? t(LIB_LINES.skyNoPlace) : t('Nothing to show now');
+        }
+        return status;
+    };
+    const offered = pickerOpen && !isVisitor ? pickerGroups(frameOf(a), shownLayout(a, layout, { tourOver }), null, pins, waitingStatus()) : null;
     // Welcome is offered only while it can be drawn (core welcomeShape, slice W2: until the tour is taken or Got it, full for
     // seven days, a band to day 30): a card added that never shows is a promise the picker doesn't keep (review B2).
     const welcomeCan = !!a.me && welcomeShape(tourOverFor(a, { tourOver }), a.me.joinedAt, now) !== null;

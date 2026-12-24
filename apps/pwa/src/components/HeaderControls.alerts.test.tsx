@@ -177,7 +177,7 @@ describe('The bell takes the needs-you row: what needs you sits at the top of it
         const lines = () => within(openSheet()).getAllByRole('button').filter(b => b.dataset.kind);
         expect(lines().map(b => b.dataset.kind)).toEqual(['deal', 'vote', 'message', 'group']);
         const routes: Array<[string, unknown[]]> = [
-            ['A deal is waiting for you', ['marketplace', 'p1', 't1']], ['Vote closes tomorrow', ['projects']],
+            ['A deal is waiting for you', ['marketplace', 'p1', 't1']], ['Vote closes tomorrow', ['projects', 'decide']],
             ['Unread message from Ana', ['messages', 'dm-ana']], ['3 new lines in Choir', ['messages', 'grp-choir']],
         ];
         fireEvent.click(screen.getByRole('button', { name: 'Close' }));
@@ -345,7 +345,8 @@ describe('The bell takes the needs-you row: what needs you sits at the top of it
         render(<NeedsYouIcons identityPubkey={ME.publicKey} activeTab="messages" onNavigate={onNavigate} />);
         await settle();
         fireEvent.click(within(openSheet()).getByRole('button', { name: 'Vote closes tomorrow' }));
-        expect(onNavigate).toHaveBeenCalledWith('projects');
+        // On Commons' Decide, where the vote is (W2 of the 23 Dec 2026 sweep), never its Groups.
+        expect(onNavigate).toHaveBeenCalledWith('projects', 'decide');
         expect(freshHomeForHeader(ME.publicKey)).toBeNull();
     });
 });
@@ -700,7 +701,7 @@ describe('goToNoticeTarget: where a row lands, as the phone\'s push tap', () => 
             ['enterprise.vote', { screen: 'enterprise', publicKey: 'e'.repeat(64) }, ['enterprise', 'e'.repeat(64)]],
             ['group.vote', { screen: 'group', groupId: 'g1' }, ['group', 'g1']],
             ['group.invite', { screen: 'invite', groupId: 'g2' }, ['group', 'g2']],
-            ['community.removal-vote', { screen: 'decide' }, ['projects']],
+            ['community.removal-vote', { screen: 'decide' }, ['projects', 'decide']],
             ['account.recovery-started', { screen: 'settings' }, ['settings']],
             ['chat.message', { screen: 'requests' }, ['messages']],
             // A request to join: Invites as a notice's visit (the phone's from=notice, #3003); an answered invite-ask: Invites.

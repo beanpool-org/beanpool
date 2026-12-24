@@ -74,7 +74,7 @@ import {
     readHomeLayout as readFrameLayout, readSearchSettings, searchTermsFor, HOME_DECIDE_ROWS, HOME_FRAME_LIMITS, dealsNeedingMe, standingNeedsLines,
     openDeals as coreOpenDeals, pinLive, PINS_MAX, type HomeCardInstance, type HomeChatCard, type HomeChatLine, type HomeLayoutV2, type HomeSearchSettings,
     type ShopCounts, type TourRecord, HUNDREDTHS_PER_BEAN, knowledgeToCheckLine, wordsFor, decidePollOrder, firstStepsOver, homeCardType, type HomeNodeFacts,
-    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS,
+    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS, isEscrowAccount,
 } from '@beanpool/core';
 import { photoFocusAt, type PhotoFocus } from '@beanpool/core';
 import { ENTERPRISE_ON_BOARD_SQL, ONE_PASS_MAX_MEASURED, livePinIds, ON_HOLIDAY_SQL, UNNAMED_COPY_SQL, guestPost, haversineKm, type MarketplacePost, type ShownFrom } from '@beanpool/engine';
@@ -1082,7 +1082,10 @@ function enterpriseCard(c: Ctx): HomeCards['enterprise'] | undefined {
         // In as the ledger credited it, net of a payment's fee, as the Beans card and the latest line say it: the book's
         // net change plus what went out. Its totalIncome is gross, so one 100-Bean payment would read "+100 in" beside
         // "Latest: +98.5" and a balance that rose by 98.5 (review of #2416).
-        month: { trades: book.summary.transactionCount, in_c: book.summary.netChange + book.summary.totalSpend, out_c: book.summary.totalSpend },
+        // A trade is a deal finished this month (dealsDoneOf), never a line of the book; Beans it held in trust that came back
+        // this month are neither in nor out (heldAndBack_c: W6 of the 23 Dec 2026 sweep, as on the member's own Beans card).
+        month: ((back) => ({ trades: dealsDoneOf(id, c.now), in_c: book.summary.netChange + book.summary.totalSpend - back, out_c: book.summary.totalSpend - back }))(
+            heldAndBack_c(id, trustLinesOf(id, c.now))),
         latest: last ? enterpriseLineOf(last) : null,
     };
 }
@@ -1243,7 +1246,12 @@ function marketCard(c: Ctx): HomeCards['market'] | undefined {
     const limit = c.member ? MARKET_ITEMS : VISITOR_MARKET_ITEMS;
     const pins = pinnedPosts(c).filter(p => p.type === 'offer' || p.type === 'need').slice(0, Math.min(PINS_MAX, limit));
     const pinnedIds = new Set(pins.map(p => p.id));
-    const rest = starredFirst(recent.filter(p => !pinnedIds.has(p.id) && !!bounded(p.id, ID_CHARS)), listingInterestFields, c.member ? c.interests : []);
+    // The fortnight's listings; on a quiet community with none new, the newest there are (W1 of the 23 Dec 2026 sweep: the
+    // card is drawn while a listing exists, DESIGN-home-default-fable.md §2.2 and core's HOME_DEFAULT_LIST, "photos of real
+    // offers: the reason they came"; a fortnight with nothing new took it off a newcomer's Home on a node of 35 listings).
+    // `total14d` still counts the fortnight's alone.
+    const rows = recent.length ? recent : pool;
+    const rest = starredFirst(rows.filter(p => !pinnedIds.has(p.id) && !!bounded(p.id, ID_CHARS)), listingInterestFields, c.member ? c.interests : []);
     const shown = [...pins, ...rest]
         .slice(0, limit)
         .map((p): MarketItem => ({
@@ -1572,24 +1580,65 @@ function pulseCard(c: Ctx): HomeCards['pulse'] | undefined {
 const isCirculationFee = (t: { id: string; to: string }) => t.to === 'COMMONS_POOL' && t.id.startsWith('demurrage_');
 
 /**
+ * The month's trades on an account (W6 of the 23 Dec 2026 sweep): the deals it finished since the month began, buying or
+ * selling, never with itself, as `community.tradesThisMonth` counts the community's, the profile counts a finished deal and
+ * Commons asks for one before a proposal (hasCompletedTrade). One deal is one trade, however many ledger lines it wrote:
+ * Beans held in trust, a top-up, a refund, a payout and its fee are no trade of their own, and a hold that came back is none.
+ */
+function dealsDoneOf(account: string, now: number): number {
+    return (db.prepare(`SELECT COUNT(*) AS c FROM marketplace_transactions
+                        WHERE status = 'completed' AND completed_at >= ? AND (buyer_pubkey = ? OR seller_pubkey = ?) AND buyer_pubkey != seller_pubkey`)
+        .get(monthStartOf(now), account, account) as { c: number }).c;
+}
+
+/** A ledger line as a month reads it: who paid whom, the Beans that left the payer, the fee the payee did not get (hundredths). */
+export interface MonthLine { from: string; to: string; amount_c: number; fee_c?: number }
+
+/**
+ * The Beans `account` put into trust this month that came back to it this month, whole hundredths (W6 of the 23 Dec 2026
+ * sweep): per deal's escrow account, the smaller of what went in and what came back, so Beans held for a deal and refunded
+ * are neither in nor out of the month; what stayed in trust, or went on to the other party, is out, and a payout from a
+ * deal the account sold is in. A refund of a hold from an earlier month is in: the Beans came back this month.
+ */
+export function heldAndBack_c(account: string, lines: readonly MonthLine[]): number {
+    const into = new Map<string, number>(), back = new Map<string, number>();
+    for (const t of lines) {
+        if (t.from === account && isEscrowAccount(t.to)) into.set(t.to, (into.get(t.to) ?? 0) + t.amount_c);
+        else if (t.to === account && isEscrowAccount(t.from)) back.set(t.from, (back.get(t.from) ?? 0) + t.amount_c - (t.fee_c || 0));
+    }
+    let both = 0;
+    for (const [escrow, held] of into) both += Math.min(held, back.get(escrow) ?? 0);
+    return both;
+}
+
+/** An account's lines into and out of trust since the month began (an enterprise's book is read whole; this reads only these). */
+function trustLinesOf(account: string, now: number): MonthLine[] {
+    return (db.prepare(`SELECT from_pubkey, to_pubkey, amount_c, fee_c FROM transactions
+                        WHERE timestamp >= ? AND ((from_pubkey = ? AND to_pubkey LIKE 'escrow\\_%' ESCAPE '\\') OR (to_pubkey = ? AND from_pubkey LIKE 'escrow\\_%' ESCAPE '\\'))`)
+        .all(monthStartOf(now), account, account) as { from_pubkey: string; to_pubkey: string; amount_c: number; fee_c: number }[])
+        .map(r => ({ from: r.from_pubkey, to: r.to_pubkey, amount_c: r.amount_c, fee_c: r.fee_c }));
+}
+
+/**
  * The signer's own month on the ledger (W3, §2), from their own history as GET /api/ledger/transactions reads it for them
  * (getTransactions, newest first, one bounded read): the lines since the month began, Beans in as the ledger credited
- * them (net of a payment's fee), out as sent, and the circulation fees apart from the trades.
+ * them (net of a payment's fee), out as sent, less Beans held in trust that came back (heldAndBack_c), and the circulation
+ * fees apart. Its trades are the deals finished this month (dealsDoneOf), never its lines.
  */
 function ownMonthOf(me: string, now: number): NonNullable<HomeCards['beans']>['month'] {
     const since = Date.parse(monthStartOf(now));
     const read = getTransactions(me, MONTH_LINES + 1);
-    let trades = 0, beansIn = 0, beansOut = 0, fees = 0;
-    for (const t of read.slice(0, MONTH_LINES)) {
-        if (!(Date.parse(t.timestamp) >= since)) continue;
+    const lines = read.slice(0, MONTH_LINES).filter(t => Date.parse(t.timestamp) >= since);
+    let beansIn = 0, beansOut = 0, fees = 0;
+    for (const t of lines) {
         if (isCirculationFee(t)) { fees += t.amount_c; continue; }
-        trades++;
         if (t.to === me) beansIn += t.amount_c - (t.fee_c || 0);
         if (t.from === me) beansOut += t.amount_c;
     }
+    const back = heldAndBack_c(me, lines);
     // A line past the read that is still this month's: the month holds more than MONTH_LINES, and these are its newest.
     const more = read.length > MONTH_LINES && Date.parse(read[MONTH_LINES].timestamp) >= since;
-    return { trades, in_c: beansIn, out_c: beansOut, fees_c: fees, more };
+    return { trades: dealsDoneOf(me, now), in_c: beansIn - back, out_c: beansOut - back, fees_c: fees, more };
 }
 
 /** H0b: the signer's own Beans and nothing else, where Beans are on; W3: their own month too. */

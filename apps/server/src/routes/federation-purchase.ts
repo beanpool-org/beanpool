@@ -36,6 +36,10 @@ import { settlementStartedBy } from '../engine/money-limits.js';
 import { refuseOverMoneyLimits } from './money-limits-gate.js';
 import { AMOUNT_C_REQUIRED, AMOUNT_C_REQUIRED_TEXT, positiveHundredthsOf } from '../money-body.js';
 import type { RouteDeps } from './types.js';
+import { word, wordsFor } from '@beanpool/core';
+
+/** English's own t(): a refusal with values, found again by its catalog sentence on the way out (member-words.ts). */
+const { t: tr } = wordsFor('en');
 
 /** What a key with no row here is told, and a visitor's row made here (getActingMember) with it. */
 const NOT_OUR_MEMBER_PURCHASE_ERROR = 'Only a member of this community can make a cross-community purchase';
@@ -75,7 +79,7 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
         }
         if (!ENABLE_PEER_CONNECTORS) {
             ctx.status = 503;
-            ctx.body = { error: 'Peer connectors are not enabled on this node', code: SETTLEMENT_REFUSED_CODE };
+            ctx.body = { error: word('Peer connectors are not enabled on this node'), code: SETTLEMENT_REFUSED_CODE };
             return;
         }
 
@@ -87,12 +91,12 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
         const buyerPublicKey = ctx.state.actor as string | undefined;
         if (!buyerPublicKey) {
             ctx.status = 401;
-            ctx.body = { error: 'A signed request is required to make a purchase' };
+            ctx.body = { error: word('A signed request is required to make a purchase') };
             return;
         }
         if (body.buyerPublicKey && body.buyerPublicKey !== buyerPublicKey) {
             ctx.status = 403;
-            ctx.body = { error: 'You can only spend your own beans' };
+            ctx.body = { error: word('You can only spend your own beans') };
             return;
         }
 
@@ -139,7 +143,7 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
         // account that records what the two nodes owe each other.
         if (isSyntheticKey(sellerPublicKey)) {
             ctx.status = 400;
-            ctx.body = { error: 'That is not a member account' };
+            ctx.body = { error: word('That is not a member account') };
             return;
         }
         // A LOCAL seller means this is not a cross-node trade at all, and routing it through settlement would
@@ -149,12 +153,12 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
         const localSeller = getMember(sellerPublicKey);
         if (localSeller && !isVisitor(sellerPublicKey)) {
             ctx.status = 400;
-            ctx.body = { error: 'That seller is in this community — use an ordinary purchase' };
+            ctx.body = { error: word('That seller is in this community — use an ordinary purchase') };
             return;
         }
         if (sellerPublicKey === buyerPublicKey) {
             ctx.status = 400;
-            ctx.body = { error: 'You cannot buy from yourself' };
+            ctx.body = { error: word('You cannot buy from yourself') };
             return;
         }
 
@@ -185,7 +189,7 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
                 : null;
         if (!connector) {
             ctx.status = 404;
-            ctx.body = { error: 'That community is not one of this node\'s connectors' };
+            ctx.body = { error: word('That community is not one of this node\'s connectors') };
             return;
         }
         if (connector.trustLevel !== 'peer') {
@@ -201,8 +205,8 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
                 // level is operator vocabulary for an operator's screen. A member cannot act on it, and
                 // `blocked` is a decision their community made on purpose, not a misconfiguration to report.
                 error: connector.callsign
-                    ? `This community does not trade with ${connector.callsign}`
-                    : 'This community does not trade with that one',
+                    ? tr('This community does not trade with {name}', { name: connector.callsign })
+                    : word('This community does not trade with that one'),
                 code: SETTLEMENT_REFUSED_CODE,
             };
             return;
@@ -210,7 +214,7 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
         const peerId = peerIdFromAddress(connector.address);
         if (!peerId) {
             ctx.status = 400;
-            ctx.body = { error: 'That connector has no peer id in its address' };
+            ctx.body = { error: word('That connector has no peer id in its address') };
             return;
         }
 
@@ -218,7 +222,7 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
         const privateKey = getPrivateKey();
         if (!node || !privateKey) {
             ctx.status = 503;
-            ctx.body = { error: 'This node\'s peer-to-peer transport is not running' };
+            ctx.body = { error: word('This node\'s peer-to-peer transport is not running') };
             return;
         }
 
@@ -285,7 +289,7 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
             }
             console.error(`[Federation] Cross-node purchase ${key} failed:`, e?.message || e);
             ctx.status = 500;
-            ctx.body = { error: 'That purchase could not be started. Nothing has been deducted.', key };
+            ctx.body = { error: word('That purchase could not be started. Nothing has been deducted.'), key };
         }
     });
 

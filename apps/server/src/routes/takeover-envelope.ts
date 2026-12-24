@@ -26,7 +26,7 @@
  */
 
 import Router from '@koa/router';
-import { RecoveryCodeError } from '@beanpool/core';
+import { RecoveryCodeError, word } from '@beanpool/core';
 import { getLocalConfig, verifyReplicationToken } from '../config/local-config.js';
 import { requireAdminRole, requireFreshProof } from '../admin-auth.js';
 import { acquirePasswordAttempt, refuseBraked, settlePasswordAttempt } from '../password-brake.js';
@@ -235,7 +235,7 @@ export function createTakeoverEnvelopeRoutes(deps: RouteDeps): Router {
         const signer: string | undefined = (ctx.state as any)?.authSig?.signer;
         if (!signer) {
             ctx.status = 401;
-            ctx.body = { error: 'Sign this request with your member key.' };
+            ctx.body = { error: word('Sign this request with your member key.') };
             return;
         }
         if (!isNodeOwner(signer)) {
@@ -343,7 +343,7 @@ export function createTakeoverEnvelopeRoutes(deps: RouteDeps): Router {
         const signed = currentSignedEpoch();
         if (!signed) {
             ctx.status = 404;
-            ctx.body = { error: 'This server has no node key yet.' };
+            ctx.body = { error: word('This server has no node key yet.') };
             return;
         }
         ctx.body = signed;

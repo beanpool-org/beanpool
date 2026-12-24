@@ -1346,7 +1346,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
             actor = ctx.state?.actor;
             if (!actor || !isAdminPubkey(actor) || blocked(statusOf(actor))) {
                 ctx.status = 403;
-                ctx.body = { error: 'Only a node admin may clear the location of a wound-up enterprise' };
+                ctx.body = { error: word('Only a node admin may clear the location of a wound-up enterprise') };
                 return;
             }
             authSigner = actor;

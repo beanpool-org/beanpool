@@ -41,8 +41,11 @@ import { settlementStartedBy, recordSettlementKeeper, type MoneyActHold } from '
 import { checkMoneyLimits } from './money-limits-gate.js';
 import type { RouteDeps } from './types.js';
 import { answerPotPaused } from '../engine/audit.js';
-import { isHundredths } from '@beanpool/core';
+import { isHundredths, word, wordsFor } from '@beanpool/core';
 import { AMOUNT_C_REQUIRED, AMOUNT_C_REQUIRED_TEXT, positiveHundredthsOf } from '../money-body.js';
+
+/** English's own t(): a refusal with values, found again by its catalog sentence on the way out (member-words.ts). */
+const { t: tr } = wordsFor('en');
 
 /** What a key with no row here is told, and a visitor's row made here (getActingMember) with it. */
 const NOT_OUR_MEMBER_COMMISSION_ERROR = 'Only a member of this community can commission across a boundary';
@@ -64,7 +67,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
         const actor = ctx.state.actor as string | undefined;
         if (!actor) {
             ctx.status = 401;
-            ctx.body = { error: 'A signed request is required' };
+            ctx.body = { error: word('A signed request is required') };
             return;
         }
         const { listFederationLinks } = await import('../federation-link.js');
@@ -95,7 +98,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
         }
         if (!ENABLE_PEER_CONNECTORS) {
             ctx.status = 503;
-            ctx.body = { error: 'Peer connectors are not enabled on this node', code: SETTLEMENT_REFUSED_CODE };
+            ctx.body = { error: word('Peer connectors are not enabled on this node'), code: SETTLEMENT_REFUSED_CODE };
             return;
         }
 
@@ -105,7 +108,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
         const keeper = ctx.state.actor as string | undefined;
         if (!keeper) {
             ctx.status = 401;
-            ctx.body = { error: 'A signed request is required to commission work' };
+            ctx.body = { error: word('A signed request is required to commission work') };
             return;
         }
         const keeperMember = getMember(keeper);
@@ -119,7 +122,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
         // and a visitor holds no roles here. Rule 1 in its governance form rather than its ledger form.
         if (isVisitor(keeper)) {
             ctx.status = 403;
-            ctx.body = { error: "You're visiting this community, so you can't act for one of its enterprises." };
+            ctx.body = { error: word("You're visiting this community, so you can't act for one of its enterprises.") };
             return;
         }
         // A visitor's row made here (by a member's DM or send: no home node, so isVisitor above passes it) is answered as a
@@ -152,7 +155,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
                 // A cached listing whose peer is `blocked` (no pull replaces its listings, so they stay until its
                 // connector is removed), or whose connector's URL was edited since the last pull (the next pull moves
                 // them). A removed connector's listings are deleted with it, so they never get here.
-                error: 'That listing came from a community this node no longer trades with.',
+                error: word('That listing came from a community this node no longer trades with.'),
                 code: SETTLEMENT_REFUSED_CODE,
             };
             return;
@@ -160,7 +163,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
         const peerId = peerIdFromAddress(connector.address);
         if (!peerId) {
             ctx.status = 400;
-            ctx.body = { error: 'That connector has no peer id in its address' };
+            ctx.body = { error: word('That connector has no peer id in its address') };
             return;
         }
 
@@ -178,7 +181,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
         }
         if (!canOperateTreasury(keeper, link.treasuryPubkey)) {
             ctx.status = 403;
-            ctx.body = { error: `You are not a keeper of ${link.name}, so you can't commission on its behalf.` };
+            ctx.body = { error: tr("You are not a keeper of {name}, so you can't commission on its behalf.", { name: link.name }) };
             return;
         }
 
@@ -212,12 +215,12 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
         const seller = listing.authorPublicKey;
         if (!seller || !isVisitor(seller)) {
             ctx.status = 400;
-            ctx.body = { error: 'That listing\'s author is not a member of the partner community.' };
+            ctx.body = { error: word('That listing\'s author is not a member of the partner community.') };
             return;
         }
         if (seller === link.treasuryPubkey) {
             ctx.status = 400;
-            ctx.body = { error: 'A link cannot commission itself.' };
+            ctx.body = { error: word('A link cannot commission itself.') };
             return;
         }
 
@@ -244,7 +247,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
         const privateKey = getPrivateKey();
         if (!node || !privateKey) {
             ctx.status = 503;
-            ctx.body = { error: 'This node\'s peer-to-peer transport is not running' };
+            ctx.body = { error: word('This node\'s peer-to-peer transport is not running') };
             return;
         }
 
@@ -328,7 +331,9 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
             // it with: not lost (conservation holds and the card shows them), and the next commission spends
             // them before touching the pot. Said plainly in the error because a keeper watching the Commons
             // drop by 5 deserves to know where the 5 went.
-            const parked = 'The beans stay with the link and will be spent by the next commission.';
+            // A words key of its own, written beside the sentence before it: the way out translates the two one at a time, and
+            // only when both are the catalog's (member-words.ts), so the keeper never reads half of it translated.
+            const parked = word('The beans stay with the link and will be spent by the next commission.');
             // No settlement, no payment: neither the enterprise's count (its settlements) nor the keeper's has it.
             if (counted && !settlementStartedBy(key, link.treasuryPubkey)) counted.release();
             // The Commons pot is unknown: every Bean move is paused, said in its plain words (503).
@@ -340,7 +345,8 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
             }
             console.error(`[Federation] Commission ${key} failed:`, e?.message || e);
             ctx.status = 500;
-            ctx.body = { error: `That commission could not be started. ${parked}`, key };
+            const notStarted = word('That commission could not be started.');
+            ctx.body = { error: `${notStarted} ${parked}`, key };
         }
     });
 

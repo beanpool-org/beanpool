@@ -131,7 +131,7 @@ router.post('/api/messages/conversation', async (ctx) => {
     }
     if (!participants.every((p: unknown) => typeof p === 'string' && p.length > 0 && p.length <= MAX_PARTICIPANT_KEY_LENGTH)) {
         ctx.status = 400;
-        ctx.body = { error: 'All participants must be valid public keys' };
+        ctx.body = { error: word('All participants must be valid public keys') };
         return;
     }
     // One key, one spelling (engine/member-key.ts): a person is named by their key as this community keeps it. A key
@@ -148,7 +148,7 @@ router.post('/api/messages/conversation', async (ctx) => {
     const uniqueParticipants: string[] = Array.from(new Set<string>(participants));
     if (uniqueParticipants.length !== 2) {
         ctx.status = 400;
-        ctx.body = { error: 'DM conversations must have exactly 2 distinct participants' };
+        ctx.body = { error: word('DM conversations must have exactly 2 distinct participants') };
         return;
     }
     // A2-15: the creator (bound to the verified signer by the spoof check) must
@@ -160,7 +160,7 @@ router.post('/api/messages/conversation', async (ctx) => {
     // createConversation directly with a system actor and is unaffected.
     if (!uniqueParticipants.includes(createdBy)) {
         ctx.status = 403;
-        ctx.body = { error: 'Creator must be a participant of the conversation' };
+        ctx.body = { error: word('Creator must be a participant of the conversation') };
         return;
     }
     // A name on a DM was the phone's "decline with a message": the member's words, stored as the conversation's
@@ -545,7 +545,7 @@ router.post('/api/messages/mark-read', async (ctx) => {
     }
     if (!conversationId) {
         ctx.status = 400;
-        ctx.body = { error: 'Missing conversationId' };
+        ctx.body = { error: word('Missing conversationId') };
         return;
     }
     const conv = getConversation(conversationId);

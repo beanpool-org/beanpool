@@ -24,7 +24,7 @@ import { word } from '@beanpool/core';
 
 function notFound(ctx: any): void {
     ctx.status = 404;
-    ctx.body = { error: 'Not found' };
+    ctx.body = { error: word('Not found') };
 }
 
 /**

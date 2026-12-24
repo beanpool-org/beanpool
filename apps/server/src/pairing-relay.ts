@@ -34,6 +34,7 @@
  */
 
 import crypto from 'node:crypto';
+import { word } from '@beanpool/core';
 
 export interface PairingPayload {
     mobilePubHex: string;
@@ -215,10 +216,10 @@ export function initPairingSession(
     direction: PairingDirection = 'from-phone',
 ): { ok: boolean; error?: string; expiresAt?: number; secret?: string } {
     if (!sessionId || typeof sessionId !== 'string' || !/^[0-9a-fA-F]{16,64}$/.test(sessionId)) {
-        return { ok: false, error: 'Invalid sessionId format (must be 16-64 hex chars)' };
+        return { ok: false, error: word('Invalid sessionId format (must be 16-64 hex chars)') };
     }
     if (!desktopPubHex || typeof desktopPubHex !== 'string' || !/^[0-9a-fA-F]{64}$/.test(desktopPubHex)) {
-        return { ok: false, error: 'Invalid desktopPubHex format (must be 64 hex chars)' };
+        return { ok: false, error: word('Invalid desktopPubHex format (must be 64 hex chars)') };
     }
 
     // Capacity limit
@@ -253,7 +254,7 @@ export function transferPairingPayload(
 ): { ok: boolean; error?: string; confirmCode?: string } {
     const session = liveSession(sessionId);
     if (!session) {
-        return { ok: false, error: 'Pairing session expired or not found' };
+        return { ok: false, error: word('Pairing session expired or not found') };
     }
 
     // A browser's code for bringing its account to a phone never takes a phone's account (S9).
@@ -262,11 +263,11 @@ export function transferPairingPayload(
     }
 
     if (session.status !== 'waiting') {
-        return { ok: false, error: 'Pairing session already completed or consumed' };
+        return { ok: false, error: word('Pairing session already completed or consumed') };
     }
 
     if (!mobilePubHex || !/^[0-9a-fA-F]{64}$/.test(mobilePubHex)) {
-        return { ok: false, error: 'Invalid mobilePubHex format' };
+        return { ok: false, error: word('Invalid mobilePubHex format') };
     }
     if (!nonceHex || !/^[0-9a-fA-F]{48}$/.test(nonceHex)) {
         return { ok: false, error: 'Invalid nonceHex format (must be 48 hex chars / 24 bytes)' };

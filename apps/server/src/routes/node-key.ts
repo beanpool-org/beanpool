@@ -19,7 +19,7 @@
  * before any message crosses. It never says whether a recipient is a member here: nothing in it reads the members.
  */
 import Router from '@koa/router';
-import { checkRelayItem } from '@beanpool/core';
+import { checkRelayItem, word } from '@beanpool/core';
 import { isOwnNodeHome, ownNodeKeyDocument } from '../engine/node-key.js';
 import type { NodeOrigin } from '../engine/node-signature.js';
 
@@ -40,7 +40,7 @@ export function createNodeKeyRoutes(): Router {
         if (!doc) {
             ctx.status = 503;
             ctx.set('Cache-Control', 'no-store');
-            ctx.body = { error: 'This server has no node key yet.', code: 'no_node_key' };
+            ctx.body = { error: word('This server has no node key yet.'), code: 'no_node_key' };
             return;
         }
         // Never kept by a shared cache (guest-cache.ts: only the visitors' board reads say `public`): after a key change an
@@ -55,7 +55,7 @@ export function createNodeKeyRoutes(): Router {
         const from = ctx.state.nodeOrigin as NodeOrigin | undefined;
         if (!from) {
             ctx.status = 401;
-            ctx.body = { error: 'This path takes only requests signed by a community\'s server.', code: 'node_signature_missing' };
+            ctx.body = { error: word('This path takes only requests signed by a community\'s server.'), code: 'node_signature_missing' };
             return;
         }
         const items = ((ctx.request as unknown as { body?: { items?: unknown } }).body)?.items;

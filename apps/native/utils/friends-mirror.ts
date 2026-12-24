@@ -39,7 +39,8 @@ export function friendsAfterNodeList(here: readonly string[], node: readonly str
 
 /**
  * The codes POST /api/friends/add marks a refusal final with (apps/server/src/routes/community.ts): `blocked`, the member
- * blocked them, and `not_member`, they are no member of this community (they left, or never joined). Sent again, such an
+ * blocked them, and `not_member`, the community holds no member row for that key (it never joined, or a re-key moved its
+ * row to a new key; one who left keeps their row, and an add of them is taken, as a visitor's is). Sent again, such an
  * add is refused again, so an add this phone made off-grid that the community answers with one is not sent any more: it
  * leaves this phone's list and is said once on the Friends view (components/FriendAddsRefusedLines.tsx). Any other
  * answer (past the day's adds, a busy community) and no answer at all leave it unsent, for the next sync to send again.

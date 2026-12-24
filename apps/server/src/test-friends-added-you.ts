@@ -168,7 +168,7 @@ async function main() {
         assert(toBlocked.status === 400 && toBlocked.body?.code === 'blocked' && /blocked them/.test(toBlocked.body?.error ?? '') && !hasRow(b, a),
             `A4: B cannot add A, whom B blocked, and is told why (${toBlocked.status} ${toBlocked.body?.error})`);
         assert(keysOf(await addedYou(a)).length === 0, 'A4: and A is told nothing');
-        // A key that is no member here (one who left, or never joined): refused, marked final as `blocked` is, so a phone's
+        // A key with no member row here (it never joined; one who left keeps their row and is added): refused, marked final as `blocked` is, so a phone's
         // off-grid add of them stops being sent (apps/native/utils/friends-mirror.ts FRIEND_ADD_FINAL_CODES).
         const nobody = keypair('a4-nobody');
         const toNobody = await add(a, nobody);

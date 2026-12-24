@@ -1256,10 +1256,12 @@ function replacedCondition(s: BookState): Condition[] {
 }
 
 /**
- * An owner's "Seen" (an owner's key, or the admin password, which is owner level): the security events told so far
- * leave the banner, and a replaced server's alert ends (told as resolved after the usual hold). A newer replacement, or
- * a new event, is told again. Nothing is deleted: the history keeps every event, and a line saying who marked them
- * seen (by role) and when, which a flood never pushes out.
+ * An owner's "Seen": the security events told so far leave the banner, and a replaced server's alert ends (told as
+ * resolved after the usual hold). A newer replacement, or a new event, is told again. Nothing is deleted: the history
+ * keeps every event, and a line saying who marked them seen (by role) and when, which a flood never pushes out.
+ * The node has no admin password (11 Nov 2026): its one route (routes/alerts.ts) takes an owner signed in with their
+ * key (`owner`) and refuses an automation token and a break-glass code, so `password`, a sign-in that is not a key
+ * (security-signal.ts actingAs names it a sign-in code), reaches it from nowhere today.
  */
 export async function acknowledgeSecurityAlerts(by: 'owner' | 'password' = 'owner'): Promise<{ replacedAcknowledged: boolean }> {
     const s = readState();
@@ -1274,7 +1276,7 @@ export async function acknowledgeSecurityAlerts(by: 'owner' | 'password' = 'owne
         const what = [seen ? `${seen} security event${seen === 1 ? '' : 's'} of the last day` : '', replaced ? 'this server replaced by another' : ''].filter(Boolean).join(', and ');
         keepIn(s.history, {
             key: 'sec.seen', kind: 'raised', at: t, since: t, priority: 2, high: true,
-            detail: `Marked as seen ${by === 'password' ? 'with the admin password' : 'by an owner'}: ${what}. They stay in this history.`,
+            detail: `Marked as seen ${by === 'password' ? 'with a sign-in code' : 'by an owner'}: ${what}. They stay in this history.`,
         }, MAX_HISTORY, false);
     }
     await updateAlerts(replacedCondition(s));

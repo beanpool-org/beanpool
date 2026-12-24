@@ -11,7 +11,7 @@ import { bumpMembersVersion } from './versions.js';
 import { vouchingAfterRoleChange } from './vouchers.js';
 import { PhotoTooBigError, photoValueRefusal } from './avatar.js';
 import { stripImageValue } from '../storage/image-metadata.js';
-import { isSelfAvatarUrl, isSyntheticAccount, CONTACT_VALUE_LIMIT, CALLSIGN_LINK_CODE, fitsTextLimit, notANameIn, notANameWords, replaceLoneSurrogates, word } from '@beanpool/core';
+import { isSelfAvatarUrl, isSyntheticAccount, CONTACT_VALUE_LIMIT, CALLSIGN_LINK_CODE, MEMBER_NAME_MAX, MEMBER_NAME_MIN, fitsTextLimit, notANameIn, notANameWords, replaceLoneSurrogates, word } from '@beanpool/core';
 import { isMemberKeySpelling, badKeyError } from './member-key.js';
 import { assertMayStorePhotoBytes, incomingPhotoBytes, recordStoredPhotoBytes } from './photo-upload-budget.js';
 
@@ -177,13 +177,13 @@ function uniquifyCallsign(callsign: string, excludePublicKey?: string): string {
     for (let i = 2; i < 1000; i++) {
         const suffix = String(i);
         // Trim AFTER slicing: slicing a long base can land on a space, which would
-        // otherwise produce "Alex Smith 2". Cap so base+suffix never exceeds 32.
-        const cand = `${base.slice(0, 32 - suffix.length).trim()}${suffix}`;
+        // otherwise produce "Alex Smith 2". Cap so base+suffix never exceeds a member's name (core MEMBER_NAME_MAX).
+        const cand = `${base.slice(0, MEMBER_NAME_MAX - suffix.length).trim()}${suffix}`;
         if (isCallsignAvailable(cand, excludePublicKey)) return cand;
     }
     // Pathological fallback — 998 variants all taken. Suffix keeps it unique.
     const suffix = Date.now().toString().slice(-8);
-    return `${base.slice(0, 32 - suffix.length).trim()}${suffix}`;
+    return `${base.slice(0, MEMBER_NAME_MAX - suffix.length).trim()}${suffix}`;
 }
 
 /**
@@ -310,11 +310,11 @@ export function writeVisitorRow(publicKey: string, callsign?: string, homeNodeUr
     // one (the send and conversation routes refuse it): the admin inbox's own `system` sender gets its row, as before.
     if (!existing && !isMemberKeySpelling(publicKey) && !isSyntheticAccount(publicKey)) throw badKeyError();
     // The name a peer or a sender gives a visitor is a member name here like any other, so it takes the one name rule
-    // (isCallsignAvailable) and a member's length (32, as updateProfile cuts a rename): one held by anyone else (a
+    // (isCallsignAvailable) and a member's length (core MEMBER_NAME_MAX, as updateProfile cuts a rename): one held by anyone else (a
     // member, another visitor) is not written, and the row keeps or gets its "Visitor-" name (visitorPlaceholder).
     // Written unchecked, it read as that member's to anything that resolves a name (review of #1956, N3).
     // Only a string: a peer's null or number is no name (a null written as one read "null").
-    const given = typeof callsign === 'string' ? callsign.trim().slice(0, 32).trim() : '';
+    const given = typeof callsign === 'string' ? callsign.trim().slice(0, MEMBER_NAME_MAX).trim() : '';
     callsign = given && isCallsignAvailable(given, publicKey) ? given : undefined;
     if (existing) {
         let changed = false;
@@ -447,9 +447,10 @@ export function updateProfile(
     // which the route surfaces as 409 so the wizard/settings can offer suggestions.
     let callsign = existing.callsign;
     if (typeof update.callsign === 'string') {
-        const requested = update.callsign.trim().slice(0, 32);
+        // A member's name (core MEMBER_NAME_MAX): both apps' name boxes take no more, and say so (core memberNameLine).
+        const requested = update.callsign.trim().slice(0, MEMBER_NAME_MAX);
         if (requested !== existing.callsign) {
-            if (requested.length < 2) throw new Error('CALLSIGN_TOO_SHORT');
+            if (requested.length < MEMBER_NAME_MIN) throw new Error('CALLSIGN_TOO_SHORT');
             // Read whole, before the cut: a link cut at 32 may no longer say it was an invite. And as kept, as
             // registerMemberInternal reads it: a name can be an address only once cut ("… x.comet" kept as "… x.com").
             assertCallsignIsAName(update.callsign);

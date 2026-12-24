@@ -7,7 +7,7 @@
  * lib/api.ts's (signedFetchAt): the member key becomes a signer in that one file only (lib/signing-source-rule.test.ts).
  */
 
-import { DEFAULT_GLOBAL_COMMUNITY_HOST, KNOCK_MESSAGE_MIN_CHARS, isPeekTicket, isPublicIpv4, knockMessageChars, knockStillAnswerable, notANameLine, retryAfterSecondsOf, t, tn, word, type ForumAskSend } from '@beanpool/core';
+import { DEFAULT_GLOBAL_COMMUNITY_HOST, JOIN_NAME_MAX, KNOCK_MESSAGE_MIN_CHARS, isPeekTicket, isPublicIpv4, knockMessageChars, knockStillAnswerable, notANameLine, retryAfterSecondsOf, t, tn, word, type ForumAskSend } from '@beanpool/core';
 import { getNodeApiUrl, signedFetchAt } from './api';
 import type { BeanPoolIdentity } from './identity';
 import { isNodeTooOldError } from './node-version-gate';
@@ -23,7 +23,8 @@ export const KNOCK_CANCEL_BLOCK_HOURS = 24;
  */
 export { KNOCK_MESSAGE_MIN_CHARS };
 export const KNOCK_MESSAGE_CHARS = 280;
-export const KNOCK_CALLSIGN_CHARS = 20;
+/** A join door's name (core JOIN_NAME_MAX), as the node's KNOCK_RULES.callsignChars reads it. */
+export const KNOCK_CALLSIGN_CHARS = JOIN_NAME_MAX;
 const KNOCK_AVATAR_CHARS = 150_000;
 const TIMEOUT_MS = 20_000;
 const STORE_KEY = 'beanpool_knocks';

@@ -18,12 +18,13 @@ import { foldName, getMember, installNameFold, isInvalidatedKey, isMemberKeySpel
 import { generateBreakGlassCode, hashBreakGlassCode } from './break-glass-code.js';
 import type { ClaimIo } from './claim-command.js';
 import { NODE_HAS_OWNER_SQL } from './engine/owner-sql.js';
+import { JOIN_NAME_MAX, MEMBER_NAME_MIN } from '@beanpool/core';
 
 export async function claimFromShell(rawKey: string, rawCallsign: string, claimId: string, io: ClaimIo, dir: string): Promise<number> {
     const key = String(rawKey).trim();
     const callsign = String(rawCallsign).trim().replace(/^@/, '');
     if (!isMemberKeySpelling(key)) { io.err('Nothing was changed. --key takes a member public key: 64 lower-case hex digits (the phone shows it in Settings).'); return 1; }
-    if (callsign.length < 2 || callsign.length > 20 || callsign.toUpperCase() === 'SYSTEM') { io.err('Nothing was changed. --callsign takes a name of 2–20 characters.'); return 1; }
+    if (callsign.length < MEMBER_NAME_MIN || callsign.length > JOIN_NAME_MAX || callsign.toUpperCase() === 'SYSTEM') { io.err(`Nothing was changed. --callsign takes a name of ${MEMBER_NAME_MIN}–${JOIN_NAME_MAX} characters.`); return 1; }
     const conn = new Database(path.join(dir, 'state.db'), { fileMustExist: true });
     installNameFold(conn);
     let code = '';

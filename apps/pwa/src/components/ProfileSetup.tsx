@@ -6,10 +6,14 @@
  * and the photo only when the member chose another (core profileChangesToSend), so
  * nothing the wizard did not read is saved back. A read that failed says so with
  * Try again, and the wizard waits for it (sweep B1, S1).
+ *
+ * The name is a rename, as the phone's wizard sends it (/api/profile/update): up to a member's name (core
+ * MEMBER_NAME_MAX), with the line under the box saying as the member types what the node would refuse and whether the
+ * name is free (core memberNameLine; sweep B20). It went as a register, which keeps a join's 20 characters.
  */
 import { useState, useEffect, useRef } from 'react';
-import { AVATAR_PICTURE, notANameLine, postRulesFor, profileChangesToSend, t, type ReadState } from '@beanpool/core';
-import { updateMemberProfile, getMemberProfile, registerMember, nodeAddress } from '../lib/api';
+import { AVATAR_PICTURE, MEMBER_NAME_MAX, memberNameLine, postRulesFor, profileChangesToSend, t, type ReadState } from '@beanpool/core';
+import { updateMemberProfile, getMemberProfile, nodeAddress } from '../lib/api';
 import { updateCallsign, type BeanPoolIdentity } from '../lib/identity';
 import { adoptNodeName, nodeNameFor } from '../lib/member-name';
 import { resolveAvatarUrl } from '../lib/avatar';
@@ -18,6 +22,8 @@ import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { AvatarPresetPicker } from './AvatarPresetPicker';
 import { OnboardingGuide } from './OnboardingGuide';
 import { usePictureCrop } from './PictureCropDialog';
+import { NameLine } from './NameLine';
+import { useNameAvailability } from '../lib/use-name-availability';
 
 type Step = 'name' | 'avatar' | 'guide';
 const ORDER: Step[] = ['name', 'avatar', 'guide'];
@@ -89,6 +95,11 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     }, []);
 
     const nameOk = callsign.trim().length >= 2;
+    // The line under the name box (core memberNameLine, as Edit profile and the phone draw it): Next waits on a name the
+    // node would refuse or another member holds, never on a check still out or one that could not answer.
+    const nameAvailability = useNameAvailability(callsign, identity.callsign, identity);
+    const nameLine = memberNameLine(callsign, identity.callsign, nameAvailability);
+    const nameReady = nameOk && !nameLine?.blocksSave;
     const avatarOk = !!resolveAvatarUrl(avatar);
     // The wizard never says Done while the app still counts the profile unfinished here. Where this community asks for a
     // photo, the photo step's Next waits for one the member picks (or the one it holds already): the default picture the
@@ -115,36 +126,42 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
             .catch(() => setError(t("That picture couldn't be read. Try another.")));
     }
 
-    async function syncCallsign(trimmedCallsign: string) {
-        if (!trimmedCallsign || trimmedCallsign === identity.callsign) return;
-        const updated = await updateCallsign(trimmedCallsign);
+    /** This browser takes the name the community kept (lib/member-name.ts), and the app is handed it. */
+    async function keepName(sent: string, answer: unknown) {
+        const updated = await updateCallsign(sent);
         if (!updated) return;
-        const answer = await registerMember(updated.publicKey, updated.callsign);
-        // The node may keep another name than the one sent (a name another member holds is numbered): the member goes by
-        // the node's, here as everywhere (lib/member-name.ts).
-        const named = await adoptNodeName(updated, nodeNameFor(updated, answer?.member));
+        const named = await adoptNodeName(updated, nodeNameFor(updated, answer));
         onIdentityUpdated?.(named ?? updated);
     }
 
     async function handleFinish() {
         if (!navigator.onLine) { setError(t('You need to be online to save your profile.')); return; }
         if (!nameOk) return;
+        // A name the node would refuse: back on the name step, where the line under the box says why.
+        if (nameLine?.blocksSave) { setError(null); setStep('name'); return; }
         // Not reached from the photo step while it waits (photoWaits); from a later step, back there, where the step says why.
         if (photoWaits) { setError(null); setStep('avatar'); return; }
         // The photo only when the member chose another than the one read; never the bio or the contact, which this wizard
         // neither shows nor edits. Nothing read, nothing sent (the wizard waits on Try again then).
         const changes = profileChangesToSend(readState === 'read' ? { avatar: avatarReadRef.current } : null, { avatar });
         if (!changes) return;
+        // The name only when the member changed it: the box starts from this browser's copy of it, and a photo's Done must
+        // not rename them back to it.
+        const name = callsign.trim();
+        const renames = !!name && name !== identity.callsign;
         setSaving(true);
         setError(null);
         try {
-            if (changes.avatar !== undefined) {
-                await updateMemberProfile(identity.publicKey, changes);
-                avatarReadRef.current = changes.avatar ?? null;
+            if (changes.avatar !== undefined || renames) {
+                // One save: the photo and the name land together, or neither does (a name taken meanwhile is a 409).
+                const answer = await updateMemberProfile(identity.publicKey, renames ? { ...changes, callsign: name } : changes);
+                if (changes.avatar !== undefined) avatarReadRef.current = changes.avatar ?? null;
+                if (renames) await keepName(name, answer?.profile);
             }
-            await syncCallsign(callsign.trim());
             onDone();
         } catch (err: any) {
+            // Someone took the name since it was checked: back to the name step, in the community's words.
+            if (renames && err?.status === 409) setStep('name');
             setError(err?.message || t('Could not save your profile. Try again.'));
         } finally {
             setSaving(false);
@@ -209,21 +226,19 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                             aria-label={t('Your name')}
                             type="text"
                             value={callsign}
-                            onChange={(e) => setCallsign(e.target.value)}
-                            maxLength={20}
+                            onChange={(e) => { setCallsign(e.target.value); setError(null); }}
+                            maxLength={MEMBER_NAME_MAX}
+                            aria-describedby={nameLine ? 'setup-callsign-line' : undefined}
+                            aria-invalid={nameLine?.blocksSave || undefined}
                             placeholder={t('Your name (e.g. Sally)')}
                             className="w-full py-3 px-4 rounded-xl border border-terra-400 dark:border-terra-600 bg-terra-50/40 dark:bg-terra-950/30 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 font-semibold transition-all"
                         />
+                        <NameLine id="setup-callsign-line" line={nameLine} />
                         {error && <p className="text-red-500 dark:text-red-300 text-sm mt-3">{error}</p>}
                         <button
-                            onClick={() => {
-                                // An invite or a web address is no name (core name-box.ts); the name already held is kept as it is.
-                                const notAName = callsign.trim() !== identity.callsign ? notANameLine(callsign) : null;
-                                setError(notAName);
-                                if (!notAName) setStep('avatar');
-                            }}
-                            disabled={!nameOk}
-                            className={`w-full mt-6 py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${nameOk ? 'bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer' : 'bg-nature-300 dark:bg-nature-700 text-white/70 cursor-not-allowed'}`}
+                            onClick={() => { if (nameReady) { setError(null); setStep('avatar'); } }}
+                            disabled={!nameReady}
+                            className={`w-full mt-6 py-3.5 rounded-xl font-bold text-[15px] transition-all shadow-md ${nameReady ? 'bg-nature-900 dark:bg-white text-white dark:text-nature-900 hover:opacity-90 cursor-pointer' : 'bg-nature-300 dark:bg-nature-700 text-white/70 cursor-not-allowed'}`}
                         >
                             {t('Next →')}
                         </button>

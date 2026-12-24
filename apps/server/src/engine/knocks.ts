@@ -153,7 +153,7 @@ import { logger } from '../logger.js';
 import { pushTtl } from '../services/web-push.js';
 import { dropAskerSubscriptionsOf, dropLapsedMemberBrowsers } from './web-push-subscriptions.js';
 import { knockForumOf } from './forum-ask-posts.js';
-import type { KnockForum } from '@beanpool/core';
+import { JOIN_NAME_MAX, type KnockForum } from '@beanpool/core';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const HOUR_MS = 60 * 60 * 1000;
@@ -185,8 +185,8 @@ export const KNOCK_RULES = {
     lapsedKeptDays: 30,
     /** The applicant's introduction, in characters (code points). */
     messageChars: 280,
-    /** The name the applicant gives, as `/api/invite/redeem` caps a joining name. */
-    callsignChars: 20,
+    /** The name the applicant gives, as `/api/invite/redeem` caps a joining name (core JOIN_NAME_MAX). */
+    callsignChars: JOIN_NAME_MAX,
     /** An avatar sent as a data URL: the app's are 512 px JPEGs, well under this. */
     avatarChars: 150_000,
 } as const;

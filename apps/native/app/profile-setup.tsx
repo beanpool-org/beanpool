@@ -24,7 +24,7 @@ import { AreaPicker } from '../components/AreaPicker';
 import { profileSteps, rememberAreaPlace, type ProfileStep } from '../utils/member-area';
 import { composerNeedsProfilePhoto } from '../utils/market-global';
 import { getCachedNodeProfile } from '../utils/node-profile';
-import { NAME_BOX_WORDS, notANameIn, t } from '@beanpool/core';
+import { MEMBER_NAME_MAX, NAME_BOX_WORDS, notANameIn, t } from '@beanpool/core';
 
 type Step = ProfileStep;
 
@@ -193,12 +193,13 @@ export default function ProfileSetupScreen() {
         return () => { cancelled = true; clearTimeout(timer); };
     }, [callsign, identity?.publicKey, step]);
 
-    // Block "Next" on a taken/too-short/checking name; allow 'available' and also
-    // 'unknown' (offline) so an unreachable node never traps the user.
+    // Block "Next" on a taken or too-short name; allow 'available', 'unknown' (offline) and 'checking': a check still out,
+    // on a slow node, never holds back a name the node would take (core memberNameLine; sweep B20). The node still has the
+    // last word at publish, where a 409 sends the member back here.
     // An invite or a web address is no name (core name-box.ts; card callsign-link-guard): said on the step, and Next waits.
     // The name the wizard started with is left as it is, whatever it is (no conversion code).
     const notAName = callsign.trim() !== (nameStartedWith.current ?? joinedAs ?? '') ? notANameIn(callsign) : null;
-    const canProceedName = nameOk && !notAName && (nameStatus === 'available' || nameStatus === 'unknown');
+    const canProceedName = nameOk && !notAName && (nameStatus === 'available' || nameStatus === 'unknown' || nameStatus === 'checking');
 
     const goBackStep = () => {
         if (stepIndex <= 0) { router.back(); return; }
@@ -352,7 +353,7 @@ export default function ProfileSetupScreen() {
                                 placeholderTextColor={colors.text.muted}
                                 value={callsign}
                                 onChangeText={setCallsign}
-                                maxLength={32}
+                                maxLength={MEMBER_NAME_MAX}
                                 autoCapitalize="words"
                             />
                             {nameOk && nameStatus === 'checking' && (

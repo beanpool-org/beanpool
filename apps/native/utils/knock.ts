@@ -36,7 +36,7 @@
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { KNOCK_ANSWERABLE_DAYS, KNOCK_MESSAGE_MIN_CHARS, isPeekTicket, knockMessageChars, knockStillAnswerable, notANameIn, notANameWords, t, word, retryAfterSecondsOf, type ForumAskSend } from '@beanpool/core';
+import { JOIN_NAME_MAX, KNOCK_ANSWERABLE_DAYS, KNOCK_MESSAGE_MIN_CHARS, isPeekTicket, knockMessageChars, knockStillAnswerable, notANameIn, notANameWords, t, word, retryAfterSecondsOf, type ForumAskSend } from '@beanpool/core';
 import { signedGet, signedPost } from './node-post';
 import { communityOrigin } from './community-directory';
 import { GLOBAL_NODE_URL } from './node-profile';
@@ -60,7 +60,8 @@ export { KNOCK_ANSWERABLE_DAYS, knockStillAnswerable };
  */
 export { KNOCK_MESSAGE_MIN_CHARS };
 export const KNOCK_MESSAGE_CHARS = 280;
-export const KNOCK_CALLSIGN_CHARS = 20;
+/** A join door's name (core JOIN_NAME_MAX), as the node's KNOCK_RULES.callsignChars reads it. */
+export const KNOCK_CALLSIGN_CHARS = JOIN_NAME_MAX;
 const KNOCK_AVATAR_CHARS = 150_000;
 const TIMEOUT_MS = 20_000;
 const STORE_KEY = KNOCKS_STORE_KEY;

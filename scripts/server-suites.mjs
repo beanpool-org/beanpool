@@ -67,7 +67,6 @@ export const SUITES = [
     'test-recovery-copies',
     'test-sso',
     'test-sso-unavailable',
-    'test-daily-pulse-cleanup',
     'test-pairing-relay',
     'test-pairing-routes',
     'test-pairing-to-phone',

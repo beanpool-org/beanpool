@@ -13,7 +13,23 @@
  * held are never changed (no conversion code): only a new name, or a change of one, is refused.
  */
 import { inviteCodeIn } from './invite-text.js';
-import { t, word, type WordKey } from './words.js';
+import { t, tn, word, type WordKey } from './words.js';
+
+/**
+ * A member's name, in characters, as a node keeps it (sweep B20, P28: the web said 20 and the phone 32). Read here, once,
+ * by the node and by every name box on both apps; no screen or route writes a number of its own.
+ *
+ *   - MEMBER_NAME_MAX: the longest name a member gives themselves in their profile (engine/members.ts updateProfile
+ *     refuses a longer one, 400 `callsign_too_long`). Settings and the profile wizard on both apps take this many.
+ *   - JOIN_NAME_MAX: the longest name a join door keeps (an invite, an offline ticket, the open door, asking to join, a
+ *     claim, the no-invite register). A door cuts a longer one there; the profile then takes up to MEMBER_NAME_MAX.
+ *   - MEMBER_NAME_MIN: the shortest name either takes.
+ *
+ * Counted as the node counts them: a string's length after its outer spaces are trimmed.
+ */
+export const MEMBER_NAME_MAX = 32;
+export const JOIN_NAME_MAX = 20;
+export const MEMBER_NAME_MIN = 2;
 
 /** The node's code for a refused name (with the sentence in `message`/`error`): an old app or a script reads it. */
 export const CALLSIGN_LINK_CODE = 'callsign_link';
@@ -92,4 +108,65 @@ export function notANameLine(raw: string | null | undefined): string | null {
 export function inviteForInviteBox(raw: string | null | undefined): string | null {
     const kind = notANameIn(raw);
     return kind === 'inviteLink' || kind === 'inviteCode' ? String(raw ?? '').trim() : null;
+}
+
+/**
+ * Whether the community says a typed name is free, as a profile name box asks it while the member types (debounced):
+ * 'checking' while it is asked, 'unknown' when it could not answer (offline, busy, an older node).
+ */
+export type NameAvailability = 'checking' | 'available' | 'taken' | 'unknown';
+
+/** What the node refuses in a member's new name, before anyone else's names are looked at; null when it takes it. */
+export type MemberNameProblem = 'tooShort' | 'tooLong' | NotAName;
+
+/**
+ * What a node refuses in `raw` as a member's new profile name (engine/members.ts updateProfile, in its order): too short,
+ * an invite or a web address (notANameIn: a pasted invite link is said as one, not as too long), or too long
+ * (MEMBER_NAME_MAX). Null when it would take it, unless another member holds it, which only the community can say.
+ */
+export function memberNameProblem(raw: string | null | undefined): MemberNameProblem | null {
+    const name = String(raw ?? '').trim();
+    if (name.length < MEMBER_NAME_MIN) return 'tooShort';
+    const notAName = notANameIn(name);
+    if (notAName) return notAName;
+    return name.length > MEMBER_NAME_MAX ? 'tooLong' : null;
+}
+
+/** The line under a profile name box: what it says, how it reads, and whether Save waits on it. */
+export interface MemberNameLine {
+    text: string;
+    /** ok: the name is free. quiet: being checked. refused: the node would refuse it. */
+    tone: 'ok' | 'quiet' | 'refused';
+    /** True only where the node would refuse the save: never while a check is out or could not answer. */
+    blocksSave: boolean;
+}
+
+/**
+ * The one line under a member's profile name box as they type, the same on both apps (sweep B20). `held` is the name
+ * the community holds for them: left as it is, nothing is said, nothing is checked and nothing waits (a save sends no
+ * name then). Otherwise what the node would refuse is said first, then what the community answered about the name:
+ * checking, free or taken. A check that is out, or that could not answer, never holds back a save the node would take.
+ */
+export function memberNameLine(raw: string | null | undefined, held: string | null | undefined, availability: NameAvailability | null): MemberNameLine | null {
+    const name = String(raw ?? '').trim();
+    if (name === String(held ?? '').trim()) return null;
+    const problem = memberNameProblem(name);
+    // The node's own sentence for it (routes/community.ts /api/profile/update): MEMBER_NAME_MIN is 2.
+    if (problem === 'tooShort') return { text: t('Your name needs at least 2 characters.'), tone: 'refused', blocksSave: true };
+    if (problem === 'tooLong') return { text: tn(MEMBER_NAME_MAX, 'Please keep your name to {n} character.', 'Please keep your name to {n} characters.'), tone: 'refused', blocksSave: true };
+    if (problem) return { text: t(NAME_BOX_WORDS[problem]), tone: 'refused', blocksSave: true };
+    if (availability === 'checking') return { text: t('Checking availability…'), tone: 'quiet', blocksSave: false };
+    if (availability === 'available') return { text: t('✓ Available on this community'), tone: 'ok', blocksSave: false };
+    if (availability === 'taken') return { text: t('That name is already taken on this community. Try another.'), tone: 'refused', blocksSave: true };
+    return null;
+}
+
+/**
+ * Whether a typed name is worth asking the community about: changed from the one held and nothing the node would refuse
+ * in it anyway. A profile name box asks only then, so the line never says "checking" over a refusal.
+ */
+export function memberNameToCheck(raw: string | null | undefined, held: string | null | undefined): string | null {
+    const name = String(raw ?? '').trim();
+    if (name === String(held ?? '').trim() || memberNameProblem(name)) return null;
+    return name;
 }

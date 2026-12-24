@@ -2578,8 +2578,10 @@ router.post('/api/friends/add', async (ctx) => {
         throw e;
     }
     if (!entry) {
+        // Final, as `blocked` is: sent again, this add is refused again (they left, or never were a member here). A
+        // phone's off-grid add reads the two codes to stop sending it (apps/native/utils/friends-mirror.ts).
         ctx.status = 400;
-        ctx.body = { error: word('Failed — both must be registered members') };
+        ctx.body = { error: word('Failed — both must be registered members'), code: 'not_member' };
         return;
     }
     ctx.body = { success: true, friend: entry };

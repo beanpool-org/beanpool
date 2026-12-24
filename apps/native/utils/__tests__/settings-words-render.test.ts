@@ -244,6 +244,12 @@ vi.mock('../db', () => ({
 }));
 vi.mock('../blocklist', () => ({ getBlockedUsers: async () => node.blocked, getBlockedPeople: async () => node.blocked, unblockUser: async () => {}, clearBlocklist: async () => {}, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 vi.mock('../crypto', () => ({ buildSignedHeaders: async () => ({}) }));
+// The community's answer about a typed name (Edit Profile's line, sweep B20): each case sets it.
+const nameCheck = vi.hoisted(() => ({ answer: vi.fn(async (_name: string, _url?: string, _opts?: unknown): Promise<string> => 'unknown') }));
+vi.mock('../callsign-suggest', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../callsign-suggest')>()),
+    checkCallsignAvailable: (name: string, url?: string, opts?: unknown) => nameCheck.answer(name, url, opts),
+}));
 vi.mock('../node-post', async (importOriginal) => {
     const { PURGE_NO_ANSWER, PURGE_TIMEOUT_MS } = await importOriginal<typeof import('../node-post')>();
     return {
@@ -1878,5 +1884,77 @@ describe('A value the phone did not read is never saved back (bug + UX sweep B1:
         expect(sentProfiles[0]).not.toHaveProperty('contact');
         expect(sentProfiles[0]).not.toHaveProperty('avatar');
         expect(sentProfiles[0].callsign).toBe('Ana B');
+    });
+});
+
+describe("Edit Profile's name: the node's length, and whether it is free as the member types (sweep B20, P28)", () => {
+    const N25 = 'Alexandra Riverbank Smith';
+    const N33 = 'Alexandra Riverbank-Smithson Leee';
+    const FREE = '✓ Available on this community';
+    const TAKEN = 'That name is already taken on this community. Try another.';
+    const TOO_LONG = 'Please keep your name to 32 characters.';
+    const line = () => host.querySelector('[data-testid="name-line"]')?.textContent ?? null;
+    let sentProfiles: Record<string, unknown>[];
+    beforeEach(() => {
+        nameCheck.answer.mockReset().mockResolvedValue('available');
+        sentProfiles = [];
+        const answered = globalThis.fetch;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+            if (String(url).includes('/api/profile/update')) {
+                sentProfiles.push(JSON.parse(String(init?.body ?? '{}')));
+                return new Response(JSON.stringify({ success: true, profile: {} }), { status: 200 });
+            }
+            return answered(url, init);
+        }) as typeof fetch;
+    });
+    /** Edit Profile open, `name` typed, and the field left to rest until the community has answered. */
+    async function typeName(name: string) {
+        await renderIn('en');
+        await click(byLabel('Edit profile'), 'Edit profile');
+        await type(byLabel('Callsign'), name);
+        await act(async () => { await new Promise((r) => setTimeout(r, 450)); });
+        await settle(4);
+    }
+
+    it('the name held, untouched: no line, and the community is not asked', async () => {
+        await renderIn('en');
+        await click(byLabel('Edit profile'), 'Edit profile');
+        await act(async () => { await new Promise((r) => setTimeout(r, 450)); });
+        expect(line()).toBeNull();
+        expect(nameCheck.answer).not.toHaveBeenCalled();
+    });
+
+    it('a 25-character name: the community, asked signed by the member, says it is free, and Save sends it whole', async () => {
+        await typeName(N25);
+        expect(line()).toBe(FREE);
+        expect(nameCheck.answer).toHaveBeenCalledWith(N25, undefined, { signer: expect.objectContaining({ publicKey: KEY }) });
+        await click(byLabel('Save Profile'), 'Save Profile');
+        expect(sentProfiles.map((p) => p.callsign)).toEqual([N25]);
+    });
+
+    it('a name someone holds: said under the box, and Save says it and sends nothing', async () => {
+        nameCheck.answer.mockResolvedValue('taken');
+        await typeName('Sam');
+        expect(line()).toBe(TAKEN);
+        await click(byLabel('Save Profile'), 'Save Profile');
+        expect(alerts.said).toContain(TAKEN);
+        expect(sentProfiles).toEqual([]);
+    });
+
+    it('a name over the limit: refused in a plain line, the community is not asked, and Save sends nothing', async () => {
+        await typeName(N33);
+        expect(line()).toBe(TOO_LONG);
+        expect(nameCheck.answer).not.toHaveBeenCalled();
+        await click(byLabel('Save Profile'), 'Save Profile');
+        expect(alerts.said).toContain(TOO_LONG);
+        expect(sentProfiles).toEqual([]);
+    });
+
+    it('a check still out says so quietly and holds nothing back', async () => {
+        nameCheck.answer.mockImplementation(() => new Promise(() => {}));
+        await typeName('Sam');
+        expect(line()).toBe('Checking availability…');
+        await click(byLabel('Save Profile'), 'Save Profile');
+        expect(sentProfiles.map((p) => p.callsign)).toEqual(['Sam']);
     });
 });

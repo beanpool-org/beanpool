@@ -32,7 +32,8 @@ const PEOPLE = Array.from({ length: 120 }, (_, i) => ({
 }));
 
 const rows = () => screen.queryAllByTestId('community-row');
-const firstNames = (n: number) => rows().slice(0, n).map((r) => within(r).getAllByRole('button')[1].textContent);
+// Each row's one open button (the whole row but its buttons, as on the phone): its first line is the name.
+const firstNames = (n: number) => rows().slice(0, n).map((r) => within(r).getAllByRole('button')[0].querySelector('span > span')?.textContent);
 const sortButton = (name: string) => within(screen.getByTestId('member-sort')).queryByRole('button', { name });
 
 function node(role: 'member' | 'owner' | 'voucher', beans = true) {

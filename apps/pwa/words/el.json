@@ -4855,5 +4855,6 @@
   "Replace your unfinished post?": "Αντικατάσταση της ημιτελούς δημοσίευσής σου;",
   "You have an unfinished post on the map. Going on replaces it.": "Έχεις μια ημιτελή δημοσίευση στον χάρτη. Αν συνεχίσεις, θα αντικατασταθεί.",
   "Go on": "Συνέχεια",
-  "You started a post earlier. Continue it, or start fresh?": "Ξεκίνησες μια ανάρτηση νωρίτερα. Θέλεις να τη συνεχίσεις ή να ξεκινήσεις από την αρχή;"
+  "You started a post earlier. Continue it, or start fresh?": "Ξεκίνησες μια ανάρτηση νωρίτερα. Θέλεις να τη συνεχίσεις ή να ξεκινήσεις από την αρχή;",
+  "Remove {name} from your friends?": "Αφαίρεση του/της {name} από τους φίλους σας;"
 }

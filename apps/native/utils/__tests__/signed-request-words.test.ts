@@ -130,7 +130,7 @@ describe('the screens that show them pass the message through the table (read fr
         ['app/names-list.tsx', 1, []], ['components/GroupDetailModal.tsx', 9, []], ['components/GroupSuccessionPanel.tsx', 2, []],
         ['components/EnterpriseDecisions.tsx', 3, []], ['components/DecideSection.tsx', 1, []], ['components/ProposeDecisionModal.tsx', 1, []],
         ['components/PollCard.tsx', 2, []], ['components/NewPollModal.tsx', 1, []], ['components/ReviewModal.tsx', 1, []],
-        ['components/AddedYouLines.tsx', 1, []], ['components/BlockedFriendRemove.tsx', 1, []], ['components/CreateGroupModal.tsx', 1, []],
+        ['components/AddedYouLines.tsx', 1, []], ['components/BlockedFriendRemove.tsx', 1, []], ['components/friend-remove-ask.ts', 1, []], ['components/CreateGroupModal.tsx', 1, []],
         // The export's own throws are t() already; what else it shows is the node's or the platform's.
         ['app/(tabs)/ledger.tsx', 1, ["Alert.alert(t('Export Failed'), e.message || t('Could not export ledger.'));"]],
         // The load error is worded where it is drawn ({signedRequestWords(error)}, {chatLineWords(loadError)}).

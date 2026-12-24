@@ -2,6 +2,7 @@ import Router from '@koa/router';
 import type { RouteDeps } from './types.js';
 import { getAvatarService, AvatarService } from '../engine/avatar.js';
 import { avatarKeyMatches, avatarKeysRequired } from '../engine/avatar-keys.js';
+import { word } from '@beanpool/core';
 
 export interface AvatarRouteDeps extends Partial<RouteDeps> {
     avatarService?: AvatarService;
@@ -24,7 +25,7 @@ export function createAvatarRoutes(deps?: AvatarRouteDeps) {
         // before a conditional request can be answered either, so neither says whether there is one.
         if (avatarKeysRequired() && !avatarKeyMatches(pubkey, ctx.query.k)) {
             ctx.status = 404;
-            ctx.body = { error: 'Avatar not found' };
+            ctx.body = { error: word('Avatar not found') };
             return;
         }
 
@@ -49,7 +50,7 @@ export function createAvatarRoutes(deps?: AvatarRouteDeps) {
 
         if (result.status !== 200 || !result.buffer) {
             ctx.status = result.status;
-            ctx.body = { error: result.error || 'Failed to load avatar' };
+            ctx.body = { error: result.error || word('Failed to load avatar') };
             return;
         }
 

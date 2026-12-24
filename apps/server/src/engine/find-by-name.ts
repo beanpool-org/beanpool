@@ -257,7 +257,7 @@ export async function answerFind(origin: string, body: unknown, now = Date.now()
     const b = body as { v?: unknown; asker?: unknown; name?: unknown } | null | undefined;
     const name = findTypedName(b?.name);
     if (!b || b.v !== 1 || typeof b.asker !== 'string' || !KEY_HEX.test(b.asker) || !name) {
-        return { status: 400, body: JSON.stringify({ error: 'A look-up is { v: 1, asker, name }.', code: 'not_a_lookup' }) };
+        return { status: 400, body: JSON.stringify({ error: word('A look-up is { v: 1, asker, name }.'), code: 'not_a_lookup' }) };
     }
     const asker = b.asker;
     const steps: string[] = [];

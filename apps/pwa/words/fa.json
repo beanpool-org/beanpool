@@ -786,7 +786,6 @@
   "Failed to delete": "حذف انجام نشد",
   "Failed to delete post as convenor": "حذف پست به عنوان هماهنگ‌کننده ناموفق بود",
   "Failed to edit message": "ویرایش پیام انجام نشد",
-  "Failed to fetch community enterprises": "دریافت طرح‌های تجاری جامعه انجام نشد",
   "Failed to finalise wind-up": "نهایی‌سازی تصفیه ناموفق بود",
   "Failed to generate identity. Please try again.": "ساخت هویت ناموفق بود. لطفاً دوباره تلاش کنید.",
   "Failed to generate offline ticket": "ایجاد بلیت آفلاین ناموفق بود",
@@ -1635,7 +1634,7 @@
   "Purple Bean": "لوبیای بنفش",
   "Purpose / Description": "هدف / توضیحات",
   "Purpose Statement": "بیانیه هدف",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "بیانیه هدف الزامی است (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "بیانیه هدف الزامی است",
   "Put {name} on Home": "قرار دادن {name} روی خانه",
   "QR code to scan with BeanPool mobile app": "کد QR برای اسکن با برنامهٔ موبایل BeanPool",
   "Quadratic Voting": "رأی‌گیری درجه دوم",
@@ -4863,5 +4862,6 @@
   "Replace your unfinished post?": "پست ناتمام شما جایگزین شود؟",
   "You have an unfinished post on the map. Going on replaces it.": "شما یک پست ناتمام روی نقشه دارید. ادامه دادن، آن را جایگزین می‌کند.",
   "Go on": "ادامه",
-  "You started a post earlier. Continue it, or start fresh?": "قبلاً پستی را شروع کرده بودید. آن را ادامه می‌دهید یا از نو شروع می‌کنید؟"
+  "You started a post earlier. Continue it, or start fresh?": "قبلاً پستی را شروع کرده بودید. آن را ادامه می‌دهید یا از نو شروع می‌کنید؟",
+  "Remove {name} from your friends?": "{name} از دوستان شما حذف شود؟"
 }

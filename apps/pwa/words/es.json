@@ -786,7 +786,6 @@
   "Failed to delete": "No se pudo eliminar",
   "Failed to delete post as convenor": "No se pudo eliminar la publicación como coordinador",
   "Failed to edit message": "No se pudo editar el mensaje",
-  "Failed to fetch community enterprises": "No se pudieron obtener los emprendimientos de la comunidad",
   "Failed to finalise wind-up": "Error al finalizar la liquidación",
   "Failed to generate identity. Please try again.": "No se pudo generar la identidad. Inténtalo de nuevo.",
   "Failed to generate offline ticket": "No se pudo generar el boleto sin conexión",
@@ -1635,7 +1634,7 @@
   "Purple Bean": "Frijol morado",
   "Purpose / Description": "Propósito / Descripción",
   "Purpose Statement": "Declaración de propósito",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Se requiere una declaración de propósito (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "Se requiere una declaración de propósito",
   "Put {name} on Home": "Poner {name} en Inicio",
   "QR code to scan with BeanPool mobile app": "Código QR para escanear con la app móvil de BeanPool",
   "Quadratic Voting": "Votación cuadrática",
@@ -4856,5 +4855,6 @@
   "Replace your unfinished post?": "¿Reemplazar tu publicación sin terminar?",
   "You have an unfinished post on the map. Going on replaces it.": "Tienes una publicación sin terminar en el mapa. Continuar la reemplazará.",
   "Go on": "Continuar",
-  "You started a post earlier. Continue it, or start fresh?": "Empezaste una publicación antes. ¿Quieres continuarla o empezar de nuevo?"
+  "You started a post earlier. Continue it, or start fresh?": "Empezaste una publicación antes. ¿Quieres continuarla o empezar de nuevo?",
+  "Remove {name} from your friends?": "¿Eliminar a {name} de tus amigos?"
 }

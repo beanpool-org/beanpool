@@ -786,7 +786,6 @@
   "Failed to delete": "Silinemedi",
   "Failed to delete post as convenor": "Yönetici olarak gönderi silinemedi",
   "Failed to edit message": "Mesaj düzenlenemedi",
-  "Failed to fetch community enterprises": "Topluluk girişimleri alınamadı",
   "Failed to finalise wind-up": "Tasfiye tamamlanamadı",
   "Failed to generate identity. Please try again.": "Kimlik oluşturulamadı. Lütfen tekrar deneyin.",
   "Failed to generate offline ticket": "Çevrimdışı bilet oluşturulamadı",
@@ -1635,7 +1634,7 @@
   "Purple Bean": "Mor Fasulye",
   "Purpose / Description": "Amaç / Açıklama",
   "Purpose Statement": "Amaç Bildirimi",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Amaç bildirimi gereklidir",
+  "Purpose statement is required": "Amaç bildirimi gereklidir",
   "Put {name} on Home": "{name} öğesini Ana Sayfa'ya koy",
   "QR code to scan with BeanPool mobile app": "BeanPool mobil uygulamasıyla taranacak QR kodu",
   "Quadratic Voting": "Kuadratik Oylama",
@@ -4855,5 +4854,6 @@
   "Replace your unfinished post?": "Yarım kalan ilanın değiştirilsin mi?",
   "You have an unfinished post on the map. Going on replaces it.": "Haritada yarım kalmış bir ilanın var. Devam etmek bunun yerine geçer.",
   "Go on": "Devam et",
-  "You started a post earlier. Continue it, or start fresh?": "Daha önce bir gönderi başlattınız. Devam mı edeceksiniz, yoksa baştan mı başlayacaksınız?"
+  "You started a post earlier. Continue it, or start fresh?": "Daha önce bir gönderi başlattınız. Devam mı edeceksiniz, yoksa baştan mı başlayacaksınız?",
+  "Remove {name} from your friends?": "{name} arkadaşlarından çıkarılsın mı?"
 }

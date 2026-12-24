@@ -95,7 +95,7 @@ export function createPricingGuideRoutes(deps: RouteDeps): Router {
 
         if (!itemId || !reportType || !['too_high', 'too_low', 'other'].includes(reportType)) {
             ctx.status = 400;
-            ctx.body = { error: 'Invalid report parameters. itemId and valid reportType required.' };
+            ctx.body = { error: word('Invalid report parameters. itemId and valid reportType required.') };
             return;
         }
 
@@ -145,7 +145,7 @@ export function createPricingGuideRoutes(deps: RouteDeps): Router {
 
         if (!['accepted', 'dismissed'].includes(status)) {
             ctx.status = 400;
-            ctx.body = { error: 'Invalid status (must be accepted or dismissed)' };
+            ctx.body = { error: word('Invalid status (must be accepted or dismissed)') };
             return;
         }
 
@@ -153,7 +153,7 @@ export function createPricingGuideRoutes(deps: RouteDeps): Router {
         if (!ok) {
             // Forge reliability fix: return 404 Not Found when price report does not exist
             ctx.status = 404;
-            ctx.body = { error: 'Price report not found' };
+            ctx.body = { error: word('Price report not found') };
             return;
         }
         ctx.body = { success: ok };
@@ -171,7 +171,7 @@ export function createPricingGuideRoutes(deps: RouteDeps): Router {
 
         if (!category || !emoji || !name || typeof priceBeans !== 'number') {
             ctx.status = 400;
-            ctx.body = { error: 'Missing required item fields (category, emoji, name, priceBeans)' };
+            ctx.body = { error: word('Missing required item fields (category, emoji, name, priceBeans)') };
             return;
         }
         // G9a-3: every member reads the thumbnail as stored, so a picture must be one the strip knows (#2082: own only).
@@ -206,7 +206,7 @@ export function createPricingGuideRoutes(deps: RouteDeps): Router {
         if (!ok) {
             // Forge reliability fix: return 404 Not Found status when catalog item does not exist
             ctx.status = 404;
-            ctx.body = { error: 'Item not found' };
+            ctx.body = { error: word('Item not found') };
             return;
         }
         ctx.body = { success: ok };
@@ -222,7 +222,7 @@ export function createPricingGuideRoutes(deps: RouteDeps): Router {
         const { id, isPinned } = (ctx.request as any).body || {};
         if (!id || typeof isPinned !== 'boolean') {
             ctx.status = 400;
-            ctx.body = { error: 'Missing id or boolean isPinned' };
+            ctx.body = { error: word('Missing id or boolean isPinned') };
             return;
         }
 
@@ -230,7 +230,7 @@ export function createPricingGuideRoutes(deps: RouteDeps): Router {
         if (!ok) {
             // Forge reliability fix: return 404 Not Found when catalog item to pin does not exist
             ctx.status = 404;
-            ctx.body = { error: 'Item not found' };
+            ctx.body = { error: word('Item not found') };
             return;
         }
         ctx.body = { success: ok };

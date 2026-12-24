@@ -3042,5 +3042,7 @@
     "other": "{name} اور {n} دیگر کی طرف سے آپ کی {beans} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔"
   },
   "Share one thing you could offer first. Then ask for anything.": "پہلے کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں۔ پھر جو چاہیں مانگیں۔",
-  "Not now": "ابھی نہیں"
+  "Not now": "ابھی نہیں",
+  "A project's deadline can't be in the past.": "پروجیکٹ کی آخری تاریخ ماضی میں نہیں ہو سکتی۔",
+  "A project's deadline can be at most {n} days away.": "پروجیکٹ کی آخری تاریخ زیادہ سے زیادہ {n} دن دور ہو سکتی ہے۔"
 }

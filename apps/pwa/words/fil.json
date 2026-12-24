@@ -786,7 +786,6 @@
   "Failed to delete": "Bigo sa pagbura",
   "Failed to delete post as convenor": "Bigo sa pagbura ng post bilang convenor",
   "Failed to edit message": "Bigo sa pag-edit ng mensahe",
-  "Failed to fetch community enterprises": "Nabigong kunin ang mga negosyo ng komunidad",
   "Failed to finalise wind-up": "Bigo sa pagtapos ng pagsasara",
   "Failed to generate identity. Please try again.": "Hindi nakagawa ng identity. Pakisubukan ulit.",
   "Failed to generate offline ticket": "Nabigong gumawa ng offline ticket",
@@ -1635,7 +1634,7 @@
   "Purple Bean": "Lilang Bean",
   "Purpose / Description": "Layunin / Paglalarawan",
   "Purpose Statement": "Pahayag ng Layunin",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Kailangan ng layunin ng pahayag (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "Kailangan ng layunin ng pahayag",
   "Put {name} on Home": "Ilagay ang {name} sa Home",
   "QR code to scan with BeanPool mobile app": "QR code na i-scan gamit ang BeanPool mobile app",
   "Quadratic Voting": "Quadratic Voting",
@@ -4855,5 +4854,6 @@
   "Replace your unfinished post?": "Palitan ang iyong hindi natapos na post?",
   "You have an unfinished post on the map. Going on replaces it.": "Mayroon kang hindi natapos na post sa mapa. Ang pagpapatuloy ay magpapalit dito.",
   "Go on": "Magpatuloy",
-  "You started a post earlier. Continue it, or start fresh?": "Nagsimula ka ng post kanina. Itutuloy mo ba, o magsisimula ng bago?"
+  "You started a post earlier. Continue it, or start fresh?": "Nagsimula ka ng post kanina. Itutuloy mo ba, o magsisimula ng bago?",
+  "Remove {name} from your friends?": "Alisin si {name} mula sa iyong mga kaibigan?"
 }

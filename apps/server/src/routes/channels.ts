@@ -146,7 +146,7 @@ export function createChannelRoutes(_deps: RouteDeps): Router {
         const publicKey = ctx.params.publicKey;
         if (!publicKey || !/^[0-9a-f]{64}$/i.test(publicKey)) {
             ctx.status = 400;
-            ctx.body = { error: 'Invalid public key' };
+            ctx.body = { error: word('Invalid public key') };
             return;
         }
         ctx.body = { channels: listPublicChannels(publicKey) };
@@ -349,17 +349,17 @@ function validateRedirectUri(uri: string | undefined, platform: 'tiktok' | 'inst
 
         if (body.code && String(body.code).length > 1024) {
             ctx.status = 400;
-            ctx.body = { error: 'Code exceeds maximum length of 1024 characters.' };
+            ctx.body = { error: word('Code exceeds maximum length of 1024 characters.') };
             return;
         }
         if (body.codeVerifier && String(body.codeVerifier).length > 256) {
             ctx.status = 400;
-            ctx.body = { error: 'Code verifier exceeds maximum length of 256 characters.' };
+            ctx.body = { error: word('Code verifier exceeds maximum length of 256 characters.') };
             return;
         }
         if (body.refreshToken && String(body.refreshToken).length > 2048) {
             ctx.status = 400;
-            ctx.body = { error: 'Refresh token exceeds maximum length of 2048 characters.' };
+            ctx.body = { error: word('Refresh token exceeds maximum length of 2048 characters.') };
             return;
         }
 
@@ -367,14 +367,14 @@ function validateRedirectUri(uri: string | undefined, platform: 'tiktok' | 'inst
             || (platform === 'instagram' && grantType === 'authorization_code');
         if (!supported) {
             ctx.status = 400;
-            ctx.body = { error: 'Unsupported platform or grant type' };
+            ctx.body = { error: word('Unsupported platform or grant type') };
             return;
         }
 
         const channelId = typeof body.channelId === 'string' ? body.channelId.trim() : '';
         if (channelId.length > 200) {
             ctx.status = 400;
-            ctx.body = { error: 'Channel id is too long.' };
+            ctx.body = { error: word('Channel id is too long.') };
             return;
         }
         // An older phone connects without naming the channel and then asks verify-oauth to badge a
@@ -417,7 +417,7 @@ function validateRedirectUri(uri: string | undefined, platform: 'tiktok' | 'inst
         if (grantType === 'authorization_code') {
             if (!body.code) {
                 ctx.status = 400;
-                ctx.body = { error: 'Code is required' };
+                ctx.body = { error: word('Code is required') };
                 return;
             }
             try {
@@ -429,7 +429,7 @@ function validateRedirectUri(uri: string | undefined, platform: 'tiktok' | 'inst
             }
         } else if (!body.refreshToken) {
             ctx.status = 400;
-            ctx.body = { error: 'Refresh token is required' };
+            ctx.body = { error: word('Refresh token is required') };
             return;
         }
 

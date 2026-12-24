@@ -34,6 +34,7 @@ import {
     type SsrfSafeFetchOptions,
     type SsrfSafeResponse,
 } from './pulse-resolver.js';
+import { word } from '@beanpool/core';
 
 export const MAX_THUMBNAIL_BYTES = 2 * 1024 * 1024; // 2 MB
 export const DEFAULT_MAX_CACHE_TOTAL_BYTES = 20 * 1024 * 1024; // 20 MB RAM
@@ -823,7 +824,7 @@ export class PulseThumbnailService {
         options: { ifNoneMatch?: string } = {}
     ): Promise<ThumbnailResult> {
         if (!itemId || typeof itemId !== 'string') {
-            return { status: 400, error: 'Invalid item ID' };
+            return { status: 400, error: word('Invalid item ID') };
         }
 
         // 1. The tombstone check comes FIRST, ahead of both cache tiers.
@@ -850,7 +851,7 @@ export class PulseThumbnailService {
         if (!row || row.deleted_at !== null) {
             // Scrubbed out from under the cache — take the bytes with it.
             this.delete(itemId);
-            return { status: 404, error: 'Item not found' };
+            return { status: 404, error: word('Item not found') };
         }
 
         // What the backoff is keyed against: the exact URL a failure would be about.
@@ -942,7 +943,7 @@ export class PulseThumbnailService {
                 const buf = Buffer.from(dataMatch[2], 'base64');
                 if (buf.length > this.maxEntryBytes) {
                     this.cache.setNegative(itemId, 413, 'Thumbnail exceeds maximum size');
-                    return { status: 413, error: 'Thumbnail exceeds maximum size' };
+                    return { status: 413, error: word('Thumbnail exceeds maximum size') };
                 }
                 const kept = await keepableThumbnail(buf, mimeType, this.maxEntryBytes);
                 if (kept.refusal !== undefined) {
@@ -961,7 +962,7 @@ export class PulseThumbnailService {
                 return { status: 200, buffer: kept.buffer, contentType: kept.contentType, etag };
             } catch {
                 this.cache.setNegative(itemId, 400, 'Malformed base64 data URI');
-                return { status: 400, error: 'Malformed base64 data URI' };
+                return { status: 400, error: word('Malformed base64 data URI') };
             }
         }
 
@@ -971,7 +972,7 @@ export class PulseThumbnailService {
             parsedUrl = new URL(rawUrl);
         } catch {
             this.cache.setNegative(itemId, 400, 'Invalid thumbnail URL syntax');
-            return { status: 400, error: 'Invalid thumbnail URL syntax' };
+            return { status: 400, error: word('Invalid thumbnail URL syntax') };
         }
 
         if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {
@@ -1096,7 +1097,7 @@ export class PulseThumbnailService {
 
     async ingestThumbnail(itemId: string, rawUrl: string): Promise<ThumbnailResult> {
         if (!itemId || !rawUrl || typeof rawUrl !== 'string') {
-            return { status: 400, error: 'Invalid item ID or URL' };
+            return { status: 400, error: word('Invalid item ID or URL') };
         }
 
         // 1. Check if already cached in memory or disk
@@ -1139,7 +1140,7 @@ export class PulseThumbnailService {
             try {
                 const buf = Buffer.from(dataMatch[2], 'base64');
                 if (buf.length > this.maxEntryBytes) {
-                    return { status: 413, error: 'Thumbnail exceeds maximum size' };
+                    return { status: 413, error: word('Thumbnail exceeds maximum size') };
                 }
                 const kept = await keepableThumbnail(buf, mimeType, this.maxEntryBytes);
                 if (kept.refusal !== undefined) return { status: 413, error: kept.refusal };
@@ -1151,7 +1152,7 @@ export class PulseThumbnailService {
                 this.clearBackoff(itemId);
                 return { status: 200, buffer: kept.buffer, contentType: kept.contentType, etag };
             } catch {
-                return { status: 400, error: 'Malformed base64 data URI' };
+                return { status: 400, error: word('Malformed base64 data URI') };
             }
         }
 
@@ -1160,7 +1161,7 @@ export class PulseThumbnailService {
         try {
             parsedUrl = new URL(trimmed);
         } catch {
-            return { status: 400, error: 'Invalid thumbnail URL syntax' };
+            return { status: 400, error: word('Invalid thumbnail URL syntax') };
         }
 
         if (parsedUrl.protocol !== 'http:' && parsedUrl.protocol !== 'https:') {

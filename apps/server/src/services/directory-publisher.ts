@@ -5,6 +5,7 @@ import { isDirectoryPushInterval, DEFAULT_DIRECTORY_PUSH_INTERVAL_HOURS, LEGACY_
 import { getP2PNode, getPrivateKey } from '../p2p.js';
 import { publicKeyToProtobuf } from '@libp2p/crypto/keys';
 import { listingFields, closingDayReached, PROMISE_GAP_MESSAGES, type ListingFields, type PromiseGap, type PromiseStatus } from '../engine/directory-promise.js';
+import { word } from '@beanpool/core';
 
 // The URL of the directory registry Edge Function. Read at every push, so a test can point it at a fixture.
 function directoryRegistryUrl(): string {
@@ -298,7 +299,7 @@ export async function withdrawIfUnlistedAtBoot(): Promise<WithdrawResult | null>
 
 export async function pushDirectoryNow() {
     if (getNodeRole() !== 'primary') {
-        return { success: false, error: 'Directory push is only allowed on primary nodes' };
+        return { success: false, error: word('Directory push is only allowed on primary nodes') };
     }
     // Read at every push, the timer's included: an operator's override switching it off takes effect at the next push.
     // Switched on at runtime, the timer starts at the next boot, or when Settings saves the push interval.
@@ -322,7 +323,7 @@ export async function pushDirectoryNow() {
 
         if (!p2pNode || !privateKey) {
             console.warn(`[Directory] ⚠️ P2P node not fully initialized. Skipping push.`);
-            return { success: false, error: 'P2P node not ready' };
+            return { success: false, error: word('P2P node not ready') };
         }
         
         // Provide a stable node ID based on the node's true cryptographic PeerId

@@ -3570,5 +3570,7 @@
     "other": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها."
   },
   "Share one thing you could offer first. Then ask for anything.": "شارك أولًا شيئًا واحدًا يمكنك تقديمه. ثم اطلب ما تشاء.",
-  "Not now": "ليس الآن"
+  "Not now": "ليس الآن",
+  "A project's deadline can't be in the past.": "لا يمكن أن يكون الموعد النهائي للمشروع في الماضي.",
+  "A project's deadline can be at most {n} days away.": "يمكن أن يبعد الموعد النهائي للمشروع {n} يومًا على الأكثر."
 }

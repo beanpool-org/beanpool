@@ -86,6 +86,8 @@ import {
 } from '../state-engine.js';
 import { LOCKED_PREVIEW, type YourChatLastMessage } from '../engine/your-groups.js';
 import { heldFromUnread } from '../engine/dm-requests.js';
+import { listBlocks } from '../engine/member-blocks.js';
+import { rekeyedFromChains } from '../engine/key-succession.js';
 import { pageWithOwnWithheld, withheldConversationOwnedBy } from '../engine/withheld-lines.js';
 import { getGroupThreadMessages } from '../engine/group-thread.js';
 import { getEnterpriseThreadMessages } from '../engine/enterprise-thread.js';
@@ -559,6 +561,8 @@ interface Ctx {
     knowledge?: MarketplacePost[];
     /** Read once per answer, for the Market, Coming up and Decide cards: the live pins, newest pin first (pinnedPosts). */
     pinned?: MarketplacePost[];
+    /** Read once per answer, for every list of others' posts: the keys the reader blocked (blockedBy). */
+    blocked?: ReadonlySet<string>;
 }
 
 /**
@@ -1103,10 +1107,32 @@ function postsFor(c: Ctx, filter: NonNullable<Parameters<typeof getPosts>[0]>, k
     }
     const neighbourhood = getProfileSwitches().openMembership ? true : undefined;
     if (keep && readsListingsAsAnyone(c.me!)) {
-        return keptListingRead(`anyone\n${neighbourhood ? 'neighbourhood' : 'exact'}\n${JSON.stringify(filter)}`,
-            () => frozen(getPosts({ ...filter, viewerPubkey: undefined, neighbourhood, withoutTier: true })));
+        return withoutBlocked(c, keptListingRead(`anyone\n${neighbourhood ? 'neighbourhood' : 'exact'}\n${JSON.stringify(filter)}`,
+            () => frozen(getPosts({ ...filter, viewerPubkey: undefined, neighbourhood, withoutTier: true }))));
     }
-    return getPosts({ ...filter, viewerPubkey: c.me!, neighbourhood, withoutTier: true });
+    return withoutBlocked(c, getPosts({ ...filter, viewerPubkey: c.me!, neighbourhood, withoutTier: true }));
+}
+
+const NOBODY: ReadonlySet<string> = new Set();
+
+/**
+ * The keys a member blocked (engine/member-blocks.ts: the list the community keeps for them, which the web reads and the
+ * phone sends every block to), read once per answer; a visitor has none. What a member hid stays hidden (bug + UX sweep,
+ * 23 Dec 2026, B7): no Home list of other members' posts shows one by someone they blocked, as neither app's Market does.
+ * A block is of a person: the list holds the key they hold now, and a post keeps the key it was signed with, so the keys a
+ * re-key replaced (key-succession.ts rekeyedFromChains, as GET /api/blocks names them) count too.
+ */
+function blockedBy(c: Ctx): ReadonlySet<string> {
+    if (!c.member || !c.me) return NOBODY;
+    if (c.blocked) return c.blocked;
+    const keys = listBlocks(c.me).map(b => b.publicKey);
+    return c.blocked = new Set([...keys, ...Object.values(rekeyedFromChains(keys)).flat()]);
+}
+
+/** A read without the posts of anyone the reader blocked. The same array when there are none, so a kept read stays as it was. */
+function withoutBlocked(c: Ctx, posts: MarketplacePost[]): MarketplacePost[] {
+    const blocked = blockedBy(c);
+    return blocked.size ? posts.filter(p => !blocked.has(p.authorPublicKey)) : posts;
 }
 
 /** A kept read, frozen with each of its posts: a card that changed one in place would change every reader's. */
@@ -1363,7 +1389,7 @@ function decideCard(c: Ctx, settings?: Record<string, unknown>): HomeCards['deci
         return { open: mine.length, soonestClosesAt: soonestOf(mine), polls: 0, pollsMore: false, items: rowsOf(mine), poll: null };
     }
 
-    const polls = getPosts({ type: 'poll', viewerPubkey: c.me!, limit: POLL_POOL + 1, neighbourhood: getProfileSwitches().openMembership || undefined, withoutTier: true })
+    const polls = withoutBlocked(c, getPosts({ type: 'poll', viewerPubkey: c.me!, limit: POLL_POOL + 1, neighbourhood: getProfileSwitches().openMembership || undefined, withoutTier: true }))
         .filter(p => p.status === 'active' && !!p.pollClosesAt && Date.parse(p.pollClosesAt) > c.now);
     if (!open.length && !polls.length) return undefined;
     // The first open poll, its question as asked: the newest live pinned one when there is one (read by id, so it is the first

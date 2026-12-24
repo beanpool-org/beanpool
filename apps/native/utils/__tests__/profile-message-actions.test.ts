@@ -62,6 +62,8 @@ const data = vi.hoisted(() => ({
     /** Friends whose card (members row) this phone doesn't hold yet: getFriendsLocal's join drops them. */
     cardless: new Set<string>(),
     addedFriends: [] as string[],
+    removedFriends: [] as string[],
+    removeError: null as Error | null,
     blockedUsers: new Set<string>(),
     blockFails: false,
     unblockedUsers: [] as string[],
@@ -83,7 +85,10 @@ vi.mock('../db', () => ({
         data.addedFriends.push(them);
         data.friends.push({ publicKey: them });
     }),
-    removeFriendLocal: vi.fn(async (me: string, them: string) => {
+    // The community first, then this phone (db.ts removeFriendOnNode): a removal it didn't take throws and changes nothing.
+    removeFriendOnNode: vi.fn(async (me: string, them: string) => {
+        if (data.removeError) throw data.removeError;
+        data.removedFriends.push(them);
         data.friends = data.friends.filter(f => f.publicKey !== them);
     }),
     createConversationApi: vi.fn(async (type: string, participants: string[], createdBy: string) => {
@@ -157,6 +162,8 @@ beforeEach(() => {
     data.friends = [];
     data.cardless.clear();
     data.addedFriends = [];
+    data.removedFriends = [];
+    data.removeError = null;
     data.blockedUsers.clear();
     data.blockFails = false;
     data.unblockedUsers = [];
@@ -218,12 +225,40 @@ describe('Phone public profile message and friend actions (S0)', () => {
         expect(friendChip, '✓ Friend button should be rendered').toBeTruthy();
         expect(buttons.some(b => b.textContent?.includes('+ Add friend'))).toBe(false);
 
-        // Tap ✓ Friend to remove friend
-        await act(async () => {
-            friendChip!.click();
-        });
-        await settle();
+        // Tap ✓ Friend: asked first, in the web's words (bug + UX sweep B6, P26). Cancel keeps them.
+        const tapFriend = async () => {
+            const chip = Array.from(host.querySelectorAll('button')).find(b => b.textContent?.includes('✓ Friend'));
+            await act(async () => { chip!.click(); });
+            await settle();
+        };
+        const press = async (text: string) => {
+            const button = alerts.buttons.find(b => b.text === text);
+            expect(button, `the ask offers ${text}`).toBeTruthy();
+            alerts.said.length = 0;
+            await act(async () => { await button!.onPress?.(); });
+            await settle();
+        };
+        await tapFriend();
+        expect(alerts.said).toEqual(['Remove Friend', 'Remove Kofi from your friends?', 'Cancel', 'Remove']);
+        expect(data.removedFriends).toEqual([]);
+        await press('Cancel');
+        expect(data.friends.length).toBe(1);
+
+        // A removal the community didn't take: said, and they are still a friend.
+        data.removeError = new Error('Couldn’t reach your community, so they are still your friend. Check your connection and try again.');
+        await tapFriend();
+        await press('Remove');
+        expect(alerts.said).toEqual(['Not removed', 'Couldn’t reach your community, so they are still your friend. Check your connection and try again.']);
+        expect(data.friends.length).toBe(1);
+        expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent?.includes('✓ Friend'))).toBe(true);
+
+        // Taken: off the list, and the button reads + Add friend again.
+        data.removeError = null;
+        await tapFriend();
+        await press('Remove');
+        expect(data.removedFriends).toEqual([KOFI]);
         expect(data.friends.length).toBe(0);
+        expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent?.includes('+ Add friend'))).toBe(true);
     });
 
     it('a friend whose card this phone does not hold yet still reads ✓ Friend', async () => {

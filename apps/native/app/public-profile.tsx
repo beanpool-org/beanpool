@@ -7,7 +7,8 @@ export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { DOT } from '../components/DotMark';
-import { getMemberProfile, getMemberRatings, getMemberPosts, getBalance, getRatingsGiven, getFriendsLocal, isFriendLocal, addFriendLocal, removeFriendLocal, createConversationApi, getTrustProfile, updateMemberProfile, pushWaitingArchetype } from '../utils/db';
+import { getMemberProfile, getMemberRatings, getMemberPosts, getBalance, getRatingsGiven, getFriendsLocal, isFriendLocal, addFriendLocal, createConversationApi, getTrustProfile, updateMemberProfile, pushWaitingArchetype } from '../utils/db';
+import { askRemoveFriend } from '../components/friend-remove-ask';
 import { blockUser, unblockUser, isUserBlocked, BLOCKLIST_UPDATED_EVENT } from '../utils/blocklist';
 import { useIdentity } from './IdentityContext';
 import { ReviewModal } from '../components/ReviewModal';
@@ -928,15 +929,19 @@ export default function PublicProfileScreen() {
 
     const handleToggleFriend = async () => {
         if (!identity?.publicKey || !pubKeyStr || togglingFriend) return;
+        if (isFriend) {
+            // Asked first, as on People; the community removes them before this phone does, and a removal that didn't go
+            // through says "Not removed" (components/friend-remove-ask.ts).
+            askRemoveFriend({
+                myKey: identity.publicKey, friendKey: pubKeyStr, name: callsignStr || t('Unknown'),
+                onRemoved: () => setIsFriend(false), onBusy: setTogglingFriend,
+            });
+            return;
+        }
         setTogglingFriend(true);
         try {
-            if (isFriend) {
-                await removeFriendLocal(identity.publicKey, pubKeyStr);
-                setIsFriend(false);
-            } else {
-                await addFriendLocal(identity.publicKey, pubKeyStr);
-                setIsFriend(true);
-            }
+            await addFriendLocal(identity.publicKey, pubKeyStr);
+            setIsFriend(true);
         } catch (e: any) {
             Alert.alert(t('Not added'), e?.message ? signedRequestWords(e.message) : t('Your community did not add them.'));
         } finally {

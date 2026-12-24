@@ -806,7 +806,6 @@
   "Failed to delete": "Не удалось удалить",
   "Failed to delete post as convenor": "Не удалось удалить публикацию с правами координатора",
   "Failed to edit message": "Не удалось отредактировать сообщение",
-  "Failed to fetch community enterprises": "Не удалось загрузить предприятия сообщества",
   "Failed to finalise wind-up": "Не удалось завершить закрытие",
   "Failed to generate identity. Please try again.": "Не удалось создать личность. Попробуйте ещё раз.",
   "Failed to generate offline ticket": "Не удалось создать офлайн-билет",
@@ -1685,7 +1684,7 @@
   "Purple Bean": "Фиолетовый боб",
   "Purpose / Description": "Цель / Описание",
   "Purpose Statement": "Цель создания",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Необходимо указать цель создания",
+  "Purpose statement is required": "Необходимо указать цель создания",
   "Put {name} on Home": "Поместить {name} на Главную",
   "QR code to scan with BeanPool mobile app": "QR-код для сканирования мобильным приложением BeanPool",
   "Quadratic Voting": "Квадратичное голосование",
@@ -5203,5 +5202,6 @@
   "Replace your unfinished post?": "Заменить неоконченную публикацию?",
   "You have an unfinished post on the map. Going on replaces it.": "У вас есть неоконченная публикация на карте. Продолжение заменит её.",
   "Go on": "Продолжить",
-  "You started a post earlier. Continue it, or start fresh?": "Вы уже начали создавать публикацию. Продолжить или начать заново?"
+  "You started a post earlier. Continue it, or start fresh?": "Вы уже начали создавать публикацию. Продолжить или начать заново?",
+  "Remove {name} from your friends?": "Удалить {name} из друзей?"
 }

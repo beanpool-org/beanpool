@@ -106,6 +106,8 @@ interface DetailProps {
     distanceKm: number | null;
     /** Back to the lobby's Market. Absent (a post shared outside, pages/PeekPage.tsx): no Back, there is no Market to go to. */
     onBack?: () => void;
+    /** Back's words, where it goes back to another tab (the Market's `backTo`, lib/door-return.ts); else Back to Market. */
+    backLabel?: string;
     onJoin: () => void;
     /** A poll's card says it decides nothing (lib/informal-polls.ts). */
     pollsInformal?: boolean;
@@ -122,7 +124,7 @@ interface DetailProps {
  * The visitor's detail sheet: the listing's photos (a row that swipes), its words and category, the rough distance,
  * an event's time with its place held back, and one full-width button to join. No chat, no accept, no profile link.
  */
-export function VisitorPostDetail({ post, beans, distanceKm, onBack, onJoin, pollsInformal = false, footer, header }: DetailProps) {
+export function VisitorPostDetail({ post, beans, distanceKm, onBack, backLabel, onJoin, pollsInformal = false, footer, header }: DetailProps) {
     const cat = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
     const typeColor = POST_TYPE_COLORS[post.type] || '#888';
     const photos = post.photos ?? [];
@@ -138,7 +140,7 @@ export function VisitorPostDetail({ post, beans, distanceKm, onBack, onJoin, pol
                     onClick={onBack}
                     className="mb-4 min-h-[48px] flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:text-nature-400 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer bg-transparent border-0 p-0"
                 >
-                    <span className="text-xl leading-none" aria-hidden="true">←</span> {t('Back to Market')}
+                    <span className="text-xl leading-none" aria-hidden="true">←</span> {backLabel ?? t('Back to Market')}
                 </button>
             )}
             {header}

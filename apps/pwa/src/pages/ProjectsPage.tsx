@@ -1,7 +1,7 @@
 import { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import {
     getTreasuries, getBalance, type Treasury, type BalanceInfo,
-    createEnterprise,
+    createEnterprise, getMaxProjectExpiryDays,
     getDecisions, type DecisionWithTally, type MyPoolVoting,
     getCommonsBalance,
     getAllMembers, type MemberSummary,
@@ -14,6 +14,7 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { AvatarPresetPicker } from '../components/AvatarPresetPicker';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { DecideSection } from '../components/DecideSection';
+import { ReadFailed } from '../components/ReadFailed';
 import { ProposeDecisionModal } from '../components/ProposeDecisionModal';
 import { CreateGroupModal } from '../components/CreateGroupModal';
 import { GroupDetailModal } from '../components/GroupDetailModal';
@@ -23,7 +24,7 @@ import { decisionsOn } from '../lib/node-decisions';
 import { useMembersOnDemand } from '../lib/members-on-demand';
 import { modeFor, readerFeaturesOnce, readsOwn, useReadsOwn } from '../lib/features';
 import { type CommunityInfo } from '../lib/api';
-import { AVATAR_PICTURE, TOOLS, TOOL_SHELVES, formatHundredths, formatNumber, groupNameShown, parseHundredths, t, tn, toolsOnShelf, word, bundledGroupEmblem, type FeatureMode, type WordKey, type StartRowKey } from '@beanpool/core';
+import { AVATAR_PICTURE, DEFAULT_PROJECT_EXPIRY_DAYS, PROJECT_GOAL_MAX_CHARS, TOOLS, TOOL_SHELVES, formatHundredths, formatNumber, groupNameShown, projectDeadlineAt, projectDeadlineDays, projectDeadlineRefusal, readProjectGoal, t, tn, toolsOnShelf, word, bundledGroupEmblem, type FeatureMode, type WordKey, type StartRowKey } from '@beanpool/core';
 import { TOOL_APPS } from '../tools';
 import { ToolRow } from '../tools/ui';
 import { CommonsPreview, sampleCommonsBalance, sampleDecisions, samplePoolVoting } from '../components/ShowcasePreviews';
@@ -87,18 +88,6 @@ const GROUP_CHIPS: Array<{ key: GroupKind; label: WordKey }> = [
     { key: 'chat', label: word('👥 Chat groups') },
 ];
 
-/** Today in the member's own calendar, as a date field reads it (YYYY-MM-DD): a project can't end before it. */
-const localToday = (): string => {
-    const d = new Date();
-    return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-};
-
-/** The goal box's figure (Beans, as typed) to whole hundredths, or 0 when it isn't one (the create refuses 0). */
-function goalHundredths(v: number | ''): number {
-    const read = parseHundredths(String(v), 'en');
-    return read.ok ? read.value : 0;
-}
-
 export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enterprises', onNavigate, isMember, initialStart, onStartOpened, openSection, onSectionOpened }: Props) {
     const canLoadBalance = !!identity?.publicKey && isMember !== false && isMember !== null;
     // The reader's balance is Beans: where they are in preview (the global node) it is never asked (lib/features readsOwn).
@@ -106,7 +95,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const [treasuries, setTreasuries] = useState<Treasury[]>([]);
     const [balanceInfo, setBalanceInfo] = useState<BalanceInfo | null>(null);
     const [loading, setLoading] = useState(true);
-    const [error, setError] = useState<string | null>(null);
+    // A read that failed is not an empty list (B4 of the 23 Dec sweep): each list keeps the copy it had, its empty card
+    // stays away, and ReadFailed says the community couldn't be reached, with Try again.
+    const [treasuriesFailed, setTreasuriesFailed] = useState(false);
+    const [decisionsFailed, setDecisionsFailed] = useState(false);
+    const [groupsFailed, setGroupsFailed] = useState(false);
 
     // UI States
     // One Groups list holds projects, enterprises and chat groups (pick 7): a page asked for Enterprises opens on it.
@@ -169,7 +162,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     // The signer's voice credits for votes on community money — the number the node checks (answer H).
     const [myPoolVoting, setMyPoolVoting] = useState<MyPoolVoting | null>(null);
     const [nodeSaysCanPropose, setNodeSaysCanPropose] = useState<boolean | null>(null);
-    const [commonsBalance, setCommonsBalance] = useState<number>(0);
+    // The pool as the node said it; null while not known, which is never drawn as 0.
+    const [commonsBalance, setCommonsBalance] = useState<number | null>(null);
     const effectiveDecisions = decisionsMode === 'preview' ? sampleDecisions() : decisions;
     const effectiveMyPoolVoting = decisionsMode === 'preview' ? samplePoolVoting() : myPoolVoting;
     const effectiveCommonsBalance = decisionsMode === 'preview' ? sampleCommonsBalance() : commonsBalance;
@@ -218,8 +212,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const [newTitle, setNewTitle] = useState('');
     const [newDescription, setNewDescription] = useState('');
     const [newLifecycle, setNewLifecycle] = useState<'' | 'ongoing' | 'bounded'>('bounded');
-    const [newGoal, setNewGoal] = useState<number | ''>('');
+    // The goal as typed (Beans, in the member's language) and the deadline as the date field gives it (YYYY-MM-DD, a day on
+    // the member's calendar): one rule with the phone, core project-form.ts.
+    const [newGoal, setNewGoal] = useState('');
     const [newDeadline, setNewDeadline] = useState('');
+    const [maxProjectDays, setMaxProjectDays] = useState(DEFAULT_PROJECT_EXPIRY_DAYS);
     const [newPhotos, setNewPhotos] = useState<string[]>([]);
     // A picked photo is being read or cropped; the form waits for it (handlePhotoUpload). Only the latest pick counts.
     const [preparingPhoto, setPreparingPhoto] = useState(false);
@@ -227,6 +224,26 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const cropper = usePictureCrop();
     const [creating, setCreating] = useState(false);
     const [createError, setCreateError] = useState<string | null>(null);
+    // The field a refusal is about, marked as the phone marks it (P39), and only while those words are the ones shown: the
+    // node's answer or a photo's that replaces them marks no field.
+    type FormField = 'title' | 'description' | 'goal' | 'deadline';
+    const [refusedField, setRefusedField] = useState<{ field: FormField; words: string } | null>(null);
+    const refuse = (words: string, field?: FormField) => {
+        setCreateError(words);
+        setRefusedField(field ? { field, words } : null);
+    };
+    const isBad = (field: FormField) => refusedField?.field === field && createError === refusedField.words;
+    const fieldBorder = (field: FormField) => (isBad(field) ? 'border-red-500' : 'border-nature-700');
+    // The days the date field offers: today to the community's limit, on the member's calendar.
+    const deadlineDays = projectDeadlineDays(maxProjectDays);
+
+    // The community's own limit for a deadline, read when the form is a project's (as the phone's sync reads it).
+    useEffect(() => {
+        if (!showNewModal || newLifecycle !== 'bounded') return;
+        let cancelled = false;
+        void getMaxProjectExpiryDays().then((days) => { if (!cancelled && days !== null) setMaxProjectDays(days); });
+        return () => { cancelled = true; };
+    }, [showNewModal, newLifecycle]);
 
     // Keyboard accessibility: Escape closes modal
     useEffect(() => {
@@ -242,34 +259,42 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     }, [showNewModal]);
 
     const fetchEnterprises = async () => {
+        // A read that fails answers null: the page keeps what it had and says so, never an empty list or a pool of 0.
+        const missed = (what: string) => (e: unknown) => {
+            console.warn(`[ProjectsPage] Failed to fetch ${what}:`, e);
+            return null;
+        };
         try {
             setLoading(true);
-            setError(null);
             // Enterprises and Decisions in preview (the global node) are Example Valley's: their lists, the reader's voice
             // credits and the pool the Decide tab spends are not asked (lib/features readsOwn). Elsewhere, as before.
             const [readsTreasuries, readsDecisions] = await Promise.all([readsOwn('enterprises'), readsOwn('decisions')]);
             const [tresData, decData, commonsData, membersData] = await Promise.all([
-                readsTreasuries && getTreasuries ? getTreasuries().catch((e) => {
-                    console.warn('[ProjectsPage] Failed to fetch treasuries:', e);
-                    return { treasuries: [] };
-                }) : { treasuries: [] },
-                readsDecisions && getDecisions ? getDecisions().catch(() => ({ decisions: [], myPoolVoting: null })) : { decisions: [], myPoolVoting: null },
-                readsDecisions && getCommonsBalance ? getCommonsBalance().catch(() => ({ balance_c: 0 })) : { balance_c: 0 },
+                readsTreasuries && getTreasuries ? getTreasuries().catch(missed('treasuries')) : { treasuries: [] },
+                readsDecisions && getDecisions ? getDecisions().catch(missed('decisions')) : { decisions: [], myPoolVoting: null },
+                readsDecisions && getCommonsBalance ? getCommonsBalance().catch(missed('the Commons pool')) : null,
                 // null, not [], when the directory couldn't be read (the node busy with heavy lists answers 503): the
                 // members list below keeps who it had, and the next fetch reads them again.
                 // Read only once the node has said it reads whole (the effect below reads them when it says so).
                 membersOnDemandRef.current !== false ? null : getAllMembers ? getAllMembers().catch(() => null) : null,
             ]);
-            setTreasuries(tresData.treasuries || []);
-            setDecisions(decData.decisions || []);
-            setMyPoolVoting(decData.myPoolVoting ?? null);
-            setNodeSaysCanPropose((decData as { canPropose?: boolean | null }).canPropose ?? null);
-            setCommonsBalance(commonsData.balance_c || 0);
+            setTreasuriesFailed(!tresData);
+            if (tresData) setTreasuries(tresData.treasuries || []);
+            setDecisionsFailed(!decData);
+            if (decData) {
+                setDecisions(decData.decisions || []);
+                setMyPoolVoting(decData.myPoolVoting ?? null);
+                setNodeSaysCanPropose((decData as { canPropose?: boolean | null }).canPropose ?? null);
+            }
+            if (typeof commonsData?.balance_c === 'number') setCommonsBalance(commonsData.balance_c);
             if (Array.isArray(membersData)) {
                 setAllMembersList((membersData as MemberSummary[]).map((m: MemberSummary) => ({ publicKey: m.publicKey, callsign: m.callsign, balance: (m as any).balance_c ?? 0 })));
             }
-        } catch (err: any) {
-            setError(err.message || t('Failed to fetch community enterprises'));
+        } catch (err: unknown) {
+            // Nothing was read (the features couldn't be asked): both lists say so, and keep what they had.
+            console.warn('[ProjectsPage] Failed to fetch the Commons:', err);
+            setTreasuriesFailed(true);
+            setDecisionsFailed(true);
         } finally {
             setLoading(false);
         }
@@ -378,30 +403,35 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         e.preventDefault();
         if (!identity || creating || preparingPhoto) return;
         if (!newLifecycle) {
-            setCreateError(t('Choose a project or an enterprise first'));
+            refuse(t('Choose a project or an enterprise first'));
             return;
         }
         if (!newTitle.trim()) {
-            setCreateError(t('Title is required'));
+            refuse(t('Title is required'), 'title');
             return;
         }
         if (!newDescription.trim()) {
-            setCreateError(t('Purpose statement is required (docs/the-commons.md §2.1)'));
+            refuse(t('Purpose statement is required'), 'description');
             return;
         }
-        if (newLifecycle === 'bounded' && goalHundredths(newGoal) <= 0) {
-            setCreateError(t('A project needs a goal in Beans'));
+        // The goal to whole hundredths in the member's language and the deadline as a day on their calendar, by the
+        // phone's rule (core project-form.ts): 2.50 Beans is 250, and 31 Dec is 31 Dec wherever they are.
+        const goal = readProjectGoal(newGoal);
+        if (newLifecycle === 'bounded' && !goal.ok) {
+            refuse(goal.words ?? t('A project needs a goal in Beans'), 'goal');
+            return;
+        }
+        const deadlineWhy = newLifecycle === 'bounded' && newDeadline ? projectDeadlineRefusal(newDeadline, maxProjectDays) : null;
+        if (deadlineWhy) {
+            refuse(deadlineWhy, 'deadline');
             return;
         }
         if (newPhotos.length < 1) {
-            setCreateError(t('Choose a logo'));
+            refuse(t('Choose a logo'));
             return;
         }
 
-        let deadlineAt = null;
-        if (newLifecycle === 'bounded' && newDeadline) {
-            deadlineAt = new Date(newDeadline).toISOString();
-        }
+        const deadlineAt = newLifecycle === 'bounded' && newDeadline ? projectDeadlineAt(newDeadline) : null;
 
         setCreating(true);
         setCreateError(null);
@@ -412,7 +442,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 description: newDescription.trim(),
                 lifecycle: newLifecycle,
                 // The goal typed in Beans, to whole hundredths by core's own reader (never a float times 100).
-                goalAmount_c: newLifecycle === 'bounded' ? goalHundredths(newGoal) : null,
+                goalAmount_c: newLifecycle === 'bounded' && goal.ok ? goal.value : null,
                 deadlineAt,
                 photos: newPhotos,
                 avatar: newPhotos.length > 0 ? newPhotos[0] : undefined,
@@ -441,8 +471,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         try {
             const list = await getGroups();
             setGroups(Array.isArray(list) ? list : []);
+            setGroupsFailed(false);
         } catch (e: any) {
+            // The groups it had stay; the Find list says the community couldn't be reached, never "No groups found".
             console.warn('[ProjectsPage] Failed to fetch groups:', e);
+            setGroupsFailed(true);
         } finally {
             setLoadingGroups(false);
         }
@@ -481,6 +514,10 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         fetchYours();
         fetchEnterprises();
         fetchGroups();
+    };
+    const retryFind = () => {
+        void fetchEnterprises();
+        void fetchGroups();
     };
 
     const { kept: yourKeptRows, groups: yourGroupRows } = useMemo(() => {
@@ -522,6 +559,13 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
     const findHeadingLine = { text: findHeading(groupCategoryFilter, communityInfo?.features) };
     const emptyFindLine = { text: findEmptyTitle(groupCategoryFilter, communityInfo?.features) };
     const emptyYoursLine = { text: yoursEmpty(communityInfo?.features) };
+    // The pool card: the reader's balance read says it, else the pool read, else the node's own info; a dash while none has.
+    const poolShown = balanceInfo?.commonsBalance_c ?? commonsBalance ?? communityInfo?.commonsBalance_c ?? null;
+    // The Find list (P42): one empty card for it, as the phone's commonsGroupsEmpty. Under All, the enterprises' card
+    // speaks for both lists, and only when both are read and empty; none where a read failed (ReadFailed says so).
+    const findFailed = (showChatGroups && groupsFailed) || (showEnterprises && treasuriesFailed);
+    const chatEmptyCard = !groupsFailed && !showEnterprises;
+    const enterprisesEmptyCard = beansOn && !treasuriesFailed && (!showChatGroups || (!groupsFailed && !loadingGroups && filteredGroups.length === 0));
 
     return (
         <div ref={scrollContainerRef} className="flex flex-col h-full relative" style={{ overflowY: 'auto', overflowX: 'hidden', paddingBottom: 'var(--bottom-nav-offset)' }}>
@@ -572,8 +616,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             <div className="text-[10px] font-bold uppercase tracking-wider text-nature-600 dark:text-nature-300">
                                 {t('Commons Pool')}
                             </div>
-                            <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate">
-                                {formatHundredths(balanceInfo?.commonsBalance_c ?? 0)} 🫘
+                            <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate" data-testid="commons-pool-figure">
+                                {poolShown === null ? '—' : `${formatHundredths(poolShown)} 🫘`}
                             </div>
                         </div>
                     )}
@@ -583,7 +627,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 {t('Voice credits')}
                             </div>
                             <div className="text-base sm:text-lg font-black text-nature-950 dark:text-white mt-1 truncate">
-                                {Math.floor(myPoolVoting?.voiceCredits ?? 0)}
+                                {/* Not known when the Decisions read failed: a dash, never 0 (B4). */}
+                                {decisionsFailed && !myPoolVoting ? '—' : Math.floor(myPoolVoting?.voiceCredits ?? 0)}
                             </div>
                             <div className="text-[10px] text-nature-600 dark:text-nature-300 mt-0.5 leading-snug">
                                 {myPoolVoting && !myPoolVoting.hasCompletedTrade
@@ -633,8 +678,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                         decisions={effectiveDecisions}
                         myPoolVoting={effectiveMyPoolVoting}
                         identity={identity}
-                        commonsBalance={effectiveCommonsBalance}
+                        // Only a removal ballot whose node sent no pool reads this; every node sends commonsPool_c with it
+                        // (decisions-engine removalBalanceParams).
+                        commonsBalance={effectiveCommonsBalance ?? 0}
                         onRefresh={fetchEnterprises}
+                        readFailed={decisionsMode !== 'preview' && decisionsFailed}
                         onOpenPropose={() => {
                             if (!canProposeDecision) {
                                 alert(beansOn
@@ -928,13 +976,19 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                     </div>
                 </div>
 
+                {findFailed && (
+                    <div className="px-4 pt-2 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full">
+                        <ReadFailed onRetry={retryFind} testId="commons-find-failed" />
+                    </div>
+                )}
+
                 {showChatGroups && (
-                <div className="p-4 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full space-y-4" data-testid="commons-chat-groups">
+                <div className="p-4 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full space-y-4 empty:hidden" data-testid="commons-chat-groups">
 
                     {loadingGroups ? (
                         <div className="py-12 text-center text-sm text-nature-600 dark:text-nature-400">{t('Loading groups...')}</div>
                     ) : filteredGroups.length === 0 ? (
-                        <div className="text-center py-16 px-4 bg-white dark:bg-nature-950/40 rounded-2xl border border-nature-200 dark:border-nature-800/80">
+                        !chatEmptyCard ? null : <div className="text-center py-16 px-4 bg-white dark:bg-nature-950/40 rounded-2xl border border-nature-200 dark:border-nature-800/80">
                             <div className="text-4xl mb-3">👥</div>
                             <h3 className="text-base font-bold text-nature-950 dark:text-white mb-1">{t('No groups found')}</h3>
                             <p className="text-xs text-nature-600 dark:text-nature-400 max-w-xs mx-auto mb-4">
@@ -1021,12 +1075,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 )}
                 {!showEnterprises ? null : loading ? (
                 <div className="p-8 text-center text-nature-600 dark:text-nature-500">{t('Loading enterprises…')}</div>
-                ) : error ? (
-                    <div className="p-8 text-center text-red-700 dark:text-red-500">{error}</div>
                 ) : filteredEnterprises.length === 0 ? (
                     // Beans off (the global node): no enterprise can be proposed here, and the preview above already says
-                    // what a local community's Commons holds, so no empty state offering one.
-                    !beansOn ? null : (
+                    // what a local community's Commons holds, so no empty state offering one. Nor where a read failed, nor
+                    // under All while the groups above are listed (enterprisesEmptyCard).
+                    !enterprisesEmptyCard ? null : (
                     <div className="p-8 text-center text-nature-500 max-w-md mx-auto my-12">
                         <p className="text-4xl opacity-50 mb-3">🌱</p>
                         <p className="text-base font-bold text-nature-950 dark:text-white mb-1">{t(emptyFindLine.text)}</p>
@@ -1145,7 +1198,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     placeholder={t('e.g. Community Tool Shed or Shade House')}
                                     value={newTitle}
                                     onChange={(e) => setNewTitle(e.target.value)}
-                                    className="w-full bg-nature-800 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                    aria-invalid={isBad('title') || undefined}
+                                    className={`w-full bg-nature-800 border ${fieldBorder('title')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                 />
                             </div>
 
@@ -1160,7 +1214,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     placeholder={t("State clearly what this enterprise exists to do (e.g. 'We build and maintain a communal shade house by November')")}
                                     value={newDescription}
                                     onChange={(e) => setNewDescription(e.target.value)}
-                                    className="w-full bg-nature-800 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                    aria-invalid={isBad('description') || undefined}
+                                    className={`w-full bg-nature-800 border ${fieldBorder('description')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                 />
                             </div>
 
@@ -1168,30 +1223,40 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             {newLifecycle === 'bounded' && (
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
+                                        <label htmlFor="propose-goal" className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
                                             {t('Goal Amount (🫘 Beans)')}
                                         </label>
+                                        {/* Text, not a number box: a number box's step refused 2.50 and reads only the browser's
+                                            decimal mark. Read to whole hundredths in the member's language on Start (P40). */}
                                         <input
-                                            type="number"
+                                            id="propose-goal"
+                                            type="text"
+                                            inputMode="decimal"
+                                            autoComplete="off"
                                             required
-                                            min="1"
-                                            step="1"
+                                            maxLength={PROJECT_GOAL_MAX_CHARS}
                                             placeholder={t('e.g. {amount}', { amount: 500 })}
                                             value={newGoal}
-                                            onChange={(e) => setNewGoal(e.target.value === '' ? '' : Number(e.target.value))}
-                                            className="w-full bg-nature-800 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                            onChange={(e) => setNewGoal(e.target.value)}
+                                            aria-invalid={isBad('goal') || undefined}
+                                            className={`w-full bg-nature-800 border ${fieldBorder('goal')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                         />
                                     </div>
                                     <div>
-                                        <label className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
+                                        <label htmlFor="propose-deadline" className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
                                             {t('Deadline (Optional)')}
                                         </label>
+                                        {/* A day on the member's calendar, today to the community's limit, as the phone's picker
+                                            offers it; sent as the start of that day where they are (S13, P40). */}
                                         <input
+                                            id="propose-deadline"
                                             type="date"
-                                            min={localToday()}
+                                            min={deadlineDays.first}
+                                            max={deadlineDays.last}
                                             value={newDeadline}
                                             onChange={(e) => setNewDeadline(e.target.value)}
-                                            className="w-full bg-nature-800 border border-nature-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                                            aria-invalid={isBad('deadline') || undefined}
+                                            className={`w-full bg-nature-800 border ${fieldBorder('deadline')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                         />
                                     </div>
                                 </div>

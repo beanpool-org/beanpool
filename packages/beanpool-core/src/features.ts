@@ -50,6 +50,33 @@ export function readsOwnData(mode: FeatureMode | undefined): boolean {
     return mode !== undefined && mode !== 'preview';
 }
 
+/** The tabs a node can take off the strip: Commons (each app's `projects` tab) and Ledger. */
+export type HideableTab = 'projects' | 'ledger';
+
+/** What the tab rule reads of a node's `features` (GET /api/community/info). A switch the node doesn't send counts as on. */
+export interface TabFeatures { beans?: boolean | null; decisions?: boolean | null; showcase?: boolean | null }
+
+/**
+ * The tabs a node hides, one rule for both apps: the phone's tab bar ((tabs)/_layout.tsx) and the web's bottom bar and side
+ * menu (App.tsx), read from the node's own `features`. Only a node that says outright that Beans are off hides any, and
+ * not one that previews them.
+ *
+ * Commons and Ledger are money: the pool, enterprises, crowdfunds, balances. On a node with Beans off they would show a
+ * ledger that is 0 forever, so they are hidden, unless the node's `showcase` is on: then both stay, and show Example
+ * Valley in preview (DESIGN-global-showcase-fable.md §1 rows 3 and 6).
+ *
+ * Marty's decision (board, 24 Oct 18:52): on a Beans-off community where Decisions are on, the Commons tab stays for
+ * Decide (formal Decisions) and Groups (chat groups only). The Ledger tab stays hidden. Decisions count as on unless the
+ * node says they are off, as every node before the switch allowed them.
+ *
+ * The screens stay (a link to them still opens): only the strip changes.
+ */
+export function hiddenTabsFor(features: TabFeatures | null | undefined): HideableTab[] {
+    if (features?.showcase === true) return [];
+    if (features?.beans === false) return features.decisions === false ? ['projects', 'ledger'] : ['ledger'];
+    return [];
+}
+
 /** The marker itself: the pill, and the emoji every line starts with. */
 export const LOCAL_COMMUNITY_EMOJI = '🏘️';
 export const LOCAL_COMMUNITY_MARK = word('Local community');

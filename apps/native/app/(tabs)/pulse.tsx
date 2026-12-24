@@ -4,6 +4,7 @@
  * Consumes Contract B:
  * - GET /api/pulse/feed (public read, cursor pagination, category filtering)
  * - POST /api/member/pulse/items/:id/mute (signed owner mutation)
+ * - POST /api/member/pulse/items/:id/delete (signed owner deletion, the web's route)
  *
  * Rules:
  * - Facade cards until asked: a card fetches nothing from its platform until the member taps it.
@@ -45,6 +46,7 @@ import {
     isOfficialSource,
     mergePulsePage,
     mutePulseItem,
+    deletePulseItem,
     pulseItemsOf,
     reportPulseItem,
     type PulseFeedItem,
@@ -243,7 +245,7 @@ export default function PulseScreen() {
         setItems(prev => prev.filter(i => i.id !== itemId));
 
         try {
-            await mutePulseItem(itemId, true, identity);
+            await mutePulseItem(itemId, true, identity, itemToMute.nodeUrl);
             void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
         } catch (e: any) {
             // Revert only the specific item without overwriting other feed updates
@@ -258,6 +260,35 @@ export default function PulseScreen() {
                 return updated;
             });
             setError(e?.message ? pulseLineWords(e.message) : t('Could not hide that item.'));
+        }
+    };
+
+    // The web's Delete (PulsePage handleDelete): off the feed at once, back in its place if the community refuses, with its
+    // words. It goes to the community the item came from. The card opens one confirmation at a time (PulseFeedCard), so one
+    // confirmed Delete sends one.
+    const handleDelete = async (itemId: string) => {
+        if (!identity) return;
+
+        const itemToDelete = items.find(i => i.id === itemId);
+        if (!itemToDelete) return;
+
+        setItems(prev => prev.filter(i => i.id !== itemId));
+
+        try {
+            await deletePulseItem(itemId, identity, itemToDelete.nodeUrl);
+            void Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
+        } catch (e: any) {
+            setItems(prev => {
+                if (prev.some(i => i.id === itemId)) return prev;
+                const updated = [...prev, itemToDelete];
+                updated.sort((a, b) => {
+                    const da = a.publishedAt ? new Date(a.publishedAt).getTime() : 0;
+                    const db = b.publishedAt ? new Date(b.publishedAt).getTime() : 0;
+                    return db - da;
+                });
+                return updated;
+            });
+            setError(e?.message ? pulseLineWords(e.message) : t('Could not delete that item.'));
         }
     };
 
@@ -540,6 +571,7 @@ export default function PulseScreen() {
                             item={item}
                             currentPubkey={identity?.publicKey}
                             onMute={handleMute}
+                            onDelete={handleDelete}
                             onReport={handleReport}
                             nodeUrl={nodeUrl}
                         />

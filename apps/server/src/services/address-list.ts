@@ -58,7 +58,7 @@
 import { ed25519 } from '@noble/curves/ed25519.js';
 import {
     ADDRESS_LIST_MAX, ADDRESS_SPARES_MAX, addressProofRefusal, isListableAddress, sameAddressListContent, signAddressList,
-    signAddressProof, type AddressListFields, type AddressProof, type SignedAddressList,
+    signAddressProof, type AddressListFields, type AddressProof, type SignedAddressList, word,
 } from '@beanpool/core';
 import { getNodeConfig, updateNodeConfig } from '../state-engine.js';
 import { getLocalConfig } from '../config/local-config.js';

@@ -2910,5 +2910,7 @@
     "other": "{name} とほか {n} 人からの {beans} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
   },
   "Share one thing you could offer first. Then ask for anything.": "まず、あなたが提供できることを一つシェアしてください。それから何でも頼めます。",
-  "Not now": "今はしない"
+  "Not now": "今はしない",
+  "A project's deadline can't be in the past.": "プロジェクトの期限は過去にできません。",
+  "A project's deadline can be at most {n} days away.": "プロジェクトの期限は、最長でも{n}日先までです。"
 }

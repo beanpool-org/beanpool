@@ -1,6 +1,6 @@
 export const PROJECT_CLOSED_CODE = 'project_closed';
 
-/** A project's deadline is a day: both apps store the day the member chose, not an instant. */
+/** A project's deadline is a day: the 24 hours from the instant the day the member chose starts (project-form.ts). */
 const DAY_MS = 24 * 60 * 60 * 1000;
 
 /**
@@ -15,8 +15,9 @@ export function deadlineDaysRemaining(deadline: string, now: number = Date.now()
 /**
  * Past its deadline once its end date is over: from the moment the deadline badge says "Expired", a full day after the
  * deadline's instant, so the badge and the pledge gate (both pledge routes, pledgeToProject, both apps) never disagree.
- * The web stores the chosen day as UTC midnight at its start and the phone at the time of day its picker opened, and the
- * node takes today's date (apps/server/src/routes/project-deadline.ts): a project that ends today takes pledges today.
+ * Both apps send the chosen day as the instant it starts in the member's own zone (project-form.ts projectDeadlineAt), so
+ * pledges stop when that day is over where it was chosen, and the node takes today's date
+ * (apps/server/src/routes/project-deadline.ts): a project that ends today takes pledges today.
  * No deadline (null, undefined, '') never passes, nor one that names no time (NaN is not below 0).
  */
 export function isPastDeadline(deadline: string | null | undefined, now: number = Date.now()): boolean {

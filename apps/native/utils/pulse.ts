@@ -4,8 +4,11 @@
  * Implements Contract B read/mute consumer for React Native:
  * 1. GET /api/pulse/feed (public read, cursor pagination, category filtering)
  * 2. POST /api/member/pulse/items/:id/mute (signed owner mutation)
- * 3. POST /api/reports with targetPulseItemId (signed report of someone else's item)
- * 4. Local fixture fallback for development, testing, and offline preview.
+ * 3. POST /api/member/pulse/items/:id/delete (signed owner deletion, the web's route; the node checks the owner)
+ * 4. POST /api/reports with targetPulseItemId (signed report of someone else's item)
+ * 5. Local fixture fallback for development, testing, and offline preview.
+ *
+ * 2 to 4 go to the community the item came from (its `nodeUrl`), and to the phone's community only for an item that has none.
  */
 
 import { PULSE_KNOWLEDGE_WITH, type ChannelPlatform, type ChannelCategory, type PulseKnowledgeCard } from '@beanpool/core';
@@ -340,14 +343,33 @@ export async function fetchPulseFeed(options: FetchPulseFeedOptions = {}): Promi
 }
 
 /**
+ * Where a hide, a delete or a report of an item is sent: the community the item was read from. The tab keeps its items
+ * while the phone moves to another community, and an item's id means nothing on any other node, so an action sent to
+ * the phone's community now would come back "not found". An item with no address (none was read) goes to the phone's
+ * community, as before.
+ */
+async function pulseItemCommunity(nodeUrl: string | null | undefined): Promise<string | null> {
+    return nodeUrl?.trim() || (await anchorUrl());
+}
+
+/**
+ * The viewer's own item, read from a community: Hide and Delete show on it and on nothing else. Fixture items are on no
+ * node. The node checks the owner again on every hide and delete; this only decides what the card offers.
+ */
+export function isOwnPulseItem(item: PulseFeedItem, currentPubkey?: string | null): boolean {
+    return Boolean(currentPubkey && item.ownerPubkey && item.ownerPubkey === currentPubkey && !item.id.startsWith('item_fix_'));
+}
+
+/**
  * Mute / un-mute a pulse feed item owned by the active member.
  *
- * Calls Contract B: POST /api/member/pulse/items/:id/mute (signed request).
+ * Calls Contract B: POST /api/member/pulse/items/:id/mute (signed request), to the community the item came from.
  */
 export async function mutePulseItem(
     itemId: string,
     muted: boolean,
     identity?: BeanPoolIdentity | null,
+    nodeUrl?: string | null,
 ): Promise<{ success: boolean; item?: PulseFeedItem }> {
     if (!identity) {
         throw new Error('Identity required to mute items.');
@@ -356,7 +378,7 @@ export async function mutePulseItem(
         throw new Error('Item ID is required.');
     }
 
-    const url = await anchorUrl();
+    const url = await pulseItemCommunity(nodeUrl);
     if (!url || itemId.startsWith('item_fix_')) {
         // In fixture / mock mode: mock success
         return { success: true };
@@ -378,6 +400,43 @@ export async function mutePulseItem(
         success: Boolean(data.success),
         item: data.item,
     };
+}
+
+/**
+ * Delete the active member's own pulse feed item: the web's route, POST /api/member/pulse/items/:id/delete (signed),
+ * to the community the item came from. The node refuses an item that is not the signer's (403) or is gone (404); this
+ * adds no permission of its own. Nothing is pretended: with no community to ask it says so, and a fixture item (on no
+ * node) is never offered Delete (isOwnPulseItem).
+ */
+export async function deletePulseItem(
+    itemId: string,
+    identity?: BeanPoolIdentity | null,
+    nodeUrl?: string | null,
+): Promise<{ success: boolean }> {
+    if (!identity) {
+        throw new Error('Identity required to delete items.');
+    }
+    if (!itemId) {
+        throw new Error('Item ID is required.');
+    }
+
+    const url = await pulseItemCommunity(nodeUrl);
+    if (!url) {
+        throw new Error('Not connected to a node.');
+    }
+
+    const res = await signedPost(
+        url,
+        `/api/member/pulse/items/${encodeURIComponent(itemId)}/delete`,
+        {},
+        identity,
+    );
+
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok) {
+        throw new Error(data?.message || data?.error || `Failed to delete item (${res.status})`);
+    }
+    return { success: Boolean(data.success) };
 }
 
 /** The same reasons the post-detail report form offers. */
@@ -406,7 +465,7 @@ export async function reportPulseItem(
         throw new Error('An item and a reason are required.');
     }
 
-    const url = await anchorUrl();
+    const url = await pulseItemCommunity(item.nodeUrl);
     if (!url) {
         throw new Error('Not connected to a node.');
     }

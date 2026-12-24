@@ -827,6 +827,9 @@ describe('the start form by kind and the new-poll form in the pseudo-locale (Fab
         await act(async () => { await vi.advanceTimersByTimeAsync(3000); });
         vi.useRealTimers();
         expect(host.textContent).not.toContain(pseudoLocalise('⚠️ Please complete all required fields'));
+        // The day picked is ahead of the clock, as the form (core projectDeadlineRefusal) and the node both require: the clock
+        // held at 20 Nov 2026, so 30 Nov stays ahead whenever this runs (it was the real clock, and 30 Nov 2026 went by).
+        vi.useFakeTimers({ toFake: ['Date'], now: new Date(2026, 10, 20, 12) });
         picked.date = new Date(2026, 10, 30, 12);
         await click(byLabel(pseudoLocalise('Select funding deadline date')), 'the deadline');
         expect(host.textContent).toContain(pseudoLocalise('30 Nov 2026'));
@@ -837,6 +840,7 @@ describe('the start form by kind and the new-poll form in the pseudo-locale (Fab
         await click(byLabel(pseudoLocalise('Start the project 🌱')), 'Start');
         expect(alerts.said).toContain(pseudoLocalise('Project started 🌱'));
         expect(alerts.said).toContain(pseudoLocalise('Your project is open for backing.'));
+        vi.useRealTimers();
         await click(button('🏛️ Enterprise'), 'Enterprise');
         OTHERS.push('Tool shed', 'Lend tools');
         expect(bypassing(), 'answers').toEqual([]);

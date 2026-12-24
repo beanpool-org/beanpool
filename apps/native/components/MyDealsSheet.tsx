@@ -770,7 +770,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
     };
 
     return (
-        <Modal visible={visible} transparent animationType="slide">
+        <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
             <Pressable accessibilityRole="button" accessibilityLabel={t('Close')} style={styles.overlay} onPress={onClose} onLayout={e => setRoom(e.nativeEvent.layout.height)}>
                 <Pressable accessibilityRole="button" style={[styles.sheet, sheetLayout]} onPress={e => e.stopPropagation()} testID="deals-sheet">
                     {/* Handle bar */}

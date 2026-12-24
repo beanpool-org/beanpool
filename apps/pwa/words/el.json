@@ -785,7 +785,6 @@
   "Failed to delete": "Αποτυχία διαγραφής",
   "Failed to delete post as convenor": "Αποτυχία διαγραφής δημοσίευσης ως συντονιστής",
   "Failed to edit message": "Αποτυχία επεξεργασίας μηνύματος",
-  "Failed to fetch community enterprises": "Αποτυχία λήψης εγχειρημάτων κοινότητας",
   "Failed to finalise wind-up": "Αποτυχία οριστικοποίησης εκκαθάρισης",
   "Failed to generate identity. Please try again.": "Αποτυχία δημιουργίας ταυτότητας. Δοκιμάστε ξανά.",
   "Failed to generate offline ticket": "Αποτυχία δημιουργίας εισιτηρίου εκτός σύνδεσης",
@@ -1634,7 +1633,7 @@
   "Purple Bean": "Μωβ φασόλι",
   "Purpose / Description": "Σκοπός / Περιγραφή",
   "Purpose Statement": "Δήλωση σκοπού",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Απαιτείται δήλωση σκοπού (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "Απαιτείται δήλωση σκοπού",
   "Put {name} on Home": "Τοποθέτηση {name} στην Αρχική",
   "QR code to scan with BeanPool mobile app": "Κωδικός QR για σάρωση με την εφαρμογή κινητού BeanPool",
   "Quadratic Voting": "Τετραγωνική ψηφοφορία",
@@ -4855,5 +4854,6 @@
   "Replace your unfinished post?": "Αντικατάσταση της ημιτελούς δημοσίευσής σου;",
   "You have an unfinished post on the map. Going on replaces it.": "Έχεις μια ημιτελή δημοσίευση στον χάρτη. Αν συνεχίσεις, θα αντικατασταθεί.",
   "Go on": "Συνέχεια",
-  "You started a post earlier. Continue it, or start fresh?": "Ξεκίνησες μια ανάρτηση νωρίτερα. Θέλεις να τη συνεχίσεις ή να ξεκινήσεις από την αρχή;"
+  "You started a post earlier. Continue it, or start fresh?": "Ξεκίνησες μια ανάρτηση νωρίτερα. Θέλεις να τη συνεχίσεις ή να ξεκινήσεις από την αρχή;",
+  "Remove {name} from your friends?": "Αφαίρεση του/της {name} από τους φίλους σας;"
 }

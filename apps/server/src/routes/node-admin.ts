@@ -26,6 +26,7 @@ import { readCoreLock } from '../config/community-shape.js';
 import { issueBreakGlassCode } from '../admin-key-auth.js';
 import { NOT_A_MEMBER_CODE } from '../engine/members.js';
 import type { RouteDeps } from './types.js';
+import { word } from '@beanpool/core';
 
 export function createNodeAdminRoutes(_deps: RouteDeps): Router {
     const router = new Router();
@@ -35,7 +36,7 @@ export function createNodeAdminRoutes(_deps: RouteDeps): Router {
         const actor = ctx.state?.actor as string | undefined;
         if (!actor) {
             ctx.status = 401;
-            ctx.body = { error: 'Sign this request with your member key' };
+            ctx.body = { error: word('Sign this request with your member key') };
             return null;
         }
         // A visitor's row is answered as a key with no row is: a role it holds from before the visitors' rule acts for nothing.
@@ -44,7 +45,7 @@ export function createNodeAdminRoutes(_deps: RouteDeps): Router {
         const member = getMember(actor);
         if (!member || member.status !== 'active' || isVisitorKey(actor)) {
             ctx.status = 403;
-            ctx.body = { error: 'Not an active member of this community', code: NOT_A_MEMBER_CODE };
+            ctx.body = { error: word('Not an active member of this community'), code: NOT_A_MEMBER_CODE };
             return null;
         }
         return actor;
@@ -81,7 +82,7 @@ export function createNodeAdminRoutes(_deps: RouteDeps): Router {
         if (!actor) return;
         if (nodeRoleOf(actor) !== 'owner') {
             ctx.status = 403;
-            ctx.body = { error: 'Only an owner of this community has a break-glass code' };
+            ctx.body = { error: word('Only an owner of this community has a break-glass code') };
             return;
         }
         const code = issueBreakGlassCode(actor, 'their own key, from the app', 'app');
@@ -95,7 +96,7 @@ export function createNodeAdminRoutes(_deps: RouteDeps): Router {
         const role = nodeRoleOf(actor);
         if (!role) {
             ctx.status = 403;
-            ctx.body = { error: 'Only the node owner, an admin or a moderator can see the admin queue' };
+            ctx.body = { error: word('Only the node owner, an admin or a moderator can see the admin queue') };
             return;
         }
         // A moderator sees only the reports waiting: the rest is work their session cannot open. Only an owner is told

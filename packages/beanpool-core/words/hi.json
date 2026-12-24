@@ -3042,5 +3042,7 @@
     "other": "{name} और {n} अन्य लोगों से मिली आपकी {beans} फलियाँ इंतज़ार कर रही हैं। कोई एक चीज़ साझा करें जो आप दे सकते हैं, और वे इस्तेमाल के लिए आपकी हैं।"
   },
   "Share one thing you could offer first. Then ask for anything.": "पहले कोई एक चीज़ साझा करें जो आप दे सकते हैं। फिर जो चाहें माँगें।",
-  "Not now": "अभी नहीं"
+  "Not now": "अभी नहीं",
+  "A project's deadline can't be in the past.": "परियोजना की समय-सीमा बीती हुई तारीख़ नहीं हो सकती।",
+  "A project's deadline can be at most {n} days away.": "परियोजना की समय-सीमा अधिकतम {n} दिन दूर हो सकती है।"
 }

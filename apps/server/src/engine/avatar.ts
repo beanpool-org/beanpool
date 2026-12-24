@@ -365,7 +365,7 @@ export class AvatarService {
         options: { ifNoneMatch?: string } = {}
     ): Promise<AvatarResult> {
         if (!pubkey || typeof pubkey !== 'string') {
-            return { status: 400, error: 'Invalid public key' };
+            return { status: 400, error: word('Invalid public key') };
         }
 
         // The member's avatar as they set it (member_photos: written with the row's avatar_ref, @beanpool/engine
@@ -376,7 +376,7 @@ export class AvatarService {
         const photo = row?.photo;
 
         if (!photo || !photo.trim()) {
-            return { status: 404, error: 'Avatar not found' };
+            return { status: 404, error: word('Avatar not found') };
         }
         return this.serveStored(pubkey, photo.trim(), options);
     }
@@ -388,11 +388,11 @@ export class AvatarService {
      */
     async getGroupPicture(groupId: string, options: { ifNoneMatch?: string } = {}): Promise<AvatarResult> {
         if (!groupId || typeof groupId !== 'string') {
-            return { status: 400, error: 'Invalid group' };
+            return { status: 400, error: word('Invalid group') };
         }
         const row = db.prepare('SELECT picture FROM group_pictures WHERE group_id = ?').get(groupId) as { picture: string } | undefined;
         if (!row || !row.picture.trim()) {
-            return { status: 404, error: 'Picture not found' };
+            return { status: 404, error: word('Picture not found') };
         }
         return this.serveStored(groupPictureCacheKey(groupId), row.picture.trim(), options);
     }
@@ -403,11 +403,11 @@ export class AvatarService {
      */
     async getShopPhoto(shopId: string, options: { ifNoneMatch?: string } = {}): Promise<AvatarResult> {
         if (!shopId || typeof shopId !== 'string') {
-            return { status: 400, error: 'Invalid shop' };
+            return { status: 400, error: word('Invalid shop') };
         }
         const row = db.prepare('SELECT photo FROM shop_photos WHERE shop_id = ?').get(shopId) as { photo: string } | undefined;
         if (!row || !row.photo.trim()) {
-            return { status: 404, error: 'Photo not found' };
+            return { status: 404, error: word('Photo not found') };
         }
         return this.serveStored(`shop-photo|${shopId}`, row.photo.trim(), options);
     }
@@ -444,7 +444,7 @@ export class AvatarService {
                 fullBuffer = await fs.promises.readFile(bundled.filePath);
                 mimeType = bundled.mimeType;
             } catch {
-                return { status: 500, error: 'Failed to read bundled avatar file' };
+                return { status: 500, error: word('Failed to read bundled avatar file') };
             }
         } else {
             // Match behaviour of /api/marketplace/posts/:id/photos/:orderNum
@@ -459,14 +459,14 @@ export class AvatarService {
                 // enough to read the Ed25519 identity out of localStorage. Raster types only.
                 const candidate = dataMatch[1].toLowerCase().trim();
                 if (!ALLOWED_AVATAR_MIMES.has(candidate) && candidate !== 'image/jpg') {
-                    return { status: 400, error: 'Unsupported avatar MIME type' };
+                    return { status: 400, error: word('Unsupported avatar MIME type') };
                 }
                 fullBuffer = Buffer.from(dataMatch[2], 'base64');
             } else if (/^data:/i.test(rawUrl)) {
                 // A data URL that is not base64 (e.g. `data:image/svg+xml,%3Csvg…`, which
                 // scripts/bootstrap-community-eggs.mjs stored). It used to fall through to the
                 // bare-base64 branch below, which decoded the TEXT of the URL and served it as image/jpeg.
-                return { status: 404, error: 'Avatar not found' };
+                return { status: 404, error: word('Avatar not found') };
             } else {
                 // Legacy: a bare base64 body with no data-URL prefix.
                 fullBuffer = Buffer.from(rawUrl, 'base64');
@@ -476,13 +476,13 @@ export class AvatarService {
             // type the bytes say they are; otherwise 404 so clients fall back to the placeholder.
             const sniffed = sniffRasterImageType(fullBuffer);
             if (!sniffed) {
-                return { status: 404, error: 'Avatar not found' };
+                return { status: 404, error: word('Avatar not found') };
             }
             mimeType = sniffed;
         }
 
         if (fullBuffer.length > MAX_AVATAR_BYTES) {
-            return { status: 413, error: 'Avatar exceeds maximum size limit' };
+            return { status: 413, error: word('Avatar exceeds maximum size limit') };
         }
 
         // Strong ETag derived from avatar content hash

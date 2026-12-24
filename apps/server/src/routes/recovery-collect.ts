@@ -54,7 +54,7 @@
 import Router from '@koa/router';
 
 import type { Context, Next } from 'koa';
-import { isSingleBlobSso, KEEPER_ALG_RELEASE, sealReleaseToDevice, word } from '@beanpool/core';
+import { isSingleBlobSso, KEEPER_ALG_RELEASE, sealReleaseToDevice, word, wordsFor } from '@beanpool/core';
 import { getActingMember, dispatchPushNotification } from '../state-engine.js';
 import {
     openCollection,
@@ -88,6 +88,9 @@ import { assertPlainTablesWritable, StandbyLedgerError } from '../config/node-ro
 import { FindBusy, findAccountsBySignIn, holdFind, isRestorableMember, takeFindHold } from '../engine/recovery-find.js';
 import { recoverySealFailure, signInFailure } from './keepers.js';
 import type { RouteDeps } from './types.js';
+
+/** English's own t(): a refusal with values, found again by its catalog sentence on the way out (member-words.ts). */
+const { t: tr } = wordsFor('en');
 
 /**
  * What an app from before S2 hears at the address of a name route S3 deleted (design DESIGN-recovery-no-callsign-fable.md
@@ -221,7 +224,7 @@ export function createRecoveryCollectRoutes(deps: RouteDeps): Router {
         const requester = ctx.state?.actor as string | undefined;
         if (!requester) {
             ctx.status = 401;
-            ctx.body = { error: 'A recovery session must be signed by the device requesting it.' };
+            ctx.body = { error: word('A recovery session must be signed by the device requesting it.') };
             return;
         }
         // Hard-limited: anybody can mint a keypair, and a request with a hold runs a scrypt proof. The cap in
@@ -281,7 +284,7 @@ export function createRecoveryCollectRoutes(deps: RouteDeps): Router {
         const requester = ctx.state?.actor as string | undefined;
         if (!requester) {
             ctx.status = 401;
-            ctx.body = { error: 'A recovery session must be signed by the device requesting it.' };
+            ctx.body = { error: word('A recovery session must be signed by the device requesting it.') };
             return;
         }
         if (!rateLimit(ctx, 'sign-in-recovery')) return;
@@ -304,7 +307,7 @@ export function createRecoveryCollectRoutes(deps: RouteDeps): Router {
         const requester = ctx.state?.actor as string | undefined;
         if (!requester) {
             ctx.status = 401;
-            ctx.body = { error: 'A recovery session must be signed by the device requesting it.' };
+            ctx.body = { error: word('A recovery session must be signed by the device requesting it.') };
             return;
         }
         if (!rateLimit(ctx, 'sign-in-recovery')) return;
@@ -358,7 +361,7 @@ export function createRecoveryCollectRoutes(deps: RouteDeps): Router {
         const seal = (ctx as any).requestBody?.seal;
         if (seal !== undefined && seal !== null && seal !== KEEPER_ALG_RELEASE) {
             ctx.status = 400;
-            ctx.body = { error: `This node seals a released copy only as '${KEEPER_ALG_RELEASE}'.` };
+            ctx.body = { error: tr("This node seals a released copy only as '{alg}'.", { alg: KEEPER_ALG_RELEASE }) };
             return;
         }
         let releases;
@@ -436,7 +439,7 @@ export function createRecoveryCollectRoutes(deps: RouteDeps): Router {
         if (!owner || !getActingMember(owner)) { ctx.status = 401; ctx.body = { error: word('Sign in first.') }; return; }
         const id = (ctx as any).requestBody?.collectionId;
         if (id !== undefined && id !== null && (typeof id !== 'string' || !id)) {
-            ctx.status = 400; ctx.body = { error: 'Which session?' }; return;
+            ctx.status = 400; ctx.body = { error: word('Which session?') }; return;
         }
         try {
             // The named one first, so a session that is somebody else's, or none at all, is refused before anything stops.

@@ -48,8 +48,11 @@ import Router from '@koa/router';
 import { passesReadGate, getNodeRole, markBellNoticesSeen, markAllBellNoticesSeen, markBellNoticesSeenWhere } from '../state-engine.js';
 import { listKeptNotices, markKeptNoticesSeen, MARK_SEEN_MAX_IDS } from '../engine/kept-notices.js';
 import { readPushNotice, listPushNotices, BELL_MARK_MAX_IDS } from '../engine/push-notices.js';
-import { isPushNoticeId, word } from '@beanpool/core';
+import { isPushNoticeId, word, wordsFor } from '@beanpool/core';
 import type { RouteDeps } from './types.js';
+
+/** English's own t(): a refusal with values, found again by its catalog sentence on the way out (member-words.ts). */
+const { t: tr } = wordsFor('en');
 
 /** The verified member signing this request, or undefined once the refusal is written. */
 function member(ctx: any): string | undefined {
@@ -82,7 +85,7 @@ function idsToMark(ctx: any, max: number): string[] | undefined {
     if (!Array.isArray(ids) || ids.length === 0 || ids.length > max
         || !ids.every((id: unknown) => typeof id === 'string' && id.length > 0 && id.length <= 64)) {
         ctx.status = 400;
-        ctx.body = { error: `Send ids: a list of 1 to ${max} of your notices' ids.` };
+        ctx.body = { error: tr("Send ids: a list of 1 to {max} of your notices' ids.", { max }) };
         return undefined;
     }
     return ids;
@@ -109,7 +112,7 @@ export function createNoticeRoutes(_deps: RouteDeps): Router {
             if (refusedAsStandby(ctx)) return;
             if (body.all !== true || body.ids !== undefined) {
                 ctx.status = 400;
-                ctx.body = { error: "Send ids (a list of your notices' ids), or all: true on its own." };
+                ctx.body = { error: word("Send ids (a list of your notices' ids), or all: true on its own.") };
                 return;
             }
             ctx.set('Cache-Control', 'private, no-store');

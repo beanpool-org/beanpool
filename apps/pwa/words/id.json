@@ -776,7 +776,6 @@
   "Failed to delete": "Gagal menghapus",
   "Failed to delete post as convenor": "Gagal menghapus postingan sebagai fasilitator",
   "Failed to edit message": "Gagal mengedit pesan",
-  "Failed to fetch community enterprises": "Gagal mengambil data usaha komunitas",
   "Failed to finalise wind-up": "Gagal menyelesaikan penutupan",
   "Failed to generate identity. Please try again.": "Gagal membuat identitas. Silakan coba lagi.",
   "Failed to generate offline ticket": "Gagal membuat tiket offline",
@@ -1610,7 +1609,7 @@
   "Purple Bean": "Kacang Ungu",
   "Purpose / Description": "Tujuan / Deskripsi",
   "Purpose Statement": "Pernyataan Tujuan",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "Pernyataan tujuan diperlukan (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "Pernyataan tujuan diperlukan",
   "Put {name} on Home": "Taruh {name} di Beranda",
   "QR code to scan with BeanPool mobile app": "Kode QR untuk dipindai dengan aplikasi seluler BeanPool",
   "Quadratic Voting": "Pemungutan Suara Kuadratik",
@@ -4681,5 +4680,6 @@
   "Replace your unfinished post?": "Ganti postinganmu yang belum selesai?",
   "You have an unfinished post on the map. Going on replaces it.": "Kamu memiliki postingan yang belum selesai di peta. Melanjutkan akan menggantikannya.",
   "Go on": "Lanjutkan",
-  "You started a post earlier. Continue it, or start fresh?": "Kamu telah memulai postingan sebelumnya. Lanjutkan, atau mulai baru?"
+  "You started a post earlier. Continue it, or start fresh?": "Kamu telah memulai postingan sebelumnya. Lanjutkan, atau mulai baru?",
+  "Remove {name} from your friends?": "Hapus {name} dari daftar temanmu?"
 }

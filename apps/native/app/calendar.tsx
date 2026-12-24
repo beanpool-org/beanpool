@@ -15,7 +15,8 @@ import { useStyles } from './ThemeContext';
 import { MONTH_NAV_HEIGHT, MONTH_WEEKDAY_HEIGHT, MONTH_WEEK_HEIGHT, MonthGrid } from '../components/MonthGrid';
 import { MapStackList } from '../components/MapStackList';
 import { getPosts } from '../utils/db';
-import { eventStateOf } from '../utils/events';
+import { BLOCKLIST_UPDATED_EVENT, getBlockedUsers } from '../utils/blocklist';
+import { calendarEvents } from '../utils/calendar-events';
 
 /** The screen's own header row (dp): the month sits under it. */
 const HEADER_MIN_HEIGHT = 52;
@@ -37,7 +38,10 @@ export default function CalendarScreen() {
     const [month, setMonth] = useState(initialParsed.month);
     const [selectedDate, setSelectedDate] = useState<string | null>(null);
     const [dismissedMonthKey, setDismissedMonthKey] = useState<string | null>(null);
-    const [events, setEvents] = useState<any[]>([]);
+    const [rows, setRows] = useState<any[]>([]);
+    // The account's blocked list (utils/blocklist.ts): null until read, and no event is drawn till then, so one by someone
+    // the member blocked never shows for a moment (sweep 23 Dec, B7/P5).
+    const [blocked, setBlocked] = useState<string[] | null>(null);
     const scrollRef = useRef<ScrollView>(null);
     const reduceMotionRef = useRef(false);
 
@@ -101,14 +105,7 @@ export default function CalendarScreen() {
     const loadEvents = useCallback(async () => {
         try {
             const raw = await getPosts({ type: 'event' });
-            const active = (raw || []).filter((p: any) => {
-                if ((p.type || '').toLowerCase() !== 'event') return false;
-                if (p.status === 'cancelled' || eventStateOf(p) === 'cancelled') return false;
-                if (p.status !== 'active' && p.status !== 'pending' && p.status !== 'completed') return false;
-                if (p.active === 0 || p.active === false) return false;
-                return true;
-            });
-            setEvents(active);
+            setRows(raw || []);
         } catch (e) {
             console.error('Failed to load calendar events', e);
         }
@@ -119,6 +116,19 @@ export default function CalendarScreen() {
         const sub = DeviceEventEmitter.addListener('sync_data_updated', loadEvents);
         return () => sub.remove();
     }, [loadEvents]);
+
+    // A block or an unblock made while the calendar is open takes effect at once, as it does in the Market.
+    useEffect(() => {
+        let alive = true;
+        void getBlockedUsers().then(list => { if (alive) setBlocked(list); });
+        const sub = DeviceEventEmitter.addListener(BLOCKLIST_UPDATED_EVENT, (list: unknown) => {
+            if (Array.isArray(list)) setBlocked(list as string[]);
+        });
+        return () => { alive = false; sub.remove(); };
+    }, []);
+
+    // The calendar's events (utils/calendar-events.ts): live ones, never by someone the member blocked.
+    const events = useMemo(() => (blocked ? calendarEvents(rows, blocked) : []), [rows, blocked]);
 
     const monthModel = useMemo(() => {
         return buildCalendarMonth({

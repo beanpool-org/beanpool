@@ -371,7 +371,7 @@ router.post('/api/funnel-event', async (ctx) => {
     const report = clientFunnelReport(event, variant);
     if (!report) {
         ctx.status = 400;
-        ctx.body = { error: 'Unknown onboarding event' };
+        ctx.body = { error: word('Unknown onboarding event') };
         return;
     }
 
@@ -788,7 +788,7 @@ router.get('/api/community/me', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     // The gated-read gate's own test, whatever ENFORCE_READ_AUTH says (passesReadGate): the old key of a member being
@@ -825,7 +825,7 @@ router.post('/api/community/me/key-succession', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     const answer = recordKeySuccession(actor, (ctx as any).requestBody);
@@ -843,7 +843,7 @@ router.post('/api/community/me/area', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     const { lat, lng } = (ctx as any).requestBody || {};
@@ -860,7 +860,7 @@ router.post('/api/community/me/area', async (ctx) => {
     }
     if (!clear && !isPoint(lat, lng)) {
         ctx.status = 400;
-        ctx.body = { error: 'Send lat (-90 to 90) and lng (-180 to 180) as numbers to set your area, or both as null to clear it.' };
+        ctx.body = { error: word('Send lat (-90 to 90) and lng (-180 to 180) as numbers to set your area, or both as null to clear it.') };
         return;
     }
     ctx.set('Cache-Control', 'private, no-store');
@@ -899,7 +899,7 @@ function peoplePoint(ctx: any): Point | null | undefined {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'Distances to people need a signed request' };
+        ctx.body = { error: word('Distances to people need a signed request') };
         return undefined;
     }
     // Only a reader who reads as a member (readsAsMember): a pruned or self-deleted account keeps its row and can still
@@ -1130,7 +1130,7 @@ router.post('/api/invite/generate', async (ctx) => {
     }
     if (bill !== undefined && bill !== null && (ctx.state as any).authSig?.signer !== publicKey) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     // 20 made a day and 50 unused at once, per member, an owner's or admin's the owners' setting (W-main,
@@ -1162,7 +1162,7 @@ router.post('/api/vouch', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     ctx.set('Cache-Control', 'no-store');
@@ -1181,7 +1181,7 @@ router.get('/api/vouchers/me', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     ctx.set('Cache-Control', 'private, no-store');
@@ -1197,7 +1197,7 @@ router.get('/api/credit/gift', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     ctx.set('Cache-Control', 'private, no-store');
@@ -1207,7 +1207,7 @@ router.post('/api/credit/gift', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor || (ctx.state as any).authSig?.signer !== actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     ctx.set('Cache-Control', 'no-store');
@@ -1438,7 +1438,7 @@ router.get('/api/profile/privacy', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     if (!isNodeMember(actor)) {
@@ -1454,7 +1454,7 @@ router.put('/api/profile/privacy', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     const { inviterShown } = (ctx as any).requestBody || {};
@@ -1483,7 +1483,7 @@ router.get('/api/invite/mine/:publicKey', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     if (actor !== publicKey) {
@@ -1502,7 +1502,7 @@ router.delete('/api/invite/:code', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor || (ctx.state as any).authSig?.signer !== actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     ctx.set('Cache-Control', 'no-store');
@@ -1526,7 +1526,7 @@ router.post('/api/profile/update', async (ctx) => {
     const activeKey = ctx.state.actor as string | undefined;
     if (!activeKey) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     if (avatar !== undefined && avatar !== null && avatar !== '') {
@@ -1601,7 +1601,7 @@ router.post('/api/member/purge', async (ctx) => {
     const activeKey = ctx.state.actor;
     if (!activeKey) {
         ctx.status = 401;
-        ctx.body = { error: 'Cryptographically signed session or header is required' };
+        ctx.body = { error: word('Cryptographically signed session or header is required') };
         return;
     }
 
@@ -1628,17 +1628,17 @@ router.post('/api/member/re-enroll', async (ctx) => {
 
     if (!signer) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     if (!code || typeof code !== 'string') {
         ctx.status = 400;
-        ctx.body = { error: 'Re-enrolment code is required' };
+        ctx.body = { error: word('Re-enrolment code is required') };
         return;
     }
     if (!newPublicKey || typeof newPublicKey !== 'string' || !/^[0-9a-f]{64}$/i.test(newPublicKey.trim())) {
         ctx.status = 400;
-        ctx.body = { error: 'Valid 64-character hex new public key is required' };
+        ctx.body = { error: word('Valid 64-character hex new public key is required') };
         return;
     }
 
@@ -1647,13 +1647,13 @@ router.post('/api/member/re-enroll', async (ctx) => {
     // The middleware's spoof check already holds the field to the signer; said again here, as the route's own rule.
     if (cleanNew !== signer) {
         ctx.status = 403;
-        ctx.body = { error: 'Signature validation failed' };
+        ctx.body = { error: word('Signature validation failed') };
         return;
     }
 
     if (!signature || typeof signature !== 'string') {
         ctx.status = 400;
-        ctx.body = { error: 'Signature is required: proof of possession of new private key must be provided' };
+        ctx.body = { error: word('Signature is required: proof of possession of new private key must be provided') };
         return;
     }
     // Request binding: `0xFF ‖ beanpool-re-enroll/2\n<host>\n<code>` naming this community's host (`signedFor`). No app
@@ -1667,7 +1667,7 @@ router.post('/api/member/re-enroll', async (ctx) => {
     if (!proof.ok) {
         const bound = proof.status === 421 || proof.status === 426;
         ctx.status = bound ? proof.status : 401;
-        ctx.body = bound ? { error: proof.error, code: proof.code } : { error: 'Invalid signature: proof of possession failed for new public key' };
+        ctx.body = bound ? { error: proof.error, code: proof.code } : { error: word('Invalid signature: proof of possession failed for new public key') };
         return;
     }
 
@@ -1701,7 +1701,7 @@ router.get('/api/member/re-enroll/status', async (ctx) => {
     const signer = ctx.state.actor as string | undefined;
     if (!signer) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     ctx.set('Cache-Control', 'private, no-store');
@@ -1776,7 +1776,7 @@ function ledgerReader(ctx: any): string | undefined {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return undefined;
     }
     ctx.set('Cache-Control', 'private, no-store');
@@ -1834,7 +1834,7 @@ router.post('/api/trust/profile', async (ctx) => {
     const { targetPubkey } = (ctx as any).requestBody || {};
     if (!viewer) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     // A member's name, standing and trades, and the members who brought them in, each by name and face: on a node
@@ -1874,7 +1874,7 @@ router.post('/api/ledger/transfer', async (ctx) => {
     const authSigner = (ctx.state as any).authSig?.signer as string | undefined;
     if (!from || authSigner !== from) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     if (bodyFrom !== undefined && bodyFrom !== from) {
@@ -2012,14 +2012,14 @@ router.post('/api/push-tokens', async (ctx) => {
     const { publicKey, token, platform, registeredAt, lang } = (ctx as any).requestBody || {};
     if (!publicKey || !token || typeof token !== 'string') {
         ctx.status = 400;
-        ctx.body = { error: 'Missing publicKey or token' };
+        ctx.body = { error: word('Missing publicKey or token') };
         return;
     }
     // A token a leave statement can name (at most 512 characters, one line), as Expo's are (ExponentPushToken[…], about
     // 41): anything else is no phone's, and would be stored and copied as it came (#1295 review 4126286269).
     if (!isPushLeaveToken(token) || (platform !== undefined && platform !== null && (typeof platform !== 'string' || !PUSH_PLATFORM.test(platform)))) {
         ctx.status = 400;
-        ctx.body = { error: 'Not a push token this server can store' };
+        ctx.body = { error: word('Not a push token this server can store') };
         return;
     }
     // The phone's stamp for this registration (state-engine.ts registerPushToken); none from an app before it.
@@ -2031,7 +2031,7 @@ router.post('/api/push-tokens', async (ctx) => {
     const activeKey = ctx.state.actor as string | undefined;
     if (!activeKey) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     // A key with no row here (neither a member's nor a visitor's) keeps a new phone only while it waits for the answer to
@@ -2043,7 +2043,7 @@ router.post('/api/push-tokens', async (ctx) => {
         const standing = askerStanding(activeKey);
         if (standing === 'none') {
             ctx.status = 403;
-            ctx.body = { error: 'Only a member, or someone waiting for an answer to their request to join, can register a phone here.', code: 'no_open_request' };
+            ctx.body = { error: word('Only a member, or someone waiting for an answer to their request to join, can register a phone here.'), code: 'no_open_request' };
             return;
         }
         if (standing === 'held') {
@@ -2059,7 +2059,7 @@ router.post('/api/push-tokens', async (ctx) => {
     if (registration === 'left') {
         // Sent before this key's leave statement for the token and delivered after it: the phone no longer wants it.
         ctx.status = 409;
-        ctx.body = { error: 'This phone left this account after sending this registration', code: 'push_token_left' };
+        ctx.body = { error: word('This phone left this account after sending this registration'), code: 'push_token_left' };
         return;
     }
     if (registration === 'key_rate_limited' || registration === 'rate_limited' || registration === 'busy') {
@@ -2101,26 +2101,26 @@ function heldAlready(publicKey: string, token: string): boolean {
 function pushRefusal(refused: 'key_rate_limited' | 'rate_limited' | 'busy', what: 'phone' | 'leave'): { error: string; code: string } {
     if (refused === 'key_rate_limited') {
         return {
-            error: what === 'phone' ? 'This account has added too many new phones here today. Please try again tomorrow.'
-                : 'This account has left too many phones here today. This phone will tell the community again later.',
+            error: what === 'phone' ? word('This account has added too many new phones here today. Please try again tomorrow.')
+                : word('This account has left too many phones here today. This phone will tell the community again later.'),
             code: 'rate_limited',
         };
     }
     if (what === 'leave') {
         return refused === 'busy'
-            ? { error: 'This community is taking no more of these right now. This phone will tell it again later.', code: 'busy' }
-            : { error: 'Too many of these from this network today. This phone will tell the community again later.', code: 'rate_limited' };
+            ? { error: word('This community is taking no more of these right now. This phone will tell it again later.'), code: 'busy' }
+            : { error: word('Too many of these from this network today. This phone will tell the community again later.'), code: 'rate_limited' };
     }
     return refused === 'busy'
-        ? { error: 'This community is not taking new phones from people who have not joined right now. Please try again later.', code: 'busy' }
-        : { error: 'Too many new phones from this network today. Please try again tomorrow, or once you have joined.', code: 'rate_limited' };
+        ? { error: word('This community is not taking new phones from people who have not joined right now. Please try again later.'), code: 'busy' }
+        : { error: word('Too many new phones from this network today. Please try again tomorrow, or once you have joined.'), code: 'rate_limited' };
 }
 
 router.delete('/api/push-tokens', async (ctx) => {
     const { publicKey, token, leftAt } = (ctx as any).requestBody || {};
     if (!publicKey) {
         ctx.status = 400;
-        ctx.body = { error: 'Missing publicKey' };
+        ctx.body = { error: word('Missing publicKey') };
         return;
     }
     // The leaving phone's stamp (apps/native utils/account-leaves-phone.ts): with it, this is the leave statement's
@@ -2133,7 +2133,7 @@ router.delete('/api/push-tokens', async (ctx) => {
     const activeKey = ctx.state.actor as string | undefined;
     if (!activeKey) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     if (leftAt !== undefined && leftAt !== null) {
@@ -2170,7 +2170,7 @@ router.post('/api/push-tokens/leave/:publicKey', async (ctx) => {
     if (!key || key !== ctx.params.publicKey || !isPushLeaveToken(token) || !isPushLeaveStamp(leftAt)
         || typeof signature !== 'string' || typeof signedFor !== 'string' || !signedFor) {
         ctx.status = 400;
-        ctx.body = { error: 'Not a leave statement', code: PUSH_LEAVE_REFUSED };
+        ctx.body = { error: word('Not a leave statement'), code: PUSH_LEAVE_REFUSED };
         return;
     }
     const proof = verifyStatementSignature({
@@ -2202,7 +2202,7 @@ router.get('/api/members/preferences', async (ctx) => {
     const publicKey = ctx.query.publicKey as string;
     if (!publicKey) {
         ctx.status = 400;
-        ctx.body = { error: 'Missing publicKey' };
+        ctx.body = { error: word('Missing publicKey') };
         return;
     }
     if (ENFORCE_READ_AUTH && ctx.state.actor !== publicKey) {
@@ -2218,13 +2218,13 @@ router.post('/api/members/preferences', async (ctx) => {
     const { publicKey, preferences } = (ctx as any).requestBody || {};
     if (!publicKey || !preferences) {
         ctx.status = 400;
-        ctx.body = { error: 'Missing publicKey or preferences' };
+        ctx.body = { error: word('Missing publicKey or preferences') };
         return;
     }
     const activeKey = ctx.state.actor as string | undefined;
     if (!activeKey) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     // A key with no row here keeps no switches: each would be a member_preferences row for anyone with a fresh key, without
@@ -2255,7 +2255,7 @@ router.post('/api/members/holiday', async (ctx) => {
     const { enabled } = (ctx as any).requestBody || {};
     if (!publicKey) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     try {
@@ -2276,7 +2276,7 @@ router.post('/api/ratings', async (ctx) => {
     const activeActor = ctx.state.actor as string | undefined;
     if (!activeActor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     const { raterPubkey, targetPubkey, stars, comment, transactionId } = (ctx as any).requestBody || {};
@@ -2325,7 +2325,7 @@ router.get('/api/ratings/:publicKey', async (ctx) => {
     const reader = ctx.state.actor as string | undefined;
     if (!reader) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     ctx.set('Cache-Control', 'private, no-store');
@@ -2363,7 +2363,7 @@ router.post('/api/reports', async (ctx) => {
     const activeReporter = ctx.state.actor as string | undefined;
     if (!activeReporter) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     // A Pulse item's report answers with its owner's key, and submitReport asks only for a member row, which a pruned
@@ -2521,7 +2521,7 @@ router.get('/api/friends/added-you', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     // It names other members: a member's read only (a visitor, a suspended account and a guest are refused).
@@ -2538,7 +2538,7 @@ router.get('/api/friends/:publicKey', async (ctx) => {
     const actor = ctx.state.actor as string | undefined;
     if (!actor) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     if (ctx.params.publicKey !== actor) {
@@ -2554,7 +2554,7 @@ router.post('/api/friends/add', async (ctx) => {
     const activeOwner = ctx.state.actor as string | undefined;
     if (!activeOwner) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     // The answer is the friend's name and face. addFriend asks only that the owner has a member row, which a pruned
@@ -2591,7 +2591,7 @@ router.post('/api/friends/remove', async (ctx) => {
     const activeOwner = ctx.state.actor as string | undefined;
     if (!activeOwner) {
         ctx.status = 401;
-        ctx.body = { error: 'A signed request is required' };
+        ctx.body = { error: word('A signed request is required') };
         return;
     }
     if (!friendPubkey) {

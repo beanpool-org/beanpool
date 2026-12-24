@@ -45,6 +45,7 @@ import { noteSecurityEvent } from './services/security-signal.js';
 import { isMemberKeySpelling } from './engine/member-key.js';
 import { adminSigninText, verifyStatementSignature } from './engine/member-signature.js';
 import { breakGlassCodeMatches, generateBreakGlassCode, hashBreakGlassCode, isBreakGlassCodeShape } from './break-glass-code.js';
+import { word } from '@beanpool/core';
 
 // ===================== CONSTANTS & TTLs =====================
 export const CHALLENGE_TTL_MS = 60_000;          // 60 seconds challenge freshness
@@ -240,14 +241,14 @@ export function verifyAndSolveChallenge(params: {
     const challenge = getAdminChallenge(challengeId);
 
     if (!challenge) {
-        return { ok: false, error: 'Challenge not found' };
+        return { ok: false, error: word('Challenge not found') };
     }
     if (challenge.status === 'expired' || Date.now() > challenge.expiresAt) {
         challenge.status = 'expired';
-        return { ok: false, error: 'Challenge expired' };
+        return { ok: false, error: word('Challenge expired') };
     }
     if (challenge.status !== 'pending') {
-        return { ok: false, error: 'Challenge already resolved' };
+        return { ok: false, error: word('Challenge already resolved') };
     }
 
     // Request binding (decision 4a, 2026-09-27): the app builds `0xFF ‖ beanpool-admin-signin/2\n<host>\n<challengeId>`
@@ -318,25 +319,25 @@ export function authorizeKeySigner(params: {
     // row a door stored under a member's key in capitals, before that rule, would open a session for that key's holder
     // as a second person. Answered as a key with no row is. Both apps send the key in lower case.
     if (!isMemberKeySpelling(memberPubkey)) {
-        return { ok: false, error: 'Member not found or inactive' };
+        return { ok: false, error: word('Member not found or inactive') };
     }
 
     // Member existence and active status check. A visitor's row is answered as a key with no row is: a role it holds from
     // before the visitors' rule acts for nothing (engine/node-roles.ts NODE_ROLE_ACTS), so it opens no session (4111202677).
     const member = getMember(db, memberPubkey);
     if (!member || member.status !== 'active' || isVisitorKey(db, memberPubkey)) {
-        return { ok: false, error: 'Member not found or inactive' };
+        return { ok: false, error: word('Member not found or inactive') };
     }
 
     // Role check: must hold a node role (owner, admin or moderator). What a moderator's session may then do is
     // narrowed in checkAdminAuth (admin-auth.ts, MODERATOR_ROUTES).
     const role = nodeRoleOf(memberPubkey);
     if (!role) {
-        return { ok: false, error: 'Signer does not hold a node role', notAdmin: true };
+        return { ok: false, error: word('Signer does not hold a node role'), notAdmin: true };
     }
 
     if (!signatureValid()) {
-        return { ok: false, error: 'Invalid cryptographic signature', badSignature: true };
+        return { ok: false, error: word('Invalid cryptographic signature'), badSignature: true };
     }
 
     return { ok: true, role };
@@ -414,12 +415,12 @@ export function consumeHandshakeToken(token: string, now = Date.now(), opts: { i
     idleExpiresAt?: number;
 } {
     if (!token) {
-        return { ok: false, error: 'Token is required' };
+        return { ok: false, error: word('Token is required') };
     }
 
     const entry = handshakeTokens.get(token);
     if (!entry) {
-        return { ok: false, error: 'Invalid handshake token' };
+        return { ok: false, error: word('Invalid handshake token') };
     }
 
     // Replay check: single use!
@@ -429,7 +430,7 @@ export function consumeHandshakeToken(token: string, now = Date.now(), opts: { i
 
     // Expiry check: 60-second window
     if (now > entry.expiresAt) {
-        return { ok: false, error: 'Handshake token has expired', expired: true, mintedFor: entry.memberPubkey };
+        return { ok: false, error: word('Handshake token has expired'), expired: true, mintedFor: entry.memberPubkey };
     }
 
     // Single-use: burn token immediately
@@ -439,14 +440,14 @@ export function consumeHandshakeToken(token: string, now = Date.now(), opts: { i
     // session_epoch check
     const currentEpoch = getNodeRoleSessionEpoch(entry.memberPubkey);
     if (currentEpoch !== entry.sessionEpoch) {
-        return { ok: false, error: 'Session epoch revoked', revoked: true, mintedFor: entry.memberPubkey };
+        return { ok: false, error: word('Session epoch revoked'), revoked: true, mintedFor: entry.memberPubkey };
     }
 
     // Node role check, against the role held NOW rather than the one recorded when the token was minted:
     // an owner demoted to admin in the seconds between must not open an owner-level session.
     const liveRole = nodeRoleOf(entry.memberPubkey);
     if (!liveRole) {
-        return { ok: false, error: 'Member no longer holds a node role', mintedFor: entry.memberPubkey };
+        return { ok: false, error: word('Member no longer holds a node role'), mintedFor: entry.memberPubkey };
     }
 
     // Mint browser session (2h idle, or the phone hand-off's 15 min / 12h hard). Never longer than the default.
@@ -505,18 +506,18 @@ export function validateAdminSession(sessionId: string, now = Date.now()): {
     revoked?: boolean;
 } {
     if (!sessionId) {
-        return { valid: false, error: 'No session provided' };
+        return { valid: false, error: word('No session provided') };
     }
 
     const session = adminSessions.get(sessionId);
     if (!session) {
-        return { valid: false, error: 'Session not found' };
+        return { valid: false, error: word('Session not found') };
     }
 
     // 12h Hard Limit check
     if (now > session.hardExpiresAt) {
         revokeAdminSession(sessionId);
-        return { valid: false, error: 'Session expired (12h hard limit reached)', expired: true, hardLimit: true };
+        return { valid: false, error: word('Session expired (12h hard limit reached)'), expired: true, hardLimit: true };
     }
 
     // Idle Limit check (2h, or 15 min for the phone app's hand-off)
@@ -530,7 +531,7 @@ export function validateAdminSession(sessionId: string, now = Date.now()): {
     const currentEpoch = getNodeRoleSessionEpoch(session.memberPubkey);
     if (currentEpoch !== session.sessionEpoch) {
         revokeAdminSession(sessionId);
-        return { valid: false, error: 'Session revoked via epoch bump', revoked: true };
+        return { valid: false, error: word('Session revoked via epoch bump'), revoked: true };
     }
 
     // Role check. The session's role follows node_roles on every request: checkAdminAuth hands it to the
@@ -540,7 +541,7 @@ export function validateAdminSession(sessionId: string, now = Date.now()): {
     const liveRole = nodeRoleOf(session.memberPubkey);
     if (!liveRole) {
         revokeAdminSession(sessionId);
-        return { valid: false, error: 'Member no longer holds a node role' };
+        return { valid: false, error: word('Member no longer holds a node role') };
     }
     session.role = liveRole;
 

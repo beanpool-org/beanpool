@@ -3042,5 +3042,7 @@
     "other": "Maharagwe yako {beans} kutoka kwa {name} na watu wengine {n} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia."
   },
   "Share one thing you could offer first. Then ask for anything.": "Kwanza shiriki kitu kimoja unachoweza kutoa. Kisha omba chochote.",
-  "Not now": "Si sasa"
+  "Not now": "Si sasa",
+  "A project's deadline can't be in the past.": "Tarehe ya mwisho ya mradi haiwezi kuwa ya zamani.",
+  "A project's deadline can be at most {n} days away.": "Tarehe ya mwisho ya mradi inaweza kuwa umbali wa siku zisizozidi {n}."
 }

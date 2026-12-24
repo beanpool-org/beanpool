@@ -3042,5 +3042,7 @@
     "other": "Deine {beans} Bohnen von {name} und {n} weiteren Personen warten auf dich. Teile eine Sache, die du anbieten könntest, dann kannst du sie nutzen."
   },
   "Share one thing you could offer first. Then ask for anything.": "Teile zuerst eine Sache, die du anbieten könntest. Dann kannst du um alles bitten.",
-  "Not now": "Nicht jetzt"
+  "Not now": "Nicht jetzt",
+  "A project's deadline can't be in the past.": "Die Frist eines Projekts darf nicht in der Vergangenheit liegen.",
+  "A project's deadline can be at most {n} days away.": "Die Frist eines Projekts darf höchstens {n} Tage entfernt sein."
 }

@@ -107,7 +107,8 @@ export function readComposerPost(author: string): KeptPost | null {
             type: p.type === 'offer' ? 'offer' : 'need',
             title: typeof p.title === 'string' ? p.title : '',
             description: typeof p.description === 'string' ? p.description : '',
-            category: typeof p.category === 'string' && p.category ? p.category : 'general',
+            // None picked yet stays none: the form asks for one, and never fills in General for the member (P6).
+            category: typeof p.category === 'string' ? p.category : '',
             tags: strings(p.tags),
             freeTags: strings(p.freeTags),
             credits: typeof p.credits === 'string' ? p.credits : '',

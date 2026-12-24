@@ -786,7 +786,6 @@
   "Failed to delete": "Échec de la suppression",
   "Failed to delete post as convenor": "Impossible de supprimer la publication en tant que coordinateur",
   "Failed to edit message": "Impossible de modifier le message",
-  "Failed to fetch community enterprises": "Impossible de récupérer les entreprises de la communauté",
   "Failed to finalise wind-up": "Échec de la finalisation de la clôture",
   "Failed to generate identity. Please try again.": "Échec de la création de l'identité. Veuillez réessayer.",
   "Failed to generate offline ticket": "Impossible de générer le ticket hors ligne",
@@ -1635,7 +1634,7 @@
   "Purple Bean": "Haricot violet",
   "Purpose / Description": "Objectif / Description",
   "Purpose Statement": "Énoncé de mission",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "L'énoncé de mission est obligatoire (docs/the-commons.md §2.1)",
+  "Purpose statement is required": "L'énoncé de mission est obligatoire",
   "Put {name} on Home": "Mettre {name} sur l'Accueil",
   "QR code to scan with BeanPool mobile app": "Code QR à scanner avec l'appli mobile BeanPool",
   "Quadratic Voting": "vote quadratique",
@@ -4856,5 +4855,6 @@
   "Replace your unfinished post?": "Remplacer votre publication non finalisée ?",
   "You have an unfinished post on the map. Going on replaces it.": "Vous avez une publication non finalisée sur la carte. Continuer la remplacera.",
   "Go on": "Continuer",
-  "You started a post earlier. Continue it, or start fresh?": "Vous avez commencé une publication plus tôt. Voulez-vous la continuer ou recommencer ?"
+  "You started a post earlier. Continue it, or start fresh?": "Vous avez commencé une publication plus tôt. Voulez-vous la continuer ou recommencer ?",
+  "Remove {name} from your friends?": "Retirer {name} de vos amis ?"
 }

@@ -121,7 +121,7 @@ export function createPulseRoutes(deps: RouteDeps | PulseRouteDeps): Router {
 
         if (result.status !== 200 || !result.buffer) {
             ctx.status = result.status;
-            ctx.body = { error: result.error || 'Failed to load thumbnail' };
+            ctx.body = { error: result.error || word('Failed to load thumbnail') };
             return;
         }
 

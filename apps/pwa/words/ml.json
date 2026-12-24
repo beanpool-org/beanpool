@@ -786,7 +786,6 @@
   "Failed to delete": "ഇല്ലാതാക്കുന്നതിൽ പരാജയപ്പെട്ടു",
   "Failed to delete post as convenor": "കൺവീനർ എന്ന നിലയിൽ പോസ്റ്റ് ഇല്ലാതാക്കുന്നതിൽ പരാജയപ്പെട്ടു",
   "Failed to edit message": "സന്ദേശം എഡിറ്റ് ചെയ്യുന്നതിൽ പരാജയപ്പെട്ടു",
-  "Failed to fetch community enterprises": "കമ്മ്യൂണിറ്റി സംരംഭങ്ങൾ ലഭ്യമാക്കുന്നതിൽ പരാജയപ്പെട്ടു",
   "Failed to finalise wind-up": "നിർത്തലാക്കൽ പൂർത്തിയാക്കുന്നത് പരാജയപ്പെട്ടു",
   "Failed to generate identity. Please try again.": "ഐഡന്റിറ്റി ഉണ്ടാക്കാനായില്ല. ദയവായി വീണ്ടും ശ്രമിക്കുക.",
   "Failed to generate offline ticket": "ഓഫ്‌ലൈൻ ടിക്കറ്റ് നിർമ്മിക്കുന്നതിൽ പരാജയപ്പെട്ടു",
@@ -1635,7 +1634,7 @@
   "Purple Bean": "പർപ്പിൾ ബീൻ",
   "Purpose / Description": "ഉദ്ദേശ്യം / വിവരണം",
   "Purpose Statement": "ലക്ഷ്യ പ്രസ്താവന",
-  "Purpose statement is required (docs/the-commons.md §2.1)": "ലക്ഷ്യ പ്രസ്താവന ആവശ്യമാണ്",
+  "Purpose statement is required": "ലക്ഷ്യ പ്രസ്താവന ആവശ്യമാണ്",
   "Put {name} on Home": "{name} ഹോമിൽ ചേർക്കുക",
   "QR code to scan with BeanPool mobile app": "BeanPool മൊബൈൽ ആപ്പ് ഉപയോഗിച്ച് സ്കാൻ ചെയ്യാനുള്ള QR കോഡ്",
   "Quadratic Voting": "ക്വാഡ്രാറ്റിക് വോട്ടിംഗ്",
@@ -4855,5 +4854,6 @@
   "Replace your unfinished post?": "പൂർത്തിയാക്കാത്ത പോസ്റ്റ് മാറ്റണോ?",
   "You have an unfinished post on the map. Going on replaces it.": "മാപ്പിൽ നിങ്ങൾക്ക് പൂർത്തിയാക്കാത്ത ഒരു പോസ്റ്റ് ഉണ്ട്. തുടർന്നാൽ ഇത് മാറ്റിസ്ഥാപിക്കപ്പെടും.",
   "Go on": "തുടരുക",
-  "You started a post earlier. Continue it, or start fresh?": "നിങ്ങൾ നേരത്തെ ഒരു പോസ്റ്റ് ആരംഭിച്ചിരുന്നു. അത് തുടരണോ, അതോ പുതിയത് തുടങ്ങണോ?"
+  "You started a post earlier. Continue it, or start fresh?": "നിങ്ങൾ നേരത്തെ ഒരു പോസ്റ്റ് ആരംഭിച്ചിരുന്നു. അത് തുടരണോ, അതോ പുതിയത് തുടങ്ങണോ?",
+  "Remove {name} from your friends?": "{name}-നെ നിങ്ങളുടെ സുഹൃത്തുക്കളിൽ നിന്ന് ഒഴിവാക്കണോ?"
 }

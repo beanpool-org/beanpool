@@ -519,7 +519,7 @@ export function verifyOfflineTicket(db: Db, ticketB64: string, binding?: TicketB
         // old key of a member being re-keyed, and a ticket either signs would bring its holder in as someone new
         // (engine/invites.ts); a visitor's row never joined, and its ticket would admit anyone, itself too.
         if (!isNodeMember(db, inviterPubkey)) {
-            return { ok: false, reason: 'unknown_inviter', error: 'Inviter is not a formally recognized member of this decentralized mesh' };
+            return { ok: false, reason: 'unknown_inviter', error: word('Inviter is not a formally recognized member of this decentralized mesh') };
         }
 
         const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
@@ -536,7 +536,7 @@ export function verifyOfflineTicket(db: Db, ticketB64: string, binding?: TicketB
         // as sent: by the string, each re-spelling was a new unused ticket, and one ticket let any number of people in.
         if (typeof signatureBase64 !== 'string') return { ok: false, reason: 'malformed', error: 'Malformed or broken offline ticket payload' };
         const signature = Buffer.from(signatureBase64, 'base64');
-        if (signature.length !== 64) return { ok: false, reason: 'invalid', error: 'Invalid cryptographic signature structure' };
+        if (signature.length !== 64) return { ok: false, reason: 'invalid', error: word('Invalid cryptographic signature structure') };
 
         const spkiHeader = Buffer.from('302a300506032b6570032100', 'hex');
         const spki = Buffer.concat([spkiHeader, Buffer.from(inviterPubkey, 'hex')]);
@@ -553,7 +553,7 @@ export function verifyOfflineTicket(db: Db, ticketB64: string, binding?: TicketB
             signature
         );
 
-        if (!isValid) return { ok: false, reason: 'invalid', error: 'Invalid cryptographic signature structure' };
+        if (!isValid) return { ok: false, reason: 'invalid', error: word('Invalid cryptographic signature structure') };
 
         // The whole invite test (mayBringSomeoneIn): not while the inviter's account is paused. Only once the signature
         // checks out: a member's key is in every ticket they gave out, so anyone can write one naming it, and a forged
@@ -565,7 +565,7 @@ export function verifyOfflineTicket(db: Db, ticketB64: string, binding?: TicketB
                 ok: false, reason: 'unknown_inviter',
                 error: isSuspendedAccount(db, inviterPubkey)
                     ? word('The member who made this ticket can’t bring anyone in for now, so it can’t be used. Ask another member for a fresh one.')
-                    : 'Inviter is not a formally recognized member of this decentralized mesh',
+                    : word('Inviter is not a formally recognized member of this decentralized mesh'),
             };
         }
 

@@ -3042,5 +3042,7 @@
     "other": "{name} ve {n} kişi daha tarafından verilen {beans} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin."
   },
   "Share one thing you could offer first. Then ask for anything.": "Önce sunabileceğin tek bir şey paylaş. Sonra istediğin her şeyi iste.",
-  "Not now": "Şimdi değil"
+  "Not now": "Şimdi değil",
+  "A project's deadline can't be in the past.": "Bir projenin son tarihi geçmişte olamaz.",
+  "A project's deadline can be at most {n} days away.": "Bir projenin son tarihi en fazla {n} gün sonra olabilir."
 }

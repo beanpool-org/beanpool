@@ -28,7 +28,7 @@ export function recordKeySuccession(signer: string, raw: unknown): KeySuccession
     const oldPubkey = typeof b.oldPubkey === 'string' ? b.oldPubkey.toLowerCase() : '';
     if (!PUBKEY_HEX.test(oldPubkey) || typeof b.at !== 'string' || b.at.length > 40 || !Number.isFinite(Date.parse(b.at))
         || typeof b.sig !== 'string' || b.sig.length > 128) {
-        return { status: 400, body: { error: 'Send oldPubkey (64 hex characters), at (the date you sign) and sig (base64).' } };
+        return { status: 400, body: { error: word('Send oldPubkey (64 hex characters), at (the date you sign) and sig (base64).') } };
     }
     const row = db.prepare(`SELECT succession_sig FROM invalidated_keys WHERE public_key = ? AND reason = 'rekeyed' AND rekeyed_to = ?`)
         .get(oldPubkey, signer.toLowerCase()) as { succession_sig: string | null } | undefined;
@@ -36,7 +36,7 @@ export function recordKeySuccession(signer: string, raw: unknown): KeySuccession
     if (row.succession_sig !== null) return { status: 409, body: { error: word('This re-key is already confirmed. A confirmation is never changed.') } };
     const statement: FormerKey = { pubkey: oldPubkey, at: b.at, sig: b.sig };
     if (!verifyKeySuccession(statement, signer.toLowerCase())) {
-        return { status: 400, body: { error: 'The signature does not verify: it must be your current key\'s, over this old key and this date.' } };
+        return { status: 400, body: { error: word('The signature does not verify: it must be your current key\'s, over this old key and this date.') } };
     }
     const now = new Date().toISOString();
     const changed = db.prepare(`UPDATE invalidated_keys SET succession_sig = ?, succession_at = ?, succession_stored_at = ?

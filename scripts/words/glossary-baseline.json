@@ -690,8 +690,7 @@
         "e437994c53",
         "ee2b9b4cb9",
         "f3d59842b4",
-        "f8ae76726b",
-        "ffb8fdfd57"
+        "f8ae76726b"
       ]
     },
     "apps/pwa/words/fa": {
@@ -740,8 +739,7 @@
         "e53f097c2d",
         "ee2b9b4cb9",
         "f3d59842b4",
-        "f8ae76726b",
-        "ffb8fdfd57"
+        "f8ae76726b"
       ]
     },
     "apps/pwa/words/hi": {
@@ -765,7 +763,6 @@
     "apps/pwa/words/ml": {
       "numbers": [
         "01bf6f3e20",
-        "126979f26c",
         "14dc55dd5d",
         "3453b1145e",
         "b905142f89"
@@ -808,11 +805,7 @@
         "e41ae5ab05",
         "ee2b9b4cb9",
         "f3d59842b4",
-        "f8ae76726b",
-        "ffb8fdfd57"
-      ],
-      "numbers": [
-        "126979f26c"
+        "f8ae76726b"
       ]
     },
     "apps/pwa/words/ru": {
@@ -865,11 +858,9 @@
         "e32c5c62a5",
         "f79e7233e6",
         "f7c6d8b816",
-        "ff1ed5a88e",
-        "ffb8fdfd57"
+        "ff1ed5a88e"
       ],
       "numbers": [
-        "126979f26c",
         "16eb9522f3",
         "4ed9a305e4",
         "67ed7d5320",
@@ -877,11 +868,6 @@
         "7a0d82f687",
         "b905142f89",
         "d51aa4c123"
-      ]
-    },
-    "apps/pwa/words/tr": {
-      "numbers": [
-        "126979f26c"
       ]
     },
     "apps/pwa/words/ur": {
@@ -892,7 +878,6 @@
     },
     "apps/pwa/words/vi": {
       "numbers": [
-        "126979f26c",
         "14dc55dd5d"
       ]
     },

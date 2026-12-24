@@ -253,13 +253,13 @@ function canonicalKey(signer: string): string | null {
 
 function badKey(ctx: any): void {
     ctx.status = 400;
-    ctx.body = { error: 'The key that signed this request is not a member key: it must be 64 hexadecimal characters.', code: 'bad_key' };
+    ctx.body = { error: word('The key that signed this request is not a member key: it must be 64 hexadecimal characters.'), code: 'bad_key' };
 }
 
 function unsigned(ctx: any): void {
     // The middleware refuses an unsigned POST before this runs; kept so the handler never trusts that alone.
     ctx.status = 401;
-    ctx.body = { error: 'This request must be signed by the key you are joining with.' };
+    ctx.body = { error: word('This request must be signed by the key you are joining with.') };
 }
 
 function badRequest(ctx: any, error: string, code = 'bad_request'): void {
@@ -789,7 +789,7 @@ export function createOpenJoinRoutes(_deps: RouteDeps): Router {
         const member = getActingMember(actor);
         if (!member || member.status !== 'active') {
             ctx.status = 403;
-            ctx.body = { error: 'Only an active member of this community can add a sign-in here.', code: 'not_a_member' };
+            ctx.body = { error: word('Only an active member of this community can add a sign-in here.'), code: 'not_a_member' };
             return null;
         }
         const row = linkState(actor);

@@ -483,6 +483,38 @@ describe('the Pulse tab in the pseudo-locale (words S3f)', () => {
         expect(bypassing()).toEqual([]);
     });
 
+    // Sweep B17 (P38): Delete on your own post, as the web has it, through the real utils/pulse deletePulseItem.
+    it('deleting your own post: the web\'s words, one Delete sent for two quick taps, the post leaves; refused, it comes back', async () => {
+        const title = 'Planting garlic by the moon';
+        const deletes = () => node.sent.filter((s) => s.path.endsWith('/delete'));
+        await renderIn('xx', createElement(PulseScreen));
+        expect(host.querySelectorAll(`[aria-label="${CSS.escape(xx('Delete this post'))}"]`)).toHaveLength(1);
+        alerts.said.length = 0;
+        alerts.buttons.length = 0;
+        await click(byLabel(xx('Delete this post')), 'Delete');
+        await click(byLabel(xx('Delete this post')), 'Delete, again before answering');
+        expect(alerts.said).toEqual([
+            xx('Delete this post?'), xx('"{title}" will be permanently removed from The Pulse.').replace('{title}', title), xx('Cancel'), xx('Delete permanently'),
+        ]);
+        expect(bypassing()).toEqual([]);
+        await act(async () => { alerts.buttons.find((b) => b.text === xx('Delete permanently'))!.onPress!(); });
+        await settle();
+        expect(deletes()).toEqual([{ path: '/api/member/pulse/items/p1/delete', body: {} }]);
+        expect(host.textContent).not.toContain(title);
+
+        // Refused by the node with no words of its own: back in its place, and the phone's line in the member's language.
+        node.answers.set('/api/member/pulse/items/p1/delete', { status: 500, body: {} });
+        await again('xx', createElement(PulseScreen));
+        alerts.buttons.length = 0;
+        await click(byLabel(xx('Delete this post')), 'Delete');
+        await act(async () => { alerts.buttons.find((b) => b.text === xx('Delete permanently'))!.onPress!(); });
+        await settle();
+        expect(deletes()).toHaveLength(2);
+        expect(host.textContent).toContain(title);
+        expect(host.textContent).toContain(xx('Failed to delete item ({status})').replace('{status}', '500'));
+        expect(bypassing()).toEqual([]);
+    });
+
     it('a YouTube card playing here: starting, and the player\'s error with the way out to YouTube', async () => {
         await renderIn('xx', createElement(PulseScreen));
         await click(host.querySelector(`[aria-label^="${CSS.escape(xx('Play {post}').slice(0, 4))}"]`), 'Play');

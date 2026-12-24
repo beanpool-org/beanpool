@@ -184,6 +184,28 @@ describe('a part that opens in place opens at its top (W31 = N13)', () => {
     });
 });
 
+describe('Back on the Pulse feed keeps its posts on screen while it reads again', () => {
+    it('so the scroll it comes back to is still there: no page spinner, the refresh turns', async () => {
+        vi.mocked(api.getPulseFeed).mockResolvedValueOnce({ items: [feedItem('p1', 'Seed saving at the hall')], nextCursor: null } as any);
+        const again = held<any>();
+        vi.mocked(api.getPulseFeed).mockReturnValueOnce(again.promise);
+        inBox(<PulsePage identity={me} onOpenProfile={() => {}} />);
+        await screen.findByText('Seed saving at the hall');
+        const box = scrollBox();
+        box.scrollTo(900);
+        fireEvent.click(screen.getByRole('button', { name: 'Manage your channels' }));
+        await screen.findByRole('heading', { name: 'Channels & Showcase' });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Go back' })); });
+        expect(screen.getByText('Seed saving at the hall')).toBeInTheDocument();
+        expect(screen.queryByText('Loading community feed…')).toBeNull();
+        expect(screen.getByRole('button', { name: 'Refresh feed' })).toBeDisabled();
+        expect(box.top).toBe(900);
+        await act(async () => { again.resolve({ items: [feedItem('p1', 'Seed saving at the hall'), feedItem('p2', 'A new one')], nextCursor: null }); });
+        expect(screen.getByText('A new one')).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Refresh feed' })).toBeEnabled();
+    });
+});
+
 // ── 2. Each action shows it is busy, then says a failure ────────────────────────────────────────────────────────────
 type BusyCase = { name: string; run: () => Promise<void> };
 const BUSY: BusyCase[] = [

@@ -127,9 +127,14 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
         } catch {}
     }, [identity]);
 
+    // Back on the feed from Your channels or Add to Pulse, the posts it had stay on screen while it reads again (the
+    // refresh's spinner, not the page's): the page keeps its length, so the scroll it comes back to is still there.
+    // A new chip has none (handleSelectCategory empties them) and waits on the page's spinner.
+    const feedShown = useRef(false);
+    feedShown.current = items.length > 0;
     useEffect(() => {
         if (view === 'feed') {
-            void loadFeed(false, selectedCategory);
+            void loadFeed(feedShown.current, selectedCategory);
             void loadChannels();
         }
     }, [view, loadFeed, loadChannels, selectedCategory]);

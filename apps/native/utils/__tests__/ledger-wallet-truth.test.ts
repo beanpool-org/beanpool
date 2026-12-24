@@ -1,0 +1,297 @@
+// @vitest-environment jsdom
+/**
+ * The phone Wallet tells the truth (bug sweep 23 Dec 2026, bundle B2; core wallet-truth.ts; the web's
+ * apps/pwa/src/pages/LedgerPage.wallet-truth.test.tsx): app/(tabs)/ledger.tsx rendered for real, with the node client
+ * answering as the test says.
+ * - P33: a transactions read that failed is never "No transactions yet": it keeps the last list and says so, with Try again.
+ * - S11 on the phone: a send the node took says "✓ Sent {n} Beans to {name}", the web's words, and a read after it that
+ *   fails never shows as the send's error.
+ * The stand-ins are ledger-credit-gift.test.ts's, copied.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import Module from 'node:module';
+import { act, createElement, Fragment, useEffect } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+
+(Module as any)._extensions['.png'] = (m: { exports: unknown }) => { m.exports = 1; };
+(globalThis as any).__DEV__ = false;
+(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+
+// The phone's events, delivered: a test emits 'sync_data_updated' to reload the Wallet as a sync does.
+const emitter = vi.hoisted(() => ({ subs: new Map<string, Set<(...a: unknown[]) => void>>() }));
+const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
+
+vi.mock('react-native', () => {
+    const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link' };
+    const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(6).filter((x) => x && typeof x === 'object'));
+    const el = (tag: string) => function Host(props: Record<string, any>) {
+        const { children, onPress, accessibilityLabel, accessibilityRole, testID, placeholder, numberOfLines, adjustsFontSizeToFit, minimumFontScale, onLayout, value, onChangeText, disabled } = props;
+        useEffect(() => { onLayout?.({ nativeEvent: { layout: { x: 0, y: 0, width: 288, height: 40 } } }); }, []);
+        const attrs: Record<string, unknown> = {};
+        if (testID) attrs['data-testid'] = testID;
+        if (onPress && !disabled) attrs.onClick = (e: { stopPropagation(): void }) => { e.stopPropagation(); onPress({ stopPropagation() {}, nativeEvent: {} }); };
+        if (onChangeText) { attrs.onChange = (e: { target: { value: string } }) => onChangeText(e.target.value); attrs.value = value ?? ''; }
+        if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
+        if (accessibilityRole && roles[accessibilityRole]) attrs.role = roles[accessibilityRole];
+        if (placeholder) attrs.placeholder = placeholder;
+        if (numberOfLines) attrs['data-lines'] = String(numberOfLines);
+        if (adjustsFontSizeToFit) attrs['data-shrinks'] = 'true';
+        if (minimumFontScale !== undefined) attrs['data-min-scale'] = String(minimumFontScale);
+        const s = flat(props.style);
+        if (typeof s.fontSize === 'number') attrs['data-font'] = String(s.fontSize);
+        attrs['data-style'] = JSON.stringify(s);
+        return createElement(tag, attrs, children);
+    };
+    const listener = () => ({ remove() {} });
+    return {
+        Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
+        Image: el('img'),
+        Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
+        FlatList: ({ data, renderItem, keyExtractor, ListHeaderComponent, ListEmptyComponent }: Record<string, any>) => createElement('div', null,
+            ListHeaderComponent,
+            data.length
+                ? data.map((item: unknown, index: number) => createElement(Fragment, { key: keyExtractor(item) }, renderItem({ item, index })))
+                : ListEmptyComponent),
+        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
+        TouchableOpacity: el('button'), TouchableWithoutFeedback: el('button'), SafeAreaView: el('div'),
+        ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
+        Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
+        StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, absoluteFillObject: {}, flatten: (s: unknown) => flat(s) },
+        Alert: {
+            alert: (title: string, body?: string, buttons?: Array<{ text?: string; onPress?: () => unknown }>) => {
+                alerts.said.push(title);
+                if (body) alerts.said.push(body);
+                for (const b of buttons ?? []) { if (b.text) alerts.said.push(b.text); alerts.buttons.push(b); }
+            },
+        },
+        DeviceEventEmitter: {
+            addListener: (ev: string, fn: (...a: unknown[]) => void) => {
+                if (!emitter.subs.has(ev)) emitter.subs.set(ev, new Set());
+                emitter.subs.get(ev)!.add(fn);
+                return { remove() { emitter.subs.get(ev)?.delete(fn); } };
+            },
+            emit: (ev: string, ...a: unknown[]) => { for (const fn of [...(emitter.subs.get(ev) ?? [])]) fn(...a); },
+        },
+        AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) },
+        Keyboard: { addListener: listener, dismiss() {} },
+        LayoutAnimation: { configureNext() {}, create: () => ({}), Presets: { easeInEaseOut: {} } },
+        I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: () => {}, forceRTL: () => {} },
+        NativeModules: {},
+        useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
+    };
+});
+vi.mock('expo-router', async () => {
+    const { useEffect: effect } = await import('react');
+    return {
+        router: { push() {}, navigate() {}, replace() {}, back() {} },
+        useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
+        useNavigation: () => ({ addListener: () => () => {}, isFocused: () => true }),
+        useLocalSearchParams: () => ({}),
+    };
+});
+const store = vi.hoisted(() => ({ map: new Map<string, string>() }));
+vi.mock('@react-native-async-storage/async-storage', () => ({
+    default: {
+        getItem: vi.fn(async (k: string) => store.map.get(k) ?? null),
+        setItem: vi.fn(async (k: string, v: string) => { store.map.set(k, v); }),
+        removeItem: vi.fn(async (k: string) => { store.map.delete(k); }),
+    },
+}));
+vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }) }));
+vi.mock('react-native-keyboard-controller', () => ({ KeyboardAvoidingView: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
+vi.mock('expo-linear-gradient', () => ({ LinearGradient: ({ children }: { children?: unknown }) => createElement('div', null, children as any) }));
+vi.mock('expo-file-system/legacy', () => ({ cacheDirectory: 'file:///cache/', EncodingType: { UTF8: 'utf8' }, writeAsStringAsync: async () => {} }));
+vi.mock('expo-sharing', () => ({ shareAsync: async () => {} }));
+vi.mock('../haptics', () => ({ hapticSuccess() {}, hapticWarning() {} }));
+const blocked = vi.hoisted(() => ({ keys: [] as string[] }));
+vi.mock('../blocklist', () => ({ getBlockedUsers: async () => blocked.keys, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
+vi.mock('../../app/ThemeContext', async () => {
+    const { lightColors } = await import('../../constants/colors');
+    return {
+        useTheme: () => ({ theme: 'light', colors: lightColors }),
+        useStyles: (make: (t: { theme: string; colors: unknown }) => unknown) => make({ theme: 'light', colors: lightColors }),
+    };
+});
+// One identity object for the whole run, as the app's context keeps it: a new one each render would reload the tab forever.
+const me = vi.hoisted(() => ({ identity: { publicKey: 'ab12cd34ef56ab12cd34ef56ab12cd34ef56ab12cd34ef56ab12cd34ef56ab12', callsign: 'Ana' } }));
+vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => me }));
+const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
+vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
+vi.mock('../node-post', () => ({
+    signedGet: () => new Promise(() => {}),
+    signedPost: () => new Promise(() => {}),
+    anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
+}));
+
+// Shared with other screens, or with words that live elsewhere: drawn as stand-ins (see the note above).
+vi.mock('../../components/CreditBar', () => ({ CreditBar: () => createElement('span', { 'data-later-sweep': 'CreditBar' }) }));
+vi.mock('../../components/RepaymentCard', () => ({ RepaymentCard: () => createElement('span', { 'data-later-sweep': 'RepaymentCard' }) }));
+vi.mock('../../components/CommonsInfoModal', () => ({ CommonsInfoModal: () => null }));
+vi.mock('../../components/showcase/LocalCommunityMark', () => ({
+    LocalCommunityMark: ({ label }: { label?: string }) => createElement('button', { 'data-later-sweep': 'LocalCommunityMark' }, label ?? null),
+    LocalCommunitySheet: () => null,
+    ExampleHeader: () => null,
+}));
+vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
+vi.mock('../../components/TrustBadge', () => ({ TrustBadge: ({ level }: { level: string }) => createElement('span', { 'data-badge': level }) }));
+
+import { setLanguage, type UiLang } from '@beanpool/core';
+import { LanguageProvider } from '../../components/LanguageProvider';
+import LedgerScreen from '../../app/(tabs)/ledger';
+
+const NODE = 'https://riverside.example';
+/** A member who can send Beans: 120 held, a first trade made. Whole hundredths of a Bean, as getBalance answers (db.ts). */
+const HOLDER = {
+    balance_c: 12000, floor_c: -15000, usableFloor_c: -15000, liveOffers: 1, activated: true, frozen: false, creditFrozen: false, knownFrozen: false, knownGrant_c: 0,
+    tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit_c: 300, earnedCredit_c: 300, qualifiedValue_c: 1000, avgRating: 5, reviewCount: 0, commons_c: 1250,
+    trustStats: { uniquePartners: 1 },
+};
+const MEMBERS = [{ publicKey: 'mia-key', callsign: 'Mia' }];
+const OLD_ROW = { id: 'old', type: 'credit', peer_pubkey: 'mia-key', peer: 'Mia', peer_callsign: 'Mia', amount_c: 500, memo: 'Eggs from last week', timestamp: '2026-12-01T09:00:00.000Z' };
+const NONE_YET = 'No transactions yet.';
+const FAILED_LIST = "Couldn't load your transactions.";
+
+type Answer = 'rows' | 'none' | 'fails' | 'waits';
+const node = vi.hoisted(() => ({ list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null }));
+
+let host: HTMLDivElement;
+let root: Root;
+beforeEach(() => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+    alerts.said.length = 0;
+    net.calls.length = 0;
+    blocked.keys = [];
+    node.list = 'rows';
+    node.balanceFails = false;
+    node.sends = [];
+    node.refuse = null;
+    store.map.clear();
+    store.map.set('beanpool_anchor_url', NODE);
+    store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, showcase: false }, checkedAt: new Date().toISOString() } }));
+    net.answer = (name, args) => {
+        if (name === 'getBalance') return node.balanceFails ? Promise.reject(new Error('database is locked')) : Promise.resolve(HOLDER);
+        if (name === 'getTransactions') {
+            if (node.list === 'fails') return Promise.reject(new Error('database is locked'));
+            if (node.list === 'waits') return new Promise(() => {});
+            return Promise.resolve(node.list === 'none' ? [] : [OLD_ROW]);
+        }
+        if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: null });
+        if (name === 'getAllCommunityMembers') return Promise.resolve(MEMBERS);
+        if (name === 'getEscrowTotal') return Promise.resolve(0);
+        if (name === 'getPledgeHistory') return Promise.resolve([]);
+        if (name === 'refreshBalanceFromServer') return Promise.resolve(null);
+        if (name === 'sendTransfer') {
+            node.sends.push(args);
+            return node.refuse ? Promise.reject(new Error(node.refuse)) : Promise.resolve({ success: true });
+        }
+        if (name === 'signedGet' && args[0] === '/api/credit/gift') return Promise.resolve(new Response('{}', { status: 404 }));
+        return undefined;
+    };
+});
+afterEach(() => { act(() => root.unmount()); host.remove(); setLanguage('en'); emitter.subs.clear(); });
+
+const realSetTimeout = setTimeout;
+const settle = async (n = 8) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => realSetTimeout(r, 0)); }); };
+async function render() {
+    await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(LedgerScreen)) as any); });
+    await settle();
+}
+const click = async (el: Element | null | undefined, what: string) => {
+    expect(el, what).toBeTruthy();
+    await act(async () => { (el as HTMLElement).click(); });
+    await settle(4);
+};
+const type = async (el: Element | null | undefined, value: string) => {
+    expect(el).toBeTruthy();
+    const input = el as HTMLInputElement;
+    await act(async () => {
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value')!.set!.call(input, value);
+        input.dispatchEvent(new Event('input', { bubbles: true }));
+    });
+    await settle(2);
+};
+const byTestId = (id: string) => host.querySelector(`[data-testid="${id}"]`);
+const byLabel = (label: string) => host.querySelector(`[aria-label="${label.replace(/"/g, '\\"')}"]`);
+const text = () => host.textContent ?? '';
+
+async function openWallet() {
+    await render();
+    await click(byTestId('ledger-wallet-tab'), 'Wallet');
+}
+
+describe('the phone Wallet\'s list: every answer of its read (P33)', () => {
+    // The read's answer → what the list says. "none yet" is the app's "No transactions yet."
+    const cases: Array<[Answer, { row: boolean; failed: boolean; noneYet: boolean; waiting: boolean }]> = [
+        ['rows', { row: true, failed: false, noneYet: false, waiting: false }],
+        ['none', { row: false, failed: false, noneYet: true, waiting: false }],
+        ['fails', { row: false, failed: true, noneYet: false, waiting: false }],
+        ['waits', { row: false, failed: false, noneYet: false, waiting: true }],
+    ];
+    for (const [answer, want] of cases) {
+        it(`the read ${answer}`, async () => {
+            node.list = answer;
+            await openWallet();
+            expect(text().includes('Eggs from last week'), 'the row').toBe(want.row);
+            expect(!!byTestId('ledger-txns-failed'), 'the failed line').toBe(want.failed);
+            if (want.failed) expect(byTestId('ledger-txns-failed')?.textContent).toContain(FAILED_LIST);
+            expect(text().includes(NONE_YET), '"No transactions yet."').toBe(want.noneYet);
+            expect(!!byTestId('ledger-txns-waiting'), 'the wait').toBe(want.waiting);
+        });
+    }
+
+    it('a re-read that fails keeps the list it had and says so; Try again reads it', async () => {
+        await openWallet();
+        expect(text()).toContain('Eggs from last week');
+        // A sync reloads the Wallet, and this time the read fails.
+        node.list = 'fails';
+        await act(async () => { for (const fn of [...(emitter.subs.get('sync_data_updated') ?? [])]) fn(); });
+        await settle();
+        expect(byTestId('ledger-txns-failed')?.textContent).toContain(FAILED_LIST);
+        expect(text()).toContain('Eggs from last week');
+        expect(text()).not.toContain(NONE_YET);
+        node.list = 'rows';
+        await click(byTestId('ledger-txns-retry'), 'Try again');
+        expect(byTestId('ledger-txns-failed')).toBeNull();
+        expect(text()).toContain('Eggs from last week');
+    });
+});
+
+describe('Send on the phone: the node took it', () => {
+    async function sendTwenty() {
+        await openWallet();
+        await click(byLabel('Send Beans'), 'Send Beans');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Select recipient...')), 'Select recipient');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
+        await type(byLabel('Amount to send'), '20');
+        await click(byTestId('send-confirm'), 'Confirm');
+    }
+
+    for (const after of ['the reads after it answer', 'the reads after it fail'] as const) {
+        it(`says "✓ Sent 20 Beans to Mia" when ${after}, and never an error`, async () => {
+            if (after === 'the reads after it fail') {
+                // Answered once at open; from the send on, every read fails.
+                const answer = net.answer!;
+                let opened = false;
+                net.answer = (name, args) => {
+                    if (name === 'sendTransfer') opened = true;
+                    if (opened && (name === 'getBalance' || name === 'getTransactions')) return Promise.reject(new Error('database is locked'));
+                    return answer(name, args);
+                };
+            }
+            await sendTwenty();
+            expect(node.sends).toHaveLength(1);
+            expect(byTestId('send-ok')?.textContent).toBe('✓ Sent 20 Beans to Mia');
+            expect(text()).not.toContain('Transfer failed');
+            expect(text()).not.toContain('database is locked');
+        });
+    }
+
+    it('a refusal says the node\'s words and no Sent line', async () => {
+        node.refuse = 'You can only send to an active member.';
+        await sendTwenty();
+        expect(byTestId('send-ok')).toBeNull();
+        expect(text()).toContain('You can only send to an active member.');
+    });
+});

@@ -27,6 +27,9 @@ const ROWS = [
     ["Could not get your location. Try 'Drop a pin' instead.", 'Drop a pin'],
     ['Your community’s server didn’t answer, so you may have paid {seller} already. Press Confirm again to find out: it is never paid twice.', 'Confirm'],
     ['Your community’s server didn’t answer, so {stall} may have paid {seller} already. Press Confirm again to find out: it is never paid twice.', 'Confirm'],
+    // A friend's removal whose answer was lost (core lost-answer-words.ts): both apps' confirm button is Remove (the phone's
+    // friend-remove-ask.ts, the web's People list), drafted in all 24 languages by the words-2612-apps round (26 Dec 2026).
+    ['Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.', 'Remove'],
 ];
 
 const LANGS = fs.readdirSync(path.join(ROOT, DIRS.core))

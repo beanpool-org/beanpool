@@ -3,14 +3,16 @@ slug: proposing-a-decision
 title: Pagpanukala ng Desisyon
 summary: Hilingin sa komunidad na magdesisyon ng bagay na may bisa.
 related: decisions, rules, polls, enterprises
-source-hash: c5e90863bc9ac1f1
+source-hash: 1415ed4b1b50784e
 ---
 
 ## Bago ka magsimula
 
-- Ang isang Desisyon ay para sa isang bagay na kayang isagawa ng server ng iyong komunidad: pag-alis o pagsuspinde ng isang miyembro, pag-freeze o pag-unfreeze ng kredito ng isang tao, pagpili kung sino ang maaaring mag-vouch, o pagbabayad ng munggo mula sa Komun. Para sa anumang iba pa, magsimula ng Botohan sa halip.
+- Ang isang Desisyon ay para sa isang bagay na kayang isagawa ng server ng iyong komunidad: pagsuspinde ng isang miyembro o pagbabalik sa isa, pag-freeze o pag-unfreeze ng kredito ng isang tao, o pagbabayad ng munggo mula sa Komun. Para sa anumang iba pa, magsimula ng Botohan sa halip.
+- Walang nagpapanukala ng pag-alis sa isang miyembro. Nagbubukas lamang ang botong iyon kapag sinuspinde ng isang admin ang isang tao, at pagkatapos ay ang komunidad ang magpapasya. Para hilingin ito, i-report sila (tingnan ang "Pag-ulat ng problema").
 - Hindi maaaring alisin o suspindihin ng isang Desisyon ang isang may-ari o admin ng server ng iyong komunidad. Tingnan ang "Mga tuntunin at mga desisyon".
-- Maaari kang magpanukala kapag nakakumpleto ka na ng kalakalan, o binigyan ka ng isang admin ng trust badge. Palaging maaaring magpanukala ang mga admin ng iyong komunidad. Ang vouch lamang ay hindi sapat.
+- Maaari kang magpanukala kapag nakakumpleto ka na ng kalakalan. Palaging maaaring magpanukala ang mga admin ng iyong komunidad. Hindi sapat ang isang trust badge.
+- Sa isang komunidad na naka-off ang Munggo, walang makakakumpleto ng bagong kalakalan, kaya maaaring magpanukala ang mga admin nito, at gayundin ang mga miyembrong nakakumpleto ng kalakalan bago na-off ang Munggo.
 - Maaari kang magkaroon ng isang bukas na Desisyon sa bawat pagkakataon.
 - Walang mga Desisyon ang pandaigdigang komunidad, kaya walang maipapanukala roon. Tingnan ang "Pagboto sa Desisyon".
 
@@ -20,11 +22,11 @@ source-hash: c5e90863bc9ac1f1
 - Piliin kung tungkol saan ito: **Miyembro** o **Commons Pool**.
 - **Pamagat:** isang linya, tulad ng "Grant 200 beans to the Tool Library".
 - **Deskripsyon at Dahilan:** ipaliwanag kung bakit, sa hindi bababa sa 10 character. Sabihin ito nang malinaw. Bumaboto ang mga tao batay sa nababasa nila rito.
-- Mula sa listahan sa ibaba nito, piliin nang eksakto kung ano ang dapat mangyari. Halimbawa, para sa isang miyembro: Alisin ang Miyembro, Isuspinde ang Miyembro o I-freeze ang Kredito. Para sa Komun: Magbigay ng munggo sa isang proyekto o negosyo, Tulong sa Kagipitan, o Bayaran ang utang ng isang proyekto o negosyo.
+- Mula sa listahan sa ibaba nito, piliin nang eksakto kung ano ang dapat mangyari. Halimbawa, para sa isang miyembro: Isuspinde ang Miyembro o I-freeze ang Kredito. Para sa Komun: Magbigay ng munggo sa isang proyekto o negosyo, Tulong sa Kagipitan, o Bayaran ang utang ng isang proyekto o negosyo.
 - Punan kung para kanino ito, at gaano karaming munggo kung mayroon man. Para sa isang grant sa isang proyekto o negosyo, itina-type mo ang key nito, isang mahabang code: walang listahan ang alinmang app upang pagpilian ito. Upang bayaran ang isang utang o palitan ang isang pinuno, i-tap ang proyekto o negosyo sa listahan, o i-type ang key nito.
 - I-tap ang **Isumite ang Desisyon ng Komunidad**.
 
-Sa web app ang mga button ay mababasang **+ Magmungkahi ng Desisyon** (o **+ Magmungkahi** sa itaas ng Komun, habang nakabukas ang **Magpasya**) at **Isumite ang Desisyon**, at ang kahon ay **Paglalarawan at Batayan**.
+Sa web app ang mga button ay mababasang **+ Magmungkahi ng Desisyon** (o **＋ Magsimula ng isang bagay** sa itaas ng Komun, pagkatapos ay **Desisyon**) at **Isumite ang Desisyon**, at ang kahon ay **Paglalarawan at Batayan**.
 
 Magbubukas agad ang pagboto at tatakbo nang 7 araw.
 
@@ -42,8 +44,10 @@ Pinapanatili nitong libre ang pila. Kung pumasa ang isang grant kapag kulang ang
 ## Kung tatanggi ang app
 
 - **Kumpletuhin Muna ang Isang Palitan** (sa telepono): hindi ka pa maaaring magpanukala. Sa web app ang button na **+ Magmungkahi ng Desisyon** ay naka-grey out, at isang linya sa itaas nito ang nagsasabi kung bakit.
+- **Walang Palitan Dito** (sa telepono): naka-off ang Munggo sa iyong komunidad, kaya hindi mo makukumpleto ang kalakalang kailangan mo. Maaaring magpanukala ang mga admin nito.
 - **Naabot ang Limitasyon** (sa telepono): mayroon ka nang bukas na Desisyon. Hintayin itong magsara. Sa web app ang button ay naka-grey out din dito, na may linyang nagsasabi kung bakit.
 - **Hindi maaaring alisin o suspindihin ng boto ng komunidad ang isang may-ari o admin ng server ng komunidad na ito:** ang taong pinili mo ang nagpapatakbo ng server. Maaaring alisin muna ng isang may-ari ang kanilang tungkulin.
+- **Nagbubukas lamang ang boto sa pag-alis ng isang miyembro kapag in-pause sila ng isang admin:** walang nagpapanukala nito. I-report na lamang ang miyembro.
 - **Ang grant na ito ay mas malaki kaysa sa kayang bayaran ng Komun:** humiling nang hindi hihigit sa halagang pinangalanan nito, o maghintay para sa higit pang mga munggo na pumasok.
 - **Di-wastong Halaga** (sa web app, "Mangyaring maglagay ng wastong positibong halaga ng kaloob sa munggo"): punan kung gaano karaming munggo.
 - **Error:** suriin na ang iyong paglalarawan ay hindi bababa sa 10 character ang haba.

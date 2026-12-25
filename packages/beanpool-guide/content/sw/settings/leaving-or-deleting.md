@@ -3,7 +3,7 @@ slug: leaving-or-deleting
 title: Kuondoka au kufuta akaunti yako
 summary: Ondoka kwenye simu hii, au ufute akaunti yako kabisa, na kitakachotokea kwa maharagwe yako.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: 4042db711bf5b10d
+source-hash: e973cebb2a5a92e7
 ---
 
 ## Chaguo mbili
@@ -23,7 +23,7 @@ Unaenda mbali kwa muda? Hali ya Likizo inaweza kuwa kile unachotaka. Tazama "Hal
 
 Kwenye programu ya wavuti, gusa **Ondoka (Kifaa Hiki Tu)**, kisha **Thibitisha Kuondoka**. Hakuna neno **WIPE** la kuandika na hakuna hatua ya skrini iliyofungwa.
 
-Akaunti yako na kila jumuiya uliyohifadhi zitaondolewa kwenye simu hii. Vilevile viungo vya Instagram au TikTok ulivyotengeneza kwa chaneli zako, na vitengo ulivyoweka nyota chini ya **Kwa Ajili Yako**. Katika programu ya simu, jumuiya yako huhifadhi vitengo hivyo pamoja na akaunti yako, kwa hivyo vinarudi unaporudi. Orodha yako ya kuzuia inabaki kwenye simu, ikihifadhiwa kwa akaunti yako: ukirudi na akaunti hiyohiyo vizuizi vyako bado vipo hapo. Akaunti nyingine kwenye simu hii haivipati. Kwenye programu ya wavuti, jumuiya yako huhifadhi vizuizi vyako pamoja na akaunti yako: ingia tena, kwenye kivinjari chochote, navyo vinarudi. Hakuna chochote kuvihusu kinachobaki kwenye kompyuta. **Bila maneno yako 12 huwezi kuingia tena.** Kagua kwamba unayo kwanza.
+Akaunti yako na kila jumuiya uliyohifadhi zinaondolewa kwenye simu hii. Vilevile viungo vya Instagram au TikTok ulivyotengeneza kwa chaneli zako, na ulivyowekea nyota chini ya **Kwako**. Katika programu ya simu, jumuiya yako huhifadhi nyota zako pamoja na akaunti yako, kwa hivyo zinarudi unaporudi. Orodha yako ya kuzuia inabaki kwenye simu, ikihifadhiwa kwa ajili ya akaunti yako: ukirudi na akaunti hiyohiyo vizuizi vyako bado vipo hapo. Akaunti nyingine kwenye simu hii haivipati. Kwenye programu ya wavuti, jumuiya yako huhifadhi vizuizi vyako pamoja na akaunti yako: ingia tena, kwenye kivinjari chochote, navyo vinarudi. Hakuna chochote kuvihusu kinachobaki kwenye kompyuta. **Bila maneno yako 12 huwezi kuingia tena.** Kagua kwamba unayo kwanza.
 
 Simu iliyorejeshwa kwa akaunti ya kuingia inaweza kuwa haina maneno 12. Mipangilio inasema hivyo. Huko, **bila akaunti ya kuingia iliyounganishwa huwezi kuingia tena.** Programu husema hivyo kabla hujaondoka, na **Kagua Ulinzi wa Akaunti kwanza** hukupeleka huko. Ikiwa umeandika maneno hayo chini, yaongeze kwenye simu kwanza (tazama "Maneno yako 12").
 
@@ -44,10 +44,12 @@ Hili haliwezi kutenduliwa, hata ukiwa na maneno yako 12.
 - Ikiwa msimamizi alikuwa amekuthibitisha na unadaiwa Maharagwe, orodha ya majina ya wasimamizi huweka dokezo la kile ulichodaiwa kwa miaka 3, na hakuna anayeweza kuthibitishwa kulingana na ingizo hilo hadi lilipwe. Tazama "Wanachoweza kuona wasimamizi".
 - Wasifu wako unakuwa "Mwanachama Aliyefutwa".
 - Machapisho yako huondolewa, na maneno, picha na maeneo yake yanafutwa, pia kutoka kwenye machapisho yaliyokamilika au kuondolewa hapo awali. Makubaliano yaliyofanywa kwenye chapisho bado yanaonyeshwa, kama "Tangazo lililofutwa".
-- Kila ujumbe ulioandika unasomeka **Ujumbe huu ulifutwa**: katika gumzo na mtu, gumzo za kikundi, gumzo za matukio na mijadala ya mradi na biashara ya kijamii. Picha ulizotuma zinafutwa. Ujumbe wa watu wengine unabaki kama ulivyo, ili mazungumzo bado yawe na maana. Hili haliwezi kufikia nakala ambayo mtu alihifadhi, picha ya skrini, au nakala rudufu ya seva iliyotengenezwa kabla hujafuta (tazama "Kinachobaki kwa muda" hapa chini). Programu ya mtu mwingine hufuta jumbe zako za zamani ambazo tayari inazo pia, na kufuta picha zako ilizokuwa imefungua, wakati mwingine itakaposawazisha. Toleo la zamani la programu linaweza kuweka jumbe hizo za zamani, kama picha ya skrini au nakala rudufu.
+- Kila ujumbe ulioandika unasomeka **Ujumbe huu ulifutwa**: katika gumzo na mtu, gumzo za kikundi, gumzo za matukio na mijadala ya mradi na biashara ya kijamii. Picha ulizotuma zinafutwa. Jumbe za watu wengine zinabaki kama zilivyo, ili mazungumzo bado yawe na maana. Hili haliwezi kufikia nakala ambayo mtu alihifadhi, picha ya skrini, ujumbe ambao mtu aliuripoti, au nakala rudufu ya seva iliyotengenezwa kabla hujafuta (tazama "Kinachobaki kwa muda" hapa chini). Programu ya mtu mwingine pia hufuta maandishi ya jumbe zako za zamani ambazo tayari inazo, na kufuta picha zako ilizokuwa imefungua, wakati mwingine itakaposawazisha. Toleo la zamani la programu linaweza kuweka jumbe hizo za zamani, kama picha ya skrini au nakala rudufu.
+- Ikiwa ulijibu hoja katika kura ya kukuondoa, jibu lako linafutwa, iwe kura bado iko wazi au imefungwa. Kura na hoja yake vinabaki.
 - Matukio unayoandaa yanaghairiwa na kufutwa kwa njia hiyohiyo. Watu wanaokwenda bado wanaweza kusoma sehemu iliyobaki ya gumzo la tukio hadi siku 30 baada ya tukio.
 - Kura ya maoni uliyouliza inafungwa. Inaweka swali lake na kura zake.
 - Orodha ya kuzuia ambayo jumuiya yako ilikuhifadhia inaondoka pia.
+- Nakala iliyofungwa ambayo jumuiya yako inaweka ya orodha yako ya anwani za faragha inafutwa, na vivyo hivyo ile ya zamani iliyowekwa baada ya kubadilisha ufunguo. Simu yako na jumuiya zako nyingine zinabaki na nakala zao. Tazama "Anwani zako za faragha".
 - Ukisaidia kuendesha mradi au kuwa mtunzaji wa biashara ya kijamii, unaacha kuwa mmoja wa washirika au watunzaji wake. Ikiwa ulikuwa kiongozi wa mradi au mtunzaji mkuu wa biashara ya kijamii, yule aliyekuwepo kwa muda mrefu zaidi anachukua usimamizi. Ikiwa ulikuwa peke yako, mradi au biashara ya kijamii husitishwa kwa muda. Maharagwe yake yanabaki nayo.
 - Inafuta akaunti yako kwenye jumuiya unayotumia pekee. Akaunti zako katika jumuiya zingine zinabaki.
 - Jumuiya yako haiwezi kamwe kuirudisha akaunti hiyo. Ili kurudi, jiunge tena kwa mwaliko mpya. Jumuiya ya kimataifa haipokei mialiko: ili kurudi huko, jiunge tena kama akaunti mpya, ukiwa na maneno mapya 12 au njia ya kuingia, kutoka kwenye simu au kivinjari kisicho na akaunti hii. Jumuiya ya kimataifa huikataa kabisa akaunti iliyofutwa, na simu ambayo bado iko kwenye jumuiya nyingine huiweka. Kwenye simu kama hiyo programu husema **Nafasi ya akaunti hii katika jumuiya ya dunia nzima ilifungwa, kwa hivyo haiwezi kujiunga tena.** na huacha kutoa mlango kwa akaunti hiyo. Sentensi hiyohiyo hutolewa kwa mwanachama ambaye jumuiya ilimwondoa.
@@ -56,12 +58,13 @@ Ikiwa unaendesha seva ya jumuiya yako na wewe ndiye mmiliki wake pekee, huwezi k
 
 ### Kinachobaki kwa muda
 
-Seva ya jumuiya yako hufuta yote yaliyo hapo juu mara moja. Pia huondoa jina lako na ufunguo wako kutoka kwenye kumbukumbu yake. Baadhi ya nakala hubaki kwa muda:
+Seva ya jumuiya yako hufuta yote yaliyo hapo juu mara moja, isipokuwa ujumbe ambao mtu aliuripoti. Pia huondoa jina lako na ufunguo wako kutoka kwenye kumbukumbu yake. Baadhi ya nakala hubaki kwa muda:
 
+- **Ujumbe ambao mtu aliuripoti.** Ikiwa mtu aliripoti ujumbe wako wa moja kwa moja, ripoti huuweka: ujumbe ukiwa bado umefungwa, sahihi yake, na maneno kama alivyoyasoma. Unabaki pamoja na ripoti baada ya akaunti yako kuondoka, na ripoti haifutwi baada ya muda maalum.
 - **Seva ya akiba.** Ikiwa jumuiya yako ina nakala ya seva ya akiba, seva ya akiba huzifuta wakati wa nakala yake inayofuata.
 - **Picha za kumbukumbu (snapshots).** Seva huweka nakala yake yenyewe ya kila siku, ili kutendua makosa. Kila nakala bado inashikilia akaunti yako kama ilivyokuwa hadi nakala hiyo ifutwe. Hiyo ni baada ya wiki moja kwa mipangilio ya kawaida, na kamwe si zaidi ya siku 14.
 - **Nakala rudufu.** Nakala rudufu ambayo mmiliki wa seva alipakua kabla hujafuta huhifadhi kila kitu hadi aifute. Seva haiwezi kuifikia.
-- **Nakala rudufu zilizowekwa mahali pengine.** Ikiwa seva ya jumuiya yako inatuma nakala zake rudufu kwenye hifadhi mahali pengine, kila moja iliyotengenezwa kabla hujafuta huhifadhi akaunti yako kama ilivyokuwa hadi seva ifute huko: baada ya siku 30 zaidi. Nakala hizi rudufu zimefungwa: ni watu pekee ambao jumuiya yako inawaamini kwa msimbo wake wa urejeshaji, na wamiliki wake, wanaoweza kuzifungua.
+- **Nakala rudufu zilizowekwa mahali pengine.** Ikiwa seva ya jumuiya yako inatuma nakala zake rudufu kwenye hifadhi mahali pengine, kila moja iliyotengenezwa kabla hujafuta huhifadhi akaunti yako kama ilivyokuwa hadi seva iifute huko: baada ya siku 30 kwa juu kabisa. Nakala hizi rudufu zimefungwa: ni watu pekee ambao jumuiya yako inawaamini kwa msimbo wake wa urejeshaji, na wamiliki wake, wanaoweza kuzifungua.
 - **Dokezo la kufuta.** Rekodi fupi ya kile kilichofutwa, kama vile wanachama wawili waliokuwa marafiki, hubaki kwa siku 30. Seva ya akiba huihitaji ili kufuta nakala yake.
 - **Kumbukumbu ya kiweko cha seva (console log).** Inaweza kuonyesha jina lako kwa muda mrefu kidogo, hadi ijae na kubadilishwa. Hakuna kinachoweza kuibadilisha.
 - **Biashara zako** hubaki kwenye daftari la hesabu, chini ya "Mwanachama Aliyefutwa", ili maharagwe ya kila mtu bado yaendelee kuhesabika sawa.
@@ -73,11 +76,11 @@ Seva ya jumuiya yako hufuta yote yaliyo hapo juu mara moja. Pia huondoa jina lak
 - Jumuiya ambayo programu haiwezi kuifikia inahesabiwa kama jumuiya ambayo bado umo ndani yake, kwa hivyo muunganisho mbaya hauondoi kamwe ufunguo wako.
 - **Ikiwa hii ndiyo jumuiya ya mwisho kwenye simu hii ambapo wewe ni mwanachama,** ufunguo wako na maneno 12 huondoka kwenye simu pia, kama unapoondoka. Andika maneno yako 12 chini kwanza: yanakurudisha kwenye jumuiya yoyote ambayo simu hii haiorodheshi.
 - **Ikiwa ghala la funguo la BeanPool linaweka nakala ya ufunguo wako,** kutoka kwa akaunti ya kuingia uliyounganisha, programu huiondoa kwanza, wakati ufunguo wako bado uko kwenye simu. Ufunguo wako pekee ndio unaoweza kuiondoa, kwa hivyo baada ya hapo hakuna mtu anayeweza. Ghala huifuta mara moja, na kutoka kwenye nakala zake rudufu ndani ya siku 30.
-- Ikiwa ghala halithibitishi hilo, programu husema hivyo, na ufunguo wako unabaki kwenye simu kwa sasa. Gusa **Jaribu Tena**, au **Futa Hata Hivyo**: ufunguo wako unaondoka kwenye simu na nakala ya ghala inabaki, ikiwa imefungwa kwa akaunti yako ya kuingia. Ili kuiondoa baadaye, unahitaji ufunguo wako tena, ukiwa na maneno yako 12 au akaunti hiyo ya kuingia, na jumuiya inayokutambua, ili uguse **Tenganisha** katika **Ulinzi wa Akaunti**.
+- Ikiwa ghala halithibitishi hilo, programu husema hivyo, na ufunguo wako unabaki kwenye simu kwa sasa. Gusa **Jaribu Tena**, au **Futa Hata Hivyo**: ufunguo wako unaondoka kwenye simu na nakala ya ghala inabaki, ikiwa imefungwa kwa akaunti yako ya kuingia. Ili kuiondoa baadaye, unahitaji ufunguo wako tena, ukiwa na maneno yako 12 au akaunti hiyo ya kuingia, na jumuiya inayokutambua: katika **Ulinzi wa Akaunti**, fungua **Mahali akaunti yako inapoweza kurejeshwa** na uguse **Ondoa** kando yake.
 - Ili kuondoa BeanPool kabisa kwenye simu, tumia **Ondoka (Kifaa Hiki Tu)**.
 - Ikiwa jumuiya itakataa ufutaji, au haitajibu ndani ya sekunde 20, hakuna chochote kwenye simu kinachobadilika. Programu husema hivyo, na unaweza kujaribu tena.
 
-Programu ya wavuti huweka ufunguo wako kwenye kivinjari kwa kila anwani ya wavuti ya jumuiya, na kufuta huondoa ufunguo huo kwa anwani hiyo pekee. Programu ya simu na anwani za wavuti za jumuiya zingine huweka nakala zao zenyewe. Ikiwa ulielekeza programu ya wavuti kwenye jumuiya nyingine chini ya **Kina / Mfumo Mdogo**, na jumuiya ambayo anwani yake ya wavuti inatumiwa bado inakutambua, ufunguo unabaki na programu ya wavuti inarudi kwenye jumuiya hiyo. Ikiwa programu ya simu iliweka nakala ya ufunguo wako kwenye ghala la funguo la BeanPool, kufuta katika programu ya wavuti hakuiondoi: iondoe katika programu ya simu kwanza, kwa kutumia **Tenganisha** katika **Ulinzi wa Akaunti**.
+Programu ya wavuti huweka ufunguo wako kwenye kivinjari kwa kila anwani ya wavuti ya jumuiya, na kufuta huuondoa kwa anwani hiyo pekee. Programu ya simu na anwani za wavuti za jumuiya zingine huweka nakala zao zenyewe. Ikiwa ulielekeza programu ya wavuti kwenye jumuiya nyingine chini ya **Kina / Mfumo Mdogo**, na jumuiya ambayo anwani hiyo ya wavuti ni yake bado inakutambua, ufunguo unabaki na programu ya wavuti inarudi kwenye jumuiya hiyo. Ikiwa programu ya simu iliweka nakala ya ufunguo wako kwenye ghala la funguo la BeanPool, kufuta katika programu ya wavuti hakuiondoi: iondoe katika programu ya simu kwanza: katika **Ulinzi wa Akaunti**, fungua **Mahali akaunti yako inapoweza kurejeshwa** na uguse **Ondoa** kando yake.
 
 ### Ikiwa jumuiya haikutambui
 
@@ -98,5 +101,6 @@ Jumuiya inapomwondoa mwanachama, huhifadhi wasifu wake, ili kura iweze kumrudish
 
 - Jina lako, picha, wasifu mfupi, maelezo ya mawasiliano, marafiki na nakala za kurejesha za kuingia hufutwa, na vivyo hivyo maneno, picha na maeneo ya machapisho yako, isipokuwa kura zako za maoni.
 - Kila ujumbe ulioandika unasomeka **Ujumbe huu ulifutwa**, na picha ulizotuma zinafutwa.
+- Ikiwa ulijibu hoja katika kura inayokuhusu, jibu lako linafutwa. Kura na hoja yake vinabaki.
 - Baada ya hapo, jumuiya yako haiwezi kupiga kura kuirudisha akaunti hiyo. Ili kurudi, jiunge tena kwa mwaliko mpya. Jumuiya ya kimataifa haipokei mialiko, na njia ya kuingia iliyoondolewa haiwezi kujiunga nayo tena.
 - Ikiwa makubaliano yako bado yanaendelea, mwanachama mwingine au msimamizi lazima ayafunge kwanza.

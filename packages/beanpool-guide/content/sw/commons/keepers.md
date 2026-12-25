@@ -3,7 +3,7 @@ slug: keepers
 title: Wasimamizi
 summary: Watu wanaoendesha mradi na kuusimamia. Jinsi ya kujiunga, kupinga, na kujiuzulu.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: 7db6021826d24667
+source-hash: da08d42d0c24207b
 ---
 
 ## Kile anachofanya msimamizi
@@ -28,6 +28,8 @@ Wewe pekee ndiye unayeona kiasi cha uaminifu ulichobaki nacho cha kuiunga mkono.
 
 ## Kwa ajili ya wasimamizi
 
+Kwenye simu, haya yote yako chini ya **Dhibiti** juu ya ukurasa wa biashara ya pamoja. Kwenye programu ya wavuti yako kwenye ukurasa wenyewe.
+
 - **Idhinisha** au **Kataa** maombi chini ya **Maombi ya wasimamizi yanayosubiri** (**Wanaoomba kujiunga kama wasimamizi** kwenye programu ya wavuti). Kila ombi huonyesha ahadi na husema kama hadhi ya mtu huyo inaikidhi. Ikiwa haikidhi, kuidhinisha kunakataliwa hadi ifanye hivyo.
 - Mabadiliko yanayosubiri chini ya **Mabadiliko ya wasimamizi yanayosubiri** huonyesha muda wa kupinga. Gusa **Pinga** ili kusimamisha moja. **Kupinga hufanya kazi kwenye mguso wa kwanza, bila swali la pili.** Pingamizi moja hughairi mabadiliko.
 - Kiongozi mkuu anaweza kumwondoa msimamizi kwa **Ondoa** na jina lake. Wasimamizi wengine wanaweza kupinga kwa njia ile ile.
@@ -35,14 +37,14 @@ Wewe pekee ndiye unayeona kiasi cha uaminifu ulichobaki nacho cha kuiunga mkono.
 
 ## Kujiuzulu
 
-Gusa **Jiuzulu kama msimamizi**, kisha uthibitishe (**Jiuzulu** kwenye simu, **Sawa** kwenye programu ya wavuti).
+Gusa **Jiuzulu kama msimamizi** (chini ya **Dhibiti** kwenye simu), kisha uthibitishe (**Jiuzulu** kwenye simu, **Sawa** kwenye programu ya wavuti).
 
 - Msimamizi wa pekee hawezi kujiuzulu. Badala yake anaweza kuifunga biashara.
 - Ikiwa biashara ya pamoja iko chini ya sifuri na inahitaji uungaji mkono wako ili kuifunika, programu inasema huwezi bado (kwenye simu, **Bado**).
 
 ## Kura miongoni mwa wasimamizi
 
-Biashara ya pamoja inapokuwa na wasimamizi wawili au zaidi, msimamizi yeyote anaweza kufungua kura miongoni mwao. Fungua biashara ya pamoja: kura zake ziko chini ya **Maamuzi**, na wasimamizi wake tu ndio wanaoziona. Gusa **Pendekeza kura** na uchague kile kinachopaswa kutokea:
+Biashara ya pamoja inapokuwa na wasimamizi wawili au zaidi, msimamizi yeyote anaweza kufungua kura miongoni mwao. Fungua biashara ya pamoja (kwenye simu, kisha gusa **Dhibiti**): kura zake ziko chini ya **Maamuzi**, na wasimamizi wake tu ndio wanaoziona. Gusa **Pendekeza kura** na uchague kile kinachopaswa kutokea:
 
 - **Lipa Maharagwe nje** kutoka kwenye akaunti ya biashara yenyewe, kwenda kwa msimamizi unayemchagua. Haiwezi kamwe kulipa zaidi ya kile ambacho biashara inashikilia, na kamwe si kutoka kwenye kikomo chake cha mkopo. Huwezi kupendekeza kujilipa mwenyewe. Kumlipa msimamizi ni mshahara, kwa hivyo hutoka tu katika kile ambacho biashara imechuma. Ada ya kawaida ya biashara ya 1.5% hutoka kwenye kiasi hicho na kwenda kwa Mali za Pamoja; fomu huonyesha tarakimu zote mbili kabla ya kuituma.
 - **Ondoa msimamizi.** Msimamizi mkuu haondolewi kwa njia hii: hubadilishwa.
@@ -52,10 +54,10 @@ Kila mtu aliyekuwa msimamizi wakati kura ilipofunguliwa anaweza kupiga kura ya *
 
 Wakati kura ikiwa wazi, kila mtu huona wangapi wamepiga kura, si jinsi walivyopiga. Ndiyo na Hapana huonekana mara inapofungwa. Hakuna anayeona nani aliyepiga kura vipi. Hata hivyo, katika kikundi kidogo sana, matokeo na nani aliyepiga kura yanaweza kuonyesha: ikiwa wasimamizi watatu wote watapiga kura na ikaisha 3–0, kila mtu anajua jinsi kila mtu alivyopiga kura.
 
-Kila msimamizi kwenye kura isipokuwa yule aliyependekeza hupata arifa moja inapofunguliwa, isipokuwa awe alinyamazisha gumzo la biashara au alizima arifa za gumzo. Haitaji mtu yeyote: inasema kura imefunguliwa katika mojawapo ya vikundi vyako, na programu huonyesha yaliyosalia. Kwenye Nyumbani, kura iliyo wazi ambayo hujaipigia kura huonekana chini ya **Inakuhitaji** na hufungua biashara.
+Kila msimamizi kwenye kura isipokuwa yule aliyependekeza hupata arifa moja inapofunguliwa, isipokuwa awe alinyamazisha gumzo la biashara au alizima arifa za gumzo. Haitaji mtu yeyote: inasema kura imefunguliwa katika mojawapo ya vikundi vyako, na programu huonyesha yaliyosalia. Kwenye Nyumbani, kura iliyo wazi ambayo hujaipigia kura huonekana chini ya **Inakuhitaji** na hufungua **Dhibiti** ya biashara, zilipo kura zake.
 
 Msimamizi anayejiuzulu wakati wa kura huondoka humo, na kura yake huenda naye. Msimamizi aliyeondolewa wakati wa kura huweka kura aliyopiga. Ikiwa biashara ya pamoja itaanza kufungwa, kura zake zilizo wazi humalizika bila kufanya chochote.
 
 ## Kiongozi anaponyamaza kimya
 
-Ikiwa msimamizi mkuu hajawa amilifu kwa muda mrefu, wasimamizi wengine huona **Pendekeza Msimamizi Amilifu Kuwa Msimamizi Mkuu** na wanaweza kupiga kura ya **Ndiyo** au **Hapana**. Kwenye programu ya wavuti, chagua msimamizi amilifu kutoka kwenye orodha, kisha uguse **Pendekeza Kiongozi Mkuu** (kwenye mradi inasomeka **Pendekeza Kiongozi**). Kura kuhusu wasimamizi haziwezi kubadilishwa.
+Ikiwa msimamizi mkuu hajawa amilifu kwa muda mrefu, wasimamizi wengine huona **Pendekeza Msimamizi Amilifu Kuwa Msimamizi Mkuu** (chini ya **Dhibiti** kwenye simu) na wanaweza kupiga kura ya **Ndiyo** au **Hapana**. Kwenye programu ya wavuti, chagua msimamizi amilifu kutoka kwenye orodha, kisha uguse **Pendekeza Kiongozi Mkuu** (kwenye mradi inasomeka **Pendekeza Kiongozi**). Kura kuhusu wasimamizi haziwezi kubadilishwa.

@@ -1,9 +1,9 @@
 ---
 slug: rules
 title: Mga tuntunin at mga desisyon
-summary: Pagboto, turnout, lihim na balota, sino ang maaaring bumoto, suspensiyon, pag-alis ng miyembro, mga tagapangalaga, at mga tagapag-ugnay at punong tagapag-ugnay.
+summary: Pagboto, turnout, lihim na balota, sino ang maaaring bumoto, suspensiyon, pag-alis ng miyembro, maliliit na komunidad, mga tagapangalaga, at mga tagapag-ugnay at punong tagapag-ugnay.
 related: decisions, proposing-a-decision, polls, keepers, groups, people
-source-hash: be2e7321aab53ca8
+source-hash: bae1cf96508788d8
 ---
 
 ## Dalawang paraan upang magtanong sa komunidad
@@ -19,9 +19,8 @@ Tungkol sa isang miyembro:
 
 - Suspendihin ang isang miyembro, o bawiin ang suspensiyon.
 - I-freeze ang kredito ng isang miyembro, o i-unfreeze ito.
-- Bigyan ang isang miyembro ng karapatang mag-vouch para sa mga baguhan, o alisin ito.
 - Alisin ang isang punong tagapangalaga mula sa isang negosyo, o isang lider mula sa isang proyekto.
-- Alisin ang isang miyembro mula sa komunidad, o ibalik sila.
+- Alisin ang isang miyembro mula sa komunidad, o ibalik sila. Walang nagpapanukala ng pag-alis: nagbubukas ang botohang iyon kapag sinuspinde ng isang admin ang miyembro (tingnan ang "Pang-emerhensiyang suspensiyon"). Sa isang malaking komunidad, isang hurado ng mga miyembrong pinili nang random ang nagpapasya rito (tingnan ang "Isang hurado sa malaking komunidad").
 
 Tungkol sa Komun:
 
@@ -34,11 +33,13 @@ Ang isang kaloob ay hindi maaaring humigit sa hawak ng Komun ngayon kasama ang p
 
 ## Sino ang maaaring magsimula ng isang Desisyon
 
-Sinumang aktibong miyembro na hindi naka-freeze ang kredito, at nakipagkalakalan sa merkado o binigyan ng trust badge ng isang admin. Ang isang vouch sa sarili nito ay hindi sapat. Ang mga admin ay maaari rin. Maaari kang magkaroon ng isang bukas na Desisyon sa bawat pagkakataon. Kailangan mong ipaliwanag kung bakit, sa hindi bababa sa 10 character.
+Sinumang aktibong miyembro na hindi naka-freeze ang kredito, at nakipagkalakalan sa merkado. Hindi sapat ang isang trust badge. Ang mga admin ay maaari rin. Maaari kang magkaroon ng isang bukas na Desisyon sa bawat pagkakataon. Kailangan mong ipaliwanag kung bakit, sa hindi bababa sa 10 character.
 
 ## Sino ang maaaring bumoto
 
-Sinumang aktibong miyembro na hindi naka-freeze ang kredito, at sumali **bago** nagbukas ang Desisyon. Ang mga taong sumali habang may botohan ay hindi maaaring bumoto rito. Ang mga account ng negosyo ay hindi maaaring bumoto.
+Sinumang aktibong miyembro na sumali **bago** nagbukas ang Desisyon. Bumoboto pa rin ang isang miyembro na na-freeze ng mga admin ang kredito: ang freeze ay tungkol sa munggo, hindi tungkol sa pagkakaroon ng boses. Ang mga taong sumali habang may botohan ay hindi maaaring bumoto rito. Ang mga account ng negosyo ay hindi maaaring bumoto.
+
+Walang sinumang bumoboto sa Desisyon na alisin ang sarili nila, at hindi sila binibilang sa turnout nito. Kung saan isang hurado ang nagpapasya sa pag-alis, ang hurado lamang ang bumoboto rito (tingnan ang "Isang hurado sa malaking komunidad"). Ang isang miyembro na sinuspinde ng isang admin ay bumoboto pa rin sa bawat iba pang Desisyon habang bumoboto ang komunidad sa pag-alis sa kanila, at binibilang sa turnout ng mga iyon, kaya hindi mababago ng pagsuspinde sa isang tao ang isang botohan (tingnan ang "Pang-emerhensiyang suspensiyon").
 
 ## Paano binibilang ang mga boto
 
@@ -62,7 +63,7 @@ Bawat Desisyon ay tumatakbo nang eksaktong 7 araw. Agad na magbubukas ang pagbot
 Mabibilang lamang ang isang boto kung sapat na tao ang lalahok.
 
 - Ang sapat na tao ay nangangahulugang 30% ng mga miyembrong maaaring bumoto at naging aktibo sa nakaraang 30 araw. Hindi ito kailanman bababa sa 3 tao.
-- Para sa pag-alis ng miyembro, ito ay 25%.
+- Para sa pag-alis ng miyembro, kung saan ang lahat ang nagpapasya, ito ay 25%. Kung saan isang hurado ang nagpapasya, dapat sapat na bahagi ng hurado ang bumoto (tingnan ang "Isang hurado sa malaking komunidad").
 - Ang "aktibo" ay nangangahulugang ang iyong app ay nagpadala sa server ng iyong komunidad ng anuman sa 30 araw na iyon: isang post, isang kalakalan, isang boto, isang mensahe. Sa telepono, ang pagbubukas lamang ng app ay karaniwang binibilang din, dahil nag-sa-sign in ito para sa mga alerto sa bawat pagsisimula nito.
 - Binibilang ng turnout ang mga tao, hindi ang timbang ng kanilang mga boto.
 
@@ -71,7 +72,7 @@ Kung masyadong kakaunti ang mga taong bumoto, walang mangyayari. Magsasara ang D
 ## Gaano karaming Oo ang kailangan
 
 - Karamihan sa Mga Desisyon: 60% Oo.
-- Pag-alis ng miyembro: 66% Oo.
+- Pag-alis ng isang miyembro: 66% Oo, at hindi bababa sa 3 botong Oo, anuman ang bahagdan. Hindi maaaring alisin ng dalawang kapitbahay ang ikatlo. Kung saan isang hurado ang nagpapasya, dalawang-katlo ng mga naibigay na boto, at hindi bababa sa 6 na Oo mula sa hurado ng 12, o 9 mula sa hurado ng 18.
 - Pagbawi sa isang bagay (pagbawi sa suspensiyon, pag-unfreeze ng kredito, pagbabalik sa isang miyembro): mahigit sa kalahati.
 - Ang tabla ay palaging nabibigo.
 
@@ -84,22 +85,66 @@ Kung masyadong kakaunti ang mga taong bumoto, walang mangyayari. Magsasara ang D
 
 ## Pag-alis ng isang miyembro
 
+- Sa isang komunidad na bumoboto, maaalis lamang ang isang miyembro sa pamamagitan ng boto ng komunidad, na ibinibigay ng lahat ng maaaring bumoto o, sa isang malaking komunidad, ng isang hurado. Nagbubukas ang botohan kapag sinuspinde sila ng isang admin, at walang nagpapanukala nito. Hindi maaaring basta mag-alis ng sinuman ang isang admin. Dalawang bagay pa rin ang nag-aalis nang wala ang botohang iyon: kung saan masyadong kaunti ang miyembrong makakaboto, maaaring magpasya ang isang may-ari (tingnan ang "Isang maliit na komunidad"); at, sa ngayon, maaaring alisin ng isang may-ari ang isang miyembro kasama ang lahat ng inimbitahan nila, at ang lahat ng inimbitahan ng mga taong iyon.
 - Kung maipasa ang pag-alis, agad na sinususpinde ang miyembro at pini-freeze ang kanilang kredito.
-- Pagkatapos ng 7 pang araw ay aalisin sila nang tuluyan. Sa 7 araw na iyon, ang isang Desisyon na ibalik sila ay magkakansela sa pag-alis.
+- Pagkatapos ng 7 pang araw ay aalisin sila nang tuluyan. Sa 7 araw na iyon, ang isang Desisyon na ibalik sila ay magkakansela sa pag-alis. Ang Desisyon na ibalik ay isang karaniwang Desisyon, na ipinapanukala ng isang miyembro at pinagpapasyahan ng lahat ng maaaring bumoto, sinuman ang nagpasya sa pag-alis.
 - Ang isang miyembro na nagbura ng sarili nilang account ay hindi na maibabalik, kahit pagkatapos ng pag-alis. Maaari silang sumali muli gamit ang isang bagong imbitasyon.
 - Kapag inalis ang isang miyembro, tatanggalin ang kanilang mga post. Kung may utang silang munggo, babayaran ng Komun ang utang. Kung mayroon silang munggo, mapupunta ang mga munggong iyon sa Komun.
-- Maaaring bumoto ang komunidad upang alisin o suspindihin ang sinumang miyembro maliban sa may-ari o admin ng server ng iyong komunidad. Sila ang nagpapatakbo ng server mismo, kaya hindi iyon maiaalis ng isang boto; sinasabi ito ng app kung susubukan mo. Maaaring alisin muna ng isang may-ari ang tungkulin ng isang admin, at pagkatapos nito ay miyembro na sila tulad ng iba.
+- Maaaring bumoto ang komunidad upang alisin o suspindihin ang sinumang miyembro maliban sa may-ari o admin ng server ng iyong komunidad. Sila ang nagpapatakbo ng server mismo, kaya hindi iyon maiaalis ng botong ipinanukala ng sinuman; sinasabi ito ng app kung susubukan mo. Hindi rin ito maiaalis ng botohang nagbubukas kapag sinuspinde ang isa sa kanila (tingnan sa ibaba). Maaaring alisin muna ng isang may-ari ang tungkulin ng isang admin, at pagkatapos nito ay miyembro na sila tulad ng iba.
 
 ## Pang-emerhensiyang suspensiyon
 
 Maaaring suspindihin ng isang admin ang isang miyembro kaagad, halimbawa upang pigilan ang pinsala. Dapat silang magbigay ng dahilan na mababasa ng mga miyembro.
 
-- Sa parehong sandali, magbubukas ang isang 7-araw na Desisyon: "Panatilihin ang suspensiyong ito?".
-- Kailangan nito ng karaniwang turnout at 60% Oo.
-- Kung hindi ito maipasa, o masyadong kakaunti ang bumoto, kusang mawawala ang suspensiyon.
+- Sa parehong sandali, magbubukas ang isang 7-araw na Desisyon tungkol sa pag-alis sa kanila: "Alisin si …?". Ganoon din makakapagsuspinde ang isang admin na kumikilos ayon sa isang ulat, at magbubukas ang parehong Desisyon.
+- Habang tumatagal ito, wala sa Merkado at sa mapa ang mga listing ng miyembro, at hindi sila makakapag-imbita ng sinuman o makakasagot sa kahilingang sumali. Makakasagot pa rin sila sa kanilang mga chat sa iisang tao (hindi sa chat ng grupo, event o negosyo), at matatapos o makakansela nila ang mga deal na mayroon na sila. Babalik ang lahat kapag natapos ang suspensiyon.
+- Pinagpapasyahan ito gaya ng anumang pag-alis: ng lahat ng maaaring bumoto (25% turnout, 66% Oo at hindi bababa sa 3 botong Oo), o, sa isang malaking komunidad, ng isang hurado (tingnan ang "Isang hurado sa malaking komunidad"). Hindi makakaboto rito ang suspendidong miyembro, at bumoboto pa rin sila sa bawat iba pang Desisyon.
+- Kung maipasa ito, mananatili silang suspendido sa loob ng 7 araw na paghihintay ng pag-alis, at pagkatapos ay aalisin (tingnan ang "Pag-alis ng isang miyembro").
+- Kung hindi ito maipasa, o masyadong kakaunti ang bumoto, mawawala ang suspensiyon pagsara ng botohan. Kung saan masyadong kaunti ang mga miyembrong makakaboto man lang, maaaring magpasya ang isang may-ari (tingnan ang "Isang maliit na komunidad").
 - Hindi maaaring suspindihin ng isang admin ang kanilang sarili, at hindi maaaring suspindihin ang tanging may-ari ng server. May-ari lamang ang maaaring magsuspinde ng isa pang may-ari.
+- Maaaring suspindihin ng isang admin ang isa pang admin. Walang botohang nag-aalis ng may-ari o admin, kaya anuman ang ipasya ng botohan, ng hurado man o ng lahat, matatapos ang suspensiyon pagsara nito, at mananatili ang kanilang tungkulin.
 
 Sa pandaigdigang komunidad walang botohan. Ang suspensiyon ay tumatagal nang 7 araw at pagkatapos ay kusang mawawala, maliban kung bawiin ito ng isang admin nang mas maaga. Upang panatilihing labas ang isang tao nang mas matagal, sususpindihin silang muli ng mga admin, o aalisin ang kanilang account.
+
+## Isang hurado sa malaking komunidad
+
+Sa isang malaking komunidad, kapag dinadala ang bawat pag-alis sa lahat, paulit-ulit na tinatanong ang parehong mga tao sa bawat kaso, at naaabot silang lahat ng isang kampanya. Kaya kapag sapat na ang mga miyembrong maaaring maglingkod, isang **hurado** ang nagpapasya sa pag-alis: ilang miyembrong pinili nang random, na bawat isa ay tinatanong tungkol sa iisang kaso. Binabasa ng lahat ng iba ang kaso.
+
+- **Kailan nagpapasya ang hurado.** Nakadepende ito sa tuntunin ng iyong komunidad, at ipinapakita ito ng "Ang takbo ng komunidad na ito". Ang default, **Awtomatiko**, ay gumagamit ng hurado kapag hindi bababa sa 100 miyembro ang maaaring maglingkod dito, at pinapaboto ang lahat hanggang noon. Maaaring piliin ng mga may-ari ang **Lahat** sa halip, o ang **Isang hurado**, na nangangailangan ng hindi bababa sa 36 na miyembrong maaaring maglingkod (kapag mas kaunti, ang lahat ang nagpapasya). Itinatakda ito kapag sinuspinde ang miyembro at nananatili sa botohan, kaya ang binagong tuntunin, o ang komunidad na lumaki nang lampas sa 100, ay walang binabago sa botohang bukas na. Kung hindi makabuo ng buong hurado, ang lahat ang nagpapasya.
+- **Sino ang maaaring maglingkod.** Ang miyembrong maaaring bumoto noong nagbukas ang botohan (tingnan ang "Sino ang maaaring bumoto"), at sumali nang hindi bababa sa 30 araw bago ang simula ng araw na nagbukas ang botohan, para hindi ito mapuno ng mga taong kaiimbita pa lang. Wala nang ibang hinihingi: hindi kung gaano ka kaaktibo, hindi ang iyong pakikipagkalakalan, hindi ang iyong kredito, kaya maaaring maglingkod ang miyembrong na-freeze ng mga admin ang kredito. Hindi maaari ang mga account ng negosyo, ni ang miyembrong pinagbobotohan. Nasa listahan din ang admin o may-ari na nagsuspinde sa miyembro, at nilalaktawan siya kapag binunot ang hurado.
+- **Ang bunutan.** Ang hurado ay **12 miyembro**, o **18** kapag hindi bababa sa 1,000 miyembro ang maaaring maglingkod. Walang pumipili ng mga miyembro ayon sa pangalan: hindi ang admin na nagsuspinde sa miyembro, hindi ang miyembro, hindi ang mga may-ari. Inaayos ang mga miyembrong maaaring maglingkod sa isang pagkakasunod-sunod gamit ang isang tiyak na kalkulasyon (isang SHA-256 hash) sa listahan, sa araw at sa susi ng miyembrong pinagbobotohan, at ang mga nauuna sa pagkakasunod-sunod na iyon ang hurado. Walang random na numerong pinipili, kaya ang sinumang gagawa ng parehong kalkulasyon ay makakakuha ng parehong hurado. Kasama rito ang admin na nagsususpinde: ang kalkulasyon ay gumagamit lamang ng mga katotohanang mababasa ng sinuman at ng araw ng suspensiyon, kaya maaaring malaman ng admin nang maaga kung sino ang mauupo sa isang partikular na araw. Ang admin nga ang pumipili ng araw, pero isang subok lamang bawat araw, at nakatala ang bawat isa.
+- **Nilalaktawan.** May mga miyembrong nilalaktawan, at ang susunod sa pagkakasunod-sunod ang kukuha ng upuan. Sila ang admin o may-ari na nagsuspinde sa miyembro, at sinumang may kaugnayan sa miyembro na hindi magagawa ng miyembro nang mag-isa: sinumang nag-block sa kanila, nag-report sa kanila sa nakaraang 90 araw, nag-imbita sa kanila o inimbitahan nila, nagsimula ng chat sa kanila, nakakumpleto ng deal sa kanila sa nakaraang 90 araw (bumili sa kanila, sumagot sa isa sa kanilang mga listing o nagpahiram sa kanila ng isang bagay), o may bukas na deal sa isa sa kanilang mga listing na siya mismo ang humiling. Walang sinasabihan kung sino ang nilaktawan o bakit, kahit ang isang miyembro ng hurado.
+- **Maglingkod o umatras.** Sinasabihan ang bawat miyembro ng hurado sa pamamagitan ng alerto sa kanyang telepono, kung naka-on ang kanyang mga alerto sa **Mga Direktang Mensahe**, at makikita niya ang kaso sa **Komun**, sa ilalim ng **Magpasya**, kung saan naghihintay ang **Maglingkod** at **Umatras**. May 72 oras siya para sumagot: **Maglingkod**, at saka bumoto, o **Umatras**, na hindi humihingi ng dahilan at walang sinasabihan kung bakit. Ang pagboto ay isang sagot din. Kapag nakaboto ka na, hindi ka na makakaatras, pero maaari mong baguhin ang iyong boto hanggang sa magsara ito. Ang miyembro ng hurado na hindi sumagot sa loob ng 72 oras, o umalis, inalis o sinuspinde pagkatapos mapili, ay mawawalan ng upuan, at ang susunod na miyembro sa pagkakasunod-sunod ang pipiliin kapalit niya. Pinapaalalahanan ang miyembro ng hurado na hindi pa sumasagot pagkalipas ng 48 oras, at pinapaalalahanan ang bawat miyembro ng hurado na hindi pa bumoboto sa ikaanim na araw ng botohan. Walang nagpapahaba sa 7 araw: sinasabihan tungkol dito ang miyembro ng hurado na napili nang wala pang dalawang araw ang natitira.
+- **Sino ang bumoboto.** Ang mga miyembro ng hurado lamang. Mababasa ng lahat ng iba ang kaso at ang sagot ng miyembro, at makikita nila ang "Ang hurado lamang ang bumoboto rito." Masasagot ng miyembro ang kaso gaya ng dati, at sinasabihan ang mga miyembro ng hurado sa unang pagsagot niya.
+- **Ilan ang dapat bumoto.** Hindi bababa sa 9 sa hurado ng 12 (13 sa 18) ang dapat bumoto, o walang mapagpapasyahan. Ang pag-alis ay nangangailangan noon ng dalawang-katlo ng mga naibigay na boto at hindi bababa sa 6 na Oo (9 sa 18). Ang tabla ay nabibigo. Kung masyadong kaunti ang bumotong miyembro ng hurado, mawawala ang suspensiyon pagsara ng botohan, gaya ng anumang pag-alis na kakaunti ang bumoto. Hindi maaaring magpasya ang isang may-ari kapalit ng botohan ng hurado.
+- **Habang bukas ito,** sinasabi ng card ang "Isang hurado ng 12 miyembro na pinili nang random ang magpapasya pagsapit ng 5 Nob." at binibilang ang mga miyembro ng hurado na nakaboto na, tulad ng "7 sa 12 miyembro ng hurado ang nakaboto na". Hindi nito kailanman ipinapakita kung ilan ang nagsabi ng Oo o Hindi hanggang sa magsara ang botohan, kaninuman, kasama ang admin. Sinasabihan lamang ang isang miyembro ng hurado tungkol sa sarili niyang upuan; walang ibang miyembro ng hurado ang pinapangalanan.
+- **Kapag nagsara ito,** sinasabi ng card kung paano ito natapos: "Bumoto ang hurado na alisin si Dave (9 sa 12).", "Pinanatili ng hurado si Dave.", o "7 sa 12 miyembro ng hurado ang bumoto, masyadong kaunti para makapagpasya. Bumalik na si Dave." Ipinapakita ang mga kabuuan, pati ang dalawang listahan ng pangalan: **Bumoto** at **Hindi naglingkod**. Hindi kailanman sinasabi ng mga listahan kung paano bumoto ang sinuman, at hindi kailanman kung bakit hindi naglingkod ang isang tao: maaaring umatras sila, hindi sumagot sa oras, umalis, o nilaktawan dahil may kaugnayan sa miyembro. Walang sinasabi ang isang pangalan sa ikalawang listahan kung alin dito. Kung naipasa ito, mananatiling suspendido ang miyembro sa loob ng 7 araw na paghihintay ng pag-alis, at pagkatapos ay aalisin (tingnan ang "Pag-alis ng isang miyembro").
+- **Suriin ang bunutan.** Sa botohan, maaaring i-tap ng sinuman ang **Suriin ang bunutan**. Kinukuha ng iyong app ang listahan ng mga miyembrong maaaring maglingkod, na ibinibigay ng server ng iyong komunidad sa bawat miyembro, kinakalkula ang fingerprint nito (isang hash) at inihahambing ito sa itinala ng server noong nagbukas ang botohan. Sinasabi nito na tama ang bunutan, o na hindi tugma ang listahang ibinigay ng server sa sarili nitong talaan. Kapag nagsara na ang botohan, kinakalkula rin nito ang bunutan at sinusuri na ang mga pangalang nakalista sa ilalim ng **Bumoto** at **Hindi naglingkod** ay ang mga unang pinipili nito. Sinusuri ng mga app ang listahan; hindi nila ito ipinapakita.
+- **Ang hindi kayang gawin ng pagsusuri.** Mababago ng sinumang nagpapatakbo ng server ng iyong komunidad ang iniimbak nito, at ang server na sabay na nagsulat muli ng listahan, ng talaan nito at ng hurado ay papasa sa pagsusuri. Nahuhuli ng pagsusuri ang listahan o hurado na hindi tugma sa bunutan, hindi ang mga may-ari ng server na desididong mandaya. At dahil pampubliko ang kalkulasyon, ang taong gagawa nito mismo ay malalaman kung sino ang malamang na nasa hurado, bago magbukas ang botohan o habang bukas ito, pero hindi kung sino ang nilaktawan. Ang miyembro ng hurado na pinipilit ay maaaring umatras bago bumoto, at walang makakakita kung paano siya bumoto.
+
+Pareho ang natitirang bahagi ng patas na botohan (tingnan sa ibaba): agad na sinasabihan ang miyembro at maaari siyang sumagot, pinapangalanan ng botohan kung sino ang nagdala ng kaso, maaaring itago ang maling kaso, at nalalapat ang cool-down at ang limitasyon sa paulit-ulit na suspensiyon. Kung saan hurado ang nagpapasya, napupunta ang alerto na nagbukas ang botohan sa mga miyembro ng hurado, na nagsasabing napili sila, at sa miyembro, hindi sa lahat.
+
+## Isang maliit na komunidad
+
+- **Hindi bababa sa 3 botong Oo.** Ang pag-alis ng isang miyembro ay nangangailangan ng hindi bababa sa 3 botong Oo, gaano man kaunti ang bumoto ng Hindi. Sa isang komunidad na may 7 aktibong miyembro, 3 sa 6 na iba pa ang dapat magsabi ng Oo; sa isang pamilyang may apat, ang lahat ng tatlong iba pa.
+- **Masyadong kaunti para bumoto.** Kapag wala pang 3 miyembro, hindi kasama ang sinuspinde, ang makakaboto, hindi kailanman maaabot ng botohan ang turnout nito. Tumatakbo pa rin ito nang 7 araw nito, at sinasabi nito ang "Wala pang 3 miyembro ang makakaboto. Kung walang ibang boboto, ang may-ari ang magpapasya pagsara nito."
+- **Ang may-ari ang nagpapasya.** Habang bukas ang botohang iyon, maaaring magpasya rito ang isang may-ari ng server ng iyong komunidad, hindi kailanman isang admin, na may dahilang binabasa ng mga miyembro sa tabi ng kaso. Sinasabihan ang miyembro, at maaari siyang sumagot dito. Kung itatago ng isang admin ang kaso bilang napatunayang mali, itatago rin kasama nito ang dahilan ng may-ari, at hindi maaaring magpasya ang may-ari sa botohang nakatago na ang kaso.
+- **Kapag nagsara ito,** kung wala pa ring 3 miyembro ang makakaboto, isasagawa ang pasya ng may-ari: mananatiling suspendido ang miyembro sa loob ng 7 araw na paghihintay ng pag-alis, at pagkatapos ay aalisin. Sinasabi ng botohan ang "Pinagpasyahan ng may-ari: masyadong kaunti ang miyembrong makakaboto". Maaari pa rin itong ihinto ng isang admin sa loob ng 7 araw na iyon, na may dahilang mababasa ng lahat.
+- Kung mas marami nang miyembro ang makakaboto pagsapit noon, sila ang magpapasya, hindi ang may-ari. Kung walang may-aring nagpasya, mawawala ang suspensiyon pagsara ng botohan, gaya ng anumang botohang kakaunti ang bumoto. Nalalaman ng mga may-ari ang bawat pasyang ginagawa ng isang may-ari sa ganitong paraan.
+
+## Isang patas na botohan sa pag-alis ng miyembro
+
+- **Agad na sinasabihan ang miyembro.** Kapag nagbukas ang botohan sa pag-alis sa iyo, sinasabihan ka ng BeanPool sa iyong telepono, at sinasabihan ka ng web app sa susunod na pagbukas mo rito.
+- **Maaari kang sumagot.** Sa **Komun**, buksan ang **Magpasya** at i-tap ang **Sagutin ang kasong ito** sa botohan tungkol sa iyo. Makikita ng lahat ng nagbabasa ng botohan ang iyong sagot sa tabi ng kaso. Maaari mo itong baguhin hanggang sa magsara ang botohan, maliban kung alisin ito ng isang admin (sa ibaba).
+- **Pinapangalanan ng botohan kung sino ang nagdala ng kaso:** ang admin na nagsuspinde sa miyembro. Kung ginamit ng isang may-ari ang password ng server, sinasabi nito na isang may-ari ang gumawa.
+- **Maaaring itago ang maling kaso.** Kapag napatunayang mali ang isang kaso, maaari itong itago ng isang admin. Babasahin ng mga miyembro ang dahilan ng admin sa lugar nito. Hindi napapahinto ng pagtatago ng kaso ang botohan: hinihinto ito ng admin sa pamamagitan ng pagpapatigil dito, na nag-aalis ng suspensiyon.
+- **Maaaring alisin ang sagot na nakakapinsala sa iba.** Kung ibinibigay ng isang sagot ang address o numero ng telepono ng isang tao, o nagbabanta rito, maaari itong alisin ng isang may-ari o admin, na may dahilan. Buburahin ang sagot, at babasahin ng mga miyembro ang dahilan sa lugar nito. Sinasabihan ang miyembro, at hindi na siya makakasulat ng isa pang sagot sa botohang iyon. Magpapatuloy ang botohan.
+- **Maaaring i-report ang maling paratang.** Maaaring i-tap ng miyembrong pinagbobotohan ang **I-report ang kasong ito bilang mali**. Napupunta ang ulat sa mga admin at may-ari, at pinapangalanan nito ang sinumang nagdala ng kaso.
+- **Walang ikalawang kaso sa loob ng ilang panahon.** Pagkatapos matapos ang isang botohan sa pag-alis ng isang tao nang hindi siya naaalis, hindi na maaaring suspindihin muli ng nagdala nito ang miyembrong iyon sa loob ng 90 araw. Maaari ang ibang admin, pagkalipas ng unang 30 araw.
+- **Ang ikalawang suspensiyon sa loob ng 30 araw ay para lamang sa may-ari.** Sa 30 araw na iyon, may-ari lamang ang maaaring magsuspinde muli sa miyembro, at may bagong dahilan. Sinasabi noon ng botohan ang "Ikalawang pause sa loob ng 30 araw", at kung paano natapos ang huling botohan.
+- **Walang ikatlong suspensiyon sa loob ng 90 araw.** Tinatanggihan para sa lahat ang ikatlong suspensiyon ng parehong miyembro sa loob ng 90 araw mula sa una. Kung may higit pang dapat pagpasyahan, magpapanukala ang isang miyembro ng Desisyon.
+- **Nalalaman ng mga may-ari ang bawat suspensiyon,** nang hindi sinasabi sa kanila kung sino ito o bakit: ipinapakita iyon ng botohan sa lahat ng maaaring bumoto.
+- **Sinasabihan ang lahat ng maaaring bumoto.** Kapag nagbukas ang botohan, ang bawat miyembrong maaaring bumoto rito ay makakatanggap ng alerto sa kanilang telepono, kung naka-on ang kanilang mga alerto sa **Mga Direktang Mensahe**. Hindi kailanman sinasabi ng alerto kung sino ang pinagbobotohan. Kung saan hurado ang nagpapasya, ang mga miyembro lamang ng hurado ang makakatanggap ng alerto, na nagsasabing napili sila.
 
 ## Kung ano ang magagawa at hindi magagawa ng mga admin
 
@@ -107,17 +152,19 @@ Ang server ng iyong komunidad ay may mga may-ari at admin. Sila ang nag-aalaga r
 
 - Maaaring ihinto ng isang admin ang isang bukas na Desisyon, ngunit dapat magbigay ng nakasulat na dahilan. Mababasa ito ng mga miyembro sa Desisyon.
 - Kung naipasa na ang isang pag-alis at nasa 7-araw na paghihintay nito, maaaring ihinto ito ng isang admin, o gawin itong mangyari kaagad.
-- Maaaring bigyan ng mga admin ang mga miyembro ng karapatang mag-vouch para sa mga baguhan.
-- Maaaring magbigay ang mga admin sa isang miyembro ng trust badge. Nagbibigay din ito sa miyembrong iyon ng tiwala na kailangan ng badge na iyon, kaya pinalalalim nito ang kanilang linya ng kredito.
+- Maaaring itago ng isang admin ang kaso ng botohan sa pag-alis ng isang miyembro kapag napatunayang mali ito, na may dahilang mababasa ng mga miyembro. Maaari rin nilang alisin ang sagot ng miyembro kung nakakapinsala ito sa iba, na may dahilang mababasa ng mga miyembro.
+- Hindi maaaring mag-alis ng miyembro ang isang admin nang walang boto ng komunidad. Kung saan masyadong kaunti ang miyembrong makakaboto, maaaring magpasya ang isang may-ari (tingnan ang "Isang maliit na komunidad"). Kung saan pinatay ng mga nagpapatakbo ng server ang mga botohan ng komunidad, ang mga admin mismo ang nag-aalis ng mga miyembro.
+- Maaaring gawin ng mga may-ari at ng mga admin ng komite ng kredito na tagapagpatunay ang isang kumpirmadong miyembro sa listahan ng mga Pangalan. May-ari lamang ang gumagawa sa isang admin bilang tagapagpatunay, at may-ari lamang ang humihinto sa badyet ng isang admin.
+- Maaaring magbigay ang mga may-ari at admin ng trust badge sa isang miyembro, ngunit hindi kailanman sa kanilang sarili. Pagkilala lamang ang badge: hindi ito nagbibigay ng kredito. Sinasabihan ang miyembro kung sino ang nagbigay nito, at makikita ito ng bawat may-ari at admin sa log.
 - Inaayos ng mga admin ang mga naipit na kalakalan, ngunit hindi kailanman ang isa kung saan bahagi sila.
 
 ## Mga Poll
 
-- Sinumang aktibong miyembro na hindi naka-freeze ang kredito ay maaaring magsimula ng Poll na may 2 hanggang 4 na sagot. Tumatakbo ito nang 3, 7 o 14 na araw.
-- Maaari kang magkaroon ng isang bukas na Poll sa bawat pagkakataon. Ang iyong komunidad ay maaaring magkaroon ng 5 bukas na Poll nang sabay.
+- Sinumang aktibong miyembro na hindi naka-freeze ang kredito ay maaaring magsimula ng Poll na may 2 hanggang 4 na sagot. Tumatakbo ito nang 3, 7 o 14 na araw. Maaari ring magpatakbo ang isang may-ari o admin ng isa nang 30 o 90 araw.
+- Maaari kang magkaroon ng isang bukas na Poll sa bawat pagkakataon. Maaari kang magsimula ng isang Poll para sa buong komunidad bawat linggo, na binibilang mula noong sinimulan mo ang huli mo, kahit isinara mo o inalis ito. Ang Poll para sa isa sa iyong mga grupo ay hindi binibilang sa linggong iyon. Ang iyong komunidad ay maaaring magkaroon ng 5 bukas na Poll nang sabay.
 - Ang isang Poll na nai-post sa isang grupo ay masasagot lamang ng mga miyembro at tagapag-ugnay ng grupong iyon. Ang mga tagamasid ay maaaring magbasa ngunit hindi makakasagot.
-- Ang pagsagot sa isang Poll ay nangangailangan din ng kredito na hindi naka-freeze. Maaari mong baguhin ang iyong sagot hanggang sa magsara ang Poll. Ang taong nagsimula nito ay maaaring magsara nito nang maaga.
-- Hindi nagpapakilala ang isang Poll: nakikita ng lahat ang mga kabuuan lamang. Ang taong nagsimula nito ay maaaring gawin itong isang **bukas na botohan** sa halip, upang makita ng mga miyembro kung sino ang pumili ng ano. Ang pagpipiliang iyon ay ginagawa kapag nagsimula ang Poll, at hindi maaaring baguhin pagkatapos mai-post ang Poll.
+- Makakasagot pa rin sa isang Poll ang miyembrong naka-freeze ang kredito. Maaari mong baguhin ang iyong sagot hanggang sa magsara ang Poll. Ang taong nagsimula nito ay maaaring magsara nito nang maaga.
+- Hindi nagpapakilala ang isang Poll: nakikita ng lahat ang mga kabuuan lamang. Ang taong nagsimula nito ay maaaring gawin itong isang **bukas na botohan** sa halip, upang makita ng mga miyembro kung sino ang pumili ng ano. Ang pagpipiliang iyon ay ginagawa kapag nagsimula ang Poll, at hindi maaaring baguhin sa app pagkatapos mai-post ang Poll. Maaari itong baguhin ng AI assistant ng isang may-ari sa isang Poll na ginawa nito, hanggang sa unang boto lamang.
 - Sa pandaigdigang komunidad, ang isang saradong hindi nagpapakilalang Poll ay nagsasabi rin kung ilan sa mga boto nito ang nagmula sa mga bago o 12-salitang account, kung mayroon man. Bawat boto ay binibilang pa rin.
 
 ## Mga negosyo at mga tagapangalaga
@@ -135,6 +182,7 @@ Ang isang negosyo ay pinapatakbo ng mga tagapangalaga nito. Isa sa kanila ang pu
 - **Mga botohan sa pagitan ng mga tagapangalaga:** sa isang negosyo na may dalawa o higit pang tagapangalaga, sinumang tagapangalaga ay maaaring magpanukala ng pagbabayad ng Munggo mula sa sariling account ng negosyo (hindi hihigit sa hawak nito, hindi kailanman sa kanilang sarili, at sa isang tagapangalaga mula lamang sa kinita nito, na may 1.5% na bayad sa kalakalan), pag-alis ng isang tagapangalaga, o, sa isang negosyo ngunit hindi sa isang proyekto, paggawa sa isa pang tagapangalaga bilang pinuno. Ang mga tagapangalaga sa oras na magbukas ito ang boboto; mahigit sa kalahati ang dapat bumoto; 60% Oo upang magbayad o mag-alis, mahigit sa kalahati upang pumili ng pinuno. Tumatakbo ito nang 7 araw o nagtatapos nang mas maaga kapag hindi na magbabago ang sagot, at kusa itong ipinapatupad sa sarili nito. Tanging ang mga tagapangalaga ang nakakakita nito. Habang bukas ito ay ipinapakita nito kung ilan ang bumoto; lumalabas ang Oo at Hindi kapag nagsara na ito. Walang sinuman ang nakakakita kung sino ang bumoto paano, ngunit sa isang napakaliit na grupo ay maaaring maipakita ito ng resulta at kung sino ang bumoto. Ang mga botong ito ay hindi kailanman sumasaling sa Komun o sa katayuan ng sinuman sa komunidad: ang mga iyon ay Mga Desisyon ng komunidad. Hindi maiaalis ng isang boto ang pinuno (iboto ang isang bagong pinuno sa halip), ang nag-iisang tagapangalaga, o isang tagapangalaga na ang pangako ay sumasakop sa isang utang. Ang isang tagapangalaga ay hindi maaaring magpanukala ng sarili nilang pag-alis; bababa sila sa pwesto sa halip.
 - **Kung umalis o maalis ang pinuno,** ang tagapangalaga na may pinakamatagal na serbisyo ay agad na magiging pinuno, at maaaring palitan sila kaagad ng iba pang mga tagapangalaga. Kung walang natitirang tagapangalaga, naka-pause ang negosyo.
 - **Pagsasara:** ang punong tagapangalaga, o ang nag-iisang tagapangalaga, ay maaaring magsimulang magsara ng isang negosyo. Maaari rin ang isang admin ng komunidad. Pagkatapos ay may 7-araw na paghihintay, at maaaring kanselahin ito ng sinumang tagapangalaga o admin ng komunidad. Ang isang negosyong may utang ay hindi maaaring magsara hanggang sa mabayaran ang utang o patawarin ito ng komunidad. Walang kusang tatapos sa pagsasara sa sarili nito: pagkatapos ng 7 araw, dapat tapusin ng punong tagapangalaga, nag-iisang tagapangalaga o isang admin ng komunidad ang pagsasara nito, at hindi ito matatapos habang may bukas pang kalakalan. Kapag nagsara ito, ang anumang natitirang munggo ay mapupunta sa Komun.
+- **Pagkansela ng proyekto:** bago maabot ng isang proyekto ang layunin nito, maaari itong kanselahin ng pinuno nito o ng isang admin ng komunidad, at babalik ang bawat pangako sa taong gumawa nito. Ang pangako mula sa account na nagsara na (binura, o isang negosyong naisara na) ay mapupunta sa Komun sa halip, gaya ng natitirang munggo ng isang saradong account, at babalik pa rin sa lahat ng iba ang kanila. Kung wala itong pinuno, maaari itong kanselahin ng nag-iisang katuwang nito; kung may dalawa o higit pa at walang pinuno, isang admin ng komunidad lamang ang maaari. Kapag tumigil ka nang tumulong sa pagpapatakbo ng isang proyekto, dahil bumaba ka sa pwesto o inalis ka, hindi mo na ito maaaring kanselahin, kahit ikaw ang nagsimula nito.
 
 ## Mga grupo at mga tagapag-ugnay
 
@@ -154,4 +202,12 @@ Ang isang grupo ay pinapatakbo ng mga tagapag-ugnay nito, at ang isa sa kanila a
 
 ## Pag-vouch
 
-Ang mga admin lamang, at mga miyembrong pinili ng isang admin o ng isang Desisyon ng komunidad, ang maaaring mag-vouch para sa mga baguhan. Ang isang vouch ay nagbibigay sa baguhan ng maliit na linya ng kredito upang magsimula: 25, 50 o 100 munggo. Ang mga trust badge ay hindi kailanman nagbibigay ng karapatang ito.
+Ang mga may-ari ay tagapagpatunay dahil sa kanilang tungkulin. Ang isang admin ay nagiging tagapagpatunay lamang kapag ginawa siyang ganoon ng isang may-ari, nang hindi na kailangan ng entry sa listahan ng mga Pangalan: ang pagiging admin ay hindi nagbibigay ng badyet sa sarili nito. Maaaring gawing tagapagpatunay ng isang may-ari o admin ng komite ng kredito ang isang kumpirmadong miyembro sa listahan ng mga Pangalan. Ang bawat admin na ginawang tagapagpatunay ng isang may-ari at ang bawat tagapagpatunay sa listahan ng mga Pangalan ay tumatanggap ng badyet (100 hanggang 2,000 munggo, na may default ng komunidad na 1,000 munggo). Walang limitasyon sa badyet ang mga may-ari: nakatala pa rin ang kanilang mga vouch sa kanilang voucher card, ngunit walang kinukuha mula sa isang badyet, at walang nagtatakda nito para sa kanila.
+
+Maaaring mag-vouch ang mga tagapagpatunay para sa mga baguhan sa isang imbitasyon, o para sa mga miyembrong nasa loob na mula sa kanilang profile, na pumipili mula sa mga preset na 25, 50, 75 o 100 munggo mula sa kanilang badyet. Maaari ring pumili ang mga may-ari ng 200 o 500 munggo. Ang bawat tagapagpatunay ay maaaring mag-vouch para sa isang tao nang isang beses (maaaring itaas hanggang 100 munggo sa kabuuan, o 500 para sa may-ari), hindi hihigit sa 3 tagapagpatunay ang maaaring mag-vouch para sa isang tao (hanggang 300 munggo sa kabuuan), at hindi maaaring mag-vouch ang isang tagapagpatunay para sa taong nasa ilalim ng zero ngayon. Kapag nag-vouch na ang isang may-ari para sa isang tao, maaaring humawak ang taong iyon ng hanggang 500 munggo ng mga vouch sa kabuuan, at maaaring dagdagan ng vouch ng may-ari ang isang taong mayroon nang 3 tagapagpatunay, hanggang 500 lamang. Ang mga trust badge ay hindi kailanman nagbibigay ng karapatang ito.
+
+- **May-ari:** 25, 50, 75, 100, 200 o 500 munggo, walang limitasyon sa badyet, hanggang 500 para sa isang tao.
+- **Admin na ginawang tagapagpatunay ng may-ari:** 25, 50, 75 o 100 munggo, badyet na 100 hanggang 2,000, hanggang 100 para sa isang tao.
+- **Tagapagpatunay sa listahan ng mga Pangalan:** pareho sa admin.
+
+Ang kreditong ibinibigay ng isang tao sa isang miyembro (isang vouch, bahagi ng linya ng kredito, o ang kilalang floor) ay magagamit niya kapag nakapagbahagi na siya ng isang Alok, at mananatili itong bukas pagkatapos noon; maghihintay itong muli lamang kung alisin ng mga moderator ang nag-iisa niyang Alok, hanggang sa magbahagi siya ng isa pa: tingnan ang "Credit na ibinigay sa iyo".

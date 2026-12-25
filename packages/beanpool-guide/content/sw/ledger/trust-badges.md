@@ -3,7 +3,7 @@ slug: trust-badges
 title: Beji za uaminifu
 summary: Mgeni, Mkazi, Msimamizi na Mzee. Maana yake, na kwa nini hazifungui kitu chochote.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 9cb2cc1e373c7763
+source-hash: 02666fe9d2a39450
 ---
 
 ## Ni nini
@@ -17,7 +17,7 @@ Beji yako ya uaminifu huonyesha kiasi cha uaminifu ulichojenga:
 
 Mwanachama ambaye bado hajafanya biashara huonyesha **MWANZILISHI** kwenye machapisho yake.
 
-Uaminifu unatokana na biashara zilizokamilika na uaminifu uliotolewa na msimamizi. Katika jumuiya inayothibitisha wanachama wake, kuthibitishwa kunakupa kikomo cha juu cha mkopo, si beji ya juu: beji yako inahesabu tu kile ulichofanya, kwa hivyo haionyeshi kamwe kuwa umethibitishwa.
+Uaminifu unatokana na biashara zilizokamilika. Katika jumuiya inayothibitisha wanachama wake, kuthibitishwa kunakupa kikomo cha juu cha mkopo, si beji ya juu: beji yako inahesabu tu kile ulichofanya, kwa hivyo haionyeshi kamwe kuwa umethibitishwa.
 
 ## Hazifungui chochote
 
@@ -35,4 +35,4 @@ Kwenye simu, kichujio cha **Uaminifu** cha Soko kinaweza kuonyesha machapisho tu
 
 ## Wasimamizi na beji
 
-Wasimamizi wa jumuiya wanaweza kumpa mwanachama beji. Hiyo huongeza kikomo chake cha mkopo, kama vile uaminifu uliochumwa. Haihesabiwi kama biashara: haiongezi mikopo ya sauti na haimruhusu kutuma zawadi.
+Wamiliki na wasimamizi wa jumuiya wanaweza kumpa mwanachama beji, lakini kamwe si wao wenyewe. Beji ni utambuzi tu: haitoi mkopo wowote, haihesabiwi kama biashara, haiongezi mikopo ya sauti na haimruhusu kutuma zawadi. Mwanachama huonyesha ile iliyo juu zaidi, beji aliyopewa au ile ambayo biashara zake zinampa. Mwanachama anaambiwa ni nani aliyempa. Kuchagua Mgeni huiondoa beji hiyo.

@@ -4,7 +4,7 @@ title: Mga Grupo
 summary: Iyong mga grupo at kanilang mga chat, pakikipag-usap sa mga ito, pagsisimula ng grupo, pag-imbita ng tao, pagsali sa pamamagitan ng imbitasyon, at sariling botohan ng grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Iyong mga grupo at kanilang mga chat. Magsimula ng grupo, mag-imbita ng mga tao, o magbukas ng isa upang mag-usap at sama-samang bumoto.
-source-hash: 7669768827172c66
+source-hash: 93d0257be9c09b36
 ---
 
 ## Ano ang isang grupo
@@ -20,6 +20,7 @@ I-tap ang **Usapan**, pagkatapos ay **Mga Grupo**. Ang bawat grupong kinabibilan
 - Ang numero sa **Mga Grupo** sa itaas ay nagdaragdag ng iyong mga hindi pa nababasang mensahe, maliban sa mga chat na iyong na-mute.
 - I-tap ang isang grupo upang buksan ang chat nito. Minamarkahan nito iyon na nabasa na.
 - Hilahin pababa ang listahan upang i-refresh ito.
+- Sa telepono, nakalista rin dito ang mga grupong kinabibilangan mo sa iba pang mga komunidad na sinalihan mo rito, bawat isa ay may pangalan ng komunidad nito sa ilalim ng pangalan ng grupo. I-tap ang isa para basahin ito at magsulat dito: nananatili ang iyong telepono kung nasaan ito, at napupunta sa komunidad na iyon ang isinusulat mo. Makikita at maririnig din doon ang mga larawan at mensaheng boses nito. Para magpadala ng isa, mag-imbita ng mga tao o buksan ang page ng grupo, i-tap ang **⋮**, pagkatapos ay **Buksan ang Riverside ›** (kasama ang pangalan ng komunidad na iyon). Para umalis sa grupo, i-tap ang **⋮**, pagkatapos ay **Umalis sa Grupo**. Nakalista rin ang mga chat sa event na mababasa mo roon: tingnan ang "Chat sa event". Wala sa listahang ito ang kanilang mga proyekto at negosyo.
 
 Sa telepono, ipinapakita ng **Komun** ang **Iyo** sa itaas ng **Mga Grupo**: una ang mga negosyo at proyektong pinapangalagaan mo (may button na **Pamahalaan** para patakbuhin ang mga ito), pagkatapos ang mga grupong kinabibilangan mo, na nagbubukas ng parehong mga chat.
 

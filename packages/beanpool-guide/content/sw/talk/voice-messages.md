@@ -4,14 +4,14 @@ title: Jumbe za sauti
 summary: Rekodi ujumbe badala ya kuuandika, kwenye gumzo na mtu mmoja au gumzo lililofungwa la kikundi. Mahali unapoweza kutuma, kusikiliza, seva inauhifadhi kwa muda gani, na nini kinabaki cha faragha.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Shikilia maikrofoni ili kurekodi na uachilie ili kutuma. Telezesha kushoto kughairi, juu kufunga. Hadi dakika 3. Seva huuhifadhi siku 30.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Mahali unapoweza kutuma
 
 - **Kwenye gumzo na mtu mmoja**, mara tu linapokuwa gumzo la kawaida: si wakati ujumbe wako wa kwanza bado ni ombi la ujumbe.
 - **Kwenye gumzo la kikundi**, ambapo limefungwa mwanzo hadi mwisho.
-- Kwenye simu, na kwenye programu ya wavuti katika Chrome, Edge na Safari.
+- Kwenye simu, na kwenye programu ya wavuti katika kivinjari chochote kinachoruhusu tovuti kutumia maikrofoni (Chrome, Edge, Safari, Firefox, Brave).
 
 Jumbe za sauti haziwezi kutumwa kwenye gumzo za matukio au za biashara (seva ya jumuiya inaweza kuzisoma), kwenye ombi la ujumbe, kwenye jukwaa, au kwenye gumzo na mtu wa jumuiya nyingine. Maikrofoni huonekana tu pale seva ya jumuiya yako inapopokea jumbe za sauti: seva ya zamani haipokei, na hapo hakuna maikrofoni. Hilo likibadilika ukiwa unarekodi, rekodi inahifadhiwa na kisanduku kinasema "Jumuiya hii bado haipokei jumbe za sauti. Hakuna kilichotumwa."
 
@@ -36,7 +36,8 @@ Kubadilisha hadi programu nyingine husimamisha rekodi na kuihifadhi ili uitume a
 
 Bofya maikrofoni ili kuanza, na usimamishe ukimaliza. Kisha uusikilize tena, uufute, au uutume. Kubofya kwa mara ya kwanza huomba kivinjari chako kiruhusu tovuti kutumia maikrofoni. Kivinjari kikikataa, programu ya wavuti inasema "Maikrofoni imezimwa kwa tovuti hii. Iruhusu kwenye mipangilio ya tovuti ya kivinjari, kisha ujaribu tena." Fupi kuliko sekunde moja haitumi chochote: "Ni mfupi mno kutumwa. Rekodi angalau sekunde moja."
 
-- **Firefox** inaweza kucheza jumbe za sauti lakini haiwezi kuzirekodi. Badala yake programu ya wavuti inasema "Kivinjari hiki hakiwezi kurekodi jumbe za sauti. Chrome, Edge, Safari na programu ya simu zinaweza."
+- **Firefox, na Brave kwenye Android,** hurekodi kupitia kinasa sauti cha programu ya wavuti yenyewe, ambacho hutengeneza aina ileile ya faili kama simu. Kinapakuliwa kutoka kwenye seva ya jumuiya yako mara ya kwanza unapobofya maikrofoni huko, na kamwe si kabla ya hapo. Kisipopakia, programu ya wavuti inasema "Kinasa sauti hakikupakia kwenye kivinjari hiki. Hakuna kilichorekodiwa. Bado unaweza kuandika ujumbe."
+- **Kivinjari kisichoweza kurekodi kabisa** huonyesha "Kivinjari hiki hakiwezi kurekodi jumbe za sauti. Programu ya simu inaweza." mahali pa maikrofoni.
 - **Ukurasa wa jumuiya uliofunguliwa kwa http ya kawaida**, kama kwenye mtandao wa nyumbani, hauwezi kurekodi pia: "Jumbe za sauti haziwezi kurekodiwa kwenye anwani hii. Programu ya simu inaweza."
 
 ## Kusikiliza

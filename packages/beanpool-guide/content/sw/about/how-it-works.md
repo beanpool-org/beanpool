@@ -3,7 +3,7 @@ slug: how-it-works
 title: Kazi ya BeanPool
 summary: Maharagwe, biashara, ofa na mahitaji, na mikopo, kwa maneno rahisi.
 related: posting, a-deal-step-by-step, credit-line, gifts, circulation-fee, trust-badges
-source-hash: a3d4bd4eee0c67cb
+source-hash: 91bafbe76166fabc
 ---
 
 ## Maharagwe
@@ -16,11 +16,13 @@ Mwongozo wa makadirio: maharagwe 40 ni takriban saa moja ya muda wa mtu. Wewe na
 
 ## Ofa na Mahitaji
 
-**Ofa** ni kitu unachoweza kufanya au kutoa: mkate, usafiri, saa moja ya kutunza bustani, ukarabati.
+**Ofa** ni kitu utakachowapa au kuwafanyia wengine: mkate, usafiri, saa moja ya kutunza bustani, ukarabati.
 
 **Hitaji** ni kitu unachokitafuta.
 
-Katika jumuiya yenye Maharagwe, kabla hujaweza kuchapisha Hitaji, au kuomba Ofa ya mtu mwingine, lazima uwe umechapisha angalau Ofa moja yako mwenyewe. Kila mtu huleta kitu. Mahali ambapo hakuna Maharagwe, kama vile kwenye jumuiya ya kimataifa, chapisho lako la kwanza linaweza kuwa Hitaji.
+Yoyote kati ya hizo inaweza kuwa bure. Bure ni bei ya 0, si aina ya tatu ya chapisho, kwa hivyo inasomeka **Bure** popote bei inapoonyeshwa.
+
+Katika jumuiya yenye Maharagwe, Maharagwe uliyo nayo ni yako kutumia: unaweza kuomba Ofa ya mtu kwa kuyatumia, na kuchapisha Hitaji ambalo bei yake inatoshelezwa na Maharagwe hayo. Hitaji ambalo bei yake haitoshelezwi nayo husubiri hadi uwe umeshiriki Ofa yako ya kwanza. Kila mtu huleta kitu. Mahali ambapo hakuna Maharagwe, kama vile kwenye jumuiya ya kimataifa, chapisho lako la kwanza linaweza kuwa Hitaji.
 
 ## Jinsi biashara inavyofanya kazi
 
@@ -43,7 +45,7 @@ Unaweza pia kumtumia mtu maharagwe kama zawadi, bila biashara yoyote.
 
 Unaweza kutumia zaidi kidogo ya ulichonacho, na kwenda chini ya sifuri. Hiki ni **kikomo chako cha mkopo**. Ni ahadi ya kuwasaidia wengine baadaye.
 
-Kikomo chako cha mkopo huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni, hata iwe ndogo kiasi gani. Mtu ambaye jumuiya yako imemchagua kuwakaribisha wageni anaweza pia kukupa mwanzo mdogo kwa kukudhamini: maharagwe 25, 50 au 100.
+Kikomo chako cha mkopo huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni, hata iwe ndogo kiasi gani. Mdhamini anaweza pia kukupa mwanzo kwa kukudhamini kwenye mwaliko wako au wasifu wako: maharagwe 25, 50, 75 au 100, kutoka kwenye bajeti yake ya udhamini. Mmiliki anaweza pia kudhamini maharagwe 200 au 500, na hana kikomo cha bajeti. Mara mmiliki anapokuwa amekudhamini, jumla ya dhamana zako inaweza kufikia maharagwe 500 (vinginevyo 300).
 
 Kikomo chako cha mkopo hukua kulingana na **uaminifu** wako:
 
@@ -55,18 +57,18 @@ Kikomo chako cha mkopo hukua kulingana na **uaminifu** wako:
 
 ## Ofa zako hufungua mkopo wako
 
-Unaweza kutumia tu kiasi cha kikomo chako cha mkopo ambacho Ofa zako zinazotumika zinafungua. Bila Ofa inayotumika, hakuna kinachofunguka.
+Kiasi cha kikomo chako cha mkopo unachoweza kutumia kinategemea Ofa zako.
 
-- Ofa moja inayotumika hufungua kila kitu ambacho watu wanakudhamini (dhamana, zawadi ya kikomo cha mkopo, kima cha chini kinachojulikana) na 200 za kwanza ulizojipatia.
-- Ulichojipatia kwa biashara hufunguka kwa hatua: Ofa 2 hufungua 500 yake, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000.
+- Ofa yako ya kwanza hufungua kila kitu ambacho watu wanakudhamini (dhamana, zawadi ya kikomo cha mkopo, kima cha chini kinachojulikana), na kinabaki wazi: kuiondoa Ofa hiyo baadaye hakukifungi. Tazama "Mkopo uliopewa na mtu".
+- Ulichojipatia kwa biashara hufunguka kwa Ofa zako zinazotumika, kwa hatua: Ofa 1 inayotumika hufungua 200 zake za kwanza, 2 hufungua 500, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000. Bila Ofa inayotumika, hakuna sehemu yake iliyo wazi.
 
-Ukiondoa Ofa wakati uko chini ya sifuri, unaweza kuwa unadaiwa zaidi ya kile ambacho Ofa zako sasa zinashughulikia. Basi huwezi kutumia zaidi hadi utakapokuwa tena ndani ya kikomo chako. Bado unaweza kupata maharagwe, na hakuna kinachochukuliwa kutoka kwako.
+Ukiondoa Ofa wakati uko chini ya sifuri, mkopo uliojipatia unaweza kutosheleza kidogo kuliko unachodaiwa. Basi huwezi kutumia zaidi hadi utakapokuwa tena ndani ya kikomo chako. Bado unaweza kupata maharagwe, na hakuna kinachochukuliwa kutoka kwako.
 
-Baadhi ya jumuiya huthibitisha wanachama wao ni nani. Huko, mwanachama aliyethibitishwa hupata kikomo cha mkopo moja kwa moja: maharagwe 1,000, isipokuwa kama jumuiya ilichagua kiasi kingine. Ofa moja iliyo mtandaoni hufungua yote. Kina cha juu zaidi huko kinaweza kuwa hadi 5,000. Tazama "Kikomo chako cha mkopo".
+Baadhi ya jumuiya huthibitisha wanachama wao ni nani. Huko, mwanachama aliyethibitishwa hupata kikomo cha mkopo moja kwa moja: maharagwe 1,000, isipokuwa kama jumuiya ilichagua kiasi kingine. Ofa yake ya kwanza hufungua yote, kwa kudumu. Kina cha juu zaidi huko kinaweza kuwa hadi 5,000. Tazama "Kikomo chako cha mkopo".
 
 ## Beji za uaminifu
 
-Uaminifu wako huonyeshwa kama beji. Beji hizo ni Mgeni, Mkazi, Msimamizi na Mzee. Uaminifu ulio nyuma ya beji yako unajumuisha mambo matatu: mwanzo ambao udhamini ulikupa, uaminifu uliopata kwa kufanya biashara, na uaminifu wowote ambao msimamizi alikupa. Msimamizi anaweza kumpa mwanachama beji moja kwa moja, bila kufanya biashara. Katika jumuiya inayowathibitisha wanachama wake, mwanachama aliyethibitishwa hupata kikomo cha juu zaidi cha mkopo, si beji ya juu zaidi: beji yake huhesabu tu kile alichofanya.
+Uaminifu wako huonyeshwa kama beji. Beji hizo ni Mgeni, Mkazi, Msimamizi na Mzee. Uaminifu ulio nyuma ya beji yako unatokana na biashara ulizofanya. Mmiliki au msimamizi anaweza pia kumpa mwanachama beji, bila biashara: beji ni utambuzi tu na haitoi mkopo wowote. Katika jumuiya inayowathibitisha wanachama wake, mwanachama aliyethibitishwa hupata kikomo cha juu zaidi cha mkopo, si beji ya juu zaidi: beji yake huhesabu tu kile alichofanya.
 
 - Mkazi kuanzia uaminifu wa 200.
 - Msimamizi kuanzia uaminifu wa 600.

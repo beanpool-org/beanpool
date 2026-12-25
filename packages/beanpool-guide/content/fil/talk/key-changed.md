@@ -3,7 +3,7 @@ slug: key-changed
 title: Kapag nagbago ang susi o pangalan
 summary: Ano ang ibig sabihin ng kulay-abong linya tungkol sa nagbagong key, paano susuriin ang key code sa kausap, at ano ang ginagawa ng Markahan bilang na-verify.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Ano ang ibig sabihin nito
@@ -39,9 +39,9 @@ Hindi lihim ang code. Ligtas itong basahin nang malakas.
 
 Sa **Markahan bilang na-verify**, magtatanong muna sa iyo ang iyong telepono bago ito magpadala sa bagong key para sa taong ito. Ipapakita na ng screen ng key code ang **Na-verify ✓**, at gayundin ang itaas ng chat, katabi ng **🔒 End-to-end encrypted** sa ilalim ng kanilang pangalan.
 
-Sa teleponong ito lamang itinatago ang marka, para sa chat na ito sa komunidad na ito. Wala nito ang web app, at inaalis ito ng pag-reset sa memorya ng chat ng komunidad (sa ibaba).
+Ang marka ay para sa kanilang key, at may bisa ito sa bawat komunidad sa teleponong ito: ang anumang chat na may parehong key, sa alinman sa iyong mga komunidad, ay nagpapakita rin ng **Na-verify ✓**, nang hindi na kailangang mag-tap muli. Sa teleponong ito lamang ito itinatago. Wala nito ang web app, at hindi ito inaalis ng pag-reset sa memorya ng chat ng isang komunidad (sa ibaba).
 
-Para bawiin ito, buksan muli ang **Key code**, i-tap ang **Alisin ang pag-verify**, at kumpirmahin gamit ang **Alisin ang pag-verify**.
+Para bawiin ito, buksan ang **Key code** sa isang chat kasama nila, i-tap ang **Alisin ang pag-verify**, at kumpirmahin gamit ang **Alisin ang pag-verify**. Binabawi nito ang marka para sa key na iyon sa bawat komunidad sa teleponong ito.
 
 ## Kung nagbago ang key ng taong minarkahan mo bilang na-verify
 
@@ -56,6 +56,8 @@ Kung hindi tumutugma ang code, o hindi mo masuri, i-tap ang **Huwag muna**. Wala
 Kung hindi tumutugma ang code, huwag magpatuloy. Sabihin sa tao at sa mga admin ng iyong komunidad: maaaring may sumusubok na basahin ang iyong mga mensahe.
 
 Sa screen ng key code, tinatapos din ng **Alisin ang pag-verify** ang pag-pause: nagpapatuloy ang chat gamit ang bagong key, nang walang pagsusuri.
+
+Kung kasama mo ang parehong tao sa mahigit sa isang komunidad, magtatanong sa iyo ang chat ng bawat komunidad nang hiwalay, kapag inilista ng komunidad na iyon ang kanilang bagong key. Ang komunidad na naglilista pa rin ng key na sinuri mo ay magpapatuloy gaya ng dati: hindi kailanman pinapa-pause ng listahan ng isang komunidad ang chat sa iba.
 
 ## Kung nagbibigay ng petsa ang komunidad
 
@@ -77,13 +79,13 @@ Kung hindi maitugma ng iyong telepono ang ilan sa mga ito sa anumang key, nagpap
 
 ## Memorya ng chat
 
-Nagtatago ang iyong telepono ng maliit na memorya para sa bawat komunidad: kung saang key ang bawat isa sa iyong mga chat, sino ang minarkahan mo bilang na-verify, at aling mga chat ang pribado. Itinatago ito sa telepono. Nananatili ito sa telepono kapag nag-sign out ka, kaya ang pag-sign out at pag-sign in muli ay hindi nagbubura nito. Hindi ito kailanman ini-reset ng telepono nang kusa.
+Nagtatago ang iyong telepono ng maliit na memorya para sa bawat komunidad: kung saang key ang bawat isa sa iyong mga chat, at aling mga chat ang pribado. Hiwalay rito itinatago kung sino ang minarkahan mo bilang na-verify, nang isang beses para sa lahat ng iyong komunidad. Itinatago ito sa telepono. Nananatili ito sa telepono kapag nag-sign out ka, kaya ang pag-sign out at pag-sign in muli ay hindi nagbubura nito. Hindi ito kailanman ini-reset ng telepono nang kusa.
 
 Maaari mo itong i-reset para sa isang komunidad: buksan ang **Mga Setting**, i-tap ang **Memorya ng chat** sa ilalim ng **ACCOUNT AT PAGKAKAKILANLAN**, i-tap ang **I-reset** sa tabi ng komunidad, basahin ang babala, at i-tap ang **I-reset** muli. Dinadala ka lamang ng app dito kapag sinabi nitong hindi nito mabasa ang memoryang iyon at hindi nakatulong ang muling pagsubok.
 
 Pagkatapos ng pag-reset, sinusuri muli ng iyong telepono ang bawat chat sa komunidad na iyon mula sa simula, mula sa mga mensaheng hawak nito, gaya ng ginagawa nito pagkatapos ng pag-restore.
 
-Sinasabi ng babala kung ano ang maaaring magbago bago ka magkumpirma. Ang isang chat na na-pause dahil nagbago ang key nito ay maaaring magbukas gamit ang bagong key. Ang isang pribadong chat na nawala sa Usapan ay maaaring bumalik bilang panggrupong chat na mababasa ng komunidad. Ang mga taong minarkahan mo bilang na-verify sa komunidad na ito ay babalik sa hindi na-verify. Suriin ang key code, o kung sino ang nasa chat, bago ka magpadala.
+Sinasabi ng babala kung ano ang maaaring magbago bago ka magkumpirma. Ang isang chat na na-pause dahil nagbago ang key nito ay maaaring magbukas gamit ang bagong key. Ang isang pribadong chat na nawala sa Usapan ay maaaring bumalik bilang panggrupong chat na mababasa ng komunidad. Suriin ang key code, o kung sino ang nasa chat, bago ka magpadala. Mananatiling na-verify ang mga taong minarkahan mo bilang na-verify.
 
 Ito ay sa app sa telepono. Walang memorya ng chat ang web app.
 

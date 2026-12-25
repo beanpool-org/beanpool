@@ -2,9 +2,9 @@
 slug: the-pulse
 title: Mwenendo
 summary: Kile ambacho majirani wako hutengeneza na kushiriki kwingine, katika mlisho mmoja.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Viungo ambavyo majirani wametengeneza au kushiriki, katika mlisho mmoja. Gusa kimoja kufungua.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## Ni nini
@@ -16,7 +16,7 @@ Pia upo kwenye **Nyumbani**, kama kadi ya **Mwenendo**, jirani akishiriki kitu n
 Mwenendo hukusanya kile ambacho wanachama wa jumuiya yako huchapisha kwenye tovuti nyingine: video, muziki, blogu, picha. Ni njia ya kugundua kile ambacho majirani wako wanatengeneza na kufanya.
 
 - **Majirani:** machapisho kutoka kwa chaneli za wanachama. Vitufe vilivyo juu huchagua mada, kama vile Chakula na kilimo au Ukarabati na utumiaji upya. **Yote** huonyesha kila kitu.
-- **Jifunze** (programu ya simu): video kuhusu jinsi BeanPool inavyofanya kazi, na tafakari fupi ya kila siku. Tazama "Sehemu ya Jifunze". Kwenye programu ya wavuti ziko kwenye mlisho, na **Jinsi inavyofanya kazi** juu kabisa huonyesha hizo pekee.
+- **Jinsi inavyofanya kazi:** video kuhusu jinsi BeanPool inavyofanya kazi. Tazama "Video: Jinsi inavyofanya". Kwenye simu zina sehemu yake yenyewe; kwenye programu ya wavuti ziko kwenye mlisho pia, na **Jinsi inavyofanya kazi** juu kabisa huonyesha hizo pekee.
 
 Vuta chini ili kuonyesha upya. Kwenye programu ya wavuti, gusa 🔄 juu kabisa badala yake.
 
@@ -36,7 +36,7 @@ Daima unaweza kufungua video kwenye YouTube badala yake: gusa kichwa, au **Fungu
 
 ## Kitu kikiwa kibaya kwenye chapisho
 
-- **Chapisho la mtu mwingine:** gusa bendera, chagua kwa nini (**Takataka au ulaghai**, **Maudhui ya kuudhi**, **Tangazo linalopotosha**, **Usalama wa mtoto** au **Nyingine**) na uguse **Wasilisha ripoti** (**Wasilisha Ripoti** kwenye programu ya wavuti). Watu wanaoendesha seva ya jumuiya yako wataitazama.
+- **Chapisho la mtu mwingine:** gusa bendera, chagua kwa nini (**Takataka au ulaghai**, **Maudhui ya kuudhi**, **Tangazo linalopotosha**, **Usalama wa mtoto** au **Nyingine**) na uguse **Wasilisha ripoti**. Watu wanaoendesha seva ya jumuiya yako wataitazama.
 - **Chapisho lako mwenyewe:** gusa **Ficha**, kisha **Ficha kwenye mlisho**. Huondoka kwenye Mwenendo kwa kila mtu. Chapisho lililofichwa haliwezi kurudishwa. Kwenye programu ya wavuti unaweza pia kugusa **Futa**, kisha **Futa kabisa**, ili kuondoa chapisho lako kabisa.
 
 Huwezi kuficha chapisho la mtu mwingine kwa ajili yako mwenyewe tu.

@@ -3,7 +3,7 @@ slug: the-bean
 title: Gabay na ito
 summary: Saan mahahanap ang gabay na ito, paano ito hahanapin, at paano ito nananatiling bago.
 related: getting-help, how-it-works, faq, whats-new, the-top-bar
-source-hash: 3f81c6f1fb085719
+source-hash: fc0b1af21e32d730
 ---
 
 ## Pagbubukas nito
@@ -17,14 +17,14 @@ Sa web app, nasa parehong lugar ito: **Mga Setting**, pagkatapos ay **Tulong at 
 
 ## Kung ano ang nasa loob nito
 
-- **Iyong komunidad:** ang pangalan nito (ang address nito sa web app), at kung maabot ang server nito sa ngayon. Sa telepono, sa ilalim nito, **Your communities**: i-tap ang isa upang lumipat dito, o i-tap ang **Magdagdag ng komunidad**. Ang **Pandaigdigang komunidad** ay palaging isa sa mga hanay, na may ikalawang linya na nagsasabi kung miyembro ka, kung maaari kang sumali rito, o kung bakit hindi ito magagamit sa ngayon. Tingnan ang "Mahigit sa isang komunidad".
+- **Iyong komunidad:** ang pangalan nito (ang address nito sa web app), at kung maabot ang server nito sa ngayon. Sa telepono, sa ilalim nito, **Iyong mga komunidad**: i-tap ang isa upang lumipat dito, o i-tap ang **Magdagdag ng komunidad**. Ipinapakita ng maliit na numero sa tabi ng isa kung ilang hindi pa nababasang mensahe ang naghihintay doon, ayon sa huling narinig ng iyong telepono. Ang **Pandaigdigang komunidad** ay palaging isa sa mga hanay, na may ikalawang linya na nagsasabi kung miyembro ka, kung maaari kang sumali rito, o kung bakit hindi ito magagamit sa ngayon. Tingnan ang "Mahigit sa isang komunidad".
 - **Mga Gabay:** kung paano gumagana ang BeanPool, ang mga alituntunin at kung paano ginagawa ang mga desisyon, at mga karaniwang tanong.
-- **Paano gamitin ang app:** isang maikling pahina para sa bawat gawain, na nakapangkat ayon sa ayos ng app: Pagsisimula, Merkado, Mapa, Usapan, Balita, Komun, Talaan at Mga Setting at kaligtasan.
+- **Paano gamitin ang app:** isang maikling pahina para sa bawat gawain, na nakapangkat ayon sa ayos ng app: Pagsisimula, Merkado, Mapa, Usapan, Pulse, Komun, Talaan at Mga Setting at kaligtasan.
 - **Ang proyekto ng BeanPool:** kung ano ang bago sa bersyong ito, at isang link patungo sa website na beanpool.org (sa telepono, na may button na **Ibahagi** upang ipadala ito sa isang kaibigan).
 
 ## Paghahanap
 
-Itipa ang isa o dalawang salita sa **Maghanap sa gabay** (sa itaas sa web app; sa ilalim ng **Your communities** sa telepono). Ipinapakita nito ang bawat pahina na naglalaman ng lahat ng iyong mga salita. Gumagana ito nang walang koneksyon.
+I-type ang isa o dalawang salita sa **Maghanap sa gabay** (sa itaas sa web app; sa ilalim ng **Iyong mga komunidad** sa telepono). Ipinapakita nito ang mga pahinang may iyong mga salita. Hindi kailangang tumugma ang maliliit na salita gaya ng "paano", "ba" o "ang", kaya maaari mong i-type ang tanong sa paraang itatanong mo ito. Gumagana ito nang walang koneksyon.
 
 - Gumagana ang maiikling salita: nahahanap ng "bot" ang "boto" at "pagboto".
 - Kung walang lumabas, sumubok ng isang mas simpleng salita, tulad ng "regalo", "larawan" o "i-block".
@@ -37,4 +37,4 @@ Ang parehong gabay ay nasa website sa beanpool.org/guide.
 
 ## Mga Video
 
-Maaaring magpakita ang ilang pahina ng **Panoorin:** at ang pangalan ng isang video. Lumalabas lamang ang link na iyon kapag gumawa ang BeanPool ng video para sa pahinang iyon at mayroon nito ang iyong komunidad sa Balita, sa ilalim ng **Alamin** (**Paano ito gumagana** sa web app). Ang mga video na idinaragdag ng mga miyembro sa Alamin ay hindi kailanman lumalabas sa isang pahina ng gabay. Kumpleto ang bawat pahina kahit walang video.
+Maaaring magpakita ang ilang pahina ng **Panoorin:** at ang pangalan ng isang video. Lumalabas lamang ang link na iyon kapag gumawa ang BeanPool ng video para sa pahinang iyon at mayroon nito ang iyong komunidad sa Pulse, sa ilalim ng **Paano ito gumagana**. Ang mga video na idinaragdag doon ng mga miyembro ay hindi kailanman lumalabas sa isang pahina ng gabay. Kumpleto ang bawat pahina kahit walang video.

@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Munggo at pandaigdigang komunidad
 summary: Para saan ang pandaigdigang komunidad, isang komunidad sa marami, at ano ang makikita roon: ang marker na 🏘️ Komunidad, ang halimbawang komunidad na Example Valley, bakit naghihintay ang Munggo roon, at paano magsimula o humanap ng lokal na komunidad.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: fc6f598d1fa0bb26
+source-hash: 55de617338c84bd8
 ---
 
 ## Para saan ang pandaigdigang komunidad
@@ -55,7 +55,7 @@ Ipinapakita ng mga screen na may marker ang **Lambak ng Halimbawa**: isang katha
 
 - **Talaan:** isang halimbawang miyembro na may 85 munggo, puwang para gumastos hanggang sa −200, isang trust badge, at ilang kamakailang kalakalan, tulad ng tinapay, isang oras ng paghahalaman at ilang punla.
 - **Komun:** ang Example Valley Bakery, isang negosyo na pinangangalagaan ng mga miyembro nito, at isang Desisyon: isang compost bay, na binayaran mula sa pinagsasaluhang munggo ng Komun.
-- **Aking mga Deal,** sa Merkado: tatlong halimbawang deal: isa na naghihintay sa iyo, isa kung saan ligtas na nakatabi ang munggo, at isa na tapos na.
+- **Mga kasunduan mo,** sa Merkado: tatlong halimbawang deal: isa na naghihintay sa iyo, isa kung saan ligtas na nakatabi ang munggo, at isa na tapos na.
 
 Walang sinuman sa Example Valley ang may pangalan. Makikita mo ang "isang kapitbahay", "ang Komun" o "ang Example Valley Bakery". Walang totoo rito, at wala rito ang sa iyo.
 
@@ -88,12 +88,14 @@ Tumatakbo ang isang lokal na komunidad sa sarili nitong maliit na server, na ina
 - **Ano ang gastos nito:** isang reserbang computer na nananatiling bukas sa bahay, o isang maliit na inupahang server para sa ilang dolyar bawat buwan. Libre ang software.
 - **Sino ang nagpapatakbo nito:** ikaw, sa sarili mong makina o sa inupahan mo. Hindi nito kailangan ang beanpool.org: maaari itong magkaroon ng sarili nitong web address.
 - **Ano ang iyong inaako:** ang mga ulat mula sa iyong mga miyembro ay dumarating sa iyo. Ang data ng komunidad ay sa iyo upang i-back up, gamit ang isang recovery code. Magpanatili ng dalawang may-ari, at panatilihing bukas at napapanahon ang server.
-- **Kung ano ang hindi mo kailanman nakikita:** ang mga chat ng iyong mga miyembro sa isang tao. Naka-lock ang mga ito upang hindi mabasa ng server ang mga ito.
+- **Kung ano ang hindi mo kailanman nakikita:** ang mga chat ng iyong mga miyembro sa isang tao. Naka-lock ang mga ito upang hindi mabasa ng server ang mga ito. Ang tanging eksepsiyon: ang miyembrong nag-uulat ng isang mensahe ay iniaabot sa iyo ang mensaheng iyon.
 - **Gaano katagal:** mga kalahating oras, para sa isang taong marunong sumunod sa mga tagubilin.
+
+Kung may ibang tao na malapit sa iyo na tutulong, sinasabi ng card na **Hanapin ang iyong komunidad** sa Home kung ilan, kapag 3 o higit pa na sila, at pinagkakaugnay kayo ng isang circle ng lugar: tingnan ang "Paghahanap ng kalapit na komunidad".
 
 Upang magsimula, i-tap ang **Magsimula ng komunidad** sa anumang sheet ng **Bakit ito nasa lokal na komunidad**, o, sa telepono, sa card ng **Hanapin ang iyong komunidad** sa Home. Nagpapakita ito ng tatlong paraan upang magpatakbo ng isa: isang reserbang computer sa bahay, isang maliit na inupahang server, o paghingi ng tulong sa pandaigdigang komunidad. Kinokopya ng **Kopyahin ang mga detalye ng aking komunidad** ang pangalan ng iyong komunidad, lokasyon at kung paano ka maaabot ng mga tao, upang i-paste sa mga setting ng iyong bagong server.
 
-Ang mga hakbang ay nasa "Unang beses na pag-setup", sa gabay para sa mga taong nagpapatakbo ng komunidad, sa beanpool.org. Kapag bukas na ang iyong server, iki-claim mo ito gamit ang iyong telepono: itapat ang camera ng telepono sa QR code na ipinapakita ng iyong server, o sa BeanPool i-tap ang **Mag-set up ng bagong server ng komunidad** (sa **Maghanap ng komunidad** o **Magsimula ng komunidad**), pagkatapos ay **I-scan ang code**. Tutulungan ka ng Mga Setting na pangalanan ang iyong komunidad, magdagdag ng pangalawang may-ari at gawin ang iyong mga unang imbitasyon. Itakda rin ang lokasyon ng iyong komunidad sa Mga Setting, upang mahanap ito ng mga taong malapit sa iyo.
+Ang mga hakbang ay nasa "Unang beses na pag-setup", sa gabay para sa mga taong nagpapatakbo ng komunidad, sa beanpool.org. Kapag bukas na ang iyong server, iki-claim mo ito gamit ang iyong telepono: itapat ang camera ng telepono sa QR code na ipinapakita ng iyong server, o sa BeanPool i-tap ang bean sa itaas, pagkatapos ay **Mag-set up ng bagong server ng komunidad**, pagkatapos ay **I-scan ang code**. Sa teleponong wala pang account, i-tap ang **Iba pang paraan para makapasok ›** sa unang screen, pagkatapos ay **I-claim ang server na in-install mo**. Pagkatapos ay buksan ang Mga Setting: kumpirmahin ang mga pangunahing setting ng iyong komunidad, gumawa ng recovery code, magdagdag ng pangalawang may-ari at imbitahin ang iyong mga unang miyembro. Itakda rin ang lokasyon ng iyong komunidad sa Mga Setting, upang mahanap ito ng mga taong malapit sa iyo.
 
 ## Sumali sa isa na malapit sa iyo
 

@@ -440,7 +440,10 @@ test('draftCli with empty --langs falls back to scanning all catalog languages i
     try {
         const rc = await draftCli(['--report', '--langs', '']);
         assert.equal(rc, 0);
-        assert.ok(!output.includes('across 0 languages'));
+        // Count the languages the report scanned (one "<lang>:" block each), not the summary's "across N languages":
+        // that N counts languages with work left, which is rightly 0 once every language is drafted (26 Dec 2026).
+        const scanned = output.match(/^[a-z]{2,3}(?:-[A-Za-z]+)?:$/gm) ?? [];
+        assert.ok(scanned.length > 1, `scanned ${scanned.length} languages`);
     } finally {
         console.log = origLog;
     }

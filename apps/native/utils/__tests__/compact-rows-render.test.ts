@@ -72,9 +72,12 @@ import { darkColors, lightColors } from '../../constants/colors';
 
 const ME = 'me';
 const DAY = 86_400_000;
+// "Closes in 11d" counts days on the calendar (closing-days.ts), so the close sits at noon eleven dates ahead: now + 11 days
+// + 1 hour read as 12 days whenever the run fell in the last hour before midnight (CI at 23:xx UTC, 26 Dec 2026).
+const elevenDaysAtNoon = () => { const d = new Date(); d.setDate(d.getDate() + 11); d.setHours(12, 0, 0, 0); return d.toISOString(); };
 const poll = (extra: Record<string, unknown> = {}) => ({
     id: 'poll-1', type: 'poll', status: 'active', title: 'What would make trading on BeanPool easier for you?', author_pubkey: ME,
-    author_callsign: 'Ana', poll_closes_at: new Date(Date.now() + 11 * DAY + 3_600_000).toISOString(), poll_open_vote: 1, totalVotes: 4,
+    author_callsign: 'Ana', poll_closes_at: elevenDaysAtNoon(), poll_open_vote: 1, totalVotes: 4,
     pollOptions: [{ id: 'o1', text: 'Better matches between offers and needs', votes: 3 }, { id: 'o2', text: 'More events', votes: 1 }],
     pinnedAt: new Date(Date.now() - 60_000).toISOString(), pinnedUntil: new Date(Date.now() + 2 * DAY).toISOString(),
     ...extra,

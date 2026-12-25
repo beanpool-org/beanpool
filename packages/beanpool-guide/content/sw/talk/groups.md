@@ -4,7 +4,7 @@ title: Vikundi
 summary: Vikundi vyako na soga zao, kuzungumza ndani yake, kuanzisha kikundi, kualika watu, kujiunga kwa mwaliko, na kura za kikundi.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Vikundi vyako na soga zao. Anzisha kikundi, alika watu, au fungua ili kuzungumza na kupiga kura pamoja.
-source-hash: 7669768827172c66
+source-hash: 93d0257be9c09b36
 ---
 
 ## Kikundi ni nini
@@ -20,6 +20,7 @@ Gusa **Gumzo**, kisha **Vikundi**. Kila kikundi ulimo kimeorodheshwa hapo, ujumb
 - Nambari iliyo kwenye **Vikundi** juu inahesabu jumbe zako ambazo hazijasomwa, isipokuwa katika gumzo ulizozinyamazisha.
 - Gusa kikundi ili kufungua gumzo lake. Hiyo inakiweka alama kimesomwa.
 - Vuta orodha chini ili kuiburudisha.
+- Kwenye simu, vikundi ulimo katika jumuiya nyingine ulizojiunga nazo kwenye simu hiyo vinaorodheshwa hapa pia, kila kimoja kikiwa na jina la jumuiya yake chini ya jina la kikundi. Gusa kimoja ili kukisoma na kuandika ndani yake: simu yako inabaki ilipo, na unachoandika kinakwenda kwenye jumuiya hiyo. Picha na jumbe zake za sauti zinaweza kuonekana na kusikilizwa hapo pia. Ili kutuma moja, kuwaalika watu au kufungua ukurasa wa kikundi, gusa **⋮**, kisha **Fungua Riverside ›** (pamoja na jina la jumuiya hiyo). Ili kuondoka kwenye kikundi, gusa **⋮**, kisha **Ondoka Kwenye Kikundi**. Gumzo za matukio unazoweza kusoma huko zinaorodheshwa pia: tazama "Soga ya tukio". Miradi na biashara zao za pamoja hazimo kwenye orodha hii.
 
 Kwenye simu, **Mali za Pamoja** huonyesha **Yako** juu ya **Vikundi**: kwanza biashara za kijamii na miradi unayosimamia (pamoja na kitufe cha **Dhibiti** ili kuziendesha), kisha vikundi ulimo, vinavyofungua gumzo hizohizo.
 

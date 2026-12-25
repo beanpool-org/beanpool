@@ -60,7 +60,7 @@ Batas kreditmu bertumbuh seiring **kepercayaanmu**:
 Seberapa banyak batas kreditmu yang dapat kamu gunakan bergantung pada Penawaranmu.
 
 - Penawaran pertamamu membuka semua yang dijamin orang lain untukmu (jaminan, hadiah batas kredit, batas dasar yang diketahui), dan semua itu tetap terbuka: menurunkan Penawaran itu nanti tidak menutupnya. Lihat "Kredit dari orang lain".
-- Yang kamu peroleh lewat transaksi terbuka bersama Penawaran aktifmu, secara bertahap: 1 Penawaran aktif membuka 200 pertama darinya, 2 membuka 500, 3 membuka 1.000, 4 membuka 1.500, dan 5 membuka 2.000. Tanpa Penawaran aktif, tidak ada bagian darinya yang terbuka.
+- Apa yang kamu peroleh dari bertransaksi terbuka bersama Penawaran aktifmu, secara bertahap: 1 Penawaran aktif membuka 200 pertama, 2 membuka 500, 3 membuka 1.000, 4 membuka 1.500, dan 5 membuka 2.000. Tanpa Penawaran aktif, tidak ada bagian yang terbuka.
 
 Jika kamu menurunkan Penawaran saat kamu berada di bawah nol, kredit yang kamu peroleh mungkin menutupi lebih sedikit daripada utangmu. Maka kamu tidak dapat berbelanja lebih banyak sampai kamu kembali berada dalam batasmu. Kamu tetap bisa memperoleh kacang, dan tidak ada yang diambil darimu.
 

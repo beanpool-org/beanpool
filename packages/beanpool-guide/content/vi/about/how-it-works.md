@@ -60,7 +60,7 @@ Hạn mức tín dụng của bạn tăng lên cùng với mức **uy tín** c�
 Bạn dùng được bao nhiêu trong hạn mức tín dụng của mình phụ thuộc vào các Lời đề nghị của bạn.
 
 - Lời đề nghị đầu tiên của bạn mở toàn bộ phần có người đứng ra bảo đảm cho bạn (lời bảo lãnh, quà tặng hạn mức tín dụng, mức sàn quy định), và phần đó luôn mở: sau này gỡ Lời đề nghị đó xuống cũng không làm nó đóng lại. Xem "Tín dụng người khác cấp".
-- Phần bạn kiếm được qua giao dịch mở ra theo các Lời đề nghị đang đăng của bạn, theo từng bước: 1 Lời đề nghị đang đăng mở 200 đầu tiên trong đó, 2 mở 500, 3 mở 1.000, 4 mở 1.500 và 5 mở 2.000. Không có Lời đề nghị nào đang đăng thì không phần nào trong đó được mở.
+- Phần bạn kiếm được qua giao dịch mở theo các Lời đề nghị đang đăng của bạn, theo từng bước: 1 Lời đề nghị đang đăng mở 200 đầu tiên trong đó, 2 mở 500, 3 mở 1.000, 4 mở 1.500 và 5 mở 2.000. Không có Lời đề nghị nào đang đăng thì không phần nào trong đó được mở.
 
 Nếu bạn gỡ bớt Lời đề nghị trong khi đang ở dưới mức 0, phần tín dụng bạn kiếm được có thể ít hơn số bạn đang nợ. Khi đó bạn không thể chi thêm cho đến khi quay lại trong giới hạn của mình. Bạn vẫn có thể nhận thêm Đậu, và không có gì bị lấy đi từ bạn.
 

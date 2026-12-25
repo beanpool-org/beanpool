@@ -1480,7 +1480,7 @@
   "Permanently Delete Account": "Hapus Akun Secara Permanen",
   "Permanently Delete Account & Node Data": "Hapus Permanen Akun & Data Node",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "Membersihkan akunmu dari node komunitas ini secara permanen. Membatalkan postingan aktif, menghapus token push, dan menyelesaikan saldomu dengan Sarana Bersama. Kuncimu dihapus dari browser ini kecuali komunitas lain yang dibuka oleh aplikasi web ini masih memilikimu. Aplikasi ponsel, dan alamat web komunitas lain, tetap menyimpan salinan mereka sendiri.",
-  "Phone app push notification settings": "Pengaturan notifikasi push aplikasi ponsel",
+  "Control push alerts by category": "Atur pemberitahuan push berdasarkan kategori",
   "Phone, email, or WhatsApp": "Telepon, email, atau WhatsApp",
   "Photo failed to load": "Foto gagal dimuat",
   "Photo message": "Pesan foto",

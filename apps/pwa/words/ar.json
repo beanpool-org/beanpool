@@ -1595,7 +1595,7 @@
   "Permanently Delete Account": "حذف الحساب نهائيًا",
   "Permanently Delete Account & Node Data": "حذف الحساب وبيانات الخادم نهائيًا",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "يحذف حسابك نهائيًا من خادم هذا المجتمع. يلغي المنشورات النشطة، ويمسح رموز الإشعارات، ويسوي رصيدك مع صندوق المشاع. يغادر مفتاحك هذا المتصفح ما لم يكن هناك مجتمع آخر يفتحه تطبيق الويب هذا لا يزال يضمك. يحتفظ تطبيق الهاتف وعناوين الويب للمجتمعات الأخرى بنسخهم الخاصة.",
-  "Phone app push notification settings": "إعدادات إشعارات تطبيق الهاتف",
+  "Control push alerts by category": "التحكم في الإشعارات الفورية حسب الفئة",
   "Phone, email, or WhatsApp": "الهاتف أو البريد الإلكتروني أو واتساب",
   "Photo failed to load": "فشل تحميل الصورة",
   "Photo message": "رسالة صورة",

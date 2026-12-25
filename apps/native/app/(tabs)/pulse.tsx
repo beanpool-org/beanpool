@@ -117,6 +117,8 @@ export default function PulseScreen() {
     const [refreshing, setRefreshing] = useState(false);
     const [loadingMore, setLoadingMore] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    // Load more that didn't come back: said at the foot of the list with Retry, never only logged (sweep S14, as the web).
+    const [moreFailed, setMoreFailed] = useState(false);
     const [hasLocalLane, setHasLocalLane] = useState(false);
 
     // Client-side split is a prototype shortcut — see isOfficialSource(). Production
@@ -175,6 +177,8 @@ export default function PulseScreen() {
 
             setItems(pulseItemsOf(res));
             setNextCursor(res.nextCursor);
+            // A read that came back is the list now: an earlier Load more's failure is not said under it (as the web's).
+            setMoreFailed(false);
         } catch (e: any) {
             if (activeCategoryRef.current === category && activeLaneRef.current === currentLane) {
                 // utils/pulse.ts writes English (it signs requests): its sentences are translated here.
@@ -200,6 +204,7 @@ export default function PulseScreen() {
     const handleLoadMore = async () => {
         if (loadingMore || !nextCursor || loading || refreshing) return;
         setLoadingMore(true);
+        setMoreFailed(false);
 
         const fetchCat = lane === 'learn'
             ? 'learn'
@@ -219,6 +224,7 @@ export default function PulseScreen() {
             setNextCursor(res.nextCursor);
         } catch (e: any) {
             console.warn('[PulseScreen] Failed to load more items:', e);
+            if (activeCategoryRef.current === selectedCategory && activeLaneRef.current === lane) setMoreFailed(true);
         } finally {
             setLoadingMore(false);
         }
@@ -227,8 +233,11 @@ export default function PulseScreen() {
     const handleSelectCategory = (cat: ChannelCategory | 'all') => {
         if (cat === selectedCategory) return;
         void Haptics.selectionAsync().catch(() => {});
+        setMoreFailed(false);
         setSelectedCategory(cat);
     };
+    // Another lane reads its own pages: an earlier lane's failed Load more is not said under it.
+    useEffect(() => { setMoreFailed(false); }, [lane]);
 
     const handleReport = async (item: PulseFeedItem, reason: string) => {
         await reportPulseItem(item, reason, identity);
@@ -365,6 +374,16 @@ export default function PulseScreen() {
     };
 
     const renderFooter = () => {
+        if (!loadingMore && moreFailed) {
+            return (
+                <View style={styles.errorBox} accessibilityRole="alert" testID="pulse-more-failed">
+                    <Text style={styles.errorText}>{t("Couldn't load more posts.")}</Text>
+                    <Pressable onPress={() => void handleLoadMore()} style={styles.retryBtn} accessibilityRole="button">
+                        <Text style={styles.retryBtnText}>{t('Retry')}</Text>
+                    </Pressable>
+                </View>
+            );
+        }
         if (!loadingMore) return null;
         return (
             <View style={styles.footerLoader}>
@@ -589,7 +608,10 @@ export default function PulseScreen() {
                     }
                     onViewableItemsChanged={handleViewableItemsChanged}
                     viewabilityConfig={viewabilityConfig}
-                    onEndReached={handleLoadMore}
+                    // After a page that didn't come back, Retry is the one way to ask again: the footer's height changes when
+                    // the failure line shows, and the list calls this again at once, which put the spinner back and sent
+                    // request after request while the member was still at the end (review of #3462).
+                    onEndReached={() => { if (!moreFailed) void handleLoadMore(); }}
                     onEndReachedThreshold={0.3}
                     ListEmptyComponent={renderEmptyState}
                     ListFooterComponent={renderFooter}

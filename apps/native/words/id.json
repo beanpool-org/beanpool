@@ -856,7 +856,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Anda adalah Penerima. Penuhi kesepakatan sesuai perjanjian, lalu minta Pembayar melepaskan kredit Anda. Anda akan menerima jumlah bersih setelah dipotong biaya transaksi 1,5% {owned} (disimpan untuk menyeimbangkan pool).",
   "(100% community owned)": "(100% milik komunitas)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Catatan: Jika postingan ini masih terlihat di sini, Anda belum menerima kredit Anda.",
-  "Failed to start chat.": "Gagal memulai obrolan.",
   "💬 Message {name}": "💬 Kirim pesan ke {name}",
   "Cancels the transaction and returns the post to the market": "Membatalkan transaksi dan mengembalikan postingan ke pasar",
   "Cancel Transaction": "Batalkan Transaksi",

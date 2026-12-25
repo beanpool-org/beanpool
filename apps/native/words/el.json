@@ -904,7 +904,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Είστε ο Δικαιούχος. Εκπληρώστε τους όρους ακριβώς όπως συμφωνήθηκαν και ζητήστε από τον Πληρωτή να αποδεσμεύσει τις πιστώσεις σας. Θα λάβετε το καθαρό ποσό μείον τέλος συναλλαγής 1.5% {owned} (παρακρατείται για την εξισορρόπηση του κοινού ταμείου).",
   "(100% community owned)": "(100% ιδιοκτησία της κοινότητας)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Σημείωση: Εάν αυτή η ανάρτηση παραμένει ορατή εδώ, δεν έχετε λάβει ακόμη τις πιστώσεις σας.",
-  "Failed to start chat.": "Αποτυχία έναρξης συνομιλίας.",
   "💬 Message {name}": "💬 Μήνυμα σε {name}",
   "Cancels the transaction and returns the post to the market": "Ακυρώνει τη συναλλαγή και επιστρέφει την ανάρτηση στην αγορά",
   "Cancel Transaction": "Ακύρωση συναλλαγής",

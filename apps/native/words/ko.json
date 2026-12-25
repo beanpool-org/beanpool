@@ -855,7 +855,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "수령자이신가요? 약속대로 이행한 후 지불자에게 크레딧 지급을 요청하세요. 거래 수수료 1.5%{owned}를 제외한 순 금액을 받게 돼요(풀의 균형을 맞추기 위해 적립됨).",
   "(100% community owned)": "(100% 커뮤니티 소유)",
   "Note: If this post is still visible here, you have not yet received your credits.": "참고: 이 게시물이 여기에 계속 보인다면 아직 크레딧을 받지 못한 상태예요.",
-  "Failed to start chat.": "대화를 시작하지 못했어요.",
   "💬 Message {name}": "💬 {name}님에게 메시지 보내기",
   "Cancels the transaction and returns the post to the market": "거래를 취소하고 게시물을 다시 장터로 돌려놓습니다",
   "Cancel Transaction": "거래 취소",

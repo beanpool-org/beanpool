@@ -906,7 +906,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "आप प्राप्तकर्ता हैं। सहमत शर्तों को पूरी तरह निभाएँ, फिर भुगतानकर्ता से अपने क्रेडिट जारी करने को कहें। आपको 1.5% लेनदेन शुल्क {owned} घटाकर शुद्ध राशि प्राप्त होगी (पूल के संतुलन के लिए रखी गई)।",
   "(100% community owned)": "(100% सामुदायिक स्वामित्व)",
   "Note: If this post is still visible here, you have not yet received your credits.": "नोट: यदि यह पोस्ट अभी भी यहाँ दिख रही है, तो आपको अभी तक अपने क्रेडिट नहीं मिले हैं।",
-  "Failed to start chat.": "चैट शुरू करने में विफल।",
   "💬 Message {name}": "💬 {name} को संदेश भेजें",
   "Cancels the transaction and returns the post to the market": "लेनदेन रद्द करता है और पोस्ट को बाज़ार में लौटाता है",
   "Cancel Transaction": "लेनदेन रद्द करें",

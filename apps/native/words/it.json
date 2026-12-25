@@ -904,7 +904,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Sei il Fornitore. Rispetta gli accordi concordati, poi chiedi all'Acquirente di sbloccare i tuoi crediti. Riceverai l'importo netto meno la commissione dell'1,5% {owned} (trattenuta a favore del fondo comune).",
   "(100% community owned)": "(100% di proprietà della comunità)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Nota: se questo annuncio è ancora visibile qui, non hai ancora ricevuto i tuoi crediti.",
-  "Failed to start chat.": "Impossibile avviare la chat.",
   "💬 Message {name}": "💬 Invia messaggio a {name}",
   "Cancels the transaction and returns the post to the market": "Annulla la transazione e ripristina l'annuncio nel mercato",
   "Cancel Transaction": "Annulla transazione",

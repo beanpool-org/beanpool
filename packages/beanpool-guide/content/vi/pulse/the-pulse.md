@@ -2,9 +2,9 @@
 slug: the-pulse
 title: Nhịp đập
 summary: Những gì hàng xóm chia sẻ ở nơi khác, tập hợp trong một bảng tin duy nhất.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Liên kết hàng xóm tạo hoặc chia sẻ, trong một bảng tin. Nhấn vào một mục để mở.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## Nhịp đập là gì
@@ -16,7 +16,7 @@ Nó cũng có trên **Trang chủ**, dưới dạng thẻ **Nhịp đập**, khi
 Nhịp đập tập hợp những gì các thành viên trong cộng đồng của bạn đăng trên các trang web khác: video, âm nhạc, blog, ảnh. Đây là một cách để tìm hiểu những gì hàng xóm của bạn sáng tạo và thực hiện.
 
 - **Hàng xóm:** các bài đăng từ các kênh của thành viên. Các nút dọc theo phía trên cùng để chọn một chủ đề, chẳng hạn như Thực phẩm & trồng trọt hoặc Sửa chữa & tái sử dụng. **Tất cả** hiển thị mọi thứ.
-- **Tìm hiểu** (ứng dụng điện thoại): các video về cách BeanPool hoạt động, và một chiêm nghiệm ngắn mỗi ngày. Xem "Mục Tìm hiểu". Trong ứng dụng web, chúng nằm trong bảng tin, và **Cách thức hoạt động** ở dọc trên cùng chỉ hiển thị các video đó.
+- **Cách thức hoạt động:** các video về cách BeanPool hoạt động. Xem "Video cách thức hoạt động". Trên điện thoại, chúng có một mục riêng; trong ứng dụng web, chúng cũng nằm trong bảng tin, và **Cách thức hoạt động** ở dọc trên cùng chỉ hiển thị các video đó.
 
 Kéo xuống để làm mới. Trong ứng dụng web, hãy nhấn vào 🔄 ở trên cùng để thay thế.
 
@@ -36,7 +36,7 @@ Bạn luôn có thể mở video trên YouTube để thay thế: nhấn vào ti�
 
 ## Có vấn đề với một bài đăng
 
-- **Bài đăng của người khác:** nhấn vào lá cờ, chọn lý do (**Spam hoặc lừa đảo**, **Nội dung phản cảm**, **Bài đăng gây hiểu lầm**, **An toàn cho trẻ em** hoặc **Khác**) và nhấn **Gửi báo cáo** (**Gửi báo cáo** trong ứng dụng web). Những người vận hành máy chủ cộng đồng của bạn sẽ xem xét nó.
+- **Bài đăng của người khác:** nhấn vào lá cờ, chọn lý do (**Spam hoặc lừa đảo**, **Nội dung phản cảm**, **Bài đăng gây hiểu lầm**, **An toàn cho trẻ em** hoặc **Khác**) và nhấn **Gửi báo cáo**. Những người vận hành máy chủ cộng đồng của bạn sẽ xem xét nó.
 - **Bài đăng của chính bạn:** nhấn **Ẩn**, sau đó nhấn **Ẩn khỏi bảng tin**. Bài đăng sẽ rời khỏi Nhịp đập đối với tất cả mọi người. Một bài đăng đã ẩn không thể khôi phục lại. Trong ứng dụng web, bạn cũng có thể nhấn **Xóa**, sau đó nhấn **Xóa vĩnh viễn**, để gỡ bỏ bài đăng của bạn mãi mãi.
 
 Bạn không thể ẩn bài đăng của người khác chỉ cho riêng bạn.

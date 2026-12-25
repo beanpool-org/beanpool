@@ -4,7 +4,7 @@ title: Khu vực bạn
 summary: Vị trí ước tính cộng đồng toàn cầu dùng để hiển thị các bài đăng ở gần bạn và cách đổi hoặc xóa.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: Vị trí ước tính để hiện tin đăng gần bạn. Đổi hoặc xóa tại đây; đây không phải địa chỉ chính xác.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## Khu vực của bạn là gì
@@ -19,6 +19,7 @@ Các cộng đồng khác của bạn không yêu cầu thông tin này. Một c
 
 - Mở Cài đặt: nhấn vào nút có biểu tượng các thanh trượt ở góc trên bên phải màn hình (trên màn hình máy tính rộng, đó là biểu tượng bánh răng ở thanh bên trái).
 - Dưới mục **Cài đặt ứng dụng**, nhấn **Khu vực của bạn**. Trên điện thoại, mục này nằm ngay dưới **Vị trí**.
+- Bạn cũng có thể vào mục này từ **Mọi người** → **Cộng đồng** khi chưa đặt khu vực, bằng cách nhấn **Thiết lập khu vực của bạn**.
 
 Mục này sẽ ghi **Khoảng 10 km quanh** cùng thị trấn bạn đã nhập, hoặc hai con số nếu bạn đã sử dụng vị trí của mình, hoặc **Chưa đặt**. Tên của thị trấn chỉ được lưu trên điện thoại hoặc trong trình duyệt nơi bạn đã nhập, vì vậy ở những nơi khác bạn sẽ thấy hai con số. Nếu ứng dụng không thể kết nối tới cộng đồng, hàng đó sẽ ghi **Không thể kiểm tra ngay bây giờ**.
 

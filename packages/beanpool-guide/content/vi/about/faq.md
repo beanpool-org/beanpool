@@ -2,8 +2,8 @@
 slug: faq
 title: Câu hỏi
 summary: Câu trả lời ngắn gọn cho những câu hỏi thành viên thường thắc mắc nhất.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
-source-hash: 7f3d3c20a35ef66a
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
+source-hash: 6a368d5a9317d6a0
 ---
 
 ## Ai vận hành cộng đồng của tôi?
@@ -24,11 +24,11 @@ Một món quà tặng cần hai điều kiện. Bạn phải hoàn thành một
 
 ## Tại sao tôi không thể chi tiêu xuống dưới mức 0?
 
-Có hai yếu tố quyết định bạn có thể chi tiêu xuống dưới mức 0 bao xa. Mức uy tín từ các giao dịch quyết định mức tối đa bạn từng có thể chạm tới. Các Lời đề nghị đang hoạt động quyết định bạn được phép dùng bao nhiêu trong số đó lúc này. Khi không có Lời đề nghị nào đang hoạt động, bạn hoàn toàn không thể xuống dưới mức 0. Hầu hết mọi người bắt đầu bằng cách bán: đăng một Lời đề nghị, và khi có người tiếp nhận, bạn nhận được Đậu và những điểm uy tín đầu tiên.
+Có hai yếu tố quyết định bạn có thể chi tiêu xuống dưới mức 0 bao xa. Hạn mức tín dụng của bạn quyết định mức tối đa bạn từng có thể chạm tới: mức uy tín bạn có được từ các giao dịch, và bất kỳ khoản tín dụng nào ai đó đã cấp cho bạn. Các Lời đề nghị của bạn quyết định bạn được phép dùng bao nhiêu trong số đó lúc này: Lời đề nghị đầu tiên của bạn mở vĩnh viễn khoản tín dụng mà ai đó đã cấp cho bạn, và các Lời đề nghị đang hoạt động mở phần bạn tự kiếm được. Cho đến khi bạn chia sẻ Lời đề nghị đầu tiên, bạn hoàn toàn không thể xuống dưới mức 0. Hầu hết mọi người bắt đầu bằng cách bán: đăng một Lời đề nghị, và khi có người tiếp nhận, bạn nhận được Đậu và những điểm uy tín đầu tiên.
 
 ## Huy hiệu của tôi ghi là Quản lý. Tại sao tôi có thể chi tiêu ít như vậy?
 
-Huy hiệu thể hiện mức uy tín của bạn. Những gì bạn có thể chi tiêu lúc này còn phụ thuộc vào việc bạn có bao nhiêu Lời đề nghị đang hoạt động. Bản thân các huy hiệu không bao giờ tự khóa hay mở khóa bất cứ điều gì.
+Huy hiệu thể hiện mức uy tín của bạn. Những gì bạn có thể chi tiêu lúc này còn phụ thuộc vào việc bạn có bao nhiêu Lời đề nghị đang hoạt động. Huy hiệu không bao giờ mở khóa bất cứ điều gì.
 
 ## Tôi có thể thay đổi phiếu bầu của mình không?
 
@@ -38,9 +38,9 @@ Huy hiệu thể hiện mức uy tín của bạn. Những gì bạn có thể c
 
 Đối với một Quyết định, ứng dụng chỉ hiển thị tổng số phiếu, và hiển thị phiếu bầu của chính bạn cho riêng bạn. Phiếu bầu của bạn được lưu trên máy chủ của cộng đồng bạn. Các chủ sở hữu và quản trị viên vận hành máy chủ có thể sao lưu các tệp tin của máy chủ, và có thể tra cứu tại đó. Một cuộc Thăm dò cũng là ẩn danh theo cách tương tự, trừ khi người bắt đầu cuộc thăm dò đặt nó thành **biểu quyết công khai**: khi đó các thành viên có thể thấy ai đã chọn gì. Cuộc thăm dò sẽ nêu rõ là loại nào trước khi bạn bỏ phiếu.
 
-## Các thành viên khác có thể thấy số dư của tôi không?
+## Ai có thể thấy số dư của tôi?
 
-Không. Các thành viên khác không bao giờ thấy số dư của bạn. Trên điện thoại, trong một cộng đồng có Đậu, họ chỉ thấy huy hiệu tin cậy của bạn và bạn đã thực hiện bao nhiêu giao dịch. Một giao dịch chỉ hiển thị cho hai người tham gia. Nếu cộng đồng bỏ phiếu về việc khai trừ bạn, các thành viên có quyền bỏ phiếu trong cuộc biểu quyết đó sẽ thấy số dư và bất kỳ khoản nợ nào của bạn, chỉ trong riêng cuộc bỏ phiếu đó. Các quản trị viên có thể thấy nhiều hơn trong một số trường hợp, và những lần xem đó đều được ghi lại trong nhật ký: xem "Quản trị viên có thể thấy gì".
+Bạn, và những người cấp tín dụng trong một cộng đồng có Đậu: các chủ sở hữu, quản trị viên và người bảo lãnh của cộng đồng đó. Họ thấy số dư và hạn mức tín dụng của bạn để có thể quyết định có cấp thêm cho bạn hay không, và mỗi lần xem đều được ghi lại. Các thành viên không cấp tín dụng thì không thấy số dư của bạn. Trên điện thoại, trong một cộng đồng có Đậu, họ thấy huy hiệu tin cậy của bạn và bạn đã thực hiện bao nhiêu giao dịch. Một giao dịch chỉ hiển thị cho hai người tham gia. Nếu cộng đồng bỏ phiếu về việc khai trừ bạn, các thành viên có quyền bỏ phiếu trong cuộc biểu quyết đó sẽ thấy số dư và bất kỳ khoản nợ nào của bạn, chỉ trong riêng cuộc bỏ phiếu đó. Các quản trị viên có thể thấy nhiều hơn trong một số trường hợp, và những lần xem đó đều được ghi lại trong nhật ký: xem "Quản trị viên có thể thấy gì".
 
 ## Tôi bị mất điện thoại. Tài khoản của tôi có bị mất không?
 
@@ -64,6 +64,10 @@ Nhấn **Tạo một cộng đồng** trong ứng dụng. Một cộng đồng v
 
 Có. Trên điện thoại, bạn có thể lưu nhiều cộng đồng và chuyển đổi qua lại giữa chúng, sử dụng cùng một danh tính trong mỗi cộng đồng. Trong ứng dụng web, mỗi cộng đồng mở ra tại địa chỉ riêng của nó. Mỗi cộng đồng có số Đậu, quy tắc và thành viên riêng.
 
+## Có ứng dụng cho máy tính không? Tôi có thể dùng BeanPool trên máy tính không?
+
+Không có ứng dụng cho máy tính. Để dùng BeanPool trên máy tính: mở địa chỉ cộng đồng của bạn trong trình duyệt; đó vẫn là cùng một tài khoản. Trong ứng dụng điện thoại, **Cài đặt** hiển thị địa chỉ dưới mục **Dùng BeanPool trên máy tính**, cùng nút **Sao chép** và **Chia sẻ**. Để đưa tài khoản của bạn sang, hãy nhấn **Liên kết thiết bị** trong **Cài đặt** của điện thoại. Xem "Dùng BeanPool trên trình duyệt web".
+
 ## Tôi có thể tham gia một cộng đồng khác mà ai cũng có thể tham gia không?
 
 Có, bằng chính tài khoản bạn đang có. Một số cộng đồng cho phép bất kỳ ai tham gia, giống như cộng đồng toàn cầu, và những người tại đó tự vận hành tại địa chỉ riêng của họ. Khi điện thoại của bạn kết nối đến một cộng đồng mà bạn chưa phải là thành viên, nó sẽ báo **Bạn chưa phải là thành viên ở đây** và đưa ra tùy chọn **Join ‹its name› with this account**. Bạn tham gia cộng đồng đó theo cách tương tự như cộng đồng toàn cầu: bằng 12 từ tiếng Anh đã có trên điện thoại của bạn, hoặc bằng phương thức đăng nhập nếu cộng đồng đó yêu cầu. Thao tác này hiển thị dưới tên riêng của cộng đồng đó, và địa chỉ của nó được hiển thị rõ ràng để bạn thấy bạn đang tham gia vào đâu. Chiếc khóa và 12 từ của bạn vẫn giữ nguyên, và không có gì thay đổi trong các cộng đồng khác của bạn. Một liên kết chỉ mở màn hình đó, và không ai tham gia cho đến khi bạn nhấn. Để hiển thị màn hình, điện thoại của bạn sẽ hỏi cộng đồng đó về tên của nó và liệu nó có cho phép tham gia hay không, vì vậy người vận hành địa chỉ đó có thể thấy có người đã mở liên kết (không có thông tin nào về tài khoản của bạn được gửi đi).
@@ -78,4 +82,4 @@ Bạn có thể xóa tài khoản của mình trong Cài đặt. Trước tiên 
 
 ## Có điều gì đó không đúng hoặc có thể làm tốt hơn. Tôi nên phản ánh với ai?
 
-Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong ứng dụng web, đoạn chat riêng với một người cũng có nút **Báo cáo**. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem "Báo cáo vấn đề". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org.
+Đối với các vấn đề với một người hoặc một giao dịch, hãy trao đổi với các quản trị viên của cộng đồng bạn. Để báo cáo một bài đăng, một sự kiện hoặc một bài viết trên Nhịp đập, hãy nhấn vào biểu tượng lá cờ **🚩 Báo cáo** của nó (trên điện thoại, nút của bài đăng ghi **Báo cáo bài đăng**). Trong đoạn chat của một nhóm, nhấn vào một tin nhắn rồi nhấn lá cờ để báo cáo tin nhắn đó (trong ứng dụng web, là nút **Báo cáo** bên dưới tin nhắn). Trong ứng dụng web, đoạn chat riêng với một người cũng có nút **Báo cáo**. Các quản trị viên của cộng đồng bạn sẽ được thông báo. Hãy chọn **An toàn cho trẻ em** nếu một đứa trẻ có thể gặp nguy hiểm. Xem "Báo cáo vấn đề". Đối với các ý tưởng đóng góp về chính ứng dụng, hãy truy cập beanpool.org.

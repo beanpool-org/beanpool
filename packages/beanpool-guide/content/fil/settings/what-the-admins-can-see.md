@@ -67,7 +67,7 @@ Ang isang komunidad na nagkukumpirma sa mga miyembro nito, isang **kilalang komu
 
 "May listahan din ang mga admin ng mga kumpirmadong miyembro na may utang na higit sa kalahati ng kanilang credit line, o may utang at walang benta sa nakalipas na 60 araw."
 
-Kasama iyon ng pagiging kumpirmado: walang kailangang sang-ayunan at walang kailangang bawiin. Habang kinukumpirma ka ng isang admin:
+Kasama iyon ng pagiging kumpirmado: walang kailangang sang-ayunan at walang kailangang bawiin. Habang kumpirmado ka ng isang admin:
 
 - Kung may utang ka na lampas sa alinmang linya, lilitaw ang iyong account sa mga telepono ng mga admin kasama ang iyong balanse at ang iyong credit line, upang ang isang admin na nakakakilala sa iyo ay makipag-usap sa iyo. Walang ibang ipinapakita ang listahang iyon tungkol sa iyo, at wala sa iyong mga kalakalan.
 - Sa bawat oras na buksan ng isang admin ang listahang iyon, makikita ng ibang mga admin at ng may-ari kung sino ang nagbukas nito at kung kailan.
@@ -79,7 +79,7 @@ May-ari lamang ang naglilipat ng dalawang linya. Ang mas mahigpit na linya ay na
 
 Sa anumang komunidad, kumpirmado man o hindi:
 
-- **Kapag inalis ang iyong account.** Sa isang komunidad na bumoboto, iyon ay matapos itong bumoto na alisin ka, o matapos itong pagpasyahan ng isang may-ari dahil napakakaunting miyembro ang makakaboto; kung saan naka-off ang mga boto, iyon ay kapag inalis ng isang admin ang iyong account. Sa anumang komunidad, iyon din ay kapag inalis ng isang may-ari ang isang miyembro kasama ang lahat ng inimbita nila, at kasama ka sa kanila. Ang admin na nag-aayos nito ay makikita ang iyong balanse at kung gaano karaming kalakalan ang bukas mo, upang maayos kung ano ang hawak mo o utang mo. Makikita ng ibang mga admin at ng may-ari kung sino ang tumingin, sa balanse ninuman, at kung kailan.
+- **Kapag inalis ang iyong account.** Sa isang komunidad na bumoboto, iyon ay matapos itong bumoto na alisin ka, o matapos itong pagpasyahan ng isang may-ari dahil napakakaunting miyembro ang makakaboto; kung saan naka-off ang mga boto, iyon ay kapag inalis ng isang admin ang iyong account. Sa anumang komunidad, iyon din ay kapag inalis ng isang may-ari ang isang miyembro kasama ang lahat ng inimbita nila, at kasama ka sa kanila. Ang admin na nag-aayos nito ay makikita ang iyong balanse at kung gaano karaming kalakalan ang bukas mo, upang maayos kung ano ang hawak mo o utang mo. Makikita ng ibang mga admin at ng may-ari kung sino ang tumingin, kaninong balanse, at kung kailan.
 - **Kapag bumoto ang iyong komunidad sa pag-alis sa iyo.** Makikita ng bawat makakaboto rito ang iyong balanse at anumang utang, sa botong iyon lamang. Ang isang admin o may-ari na hindi makakaboto rito ay hindi makakakita sa mga ito roon. Ang mga pagtinging iyon ay hindi naka-log.
 - **Sinumang nagpapatakbo ng server ng iyong komunidad** ay hawak ang buong database nito, kasama ang iyong balanse at mga kalakalan, at ang mga backup, snapshot, at standby na kopya nito.
 

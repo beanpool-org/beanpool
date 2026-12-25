@@ -79,7 +79,7 @@ Hindi nagbabago ang iyong antas, sa iyong profile at sa iyong mga listing: binib
 Maaari mong ibigay ang bahagi ng iyong credit line sa ibang miyembro. Kung may hawak kang credit line na ibinigay sa iyo ng isang tao, at naka-on ang pagbibigay sa iyong komunidad, nagpapakita ang **Ipadala** ng tab na **Credit line** sa tabi ng **Munggo**: buksan ito. Kung wala ang dalawang iyon, walang tab.
 
 - **Credit lamang na ibinigay sa iyo:** maaari mo lamang ibigay ang credit na ibinigay sa iyo ng isang tagapagpatunay o ng ibang miyembro. Hindi mo maibibigay ang iyong kilalang floor o ang credit na kinita mo sa pakikipagkalakalan.
-- **Ang hindi mo lamang ginagamit:** maaari ka lamang magbigay ng credit hangga't iniiwang hindi nagagamit ng iyong balanse at ng iyong Mga Alok, kaya hindi kailanman napapahinto ng pagbibigay ng credit ang iyong paggastos.
+- **Ang hindi mo lamang ginagamit:** maaari ka lamang magbigay ng credit na kasing dami ng iniiwang hindi nagagamit ng iyong balanse at ng iyong Mga Alok, kaya hindi kailanman napapahinto ng pagbibigay ng credit ang iyong paggastos.
 - **Pagkatapos ng iyong unang kalakalan:** maaari kang magbigay ng credit kapag nakumpleto mo na ang iyong unang kalakalan sa merkado, ang parehong tuntunin gaya ng pagpapadala ng munggo.
 - **Hanggang sa setting ng komunidad:** ang isang regalo ay hindi hihigit sa 100 munggo, o mas mababa kung itinakda ito ng isang may-ari nang mas mababa. Ang setting na 0 ay nag-o-off sa pagbibigay.
 - **Sa kanila na ito magpakailanman:** permanenteng lumilipat ang credit line sa tatanggap. Hindi sila kailanman nagiging tagapagpatunay dahil dito. Hindi ka maaaring magbigay ng credit sa iyong sarili, sa isang negosyo, o sa isang miyembrong naka-pause o naka-freeze.

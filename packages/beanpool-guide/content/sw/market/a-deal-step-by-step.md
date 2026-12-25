@@ -28,7 +28,7 @@ Unaweza kulipa kwa Maharagwe unayoshikilia kabla hujashiriki Ofa. Ikiwa kulipa k
 ## Kusaidia kwenye Hitaji la mtu
 
 - Fungua Hitaji na uguse **Naweza kufanya hili**. Chini yake programu husema kwa sentensi moja ungelipwa nini na kinachofuata, kama vile: **Ungefanya hili kwa Maharagwe 40. Sam anakubali, unalifanya, Sam anathibitisha, na Maharagwe ni yako.** Hitaji lisilo na malipo husema **Ungefanya hili bila malipo** badala yake. Ikiwa bei yake ni kwa saa au siku, sema ngapi kwanza, na kiasi hufuata. Kisha gusa **Thibitisha**. Hitaji lenye bei kwa wiki au mwezi haliulizi chochote zaidi: ni makubaliano ya kudumu, na mtu aliyelichapisha huchagua yanadumu kwa muda gani. Tazama "Mikataba ya kudumu".
-- Ombi lako huonyesha ada ya soko: **Umeomba kupata mikopo 20 (19.70 halisi baada ya ada ya muamala ya 1.5%)**. Ada huenda kwenye Mali za Pamoja za jumuiya yako, na hukatwa unapolipwa.
+- Ombi lako huonyesha ada ya soko: **Umeomba kulipwa mikopo 20 (19.70 halisi baada ya ada ya muamala ya 1.5%)**. Ada huenda kwenye Mali za Pamoja za jumuiya yako, na hukatwa unapolipwa.
 - Mtu aliyeichapisha anaamua. Hadi wakati huo unaweza kugusa **Ondoa Ombi**. Asipojibu ndani ya siku 7, ombi linamalizika lenyewe na ninyi wawili mnaarifiwa.
 - Anaona ombi lako chini ya **Maombi ya Kutimiza**, na anaweza kukutumia **Ujumbe**, **Kataa** au **Idhinisha na Weka Amana**.
 - Anapoidhinisha, maharagwe yake yanazuiliwa. Isipokuwa chapisho liwe Inajirudia, mtu mwingine yeyote aliyejitolea anaona ombi lake likiwa limetiwa alama ya kukataliwa.

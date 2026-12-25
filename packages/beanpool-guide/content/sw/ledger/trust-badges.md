@@ -35,4 +35,4 @@ Kwenye simu, kichujio cha **Uaminifu** cha Soko kinaweza kuonyesha machapisho tu
 
 ## Wasimamizi na beji
 
-Wamiliki na wasimamizi wa jumuiya wanaweza kumpa mwanachama beji, lakini kamwe si wao wenyewe. Beji ni utambuzi tu: haitoi mkopo wowote, haihesabiwi kama biashara, haiongezi mikopo ya sauti na haimruhusu kutuma zawadi. Mwanachama huonyesha ile iliyo juu zaidi, beji aliyopewa au ile ambayo biashara zake zinampa. Mwanachama anaambiwa ni nani aliyempa. Kuchagua Mgeni huirudisha beji hiyo.
+Wamiliki na wasimamizi wa jumuiya wanaweza kumpa mwanachama beji, lakini kamwe si wao wenyewe. Beji ni utambuzi tu: haitoi mkopo wowote, haihesabiwi kama biashara, haiongezi mikopo ya sauti na haimruhusu kutuma zawadi. Mwanachama huonyesha ile iliyo juu zaidi, beji aliyopewa au ile ambayo biashara zake zinampa. Mwanachama anaambiwa ni nani aliyempa. Kuchagua Mgeni huiondoa beji hiyo.

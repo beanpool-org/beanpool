@@ -59,7 +59,7 @@ Akaunti moja ya kuingia iliyounganishwa inashughulikia jumuiya zako zote: huiung
 
 Ikiwa ulijiunga na jumuiya ya kimataifa kwa maneno 12, tumia **Ongeza njia ya kuingia**, karibu na juu ya **Ulinzi wa Akaunti**, badala yake. Ni njia ya kurudi pia, na pia huondoa vizuizi kwenye akaunti mpya ya maneno 12. Tazama "Maneno yako 12".
 
-**Weka pia orodha ya jumuiya zangu kwenye nakala**, chini ya vitufe vya kuingia, huwa na tiki isipokuwa uiondoe: nakala unayotengeneza kwa **Linda kupitia** au **Unganisha tena** pia inaorodhesha jumuiya zako (majina na anwani zake, zisizozidi 20), zikiwa zimefungwa kwa njia ileile, na simu mpya iliyorejeshwa kwa njia hiyo ya kuingia inazitoa na kuzibakiza.
+**Weka pia orodha ya jumuiya zangu kwenye nakala**, chini ya vitufe vya kuingia, huwa na tiki isipokuwa uiondoe: nakala unayotengeneza kwa **Linda kupitia** au **Unganisha tena** pia inaorodhesha jumuiya zako (majina na anwani zake, zisizozidi 20), zikiwa zimefungwa kwa njia ileile, na simu mpya iliyorejeshwa kwa njia hiyo ya kuingia inakuonyesha hizo kama chaguo na kuzibakiza.
 
 Ikiwa simu hii ina maneno yako 12, akaunti iliyounganishwa huyaweka pia, kwa hivyo kurejesha nayo huyarudisha. Akaunti uliyounganisha kwenye toleo la zamani la programu huweka ufunguo wako pekee: gusa **Unganisha tena** karibu nayo, na upite ukaguzi wa kufunga skrini wa simu yako, ili kujumuisha maneno hayo. Kwenye simu isiyo na maneno 12 hakuna cha kujumuisha, kwa hivyo **Unganisha tena** haionyeshwi.
 

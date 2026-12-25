@@ -17,6 +17,7 @@
  * in welcome-invite-post-render.test.ts §5.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { act, createElement } from 'react';
@@ -461,7 +462,7 @@ describe('text at 1.3×: the invite is above the fold in every language, on the 
     const main = style(doorSource, 'mainBtn');
     const tileTitle = style(doorSource, 'tileTitle');
     const column = (width: number) => width - 2 * content('padding');
-    const words = (lang: string): Record<string, string> => (lang === 'en' ? {} : JSON.parse(read(`words/${lang}.json`)));
+    const words = (lang: string) => phoneCatalog(lang) as Record<string, string>;
     const LANGS = ['en', ...fs.readdirSync(path.resolve(__dirname, '../../words')).filter((f) => /^[A-Za-z-]+\.json$/.test(f)).map((f) => f.slice(0, -5))];
 
     /** Where the colour block ends, from the top of the screen's content. */

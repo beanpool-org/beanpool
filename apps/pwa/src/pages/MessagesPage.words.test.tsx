@@ -20,7 +20,9 @@ import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-xx.tes
 import { chooseAndShowLanguage } from '../lib/language';
 import { useLanguage } from '../lib/useLanguage';
 import { formatDate } from '@beanpool/core';
-import ruWords from '../../words/ru.json';
+import { webCatalog } from '../web-catalog.test-support';
+/** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const ruWords = webCatalog('ru');
 
 if (typeof window !== 'undefined' && window.HTMLElement) window.HTMLElement.prototype.scrollIntoView = vi.fn();
 

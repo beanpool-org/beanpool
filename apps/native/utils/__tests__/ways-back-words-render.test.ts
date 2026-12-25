@@ -12,6 +12,7 @@
  * answered. Then 320 dp at 1.3×: no word of a button is wider than the line it has.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import { act, createElement } from 'react';
 import * as ReactAll from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -528,7 +529,7 @@ describe('what each confirm offers, and what a result says (English)', () => {
 
     it("a stray half's Remove is named in the member's own language, with the word on the button in it, in every catalog (#2683 deciding pass)", async () => {
         const words = path.resolve(__dirname, '../../words');
-        const read = (lang: string): Record<string, string> => JSON.parse(fs.readFileSync(path.join(words, `${lang}.json`), 'utf8'));
+        const read = (lang: string) => phoneCatalog(lang) as Record<string, string>;
         const langs = fs.readdirSync(words).filter(f => /^[a-zA-Z-]+\.json$/.test(f)).map(f => f.replace('.json', ''));
         expect(langs).toHaveLength(24);
         for (const lang of langs) {

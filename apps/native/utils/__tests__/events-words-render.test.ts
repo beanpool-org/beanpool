@@ -11,6 +11,7 @@
  * xx too). What members wrote is shown as written: an event's title and text, its place, names, a group's name.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import * as fs from 'node:fs';
 import * as path from 'node:path';
@@ -578,7 +579,7 @@ describe('the event screens at 320 dp with 1.3× text, in the pseudo-locale', ()
 });
 
 describe('the event page follows a language picked while it is open', () => {
-    const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, unknown>;
+    const fr = phoneCatalog('fr') as Record<string, unknown>;
 
     it('a pick redraws it in French from the real catalog', async () => {
         node.view = { ...base, myRsvp: null };

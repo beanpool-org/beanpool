@@ -16,9 +16,8 @@
  * (components/AddressSearch, the event form's too), which draws the words the area step hands it, so those are checked.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import Module from 'node:module';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -478,7 +477,7 @@ describe('the screens at 320 dp with 1.3× text, in the pseudo-locale', () => {
 
     it('the Profile Photo sheet in French: "Appareil photo" keeps to its half too', async () => {
         nav.params = { name: 'Sally' };
-        const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, string>;
+        const fr = phoneCatalog('fr') as Record<string, string>;
         await renderIn('fr', ProfileSetupScreen);
         await click(button(fr['Change Photo or Avatar'] ?? 'Change Photo or Avatar', 'fr'), 'Change Photo or Avatar');
         const label = Array.from(host.querySelectorAll('[data-modal] span')).find((s) => s.textContent === fr.Camera)!;
@@ -506,7 +505,7 @@ describe('the screens at 320 dp with 1.3× text, in the pseudo-locale', () => {
 });
 
 describe('profile setup follows a language picked while it is open', () => {
-    const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, unknown>;
+    const fr = phoneCatalog('fr') as Record<string, unknown>;
 
     it('a pick redraws the step in the new language, with nothing by hand; a name typed and not yet saved goes back to the account\'s', async () => {
         await act(async () => {

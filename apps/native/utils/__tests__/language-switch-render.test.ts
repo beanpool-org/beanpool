@@ -8,6 +8,7 @@
  * styles' own numbers, as sso-button-layout.test.ts does) that the welcome and join screens' words fit 320 dp at 1.3×.
  */
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { createRequire } from 'node:module';
@@ -100,7 +101,8 @@ const catalog = (dir: string, lang: string): Record<string, unknown> => {
     catalogCache.set(key, cat);
     return cat;
 };
-const nativeWord = (lang: string, key: string) => catalog(NATIVE_WORDS, lang)[key] as string;
+/** A sentence as the phone shows it: its own catalog, then core's (phone-catalog.ts). */
+const nativeWord = (lang: string, key: string) => phoneCatalog(lang)[key] as string;
 const coreWord = (lang: string, key: string) => catalog(CORE_WORDS, lang)[key] as string;
 
 /** The catalogs Node has built in this process: the measure of "loaded" (Metro does the same per require on the phone). */
@@ -272,7 +274,7 @@ const widestPiece = (text: string) => text.split(/[\s~]+/).flatMap((w) => (CJK.t
 /** The font size a text element is drawn at: its own, or the one it inherits from the text it sits in. */
 const fontOf = (el: Element | null): number => { for (let e = el; e; e = e.parentElement) { const f = e.getAttribute('data-font'); if (f) return Number(f); } return 16; };
 const LANGS_AT_FLOOR: UiLang[] = ['xx', 'ru', 'fr', 'ar', 'zh-Hans'];
-const inLang = (lang: UiLang, key: string, dir = NATIVE_WORDS) => (lang === 'xx' ? pseudoLocalise(key) : (catalog(dir, lang)[key] as string));
+const inLang = (lang: UiLang, key: string, dir = NATIVE_WORDS) => (lang === 'xx' ? pseudoLocalise(key) : ((dir === NATIVE_WORDS ? phoneCatalog(lang) : catalog(dir, lang))[key] as string));
 
 describe('Your area at 320 dp with 1.3× text, in xx, ru, fr, ar (left to right for now) and zh-Hans', () => {
     beforeAll(() => {
@@ -390,7 +392,7 @@ describe('the welcome and join screens\' words at 320 dp with 1.3× text', () =>
      * from what OTHER languages have: the drafting passes fill the languages in groups, one pass after another, so "some
      * language has the sentence" says nothing about this one.
      */
-    const readIn = (lang: UiLang, key: string) => (lang === 'xx' ? inLang(lang, key) : ((catalog(NATIVE_WORDS, lang)[key] as string | undefined) ?? key));
+    const readIn = (lang: UiLang, key: string) => (lang === 'xx' ? inLang(lang, key) : ((phoneCatalog(lang)[key] as string | undefined) ?? key));
 
     it('the screens\' sentences are through t(), and the front door draws no line limit: its words wrap', () => {
         for (const key of Object.keys(DOOR_BUTTONS)) expect(keys).toContain(key);

@@ -1,6 +1,5 @@
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
-import { resolve } from 'node:path';
+import { phoneCatalog } from './phone-catalog';
 import { pluralKey, setLanguage } from '@beanpool/core';
 import {
     adminItemInWords, adminLabel, buildNeedsYou, closesInWords, fitNeedsYou, moreLabel, needsTargetHref, needsYouRowOrder, NEEDS_YOU_PRIORITY,
@@ -362,8 +361,8 @@ describe('What needs you: 🛡️ admin work (owners and admins only)', () => {
     });
 
     it('starts with a capital the language\'s way: Turkish "i" is "İ" (the shipped tr words)', () => {
-        const tr = JSON.parse(readFileSync(resolve(__dirname, '../../words/tr.json'), 'utf8'));
-        const reports = tr[pluralKey('{n} report to review', '{n} reports to review')].other as string;
+        const tr = phoneCatalog('tr');
+        const reports = (tr[pluralKey('{n} report to review', '{n} reports to review')] as Record<string, string>).other;
         expect(reports.startsWith('i')).toBe(true);
         try {
             setLanguage('tr', [tr]);
@@ -377,7 +376,7 @@ describe('What needs you: 🛡️ admin work (owners and admins only)', () => {
 
     it('a Greek line that starts with an accented letter keeps its accent: "Έγινε", never "Εγινε"', () => {
         // Every shipped el line here starts with "{n}" or "ο"; this is a translator's next wording for the restart.
-        const el = JSON.parse(readFileSync(resolve(__dirname, '../../words/el.json'), 'utf8'));
+        const el = phoneCatalog('el');
         const restarted = 'έγινε επανεκκίνηση του κόμβου μετά από μη ομαλό τερματισμό';
         try {
             setLanguage('el', [{ ...el, 'the node restarted after an unclean shutdown': restarted }]);

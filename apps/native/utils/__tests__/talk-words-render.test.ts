@@ -13,6 +13,7 @@
  * generous 0.62 em a letter).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 // The shipped pictures' requires (utils/bundled-avatars.ts, through MemberAvatar and the picture sheet) load as a number.
 vi.hoisted(() => {
     const Loader = (process as any).getBuiltinModule('node:module');
@@ -823,7 +824,7 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
         expect(languages.length).toBe(25);
         expect(Object.keys(measured.widths).sort()).toEqual([...languages].sort());
         for (const lang of languages) {
-            const catalog: Record<string, string | Record<string, string>> = lang === 'en' ? {} : JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, `${lang}.json`), 'utf8'));
+            const catalog: Record<string, string | Record<string, string>> = lang === 'en' ? {} : (phoneCatalog(lang) as Record<string, string | Record<string, string>>);
             const word = (english: string) => (lang === 'en' ? english : (catalog[english] as string));
             const counts: string[] = lang === 'en' ? [COUNT] : Array.from(new Set(Object.values(catalog[`${COUNT}|${COUNT}`] as Record<string, string>)));
             const em = [
@@ -842,8 +843,7 @@ describe('People\'s sub-nav at 320 dp with 1.3× text, in every language', () =>
 });
 
 describe('Talk follows a language picked in Settings', () => {
-    const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-    const fr = JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, 'fr.json'), 'utf8')) as Record<string, string>;
+    const fr = phoneCatalog('fr') as Record<string, string>;
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws it in the new language: a changed key\'s tag and its spoken words, with nothing by hand', async () => {

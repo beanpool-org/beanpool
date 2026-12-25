@@ -12,9 +12,8 @@
  * 0.62 em a letter), and for the category tiles at the emulator-measured ~5.6 dp a letter (utils/filter-chips.ts).
  */
 import { afterAll, afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import Module from 'node:module';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { act, createElement, Fragment, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -684,7 +683,7 @@ describe('the Market at 320 dp with 1.3× text, in the pseudo-locale', () => {
 });
 
 describe('words in capitals, the language\'s way (never toUpperCase on a translated word)', () => {
-    const catalog = (lang: string) => JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words', `${lang}.json`), 'utf8')) as Record<string, string>;
+    const catalog = (lang: string) => phoneCatalog(lang) as Record<string, string>;
 
     it('Turkish: a feed heading\'s "i" is a dotted capital "İ"', async () => {
         // "Upcoming events" is no longer a heading (Market order); "Older Listings" has the same "i" in its Turkish.
@@ -707,8 +706,7 @@ describe('words in capitals, the language\'s way (never toUpperCase on a transla
 });
 
 describe('the Market follows a language picked in Settings', () => {
-    const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-    const fr = JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, 'fr.json'), 'utf8')) as Record<string, string>;
+    const fr = phoneCatalog('fr') as Record<string, string>;
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws it in the new language: its pills, the category chip and the cards\' badges, with nothing by hand', async () => {

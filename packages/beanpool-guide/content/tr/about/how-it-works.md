@@ -60,7 +60,7 @@ Kredi limitiniz **güveninizle** büyür:
 Kredi limitinizin ne kadarını kullanabileceğiniz Tekliflerinize bağlıdır.
 
 - İlk Teklifiniz, insanların sizin için arkanızda durduğu her şeyi (bir kefalet, bir kredi limiti hediyesi, bilinen taban) açar ve bu açık kalır: o Teklifi daha sonra kaldırmak onu kapatmaz. "Size verilen kredi" bölümüne bakın.
-- Takasla kazandığınız kısım, yayındaki Tekliflerinizle adım adım açılır: yayındaki 1 Teklif bunun ilk 200 kısmını açar, 2 Teklif 500, 3 Teklif 1.000, 4 Teklif 1.500 ve 5 Teklif 2.000 kısmını açar. Yayında Teklifiniz yoksa bunun hiçbiri açık değildir.
+- Takasla kazandığınız kısım, yayındaki Tekliflerinizle adım adım açılır: yayındaki 1 Teklif bunun ilk 200 kısmını açar, 2 Teklif 500, 3 Teklif 1.000, 4 Teklif 1.500 ve 5 Teklif 2.000 kısmını açar. Yayında Teklifiniz yoksa bu kısmın hiçbiri açık değildir.
 
 Sıfırın altındayken Teklifleri kaldırırsanız, kazandığınız kredi borcunuzdan azını karşılayabilir. Bu durumda tekrar limitinizin içine girene kadar daha fazla harcama yapamazsınız. Yine de fasulye kazanabilirsiniz ve sizden hiçbir şey alınmaz.
 

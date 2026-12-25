@@ -20,6 +20,7 @@
  * Pure: no figure is worked out here; the amount is what the member sent, in whole hundredths of a Bean.
  */
 import { formatHundredths, type Hundredths } from './hundredths.js';
+import { PROTOCOL_CONSTANTS } from './protocol.js';
 import { t, word } from './words.js';
 
 /** The words with no figure in them. Shown through t(). */
@@ -50,6 +51,23 @@ export const WALLET_NO_FIGURE = '—';
 export function walletFigure(balance_c: Hundredths | null | undefined): string {
     if (typeof balance_c !== 'number' || !Number.isFinite(balance_c)) return WALLET_NO_FIGURE;
     return `${balance_c >= 0 ? '+' : ''}${formatHundredths(balance_c)}`;
+}
+
+/**
+ * A figure the Ledger draws from the member's standing (the balance answer), in whole hundredths: written as the node's
+ * figure, or the dash ({@link WALLET_NO_FIGURE}) when no standing has been read, never 0 (re-walk of 26 Dec 2026, Also seen
+ * 1: offline at open the trust card read "credit line 0 Beans · 200 more trust to 🏠 Resident" and the Wallet tiles "Credit
+ * line 0" and "Commons Pool 0" beside the new dash, for a member holding a credit line of 3.83). Each app passes null for
+ * every figure, and claims no level, while its member's standing is unread.
+ */
+export function standingFigure(c: Hundredths | null | undefined): string {
+    return typeof c === 'number' && Number.isFinite(c) ? formatHundredths(c) : WALLET_NO_FIGURE;
+}
+
+/** The credit line from the node's floor, as a figure (500, never −500); null when no floor has been read, never 0. */
+export function creditLineOf(floor_c: unknown): Hundredths | null {
+    if (typeof floor_c !== 'number' || !Number.isFinite(floor_c)) return null;
+    return Math.max(0, PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR - floor_c);
 }
 
 /**

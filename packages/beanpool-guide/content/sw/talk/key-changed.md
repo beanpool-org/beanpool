@@ -3,7 +3,7 @@ slug: key-changed
 title: Soga ikisema ufunguo wa jina umebadilika
 summary: Maana ya mstari wa kijivu kuhusu ufunguo uliobadilika, jinsi ya kukagua msimbo wa ufunguo na mhusika, na kazi ya Weka alama ya kuthibitishwa.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Maana yake
@@ -39,9 +39,9 @@ Msimbo huo si wa siri. Ni salama kuusoma kwa sauti.
 
 **Weka alama ya kuthibitishwa** hufanya simu yako ikuulize kabla ya kutuma kwa ufunguo mpya wa mtu huyu. Kisha skrini ya msimbo wa ufunguo inaonyesha **Imethibitishwa ✓**, na vivyo hivyo sehemu ya juu ya gumzo, kando ya **🔒 Imesimbwa mwanzo hadi mwisho** chini ya jina lake.
 
-Alama hiyo huhifadhiwa kwenye simu hii pekee, kwa gumzo hili katika jumuiya hii. Programu ya wavuti haina alama hiyo, na kuweka upya kumbukumbu ya gumzo ya jumuiya (hapo chini) huiondoa.
+Alama hiyo ni ya ufunguo wao, na inatumika katika kila jumuiya kwenye simu hii: gumzo lolote lenye ufunguo huohuo, katika jumuiya yoyote kati ya zako, huonyesha **Imethibitishwa ✓** pia, bila mguso wa pili. Huhifadhiwa kwenye simu hii pekee. Programu ya wavuti haina alama hiyo, na kuweka upya kumbukumbu ya gumzo ya jumuiya (hapo chini) hakuiondoi.
 
-Ili kuiondoa, fungua **Msimbo wa ufunguo** tena, gusa **Ondoa uthibitisho**, na uthibitishe kwa **Ondoa uthibitisho**.
+Ili kuiondoa, fungua **Msimbo wa ufunguo** katika gumzo naye, gusa **Ondoa uthibitisho**, na uthibitishe kwa **Ondoa uthibitisho**. Hilo huiondoa kwa ufunguo huo katika kila jumuiya kwenye simu hii.
 
 ## Ikiwa ufunguo wa mtu uliyemtia alama ya kuthibitishwa unabadilika
 
@@ -56,6 +56,8 @@ Ikiwa msimbo haulingani, au huwezi kukagua, gusa **Si sasa**. Hakuna kinachotumw
 Ikiwa msimbo haulingani, usiendelee. Mjulishe mhusika na wasimamizi wa jumuiya yako: mtu fulani anaweza kuwa anajaribu kusoma jumbe zako.
 
 Kwenye skrini ya msimbo wa ufunguo, **Ondoa uthibitisho** pia humaliza usitishaji: gumzo linaendelea na ufunguo mpya, bila ukaguzi.
+
+Ikiwa una mtu yuleyule katika zaidi ya jumuiya moja, gumzo la kila jumuiya hukuuliza lenyewe, jumuiya hiyo inapoorodhesha ufunguo wake mpya. Jumuiya ambayo bado inaorodhesha ufunguo uliokagua inaendelea kama awali: orodha ya jumuiya moja haisitishi kamwe gumzo katika jumuiya nyingine.
 
 ## Ikiwa jumuiya inatoa tarehe
 
@@ -77,13 +79,13 @@ Ikiwa simu yako haiwezi kulinganisha baadhi yake na ufunguo wowote, gumzo bado l
 
 ## Kumbukumbu ya gumzo
 
-Simu yako huweka kumbukumbu ndogo kwa kila jumuiya: ni ufunguo gani ambao kila gumzo lako linatumia, nani uliyemtia alama ya kuthibitishwa, na ni gumzo zipi zilizo za faragha. Huwekwa kwenye simu. Hubaki kwenye simu unapoondoka, kwa hivyo kuondoka na kuingia tena hakuifuti. Simu haiiweki upya yenyewe kamwe.
+Simu yako huweka kumbukumbu ndogo kwa kila jumuiya: ni ufunguo gani ambao kila gumzo lako linatumia, na ni gumzo zipi zilizo za faragha. Nani uliyemtia alama ya kuthibitishwa huhifadhiwa kando nayo, mara moja kwa jumuiya zako zote. Huwekwa kwenye simu. Hubaki kwenye simu unapoondoka, kwa hivyo kuondoka na kuingia tena hakuifuti. Simu haiiweki upya yenyewe kamwe.
 
 Unaweza kuiweka upya kwa ajili ya jumuiya moja: fungua **Mipangilio**, gusa **Kumbukumbu ya gumzo** chini ya **AKAUNTI & KITAMBULISHO**, gusa **Weka upya** kando ya jumuiya, soma onyo, na uguse **Weka upya** tena. Programu inakuelekeza hapa pale tu inaposema haikuweza kusoma kumbukumbu hiyo na kujaribu tena hakukusaidia.
 
 Baada ya kuweka upya, simu yako hukagua kila gumzo katika jumuiya hiyo tena tangu mwanzo, kutoka kwenye jumbe inazoshikilia, kama inavyofanya baada ya kurejesha.
 
-Onyo linasema kinachoweza kubadilika kabla hujathibitisha. Gumzo lililositishwa kwa sababu ufunguo wake ulibadilika linaweza kufunguka na ufunguo mpya. Gumzo la faragha lililopotea kutoka kwa Gumzo linaweza kurudi kama gumzo la kikundi ambalo jumuiya inaweza kulisoma. Watu uliowatia alama ya kuthibitishwa katika jumuiya hii wanarudi kuwa hawajathibitishwa. Kagua msimbo wa ufunguo, au nani yumo kwenye gumzo, kabla ya kutuma.
+Onyo linasema kinachoweza kubadilika kabla hujathibitisha. Gumzo lililositishwa kwa sababu ufunguo wake ulibadilika linaweza kufunguka na ufunguo mpya. Gumzo la faragha lililopotea kutoka kwa Gumzo linaweza kurudi kama gumzo la kikundi ambalo jumuiya inaweza kulisoma. Kagua msimbo wa ufunguo, au nani yumo kwenye gumzo, kabla ya kutuma. Watu uliowatia alama ya kuthibitishwa hubaki wamethibitishwa.
 
 Hii ni kwenye programu ya simu. Programu ya wavuti haina kumbukumbu ya gumzo.
 

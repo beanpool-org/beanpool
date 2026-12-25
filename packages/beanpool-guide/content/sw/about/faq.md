@@ -2,8 +2,8 @@
 slug: faq
 title: Maswali
 summary: Majibu mafupi kwa maswali ambayo wanachama huuliza mara nyingi.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
-source-hash: 7f3d3c20a35ef66a
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
+source-hash: 6a368d5a9317d6a0
 ---
 
 ## Nani anayeendesha jumuiya yangu?
@@ -20,15 +20,15 @@ Programu haina njia ya kununua au kuuza maharagwe kwa pesa. Maharagwe hupatikana
 
 ## Kwa nini siwezi kutuma zawadi?
 
-Zawadi inahitaji mambo mawili. Lazima uwe umekamilisha biashara katika soko, hata iwe ndogo kiasi gani, na unaweza kutoa tu maharagwe uliyo nayo. Zawadi haiwezi kukupeleka chini ya sifuri kamwe.
+Zawadi inahitaji mambo mawili. Lazima uwe umekamilisha biashara sokoni, hata iwe ndogo kiasi gani, na unaweza kutoa tu maharagwe uliyo nayo. Zawadi haiwezi kamwe kukupeleka chini ya sifuri.
 
 ## Kwa nini siwezi kutumia chini ya sifuri?
 
-Mambo mawili huamua jinsi unavyoweza kwenda chini ya sifuri. Uaminifu wako kutokana na kufanya biashara huweka kiwango cha juu zaidi unachoweza kufikia. Ofa zako zilizo amilifu huamua ni kiasi gani cha hilo unachoweza kutumia sasa hivi. Bila Ofa zilizo amilifu, huwezi kwenda chini ya sifuri kabisa. Watu wengi huanza kwa kuuza: chapisha Ofa, na mtu anapoikubali, unapata maharagwe na uaminifu wako wa kwanza.
+Mambo mawili huamua unaweza kwenda chini ya sifuri kwa kiasi gani. Kikomo chako cha mkopo huweka kiwango cha juu kabisa unachoweza kufikia: uaminifu uliojipatia kwa kufanya biashara, na mkopo wowote ambao mtu alikupa. Ofa zako huamua ni kiasi gani cha hicho unachoweza kutumia sasa hivi: Ofa yako ya kwanza hufungua mkopo ambao mtu alikupa, moja kwa moja, na Ofa zako zinazotumika hufungua ule uliojipatia. Hadi utakaposhiriki Ofa yako ya kwanza, huwezi kwenda chini ya sifuri kabisa. Watu wengi huanza kwa kuuza: chapisha Ofa, na mtu anapoikubali, unapata maharagwe na uaminifu wako wa kwanza.
 
 ## Beji yangu inasema Msimamizi. Kwa nini ninaweza kutumia kiasi kidogo sana?
 
-Beji yako huonyesha uaminifu wako. Unachoweza kutumia sasa hivi pia hutegemea una Ofa ngapi zilizo amilifu. Beji zenyewe hazifungui chochote.
+Beji yako huonyesha uaminifu wako. Unachoweza kutumia sasa hivi pia hutegemea una Ofa ngapi zinazotumika. Beji hazifungui chochote kamwe.
 
 ## Je, ninaweza kubadilisha kura yangu?
 
@@ -38,15 +38,15 @@ Kwenye Uamuzi au Kura ya maoni, ndiyo, hadi upigaji kura ufungwe. Kwenye kura ya
 
 Kwenye Uamuzi, programu huonyesha tu jumla, na kura yako mwenyewe kwako. Kura yako huhifadhiwa kwenye seva ya jumuiya yako. Wamiliki na wasimamizi wanaoendesha seva wanaweza kuchukua nakala ya faili zake, na wanaweza kuitazama huko. Kura ya maoni haitaji majina kwa njia hiyo hiyo, isipokuwa mtu aliyeianzisha ameifanya kuwa **kura ya wazi**: wakati huo wanachama wanaweza kuona nani aliyechagua nini. Kura ya maoni husema ni ipi kabla ya wewe kupiga kura.
 
-## Je, wanachama wengine wanaweza kuona salio langu?
+## Nani anayeweza kuona salio langu?
 
-Hapana. Wanachama wengine hawaoni salio lako kamwe. Kwenye simu, katika jumuiya yenye Maharagwe, wanaona beji yako ya uaminifu na idadi ya biashara ulizofanya. Biashara huonyesha watu wake wawili pekee. Ikiwa jumuiya itapiga kura ya kukuondoa, wanachama wanaoweza kupiga kura humo huona salio lako na deni lolote, katika kura hiyo pekee. Wasimamizi wanaweza kuona mengi zaidi katika hali fulani, na utazamaji huo huwekwa kwenye kumbukumbu: tazama "Wanachoweza kuona wasimamizi".
+Wewe, na watu wanaotoa mkopo katika jumuiya yenye Maharagwe: wamiliki, wasimamizi na wadhamini wake. Wanaona salio lako na kikomo chako cha mkopo ili waweze kuamua kama wakupe zaidi, na kila kutazama kunarekodiwa. Wanachama wasiotoa mkopo hawaoni salio lako. Kwenye simu, katika jumuiya yenye Maharagwe, wanaona beji yako ya uaminifu na idadi ya biashara ulizofanya. Biashara huonyesha watu wake wawili pekee. Ikiwa jumuiya itapiga kura ya kukuondoa, wanachama wanaoweza kupiga kura humo huona salio lako na deni lolote, katika kura hiyo pekee. Wasimamizi wanaweza kuona mengi zaidi katika hali fulani, na kutazama huko huwekwa kwenye kumbukumbu: tazama "Wanachoweza kuona wasimamizi".
 
 ## Nimepoteza simu yangu. Je, akaunti yangu imepotea?
 
 Hapana, ikiwa ulihifadhi maneno yako 12 ya kurejesha akaunti (maneno ya Kiingereza). Sakinisha programu na urejeshe akaunti yako kwa maneno hayo 12. Ikiwa uliunganisha akaunti ya kuingia katika Ulinzi wa Akaunti, unaweza pia kutumia hiyo. Weka maneno yako 12 mahali salama na pa faragha. Mtu yeyote aliye nayo anaweza kutumia akaunti yako.
 
-Umepoteza maneno yako 12 pia? Msimamizi wa jumuiya yako anaweza kuhamisha akaunti yako kwenye simu mpya, ana kwa ana: tazama "Umepoteza simu yako na maneno yako 12" katika "Kurejesha akaunti yako".
+Umepoteza maneno yako 12 pia? Msimamizi wa jumuiya yako anaweza kuhamisha akaunti yako kwenye simu mpya, ana kwa ana: tazama "Kupoteza simu yako na maneno yako 12" katika "Kurejesha akaunti yako".
 
 ## Je, ninahitaji akaunti ya Google, Apple au Facebook?
 
@@ -54,7 +54,7 @@ Hapana. Jumuiya ya eneo hukuruhusu kuingia kwa mwaliko kutoka kwa mmoja wa wanac
 
 ## Kwa nini hakuna Maharagwe kwenye jumuiya ya kimataifa?
 
-Maharagwe ni ahadi kati ya watu wanaoweza kupatikana tena. Mtu yeyote anaweza kujiunga na jumuiya ya kimataifa kwa maneno 12 (maneno ya Kiingereza), kwa hivyo hakuna mtu huko anayeweza kumdhamini mwingine bado. Maharagwe, mikataba, biashara na Maamuzi huishi katika jumuiya za eneo. Jumuiya ya kimataifa huyaonyesha kutoka kwa jumuiya ya mfano, Example Valley, ikiwa na alama ya **🏘️ Jamii ya eneo**. Tazama "Maharagwe na jumuiya ya kimataifa".
+Maharagwe ni ahadi kati ya watu wanaoweza kupatikana tena. Mtu yeyote anaweza kujiunga na jumuiya ya kimataifa kwa maneno 12 (maneno ya Kiingereza), kwa hivyo hakuna mtu huko anayeweza kumdhamini mwingine bado. Maharagwe, mikataba, biashara na Maamuzi huishi katika jumuiya za eneo. Jumuiya ya kimataifa huyaonyesha kutoka kwa jumuiya ya mfano, Example Valley, ikiwa na alama ya **🏘️ Jumuiya ya eneo**. Tazama "Maharagwe na jumuiya ya kimataifa".
 
 ## Ninaanzishaje jumuiya?
 
@@ -63,6 +63,10 @@ Gusa **Anzisha jumuiya** kwenye programu. Jumuiya huendeshwa kwenye seva yake nd
 ## Je, ninaweza kuwa mwanachama wa zaidi ya jumuiya moja?
 
 Ndiyo. Kwenye simu unaweza kuhifadhi jumuiya kadhaa na kubadilisha kati yake, ukitumia utambulisho uleule katika kila moja. Katika programu ya wavuti, kila jumuiya hufunguka kwenye anwani yake yenyewe. Kila jumuiya ina maharagwe, sheria na wanachama wake yenyewe.
+
+## Je, kuna programu ya kompyuta? Je, ninaweza kutumia BeanPool kwenye kompyuta?
+
+Hakuna programu ya kompyuta. BeanPool kwenye kompyuta: fungua anwani ya jumuiya yako kwenye kivinjari; ni akaunti ileile. Kwenye programu ya simu, **Mipangilio** huonyesha anwani hiyo chini ya **Tumia BeanPool kwenye kompyuta: fungua**, pamoja na **Nakili** na **Shiriki**. Ili kuleta akaunti yako, gusa **Unganisha kifaa** katika **Mipangilio** ya simu. Tazama "Kutumia BeanPool kwenye kivinjari".
 
 ## Je, ninaweza kujiunga na jumuiya nyingine ambayo mtu yeyote anaweza kujiunga nayo?
 
@@ -78,4 +82,4 @@ Unaweza kufuta akaunti yako katika Mipangilio. Kwanza maliza au ghairi biashara 
 
 ## Kitu hakiko sawa au kingeweza kuwa bora zaidi. Nimwambie nani?
 
-Kwa matatizo yanayohusu mtu au biashara, zungumza na wasimamizi wa jumuiya yako. Ili kuripoti tangazo, tukio au chapisho la Mwenendo, gusa bendera yake ya **🚩 Ripoti** (kwenye simu, kitufe cha tangazo kinasema **Ripoti Tangazo**). Katika programu ya wavuti, gumzo na mtu mmoja lina kitufe cha **Ripoti** pia. Wasimamizi wa jumuiya yako huarifiwa. Chagua **Usalama wa mtoto** ikiwa mtoto anaweza kuwa hatarini. Tazama "Kuripoti tatizo". Kwa mawazo kuhusu programu yenyewe, tembelea beanpool.org.
+Kwa matatizo yanayohusu mtu au biashara, zungumza na wasimamizi wa jumuiya yako. Ili kuripoti tangazo, tukio au chapisho la Mwenendo, gusa bendera yake ya **🚩 Ripoti** (kwenye simu, kitufe cha tangazo kinasema **Ripoti Tangazo**). Katika gumzo la kikundi, gusa ujumbe kisha bendera ili kuuripoti (kwenye programu ya wavuti, **Ripoti** chini yake). Kwenye programu ya wavuti, gumzo na mtu mmoja lina kitufe cha **Ripoti** pia. Wasimamizi wa jumuiya yako huarifiwa. Chagua **Usalama wa mtoto** ikiwa mtoto anaweza kuwa hatarini. Tazama "Kuripoti tatizo". Kwa mawazo kuhusu programu yenyewe, tembelea beanpool.org.

@@ -3,7 +3,7 @@ slug: bills
 title: Ombi la malipo
 summary: Kumwomba mtu akulipe maharagwe kwa jambo fulani. Ombi la malipo halijilipi lenyewe; mtu huyo huchagua kama atalipa. Kwa sasa, ombi la malipo linaweza kuambatana na mwaliko.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: c53eee0e25384e01
+source-hash: 2ec43d1271fd4011
 ---
 
 ## Ombi la malipo ni nini
@@ -23,7 +23,7 @@ Kwa sasa, mahali pekee pa kutuma ombi la malipo ni mwaliko: unaweza kuongeza omb
 ## Kuongeza ombi la malipo kwenye mwaliko
 
 - Fungua **Mialiko**: kwenye simu, mtu mwenye alama ya kujumlisha juu kulia; kwenye programu ya wavuti, **Watu**, kisha **Mialiko**. Tazama "Kujiunga na BeanPool".
-- Chini ya dokezo (na chini ya **Wadhamini**, kama wewe ni mdhamini), gusa **Ongeza bili kwa ajili yao (si lazima)**. Visanduku viwili vinafunguka: **Ni la nini?** na **Maharagwe mangapi?**
+- Chini ya dokezo (na chini ya **Wadhamini**, kama wewe ni mdhamini), gusa **Ongeza bili kwa ajili yao (si lazima)**. Visanduku viwili vinafunguka: **Ni kwa ajili ya nini?** na **Maharagwe mangapi?**
 - Chini yake inasema utakachopokea, kama vile **Unapokea 59.10 kati ya maharagwe 60: 1.5% inakwenda kwa jumuiya.**, na **Wanachagua kama watalipa, mara tu watakapokuwa wamejiunga. Hakuna kinachochukuliwa chenyewe.**
 - Gusa **Tengeneza Tiketi** (kwenye programu ya wavuti, **Tengeneza Mwaliko Mpya**). Ombi la malipo linaenda na mwaliko tu wakati sehemu imefunguliwa: ifunge na mwaliko unaenda bila ombi la malipo. Ulichoandika kinabaki, endapo utaifungua tena.
 - Ombi moja la malipo kwa kila mwaliko. Ombi la malipo haliwezi kuwekwa kwenye tiketi iliyotengenezwa bila muunganisho. Kama jibu halirudi, programu inasema haijulikani kama mwaliko ulitengenezwa, na **Jaribu tena ombi lilelile la malipo ukiwa mtandaoni: kama ulitengenezwa, utapata mwaliko huo, si wa pili.**
@@ -41,7 +41,7 @@ Hizi ni sheria ambazo seva ya jumuiya yako huzishika kwa kila ombi la malipo.
 
 - Kulipa kunahamisha maharagwe mara moja na kwa kudumu. Hakuwezi kutenduliwa.
 - Ada ya jumuiya ya 1.5% hukatwa kutoka kwa anachopokea mtumaji, kama katika makubaliano yoyote. Ombi la malipo la maharagwe 60 linampa mtumaji 59.10, na 0.90 inakwenda kwenye Mali za Pamoja za jumuiya yako.
-- **Ombi la kwanza hulipwa kwa maharagwe uliyo nayo.** Kama wewe na mtumaji mmemaliza makubaliano kwenye tangazo (yeyote kati yenu akilipa), au mna makubaliano ya kudumu yanayoendelea, unaweza kulipa ombi lake kutoka kikomo chako cha mkopo, kadiri Ofa zako zinazotumika zinavyokifungua (tazama "Kikomo chako cha mkopo"). Vinginevyo, ombi la malipo kutoka kwake linaweza kulipwa tu kwa maharagwe uliyo nayo: halitakushusha chini ya sifuri kamwe.
+- **Ombi la kwanza hulipwa kwa maharagwe uliyo nayo.** Kama wewe na mtumaji mmemaliza makubaliano kwenye tangazo (yeyote kati yenu akilipa), au mna makubaliano ya kudumu yanayoendelea, unaweza kulipa ombi lake kutoka kikomo chako cha mkopo, kadiri kilivyo wazi (tazama "Kikomo chako cha mkopo"). Vinginevyo, ombi la malipo kutoka kwake linaweza kulipwa tu kwa maharagwe uliyo nayo: halitakushusha chini ya sifuri kamwe.
 - Kukataa ni kimya. Mtumaji hajulishwi: ombi lake la malipo linasomeka "halijalipwa" hadi litakapoisha.
 - Ombi la malipo linasubiri siku 30 tangu kukufikia, kisha linaisha. Hadi litakapolipwa, mtumaji anaweza kuliondoa.
 - Programu haikukumbushi kamwe kuhusu ombi la malipo. Ombi la malipo kutoka kwa mtu ambaye hujawahi kumwongeza, kumwandikia wala kufanya naye biashara halileti arifa wala haliongezi chochote kwenye hesabu yoyote.

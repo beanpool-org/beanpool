@@ -19,6 +19,7 @@ import './pseudo.test.mjs';
 import './plural-forms.test.mjs';
 import './counted-beans.test.mjs';
 import './b18-extraction.test.mjs';
+import './button-words.test.mjs';
 
 const pkgOf = (file, text, extra = {}) => {
     const { calls, found, problems } = extractFromSource(file, text);

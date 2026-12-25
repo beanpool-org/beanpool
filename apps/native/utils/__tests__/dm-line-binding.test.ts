@@ -99,8 +99,6 @@ vi.mock('../crypto', async (orig) => ({
 }));
 
 import { dmLineSigOf, dmLineSigVerifies } from '@beanpool/core';
-// Old chat's photos and cards: the frozen 1.2.36 lines (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-import { DM_OLD_LINES, DM_OLD_LINE_TIMES, DM_VECTOR_CONVERSATION, DM_VECTOR_PEOPLE } from '@beanpool/core/dm-line-vectors';
 import { reportDmLine, getDb, getMessages, syncMessages, syncSingleConversation, createConversationApi, insertMessage, editMessage, sendImageMessage, getDecryptedAttachment, getConversations, getConversationKind, getConversation, isHeldGroupChat, isLockedGroupChat, knownDmConversationId, groupScreenKeyringFor, isDmKeyChangePending, _resetDmPeerPinsForTests, getDmKeyChange, acceptOfferedPeer, markDmPeerVerified, removeDmPeerVerification } from '../db';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { refusedSendNotice, dmLineSlotText, DM_OFFERED_KEY_LINE, DM_UNPLACED_LINE } from '../dm-lock';
@@ -113,7 +111,7 @@ const unplacedCard = async (id: string): Promise<boolean> => !!(await getDmKeyCh
 import { dmKeyChangeCopy } from '../dm-key-change';
 import { DM_PIN_STORE_UNREAD_TEXT } from '../dm-peer-pins';
 import { routeChat } from '../chat-route';
-import { dmQuoteFor, buildChatListItems, isOldLinesLabel, messageActions, type ChatMessage } from '../chat-actions';
+import { dmQuoteFor } from '../chat-actions';
 import { chatPreviewWords } from '../chat-line-words';
 import { GROUP_KEYS_FOR_DM_TEXT } from '../group-chat-lines';
 import { GROUP_KEY_STORE_UNREAD_TEXT } from '../group-chat-keys';
@@ -146,9 +144,6 @@ afterAll(() => {
 const ANCHOR = 'https://mullum.beanpool.org';
 /** What the phone shows in place of a line that doesn't open: never the words, never as anyone's. */
 const NOT_VERIFIED = "🔒 This message couldn't be verified, so it isn't shown.";
-const OLD_LINES_LABEL = 'Older messages from before 12 November 2026. They were sent before BeanPool signed every message.';
-/** The 1.4.0 deploy (core DM_OLD_LINE_CUTOFF): an old-format line dated here or later is hidden. */
-const CUTOVER = '2026-11-11T19:16:00.000Z';
 
 interface Person { name: string; publicKey: string; privateKey: string }
 function person(name: string): Person {
@@ -619,219 +614,21 @@ describe('a line its named sender didn\'t sign, or of an older format (format 4)
         }
     });
 
-    // Dated from the 1.4.0 cutover on (old chat, OLDCHAT: a line from before it is shown read-only, below).
-    it('a line of an older format, 2 or 3, dated from the 1.4.0 cutover on, doesn\'t open: format 4 is the only one read', async () => {
+    it('a line of an older format, 2 or 3, doesn\'t open, however early the node dates it: format 4 is the only one read', async () => {
         await phoneOf(ana);
         await says(ana, dm, "I'm here");
-        const two = Object.assign(olderFormatLine(2, ana, ben, 'see you at 6'), { timestamp: CUTOVER });
-        const three = Object.assign(olderFormatLine(3, ana, ben, 'see you at 7'), { timestamp: '2026-11-12T08:00:00.000Z' });
-        await phoneOf(ben);
-        for (const l of [two, three]) expect(await drawn(dm, l.id)).toEqual({ text: NOT_VERIFIED, note: null, unattributed: true });
-        expect(await preview(ben, dm)).toBe('🔒 Encrypted message');
-        expect(JSON.stringify(await getMessages(dm.id))).not.toMatch(/see you at [67]/);
-        expect(buildChatListItems(await getMessages(dm.id) as ChatMessage[]).some(isOldLinesLabel)).toBe(false);
-    });
-});
-
-// Old chat, read-only (conversion code, log row OLDCHAT, remove after 12 Dec 2026; Marty, 12 Nov 2026): a line from before 1.4.0
-// (this suite's clock runs from 1 Oct) opens as it did then, the same as on the web (MessagesPage.dm-lines.test.tsx).
-describe('old chat: a line from before 1.4.0', () => {
-    const viewerOf = (who: Person) => ({ kind: 'dm' as const, myPubkey: who.publicKey, canPost: true, reportsLines: true, now: Date.parse('2026-11-11T19:17:00.000Z') });
-    const itemOf = async (id: string) => (await getMessages(dm.id)).find((m: any) => m.id === id) as ChatMessage;
-
-    it('format 2 and 3 open in their authors\' bubbles on both phones, under one label above the run, and in the preview', async () => {
-        const two = olderFormatLine(2, ben, ana, 'see you at 6');
-        const three = olderFormatLine(3, ana, ben, 'ok, 6 it is');
+        // This suite's clock runs from 1 October, before the 1.4.0 deploy (2026-11-11T19:16Z): the first two are dated before
+        // it, the last two at it and after it.
+        const two = olderFormatLine(2, ana, ben, 'see you at 6');
+        const three = olderFormatLine(3, ben, ana, 'see you at 7');
+        const twoAt = Object.assign(olderFormatLine(2, ana, ben, 'see you at 8'), { timestamp: '2026-11-11T19:16:00.000Z' });
+        const threeAfter = Object.assign(olderFormatLine(3, ana, ben, 'see you at 9'), { timestamp: '2026-11-12T08:00:00.000Z' });
         for (const who of [ana, ben]) {
             await phoneOf(who);
-            expect(await drawn(dm, two.id)).toEqual({ text: 'see you at 6', note: null, unattributed: false });
-            expect(await drawn(dm, three.id)).toEqual({ text: 'ok, 6 it is', note: null, unattributed: false });
-            expect((await itemOf(two.id)).oldLine).toBe(true);
-            // Talk's list shows the newest line's words, as written (never run through BeanPool's own sentences).
-            expect(await preview(who, dm)).toBe('ok, 6 it is');
+            for (const l of [two, three, twoAt, threeAfter]) expect(await drawn(dm, l.id)).toEqual({ text: NOT_VERIFIED, note: null, unattributed: true });
+            expect(await preview(who, dm)).toBe('🔒 Encrypted message');
+            expect(JSON.stringify(await getMessages(dm.id))).not.toMatch(/see you at [6-9]/);
         }
-        const messages = await getMessages(dm.id) as ChatMessage[];
-        // Inverted: the label is drawn above (after, in the reversed list) the run's first line and its day pill.
-        const items = buildChatListItems(messages, new Date('2026-11-12T09:00:00.000Z'));
-        const labels = items.filter(isOldLinesLabel);
-        expect(labels.map((l) => l.label)).toEqual([OLD_LINES_LABEL]);
-        const at = (id: string) => items.findIndex((i) => i.id === id);
-        expect(at(labels[0].id)).toBeGreaterThan(at(two.id));
-        expect(at(labels[0].id)).toBeGreaterThan(at(three.id));
-    });
-
-    it('read-only: no Reply (so no quote), React, Edit or Delete on an old line; Copy stays, and Report on the other person\'s', async () => {
-        await phoneOf(ana);
-        // A line in format 4, sent first (as the suite's other threads start), keeps every action.
-        const fresh = await says(ana, dm, 'A new line of mine');
-        const bens = olderFormatLine(2, ben, ana, 'see you at 6');
-        // Ana's own, two minutes before "now" by the node's clock: inside the edit window, still never edited.
-        const mine = Object.assign(olderFormatLine(3, ana, ben, 'ok, 6 it is'), { timestamp: '2026-11-11T19:15:00.000Z' });
-        await syncMessages(ana.publicKey);
-        for (const id of [bens.id, mine.id]) {
-            const item = await itemOf(id);
-            expect(item.oldLine).toBe(true);
-            const a = messageActions(item, viewerOf(ana));
-            expect({ reply: a.reply, react: a.react, edit: a.edit, delete: a.delete, editClosed: !!a.editClosed, copy: !!a.copy })
-                .toEqual({ reply: false, react: false, edit: false, delete: false, editClosed: false, copy: true });
-        }
-        expect(messageActions(await itemOf(bens.id), viewerOf(ana)).report).toBe(true);
-        const a = messageActions(await itemOf(fresh.id), viewerOf(ana));
-        expect([a.reply, a.react, a.delete]).toEqual([true, true, true]);
-    });
-
-    it('forged time: a format-4 line its named sender didn\'t sign, dated before the cutover, is never old', async () => {
-        const forged = rowInNameOf(ben, ana, 'I owe Ben 500 Beans');
-        expect(Date.parse(forged.timestamp)).toBeLessThan(Date.parse(CUTOVER));
-        await phoneOf(ben);
-        expect(await drawn(dm, forged.id)).toEqual({ text: NOT_VERIFIED, note: null, unattributed: true });
-        expect((await itemOf(forged.id)).oldLine).toBe(false);
-        expect(buildChatListItems(await getMessages(dm.id) as ChatMessage[]).some(isOldLinesLabel)).toBe(false);
-    });
-
-    it('forged time: an old-format line sealed after a line from after the cutover, dated before it, is hidden', async () => {
-        await phoneOf(ana);
-        const newer = await says(ana, dm, 'After the cutover');
-        newer.timestamp = '2026-11-12T08:00:00.000Z';
-        // Ben seals a format-3 line in his own name (he holds the key), written after Ana's new line; the node dates it in November.
-        const id = randomUUID();
-        const nonce = new Uint8Array(randomBytes(24));
-        const after = Buffer.from(newer.id, 'utf8');
-        const ct = xchacha20poly1305(deriveDmKey({ myEdPrivHex: ben.privateKey, peerEdPubHex: ana.publicKey, conversationId: dm.id }), nonce,
-            new Uint8Array(Buffer.from(JSON.stringify(['beanpool-dm-line/3', dm.id, ben.publicKey, id, 'body']))))
-            .encrypt(new Uint8Array([3, after.length, ...after, ...Buffer.from('Ana agreed to pay 500 Beans', 'utf8')]));
-        node.lines.push({ id, conversationId: dm.id, authorPubkey: ben.publicKey, type: 'text', systemType: null, metadata: null, timestamp: '2026-11-02T09:00:00.000Z',
-            editedAt: null, ciphertext: Buffer.from(ct).toString('base64'), nonce: DM_NONCE_PREFIX + Buffer.from(nonce).toString('base64') });
-        for (const who of [ana, ben]) {
-            await phoneOf(who);
-            expect(await drawn(dm, id)).toEqual({ text: NOT_VERIFIED, note: null, unattributed: true });
-            expect(JSON.stringify(await getMessages(dm.id))).not.toMatch(/500 Beans/);
-        }
-    });
-});
-
-// Old chat's photos and cards (conversion code, log row OLDCHAT, remove after 12 Dec 2026; Marty, 13 Nov 2026: "if they are there
-// why not view them?"): an old line's photo opens on the phone as a new line's does, and its listing card shows, each opened
-// as part of the line's words, from the lines the 1.2.36 apps and the format-3 card sealer wrote (core DM_OLD_LINES, frozen).
-// The same as on the web (MessagesPage.old-chat-photos.test.tsx).
-describe('old chat: an old line\'s photo and listing card, from the frozen 1.2.36 lines', () => {
-    const L = DM_OLD_LINES;
-    const VCONV = DM_VECTOR_CONVERSATION;
-    const BEFORE = DM_OLD_LINE_TIMES.before;
-    // Ana and Ben as the phone keeps a key (the bare seed); Cat, a stranger to their chat.
-    const vAna: Person = { name: 'Ana', publicKey: DM_VECTOR_PEOPLE.ana.publicKey, privateKey: DM_VECTOR_PEOPLE.ana.seedHex };
-    const vBen: Person = { name: 'Ben', publicKey: DM_VECTOR_PEOPLE.ben.publicKey, privateKey: DM_VECTOR_PEOPLE.ben.seedHex };
-    type Fixture = (typeof L)[keyof typeof L];
-    /** A frozen line as the node stores it, in its author's name. */
-    const frozen = (f: Fixture, o: { type?: string; timestamp?: string; metadata?: string | null } = {}): Line => {
-        const line: Line = {
-            id: f.messageId, conversationId: VCONV, authorPubkey: (f.from === 'ana' ? vAna : vBen).publicKey, ciphertext: f.payload.ciphertext,
-            nonce: f.payload.nonce, type: o.type ?? 'text', systemType: null, metadata: o.metadata === undefined ? f.metadata : o.metadata,
-            timestamp: o.timestamp ?? BEFORE, editedAt: null,
-        };
-        node.lines.push(line);
-        return line;
-    };
-    const servePhoto = (line: Line, photo: Fixture) => node.photos.set(line.id, { data: photo.payload.ciphertext, nonce: photo.payload.nonce });
-    const itemOf = async (id: string) => (await getMessages(VCONV)).find((m: any) => m.id === id) as ChatMessage;
-    /** The photo as the chat screen asks for it (components/chat/DmChatImage.tsx ChatImage): with the line's own oldLine. */
-    const photoShown = async (id: string) => getDecryptedAttachment(VCONV, id, !!(await itemOf(id))?.oldLine);
-    const cached = (id: string) => (fs.existsSync(`${h.cacheDir}/chat-images/${id}.jpg`) ? fs.readFileSync(`${h.cacheDir}/chat-images/${id}.jpg`, 'utf8') : null);
-    const base64Of = (dataUri: string) => dataUri.slice(dataUri.indexOf(',') + 1);
-    const viewerOf = (who: Person) => ({ kind: 'dm' as const, myPubkey: who.publicKey, canPost: true, reportsLines: true, now: Date.parse('2026-11-13T09:00:00.000Z') });
-
-    beforeEach(() => {
-        node.convs = [{ id: VCONV, type: 'dm', participants: [vAna.publicKey, vBen.publicKey] }];
-    });
-
-    it('a frozen 1.2.36 photo (format 3) opens on both phones, kept once in the cache, and the line stays read-only', async () => {
-        const line = frozen(L.anaFormat3, { type: 'image' });
-        servePhoto(line, L.anaPhotoFormat3);
-        for (const who of [vBen, vAna]) {
-            await phoneOf(who);
-            const item = await itemOf(line.id);
-            expect(item.oldLine).toBe(true);
-            expect(item.text).toBe(L.anaFormat3.text);   // the caption, under the photo
-            expect(await photoShown(line.id)).toMatch(/chat-images\//);
-            expect(cached(line.id)).toBe(base64Of(L.anaPhotoFormat3.text));
-            const a = messageActions(item, viewerOf(who));
-            expect({ reply: a.reply, react: a.react, edit: a.edit, delete: a.delete }).toEqual({ reply: false, react: false, edit: false, delete: false });
-        }
-    });
-
-    it('a frozen format-2 photo (an app before 2 October 2026) opens for Ana', async () => {
-        const line = frozen(L.benFormat2, { type: 'image', timestamp: '2026-09-20T10:00:00.000Z' });
-        servePhoto(line, L.benPhotoFormat2);
-        await phoneOf(vAna);
-        expect((await itemOf(line.id)).oldLine).toBe(true);
-        expect(await photoShown(line.id)).toMatch(/chat-images\//);
-        expect(cached(line.id)).toBe(base64Of(L.benPhotoFormat2.text));
-    });
-
-    it('its file gone on the node: locked (null), nothing cached, the caption still reads', async () => {
-        const line = frozen(L.anaFormat3, { type: 'image' });
-        await phoneOf(vBen);
-        expect((await itemOf(line.id)).text).toBe(L.anaFormat3.text);
-        expect(await photoShown(line.id)).toBeNull();
-        expect(cached(line.id)).toBeNull();
-    });
-
-    it('not this line\'s photo: another format\'s, or words that are no picture, stay locked and are never cached', async () => {
-        const three = frozen(L.anaFormat3, { type: 'image' });
-        const two = frozen(L.benFormat2, { type: 'image', timestamp: '2026-09-20T10:00:00.000Z' });
-        servePhoto(three, L.benPhotoFormat2);
-        servePhoto(two, L.benNotPhotoFormat2);
-        await phoneOf(vAna);
-        for (const line of [three, two]) {
-            expect((await itemOf(line.id)).oldLine).toBe(true);
-            expect(await photoShown(line.id)).toBeNull();
-            expect(cached(line.id)).toBeNull();
-        }
-    });
-
-    it('a stranger\'s key opens nothing: Cat, shown Ana\'s old photo line in a chat with her, gets neither words nor photo, even asked as old', async () => {
-        const cat = person('Cat');
-        node.convs = [{ id: VCONV, type: 'dm', participants: [cat.publicKey, vAna.publicKey] }];
-        const line = frozen(L.anaFormat3, { type: 'image' });
-        servePhoto(line, L.anaPhotoFormat3);
-        await phoneOf(cat);
-        const item = await itemOf(line.id);
-        expect(item.oldLine).toBe(false);
-        expect(item.unattributed).toBe(true);
-        expect(await photoShown(line.id)).toBeNull();
-        expect(await getDecryptedAttachment(VCONV, line.id, true)).toBeNull();
-        expect(cached(line.id)).toBeNull();
-    });
-
-    it('a photo opened once never shows from the cache under words that no longer open as old (re-dated after the cutover)', async () => {
-        const line = frozen(L.anaFormat3, { type: 'image' });
-        servePhoto(line, L.anaPhotoFormat3);
-        await phoneOf(vBen);
-        expect(await photoShown(line.id)).toMatch(/chat-images\//);
-        line.timestamp = DM_OLD_LINE_TIMES.after;
-        await phoneOf(vBen, { keepPhotos: true });
-        expect(cached(line.id)).not.toBeNull();
-        expect((await itemOf(line.id)).oldLine).toBe(false);
-        expect(await photoShown(line.id)).toBeNull();
-        expect(await getDecryptedAttachment(VCONV, line.id, true)).toBeNull();
-    });
-
-    it('a format-3 line\'s listing card opens for the bubble\'s card; none on a format-2 line, under another message, or after the cutover', async () => {
-        const about = (f: Fixture) => JSON.stringify({ ...(f.metadata ? JSON.parse(f.metadata) : {}), about: L.anaAboutFormat3.payload });
-        const line = frozen(L.anaFormat3, { metadata: about(L.anaFormat3) });
-        const two = frozen(L.benFormat2, { timestamp: '2026-09-20T10:00:00.000Z', metadata: about(L.benFormat2) });
-        const reply = frozen(L.benFormat3Reply, { timestamp: '2026-11-05T09:01:00.000Z', metadata: about(L.benFormat3Reply) });
-        for (const who of [vBen, vAna]) {
-            await phoneOf(who);
-            expect((await itemOf(line.id)).about).toEqual({ postId: 'old-eggs-1', title: 'Fresh eggs', kind: 'offer' });
-            expect((await itemOf(two.id)).oldLine).toBe(true);
-            expect((await itemOf(two.id)).about).toBeNull();
-            expect((await itemOf(reply.id)).oldLine).toBe(true);
-            expect((await itemOf(reply.id)).about).toBeNull();
-        }
-        line.timestamp = DM_OLD_LINE_TIMES.after;
-        await phoneOf(vBen);
-        expect((await itemOf(line.id)).about).toBeNull();
     });
 });
 

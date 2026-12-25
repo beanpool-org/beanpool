@@ -621,6 +621,23 @@ describe('MapPage: closing New Post opened by a door goes back where the door wa
         expect(letGo).toHaveBeenCalledTimes(1);
         await close(await view!.findByTestId('map-new-post-panel'));
         expect(back).not.toHaveBeenCalled();
+        // You go back where you came from (#3454; owed web walk, 25 Dec 2026, Also seen 8): from the calendar, the calendar
+        // open again, as an item opened from it comes back; from the +, the Map with no calendar.
+        expect(!!view!.queryByTestId('map-calendar'), 'the calendar open after ✕').toBe(how === 'calendar');
+    });
+
+    it("the calendar's Start one, for a member with no photo yet: the gate's close comes back to the calendar too", async () => {
+        vi.mocked(getProfileStatus).mockResolvedValueOnce({ complete: false, missingName: false, missingAvatar: true } as any);
+        vi.spyOn(api, 'getCommunityInfo').mockResolvedValue({ memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: {} } as any);
+        resetCommunityInfoOnce();
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} />); });
+        await act(async () => { fireEvent.click(await view!.findByTestId('map-calendar-button')); });
+        await act(async () => { fireEvent.click(view!.getByTestId('calendar-start-one-link')); });
+        const gate = await view!.findByRole('dialog');
+        expect(view!.queryByTestId('map-calendar')).toBeNull();
+        await act(async () => { fireEvent.click(within(gate).getByRole('button', { name: 'Not now' })); });
+        expect(view!.getByTestId('map-calendar')).toBeInTheDocument();
     });
 
     it("a door whose member has no photo yet: the gate stands in the composer's place, and its close goes back too", async () => {

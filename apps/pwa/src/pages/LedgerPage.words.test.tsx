@@ -76,7 +76,7 @@ afterEach(() => { cleanup(); backToEnglish(); });
 
 /**
  * The balance answer is drawn. Not the moment the read is asked, and not the first `ledger-balance`: both come before the
- * answer, and the page draws "+0B" and a locked "🔒 Send Beans (needs 1 completed trade)" until it is in, so a loaded
+ * answer, and the page draws a dash and Send with no reason until it is in, so a loaded
  * runner could read the words before the answer. First the page itself (until the node says Beans are live it shows
  * "Loading your ledger…", with no Loading card to wait out), then the credit card's Loading shape gone: the answer is in
  * (or the read failed, and the card says so).
@@ -206,7 +206,8 @@ describe('the Ledger in the pseudo-locale', () => {
         vi.mocked(getBalance).mockRejectedValue(new Error('Member not found'));
         await showIn('xx');
         render(<LedgerPage identity={identity} isMember={true} />);
-        expect(await screen.findByText(xx('Failed to load balance'))).toBeInTheDocument();
+        // Said once, where the balance is (the credit card's line; owed web walk, 25 Dec 2026: no second pink box).
+        expect(await screen.findByText(xx('Your credit line couldn’t be read just now.'))).toBeInTheDocument();
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
         cleanup();
 

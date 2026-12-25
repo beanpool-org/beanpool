@@ -3,7 +3,7 @@
  * node took says so, with its amount and who it went to.
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { walletListView, walletBalanceView, sentLine, WALLET_TRUTH_WORDS } from './wallet-truth.js';
+import { walletListView, walletBalanceView, sentLine, WALLET_TRUTH_WORDS, walletFigure, WALLET_NO_FIGURE, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine } from './wallet-truth.js';
 import { setLanguage, t } from './words.js';
 
 const ROW = { id: 'tx1' };
@@ -76,5 +76,87 @@ describe('sentLine: what the member reads once the node has taken a send', () =>
         expect(t(WALLET_TRUTH_WORDS.txnsFailed)).toBe("Couldn't load your transactions.");
         expect(t(WALLET_TRUTH_WORDS.tryAgain)).toBe('Try again');
         expect(t(WALLET_TRUTH_WORDS.balanceStale)).toBe("Couldn't update your balance.");
+    });
+});
+
+describe('walletFigure: no balance read is never 0 Beans (owed web walk, 25 Dec 2026)', () => {
+    // [what is held] → the big figure.
+    const cases: Array<[string, number | null | undefined, string]> = [
+        ['not read yet', null, WALLET_NO_FIGURE],
+        ['its read failed, none held', undefined, WALLET_NO_FIGURE],
+        ['a figure that is no number', Number.NaN, WALLET_NO_FIGURE],
+        ['read: 9.85 held', 985, '+9.85'],
+        ['read: none held', 0, '+0'],
+        ['read: in credit by 1', -100, '−1'],
+    ];
+    for (const [name, held, want] of cases) {
+        it(name, () => expect(walletFigure(held as number | null)).toBe(want));
+    }
+
+    it('a dash is never a figure: no digit in it', () => {
+        expect(WALLET_NO_FIGURE).not.toMatch(/\d/);
+    });
+});
+
+describe('walletSendGate: every case of a standing read, or not', () => {
+    // [standing last read] → the gate. Only a standing read can say "needs a trade" or "needs a balance".
+    const cases: Array<[string, { balance_c?: unknown; earnedCredit_c?: unknown } | null | undefined, ReturnType<typeof walletSendGate>]> = [
+        ['not read', null, 'unread'],
+        ['its read failed', undefined, 'unread'],
+        ['an answer with no balance in it', { earnedCredit_c: 300 }, 'unread'],
+        ['held and traded', { balance_c: 985, earnedCredit_c: 300 }, 'open'],
+        ['held, no trade yet', { balance_c: 985, earnedCredit_c: 0 }, 'needsTrade'],
+        ['held, no earned figure sent', { balance_c: 985 }, 'needsTrade'],
+        ['traded, none held', { balance_c: 0, earnedCredit_c: 300 }, 'needsBalance'],
+        ['traded, in credit', { balance_c: -100, earnedCredit_c: 300 }, 'needsBalance'],
+        ['nothing held, no trade', { balance_c: 0, earnedCredit_c: 0 }, 'needsTrade'],
+    ];
+    for (const [name, standing, want] of cases) {
+        it(name, () => expect(walletSendGate(standing)).toBe(want));
+    }
+});
+
+describe('walletSendPill: every gate, with part of the credit line open to give or not (review of #3467)', () => {
+    // [gate, giftOpen, what the pill says]. The credit line comes before an unread standing: the press opens its form.
+    const cases: Array<[ReturnType<typeof walletSendGate>, boolean, ReturnType<typeof walletSendPill>]> = [
+        ['open', false, 'send'],
+        ['open', true, 'send'],
+        ['unread', false, 'send'],
+        ['unread', true, 'gift'],
+        ['needsTrade', false, 'needsTrade'],
+        ['needsTrade', true, 'gift'],
+        ['needsBalance', false, 'needsBalance'],
+        ['needsBalance', true, 'gift'],
+    ];
+    for (const [gate, giftOpen, want] of cases) {
+        it(`${gate}, ${giftOpen ? 'part of the credit line open' : 'no credit line to give'}: ${want}`, () => expect(walletSendPill(gate, giftOpen)).toBe(want));
+    }
+});
+
+describe('walletRowAmount: what a row moved on this member\'s own account', () => {
+    // [what, incoming, the node's amount_c, its fee_c] → what the row says, and the fee it names.
+    const cases: Array<[string, boolean, number, unknown, { amount_c: number; fee_c: number }]> = [
+        ['a trust payout of 1 that brought 0.99', true, 100, 1, { amount_c: 99, fee_c: 1 }],
+        ['a payout of 10 that brought 9.85', true, 1000, 15, { amount_c: 985, fee_c: 15 }],
+        ['received with no fee (a refund)', true, 100, 0, { amount_c: 100, fee_c: 0 }],
+        ['received, no fee sent', true, 100, undefined, { amount_c: 100, fee_c: 0 }],
+        ['received, a fee that is no whole hundredth', true, 100, 0.5, { amount_c: 100, fee_c: 0 }],
+        ['sent: the whole amount left, whatever the fee', false, 100, 1, { amount_c: 100, fee_c: 0 }],
+        ['sent, no fee', false, 50, 0, { amount_c: 50, fee_c: 0 }],
+    ];
+    for (const [name, incoming, amount, fee, want] of cases) {
+        it(name, () => expect(walletRowAmount(incoming, amount, fee)).toEqual(want));
+    }
+
+    it("the walk's list adds up to the balance: +1 payout (fee 0.01), −0.50, −0.49 is 0", () => {
+        const rows: Array<[boolean, number, number]> = [[true, 100, 1], [false, 50, 0], [false, 49, 0]];
+        const sum = rows.reduce((s, [incoming, a, f]) => s + (incoming ? 1 : -1) * walletRowAmount(incoming, a, f).amount_c, 0);
+        expect(sum).toBe(0);
+    });
+
+    it('the fee line, only with a fee', () => {
+        expect(walletRowFeeLine(1)).toBe('0.01 fee to the Commons');
+        expect(walletRowFeeLine(15)).toBe('0.15 fee to the Commons');
+        expect(walletRowFeeLine(0)).toBeNull();
     });
 });

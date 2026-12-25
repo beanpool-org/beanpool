@@ -10,6 +10,7 @@
  * group-keys work when they accept (state-engine.ts joinGroup, epoch reason 'invite'), on the phone or the web alike.
  */
 import type { Group, GroupMember } from './api';
+import { isPersonAccount } from '@beanpool/core';
 
 export function canInviteToGroup(opts: {
     group: Pick<Group, 'viewerRole' | 'viewerStatus' | 'closedAt'>;
@@ -62,9 +63,11 @@ export function alreadyInGroup(members: readonly Pick<GroupMember, 'memberPubkey
 
 export interface InvitablePerson { publicKey: string; callsign: string; avatarUrl?: string | null }
 
-const notPeople = (pk: string) => pk === 'SYSTEM' || pk.startsWith('escrow_');
+// No one to invite, by the node's one rule (core isPersonAccount, as the phone's sheet reads it): the system account, an escrow
+// or a project wallet.
+const notPeople = (pk: string) => !isPersonAccount(pk);
 
-/** The people the sheet lists: never the signer, never a system account, matching the typed name; sorted by name. */
+/** The people the sheet lists: never the signer, never an account that is no person, matching the typed name; sorted by name. */
 export function invitableShown(people: readonly InvitablePerson[], query: string, myPubkey?: string | null): InvitablePerson[] {
     const q = query.trim().toLowerCase();
     const seen = new Set<string>();

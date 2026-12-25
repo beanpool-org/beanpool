@@ -27,6 +27,7 @@
  *   BEANPOOL_DATA_DIR=$(mktemp -d) node --import tsx src/test-community-shape-write.ts
  */
 import crypto from 'node:crypto';
+import { personAccountSql } from '@beanpool/core';
 import { isDeepStrictEqual } from 'node:util';
 import type { Shape } from './config/community-shape.js';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
@@ -171,10 +172,10 @@ async function main(): Promise<void> {
         { recipient: string; title: string; body: string; data: string }[];
     const logMark = () => (db.prepare('SELECT COALESCE(MAX(id), 0) AS m FROM community_settings_log').get() as { m: number }).m;
     const linesSince = (mark: number) => db.prepare('SELECT * FROM community_settings_log WHERE id > ? ORDER BY id').all(mark) as any[];
-    // Every member who keeps notices: not a visitor's row, an enterprise's key (the Commons' included), a closed account,
-    // or the node's own SYSTEM row.
-    const keepers = () => (db.prepare(`SELECT public_key FROM members WHERE status != 'disabled' AND status != 'pruned' AND public_key != 'SYSTEM'
-                                       AND COALESCE(is_visitor, 0) = 0 AND COALESCE(is_treasury, 0) = 0 ORDER BY public_key`).all() as { public_key: string }[])
+    // Every member who keeps notices: not a visitor's row, a closed account, or an account that is no person by core's one
+    // rule (personAccountSql: the node's own SYSTEM row, an enterprise's key with the Commons', an escrow or a project).
+    const keepers = () => (db.prepare(`SELECT public_key FROM members WHERE status != 'disabled' AND status != 'pruned' AND ${personAccountSql()}
+                                       AND COALESCE(is_visitor, 0) = 0 ORDER BY public_key`).all() as { public_key: string }[])
         .map((m) => m.public_key);
     /** Each member's notices since `mark`: the bodies they were told, in order, all members alike. */
     const toldEach = (mark: number): string[] | null => {

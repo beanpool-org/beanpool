@@ -179,9 +179,12 @@ export function HomeScreen({
 
     // The node's counts: `members` holds only the pages read so far (capacity fix 3). The people, by the one rule every member
     // count reads (core isPersonAccount): members less treasuries still held the node's System account, so a node with only its
-    // owner said "2 members joined" (re-walk of 26 Dec 2026, row 8).
+    // owner said "2 members joined" (re-walk of 26 Dec 2026, row 8). A node that sends counts without `people` (in the fleet
+    // console, one still on an older image) keeps the figure it gave before, never "undefined" (deciding review of #3475).
     const counts = nodeData?.counts;
-    const membersCount = counts ? counts.people : (members ? members.filter((m: MemberItem) => m && isPersonAccount(m.publicKey ?? m.pubkey ?? '', m.isTreasury)).length : null);
+    const membersCount = typeof counts?.people === 'number' ? counts.people
+        : counts ? counts.members - counts.treasuries
+        : (members ? members.filter((m: MemberItem) => m && isPersonAccount(m.publicKey ?? m.pubkey ?? '', m.isTreasury)).length : null);
     const enterprisesCount = Array.isArray(nodeData?.enterprises)
         ? nodeData.enterprises.length
         : (counts ? counts.treasuries : (members ? members.filter((m: MemberItem) => m && m.isTreasury).length : null));

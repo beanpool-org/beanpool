@@ -452,6 +452,23 @@ describe('HomeScreen Component', () => {
             expect(screen.getByTestId('home-action-required')).not.toHaveTextContent(/members joined/);
         });
 
+        // Deciding review of #3475: in the fleet console Home reads any node in the fleet, and one still on an older image sends
+        // counts without `people`. [the node's counts] → the members figure and its words: never "undefined".
+        const COUNTS: Array<[string, Record<string, unknown>, string, string]> = [
+            ['with people', { members: 5, treasuries: 1, people: 3 }, '3', '3 active sovereign members'],
+            ['without people (an older node)', { members: 5, treasuries: 1 }, '4', '4 active sovereign members'],
+        ];
+        for (const [what, given, figure, words] of COUNTS) {
+            it(`the members figure from counts ${what}: ${figure}, never "undefined"`, () => {
+                const nodeData = { ...read, members: [], counts: { doorMembers: 0, owners: 1, platforms: { ios: 0, android: 0, web: 0, unknown: 0 }, ...given } };
+                render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={nodeData as any} diag={diag} shape={baseShape(UNLOCKED)} />);
+                const card = screen.getByTestId('home-figure-members');
+                expect(card).toHaveTextContent(figure);
+                expect(card).toHaveTextContent(words);
+                expect(document.body).not.toHaveTextContent(/undefined|NaN/);
+            });
+        }
+
         it('an owner-token viewer is offered it too', () => {
             render(<HomeScreen {...defaultProps} viewer={{ kind: 'token' }} nodeData={read as any} diag={diag} shape={baseShape(UNLOCKED)} />);
             expect(screen.getByRole('button', { name: /Core settings not confirmed yet/ })).toBeInTheDocument();

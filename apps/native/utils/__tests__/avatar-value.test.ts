@@ -471,10 +471,11 @@ describe('pushProfileToServer avatar choice', () => {
         return JSON.parse(call[1].body);
     };
 
+    const ANCHOR = 'https://test.beanpool.org';
     let store: Record<string, string>;
     beforeEach(() => {
         h.loadIdentity.mockResolvedValue({ publicKey: SELF_PK, callsign: 'Damo', privateKey: 'k' });
-        store = { beanpool_anchor_url: 'https://test.beanpool.org' };
+        store = { beanpool_anchor_url: ANCHOR };
         h.asyncStorage.getItem.mockImplementation(async (k: string) => store[k] ?? null);
         h.asyncStorage.setItem.mockImplementation(async (k: string, v: string) => { store[k] = v; });
         h.asyncStorage.removeItem.mockImplementation(async (k: string) => { delete store[k]; });
@@ -485,7 +486,7 @@ describe('pushProfileToServer avatar choice', () => {
      * A bio an offline Save keeps waiting for this community, so the publish has something to carry and the photo's absence
      * can be seen. The row's own bio is never sent (walk 25 Dec, row F): only one kept in the change.
      */
-    const bioWaits = (bio: string) => keepPendingProfileChange('https://test.beanpool.org', SELF_PK, { bio });
+    const bioWaits = (bio: string) => keepPendingProfileChange(ANCHOR, SELF_PK, { bio });
 
     /** The exact local state after any members sync: the row points back at the node. */
     const rowHoldsNodeUrl = (extra: Record<string, unknown> = {}) => {

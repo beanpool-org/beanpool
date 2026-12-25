@@ -84,6 +84,10 @@ describe('1: People → Community scrolls as one list', () => {
         // Each row's place counts the header, so a jump to a row lands on it.
         expect(pane).toContain('offset: LIST_PADDING_DP + memberHeaderHeight + MEMBER_ROW_HEIGHT * index');
     });
+    it('the top is built only on Community: Friends and Invites never make its switch, box or sorts (review of #3463)', () => {
+        // people-invites-names-boxes-render.test.ts draws Invites with a react-native that has no Switch: it holds this too.
+        expect(read('app/(tabs)/people.tsx')).toContain("const communityTop = view !== 'community' ? null : (");
+    });
 });
 
 describe("12: a cancelled request of the member's own is no row", () => {

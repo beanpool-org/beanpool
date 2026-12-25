@@ -1195,7 +1195,8 @@ export default function PeopleScreen() {
     // Community's top: Show credit, the search and the sorts. Over the member list it is the list's own header, so it scrolls
     // away with it: at 320 dp with 1.3× text, held above the list it left the list about 80 dp and a search's matches below
     // the fold (walk of 25 Dec 2026). Over the credit list (its own scrolling list) it stays above, as before.
-    const communityTop = (
+    // Built only on Community: Friends and Invites never draw it, so they never make its switch, box or sorts (review of #3463).
+    const communityTop = view !== 'community' ? null : (
         <>
             {/* Show credit (slice C4) sits ABOVE the search, as the design draws it (DESIGN-credit-list §3.1). */}
             {showsCredit && (

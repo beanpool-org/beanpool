@@ -29,9 +29,20 @@ import { createRoot, type Root } from 'react-dom/client';
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
 const shared = vi.hoisted(() => ({ messages: [] as string[] }));
+// The text boxes' room. The harness reports 280 dp once, the room a box has on a 320 dp phone; `widenBoxes` reports a wider
+// one to every box drawn, as a tablet gives it, so a box that picks its placeholder by its room (utils/words-that-fit.ts)
+// shows its long words too.
+const boxes = vi.hoisted(() => ({ layouts: new Set<{ current?: (e: unknown) => void }>() }));
 vi.mock('react-native', async () => {
     const native = (await import('./profile-events-words-harness')).nativeMock(alerts);
-    return { ...native, Share: { share: async (c: { message?: string }) => { if (c.message) shared.messages.push(c.message); return {}; } } };
+    const { createElement: h, useEffect: effect, useRef: ref } = await import('react');
+    function TextInput(props: Record<string, any>) {
+        const onLayout = ref<((e: unknown) => void) | undefined>(props.onLayout);
+        onLayout.current = props.onLayout;
+        effect(() => { boxes.layouts.add(onLayout); return () => { boxes.layouts.delete(onLayout); }; }, []);
+        return h(native.TextInput, props);
+    }
+    return { ...native, TextInput, Share: { share: async (c: { message?: string }) => { if (c.message) shared.messages.push(c.message); return {}; } } };
 });
 vi.mock('react-native-safe-area-context', async () => {
     const { createElement: h } = await import('react');
@@ -186,6 +197,10 @@ const type = async (el: Element | null | undefined, text: string) => {
     });
     await settle(2);
 };
+const widenBoxes = async (width: number) => {
+    await act(async () => { for (const l of boxes.layouts) l.current?.({ nativeEvent: { layout: { x: 0, y: 0, width, height: 40 } } }); });
+    await settle(2);
+};
 const pressAlert = async (shown: string) => {
     const b = alerts.buttons.find((x) => x.text === shown);
     expect(b, shown).toBeTruthy();
@@ -204,7 +219,13 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
         await renderIn('xx', createElement(PricingGuideModal, { isOpen: true, onClose() {}, onSelectOfferItem() {} }));
         expect(host.textContent).toContain(xx('💡 Community Pricing Guide'));
         expect(host.textContent).toContain(xx('{n} items & services benchmarked').replace('{n}', String(DEFAULT_PRICING_CATALOG.length)));
+        // The search box on its one line: the short words in the room a 320 dp phone gives it, the long ones where the box
+        // has room for them (utils/words-that-fit.ts); both in the member's language.
+        expect(host.querySelector(`[placeholder="${xx('Search')}"]`)).not.toBeNull();
+        expect(host.querySelector(`[placeholder="${xx('Search produce, services, trades...')}"]`)).toBeNull();
+        await widenBoxes(800);
         expect(host.querySelector(`[placeholder="${xx('Search produce, services, trades...')}"]`)).not.toBeNull();
+        expect(host.querySelector(`[placeholder="${xx('Search')}"]`)).toBeNull();
         expect(host.textContent).toContain(xx('{emoji} {name}').replace('{emoji}', '🌟').replace('{name}', xx('All Items')));
         expect(host.textContent).toContain(xx('{emoji} {name}').replace('{emoji}', PRICING_CATEGORIES[0].emoji).replace('{name}', xx(PRICING_CATEGORIES[0].label)));
         expect(host.textContent).toContain(xx('Tap any item to auto-fill your offer listing with community price estimates.'));
@@ -223,7 +244,8 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
 
     it('a search with no matches', async () => {
         await renderIn('xx', createElement(PricingGuideModal, { isOpen: true, onClose() {} }));
-        await type(host.querySelector(`[placeholder="${xx('Search produce, services, trades...')}"]`), 'zzzz');
+        // The box as a 320 dp phone draws it: its short words.
+        await type(host.querySelector(`[placeholder="${xx('Search')}"]`), 'zzzz');
         expect(host.textContent).toContain(xx('No items match "{query}"').replace('{query}', 'zzzz'));
         expect(host.textContent).toContain(xx('Community estimates based on local marketplace trades and seasonal averages.'));
         expect(bypassing(host, [...CATALOG, 'zzzz'], alerts.said)).toEqual([]);

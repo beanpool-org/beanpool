@@ -3222,7 +3222,7 @@
   "\"{title}\" wasn't added. Reason: {reason}. {words}": "“{title}”이(가) 추가되지 않았어요. 사유: {reason}. {words}",
   "Local knowledge to check": "확인할 동네 정보",
   "{name} suggested local knowledge: \"{title}\". Check it in Learn.": "{name} 님이 동네 정보를 제안했어요: “{title}”. 배움에서 확인해 보세요.",
-  "An earlier payment from here got no answer, so it may have gone through: your Ledger shows whether it did. Pay the Commons makes a new payment.": "앞서 여기서 진행한 지급이 응답을 받지 못해 이미 처리되었을 수도 있어요: 장부에서 처리 여부를 확인할 수 있어요. 공유지에 지급을 누르면 새로 지급돼요.",
+  "An earlier payment from here got no answer, so it may have gone through: your Ledger shows whether it did. Pay the Commons makes a new payment.": "앞서 여기서 진행한 지급이 응답을 받지 못해 이미 처리되었을 수도 있어요: 장부에서 처리 여부를 확인할 수 있어요. 공유 공간에 지급을 누르면 새로 지급돼요.",
   "That looks like an invite link: it goes in the invite box, not your name.": "초대 링크처럼 보여요: 이름 칸이 아니라 초대 칸에 넣어야 해요.",
   "That looks like an invite code: it goes in the invite box, not your name.": "초대 코드처럼 보여요: 이름 칸이 아니라 초대 칸에 넣어야 해요.",
   "That looks like a web address: your name can’t be a link.": "웹 주소처럼 보여요: 이름에는 링크를 넣을 수 없어요.",

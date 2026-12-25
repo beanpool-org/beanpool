@@ -45,14 +45,6 @@ export const CATALOG_DIRS = Object.freeze(['apps/native/words', 'apps/pwa/words'
  * Each one must still be a problem the check reports (test/labels.test.mjs), so a fixed one comes out.
  */
 export const LABEL_EXCEPTIONS = Object.freeze([
-    // The **Apple** sign-in button shows the company's name, never translated (apps/pwa/src/lib/web-join.ts: apple: 'Apple';
-    // the phone's sign-in sentences keep "Apple" too). The only catalog sentence whose English is "Apple" is the Market tag
-    // for the fruit ('Apple\u0004tag'), so the check asks for the fruit's word (সেব, Mansanas, Tofaa…), a button nobody sees.
-    // (ml and ta write the brand in their own script, which is also their word for the tag, so they need no exception.)
-    'bn/getting-started/web-app.md: **Apple**',
-    'fil/getting-started/web-app.md: **Apple**',
-    'hi/getting-started/web-app.md: **Apple**',
-    'sw/getting-started/web-app.md: **Apple**',
     // The Tool shed list shows a thing lent out as "With {name}" (core: '{name}-এর কাছে', '{name} के पास', '{name}-ന്റെ
     // കൈവശം', 'Iko kwa {name}', '{name}-இடம்'); the page bolds **With** before "the person you lent it to". The only
     // catalog sentence whose English is "With" is the Ledger table's column header ('With\u0004ledger column': "with whom"),

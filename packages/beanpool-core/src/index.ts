@@ -27,6 +27,7 @@ export * from './names-list-flows.js';
 export * from './names-list-health.js';
 export * from './names-list-invite.js';
 export * from './names-list-debts.js';
+export * from './deal-chat-lines.js';
 export * from './sealed-envelope.js';
 export * from './recovery-self-check.js';
 export * from './protocol.js';

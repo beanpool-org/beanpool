@@ -54,10 +54,10 @@ import {
 import { inviteThisPerson, invitesForEntry, boundInviteLine, inviteLink, showsBoundInviteLine, type BoundInvite } from '../utils/names-invite';
 import { makeOfflineTicket } from '../utils/member-statements';
 import {
-    DEBT_COPY, fetchNamesDebts, workOffDebt, settleDebt, debtsOfEntry, openDebtOf, debtLine, openDebtForName, leftOf, debtBeans, type NamesDebt,
+    DEBT_COPY, fetchNamesDebts, workOffDebt, settleDebt, debtsOfEntry, openDebtOf, debtLine, openDebtForName, leftOf, type NamesDebt,
 } from '../utils/names-debts';
 import { keyLineWords } from '../components/key-lines';
-import { beans, formatHundredths, formatNumber, inviteOutLine, inviteRevokeAsk, inviteRevokeWords, ownerMakesAdminVoucherWords, ruleStartsLine, t, tn, waitingLineSentences, type WaitingLines } from '@beanpool/core';
+import { beans, forgiveDebtDecisionWords, formatHundredths, formatNumber, inviteOutLine, inviteRevokeAsk, inviteRevokeWords, ownerMakesAdminVoucherWords, ruleStartsLine, t, tn, waitingLineSentences, type WaitingLines } from '@beanpool/core';
 import { signedRequestWords } from '../components/signed-request-lines';
 
 /**
@@ -562,14 +562,15 @@ export default function NamesListScreen() {
 
     /** Forgiven is the community's Decision (forgive_debt, subject the record's id): asked first; it names no one. */
     const askToForgive = (debt: NamesDebt) => {
+        // The record's figures, which every voter's app draws the title and description from in their own language (core
+        // decisionShownWords); the title and description sent with them are the English copy for a reader without them.
+        const figures = { owed_c: debt.amount_c, repaid_c: debt.repaid_c };
         ask(DEBT_COPY.forgiveTitle, DEBT_COPY.forgive(debt), DEBT_COPY.forgiveButton, async () => {
             if (!identity || !begin()) return;
             try {
                 await createDecision({
                     authorPubkey: identity.publicKey, touches: 'pool', effect: 'forgive_debt', subject: debt.id,
-                    title: `Forgive a debt of ${debtBeans(leftOf(debt))}`,
-                    description: `A member who left owed the Commons ${debtBeans(debt.amount_c)}${debt.repaid_c > 0 ? `, and ${debtBeans(debt.repaid_c)} of it was repaid` : ''}. `
-                        + 'Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.',
+                    params: figures, ...forgiveDebtDecisionWords(figures, 'en'),
                 });
                 setNotice(t('The Decision is open: the community votes on forgiving the debt.'));
             } catch (e: any) {

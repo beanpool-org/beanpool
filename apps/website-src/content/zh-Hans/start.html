@@ -1,4 +1,4 @@
-<!-- source-hash: 5f6c647517a93e7f -->
+<!-- source-hash: e6b48302d5e77339 -->
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -102,7 +102,7 @@
         </div>
 
         <h2 id="address">你的地址</h2>
-        <p>在粘贴前确定好，并修改最后一行命令以保持一致。如果你已经粘贴了，在提示问题处按回车键，然后重新运行最后一行：认领码会等待手机扫码。<strong>租用服务器</strong>（具有公网 IP 地址且开放 80 和 443 端口）：添加 <code>--ip</code> 及其 IP 地址，例如 <code>beanpool claim --ip 203.0.113.7</code>。你的服务器会通过 80 端口从 Let's Encrypt 为该地址获取专属证书，手机可通过 https://203.0.113.7 访问。<strong>家用电脑或未开放端口</strong>：保持原样即可。它会询问免费域名的前缀（例如输入 <strong>yourtown</strong> 即可获得 yourtown.beanpool.org；按回车跳过），通过服务器自行运行的隧道进行访问，最多等待三分钟即可上线。<strong>自有域名</strong>：将其 A 记录指向服务器的 IP 地址，开放 80 和 443 端口，并添加 <code>--address https://your.domain</code>。域名在更换服务器后仍能沿用，而 IP 地址不行：你稍后也可以在“设置”中添加域名，使用 IP 地址的成员不受影响。如需稍后在“设置”中选择，请添加 <code>--no-name</code>。普通的 <code>http://</code> 地址仅在家庭网络中有效：手机在互联网上会拒绝连接，认领过程也会给出警告。即使 BeanPool 项目的地址服务暂时不可用，认领操作依然可以正常工作。</p>
+        <p>在粘贴前确定好，并修改最后一行命令以保持一致。如果你已经粘贴了，在提示问题处按回车键，然后重新运行最后一行：认领码会等待手机扫码。<strong>租用服务器</strong>（具有公网 IP 地址且开放 80 和 443 端口）：添加 <code>--ip</code> 及其 IP 地址，例如 <code>beanpool claim --ip 203.0.113.7</code>。你的服务器会通过 80 端口从 Let's Encrypt 为该地址获取专属证书，手机可通过 https://203.0.113.7 访问。<strong>家用电脑或未开放端口</strong>：保持原样即可。它会询问免费域名的前缀（例如输入 <strong>yourtown</strong> 即可获得 yourtown.beanpool.org；按回车跳过），通过服务器自行运行的隧道进行访问，最多等待三分钟即可上线。<strong>自有域名</strong>：将其 A 记录指向服务器的 IP 地址，开放 80 和 443 端口，并添加 <code>--address https://your.domain</code>。域名在更换服务器后保持不变，而 IP 地址不行：你稍后也可以在“设置”中添加域名，使用 IP 地址的成员不受影响。如需稍后在“设置”中选择，请添加 <code>--no-name</code>。普通的 <code>http://</code> 地址仅在家庭网络中有效：手机在互联网上会拒绝连接，认领过程也会给出警告。即使 BeanPool 项目的地址服务暂时不可用，认领操作依然可以正常工作。</p>
 
         <h2 id="install">安装</h2>
         <p>然后，在安装了 Docker 的机器上，粘贴这整段命令。它会获取 compose 文件、创建节点使用的网络、拉取已发布的镜像（Intel/AMD 或 ARM64）、启动节点、等待服务器生成其一次性认领码（树莓派等设备首次启动较慢时最多需 5 分钟），并完成认领。启动前无需进行任何配置。</p>

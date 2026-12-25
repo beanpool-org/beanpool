@@ -18,7 +18,7 @@ import {
     type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeNeedItem, type HomeSearchCard, type StepLine,
 } from '../../utils/home-cards';
 import { LEARN_HOME_WORDS, learnFigureCount } from '@beanpool/core';
-import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, t, tipText, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
+import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, decisionShownTitle, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, t, tipText, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
 import { useNotifyLine } from '../NotifyLine';
 import { TIER_WORDS } from '../../utils/trust-tier';
 import { getBundledGuide } from '../../utils/guide';
@@ -522,15 +522,17 @@ export function DecideBody({ card, features, colors, now }: { card: NonNullable<
                     const vote = item.voted ? t('You voted') : t('Not yet');
                     const sub = `${closes} · ${vote}`;
                     const subA11y = t('{closes}, {vote}', { closes, vote });
+                    // A Decision to forgive a debt is worded from its figures in the reader's language, as Commons → Decide words it.
+                    const title = decisionShownTitle(item);
                     const a11y = t('{title} {sub} Opens Decide.', {
-                        title: sentence(item.title),
+                        title: sentence(title),
                         sub: sentence(subA11y),
                     });
                     return (
                         <HomeRow
                             key={item.id}
                             colors={colors}
-                            text={item.title}
+                            text={title}
                             sub={sub}
                             a11y={a11y}
                             onPress={() => router.push(DECIDE_HREF)}

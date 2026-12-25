@@ -35,7 +35,7 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { focusObjectPosition } from '../lib/photo-focus';
-import { HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord, restartTips, tipNow, tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsRecord, ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, readDecideSettings, readSearchSettings, readToolsSettings, type CardHue, SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings, capitalFirst, communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, inviteAskNeedsLine, inviteAskNoticeHere, knockStillAnswerable, t, tn, word, communityShapeSummary, type CommunityShapeFeatures, starterSheet, type PricingGuideItem, type StarterRow, formatHundredths } from '@beanpool/core';
+import { HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord, restartTips, tipNow, tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsRecord, ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, readDecideSettings, readSearchSettings, readToolsSettings, type CardHue, SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings, capitalFirst, communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, inviteAskNeedsLine, inviteAskNoticeHere, knockStillAnswerable, t, tn, word, communityShapeSummary, type CommunityShapeFeatures, starterSheet, type PricingGuideItem, type StarterRow, formatHundredths, decisionShownTitle } from '@beanpool/core';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { billDoor } from '../lib/bill-door';
 import { KNOCK_MESSAGES, cancelKnock, communityOrigin, forgetKnock, markYesSeen, readKnockStatus, rememberedKnocks, yesMark, yesSeenMarks, type KnockStatusResult, type RememberedKnock } from '../lib/knock';
@@ -930,11 +930,13 @@ function DecideBody({
                 const when = closesIn(item.closesAt, now);
                 const votedStatus = item.voted ? t('You voted') : t('Not yet');
                 const sub = [when, votedStatus].filter(Boolean).join(' · ');
-                const label = sub ? t('{title} · {status}. Opens Commons.', { title: item.title, status: sub }) : t('{title}. Opens Commons.', { title: item.title });
+                // A Decision to forgive a debt is worded from its figures in the reader's language, as Commons → Decide words it.
+                const title = decisionShownTitle(item);
+                const label = sub ? t('{title} · {status}. Opens Commons.', { title, status: sub }) : t('{title}. Opens Commons.', { title });
                 return (
                     <HomeLine key={item.id} onClick={() => onNavigate(...DECIDE_DOOR)} label={label} testId="home-decide-item">
                         <span className="min-w-0 flex-1">
-                            <span className="block break-words font-semibold">{item.title}</span>
+                            <span className="block break-words font-semibold">{title}</span>
                             {sub && <span className="block text-xs text-text-secondary break-words">{sub}</span>}
                         </span>
                     </HomeLine>

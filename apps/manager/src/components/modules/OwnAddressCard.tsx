@@ -199,7 +199,7 @@ export function OwnAddressCard({ activeNode, enabled, onChanged, refreshSignal =
             {heading(ca)}
 
             <p className="text-sm text-nature-300 m-0 leading-relaxed break-words" data-testid="own-address-nudge">
-                {t('A name survives a change of server; a number does not. If this server or its IP address changes, every member who uses the number has to type the new one.')}
+                {t('A name stays the same when the server changes; a number does not. If this server or its IP address changes, every member who uses the number has to type the new one.')}
             </p>
 
             {status.testCa && (

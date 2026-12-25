@@ -45,7 +45,7 @@ import { nearbyPrune, nearbyReconcile, type NearbyHeld } from './posts-nearby';
 import { readGroupInvitations, type BillView, type GroupInvitations } from '@beanpool/core';
 import { archetypeIsAfter, archetypeIsNewer, eventCopyColumn, mayChooseLongPolls, POLL_BALLOT_SEALED, POLL_NEXT_START_PATH, pollNextStartMs, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, NOTIFY_WAITING_DAYS, type PinDays } from '@beanpool/core';
 import { dealAction } from './deal-rows';
-import { busyError, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
+import { busyError, disputeRulingLine, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
 import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
 import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
 import { friendRemovalNoneThere } from '@beanpool/core';
@@ -1869,6 +1869,12 @@ function formatSystemMessage(
     }
     if (systemType === 'ESCROW_CANCELLED') {
         return `Trust hold cancelled and funds refunded.`;
+    }
+    if (systemType === 'ESCROW_DISPUTE_RESOLVED') {
+        // A settled dispute, from its data in the member's language (core deal-chat-lines.ts), never the node's English copy.
+        // It carries an admin's name and their own words, so it is drawn here rather than matched back by its English in
+        // utils/chat-line-words.ts, which passes it on as it is.
+        return disputeRulingLine(meta);
     }
     
     // Fallback: clean up Ʀ or R in the ciphertext

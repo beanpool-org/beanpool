@@ -59,8 +59,8 @@ On your phone, scan the QR code. Or open BeanPool, tap "More ways in ›" on its
 account if it has none.
 
   --ip <IPv4>         this server's public IP address, on a rented server with ports 80 and 443 open: it gets its own
-                      certificate, and phones reach it at https://<IP>. A name survives a change of server; a number
-                      does not, so a name can be added later in Settings.
+                      certificate, and phones reach it at https://<IP>. A name stays the same when the server changes;
+                      a number does not, so a name can be added later in Settings.
   --name <label>      ask for <label>.beanpool.org (3–32 letters, digits or -). Asked for on a terminal. Works behind
                       a home router: no ports to open.
   --address <url>     your own domain (https://…), pointed at this server: it gets its own certificate for it.

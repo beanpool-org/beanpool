@@ -13,6 +13,7 @@ vi.mock('../node-post', () => ({ signedGet: async () => ({}), signedPost: async 
 
 import {
     pseudoLocalise, setLanguage, DM_LINE_DELETED_TEXT, DM_LINE_NOT_ENCRYPTED_TEXT, DM_LINE_NOT_VERIFIED_TEXT, dmLineMarkText, dmQuoteLabel,
+    dealChatLine, hundredthsAsDecimalText, type Catalog, type UiLang,
 } from '@beanpool/core';
 import { chatAuthorWords, chatLineWords, chatPreviewWords } from '../chat-line-words';
 import { GROUP_LINE_FORMER_MEMBER, GROUP_LINE_NOT_IN_GROUP, GROUP_LINE_UNVERIFIED_NAME, earlierKeyDetails, nameSigner, type DisplayRosterRow } from '../group-line-display';
@@ -154,6 +155,33 @@ describe('what it gives back', () => {
         expect(chatLineWords('Notice: bring gloves')).toBe('Notice: bring gloves');
         // A label over a known line: both in the member's language.
         expect(chatLineWords('Notice: 5 Beans held in trust.')).toBe(pseudoLocalise('Notice: {text}').replace('{text}', pseudoLocalise('{n} Beans held in trust.').replace('{n}', '5')));
+    });
+
+    it('a trade\'s line with its figure reads as core\'s deal line does, at 1 Bean and at 2.5, in every language tried', () => {
+        // The chat screen shows db.ts formatSystemMessage's English (`${hundredthsAsDecimalText(amount_c)} Beans …`, its source
+        // held above) matched back here; the phone's Home card and every web screen draw the same line from its data (core
+        // dealChatLine). One line, two paths: they must agree, "1 Bean held in trust." on both (#3457's singulars).
+        const ME = 'a'.repeat(64);
+        const OTHER = 'b'.repeat(64);
+        const rows: Array<[string, Record<string, unknown>, (figure: string) => string]> = [
+            ['ESCROW_FUNDED', {}, (f) => `${f} Beans held in trust.`],
+            ['ESCROW_RELEASED', { sellerPubkey: ME }, (f) => `Payment of ${f} Beans released to you.`],
+            ['ESCROW_RELEASED', { sellerPubkey: OTHER }, (f) => `Payment of ${f} Beans released to the provider.`],
+        ];
+        const read = (dir: string, lang: string) => JSON.parse(fs.readFileSync(path.resolve(__dirname, dir, `${lang}.json`), 'utf8')) as Catalog;
+        // As the phone loads them (utils/words-catalogs.ts catalogsFor): its own catalog, then core's.
+        const catalogs = (lang: UiLang): Catalog[] => (lang === 'en' || lang === 'xx' ? [] : [read('../../words', lang), read('../../../../packages/beanpool-core/words', lang)]);
+        for (const lang of ['en', 'xx', 'fr', 'ru', 'ar'] as UiLang[]) {
+            setLanguage(lang, catalogs(lang));
+            for (const [type, data, english] of rows) {
+                for (const c of [100, 250]) {
+                    expect(chatLineWords(english(hundredthsAsDecimalText(c))), `${lang} ${type} ${c}`).toBe(dealChatLine(type, { ...data, amount_c: c }, ME));
+                }
+            }
+        }
+        setLanguage('en');
+        expect(chatLineWords(`${hundredthsAsDecimalText(100)} Beans held in trust.`)).toBe('1 Bean held in trust.');
+        expect(chatLineWords(`Payment of ${hundredthsAsDecimalText(250)} Beans released to you.`)).toBe('Payment of 2.50 Beans released to you.');
     });
 
     it('a changed key\'s details after the note a line already had: two sentences, the details never inside the first one\'s date', () => {

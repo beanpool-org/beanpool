@@ -2,12 +2,13 @@
  * PricingGuideModal — Searchable, Auto-Adjusting Community Pricing Guide for PWA (#206).
  */
 
-import React, { useState, useEffect, useMemo, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import {
     PRICING_CATEGORIES,
     DEFAULT_PRICING_CATALOG,
     DEFAULT_PRICING_CONFIG,
     formatNumber,
+    pricingItemWords,
     t,
     tn,
     word,
@@ -22,8 +23,9 @@ import { Sentence } from './Sentence';
 
 /**
  * The category pills' names, as core's PRICING_CATEGORIES writes them (pricing-catalog.ts), marked here and shown
- * through t() in the member's language; a category this build doesn't know, as the catalog wrote it. The catalog's
- * own items (names, descriptions, units, season hints) come from the node's catalog and are shown as written.
+ * through t() in the member's language; a category this build doesn't know, as the catalog wrote it. The items (names,
+ * descriptions, units, season hints) come from the node's table: each field the node sends as core's catalog wrote it is
+ * shown through t() (core pricingItemWords), and a community's own words as written.
  */
 const PRICING_CATEGORY_WORDS: Readonly<Record<PricingCategory, WordKey>> = {
     food: word('Food & Produce'),
@@ -54,7 +56,7 @@ function beansWords(n: number): string {
     return tn(n, '{n} Bean', '{n} Beans');
 }
 
-/** The select control's whole name: the item (the catalog's, as written), the price, its unit and the trend. */
+/** The select control's whole name: the item (in the member's words, pricingItemWords), the price, its unit and the trend. */
 function selectLabel(item: PricingGuideItem, price: number): string {
     const label = item.unit
         ? tn(price, 'Select {name} for offer at {n} Bean per {unit}', 'Select {name} for offer at {n} Beans per {unit}', { name: item.name, unit: item.unit })
@@ -180,19 +182,19 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
         return () => { isMounted = false; };
     }, [isOpen]);
 
-    const filteredItems = useMemo(() => {
-        const query = searchQuery.trim().toLowerCase();
-        return items.filter((item) => {
-            const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
-            if (!matchesCat) return false;
-            if (!query) return true;
-            return (
-                item.name.toLowerCase().includes(query) ||
-                item.description.toLowerCase().includes(query) ||
-                item.category.toLowerCase().includes(query)
-            );
-        });
-    }, [items, selectedCategory, searchQuery]);
+    // The node's items in the member's language (core pricingItemWords), worked out on each draw so a change of language
+    // shows at once: drawn, searched and picked for an Offer in those words.
+    const query = searchQuery.trim().toLowerCase();
+    const filteredItems = items.map((item) => ({ ...item, ...pricingItemWords(item) })).filter((item) => {
+        const matchesCat = selectedCategory === 'all' || item.category === selectedCategory;
+        if (!matchesCat) return false;
+        if (!query) return true;
+        return (
+            item.name.toLowerCase().includes(query) ||
+            item.description.toLowerCase().includes(query) ||
+            item.category.toLowerCase().includes(query)
+        );
+    });
 
     async function handleSubmitReport(e: React.FormEvent) {
         e.preventDefault();

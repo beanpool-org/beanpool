@@ -9,7 +9,7 @@ import {
 import { db, memberHasPhoto } from '../db/db.js';
 import { heldPrivilegedRole } from './node-roles.js';
 import { recordActivity } from '../db/activity-feed-db.js';
-import { adminActorName } from './admin-actor-name.js';
+import { adminActorName, COMMUNITY_ADMIN } from './admin-actor-name.js';
 import { assertLocalSettlement, assertTradableHere } from '../federation-settlement.js';
 import { assertFeatureOn } from '../config/node-profile.js';
 import { assertNodeMember } from './members.js';
@@ -2086,7 +2086,9 @@ export function resolveEscrowDispute(
             transactionId: row.id,
             resolution: action,
             amount_c: row.amount_c,
-            resolvedByName: resolverName,
+            // A name only when an admin acted from their own key: without one, the apps say "An admin" in the reader's
+            // language (core deal-chat-lines.ts), never this node's English stand-in.
+            ...(resolverName !== COMMUNITY_ADMIN ? { resolvedByName: resolverName } : {}),
             buyerPubkey: row.buyer_pubkey,
             sellerPubkey: row.seller_pubkey,
             reason: opts?.reason

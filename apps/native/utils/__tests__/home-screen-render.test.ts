@@ -5560,6 +5560,37 @@ describe('Home in the pseudo-locale: every word on it came through t() (words S3
         expect(pseudoText()).toBe(0);
         expect(document.body.textContent).toContain('New in the Market');
     });
+
+    // Sweep B18 T6: a Decision to forgive a debt is worded from the figures its row carries (core decisionShownTitle), never
+    // from its stored title, which is the English copy (here a stale one); a member's own Decision's title stays as written.
+    const STORED_DEBT_TITLE = 'Forgive a debt of 1 Bean';
+    const withDebtDecision = () => {
+        const base = localMember();
+        const now = Date.now();
+        return { ...base, cards: { ...base.cards, decide: { open: 2, soonestClosesAt: iso(now + 9 * H), polls: 0, pollsMore: false, poll: null, items: [
+            { id: 'd-debt', title: STORED_DEBT_TITLE, closesAt: iso(now + 9 * H), voted: false, effect: 'forgive_debt', params: { owed_c: 15000, repaid_c: 5000 } },
+            { id: 'd-roof', title: 'Fix the hall roof', closesAt: iso(now + 10 * H), voted: true },
+        ] } } };
+    };
+    for (const lang of ['en', 'xx'] as const) {
+        it(`the Decide card's debt Decision is worded from its figures (${lang}), a member's own title as written`, async () => {
+            node.answer = withDebtDecision();
+            mem.store.set(homeHintStoreKey(who.identity.publicKey), '1');
+            await renderIn(lang);
+            const card = host!.querySelector('[data-testid="home-card-decide"]')!;
+            const debtRow = host!.querySelector('[data-testid="home-decide-d-debt"]')!;
+            expect(card.textContent).toContain('Fix the hall roof');
+            expect(card.textContent).not.toContain(STORED_DEBT_TITLE);
+            if (lang === 'en') {
+                expect(debtRow.textContent).toContain('Forgive a debt of 100 Beans');
+                expect(debtRow.getAttribute('aria-label')).toMatch(/^Forgive a debt of 100 Beans\. /);
+            } else {
+                expect(card.textContent).not.toContain('Forgive a debt');
+                // Every title in the answer is others' words to the sweep above; the debt's stored English title is not.
+                expect(bypassing(writtenByOthers(node.answer).filter(o => o !== STORED_DEBT_TITLE))).toEqual([]);
+            }
+        });
+    }
 });
 
 describe('Home slice W5: the phone draws the cards\' real content (at 320 x 569 dp and 1.3x text)', () => {

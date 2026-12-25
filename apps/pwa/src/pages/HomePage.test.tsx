@@ -5031,6 +5031,32 @@ describe('Home in the member\'s language: every line a card draws from lib/home-
         expect(bypassing(document.body, { others: WRITTEN })).toEqual([]);
     });
 
+    it('a Decision to forgive a debt on the Decide card is worded from its figures, never its stored English title; a member\'s own title as written (sweep B18 T6)', async () => {
+        const closes = new Date(Date.now() + 3 * 86_400_000).toISOString();
+        // The stored title is the English copy (here a stale one): the row's figures are what each reader's words come from.
+        const decide = { open: 2, soonestClosesAt: closes, polls: 0, pollsMore: false, poll: null, items: [
+            { id: 'd-debt', title: 'Forgive a debt of 1 Bean', closesAt: closes, voted: false, effect: 'forgive_debt', params: { owed_c: 15000, repaid_c: 5000 } },
+            { id: 'd-roof', title: 'Fix the hall roof', closesAt: closes, voted: true },
+        ] };
+        const decideRows = () => screen.getAllByTestId('home-decide-item');
+        vi.mocked(api.getHome).mockResolvedValue(fresh(answer({}, { decide })));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-card-decide');
+        expect(decideRows()[0]).toHaveTextContent('Forgive a debt of 100 Beans');
+        expect(decideRows()[0]).toHaveAttribute('aria-label', expect.stringMatching(/^Forgive a debt of 100 Beans · /));
+        expect(decideRows()[1]).toHaveTextContent('Fix the hall roof');
+        expect(screen.getByTestId('home-card-decide')).not.toHaveTextContent('1 Bean');
+        cleanup();
+
+        await showIn('xx');
+        vi.mocked(api.getHome).mockResolvedValue(fresh(answer({}, { decide })));
+        render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        const card = await screen.findByTestId('home-card-decide');
+        expect(card).not.toHaveTextContent('Forgive a debt');
+        expect(decideRows()[1]).toHaveTextContent('Fix the hall roof');
+        expect(bypassing(card, { others: ['Fix the hall roof'] })).toEqual([]);
+    });
+
     it('a visitor\'s Home in the global lobby, in the pseudo-locale: the find card, the examples, the lobby\'s notes and the town search', async () => {
         await showIn('xx');
         vi.mocked(api.getHome).mockResolvedValue(fresh({

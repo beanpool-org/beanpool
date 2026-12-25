@@ -74,7 +74,8 @@ import {
     readHomeLayout as readFrameLayout, readSearchSettings, searchTermsFor, HOME_DECIDE_ROWS, HOME_FRAME_LIMITS, dealsNeedingMe, standingNeedsLines,
     openDeals as coreOpenDeals, pinLive, PINS_MAX, type HomeCardInstance, type HomeChatCard, type HomeChatLine, type HomeLayoutV2, type HomeSearchSettings,
     type ShopCounts, type TourRecord, HUNDREDTHS_PER_BEAN, knowledgeToCheckLine, wordsFor, decidePollOrder, firstStepsOver, homeCardType, type HomeNodeFacts,
-    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS, isEscrowAccount,
+    type HomeLearnCard, clipName, servedName, WAY_BACK_ASKS, forgiveDebtFigures, type ForgiveDebtFigures, DEAL_LINE_FIELDS, DEAL_LINE_TYPES,
+    isEscrowAccount,
 } from '@beanpool/core';
 import { photoFocusAt, type PhotoFocus } from '@beanpool/core';
 import { ENTERPRISE_ON_BOARD_SQL, ONE_PASS_MAX_MEASURED, livePinIds, ON_HOLIDAY_SQL, UNNAMED_COPY_SQL, guestPost, haversineKm, type MarketplacePost, type ShownFrom } from '@beanpool/engine';
@@ -380,8 +381,12 @@ export interface MonthFigures { trades: number; in_c: number; out_c: number }
  */
 export interface EnterpriseLine { amount_c: number; at: string; kind: 'member' | 'deal' | 'commons' | 'other'; who: string | null }
 
-/** An open Decision as a Decide row (W3, §2): `voted` is the signer's own ballot, never anyone else's. */
-export interface DecideItem { id: string; title: string; closesAt: string; voted: boolean }
+/**
+ * An open Decision as a Decide row (W3, §2): `voted` is the signer's own ballot, never anyone else's. A Decision to forgive a
+ * debt also carries its effect and the record's figures (`params`, whole hundredths), so each app words its title in the
+ * reader's language (core decisionShownTitle; sweep B18 T6): its stored title is the English copy. No other row has them.
+ */
+export interface DecideItem { id: string; title: string; closesAt: string; voted: boolean; effect?: 'forgive_debt'; params?: ForgiveDebtFigures }
 
 /**
  * A chat's last line on "Your groups" (W3, §2), as the your-chats read gives it to the chat's own members: who (null for
@@ -1379,7 +1384,13 @@ function decideCard(c: Ctx, settings?: Record<string, unknown>): HomeCards['deci
         .filter(d => !!bounded(d.id, ID_CHARS) && !!bounded(d.closesAt, ID_CHARS))
         .sort((a, b) => Date.parse(a.closesAt) - Date.parse(b.closesAt))
         .slice(0, HOME_DECIDE_ROWS[show])
-        .map((d): DecideItem => ({ id: d.id, title: clip(titleForMembers(d), TITLE_CHARS), closesAt: d.closesAt, voted: ballots.has(d.id) }));
+        .map((d): DecideItem => {
+            const figures = d.effect === 'forgive_debt' ? forgiveDebtFigures(d.params) : null;
+            return {
+                id: d.id, title: clip(titleForMembers(d), TITLE_CHARS), closesAt: d.closesAt, voted: ballots.has(d.id),
+                ...(figures ? { effect: 'forgive_debt' as const, params: figures } : {}),
+            };
+        });
     const soonestOf = (list: typeof open) => list.map(d => d.closesAt).sort((a, b) => Date.parse(a) - Date.parse(b))[0] ?? null;
 
     if (show === 'mine') {
@@ -1453,10 +1464,27 @@ function chatLineOf(r: ChatRow): HomeChatLine | null {
     const metadata = r.metadata ?? null;
     if (type === 'system' || r.nonce === 'plaintext-v1') {
         const words = type === 'system' ? String(r.ciphertext ?? '') : Buffer.from(String(r.ciphertext ?? ''), 'base64').toString('utf8');
-        return { ...line, text: clip(words, TITLE_CHARS), metadata: bounded(metadata, LOCKED_LINE_CHARS) };
+        return { ...line, text: clip(words, TITLE_CHARS), metadata: type === 'system' ? systemMetadataOf(line.systemType, metadata) : bounded(metadata, LOCKED_LINE_CHARS) };
     }
     const fits = String(r.ciphertext ?? '').length + String(r.nonce ?? '').length + (metadata?.length ?? 0) <= LOCKED_LINE_CHARS;
     return fits ? { ...line, sealed: { ciphertext: r.ciphertext, nonce: r.nonce, metadata } } : { ...line, text: LOCKED_PREVIEW };
+}
+
+/**
+ * A node line's data as the chat card carries it: whole while it is LOCKED_LINE_CHARS at most. A deal line's that is longer
+ * (a settled dispute's, whose admin gave a long reason: nothing caps it) keeps only the fields both apps word it from (core
+ * DEAL_LINE_FIELDS), the reason only while they still fit, so the card keeps the ruling, the figure and the name rather
+ * than "An admin settled the dispute." (sweep B18 r2). Any other line's longer data: none, as before.
+ */
+function systemMetadataOf(systemType: string | null, metadata: string | null): string | null {
+    const whole = bounded(metadata, LOCKED_LINE_CHARS);
+    if (whole !== null || metadata === null || !(DEAL_LINE_TYPES as readonly string[]).includes(systemType ?? '')) return whole;
+    let data: unknown;
+    try { data = JSON.parse(metadata); } catch { return null; }
+    if (!data || typeof data !== 'object' || Array.isArray(data)) return null;
+    const keep = (fields: readonly string[]) => JSON.stringify(Object.fromEntries(fields
+        .filter(f => Object.prototype.hasOwnProperty.call(data, f)).map(f => [f, (data as Record<string, unknown>)[f]])));
+    return bounded(keep(DEAL_LINE_FIELDS), LOCKED_LINE_CHARS) ?? bounded(keep(DEAL_LINE_FIELDS.filter(f => f !== 'reason')), LOCKED_LINE_CHARS);
 }
 
 const chatLinesOf = (rows: ChatRow[]): HomeChatLine[] => rows.map(chatLineOf).filter((l): l is HomeChatLine => l !== null);

@@ -18,7 +18,7 @@
  */
 
 import type { CircleCard, CircleDemand, PhotoFocus, ShownFromLine } from '@beanpool/core';
-import { copyFromLine, eventCopyOf, freePriceWords, formatHundredths, isPriceUnit } from '@beanpool/core';
+import { copyFromLine, dealChatLine, eventCopyOf, freePriceWords, formatHundredths, isPriceUnit } from '@beanpool/core';
 import { readSearchSettings, readSkySettings, skyPlaceFor, skyToday, type SkyToday } from '@beanpool/core';
 import { readTourRecord, tourEnded } from '@beanpool/core';
 import { forumPublicOn } from '@beanpool/core';
@@ -226,9 +226,13 @@ export interface EnterpriseLine {
 
 export interface DecideItem {
     id: string;
+    /** As stored: for a Decision to forgive a debt, the English copy. Draw it through core decisionShownTitle. */
     title: string;
     closesAt: string;
     voted: boolean;
+    /** Only on a Decision to forgive a debt, with the record's figures, so its title is worded in the reader's language. */
+    effect?: string;
+    params?: unknown;
 }
 
 export interface GroupLastLine {
@@ -1248,6 +1252,12 @@ type ChatWithLines = Extract<HomeChatCard, { lines: HomeChatLine[] }>;
 /** A line the node stores readable (it sends its metadata, null or not); a too-long sealed one comes as `🔒 Message` with none. */
 const isReadable = (l: HomeChatLine): boolean => !l.sealed && l.metadata !== undefined;
 const isNodeLine = (l: HomeChatLine): boolean => l.type === 'system' || l.author === 'SYSTEM';
+/**
+ * The node's own line as the chat words it: a deal's line from its type and data in the member's language (core
+ * deal-chat-lines.ts; data too long to carry whole comes as the fields those words read, routes/home-answer.ts
+ * systemMetadataOf, so the line keeps its figure, ruling and names), any other by its English through Talk's table.
+ */
+const nodeLineWords = (l: HomeChatLine, me: string | null | undefined): string => dealChatLine(l.systemType, l.metadata ?? null, me) ?? chatLineWords(l.text ?? '');
 const cut = (s: string): string => {
     const chars = Array.from(s);
     return chars.length > CHAT_LINE_CHARS ? `${chars.slice(0, CHAT_LINE_CHARS).join('').trimEnd()}…` : s;
@@ -1273,7 +1283,7 @@ function dmLinesShown(card: ChatWithLines, conversationId: string, me: ChatOpene
     }
     const views: Map<string, DmLineView> = checkDmThread(thread, ctx ? { myEdPrivHex: ctx.myEdPrivHex, peerEdPubHex: ctx.peerEdPubHex } : null, conversationId);
     return card.lines.map((l): ChatLineShown => {
-        if (isNodeLine(l)) return nobodys(l, cut(chatLineWords(l.text ?? '')));
+        if (isNodeLine(l)) return nobodys(l, cut(nodeLineWords(l, me?.publicKey)));
         const v = views.get(l.id);
         // Too long to carry: the node sent `🔒 Message` and no bytes.
         if (!v) return nobodys(l, t(CHAT_CARD_WORDS.locked));
@@ -1310,7 +1320,7 @@ function groupLinesShown(card: ChatWithLines, conversationId: string, open: Chat
         if (l.type === 'removed') {
             out.push(nobodys(l, chatLineWords(groupTombstoneText({ authorPubkey: l.author, metadata: l.metadata ?? l.sealed?.metadata ?? null }))));
         } else if (isNodeLine(l)) {
-            out.push(nobodys(l, cut(chatLineWords(l.text ?? ''))));
+            out.push(nobodys(l, cut(nodeLineWords(l, me))));
         } else if (l.sealed && isSealedGroupLine({ nonce: l.sealed.nonce, type: l.type })) {
             const sealed = l.sealed;
             const served = (editedAt: string | null) => ({

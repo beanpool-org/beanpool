@@ -9,7 +9,8 @@
  * opened. The requests stay with each app (the phone's utils/names-debts.ts signs them with the member's own key).
  * Amounts are whole hundredths of a Bean (hundredths.ts), as the node sends them: `*_c` fields.
  */
-import { formatHundredths, hundredthsAsDecimalText, parseHundredths, type Hundredths } from './hundredths.js';
+import { formatHundredths, hundredthsAsDecimalText, isHundredths, parseHundredths, type Hundredths } from './hundredths.js';
+import { t, tn, word, wordn, wordsFor, type UiLang } from './words.js';
 
 /** A debt record as GET /api/names/debts sends it (engine/names-debts.ts DebtRecord). */
 export interface NamesDebt {
@@ -119,6 +120,79 @@ export const DEBT_COPY = {
         + 'If this is the same person, settle that debt on their entry rather than adding them again. Your community trusts its admins with this.',
     sameNameAdd: 'Add anyway',
 };
+
+/**
+ * A Decision to forgive a debt (effect forgive_debt), as every voter reads it (sweep 23 Dec, B18 finding T6). The node
+ * records the debt's own figures in the Decision's params when it opens it (apps/server decisions-engine.ts
+ * createDecision), whatever the proposer sent: what was owed and what of it was repaid, in whole hundredths. Both apps draw
+ * its title and description from those through t(), so each voter reads them in their own language. The title and
+ * description stored with it are the English copy (`lang` 'en'), for a reader without these words.
+ */
+export interface ForgiveDebtFigures { owed_c: Hundredths; repaid_c: Hundredths }
+
+/** The figures a forgive_debt Decision's params carry, or null when they aren't whole hundredths the right way round. */
+export function forgiveDebtFigures(params: unknown): ForgiveDebtFigures | null {
+    if (!params || typeof params !== 'object') return null;
+    const { owed_c, repaid_c } = params as Record<string, unknown>;
+    if (!isHundredths(owed_c) || !isHundredths(repaid_c) || owed_c <= 0 || repaid_c < 0 || repaid_c > owed_c) return null;
+    return { owed_c, repaid_c };
+}
+
+/**
+ * The debt Decision's words, marked where they are written so the words tooling indexes them and a drafting round
+ * translates them (B18 r3: the conditional `say` the earlier copy drew them through was one the extractor cannot follow,
+ * so no catalog ever had them). The figure is a true pair: "1 Bean", "3 Beans" (#3457's key, in every core catalog).
+ */
+export const FORGIVE_DEBT_WORDS = {
+    title: word('Forgive a debt of {amount}'),
+    owed: word('A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.'),
+    owedRepaid: word('A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.'),
+    beans: wordn('{n} Bean', '{n} Beans'),
+} as const;
+
+/**
+ * Its title and description, in the member's language (the device's words), or in `lang` (the English copy the phone
+ * sends with it). Each branch draws the table through a name the words tooling follows (the imported t/tn, a const bound
+ * to wordsFor), and the B18 table holds the two branches to the same words.
+ */
+export function forgiveDebtDecisionWords(figures: ForgiveDebtFigures, lang?: UiLang): { title: string; description: string } {
+    const W = FORGIVE_DEBT_WORDS;
+    const left = figures.owed_c - figures.repaid_c;
+    if (lang) {
+        const w = wordsFor(lang);
+        const beansIn = (c: Hundredths) => w.tn(c / 100, W.beans.one, W.beans.other, { n: formatHundredths(c, lang) });
+        const owedIn = beansIn(figures.owed_c);
+        return {
+            title: w.t(W.title, { amount: beansIn(left) }),
+            description: figures.repaid_c > 0 ? w.t(W.owedRepaid, { owed: owedIn, repaid: beansIn(figures.repaid_c) }) : w.t(W.owed, { owed: owedIn }),
+        };
+    }
+    const beans = (c: Hundredths) => tn(c / 100, W.beans.one, W.beans.other, { n: formatHundredths(c) });
+    const owed = beans(figures.owed_c);
+    return {
+        title: t(W.title, { amount: beans(left) }),
+        description: figures.repaid_c > 0 ? t(W.owedRepaid, { owed, repaid: beans(figures.repaid_c) }) : t(W.owed, { owed }),
+    };
+}
+
+/**
+ * A Decision's title and description as a card shows them: a forgive_debt Decision's drawn from its figures in the
+ * reader's language; any other (a member's own words) exactly as stored.
+ */
+export function decisionShownWords(d: { effect?: string | null; title: string; description: string; params?: unknown }): { title: string; description: string } {
+    const figures = d.effect === 'forgive_debt' ? forgiveDebtFigures(d.params) : null;
+    return figures ? forgiveDebtDecisionWords(figures) : { title: d.title, description: d.description };
+}
+
+/**
+ * A Decision's title alone, as a row that shows only the title draws it (Home's Decide card, on both apps): a forgive_debt
+ * Decision's from its figures in the reader's language, as decisionShownWords does; any other exactly as the node sent it.
+ * The node puts `effect` and `params` on such a row only for a forgive_debt Decision (routes/home-answer.ts decideCard).
+ */
+export function decisionShownTitle(d: { effect?: string | null; title: string; params?: unknown }): string {
+    const figures = d.effect === 'forgive_debt' ? forgiveDebtFigures(d.params) : null;
+    return figures ? forgiveDebtDecisionWords(figures).title : d.title;
+}
 
 /** A name as two admins might type it: case, accents and spacing set aside. */
 export function sameName(a: string, b: string): boolean {

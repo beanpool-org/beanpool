@@ -200,7 +200,7 @@
         </div>
 
         <h2 id="address">你的網址</h2>
-        <p>在貼上指令前先選定，並修改最後一行以相符合。如果你已經貼上執行，請在提問時按 Enter 跳過，然後再次執行最後一行：認領代碼會等待手機連線。<strong>租用伺服器</strong>若擁有公開 IP 位址並開放連接埠 80 和 443：加上 <code>--ip</code> 及其 IP 位址，例如 <code>beanpool claim --ip 203.0.113.7</code>。伺服器會透過連接埠 80 從 Let's Encrypt 自動取得該位址的憑證，手機即可透過 https://203.0.113.7 連線。<strong>家中的電腦，或沒有開放連接埠</strong>：保持原樣即可。它會要求輸入免費名稱的第一部分（若要使用 yourtown.beanpool.org，只需輸入 <strong>yourtown</strong>；按 Enter 可略過），透過伺服器自行執行的穿透通道連線，並等待最多三分鐘完成上線。<strong>自有網域</strong>：為該網域設定指向伺服器 IP 位址的 A 記錄，開放連接埠 80 和 443，並加上 <code>--address https://your.domain</code>。網域名稱在更換伺服器後仍可繼續使用；數字 IP 則不行：你也可以稍後在「設定」中新增名稱，使用 IP 位址的成員連線不會中斷。若想稍後在「設定」中選擇，請加上 <code>--no-name</code>。純 <code>http://</code> 位址僅適用於家用網路：手機在網際網路上會拒絕連線，認領程序也會發出警告。即使 BeanPool 專案的網址服務發生中斷，認領功能依然有效。</p>
+        <p>在貼上指令前先選定，並修改最後一行以相符合。如果你已經貼上執行，請在提問時按 Enter 跳過，然後再次執行最後一行：認領代碼會等待手機連線。<strong>租用伺服器</strong>若擁有公開 IP 位址並開放連接埠 80 和 443：加上 <code>--ip</code> 及其 IP 位址，例如 <code>beanpool claim --ip 203.0.113.7</code>。伺服器會透過連接埠 80 從 Let's Encrypt 自動取得該位址的憑證，手機即可透過 https://203.0.113.7 連線。<strong>家中的電腦，或沒有開放連接埠</strong>：保持原樣即可。它會要求輸入免費名稱的第一部分（若要使用 yourtown.beanpool.org，只需輸入 <strong>yourtown</strong>；按 Enter 可略過），透過伺服器自行執行的穿透通道連線，並等待最多三分鐘完成上線。<strong>自有網域</strong>：為該網域設定指向伺服器 IP 位址的 A 記錄，開放連接埠 80 和 443，並加上 <code>--address https://your.domain</code>。網域名稱在更換伺服器後保持不變；數字 IP 則不行：你也可以稍後在「設定」中新增名稱，使用 IP 位址的成員連線不會中斷。若想稍後在「設定」中選擇，請加上 <code>--no-name</code>。純 <code>http://</code> 位址僅適用於家用網路：手機在網際網路上會拒絕連線，認領程序也會發出警告。即使 BeanPool 專案的網址服務發生中斷，認領功能依然有效。</p>
 
         <h2 id="install">安裝</h2>
         <p>接著，在已安裝 Docker 的機器上，貼上這段單一指令區塊。它會取得 compose 檔案、建立節點使用的網路、拉取已發布的映像檔（Intel/AMD 或 ARM64）、啟動節點、等待伺服器產生一次性認領代碼（在 Raspberry Pi 樹莓派上初次啟動較慢，最多約需五分鐘），並執行認領。啟動前無需進行任何設定。</p>

@@ -1204,13 +1204,13 @@ export function injectSystemMessage(
         console.warn(`[Comms] WARNING: No conversations found for post ${postId}. System event ${type} was NOT delivered to any inbox.`);
     }
 
+    // The English copy stored beside a deal line's type and data, for a reader with no words layer (an app from before
+    // core's deal-chat-lines.ts). Both apps draw these four types from the type and data in the reader's language
+    // (dealChatLine), never from this copy.
     const contentMap: Record<string, string> = {
         [SystemMessageType.ESCROW_FUNDED]: `${formatHundredths(meta.amount_c, 'en')} Beans placed in escrow.`,
         [SystemMessageType.ESCROW_RELEASED]: `Payment of ${formatHundredths(meta.amount_c, 'en')} Beans released to the provider.`,
         [SystemMessageType.ESCROW_CANCELLED]: `Escrow cancelled and funds refunded.`,
-        [SystemMessageType.COMMONS_GRANT]: `Commons grant awarded.`,
-        [SystemMessageType.VOUCH_GRANTED]: `Vouch granted.`,
-        [SystemMessageType.VOUCH_REVOKED]: `Vouch revoked.`,
         [SystemMessageType.ESCROW_DISPUTE_RESOLVED]: `Dispute arbitrated by ${meta.resolvedByName || 'a community admin'}: ${
             meta.resolution === 'release_to_seller' ? 'Released to seller' : meta.resolution === 'refund_to_buyer' ? 'Refunded to buyer' : 'Split 50/50'
         }${meta.reason ? ` — ${meta.reason}` : ''}.`

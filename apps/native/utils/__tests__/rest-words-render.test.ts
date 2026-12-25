@@ -193,8 +193,11 @@ const pressAlert = async (shown: string) => {
     await settle();
 };
 
-/** The pricing catalog's own words (core's list, or the node's): shown as written. */
-const CATALOG = DEFAULT_PRICING_CATALOG.flatMap((i: any) => [i.name, i.description, i.seasonalityHint, i.unit].filter(Boolean)) as string[];
+/**
+ * Words someone else wrote that the guide shows as written: none of the catalog's own (core pricingItemWords draws each
+ * through t(), sweep B18 T4), so a catalog name, description, season hint or unit left in English fails `bypassing`.
+ */
+const CATALOG: string[] = [];
 
 describe('the Community Pricing Guide in the pseudo-locale', () => {
     it('the header, the count, the search, the category chips, the tip, the items\' labels and the report sheet', async () => {
@@ -207,10 +210,12 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
         expect(host.textContent).toContain(xx('Tap any item to auto-fill your offer listing with community price estimates.'));
         expect(host.textContent).toContain(xx('Offer →'));
         const first = DEFAULT_PRICING_CATALOG[0] as any;
-        expect(byLabel(xx('Report price estimate for {name}').replace('{name}', first.name))).not.toBeNull();
+        expect(host.textContent).toContain(xx(first.name));
+        expect(host.textContent).toContain(xx(first.description));
+        expect(byLabel(xx('Report price estimate for {name}').replace('{name}', xx(first.name)))).not.toBeNull();
         expect(bypassing(host, CATALOG, alerts.said)).toEqual([]);
-        await click(byLabel(xx('Report price estimate for {name}').replace('{name}', first.name)), 'Report');
-        expect(host.textContent).toContain(xx('🚩 Report Price: {name}').replace('{name}', first.name));
+        await click(byLabel(xx('Report price estimate for {name}').replace('{name}', xx(first.name))), 'Report');
+        expect(host.textContent).toContain(xx('🚩 Report Price: {name}').replace('{name}', xx(first.name)));
         expect(host.textContent).toContain(xx('📈 Too High'));
         expect(host.textContent).toContain(xx('Submit Feedback'));
         expect(bypassing(host, CATALOG, alerts.said)).toEqual([]);

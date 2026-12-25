@@ -517,7 +517,7 @@ describe('the class, in utils/db.ts: no read the phone makes there is left witho
 
     it('only a photo\'s or a voice line\'s bytes are read with no deadline', () => {
         const noDeadline = lines.map((l, i) => [l, i] as const).filter(([l]) => /deadlineMs:\s*(null|ATTACHMENT_NO_DEADLINE)/.test(l));
-        expect(noDeadline.length).toBe(3);
+        expect(noDeadline.length).toBe(2);
         for (const [l] of noDeadline) expect(l).toMatch(/\/attachment`/);
     });
 

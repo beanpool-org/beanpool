@@ -2986,25 +2986,58 @@
   "See my Offer": "دیدن پیشنهاد من",
   "Add one photo: you, your garden, your tools, anything that shows it.": "یک عکس اضافه کنید: خودتان، باغچه‌تان، ابزارهایتان، هر چیزی که آن را نشان بدهد.",
   "Remind them": "یادآوری به آن‌ها",
-  "{name} gave you {n} Beans of credit": "{name} اعتبار {n} لوبیا به شما داد",
-  "{name} and {other} gave you {n} Beans of credit": "{name} و {other} اعتبار {n} لوبیا به شما دادند",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} اعتبار {n} لوبیا به شما داد",
+    "other": "{name} اعتبار {n} لوبیا به شما داد"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} و {other} اعتبار {n} لوبیا به شما دادند",
+    "other": "{name} و {other} اعتبار {n} لوبیا به شما دادند"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند",
     "other": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند"
   },
-  "Your {n} Beans from {name} are waiting": "{n} لوبیای شما از طرف {name} منتظر است",
-  "Your {n} Beans from {name} and {other} are waiting": "{n} لوبیای شما از طرف {name} و {other} منتظر است",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند",
+    "other": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "one": "{n} لوبیای شما از طرف {name} منتظر است",
+    "other": "{n} لوبیای شما از طرف {name} منتظر است"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "one": "{n} لوبیای شما از طرف {name} و {other} منتظر است",
+    "other": "{n} لوبیای شما از طرف {name} و {other} منتظر است"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "one": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است",
     "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است"
   },
-  "Your {n} Beans from {name} are yours to use.": "{n} لوبیای شما از طرف {name} حالا برای استفاده مال شماست.",
-  "Your {n} Beans from {name} and {other} are yours to use.": "{n} لوبیای شما از طرف {name} و {other} حالا برای استفاده مال شماست.",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "one": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است",
+    "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "one": "{n} لوبیای شما از طرف {name} حالا برای استفاده مال شماست.",
+    "other": "{n} لوبیای شما از طرف {name} حالا برای استفاده مال شماست."
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "one": "{n} لوبیای شما از طرف {name} و {other} حالا برای استفاده مال شماست.",
+    "other": "{n} لوبیای شما از طرف {name} و {other} حالا برای استفاده مال شماست."
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "one": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر حالا برای استفاده مال شماست.",
     "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر حالا برای استفاده مال شماست."
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "پیشنهاد شما برداشته شد، پس {n} لوبیای شما دوباره منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "one": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر حالا برای استفاده مال شماست.",
+    "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر حالا برای استفاده مال شماست."
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "one": "پیشنهاد شما برداشته شد، پس {n} لوبیای شما دوباره منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+    "other": "پیشنهاد شما برداشته شد، پس {n} لوبیای شما دوباره منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
+  },
   "Thank you, {me}": "ممنون، {me}",
   "Not sure? Ask {name} ›": "مطمئن نیستید؟ از {name} بپرسید ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -3025,9 +3058,19 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "خرج کردن متوقف شد: {open} از خط اعتباری {line} شما باز است، و {owed} بدهکارید.",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "به همان اندازه که گرفته‌اید داده‌اید. {open} از خط اعتباری {line} شما باز است.",
   "You have no live Offer: {open} of your {line} is open.": "پیشنهاد فعالی ندارید: {open} از خط اعتباری {line} شما باز است.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{n} لوبیای شما از طرف {name} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{n} لوبیای شما از طرف {name} و {other} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{n} لوبیای شما از طرف {name} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+    "other": "{n} لوبیای شما از طرف {name} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{n} لوبیای شما از طرف {name} و {other} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+    "other": "{n} لوبیای شما از طرف {name} و {other} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+    "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
     "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
   },

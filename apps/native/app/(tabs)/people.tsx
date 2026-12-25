@@ -2,12 +2,13 @@ import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react'
 import { MemberAvatar } from '../../components/MemberAvatar';
 import { AddedYouLines } from '../../components/AddedYouLines';
 import { FriendAddsRefusedLines } from '../../components/FriendAddsRefusedLines';
-import { View, Text, StyleSheet, FlatList, Pressable, Image, ActivityIndicator, Platform, DeviceEventEmitter, Modal, Switch } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Pressable, Image, ActivityIndicator, Platform, DeviceEventEmitter, Modal, Switch, useWindowDimensions } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { getDb, getFriendsLocal, addFriendLocal, createConversationApi } from '../../utils/db';
 import { askRemoveFriend } from '../../components/friend-remove-ask';
 import { useOpenDm } from '../../utils/open-dm';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
+import { wordsThatFit } from '../../utils/words-that-fit';
 import { useIdentity } from '../IdentityContext';
 import { buildSignedHeaders } from '../../utils/crypto';
 import { makeOfflineTicket } from '../../utils/member-statements';
@@ -80,6 +81,11 @@ type SubView = PeopleView;
 type SortOption = MemberSort;
 
 const MEMBER_ROW_HEIGHT = 66;
+/** Community's search box: its text size and its padding each side, which its placeholder's room leaves out. */
+const SEARCH_FONT_SP = 15;
+const SEARCH_PADDING_DP = 12;
+/** The lists' padding (styles.list). */
+const LIST_PADDING_DP = 16;
 
 /** People's three panes on its sub-nav: word() keys, shown through t(). */
 const PANE_WORDS: Readonly<Record<'friends' | 'community', WordKey>> = {
@@ -135,7 +141,9 @@ export default function PeopleScreen() {
         emptyLink: { minHeight: 44, justifyContent: 'center' as const },
         emptyLinkText: { textDecorationLine: 'underline' as const },
 
-        list: { padding: 16 },
+        list: { padding: LIST_PADDING_DP },
+        // Community's top inside the member list: its padding undone (the infoBanner keeps its own 16 below).
+        communityTopInList: { marginHorizontal: -LIST_PADDING_DP, marginTop: -LIST_PADDING_DP, marginBottom: LIST_PADDING_DP },
         infoBanner: { backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.green50, padding: 12, borderRadius: 14, borderWidth: 1, borderColor: theme === 'dark' ? colors.border.default : palette.green100, marginBottom: 16 },
         infoText: { color: theme === 'dark' ? colors.text.body : palette.green800, fontSize: 13, lineHeight: 18 },
         boldGreen: { fontWeight: 'bold', color: colors.brand.primary },
@@ -153,7 +161,7 @@ export default function PeopleScreen() {
         addBtnText: { color: colors.text.inverse, fontWeight: 'bold', fontSize: 12 },
 
         searchWrap: { paddingHorizontal: 16, paddingTop: 16, backgroundColor: colors.surface.app },
-        searchInput: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default, borderRadius: 12, padding: 12, fontSize: 15, color: colors.text.heading, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1 },
+        searchInput: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default, borderRadius: 12, padding: SEARCH_PADDING_DP, fontSize: SEARCH_FONT_SP, color: colors.text.heading, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1 },
         // Wraps: five sorts with their icons in a longer language need more than 320dp at 1.3x text.
         sortRow: { flexDirection: 'row', flexWrap: 'wrap', paddingHorizontal: 16, paddingTop: 10, paddingBottom: 4, backgroundColor: colors.surface.app, gap: 6 },
         sortPill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 16, backgroundColor: colors.surface.subtle, borderWidth: 1, borderColor: colors.border.default },
@@ -419,6 +427,10 @@ export default function PeopleScreen() {
     }, [identity, anchorUrl, profileKnown, takesKnocks, isGuest]);
 
     const [searchQuery, setSearchQuery] = useState('');
+    // The search box's room for its placeholder, and the member list's header height (its rows' places count it).
+    const [searchRoom, setSearchRoom] = useState(0);
+    const [memberHeaderHeight, setMemberHeaderHeight] = useState(0);
+    const { fontScale } = useWindowDimensions();
     const [sortOption, setSortOption] = useState<SortOption>('newest');
 
     const [friends, setFriends] = useState<any[]>([]);
@@ -1180,6 +1192,56 @@ export default function PeopleScreen() {
     // only previewed there is no form to fold.
     const formOpen = invitesPreview || !newCode || makeAnother;
 
+    // Community's top: Show credit, the search and the sorts. Over the member list it is the list's own header, so it scrolls
+    // away with it: at 320 dp with 1.3× text, held above the list it left the list about 80 dp and a search's matches below
+    // the fold (walk of 25 Dec 2026). Over the credit list (its own scrolling list) it stays above, as before.
+    // Built only on Community: Friends and Invites never draw it, so they never make its switch, box or sorts (review of #3463).
+    const communityTop = view !== 'community' ? null : (
+        <>
+            {/* Show credit (slice C4) sits ABOVE the search, as the design draws it (DESIGN-credit-list §3.1). */}
+            {showsCredit && (
+                <View style={styles.creditSwitchRow} testID="credit-switch-row">
+                    <Text style={styles.creditSwitchLabel} maxFontSizeMultiplier={1.3}>{t('Show credit')}</Text>
+                    <Switch
+                        value={creditOn}
+                        onValueChange={(v) => { if (v) openCredit(); else closeCredit(); }}
+                        accessibilityLabel={t('Show credit')}
+                        trackColor={{ false: colors.border.strong, true: colors.brand.fill }}
+                        testID="credit-switch"
+                    />
+                </View>
+            )}
+            <View style={styles.searchWrap}>
+                <TextInput
+                    accessibilityLabel={t('Search callsign or public key')}
+                    style={styles.searchInput}
+                    // On its one line: the long words only where the box is wide enough for them (utils/words-that-fit.ts).
+                    onLayout={(e) => { const w = Math.floor(e.nativeEvent.layout.width) - SEARCH_PADDING_DP * 2; setSearchRoom((prev) => (prev === w ? prev : w)); }}
+                    placeholder={wordsThatFit([t('🔍 Search callsign or public key...'), t('🔍 Search')], searchRoom, SEARCH_FONT_SP, fontScale)}
+                    value={searchQuery}
+                    onChangeText={setSearchQuery}
+                    placeholderTextColor={colors.text.muted}
+                    autoCapitalize="none"
+                    autoCorrect={false}
+                />
+            </View>
+            {!membersOnDemand && !(showsCredit && creditOn) && <View style={styles.sortRow}>
+                {SORT_OPTIONS.map(opt => (
+                    <Pressable
+                        key={opt.key}
+                        accessibilityRole="button"
+                        accessibilityState={{ selected: sortOption === opt.key }}
+                        style={[styles.sortPill, sortOption === opt.key && styles.sortPillActive]}
+                        onPress={() => setSortOption(opt.key)}
+                    >
+                        <MaterialCommunityIcons name={opt.icon as any} size={14} color={sortOption === opt.key ? colors.text.inverse : colors.text.secondary} />
+                        <Text style={[styles.sortPillText, sortOption === opt.key && styles.sortPillTextActive]} numberOfLines={1}>{t(opt.label)}</Text>
+                    </Pressable>
+                ))}
+            </View>}
+        </>
+    );
+
     return (
         <View style={styles.safeArea}>
             {/* Header sub-nav */}
@@ -1309,46 +1371,9 @@ export default function PeopleScreen() {
 
             {view === 'community' && (
                 <>
-                    {/* Show credit (slice C4) sits ABOVE the search, as the design draws it (DESIGN-credit-list §3.1). */}
-                    {showsCredit && (
-                        <View style={styles.creditSwitchRow} testID="credit-switch-row">
-                            <Text style={styles.creditSwitchLabel} maxFontSizeMultiplier={1.3}>{t('Show credit')}</Text>
-                            <Switch
-                                value={creditOn}
-                                onValueChange={(v) => { if (v) openCredit(); else closeCredit(); }}
-                                accessibilityLabel={t('Show credit')}
-                                trackColor={{ false: colors.border.strong, true: colors.brand.fill }}
-                                testID="credit-switch"
-                            />
-                        </View>
-                    )}
-                    <View style={styles.searchWrap}>
-                        <TextInput
-                            accessibilityLabel={t('Search callsign or public key')}
-                            style={styles.searchInput}
-                            placeholder={t('🔍 Search callsign or public key...')}
-                            value={searchQuery}
-                            onChangeText={setSearchQuery}
-                            placeholderTextColor={colors.text.muted}
-                            autoCapitalize="none"
-                            autoCorrect={false}
-                        />
-                    </View>
-                    {!membersOnDemand && !(showsCredit && creditOn) && <View style={styles.sortRow}>
-                        {SORT_OPTIONS.map(opt => (
-                            <Pressable
-                                key={opt.key}
-                                accessibilityRole="button"
-                                accessibilityState={{ selected: sortOption === opt.key }}
-                                style={[styles.sortPill, sortOption === opt.key && styles.sortPillActive]}
-                                onPress={() => setSortOption(opt.key)}
-                            >
-                                <MaterialCommunityIcons name={opt.icon as any} size={14} color={sortOption === opt.key ? colors.text.inverse : colors.text.secondary} />
-                                <Text style={[styles.sortPillText, sortOption === opt.key && styles.sortPillTextActive]} numberOfLines={1}>{t(opt.label)}</Text>
-                            </Pressable>
-                        ))}
-                    </View>}
                     {showsCredit && creditOn && identity && anchorUrl ? (
+                        <>
+                        {communityTop}
                         <CreditList
                             key={creditStart ? `${creditStart.filter}:${creditStart.voucher ?? ''}` : 'plain'}
                             anchorUrl={anchorUrl}
@@ -1360,15 +1385,17 @@ export default function PeopleScreen() {
                             onOpenProfile={openCreditProfile}
                             onRefused={closeCredit}
                         />
+                        </>
                     ) : (
                     <FlatList
                         ref={listRef}
                         data={members}
                         keyExtractor={item => item.public_key}
                         contentContainerStyle={[styles.list, { paddingBottom: keyboardHeight > 0 ? keyboardHeight + 20 : 16 }]}
+                        // Each row's place counts the list's top padding and its header (the search, the sorts and the note).
                         getItemLayout={(_data, index) => ({
                             length: MEMBER_ROW_HEIGHT,
-                            offset: MEMBER_ROW_HEIGHT * index,
+                            offset: LIST_PADDING_DP + memberHeaderHeight + MEMBER_ROW_HEIGHT * index,
                             index,
                         })}
                         initialNumToRender={20}
@@ -1378,6 +1405,9 @@ export default function PeopleScreen() {
                         keyboardShouldPersistTaps="handled"
                         keyboardDismissMode="on-drag"
                         ListHeaderComponent={
+                            <View onLayout={(e) => { const h = Math.round(e.nativeEvent.layout.height); setMemberHeaderHeight((prev) => (prev === h ? prev : h)); }}>
+                            {/* The list's own padding is undone, so the top draws edge to edge as it did above the list. */}
+                            <View style={styles.communityTopInList}>{communityTop}</View>
                             <View style={styles.infoBanner}>
                                 {listNote ? (
                                     <Text style={styles.infoText}>{communityListNote(listNote, searchQuery)}</Text>
@@ -1393,6 +1423,7 @@ export default function PeopleScreen() {
                                     <Sentence text={t('Tap {add} to follow as a friend.')} parts={{ add: <Text style={styles.boldGreen}>{t('+ Add')}</Text> }} />
                                 </Text>
                                 )}
+                            </View>
                             </View>
                         }
                         ListEmptyComponent={

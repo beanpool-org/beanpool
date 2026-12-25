@@ -10,7 +10,9 @@ import {
     Image,
     ActivityIndicator,
     Animated,
+    useWindowDimensions,
 } from 'react-native';
+import { wordsThatFit } from '../utils/words-that-fit';
 import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -64,6 +66,9 @@ function ShimmerRow({ index, styles }: { index: number; styles: any }) {
 
 /** Build a cache-busting URI for avatar images so updates propagate immediately. */
 
+/** The search box's text size, which its placeholder's room is measured in. */
+const NEW_MESSAGE_SEARCH_SP = 16;
+
 export default function NewMessageScreen() {
     const { identity } = useIdentity();
     // The record beside the list, never the list (use-contacts.ts): with none yet the row reads Import contacts (design §3.1).
@@ -96,7 +101,7 @@ export default function NewMessageScreen() {
             borderWidth: 1, borderColor: colors.border.default,
         },
         searchIcon: { marginRight: 8 },
-        searchInput: { flex: 1, paddingVertical: 14, fontSize: 16, color: colors.text.body, fontWeight: '500' },
+        searchInput: { flex: 1, paddingVertical: 14, fontSize: NEW_MESSAGE_SEARCH_SP, color: colors.text.body, fontWeight: '500' },
         clearBtn: { padding: 4 },
 
         // Shimmer loading
@@ -185,6 +190,9 @@ export default function NewMessageScreen() {
     }));
 
     const [searchQuery, setSearchQuery] = useState('');
+    // The search box's room for its placeholder (utils/words-that-fit.ts): at 320 dp with 1.3× text the long one was cut.
+    const [searchRoom, setSearchRoom] = useState(0);
+    const { fontScale } = useWindowDimensions();
     // On a community that says `membersOnDemand` the phone holds only the people this member has dealt with: recents and
     // friends come from those, and a search of 2 letters or more also asks the node (DESIGN-global-members-by-area §2.3).
     const features = useNodeProfile()?.features;
@@ -488,7 +496,9 @@ export default function NewMessageScreen() {
                         accessibilityLabel={t('Search by callsign or public key')}
                         ref={searchRef}
                         style={styles.searchInput}
-                        placeholder={t('Search by callsign or public key...')}
+                        // On its one line: the long words only where the box is wide enough for them (walk of 25 Dec 2026).
+                        onLayout={(e) => { const w = Math.floor(e.nativeEvent.layout.width); setSearchRoom((prev) => (prev === w ? prev : w)); }}
+                        placeholder={wordsThatFit([t('Search by callsign or public key...'), t('Search')], searchRoom, NEW_MESSAGE_SEARCH_SP, fontScale)}
                         placeholderTextColor={colors.text.muted}
                         value={searchQuery}
                         onChangeText={setSearchQuery}

@@ -43,6 +43,7 @@ import { HIDDEN_AUTHOR, postsViewRefusal, viewOf } from './posts-view';
 import { postsTheNodeNoLongerHas, type HeldListing } from './posts-replace';
 import { nearbyPrune, nearbyReconcile, type NearbyHeld } from './posts-nearby';
 import { readGroupInvitations, type BillView, type GroupInvitations } from '@beanpool/core';
+import { isOwnEmptyRequest } from '@beanpool/core';
 import { archetypeIsAfter, archetypeIsNewer, eventCopyColumn, mayChooseLongPolls, POLL_BALLOT_SEALED, POLL_NEXT_START_PATH, pollNextStartMs, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, NOTIFY_WAITING_DAYS, type PinDays } from '@beanpool/core';
 import { dealAction } from './deal-rows';
 import { busyError, disputeRulingLine, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
@@ -2011,8 +2012,10 @@ export async function getConversations(myPubkey: string) {
     const verified = await dmVerified.read(previewIdentity?.publicKey ?? myPubkey);
 
     // A request for this member they haven't accepted is no chat of theirs: the node lists it under Requests, or nowhere
-    // once ignored or lapsed (sortRequestsOut). Its row is here for its card's preview and its own screen only.
-    return rows.filter(row => !isRequestFor(row.request, myPubkey)).map(row => {
+    // once ignored or lapsed (sortRequestsOut). Its row is here for its card's preview and its own screen only. Nor is a
+    // request of their own with no line in it, one they cancelled or never wrote in (core isOwnEmptyRequest).
+    return rows.filter(row => !isRequestFor(row.request, myPubkey)
+        && !isOwnEmptyRequest(row.request, myPubkey, row.lastId != null || row.timestamp != null)).map(row => {
         let displayMsg = row.lastMessage ? '[Message]' : 'Started conversation';
         // Whether BeanPool wrote the preview: a stand-in for a line it can't show, a deleted line's fixed text, a system
         // line (a trade's, the node's own: nonce 00000, type system or author SYSTEM). Only then is it translated where
@@ -2170,7 +2173,7 @@ export interface HeldConversation {
  * participant row and the request.
  */
 const HELD_CONVERSATIONS_SQL = `
-    SELECT c.id, c.name, c.post_id, c.type as convType, c.created_at as createdAt,
+    SELECT c.id, c.name, c.post_id, c.type as convType, c.created_at as createdAt, c.request as request,
            COALESCE(p.title, c.post_title) as postTitle, COALESCE(p.photos, c.post_photo) as postPhotos,
            (SELECT MAX(msg.timestamp) FROM messages msg WHERE msg.conversation_id = c.id) as timestamp,
            ${otherParticipantSql('callsign')} as otherCallsign,
@@ -2512,7 +2515,8 @@ export async function getHeldConversations(myPubkey: string, community: string):
     // unreadable: the rows' keys, as getConversations has them when its pins can't be read.
     const pins = await dmPins.peek(myPubkey, file);
     const verified = await dmVerified.read(myPubkey);
-    return rows.map((row) => {
+    // A request of the member's own with no line in it is no row, as in Talk's own list (getConversations).
+    return rows.filter((row) => !isOwnEmptyRequest(row.request, myPubkey, row.timestamp != null)).map((row) => {
         let postPhoto: string | null = null;
         if (row.postPhotos) {
             try {

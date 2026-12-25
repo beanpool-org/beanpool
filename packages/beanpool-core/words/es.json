@@ -2986,25 +2986,58 @@
   "See my Offer": "Ver mi Oferta",
   "Add one photo: you, your garden, your tools, anything that shows it.": "Añade una foto: tú, tu jardín, tus herramientas, lo que muestre tu oferta.",
   "Remind them": "Recordárselo",
-  "{name} gave you {n} Beans of credit": "{name} te dio {n} frijoles de crédito",
-  "{name} and {other} gave you {n} Beans of credit": "{name} y {other} te dieron {n} frijoles de crédito",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} te dio {n} frijoles de crédito",
+    "other": "{name} te dio {n} frijoles de crédito"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} y {other} te dieron {n} frijoles de crédito",
+    "other": "{name} y {other} te dieron {n} frijoles de crédito"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "{name} y {n} persona más te dieron {beans} frijoles de crédito",
     "other": "{name} y {n} personas más te dieron {beans} frijoles de crédito"
   },
-  "Your {n} Beans from {name} are waiting": "Tus {n} frijoles de {name} te están esperando",
-  "Your {n} Beans from {name} and {other} are waiting": "Tus {n} frijoles de {name} y {other} te están esperando",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "{name} y {n} persona más te dieron {beans} frijoles de crédito",
+    "other": "{name} y {n} personas más te dieron {beans} frijoles de crédito"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "one": "Tus {n} frijoles de {name} te están esperando",
+    "other": "Tus {n} frijoles de {name} te están esperando"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "one": "Tus {n} frijoles de {name} y {other} te están esperando",
+    "other": "Tus {n} frijoles de {name} y {other} te están esperando"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "one": "Tus {beans} frijoles de {name} y {n} persona más te están esperando",
     "other": "Tus {beans} frijoles de {name} y {n} personas más te están esperando"
   },
-  "Your {n} Beans from {name} are yours to use.": "Tus {n} frijoles de {name} ya son tuyos para usar.",
-  "Your {n} Beans from {name} and {other} are yours to use.": "Tus {n} frijoles de {name} y {other} ya son tuyos para usar.",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "one": "Tus {beans} frijoles de {name} y {n} persona más te están esperando",
+    "other": "Tus {beans} frijoles de {name} y {n} personas más te están esperando"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "one": "Tus {n} frijoles de {name} ya son tuyos para usar.",
+    "other": "Tus {n} frijoles de {name} ya son tuyos para usar."
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "one": "Tus {n} frijoles de {name} y {other} ya son tuyos para usar.",
+    "other": "Tus {n} frijoles de {name} y {other} ya son tuyos para usar."
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "one": "Tus {beans} frijoles de {name} y {n} persona más ya son tuyos para usar.",
     "other": "Tus {beans} frijoles de {name} y {n} personas más ya son tuyos para usar."
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "Tu oferta fue retirada, así que tus {n} frijoles te están esperando de nuevo. Comparte una cosa que podrías ofrecer y serán tuyos para usar.",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "one": "Tus {beans} frijoles de {name} y {n} persona más ya son tuyos para usar.",
+    "other": "Tus {beans} frijoles de {name} y {n} personas más ya son tuyos para usar."
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "one": "Tu oferta fue retirada, así que tus {n} frijoles te están esperando de nuevo. Comparte una cosa que podrías ofrecer y serán tuyos para usar.",
+    "other": "Tu oferta fue retirada, así que tus {n} frijoles te están esperando de nuevo. Comparte una cosa que podrías ofrecer y serán tuyos para usar."
+  },
   "Thank you, {me}": "Gracias, {me}",
   "Not sure? Ask {name} ›": "¿No estás seguro? Pregúntale a {name} ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -3025,9 +3058,19 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "Gasto en pausa: {open} de tu línea de crédito de {line} está abierto, y debes {owed}.",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "Has dado tanto como has recibido. {open} de tu línea de crédito de {line} está abierto.",
   "You have no live Offer: {open} of your {line} is open.": "No tienes ninguna Oferta publicada: {open} de tu {line} está abierto.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "Tus {n} frijoles de {name} te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "Tus {n} frijoles de {name} y {other} te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Tus {n} frijoles de {name} te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar.",
+    "other": "Tus {n} frijoles de {name} te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Tus {n} frijoles de {name} y {other} te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar.",
+    "other": "Tus {n} frijoles de {name} y {other} te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Tus {beans} frijoles de {name} y {n} persona más te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar.",
+    "other": "Tus {beans} frijoles de {name} y {n} personas más te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "Tus {beans} frijoles de {name} y {n} persona más te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar.",
     "other": "Tus {beans} frijoles de {name} y {n} personas más te están esperando. Comparte una cosa que podrías ofrecer y serán tuyos para usar."
   },

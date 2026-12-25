@@ -1336,14 +1336,27 @@ describe('the sender\'s side', () => {
         expect(screen.queryByTestId('request-tag')).toBeNull();
     });
 
-    it('a chat opened but never written in carries no tag: nobody has been asked anything yet', async () => {
+    it('a chat opened but never written in is no row, so it carries no tag: nobody has been asked anything yet', async () => {
         // The node makes the request's row at the open, before a line (#2392: "the request is made by that line, not by the
-        // open"), and lists the chat with no last line: `last_msg_type` from a LEFT JOIN on messages, null.
+        // open"), and lists the chat with no last line: `last_msg_type` from a LEFT JOIN on messages, null. A request the
+        // opener cancelled reads to them the same way, and the walk of 25 Dec 2026 saw it as an empty row ("Pip · New ·
+        // Started conversation"): a request of their own with no line in it is no row (core isOwnEmptyRequest). Before
+        // that, this test listed it with no tag; the tag's rule is unchanged.
         node.list = boList(pending());
         node.list.conversations[0].lastMsgType = null;
+        // A second chat with a line, so the list has drawn when it shows.
+        node.list.conversations.push({ ...node.list.conversations[0], id: 'conv-cy', lastMsgType: 'text', request: null, peerCallsign: 'Cy', participants: ['cy-key', bo.publicKey] });
+        render(<MessagesPage identity={idOf(bo)} />);
+        await screen.findByText('Cy');
+        expect(screen.queryByText('Ann')).toBeNull();
+        expect(screen.queryByTestId('request-tag')).toBeNull();
+    });
+
+    it('the same chat once their line is in it is a row again, with its tag', async () => {
+        node.list = boList(pending());
         render(<MessagesPage identity={idOf(bo)} />);
         await screen.findByText('Ann');
-        expect(screen.queryByTestId('request-tag')).toBeNull();
+        expect(screen.getByTestId('request-tag')).toHaveTextContent('request');
     });
 });
 

@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "Sa pag-edit, puwedeng mag-alis ng larawan sa pahinang ito, pero hindi kailanman magdagdag.",
   "This page’s photos changed. Open it again.": "Nagbago ang mga larawan ng pahinang ito. Buksan itong muli.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "Naghihintay ang iyong {n} munggo mula kay {name}. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "Naghihintay ang iyong {n} munggo mula kina {name} at {other}. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Naghihintay ang iyong {n} munggo mula kay {name}. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito.",
+    "other": "Naghihintay ang iyong {n} munggo mula kay {name}. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Naghihintay ang iyong {n} munggo mula kina {name} at {other}. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito.",
+    "other": "Naghihintay ang iyong {n} munggo mula kina {name} at {other}. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Naghihintay ang iyong {beans} munggo mula kina {name} at {n} pang iba. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito.",
+    "other": "Naghihintay ang iyong {beans} munggo mula kina {name} at {n} pang iba. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "Naghihintay ang iyong {beans} munggo mula kina {name} at {n} pang iba. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito.",
     "other": "Naghihintay ang iyong {beans} munggo mula kina {name} at {n} pang iba. Magbahagi ng isang bagay na maaari mong ialok, at magagamit mo na ang mga ito."
   },
@@ -1341,11 +1351,21 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "Bukas ang credit line ng {name} habang may nakapost itong Alok. Mag-post ng isa para sa {name}, at handa nang gamitin ang {n} munggo nito.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Ano ang isang bagay na maaari mong ialok sa iyong komunidad? Magbahagi ng isa, at magagamit mo na ang mga ito.",
   "They're yours to use.": "Magagamit mo na ang mga ito.",
-  "{name} gave you {n} Beans of credit": "Binigyan ka ni {name} ng {n} munggo ng credit",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "Binigyan ka ni {name} ng {n} munggo ng credit",
+    "other": "Binigyan ka ni {name} ng {n} munggo ng credit"
+  },
   "{name} just shared their first offer": "Ibinahagi ni {name} ang kanilang unang alok",
   "“{title}”. Take a look.": "“{title}”. Silipin ito.",
-  "{name} and {other} gave you {n} Beans of credit": "Binigyan ka nina {name} at {other} ng {n} munggo na credit",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "Binigyan ka nina {name} at {other} ng {n} munggo na credit",
+    "other": "Binigyan ka nina {name} at {other} ng {n} munggo na credit"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "one": "Binigyan ka nina {name} at {n} pang iba ng {beans} munggo na credit",
+    "other": "Binigyan ka nina {name} at {n} pang iba ng {beans} munggo na credit"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "Binigyan ka nina {name} at {n} pang iba ng {beans} munggo na credit",
     "other": "Binigyan ka nina {name} at {n} pang iba ng {beans} munggo na credit"
   }

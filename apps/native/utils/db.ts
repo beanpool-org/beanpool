@@ -3275,6 +3275,12 @@ export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: ()
 }
 
 /**
+ * How long the Wallet waits for the node's transactions (the web's READ_TIMEOUT_MS): with an empty copy the list waits on
+ * it, so never the 60 s backstop before "Couldn't load your transactions." (self-check of the 25 Dec walk's fix).
+ */
+const TRANSACTIONS_READ_DEADLINE_MS = 20_000;
+
+/**
  * Asks the node for the member's latest 20 transactions and keeps the new ones in the copy. Whether the node answered:
  * false only when it gave no answer (a network that failed, the read's deadline) or a gateway answered in its place (5xx).
  * A new row tells the screens (sync_data_updated), as before, so the Wallet reads its copy again.
@@ -3282,7 +3288,7 @@ export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: ()
 async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl: string, pubkey: string): Promise<boolean> {
     const { DeviceEventEmitter } = require('react-native');
     try {
-        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }));
+        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: TRANSACTIONS_READ_DEADLINE_MS });
         if (res.status >= 500) return false;
         if (res.ok) {
             const txns = await res.json();

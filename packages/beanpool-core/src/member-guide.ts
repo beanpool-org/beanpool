@@ -524,6 +524,42 @@ function searchTerms(query: string, lang: string | undefined): { terms: string[]
 
 const sameWords = (a: readonly string[], b: readonly string[]) => a.length === b.length && a.every((w, i) => w === b[i]);
 
+// ─── Which pages can match, without reading them again ──────────────────────
+// Splitting a page's text into words is most of what a search costs (measured 26 Dec: about 6 ms of the 8 ms one search
+// of the whole guide took, every keystroke), and most pages lack a word of the query, so they come to nothing. So each
+// list of blocks keeps its words once, sorted: a search looks a word up there and skips a page that lacks one, and counts
+// only the pages that have every word, exactly as before. A list is kept for as long as its blocks are, and read again
+// whenever any of its texts is not the very text it was read from (a block changed in place is never missed).
+
+interface BlockWords {
+    /** The texts the words were read from, in order. */
+    texts: readonly string[];
+    /** Every word of those texts once, in code-unit order. */
+    sorted: readonly string[];
+}
+const blockWordsKept = new WeakMap<readonly OperatorGuideBlock[], BlockWords>();
+
+function blockWords(blocks: readonly OperatorGuideBlock[]): BlockWords {
+    const texts = blockTexts({ blocks }).map(b => b.text);
+    const kept = blockWordsKept.get(blocks);
+    if (kept && sameWords(kept.texts, texts)) return kept;
+    const read: BlockWords = { texts, sorted: [...new Set(texts.flatMap(t => words(t)))].sort() };
+    blockWordsKept.set(blocks, read);
+    return read;
+}
+
+/** Where `word` is in `sorted` (code-unit order), or where it would go. The words that start with it begin there. */
+function placeOf(sorted: readonly string[], word: string): number {
+    let lo = 0;
+    let hi = sorted.length;
+    while (lo < hi) {
+        const mid = (lo + hi) >>> 1;
+        if (sorted[mid] < word) lo = mid + 1;
+        else hi = mid;
+    }
+    return lo;
+}
+
 /**
  * Pages matching every word of `query`, best first. An empty query finds nothing. The question and filler words of a
  * query ("how do I send a gift") do not have to match; see GUIDE_FILLER_WORDS. Only the words of `lang` (the language the
@@ -538,11 +574,24 @@ export function searchGuide<P extends GuidePage<OperatorGuideBlock> = GuidePage>
     const { terms, dropped } = searchTerms(query, lang ?? guide.language);
     if (terms.length === 0) return [];
     const typedWords = dropped ? words(query) : [];
+    const wanted = terms.map(term => {
+        const alternatives = [term, ...(GUIDE_SEARCH_SYNONYMS[term] ?? [])];
+        // A plural also finds the whole singular word (not its prefix: "beans" must not find every "BeanPool").
+        const singular = term.length > 3 && term.endsWith('s') && !term.endsWith('ss') ? term.slice(0, -1) : null;
+        const matches = (w: string) => alternatives.some(a => w.startsWith(a)) || w === singular;
+        /** Whether a sorted list has a word `matches` takes: the words that start with `a` sit together, where `a` would go. */
+        const inSorted = (sorted: readonly string[]) =>
+            alternatives.some(a => sorted[placeOf(sorted, a)]?.startsWith(a)) || (singular !== null && sorted[placeOf(sorted, singular)] === singular);
+        return { matches, inSorted };
+    });
     const results: Array<{ result: GuideSearchResult<P>; named: number; exact: number }> = [];
     for (const page of guide.guides) {
         // A page shown in the member's language is found by its English too: a member may type either.
         const title = [...words(page.title), ...(page.english?.title ? words(page.english.title) : [])];
         const summary = [...words(page.summary), ...(page.english?.summary ? words(page.english.summary) : [])];
+        // A page that lacks a word of the query is no result (counting below would stop at that word): skip it unread.
+        const kept = page.englishBlocks ? [blockWords(page.blocks), blockWords(page.englishBlocks)] : [blockWords(page.blocks)];
+        if (!wanted.every(t => title.some(t.matches) || summary.some(t.matches) || kept.some(k => t.inSorted(k.sorted)))) continue;
         const allBlocks = page.englishBlocks ? [...page.blocks, ...page.englishBlocks] : page.blocks;
         const blocks = blockTexts({ blocks: allBlocks as readonly OperatorGuideBlock[] }).map(b => ({ ...b, words: words(b.text) }));
         let score = 0;
@@ -550,11 +599,7 @@ export function searchGuide<P extends GuidePage<OperatorGuideBlock> = GuidePage>
         let named = 0;
         let firstHit: { text: string; term: string } | null = null;
         let everyTerm = true;
-        for (const term of terms) {
-            const alternatives = [term, ...(GUIDE_SEARCH_SYNONYMS[term] ?? [])];
-            // A plural also finds the whole singular word (not its prefix: "beans" must not find every "BeanPool").
-            const singular = term.length > 3 && term.endsWith('s') && !term.endsWith('ss') ? term.slice(0, -1) : null;
-            const matches = (w: string) => alternatives.some(a => w.startsWith(a)) || w === singular;
+        for (const { matches } of wanted) {
             const hits = (ws: string[]) => ws.filter(matches).length;
             const inTitle = hits(title);
             const inSummary = hits(summary);

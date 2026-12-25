@@ -83,3 +83,67 @@ describe('searchGuide: a plural finds the singular word', () => {
         expect(searchGuide(g, 'bus').map(r => r.page.slug)).toEqual(['b']);
     });
 });
+
+describe('searchGuide: a page skipped unread is only ever one counting would not have found', () => {
+    // A search skips a page whose kept, sorted words lack a word of the query, before counting (member-guide.ts, "Which
+    // pages can match"). Each way a word can match, found only in the body, so only the kept words can say yes.
+    const body = (slug: string, ...paragraphs: string[]) => page(slug, slug, 'S', paragraphs);
+    const g = guide(
+        body('prefix', 'Voting closes on Friday.'),
+        body('synonym', 'The decision is made together.'),
+        body('singular', 'One gift is enough.'),
+        body('prefix-only', 'BeanPool is a network.'),
+        body('list', 'Before you start:'),
+        body('empty'),
+    );
+    (g.guides[4].blocks as GuidePage['blocks']).push({ type: 'ul', items: ['Keep your twelve words safe.', 'Never share them.'] });
+    (g.guides[4].blocks as GuidePage['blocks']).push({ type: 'h2', text: 'Headings count too' });
+    const found = (q: string) => searchGuide(g, q).map(r => r.page.slug);
+
+    it.each([
+        ['vot', ['prefix']],
+        ['governance', ['synonym']],
+        ['gifts', ['singular']],
+        ['beans', []],
+        ['bean', ['prefix-only']],
+        ['twelve', ['list']],
+        ['share', ['list']],
+        ['headings', ['list']],
+        ['seed', ['list']],
+        ['voting decision', []],
+        ['zz', []],
+    ])('%s', (q, want) => {
+        expect(found(q)).toEqual(want);
+    });
+
+    it('a page shown in another language is found by a word only in its English blocks, or only in its English title', () => {
+        const shown: GuidePage = {
+            ...page('home', 'Início', 'Resumo.', ['Texto traduzido.']),
+            english: { title: 'Home page', summary: 'Summary.' },
+            englishBlocks: [{ type: 'p', text: 'The English body says marmalade.' }],
+        };
+        expect(searchGuide(guide(shown), 'marmalade').map(r => r.page.slug)).toEqual(['home']);
+        expect(searchGuide(guide(shown), 'home').map(r => r.page.slug)).toEqual(['home']);
+        expect(searchGuide(guide(shown), 'texto marmalade').map(r => r.page.slug)).toEqual(['home']);
+    });
+});
+
+describe('searchGuide: a page whose text changes is searched as it now reads', () => {
+    it('a block changed in place, a block added, a list item changed: the kept words are read again', () => {
+        const g = guide(page('a', 'Alpha', 'S', ['apples and pears']), page('b', 'Beta', 'S', ['plums']));
+        expect(searchGuide(g, 'apples').map(r => r.page.slug)).toEqual(['a']);
+        // The same blocks array, its text changed in place.
+        (g.guides[0].blocks[0] as { text: string }).text = 'cherries only';
+        expect(searchGuide(g, 'apples')).toEqual([]);
+        expect(searchGuide(g, 'cherries').map(r => r.page.slug)).toEqual(['a']);
+        // A block added to the same array.
+        g.guides[1].blocks.push({ type: 'p', text: 'apples at last' });
+        expect(searchGuide(g, 'apples').map(r => r.page.slug)).toEqual(['b']);
+        // A list item changed in place.
+        g.guides[1].blocks.push({ type: 'ul', items: ['figs'] });
+        expect(searchGuide(g, 'figs').map(r => r.page.slug)).toEqual(['b']);
+        (g.guides[1].blocks[2] as { items: string[] }).items[0] = 'dates';
+        expect(searchGuide(g, 'figs')).toEqual([]);
+        expect(searchGuide(g, 'dates').map(r => r.page.slug)).toEqual(['b']);
+    });
+});

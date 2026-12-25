@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { guideBodyHash, parseGuideMarkdown } from '../src/guide.mjs';
 import {
-    checkGuideLabels, checkTranslatedPage, labelIndex, bareLabel, againstBaseline, readBaseline, LABEL_EXCEPTIONS, pairBolds,
+    checkGuideLabels, checkTranslatedPage, labelIndex, bareLabel, againstBaseline, readBaseline, readCatalogs, LABEL_EXCEPTIONS, pairBolds, REPO_ROOT,
 } from '../src/labels.mjs';
 
 // The translated guide pages name the app's buttons in the app's words (src/labels.mjs; #3247 review round 1: Manage,
@@ -74,6 +74,17 @@ test('one English word in several contexts: any of the app\'s words for it passe
     assert.deepEqual(labelIndex('ja', catalogs).expected('Open').sort(), ['自由参加', '進行中'].sort());
     assert.deepEqual(messages(check('ja', 'Choose **Open**.', '**自由参加**を選びます。', catalogs)), []);
     assert.equal(check('ja', 'Choose **Open**.', '**オープン**を選びます。', catalogs).findings.length, 1);
+});
+
+test('a tag word is not a label: the Apple sign-in stays Apple, not the fruit tag', () => {
+    const catalogs = [{ key: 'Apple\u0004tag', value: 'Elma' }, { key: 'Free\u0004tag', value: 'Bedava' }, { key: 'Free', value: 'Ücretsiz' }];
+    assert.equal(labelIndex('tr', catalogs).expected('Apple'), null);
+    assert.deepEqual(labelIndex('tr', catalogs).expected('Free'), ['Ücretsiz']);
+    assert.deepEqual(messages(check('tr', 'Tap **Apple**.', '**Apple** düğmesine dokunun.', catalogs)), []);
+    // Every language's catalog has the fruit tag; the web app's join screen bolds the Apple sign-in.
+    const english = fs.readFileSync(new URL('../content/getting-started/web-app.md', import.meta.url), 'utf8');
+    assert.ok(english.includes('**Apple**'));
+    for (const lang of ['es', 'el', 'tr', 'uk', 'ar']) assert.equal(labelIndex(lang, readCatalogs(REPO_ROOT, lang)).expected('Apple'), null, lang);
 });
 
 test('two labels the language says with one word: each English bold needs a bold of its own (one for one)', () => {

@@ -7409,7 +7409,7 @@
   "Connect to your community to give credit.": "Connettiti alla tua comunità per dare credito.",
   "Give @{name} credit": "Dai credito a @{name}",
   "We couldn’t read your vouch budget just now.": "Non è stato possibile leggere il tuo budget di garanzia al momento.",
-  "Adds the known floor: {amount} Beans": "Aggiunge il limite noto: {amount} fagioli",
+  "Adds the known floor: {amount} Beans": "Aggiunge la soglia nota: {amount} fagioli",
   "Confirm @{name} as known ›": "Conferma @{name} come persona nota ›",
   "Raise their known floor": "Alza il suo limite noto",
   "Lower the amount": "Riduci l'importo",

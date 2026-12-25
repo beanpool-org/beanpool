@@ -5021,7 +5021,7 @@
   "You’ve vouched the most you can for @{name}.": "Hai garantito il massimo possibile per @{name}.",
   "Their credit line is now {line}.": "La sua linea di credito ora è {line}.",
   "Confirm @{name} as known": "Conferma @{name} come persona nota",
-  "Adds the known floor: {floor} Beans ›": "Aggiunge il limite noto: {floor} fagioli ›",
+  "Adds the known floor: {floor} Beans ›": "Aggiunge la soglia nota: {floor} fagioli ›",
   "Raise their known floor": "Alza il suo limite noto",
   "Raise to {amount}": "Porta a {amount}",
   "Lower the amount": "Riduci l'importo",

@@ -135,7 +135,7 @@ Deine Karten klappen an ihrem Platz auf ihr farbiges Band und eine Zeile zusamme
 
 Tippe auf **Fertig**, um deine Karten wieder aufzuklappen. Auf dem Smartphone steht **Fertig** dort, wo sonst **+ BEITRAG ERSTELLEN** ist, und die Zurück-Taste von Android bewirkt dasselbe. In der Web-App bleibt **Fertig** oben, während die Seite scrollt, und die Escape-Taste bewirkt dasselbe.
 
-## What are you into?
+## Was interessiert dich?
 
 Tippe auf das, was du magst (Lebensmittel, Werkzeuge, Dienstleistungen, Garten und anderes), um es mit einem Stern zu markieren. In der Web-App gibt es außerdem fünf Themen: Musik, Sport, Spaß & Spiele, Kleidung und Kultur. Ein Thema findet Einträge über ihre Tags, egal wo sie eingeordnet sind: Ein Stern bei Musik findet Gitarrenunterricht, der unter Bildung eingeordnet ist.
 

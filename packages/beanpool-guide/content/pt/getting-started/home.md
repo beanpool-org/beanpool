@@ -135,7 +135,7 @@ Seus cartões se recolhem à sua faixa colorida e a uma linha, no lugar onde est
 
 Toque em **Concluído** para abrir seus cartões de novo. No celular, **Concluído** fica onde normalmente está **+ PUBLICAR**, e o botão Voltar do Android faz o mesmo. No aplicativo web, **Concluído** fica no topo enquanto a página rola, e a tecla Esc faz o mesmo.
 
-## What are you into?
+## Do que você gosta?
 
 Toque no que você gosta (Alimentos, Ferramentas, Serviços, Horta e Jardim e outros) para marcar com estrela. No aplicativo web há também cinco temas: Música, Esporte, Lazer e jogos, Roupas e Cultura. Um tema encontra anúncios pelas suas etiquetas, seja qual for a categoria em que estão: uma estrela em Música encontra aulas de violão classificadas em Educação.
 

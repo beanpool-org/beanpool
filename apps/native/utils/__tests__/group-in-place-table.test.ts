@@ -122,6 +122,7 @@ import { CACHE_NAMES_DONE_KEY } from '../cache-file-migration';
 import { _resetGroupKeySessionForTests, forgetGroupKeys, noteAnsweredLocked, groupKeyring, memoryGroupKeyStore, GROUP_KEY_ROLLBACK_TEXT, GROUP_KEY_STORE_UNREAD_TEXT } from '../group-chat-keys';
 import { GROUP_NONCE_PREFIX, makeEpochRecord, sealLine } from '../group-chat-crypto';
 import { buildSignedHeaders } from '../crypto';
+import { keepPendingProfileChange } from '../pending-profile-sync';
 import { addGroupKeyState, sqliteGroupKeyStore, GROUP_KEY_TABLES_SQL } from '../group-chat-store';
 import { groupChatNotice, groupChatShownLines, openGroupThread, GROUP_CHAT_LOCK_LOST_TEXT, GROUP_EDIT_NO_KEY_TEXT, GROUP_KEYS_FOR_DM_TEXT, type OpenedGroupThread } from '../group-chat-lines';
 import { dmPeerPinsStoreKey, dmConversationsSeenStoreKey } from '../storage-keys';
@@ -2630,9 +2631,12 @@ describe('a sync\'s own lock mark: never for an account on its way off the phone
     /**
      * `send` refused once for want of a profile photo, the profile put right (pushProfileToServer: a bio waits here), and sent
      * again (_signedRequest's one retry); `land` run to its end as that second sending is signed.
+     * The bio waits in the change an offline Save leaves, as it does on a phone: a publish carries only that, never the
+     * row's copy (utils/own-profile-fields.ts), so the row's bio alone is nothing to send.
      */
     async function healedThenSigned(send: Send, land: () => Promise<unknown>): Promise<{ out: { v?: unknown; e?: any }; landed: number; refused: number; healed: number }> {
         into(A_FILE, (sql) => { sql.prepare('INSERT OR REPLACE INTO members (public_key, callsign, bio) VALUES (?, ?, ?)').run(me.publicKey, 'Me', 'Grows beans'); });
+        await keepPendingProfileChange(A, me.publicKey, { bio: 'Grows beans' });
         let refused = 0;
         let healed = 0;
         let signed = 0;

@@ -36,9 +36,14 @@ describe("the Settings card's picture follows the community the phone is on", ()
         expect(assigns).toHaveLength(1);
         expect(body).toContain('if (!edited.avatar) setAvatar(');
         const assignAt = body.indexOf('setAvatar(');
-        const branchAt = body.indexOf('if (profile) {');
-        expect(branchAt, 'the row/canonical branches are where this pin expects them').toBeGreaterThan(-1);
-        expect(assignAt).toBeLessThan(branchAt);
+        // The row/no-row branches the bio and contact once had are one step now (`showBioAndContact(profile)` takes the row
+        // or none), so the pin no longer anchors on `if (profile) {`: it reads that the assignment sits in the very block the
+        // row is read in, every brace opened between the read and it closed again, so no branch holds it.
+        const readAt = body.indexOf('const profile = await getMemberProfile(identity.publicKey);');
+        expect(readAt, 'the row is read where this pin expects').toBeGreaterThan(-1);
+        expect(assignAt).toBeGreaterThan(readAt);
+        const between = body.slice(readAt, assignAt);
+        expect((between.match(/\{/g) ?? []).length, 'the assignment is in the block the row is read in').toBe((between.match(/\}/g) ?? []).length);
     });
 
     it("what it assigns is this community's row photo, else nothing — never the phone-wide copy, never the value held before", () => {

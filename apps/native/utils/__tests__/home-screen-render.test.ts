@@ -205,6 +205,7 @@ vi.mock('../../components/ExampleListings', () => ({
 /** Welcome's "Say hello ›" (DESIGN-home-default-fable.md §2.3): each DM it starts, by its participants. */
 const dmStarts = vi.hoisted(() => [] as string[][]);
 vi.mock('../db', () => ({
+    refreshOwnProfileFromNode: async () => false,
     getMarketplaceTransactions: vi.fn(async () => []), getUnreadByConversation: vi.fn(async () => []),
     createConversationApi: vi.fn(async (_type: string, participants: string[]) => { dmStarts.push(participants); return { id: 'dm-with-inviter' }; }),
     // What Home's notifications card reads from the phone itself (slice N3): the member's own posts, the lines of theirs that wait.

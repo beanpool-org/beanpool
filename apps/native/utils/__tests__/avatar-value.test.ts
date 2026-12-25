@@ -471,12 +471,22 @@ describe('pushProfileToServer avatar choice', () => {
         return JSON.parse(call[1].body);
     };
 
+    const ANCHOR = 'https://test.beanpool.org';
+    let store: Record<string, string>;
     beforeEach(() => {
         h.loadIdentity.mockResolvedValue({ publicKey: SELF_PK, callsign: 'Damo', privateKey: 'k' });
-        h.asyncStorage.getItem.mockImplementation(async (k: string) =>
-            k === 'beanpool_anchor_url' ? 'https://test.beanpool.org' : null);
+        store = { beanpool_anchor_url: ANCHOR };
+        h.asyncStorage.getItem.mockImplementation(async (k: string) => store[k] ?? null);
+        h.asyncStorage.setItem.mockImplementation(async (k: string, v: string) => { store[k] = v; });
+        h.asyncStorage.removeItem.mockImplementation(async (k: string) => { delete store[k]; });
         globalThis.fetch = vi.fn().mockResolvedValue({ ok: true, json: async () => ({}) }) as any;
     });
+
+    /**
+     * A bio an offline Save keeps waiting for this community, so the publish has something to carry and the photo's absence
+     * can be seen. The row's own bio is never sent (walk 25 Dec, row F): only one kept in the change.
+     */
+    const bioWaits = (bio: string) => keepPendingProfileChange(ANCHOR, SELF_PK, { bio });
 
     /** The exact local state after any members sync: the row points back at the node. */
     const rowHoldsNodeUrl = (extra: Record<string, unknown> = {}) => {
@@ -493,6 +503,7 @@ describe('pushProfileToServer avatar choice', () => {
         // PREVIOUS photo, and the pending-sync retry and the invite-redeem publish both reach
         // a node that already holds the newer one.
         rowHoldsNodeUrl({ bio: 'still has a bio' });
+        await bioWaits('still has a bio');
         h.getCanonicalProfile.mockResolvedValue({ avatar: PHOTO });
 
         await pushProfileToServer();
@@ -507,11 +518,12 @@ describe('pushProfileToServer avatar choice', () => {
         // is no longer a source of what is published; the community's row is.
         const PRESET_FROM_A = 'bundled://bean-green';
         h.getCanonicalProfile.mockResolvedValue({ avatar: PRESET_FROM_A });
-        // A bio of this community's own, so the publish has something to carry and the photo's absence can be seen.
+        // A bio of this community's own, waiting to be sent, so the publish has something to carry and the photo's absence can be seen.
         h.getFirstAsync.mockResolvedValue({
             public_key: SELF_PK, callsign: 'Damo', avatar_url: null,
             bio: 'written here', contact_value: null, contact_visibility: null, archetype: null,
         });
+        await bioWaits('written here');
         await pushProfileToServer();
         expect(globalThis.fetch).toHaveBeenCalledTimes(1);
         expect('avatar' in postedBody()).toBe(false);
@@ -520,6 +532,7 @@ describe('pushProfileToServer avatar choice', () => {
         // …nor over a stale node URL in the row.
         (globalThis.fetch as any).mockClear();
         rowHoldsNodeUrl({ bio: 'written here' });
+        await bioWaits('written here');
         await pushProfileToServer();
         expect(globalThis.fetch).toHaveBeenCalledTimes(1);
         expect('avatar' in postedBody()).toBe(false);
@@ -560,6 +573,7 @@ describe('pushProfileToServer avatar choice', () => {
         // time the retry runs the node holds a newer photo from another device. The retry must
         // publish the bio and say nothing about the avatar.
         rowHoldsNodeUrl({ bio: 'wrote this on the train' });
+        await bioWaits('wrote this on the train');
         h.getCanonicalProfile.mockResolvedValue({ avatar: OLD_PHOTO });
 
         await pushProfileToServer();
@@ -588,6 +602,7 @@ describe('pushProfileToServer avatar choice', () => {
             public_key: SELF_PK, callsign: 'Damo', avatar_url: NODE_URL_RELATIVE,
             bio: 'still has a bio', contact_value: null, contact_visibility: null, archetype: null,
         });
+        await bioWaits('still has a bio');
         h.getCanonicalProfile.mockResolvedValue({ avatar: null });
 
         await pushProfileToServer();
@@ -711,7 +726,7 @@ describe('an offline pick survives a members sync landing before the retry', () 
         // No pick this session, so nothing is parked; by the time the retry runs the node holds
         // a photo this phone has never seen, and the bio must not drag an older one along.
         row.bio = 'wrote this on the train';
-        await keepPendingProfileChange(HERE, SELF_PK, {});
+        await keepPendingProfileChange(HERE, SELF_PK, { bio: 'wrote this on the train' });
         await membersSyncWritesNodeUrl();
 
         await pushProfileToServer();

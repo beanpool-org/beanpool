@@ -4968,7 +4968,7 @@
   "You’ve vouched the most you can for @{name}.": "Hai garantito il massimo possibile per @{name}.",
   "Their credit line is now {line}.": "La sua linea di credito ora è {line}.",
   "Confirm @{name} as known": "Conferma @{name} come persona nota",
-  "Adds the known floor: {floor} Beans ›": "Aggiunge la soglia nota: {floor} fagioli ›",
+  "Adds the known floor: {floor} Beans ›": "Aggiunge il limite noto: {floor} fagioli ›",
   "Raise their known floor": "Alza il suo limite noto",
   "Raise to {amount}": "Porta a {amount}",
   "Lower the amount": "Riduci l'importo",
@@ -5014,7 +5014,7 @@
     "one": "{n} credito di voce",
     "other": "{n} crediti di voce"
   },
-  "Back to Home": "Torna alla Home",
+  "Back to Home": "Torna alla home",
   "Back to Map": "Torna alla Mappa",
   "Back to Commons": "Torna ai Beni comuni",
   "Back to Chat": "Torna alla Chat",

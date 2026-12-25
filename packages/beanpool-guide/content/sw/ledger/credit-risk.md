@@ -52,7 +52,7 @@ Yoyote kati ya hizi hulifanya neno kuwa kubwa.
 
 - **Wanadaiwa 900 kati ya 1,000: zaidi ya nusu.** Kila mtoaji wa mkopo husoma hili.
 - **Chini ya sifuri (900) bila mauzo kwa siku 60.** Wamiliki na wasimamizi husoma hili.
-- **2 kati ya watu 4 waliowadhamini wako chini ya sifuri.** Wamiliki na wasimamizi husoma hili. Inahitaji angalau 2, na angalau nusu.
+- **2 kati ya watu 4 ambao wao waliwadhamini wako chini ya sifuri.** Wamiliki na wasimamizi husoma hili. Inahitaji angalau 2, na angalau nusu.
 - **Biashara ndani ya mduara wao wenyewe pekee hadi sasa.** Wamiliki na wasimamizi husoma hili. Mduara wao ni mtu aliyewaalika, watu waliowaalika, wale waliowadhamini, na wale ambao wao waliwadhamini.
 - **Biashara 3 zimeghairiwa.** Kila mtoaji wa mkopo husoma hili. Inahitaji 2 au zaidi, na chini ya 8 kati ya 10 kukamilika.
 

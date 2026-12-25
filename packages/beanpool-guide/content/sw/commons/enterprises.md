@@ -3,7 +3,7 @@ slug: enterprises
 title: Miradi na biashara za pamoja
 summary: Miradi ya pamoja yenye maharagwe yake yenyewe: pata moja, liunge mkono, au anza lako.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Ni nini
@@ -25,7 +25,7 @@ Gusa **Mali za Pamoja**, kisha **Vikundi**, na uchague **Miradi** au **Mashirika
 
 Ukurasa wa biashara ni sura ya duka lake. Kila mwanachama huona, kuanzia juu:
 
-- picha yake ya bango kwa upana wa juu (hadi utakapochagua picha ya bango, sehemu ya juu huonyesha picha yako, iliyofifia na kurudiwa, juu ya rangi ya kategoria ya duka lako), kisha nembo yake, jina lake, kategoria yake na tangu lini imekuwa hapa;
+- picha yake ya bango kwa upana wa juu (hadi mmoja wa wasimamizi wake atakapochagua picha ya bango, sehemu ya juu huonyesha nembo yake, iliyofifia na kurudiwa, juu ya rangi ya kategoria yake), kisha nembo yake, jina lake, kategoria yake na tangu lini imekuwa hapa;
 - madhumuni yake;
 - wanaoisimamia (**Husimamiwa na**; **Inaendeshwa na** kwenye mradi), kila mmoja akiwa na kiwango chake cha uaminifu, nyota na idadi ya biashara alizofanya. Beji hizi zinaonyesha kile kila mtu amefanya. Haziamui chochote;
 - lengo la mradi na kisanduku chake cha ahadi;

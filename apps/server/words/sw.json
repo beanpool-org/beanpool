@@ -1369,7 +1369,7 @@
   "Member no longer holds a node role": "Mwanachama hana tena nafasi ya seva",
   "No session provided": "Hakuna kipindi kilichotolewa",
   "Session not found": "Kipindi hakijapatikana",
-  "Session expired (12h hard limit reached)": "Muda wa kipindi umeisha (ukomo wa 12h umefikiwa)",
+  "Session expired (12h hard limit reached)": "Muda wa kipindi umeisha (ukomo wa saa 12 umefikiwa)",
   "Session revoked via epoch bump": "Kipindi kimebatilishwa kupitia ongezeko la enzi",
   "Decision is {status}": "Uamuzi uko katika hali ya {status}",
   "Cannot execute decision in status {status}": "Haiwezi kutekeleza uamuzi katika hali ya {status}",

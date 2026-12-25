@@ -3191,7 +3191,7 @@
   "Balance 0": "Salio 0",
   "Balance −{owed} · {over} more than their credit line": "Salio −{owed} · {over} zaidi ya kikomo chao cha mkopo",
   "Balance −{owed} · using {owed} of {line}": "Salio −{owed} · anatumia {owed} kati ya {line}",
-  "Balance plus {amount} Beans": "Salio zaidi ya maharagwe {amount}",
+  "Balance plus {amount} Beans": "Salio chanya maharagwe {amount}",
   "Balance 0 Beans": "Salio maharagwe 0",
   "Balance minus {owed} Beans, {over} more than their credit line": "Salio hasi maharagwe {owed}, {over} zaidi ya kikomo chao cha mkopo",
   "Balance minus {owed} Beans, using {owed} of {line}": "Salio hasi maharagwe {owed}, anatumia {owed} kati ya {line}",

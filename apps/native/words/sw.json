@@ -7400,7 +7400,7 @@
   "Executed successfully": "Imetekelezwa kwa mafanikio",
   "Subject does not exist or was pruned": "Mhusika hayupo au aliondolewa",
   "Server update needed": "Sasisho la seva linahitajika",
-  "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Seva ya jumuiya hii inatumia BeanPool {version}. Programu hii inahitaji {minimum} au mpya zaidi. Mwendeshaji wake lazima aisasisho.",
+  "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Seva ya jumuiya hii inatumia BeanPool {version}. Programu hii inahitaji {minimum} au mpya zaidi. Mwendeshaji wake lazima aisasishe.",
   "Their credit line is now {line}.": "Kikomo chao cha mkopo sasa ni {line}.",
   "Raised the known floor for @{name} to {amount} Beans.": "Kiwango cha chini kinachojulikana cha @{name} kimepandishwa hadi maharagwe {amount}.",
   "Connect to your community to give credit.": "Unganisha na jumuiya yako ili kutoa mkopo.",

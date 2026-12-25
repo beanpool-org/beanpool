@@ -3,7 +3,7 @@ slug: bills
 title: Ödeme isteği
 summary: Birinden size bir şey karşılığında fasulye ödemesini istemek. Ödeme isteği kendiliğinden ödenmez; ödeyip ödemeyeceğine karşı taraf karar verir. Şimdilik bir ödeme isteği bir davetle birlikte gidebilir.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: c53eee0e25384e01
+source-hash: 2ec43d1271fd4011
 ---
 
 ## Ödeme isteği nedir
@@ -41,7 +41,7 @@ Topluluğunuzun sunucusu her ödeme isteği için şu kuralları uygular.
 
 - Ödeme fasulyeleri hemen ve kalıcı olarak taşır. Geri alınamaz.
 - %1,5 topluluk ücreti, her takasta olduğu gibi göndericinin aldığından düşülür. 60 fasulyelik bir ödeme isteği göndericiye 59,10 verir, 0,90 topluluğunuzun Ortak Alanına gider.
-- **İlk ödeme isteği elinizdeki fasulyeyle ödenir.** Gönderenle bir ilan üzerinden bir takası bitirdiyseniz (ödemeyi hanginiz yaptıysa) ya da aranızda süren düzenli bir takas varsa, onun ödeme isteğini, yayındaki Tekliflerinizin açtığı kadarıyla kredi limitinizden ödeyebilirsiniz ("Kredi limitiniz" bölümüne bakın). Aksi halde ondan gelen bir ödeme isteği yalnızca elinizdeki fasulyeyle ödenebilir: sizi asla sıfırın altına indiremez.
+- **İlk ödeme isteği elinizdeki fasulyeyle ödenir.** Gönderenle bir ilan üzerinden bir takası bitirdiyseniz (ödemeyi hanginiz yaptıysa) ya da aranızda süren düzenli bir takas varsa, onun ödeme isteğini kredi limitinizden, limitiniz ne kadar açıksa o kadarıyla ödeyebilirsiniz ("Kredi limitiniz" bölümüne bakın). Aksi halde ondan gelen bir ödeme isteği yalnızca elinizdeki fasulyeyle ödenebilir: sizi asla sıfırın altına indiremez.
 - Hayır demek sessizdir. Gönderene söylenmez: ödeme isteği süresi dolana kadar "ödenmedi" görünür.
 - Ödeme isteği size ulaştığı günden itibaren 30 gün bekler, sonra sona erer. Ödenene kadar gönderen onu geri çekebilir.
 - Uygulama ödeme isteği için asla hatırlatma yapmaz. Hiç eklemediğiniz, yazmadığınız ya da takas yapmadığınız birinden gelen ödeme isteği uyarı oluşturmaz ve hiçbir sayıya eklenmez.

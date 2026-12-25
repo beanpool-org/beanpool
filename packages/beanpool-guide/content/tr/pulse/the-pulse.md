@@ -2,9 +2,9 @@
 slug: the-pulse
 title: Nabız Akışı
 summary: Komşularınızın başka yerlerde ürettikleri ve paylaştıkları tek bir akışta.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Komşularınızın paylaştığı bağlantılar tek bir akışta. Açmak için birine dokunun.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## Nedir
@@ -16,7 +16,7 @@ Bir komşunuz son bir hafta içinde bir şey paylaştıysa **Ana Sayfa**'da da *
 Nabız, topluluğunuzun üyelerinin diğer sitelerde paylaştıklarını bir araya getirir: videolar, müzik, bloglar, fotoğraflar. Komşularınızın neler ürettiğini ve yaptığını öğrenmenin bir yoludur.
 
 - **Komşular:** üyelerin kanallarından gönderiler. Üst kısımdaki düğmeler Yiyecek ve yetiştiricilik veya Onarım ve yeniden kullanım gibi bir konu seçer. **Tümü** her şeyi gösterir.
-- **Öğren** (telefon uygulaması): BeanPool'un nasıl çalıştığına dair videolar ve kısa bir günlük düşünce. "Öğren bölümü"ne bakın. Web uygulamasında akışın içindedirler ve üst kısımdaki **Nasıl çalışır** yalnızca onları gösterir.
+- **Nasıl çalışır:** BeanPool'un nasıl çalıştığına dair videolar. "Nasıl çalışır videoları" bölümüne bakın. Telefonda kendi bölümleri vardır; web uygulamasında akışın içinde de bulunurlar ve üst kısımdaki **Nasıl çalışır** yalnızca onları gösterir.
 
 Yenilemek için aşağı çekin. Web uygulamasında bunun yerine üstteki 🔄 simgesine dokunun.
 
@@ -36,7 +36,7 @@ Bir videoyu her zaman bunun yerine YouTube'da da açabilirsiniz: başlığa veya
 
 ## Bir gönderide sorun olduğunda
 
-- **Başkasının gönderisi:** bayrağa dokunun, nedenini seçin (**Spam veya dolandırıcılık**, **Saldırgan içerik**, **Yanıltıcı ilan**, **Çocuk güvenliği** veya **Diğer**) ve **Bildirimi gönder**'e dokunun (web uygulamasında **Bildirimi Gönder**). Topluluğunuzun sunucusunu işletenler bunu inceler.
+- **Başkasının gönderisi:** bayrağa dokunun, nedenini seçin (**Spam veya dolandırıcılık**, **Saldırgan içerik**, **Yanıltıcı ilan**, **Çocuk güvenliği** veya **Diğer**) ve **Bildirimi gönder**'e dokunun. Topluluğunuzun sunucusunu işletenler bunu inceler.
 - **Kendi gönderiniz:** **Gizle**'ye, ardından **Akıştan gizle**'ye dokunun. Herkes için Nabız'dan kalkar. Gizlenen bir gönderi geri getirilemez. Web uygulamasında ayrıca gönderinizi tamamen silmek için **Sil**'e, ardından **Kalıcı olarak sil**'e de dokunabilirsiniz.
 
 Başkasının gönderisini yalnızca kendiniz için gizleyemezsiniz.

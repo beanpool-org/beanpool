@@ -2,8 +2,8 @@
 slug: faq
 title: Sorular
 summary: Üyelerin en çok sorduğu sorulara kısa ve net yanıtlar.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
-source-hash: 7f3d3c20a35ef66a
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
+source-hash: 6a368d5a9317d6a0
 ---
 
 ## Topluluğumu kim yönetiyor?
@@ -20,15 +20,15 @@ Uygulamanın parayla fasulye almak veya satmak için hiçbir yolu yoktur. Fasuly
 
 ## Neden hediye gönderemiyorum?
 
-Bir hediye için iki şey gerekir. Pazar'da tamamlanmış bir takasınız olmalıdır, ne kadar küçük olursa olsun, ve yalnızca sahip olduğunuz fasulyeleri verebilirsiniz. Bir hediye sizi asla sıfırın altına düşüremez.
+Bir hediye için iki şey gerekir. Pazar'da, ne kadar küçük olursa olsun, tamamlanmış bir takasınız olmalıdır ve yalnızca sahip olduğunuz fasulyeleri verebilirsiniz. Bir hediye sizi asla sıfırın altına düşüremez.
 
 ## Neden sıfırın altında harcama yapamıyorum?
 
-Sıfırın ne kadar altına inebileceğinizi iki şey belirler. Takaslardan kazandığınız güven, en fazla ne kadar inebileceğinizi belirler. Yayındaki Teklifleriniz ise şu anda bunun ne kadarını kullanabileceğinizi belirler. Yayında hiç Teklifiniz yoksa, sıfırın altına hiçbir şekilde inemezsiniz. Çoğu kişi satış yaparak başlar: bir Teklif paylaşın ve biri bunu kabul ettiğinde fasulye ile ilk güveninizi kazanın.
+Sıfırın ne kadar altına inebileceğinizi iki şey belirler. Kredi limitiniz en fazla ne kadar inebileceğinizi belirler: takaslardan kazandığınız güven ve birinin size verdiği her kredi. Teklifleriniz ise şu anda bunun ne kadarını kullanabileceğinizi belirler: ilk Teklifiniz, birinin size verdiği krediyi kalıcı olarak açar ve yayındaki Teklifleriniz kazandığınız kısmı açar. İlk Teklifinizi paylaşana kadar sıfırın altına hiçbir şekilde inemezsiniz. Çoğu kişi satış yaparak başlar: bir Teklif paylaşın ve biri bunu kabul ettiğinde fasulye ile ilk güveninizi kazanın.
 
 ## Rozetimde Temsilci yazıyor. Neden bu kadar az harcayabiliyorum?
 
-Rozetiniz güveninizi gösterir. Şu anda ne kadar harcayabileceğiniz, aynı zamanda yayında kaç Teklifiniz olduğuna da bağlıdır. Rozetler kendi başlarına hiçbir şeyin kilidini açmaz.
+Rozetiniz güveninizi gösterir. Şu anda ne kadar harcayabileceğiniz, aynı zamanda yayında kaç Teklifiniz olduğuna da bağlıdır. Rozetler asla hiçbir şeyin kilidini açmaz.
 
 ## Oyumu değiştirebilir miyim?
 
@@ -38,9 +38,9 @@ Bir Karar veya Anket üzerinde, oylama kapanana kadar evet. Bir sorumlular oylam
 
 Bir Karar'da uygulama yalnızca toplamları ve size kendi oyunuzu gösterir. Oyunuz topluluğunuzun sunucusunda saklanır. Sunucuyu yöneten sahipler ve yöneticiler sunucu dosyalarının bir kopyasını alabilir ve oradan bakabilir. Bir Anket de aynı şekilde anonimdir; ancak onu başlatan kişi anket için **açık oylama** seçmişse üyeler kimin neyi seçtiğini görebilir. Anket, oy vermeden önce hangisi olduğunu belirtir.
 
-## Diğer üyeler bakiyemi görebilir mi?
+## Bakiyemi kimler görebilir?
 
-Hayır. Diğer üyeler bakiyenizi asla göremez. Telefonda, Fasulyeli bir toplulukta güven rozetinizi ve kaç takas yaptığınızı görürler. Bir takas yalnızca ilgili iki kişiyi gösterir. Topluluk sizin çıkarılmanız yönünde oy kullanırsa, yalnızca bu oylamada oy kullanabilen üyeler bakiyenizi ve varsa borcunuzu görür. Yöneticiler bazı durumlarda daha fazlasını görebilir ve bu görüntülemeler günlüğe kaydedilir: "Yöneticilerin görebildikleri" bölümüne bakın.
+Siz ve Fasulyeli bir toplulukta kredi veren kişiler: sahipleri, yöneticileri ve kefilleri. Size daha fazla kredi verip vermemeye karar verebilmeleri için bakiyenizi ve kredi limitinizi görürler ve her bakış kaydedilir. Kredi vermeyen üyeler bakiyenizi görmez. Telefonda, Fasulyeli bir toplulukta üyeler güven rozetinizi ve kaç takas yaptığınızı görür. Bir takas yalnızca ilgili iki kişiyi gösterir. Topluluk sizin çıkarılmanız yönünde oy kullanırsa, o oylamada oy kullanabilen üyeler bakiyenizi ve varsa borcunuzu yalnızca bu oylamada görür. Yöneticiler bazı durumlarda daha fazlasını görebilir ve bu bakışlar günlüğe kaydedilir: "Yöneticilerin görebildikleri" bölümüne bakın.
 
 ## Telefonumu kaybettim. Hesabım silindi mi?
 
@@ -64,6 +64,10 @@ Uygulamada **Bir topluluk başlat**'a dokunun. Bir topluluk kendi küçük sunuc
 
 Evet. Telefonda her birinde aynı kimliği kullanarak birkaç topluluk kaydedebilir ve bunlar arasında geçiş yapabilirsiniz. Web uygulamasında her topluluk kendi adresinde açılır. Her topluluğun kendi fasulyeleri, kuralları ve üyeleri vardır.
 
+## Masaüstü uygulaması var mı? BeanPool'u bir bilgisayarda kullanabilir miyim?
+
+Masaüstü uygulaması yoktur. Bilgisayarda BeanPool: topluluğunuzun adresini bir tarayıcıda açın; aynı hesaptır. Telefon uygulamasında **Ayarlar**, **BeanPool'u bilgisayarda kullan** altında adresi **Kopyala** ve **Paylaş** ile birlikte gösterir. Hesabınızı oraya taşımak için telefonun **Ayarlar** bölümünde **Cihaz bağla**'ya dokunun. "Web tarayıcısında BeanPool kullanımı" bölümüne bakın.
+
 ## Herkesin katılabileceği başka bir topluluğa katılabilir miyim?
 
 Evet, sahip olduğunuz hesapla katılabilirsiniz. Bazı topluluklar, küresel topluluk gibi herkesin katılmasına izin verir ve bunları kendi insanları kendi adreslerinde çalıştırır. Telefonunuz henüz üye olmadığınız bir topluluğa ulaştığında **Henüz burada üye değilsin** der ve **Bu hesapla ‹adı› topluluğuna katıl** seçeneğini sunar. Oraya da tıpkı küresel toplulukta olduğu gibi katılırsınız: telefonunuzdaki mevcut 12 kelimeyle veya isterse bir oturum açma yöntemiyle. Topluluğun kendi adı altındadır ve adresi gösterilir, böylece nereye katıldığınızı görebilirsiniz. Anahtarınız ve 12 kelimeniz aynı kalır ve diğer topluluklarınızda hiçbir şey değişmez. Bir bağlantı yalnızca o ekranı açar ve siz dokunana kadar kimse katılmış olmaz. Bunu göstermek için telefonunuz o topluluğa adını ve insanların katılmasına izin verip vermediğini sorar; böylece o adresi çalıştıran kişi birinin bağlantıyı açtığını görebilir (hesabınız hakkında hiçbir şey gönderilmez).
@@ -78,4 +82,4 @@ Hesabınızı Ayarlar'dan silebilirsiniz. Önce açık takasları tamamlayın ve
 
 ## Bir sorun var veya daha iyi olabilir. Kime söylemeliyim?
 
-Bir kişiyle veya bir takasla ilgili sorunlar için topluluğunuzun yöneticileriyle görüşün. Bir ilanı, bir etkinliği veya bir Nabız gönderisini bildirmek için **🚩 Bildir** bayrağına dokunun (telefonda bir ilanın düğmesinde **İlanı Bildir** yazar). Web uygulamasında tek bir kişiyle yapılan sohbette de bir **Bildir** düğmesi bulunur. Topluluğunuzun yöneticilerine haber verilir. Bir çocuk risk altında olabileceği durumlarda **Çocuk güvenliği** seçeneğini belirleyin. "Sorun bildirme" bölümüne bakın. Uygulamanın kendisiyle ilgili fikirler için beanpool.org adresini ziyaret edin.
+Bir kişiyle veya bir takasla ilgili sorunlar için topluluğunuzun yöneticileriyle görüşün. Bir ilanı, bir etkinliği veya bir Nabız gönderisini bildirmek için **Bildir** bayrağına dokunun (telefonda bir ilanın düğmesinde **İlanı Bildir** yazar). Bir grubun sohbetinde bir mesajı bildirmek için mesaja, ardından bayrağa dokunun (web uygulamasında altındaki **Bildir**). Web uygulamasında tek bir kişiyle yapılan sohbette de bir **Bildir** düğmesi bulunur. Topluluğunuzun yöneticilerine haber verilir. Bir çocuk risk altında olabileceği durumlarda **Çocuk güvenliği** seçeneğini belirleyin. "Sorun bildirme" bölümüne bakın. Uygulamanın kendisiyle ilgili fikirler için beanpool.org adresini ziyaret edin.

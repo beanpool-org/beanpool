@@ -3,7 +3,7 @@ slug: key-changed
 title: Sohbette anahtarın değiştiği uyarısı çıkarsa
 summary: Değişen bir anahtarla ilgili gri satırın ne anlama geldiği, anahtar kodunun kişiyle nasıl kontrol edileceği ve Doğrulanmış olarak işaretle seçeneğinin ne yaptığı.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Ne anlama gelir
@@ -39,9 +39,9 @@ Kod gizli değildir. Sesli okumak güvenlidir.
 
 **Doğrulanmış olarak işaretle**, telefonunuzun bu kişi için yeni bir anahtara göndermeden önce size sormasını sağlar. Ardından anahtar kodu ekranında **Doğrulandı ✓** görünür; sohbetin üst kısmında da, adının altındaki **🔒 Uçtan uca şifreli** yazısının yanında aynısı görünür.
 
-İşaret yalnızca bu telefonda, bu topluluktaki bu sohbet için tutulur. Web uygulamasında yoktur ve topluluğun sohbet belleğini sıfırlamak (aşağıda) onu kaldırır.
+İşaret o kişinin anahtarına aittir ve bu telefondaki her toplulukta geçerlidir: topluluklarınızın herhangi birinde aynı anahtarla yapılan her sohbet de ikinci bir dokunuş gerekmeden **Doğrulandı ✓** gösterir. İşaret yalnızca bu telefonda tutulur. Web uygulamasında yoktur ve bir topluluğun sohbet belleğini sıfırlamak (aşağıda) onu kaldırmaz.
 
-Geri almak için **Anahtar kodu** ekranını tekrar açın, **Doğrulamayı kaldır** seçeneğine dokunun ve yine **Doğrulamayı kaldır** ile onaylayın.
+Geri almak için o kişiyle bir sohbette **Anahtar kodu** ekranını açın, **Doğrulamayı kaldır**'a dokunun ve yine **Doğrulamayı kaldır** ile onaylayın. Bu, işareti o anahtar için bu telefondaki her toplulukta geri alır.
 
 ## Doğrulanmış olarak işaretlediğiniz birinin anahtarı değişirse
 
@@ -56,6 +56,8 @@ Kod eşleşmezse veya kontrol edemiyorsanız **Şimdi değil** seçeneğine doku
 Kod eşleşmezse devam etmeyin. Kişiye ve topluluğunuzun yöneticilerine bildirin: biri mesajlarınızı okumaya çalışıyor olabilir.
 
 Anahtar kodu ekranında **Doğrulamayı kaldır** da duraklatmayı sona erdirir: sohbet kontrol olmadan yeni anahtarla devam eder.
+
+Aynı kişi birden fazla toplulukta varsa, her topluluğun sohbeti, o topluluk kişinin yeni anahtarını listelediğinde size ayrı ayrı sorar. Kontrol ettiğiniz anahtarı hâlâ listeleyen bir topluluk eskisi gibi devam eder: bir topluluğun listesi başka bir topluluktaki sohbeti asla duraklatmaz.
 
 ## Topluluk bir tarih veriyorsa
 
@@ -77,13 +79,13 @@ Telefonunuz bunların bazılarını hiçbir anahtarla eşleştiremezse sohbet yi
 
 ## Sohbet belleği
 
-Telefonunuz her topluluk için küçük bir bellek tutar: sohbetlerinizin her birinin hangi anahtarla olduğu, kimi doğrulanmış olarak işaretlediğiniz ve hangi sohbetlerin özel olduğu. Telefonda tutulur. Çıkış yaptığınızda telefonda kalır; bu nedenle çıkış yapıp tekrar girmek bunu temizlemez. Telefon bunu kendi başına asla sıfırlamaz.
+Telefonunuz her topluluk için küçük bir bellek tutar: sohbetlerinizin her birinin hangi anahtarla olduğu ve hangi sohbetlerin özel olduğu. Kimi doğrulanmış olarak işaretlediğiniz bundan ayrı, tüm topluluklarınız için bir kez tutulur. Bellek telefonda tutulur. Çıkış yaptığınızda telefonda kalır; bu nedenle çıkış yapıp tekrar girmek onu temizlemez. Telefon onu kendi başına asla sıfırlamaz.
 
 Bunu tek bir topluluk için sıfırlayabilirsiniz: **Ayarlar**'ı açın, **Hesap ve kimlik** altında **Sohbet belleği**'ne dokunun, topluluğun yanındaki **Sıfırla**'ya dokunun, uyarıyı okuyun ve tekrar **Sıfırla**'ya dokunun. Uygulama sizi buraya yalnızca bu belleği okuyamadığını ve tekrar denemenin işe yaramadığını söylediğinde yönlendirir.
 
 Sıfırlamadan sonra telefonunuz o topluluktaki her sohbeti, tuttuğu mesajlardan baştan tekrar kontrol eder; tıpkı geri yüklemeden sonra yaptığı gibi.
 
-Uyarı, onaylamadan önce nelerin değişebileceğini söyler. Anahtarı değiştiği için duraklatılan bir sohbet yeni anahtarla açılabilir. Sohbet'ten kaybolan özel bir sohbet, topluluğun okuyabileceği bir grup sohbeti olarak geri gelebilir. Bu toplulukta doğrulanmış olarak işaretlediğiniz kişiler yeniden doğrulanmamış olur. Göndermeden önce anahtar kodunu veya sohbette kimlerin olduğunu kontrol edin.
+Uyarı, onaylamadan önce nelerin değişebileceğini söyler. Anahtarı değiştiği için duraklatılan bir sohbet yeni anahtarla açılabilir. Sohbet'ten kaybolan özel bir sohbet, topluluğun okuyabileceği bir grup sohbeti olarak geri gelebilir. Göndermeden önce anahtar kodunu veya sohbette kimlerin olduğunu kontrol edin. Doğrulanmış olarak işaretlediğiniz kişiler doğrulanmış kalır.
 
 Bu durum telefon uygulamasındadır. Web uygulamasında sohbet belleği yoktur.
 

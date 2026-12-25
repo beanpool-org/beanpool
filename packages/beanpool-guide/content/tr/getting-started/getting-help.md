@@ -3,7 +3,7 @@ slug: getting-help
 title: Yardım alma
 summary: Takıldığınızda nereye bakacağınız ve kime soracağınız.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: c2f55bbef94860d8
+source-hash: 2a475cab42cf4dfd
 ---
 
 ## Rehbere ve bilgilere bakın
@@ -20,7 +20,7 @@ source-hash: c2f55bbef94860d8
 - **Henüz topluluk yoksa:** küresel topluluğa katılın ve orada sorun: her yerden insanlar ve yakınınızda bir topluluk bulmanın bir yolu. Bir telefonda, beanpool.org/global BeanPool uygulamasını doğrudan giriş yolunda açar veya uygulamanız yoksa önce uygulama mağazanızı açar. "BeanPool'a katılma" bölümüne bakın.
 - **Uygulamanın kendisi hakkında:** beanpool.org adresini ziyaret edin. **Ayarlar**'dan, **BeanPool** altından açabilirsiniz.
 - **Bir topluluğu kendiniz çalıştırıyorsanız:** bir topluluğun sunucusunu çalıştıran sahipler ve yöneticiler, o sunucunun Ayarlar'ında kendi kılavuzlarına sahiptir: giriş yapın ve kenar çubuğundaki **Kılavuz: topluluğunuzu yönetme** seçeneğine basın.
-- **Ayarlar'a girme:** sahipler ve yöneticiler, telefon uygulamasının **Ayarlar** bölümünde **Topluluk yöneticisi** başlığını görür. **Yönet** ve topluluğunuzun adı, Ayarlarını telefonda açar. Bir moderatör, raporları açan **Modere et** ve topluluğun adı ile birlikte **Topluluk moderasyonu** başlığını görür. Bir bilgisayarda Ayarlar'ı bir web tarayıcısında açın ve **Telefonunuzla giriş yapın**'ı seçin, ardından uygulamada **Bu topluluğu bir bilgisayardan yönetin** seçeneğine dokunun (moderatörler **Bu topluluğu bir bilgisayardan yönetin** görür; eski uygulamalar: **Bir bilgisayarda giriş yap**) ve kodu tarayın. **Giriş yap**'a dokunmadan önce telefondaki 6 karakterlik kodun bilgisayardakiyle eşleştiğini kontrol edin. Telefon ardından iki basamak gösterirse bunları 30 saniye içinde bilgisayara yazın.
+- **Ayarlar'a girme:** sahipler ve yöneticiler, telefon uygulamasının **Ayarlar** bölümünde **Topluluk yöneticisi** başlığını görür. **Yönet** ve topluluğunuzun adı, topluluğun Ayarlarını telefonda açar. Bir moderatör, şikâyetleri açan **Modere et** ve topluluğun adıyla birlikte **Topluluk moderasyonu** başlığını görür. Bir bilgisayarda Ayarlar'ı bir web tarayıcısında açın ve **Telefonunuzla giriş yapın** seçeneğini seçin, ardından uygulamada **Bu topluluğu bir bilgisayardan yönetin** seçeneğine dokunun (bir moderatör **Bu topluluğu bir bilgisayardan yönetin** görür; eski uygulamalar: **Bir bilgisayarda giriş yap**) ve kodu tarayın. **Giriş yap**'a dokunmadan önce telefondaki 6 karakterlik kodun bilgisayardakiyle eşleştiğini kontrol edin. Telefon ardından altı rakam gösterir: bunları 30 saniye içinde bilgisayara yazın. Tek bir deneme hakkınız vardır: yanlış bir kod işlemi sonlandırır ve bilgisayar taranacak yeni bir kod gösterir. Bu, bir topluluğun sunucusunu yönetmek içindir. BeanPool'un kendisini bir bilgisayarda kullanmak için topluluğunuzun adresini bir tarayıcıda açın: "Web tarayıcısında BeanPool kullanımı" bölümüne bakın.
 
 ## Bir şeyler doğru gitmediğinde
 

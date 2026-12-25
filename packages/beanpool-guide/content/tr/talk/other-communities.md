@@ -4,7 +4,7 @@ title: Diğer topluluklardaki kişiler
 summary: Başka bir topluluğa ait birine mesaj gönderin. Adres kartınız, insanların size ulaşmasını sağlayan anahtarlar, birini tam adıyla bulmak ve her topluluğun neleri sakladığı.
 related: messages, contacts, blocking, privacy, communities
 help: Adres kartınızı gösterin ya da buna izin verdiyse birini tam adıyla bulun. Size gelen ilk mesaj bir istektir: kabul edip etmeyeceğinizi siz seçersiniz.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## Nedir
@@ -30,7 +30,9 @@ Bundan sonra başka bir topluluktan biri adınızı burada kullandığınız şe
 
 ## Birine yazmak
 
-**Sohbet**'te **Yeni Mesaj**'ı (kalem düğmesi; web uygulamasında **✉️ Yeni Doğrudan Mesaj**), ardından **Başka bir topluluktan biri** seçeneğini açın.
+Kişi, kişileriniz arasındaysa karta ihtiyacınız yoktur: **Kişiler** içinde adının yanındaki **Mesaj Gönder** seçeneğine dokunun. Onunla olan bir sohbetiniz açılır ya da ortak bir topluluğunuz yoksa topluluklar arası yeni bir sohbet açılır. İlk mesajınızın altında **Diğer topluluklardan mesaj alıyorlarsa bunu görecekler.** yazar.
+
+Aksi takdirde **Sohbet**'te **Yeni Mesaj**'ı (kalem düğmesi; web uygulamasında **✉️ Yeni Doğrudan Mesaj**), ardından **Başka bir topluluktan biri** seçeneğini açın.
 
 - **Onun kartı:** **Kart tara**'ya dokunup kamerayı kartındaki QR koduna tutun ya da size gönderdiği bağlantıyı **Kart bağlantısını yapıştır** altına yapıştırın, sonra **Kartı oku**'ya dokunun. Web uygulamasında **Kart tara** yalnızca tarayıcının QR kodu okuyabildiği yerde görünür.
 - **Onun adı:** **Başka bir topluluktan biri** altında **Topluluğunun adresi** alanına, ardından **Tam adı** alanına yazın ve **Bul**'a dokunun. Yalnızca evet diyen kişiler bulunabilir.

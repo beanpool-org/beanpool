@@ -3,7 +3,7 @@ slug: trust-badges
 title: Güven rozetleri
 summary: Yeni Gelen, Sakin, Temsilci ve Büyük. Anlamları ve neden ayrıcalık kilidi açmadıkları.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 9cb2cc1e373c7763
+source-hash: 02666fe9d2a39450
 ---
 
 ## Nedirler
@@ -17,7 +17,7 @@ Güven rozetiniz ne kadar güven oluşturduğunuzu gösterir:
 
 Henüz takas yapmamış bir üye gönderilerinde **KURUCU** gösterir.
 
-Güven, tamamlanan takaslardan ve bir yöneticinin verdiği güvenden gelir. Üyelerini onaylayan bir toplulukta, onaylanmış olmak daha yüksek bir rozet değil, daha yüksek bir kredi limiti sağlar: rozetiniz yalnızca yaptıklarınızı sayar, bu nedenle onaylandığınızı asla göstermez.
+Güven, tamamlanan takaslardan gelir. Üyelerini onaylayan bir toplulukta onaylanmış olmak daha yüksek bir rozet değil, daha yüksek bir kredi limiti sağlar: rozetiniz yalnızca yaptıklarınızı sayar, bu nedenle onaylandığınızı asla göstermez.
 
 ## Hiçbir şeyin kilidini açmazlar
 
@@ -35,4 +35,4 @@ Telefonda Pazar'ın **Güven** filtresi yalnızca belirli bir rozete veya daha y
 
 ## Yöneticiler ve rozetler
 
-Bir topluluğun yöneticileri bir üyeye rozet verebilir. Bu, kazanılan güven gibi kredi limitlerini derinleştirir. Takas olarak sayılmaz: oy kredisi eklemez ve hediye göndermelerine izin vermez.
+Bir topluluğun sahipleri ve yöneticileri bir üyeye rozet verebilir, ancak asla kendilerine veremez. Rozet yalnızca bir takdirdir: kredi vermez, takas olarak sayılmaz, oy kredisi eklemez ve üyenin hediye göndermesine izin vermez. Üye, kendisine verilen rozet ile takaslarının ona kazandırdığı rozetten hangisi daha yüksekse onu gösterir. Üyeye rozeti kimin verdiği söylenir. Yeni Gelen'i seçmek verilen bir rozeti geri alır.

@@ -3,7 +3,7 @@ slug: your-profile
 title: Profiliniz
 summary: Adınız, fotoğrafınız, hakkınızda birkaç kelime ve iletişim bilgilerinizi kimlerin görebileceği.
 related: privacy, trust-badges, joining, people
-source-hash: 7adea0e9b76c043c
+source-hash: 6b9c624f3bd6e64f
 ---
 
 ## Adınızı, fotoğrafınızı veya biyografinizi değiştirme
@@ -13,10 +13,12 @@ source-hash: 7adea0e9b76c043c
 - İstediğinizi değiştirin:
 - **Çağrı kodu**, insanların gördüğü addır.
 - **Biyografi**, hakkınızda 200 karaktere kadar birkaç kelimedir.
-- Değiştirmek için fotoğrafa dokunun.
+- Değiştirmek için fotoğrafa dokunun: bir fotoğraf veya hazır resimlerden birini seçin. Bir fotoğrafta, istediğiniz kısım daireye girene kadar fotoğrafı sürükleyin ve iki parmakla yakınlaştırın (veya **−** ve **+** seçeneğine dokunun), ardından **Bitti**'ye dokunun: o kısım sizin resminiz olur. **Vazgeç** önceki resminizi korur.
 - **Profili Kaydet**'e dokunun.
 
-Web uygulamasında **Profili Düzenle**'ye dokunun, fotoğrafı **Kamera** veya **Galeri** ile değiştirin ve **Profil Değişikliklerini Kaydet**'e dokunun.
+Web uygulamasında **Profili Düzenle**'ye dokunun, fotoğrafı **Kamera**, **Galeri** veya hazır resimlerden biriyle değiştirin ve **Profil Değişikliklerini Kaydet**'e dokunun. Bir fotoğrafta, istediğiniz kısım daireye girene kadar fotoğrafı sürükleyin ve yakınlaştırın (kaydırıcıyla, **−** ve **+** ile ya da iki parmakla), ardından **Bitti**'ye dokunun. Klavyeyle ok tuşları fotoğrafı hareket ettirir, + ve − ise yakınlaştırıp uzaklaştırır.
+
+Telefonda kartınız, etkin topluluktaki adınızı "Sydney içindeki adın" gibi gösterir. Adınız başka bir cihazda değiştirildiyse profilinizi topluluktan yenilemek için ekranı aşağı çekin.
 
 Ayrıca Ayarlar'da **Kurulumu Yeniden Çalıştır** seçeneğine de dokunabilirsiniz. Sizi adınız ve fotoğrafınız, kabaca nerede olduğunuz (küresel toplulukta, telefon uygulamasında) ve BeanPool'un nasıl çalıştığına dair kısa tur boyunca tekrar yönlendirir. Bir web tarayıcısında bölgenizi **Ayarlar**'da **Bölgen** altında ayarlayın.
 
@@ -31,7 +33,7 @@ Fasulyeli bir toplulukta gönderi paylaşabilmeniz veya bir takası kabul edebil
 Bir tane ekledikten sonra **Bunu kimler görebilir?** seçeneğini belirleyin:
 
 - **Gizli:** hiç kimse.
-- **Takas Ortakları:** bir anlaşmanız olan üyeler. Anlaşma daha sonra iptal edilse veya reddedilse bile, birinizin diğerinin gönderisinde **Teklifi Kabul Et** veya **Karşılamayı Teklif Et**'e dokunduğu andan itibaren sayılır. Kendi başına fasulye göndermek bir anlaşma değildir.
+- **Takas Ortakları:** bir anlaşmanız olan üyeler. Anlaşma daha sonra iptal edilse veya reddedilse bile, birinizin diğerinin gönderisinde **Teklifi Kabul Et** veya **Bunu yapabilirim** seçeneğine dokunduğu andan itibaren sayılır. Kendi başına fasulye göndermek bir anlaşma değildir.
 - **Arkadaşlar:** arkadaş olarak eklediğiniz kişiler.
 - **Topluluk:** topluluğunuzun her üyesi.
 

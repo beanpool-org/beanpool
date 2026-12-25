@@ -3249,7 +3249,7 @@
     "other": "{price} پھلیاں فی کلو کے حساب سے {n} کلو کی قیمت {total} پھلیاں بنتی ہے۔"
   },
   "Buy for {enterprise}": "{enterprise} کے لیے خریدیں",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} نے “{title}” کے {count} کے لیے {seller} کو {n} پھلیاں ادا کیں۔ {seller} کو {net} پھلیاں ملتی ہیں؛ {fee} پھلیاں کامنز کو جاتی ہیں۔ BeanPool صرف پھلیاں منتقل کرتا ہے۔ کوئی بھی نقد لین دین آپ اور خریدار کے درمیان ہے۔",
+  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall} {seller} کو “{title}” کے {count} کے لیے {n} پھلیاں ادا کرتا ہے۔ {seller} کو {net} پھلیاں ملتی ہیں؛ {fee} پھلیاں کامنز کو جاتی ہیں۔ BeanPool صرف پھلیاں منتقل کرتا ہے۔ کوئی بھی نقد رقم آپ اور خریدار کے درمیان ہے۔",
   "An enterprise can take up only an Offer priced for each one.": "انٹرپرائز صرف وہی پیشکش لے سکتا ہے جس کی قیمت فی عدد طے ہو۔",
   "That sale was cancelled, so nothing more was paid.": "وہ فروخت منسوخ کر دی گئی، اس لیے مزید کچھ ادا نہیں کیا گیا۔",
   "This Offer is no longer on the board, so nothing was paid.": "یہ پیشکش اب بورڈ پر نہیں ہے، اس لیے کچھ ادا نہیں کیا گیا۔",
@@ -3726,9 +3726,9 @@
     "one": "{title} کے لیے {name} کی {beans} پھلیاں {n} دن تاخیر کا شکار ہیں۔ ہم {date} تک کوشش کرتے رہیں گے؛ آپ اسے ابھی روک سکتے ہیں۔",
     "other": "{title} کے لیے {name} کی {beans} پھلیاں {n} دن تاخیر کا شکار ہیں۔ ہم {date} تک کوشش کرتے رہیں گے؛ آپ اسے ابھی روک سکتے ہیں۔"
   },
-  "{title} ends on {date} unless {n} Beans reach {name} by then.": "{title} {date} کو ختم ہو جائے گا جب تک اس وقت تک {n} پھلیاں {name} تک نہ پہنچیں۔",
-  "{name}'s {title} ends on {date} unless this month's {n} Beans arrive by then.": "{name} کا {title} {date} کو ختم ہو جائے گا جب تک اس مہینے کی {n} پھلیاں اس وقت تک نہ آ جائیں۔",
-  "{name}'s {title} ends on {date} unless this week's {n} Beans arrive by then.": "{name} کا {title} {date} کو ختم ہو جائے گا جب تک اس ہفتے کی {n} پھلیاں اس وقت تک نہ آ جائیں۔",
+  "{title} ends on {date} unless {n} Beans reach {name} by then.": "{title} {date} کو ختم ہو جائے گا، سوائے اس کے کہ اس وقت تک {n} پھلیاں {name} تک پہنچ جائیں۔",
+  "{name}'s {title} ends on {date} unless this month's {n} Beans arrive by then.": "{name} کا {title} {date} کو ختم ہو جائے گا، سوائے اس کے کہ این ماه کی {n} پھلیاں اس وقت تک پہنچ جائیں۔",
+  "{name}'s {title} ends on {date} unless this week's {n} Beans arrive by then.": "{name} کا {title} {date} کو ختم ہو جائے گا، سوائے اس کے کہ این هفته کی {n} پھلیاں اس وقت تک پہنچ جائیں۔",
   "{title}: this month's {n} Beans have gone to {name}.": "{title}: اس مہینے کی {n} پھلیاں {name} کو جا چکی ہیں۔",
   "{title}: this week's {n} Beans have gone to {name}.": "{title}: اس ہفتے کی {n} پھلیاں {name} کو جا چکی ہیں۔",
   "{name}'s {n} Beans for this month of {title} came in.": "{title} کے اس مہینے کے لیے {name} کی {n} پھلیاں آ گئیں۔",

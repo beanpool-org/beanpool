@@ -36,7 +36,7 @@ import { useMembersOnDemand, useMemberSearch, getMembersWhole, membersByKeys, ME
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../lib/credit-line-card';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, type WordKey } from '@beanpool/core';
+import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, type WordKey } from '@beanpool/core';
 import { useReadsOwn, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -582,6 +582,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const toEnterprise = !!pickedCard?.enterprise && pickedCard.publicKey === sendTo;
     const giftTab = !preview && giftOffer?.offered === true && !toEnterprise;
     const giftOpen = giftTab && (giftOffer?.canGive ?? 0) > 0;
+    // The small Send pill's words (core walletSendPill, as on the phone): part of the credit line open to give says so before
+    // an unread standing says "Send Beans". The web holds no gift offer before a balance read, but the order keeps the two alike.
+    const sendPill = walletSendPill(sendGate, giftOpen);
     // The Wallet's Send: locked when neither can go, never while the form is open (round 2 of #2912: after giving all
     // they could, a member with no Beans had a lock where Cancel was, and no way to close the form).
     const sendLocked = !canSend && !giftOpen && !showSend;
@@ -861,7 +864,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 style={{ font: 'inherit' }}
                             >
                                 <span>{canSend || giftOpen || sendGate === 'unread' ? '💸' : '🔒'}</span>
-                                <span>{canSend || sendGate === 'unread' ? t('Send Beans') : giftOpen ? t('Give part of your credit line') : sendGate === 'needsTrade' ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</span>
+                                <span>{sendPill === 'send' ? t('Send Beans') : sendPill === 'gift' ? t('Give part of your credit line') : sendPill === 'needsTrade' ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</span>
                             </button>}
                             {/* Not in preview: inviting is off on a node that previews Beans (global), and its Invites tab says so. */}
                             {/* A button in a button's shape (sweep A10): it opens People's Invites, as Home's invite card does. */}

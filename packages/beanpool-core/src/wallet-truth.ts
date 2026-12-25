@@ -68,6 +68,20 @@ export function walletSendGate(standing: { balance_c?: unknown; earnedCredit_c?:
 }
 
 /**
+ * What the Wallet's small Send pill says, on the phone and the web, from Send's gate and whether part of the credit line can
+ * be given now: Send when Beans can go; the credit line when part of it can, before anything an unread standing says,
+ * because the pill's press then opens the Credit line form (review of #3467: it read "Send Beans" and opened the credit
+ * line); Send with no reason when the standing wasn't read; else the reason Send waits.
+ */
+export type WalletSendPill = 'send' | 'gift' | 'needsTrade' | 'needsBalance';
+
+export function walletSendPill(gate: WalletSendGate, giftOpen: boolean): WalletSendPill {
+    if (gate === 'open') return 'send';
+    if (giftOpen) return 'gift';
+    return gate === 'unread' ? 'send' : gate;
+}
+
+/**
  * What a Wallet row moved on this member's own account, from the node's line (`amount_c` left the payer; `amount_c − fee_c`
  * reached the payee, the fee to the Commons): sent, the whole amount; received, the amount less its fee, with the fee to
  * say in small words ({@link walletRowFeeLine}). A fee that isn't a whole number of hundredths above 0 is none.

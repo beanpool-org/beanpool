@@ -38,7 +38,7 @@ import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletFigure, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
 import { AskForMore } from '../../components/AskForMore';
@@ -740,6 +740,9 @@ export default function LedgerScreen() {
     const toEnterprise = !!sendEnterprise && sendEnterprise.publicKey === sendTo;
     const giftTab = !preview && giftOffer?.offered === true && !toEnterprise;
     const giftOpen = giftTab && (giftOffer?.canGive ?? 0) > 0;
+    // The small Send pill's words (core walletSendPill, as on the web): part of the credit line open to give says so before
+    // an unread standing says "Send Beans", since its press opens the Credit line form (review of #3467).
+    const sendPill = walletSendPill(sendGate, giftOpen);
     // The Wallet's Send: locked only when neither Beans nor part of the credit line can go, and never while the form is
     // open, so a member who has just given all they could closes it with Cancel (round 2 of #2912, as on the web).
     const sendLocked = !canSend && !giftOpen && !showSend;
@@ -841,7 +844,7 @@ export default function LedgerScreen() {
                         onPress={openSend}
                     >
                         <MaterialCommunityIcons name={canSend || giftOpen ? 'send' : 'lock-outline'} size={13} color={canSend || giftOpen ? colors.brand.primary : colors.text.muted} />
-                        <Text style={[styles.perkText, { color: canSend || giftOpen ? colors.brand.primary : colors.text.muted }]}>{canSend || sendGate === 'unread' ? t('Send Beans') : giftOpen ? t('Give part of your credit line') : sendGate === 'needsTrade' ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</Text>
+                        <Text style={[styles.perkText, { color: canSend || giftOpen ? colors.brand.primary : colors.text.muted }]}>{sendPill === 'send' ? t('Send Beans') : sendPill === 'gift' ? t('Give part of your credit line') : sendPill === 'needsTrade' ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</Text>
                     </Pressable>}
                     {/* Not in preview: inviting is off on a node that previews Beans (global), and its Invites screen says so. */}
                     {/* A button in a button's shape (sweep A10): it opens Invites, as the header's invite icon does. */}

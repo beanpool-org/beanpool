@@ -126,8 +126,8 @@ describe('in Portuguese, from a catalog that has them', () => {
 });
 
 describe('the screens that show them pass the message through the table (read from their source)', () => {
-    /** A message shown as it was thrown (`e.message || …`, or `Alert.alert(…, e.message)`), outside the console's. */
-    const raw = /\b(?:e|err)\??\.message \|\||Alert\.alert\([^;]*, (?:e|err)\??\.message\);/;
+    /** A message shown as it was thrown (`e.message || …`, `… ? e.message : …` or `Alert.alert(…, e.message)`), outside the console's. */
+    const raw = /\b(?:e|err)\??\.message \|\||\? (?:e|err)\??\.message :|Alert\.alert\([^;]*, (?:e|err)\??\.message\);/;
     const rawLines = (src: string) => src.split('\n').filter((l) => raw.test(l) && !/console\.(?:warn|error|log)/.test(l)).map((l) => l.trim());
 
     it.each<[string, number, string[]]>([
@@ -136,6 +136,8 @@ describe('the screens that show them pass the message through the table (read fr
         ['components/EnterpriseDecisions.tsx', 3, []], ['components/DecideSection.tsx', 1, []], ['components/ProposeDecisionModal.tsx', 1, []],
         ['components/PollCard.tsx', 2, []], ['components/NewPollModal.tsx', 1, []], ['components/ReviewModal.tsx', 1, []],
         ['components/AddedYouLines.tsx', 1, []], ['components/BlockedFriendRemove.tsx', 1, []], ['components/friend-remove-ask.ts', 1, []], ['components/CreateGroupModal.tsx', 1, []],
+        // A bill's Message starts a DM, as People and a profile do (walk of 25 Dec: no-answer words reached the member raw).
+        ['components/Bills.tsx', 1, []],
         // The export's own throws are t() already; what else it shows is the node's or the platform's.
         ['app/(tabs)/ledger.tsx', 1, ["Alert.alert(t('Export Failed'), e.message || t('Could not export ledger.'));"]],
         // The load error is worded where it is drawn ({signedRequestWords(error)}, {chatLineWords(loadError)}).
@@ -185,6 +187,9 @@ describe('the screens that show them pass the message through the table (read fr
         expect(source('components/EventDetail.tsx')).toContain("Alert.alert(t('RSVP not saved'), err?.message ? eventLineWords(err.message)");
         expect(source('components/EventNextDates.tsx')).toContain('setProblem(eventLineWords(repeatRefusalText(e?.message))');
         expect(source('components/GroupChatView.tsx')).toContain("e?.message ? signedRequestWords(e.message) : t('Could not reach the node.')");
+        // A standing deal's sheet shows what its screen threw as it came: both screens that give it onLower word it first.
+        expect(source('app/post/[id].tsx')).toContain("throw new Error(signedRequestWords(String(e?.message ?? '')));");
+        expect(source('app/chat/[id].tsx')).toContain("throw new Error(e?.message ? signedRequestWords(e.message) : t('Something went wrong. Try again in a moment.'));");
         // The event chat's load error is worded where it is drawn, so the waiting line (already the member's) passes through.
         expect(source('components/EventChatView.tsx')).toContain('accessibilityRole="alert">{signedRequestWords(error)}</Text>');
     });

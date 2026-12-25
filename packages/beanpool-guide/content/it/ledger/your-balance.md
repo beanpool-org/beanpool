@@ -1,10 +1,10 @@
 ---
 slug: your-balance
 title: Saldo e cronologia
-summary: Quanti fagioli hai, quanto è bloccato e ogni scambio e regalo effettuato.
+summary: Quanti fagioli hai, cosa è bloccato, ogni scambio e regalo, e chi può vedere il tuo saldo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: I tuoi Fagioli: saldo disponibile, importi bloccati in accordi, scambi e doni. Tutti partono da zero.
-source-hash: fa72de1f20e20c32
+source-hash: 9a2cebf4cdf0ea95
 ---
 
 ## Come aprirlo
@@ -17,24 +17,26 @@ Il Mastro ha due schede: **Livelli** (la tua fiducia, vedi "Badge di fiducia") e
 
 ## La scheda Portafoglio
 
-- **Il tuo saldo**, e all'incirca a quante ore di aiuto corrisponde, a 40 fagioli l'ora, e la tua linea di credito.
+- **Il tuo saldo**, all'incirca a quante ore di aiuto corrisponde, a 40 fagioli l'ora, e la tua linea di credito.
 - **Beni comuni:** il fondo condiviso della tua comunità.
 - **Linea di credito:** quanto puoi scendere sotto lo zero, come cifra: 500 significa che puoi scendere fino a −500. Vedi "Linea di credito".
-- Quanti dei tuoi fagioli sono trattenuti in accordi in corso, se presenti.
+- Quanti dei tuoi fagioli sono trattenuti in accordi in corso, se ce ne sono. Toccalo per aprire **I tuoi accordi** su **In corso**, dove si trovano quegli accordi. Sul web è il riquadro **In garanzia**.
 - **Circolazione nella comunità:** compare quando possiedi fagioli. Vedi "Tassa di circolazione".
 - **Promesse di progetto:** fagioli che hai promesso ai progetti, se presenti.
 - **Invia fagioli:** invia un dono. Vedi "Inviare un dono".
 
-Nell'app web la scheda Portafoglio è più breve: **Linea di credito**, **Fondo Comune**, **Invia fagioli** e **Circolazione nella comunità**. Il tuo saldo si trova in cima al Mastro.
+Nell'app web la scheda Portafoglio è più breve: **Linea di credito**, **Fondo Comune**, **In garanzia** (quando ci sono fagioli vincolati), **Invia fagioli** e **Circolazione nella comunità**. Il tuo saldo si trova in cima al Mastro.
 
 ## Transazioni recenti
 
 Ogni scambio, dono e commissione, dalla voce più recente, con una nota, l'orario e un segno più o meno. Sul telefono ogni riga indica anche la controparte; nell'app web riporta **Inviati** o **Ricevuti**. Se una nota menziona un post, tocca **Visualizza offerta** per aprirlo.
 
-Solo tu puoi vedere il tuo saldo e queste transazioni. Nessun altro nella tua comunità può leggerli. **Esporta CSV** (**Esporta i miei** nell'app web) salva le tue transazioni in un file.
+Una riga per fagioli vincolati in un accordo (o pagati o restituiti da un accordo) apre quell'accordo quando la tocchi, sul telefono e nell'app web. Arrivi sul post, dove sblocchi o annulli l'accordo.
+
+Le persone che danno credito qui (i proprietari, gli amministratori e i garanti) possono vedere il tuo saldo e la tua linea di credito, mai queste transazioni, e ogni consultazione viene registrata. I membri che non danno credito non vedono né l'uno né l'altra, e queste transazioni sono tue. **Cosa vede chi concede credito**, in questa schermata, mostra cosa vedono di te. Le regole della tua comunità, compresa questa, sono in "Come funziona questa comunità". Vedi "Cosa possono vedere gli admin" e "La tua privacy" per il resto. **Esporta CSV** (**Esporta i miei** nell'app web) salva le tue transazioni in un file.
 
 L'elenco non include ancora funzioni di ricerca o filtri.
 
 ## Pulsanti ⓘ
 
-Sul telefono, tocca la **ⓘ** accanto al tuo saldo per una breve spiegazione del saldo e della tua linea di credito. La scheda in cima al Mastro si spiega da sola: toccala, sul telefono o sul web, per aprire **I tuoi fagioli e la tua linea di credito**.
+Sul telefono, tocca la **ⓘ** accanto a Il tuo saldo per una breve spiegazione del saldo e della tua linea di credito. La scheda in cima al Mastro si spiega da sola: toccala, sul telefono o sul web, per aprire **I tuoi fagioli e la tua linea di credito**.

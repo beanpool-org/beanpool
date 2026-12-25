@@ -4,14 +4,14 @@ title: Mensagens de voz
 summary: Grave uma mensagem em vez de digitar, em uma conversa com uma pessoa ou na conversa protegida de um grupo. Onde enviar, como ouvir, por quanto tempo o servidor guarda e o que continua privado.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Segure o microfone para gravar e solte para enviar. Deslize para a esquerda para cancelar, para cima para travar. Até 3 minutos. O servidor guarda por 30 dias.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Onde enviar
 
 - **Em uma conversa com uma pessoa**, depois que ela vira uma conversa comum: não enquanto sua primeira mensagem ainda é uma solicitação de mensagem.
 - **Na conversa de um grupo**, onde ela é protegida de ponta a ponta.
-- No celular, e no app web no Chrome, no Edge e no Safari.
+- No celular, e no app web em qualquer navegador que permita ao site usar um microfone (Chrome, Edge, Safari, Firefox, Brave).
 
 Não dá para enviar mensagens de voz em conversas de eventos ou de empreendimentos (o servidor da comunidade pode lê-las), em uma solicitação de mensagem, no fórum, nem em uma conversa com alguém de outra comunidade. O microfone só aparece onde o servidor da sua comunidade aceita mensagens de voz: um servidor mais antigo não aceita, e então não há microfone. Se isso mudar enquanto você grava, a gravação é guardada e a caixa diz "Esta comunidade ainda não aceita mensagens de voz. Nada foi enviado."
 
@@ -36,7 +36,8 @@ Trocar para outro app interrompe uma gravação e a guarda para você enviar ou 
 
 Clique no microfone para começar e pare quando terminar. Depois ouça, apague ou envie. O primeiro clique pede ao navegador que deixe o site usar o microfone. Se o navegador recusar, o app web diz "O microfone está desativado para este site. Permita nas configurações do site no navegador e tente novamente." Com menos de um segundo, nada é enviado: "Curto demais para enviar. Grave por pelo menos um segundo."
 
-- **O Firefox** reproduz mensagens de voz, mas não grava. No lugar, o app web diz "Este navegador não grava mensagens de voz. Chrome, Edge, Safari e o app do celular gravam."
+- **O Firefox, e o Brave no Android,** gravam com o gravador próprio do app web, que cria o mesmo tipo de arquivo que o celular. Ele é baixado do servidor da sua comunidade na primeira vez que você clica no microfone ali, e nunca antes. Se não carregar, o app web diz "O gravador de voz não carregou neste navegador. Nada foi gravado. Você ainda pode digitar uma mensagem."
+- **Um navegador que não consegue gravar de jeito nenhum** mostra "Este navegador não grava mensagens de voz. O app do celular grava." no lugar do microfone.
 - **A página de uma comunidade aberta por http simples**, como numa rede doméstica, também não grava: "Não é possível gravar mensagens de voz neste endereço. O app do celular grava."
 
 ## Ouvir

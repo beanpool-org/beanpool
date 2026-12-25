@@ -4,7 +4,7 @@ title: Cosa mostra la mappa
 summary: I pin sulla Mappa, il significato dei colori e i pulsanti intorno ad essi.
 related: pin-locations, near-you, events, posting
 help: Vicino a te: i pin verdi sono Offerte, arancioni sono Richieste, viola sono eventi. Tocca un pin per vederlo.
-source-hash: c5f2a535ca0310bb
+source-hash: 04edbcc8e8dc0b9b
 ---
 
 ## I pin
@@ -15,7 +15,7 @@ Tocca **Mappa** nella riga delle schede. La mappa mostra i post della tua comuni
 - **Pin arancioni:** Richieste.
 - **Pin viola con un calendario:** eventi non ancora terminati.
 
-Un pin mostra l'immagine della categoria del post. Quando molte Offerte e Richieste sono vicine tra loro, si uniscono in un cerchio con un numero. Il cerchio è blu sul telefono e grigio scuro nell'app web. Ingrandisci per vederli uno alla volta. Gli eventi vengono sempre mostrati singolarmente.
+Un pin mostra l'immagine della categoria del post. Quando molti pin sono vicini tra loro, si uniscono in un cerchio con un numero. Gli eventi si uniscono agli stessi cerchi delle Offerte e delle Richieste, e anche loro rientrano nel numero. Il cerchio è blu sul telefono e grigio scuro nell'app web.
 
 Le persone e i gruppi non si trovano sulla mappa. Nell'app web, un'impresa che ha impostato un luogo compare come un pin quadrato con la sua immagine. Toccale per aprire l'impresa.
 
@@ -23,18 +23,26 @@ Nemmeno i sondaggi si trovano sulla mappa. L'unica eccezione è sul telefono, ne
 
 ## Toccare un pin
 
-- **Un'Offerta o una Richiesta:** una scheda mostra il titolo e chi l'ha pubblicata. Tocca **Visualizza dettagli** per aprirla. Sul telefono, tocca il loro nome per visualizzarne il profilo. Tocca la mappa o **✕** per chiudere la scheda.
-- **Un evento:** una scheda mostra dove e quando si tiene, e quanti partecipano. Tocca **Visualizza evento**. Nell'app web il pulsante è **Visualizza dettagli**, e puoi anche toccare **Partecipo** o **Interessato** sulla scheda.
+- **Un'Offerta o una Richiesta:** una scheda mostra il titolo e chi l'ha pubblicata. Tocca **Vedi dettagli** per aprirla. Sul telefono, tocca il loro nome per visualizzarne il profilo. Tocca la mappa o **✕** per chiudere la scheda.
+- **Un evento:** una scheda mostra quando e dove si tiene, e quante persone partecipano. Tocca **Visualizza evento**. Nell'app web il pulsante è **Vedi dettagli**, e puoi anche toccare **Partecipo** o **Mi interessa** sulla scheda.
+
+## Toccare un cerchio
+
+Un tocco su un cerchio ingrandisce la mappa finché i suoi pin non si separano. Lo zoom si ferma quando sono ancora visibili alcune strade, così non ti ritrovi mai troppo vicino per trovare gli altri pin.
+
+Se i pin sono in un unico punto, o troppo vicini perché quello zoom li separi, il tocco apre invece un elenco, con in alto quanti sono. Sul telefono significa entro circa 30 metri, e circa 40 metri nell'app web. Gli eventi vengono per primi, i più imminenti in alto, poi le Offerte e le Richieste, dalle più recenti. L'elenco mostra solo ciò che mostrano i filtri.
+
+Tocca una riga per aprire quel post. L'elenco occupa il terzo inferiore della mappa, con il cerchio ancora visibile sopra. Tocca **✕** o la mappa per chiuderlo.
+
+Non è necessario toccare. Se ingrandisci fin dove ti porterebbe un tocco e un cerchio che non può separarsi è vicino al centro della mappa, il suo elenco si apre da solo appena la mappa smette di muoversi. Si chiude da solo quando riduci lo zoom o allontani il cerchio. Se l'hai chiuso, resta chiuso finché non ti allontani da quel punto. Una scheda rimasta aperta da un pin non più visibile si chiude per lasciare spazio all'elenco. Una scheda di un pin che vedi ancora resta aperta.
 
 ## Filtri
 
-Sul telefono, nella parte superiore della mappa:
+Il telefono e l'app web hanno gli stessi filtri, nella parte superiore della mappa:
 
 - **Tutti**, **Offerte**, **Richieste** o **Eventi**. Tocca **✕** per azzerare.
-- **Tutte le categorie** per mostrare una sola categoria.
-- Per gli eventi: **Tutti**, **Oggi**, **Questo fine settimana** o **Prossimi 7 giorni**. La mappa si sposta per inquadrarli.
-
-Nell'app web la mappa ha solo i selettori di data degli eventi: **Oggi**, **Questo fine settimana**, **Prossimi 7 giorni** e **Tutti gli eventi**. Compaiono solo se la tua comunità ha un evento in programma.
+- **Tutte le categorie** per mostrare una sola categoria. Si trova sotto **Tutti**, **Offerte** e **Richieste**.
+- Sotto **Eventi**, i filtri per data: **Tutti** (**Tutti gli eventi** nell'app web), **Oggi**, **Questo fine settimana** o **Prossimi 7 giorni**. La mappa si sposta per inquadrarli.
 
 ## Pulsanti a sinistra
 
@@ -42,7 +50,7 @@ Nell'app web la mappa ha solo i selettori di data degli eventi: **Oggi**, **Ques
 - Il mirino: mostra dove ti trovi. La prima volta, l'app richiede l'autorizzazione a usare la tua posizione.
 - **+** e **−**: zoom.
 
-Il cerchio ambra mostra l'area servita dalla tua comunità.
+La linea tratteggiata mostra l'area servita dalla tua comunità.
 
 ## Aggiungere un post dalla mappa
 

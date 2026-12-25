@@ -4,7 +4,7 @@ title: Grupos
 summary: Seus grupos e chats, conversas, criar um grupo, convidar pessoas, entrar por convite e as votações internas do grupo.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Seus grupos e chats. Crie um grupo, convide pessoas ou abra um para conversar e votar juntos.
-source-hash: 7669768827172c66
+source-hash: 93d0257be9c09b36
 ---
 
 ## O que é um grupo
@@ -20,6 +20,7 @@ Toque em **Bate-papo** e depois em **Grupos**. Todos os grupos dos quais você p
 - O número em **Grupos** no topo soma suas mensagens não lidas, exceto nas conversas que você silenciou.
 - Toque em um grupo para abrir a conversa dele. Isso a marca como lida.
 - Puxe a lista para baixo para atualizá-la.
+- No celular, os grupos de que você participa nas outras comunidades em que entrou por ele também aparecem aqui, cada um com o nome da comunidade abaixo do nome do grupo. Toque em um para ler e escrever nele: seu celular continua onde está, e o que você escreve vai para aquela comunidade. As fotos e mensagens de voz dele também podem ser vistas e ouvidas ali. Para enviar uma, convidar pessoas ou abrir a página do grupo, toque em **⋮** e depois em **Abrir Riverside ›** (com o nome daquela comunidade). Para sair do grupo, toque em **⋮** e depois em **Sair do grupo**. As conversas de eventos que você pode ler ali também aparecem na lista: veja "Chat do evento". Os projetos e empreendimentos dessas comunidades não estão nesta lista.
 
 No celular, **Bens comuns** mostra **Seus** no topo de **Grupos**: primeiro os empreendimentos e projetos de que você é custódio (com um botão **Gerenciar** para administrá-los), depois os grupos dos quais você participa, que abrem as mesmas conversas.
 

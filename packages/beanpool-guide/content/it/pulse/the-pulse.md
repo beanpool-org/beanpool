@@ -2,9 +2,9 @@
 slug: the-pulse
 title: The Pulse
 summary: Cosa creano e condividono altrove i tuoi vicini, raccolto in un unico feed.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Link condivisi o creati dai tuoi vicini altrove, in un solo feed. Tocca per aprirli.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## Che cos'è
@@ -16,7 +16,7 @@ Apri il **Mercato** e tocca **Polso** vicino all'alto. La scheda **Mercato** res
 Il Polso raccoglie ciò che i membri della tua comunità pubblicano su altri siti: video, musica, blog, foto. È un modo per scoprire cosa creano e fanno i tuoi vicini.
 
 - **Vicini:** post provenienti dai canali dei membri. I pulsanti in alto permettono di scegliere un argomento, come Cibo e coltivazione o Riparazione e riuso. **Tutti** mostra tutto.
-- **Impara** (app per telefono): video su come funziona BeanPool e una breve riflessione quotidiana. Vedi "Spazio Impara". Nell'app web si trovano nel feed, e **Come funziona** in alto mostra solo quelli.
+- **Come funziona:** video su come funziona BeanPool. Vedi "Video Come funziona". Sul telefono hanno una propria corsia; nell'app web si trovano anche nel feed, e **Come funziona** in alto mostra solo quelli.
 
 Trascina verso il basso per aggiornare. Nell'app web, tocca invece 🔄 in alto.
 
@@ -36,7 +36,7 @@ Puoi sempre aprire un video direttamente su YouTube: tocca il titolo o **Apri su
 
 ## Problemi con un post
 
-- **Il post di qualcun altro:** tocca la bandierina, scegli il motivo (**Spam o truffa**, **Contenuto offensivo**, **Post ingannevole**, **Sicurezza dei minori** o **Altro**) e tocca **Invia segnalazione** (**Invia segnalazione** nell'app web). I responsabili del server della tua comunità lo esamineranno.
+- **Il post di qualcun altro:** tocca la bandierina, scegli il motivo (**Spam o truffa**, **Contenuto offensivo**, **Annuncio ingannevole**, **Sicurezza dei minori** o **Altro**) e tocca **Invia segnalazione**. I responsabili del server della tua comunità lo esamineranno.
 - **Un tuo post personale:** tocca **Nascondi**, poi **Nascondi dal feed**. Verrà rimosso dal Polso per tutti. Un post nascosto non può essere ripristinato. Nell'app web puoi anche toccare **Elimina**, poi **Elimina definitivamente**, per rimuovere definitivamente il tuo post.
 
 Non puoi nascondere il post di qualcun altro solo per te stesso.

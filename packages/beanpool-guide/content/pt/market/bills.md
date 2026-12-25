@@ -3,7 +3,7 @@ slug: bills
 title: Cobranças
 summary: Pedir a alguém que pague feijões a você por alguma coisa. Uma cobrança nunca se paga sozinha: a outra pessoa decide se paga. Por enquanto, uma cobrança pode ir junto com um convite.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: c53eee0e25384e01
+source-hash: 2ec43d1271fd4011
 ---
 
 ## O que é uma cobrança
@@ -23,7 +23,7 @@ Por enquanto, o único lugar para enviar uma cobrança é um convite: você pode
 ## Adicionando uma cobrança a um convite
 
 - Abra **Convites**: no celular, a pessoa com um sinal de mais no alto à direita; no app web, **Pessoas** e depois **Convites**. Veja "Entrar no BeanPool".
-- Sob a nota (e sob **Recomendar**, se você recomenda pessoas), toque em **Adicionar uma cobrança para a pessoa (opcional)**. Duas caixas se abrem: **Para que serve?** e **Quantos feijões?**
+- Sob a nota (e sob **Recomendar**, se você recomenda pessoas), toque em **Adicionar uma cobrança para a pessoa (opcional)**. Duas caixas se abrem: **Para que é?** e **Quantos feijões?**
 - Abaixo delas aparece o que você receberia, por exemplo **Você recebe 59,10 de 60 feijões: 1,5% vai para a comunidade.**, e **A pessoa decide se paga, depois de entrar. Nada é tirado por conta própria.**
 - Toque em **Gerar bilhete** (no app web, **Gerar novo convite**). A cobrança só vai com o convite enquanto a seção recolhível estiver aberta: feche-a e o convite vai sem cobrança. O que você digitou fica guardado, caso abra de novo.
 - Uma cobrança por convite. Uma cobrança não pode ir num bilhete feito sem conexão. Se nenhuma resposta voltar, o app diz que não se sabe se o convite foi criado, e **Tente a mesma cobrança de novo quando estiver on-line: se ele foi criado, você receberá esse convite, não um segundo.**
@@ -41,7 +41,7 @@ Estas são as regras que o servidor da sua comunidade aplica a toda cobrança.
 
 - Pagar move os feijões na hora e para sempre. Não dá para desfazer.
 - A taxa comunitária de 1,5% sai do que quem enviou recebe, como em qualquer acordo. Uma cobrança de 60 feijões dá 59,10 a quem enviou, e 0,90 vai para os Bens comuns da sua comunidade.
-- **Uma primeira cobrança usa feijões que você tem.** Se você e quem enviou terminaram um acordo sobre um anúncio (qualquer um dos dois pagando), ou têm um acordo permanente em andamento, você pode pagar a cobrança com a sua linha de crédito, até onde suas Ofertas ativas a abrirem (veja "Sua linha de crédito"). Caso contrário, uma cobrança dessa pessoa só pode ser paga com feijões que você tem: nunca pode deixar você abaixo de zero.
+- **Uma primeira cobrança usa feijões que você tem.** Se você e quem enviou terminaram um acordo sobre um anúncio (qualquer um dos dois pagando), ou têm um acordo permanente em andamento, você pode pagar a cobrança com a sua linha de crédito, até onde ela estiver aberta (veja "Sua linha de crédito"). Caso contrário, uma cobrança dessa pessoa só pode ser paga com feijões que você tem: nunca pode deixar você abaixo de zero.
 - Dizer não é silencioso. Quem enviou não é avisado: a cobrança aparece como "não paga" até expirar.
 - Uma cobrança espera 30 dias a contar de quando chega a você, e então expira. Enquanto não for paga, quem enviou pode retirá-la.
 - O app nunca lembra você de uma cobrança. Uma cobrança de alguém que você nunca adicionou, nunca escreveu e com quem nunca negociou não gera nenhum alerta e não soma em nenhuma contagem.

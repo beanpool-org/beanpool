@@ -1,9 +1,9 @@
 ---
 slug: reporting
 title: Segnalare un problema
-summary: Segnala ai moderatori della comunità un post, un evento, un post su Polso, un progetto o un'impresa.
-related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse
-source-hash: 95007803d7bf6c40
+summary: Segnala ai moderatori della comunità un post, un evento, un post su Polso, un progetto, un'impresa, un messaggio in una chat o un post nel forum.
+related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
+source-hash: 77e1731812e4509a
 ---
 
 ## Cosa puoi segnalare
@@ -12,25 +12,34 @@ source-hash: 95007803d7bf6c40
 - **Un evento:** aprilo e tocca **Segnala evento**.
 - **Un post nel Pulse:** tocca la bandierina su di esso.
 - **Un progetto o un'impresa:** aprilo e tocca in fondo **Segnala progetto** o **Segnala impresa**.
+- **Un messaggio in una chat:** in una chat di gruppo o in una chat con una persona, sul telefono, tocca il messaggio, poi la bandierina (**Segnala messaggio**). Nella web app, tocca **Segnala** sotto il messaggio. Puoi segnalare i messaggi di chiunque, tranne i tuoi.
+- **Un post nel forum:** tocca **⋯** sul post, poi **Segnala**. Vedi "Il forum".
+- **Una richiesta di messaggio:** tocca **Segnala** sulla richiesta. In questo modo blocchi anche la persona che l'ha inviata. Se quella persona ha eliminato il messaggio, o se la tua comunità non lo accetta, la tua segnalazione parte senza le parole del messaggio. La persona resta comunque bloccata.
 
 Poi:
 
 Scegli un motivo (**Spam o truffa**, **Contenuto offensivo**, **Annuncio ingannevole**, **Sicurezza dei minori** o **Altro**), aggiungi alcune parole se è presente un riquadro per farlo e tocca **Invia segnalazione**. Tutte le schermate di segnalazione offrono gli stessi motivi, sia nell'app per telefono sia nella web app.
 
-**Sicurezza dei minori** è riservato a minori a rischio o a contenuti sessuali che coinvolgono un minore. Sceglilo ogni volta che vedi qualcosa di simile, anche se potrebbe adattarsi anche un altro motivo: i gestori del server della tua comunità vengono avvisati immediatamente e controllano questa segnalazione per prima. Il loro avviso dice solo che è arrivata una segnalazione. Nella coda delle Segnalazioni, i moderatori della tua comunità la vedono come qualsiasi altra segnalazione: il motivo scelto, le eventuali parole aggiunte (il telefono omette le tue parole quando riconosce che ciò che hai segnalato è una chat privata, oppure non può verificare quali chat qui siano private, e il messaggio di avvenuta segnalazione lo specifica) e il fatto che provenga da te. Se le parole inserite sembrano una segnalazione sulla sicurezza di un minore, la segnalazione viene inviata come **Sicurezza dei minori** anche se le parole non vengono incluse, e anche il messaggio lo segnala. Non affidarti solo a questo: seleziona tu stesso **Sicurezza dei minori**. Nessun altro viene informato su chi abbia effettuato la segnalazione. Se l'hai già segnalato con un altro motivo, segnalalo di nuovo scegliendo **Sicurezza dei minori**. Se un minore è in pericolo imminente, chiama prima il tuo numero di emergenza locale.
+**Sicurezza dei minori** è per un minore a rischio o per contenuti sessuali che coinvolgono un minore. Sceglilo ogni volta che è ciò che hai visto, anche se si adatta anche un altro motivo: i gestori del server della tua comunità vengono avvisati subito ed esaminano questa segnalazione prima delle altre. Il loro avviso dice solo che è arrivata una segnalazione. Nella coda delle Segnalazioni, i moderatori della tua comunità la vedono come qualsiasi altra segnalazione: il motivo che hai scelto, le eventuali parole che hai aggiunto (il telefono omette le tue parole quando sa che ciò che hai segnalato è una chat privata, o quando non riesce a leggere quali chat qui sono private, e il messaggio **Segnalato** lo dice) e il fatto che viene da te. Se le parole che hai aggiunto sembrano una segnalazione sulla sicurezza di un minore, la segnalazione parte come **Sicurezza dei minori** anche se le parole restano fuori, e anche il messaggio lo dice. Non contarci: scegli tu **Sicurezza dei minori**. A nessun altro viene detto chi ha fatto la segnalazione. Se l'hai già segnalato con un altro motivo, segnalalo di nuovo e scegli **Sicurezza dei minori**. Se un minore è in pericolo in questo momento, chiama prima il numero di emergenza locale.
 
 ## Una persona o un messaggio
 
-Nell'app per telefono non c'è ancora un pulsante separato per segnalare una persona o un singolo messaggio. Blocca invece l'utente: il blocco invia anche una segnalazione ai moderatori della tua comunità. Vedi "Bloccare qualcuno".
+La chat di un gruppo è crittografata end-to-end, quindi i moderatori della tua comunità non possono leggerla. Quando segnali un messaggio lì, la tua app invia con la segnalazione la chiave di quel solo messaggio. Con quella chiave i moderatori possono aprire quel messaggio e la sua foto, se ne ha una, vedere chi lo ha inviato e verificare che sia davvero di quella persona: un messaggio che qualcuno ha modificato, o uno inventato, mostra loro **Could not be verified**. La chiave non apre nient'altro nella chat. Il riquadro di segnalazione ti dice cosa viene inviato. Puoi segnalare ogni messaggio una sola volta. L'unica eccezione è **Sicurezza dei minori**: se un moderatore ha già gestito la tua segnalazione e poi scegli **Sicurezza dei minori**, questa arriva ai moderatori come una nuova segnalazione.
+
+Anche una chat con una persona è crittografata end-to-end, ma non ha una chiave per un singolo messaggio: l'unica chiave apre l'intera chat, quindi la tua app non la invia mai. Quando segnali un messaggio lì, la tua app invia quel messaggio ancora sigillato, la firma di chi l'ha inviato e le parole così come le hai lette tu. I moderatori possono verificare chi ti ha inviato quel messaggio sigillato, anche se viene eliminato in seguito. Non possono verificare le parole, quindi le leggono come il tuo resoconto. Una foto resta sigillata. Nient'altro della chat viene inviato con la segnalazione.
+
+Un messaggio vocale si segnala come qualsiasi altro messaggio. I moderatori della tua comunità non possono ancora ascoltare un messaggio vocale segnalato in Impostazioni: vedono che è stato segnalato, chi lo ha inviato e il tuo motivo. Vedi "Messaggi vocali".
+
+Per segnalare una persona nell'app per telefono, invece di un messaggio, bloccala: il blocco invia anche una segnalazione ai moderatori della tua comunità. Vedi "Bloccare qualcuno".
 
 Nella web app, una chat con una persona ha un pulsante di segnalazione in alto: una bandierina, con la parola **Segnala** su schermi ampi. Anche il profilo di un membro nella web app ne ha uno: la bandierina in alto, oppure **Segnala membro** più in basso. Entrambi utilizzano gli stessi motivi.
 
 ## Cosa succede dopo
 
-La tua segnalazione arriva ai moderatori della tua comunità: i proprietari e gli amministratori che gestiscono il suo server e tutti i membri che sono stati nominati moderatori. Decidono loro cosa fare. Un moderatore può rimuovere un post o un post nel Pulse. Solo i proprietari e gli amministratori possono sospendere un membro, mentre la comunità vota a riguardo.
+La tua segnalazione arriva ai moderatori della tua comunità: i proprietari e gli amministratori che gestiscono il suo server e tutti i membri che loro hanno nominato moderatori. Decidono loro cosa fare. Un moderatore può rimuovere un post o un post nel Pulse. Solo i proprietari e gli amministratori possono sospendere un membro e, dove la comunità vota, la comunità poi vota sulla sua rimozione.
 
 - **Un annuncio nel Mercato o un evento:** se lo rimuovono, ricevi un avviso: "Il post che hai segnalato è stato rimosso". Se lo controllano e decidono di mantenerlo, vieni informato anche di questo. Se l'autore lo ha rimosso prima che venisse esaminato, vieni informato che non è più online.
-- **Un post nel Pulse, un progetto, un'impresa o una persona:** non ricevi informazioni sull'esito nell'app.
+- **Un post nel Pulse, un progetto, un'impresa, una persona o un messaggio nella chat di un gruppo:** non ricevi informazioni sull'esito nell'app.
 - I moderatori vedono chi ha inviato ciascuna segnalazione. Nessun altro viene informato di chi ha effettuato la segnalazione: né la persona segnalata, né chiunque altro abbia segnalato la stessa cosa.
 
 Questi avvisi rientrano in **Attività del marketplace** nelle tue preferenze di notifica. Sulla schermata di blocco del telefono ognuno dice solo "La tua comunità ha un avviso per te."; apri BeanPool per leggerlo. Vedi "Notifiche". La web app non ha notifiche push: mostra ciascun avviso mentre è aperta, o la volta successiva che la apri.
@@ -38,6 +47,10 @@ Questi avvisi rientrano in **Attività del marketplace** nelle tue preferenze di
 I proprietari e gli amministratori vengono informati quando arriva una qualsiasi segnalazione: solo il tipo e quante ne sono in attesa, mai chi l'ha inviata o di cosa tratti. Le segnalazioni che arrivano a breve distanza l'una dall'altra vengono raggruppate in un'unica riga.
 
 Se uno dei tuoi post viene rimosso dai moderatori, ricevi un avviso che te lo comunica, specificando il motivo se ne è stato indicato uno. Non dice chi lo ha segnalato.
+
+## Una falsa accusa in una votazione su di te
+
+Se la tua comunità sta votando sulla tua rimozione e il caso contro di te è falso, apri **Beni comuni**, poi **Decisioni**, e tocca **Segnala questo caso come falso** sulla votazione. La segnalazione arriva ai proprietari e agli amministratori come qualsiasi altra, e indica chi ha presentato il caso. Puoi anche rispondere al caso sulla votazione stessa, dove tutti leggono la tua risposta accanto al caso. Se si dimostra che il caso è falso, un amministratore può nasconderlo, con un motivo che tutti possono leggere al suo posto. Vedi "Regole e decisioni".
 
 Di tanto in tanto gli amministratori eliminano i vecchi annunci per mantenere in ordine il Mercato. Se alcuni dei tuoi vengono rimossi per questo motivo, ricevi un singolo avviso che indica quanti sono stati rimossi. Si tratta di una pulizia ordinaria, non di una segnalazione.
 
@@ -55,6 +68,6 @@ La comunità globale su global.beanpool.org è aperta a chiunque, con 12 parole 
 - **Non ci sono votazioni della comunità.** Quando un amministratore sospende qualcuno, la sospensione dura 7 giorni e poi cessa da sola, a meno che un amministratore non la revochi prima.
 - **I sondaggi sono informali.** Ognuno reca la scritta "Un sondaggio informale; non decide nulla". Chiunque può partecipare, con 12 parole o un account di accesso, quindi una sola persona con più account potrebbe alterare il conteggio.
 
-Nulla di tutto questo accade nella tua comunità locale: lì ogni segnalazione attende i moderatori.
+Nulla di tutto questo accade nella tua comunità locale, a meno che i suoi proprietari non lo attivino: per impostazione predefinita, lì ogni segnalazione attende i moderatori. Vedi "Come funziona questa comunità" per controllare quali regole ha la tua.
 
 Se qualcuno è in pericolo, contatta prima i servizi di emergenza locali.

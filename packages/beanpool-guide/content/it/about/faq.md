@@ -2,8 +2,8 @@
 slug: faq
 title: Domande
 summary: Brevi risposte alle domande più frequenti dei membri.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
-source-hash: 7f3d3c20a35ef66a
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
+source-hash: 6a368d5a9317d6a0
 ---
 
 ## Chi gestisce la mia comunità?
@@ -20,15 +20,15 @@ L'app non prevede alcun modo per comprare o vendere fagioli in denaro. I fagioli
 
 ## Perché non posso inviare un dono?
 
-Un dono richiede due condizioni. Devi aver completato uno scambio nel mercato, per quanto piccolo, e puoi donare solo fagioli che possiedi effettivamente. Un dono non può mai farti andare sotto zero.
+Un dono richiede due condizioni. Devi aver completato uno scambio nel mercato, per quanto piccolo, e puoi donare solo fagioli che possiedi. Un dono non può mai farti andare sotto zero.
 
 ## Perché non posso spendere sotto zero?
 
-Due fattori stabiliscono quanto puoi scendere sotto zero. La fiducia ottenuta scambiando stabilisce il massimo a cui potresti mai arrivare. Le tue Offerte attive stabiliscono quanto di quel margine puoi usare in questo momento. Senza Offerte attive, non puoi scendere sotto zero per niente. La maggior parte delle persone inizia vendendo: pubblica un'Offerta, e quando qualcuno la accetta, guadagni fagioli e la tua prima fiducia.
+Due fattori stabiliscono quanto puoi scendere sotto zero. La tua linea di credito stabilisce il massimo a cui potresti mai arrivare: la fiducia ottenuta scambiando e qualsiasi credito che qualcuno ti ha dato. Le tue Offerte stabiliscono quanto di quel margine puoi usare in questo momento: la tua prima Offerta apre per sempre il credito che qualcuno ti ha dato, e le tue Offerte attive aprono quello che hai guadagnato. Finché non condividi la tua prima Offerta, non puoi scendere sotto zero per niente. La maggior parte delle persone inizia vendendo: pubblica un'Offerta, e quando qualcuno la accetta, guadagni fagioli e la tua prima fiducia.
 
 ## Il mio badge dice Custode. Perché posso spendere così poco?
 
-Il tuo badge mostra la tua fiducia. Ciò che puoi spendere in questo momento dipende anche da quante Offerte attive possiedi. I badge non concedono nulla di per sé.
+Il tuo badge mostra la tua fiducia. Ciò che puoi spendere in questo momento dipende anche da quante Offerte attive hai. I badge non sbloccano mai nulla.
 
 ## Posso modificare il mio voto?
 
@@ -38,9 +38,9 @@ Su una Decisione o su un Sondaggio, sì, fino alla chiusura della votazione. Su 
 
 Su una Decisione, l'app mostra solo i totali, e a te mostra il tuo voto personale. Il tuo voto viene memorizzato sul server della tua comunità. I proprietari e gli amministratori che gestiscono il server possono creare una copia dei relativi file e potrebbero visualizzarlo lì. Un Sondaggio è anonimo allo stesso modo, a meno che chi lo ha avviato non lo abbia impostato come **voto palese**: in tal caso i membri possono vedere chi ha scelto cosa. Il sondaggio specifica di quale tipo si tratta prima di votare.
 
-## Gli altri membri possono vedere il mio saldo?
+## Chi può vedere il mio saldo?
 
-No. Gli altri membri non vedono mai il tuo saldo. Sul telefono, in una comunità con i fagioli, vedono il tuo badge di fiducia e quanti scambi hai effettuato. Uno scambio mostra solo le due persone coinvolte. Se la comunità vota per la tua rimozione, i membri aventi diritto al voto vedono il tuo saldo e l'eventuale debito, esclusivamente nell'ambito di quella votazione. Gli amministratori possono vedere di più in alcuni casi, e tali consultazioni vengono registrate: vedi "Cosa possono vedere gli admin".
+Tu, e le persone che danno credito in una comunità con i fagioli: i proprietari, gli amministratori e i garanti. Vedono il tuo saldo e la tua linea di credito per decidere se dartene di più, e ogni consultazione viene registrata. I membri che non danno credito non vedono il tuo saldo. Sul telefono, in una comunità con i fagioli, vedono il tuo badge di fiducia e quanti scambi hai effettuato. Uno scambio mostra solo le due persone coinvolte. Se la comunità vota sulla tua rimozione, i membri che possono votare vedono il tuo saldo e l'eventuale debito, solo in quella votazione. Gli amministratori possono vedere di più in alcuni casi, e tali consultazioni vengono registrate: vedi "Cosa possono vedere gli admin".
 
 ## Ho perso il telefono. Il mio account è perso?
 
@@ -64,6 +64,10 @@ Tocca **Avvia una comunità** nell'app. Una comunità opera su un proprio piccol
 
 Sì. Sul telefono puoi salvare diverse comunità e passare dall'una all'altra, usando la stessa identità in ciascuna. Nell'app web, ogni comunità si apre al proprio indirizzo. Ciascuna comunità ha i propri fagioli, le proprie regole e i propri membri.
 
+## Esiste un'app per computer? Posso usare BeanPool su un computer?
+
+Non esiste un'app per computer. Per usare BeanPool su un computer, apri l'indirizzo della tua comunità in un browser: è lo stesso account. Nell'app per telefono, **Impostazioni** mostra l'indirizzo sotto **Usa BeanPool su un computer**, con **Copia** e **Condividi**. Per portare lì il tuo account, tocca **Collega un dispositivo** nelle **Impostazioni** del telefono. Vedi "Usare BeanPool nel browser web".
+
 ## Posso unirmi a un'altra comunità a cui chiunque può accedere?
 
 Sì, con l'account che già possiedi. Alcune comunità consentono a chiunque di entrare, esattamente come la comunità globale, e sono gestite dai propri responsabili ai rispettivi indirizzi. Quando il tuo telefono raggiunge una di queste comunità di cui non sei ancora membro, dice **Non sei ancora membro qui** e propone **Unisciti a ‹nome› con questo account**. Ti unisci nello stesso modo della comunità globale: con le 12 parole già presenti sul tuo telefono, oppure con un accesso se richiesto. Compare sotto il nome specifico di quella comunità e ne viene mostrato l'indirizzo, così puoi vedere a cosa ti stai unendo. La tua chiave e le tue 12 parole rimangono le stesse, e nulla cambia nelle altre tue comunità. Un link apre solo quella schermata, e nessuno si iscrive finché non tocchi. Per mostrarla, il tuo telefono chiede a quella comunità il suo nome e se consente alle persone di entrare, così chi gestisce quell'indirizzo può vedere che qualcuno ha aperto il link (nessun dato del tuo account viene inviato).
@@ -78,4 +82,4 @@ Puoi eliminare il tuo account nelle Impostazioni. Prima completa o annulla event
 
 ## Qualcosa non va o potrebbe funzionare meglio. A chi lo segnalo?
 
-Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post di The Pulse, tocca la bandierina **🚩 Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nell'app web anche una chat con una singola persona ha un pulsante **Segnala**. Gli amministratori della tua comunità vengono avvisati. Seleziona **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi "Segnalare un problema". Per idee sull'app in sé, visita beanpool.org.
+Per problemi con una persona o uno scambio, parla con gli amministratori della tua comunità. Per segnalare un annuncio, un evento o un post del Pulse, tocca la sua bandierina 🚩 **Segnala** (sul telefono, il pulsante di un annuncio indica **Segnala annuncio**). Nella chat di un gruppo, tocca un messaggio e poi la bandierina per segnalarlo (nell'app web, **Segnala** sotto il messaggio). Nell'app web anche una chat con una singola persona ha un pulsante **Segnala**. Gli amministratori della tua comunità vengono avvisati. Scegli **Sicurezza dei minori** se un minore potrebbe essere a rischio. Vedi "Segnalare un problema". Per idee sull'app in sé, visita beanpool.org.

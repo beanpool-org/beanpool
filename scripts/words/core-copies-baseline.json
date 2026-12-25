@@ -1,0 +1,303 @@
+{
+  "_about": "Pairs (key, language) where core's value differed from the value the phone's and the web's catalogs agree on when scripts/words/core-copies.test.mjs came (26 Dec 2026, review of #3480). Core loads last, so core's value is what both apps show for these. This list only shrinks: the test fails on a new pair, and on a listed pair that now agrees (take it out).",
+  "entries": {
+    "All time": [
+      "ar",
+      "bn",
+      "de",
+      "el",
+      "fa",
+      "fil",
+      "fr",
+      "hi",
+      "it",
+      "ml",
+      "sw",
+      "ta",
+      "ur",
+      "vi"
+    ],
+    "Ask to join": [
+      "fa",
+      "id",
+      "tr"
+    ],
+    "Ask to join {name}": [
+      "ar",
+      "bn",
+      "es",
+      "id",
+      "ml",
+      "ta",
+      "tr",
+      "ur"
+    ],
+    "Asked to borrow": [
+      "ar",
+      "fa",
+      "fil",
+      "fr",
+      "hi",
+      "id",
+      "it",
+      "ml",
+      "ru",
+      "ta",
+      "uk",
+      "ur",
+      "vi",
+      "zh-Hans"
+    ],
+    "Cancelled": [
+      "bn",
+      "de",
+      "hi",
+      "ta"
+    ],
+    "Check now": [
+      "bn",
+      "de",
+      "it",
+      "sw",
+      "ta",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "Checking…": [
+      "hi",
+      "ko",
+      "ru",
+      "sw",
+      "ur",
+      "zh-Hant"
+    ],
+    "Choose how the event repeats from the list": [
+      "vi"
+    ],
+    "Couldn't reach your community. Check your connection and try again.": [
+      "bn",
+      "de",
+      "es",
+      "fa",
+      "fil",
+      "hi",
+      "ml",
+      "pt",
+      "sw",
+      "ta",
+      "tr",
+      "uk",
+      "ur",
+      "vi"
+    ],
+    "Decide": [
+      "bn",
+      "el",
+      "ko",
+      "ta",
+      "tr",
+      "vi",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "Done": [
+      "es"
+    ],
+    "For: {name}": [
+      "ar"
+    ],
+    "General": [
+      "ml",
+      "ru",
+      "sw",
+      "zh-Hans"
+    ],
+    "How many Beans?": [
+      "ar",
+      "ko"
+    ],
+    "In your shop": [
+      "fil"
+    ],
+    "Invited": [
+      "ar",
+      "es",
+      "ru"
+    ],
+    "It will go up on the global community as soon as it can.": [
+      "ml"
+    ],
+    "Keep it": [
+      "ar",
+      "es",
+      "fa",
+      "fr",
+      "it",
+      "ml",
+      "ta",
+      "tr",
+      "ur"
+    ],
+    "Loading…": [
+      "zh-Hant"
+    ],
+    "Local community": [
+      "bn"
+    ],
+    "Make main": [
+      "ar",
+      "de",
+      "el",
+      "fa",
+      "fr",
+      "hi",
+      "it",
+      "ja",
+      "ko",
+      "ml",
+      "sw",
+      "ta",
+      "tr",
+      "uk",
+      "ur",
+      "zh-Hans",
+      "zh-Hant"
+    ],
+    "Make {name} the lead convenor": [
+      "fr",
+      "it",
+      "ru",
+      "sw",
+      "zh-Hant"
+    ],
+    "Message {name}": [
+      "it",
+      "ko",
+      "sw"
+    ],
+    "Needs you": [
+      "id",
+      "ml",
+      "tr"
+    ],
+    "No": [
+      "zh-Hant"
+    ],
+    "None": [
+      "tr",
+      "uk"
+    ],
+    "Nothing to sow outdoors this month.": [
+      "fil"
+    ],
+    "On your shelf": [
+      "fa"
+    ],
+    "Other": [
+      "fa"
+    ],
+    "Please keep your name to {n} character.|Please keep your name to {n} characters.": [
+      "ar",
+      "fa",
+      "it",
+      "ko",
+      "ru",
+      "sw",
+      "vi",
+      "zh-Hant"
+    ],
+    "Release": [
+      "fa",
+      "fil",
+      "hi",
+      "pt",
+      "sw",
+      "tr",
+      "ur",
+      "vi"
+    ],
+    "Remove": [
+      "hi",
+      "ta",
+      "uk"
+    ],
+    "Remove whom?": [
+      "ko",
+      "ru"
+    ],
+    "Skip for now": [
+      "ar",
+      "de",
+      "el",
+      "fa",
+      "hi",
+      "id",
+      "ja",
+      "ko",
+      "ml",
+      "ru",
+      "ur",
+      "vi",
+      "zh-Hant"
+    ],
+    "Start a community": [
+      "bn",
+      "de",
+      "it",
+      "ur"
+    ],
+    "The Pulse": [
+      "bn",
+      "de",
+      "el",
+      "es",
+      "fil",
+      "hi",
+      "id",
+      "it",
+      "ja",
+      "ko",
+      "sw",
+      "ta",
+      "tr",
+      "ur",
+      "vi",
+      "zh-Hant"
+    ],
+    "Your Beans": [
+      "ar"
+    ],
+    "a member": [
+      "ar",
+      "ko",
+      "ta",
+      "zh-Hans"
+    ],
+    "just now": [
+      "fa",
+      "ta"
+    ],
+    "{n} Bean held in trust.|{n} Beans held in trust.": [
+      "ru"
+    ],
+    "{n} Bean|{n} Beans": [
+      "ar",
+      "tr"
+    ],
+    "{n} member|{n} members": [
+      "ur"
+    ],
+    "🌍 Look around the global community": [
+      "ar",
+      "bn",
+      "fil",
+      "fr",
+      "sw",
+      "ta",
+      "ur"
+    ],
+    "📷 Add a photo": [
+      "zh-Hant"
+    ]
+  }
+}

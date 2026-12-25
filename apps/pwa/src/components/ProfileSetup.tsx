@@ -97,7 +97,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
     const nameOk = callsign.trim().length >= 2;
     // The line under the name box (core memberNameLine, as Edit profile and the phone draw it): Next waits on a name the
     // node would refuse or another member holds, never on a check still out or one that could not answer.
-    const nameAvailability = useNameAvailability(callsign, identity.callsign, identity);
+    const [nameAvailability, nameTakenAtSave] = useNameAvailability(callsign, identity.callsign, identity);
     const nameLine = memberNameLine(callsign, identity.callsign, nameAvailability);
     const nameReady = nameOk && !nameLine?.blocksSave;
     const avatarOk = !!resolveAvatarUrl(avatar);
@@ -160,8 +160,14 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
             }
             onDone();
         } catch (err: any) {
-            // Someone took the name since it was checked: back to the name step, in the community's words.
-            if (renames && err?.status === 409) setStep('name');
+            // Someone took the name since it was checked: back to the name step, where the line under the box now says it
+            // is taken (not the "✓ Available" said before) and Next waits until a new check says otherwise (review of #3460).
+            if (renames && err?.status === 409) {
+                nameTakenAtSave(name);
+                setStep('name');
+                setError(null);
+                return;
+            }
             setError(err?.message || t('Could not save your profile. Try again.'));
         } finally {
             setSaving(false);

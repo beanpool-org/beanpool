@@ -14,7 +14,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { View, Text, TextInput, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useFocusEffect } from 'expo-router';
-import { formatHundredths, t, inviteFromNamesListWords, INVITE_ADDS_WORDS } from '@beanpool/core';
+import { formatHundredths, t, tn, inviteFromNamesListWords, INVITE_ADDS_WORDS } from '@beanpool/core';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import type { BeanPoolIdentity } from '../utils/identity';
 import {
@@ -369,7 +369,7 @@ export function InviteNamesBoxes({ names, busy, onInviteExisting }: { names: Inv
                         >
                             <Text style={styles.smallBtnText}>−</Text>
                         </Pressable>
-                        <Text style={styles.amount} maxFontSizeMultiplier={1.3} testID="invite-voucher-amount">{t('{amount} Beans', { amount: formatHundredths(names.level) })}</Text>
+                        <Text style={styles.amount} maxFontSizeMultiplier={1.3} testID="invite-voucher-amount">{tn(names.level / 100, '{amount} Bean', '{amount} Beans', { amount: formatHundredths(names.level) })}</Text>
                         <Pressable
                             onPress={() => { if (up !== null) names.setLevel(up); }}
                             disabled={up === null}

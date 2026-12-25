@@ -38,7 +38,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
     // The line under the name box as the member types (core memberNameLine, the phone's too): what the node would refuse
     // (too short, too long, an invite or a web address), else whether the community says the name is free, asked once the
     // field rests. The name this browser holds is left alone: nothing said, nothing checked, nothing sent.
-    const nameAvailability = useNameAvailability(callsign, identity.callsign, identity);
+    const [nameAvailability, nameTakenAtSave] = useNameAvailability(callsign, identity.callsign, identity);
     const nameLine = memberNameLine(callsign, identity.callsign, nameAvailability);
     const [bio, setBio] = useState('');
     const [contactValue, setContactValue] = useState('');
@@ -115,13 +115,14 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
         if (!changes) return;
         setSaving(true);
         setSaved(false);
+        // The name too only when the member changed it: the box starts from this browser's copy of it, which the
+        // community may hold differently (renamed elsewhere), and a bio Save must not rename them back.
+        const sentName = callsign.trim() && callsign.trim() !== identity.callsign ? callsign.trim() : undefined;
         try {
             const unsent = rowRead ? unsentArchetype : null;
             await updateMemberProfile(identity.publicKey, {
                 ...changes,
-                // The name too only when the member changed it: the box starts from this browser's copy of it, which the
-                // community may hold differently (renamed elsewhere), and a bio Save must not rename them back.
-                callsign: callsign.trim() && callsign.trim() !== identity.callsign ? callsign.trim() : undefined,
+                callsign: sentName,
                 archetype: (unsent ?? (rowRead ? workingStyleToCarry(identity.publicKey, archetype) : null)) ?? undefined,
             });
             // Taken: what the form shows is now what the community holds, so the next Save compares with it.
@@ -141,6 +142,9 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
             clearTimeout(savedTimer.current);
             savedTimer.current = setTimeout(() => setSaved(false), 2000);
         } catch (err: any) {
+            // Someone took the name since it was checked: the line under the box says it is taken now, not "✓ Available",
+            // and Save waits until a new check says otherwise (review of #3460).
+            if (sentName && err?.status === 409) nameTakenAtSave(sentName);
             alert(err.message || t('Failed to save profile'));
         } finally {
             setSaving(false);

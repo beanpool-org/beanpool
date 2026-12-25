@@ -183,14 +183,17 @@ vi.mock('../pulse-oauth', () => {
 });
 /** The feed's reads and the card's report, as utils/pulse.ts gives them: its own English when they fail. */
 /** `pages`: when set, the feed under All answers by cursor (the first page under ''), so a test can scroll it. `reads`: each
- *  read's cursor ('' for the first page), so a test can count what the screen asked for. */
-const feed = vi.hoisted(() => ({ items: [] as any[], byCategory: new Map<string, any[]>(), fail: null as null | string, reportFails: null as null | string, pages: null as null | Map<string, { items: any[]; nextCursor: string | null }>, reads: [] as string[] }));
+ *  read's cursor ('' for the first page), so a test can count what the screen asked for. `holding`: each read waits in
+ *  `held` until the test answers it, so a test can choose the order answers come back in. */
+type HeldRead = { category: string | undefined; answer: (page: { items: any[]; nextCursor: string | null }) => void };
+const feed = vi.hoisted(() => ({ items: [] as any[], byCategory: new Map<string, any[]>(), fail: null as null | string, reportFails: null as null | string, pages: null as null | Map<string, { items: any[]; nextCursor: string | null }>, reads: [] as string[], holding: false, held: [] as HeldRead[] }));
 vi.mock('../pulse', async (importOriginal) => {
     const real = await importOriginal<Record<string, any>>();
     return {
         ...real,
         fetchPulseFeed: async ({ category, cursor }: { category?: string; cursor?: string | null } = {}) => {
             feed.reads.push(cursor ?? '');
+            if (feed.holding) return new Promise((answer) => { feed.held.push({ category, answer }); });
             if (feed.fail) throw new Error(feed.fail);
             if (!category && feed.pages) return feed.pages.get(cursor ?? '') ?? { items: [], nextCursor: null };
             return { items: category ? feed.byCategory.get(category) ?? [] : feed.items, nextCursor: null };
@@ -281,6 +284,8 @@ beforeEach(() => {
     feed.byCategory = new Map();
     feed.pages = null;
     feed.reads = [];
+    feed.holding = false;
+    feed.held = [];
     list.onEndReached = null;
     list.onRefresh = null;
     feed.fail = null;
@@ -592,6 +597,29 @@ describe('the Pulse tab in the pseudo-locale (words S3f)', () => {
         expect(feed.reads.length, 'reads after the failure line showed').toBe(asked);
         expect(host.querySelector('[data-testid="pulse-more-failed"]')?.textContent).toContain(xx("Couldn't load more posts."));
         expect(host.querySelector('[data-spinner]'), 'no spinner in its place').toBeNull();
+    });
+
+    // Sonnet on #3462, as the web's: a check on the chip alone let an old read through when the member went to chip B and back
+    // to A while A's pull-to-refresh was still reading. Each read now carries its number, and only the newest one is shown.
+    it('chip B, then back to All while All\'s pull-to-refresh still reads: only the newest read shows', async () => {
+        await renderIn('en', createElement(PulseScreen));
+        expect(host.textContent).toContain('Planting garlic by the moon');
+        feed.holding = true;
+        await act(async () => { void list.onRefresh!(); });
+        await click(byLabel('Art & music'), 'Art & music');
+        await click(byLabel('All categories'), 'All categories');
+        expect(feed.held.map((r) => r.category ?? 'all'), 'the refresh, chip B, All again').toEqual(['all', 'art', 'all']);
+        const post = (id: string, title: string) => ({ ...FEED[0], id, title });
+        await act(async () => { feed.held[0].answer({ items: [post('old', 'The old refresh, late')], nextCursor: null }); });
+        await settle();
+        expect(host.textContent).not.toContain('The old refresh, late');
+        await act(async () => { feed.held[1].answer({ items: [post('b', 'From chip B')], nextCursor: null }); });
+        await settle();
+        expect(host.textContent).not.toContain('From chip B');
+        await act(async () => { feed.held[2].answer({ items: [post('fresh', 'All, read again')], nextCursor: null }); });
+        await settle();
+        expect(host.textContent).toContain('All, read again');
+        expect(host.textContent).not.toContain('The old refresh, late');
     });
 
     // Review of #3462: a pull-to-refresh that came back is the list now, so an earlier Load more's failure is not said under

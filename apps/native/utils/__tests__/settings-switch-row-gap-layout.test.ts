@@ -145,6 +145,7 @@ vi.mock('../../components/useManageNode', () => ({ useManageNode: () => ({ busy:
 
 // The node (a small local community that sends the asked push) and the phone's lock.
 vi.mock('../db', () => ({
+    refreshOwnProfileFromNode: async () => false,
     getMemberProfile: async () => ({ callsign: 'Ana', bio: 'Grows beans by the river', contact_value: '0400 000 000', contact_visibility: 'friends' }),
     updateMemberProfile: async () => {},
     signedRequest: async () => ({}),

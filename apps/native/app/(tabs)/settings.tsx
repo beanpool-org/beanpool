@@ -20,15 +20,17 @@ import {
 } from '../../utils/delete-here';
 import { hapticTick } from '../../utils/haptics';
 import { buildSignedHeaders } from '../../utils/crypto';
-import { updateMemberProfile, getMemberProfile, fetchNodeCallsign, signedRequest, signedGet, signedRequestWithMethod, resetDmChatMemory } from '../../utils/db';
+import { updateMemberProfile, getMemberProfile, fetchNodeCallsign, refreshOwnProfileFromNode, signedRequest, signedGet, signedRequestWithMethod, resetDmChatMemory } from '../../utils/db';
 import {
     DEFAULT_REMINDER_OFFSETS, REMINDER_OFFSETS, REMINDER_PREF_KEY, normaliseReminderOffsets, parseReminderOffsets,
 } from '../../utils/event-extras';
 import { archetypeToSend } from '../../utils/working-style';
 import { explicitEditAvatar, resolveProfilePublishAvatar, retireParkedPickAfterPublish, type ProfilePublishAvatar } from '../../utils/avatar-value';
 import {
-    clearWaitingArchetype, keepPendingProfileChange, nameRefusedForGood, pendingNameAccepted, pendingNameRefused, pendingProfileChange, takeNameRefusal,
+    clearWaitingArchetype, keepPendingProfileChange, nameRefusedForGood, pendingFieldsAccepted, pendingNameAccepted, pendingNameRefused, pendingProfileChange, takeNameRefusal,
+    type ContactChange,
 } from '../../utils/pending-profile-sync';
+import { bioAndContactToSend } from '../../utils/own-profile-fields';
 import { MemberAvatar } from '../../components/MemberAvatar';
 import { getBlockedPeople, unblockUser, clearBlocklist } from '../../utils/blocklist';
 import { getSavedNodes, SavedNode, removeSavedNode, getDatabaseFilenameForNode } from '../../utils/nodes';
@@ -114,6 +116,9 @@ import { signedRequestWords } from '../../components/signed-request-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
 import { ReadFailed } from '../../components/ReadFailed';
 
+
+/** Who may see the member's contact details, as the editor offers it. */
+type ContactVisibility = 'hidden' | 'trade_partners' | 'friends' | 'community';
 
 /** The files of a community's copy (utils/database-file-size.ts): the database and its write-ahead log. */
 function getDatabaseFilePaths(dbFilename: string): string[] {
@@ -712,7 +717,7 @@ export default function SettingsScreen() {
     const [refreshing, setRefreshing] = useState(false);
     const [bio, setBio] = useState('');
     const [contact, setContact] = useState('');
-    const [contactVisibility, setContactVisibility] = useState<'hidden' | 'trade_partners' | 'friends' | 'community'>('community');
+    const [contactVisibility, setContactVisibility] = useState<ContactVisibility>('community');
     const [loading, setLoading] = useState(false);
     const [showAvatarPicker, setShowAvatarPicker] = useState(false);
     const [anchorUrl, setAnchorUrl] = useState<string>('Detecting...');
@@ -724,12 +729,25 @@ export default function SettingsScreen() {
     // loader below runs on its own (on focus, on a pull, when the identity changes): it refreshes what is not
     // being edited and never puts back what the member is typing.
     const editedRef = React.useRef({ callsign: false, bio: false, contact: false, avatar: false });
+    // The photo, bio and contact as this community's row last gave them to the editor (the loader below, and a Save).
+    const readFieldsRef = React.useRef<{ avatar: string | null; bio: string; contact: string; contactVisibility: ContactVisibility }>(
+        { avatar: null, bio: '', contact: '', contactVisibility: 'community' },
+    );
     // Bumped by every load and every Save. A probe that answers after a newer load or a Save started is stale.
     const profileLoadSeqRef = React.useRef(0);
 
+    // Leaving the editor, by its Back or Android's, takes what was typed or picked there with it: the next visit starts
+    // from what was read, never from a draft (walk 25 Dec, "Also seen" 9: the bio came back doubled, "walk test biowalk
+    // test bio"), and a photo picked and left is never sent by a later Save.
     React.useEffect(() => {
         editedRef.current = { callsign: false, bio: false, contact: false, avatar: false };
         setEditCallsign(knownCallsignRef.current);
+        const read = readFieldsRef.current;
+        setBio(read.bio);
+        setContact(read.contact);
+        setContactVisibility(read.contactVisibility);
+        setAvatar(read.avatar);
+        setAvatarPickedThisSession(null);
     }, [mode]);
 
     // The line under Edit Profile's name box as the member types (core memberNameLine, the web's too; sweep B20): what the
@@ -749,6 +767,20 @@ export default function SettingsScreen() {
             knownCallsignRef.current = name ?? '';
             if (!editedRef.current.callsign) setEditCallsign(name ?? '');
         };
+        // This community's row (none: nothing here yet), into the fields the member is not editing.
+        const showBioAndContact = (row: { bio?: string | null; contact_value?: string | null; contact_visibility?: string | null } | null) => {
+            const read = {
+                bio: row?.bio ?? '',
+                contact: row?.contact_value ?? '',
+                contactVisibility: (row?.contact_visibility as ContactVisibility) || 'community',
+            };
+            readFieldsRef.current = { ...readFieldsRef.current, ...read };
+            if (!editedRef.current.bio) setBio(read.bio);
+            if (!editedRef.current.contact) {
+                setContact(read.contact);
+                setContactVisibility(read.contactVisibility);
+            }
+        };
         try {
             const profile = await getMemberProfile(identity.publicKey);
             // Assign unconditionally. Setting this only when the node knows us would
@@ -761,25 +793,10 @@ export default function SettingsScreen() {
             // or a row without one), so leaving it alone where this community holds no row yet would keep the community
             // before's photo beside the header's preset.
             const cleaned = (profile?.avatar_url && profile.avatar_url !== 'null' && profile.avatar_url !== 'undefined' && profile.avatar_url.trim() !== '') ? profile.avatar_url : null;
+            readFieldsRef.current = { ...readFieldsRef.current, avatar: cleaned };
             if (!edited.avatar) setAvatar(cleaned);
-            {
-                // Profile S2-W: bio and contact belong to this community alone; no fallback to canonical across communities.
-                if (profile) {
-                    if (!edited.bio) {
-                        setBio(profile.bio ?? '');
-                    }
-                    if (!edited.contact) {
-                        setContact(profile.contact_value ?? '');
-                        setContactVisibility((profile.contact_visibility as any) || 'community');
-                    }
-                } else {
-                    if (!edited.bio) setBio('');
-                    if (!edited.contact) {
-                        setContact('');
-                        setContactVisibility('community');
-                    }
-                }
-            }
+            // Profile S2-W: bio and contact belong to this community alone; no fallback to canonical across communities.
+            showBioAndContact(profile);
 
             // Resolve the community label for "Your name in <community>"
             const label = await resolveCommunityLabel();
@@ -796,6 +813,13 @@ export default function SettingsScreen() {
                         refusal.status === 409 ? t('Name Taken') : t('Could Not Save'),
                         refusal.message || t('The community node rejected this profile update. Please try again.')
                     );
+                }
+                // This community's own bio and contact, which the member directory never carries, into the row and then into
+                // the fields not being edited (utils/own-profile-fields.ts): one changed or emptied on the web shows here, and
+                // one the member saved here and the community has not taken yet stands.
+                if (await refreshOwnProfileFromNode({ community: targetUrl }) && seq === profileLoadSeqRef.current) {
+                    const fresh = await getMemberProfile(identity.publicKey).catch(() => null);
+                    if (fresh && seq === profileLoadSeqRef.current) showBioAndContact(fresh);
                 }
                 const remoteName = await fetchNodeCallsign(targetUrl, identity.publicKey, identity.privateKey);
                 if (remoteName) {
@@ -814,13 +838,9 @@ export default function SettingsScreen() {
                         showCommunityName(remoteName);
                         // No photo: a portable one in this row reads as an unsent offline pick to the catch-up publish
                         // (avatar-value.ts), which would post it over a newer photo the node holds. COALESCE keeps
-                        // whatever the row had.
-                        await updateMemberProfile(identity.publicKey, {
-                            callsign: remoteName,
-                            bio: profile?.bio ?? undefined,
-                            contact_value: profile?.contact_value ?? undefined,
-                            contact_visibility: profile?.contact_visibility ?? undefined,
-                        });
+                        // whatever the row had. Nor the bio and contact: this row's as read at the top, older than what the
+                        // refresh above may have written, and only the name is the community's answer here.
+                        await updateMemberProfile(identity.publicKey, { callsign: remoteName });
                     }
                     if (!identity.callsign?.trim()) {
                         const updated = await updateCallsign(remoteName);
@@ -1351,6 +1371,15 @@ export default function SettingsScreen() {
             let avatarDecision: ProfilePublishAvatar | null = null;
             // The working style this Save carries, in its public form, if any.
             let archetypeSent: string | null = null;
+            // The bio and contact this Save changes, as the node is sent them: '' and null when emptied, left out when
+            // untouched (utils/own-profile-fields.ts).
+            const bioChange = touched.bio ? { bio: bio.trim() } : {};
+            const contactChange = touched.contact
+                ? { contact: contact.trim() ? { value: contact.trim(), visibility: contactVisibility } : null }
+                : {};
+            // The bio and contact waiting from an earlier offline Save that this payload carried or replaced: they stop
+            // waiting once the node takes it, so the retry never sends them back over this Save.
+            let waitingCarried: { bio?: string; contact?: ContactChange | null } = {};
             const url = await AsyncStorage.getItem('beanpool_anchor_url');
             // What waits for this community from an earlier offline Save (utils/pending-profile-sync.ts): only its own.
             const pending = await pendingProfileChange(url, identity.publicKey);
@@ -1367,6 +1396,15 @@ export default function SettingsScreen() {
                 const payloadObj: any = { publicKey: identity.publicKey };
                 if (touched.bio) payloadObj.bio = bio.trim();
                 if (touched.contact) payloadObj.contact = contact.trim() ? { value: contact.trim(), visibility: contactVisibility } : null;
+                // An untouched field goes only when an earlier offline Save here keeps it waiting (its own words, emptied
+                // ones too): never the row's copy, which may be older than the community's (utils/own-profile-fields.ts).
+                const waiting = bioAndContactToSend(pending);
+                if (!touched.bio && waiting.bio !== undefined) payloadObj.bio = waiting.bio;
+                if (!touched.contact && waiting.contact !== undefined) payloadObj.contact = waiting.contact;
+                waitingCarried = {
+                    ...(payloadObj.bio !== undefined && waiting.bio !== undefined ? { bio: waiting.bio } : {}),
+                    ...(payloadObj.contact !== undefined && waiting.contact !== undefined ? { contact: waiting.contact } : {}),
+                };
                 // An offline rename still waiting for pillar-sync's retry is a rename too: this Save may retire that retry
                 // (retireParkedPickAfterPublish), so it carries the name the member chose, or the node keeps the old one
                 // and the next answer from the community writes it back (#2439 review). `pending` is this community's
@@ -1435,11 +1473,14 @@ export default function SettingsScreen() {
                 // pick never reaches the node and nothing ever resends it. A bio-only save
                 // stores nothing here and so still says nothing about the photo.
                 const offlinePick = explicitEditAvatar(avatarPickedThisSession);
-                await keepPendingProfileChange(url, identity.publicKey, { callsign: renames ? newCallsign : undefined, avatar: offlinePick });
+                // The bio and contact the member changed wait there too, emptied ones included: the retry sends those and
+                // nothing else of the row (utils/own-profile-fields.ts).
+                await keepPendingProfileChange(url, identity.publicKey, { ...bioChange, ...contactChange, callsign: renames ? newCallsign : undefined, avatar: offlinePick });
                 Alert.alert(t('Offline Mode'), t('Profile saved locally. It will be published automatically in the background when you reconnect to the network.'));
             } else if (avatarDecision) {
                 // The node has accepted. A name this payload carried is no longer waiting there.
                 if (payloadCarriesName) await pendingNameAccepted(url);
+                if (waitingCarried.bio !== undefined || waitingCarried.contact !== undefined) await pendingFieldsAccepted(url, waitingCarried);
                 if (archetypeSent) await clearWaitingArchetype(url, archetypeSent);
                 // Retire the parked pick ONLY if this payload carried it
                 // (or a newer pick that supersedes it): a bio-only Save publishes no photo, and
@@ -1451,6 +1492,7 @@ export default function SettingsScreen() {
             // Commit locally now that the node has accepted (or we know we are offline)
             // The same fields as the node was sent: an untouched one keeps what the row holds (the members sync brings the
             // community's).
+            // An emptied field is written empty (updateMemberProfile keeps only a field left out).
             const localUpdate: any = { callsign: savedCallsign };
             if (touched.bio) localUpdate.bio = bio.trim();
             if (touched.contact) {
@@ -1463,6 +1505,13 @@ export default function SettingsScreen() {
             if (avatarPickedThisSession) localUpdate.avatar_url = avatarPickedThisSession;
             if (archetypeSent && !offline) localUpdate.archetype = archetypeSent;
             await updateMemberProfile(identity.publicKey, localUpdate);
+            // What the editor opens with next: what was just saved (the loader reads the row again behind it).
+            readFieldsRef.current = {
+                avatar: avatarPickedThisSession ?? readFieldsRef.current.avatar,
+                bio: touched.bio ? bio.trim() : readFieldsRef.current.bio,
+                contact: touched.contact ? contact.trim() : readFieldsRef.current.contact,
+                contactVisibility: touched.contact ? (contact.trim() ? contactVisibility : 'hidden') : readFieldsRef.current.contactVisibility,
+            };
             // The card renders nodeCallsign, so it would keep showing the pre-edit name
             // until the screen remounted if we didn't move it here too.
             setNodeCallsign(savedCallsign);

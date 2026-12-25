@@ -2986,25 +2986,58 @@
   "See my Offer": "Voir mon Offre",
   "Add one photo: you, your garden, your tools, anything that shows it.": "Ajoutez une photo : vous, votre jardin, vos outils, tout ce qui la montre.",
   "Remind them": "Leur envoyer un rappel",
-  "{name} gave you {n} Beans of credit": "{name} vous a donné {n} haricots de crédit",
-  "{name} and {other} gave you {n} Beans of credit": "{name} et {other} vous ont donné {n} haricots de crédit",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} vous a donné {n} haricots de crédit",
+    "other": "{name} vous a donné {n} haricots de crédit"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} et {other} vous ont donné {n} haricots de crédit",
+    "other": "{name} et {other} vous ont donné {n} haricots de crédit"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "{name} et {n} autre personne vous ont donné {beans} haricots de crédit",
     "other": "{name} et {n} autres personnes vous ont donné {beans} haricots de crédit"
   },
-  "Your {n} Beans from {name} are waiting": "Vos {n} haricots de {name} vous attendent",
-  "Your {n} Beans from {name} and {other} are waiting": "Vos {n} haricots de {name} et {other} vous attendent",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "{name} et {n} autre personne vous ont donné {beans} haricots de crédit",
+    "other": "{name} et {n} autres personnes vous ont donné {beans} haricots de crédit"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "one": "Vos {n} haricots de {name} vous attendent",
+    "other": "Vos {n} haricots de {name} vous attendent"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "one": "Vos {n} haricots de {name} et {other} vous attendent",
+    "other": "Vos {n} haricots de {name} et {other} vous attendent"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "one": "Vos {beans} haricots de {name} et de {n} autre personne vous attendent",
     "other": "Vos {beans} haricots de {name} et de {n} autres personnes vous attendent"
   },
-  "Your {n} Beans from {name} are yours to use.": "Vos {n} haricots de {name} sont à vous pour les utiliser.",
-  "Your {n} Beans from {name} and {other} are yours to use.": "Vos {n} haricots de {name} et {other} sont à vous pour les utiliser.",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "one": "Vos {beans} haricots de {name} et de {n} autre personne vous attendent",
+    "other": "Vos {beans} haricots de {name} et de {n} autres personnes vous attendent"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "one": "Vos {n} haricots de {name} sont à vous pour les utiliser.",
+    "other": "Vos {n} haricots de {name} sont à vous pour les utiliser."
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "one": "Vos {n} haricots de {name} et {other} sont à vous pour les utiliser.",
+    "other": "Vos {n} haricots de {name} et {other} sont à vous pour les utiliser."
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "one": "Vos {beans} haricots de {name} et de {n} autre personne sont à vous pour les utiliser.",
     "other": "Vos {beans} haricots de {name} et de {n} autres personnes sont à vous pour les utiliser."
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "Votre offre a été retirée, vos {n} haricots vous attendent donc de nouveau. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "one": "Vos {beans} haricots de {name} et de {n} autre personne sont à vous pour les utiliser.",
+    "other": "Vos {beans} haricots de {name} et de {n} autres personnes sont à vous pour les utiliser."
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "one": "Votre offre a été retirée, vos {n} haricots vous attendent donc de nouveau. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+    "other": "Votre offre a été retirée, vos {n} haricots vous attendent donc de nouveau. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
+  },
   "Thank you, {me}": "Merci, {me}",
   "Not sure? Ask {name} ›": "Pas sûr ? Demandez à {name} ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -3025,9 +3058,19 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "Dépenses en pause : {open} de votre ligne de crédit de {line} est ouvert, et vous devez {owed}.",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "Vous avez donné autant que vous avez reçu. {open} de votre ligne de crédit de {line} est ouvert.",
   "You have no live Offer: {open} of your {line} is open.": "Vous n'avez aucune Offre en ligne : {open} de votre {line} est ouvert.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "Vos {n} haricots de {name} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "Vos {n} haricots de {name} et {other} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Vos {n} haricots de {name} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+    "other": "Vos {n} haricots de {name} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Vos {n} haricots de {name} et {other} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+    "other": "Vos {n} haricots de {name} et {other} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Vos {beans} haricots de {name} et de {n} autre personne vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+    "other": "Vos {beans} haricots de {name} et de {n} autres personnes vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "Vos {beans} haricots de {name} et de {n} autre personne vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
     "other": "Vos {beans} haricots de {name} et de {n} autres personnes vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
   },

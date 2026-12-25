@@ -108,6 +108,24 @@ export function requestModeOf(
 }
 
 /**
+ * Whether a direct chat stays out of its opener's chat list: a message request of their own, not accepted, with no line in
+ * it. That is a request they cancelled (Cancel request takes every line of theirs out, and the node then reads it to them as
+ * a chat whose next line is the request) or a chat they opened and never wrote in. Either asks nobody anything and has
+ * nothing to show, so it is no row ("Pip · New · Started conversation", walk of 25 Dec 2026), as the node lists it to the
+ * other person nowhere. The chat itself still opens from the person's profile, and their next line makes it a row again.
+ * A line in it, an acceptance, someone else's request or no request at all keeps the row. `request` is the node's, as held:
+ * parsed, or the JSON text the phone stores (unreadable text is no request).
+ */
+export function isOwnEmptyRequest(request: unknown, me: string, hasLine: boolean): boolean {
+    if (hasLine) return false;
+    let r: unknown = request;
+    if (typeof r === 'string') { try { r = JSON.parse(r); } catch { return false; } }
+    if (!r || typeof r !== 'object') return false;
+    const { from, state } = r as { from?: unknown; state?: unknown };
+    return typeof from === 'string' && from === me && state !== 'accepted';
+}
+
+/**
  * Whether the chat takes a photo now (📎, a paste or a drop): not while a request waits for the reader to decide, nor
  * while theirs waits for the other to accept, nor while the opener's chat is still being read.
  */

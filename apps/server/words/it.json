@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "Una modifica può togliere una foto da questa pagina, mai aggiungerne una.",
   "This page’s photos changed. Open it again.": "Le foto di questa pagina sono cambiate. Aprila di nuovo.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "I tuoi {n} fagioli da {name} ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "I tuoi {n} fagioli da {name} e {other} ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "I tuoi {n} fagioli da {name} ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli.",
+    "other": "I tuoi {n} fagioli da {name} ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "I tuoi {n} fagioli da {name} e {other} ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli.",
+    "other": "I tuoi {n} fagioli da {name} e {other} ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "I tuoi {beans} fagioli da {name} e da {n} altra persona ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli.",
+    "other": "I tuoi {beans} fagioli da {name} e da altre {n} persone ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "I tuoi {beans} fagioli da {name} e da {n} altra persona ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli.",
     "other": "I tuoi {beans} fagioli da {name} e da altre {n} persone ti aspettano. Condividi una cosa che potresti offrire, e potrai usarli."
   },
@@ -1341,10 +1351,16 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "La linea di credito di {name} è aperta finché ha un'Offerta pubblicata. Pubblicane una per {name}, e {n} fagioli saranno pronti da usare.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Qual è una cosa che potresti offrire alla tua comunità? Condividine una, e potrai usarli.",
   "They're yours to use.": "Puoi usarli.",
-  "{name} gave you {n} Beans of credit": "{name} ti ha dato {n} fagioli di credito",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} ti ha dato {n} fagioli di credito",
+    "other": "{name} ti ha dato {n} fagioli di credito"
+  },
   "{name} just shared their first offer": "{name} ha appena condiviso la sua prima offerta",
   "“{title}”. Take a look.": "«{title}». Dai un'occhiata.",
-  "{name} and {other} gave you {n} Beans of credit": "{name} e {other} ti hanno dato {n} fagioli di credito",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} e {other} ti hanno dato {n} fagioli di credito",
+    "other": "{name} e {other} ti hanno dato {n} fagioli di credito"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "{name} e {n} altra persona ti hanno dato {beans} fagioli di credito",
     "other": "{name} e altre {n} persone ti hanno dato {beans} fagioli di credito"
@@ -1562,5 +1578,9 @@
   "Directory push is only allowed on primary nodes": "L'invio alla directory è consentito solo sui nodi primari",
   "P2P node not ready": "Nodo P2P non pronto",
   "Inviter is not a formally recognized member of this decentralized mesh": "Chi invita non è un membro formalmente riconosciuto di questa rete decentralizzata",
-  "Invalid cryptographic signature structure": "Struttura della firma crittografica non valida"
+  "Invalid cryptographic signature structure": "Struttura della firma crittografica non valida",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "{name} e {n} altra persona ti hanno dato {beans} fagioli di credito",
+    "other": "{name} e altre {n} persone ti hanno dato {beans} fagioli di credito"
+  }
 }

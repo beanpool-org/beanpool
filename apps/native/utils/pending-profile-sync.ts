@@ -21,8 +21,12 @@ import { PENDING_ARCHETYPE_STORE_PREFIX, PENDING_PROFILE_REFUSAL_STORE_PREFIX, P
  *     so the row alone would give the retry the old name back.
  *   - `avatar`: a photo picked there (a portable value, avatar-value.ts). The same sync writes the node's photo URL
  *     over it.
- * The bio and contact are in the row, which no sync writes over, and the retry reads them from there. An entry with
- * neither still says a change is waiting there: the retry publishes that community's row.
+ *   - `bio` and `contact`: a bio or a contact the member saved there. An emptied one is kept too ('' and null), because
+ *     "cleared" is a change and "not changed" is not: a field the entry leaves out is never sent. The row is no source
+ *     for them: it may be older than what the community holds (a bio changed on the web), and sending it would put the
+ *     old words back over the new (walk 25 Dec, row F; utils/own-profile-fields.ts).
+ * An entry that holds none of these still says a change is waiting there: the retry publishes that community's name
+ * and photo as the rule decides, and never its row's bio or contact.
  *
  * A name the community refuses for good (nameRefusedForGood: someone else holds it there, it is too short, or it is a
  * link) would get the same answer every time, and the photo and bio waiting with it would never arrive. So it leaves
@@ -47,8 +51,8 @@ import { PENDING_ARCHETYPE_STORE_PREFIX, PENDING_PROFILE_REFUSAL_STORE_PREFIX, P
  * (`pending_profile_sync_anchor`), or is dropped when it names none. The anchor proves less than where the flag was
  * set: the settings Save wrote it (since #2439) and nothing retired it, while Re-run Setup and the first join set the
  * flag and parked a photo without touching it. So the parked photo moves only when the anchor names the community open
- * at the move, where the older build would have sent it; otherwise the anchor's community gets the bare change, and
- * republishes its own row (moveOlderFlag).
+ * at the move, where the older build would have sent it; otherwise the anchor's community gets the bare change
+ * (moveOlderFlag), which sends no bio or contact: none was kept in it.
  */
 
 export interface PendingProfileChange {
@@ -58,6 +62,10 @@ export interface PendingProfileChange {
     callsign?: string;
     /** A photo picked there that the community hasn't accepted yet. */
     avatar?: string;
+    /** A bio saved there that the community hasn't accepted yet: '' when the member emptied it. */
+    bio?: string;
+    /** A contact saved there that the community hasn't accepted yet: null when the member emptied it. */
+    contact?: ContactChange | null;
     /** A name the community refused for good: the retry sends none, and the community keeps the one it holds. */
     refusedCallsign?: string;
     /**
@@ -68,16 +76,39 @@ export interface PendingProfileChange {
     chosenOnly?: true;
 }
 
+/** A contact as a Save sends it: its words and who sees them (the node's `contact`). */
+export interface ContactChange {
+    value: string;
+    visibility: string;
+}
+
+/** Whether `v` is a contact as a Save sends it. */
+export function isContactChange(v: unknown): v is ContactChange {
+    return !!v && typeof v === 'object' && typeof (v as ContactChange).value === 'string' && typeof (v as ContactChange).visibility === 'string';
+}
+
+/** Whether two contacts (null: emptied; undefined: not part of it) say the same. */
+export function sameContact(a: ContactChange | null | undefined, b: ContactChange | null | undefined): boolean {
+    if (a === undefined || b === undefined) return a === b;
+    if (a === null || b === null) return a === b;
+    return a.value === b.value && a.visibility === b.visibility;
+}
+
 /** What a community answered when it refused a name for good: its status and its own sentence, if it gave one. */
 export interface NameRefusal {
     status: number;
     message: string | null;
 }
 
-/** What the screens hand over: a field left out (or null) is not part of this change. */
+/**
+ * What the screens hand over. A name or photo left out (or null) is not part of this change. A bio or contact left out
+ * is not part of it either, but an emptied one is: '' for the bio, null for the contact.
+ */
 export interface ProfileChange {
     callsign?: string | null;
     avatar?: string | null;
+    bio?: string;
+    contact?: ContactChange | null;
 }
 
 /** Enough of AsyncStorage for one entry; a leave that runs on storage of its own passes that. */
@@ -115,11 +146,13 @@ async function readEntry(key: string, storage: PendingProfileStorage): Promise<P
     try {
         const parsed: unknown = JSON.parse((await storage.getItem(key)) ?? 'null');
         if (!parsed || typeof parsed !== 'object' || typeof (parsed as PendingProfileChange).publicKey !== 'string') return null;
-        const { publicKey, callsign, avatar, refusedCallsign, chosenOnly } = parsed as PendingProfileChange;
+        const { publicKey, callsign, avatar, bio, contact, refusedCallsign, chosenOnly } = parsed as PendingProfileChange;
         return {
             publicKey,
             ...(typeof callsign === 'string' ? { callsign } : {}),
             ...(typeof avatar === 'string' ? { avatar } : {}),
+            ...(typeof bio === 'string' ? { bio } : {}),
+            ...(contact === null || isContactChange(contact) ? { contact } : {}),
             ...(typeof refusedCallsign === 'string' ? { refusedCallsign } : {}),
             ...(chosenOnly === true ? { chosenOnly: true as const } : {}),
         };
@@ -130,7 +163,13 @@ async function readEntry(key: string, storage: PendingProfileStorage): Promise<P
 
 const sameEntry = (a: PendingProfileChange | null, b: PendingProfileChange | null) =>
     a?.publicKey === b?.publicKey && a?.callsign === b?.callsign && a?.avatar === b?.avatar && a?.refusedCallsign === b?.refusedCallsign
-    && a?.chosenOnly === b?.chosenOnly;
+    && a?.chosenOnly === b?.chosenOnly && a?.bio === b?.bio && sameContact(a?.contact, b?.contact);
+
+/** The bio and contact an entry keeps, carried over as they are into the entry that replaces it. */
+const bioAndContactOf = (entry: PendingProfileChange): Pick<PendingProfileChange, 'bio' | 'contact'> => ({
+    ...(entry.bio !== undefined ? { bio: entry.bio } : {}),
+    ...(entry.contact !== undefined ? { contact: entry.contact } : {}),
+});
 
 /**
  * An older build's flag, moved to the community its anchor names, for `publicKey` (the account on the phone: Sign Out
@@ -141,8 +180,8 @@ const sameEntry = (a: PendingProfileChange | null, b: PendingProfileChange | nul
  * Re-run Setup and the first join set the flag and parked a photo without touching it. So a Save in A then a switch to
  * B, and a stale A anchor with a wizard run in B, leave the same keys, and the anchor can't say whose the photo is
  * (#2461 review r4368601890). It moves with the flag only when the anchor names the community open now, the one the
- * older build's retry would have published it to. Otherwise the anchor's community gets the bare change: it republishes
- * its own row (which still holds its own offline pick), and nothing of another community's.
+ * older build's retry would have published it to. Otherwise the anchor's community gets the bare change: its own row's
+ * offline pick goes as the photo rule decides, never its bio or contact, and nothing of another community's.
  */
 async function moveOlderFlag(publicKey: string): Promise<void> {
     const flag = await AsyncStorage.getItem(OLDER_FLAG);
@@ -208,8 +247,31 @@ export async function keepPendingProfileChange(
         delete kept.refusedCallsign;
     }
     if (change.avatar) kept.avatar = change.avatar;
+    // Emptied is a change: '' and null are kept, and only a field left out keeps what waits.
+    if (change.bio !== undefined) kept.bio = change.bio;
+    if (change.contact !== undefined) kept.contact = change.contact;
     await AsyncStorage.setItem(key, JSON.stringify(kept));
     return true;
+}
+
+/**
+ * `community` took a publish that carried, or replaced with the member's newer words, the bio or contact waiting there
+ * (`carried`: the waiting values as the publish was built from them). They no longer wait. Only while the entry still
+ * holds those very values: one saved again while the publish was out is newer, and waits for the next.
+ */
+export async function pendingFieldsAccepted(
+    community: string | null | undefined,
+    carried: Pick<PendingProfileChange, 'bio' | 'contact'>,
+): Promise<void> {
+    const key = keyOf(community);
+    if (!key) return;
+    const entry = await readEntry(key, AsyncStorage);
+    if (!entry) return;
+    const rest: PendingProfileChange = { ...entry };
+    if (carried.bio !== undefined && entry.bio === carried.bio) delete rest.bio;
+    if (carried.contact !== undefined && entry.contact !== undefined && sameContact(entry.contact, carried.contact)) delete rest.contact;
+    if (sameEntry(rest, entry)) return;
+    await AsyncStorage.setItem(key, JSON.stringify(rest));
 }
 
 /**
@@ -236,6 +298,21 @@ export async function clearPendingProfileChange(
         }
     }
     await dropOlderFlagAt(community, storage);
+}
+
+/**
+ * A publish to `community` carried the photo waiting there (avatar-value.ts retireParkedPickAfterPublish): the change goes,
+ * as clearPendingProfileChange takes it with the working style kept, except a bio or contact still waiting in it, which that
+ * publish did not carry (a wizard's carries the name and photo only). Those stay, alone, for the retry to send.
+ */
+export async function pendingPickRetired(community: string | null | undefined): Promise<void> {
+    const key = keyOf(community);
+    const entry = key ? await readEntry(key, AsyncStorage) : null;
+    const rest = entry ? bioAndContactOf(entry) : {};
+    await clearPendingProfileChange(community, undefined, AsyncStorage, true);
+    if (key && entry && (rest.bio !== undefined || rest.contact !== undefined)) {
+        await AsyncStorage.setItem(key, JSON.stringify({ publicKey: entry.publicKey, ...rest }));
+    }
 }
 
 /**
@@ -343,6 +420,7 @@ export async function pendingNameAccepted(community: string | null | undefined):
     const rest: PendingProfileChange = {
         publicKey: entry.publicKey,
         ...(entry.avatar !== undefined ? { avatar: entry.avatar } : {}),
+        ...bioAndContactOf(entry),
         ...(entry.chosenOnly ? { chosenOnly: true as const } : {}),
     };
     await AsyncStorage.setItem(key, JSON.stringify(rest));
@@ -363,7 +441,7 @@ export function nameRefusedForGood(status: number, error: unknown): boolean {
 /**
  * `community` refused for good (nameRefusedForGood) the name `callsign` that a publish built from `onlyIf` carried. The
  * name leaves the change and is kept as refused, so the retry sends none and the community keeps the one it holds. The
- * rest still waits: the photo, and the publish of the row's bio and contact. Only while the change is still `onlyIf`: one
+ * rest still waits: the photo, the bio and the contact. Only while the change is still `onlyIf`: one
  * kept meanwhile (an offline Save) is newer, and waits as it is. With `said`, the answer to a publish no one watched (the
  * retry's), the member is told it once in Settings (takeNameRefusal). Answers whether the change was the one refused.
  */
@@ -378,6 +456,7 @@ export async function pendingNameRefused(
     const rest: PendingProfileChange = {
         publicKey: onlyIf.publicKey,
         ...(onlyIf.avatar !== undefined ? { avatar: onlyIf.avatar } : {}),
+        ...bioAndContactOf(onlyIf),
         ...(onlyIf.chosenOnly ? { chosenOnly: true as const } : {}),
         refusedCallsign: callsign,
     };

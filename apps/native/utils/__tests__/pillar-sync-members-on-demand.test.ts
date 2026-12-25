@@ -563,6 +563,9 @@ describe('no copy of the profile, and the node does not answer for it', () => {
         node.info = 'down';
         partners(3);
         await holdCards([OWN]);
+        // The member's own card, held with a change time the copy had not seen, reads their own bio and contact once
+        // (db.ts refreshOwnProfileFromNode): that is the setup's, not the cycle's.
+        node.requests = [];
         const first = await performSync();
         expect(first).toMatchObject({ success: false, aborted: false, errorMessage: PROFILE_UNREAD });
         expect(node.requests.map(r => new URL(r).pathname)).toEqual(['/api/community/info']);
@@ -653,6 +656,8 @@ describe('review of #1999: members by key where the node says either switch, nev
         copyOf('local', {}, HOURS_2);
         partners(2);
         await holdCards([OWN]);
+        // The own card's first read of the member's bio and contact is the setup's (as above), not the cycle's.
+        node.requests = [];
         expect((await performSync()).success).toBe(true);
         expect(paths()[0]).toBe('/api/community/info');
         expect(paths().filter(p => p === '/api/community/info')).toHaveLength(1);

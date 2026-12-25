@@ -3234,31 +3234,84 @@
   "See my Offer": "Посмотреть моё Предложение",
   "Add one photo: you, your garden, your tools, anything that shows it.": "Добавьте одно фото: вы, ваш сад, ваши инструменты, всё, что его показывает.",
   "Remind them": "Напомнить",
-  "{name} gave you {n} Beans of credit": "Вы получили {n} бобов кредита от {name}",
-  "{name} and {other} gave you {n} Beans of credit": "Вы получили {n} бобов кредита от {name} и {other}",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "Вы получили {n} бобов кредита от {name}",
+    "few": "Вы получили {n} бобов кредита от {name}",
+    "many": "Вы получили {n} бобов кредита от {name}",
+    "other": "Вы получили {n} бобов кредита от {name}"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "Вы получили {n} бобов кредита от {name} и {other}",
+    "few": "Вы получили {n} бобов кредита от {name} и {other}",
+    "many": "Вы получили {n} бобов кредита от {name} и {other}",
+    "other": "Вы получили {n} бобов кредита от {name} и {other}"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "Вы получили {beans} бобов кредита от {name} и ещё {n} человека",
     "few": "Вы получили {beans} бобов кредита от {name} и ещё {n} человек",
     "many": "Вы получили {beans} бобов кредита от {name} и ещё {n} человек",
     "other": "Вы получили {beans} бобов кредита от {name} и ещё {n} человека"
   },
-  "Your {n} Beans from {name} are waiting": "Ваши {n} бобов от {name} ждут вас",
-  "Your {n} Beans from {name} and {other} are waiting": "Ваши {n} бобов от {name} и {other} ждут вас",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "Вы получили {beans} бобов кредита от {name} и ещё {n} человека",
+    "few": "Вы получили {beans} бобов кредита от {name} и ещё {n} человек",
+    "many": "Вы получили {beans} бобов кредита от {name} и ещё {n} человек",
+    "other": "Вы получили {beans} бобов кредита от {name} и ещё {n} человека"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "one": "Ваши {n} бобов от {name} ждут вас",
+    "few": "Ваши {n} бобов от {name} ждут вас",
+    "many": "Ваши {n} бобов от {name} ждут вас",
+    "other": "Ваши {n} бобов от {name} ждут вас"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "one": "Ваши {n} бобов от {name} и {other} ждут вас",
+    "few": "Ваши {n} бобов от {name} и {other} ждут вас",
+    "many": "Ваши {n} бобов от {name} и {other} ждут вас",
+    "other": "Ваши {n} бобов от {name} и {other} ждут вас"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "one": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас",
     "few": "Ваши {beans} бобов от {name} и ещё {n} человек ждут вас",
     "many": "Ваши {beans} бобов от {name} и ещё {n} человек ждут вас",
     "other": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас"
   },
-  "Your {n} Beans from {name} are yours to use.": "Ваши {n} бобов от {name} теперь в вашем распоряжении.",
-  "Your {n} Beans from {name} and {other} are yours to use.": "Ваши {n} бобов от {name} и {other} теперь в вашем распоряжении.",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "one": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас",
+    "few": "Ваши {beans} бобов от {name} и ещё {n} человек ждут вас",
+    "many": "Ваши {beans} бобов от {name} и ещё {n} человек ждут вас",
+    "other": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "one": "Ваши {n} бобов от {name} теперь в вашем распоряжении.",
+    "few": "Ваши {n} бобов от {name} теперь в вашем распоряжении.",
+    "many": "Ваши {n} бобов от {name} теперь в вашем распоряжении.",
+    "other": "Ваши {n} бобов от {name} теперь в вашем распоряжении."
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "one": "Ваши {n} бобов от {name} и {other} теперь в вашем распоряжении.",
+    "few": "Ваши {n} бобов от {name} и {other} теперь в вашем распоряжении.",
+    "many": "Ваши {n} бобов от {name} и {other} теперь в вашем распоряжении.",
+    "other": "Ваши {n} бобов от {name} и {other} теперь в вашем распоряжении."
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "one": "Ваши {beans} бобов от {name} и ещё {n} человека теперь в вашем распоряжении.",
     "few": "Ваши {beans} бобов от {name} и ещё {n} человек теперь в вашем распоряжении.",
     "many": "Ваши {beans} бобов от {name} и ещё {n} человек теперь в вашем распоряжении.",
     "other": "Ваши {beans} бобов от {name} и ещё {n} человека теперь в вашем распоряжении."
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "Ваше предложение снято, поэтому ваши {n} бобов снова ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "one": "Ваши {beans} бобов от {name} и ещё {n} человека теперь в вашем распоряжении.",
+    "few": "Ваши {beans} бобов от {name} и ещё {n} человек теперь в вашем распоряжении.",
+    "many": "Ваши {beans} бобов от {name} и ещё {n} человек теперь в вашем распоряжении.",
+    "other": "Ваши {beans} бобов от {name} и ещё {n} человека теперь в вашем распоряжении."
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "one": "Ваше предложение снято, поэтому ваши {n} бобов снова ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "few": "Ваше предложение снято, поэтому ваши {n} бобов снова ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "many": "Ваше предложение снято, поэтому ваши {n} бобов снова ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "other": "Ваше предложение снято, поэтому ваши {n} бобов снова ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться."
+  },
   "Thank you, {me}": "Спасибо, {me}",
   "Not sure? Ask {name} ›": "Не уверены? Спросите: {name} ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -3283,9 +3336,25 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "Траты приостановлены: {open} из вашей кредитной линии в {line} открыто, и вы должны {owed}.",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "Вы дали столько же, сколько получили. {open} из вашей кредитной линии в {line} открыто.",
   "You have no live Offer: {open} of your {line} is open.": "У вас нет активного Предложения: {open} из вашей {line} открыто.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "Ваши {n} бобов от {name} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "Ваши {n} бобов от {name} и {other} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Ваши {n} бобов от {name} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "few": "Ваши {n} бобов от {name} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "many": "Ваши {n} бобов от {name} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "other": "Ваши {n} бобов от {name} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Ваши {n} бобов от {name} и {other} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "few": "Ваши {n} бобов от {name} и {other} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "many": "Ваши {n} бобов от {name} и {other} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "other": "Ваши {n} бобов от {name} и {other} ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "few": "Ваши {beans} бобов от {name} и ещё {n} человек ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "many": "Ваши {beans} бобов от {name} и ещё {n} человек ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
+    "other": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "Ваши {beans} бобов от {name} и ещё {n} человека ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
     "few": "Ваши {beans} бобов от {name} и ещё {n} человек ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",
     "many": "Ваши {beans} бобов от {name} и ещё {n} человек ждут вас. Поделитесь чем-то одним, что вы могли бы предложить, и сможете ими пользоваться.",

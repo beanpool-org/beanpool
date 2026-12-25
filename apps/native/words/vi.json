@@ -6896,5 +6896,6 @@
   "Delete this post?": "Xóa bài đăng này?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" sẽ bị xóa vĩnh viễn khỏi Nhịp sống.",
   "Delete permanently": "Xóa vĩnh viễn",
-  "Could not delete that item.": "Không thể xóa mục đó."
+  "Could not delete that item.": "Không thể xóa mục đó.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Máy chủ của cộng đồng bạn không phản hồi, nên khoản thanh toán này có thể đã được thực hiện. Hãy kiểm tra Sổ cái của bạn trước khi trả lại."
 }

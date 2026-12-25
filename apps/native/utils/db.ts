@@ -3253,45 +3253,80 @@ export async function getBalance(pubkey: string) {
     };
 }
 
-export async function getTransactions(pubkey: string) {
+/**
+ * The member's transactions, from this phone's copy, with the node asked for its latest behind it (newly released holds
+ * land at once). A read the node never answered is never drawn as "No transactions yet" (walk of 25 Dec, row E): with no
+ * rows in the copy, the node's answer is waited for, and no answer throws, so the Wallet says it couldn't load them. With
+ * rows in the copy they come at once, and `onNodeMissed` is told if the node then gives no answer: the Wallet keeps the
+ * rows and says it couldn't update them. An answer the node gave, even a refusal, is an answer (only no answer, or a
+ * gateway's 5xx or busy 429 page in its place, is missed). With no community set there is nobody to ask: the copy is the answer.
+ */
+export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: () => void }) {
     const database = await getDb();
-    
-    // Background fetch to ensure quick sync of newly released Escrow credits
+    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+    const held = await readTransactionsCopy(database, pubkey);
+    if (!anchorUrl) return held;
+    if (held.length === 0) {
+        // Nothing to show yet: the node's answer decides between "none" and "couldn't load".
+        if (!(await askNodeForTransactions(database, anchorUrl, pubkey))) throw new Error(READ_GAVE_UP_TEXT);
+        return readTransactionsCopy(database, pubkey);
+    }
+    void askNodeForTransactions(database, anchorUrl, pubkey).then((answered) => { if (!answered) opts?.onNodeMissed?.(); });
+    return held;
+}
+
+/**
+ * How long the Wallet waits for the node's transactions (the web's READ_TIMEOUT_MS): with an empty copy the list waits on
+ * it, so never the 60 s backstop before "Couldn't load your transactions." (self-check of the 25 Dec walk's fix).
+ */
+const TRANSACTIONS_READ_DEADLINE_MS = 20_000;
+
+/**
+ * Asks the node for the member's latest 20 transactions and keeps the new ones in the copy. Whether the node answered:
+ * false only when it gave no answer (a network that failed, the read's deadline) or a gateway answered in its place (a 5xx, or a busy network's 429 page).
+ * A new row tells the screens (sync_data_updated), as before, so the Wallet reads its copy again.
+ */
+async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl: string, pubkey: string): Promise<boolean> {
     const { DeviceEventEmitter } = require('react-native');
-    AsyncStorage.getItem('beanpool_anchor_url').then(async (anchorUrl: string | null) => {
-        if (!anchorUrl) return;
-        try {
-            const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }));
-            if (res.ok) {
-                const txns = await res.json();
-                if (Array.isArray(txns) && txns.length > 0) {
-                    let newInserted = false;
-                    await acquireSyncLock();
-                    try {
-                        await database.withTransactionAsync(async () => {
-                            for (const t of txns) {
-                                // Whole hundredths above 0 (the node's amount_c), or the row isn't kept: never a guessed figure.
-                                if (!isHundredths(t.amount_c) || t.amount_c <= 0) continue;
-                                try {
-                                    const result = await database.runAsync(
-                                        'INSERT OR IGNORE INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
-                                        [t.id, t.from_pubkey || t.from, t.to_pubkey || t.to, t.amount_c, isHundredths(t.fee_c) ? t.fee_c : 0, t.memo, t.timestamp]
-                                    );
-                                    if (result.changes > 0) newInserted = true;
-                                } catch(e) {}
-                            }
-                        });
-                    } finally {
-                        releaseSyncLock();
-                    }
-                    if (newInserted) {
-                        DeviceEventEmitter.emit('sync_data_updated');
-                    }
+    try {
+        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: TRANSACTIONS_READ_DEADLINE_MS });
+        // A gateway answering in the node's place is no answer: its 5xx, or a busy network's 429 page (core isBusyAnswer).
+        if (res.status >= 500 || (isBusyStatus(res.status) && await answerIsBusy(res))) return false;
+        if (res.ok) {
+            const txns = await res.json();
+            if (Array.isArray(txns) && txns.length > 0) {
+                let newInserted = false;
+                await acquireSyncLock();
+                try {
+                    await database.withTransactionAsync(async () => {
+                        for (const t of txns) {
+                            // Whole hundredths above 0 (the node's amount_c), or the row isn't kept: never a guessed figure.
+                            if (!isHundredths(t.amount_c) || t.amount_c <= 0) continue;
+                            try {
+                                const result = await database.runAsync(
+                                    'INSERT OR IGNORE INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp) VALUES (?, ?, ?, ?, ?, ?, ?)',
+                                    [t.id, t.from_pubkey || t.from, t.to_pubkey || t.to, t.amount_c, isHundredths(t.fee_c) ? t.fee_c : 0, t.memo, t.timestamp]
+                                );
+                                if (result.changes > 0) newInserted = true;
+                            } catch(e) {}
+                        }
+                    });
+                } finally {
+                    releaseSyncLock();
+                }
+                if (newInserted) {
+                    DeviceEventEmitter.emit('sync_data_updated');
                 }
             }
-        } catch(e) {}
-    });
+        }
+        return true;
+    } catch (e) {
+        return false;
+    }
+}
 
+/** The member's transactions as this phone's copy holds them, newest first, at most 50, each in the Ledger's shape. */
+async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: string) {
     const rows = await database.getAllAsync<any>(`
         SELECT t.*, 
                CASE WHEN t.from_pubkey = ? THEN t.to_pubkey ELSE t.from_pubkey END as peer_pubkey,
@@ -3466,13 +3501,19 @@ const OWN_PROFILE_READ_MS = 10_000;
  * Viewer-aware Trust Profile for another member: tier, track record, completion
  * rate, mutual connections, "invited by", and a safety recommendation band.
  * Signed (the server uses the verified signer as the viewer for mutuals).
- * Returns null when off-grid or the member/endpoint is unavailable.
+ * Null with no community or no account on the phone (nobody to ask), or when the node refuses this reader (its own 403:
+ * a visitor, Beans off): nothing to show. Throws when the node gave no answer, so the profile says it couldn't reach the
+ * community, with Try again, never a spinner or a blank (walk of 25 Dec, row D); and throws the node's own "Member not
+ * found" (its 404, `nodeAnswered`) for a key it doesn't hold, so the profile says that, never a believable member
+ * (utils/profile-read.ts trustReadOutcome).
  */
 export async function getTrustProfile(targetPubkey: string): Promise<any | null> {
+    if (!(await AsyncStorage.getItem('beanpool_anchor_url')) || !(await loadIdentity())) return null;
     try {
         return await _signedRequest('/api/trust/profile', { targetPubkey });
-    } catch (e) {
-        return null;
+    } catch (e: any) {
+        if (e?.status === 403 && e?.nodeAnswered === true) return null;
+        throw e;
     }
 }
 
@@ -10348,6 +10389,9 @@ function _isProfilePhotoError(msg: string): boolean {
     return typeof msg === 'string' && /set a profile photo/i.test(msg);
 }
 
+/** How long a signed request waits for the node's whole answer before it gives up (readWithDeadline's words). */
+const SIGNED_REQUEST_DEADLINE_MS = 12_000;
+
 /**
  * A signed POST to the community the phone is on, or to `to` (a chat request's own community, chatCopyForRequest), so the
  * answer belongs to the file it is written into. Null `to`: no community, off-grid as before.
@@ -10369,22 +10413,20 @@ async function _signedRequest(endpoint: string, payload: any, to?: string | null
     // A readable chat line's last ask, and a deal's step's: nothing is awaited between it and the request (its file first).
     await readable?.lastLook?.();
     readable?.leaving();
-    const controller = new AbortController();
-    const timeoutId = setTimeout(() => controller.abort(), 12000);
 
+    // Ended at 12 s even where the phone's fetch doesn't give up on its abort (readWithDeadline): a profile's trust panel
+    // waited on "Calculating trust signals..." past 35 s offline (walk of 25 Dec, row D), on an abort that ended nothing.
     let res;
     try {
-        res = await fetch(`${anchorUrl}${endpoint}`, {
+        res = await readWithDeadline((signal) => fetch(`${anchorUrl}${endpoint}`, {
             method: 'POST',
             headers,
             body: bodyString,
-            signal: controller.signal
-        });
+            signal,
+        }), { deadlineMs: SIGNED_REQUEST_DEADLINE_MS });
     } catch (e: any) {
-        clearTimeout(timeoutId);
         throw new Error(e.message || 'Network request failed. You must be connected to a node.');
     }
-    clearTimeout(timeoutId);
 
     if (!res.ok) {
         let errorMsg = `Server returned ${res.status}`;

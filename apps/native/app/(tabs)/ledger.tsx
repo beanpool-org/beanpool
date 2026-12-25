@@ -54,7 +54,7 @@ import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
 import { sampleBalance, sampleEscrowTotal, sampleTransactions, SAMPLE_MEMBER } from '../../components/showcase/sample-screens';
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../../utils/credit-line-card';
-import { signedRequestWords } from '../../components/signed-request-lines';
+import { paymentFailedWords } from '../../components/signed-request-lines';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../../utils/credit-gift';
 import { CreditSeenByGivers } from '../../components/CreditSeenByGivers';
 import { fetchCardByKey } from '../../utils/members-lookup';
@@ -507,8 +507,12 @@ export default function LedgerScreen() {
                     .then(latest((read: unknown) => setBalanceUnread(read === null)))
                     .catch(() => latest(setBalanceUnread)(true));
             })).catch((e) => { console.error(e); latest(setBalanceUnread)(true); });
-            // A failed read keeps the list it had and says so: never "No transactions yet" (P33).
-            getTransactions(identity.publicKey).then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(false); })).catch(() => latest(setTxnsReadFailed)(true));
+            // A failed read keeps the list it had and says so: never "No transactions yet" (P33). The phone's copy comes at
+            // once; a node that then gave no answer leaves the rows and says it couldn't load them (db.ts getTransactions),
+            // whichever lands first.
+            let nodeMissed = false;
+            const missed = () => { nodeMissed = true; latest(setTxnsReadFailed)(true); };
+            getTransactions(identity.publicKey, { onNodeMissed: missed }).then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(nodeMissed); })).catch(() => latest(setTxnsReadFailed)(true));
             getBlockedUsers().then(list => setBlocked(new Set(list))).catch(() => {});
             getEscrowTotal(identity.publicKey).then(latest(setEscrowTotal)).catch(() => {});
             getPledgeHistory(identity.publicKey).then(latest(setPledgeHistory)).catch(() => {});
@@ -607,7 +611,8 @@ export default function LedgerScreen() {
             loadData();
         } catch (e: any) {
             hapticWarning();
-            setSendError(e.message ? signedRequestWords(e.message) : t('Transfer failed'));
+            // No payment id: a lost answer may have paid, so never "try again" (paymentFailedWords).
+            setSendError(paymentFailedWords(e, t('Transfer failed')));
         } finally { setSending(false); }
     };
 
@@ -628,7 +633,7 @@ export default function LedgerScreen() {
             loadData();
         } catch (e: any) {
             hapticWarning();
-            setSendError(e?.message ? signedRequestWords(e.message) : t('Transfer failed'));
+            setSendError(paymentFailedWords(e, t('Transfer failed')));
         } finally { setSending(false); }
     };
 

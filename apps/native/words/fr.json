@@ -7152,5 +7152,6 @@
   "Delete this post?": "Supprimer cette publication ?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" sera définitivement retiré du Pouls.",
   "Delete permanently": "Supprimer définitivement",
-  "Could not delete that item.": "Impossible de supprimer cet élément."
+  "Could not delete that item.": "Impossible de supprimer cet élément.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Le serveur de votre communauté n’a pas répondu, donc ce paiement a peut-être abouti. Vérifiez votre Registre avant de payer à nouveau."
 }

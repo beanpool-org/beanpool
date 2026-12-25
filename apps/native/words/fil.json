@@ -7149,5 +7149,6 @@
   "Delete this post?": "Burahin ang post na ito?",
   "\"{title}\" will be permanently removed from The Pulse.": "Permanenteng aalisin ang \"{title}\" sa The Pulse.",
   "Delete permanently": "Permanenteng burahin",
-  "Could not delete that item.": "Hindi mabura ang aytem na iyon."
+  "Could not delete that item.": "Hindi mabura ang aytem na iyon.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Hindi sumagot ang server ng komunidad mo, kaya maaaring natuloy ang bayad na ito. Tingnan ang Talaan mo bago magbayad muli."
 }

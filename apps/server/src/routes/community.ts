@@ -1040,14 +1040,16 @@ router.get('/api/community/members', async (ctx) => {
     // Built per reader, every member's row in full: the heaviest read of all (15.4 MB and 190 MB of heap at 30,000
     // members), so it waits for room under the heavy-read cap (heavy-reads.ts) or is answered "busy".
     await heavyRead(ctx, 'community-members', () => {
-        // Treasuries are members (so they can trade) but are not people — keep them out of the directory.
+        // People only, by the one rule the count and /api/members read (core isPersonAccount): never the node's system account,
+        // an escrow or project wallet, or a treasury, which is a member so it can trade but is no one to message or add (re-walk
+        // of 26 Dec 2026, row 8: the web's People list, which reads this route, still listed "System" after #3467).
         // An allowlist, never a spread of the row: the spread sent every member's contact details whatever they
         // chose, the invite code they joined with, and updatedAt (which moves when a moderator mutes someone or
         // an admin freezes their credit) to every reader, and would have sent any column added to the row later.
         // The apps read publicKey, callsign, avatarUrl, joinedAt and status; the rest is public on the profile page.
         const rolesByPubkey = new Map(listNodeRoles().map(r => [r.member_pubkey, r.role]));
         const members = getMembers()
-            .filter(m => !m.isTreasury)
+            .filter(m => isPersonAccount(m.publicKey, m.isTreasury))
             .map(m => {
                 const showContact = !!m.contactValue && contactVisibleTo(m.publicKey, m.contactVisibility, viewer);
                 return {

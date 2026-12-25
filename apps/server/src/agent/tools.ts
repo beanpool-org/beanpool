@@ -33,6 +33,7 @@ import {
     communityCountsCached, directoryName, getCommunityHealth, getMember, getReports, readWatchdogStatus,
     type AbuseReport,
 } from '../state-engine.js';
+import { personAccountSql } from '@beanpool/core';
 import { getAdminQueue } from '../engine/admin-queue.js';
 import { mainPublicUrl } from '../engine/own-addresses.js';
 import { getDiskHealth } from '../engine/storage-health.js';
@@ -299,8 +300,10 @@ function offboxSummary() {
 
 function newMembersSince(days: number, now = Date.now()): number {
     const since = new Date(now - days * 24 * 60 * 60_000).toISOString();
+    // People only (core personAccountSql): an enterprise started this week is no new member.
     const row = db.prepare(`SELECT COUNT(*) AS c FROM members m WHERE m.joined_at >= ?
-        AND m.home_node_url IS NULL AND COALESCE(m.invite_code, '') != 'genesis'`).get(since) as { c: number } | undefined;
+        AND m.home_node_url IS NULL AND COALESCE(m.invite_code, '') != 'genesis'
+        AND ${personAccountSql('m.public_key', 'm.is_treasury')}`).get(since) as { c: number } | undefined;
     return row?.c ?? 0;
 }
 

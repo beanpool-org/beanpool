@@ -3,7 +3,7 @@
  * node took says so, with its amount and who it went to.
  */
 import { describe, it, expect, afterEach } from 'vitest';
-import { walletListView, walletBalanceView, sentLine, WALLET_TRUTH_WORDS, walletFigure, WALLET_NO_FIGURE, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine } from './wallet-truth.js';
+import { walletListView, walletBalanceView, sentLine, WALLET_TRUTH_WORDS, walletFigure, WALLET_NO_FIGURE, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, standingFigure, creditLineOf } from './wallet-truth.js';
 import { setLanguage, t } from './words.js';
 
 const ROW = { id: 'tx1' };
@@ -95,6 +95,27 @@ describe('walletFigure: no balance read is never 0 Beans (owed web walk, 25 Dec 
 
     it('a dash is never a figure: no digit in it', () => {
         expect(WALLET_NO_FIGURE).not.toMatch(/\d/);
+    });
+});
+
+describe('standingFigure and creditLineOf: an unread standing is a dash, never 0 (re-walk of 26 Dec 2026, Also seen 1)', () => {
+    // [what was read] → the figure drawn.
+    const figures: Array<[unknown, string]> = [
+        [null, WALLET_NO_FIGURE], [undefined, WALLET_NO_FIGURE], [Number.NaN, WALLET_NO_FIGURE], [Infinity, WALLET_NO_FIGURE],
+        [0, '0'], [383, '3.83'], [16, '0.16'], [50000, '500'],
+    ];
+    for (const [read, want] of figures) it(`${String(read)} → ${want}`, () => expect(standingFigure(read as number | null)).toBe(want));
+
+    // [the node's floor] → the credit line: a figure, never below zero; null when no floor was read.
+    const lines: Array<[unknown, number | null]> = [
+        [undefined, null], [null, null], ['-383', null], [Number.NaN, null],
+        [0, 0], [-383, 383], [-50000, 50000], [100, 0],
+    ];
+    for (const [floor, want] of lines) it(`floor ${JSON.stringify(floor)} → ${String(want)}`, () => expect(creditLineOf(floor)).toBe(want));
+
+    it('an unread floor is drawn as the dash, never as a credit line of 0', () => {
+        expect(standingFigure(creditLineOf(undefined))).toBe(WALLET_NO_FIGURE);
+        expect(standingFigure(creditLineOf(-383))).toBe('3.83');
     });
 });
 

@@ -49,6 +49,7 @@ import {
     markGroupEpochsStaleFor,
 } from '../state-engine.js';
 import { getProfileSwitches } from '../config/node-profile.js';
+import { personAccountSql } from '@beanpool/core';
 import { announceDecisionUpdated, closeRemovalSettledEarly } from '../decisions-engine.js';
 import { ledger } from './ledger.js';
 import { isMemberKeySpelling } from './member-key.js';
@@ -884,8 +885,9 @@ export function getOffboardPreview(publicKey: string): OffboardPreview {
 
     const pendingEscrows = countOpenTrades(cleanPub);
 
+    // The people their Beans can go to, by the one rule (core personAccountSql): never the system account, a wallet or a treasury.
     const activeMembers = db.prepare(
-        "SELECT public_key as publicKey, callsign FROM members WHERE status = 'active' AND public_key != ? AND is_treasury = 0 ORDER BY callsign COLLATE NOCASE ASC"
+        `SELECT public_key as publicKey, callsign FROM members WHERE status = 'active' AND public_key != ? AND ${personAccountSql()} ORDER BY callsign COLLATE NOCASE ASC`
     ).all(cleanPub) as Array<{ publicKey: string; callsign: string }>;
 
     let costToCommunity = 0;

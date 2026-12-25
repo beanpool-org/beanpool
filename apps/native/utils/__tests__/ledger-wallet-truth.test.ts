@@ -343,6 +343,67 @@ describe('no balance read is never 0 Beans on the phone either (owed web walk, 2
     }
 });
 
+describe('an unread standing is never 0 and never a level on the phone either (re-walk of 26 Dec 2026, Also seen 1)', () => {
+    // The web read "Level 1 of 4 · credit line 0 Beans · 200 more trust" and "Credit line 0", "Commons Pool 0" offline; the
+    // phone drew its Levels, its Wallet strip and its page header's level chip from a stand-in of zeros the same way (deciding
+    // review of #3475: the chip read "🌱 Newcomer" above a trust card that read the dash). The standing is unread two ways:
+    // the read failed, or it answered from a phone with none of the node's figures yet (db.ts getBalance's `lineKnown: false`,
+    // a first open, whose stand-in names Newcomer for everyone).
+    const FIRST_OPEN = {
+        balance_c: 0, floor_c: 0, usableFloor_c: 0, liveOffers: 0, activated: false, frozen: false, creditFrozen: false, knownFrozen: false, knownGrant_c: 0,
+        tier: { name: 'Newcomer', emoji: '🌱' }, tierCredit_c: null, earnedCredit_c: 0, qualifiedValue_c: 0, avgRating: 0, reviewCount: 0, commons_c: 0,
+        trustStats: null, lineKnown: false,
+    };
+    type Standing = 'its read failed' | 'first open, none of the node\'s figures here' | 'read';
+    const of = (id: string) => byTestId(id)?.textContent ?? null;
+    // [what, how it is read, unread, read]. Unread: every figure a dash, no level claimed; read: the node's.
+    const LEVELS: Array<[string, () => string | null, string | null, string | null]> = [
+        ["the page header's level chip", () => of('ledger-tier-chip'), null, '🌱Newcomer'],
+        ["the trust card's level", () => of('ledger-level-name'), '—', 'Newcomer'],
+        ["the trust card's line", () => of('ledger-level-line'), 'Level — of 4 · credit line — Beans', 'Level 1 of 4 · credit line 150 Beans'],
+        ['"more trust to" the next level', () => (/more trust to/.test(text()) ? 'shown' : null), null, 'shown'],
+        ['"You\'re here"', () => (text().includes("You're here") ? 'shown' : null), null, 'shown'],
+        ['the next level card', () => (text().includes('🚀 Reach') ? 'shown' : null), null, 'shown'],
+        ['"Reach … (… to go)"', () => (/to go\) from the real value/.test(text()) ? 'shown' : null), null, null],
+    ];
+    const TILES: Array<[string, () => string | null, string | null, string | null]> = [
+        ['the Credit line on the Wallet strip', () => of('ledger-metric-credit-line'), '—', '150'],
+        ['the Commons figure', () => (text().includes('12.50') ? 'shown' : null), null, 'shown'],
+    ];
+    // The whole screen, less the two places that list every level by name as a catalogue (the shelf and the level it
+    // inspects), names no level while the standing is unread: a level claimed anywhere else (a header, a card, a line
+    // added later) fails here, not only the ones listed above.
+    const LEVEL_NAME = /Newcomer|Resident|Steward|Elder/;
+    const claims = () => {
+        const copy = host.cloneNode(true) as HTMLElement;
+        for (const id of ['levels-shelf', 'level-detail']) copy.querySelector(`[data-testid="${id}"]`)?.remove();
+        return copy.textContent ?? '';
+    };
+    for (const standing of ['its read failed', 'first open, none of the node\'s figures here', 'read'] as Standing[]) {
+        const unread = standing !== 'read';
+        it(unread ? `${standing}: every figure a dash, no level claimed anywhere on the screen` : 'read: the node\'s figures and level', async () => {
+            node.balanceFails = standing === 'its read failed';
+            if (standing === 'first open, none of the node\'s figures here') {
+                const answer = net.answer!;
+                net.answer = (name, args) => (name === 'getBalance' ? Promise.resolve(FIRST_OPEN) : answer(name, args));
+            }
+            await render();
+            expect(byTestId('levels-shelf'), 'the shelf is drawn (so the whole-screen check is not vacuous)').toBeTruthy();
+            for (const [what, get, unreadReads, readReads] of LEVELS) expect(get(), what).toBe(unread ? unreadReads : readReads);
+            if (unread) {
+                expect(claims(), 'the Levels tab, outside the list of levels').not.toMatch(LEVEL_NAME);
+                expect(of('ledger-trust-card') ?? '').not.toMatch(/credit line \d|\b0 Beans/);
+            } else {
+                expect(claims(), 'the Levels tab claims the level read').toMatch(LEVEL_NAME);
+            }
+            await click(byTestId('ledger-wallet-tab'), 'Wallet');
+            for (const [what, get, unreadReads, readReads] of TILES) expect(get(), what).toBe(unread ? unreadReads : readReads);
+            if (unread) expect(claims(), 'the Wallet tab').not.toMatch(LEVEL_NAME);
+            else expect(of('ledger-tier-chip'), 'the chip stays on the Wallet tab').toBe('🌱Newcomer');
+        });
+    }
+});
+
 describe('a received row reads what arrived on the phone too (owed web walk, 25 Dec 2026, Also seen 3)', () => {
     it('a "+1 trust payout" that brought 0.99 reads +0.99 with its fee in small words; a send reads what left', async () => {
         const PAYOUT = { id: 'payout', type: 'credit', peer_pubkey: 'escrow_deal-1', peer: 'Held in trust', amount_c: 100, fee_c: 1, memo: 'trust payout', timestamp: '2026-12-25T01:18:00.000Z' };

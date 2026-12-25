@@ -299,5 +299,71 @@ describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also se
         const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ''));
         expect(rows).toEqual(['−0.50', '+0.99']);
         expect(screen.getAllByTestId('ledger-row-fee').map(n => n.textContent)).toEqual(['0.01 fee to the Commons']);
+        // The fee is a line of its own under the row, never in the figure's column, where its words took the note's width and
+        // wrapped it to four short lines at 320 px (re-walk of 26 Dec 2026, Also seen 5).
+        const fee = screen.getByTestId('ledger-row-fee');
+        expect(fee).toHaveClass('basis-full');
+        expect(fee.parentElement).toHaveClass('flex-wrap');
+        expect(fee.parentElement?.contains(screen.getByText('trust payout'))).toBe(true);
     });
+});
+
+describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 2026, Also seen 1)', () => {
+    // Offline at open the trust card read "Level 1 of 4 · credit line 0 Beans · 200 more trust to 🏠 Resident" and the Wallet
+    // tiles "Credit line 0 · ≈ 0.0 hrs capacity" and "Commons Pool 0" beside the dash, for a member holding a credit line of
+    // 3.83; a Steward would have read as a Newcomer. [the figure, how it is read] → unread, and read as a Steward.
+    const STEWARD = { balance_c: 985, earnedCredit_c: 70000, floor_c: -383, commonsBalance_c: 16, tier: { name: 'Steward' }, tierCredit_c: 70000,
+        qualifiedValue: 12000, avgRating: 4.5, reviewCount: 2, trustStats: { uniquePartners: 3 }, callsign: 'Visitor' } as any;
+    const text = (id: string) => screen.queryByTestId(id)?.textContent?.replace(/\s+/g, ' ').trim() ?? null;
+    const LEVELS: Array<[string, () => string | null, string | null, string | null]> = [
+        ['the header badge', () => text('ledger-level-badge'), null, '🏛️Steward'],
+        ["the trust card's level", () => text('ledger-level-name'), '—', 'Steward'],
+        ["the trust card's line", () => text('ledger-level-line'), 'Level — of 4 · credit line — Beans', 'Level 3 of 4 · credit line 3.83 Beans'],
+        ['"more trust to" the next level', () => screen.queryByText(/more trust to/)?.textContent ?? null, null, '700 more trust to ⛰️ Elder'],
+        ["\"You're here\" (the shelf's and the level card's)", () => (screen.queryAllByText("You're here").length > 0 ? "You're here" : null), null, "You're here"],
+        ['the next level card', () => screen.queryByText(/🚀 Reach/)?.textContent ?? null, null, '🚀 Reach ⛰️ Elder'],
+        ['the trust builders', () => text('trust-builders'), '💰—VALUE TRADED—👥—PARTNERSdiverse = faster⭐—RATING—', null],
+    ];
+    const TILES: Array<[string, string, string, string]> = [
+        ['the Credit line tile', 'ledger-tile-credit-line', '—', '3.83'],
+        ['its hours', 'ledger-tile-hours', '≈ — hrs capacity', '≈ 0.2 hrs capacity'],
+        ['the Commons Pool tile', 'ledger-tile-commons', '—', '0.16'],
+    ];
+    // The whole page, less the two places that list every level by name as a catalogue (the shelf and the level it inspects),
+    // names no level while the standing is unread: a level claimed anywhere else (a header, a card, a line added later) fails
+    // here, not only the ones listed above (deciding review of #3475, which found the phone's header chip so).
+    const LEVEL_NAME = /Newcomer|Resident|Steward|Elder/;
+    const claims = () => {
+        const copy = document.body.cloneNode(true) as HTMLElement;
+        for (const id of ['levels-shelf', 'level-detail']) copy.querySelector(`[data-testid="${id}"]`)?.remove();
+        return copy.textContent ?? '';
+    };
+    for (const read of ['unread', 'read'] as const) {
+        it(`${read === 'unread' ? 'offline at open: every figure a dash, no level claimed anywhere on the page' : 'read as a Steward: every figure is the node\'s'}`, async () => {
+            if (read === 'unread') vi.mocked(getBalance).mockRejectedValue(new TypeError('Failed to fetch'));
+            else vi.mocked(getBalance).mockResolvedValue(STEWARD);
+            vi.mocked(request).mockImplementation(async () => { throw Object.assign(new Error('not found'), { status: 404 }); });
+            render(<LedgerPage identity={identity} isMember={true} />);
+            await waitFor(() => expect(getMembers).toHaveBeenCalled());
+            await waitFor(() => expect(screen.queryByTestId('credit-card-reading')).toBeNull());
+            for (const [what, get, unread, steward] of LEVELS) {
+                const got = get();
+                if (read === 'unread') expect(got, what).toBe(unread);
+                else if (steward !== null) expect(got, what).toBe(steward);
+            }
+            expect(screen.queryByTestId('levels-shelf'), 'the shelf is drawn (so the whole-page check is not vacuous)').toBeTruthy();
+            if (read === 'unread') {
+                expect(screen.queryByText('Reached')).toBeNull();
+                expect(screen.queryByText(/to go\)/)).toBeNull();
+                expect(text('ledger-trust-card')).not.toMatch(/Newcomer|credit line \d|\b0 Beans/);
+                expect(claims(), 'the Levels tab, outside the list of levels').not.toMatch(LEVEL_NAME);
+            } else {
+                expect(claims(), 'the Levels tab claims the level read').toMatch(/Steward/);
+            }
+            fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
+            for (const [what, id, unread, steward] of TILES) expect(text(id), what).toBe(read === 'unread' ? unread : steward);
+            if (read === 'unread') expect(claims(), 'the Wallet tab').not.toMatch(LEVEL_NAME);
+            else expect(text('ledger-level-badge'), 'the header badge stays on the Wallet tab').toBe('🏛️Steward');
+        });
+    }
 });

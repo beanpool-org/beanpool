@@ -344,6 +344,8 @@ export interface NodeDataCounts {
     /** Members not pruned, the community's own accounts (treasuries) among them. */
     members: number;
     treasuries: number;
+    /** The people, as every member count reads them: never the system account, a wallet or a treasury. */
+    people: number;
     /** Those who came in through the open door. */
     doorMembers: number;
     owners: number;

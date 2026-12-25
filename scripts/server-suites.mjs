@@ -427,6 +427,7 @@ export const SUITES = [
     'test-registrar-contract',
     'test-invite-trampoline',
     'test-community-card',
+    'test-people-lists-no-system',
     'test-peek-ticket',
     'test-ticket-redeem-fault',
     'test-offline-ticket-check',

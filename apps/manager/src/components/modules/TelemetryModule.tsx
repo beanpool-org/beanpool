@@ -217,7 +217,7 @@ export function TelemetryModule({
         if (typeof diagCount === 'number') {
             return acc + diagCount;
         }
-        const nodeCount = fleetNodeData?.[p.id]?.counts?.members;
+        const nodeCount = fleetNodeData?.[p.id]?.counts?.people;
         if (typeof nodeCount === 'number') {
             return acc + nodeCount;
         }
@@ -406,8 +406,8 @@ export function TelemetryModule({
                             const refusedToken = tokenRefusal(profile, error);
                             const nodeUserCount = typeof diag?.userCount === 'number'
                                 ? diag.userCount
-                                : (typeof fleetNodeData?.[profile.id]?.counts?.members === 'number'
-                                    ? fleetNodeData[profile.id]?.counts?.members
+                                : (typeof fleetNodeData?.[profile.id]?.counts?.people === 'number'
+                                    ? fleetNodeData[profile.id]?.counts?.people
                                     : Array.isArray(fleetNodeData?.[profile.id]?.members)
                                     ? fleetNodeData[profile.id]?.members?.length
                                     : undefined);
@@ -552,8 +552,8 @@ export function TelemetryModule({
                             const refusedToken = tokenRefusal(profile, error);
                             const nodeUserCount = typeof diag?.userCount === 'number'
                                 ? diag.userCount
-                                : (typeof fleetNodeData?.[profile.id]?.counts?.members === 'number'
-                                    ? fleetNodeData[profile.id]?.counts?.members
+                                : (typeof fleetNodeData?.[profile.id]?.counts?.people === 'number'
+                                    ? fleetNodeData[profile.id]?.counts?.people
                                     : Array.isArray(fleetNodeData?.[profile.id]?.members)
                                     ? fleetNodeData[profile.id]?.members?.length
                                     : undefined);

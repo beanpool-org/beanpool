@@ -438,6 +438,37 @@ describe('HomeScreen Component', () => {
             expect(onNavigate).toHaveBeenCalledWith('shape', 'review', undefined);
         });
 
+        // Re-walk of 26 Dec 2026, row 8: members less treasuries still held the node's System account, so a node holding only
+        // its owner (with System and the BeanPool treasury it seeds) said "2 members joined". The node's people count says one.
+        it("counts people only: a node holding only its owner, its System account and its treasury has nobody joined", () => {
+            const fresh = { ...read, members: [], counts: { members: 3, treasuries: 1, people: 1, doorMembers: 0, owners: 1, platforms: { ios: 0, android: 0, web: 0, unknown: 3 } } };
+            const { unmount } = render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={fresh as any} diag={diag} shape={baseShape(UNLOCKED)} />);
+            expect(screen.getByTestId('home-action-required')).toHaveTextContent('Core settings not confirmed yet · six settings, about five minutes ›');
+            expect(screen.getByTestId('home-action-required')).not.toHaveTextContent(/members joined/);
+            unmount();
+            // The pages read so far, where the node sent no counts: the same rule over the rows.
+            const rows = { ...read, members: [{ publicKey: 'a'.repeat(64), isTreasury: false }, { publicKey: 'SYSTEM', isTreasury: false }, { publicKey: 'escrow_deal-1', isTreasury: false }, { publicKey: 'e'.repeat(64), isTreasury: true }] };
+            render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={rows as any} diag={diag} shape={baseShape(UNLOCKED)} />);
+            expect(screen.getByTestId('home-action-required')).not.toHaveTextContent(/members joined/);
+        });
+
+        // Deciding review of #3475: in the fleet console Home reads any node in the fleet, and one still on an older image sends
+        // counts without `people`. [the node's counts] → the members figure and its words: never "undefined".
+        const COUNTS: Array<[string, Record<string, unknown>, string, string]> = [
+            ['with people', { members: 5, treasuries: 1, people: 3 }, '3', '3 active sovereign members'],
+            ['without people (an older node)', { members: 5, treasuries: 1 }, '4', '4 active sovereign members'],
+        ];
+        for (const [what, given, figure, words] of COUNTS) {
+            it(`the members figure from counts ${what}: ${figure}, never "undefined"`, () => {
+                const nodeData = { ...read, members: [], counts: { doorMembers: 0, owners: 1, platforms: { ios: 0, android: 0, web: 0, unknown: 0 }, ...given } };
+                render(<HomeScreen {...defaultProps} viewer={OWNER} nodeData={nodeData as any} diag={diag} shape={baseShape(UNLOCKED)} />);
+                const card = screen.getByTestId('home-figure-members');
+                expect(card).toHaveTextContent(figure);
+                expect(card).toHaveTextContent(words);
+                expect(document.body).not.toHaveTextContent(/undefined|NaN/);
+            });
+        }
+
         it('an owner-token viewer is offered it too', () => {
             render(<HomeScreen {...defaultProps} viewer={{ kind: 'token' }} nodeData={read as any} diag={diag} shape={baseShape(UNLOCKED)} />);
             expect(screen.getByRole('button', { name: /Core settings not confirmed yet/ })).toBeInTheDocument();

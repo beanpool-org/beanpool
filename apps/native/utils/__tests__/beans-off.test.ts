@@ -157,7 +157,8 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
 
     it('a profile: no Beans balance card (nor its way into the hidden Ledger), and no figure on a listing', () => {
         const src = read('app/public-profile.tsx');
-        const card = block(src, '{isSelf && balanceInfo && showsBeans && (');
+        // Also only once the standing is read (lineKnown: re-walk of 26 Dec 2026, Also seen 1); still behind showsBeans.
+        const card = block(src, '{isSelf && balanceInfo && balanceInfo.lineKnown !== false && showsBeans && (');
         expect(card).toContain("router.push('/(tabs)/ledger')");
         expect(card).toContain('styles.trustBalance');
         expect(src.split("router.push('/(tabs)/ledger')").length - 1).toBe(1);

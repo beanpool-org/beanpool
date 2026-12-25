@@ -61,6 +61,13 @@ const READERS: Array<[string, string, 'isPersonAccount' | 'personAccountSql', st
         'rows.filter(r => isPersonAccount(r.public_key, r.is_treasury))'],
     ['apps/server/src/routes/community.ts', 'an invite on a restored database: the first person to hang it off', 'isPersonAccount',
         'members.find(m => isPersonAccount(m.publicKey, m.isTreasury))'],
+    // Re-walk of 26 Dec 2026, row 8: the web's People list reads this route, not /api/members, and kept "System".
+    ['apps/server/src/routes/community.ts', "GET /api/community/members: the web's People list, whole and nearest-first", 'isPersonAccount',
+        '.filter(m => isPersonAccount(m.publicKey, m.isTreasury))'],
+    ['apps/server/src/engine/member-wizards.ts', "the removal wizard's gift picker: whom a member's Beans can go to", 'personAccountSql',
+        "AND public_key != ? AND ${personAccountSql()} ORDER BY callsign"],
+    ['apps/server/src/agent/tools.ts', "the assistant's new members this week and this month", 'personAccountSql',
+        "AND ${personAccountSql('m.public_key', 'm.is_treasury')}"],
     ['apps/server/src/engine/member-area.ts', 'nearestPeople: the nearest n people for limit=', 'personAccountSql',
         "const people = `status != 'pruned' AND ${personAccountSql()}`;"],
     ['apps/server/src/state-engine.ts', 'PEOPLE_COUNT_SQL: the member count', 'personAccountSql',
@@ -85,6 +92,11 @@ const READERS: Array<[string, string, 'isPersonAccount' | 'personAccountSql', st
     ['apps/native/utils/db.ts', 'the people a group invite lists', 'isPersonAccount', 'const notPeople = (pk: string) => !isPersonAccount(pk);'],
     // The web.
     ['apps/pwa/src/lib/group-invite.ts', 'the people a group invite lists', 'isPersonAccount', 'const notPeople = (pk: string) => !isPersonAccount(pk);'],
+    ['apps/pwa/src/lib/api.ts', 'getMembers: the whole list People, Message and Send read', 'isPersonAccount',
+        'rows.filter(m => isPersonAccount(m?.publicKey))'],
+    // The owner's console.
+    ['apps/manager/src/components/modules/HomeScreen.tsx', "Home's member count, from the pages read where the node sent none", 'isPersonAccount',
+        "isPersonAccount(m.publicKey ?? m.pubkey ?? '', m.isTreasury)"],
     // The test oracles: each reads the rule, never a copy of it.
     ['apps/server/src/test-members-directory-cost.ts', "the directory's oracle", 'isPersonAccount', '.filter(m => isPersonAccount(m.publicKey, m.isTreasury))'],
     ['apps/server/src/test-members-snapshot.ts', "the snapshot's unshared build", 'isPersonAccount', '.filter(r => isPersonAccount(r.public_key, r.is_treasury))'],
@@ -113,6 +125,8 @@ const OLD_RULE: RegExp[] = [
     /public_key\s*!==?\s*'SYSTEM'/,
     /startsWith\(\s*['"]escrow_['"]\s*\).*(startsWith\(\s*['"]project_['"]|'SYSTEM'|is_?[Tt]reasury)/,
     /'SYSTEM'.*startsWith\(\s*['"]escrow_['"]\s*\)/,
+    // A list of people kept by its treasury flag alone (re-walk of 26 Dec 2026, row 8: GET /api/community/members kept "System").
+    /\.filter\(\s*\w+\s*=>\s*!\s*\w+\.isTreasury\s*\)/,
 ];
 
 // [file, words on the line, why it is not a list or count of people]

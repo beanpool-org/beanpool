@@ -1638,8 +1638,10 @@ export default function PublicProfileScreen() {
                     </View>
                 )}
 
-                {/* Trust summary (self only) — links to the full Ledger */}
-                {isSelf && balanceInfo && showsBeans && (
+                {/* Trust summary (self only) — links to the full Ledger. Only once the standing is read: with none of the node's
+                    figures on this phone yet (getBalance's `lineKnown: false`, a first open) its stand-in names Newcomer and 0 trust
+                    for everyone, so the card waits, as the web's waits for its read (re-walk of 26 Dec 2026, Also seen 1). */}
+                {isSelf && balanceInfo && balanceInfo.lineKnown !== false && showsBeans && (
                     <Pressable accessibilityRole="button" style={styles.trustCard} onPress={() => router.push('/(tabs)/ledger')}>
                         <View style={styles.trustLeft}>
                             <Text style={styles.trustEmoji} allowFontScaling={false}>{balanceInfo.tier?.emoji || '🌱'}</Text>

@@ -7,7 +7,7 @@ import type { CircleCard, CircleDemand, PhotoFocus, ShownFromLine, PinDays, Take
 import { loadIdentity, type BeanPoolIdentity } from './identity';
 import { crossOriginLanguageHeaders, languageHeaders } from './language';
 import type { RepeatPattern, ScopedDecisionList, ScopedEffect, GroupEffect, TourRecord, CommunityCard, UnreadAnswer, JuryTurnout, ServedJury, WaitingVoucherRow } from '@beanpool/core';
-import { POLL_NEXT_START_PATH, pollNextStartMs, readCommunityCard, readKnockForum, readKnockVia, signInsToRefresh, t, type DmLineDisclosure, type KnockForum, type KnockVia } from '@beanpool/core';
+import { POLL_NEXT_START_PATH, isPersonAccount, pollNextStartMs, readCommunityCard, readKnockForum, readKnockVia, signInsToRefresh, t, type DmLineDisclosure, type KnockForum, type KnockVia } from '@beanpool/core';
 import { readGroupInvitations, type GroupInvitations } from '@beanpool/core';
 import { PULSE_KNOWLEDGE_WITH, type PulseKnowledgeCard } from '@beanpool/core';
 import { busyError, isBusyAnswer, isBusyError, waitBeforeRetry, unseenBellNotices, type BellNotice } from '@beanpool/core';
@@ -595,8 +595,11 @@ export async function getListedCommunityByHost(host: string): Promise<HomeCommun
     };
 }
 
+/** The community's people, whole: by the one rule the node reads (core isPersonAccount), as the phone keeps its copy, so the
+ *  web never lists the system account or a wallet with Message and + Add (re-walk of 26 Dec 2026, row 8). */
 export async function getMembers(): Promise<Member[]> {
-    return request('GET', '/api/community/members');
+    const rows: Member[] = await request('GET', '/api/community/members');
+    return Array.isArray(rows) ? rows.filter(m => isPersonAccount(m?.publicKey)) : rows;
 }
 
 /** One of a new account's daily limits, over a rolling 24 hours. `resetsAt`: when the oldest use leaves the window. */

@@ -2,9 +2,9 @@
 slug: the-pulse
 title: O Pulso
 summary: O que seus vizinhos criam e compartilham em outros lugares, em um só feed.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Links criados ou compartilhados por vizinhos em outros lugares, em um só feed. Toque em um para abrir.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## O que é
@@ -16,7 +16,7 @@ Ele também está no **Início**, como o cartão **O Pulso**, quando um vizinho 
 O Pulso reúne o que os membros da sua comunidade publicam em outros sites: vídeos, músicas, blogs, fotos. É uma forma de descobrir o que seus vizinhos criam e fazem.
 
 - **Vizinhos:** publicações dos canais dos membros. Os botões na parte superior escolhem um tema, como Alimentos e cultivo ou Conserto e reúso. **Tudo** mostra tudo.
-- **Aprender** (aplicativo para celular): vídeos sobre como o BeanPool funciona e uma breve reflexão diária. Consulte "A seção Aprender". No aplicativo web, esses itens estão no feed, e **Como funciona** na parte superior mostra apenas eles.
+- **Como funciona:** vídeos sobre como o BeanPool funciona. Consulte "Vídeos de Como funciona". No celular, eles têm uma faixa própria; no aplicativo web, também estão no feed, e **Como funciona** na parte superior mostra apenas eles.
 
 Puxe para baixo para atualizar. No aplicativo web, toque em 🔄 no topo.
 

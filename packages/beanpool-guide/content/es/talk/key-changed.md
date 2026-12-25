@@ -3,7 +3,7 @@ slug: key-changed
 title: Si la clave de un contacto cambió
 summary: Qué significa la línea gris sobre un cambio de clave, cómo comprobar un código de clave con la persona y qué hace Marcar como verificado.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Qué significa
@@ -39,9 +39,9 @@ El código no es secreto. Es seguro leerlo en voz alta.
 
 **Marcar como verificado** hace que tu teléfono te pregunte antes de enviar a una clave nueva de esta persona. Después, la pantalla del código de clave muestra **Verificado ✓**, y también la parte superior del chat, junto a **🔒 Cifrado de extremo a extremo** bajo su nombre.
 
-La marca se guarda solo en este teléfono, para este chat en esta comunidad. La aplicación web no la tiene, y restablecer la memoria de chats de la comunidad (más abajo) la quita.
+La marca es de su clave, y vale en todas las comunidades de este teléfono: cualquier chat con esa misma clave, en cualquiera de tus comunidades, también muestra **Verificado ✓**, sin un segundo toque. Se guarda solo en este teléfono. La aplicación web no la tiene, y restablecer la memoria de chats de una comunidad (más abajo) no la quita.
 
-Para deshacerla, vuelve a abrir **Código de clave**, toca **Quitar verificación** y confirma con **Quitar verificación**.
+Para deshacerla, abre **Código de clave** en un chat con esa persona, toca **Quitar verificación** y confirma con **Quitar verificación**. Eso la deshace para esa clave en todas las comunidades de este teléfono.
 
 ## Si cambia la clave de alguien a quien marcaste como verificado
 
@@ -56,6 +56,8 @@ Si el código no coincide, o no puedes comprobarlo, toca **Ahora no**. No se env
 Si el código no coincide, no continúes. Avísale a la persona y a los administradores de tu comunidad: alguien podría estar intentando leer tus mensajes.
 
 En la pantalla del código de clave, **Quitar verificación** también termina la pausa: el chat sigue con la clave nueva, sin la comprobación.
+
+Si tienes a la misma persona en más de una comunidad, el chat de cada comunidad te pregunta por separado, cuando esa comunidad indica su clave nueva. Una comunidad que todavía indica la clave que comprobaste sigue como antes: la lista de una comunidad nunca pausa un chat en otra.
 
 ## Si la comunidad da una fecha
 
@@ -77,13 +79,13 @@ Si tu teléfono no puede asociar algunos de ellos a ninguna clave, el chat sigue
 
 ## Memoria de chats
 
-Tu teléfono conserva una pequeña memoria para cada comunidad: con qué clave se comunica cada uno de tus chats, a quién marcaste como verificado y qué chats son privados. Se conserva en el teléfono. Permanece en el teléfono al cerrar sesión, por lo que cerrar sesión y volver a entrar no la borra. El teléfono nunca la restablece por su cuenta.
+Tu teléfono conserva una pequeña memoria para cada comunidad: con qué clave se comunica cada uno de tus chats y qué chats son privados. A quién marcaste como verificado se guarda aparte, una sola vez para todas tus comunidades. Se conserva en el teléfono. Permanece en el teléfono al cerrar sesión, por lo que cerrar sesión y volver a entrar no la borra. El teléfono nunca la restablece por su cuenta.
 
 Puedes restablecerla para una comunidad: abre **Ajustes**, toca **Memoria de chats** bajo **CUENTA E IDENTIDAD**, toca **Restablecer** junto a la comunidad, lee la advertencia y toca **Restablecer** nuevamente. La app te dirige aquí únicamente cuando indica que no pudo leer esa memoria y que volver a intentarlo no sirvió de nada.
 
 Tras un restablecimiento, tu teléfono comprueba cada chat de esa comunidad nuevamente desde el principio, a partir de los mensajes que conserva, como hace después de una restauración.
 
-La advertencia dice qué puede cambiar antes de que confirmes. Un chat que estaba en pausa porque su clave cambió puede abrirse con la clave nueva. Un chat privado que había desaparecido de Chat puede regresar como un chat grupal que la comunidad puede leer. Las personas que marcaste como verificadas en esta comunidad vuelven a no estar verificadas. Comprueba el código de clave, o quién está en el chat, antes de enviar nada.
+La advertencia dice qué puede cambiar antes de que confirmes. Un chat que estaba en pausa porque su clave cambió puede abrirse con la clave nueva. Un chat privado que había desaparecido de Chat puede regresar como un chat grupal que la comunidad puede leer. Comprueba el código de clave, o quién está en el chat, antes de enviar nada. Las personas que marcaste como verificadas siguen verificadas.
 
 Esto ocurre en la app del teléfono. La aplicación web no tiene memoria de chats.
 

@@ -3,7 +3,7 @@ slug: commons-fund
 title: Bienes comunes
 summary: Los frijoles compartidos de tu comunidad: de dónde vienen y cómo se usan.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 8c87826df2ea323a
+source-hash: 416fee7816ac0759
 ---
 
 ## Qué es
@@ -13,8 +13,8 @@ Los **Bienes comunes** son el fondo compartido de frijoles de tu comunidad. Pert
 Los frijoles llegan aquí desde:
 
 - la comisión de mercado del 1.5% en cada intercambio completado;
-- la comisión de circulación sobre saldos grandes. Consulta "La comisión de circulación".
-- los miembros que pagan ellos mismos, con **Pagar a Bienes comunes** en el **Registro**. Un miembro que reembolsa una deuda a los Bienes comunes introduce el código de reembolso que un administrador compartió, y el pago se descuenta de la deuda de inmediato.
+- la comisión de circulación sobre saldos grandes. Consulta "La cuota de circulación".
+- los miembros que pagan ellos mismos, con **Pagar a Bienes comunes** en la pestaña **Billetera** del **Registro**. Un miembro que reembolsa una deuda a los Bienes comunes introduce el código de reembolso que un administrador compartió, y el pago se descuenta de la deuda de inmediato.
 
 ## Cómo verlo
 
@@ -26,6 +26,6 @@ Los emprendimientos, incluidos aquellos que funcionan para los Bienes comunes, e
 
 Los frijoles de los Bienes comunes se gastan mediante una Decisión comunitaria: una subvención para un emprendimiento, una ayuda por dificultades para un miembro o la condonación de una deuda. Consulta "Proponer una Decisión". Las Decisiones sobre los frijoles de los Bienes comunes se cuentan con créditos de voz, procedentes de intercambios completados.
 
-Los Bienes comunes también cubren la deuda de un miembro cuando se va o es eliminado. Consulta "Dejar o eliminar tu cuenta".
+Los Bienes comunes también cubren la deuda de un miembro cuando se va o es removido. Consulta "Salir o eliminar tu cuenta".
 
 Unos pocos ajustes pequeños no necesitan una Decisión. Dos ejemplos son el reembolso de una comisión cuando se anula una compra entre comunidades y un propietario que liquida la cuenta de un trato cancelado.

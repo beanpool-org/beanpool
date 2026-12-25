@@ -4,14 +4,14 @@ title: Votre zone
 summary: La zone approximative utilisée par la communauté globale pour afficher les annonces proches, et comment la modifier ou l'effacer.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: La zone approximative servant à afficher les annonces près de chez vous. Modifiez-la ou effacez-la ici ; ce n'est jamais votre adresse exacte.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## Ce qu'est votre zone
 
-Sur la communauté globale, votre zone correspond approximativement à votre situation géographique : environ 10 km autour d'une ville ou d'un point, jamais votre adresse exacte. La communauté globale l'utilise pour vous présenter les offres à proximité : les 500 annonces les plus proches dans un rayon de 250 km. Le Marché les liste ensuite des plus récentes aux plus anciennes, chacune avec son éloignement. Voir « Plus d'une communauté ».
+Sur la communauté globale, votre zone correspond approximativement à l'endroit où vous êtes : environ 10 km autour d'une ville ou d'un point, jamais votre emplacement exact. La communauté globale l'utilise pour vous présenter ce qui est proposé près de chez vous : les 500 annonces les plus proches dans un rayon de 250 km. Le Marché les liste ensuite des plus récentes aux plus anciennes, chacune avec sa distance. Voir « Plusieurs communautés ».
 
-Vous la renseignez lors de votre inscription, à l'étape **Où êtes-vous à peu près ?**, que vous pouvez passer avec **Ignorer pour l'instant**. Vous pouvez la modifier ou l'effacer à tout moment. Elle est rattachée à votre compte dans la communauté globale, votre téléphone et l'application web utilisent donc la même.
+Vous la renseignez lors de votre inscription, à l'étape **Où êtes-vous à peu près ?**, que vous pouvez passer avec **Ignorer pour l'instant**. Vous pouvez la modifier ou l'effacer à tout moment. Elle est rattachée à votre compte dans la communauté globale, votre téléphone et l'application web utilisent donc la même.
 
 Vos autres communautés ne la demandent pas. Une communauté dont le serveur est configuré pour fonctionner de la même façon affiche également **Votre zone** dans ses Paramètres.
 
@@ -19,12 +19,13 @@ Vos autres communautés ne la demandent pas. Une communauté dont le serveur est
 
 - Ouvrez les Paramètres : touchez le bouton des curseurs en haut à droite de l'écran (sur un écran d'ordinateur large, l'engrenage dans la barre latérale gauche).
 - Sous **Paramètres de l'application**, touchez **Votre zone**. Sur le téléphone, elle se trouve juste en dessous de **Localisation**.
+- Vous pouvez aussi y accéder depuis **Membres** → **Communauté** quand aucune zone n'est définie, en touchant **Définissez votre zone**.
 
-Elle indique **Environ 10 km autour de** suivi de la ville que vous avez saisie, ou deux coordonnées si vous avez utilisé votre position, ou encore **Non définie**. Le nom de la ville n'est conservé que sur le téléphone ou dans le navigateur où vous l'avez saisi ; ailleurs, vous voyez donc les deux coordonnées. Si l'application ne parvient pas à joindre la communauté, la ligne indique **Impossible de vérifier pour le moment.**
+Elle indique **Environ 10 km autour de** suivi de la ville que vous avez saisie, ou deux coordonnées si vous avez utilisé votre position, ou encore **Non définie**. Le nom de la ville n'est conservé que sur le téléphone ou dans le navigateur où vous l'avez saisi ; ailleurs, vous voyez donc les deux coordonnées. Si l'application ne parvient pas à joindre la communauté, la ligne indique **Impossible de vérifier pour le moment**.
 
 ## La modifier
 
-- Dans **Votre zone**, sous **Où êtes-vous à peu près ?**, touchez **Utiliser ma position**, ou **Saisissez une ville ou un quartier** et choisissez votre ville dans la liste.
+- Dans **Votre zone**, sous **Où êtes-vous à peu près ?**, touchez **Utiliser ma position**, ou **Saisissez une ville ou un quartier** et choisissez votre ville dans la liste.
 - Dès qu'elle est enregistrée, vous revenez dans les Paramètres.
 - **Annuler** (dans un navigateur, **← Retour aux Paramètres**) laisse la valeur telle quelle.
 

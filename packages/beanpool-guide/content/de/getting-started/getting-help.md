@@ -3,7 +3,7 @@ slug: getting-help
 title: Hilfe erhalten
 summary: Wo du nachsehen kannst, wenn du nicht weiterkommst, und wen du fragen kannst.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: c2f55bbef94860d8
+source-hash: 2a475cab42cf4dfd
 ---
 
 ## Nachschlagen
@@ -20,7 +20,7 @@ source-hash: c2f55bbef94860d8
 - **Noch keine Community:** Tritt der globalen Community bei und frage dort: Menschen von überall her und ein Weg, um eine Community in deiner Nähe zu finden. Auf einem Smartphone öffnet beanpool.org/global die BeanPool-App direkt an diesem Einstieg, oder deinen App Store, falls du die App noch nicht hast. Siehe „BeanPool beitreten“.
 - **Über die App selbst:** Besuche beanpool.org. Du kannst dies über die **Einstellungen** unter **BeanPool** öffnen.
 - **Selbst eine Community betreiben:** Die Eigentümer und Admins, die den Server einer Community betreiben, haben ihr eigenes Handbuch in den Einstellungen dieses Servers: Melde dich an und drücke in der Seitenleiste auf **Manual: running your community**.
-- **In die Einstellungen gelangen:** Eigentümer und Admins sehen **Community-Admin** in den **Einstellungen** der Smartphone-App. **Verwalten** und der Name deiner Community öffnet ihre Einstellungen auf dem Smartphone. Ein Moderator sieht **Community-Moderation**, mit **Moderieren** und dem Namen der Community, was die Meldungen öffnet. Öffne auf einem Computer die Einstellungen in einem Webbrowser und wähle **Mit deinem Telefon anmelden**, tippe dann in der App auf **Diese Community von einem Computer aus verwalten** (ein Moderator sieht **Diese Community von einem Computer aus moderieren**; ältere Apps: **Sign in on a computer**) und scanne den Code. Prüfe vor dem Tippen auf **Anmelden**, dass der 6-stellige Code auf dem Telefon mit dem auf dem Computer übereinstimmt. Wenn das Telefon anschließend zwei Ziffern anzeigt, gib diese innerhalb von 30 Sekunden auf dem Computer ein.
+- **In die Einstellungen gelangen:** Eigentümer und Admins sehen **Community-Admin** in den **Einstellungen** der Smartphone-App. **Verwalten** und der Name deiner Community öffnet ihre Einstellungen auf dem Smartphone. Ein Moderator sieht **Community-Moderation**, mit **Moderieren** und dem Namen der Community, was die Meldungen öffnet. Öffne auf einem Computer die Einstellungen in einem Webbrowser und wähle **Mit deinem Telefon anmelden**, tippe dann in der App auf **Diese Community von einem Computer aus verwalten** (ein Moderator sieht **Diese Community von einem Computer aus moderieren**; ältere Apps: **Sign in on a computer**) und scanne den Code. Prüfe vor dem Tippen auf **Anmelden**, dass der 6-stellige Code auf dem Telefon mit dem auf dem Computer übereinstimmt. Das Telefon zeigt dann 6 Ziffern an: Gib sie innerhalb von 30 Sekunden auf dem Computer ein. Du hast einen einzigen Versuch: Ein falscher Code beendet ihn, und der Computer zeigt einen neuen Code zum Scannen. Das dient dem Betrieb des Servers einer Community. Um BeanPool selbst auf einem Computer zu nutzen, öffne die Adresse deiner Community in einem Browser: Siehe „BeanPool im Webbrowser nutzen“.
 
 ## Wenn etwas nicht in Ordnung ist
 

@@ -3,7 +3,7 @@ slug: your-profile
 title: Il tuo profilo
 summary: Il tuo nome, la foto, qualche parola su di te e chi può vedere i tuoi dettagli di contatto.
 related: privacy, trust-badges, joining, people
-source-hash: 7adea0e9b76c043c
+source-hash: 6b9c624f3bd6e64f
 ---
 
 ## Modificare nome, foto o biografia
@@ -13,10 +13,12 @@ source-hash: 7adea0e9b76c043c
 - Modifica ciò che desideri:
 - **Nominativo** è il nome che le persone vedono.
 - **Biografia** sono alcune parole su di te, fino a 200 caratteri.
-- Tocca la foto per modificarla.
+- Tocca la foto per cambiarla: scegli una foto o una delle immagini già pronte. Con una foto, trascinala e pizzicala (o tocca **−** e **+**) finché la parte che vuoi non è nel cerchio, poi tocca **Fine**: quella parte è la tua immagine. **Annulla** mantiene quella che avevi.
 - Tocca **Salva profilo**.
 
-Nell'app web, tocca **Modifica profilo**, cambia la foto con **Fotocamera** o **Galleria**, e tocca **Salva modifiche al profilo**.
+Nell'app web, tocca **Modifica profilo**, cambia la foto con **Fotocamera**, **Galleria** o una delle immagini già pronte, e tocca **Salva modifiche al profilo**. Con una foto, trascinala e ingrandiscila (con il cursore, **−** e **+**, o con due dita) finché la parte che vuoi non è nel cerchio, poi tocca **Fine**. Con una tastiera, i tasti freccia la spostano e + e − regolano lo zoom.
+
+Sul telefono, la tua scheda mostra il tuo nome nella comunità attiva, ad esempio "Il tuo nome in Sydney". Trascina verso il basso per aggiornare il tuo profilo dalla comunità se il tuo nome è stato cambiato su un altro dispositivo.
 
 Puoi anche toccare **Riesegui configurazione** nelle Impostazioni. Ti guida nuovamente attraverso il nome e la foto, la tua posizione approssimativa (sulla comunità globale, nell'app per telefono) e il breve tour su come funziona BeanPool. In un browser web, imposta la tua zona in **Impostazioni**, sotto **La tua zona**.
 
@@ -31,7 +33,7 @@ Sotto **Dettagli di contatto** puoi aggiungere un numero di telefono, un'email o
 Una volta inserito, scegli **Chi può vedere questo?**:
 
 - **Nascosto:** nessuno.
-- **Partner di scambio:** membri con cui hai un accordo. Vale dal momento in cui uno di voi tocca **Accetta Offerta** o **Offriti di soddisfare** sul post dell'altro, anche se l'accordo viene successivamente annullato o rifiutato. Inviare solo fagioli non costituisce un accordo.
+- **Partner di scambio:** membri con cui hai un accordo. Vale dal momento in cui uno di voi tocca **Accetta Offerta** o **Posso farlo io** sul post dell'altro, anche se l'accordo viene successivamente annullato o rifiutato. Inviare solo fagioli non costituisce un accordo.
 - **Amici:** persone che hai aggiunto come amici.
 - **Comunità:** ogni membro della tua comunità.
 

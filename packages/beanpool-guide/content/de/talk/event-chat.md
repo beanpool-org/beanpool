@@ -3,7 +3,7 @@ slug: event-chat
 title: Event-Chat
 summary: Ein Gruppenchat für alle Teilnehmenden und wie er sich von anderen Chats unterscheidet.
 related: events, messages, pin-locations, reporting
-source-hash: 6da207cb35f1e3c7
+source-hash: 470a038ec48801a1
 ---
 
 ## Wer dabei ist
@@ -14,6 +14,7 @@ Jede Veranstaltung hat ihren eigenen Chat. Der Gastgeber und alle, die auf **Dab
 
 - Öffne die Veranstaltung und tippe auf **Mit allen chatten, die kommen**. Wenn es Nachrichten gibt, die du noch nicht gelesen hast, zeigt die Schaltfläche, wie viele, zum Beispiel **3 neu**.
 - Sobald jemand darin geschrieben hat, findest du ihn auch im **Chat** unter **Gruppen**, gekennzeichnet mit 📅 **Veranstaltung**. In der Web-App befindet er sich im Reiter **Chat** bei deinen anderen Chats. Bis dahin steht er nicht in diesen Listen: Öffne ihn über die Veranstaltung.
+- Auf dem Telefon stehen die Event-Chats, die du in den anderen Communitys lesen kannst, denen du darauf beigetreten bist, ebenfalls unter **Gruppen**, jeweils mit dem Namen ihrer Community unter dem der Veranstaltung. Tippe auf einen, um darin zu lesen und zu schreiben: Dein Telefon bleibt, wo es ist, und was du schreibst, geht an diese Community. Du kannst ihn dort stummschalten oder die Veranstaltung den Moderatoren dieser Community melden (tippe auf **⋮**, dann auf **Veranstaltung melden**). Um die Veranstaltung selbst zu öffnen, tippe auf **⋮** und dann auf **Riverside öffnen ›** (mit dem Namen dieser Community). Wenn du nicht mehr hingehst oder der Gastgeber dich nicht hereingelassen hat, steht das im Chat, mit **Riverside öffnen ›** darunter.
 
 Ganz oben zeigt ein angepinnter Kasten den **Hinweis für Teilnehmende** des Gastgebers an, beispielsweise die genaue Adresse. Tippe ganz oben auf den Namen der Veranstaltung (in der Web-App auf **Veranstaltung anzeigen**), um zur Veranstaltung zurückzukehren.
 

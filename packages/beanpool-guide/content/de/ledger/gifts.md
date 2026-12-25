@@ -3,12 +3,12 @@ slug: gifts
 title: Bohnen schenken
 summary: Jemandem Bohnen ohne Gegenleistung senden.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## Bevor du schenken kannst
 
-- Du musst mindestens einen Handel im Markt abgeschlossen haben, wie klein auch immer.
+- Du musst einen Handel im Markt abgeschlossen haben, wie klein auch immer.
 - Du kannst nur Bohnen verschenken, die du besitzt. Ein Geschenk kann dich niemals unter null bringen.
 
 Bis dahin gibt die Schaltfläche an, was fehlt, wie etwa **erfordert 1 Handel** oder **erfordert positives Guthaben**.

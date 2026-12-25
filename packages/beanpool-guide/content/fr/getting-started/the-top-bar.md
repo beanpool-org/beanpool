@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Barre du haut
 summary: Le haricot, les petites icônes signalant ce qui vous attend et les boutons en haut à droite.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: f384da792affb84e
+source-hash: 1ee73b439768b273
 ---
 
 ## Ce qu'elle contient
@@ -14,14 +14,20 @@ Sur le téléphone, la barre en haut de l'écran est identique sur chaque onglet
 - **Les icônes signalant ce qui vous attend :** uniquement tant que quelque chose attend votre action.
 - **L'icône ?, l'icône d'invitation, les Paramètres et votre photo.**
 
-Dans un navigateur web, la barre du haut est plus simple. Elle présente l'état de la connexion sur la gauche, le nom de la page, et votre profil, le **?** et les Paramètres sur la droite. Elle n'a pas de volet haricot, ni d'icônes d'action en attente, ni d'icône d'invitation : les **Invitations** se trouvent sous **Membres**. Les onglets se trouvent le long du bas, ou le long du côté gauche sur un écran large.
+Dans un navigateur web, la barre du haut est plus simple. Elle présente l'état de la connexion sur la gauche, le nom de la page, et votre profil, le **?** et les Paramètres sur la droite. Elle n'a ni volet haricot ni icône d'invitation : les **Invitations** se trouvent sous **Membres**. Les onglets se trouvent le long du bas, ou le long du côté gauche sur un écran large.
+
+L'application web a aussi les icônes de ce qui vous attend, là où elles ont la place :
+
+- **Sur un téléphone :** dans la barre du haut, entre le nom de la page et votre profil. Le nom de la page vient toujours en premier. S'il n'y a pas de place pour toutes les icônes, les dernières se replient dans **•••**. S'il y a de la place pour moins d'une icône, un petit nombre indique combien de choses vous attendent. S'il n'y a pas de place du tout, elles ne s'affichent pas. Touchez **•••** ou le nombre pour toutes les voir.
+- **Sur l'onglet Carte d'un téléphone :** elles ne s'affichent pas, afin de ne jamais couvrir **BeanPool** en haut.
+- **Sur un écran large :** en bas de la barre latérale, au-dessus de l'état de la connexion, du **?** et des Paramètres.
 
 ## Le haricot
 
 Touchez le haricot en haut à gauche pour ouvrir le volet **BeanPool**. Il affiche :
 
 - **Votre communauté :** son nom en haut, et si elle est accessible pour le moment.
-- **Vos communautés :** touchez-en une pour basculer dessus, ou touchez **Ajouter une communauté**. La **Communauté mondiale** est toujours présente parmi elles : sa deuxième ligne indique si vous pouvez la rejoindre.
+- **Vos communautés :** touchez-en une pour basculer dessus, ou touchez **Ajouter une communauté**. Un petit nombre à côté de l'une d'elles indique combien de messages non lus vous y attendent, d'après ce que votre téléphone en sait. La **Communauté mondiale** est toujours présente parmi elles : sa deuxième ligne indique si vous pouvez la rejoindre.
 - **Rechercher dans le guide**, puis **Guides** (comment fonctionne BeanPool, les règles, les questions fréquentes), **Comment utiliser l'application** (ce guide, section par section) et **Le projet BeanPool**, avec les **Nouveautés**.
 - **beanpool.org :** le site web public, avec **Partager** pour l'envoyer à un ami.
 
@@ -37,11 +43,12 @@ Une simple vérification lente ne fait pas virer le point au rouge. Il ne passe 
 
 Entre le haricot et les boutons de droite, de petites icônes apparaissent uniquement tant que quelque chose requiert votre attention. Chacune correspond à une tâche. Touchez-la pour vous y rendre directement.
 
-- **Une poignée de main :** un accord vous attend. Quelqu'un attend que vous acceptiez sa demande, ou un accord dans lequel vous êtes engagé n'est pas encore terminé. S'il n'y en a qu'un, le geste ouvre cet accord. S'il y en a plusieurs, il ouvre **Mes accords**.
+- **Une poignée de main :** un accord vous attend. Quelqu'un a demandé votre annonce et attend votre réponse, ou vos haricots sont retenus en fiducie et attendent que vous les libériez. Elle ne s'affiche pas quand c'est vous qui attendez l'autre personne. S'il n'y en a qu'un, le geste ouvre cet accord. S'il y en a plusieurs, il ouvre **Vos accords**.
 - **Une urne :** un vote auquel vous n'avez pas encore pris part. Le geste ouvre les **Communs**, à **Décider**. Si le premier vote a lieu dans un groupe ou s'il s'agit d'un vote de gestionnaires dans une entreprise, le geste ouvre ce groupe ou cette entreprise à la place. Un vote auquel vous ne pouvez pas encore participer ne compte pas ici, par exemple un vote qui nécessite de conclure un premier échange.
+- **Une enveloppe :** une invitation à rejoindre un groupe vous attend. S'il y a une seule invitation, le geste l'ouvre : ce qu'est le groupe, qui vous invite, et **Rejoindre le groupe**. S'il y en a plusieurs, il ouvre les **Communs**, à **Groupes**, où chacune est marquée **INVITÉ**. L'icône disparaît dès que vous rejoignez le groupe, que vous refusez, ou que le coordinateur reprend l'invitation. Une invitation à un groupe que ses membres ont fermé ne compte pas, et aucune ne compte tant que votre compte est suspendu.
 - **Une bulle de discussion :** un message non lu d'une personne. S'il provient d'une seule personne, le geste ouvre cette discussion. S'il provient de plusieurs personnes, il ouvre **Chat**, à **Messages**, en n'affichant que les messages non lus.
-- **Un groupe de personnes :** de nouveaux messages dans vos groupes, discussions d'entreprises ou échanges d'événements. Les discussions que vous avez mises en sourdine restent discrètes ici. Le geste ouvre la discussion, ou **Chat**, à **Groupes**, s'il y en a plusieurs.
-- **Un bouclier :** réservé aux personnes qui participent à la gestion de votre communauté. Il s'affiche lorsqu'un travail d'administration est en attente, comme un signalement à examiner ou un échange interrompu nécessitant un arbitrage. Le geste vous demande le verrouillage de l'écran de votre téléphone, puis ouvre les paramètres de votre communauté à cette tâche. Si les paramètres de votre communauté utilisent un code de connexion, il vous le demande également.
+- **Un groupe de personnes :** de nouveaux messages dans vos groupes, discussions d'entreprises ou discussions d'événements. Les discussions que vous avez mises en sourdine restent discrètes ici. Le geste ouvre la discussion, ou **Chat**, à **Groupes**, s'il y en a plusieurs.
+- **Un bouclier :** réservé aux personnes qui participent à la gestion de votre communauté (sur le téléphone). Il s'affiche lorsqu'un travail d'administration est en attente, comme un signalement à examiner ou un échange bloqué nécessitant un arbitrage. Le geste vous demande le verrouillage de l'écran de votre téléphone, puis ouvre les paramètres de votre communauté à cette tâche. Si les paramètres de votre communauté utilisent un code de connexion, il vous le demande également. Sur le web, ouvrez directement les paramètres de votre communauté.
 
 Les icônes s'empilent depuis la droite. La plus importante se place à côté de l'icône ?, et conserve sa place tandis que d'autres apparaissent et disparaissent.
 
@@ -83,6 +90,6 @@ Parfois, un bandeau vert apparaît sous la barre du haut :
 
 ## Les onglets
 
-Sous la barre du haut se trouvent les onglets : **Accueil**, **Marché**, **Carte**, **Chat**, **Communs** et **Registre**. Le nom de chaque onglet se trouve au-dessus de son icône. Sur le téléphone, une communauté locale sans haricots n'affiche ni les **Communs** ni le **Registre**. La communauté globale affiche les deux, avec des exemples issus d'une communauté locale. Voir « Haricots et communauté globale ».
+Sous la barre du haut se trouvent les onglets : **Accueil**, **Marché**, **Carte**, **Chat**, **Communs** et **Registre**. Le nom de chaque onglet se trouve au-dessus de son icône. Sur le téléphone, une communauté locale sans haricots n'affiche pas le **Registre**, et masque les **Communs** si les Décisions sont aussi désactivées (avec les Décisions activées, les **Communs** restent pour les Décisions et les groupes). La communauté globale affiche les deux, avec des exemples issus d'une communauté locale. Voir « Haricots et communauté globale ».
 
 Sur une longue page, touchez l'onglet sur lequel vous vous trouvez déjà pour remonter directement tout en haut. Cela fonctionne sur tous les onglets sauf **Carte**.

@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Barra superior
 summary: El frijol, los pequeños íconos que avisan si algo te necesita y los botones arriba a la derecha.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: f384da792affb84e
+source-hash: 1ee73b439768b273
 ---
 
 ## Qué contiene
@@ -14,14 +14,20 @@ En el teléfono, la barra en la parte superior de la pantalla es la misma en cad
 - **Los íconos de "te necesita":** solo mientras algo esté esperando por ti.
 - **El ícono ?, el ícono de invitación, Ajustes y tu foto.**
 
-En un navegador web, la barra superior es más simple. Tiene el estado de la conexión a la izquierda, el nombre de la página, y tu perfil, el **?** y Configuración a la derecha. No tiene panel del frijol, ni íconos de "te necesita" ni ícono de invitación: **Invitaciones** está bajo **Personas**. Las pestañas están en la parte inferior, o en el lateral izquierdo en una pantalla ancha.
+En un navegador web, la barra superior es más simple. Tiene el estado de la conexión a la izquierda, el nombre de la página, y tu perfil, el **?** y Configuración a la derecha. No tiene panel del frijol ni ícono de invitación: **Invitaciones** está en **Personas**. Las pestañas están en la parte inferior, o en el lateral izquierdo en una pantalla ancha.
+
+La app web también tiene los íconos de "te necesita", donde hay espacio para ellos:
+
+- **En un teléfono:** en la barra superior, entre el nombre de la página y tu perfil. El nombre de la página siempre va primero. Donde no hay espacio para todos los íconos, los últimos se agrupan en **•••**. Donde hay espacio para menos de un ícono, un número pequeño muestra cuántas cosas te necesitan. Donde no hay nada de espacio, no se muestran. Toca **•••** o el número para verlos todos.
+- **En la pestaña Mapa en un teléfono:** no se muestran, para que nunca tapen **BeanPool** en la parte superior.
+- **En una pantalla ancha:** en la parte inferior de la barra lateral, encima del estado de la conexión, el **?** y Configuración.
 
 ## El frijol
 
 Toca el frijol en la parte superior izquierda para abrir el panel de **BeanPool**. Muestra:
 
 - **Tu comunidad:** su nombre en la parte superior y si se puede conectar con ella en este momento.
-- **Tus comunidades:** toca una para cambiar a ella, o toca **Añadir una comunidad**. La **Comunidad global** es siempre una de ellas: su segunda línea dice si puedes unirte a ella.
+- **Tus comunidades:** toca una para cambiar a ella, o toca **Añadir una comunidad**. Un número pequeño junto a una muestra cuántos mensajes sin leer esperan allí, según lo que sabe tu teléfono. La **Comunidad global** es siempre una de ellas: su segunda línea dice si puedes unirte a ella.
 - **Buscar en la guía**, luego **Guías** (cómo funciona BeanPool, las reglas, preguntas frecuentes), **Cómo usar la app** (esta guía, sección por sección) y **El proyecto BeanPool**, con **Novedades**.
 - **beanpool.org:** el sitio web público, con **Compartir** para enviárselo a un amigo.
 
@@ -37,11 +43,12 @@ Una sola verificación lenta no pone el punto rojo. Solo se pone rojo después d
 
 Entre el frijol y los botones de la derecha, aparecen pequeños íconos solo mientras algo te necesita. Cada uno representa un tipo de asunto. Tócalo para ir directamente allí.
 
-- **Un apretón de manos:** un trato te está esperando. Alguien espera que aceptes su solicitud, o un trato en el que participas aún no ha terminado. Si hay uno, al tocarlo se abre ese trato. Si hay más, abre **Mis tratos**.
+- **Un apretón de manos:** un trato te está esperando. Alguien pidió tu publicación y espera tu respuesta, o tus frijoles están retenidos en custodia y esperan que los liberes. No se muestra cuando eres tú quien espera a la otra persona. Si hay uno, al tocarlo se abre ese trato. Si hay más, abre **Tus tratos**.
 - **Una urna de votación:** un voto que aún no has emitido. Al tocarlo se abre **Bienes comunes**, en **Decidir**. Si el primer voto es en un grupo o una votación de custodios en un emprendimiento, al tocarlo se abre ese grupo o emprendimiento en su lugar. Un voto que aún no puedes emitir no cuenta aquí, por ejemplo uno que requiere que completes un intercambio primero.
+- **Un sobre:** te invitaron a unirte a un grupo. Si hay una invitación, al tocarlo se abre: qué es el grupo, quién te invitó y **Unirme al grupo**. Si hay más, abre **Bienes comunes**, en **Grupos**, donde cada una está marcada como **INVITADO**. Desaparece cuando te unes, dices que no o quien coordina el grupo retira la invitación. Una invitación a un grupo que sus miembros cerraron no cuenta, y mientras tu cuenta esté suspendida no se cuenta ninguna.
 - **Una burbuja de diálogo:** un mensaje no leído de una persona. Si es de una sola persona, al tocarlo se abre ese chat. Si es de varias personas, abre **Chat**, en **Mensajes**, mostrando solo los no leídos.
 - **Un grupo de personas:** nuevas líneas en tus grupos, chats de emprendimientos o chats de eventos. Los chats que has silenciado permanecen en silencio aquí. Al tocarlo se abre el chat, o **Chat**, en **Grupos**, si hay varios.
-- **Un escudo:** solo para personas que ayudan a administrar tu comunidad. Se muestra mientras hay trabajo administrativo esperando, como un reporte para revisar o un trato estancado que necesita una resolución. Al tocarlo se pide el bloqueo de pantalla de tu teléfono y luego se abren los ajustes de tu comunidad en esa tarea. Si los ajustes de tu comunidad usan un código de inicio de sesión, también lo pide.
+- **Un escudo:** solo para personas que ayudan a administrar tu comunidad (en el teléfono). Se muestra mientras hay trabajo administrativo esperando, como un reporte para revisar o un trato estancado que necesita una resolución. Al tocarlo se pide el bloqueo de pantalla de tu teléfono y luego se abren los ajustes de tu comunidad en esa tarea. Si los ajustes de tu comunidad usan un código de inicio de sesión, también lo pide. En la web, abre directamente los ajustes de tu comunidad.
 
 Los íconos se acumulan desde la derecha. El más importante se ubica junto al ícono ?, y conserva su lugar a medida que otros aparecen y desaparecen.
 
@@ -83,6 +90,6 @@ A veces aparece una barra verde debajo de la barra superior:
 
 ## Las pestañas
 
-Debajo de la barra superior están las pestañas: **Inicio**, **Mercado**, **Mapa**, **Chat**, **Bienes comunes** y **Registro**. El nombre de cada pestaña se encuentra encima de su ícono. En el teléfono, una comunidad local sin frijoles no muestra **Bienes comunes** ni **Registro**. La comunidad global muestra ambas, con ejemplos de una comunidad local. Consulta "Frijoles y la comunidad global".
+Debajo de la barra superior están las pestañas: **Inicio**, **Mercado**, **Mapa**, **Chat**, **Bienes comunes** y **Registro**. El nombre de cada pestaña se encuentra encima de su ícono. En el teléfono, una comunidad local sin frijoles no muestra **Registro**, y oculta **Bienes comunes** si las Decisiones también están desactivadas (con las Decisiones activadas, **Bienes comunes** se mantiene para las Decisiones y los grupos). La comunidad global muestra ambas, con ejemplos de una comunidad local. Consulta "Frijoles y la comunidad global".
 
 En una página larga, toca la pestaña en la que ya estás para volver rápidamente a la parte superior. Esto funciona en todas las pestañas excepto en **Mapa**.

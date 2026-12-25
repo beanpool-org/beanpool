@@ -2,8 +2,8 @@
 slug: faq
 title: Fragen
 summary: Kurze Antworten auf die häufigsten Fragen der Mitglieder.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
-source-hash: 7f3d3c20a35ef66a
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
+source-hash: 6a368d5a9317d6a0
 ---
 
 ## Wer betreibt meine Community?
@@ -24,11 +24,11 @@ Ein Geschenk erfordert zwei Dinge. Du musst einen Handel im Markt abgeschlossen 
 
 ## Warum kann ich nicht unter null ausgeben?
 
-Zwei Dinge bestimmen, wie weit du unter null gehen kannst. Dein durch Handel erworbenes Vertrauen bestimmt das Maximum, das du jemals erreichen könntest. Deine aktiven Angebote bestimmen, wie viel davon du im Moment nutzen darfst. Ohne aktive Angebote kannst du überhaupt nicht unter null gehen. Die meisten Menschen beginnen mit dem Anbieten: Veröffentliche ein Angebot, und wenn jemand es annimmt, verdienst du Bohnen und dein erstes Vertrauen.
+Zwei Dinge bestimmen, wie weit du unter null gehen kannst. Dein Kreditrahmen bestimmt das Maximum, das du jemals erreichen könntest: das Vertrauen, das du dir durch Handel erworben hast, und jeden Kredit, den dir jemand gegeben hat. Deine Angebote bestimmen, wie viel davon du im Moment nutzen darfst: Dein erstes Angebot gibt Kredit, den dir jemand gegeben hat, dauerhaft frei, und deine aktiven Angebote geben frei, was du dir selbst erworben hast. Bis du dein erstes Angebot teilst, kannst du überhaupt nicht unter null gehen. Die meisten Menschen beginnen mit dem Anbieten: Veröffentliche ein Angebot, und wenn jemand es annimmt, verdienst du Bohnen und dein erstes Vertrauen.
 
 ## Mein Abzeichen sagt Verwalter. Warum kann ich so wenig ausgeben?
 
-Dein Abzeichen zeigt dein Vertrauen. Was du im Moment ausgeben kannst, hängt auch davon ab, wie viele aktive Angebote du hast. Abzeichen schalten von sich aus niemals etwas frei.
+Dein Abzeichen zeigt dein Vertrauen. Was du im Moment ausgeben kannst, hängt auch davon ab, wie viele aktive Angebote du hast. Abzeichen schalten niemals etwas frei.
 
 ## Kann ich meine Stimme ändern?
 
@@ -38,9 +38,9 @@ Bei einer Entscheidung oder einer Umfrage: Ja, bis die Abstimmung schließt. Bei
 
 Bei einer Entscheidung zeigt die App nur die Gesamtzahlen und dir deine eigene Stimme. Deine Stimme wird auf dem Server deiner Community gespeichert. Die Eigentümer und Admins, die den Server betreiben, können eine Kopie seiner Dateien anfertigen und deine Stimme dort theoretisch einsehen. Eine Umfrage ist auf dieselbe Weise anonym, es sei denn, die Person, die sie gestartet hat, hat sie zu einer **offenen Abstimmung** gemacht: Dann können Mitglieder sehen, wer was gewählt hat. Die Umfrage gibt vor der Stimmabgabe an, worum es sich handelt.
 
-## Können andere Mitglieder meinen Kontostand sehen?
+## Wer kann meinen Kontostand sehen?
 
-Nein. Andere Mitglieder sehen deinen Kontostand niemals. Auf dem Smartphone sehen sie in einer Community mit Bohnen dein Vertrauensabzeichen und wie viele Handelsgeschäfte du getätigt hast. Ein Handel zeigt nur die beiden beteiligten Personen. Wenn die Community über deinen Ausschluss abstimmt, sehen die stimmberechtigten Mitglieder deinen Kontostand und eventuelle Schulden ausschließlich in dieser Abstimmung. Admins können in bestimmten Fällen mehr sehen, und diese Einsichten werden protokolliert: Siehe „Was die Admins sehen können“.
+Du selbst und in einer Community mit Bohnen die Personen, die Kredit geben: ihre Eigentümer, Admins und Bürgen. Sie sehen deinen Kontostand und deinen Kreditrahmen, damit sie entscheiden können, ob sie dir mehr geben, und jeder Einblick wird protokolliert. Mitglieder, die keinen Kredit geben, sehen deinen Kontostand nicht. Auf dem Smartphone sehen sie in einer Community mit Bohnen dein Vertrauensabzeichen und wie viele Handelsgeschäfte du getätigt hast. Ein Handel zeigt nur die beiden beteiligten Personen. Wenn die Community über deinen Ausschluss abstimmt, sehen die stimmberechtigten Mitglieder deinen Kontostand und eventuelle Schulden ausschließlich in dieser Abstimmung. Admins können in bestimmten Fällen mehr sehen, und diese Einsichten werden protokolliert: Siehe „Was die Admins sehen“.
 
 ## Ich habe mein Telefon verloren. Ist mein Konto weg?
 
@@ -54,15 +54,19 @@ Nein. Eine lokale Community lässt dich mit einer Einladung von einem ihrer Mitg
 
 ## Warum gibt es in der globalen Community keine Bohnen?
 
-Bohnen sind ein Versprechen zwischen Menschen, die man wiederfinden kann. Jeder kann der globalen Community mit 12 Wörtern beitreten, daher kann dort noch niemand füreinander bürgen, wer wer ist. Bohnen, Deals, Betriebe und Entscheidungen leben in lokalen Communitys. Die globale Community zeigt sie anhand einer Beispiel-Community, Example Valley, gekennzeichnet mit **🏘️ Lokale Gemeinschaft**. Siehe „Bohnen und die globale Community“.
+Bohnen sind ein Versprechen zwischen Menschen, die man wiederfinden kann. Jeder kann der globalen Community mit 12 Wörtern beitreten, daher kann dort noch niemand dafür bürgen, wer wer ist. Bohnen, Deals, Betriebe und Entscheidungen leben in lokalen Communitys. Die globale Community zeigt sie anhand einer Beispiel-Community, Example Valley, gekennzeichnet mit **🏘️ Lokale Community**. Siehe „Bohnen & globale Community“.
 
 ## Wie gründe ich eine Community?
 
-Tippe in der App auf **Eine Gemeinschaft gründen**. Eine Community läuft auf ihrem eigenen kleinen Server: Ein ausgedienter Computer zu Hause oder ein gemieteter für wenige Dollar im Monat. Die Software ist kostenlos und die Community benötigt nicht beanpool.org. Siehe „Bohnen und die globale Community“.
+Tippe in der App auf **Eine Community gründen**. Eine Community läuft auf ihrem eigenen kleinen Server: ein ausgedienter Computer zu Hause oder ein gemieteter für wenige Dollar im Monat. Die Software ist kostenlos, und die Community braucht beanpool.org nicht. Siehe „Bohnen & globale Community“.
 
 ## Kann ich mehr als einer Community angehören?
 
 Ja. Auf dem Smartphone kannst du mehrere Communitys speichern und zwischen ihnen wechseln, wobei du in jeder dieselbe Identität nutzt. In der Web-App öffnet sich jede Community unter ihrer eigenen Adresse. Jede Community hat ihre eigenen Bohnen, Regeln und Mitglieder.
+
+## Gibt es eine Desktop-App? Kann ich BeanPool auf einem Computer nutzen?
+
+Es gibt keine Desktop-App. BeanPool auf einem Computer: Öffne die Adresse deiner Community in einem Browser; es ist dasselbe Konto. In der Smartphone-App zeigen die **Einstellungen** die Adresse unter **BeanPool auf einem Computer nutzen**, mit **Kopieren** und **Teilen**. Um dein Konto dorthin zu bringen, tippe in den **Einstellungen** des Smartphones auf **Gerät verknüpfen**. Siehe „BeanPool im Webbrowser nutzen“.
 
 ## Kann ich einer weiteren Community beitreten, der jeder beitreten kann?
 
@@ -78,4 +82,4 @@ Du kannst dein Konto in den Einstellungen löschen. Schließe vorher offene Hand
 
 ## Etwas stimmt nicht oder könnte besser sein. Wem sage ich das?
 
-Bei Problemen mit einer Person oder einem Handel wende dich an die Admins deiner Community. Um einen Beitrag, eine Veranstaltung oder einen Pulse-Beitrag zu melden, tippe auf dessen Flagge **🚩 Melden** (auf dem Smartphone heißt die Schaltfläche eines Beitrags **Beitrag melden**). In der Web-App hat ein Einzel-Chat ebenfalls eine **Melden**-Schaltfläche. Die Admins deiner Community werden benachrichtigt. Wähle **Kinderschutz**, wenn ein Kind gefährdet sein könnte. Siehe „Ein Problem melden“. Für Ideen zur App selbst besuche beanpool.org.
+Bei Problemen mit einer Person oder einem Handel wende dich an die Admins deiner Community. Um einen Beitrag, eine Veranstaltung oder einen Pulse-Beitrag zu melden, tippe auf dessen Flagge **🚩 Melden** (auf dem Smartphone heißt die Schaltfläche eines Beitrags **Beitrag melden**). Tippe in einem Gruppenchat auf eine Nachricht und dann auf die Flagge, um sie zu melden (in der Web-App darunter auf **Melden**). In der Web-App hat ein Einzel-Chat ebenfalls eine Schaltfläche **Melden**. Die Admins deiner Community werden benachrichtigt. Wähle **Kinderschutz**, wenn ein Kind gefährdet sein könnte. Siehe „Ein Problem melden“. Für Ideen zur App selbst besuche beanpool.org.

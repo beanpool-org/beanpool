@@ -3,7 +3,7 @@ slug: bills
 title: Facturas
 summary: Pedirle a alguien que te pague frijoles por algo. Una factura nunca se paga sola: la otra persona decide si pagar. Por ahora, una factura puede ir con una invitación.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: c53eee0e25384e01
+source-hash: 2ec43d1271fd4011
 ---
 
 ## Qué es una factura
@@ -41,7 +41,7 @@ Estas son las reglas que el servidor de tu comunidad aplica a cada factura.
 
 - Pagar mueve los frijoles al instante y para siempre. No se puede deshacer.
 - La comisión comunitaria del 1,5% se descuenta de lo que recibe quien envía, como en cualquier trato. Una factura de 60 frijoles le da a quien envía 59,10, y 0,90 va a los Bienes comunes de tu comunidad.
-- **Una primera factura usa frijoles que tienes.** Si quien envía y tú han terminado un trato en una publicación (pagando cualquiera de los dos), o tienen un trato permanente en marcha, puedes pagar su factura con tu línea de crédito, hasta donde tus Ofertas activas la abran (ver «Tu línea de crédito»). Si no, una factura suya solo puede pagarse con frijoles que tienes: nunca puede dejarte por debajo de cero.
+- **Una primera factura usa frijoles que tienes.** Si quien envía y tú han terminado un trato en una publicación (pagando cualquiera de los dos), o tienen un trato periódico en marcha, puedes pagar su factura con tu línea de crédito, hasta donde esté abierta (ver «Tu línea de crédito»). Si no, una factura suya solo puede pagarse con frijoles que tienes: nunca puede dejarte por debajo de cero.
 - Decir que no es silencioso. A quien envía no se le avisa: su factura figura como «no pagada» hasta que vence.
 - Una factura espera 30 días desde que te llega, y luego vence. Mientras no se pague, quien envía puede retirarla.
 - La aplicación nunca te recuerda una factura. Una factura de alguien a quien nunca has añadido, escrito ni con quien nunca has intercambiado no genera ninguna alerta y no suma a ningún contador.

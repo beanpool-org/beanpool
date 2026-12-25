@@ -3,7 +3,7 @@ slug: bills
 title: Fatture
 summary: Chiedere a qualcuno di pagarti dei fagioli per qualcosa. Una fattura non si paga mai da sola: l'altra persona sceglie se pagare. Per ora, una fattura può accompagnare un invito.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: c53eee0e25384e01
+source-hash: 2ec43d1271fd4011
 ---
 
 ## Che cos'è una fattura
@@ -23,7 +23,7 @@ Per ora, l'unico posto da cui inviare una fattura è un invito: puoi aggiungere 
 ## Aggiungere una fattura a un invito
 
 - Apri **Inviti**: sul telefono, la persona con un più in alto a destra; nella web app, **Persone**, poi **Inviti**. Vedi "Entrare in BeanPool".
-- Sotto la nota (e sotto **Garantisci**, se garantisci per le persone), tocca **Aggiungi una richiesta di pagamento per questa persona (facoltativa)**. Si aprono due caselle: **A cosa serve?** e **Quanti fagioli?**
+- Sotto la nota (e sotto **Garantisci**, se sei garante), tocca **Aggiungi una richiesta di pagamento per questa persona (facoltativa)**. Si aprono due caselle: **Per cosa è?** e **Quanti fagioli?**
 - Sotto c'è scritto quanto riceveresti, ad esempio **Ricevi 59,10 di 60 fagioli: l'1,5% va alla comunità.**, e **La persona sceglie se pagare, una volta entrata. Non viene preso nulla da solo.**
 - Tocca **Genera biglietto** (nella web app, **Genera nuovo invito**). La fattura accompagna l'invito solo finché la sezione a comparsa è aperta: chiudila e l'invito parte senza fattura. Quello che hai scritto resta, nel caso la riaprissi.
 - Una fattura per invito. Una fattura non può andare su un biglietto creato senza connessione. Se non torna nessuna risposta, l'app dice che non si sa se l'invito sia stato creato, e **Riprova con la stessa fattura quando sei online: se è stato creato, riceverai quell'invito, non un secondo.**
@@ -41,7 +41,7 @@ Queste sono le regole che il server della tua comunità applica a ogni fattura.
 
 - Pagare sposta i fagioli subito e per sempre. Non si può annullare.
 - La commissione comunitaria dell'1,5% viene tolta da ciò che riceve chi ha inviato, come in qualsiasi accordo. Una fattura da 60 fagioli ne dà 59,10 a chi l'ha inviata, e 0,90 vanno ai Beni comuni della tua comunità.
-- **Una prima fattura usa fagioli che possiedi.** Se tu e chi l'ha inviata avete concluso un accordo su un annuncio (pagando l'uno o l'altra), oppure avete un accordo permanente in corso, puoi pagare la sua fattura con la tua linea di credito, fin dove la aprono le tue Offerte attive (vedi "Linea di credito"). Altrimenti, una fattura di quella persona può essere pagata solo con fagioli che possiedi: non può mai portarti sotto zero.
+- **Una prima fattura usa fagioli che possiedi.** Se tu e chi l'ha inviata avete concluso un accordo su un annuncio (non importa chi dei due abbia pagato), oppure avete un accordo ricorrente in corso, puoi pagare la sua fattura con la tua linea di credito, fin dove è aperta (vedi "Linea di credito"). Altrimenti, una fattura di quella persona può essere pagata solo con fagioli che possiedi: non può mai portarti sotto zero.
 - Dire no è silenzioso. Chi ha inviato non viene avvisato: la sua fattura risulta "non pagata" finché non scade.
 - Una fattura aspetta 30 giorni da quando ti arriva, poi scade. Finché non è pagata, chi l'ha inviata può ritirarla.
 - L'app non ti ricorda mai una fattura. Una fattura di qualcuno che non hai mai aggiunto, a cui non hai mai scritto e con cui non hai mai scambiato non genera nessun avviso e non aumenta nessun conteggio.

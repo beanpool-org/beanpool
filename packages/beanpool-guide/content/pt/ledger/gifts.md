@@ -3,7 +3,7 @@ slug: gifts
 title: Enviar um presente
 summary: Envie feijões para alguém, sem nenhuma troca envolvida.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## Antes de poder enviar

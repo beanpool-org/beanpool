@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Fagioli e comunità globale
 summary: A cosa serve la comunità globale, una comunità tra tante, e cosa vi trovi: il contrassegno 🏘️ Comunità, la comunità d'esempio Example Valley, perché i fagioli attendono lì e come trovare o avviare una comunità locale.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: fc6f598d1fa0bb26
+source-hash: 55de617338c84bd8
 ---
 
 ## A cosa serve la comunità globale
@@ -55,7 +55,7 @@ Le schermate con il contrassegno mostrano **Valle di Esempio**: una comunità im
 
 - **Mastro:** un membro di esempio con 85 fagioli, margine di spesa fino a −200, un badge di fiducia e alcuni scambi recenti, come pane, un'ora di giardinaggio e alcune piantine.
 - **Beni comuni:** il Forno della Valle di Esempio, un'impresa gestita dai suoi membri, e una Decisione: un'area per il compostaggio, pagata con i fagioli condivisi dei Beni comuni.
-- **I miei accordi,** nel Mercato: tre accordi di esempio: uno in attesa della tua risposta, uno con i fagioli custoditi al sicuro e uno completato.
+- **I tuoi accordi,** nel Mercato: tre accordi di esempio: uno in attesa di te, uno con i fagioli custoditi al sicuro e uno completato.
 
 Nessuno in Valle di Esempio ha un nome reale. Vedi "un vicino", "i Beni comuni" o "il Forno della Valle di Esempio". Nulla di tutto questo è reale e nulla ti appartiene.
 
@@ -88,12 +88,14 @@ Una comunità locale opera su un proprio piccolo server, gestito da qualcuno del
 - **Cosa costa:** un computer di riserva che resta acceso a casa, oppure un piccolo server noleggiato per pochi euro al mese. Il software è gratuito.
 - **Chi la gestisce:** tu, sulla tua macchina o su quella noleggiata. Non ha bisogno di beanpool.org: può avere un proprio indirizzo web.
 - **Cosa ti assumi:** le segnalazioni dei tuoi membri arrivano a te. Il backup dei dati della comunità spetta a te, con un codice di recupero. Mantieni due proprietari e tieni il server acceso e aggiornato.
-- **Cosa non vedi mai:** le chat dei tuoi membri con una singola persona. Sono protette in modo che il server non possa leggerle.
+- **Cosa non vedi mai:** le chat dei tuoi membri con una singola persona. Sono protette in modo che il server non possa leggerle. L'unica eccezione: un membro che segnala un messaggio ti consegna quel messaggio.
 - **Quanto tempo serve:** circa mezz'ora, per chiunque sia in grado di seguire una ricetta.
+
+Se altre persone vicino a te sono disposte ad aiutare, la scheda **Trova la tua comunità** della Home dice quante sono, quando sono almeno 3, e una cerchia di zona vi mette in contatto: vedi "Trovare una comunità vicina".
 
 Per iniziare, tocca **Avvia una comunità** in qualsiasi pannello **Perché si trova in una comunità locale** oppure, sul telefono, sulla scheda **Trova la tua comunità** della Home. Mostra tre modi per gestirne una: un computer di riserva a casa, un piccolo server noleggiato o chiedere aiuto sulla comunità globale. **Copia i dettagli della mia comunità** copia il nome della tua comunità, il luogo e come le persone possono contattarti, da incollare nelle impostazioni del tuo nuovo server.
 
-I passaggi si trovano in "Configurazione iniziale", nella guida per chi gestisce una comunità, su beanpool.org. Quando il tuo server è attivo, ne prendi possesso con il tuo telefono: inquadra con la fotocamera del telefono il codice QR mostrato dal server, oppure in BeanPool tocca **Configura un nuovo server per la comunità** (in **Trova una comunità** o **Avvia una comunità**), poi **Scansiona il codice**. Impostazioni ti aiuta quindi a dare un nome alla tua comunità, ad aggiungere un secondo proprietario e a creare i tuoi primi inviti. Imposta anche la posizione della tua comunità in Impostazioni, così che le persone vicine a te possano trovarla.
+I passaggi si trovano in "Configurazione iniziale", nella guida per chi gestisce una comunità, su beanpool.org. Quando il tuo server è attivo, ne prendi possesso con il tuo telefono: inquadra con la fotocamera del telefono il codice QR mostrato dal server, oppure in BeanPool tocca il fagiolo in alto, poi **Configura un nuovo server per la comunità**, poi **Scansiona il codice**. Su un telefono che non ha ancora un account, tocca **Altri modi per entrare** › nella prima schermata, poi **Rivendica un server che hai installato**. Poi apri Impostazioni: conferma le impostazioni di base della tua comunità, crea un codice di recupero, aggiungi un secondo proprietario e invita i tuoi primi membri. Imposta anche la posizione della tua comunità in Impostazioni, così che le persone vicine a te possano trovarla.
 
 ## Unirsi a una comunità vicina
 

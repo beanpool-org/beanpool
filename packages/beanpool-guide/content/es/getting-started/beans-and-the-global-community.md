@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Frijoles y la comunidad global
 summary: Para qué sirve la comunidad global, una entre muchas, y qué ves allí: el marcador 🏘️ Comunidad local, la comunidad de muestra Example Valley, por qué los frijoles esperan allí y cómo iniciar o buscar una comunidad local.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: fc6f598d1fa0bb26
+source-hash: 55de617338c84bd8
 ---
 
 ## Para qué sirve la comunidad global
@@ -55,7 +55,7 @@ Las pantallas con el marcador muestran **Valle de Ejemplo**: una comunidad ficti
 
 - **Registro:** un miembro de ejemplo con 85 frijoles, margen para gastar hasta −200, una insignia de confianza y algunos intercambios recientes, como pan, una hora de jardinería y algunos plantines.
 - **Bienes comunes:** Example Valley Bakery, un emprendimiento que sus miembros custodian, y una Decisión: un área de compostaje, pagada con los frijoles compartidos de Bienes comunes.
-- **Mis tratos,** en el Mercado: tres tratos de ejemplo: uno esperando por ti, uno con los frijoles retenidos de forma segura y uno completado.
+- **Tus tratos,** en el Mercado: tres tratos de ejemplo: uno esperando por ti, uno con los frijoles retenidos de forma segura y uno completado.
 
 Nadie en Example Valley tiene nombre propio. Verás "un vecino", "Bienes comunes" o "Panadería de Valle de Ejemplo". Nada de esto es real ni te pertenece.
 
@@ -88,12 +88,14 @@ Una comunidad local funciona en su propio servidor pequeño, administrado por al
 - **Lo que cuesta:** una computadora de repuesto que permanezca encendida en casa, o un pequeño servidor alquilado por unos pocos dólares al mes. El software es gratuito.
 - **Quién la administra:** tú, en tu propia máquina o en la que alquiles. No necesita beanpool.org: puede tener su propia dirección web.
 - **De qué te haces cargo:** los reportes de tus miembros llegan a ti. Los datos de la comunidad te corresponden a ti para respaldarlos, con un código de recuperación. Mantén dos propietarios y mantén el servidor encendido y actualizado.
-- **Lo que nunca ves:** los chats de tus miembros con otra persona. Están cifrados para que el servidor no pueda leerlos.
+- **Lo que nunca ves:** los chats de tus miembros con otra persona. Están cifrados para que el servidor no pueda leerlos. La única excepción: un miembro que reporta un mensaje te entrega ese mensaje.
 - **Cuánto tiempo toma:** aproximadamente media hora, para alguien que pueda seguir instrucciones paso a paso.
+
+Si otras personas cerca de ti ayudarían, la tarjeta **Encuentra tu comunidad** de Inicio dice cuántas, cuando son 3 o más, y un círculo de la zona los pone en contacto: consulta "Buscar una comunidad cerca".
 
 Para comenzar, toca **Crear una comunidad** en cualquier panel de **Por qué esto vive en una comunidad local** o, en el teléfono, en la tarjeta **Encuentra tu comunidad** de Inicio. Muestra tres formas de gestionar una: una computadora de repuesto en casa, un pequeño servidor alquilado o pedir ayuda en la comunidad global. **Copiar los detalles de mi comunidad** copia el nombre de tu comunidad, la ubicación y cómo comunicarse contigo, para pegarlos en los ajustes de tu nuevo servidor.
 
-Los pasos se encuentran en "Primeros pasos", en la guía para administradores de una comunidad, en beanpool.org. Cuando tu servidor esté activo, lo vinculas con tu teléfono: apunta la cámara del teléfono al código QR que muestra tu servidor, o en BeanPool toca **Configurar un nuevo servidor comunitario** (en **Buscar una comunidad** o **Crear una comunidad**), luego **Escanear el código**. Luego, Ajustes te ayuda a nombrar tu comunidad, añadir un segundo propietario y crear tus primeras invitaciones. Configura también la ubicación de tu comunidad en Ajustes para que las personas cercanas a ti puedan encontrarla.
+Los pasos están en "Primeros pasos", en la guía para quienes administran una comunidad, en beanpool.org. Cuando tu servidor esté activo, lo reclamas con tu teléfono: apunta la cámara del teléfono al código QR que muestra tu servidor, o en BeanPool toca el frijol en la parte superior, luego **Configurar un nuevo servidor comunitario** y luego **Escanear el código**. En un teléfono que aún no tiene cuenta, toca **Más formas de entrar ›** en la primera pantalla y luego **Reclamar un servidor que instalaste**. Después abre Ajustes: confirma los ajustes básicos de tu comunidad, crea un código de recuperación, añade un segundo propietario e invita a tus primeros miembros. Configura también la ubicación de tu comunidad en Ajustes para que las personas cercanas a ti puedan encontrarla.
 
 ## Unirte a una cerca de ti
 

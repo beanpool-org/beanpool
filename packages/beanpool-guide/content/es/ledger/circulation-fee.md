@@ -3,7 +3,7 @@ slug: circulation-fee
 title: La cuota de circulación
 summary: Una pequeña cuota mensual sobre saldos altos para que los frijoles circulen. Los primeros 200 están exentos.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: ca0e05542371d98d
+source-hash: f4415523bd1ca68b
 ---
 
 ## Por qué
@@ -12,7 +12,7 @@ Los frijoles son para usarse, no para acumularse. Una pequeña cuota sobre saldo
 
 ## Cuánto
 
-Solo los frijoles que **tienes** por encima de 200 pagan. Cada tramo de tu saldo paga su propia tasa por mes:
+Solo pagan los frijoles que **tienes** por encima de 200. Cada tramo de tu saldo paga su propia tasa por mes:
 
 - los primeros 200: nada;
 - de 200 a 500: 1%;
@@ -26,12 +26,12 @@ Por ejemplo, tener 600 frijoles durante un mes cuesta unos 4.5 frijoles: nada so
 
 ## Cuándo
 
-La cuota se acumula día a día y se cobra poco a poco cada vez que vuelves a usar tu cuenta. No pierdes una suma global en un solo día.
+La cuota se acumula día a día y se cobra poco a poco, cada vez que vuelve a usarse tu cuenta. No pierdes una suma grande en un solo día.
 
 ## Cómo verla
 
 En el **Registro**, la tarjeta de la parte superior marca **+200** en su barra: **empieza la cuota mensual**. Cuando tienes más de 200, la tarjeta lo dice, por ejemplo "400 de tus frijoles están por encima de 200. Una pequeña cuota mensual sobre ellos va a los Bienes comunes: unos 4.50 este mes." Toca la tarjeta para ver **Tus frijoles y tu línea de crédito**: su parte **Las dos cuotas** da cada tasa.
 
-En el **Registro**, **Billetera**, el cuadro **Circulación comunitaria** muestra aproximadamente cuánto pagarás este mes. Solo se muestra cuando tienes frijoles. Por encima de 1,000 frijoles se vuelve ámbar. En el teléfono también sugiere gastar parte de ellos, y puedes tocarlo para ver **Circulación del sistema**, que explica la cuota.
+En **Billetera**, el recuadro **Circulación de la comunidad** muestra aproximadamente cuánto pagarás este mes. Solo se muestra cuando tienes frijoles. Por encima de 1,000 frijoles se vuelve ámbar. En el teléfono también sugiere gastar parte de ellos, y puedes tocarlo para ver **Circulación del sistema**, que explica la cuota.
 
 El Modo vacaciones no pausa la cuota.

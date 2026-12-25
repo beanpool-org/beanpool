@@ -3,16 +3,16 @@ slug: circulation-fee
 title: Tassa di circolazione
 summary: Una piccola quota mensile sui saldi elevati per far circolare i fagioli. I primi 200 sono esenti.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: ca0e05542371d98d
+source-hash: f4415523bd1ca68b
 ---
 
 ## Perché esiste
 
-I fagioli servono per essere usati, non per essere accumulati. Una piccola quota sui saldi elevati li mantiene in movimento nella comunità. Va ai Beni comuni, a beneficio di tutti.
+I fagioli servono per essere usati, non per essere accumulati. Una piccola commissione sui saldi elevati li mantiene in movimento nella comunità. Va ai Beni comuni, a beneficio di tutti.
 
 ## Quanto costa
 
-Pagano solo i fagioli in tuo **possesso** oltre i 200. Ogni fascia del tuo saldo paga la propria aliquota al mese:
+Pagano solo i fagioli in tuo **possesso** oltre i 200. Ogni fascia del tuo saldo paga la propria aliquota, al mese:
 
 - i primi 200: nulla;
 - da 200 a 500: 1%;
@@ -32,6 +32,6 @@ La commissione si accumula giorno per giorno e viene prelevata poco alla volta, 
 
 Nel **Mastro**, la scheda in alto segna **+200** sulla sua barra: **inizia la commissione mensile**. Quando possiedi più di 200 fagioli, la scheda lo dice, ad esempio "400 dei tuoi fagioli sono oltre 200. Una piccola commissione mensile su di essi va ai Beni comuni: circa 4,50 questo mese." Tocca la scheda per aprire **I tuoi fagioli e la tua linea di credito**: la sua parte **Le due commissioni** dà ogni aliquota.
 
-Nel **Mastro**, su **Portafoglio**, il riquadro **Circolazione nella comunità** mostra approssimativamente quanto pagherai questo mese. Compare solo quando possiedi fagioli. Oltre i 1.000 fagioli diventa ambra. Sul telefono suggerisce anche di spenderne un po', e puoi toccarlo per visualizzare **Circolazione del sistema**, che spiega la commissione.
+In **Portafoglio**, il riquadro **Circolazione nella comunità** mostra approssimativamente quanto pagherai questo mese. Compare solo quando possiedi fagioli. Oltre i 1.000 fagioli diventa ambra. Sul telefono suggerisce anche di spenderne un po', e puoi toccarlo per visualizzare **Circolazione del sistema**, che spiega la commissione.
 
 La Modalità vacanza non sospende la commissione.

@@ -1492,7 +1492,7 @@
   "That purchase could not be started. Nothing has been deducted.": "その購入を開始できませんでした。何も差し引かれていません。",
   "This path takes only requests signed by a community's server.": "このパスはコミュニティのサーバーによって署名されたリクエストのみを受け付けます。",
   "An epoch is a whole number": "エポックは整数である必要があります",
-  "Deleting every recovery fragment needs an explicit confirmation.": "すべてのリカバリー断片を削除するには明示的な確認が必要です。",
+  "Deleting every recovery fragment needs an explicit confirmation.": "すべての復元用の断片を削除するには明示的な確認が必要です。",
   "Provider '{provider}' is not connected for this account.": "プロバイダー「{provider}」はこのアカウントに接続されていません。",
   "Please say a little more about yourself: at least {n} characters.": "あなた自身についてもう少し詳しく書いてください：最低{n}文字必要です。",
   "Send { \"on\": true } or { \"on\": false }.": "{ \"on\": true } または { \"on\": false } を送信してください。",

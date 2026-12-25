@@ -1,6 +1,6 @@
 ---
 slug: credit-risk
-title: "Credit risk: what it reads"
+title: Credit risk: what it reads
 summary: The one word the owners, admins and vouchers see beside a member's credit line, what it is built from, every reason it can give, and how it can be gamed.
 related: credit-line, what-the-admins-can-see, people, trust-badges, trading-partner-limit
 ---

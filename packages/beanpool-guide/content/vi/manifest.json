@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Số dư, hạn mức tín dụng, quà tặng, huy hiệu tin cậy, hạn mức cho mỗi đối tác và phí lưu thông.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Số dư, hạn mức tín dụng, tín dụng người khác cấp cho bạn, quà tặng, huy hiệu tin cậy, hạn mức cho mỗi đối tác và phí lưu thông.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Bỏ phiếu, tỷ lệ tham gia, bỏ phiếu kín, ai có quyền bỏ phiếu, đình chỉ, xóa thành viên, người quản lý, cùng người triệu tập.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Bỏ phiếu, tỷ lệ tham gia, bỏ phiếu kín, ai có quyền bỏ phiếu, đình chỉ, xóa thành viên, cộng đồng nhỏ, người quản lý, điều hành viên và trưởng ban điều hành.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Đây là Trang chủ: vài thẻ về việc cần bạn và sự việc gần đây. Thêm thẻ ở dưới cùng, hoặc nhấn … để di chuyển hoặc xóa.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Đây là Trang chủ: vài thẻ về việc cần bạn và những gì đang diễn ra gần đây. Thêm thẻ ở dưới cùng, hoặc giữ một thẻ để sắp xếp.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "Cộng đồng toàn cầu miễn phí, với vài giới hạn để duy trì chi phí thấp. Tin đăng được lưu trữ sau 90 ngày kể từ lần đổi cuối. Mỗi tin tối đa 5 ảnh, điện thoại lưu 500 tin gần nhất và bạn có thể theo dõi 3 địa điểm.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "Cộng đồng toàn cầu miễn phí, với các giới hạn giữ chi phí ổn định. Tin đăng được lưu trữ sau 90 ngày kể từ lần đổi cuối, ảnh sự kiện bị xóa một tuần sau khi kết thúc, thăm dò rời bảng một tuần sau khi đóng. Tối đa 5 ảnh mỗi tin, 500 tin gần nhất trên điện thoại, theo dõi 3 nơi.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Đăng thứ bạn có thể làm hoặc trao tặng, hoặc thứ bạn đang tìm kiếm.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Đăng thứ bạn sẽ trao hoặc làm cho người khác, hoặc thứ bạn đang tìm kiếm.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
         "text": "Giao dịch",
-        "sourceHash": "bfad6bb30e1876c5"
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Một nơi cho mọi giao dịch bạn tham gia, mọi tin bạn đã đăng và các giao dịch trước đây.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Tìm thành viên trong cộng đồng, kết bạn và bảo lãnh cho một người.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Tìm thành viên trong cộng đồng, kết bạn, và nếu bạn cấp tín dụng, xem hạn mức tín dụng của mọi người và bảo lãnh cho một người.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "Thành viên cộng đồng và bạn bè của bạn. Nhấn vào ai đó để xem hồ sơ, hoặc nhấn 💬 bên cạnh một thành viên để nhắn tin cho họ.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Bạn có bao nhiêu đậu, số lượng đang bị giữ, cùng mọi giao dịch và quà tặng.",
-        "sourceHash": "61df521108b36035"
+        "text": "Bạn có bao nhiêu đậu, số đang bị giữ, mọi giao dịch và quà tặng, và ai có thể thấy số dư của bạn.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "Đậu của bạn: số hiện có, số đang giữ trong giao dịch, mọi trao đổi và quà tặng. Ai cũng bắt đầu từ số 0.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "Trong cộng đồng có danh sách tên: thông tin về bạn, ai có thể đọc, máy chủ lưu những gì và ý nghĩa của việc được xác nhận.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Ai có thể thấy số dư và hạn mức tín dụng của bạn, và mỗi lần xem đều được ghi lại. Trong cộng đồng có quản trị viên giữ danh sách tên: danh sách ghi gì về bạn, ai có thể đọc, và được xác nhận nghĩa là gì.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Giao diện sáng tối",
-        "sourceHash": "596443341c105af1"
+        "text": "Cổ điển, Sáng và Tối",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "Ứng dụng điện thoại khởi đầu ở giao diện sáng và web ở giao diện tối. Bạn có thể đổi hoặc theo thiết bị.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "Chọn giao diện của BeanPool trên điện thoại hoặc trình duyệt. Mặc định là Cổ điển. Bạn có thể đổi, hoặc theo thiết bị.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Đặt ứng dụng ở chế độ sáng hoặc tối, hoặc theo cài đặt điện thoại.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Chọn Cổ điển, Sáng hoặc Tối, hoặc theo điện thoại của bạn.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Các Chia sẻ của bạn dưới một cái tên. Đặt tên, cho biết đó là loại gì, tạm đóng hoặc đóng hẳn.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Các Chia sẻ của bạn dưới một cái tên. Đặt tên, chọn danh mục, thêm ảnh bìa, tạm đóng hoặc đóng hẳn.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Tìm hiểu, kệ sách của cộng đồng bạn về những điều đáng biết: tìm một trang, đề xuất một trang, giữ cho trang luôn đúng, và cách chủ sở hữu hoặc quản trị viên kiểm tra từng trang.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "Cộng đồng này hoạt động thế nào",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "Quy tắc và cài đặt của cộng đồng bạn: ai có thể tham gia, đậu, quyết định, yêu cầu nhắn tin và an toàn.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Trang này giải thích các cài đặt trên thẻ cộng đồng của bạn: cách tham gia, đậu, yêu cầu nhắn tin, bỏ phiếu và quy tắc an toàn.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "Ở hội trường",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "Nếu internet và mạng điện thoại ngừng, cộng đồng của bạn vẫn có thể tiếp tục từ một máy tính xách tay ở hội trường. Bốn dòng trên áp phích, những gì vẫn hoạt động, người khác trên Wi-Fi của hội trường đọc được gì, bản ghi cũ đến đâu và cách quay về.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Bán nhiều hơn một",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Đặt giá cho mỗi món trong một Chia sẻ, cho biết bạn có bao nhiêu, và thêm giá cho tất cả. Người mua chọn số lượng thế nào, và số đếm thay đổi ra sao khi giao dịch bắt đầu, hoàn tất hoặc bị hủy.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Giao dịch định kỳ",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Trả cho một thứ theo tuần hoặc theo tháng. Mỗi tuần hoặc tháng được trả khi bắt đầu, không giữ lại gì, và một trong hai bên đều có thể dừng.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Cho mượn và mượn",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "Kho dụng cụ giữ những thứ bạn sở hữu và có thể cho mượn, và ai đang giữ chúng. Đăng một món trong Chợ, cho mượn bên ngoài BeanPool, và xem những gì đang được mượn.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "Những thứ bạn sở hữu và có thể cho mượn, và ai đang giữ chúng. Mở từ Dụng cụ trong Commons.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Tín dụng người khác cấp",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Khi ai đó cấp hạn mức cho bạn, bạn mở được hạn mức đó ngay khi đăng Chia sẻ đầu tiên. Chia sẻ nào cũng tính, nhỏ cũng được. Sau đó nó luôn mở.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Rủi ro tín dụng: dựa trên gì",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "Một từ mà chủ sở hữu, quản trị viên và người bảo lãnh thấy bên cạnh hạn mức tín dụng của thành viên: nó được tạo từ đâu, mọi lý do nó có thể đưa ra, và cách người ta có thể lách nó.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

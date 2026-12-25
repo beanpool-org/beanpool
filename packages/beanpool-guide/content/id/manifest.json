@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Saldomu, batas kreditmu, hadiah, lencana, batas per mitra dagang, dan biaya peredaran.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Saldomu, batas kreditmu, kredit dari orang lain, hadiah, lencana percaya, batas per mitra dagang, dan biaya peredaran.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Pemungutan suara, partisipasi, suara rahasia, siapa yang berhak memilih, penangguhan, mengeluarkan anggota, pengurus, serta koordinator dan koordinator utama.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Pemungutan suara, partisipasi, suara rahasia, siapa yang berhak memilih, penangguhan, mengeluarkan anggota, komunitas kecil, pengurus, serta koordinator dan koordinator utama.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Ini Beranda: kartu tentang kebutuhanmu dan acara terdekat. Tambah kartu di bawah, atau ketuk … untuk memindah atau menghapusnya.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Ini Beranda: beberapa kartu tentang hal yang butuh kamu dan apa yang ada di dekatmu. Tambah kartu di bawah, atau tahan kartu untuk mengatur.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "Komunitas global gratis dengan beberapa batasan agar biaya tetap hemat. Kiriman diarsipkan 90 hari setelah perubahan terakhir. Maksimal 5 foto, ponsel menyimpan 500 kiriman terdekat, dan kamu bisa memantau 3 tempat.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "Komunitas global gratis, dengan batasan agar biaya tetap datar. Kiriman diarsipkan 90 hari setelah terakhir diubah, foto acara hilang seminggu setelah selesai, jajak pendapat lepas dari papan seminggu setelah ditutup. Hingga 5 foto per kiriman, 500 kiriman terdekat di ponselmu, 3 tempat dipantau.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Tawarkan keahlian atau barang yang bisa kamu berikan, atau tulis hal yang kamu butuhkan.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Pasang sesuatu yang akan kamu berikan atau lakukan untuk orang lain, atau sesuatu yang kamu cari.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "Kesepakatanku",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "Kesepakatanmu",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Satu tempat untuk setiap transaksi yang sedang berlangsung, semua kirimanmu, dan riwayat transaksimu.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Mencari anggota komunitas, profil dan lencana mereka, serta menandai teman agar kamu tahu jika ada yang keluar.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Cari anggota komunitasmu, tambahkan teman, dan, jika kamu memberi kredit, lihat batas kredit orang dan jamin seseorang.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "Anggota komunitasmu dan teman-temanmu. Ketuk seseorang untuk melihat profilnya, atau ketuk 💬 di samping anggota untuk mengirim pesan.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Berapa banyak kacang milikmu, apa yang ditahan, dan setiap transaksi serta hadiah.",
-        "sourceHash": "61df521108b36035"
+        "text": "Berapa banyak kacang milikmu, apa yang ditahan, setiap transaksi dan hadiah, dan siapa yang bisa melihat saldomu.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "Kacangmu: saldo milikmu, yang ditahan dalam transaksi, serta setiap pertukaran dan hadiah. Semua mulai dari nol.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "Dalam komunitas yang adminnya menyimpan daftar nama: apa yang tercatat tentangmu, siapa yang bisa membacanya, apa yang disimpan server, dan arti status terkonfirmasi.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Siapa yang bisa melihat saldo dan batas kreditmu, dan setiap kali dilihat selalu tercatat. Dalam komunitas yang adminnya menyimpan daftar nama: apa yang tercatat tentangmu, siapa yang bisa membacanya, dan arti status terkonfirmasi.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Terang dan gelap",
-        "sourceHash": "596443341c105af1"
+        "text": "Klasik, Terang, dan Gelap",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "Aplikasi ponsel dimulai dengan tema terang dan web app dengan tema gelap. Ubah sesukamu atau ikuti perangkatmu.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "Pilih tampilan BeanPool di ponsel atau browsermu. Awalnya Klasik. Ubah, atau ikuti perangkatmu.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Atur tampilan aplikasi menjadi terang atau gelap, atau ikuti pengaturan ponselmu.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Pilih Klasik, Terang, atau Gelap, atau ikuti ponselmu.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Penawaranmu dalam satu nama. Beri nama, tentukan jenisnya, tutup untuk sementara, atau tutup sepenuhnya.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Penawaranmu dalam satu nama. Beri nama, pilih kategorinya, beri foto banner, tutup untuk sementara, atau tutup sepenuhnya.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Belajar, rak komunitasmu berisi hal-hal yang layak diketahui: menemukan halaman, mengusulkannya, menjaganya tetap benar, dan cara pemilik atau admin memeriksa tiap halaman.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "Cara kerja komunitas ini",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "Aturan dan pengaturan komunitasmu: siapa yang bisa bergabung, kacang, keputusan, permintaan pesan, dan keamanan.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Halaman ini menjelaskan pengaturan di kartu komunitasmu: cara bergabung, kacang, permintaan pesan, pemungutan suara, dan aturan keamanan.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "Di balai",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "Jika internet dan jaringan telepon mati, komunitasmu bisa tetap berjalan dari sebuah laptop di balai. Empat baris di poster, apa yang tetap berjalan, apa yang bisa dibaca orang lain di Wi-Fi balai, seberapa lama catatannya, dan cara kembali seperti biasa.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Menjual lebih dari satu",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Beri harga per buah pada Penawaran, sebutkan berapa yang kamu punya, dan tambahkan harga untuk semuanya. Cara pembeli memilih jumlah, dan bagaimana hitungannya berubah saat kesepakatan dimulai, selesai, dan dibatalkan.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Kesepakatan tetap",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Membayar sesuatu per minggu atau per bulan. Setiap minggu atau bulan dibayar saat dimulai, tidak ada yang ditahan, dan salah satu dari kalian bisa menghentikannya.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Meminjamkan dan meminjam",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "Gudang alat menyimpan barang milikmu yang mungkin kamu pinjamkan, dan siapa yang memegangnya. Pasang barang di Pasar, pinjamkan di luar BeanPool, dan lihat apa yang sedang dipinjam.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "Barang milikmu yang mungkin kamu pinjamkan, dan siapa yang memegangnya. Buka dari Peralatan di Sarana Bersama.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Kredit dari orang lain",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Saat seseorang memberimu kredit, kredit itu bisa kamu pakai setelah kamu membagikan Penawaran pertamamu. Penawaran apa pun dihitung, dan yang kecil pun boleh. Setelah itu kredit tetap terbuka.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Risiko kredit: dasar penilaiannya",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "Satu kata yang dilihat pemilik, admin, dan penjamin di samping batas kredit anggota: dari apa kata itu dibentuk, setiap alasan yang bisa diberikannya, dan bagaimana kata itu bisa diakali.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

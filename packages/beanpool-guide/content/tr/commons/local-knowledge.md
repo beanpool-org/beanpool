@@ -84,7 +84,7 @@ Sayfanın yazarı da **Güncel değil olarak işaretle**'ye dokunup nedenini sö
 - **Kontrol edilecek** bölümü, bir yıldır kimsenin onaylamadığı sayfaları da **Bir yıldır kontrol edilmedi** altında listeler.
 - Bir sayfayı kaldırmak için Ayarlar'ı açın: **People & Safety → Triage & Moderation** altında, gönderi listesinin **Type Filter**'ında **Local knowledge**'ı (**Yerel bilgi**) seçin ve silin.
 
-Telefonda Kontrol edilecekler sonraki bir güncellemede gelecek: bunun için web uygulamasını kullanın.
+Telefonda Kontrol edilecek bölümü sonraki bir güncellemede gelecek: bunun için web uygulamasını kullanın.
 
 ## Sayfada bir sorun var
 

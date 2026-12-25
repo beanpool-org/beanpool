@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Iyong balanse, iyong linya ng kredito, mga regalo, mga trust badge, limitasyon bawat partner sa kalakalan, at ang circulation fee.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Iyong balanse, iyong credit line, credit na ibinigay sa iyo, mga regalo, mga trust badge, limitasyon bawat partner sa kalakalan, at ang circulation fee.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Pagboto, turnout, lihim na balota, sino ang maaaring bumoto, suspensiyon, pag-alis ng miyembro, mga tagapangalaga, at mga tagapag-ugnay at punong tagapag-ugnay.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Pagboto, turnout, lihim na balota, sino ang maaaring bumoto, suspensiyon, pag-alis ng miyembro, maliliit na komunidad, mga tagapangalaga, at mga tagapag-ugnay at punong tagapag-ugnay.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Ito ang iyong Home: mga card sa kailangan mo at ganap sa malapit. Magdagdag ng card sa ibaba, o i-tap ang … sa isa upang ilipat o alisin.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Ito ang iyong Home: ilang card tungkol sa kailangan sa iyo at ganap sa malapit. Magdagdag ng card sa ibaba, o pindutin nang matagal ang card para ayusin.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "Libre ang pandaigdigang komunidad, na may kaunting limitasyon upang manatiling mababa ang gastos. Ina-archive ang listahan 90 araw matapos huling mabago. May hanggang 5 larawan, itinatago ng telepono ang 500 pinakamalapit, at maaari kang magbantay ng 3 lugar.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "Libre ang pandaigdigang komunidad; patag ang gastos dahil sa limitasyon. Archive ang listahan 90 araw mula huling bago, bura ang larawan ng event isang linggo matapos, alis sa board ang poll isang linggo pagkasara. Hanggang 5 larawan kada listahan, 500 pinakamalapit sa telepono, 3 bantayang lugar.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Maglagay ng bagay na kaya mong gawin o ibigay, o bagay na hinahanap mo.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Maglagay ng bagay na ibibigay o gagawin mo para sa iba, o bagay na hinahanap mo.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "Aking mga Deal",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "Kasunduan mo",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Isang lugar para sa bawat palitan kung saan ka kasali, bawat post mo, at mga nakaraang palitan.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Paghahanap ng mga miyembro ng iyong komunidad, kanilang mga profile at trust badge, at pagmarka ng mga kaibigan upang mapansin kapag umalis ang isa.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Hanapin ang mga miyembro ng komunidad mo, magdagdag ng kaibigan, at, kung nagbibigay ka ng credit, tingnan ang credit line ng mga tao at magpatunay para sa isang tao.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "Mga miyembro ng komunidad mo at mga kaibigan mo. I-tap ang isang tao para makita ang profile, o ang 💬 sa tabi ng miyembro para magmensahe.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Ilang munggo ang mayroon ka, ano ang nakareserba, at bawat kalakalan at regalo.",
-        "sourceHash": "61df521108b36035"
+        "text": "Ilang munggo ang mayroon ka, ano ang nakareserba, bawat kalakalan at regalo, at sino ang nakakakita ng balanse mo.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "Iyong Munggo: ano ang mayroon ka, ano ang nakareserba sa deal, at bawat kalakalan at regalo. Bawat isa ay nagsisimula sa zero.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "Sa komunidad na ang mga admin ay nagtatabi ng listahan ng mga pangalan: ano ang hawak nito tungkol sa iyo, sino ang makakabasa nito, ano ang itinatago ng server ng iyong komunidad, at ano ang ibig sabihin ng pagiging kumpirmado.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Sino ang nakakakita ng balanse at credit line mo, at naitatala ang bawat pagtingin. Sa komunidad na ang mga admin ay nagtatabi ng listahan ng mga pangalan: ano ang hawak nito tungkol sa iyo, sino ang makakabasa nito, at ano ang ibig sabihin ng pagiging kumpirmado.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Liwanag at dilim",
-        "sourceHash": "596443341c105af1"
+        "text": "Klasiko, Maliwanag at Madilim",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "Maliwanag ang simula ng app sa telepono at madilim ang simula ng web app. Baguhin ito, o sundin ang iyong device.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "Piliin kung ano ang hitsura ng BeanPool sa telepono o browser mo. Nagsisimula ito sa Klasiko. Baguhin ito, o sundin ang iyong device.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Gawing maliwanag o madilim ang app, o sundin ang iyong telepono.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Piliin ang Klasiko, Maliwanag o Madilim, o sundin ang iyong telepono.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Ang mga Alok mo sa ilalim ng isang pangalan. Pangalanan ito, sabihin kung anong uri ito, isara muna ito, o isara na.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Ang mga Alok mo sa ilalim ng isang pangalan. Pangalanan ito, piliin ang kategorya nito, bigyan ng banner na larawan, isara muna ito, o isara na.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Ang Alamin, ang istante ng komunidad mo ng mga bagay na mahalagang malaman: paghahanap ng pahina, pagmumungkahi, pagpapanatiling tama, at kung paano sinusuri ng may-ari o admin ang bawat isa.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "Ang takbo ng komunidad na ito",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "Ang mga patakaran at setting ng komunidad mo: sino ang puwedeng sumali, munggo, mga desisyon, mga kahilingan sa mensahe, at kaligtasan.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Ipinapaliwanag nito ang mga setting sa card ng komunidad mo: paano sumasali ang tao, munggo, mga kahilingan sa mensahe, boto at patakaran sa kaligtasan.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "Sa bulwagan",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "Kapag bumagsak ang internet at ang network ng telepono, maaaring magpatuloy ang komunidad mo mula sa isang laptop sa bulwagan. Ang apat na linya sa poster, ano ang patuloy na gumagana, ano ang mababasa ng iba sa Wi-Fi ng bulwagan, gaano kaluma ang talaan, at paano ka makakabalik.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Pagbebenta ng higit sa isa",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Presyuhan ang Alok bawat isa, sabihin kung ilan ang mayroon ka, at magdagdag ng presyo para sa lahat. Paano pumipili ng bilang ang mamimili, at paano gumagalaw ang bilang habang nagsisimula, natatapos at nakakansela ang mga kasunduan.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Kasunduang regular",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Pagbabayad para sa isang bagay kada linggo o kada buwan. Binabayaran ang bawat linggo o buwan pagsisimula nito, walang inirereserba, at puwedeng ihinto ito ng sinuman sa inyo.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Pagpapahiram at panghihiram",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "Itinatala ng Kamalig ng Kagamitan ang mga pag-aari mong maaaring ipahiram, at kung sino ang may hawak nito. Ilista ang isang bagay sa Merkado, ipahiram ito sa labas ng BeanPool, at tingnan kung ano ang nakapahiram.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "Ang pag-aari mong maaaring ipahiram, at kung sino ang may hawak nito. Buksan ito mula sa Kagamitan sa Komun.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Credit na ibinigay sa iyo",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Kapag may nagbigay sa iyo ng credit, magagamit mo ito kapag naibahagi mo na ang una mong Alok. Bilang ang kahit anong Alok, at ayos lang ang maliit. Pagkatapos noon, mananatili itong bukas.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Panganib sa credit: saan nakabatay",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "Ang iisang salitang nakikita ng mga may-ari, admin at tagapagpatunay sa tabi ng credit line ng isang miyembro, saan ito binubuo, bawat dahilang maibibigay nito, at paano ito malilinlang.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

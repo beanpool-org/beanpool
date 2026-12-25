@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Salio lako, kikomo cha mkopo, zawadi, beji za uaminifu, kikomo kwa kila mshirika, na ada ya mzunguko.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Salio lako, kikomo cha mkopo, mkopo uliopewa na mtu, zawadi, beji za uaminifu, kikomo kwa kila mshirika, na ada ya mzunguko.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Kupiga kura, mahudhurio, kura ya siri, nani anaweza kupiga kura, kusimamishwa, kuondoa mwanachama, wasimamizi, na wawezeshaji na wawezeshaji wakuu.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Kupiga kura, mahudhurio, kura ya siri, nani anaweza kupiga kura, kusimamishwa, kuondoa mwanachama, jumuiya ndogo, wasimamizi, na waratibu na waratibu wakuu.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Hapa ni Nyumbani: kadi kuhusu yanayokuhitaji na yaliyo karibu. Ongeza kadi chini, au gusa … ili kuhamisha au kuondoa.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Hapa ni Nyumbani: kadi chache kuhusu yanayokuhitaji na yaliyo karibu. Ongeza kadi chini, au shikilia kadi ili kupanga.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "Jumuiya ya kimataifa ni bure, yenye mipaka michache ya kupunguza gharama. Tangazo huhifadhiwa siku 90 baada ya kubadilishwa mara ya mwisho. Tangazo lina hadi picha 5, simu huweka matangazo 500 ya karibu, na unaweza kufuatilia maeneo 3.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "Jumuiya ya kimataifa ni bure, na mipaka ya kuweka gharama sawa. Tangazo huhifadhiwa siku 90 tangu badiliko la mwisho, picha za tukio huondoka wiki moja baada ya kuisha, kura hutoka ubaoni wiki moja baada ya kufungwa. Hadi picha 5 kwa tangazo, matangazo 500 ya karibu simuni, maeneo 3 ya kufuatilia.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Weka kitu unachoweza kufanya au kutoa, au kitu unachotafuta.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Weka kitu utakachotoa au kufanya kwa wengine, au kitu unachotafuta.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "Biashara Zangu",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "Mikataba yako",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Mahali pamoja kwa kila makubaliano uliyomo, kila tangazo uliloweka, na makubaliano ya awali.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Tafuta wanachama wa jumuiya yako, ongeza marafiki, na mdhamini mtu.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Tafuta wanachama wa jumuiya yako, ongeza marafiki, na, ukitoa mkopo, ona vikomo vya mkopo vya watu na umdhamini mtu.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "Wanachama wa jumuiya yako na marafiki zako. Gusa mtu kuona wasifu wake, au gusa 💬 karibu na mwanachama kumtumia ujumbe.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Maharagwe mangapi unayo, yaliyozuiliwa, na kila biashara na zawadi.",
-        "sourceHash": "61df521108b36035"
+        "text": "Maharagwe mangapi unayo, yaliyozuiliwa, kila biashara na zawadi, na nani anaweza kuona salio lako.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "Maharagwe yako: uliyo nayo, yaliyozuiliwa katika makubaliano, na kila biashara na zawadi. Kila mtu huanzia sifuri.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "Katika jumuiya ambayo wasimamizi wana orodha ya majina: inachoshikilia kukuhusu, nani anaweza kusoma, seva inachoweka, na maana ya kuthibitishwa.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Nani anaweza kuona salio lako na kikomo cha mkopo, na kwamba kila kuangalia hurekodiwa. Katika jumuiya ambayo wasimamizi wana orodha ya majina: inachoshikilia kukuhusu, nani anaweza kusoma, na maana ya kuthibitishwa.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Mwanga na giza",
-        "sourceHash": "596443341c105af1"
+        "text": "Klasiki, Mwangaza na Giza",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "Programu ya simu huanza ikiwa na mwanga na wavuti ikiwa na giza. Badilisha, au fuata kifaa chako.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "Chagua jinsi BeanPool inavyoonekana kwenye simu yako au kivinjari. Huanza na Klasiki. Ibadilishe, au fuata kifaa chako.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Weka programu iwe na mwanga au giza, au fuata simu yako.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Chagua Klasiki, Mwangaza au Giza, au fuata simu yako.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Ofa zako chini ya jina moja. Lipe jina, sema ni aina gani, lifunge kwa sasa, au lifunge kabisa.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Ofa zako chini ya jina moja. Lipe jina, chagua kitengo chake, lipe picha ya bango, lifunge kwa sasa, au lifunge kabisa.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Jifunze, rafu ya jumuiya yako ya mambo yanayostahili kujulikana: kupata ukurasa, kupendekeza mmoja, kuuweka sahihi, na jinsi mmiliki au msimamizi anavyokagua kila mmoja.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "Jinsi jumuiya hii inavyoendeshwa",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "Kanuni na mipangilio ya jumuiya yako: nani anaweza kujiunga, maharagwe, maamuzi, maombi ya ujumbe, na usalama.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Ukurasa huu unaeleza mipangilio kwenye kadi ya jumuiya yako: jinsi watu wanavyojiunga, maharagwe, maombi ya ujumbe, kura na kanuni za usalama.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "Ukumbini",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "Intaneti na mtandao wa simu vikikatika, jumuiya yako inaweza kuendelea kutoka kwa kompyuta mpakato ukumbini. Mistari minne kwenye bango, kinachoendelea kufanya kazi, wengine kwenye Wi-Fi ya ukumbi wanachoweza kusoma, rekodi ni ya zamani kiasi gani, na jinsi ya kurudi nyumbani.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Kuuza zaidi ya kimoja",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Weka bei ya Ofa kwa kila kimoja, sema una vingapi, na ongeza bei ya vyote. Jinsi mnunuzi anavyochagua idadi, na jinsi hesabu inavyobadilika makubaliano yanapoanza, kuisha na kughairiwa.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Mikataba ya kudumu",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Kulipia kitu kwa wiki au kwa mwezi. Kila wiki au mwezi hulipwa unapoanza, hakuna kinachozuiliwa, na yeyote kati yenu anaweza kuyasimamisha.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Kukopesha na kukopa",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "Banda la vifaa huhifadhi ulivyo navyo na unavyoweza kukopesha, na nani anavyo. Weka kitu Sokoni, kikopeshe nje ya BeanPool, na uone kilicho nje.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "Ulivyo navyo na unavyoweza kukopesha, na nani anavyo. Kifungue kutoka Vifaa katika Mali za Pamoja.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Mkopo uliopewa na mtu",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Mtu akikupa mkopo, ni wako kutumia mara utakaposhiriki Ofa yako ya kwanza. Ofa yoyote inahesabika, na ndogo inafaa. Baada ya hapo unabaki wazi.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Hatari ya mkopo: inatokana na nini",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "Neno moja ambalo wamiliki, wasimamizi na wadhamini huona kando ya kikomo cha mkopo cha mwanachama, linatokana na nini, kila sababu linaloweza kutoa, na jinsi linavyoweza kudanganywa.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

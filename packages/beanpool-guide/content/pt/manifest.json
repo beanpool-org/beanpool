@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Seu saldo, linha de crédito, presentes, emblemas de confiança, o limite por parceiro de trocas e a taxa de circulação.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Seu saldo, linha de crédito, crédito que deram a você, presentes, emblemas de confiança, o limite por parceiro de trocas e a taxa de circulação.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Votação, quórum, voto secreto, quem pode votar, suspensão, remoção de membros, custódios, coordenadores e coordenadores principais.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Votação, participação, voto secreto, quem pode votar, suspensão, remoção de membros, comunidades pequenas, custódios, coordenadores e coordenadores principais.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Este é o seu Início: cartões sobre o que precisa de você e o que há por perto. Adicione um cartão abaixo ou toque em … para mover ou remover.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Este é o seu Início: alguns cartões sobre o que precisa de você e o que há por perto. Adicione um cartão abaixo ou segure um cartão para organizar.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "A comunidade global é gratuita, com alguns limites para manter o custo estável. Um anúncio é arquivado 90 dias após a última alteração. Tem até 5 fotos, o celular guarda os 500 mais próximos e você pode seguir 3 locais.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "A comunidade global é grátis, com limites que fixam o custo. Um anúncio é arquivado 90 dias após a última alteração, as fotos de um evento saem uma semana após o fim, uma enquete sai do mural uma semana após fechar. Até 5 fotos por anúncio, os 500 mais próximos no celular, 3 locais a seguir.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Publique algo que você pode fazer ou oferecer, ou algo que esteja procurando.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Publique algo que você vai dar ou fazer pelos outros, ou algo que está procurando.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "Meus acordos",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "Seus acordos",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Um só lugar para cada troca em andamento, cada anúncio ativo e suas trocas passadas.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Encontre membros da sua comunidade, adicione amigos e apoie alguém.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Encontre membros da sua comunidade, adicione amigos e, se você dá crédito, veja as linhas de crédito das pessoas e apoie alguém.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "Os membros da sua comunidade e seus amigos. Toque em alguém para ver o perfil ou em 💬 junto a um membro para enviar uma mensagem.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Quantos feijões você tem, o que está retido e cada troca e presente.",
-        "sourceHash": "61df521108b36035"
+        "text": "Quantos feijões você tem, o que está retido, cada troca e presente, e quem pode ver seu saldo.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "Seus Feijões: o que você tem, o que está retido em acordos e cada troca ou presente. Todo mundo começa do zero.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "Em comunidades onde administradores mantêm lista de nomes: o que ela tem sobre você, quem lê, o que o servidor guarda e o que significa estar confirmado.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Quem pode ver seu saldo e sua linha de crédito, e que cada consulta fica registrada. Em comunidades onde administradores mantêm lista de nomes: o que ela tem sobre você, quem lê e o que significa estar confirmado.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Claro e escuro",
-        "sourceHash": "596443341c105af1"
+        "text": "Clássico, Claro e Escuro",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "O aplicativo no celular inicia claro e na web inicia escuro. Altere ou siga as configurações do dispositivo.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "Escolha como o BeanPool aparece no seu celular ou no navegador. Ele começa no Clássico. Mude ou siga seu dispositivo.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Deixe o aplicativo claro ou escuro, ou acompanhe o tema do seu celular.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Escolha Clássico, Claro ou Escuro, ou siga seu celular.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Suas Ofertas sob um só nome. Dê um nome a ela, diga que tipo de loja é, feche por enquanto ou feche de vez.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Suas Ofertas sob um só nome. Dê um nome, escolha a categoria, coloque uma foto do banner, feche por enquanto ou feche de vez.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Aprender, a estante da sua comunidade com o que vale a pena saber: encontrar uma página, sugerir uma, mantê-la correta e como um proprietário ou administrador confere cada uma.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "Como esta comunidade funciona",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "As regras e configurações da sua comunidade: quem pode entrar, feijões, decisões, pedidos de mensagem e segurança.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Esta página explica as configurações no cartão da sua comunidade: como as pessoas entram, feijões, pedidos de mensagem, votações e regras de segurança.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "No salão",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "Se a internet e a rede de celular caírem, sua comunidade pode continuar a partir de um notebook em um salão. As quatro linhas do cartaz, o que continua funcionando, o que outras pessoas no Wi-Fi do salão podem ler, quão antigos são os dados e como voltar para casa.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Vender mais de um",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Dê a uma Oferta um preço por unidade, diga quantos você tem e adicione um preço para todos. Como quem compra escolhe uma quantidade e como a contagem muda quando acordos começam, terminam ou são cancelados.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Acordos recorrentes",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Pagar por algo por semana ou por mês. Cada semana ou mês é pago quando começa, nada fica retido e qualquer um de vocês pode parar.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Emprestar e pegar emprestado",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "O Galpão de ferramentas guarda o que você tem e pode emprestar, e quem está com isso. Anuncie algo no Mercado, empreste fora do BeanPool e veja o que está emprestado.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "O que você tem e pode emprestar, e quem está com isso. Abra em Ferramentas, nos Bens comuns.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Crédito que deram a você",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Quando alguém dá crédito a você, ele é seu para usar assim que você compartilhar sua primeira Oferta. Qualquer Oferta conta, e pode ser pequena. Depois disso, ele continua aberto.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Risco de crédito: no que se baseia",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "A palavra que proprietários, administradores e recomendadores veem ao lado da linha de crédito de um membro, do que ela é feita, cada motivo que pode dar e como pode ser manipulada.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

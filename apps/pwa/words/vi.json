@@ -129,7 +129,6 @@
   "Action Needed: Review Partner": "Cần hành động: Đánh giá đối tác",
   "Action Required": "Cần hành động",
   "Active": "Hoạt động",
-  "Active\u0004poll": "Đang mở",
   "Active Deals": "Giao dịch đang hoạt động",
   "Active Node:": "Máy chủ đang hoạt động:",
   "Active Posts": "Bài đăng đang hoạt động",
@@ -470,11 +469,7 @@
   "Closed\u0004a group": "Đã đóng",
   "Closed\u0004a listing": "Đã đóng",
   "Closed\u0004an enterprise": "Đã đóng",
-  "Closed\u0004poll": "Đã đóng",
-  "Closes in {n}d": "Đóng sau {n} ngày",
-  "Closes in {n}h": "Đóng sau {n} giờ",
   "Closes {date} — {time}.": "Đóng vào {date} — {time}.",
-  "Closing now": "Sắp đóng",
   "Closing poll...": "Đang đóng cuộc thăm dò...",
   "Closing...": "Đang đóng...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "Các mã bạn tạo trước đó vẫn hoạt động cho đến khi hết hạn, 30 ngày sau khi tạo.",
@@ -3060,15 +3055,9 @@
   "{n}/5 photos": "{n}/5 ảnh",
   "{n}d ago": "{n} ngày trước",
   "{n}h ago": "{n} giờ trước",
-  "{n}h left|{n}h left": {
-    "other": "còn {n} giờ"
-  },
   "{n}km": "{n}km",
   "{n}m": "{n}m",
   "{n}m ago": "{n} phút trước",
-  "{n}m left|{n}m left": {
-    "other": "còn {n} phút"
-  },
   "{n}mo ago": "{n} tháng trước",
   "{n}w ago": "{n} tuần trước",
   "{n}y ago": "{n} năm trước",

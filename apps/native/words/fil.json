@@ -1110,10 +1110,6 @@
   "Close Poll": "Isara ang Botohan",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Sigurado ka bang gusto mong isara nang maaga ang botohang ito? Wala nang tatanggaping boto.",
   "Failed to close poll": "Nabigong isara ang botohan",
-  "Closed\u0004poll": "Isinara",
-  "Active\u0004poll": "Aktibo",
-  "Closes in {n}h": "Magtatapos sa loob ng {n} oras",
-  "Closes in {n}d": "Magtatapos sa loob ng {n} araw",
   "🗳️ POLL": "🗳️ BOTOHAN",
   "Closing poll...": "Isinasara ang botohan...",
   "Close poll": "Isara ang botohan",
@@ -2657,15 +2653,6 @@
   "Executed\u0004Decision history filter": "Naipatupad",
   "Failed\u0004Decision history filter": "Hindi Naipasa",
   "Void\u0004Decision history filter": "Walang Bisa",
-  "Closing now": "Magtatapos na ngayon",
-  "{n}m left|{n}m left": {
-    "one": "{n}m na lang",
-    "other": "{n}m na lang"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n}h na lang",
-    "other": "{n}h na lang"
-  },
   "Touches: {what}": "May kinalaman sa: {what}",
   "Not Logged In": "Hindi Naka-log In",
   "You must be connected with an active account to vote.": "Kailangan mong maging konektado gamit ang isang aktibong account upang makaboto.",

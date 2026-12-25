@@ -1110,10 +1110,6 @@
   "Close Poll": "پول بند کریں",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "کیا آپ واقعی اس پول کو وقت سے پہلے بند کرنا چاہتے ہیں؟ مزید ووٹ قبول نہیں کیے جائیں گے۔",
   "Failed to close poll": "پول بند کرنے میں ناکامی",
-  "Closed\u0004poll": "بند",
-  "Active\u0004poll": "فعال",
-  "Closes in {n}h": "{n} گھنٹے میں بند ہوگا",
-  "Closes in {n}d": "{n} دن میں بند ہوگا",
   "🗳️ POLL": "🗳️ پول",
   "Closing poll...": "پول بند ہو رہا ہے...",
   "Close poll": "پول بند کریں",
@@ -2657,15 +2653,6 @@
   "Executed\u0004Decision history filter": "نافذ شدہ",
   "Failed\u0004Decision history filter": "ناکام",
   "Void\u0004Decision history filter": "کالعدم",
-  "Closing now": "ابھی ختم ہو رہا ہے",
-  "{n}m left|{n}m left": {
-    "one": "{n} منٹ باقی",
-    "other": "{n} منٹ باقی"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n} گھنٹہ باقی",
-    "other": "{n} گھنٹے باقی"
-  },
   "Touches: {what}": "متعلق ہے: {what}",
   "Not Logged In": "لاگ ان نہیں ہیں",
   "You must be connected with an active account to vote.": "ووٹ دینے کے لیے آپ کا فعال اکاؤنٹ سے منسلک ہونا ضروری ہے۔",

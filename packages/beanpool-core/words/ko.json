@@ -2921,5 +2921,16 @@
   "A project's deadline can be at most {n} days away.": "프로젝트 마감일은 최대 {n}일 뒤까지만 정할 수 있어요.",
   "Forgive a debt of {amount}": "{amount}의 빚 탕감하기",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "떠난 회원이 공유지에 {owed}의 빚이 있었어요. 탕감해도 콩은 움직이지 않아요: 그 회원이 떠날 때 공유지가 빚을 떠안았어요. 기록은 탕감됨으로 표시되어 남아요.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "떠난 회원이 공유지에 {owed}의 빚이 있었고, 그중 {repaid}는 갚았어요. 탕감해도 콩은 움직이지 않아요: 그 회원이 떠날 때 공유지가 빚을 떠안았어요. 기록은 탕감됨으로 표시되어 남아요."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "떠난 회원이 공유지에 {owed}의 빚이 있었고, 그중 {repaid}는 갚았어요. 탕감해도 콩은 움직이지 않아요: 그 회원이 떠날 때 공유지가 빚을 떠안았어요. 기록은 탕감됨으로 표시되어 남아요.",
+  "Closed\u0004poll": "종료됨",
+  "Active\u0004poll": "진행 중",
+  "Closes in {n}h": "{n}시간 후 마감",
+  "Closes in {n}d": "{n}일 후 마감",
+  "Closing now": "곧 마감",
+  "{n}m left|{n}m left": {
+    "other": "{n}분 남음"
+  },
+  "{n}h left|{n}h left": {
+    "other": "{n}시간 남음"
+  }
 }

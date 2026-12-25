@@ -2921,5 +2921,16 @@
   "A project's deadline can be at most {n} days away.": "Hạn chót của dự án chỉ được cách tối đa {n} ngày.",
   "Forgive a debt of {amount}": "Miễn khoản nợ {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Một thành viên đã rời đi còn nợ Quỹ Commons {owed}. Việc miễn nợ không chuyển đậu nào: Quỹ Commons đã nhận khoản nợ khi họ rời đi. Hồ sơ vẫn được giữ, đánh dấu là đã miễn.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Một thành viên đã rời đi còn nợ Quỹ Commons {owed}, và {repaid} trong số đó đã được trả lại. Việc miễn nợ không chuyển đậu nào: Quỹ Commons đã nhận khoản nợ khi họ rời đi. Hồ sơ vẫn được giữ, đánh dấu là đã miễn."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Một thành viên đã rời đi còn nợ Quỹ Commons {owed}, và {repaid} trong số đó đã được trả lại. Việc miễn nợ không chuyển đậu nào: Quỹ Commons đã nhận khoản nợ khi họ rời đi. Hồ sơ vẫn được giữ, đánh dấu là đã miễn.",
+  "Closed\u0004poll": "Đã đóng",
+  "Active\u0004poll": "Đang mở",
+  "Closes in {n}h": "Đóng sau {n} giờ",
+  "Closes in {n}d": "Đóng sau {n} ngày",
+  "Closing now": "Sắp đóng",
+  "{n}m left|{n}m left": {
+    "other": "còn {n} phút"
+  },
+  "{n}h left|{n}h left": {
+    "other": "còn {n} giờ"
+  }
 }

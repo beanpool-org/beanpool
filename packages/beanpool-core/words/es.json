@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "La fecha límite de un proyecto puede estar como máximo a {n} días.",
   "Forgive a debt of {amount}": "Perdonar una deuda de {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un miembro que se fue debía {owed} a los Bienes comunes. Perdonarla no mueve frijoles: los Bienes comunes asumieron la deuda cuando se fue. El registro se conserva, marcado como perdonado.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un miembro que se fue debía {owed} a los Bienes comunes, y se devolvieron {repaid}. Perdonarla no mueve frijoles: los Bienes comunes asumieron la deuda cuando se fue. El registro se conserva, marcado como perdonado."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un miembro que se fue debía {owed} a los Bienes comunes, y se devolvieron {repaid}. Perdonarla no mueve frijoles: los Bienes comunes asumieron la deuda cuando se fue. El registro se conserva, marcado como perdonado.",
+  "Closed\u0004poll": "Cerrada",
+  "Active\u0004poll": "Activa",
+  "Closes in {n}h": "Cierra en {n} h",
+  "Closes in {n}d": "Cierra en {n} d",
+  "Closing now": "Cerrando ahora",
+  "{n}m left|{n}m left": {
+    "one": "queda {n} min",
+    "other": "quedan {n} min"
+  },
+  "{n}h left|{n}h left": {
+    "one": "queda {n} h",
+    "other": "quedan {n} h"
+  }
 }

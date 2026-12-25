@@ -129,7 +129,6 @@
   "Action Needed: Review Partner": "Tindakan Diperlukan: Tinjau Mitra",
   "Action Required": "Perlu Tindakan",
   "Active": "Aktif",
-  "Active\u0004poll": "Aktif",
   "Active Deals": "Transaksi Aktif",
   "Active Node:": "Node Aktif:",
   "Active Posts": "Postingan Aktif",
@@ -470,11 +469,7 @@
   "Closed\u0004a group": "Ditutup",
   "Closed\u0004a listing": "Ditutup",
   "Closed\u0004an enterprise": "Ditutup",
-  "Closed\u0004poll": "Ditutup",
-  "Closes in {n}d": "Tutup dalam {n} hari",
-  "Closes in {n}h": "Tutup dalam {n} jam",
   "Closes {date} — {time}.": "Ditutup {date} — {time}.",
-  "Closing now": "Segera ditutup",
   "Closing poll...": "Menutup jajak pendapat...",
   "Closing...": "Menutup...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "Kode yang kamu buat sebelumnya masih berfungsi hingga kedaluwarsa, 30 hari setelah dibuat.",
@@ -3060,15 +3055,9 @@
   "{n}/5 photos": "{n}/5 foto",
   "{n}d ago": "{n} hari yang lalu",
   "{n}h ago": "{n} jam yang lalu",
-  "{n}h left|{n}h left": {
-    "other": "Sisa {n}j"
-  },
   "{n}km": "{n}km",
   "{n}m": "{n}m",
   "{n}m ago": "{n} menit yang lalu",
-  "{n}m left|{n}m left": {
-    "other": "Sisa {n}m"
-  },
   "{n}mo ago": "{n}bln lalu",
   "{n}w ago": "{n}m lalu",
   "{n}y ago": "{n}thn lalu",

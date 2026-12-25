@@ -1111,10 +1111,6 @@
   "Close Poll": "Umfrage schließen",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Möchtest du diese Umfrage wirklich vorzeitig schließen? Es werden keine weiteren Stimmen angenommen.",
   "Failed to close poll": "Umfrage konnte nicht geschlossen werden",
-  "Closed\u0004poll": "Geschlossen",
-  "Active\u0004poll": "Aktiv",
-  "Closes in {n}h": "Schließt in {n} Std.",
-  "Closes in {n}d": "Schließt in {n} T.",
   "🗳️ POLL": "🗳️ UMFRAGE",
   "Closing poll...": "Umfrage wird geschlossen...",
   "Close poll": "Umfrage schließen",
@@ -2659,15 +2655,6 @@
   "Executed\u0004Decision history filter": "Ausgeführt",
   "Failed\u0004Decision history filter": "Abgelehnt",
   "Void\u0004Decision history filter": "Ungültig",
-  "Closing now": "Endet jetzt",
-  "{n}m left|{n}m left": {
-    "one": "Noch {n} Min.",
-    "other": "Noch {n} Min."
-  },
-  "{n}h left|{n}h left": {
-    "one": "Noch {n} Std.",
-    "other": "Noch {n} Std."
-  },
   "Touches: {what}": "Betrifft: {what}",
   "Not Logged In": "Nicht angemeldet",
   "You must be connected with an active account to vote.": "Du musst mit einem aktiven Konto verbunden sein, um abzustimmen.",

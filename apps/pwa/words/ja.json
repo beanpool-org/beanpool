@@ -129,7 +129,6 @@
   "Action Needed: Review Partner": "要対応: 取引相手の評価",
   "Action Required": "要アクション",
   "Active": "有効",
-  "Active\u0004poll": "受付中",
   "Active Deals": "進行中の取引",
   "Active Node:": "接続中ノード：",
   "Active Posts": "公開中の投稿",
@@ -470,11 +469,7 @@
   "Closed\u0004a group": "閉鎖済み",
   "Closed\u0004a listing": "終了",
   "Closed\u0004an enterprise": "解散",
-  "Closed\u0004poll": "終了",
-  "Closes in {n}d": "あと{n}日で終了",
-  "Closes in {n}h": "あと{n}時間で終了",
   "Closes {date} — {time}.": "{date} — {time}に終了。",
-  "Closing now": "まもなく終了",
   "Closing poll...": "投票を締め切り中...",
   "Closing...": "締め切り中...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "以前に作成したコードは、作成から30日経過して失効するまで引き続き機能します。",
@@ -3060,15 +3055,9 @@
   "{n}/5 photos": "写真 {n}/5",
   "{n}d ago": "{n}日前",
   "{n}h ago": "{n}時間前",
-  "{n}h left|{n}h left": {
-    "other": "残り{n}時間"
-  },
   "{n}km": "{n}km",
   "{n}m": "{n}m",
   "{n}m ago": "{n}分前",
-  "{n}m left|{n}m left": {
-    "other": "残り{n}分"
-  },
   "{n}mo ago": "{n}か月前",
   "{n}w ago": "{n}週間前",
   "{n}y ago": "{n}年前",

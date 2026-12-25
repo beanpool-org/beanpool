@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "مهلت یک پروژه حداکثر می‌تواند {n} روز آینده باشد.",
   "Forgive a debt of {amount}": "بخشیدن بدهی {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "عضوی که رفته است {owed} به مشاع بدهکار بود. بخشیدن آن هیچ لوبیایی را جابه‌جا نمی‌کند: مشاع هنگام رفتن او بدهی را بر عهده گرفت. سابقه می‌ماند و بخشیده‌شده علامت می‌خورد.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "عضوی که رفته است {owed} به مشاع بدهکار بود و {repaid} از آن بازپرداخت شد. بخشیدن آن هیچ لوبیایی را جابه‌جا نمی‌کند: مشاع هنگام رفتن او بدهی را بر عهده گرفت. سابقه می‌ماند و بخشیده‌شده علامت می‌خورد."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "عضوی که رفته است {owed} به مشاع بدهکار بود و {repaid} از آن بازپرداخت شد. بخشیدن آن هیچ لوبیایی را جابه‌جا نمی‌کند: مشاع هنگام رفتن او بدهی را بر عهده گرفت. سابقه می‌ماند و بخشیده‌شده علامت می‌خورد.",
+  "Closed\u0004poll": "بسته شده",
+  "Active\u0004poll": "فعال",
+  "Closes in {n}h": "در {n} ساعت بسته می‌شود",
+  "Closes in {n}d": "در {n} روز بسته می‌شود",
+  "Closing now": "در حال پایان",
+  "{n}m left|{n}m left": {
+    "one": "{n} دقیقه باقی‌مانده",
+    "other": "{n} دقیقه باقی‌مانده"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} ساعت باقی‌مانده",
+    "other": "{n} ساعت باقی‌مانده"
+  }
 }

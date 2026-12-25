@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "Tarehe ya mwisho ya mradi inaweza kuwa umbali wa siku zisizozidi {n}.",
   "Forgive a debt of {amount}": "Samehe deni la {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Mwanachama aliyeondoka alidaiwa {owed} na Mali za Pamoja. Kulisamehe hakuhamishi maharagwe yoyote: Mali za Pamoja zilichukua deni alipoondoka. Rekodi inabaki, ikiwa imewekwa alama ya kusamehewa.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Mwanachama aliyeondoka alidaiwa {owed} na Mali za Pamoja, na {repaid} kati ya hizo zililipwa. Kulisamehe hakuhamishi maharagwe yoyote: Mali za Pamoja zilichukua deni alipoondoka. Rekodi inabaki, ikiwa imewekwa alama ya kusamehewa."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Mwanachama aliyeondoka alidaiwa {owed} na Mali za Pamoja, na {repaid} kati ya hizo zililipwa. Kulisamehe hakuhamishi maharagwe yoyote: Mali za Pamoja zilichukua deni alipoondoka. Rekodi inabaki, ikiwa imewekwa alama ya kusamehewa.",
+  "Closed\u0004poll": "Imefungwa",
+  "Active\u0004poll": "Amilifu",
+  "Closes in {n}h": "Inafungwa baada ya saa {n}",
+  "Closes in {n}d": "Inafungwa baada ya siku {n}",
+  "Closing now": "Inafungwa sasa",
+  "{n}m left|{n}m left": {
+    "one": "imebaki dakika {n}",
+    "other": "zimebaki dakika {n}"
+  },
+  "{n}h left|{n}h left": {
+    "one": "imebaki saa {n}",
+    "other": "zimebaki saa {n}"
+  }
 }

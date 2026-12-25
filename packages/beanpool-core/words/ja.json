@@ -2921,5 +2921,16 @@
   "A project's deadline can be at most {n} days away.": "プロジェクトの期限は、最長でも{n}日先までです。",
   "Forgive a debt of {amount}": "{amount}の借りを免除する",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "退会したメンバーはコモンズに{owed}の借りがありました。免除しても豆は動きません。メンバーが退会したときに、コモンズがその借りを引き受けました。記録は免除済みとして残ります。",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "退会したメンバーはコモンズに{owed}の借りがあり、そのうち{repaid}は返済されました。免除しても豆は動きません。メンバーが退会したときに、コモンズがその借りを引き受けました。記録は免除済みとして残ります。"
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "退会したメンバーはコモンズに{owed}の借りがあり、そのうち{repaid}は返済されました。免除しても豆は動きません。メンバーが退会したときに、コモンズがその借りを引き受けました。記録は免除済みとして残ります。",
+  "Closed\u0004poll": "終了",
+  "Active\u0004poll": "受付中",
+  "Closes in {n}h": "あと{n}時間で終了",
+  "Closes in {n}d": "あと{n}日で終了",
+  "Closing now": "まもなく終了",
+  "{n}m left|{n}m left": {
+    "other": "残り{n}分"
+  },
+  "{n}h left|{n}h left": {
+    "other": "残り{n}時間"
+  }
 }

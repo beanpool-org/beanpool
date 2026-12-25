@@ -1220,10 +1220,6 @@
   "Close Poll": "Завершити опитування",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Ви дійсно бажаєте завершити це опитування достроково? Голоси більше не прийматимуться.",
   "Failed to close poll": "Не вдалося завершити опитування",
-  "Closed\u0004poll": "Завершено",
-  "Active\u0004poll": "Активне",
-  "Closes in {n}h": "Завершується через {n} год",
-  "Closes in {n}d": "Завершується через {n} дн",
   "🗳️ POLL": "🗳️ ОПИТУВАННЯ",
   "Closing poll...": "Завершення опитування...",
   "Close poll": "Завершити опитування",
@@ -2873,19 +2869,6 @@
   "Executed\u0004Decision history filter": "Виконано",
   "Failed\u0004Decision history filter": "Не прийнято",
   "Void\u0004Decision history filter": "Анульовано",
-  "Closing now": "Завершується зараз",
-  "{n}m left|{n}m left": {
-    "one": "залишилася {n} хв",
-    "few": "залишилося {n} хв",
-    "many": "залишилося {n} хв",
-    "other": "залишилося {n} хв"
-  },
-  "{n}h left|{n}h left": {
-    "one": "залишилася {n} год",
-    "few": "залишилося {n} год",
-    "many": "залишилося {n} год",
-    "other": "залишилося {n} год"
-  },
   "Touches: {what}": "Стосується: {what}",
   "Not Logged In": "Не виконано вхід",
   "You must be connected with an active account to vote.": "Щоб голосувати, ви маєте підключитися з активним акаунтом.",

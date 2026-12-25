@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "നടപടി ആവശ്യമാണ്: പങ്കാളിയെ അവലോകനം ചെയ്യുക",
   "Action Required": "നടപടി ആവശ്യമാണ്",
   "Active": "സജീവം",
-  "Active\u0004poll": "സജീവം",
   "Active Deals": "സജീവ ഇടപാടുകൾ",
   "Active Node:": "സജീവ നോഡ്:",
   "Active Posts": "സജീവ പോസ്റ്റുകൾ",
@@ -479,11 +478,7 @@
   "Closed\u0004a group": "അവസാനിപ്പിച്ചത്",
   "Closed\u0004a listing": "അവസാനിപ്പിച്ചു",
   "Closed\u0004an enterprise": "അടച്ചു",
-  "Closed\u0004poll": "അവസാനിച്ചു",
-  "Closes in {n}d": "{n} ദിവസത്തിൽ അവസാനിക്കും",
-  "Closes in {n}h": "{n} മണിക്കൂറിൽ അവസാനിക്കും",
   "Closes {date} — {time}.": "അവസാനിക്കുന്നത് {date} — {time}.",
-  "Closing now": "ഇപ്പോൾ അവസാനിക്കുന്നു",
   "Closing poll...": "പോൾ അവസാനിപ്പിക്കുന്നു...",
   "Closing...": "അവസാനിപ്പിക്കുന്നു...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "നിങ്ങൾ നേരത്തെ ഉണ്ടാക്കിയ കോഡുകൾ നിർമ്മിച്ച് 30 ദിവസത്തിന് ശേഷം കാലഹരണപ്പെടുന്നത് വരെ പ്രവർത്തിക്കും.",
@@ -3163,17 +3158,9 @@
   "{n}/5 photos": "{n}/5 ഫോട്ടോകൾ",
   "{n}d ago": "{n} ദിവസം മുമ്പ്",
   "{n}h ago": "{n} മണിക്കൂർ മുമ്പ്",
-  "{n}h left|{n}h left": {
-    "one": "{n} മണിക്കൂർ ബാക്കി",
-    "other": "{n} മണിക്കൂർ ബാക്കി"
-  },
   "{n}km": "{n}കി.മീ",
   "{n}m": "{n}മീ",
   "{n}m ago": "{n} മിനിറ്റ് മുമ്പ്",
-  "{n}m left|{n}m left": {
-    "one": "{n} മിനിറ്റ് ബാക്കി",
-    "other": "{n} മിനിറ്റ് ബാക്കി"
-  },
   "{n}mo ago": "{n} മാസം മുമ്പ്",
   "{n}w ago": "{n} ആഴ്ച മുമ്പ്",
   "{n}y ago": "{n} വർഷം മുമ്പ്",

@@ -1111,10 +1111,6 @@
   "Close Poll": "بستن نظرسنجی",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "آیا مطمئن هستید که می‌خواهید این نظرسنجی را زودتر ببندید؟ دیگر رأیی پذیرفته نخواهد شد.",
   "Failed to close poll": "بستن نظرسنجی ناموفق بود",
-  "Closed\u0004poll": "بسته شده",
-  "Active\u0004poll": "فعال",
-  "Closes in {n}h": "در {n} ساعت بسته می‌شود",
-  "Closes in {n}d": "در {n} روز بسته می‌شود",
   "🗳️ POLL": "🗳️ نظرسنجی",
   "Closing poll...": "در حال بستن نظرسنجی...",
   "Close poll": "بستن نظرسنجی",
@@ -2659,15 +2655,6 @@
   "Executed\u0004Decision history filter": "اجراشده",
   "Failed\u0004Decision history filter": "ردشده",
   "Void\u0004Decision history filter": "باطل‌شده",
-  "Closing now": "در حال پایان",
-  "{n}m left|{n}m left": {
-    "one": "{n} دقیقه باقی‌مانده",
-    "other": "{n} دقیقه باقی‌مانده"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n} ساعت باقی‌مانده",
-    "other": "{n} ساعت باقی‌مانده"
-  },
   "Touches: {what}": "مربوط به: {what}",
   "Not Logged In": "وارد حساب نشده‌اید",
   "You must be connected with an active account to vote.": "برای رأی دادن باید با یک حساب فعال متصل باشید.",

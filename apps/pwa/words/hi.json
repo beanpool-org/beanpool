@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "कार्रवाई आवश्यक: भागीदार की समीक्षा करें",
   "Action Required": "कार्रवाई आवश्यक",
   "Active": "सक्रिय",
-  "Active\u0004poll": "सक्रिय",
   "Active Deals": "सक्रिय सौदे",
   "Active Node:": "सक्रिय नोड:",
   "Active Posts": "सक्रिय पोस्ट",
@@ -479,11 +478,7 @@
   "Closed\u0004a group": "बंद",
   "Closed\u0004a listing": "बंद",
   "Closed\u0004an enterprise": "बंद",
-  "Closed\u0004poll": "बंद",
-  "Closes in {n}d": "{n} दिन में बंद होगा",
-  "Closes in {n}h": "{n} घंटे में बंद होगा",
   "Closes {date} — {time}.": "{date} — {time} को समाप्त होगा।",
-  "Closing now": "अभी समाप्त हो रहा है",
   "Closing poll...": "पोल बंद कर रहे हैं...",
   "Closing...": "बंद कर रहे हैं...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "आपके द्वारा पहले बनाए गए कोड बनने के 30 दिन बाद तक समाप्त होने तक काम करते हैं।",
@@ -3163,17 +3158,9 @@
   "{n}/5 photos": "{n}/5 फ़ोटो",
   "{n}d ago": "{n} दिन पहले",
   "{n}h ago": "{n} घंटे पहले",
-  "{n}h left|{n}h left": {
-    "one": "{n} घंटा बाकी",
-    "other": "{n} घंटे बाकी"
-  },
   "{n}km": "{n} किमी",
   "{n}m": "{n} मी",
   "{n}m ago": "{n} मिनट पहले",
-  "{n}m left|{n}m left": {
-    "one": "{n} मिनट बाकी",
-    "other": "{n} मिनट बाकी"
-  },
   "{n}mo ago": "{n} माह पहले",
   "{n}w ago": "{n} सप्ताह पहले",
   "{n}y ago": "{n} वर्ष पहले",

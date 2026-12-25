@@ -1055,10 +1055,6 @@
   "Close Poll": "截止投票",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "确定要提前截止此投票吗？将不再接受新的投票。",
   "Failed to close poll": "截止投票失败",
-  "Closed\u0004poll": "已截止",
-  "Active\u0004poll": "进行中",
-  "Closes in {n}h": "{n} 小时后截止",
-  "Closes in {n}d": "{n} 天后截止",
   "🗳️ POLL": "🗳️ 投票",
   "Closing poll...": "正在截止投票...",
   "Close poll": "截止投票",
@@ -2549,13 +2545,6 @@
   "Executed\u0004Decision history filter": "已执行",
   "Failed\u0004Decision history filter": "未通过",
   "Void\u0004Decision history filter": "已作废",
-  "Closing now": "即将截止",
-  "{n}m left|{n}m left": {
-    "other": "剩余 {n} 分钟"
-  },
-  "{n}h left|{n}h left": {
-    "other": "剩余 {n} 小时"
-  },
   "Touches: {what}": "涉及：{what}",
   "Not Logged In": "未登录",
   "You must be connected with an active account to vote.": "你必须使用有效账户连接后才能投票。",

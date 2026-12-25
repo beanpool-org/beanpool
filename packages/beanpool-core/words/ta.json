@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "திட்டத்தின் காலக்கெடு அதிகபட்சம் {n} நாட்கள் தொலைவில் இருக்கலாம்.",
   "Forgive a debt of {amount}": "{amount} கடனை மன்னித்துவிடு",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "வெளியேறிய ஒரு உறுப்பினர் பொதுவுக்கு {owed} கடன்பட்டிருந்தார். அதை மன்னிப்பது எந்த பீன்ஸையும் நகர்த்தாது: அவர் வெளியேறியபோது பொது அந்தக் கடனை ஏற்றுக்கொண்டது. பதிவு அப்படியே இருக்கும், மன்னிக்கப்பட்டது எனக் குறிக்கப்பட்டு.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "வெளியேறிய ஒரு உறுப்பினர் பொதுவுக்கு {owed} கடன்பட்டிருந்தார், அதில் {repaid} திருப்பிச் செலுத்தப்பட்டது. அதை மன்னிப்பது எந்த பீன்ஸையும் நகர்த்தாது: அவர் வெளியேறியபோது பொது அந்தக் கடனை ஏற்றுக்கொண்டது. பதிவு அப்படியே இருக்கும், மன்னிக்கப்பட்டது எனக் குறிக்கப்பட்டு."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "வெளியேறிய ஒரு உறுப்பினர் பொதுவுக்கு {owed} கடன்பட்டிருந்தார், அதில் {repaid} திருப்பிச் செலுத்தப்பட்டது. அதை மன்னிப்பது எந்த பீன்ஸையும் நகர்த்தாது: அவர் வெளியேறியபோது பொது அந்தக் கடனை ஏற்றுக்கொண்டது. பதிவு அப்படியே இருக்கும், மன்னிக்கப்பட்டது எனக் குறிக்கப்பட்டு.",
+  "Closed\u0004poll": "முடிந்தது",
+  "Active\u0004poll": "செயலில் உள்ளது",
+  "Closes in {n}h": "{n} மணியில் முடிவடையும்",
+  "Closes in {n}d": "{n} நாளில் முடிவடையும்",
+  "Closing now": "இப்போது முடிகிறது",
+  "{n}m left|{n}m left": {
+    "one": "{n} நிமிடம் மீதமுள்ளது",
+    "other": "{n} நிமிடங்கள் மீதமுள்ளன"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} மணி நேரம் மீதமுள்ளது",
+    "other": "{n} மணி நேரங்கள் மீதமுள்ளன"
+  }
 }

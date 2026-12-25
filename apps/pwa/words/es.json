@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "Acción requerida: calificar a tu compañero",
   "Action Required": "Acción requerida",
   "Active": "Activo",
-  "Active\u0004poll": "Activa",
   "Active Deals": "Tratos activos",
   "Active Node:": "Nodo activo:",
   "Active Posts": "Publicaciones activas",
@@ -479,11 +478,7 @@
   "Closed\u0004a group": "Cerrado",
   "Closed\u0004a listing": "Cerrada",
   "Closed\u0004an enterprise": "Cerrado",
-  "Closed\u0004poll": "Cerrada",
-  "Closes in {n}d": "Cierra en {n} d",
-  "Closes in {n}h": "Cierra en {n} h",
   "Closes {date} — {time}.": "Cierra {date} — {time}.",
-  "Closing now": "Cerrando ahora",
   "Closing poll...": "Cerrando encuesta...",
   "Closing...": "Cerrando...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "Los códigos que creaste antes siguen funcionando hasta que caduquen, 30 días después de haberse creado.",
@@ -3164,17 +3159,9 @@
   "{n}/5 photos": "{n}/5 fotos",
   "{n}d ago": "hace {n} d",
   "{n}h ago": "hace {n} h",
-  "{n}h left|{n}h left": {
-    "one": "queda {n} h",
-    "other": "quedan {n} h"
-  },
   "{n}km": "{n} km",
   "{n}m": "{n} m",
   "{n}m ago": "hace {n} min",
-  "{n}m left|{n}m left": {
-    "one": "queda {n} min",
-    "other": "quedan {n} min"
-  },
   "{n}mo ago": "hace {n} m",
   "{n}w ago": "hace {n} sem",
   "{n}y ago": "hace {n} a",

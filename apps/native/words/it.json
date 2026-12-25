@@ -1110,10 +1110,6 @@
   "Close Poll": "Chiudi sondaggio",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Sei sicuro di voler chiudere questo sondaggio in anticipo? Non saranno accettati altri voti.",
   "Failed to close poll": "Impossibile chiudere il sondaggio",
-  "Closed\u0004poll": "Chiuso",
-  "Active\u0004poll": "Attivo",
-  "Closes in {n}h": "Chiude tra {n} h",
-  "Closes in {n}d": "Chiude tra {n} g",
   "🗳️ POLL": "🗳️ SONDAGGIO",
   "Closing poll...": "Chiusura del sondaggio...",
   "Close poll": "Chiudi sondaggio",
@@ -2657,15 +2653,6 @@
   "Executed\u0004Decision history filter": "Eseguite",
   "Failed\u0004Decision history filter": "Respinte",
   "Void\u0004Decision history filter": "Annullate",
-  "Closing now": "In chiusura",
-  "{n}m left|{n}m left": {
-    "one": "{n} min rimasto",
-    "other": "{n} min rimasti"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n} ora rimasta",
-    "other": "{n} ore rimaste"
-  },
   "Touches: {what}": "Riguarda: {what}",
   "Not Logged In": "Accesso non effettuato",
   "You must be connected with an active account to vote.": "Devi essere collegato con un account attivo per votare.",

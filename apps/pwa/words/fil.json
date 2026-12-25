@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "Kailangan ng Aksyon: I-review ang Partner",
   "Action Required": "Kailangang Aksyunan",
   "Active": "Aktibo",
-  "Active\u0004poll": "Aktibo",
   "Active Deals": "Mga Aktibong Kasunduan",
   "Active Node:": "Aktibong Server:",
   "Active Posts": "Mga Aktibong Post",
@@ -479,11 +478,7 @@
   "Closed\u0004a group": "Sarado",
   "Closed\u0004a listing": "Sarado",
   "Closed\u0004an enterprise": "Sarado",
-  "Closed\u0004poll": "Isinara",
-  "Closes in {n}d": "Magtatapos sa loob ng {n} araw",
-  "Closes in {n}h": "Magtatapos sa loob ng {n} oras",
   "Closes {date} — {time}.": "Magsasara sa {date} — {time}.",
-  "Closing now": "Magtatapos na ngayon",
   "Closing poll...": "Isinasara ang botohan...",
   "Closing...": "Isinasara...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "Gumagana pa rin ang mga code na ginawa mo kanina hanggang sa mag-expire ang mga ito, 30 araw pagkatapos gawin.",
@@ -3163,17 +3158,9 @@
   "{n}/5 photos": "{n}/5 larawan",
   "{n}d ago": "{n}d ang nakalipas",
   "{n}h ago": "{n}h ang nakalipas",
-  "{n}h left|{n}h left": {
-    "one": "{n}h na lang",
-    "other": "{n}h na lang"
-  },
   "{n}km": "{n}km",
   "{n}m": "{n}m",
   "{n}m ago": "{n}m ang nakalipas",
-  "{n}m left|{n}m left": {
-    "one": "{n}m na lang",
-    "other": "{n}m na lang"
-  },
   "{n}mo ago": "{n}buwan ang nakalipas",
   "{n}w ago": "{n}w ang nakalipas",
   "{n}y ago": "{n}taon ang nakalipas",

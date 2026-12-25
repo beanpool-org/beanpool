@@ -403,7 +403,8 @@ describe("deleting a listing priced each while buyers hold some (the review of #
     it('a send that never reached the node still says the phone is offline, in the member\'s language', async () => {
         const offline = new Error('Offline or anchor node unreachable: Network request failed');
         await deleteIt({ remove: () => Promise.reject(offline) });
-        expect(alerts.said).toEqual(['Error', 'Offline or anchor node unreachable: Network request failed']);
+        // db.ts's sentence stays; the platform's own words for no answer inside it are the one plain line (walk of 25 Dec).
+        expect(alerts.said).toEqual(['Error', "Offline or anchor node unreachable: Couldn't reach your community. Check your connection and try again."]);
     });
 
     it('an error with no message keeps today\'s "Failed to delete post"', async () => {

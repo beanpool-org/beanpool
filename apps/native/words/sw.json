@@ -7154,7 +7154,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" itaondolewa kabisa kwenye Mapigo ya Jumuiya.",
   "Delete permanently": "Futa kabisa",
   "Could not delete that item.": "Haikuweza kufuta kipengee hicho.",
-  "Kept on this phone only. Your community keeps no copy.": "Imehifadhiwa kwenye simu hii pekee. Jumuiya yako haihifadhi nakala.",
   "Import contacts": "Leta anwani",
   "Bring your contacts with you.": "Leta anwani zako pamoja nawe.",
   "A private list only you can open, on any phone.": "Orodha ya faragha ambayo wewe pekee unaweza kuifungua, kwenye simu yoyote.",
@@ -7171,7 +7170,6 @@
     "one": "Kiwango {level} kati ya {levels} · kikomo cha mkopo maharagwe {n}",
     "other": "Kiwango {level} kati ya {levels} · kikomo cha mkopo maharagwe {n}"
   },
-  "Your credit line": "Kikomo chako cha mkopo",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Viwango ni beji za sifa — havizuii kitendo chochote na havitoi mkopo. Kutuma moja kwa moja kunahitaji salio chanya na biashara moja iliyokamilika. Kikomo chako cha mkopo ni kile ambacho biashara zako na jumuiya yako vinakupa.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Viwango ni beji za sifa — havizuii kitendo chochote na havitoi mkopo. Mtu yeyote anaweza kualika. Kutuma moja kwa moja kunahitaji salio chanya na biashara moja iliyokamilika. Kikomo chako cha mkopo ni kile ambacho biashara zako na jumuiya yako vinakupa.",
   "{n} person|{n} people": {
@@ -7182,13 +7180,10 @@
     "one": "mwaliko {n}",
     "other": "mialiko {n}"
   },
-  "To get a bigger vouching budget, ask an owner of this community.": "Ili kupata bajeti kubwa zaidi ya udhamini, mwombe mmiliki wa jumuiya hii.",
   "/Yr\u0004price per year": "/mwaka",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "Haikuweza kuongeza bili",
   "Show credit": "Onyesha mkopo",
   "Give credit to people already here ›": "Toa mkopo kwa watu waliopo hapa tayari ›",
-  "How it works": "Jinsi inavyofanya kazi",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "Mlisho wa jinsi inavyofanya kazi, kipengee {n}",
     "other": "Mlisho wa jinsi inavyofanya kazi, vipengee {n}"
@@ -7200,10 +7195,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "Haikuweza kupakia mipangilio yako ya arifa. Angalia muunganisho wako na ujaribu tena.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "Hufuta ufunguo wako wa faragha na hifadhidata ya ndani kutoka kwenye simu hii. Akaunti yako na matangazo yako hubaki amilifu kwenye seva ya jumuiya.",
   "Couldn’t load your blocked members from your community. Try again.": "Haikuweza kupakia wanachama uliowazuia kutoka kwa jumuiya yako. Jaribu tena.",
-  "That isn't an address card, or it was changed after it was made.": "Hiyo si kadi ya anwani, au ilibadilishwa baada ya kutengenezwa.",
-  "This community doesn't take messages from other communities.": "Jumuiya hii haipokei ujumbe kutoka jumuiya zingine.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "Soma kadi",
   "{n} new notification|{n} new notifications": {
     "one": "arifa {n} mpya",
     "other": "arifa {n} mpya"
@@ -7212,26 +7203,6 @@
   "Sending the voice message is taking too long — please try again.": "Kutuma ujumbe wa sauti kunachukua muda mrefu sana — tafadhali jaribu tena.",
   "Could not send the voice message.": "Haikuweza kutuma ujumbe wa sauti.",
   "Voice message: shown when you accept": "Ujumbe wa sauti: huonyeshwa ukikubali",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "Maharagwe {n} kwa siku",
-    "other": "Maharagwe {n} kwa siku"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "Maharagwe {n} kwa wiki",
-    "other": "Maharagwe {n} kwa wiki"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "Maharagwe {n} kwa mwezi",
-    "other": "Maharagwe {n} kwa mwezi"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "Maharagwe {n} kwa mwaka",
-    "other": "Maharagwe {n} kwa mwaka"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "Maharagwe {n} kwa kilo",
-    "other": "Maharagwe {n} kwa kilo"
-  },
   "The contacts list on this phone can't be opened.": "Orodha ya anwani kwenye simu hii haiwezi kufunguliwa.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "Orodha hii ya anwani ilihifadhiwa na BeanPool mpya zaidi. Sasisha BeanPool ili kuifungua.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "Iweke kando, na BeanPool itarejesha nakala ambayo jumuiya zako huhifadhi. Ikiwa hakuna inayohifadhi moja, utaanza orodha mpya.",
@@ -7266,12 +7237,8 @@
   "Type a name, a number or an email.": "Andika jina, nambari au barua pepe.",
   "You can keep up to {max} contacts.": "Unaweza kuhifadhi hadi anwani {max}.",
   "/yr\u0004price per year": "/mwaka",
-  "Example Valley": "Bonde la Mfano",
   "Couldn't load Learn. Check your connection and try again.": "Haikuweza kupakia Jifunze. Angalia muunganisho wako na ujaribu tena.",
   "See all {n} in {topic}": "Tazama zote {n} katika {topic}",
-  "{amount} Beans": "Maharagwe {amount}",
-  "Vouchers": "Wadhamini",
-  "No limit": "Hakuna kikomo",
   "Choose what the card shows": "Chagua kile kadi inachoonyesha",
   "Tap a photo to choose what its card shows.": "Gusa picha ili uchague kile kadi yake inachoonyesha.",
   "/ Yr\u0004price per year": "/Mwaka",
@@ -7295,7 +7262,6 @@
   "yearly\u0004price type": "kwa mwaka",
   "per kilo\u0004price type": "kwa kilo",
   "Your invite is ready. Tap the same button again to send it.": "Mwaliko wako uko tayari. Gusa kitufe hicho hicho tena ili kuutuma.",
-  "The invite was not made.": "Mwaliko haukutengenezwa.",
   "Couldn't read your phone's contacts. Try again.": "Haikuweza kusoma anwani za simu yako. Jaribu tena.",
   "Couldn't read that file. Try again.": "Haikuweza kusoma faili hilo. Jaribu tena.",
   "Android phone": "Simu ya Android",
@@ -7360,12 +7326,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "Ni hiari. Hakuna kinachochukuliwa kutoka kwenye simu yako isipokuwa ukichague hapa.",
   "Your private contacts": "Anwani zako za faragha",
   "Credit": "Mkopo",
-  "{n} live Offer|{n} live Offers": {
-    "one": "Ofa {n} iliyopo sasa",
-    "other": "Ofa {n} zilizopo sasa"
-  },
   "You vouched {amount}": "Ulidhamini {amount}",
-  "No credit yet": "Hakuna mkopo bado",
   "Has Offers": "Ana Ofa",
   "My people": "Watu wangu",
   "Connect to your community to see credit lines.": "Unganisha na jumuiya yako ili kuona vikomo vya mkopo.",
@@ -7405,7 +7366,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "Tangazo hili lina makubaliano yanayoendelea, kwa hivyo bei yake haiwezi kubadilika hadi makubaliano hayo yaishe. Ili kubadilisha bei, ghairi au kataa makubaliano kwanza.",
   "Lendable offers stay active for repeat loans.": "Ofa za kuazima hubaki amilifu kwa mikopo inayojirudia.",
   "Who can see it stays as it is.": "Nani anaweza kuliona hubaki kama lilivyo.",
-  "Notifications": "Arifa",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "Buruta au gusa sehemu ya picha ya kubakiza. Picha nzima bado huonekana mtu anapofungua chapisho.",
   "Photo with the card frame over it": "Picha yenye fremu ya kadi juu yake",
   "Drag or tap to move the frame": "Buruta au gusa ili kusogeza fremu",
@@ -7418,28 +7378,19 @@
     "one": "Imetumika kwenye tangazo {n}",
     "other": "Zimetumika kwenye matangazo {n}"
   },
-  "Copy": "Nakili",
-  "Their budget": "Bajeti yao",
-  "Set budget to": "Weka bajeti kuwa",
-  "Set budget to: {level}": "Weka bajeti kuwa: {level}",
-  "no trades yet": "hakuna biashara bado",
-  "+ Make someone a voucher": "+ Mfanye mtu kuwa mdhamini",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "Tafadhali eleza zaidi kidogo kukuhusu: angalau herufi {n}.",
     "other": "Tafadhali eleza zaidi kidogo kukuhusu: angalau herufi {n}."
   },
-  "From the forum": "Kutoka jukwaani",
   "{name} wasn’t added as your friend: you have blocked them.": "{name} hakuongezwa kama rafiki yako: umemzuia.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "Mtu uliyemwongeza ukiwa nje ya mtandao hakuongezwa kama rafiki yako: umemzuia.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name} hakuongezwa kama rafiki yako: si mwanachama wa jumuiya hii.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "Mtu uliyemwongeza ukiwa nje ya mtandao hakuongezwa kama rafiki yako: si mwanachama wa jumuiya hii.",
-  "A chat": "Gumzo",
   "A code to link a device": "Msimbo wa kuunganisha kifaa",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "Msimbo huo unanakili akaunti yako mwenyewe kwenye kivinjari. Fungua Mipangilio → Unganisha kifaa na uuchanganue huko.",
   "{label}, opens in your browser": "{label}, hufunguka katika kivinjari chako",
   "Report this page": "Ripoti ukurasa huu",
   "Local knowledge: {title}, checked {date}": "Maarifa ya eneo: {title}, yamekaguliwa {date}",
-  "Local knowledge: {title}": "Maarifa ya eneo: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "Katika Jifunze: {n} kwa \"{words}\". Hufungua Jifunze.",
   "To check": "Ya kukagua",
   "Waiting ({n})": "Yanasubiri ({n})",
@@ -7517,7 +7468,6 @@
   "Voice messages can't be sent in this chat.": "Jumbe za sauti haziwezi kutumwa katika gumzo hili.",
   "This voice message can't be sent. Record it again.": "Ujumbe huu wa sauti hauwezi kutumwa. Urekodi tena.",
   "Failed to send the voice message.": "Imeshindwa kutuma ujumbe wa sauti.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} yuko chini ya sifuri: zawadi ya kikomo cha mkopo au Uamuzi inaweza kusaidia.",
   "@{name} can’t be given part of a credit line right now.": "@{name} hawezi kupewa sehemu ya kikomo cha mkopo sasa hivi.",
   "known floor {amount}": "kiwango cha chini kinachojulikana {amount}",
   "vouched {amount}": "umedhaminiwa {amount}",

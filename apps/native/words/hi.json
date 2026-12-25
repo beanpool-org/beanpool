@@ -7154,7 +7154,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" को The Pulse से स्थायी रूप से हटा दिया जाएगा।",
   "Delete permanently": "स्थायी रूप से हटाएं",
   "Could not delete that item.": "वह आइटम हटाया नहीं जा सका।",
-  "Kept on this phone only. Your community keeps no copy.": "केवल इस फ़ोन पर रखा गया। आपका समुदाय कोई प्रति नहीं रखता।",
   "Import contacts": "संपर्क आयात करें",
   "Bring your contacts with you.": "अपने संपर्क अपने साथ लाएँ।",
   "A private list only you can open, on any phone.": "एक निजी सूची जिसे किसी भी फ़ोन पर केवल आप खोल सकते हैं।",
@@ -7171,7 +7170,6 @@
     "one": "{levels} में से स्तर {level} · क्रेडिट लाइन {n} फली",
     "other": "{levels} में से स्तर {level} · क्रेडिट लाइन {n} फलियाँ"
   },
-  "Your credit line": "आपकी क्रेडिट लाइन",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "स्तर सम्मान के बैज हैं — वे किसी भी काम को नहीं रोकते और कोई क्रेडिट नहीं देते। सीधे भेजने के लिए धनात्मक बैलेंस और एक पूर्ण व्यापार ज़रूरी है। आपकी क्रेडिट लाइन वह है जो आपके व्यापार और आपका समुदाय आपको देते हैं।",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "स्तर सम्मान के बैज हैं — वे किसी भी काम को नहीं रोकते और कोई क्रेडिट नहीं देते। कोई भी आमंत्रित कर सकता है। सीधे भेजने के लिए धनात्मक बैलेंस और एक पूर्ण व्यापार ज़रूरी है। आपकी क्रेडिट लाइन वह है जो आपके व्यापार और आपका समुदाय आपको देते हैं।",
   "{n} person|{n} people": {
@@ -7182,13 +7180,10 @@
     "one": "{n} आमंत्रण",
     "other": "{n} आमंत्रण"
   },
-  "To get a bigger vouching budget, ask an owner of this community.": "बड़ा गारंटी बजट पाने के लिए, इस समुदाय के किसी मालिक से पूछें।",
   "/Yr\u0004price per year": "/ वर्ष",
   "/kg\u0004price per kilo": "/ किलो",
-  "Could not add the bill": "बिल नहीं जोड़ा जा सका",
   "Show credit": "क्रेडिट दिखाएँ",
   "Give credit to people already here ›": "पहले से यहाँ मौजूद लोगों को क्रेडिट दें ›",
-  "How it works": "यह कैसे काम करता है",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "यह कैसे काम करता है फ़ीड, {n} आइटम",
     "other": "यह कैसे काम करता है फ़ीड, {n} आइटम"
@@ -7200,10 +7195,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "आपकी सूचना सेटिंग्स लोड नहीं हो सकीं। अपना कनेक्शन जाँचें और फिर से कोशिश करें।",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "इस फ़ोन से आपकी निजी चाबी और स्थानीय डेटाबेस हटाता है। आपका खाता और लिस्टिंग समुदाय के सर्वर पर सक्रिय रहते हैं।",
   "Couldn’t load your blocked members from your community. Try again.": "आपके समुदाय से आपके ब्लॉक किए गए सदस्यों को लोड नहीं किया जा सका। पुनः प्रयास करें।",
-  "That isn't an address card, or it was changed after it was made.": "यह पता कार्ड नहीं है, या बनने के बाद इसे बदला गया।",
-  "This community doesn't take messages from other communities.": "यह समुदाय दूसरे समुदायों से संदेश नहीं लेता।",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "कार्ड पढ़ें",
   "{n} new notification|{n} new notifications": {
     "one": "{n} नई सूचना",
     "other": "{n} नई सूचनाएँ"
@@ -7212,26 +7203,6 @@
   "Sending the voice message is taking too long — please try again.": "वॉयस संदेश भेजने में बहुत समय लग रहा है — कृपया फिर कोशिश करें।",
   "Could not send the voice message.": "वॉयस संदेश भेजा नहीं जा सका।",
   "Voice message: shown when you accept": "वॉयस संदेश: आपके स्वीकार करने पर दिखेगा",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "{n} फलियाँ प्रतिदिन",
-    "other": "{n} फलियाँ प्रतिदिन"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "{n} फलियाँ प्रति सप्ताह",
-    "other": "{n} फलियाँ प्रति सप्ताह"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "{n} फलियाँ प्रति माह",
-    "other": "{n} फलियाँ प्रति माह"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "{n} फली प्रति वर्ष",
-    "other": "{n} फलियाँ प्रति वर्ष"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "{n} फली प्रति किलो",
-    "other": "{n} फलियाँ प्रति किलो"
-  },
   "The contacts list on this phone can't be opened.": "इस फ़ोन की संपर्क सूची खोली नहीं जा सकती।",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "यह संपर्क सूची किसी नए BeanPool द्वारा सहेजी गई थी। इसे खोलने के लिए BeanPool अपडेट करें।",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "इसे अलग रखें, और BeanPool वह प्रति वापस लाता है जो आपके समुदाय रखते हैं। यदि उनमें से कोई इसे नहीं रखता, तो आप एक नई सूची शुरू करते हैं।",
@@ -7266,12 +7237,8 @@
   "Type a name, a number or an email.": "कोई नाम, नंबर या ईमेल लिखें।",
   "You can keep up to {max} contacts.": "आप अधिकतम {max} संपर्क रख सकते हैं।",
   "/yr\u0004price per year": "/वर्ष",
-  "Example Valley": "उदाहरण घाटी",
   "Couldn't load Learn. Check your connection and try again.": "सीखें लोड नहीं हो सका। अपना कनेक्शन जाँचें और फिर से कोशिश करें।",
   "See all {n} in {topic}": "{topic} में सभी {n} देखें",
-  "{amount} Beans": "{amount} फलियाँ",
-  "Vouchers": "गारंटीकर्ता",
-  "No limit": "कोई सीमा नहीं",
   "Choose what the card shows": "चुनें कि कार्ड पर क्या दिखे",
   "Tap a photo to choose what its card shows.": "कार्ड पर क्या दिखे, यह चुनने के लिए किसी फ़ोटो पर टैप करें।",
   "/ Yr\u0004price per year": "/ वर्ष",
@@ -7295,7 +7262,6 @@
   "yearly\u0004price type": "प्रति वर्ष",
   "per kilo\u0004price type": "प्रति किलो",
   "Your invite is ready. Tap the same button again to send it.": "आपका आमंत्रण तैयार है। इसे भेजने के लिए उसी बटन पर फिर से टैप करें।",
-  "The invite was not made.": "निमंत्रण नहीं बना।",
   "Couldn't read your phone's contacts. Try again.": "आपके फ़ोन के संपर्क पढ़े नहीं जा सके। फिर से कोशिश करें।",
   "Couldn't read that file. Try again.": "वह फ़ाइल पढ़ी नहीं जा सकी। फिर से कोशिश करें।",
   "Android phone": "Android फ़ोन",
@@ -7360,12 +7326,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "यह वैकल्पिक है। जब तक आप यहाँ नहीं चुनते, आपके फ़ोन से कुछ भी नहीं लिया जाता।",
   "Your private contacts": "आपके निजी संपर्क",
   "Credit": "क्रेडिट",
-  "{n} live Offer|{n} live Offers": {
-    "one": "{n} सक्रिय ऑफ़र",
-    "other": "{n} सक्रिय ऑफ़र"
-  },
   "You vouched {amount}": "आपने {amount} की गारंटी दी",
-  "No credit yet": "अभी कोई क्रेडिट नहीं",
   "Has Offers": "ऑफ़र हैं",
   "My people": "मेरे लोग",
   "Connect to your community to see credit lines.": "क्रेडिट लाइन देखने के लिए अपने समुदाय से जुड़ें।",
@@ -7405,7 +7366,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "इस पोस्ट पर एक सौदा चल रहा है, इसलिए उस सौदे के पूरा होने तक इसकी कीमत नहीं बदली जा सकती। कीमत बदलने के लिए पहले सौदा रद्द करें या अस्वीकार करें।",
   "Lendable offers stay active for repeat loans.": "उधार दिए जाने वाले ऑफ़र बार-बार उधार लेने के लिए सक्रिय रहते हैं।",
   "Who can see it stays as it is.": "इसे कौन देख सकता है, यह वैसा ही रहता है।",
-  "Notifications": "सूचनाएं",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "फ़ोटो के उस हिस्से को खींचें या टैप करें जिसे रखना है। जब कोई पोस्ट खोलेगा तो पूरी फ़ोटो फिर भी दिखेगी।",
   "Photo with the card frame over it": "कार्ड फ़्रेम के साथ फ़ोटो",
   "Drag or tap to move the frame": "फ़्रेम को खिसकाने के लिए खींचें या टैप करें",
@@ -7418,28 +7378,19 @@
     "one": "{n} लिस्टिंग पर इस्तेमाल किया गया",
     "other": "{n} लिस्टिंग पर इस्तेमाल किया गया"
   },
-  "Copy": "कॉपी करें",
-  "Their budget": "उनका बजट",
-  "Set budget to": "बजट इस पर सेट करें",
-  "Set budget to: {level}": "बजट इस पर सेट करें: {level}",
-  "no trades yet": "अभी कोई व्यापार नहीं",
-  "+ Make someone a voucher": "+ किसी को गारंटीकर्ता बनाएँ",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "कृपया अपने बारे में थोड़ा और लिखें: कम से कम {n} अक्षर।",
     "other": "कृपया अपने बारे में थोड़ा और लिखें: कम से कम {n} अक्षर।"
   },
-  "From the forum": "फ़ोरम से",
   "{name} wasn’t added as your friend: you have blocked them.": "{name} को आपके मित्र के रूप में नहीं जोड़ा गया: आपने उन्हें ब्लॉक किया हुआ है।",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "ऑफ़लाइन रहते समय आपने जिन्हें जोड़ा था, उन्हें आपके मित्र के रूप में नहीं जोड़ा गया: आपने उन्हें ब्लॉक किया हुआ है।",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name} को आपके मित्र के रूप में नहीं जोड़ा गया: वे इस समुदाय के सदस्य नहीं हैं।",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "ऑफ़लाइन रहते समय आपने जिन्हें जोड़ा था, उन्हें आपके मित्र के रूप में नहीं जोड़ा गया: वे इस समुदाय के सदस्य नहीं हैं।",
-  "A chat": "एक चैट",
   "A code to link a device": "डिवाइस जोड़ने का कोड",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "यह कोड आपके अपने खाते की प्रति किसी ब्राउज़र में ले जाता है। सेटिंग्स → डिवाइस जोड़ें खोलें और वहाँ इसे स्कैन करें।",
   "{label}, opens in your browser": "{label}, आपके ब्राउज़र में खुलता है",
   "Report this page": "इस पेज की रिपोर्ट करें",
   "Local knowledge: {title}, checked {date}": "स्थानीय जानकारी: {title}, {date} को जाँचा गया",
-  "Local knowledge: {title}": "स्थानीय जानकारी: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "सीखें में: \"{words}\" के लिए {n}। सीखें खोलता है।",
   "To check": "जाँचने के लिए",
   "Waiting ({n})": "प्रतीक्षा में ({n})",
@@ -7517,7 +7468,6 @@
   "Voice messages can't be sent in this chat.": "इस चैट में वॉयस संदेश नहीं भेजे जा सकते।",
   "This voice message can't be sent. Record it again.": "यह वॉयस संदेश भेजा नहीं जा सकता। इसे फिर से रिकॉर्ड करें।",
   "Failed to send the voice message.": "वॉयस संदेश भेजने में विफल।",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} शून्य से नीचे है: क्रेडिट लाइन उपहार या एक निर्णय मदद कर सकता है।",
   "@{name} can’t be given part of a credit line right now.": "इस समय @{name} को क्रेडिट लाइन का हिस्सा नहीं दिया जा सकता।",
   "known floor {amount}": "ज्ञात न्यूनतम सीमा {amount}",
   "vouched {amount}": "गारंटी {amount}",

@@ -7150,7 +7150,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" துடிப்பிலிருந்து நிரந்தரமாக அகற்றப்படும்.",
   "Delete permanently": "நிரந்தரமாக நீக்கு",
   "Could not delete that item.": "அந்த உருப்படியை நீக்க முடியவில்லை.",
-  "Kept on this phone only. Your community keeps no copy.": "இந்தத் தொலைபேசியில் மட்டுமே வைக்கப்பட்டுள்ளது. உங்கள் சமூகம் எந்த நகலையும் வைத்திருப்பதில்லை.",
   "Import contacts": "தொடர்புகளை இறக்குமதி செய்",
   "Bring your contacts with you.": "உங்கள் தொடர்புகளை உங்களுடன் கொண்டுவாருங்கள்.",
   "A private list only you can open, on any phone.": "எந்தப் போனிலும் நீங்கள் மட்டுமே திறக்கக்கூடிய தனிப்பட்ட பட்டியல்.",
@@ -7167,7 +7166,6 @@
     "one": "நிலை {level} / {levels} · கடன் வரம்பு {n} பயறு",
     "other": "நிலை {level} / {levels} · கடன் வரம்பு {n} பயறுகள்"
   },
-  "Your credit line": "உங்கள் கடன் வரம்பு",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "நிலைகள் என்பவை தகுதிப் பதக்கங்கள் — அவை எந்தச் செயலையும் தடுக்காது, கடன் வழங்காது. நேரடி அனுப்புதல்களுக்கு நேர்மறை இருப்பும் குறைந்தது ஒரு முடிந்த வர்த்தகமும் தேவை. உங்கள் வர்த்தகங்களும் உங்கள் சமூகமும் தருவதே உங்கள் கடன் வரம்பு.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "நிலைகள் என்பவை தகுதிப் பதக்கங்கள் — அவை எந்தச் செயலையும் தடுக்காது, கடன் வழங்காது. யார் வேண்டுமானாலும் அழைக்கலாம். நேரடி அனுப்புதல்களுக்கு நேர்மறை இருப்பும் குறைந்தது ஒரு முடிந்த வர்த்தகமும் தேவை. உங்கள் வர்த்தகங்களும் உங்கள் சமூகமும் தருவதே உங்கள் கடன் வரம்பு.",
   "{n} person|{n} people": {
@@ -7178,16 +7176,10 @@
     "one": "{n} அழைப்பு",
     "other": "{n} அழைப்புகள்"
   },
-  "Budget history": "பட்ஜெட் வரலாறு",
-  "No budget history yet.": "இன்னும் பட்ஜெட் வரலாறு இல்லை.",
-  "Ask for more": "கூடுதலாகக் கேளுங்கள்",
-  "To get a bigger vouching budget, ask an owner of this community.": "பெரிய உறுதியளிப்பதற்கான பட்ஜெட்டைப் பெற, இந்தச் சமூகத்தின் உரிமையாளரிடம் கேளுங்கள்.",
   "/Yr\u0004price per year": "/ஆண்டு",
   "/kg\u0004price per kilo": "/கிலோ",
-  "Could not add the bill": "கட்டணக் கோரிக்கையைச் சேர்க்க முடியவில்லை",
   "Show credit": "கடனைக் காட்டு",
   "Give credit to people already here ›": "ஏற்கெனவே இங்குள்ளவர்களுக்குக் கடன் வழங்கு ›",
-  "How it works": "இது எவ்வாறு இயங்குகிறது",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "இது எவ்வாறு இயங்குகிறது ஊட்டம், {n} உருப்படி",
     "other": "இது எவ்வாறு இயங்குகிறது ஊட்டம், {n} உருப்படிகள்"
@@ -7199,10 +7191,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "உங்கள் அறிவிப்பு அமைப்புகளை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "இந்தப் போனிலிருந்து உங்கள் தனிச் சாவியையும் உள்ளூர் தரவுத்தளத்தையும் அழிக்கும். உங்கள் கணக்கும் பதிவுகளும் சமூக சர்வரில் தொடர்ந்து செயலில் இருக்கும்.",
   "Couldn’t load your blocked members from your community. Try again.": "உங்கள் சமூகத்திலிருந்து தடுக்கப்பட்ட உறுப்பினர்களை ஏற்ற முடியவில்லை. மீண்டும் முயலவும்.",
-  "That isn't an address card, or it was changed after it was made.": "அது முகவரி அட்டை அல்ல, அல்லது உருவாக்கப்பட்ட பிறகு அது மாற்றப்பட்டுள்ளது.",
-  "This community doesn't take messages from other communities.": "இந்தச் சமூகம் பிற சமூகங்களிலிருந்து செய்திகளை ஏற்பதில்லை.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "அட்டையைப் படி",
   "{n} new notification|{n} new notifications": {
     "one": "{n} புதிய அறிவிப்பு",
     "other": "{n} புதிய அறிவிப்புகள்"
@@ -7211,26 +7199,6 @@
   "Sending the voice message is taking too long — please try again.": "குரல் செய்தியை அனுப்ப நீண்ட நேரம் ஆகிறது — மீண்டும் முயலுங்கள்.",
   "Could not send the voice message.": "குரல் செய்தியை அனுப்ப முடியவில்லை.",
   "Voice message: shown when you accept": "குரல் செய்தி: நீங்கள் ஏற்கும்போது காட்டப்படும்",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "ஒரு நாளுக்கு {n} பயறு",
-    "other": "ஒரு நாளுக்கு {n} பயறுகள்"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "ஒரு வாரத்திற்கு {n} பயறு",
-    "other": "ஒரு வாரத்திற்கு {n} பயறுகள்"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "ஒரு மாதத்திற்கு {n} பயறு",
-    "other": "ஒரு மாதத்திற்கு {n} பயறுகள்"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "ஆண்டுக்கு {n} பயறு",
-    "other": "ஆண்டுக்கு {n} பயறுகள்"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "கிலோவுக்கு {n} பயறு",
-    "other": "கிலோவுக்கு {n} பயறுகள்"
-  },
   "The contacts list on this phone can't be opened.": "இந்தப் போனில் உள்ள தொடர்புப் பட்டியலைத் திறக்க முடியவில்லை.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "இந்தத் தொடர்புப் பட்டியல் புதிய BeanPool பதிப்பால் சேமிக்கப்பட்டது. அதைத் திறக்க BeanPool-ஐப் புதுப்பிக்கவும்.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "இதை ஒதுக்கி வைத்தால், உங்கள் சமூகங்கள் வைத்திருக்கும் நகலை BeanPool திரும்பக் கொண்டுவரும். எதுவும் வைத்திருக்கவில்லை என்றால், புதிய பட்டியலைத் தொடங்குவீர்கள்.",
@@ -7265,12 +7233,8 @@
   "Type a name, a number or an email.": "பெயர், எண் அல்லது மின்னஞ்சலை உள்ளிடுங்கள்.",
   "You can keep up to {max} contacts.": "{max} தொடர்புகள் வரை வைத்திருக்கலாம்.",
   "/yr\u0004price per year": "/ஆண்டு",
-  "Example Valley": "எடுத்துக்காட்டுப் பள்ளத்தாக்கு",
   "Couldn't load Learn. Check your connection and try again.": "கற்றுக்கொள் பகுதியை ஏற்ற முடியவில்லை. உங்கள் இணைப்பைச் சரிபார்த்து மீண்டும் முயலுங்கள்.",
   "See all {n} in {topic}": "{topic}-இல் உள்ள அனைத்து {n}-ஐயும் பார்",
-  "{amount} Beans": "{amount} பயறுகள்",
-  "Vouchers": "உறுதியளிப்பவர்கள்",
-  "No limit": "வரம்பு இல்லை",
   "Choose what the card shows": "அட்டை எதைக் காட்டும் எனத் தேர்ந்தெடு",
   "Tap a photo to choose what its card shows.": "அதன் அட்டை எதைக் காட்ட வேண்டும் எனத் தேர்ந்தெடுக்கப் புகைப்படத்தைத் தட்டுங்கள்.",
   "/ Yr\u0004price per year": "/ ஆண்டு",
@@ -7294,7 +7258,6 @@
   "yearly\u0004price type": "ஆண்டுக்கு",
   "per kilo\u0004price type": "கிலோவுக்கு",
   "Your invite is ready. Tap the same button again to send it.": "உங்கள் அழைப்பு தயார். அதை அனுப்ப அதே பொத்தானை மீண்டும் தட்டுங்கள்.",
-  "The invite was not made.": "அழைப்பு உருவாக்கப்படவில்லை.",
   "Couldn't read your phone's contacts. Try again.": "உங்கள் போனின் தொடர்புகளைப் படிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
   "Couldn't read that file. Try again.": "அந்தக் கோப்பைப் படிக்க முடியவில்லை. மீண்டும் முயலுங்கள்.",
   "Android phone": "Android போன்",
@@ -7359,12 +7322,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "இது விருப்பத்திற்குரியது. நீங்கள் இங்கே தேர்ந்தெடுக்காத வரை உங்கள் போனிலிருந்து எதுவும் எடுக்கப்படாது.",
   "Your private contacts": "உங்கள் தனிப்பட்ட தொடர்புகள்",
   "Credit": "கடன்",
-  "{n} live Offer|{n} live Offers": {
-    "one": "{n} நேரடிச் சலுகை",
-    "other": "{n} நேரடிச் சலுகைகள்"
-  },
   "You vouched {amount}": "நீங்கள் {amount} உறுதியளித்தீர்கள்",
-  "No credit yet": "இன்னும் கடன் இல்லை",
   "Has Offers": "சலுகைகள் உள்ளன",
   "My people": "என் நபர்கள்",
   "Connect to your community to see credit lines.": "கடன் வரம்புகளைப் பார்க்க உங்கள் சமூகத்துடன் இணையுங்கள்.",
@@ -7383,7 +7341,6 @@
   "Their card ›": "அவர்களின் அட்டை ›",
   "Executed successfully": "வெற்றிகரமாகச் செயல்படுத்தப்பட்டது",
   "Subject does not exist or was pruned": "பொருள் இல்லை அல்லது அகற்றப்பட்டது",
-  "{time} your time": "{time} உங்கள் உள்ளூர் நேரம்",
   "Server update needed": "சர்வர் புதுப்பிப்பு தேவை",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "இந்தச் சமூகத்தின் சர்வர் BeanPool {version}-ஐ இயக்குகிறது. இந்தச் செயலிக்கு {minimum} அல்லது அதற்குப் பிந்தைய பதிப்பு தேவை. அதன் இயக்குநர் புதுப்பிக்க வேண்டும்.",
   "Their credit line is now {line}.": "அவர்களின் கடன் வரம்பு இப்போது {line}.",
@@ -7405,7 +7362,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "இந்தப் பதிவில் ஒரு ஒப்பந்தம் நடந்துகொண்டிருக்கிறது, எனவே அந்த ஒப்பந்தம் முடியும் வரை இதன் விலையை மாற்ற முடியாது. விலையை மாற்ற, முதலில் அந்த ஒப்பந்தத்தை ரத்து செய்யவும் அல்லது நிராகரிக்கவும்.",
   "Lendable offers stay active for repeat loans.": "இரவல் கொடுக்கக்கூடிய சலுகைகள் மீண்டும் மீண்டும் இரவல் தரச் செயலில் இருக்கும்.",
   "Who can see it stays as it is.": "யார் பார்க்கலாம் என்பது அப்படியே இருக்கும்.",
-  "Notifications": "அறிவிப்புகள்",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "வைக்க வேண்டிய புகைப்படப் பகுதியை இழுக்கவும் அல்லது தட்டவும். யாரேனும் பதிவைத் திறக்கும்போது முழுப் புகைப்படமும் தொடர்ந்து தெரியும்.",
   "Photo with the card frame over it": "அட்டைச் சட்டத்துடன் கூடிய புகைப்படம்",
   "Drag or tap to move the frame": "சட்டத்தை நகர்த்த இழுக்கவும் அல்லது தட்டவும்",
@@ -7418,28 +7374,19 @@
     "one": "{n} பதிவில் பயன்படுத்தப்பட்டது",
     "other": "{n} பதிவுகளில் பயன்படுத்தப்பட்டது"
   },
-  "Copy": "நகலெடு",
-  "Their budget": "அவர்களின் பட்ஜெட்",
-  "Set budget to": "பட்ஜெட்டை இவ்வாறு அமைக்கவும்",
-  "Set budget to: {level}": "பட்ஜெட்டை இவ்வாறு அமைக்கவும்: {level}",
-  "no trades yet": "இன்னும் வர்த்தகங்கள் இல்லை",
-  "+ Make someone a voucher": "+ ஒருவரை உறுதியளிப்பவராக்குங்கள்",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "உங்களைப் பற்றி இன்னும் கொஞ்சம் சொல்லுங்கள்: குறைந்தது {n} எழுத்து.",
     "other": "உங்களைப் பற்றி இன்னும் கொஞ்சம் சொல்லுங்கள்: குறைந்தது {n} எழுத்துகள்."
   },
-  "From the forum": "மன்றத்திலிருந்து",
   "{name} wasn’t added as your friend: you have blocked them.": "{name} உங்கள் நண்பராகச் சேர்க்கப்படவில்லை: நீங்கள் அவர்களைத் தடுத்துள்ளீர்கள்.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "ஆஃப்லைனில் இருந்தபோது நீங்கள் சேர்த்த ஒருவர் உங்கள் நண்பராகச் சேர்க்கப்படவில்லை: நீங்கள் அவர்களைத் தடுத்துள்ளீர்கள்.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name} உங்கள் நண்பராகச் சேர்க்கப்படவில்லை: அவர்கள் இந்தச் சமூகத்தின் உறுப்பினர் அல்ல.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "ஆஃப்லைனில் இருந்தபோது நீங்கள் சேர்த்த ஒருவர் உங்கள் நண்பராகச் சேர்க்கப்படவில்லை: அவர்கள் இந்தச் சமூகத்தின் உறுப்பினர் அல்ல.",
-  "A chat": "ஒரு அரட்டை",
   "A code to link a device": "சாதனத்தை இணைப்பதற்கான குறியீடு",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "அந்தக் குறியீடு உங்கள் சொந்தக் கணக்கை உலாவிக்கு நகலெடுக்கிறது. அமைப்புகள் → சாதனத்தை இணைக்கவும் என்பதைத் திறந்து அங்கே ஸ்கேன் செய்யவும்.",
   "{label}, opens in your browser": "{label}, உங்கள் உலாவியில் திறக்கும்",
   "Report this page": "இந்தப் பக்கத்தைப் புகாரளி",
   "Local knowledge: {title}, checked {date}": "உள்ளூர் அறிவு: {title}, {date} அன்று சரிபார்க்கப்பட்டது",
-  "Local knowledge: {title}": "உள்ளூர் அறிவு: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "கற்றுக்கொள் பகுதியில்: \"{words}\" என்பதற்கு {n}. கற்றுக்கொள் பகுதியைத் திறக்கும்.",
   "To check": "சரிபார்க்க வேண்டியவை",
   "Waiting ({n})": "காத்திருப்பவை ({n})",
@@ -7517,7 +7464,6 @@
   "Voice messages can't be sent in this chat.": "இந்த அரட்டையில் குரல் செய்திகளை அனுப்ப முடியாது.",
   "This voice message can't be sent. Record it again.": "இந்தக் குரல் செய்தியை அனுப்ப முடியவில்லை. மீண்டும் பதிவுசெய்யுங்கள்.",
   "Failed to send the voice message.": "குரல் செய்தியை அனுப்ப முடியவில்லை.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} பூஜ்ஜியத்திற்குக் கீழே உள்ளார்: கடன் வரம்பு பரிசு அல்லது ஒரு முடிவு உதவக்கூடும்.",
   "@{name} can’t be given part of a credit line right now.": "இப்போது @{name}-க்கு கடன் வரம்பின் ஒரு பகுதியை வழங்க முடியாது.",
   "known floor {amount}": "அறியப்பட்ட குறைந்தபட்சம் {amount}",
   "vouched {amount}": "உறுதியளித்தது {amount}",

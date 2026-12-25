@@ -7150,7 +7150,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" ദ പൾസിൽ നിന്ന് ശാശ്വതമായി നീക്കം ചെയ്യപ്പെടും.",
   "Delete permanently": "ശാശ്വതമായി ഇല്ലാതാക്കുക",
   "Could not delete that item.": "ആ ഇനം ഇല്ലാതാക്കാൻ കഴിഞ്ഞില്ല.",
-  "Kept on this phone only. Your community keeps no copy.": "ഈ ഫോണിൽ മാത്രം സൂക്ഷിച്ചിരിക്കുന്നു. നിങ്ങളുടെ കമ്മ്യൂണിറ്റി ഒരു പകർപ്പും സൂക്ഷിക്കുന്നില്ല.",
   "Import contacts": "കോൺടാക്റ്റുകൾ ഇറക്കുമതി ചെയ്യുക",
   "Bring your contacts with you.": "നിങ്ങളുടെ കോൺടാക്റ്റുകൾ കൂടെ കൊണ്ടുവരിക.",
   "A private list only you can open, on any phone.": "ഏത് ഫോണിലും നിങ്ങൾക്ക് മാത്രം തുറക്കാവുന്ന ഒരു സ്വകാര്യ ലിസ്റ്റ്.",
@@ -7167,7 +7166,6 @@
     "one": "{levels}-ൽ ലെവൽ {level} · ക്രെഡിറ്റ് ലൈൻ {n} പയർ",
     "other": "{levels}-ൽ ലെവൽ {level} · ക്രെഡിറ്റ് ലൈൻ {n} പയർ"
   },
-  "Your credit line": "നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "ലെവലുകൾ അംഗീകാര ബാഡ്ജുകളാണ് — അവ ഒരു പ്രവൃത്തിയെയും തടയുന്നില്ല, ക്രെഡിറ്റും നൽകുന്നില്ല. നേരിട്ടുള്ള അയയ്ക്കലിന് പോസിറ്റീവ് ബാലൻസും പൂർത്തിയാക്കിയ ഒരു ഇടപാടും ആവശ്യമാണ്. നിങ്ങളുടെ ഇടപാടുകളും കമ്മ്യൂണിറ്റിയും നൽകുന്നതാണ് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "ലെവലുകൾ അംഗീകാര ബാഡ്ജുകളാണ് — അവ ഒരു പ്രവൃത്തിയെയും തടയുന്നില്ല, ക്രെഡിറ്റും നൽകുന്നില്ല. ആർക്കും ക്ഷണിക്കാം. നേരിട്ടുള്ള അയയ്ക്കലിന് പോസിറ്റീവ് ബാലൻസും പൂർത്തിയാക്കിയ ഒരു ഇടപാടും ആവശ്യമാണ്. നിങ്ങളുടെ ഇടപാടുകളും കമ്മ്യൂണിറ്റിയും നൽകുന്നതാണ് നിങ്ങളുടെ ക്രെഡിറ്റ് ലൈൻ.",
   "{n} person|{n} people": {
@@ -7178,16 +7176,10 @@
     "one": "{n} ക്ഷണം",
     "other": "{n} ക്ഷണങ്ങൾ"
   },
-  "Budget history": "ബജറ്റ് ചരിത്രം",
-  "No budget history yet.": "ഇതുവരെ ബജറ്റ് ചരിത്രമൊന്നുമില്ല.",
-  "Ask for more": "കൂടുതൽ ചോദിക്കുക",
-  "To get a bigger vouching budget, ask an owner of this community.": "വലിയ ഉറപ്പുനൽകൽ ബജറ്റ് ലഭിക്കാൻ, ഈ കമ്മ്യൂണിറ്റിയുടെ ഉടമയോട് ചോദിക്കുക.",
   "/Yr\u0004price per year": "/വർഷം",
   "/kg\u0004price per kilo": "/കി.ഗ്രാം",
-  "Could not add the bill": "ബിൽ ചേർക്കാൻ കഴിഞ്ഞില്ല",
   "Show credit": "ക്രെഡിറ്റ് കാണിക്കുക",
   "Give credit to people already here ›": "ഇവിടെയുള്ള ആളുകൾക്ക് ക്രെഡിറ്റ് നൽകുക ›",
-  "How it works": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു ഫീഡ്, {n} ഇനം",
     "other": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു ഫീഡ്, {n} ഇനങ്ങൾ"
@@ -7199,10 +7191,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "നിങ്ങളുടെ അറിയിപ്പ് ക്രമീകരണങ്ങൾ ലോഡ് ചെയ്യാനായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "ഈ ഫോണിൽ നിന്ന് നിങ്ങളുടെ പ്രൈവറ്റ് കീയും പ്രാദേശിക ഡാറ്റാബേസും മായ്ക്കുന്നു. നിങ്ങളുടെ അക്കൗണ്ടും ലിസ്റ്റിംഗുകളും കമ്മ്യൂണിറ്റി സെർവറിൽ സജീവമായി തുടരും.",
   "Couldn’t load your blocked members from your community. Try again.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയിൽ നിന്ന് ബ്ലോക്ക് ചെയ്ത അംഗങ്ങളെ ലോഡ് ചെയ്യാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.",
-  "That isn't an address card, or it was changed after it was made.": "ഇത് ഒരു വിലാസ കാർഡ് അല്ല, അല്ലെങ്കിൽ ഉണ്ടാക്കിയ ശേഷം ഇത് മാറ്റിയിട്ടുണ്ട്.",
-  "This community doesn't take messages from other communities.": "ഈ കമ്മ്യൂണിറ്റി മറ്റ് കമ്മ്യൂണിറ്റികളിൽ നിന്നുള്ള സന്ദേശങ്ങൾ സ്വീകരിക്കുന്നില്ല.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "കാർഡ് വായിക്കുക",
   "{n} new notification|{n} new notifications": {
     "one": "{n} പുതിയ അറിയിപ്പ്",
     "other": "{n} പുതിയ അറിയിപ്പുകൾ"
@@ -7211,26 +7199,6 @@
   "Sending the voice message is taking too long — please try again.": "വോയ്സ് സന്ദേശം അയയ്ക്കാൻ ഏറെ സമയം എടുക്കുന്നു — വീണ്ടും ശ്രമിക്കുക.",
   "Could not send the voice message.": "വോയ്സ് സന്ദേശം അയയ്ക്കാനായില്ല.",
   "Voice message: shown when you accept": "വോയ്സ് സന്ദേശം: നിങ്ങൾ സ്വീകരിക്കുമ്പോൾ കാണിക്കും",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "ദിവസത്തിൽ {n} പയർ",
-    "other": "ദിവസത്തിൽ {n} പയർ"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "ആഴ്ചയിൽ {n} പയർ",
-    "other": "ആഴ്ചയിൽ {n} പയർ"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "മാസത്തിൽ {n} പയർ",
-    "other": "മാസത്തിൽ {n} പയർ"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "വർഷത്തിൽ {n} പയർ",
-    "other": "വർഷത്തിൽ {n} പയർ"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "കിലോയ്ക്ക് {n} പയർ",
-    "other": "കിലോയ്ക്ക് {n} പയർ"
-  },
   "The contacts list on this phone can't be opened.": "ഈ ഫോണിലെ കോൺടാക്റ്റ് ലിസ്റ്റ് തുറക്കാനാകുന്നില്ല.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "ഈ കോൺടാക്റ്റ് ലിസ്റ്റ് പുതിയൊരു BeanPool പതിപ്പിലാണ് സേവ് ചെയ്തത്. ഇത് തുറക്കാൻ BeanPool അപ്ഡേറ്റ് ചെയ്യുക.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "ഇത് മാറ്റിവയ്ക്കുക, നിങ്ങളുടെ കമ്മ്യൂണിറ്റികൾ സൂക്ഷിക്കുന്ന പകർപ്പ് BeanPool തിരികെ കൊണ്ടുവരും. അവയൊന്നും ഒരു പകർപ്പ് സൂക്ഷിക്കുന്നില്ലെങ്കിൽ, നിങ്ങൾ ഒരു പുതിയ ലിസ്റ്റ് തുടങ്ങും.",
@@ -7265,12 +7233,8 @@
   "Type a name, a number or an email.": "ഒരു പേര്, നമ്പർ അല്ലെങ്കിൽ ഇമെയിൽ ടൈപ്പ് ചെയ്യുക.",
   "You can keep up to {max} contacts.": "നിങ്ങൾക്ക് {max} കോൺടാക്റ്റുകൾ വരെ സൂക്ഷിക്കാം.",
   "/yr\u0004price per year": "/വർഷം",
-  "Example Valley": "എക്സാംപിൾ വാലി",
   "Couldn't load Learn. Check your connection and try again.": "പഠിക്കുക ലോഡ് ചെയ്യാനായില്ല. നിങ്ങളുടെ കണക്ഷൻ പരിശോധിച്ച് വീണ്ടും ശ്രമിക്കുക.",
   "See all {n} in {topic}": "{topic}-ലെ {n} എണ്ണവും കാണുക",
-  "{amount} Beans": "{amount} പയർ",
-  "Vouchers": "ഗ്യാരന്റർമാർ",
-  "No limit": "പരിധിയില്ല",
   "Choose what the card shows": "കാർഡ് എന്താണ് കാണിക്കേണ്ടതെന്ന് തിരഞ്ഞെടുക്കുക",
   "Tap a photo to choose what its card shows.": "അതിന്റെ കാർഡിൽ എന്താണ് കാണിക്കേണ്ടതെന്ന് തിരഞ്ഞെടുക്കാൻ ഒരു ഫോട്ടോയിൽ ടാപ്പ് ചെയ്യുക.",
   "/ Yr\u0004price per year": "/വർഷം",
@@ -7294,7 +7258,6 @@
   "yearly\u0004price type": "വാർഷികം",
   "per kilo\u0004price type": "കിലോയ്ക്ക്",
   "Your invite is ready. Tap the same button again to send it.": "നിങ്ങളുടെ ക്ഷണം തയ്യാറാണ്. ഇത് അയയ്ക്കാൻ അതേ ബട്ടണിൽ വീണ്ടും ടാപ്പ് ചെയ്യുക.",
-  "The invite was not made.": "ക്ഷണം ഉണ്ടാക്കിയില്ല.",
   "Couldn't read your phone's contacts. Try again.": "നിങ്ങളുടെ ഫോണിലെ കോൺടാക്റ്റുകൾ വായിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
   "Couldn't read that file. Try again.": "ആ ഫയൽ വായിക്കാനായില്ല. വീണ്ടും ശ്രമിക്കുക.",
   "Android phone": "Android ഫോൺ",
@@ -7359,12 +7322,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "ഇത് നിർബന്ധമല്ല. നിങ്ങൾ ഇവിടെ തിരഞ്ഞെടുക്കാത്തിടത്തോളം നിങ്ങളുടെ ഫോണിൽ നിന്ന് ഒന്നും എടുക്കില്ല.",
   "Your private contacts": "നിങ്ങളുടെ സ്വകാര്യ കോൺടാക്റ്റുകൾ",
   "Credit": "ക്രെഡിറ്റ്",
-  "{n} live Offer|{n} live Offers": {
-    "one": "{n} സജീവ ഓഫർ",
-    "other": "{n} സജീവ ഓഫറുകൾ"
-  },
   "You vouched {amount}": "നിങ്ങൾ {amount} ഉറപ്പുനൽകി",
-  "No credit yet": "ഇതുവരെ ക്രെഡിറ്റ് ഇല്ല",
   "Has Offers": "ഓഫറുകളുണ്ട്",
   "My people": "എന്റെ ആളുകൾ",
   "Connect to your community to see credit lines.": "ക്രെഡിറ്റ് ലൈനുകൾ കാണാൻ നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുമായി ബന്ധിപ്പിക്കുക.",
@@ -7383,7 +7341,6 @@
   "Their card ›": "അവരുടെ കാർഡ് ›",
   "Executed successfully": "വിജയകരമായി നടപ്പിലാക്കി",
   "Subject does not exist or was pruned": "വിഷയം നിലവിലില്ല അല്ലെങ്കിൽ നീക്കം ചെയ്തു",
-  "{time} your time": "നിങ്ങളുടെ സമയത്ത് {time}",
   "Server update needed": "സെർവർ അപ്ഡേറ്റ് ആവശ്യമാണ്",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "ഈ കമ്മ്യൂണിറ്റിയുടെ സെർവറിൽ BeanPool {version} ആണ് പ്രവർത്തിക്കുന്നത്. ഈ ആപ്പിന് {minimum} അല്ലെങ്കിൽ പുതിയ പതിപ്പ് ആവശ്യമാണ്. ഇതിന്റെ ഓപ്പറേറ്റർ അപ്ഡേറ്റ് ചെയ്യണം.",
   "Their credit line is now {line}.": "അവരുടെ ക്രെഡിറ്റ് ലൈൻ ഇപ്പോൾ {line} ആണ്.",
@@ -7405,7 +7362,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "ഈ പോസ്റ്റിൽ ഒരു ഇടപാട് പുരോഗമിക്കുന്നുണ്ട്, അതിനാൽ ആ ഇടപാട് പൂർത്തിയാകുന്നതുവരെ ഇതിന്റെ വില മാറ്റാൻ കഴിയില്ല. വില മാറ്റാൻ, ആദ്യം ആ ഇടപാട് റദ്ദാക്കുകയോ നിരസിക്കുകയോ ചെയ്യുക.",
   "Lendable offers stay active for repeat loans.": "കടം കൊടുക്കാവുന്ന ഓഫറുകൾ ആവർത്തിച്ചുള്ള വായ്പകൾക്കായി സജീവമായി തുടരും.",
   "Who can see it stays as it is.": "ആർക്കൊക്കെ കാണാം എന്നത് മാറ്റമില്ലാതെ തുടരും.",
-  "Notifications": "അറിയിപ്പുകൾ",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "സൂക്ഷിക്കേണ്ട ഫോട്ടോയുടെ ഭാഗം വലിക്കുകയോ ടാപ്പ് ചെയ്യുകയോ ചെയ്യുക. ആരെങ്കിലും പോസ്റ്റ് തുറക്കുമ്പോൾ മുഴുവൻ ഫോട്ടോയും കാണിക്കും.",
   "Photo with the card frame over it": "മുകളിൽ കാർഡ് ഫ്രെയിമുള്ള ഫോട്ടോ",
   "Drag or tap to move the frame": "ഫ്രെയിം നീക്കാൻ വലിക്കുകയോ ടാപ്പ് ചെയ്യുകയോ ചെയ്യുക",
@@ -7418,28 +7374,19 @@
     "one": "{n} ലിസ്റ്റിംഗിൽ ഉപയോഗിച്ചു",
     "other": "{n} ലിസ്റ്റിംഗുകളിൽ ഉപയോഗിച്ചു"
   },
-  "Copy": "പകർത്തുക",
-  "Their budget": "അവരുടെ ബജറ്റ്",
-  "Set budget to": "ബജറ്റ് ഇതായി സജ്ജമാക്കുക",
-  "Set budget to: {level}": "ബജറ്റ് ഇതായി സജ്ജമാക്കുക: {level}",
-  "no trades yet": "ഇതുവരെ വ്യാപാരങ്ങളൊന്നുമില്ല",
-  "+ Make someone a voucher": "+ ഒരാളെ ഗ്യാരന്റർ ആക്കുക",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "നിങ്ങളെക്കുറിച്ച് അല്പം കൂടി പറയുക: കുറഞ്ഞത് {n} അക്ഷരം.",
     "other": "നിങ്ങളെക്കുറിച്ച് അല്പം കൂടി പറയുക: കുറഞ്ഞത് {n} അക്ഷരങ്ങൾ."
   },
-  "From the forum": "ഫോറത്തിൽ നിന്ന്",
   "{name} wasn’t added as your friend: you have blocked them.": "{name}-നെ നിങ്ങളുടെ സുഹൃത്തായി ചേർത്തില്ല: നിങ്ങൾ അവരെ ബ്ലോക്ക് ചെയ്തിട്ടുണ്ട്.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "നിങ്ങൾ ഓഫ്‌ലൈനിൽ ആയിരുന്നപ്പോൾ ചേർത്ത ഒരാളെ സുഹൃത്തായി ചേർത്തില്ല: നിങ്ങൾ അവരെ ബ്ലോക്ക് ചെയ്തിട്ടുണ്ട്.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name}-നെ നിങ്ങളുടെ സുഹൃത്തായി ചേർത്തില്ല: അവർ ഈ കമ്മ്യൂണിറ്റിയിലെ അംഗമല്ല.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "നിങ്ങൾ ഓഫ്‌ലൈനിൽ ആയിരുന്നപ്പോൾ ചേർത്ത ഒരാളെ സുഹൃത്തായി ചേർത്തില്ല: അവർ ഈ കമ്മ്യൂണിറ്റിയിലെ അംഗമല്ല.",
-  "A chat": "ഒരു ചാറ്റ്",
   "A code to link a device": "ഒരു ഉപകരണം ബന്ധിപ്പിക്കാനുള്ള കോഡ്",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "ആ കോഡ് നിങ്ങളുടെ സ്വന്തം അക്കൗണ്ട് ഒരു ബ്രൗസറിലേക്ക് പകർത്തുന്നു. ക്രമീകരണങ്ങൾ → ഉപകരണം ബന്ധിപ്പിക്കുക തുറന്ന് അവിടെ സ്കാൻ ചെയ്യുക.",
   "{label}, opens in your browser": "{label}, നിങ്ങളുടെ ബ്രൗസറിൽ തുറക്കുന്നു",
   "Report this page": "ഈ പേജ് റിപ്പോർട്ട് ചെയ്യുക",
   "Local knowledge: {title}, checked {date}": "പ്രാദേശിക അറിവ്: {title}, {date}-ന് പരിശോധിച്ചു",
-  "Local knowledge: {title}": "പ്രാദേശിക അറിവ്: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "പഠിക്കുക എന്നതിൽ: \"{words}\"-നായി {n} എണ്ണം. പഠിക്കുക തുറക്കും.",
   "To check": "പരിശോധിക്കാൻ",
   "Waiting ({n})": "കാത്തിരിക്കുന്നു ({n})",
@@ -7517,7 +7464,6 @@
   "Voice messages can't be sent in this chat.": "ഈ ചാറ്റിൽ വോയ്സ് സന്ദേശങ്ങൾ അയയ്ക്കാനാകില്ല.",
   "This voice message can't be sent. Record it again.": "ഈ വോയ്സ് സന്ദേശം അയയ്ക്കാനാകില്ല. വീണ്ടും റെക്കോർഡ് ചെയ്യുക.",
   "Failed to send the voice message.": "വോയ്സ് സന്ദേശം അയയ്ക്കാനായില്ല.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} പൂജ്യത്തിന് താഴെയാണ്: ഒരു ക്രെഡിറ്റ് ലൈൻ സമ്മാനമോ തീരുമാനമോ സഹായിച്ചേക്കാം.",
   "@{name} can’t be given part of a credit line right now.": "ഇപ്പോൾ @{name}-ന് ക്രെഡിറ്റ് ലൈനിന്റെ ഒരു ഭാഗം നൽകാനാവില്ല.",
   "known floor {amount}": "അറിയാവുന്ന പരിധി {amount}",
   "vouched {amount}": "ഉറപ്പുനൽകിയത് {amount}",

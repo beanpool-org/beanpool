@@ -7150,7 +7150,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "Permanenteng aalisin ang \"{title}\" sa The Pulse.",
   "Delete permanently": "Permanenteng burahin",
   "Could not delete that item.": "Hindi mabura ang aytem na iyon.",
-  "Kept on this phone only. Your community keeps no copy.": "Sa teleponong ito lang iniingatan. Walang kopya ang komunidad mo.",
   "Import contacts": "Mag-import ng mga contact",
   "Bring your contacts with you.": "Dalhin ang mga contact mo.",
   "A private list only you can open, on any phone.": "Isang pribadong listahan na ikaw lang ang makakapagbukas, sa anumang telepono.",
@@ -7167,7 +7166,6 @@
     "one": "Antas {level} sa {levels} · credit line na {n} munggo",
     "other": "Antas {level} sa {levels} · credit line na {n} munggo"
   },
-  "Your credit line": "Iyong credit line",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Ang mga antas ay merit badge — hindi nito nililimitahan ang anumang aksyon at hindi nagbibigay ng credit. Ang mga direktang pagpapadala ay nangangailangan ng positibong balanse at isang natapos na palitan. Ang iyong credit line ay ibinibigay sa iyo ng iyong mga palitan at ng iyong komunidad.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Ang mga antas ay merit badge — hindi nito nililimitahan ang anumang aksyon at hindi nagbibigay ng credit. Maaaring mag-imbita ang sinuman. Ang mga direktang pagpapadala ay nangangailangan ng positibong balanse at isang natapos na palitan. Ang iyong credit line ay ibinibigay sa iyo ng iyong mga palitan at ng iyong komunidad.",
   "{n} person|{n} people": {
@@ -7178,16 +7176,10 @@
     "one": "{n} imbitasyon",
     "other": "{n} imbitasyon"
   },
-  "Budget history": "Kasaysayan ng badyet",
-  "No budget history yet.": "Wala pang kasaysayan ng badyet.",
-  "Ask for more": "Humingi ng higit pa",
-  "To get a bigger vouching budget, ask an owner of this community.": "Upang makakuha ng mas malaking badyet sa pagpapatunay, magtanong sa may-ari ng komunidad na ito.",
   "/Yr\u0004price per year": "/Taon",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "Hindi naidagdag ang singil",
   "Show credit": "Ipakita ang credit",
   "Give credit to people already here ›": "Magbigay ng credit sa mga taong nandito na ›",
-  "How it works": "Paano ito gumagana",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "Feed ng Paano ito gumagana, {n} item",
     "other": "Feed ng Paano ito gumagana, {n} item"
@@ -7199,10 +7191,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "Hindi ma-load ang mga setting ng notification mo. Suriin ang koneksyon mo at subukang muli.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "Binubura ang iyong private key at lokal na database mula sa teleponong ito. Mananatiling aktibo ang iyong account at mga listing sa server ng komunidad.",
   "Couldn’t load your blocked members from your community. Try again.": "Hindi ma-load ang mga naka-block mong miyembro mula sa iyong komunidad. Subukang muli.",
-  "That isn't an address card, or it was changed after it was made.": "Hindi iyan address card, o binago ito matapos gawin.",
-  "This community doesn't take messages from other communities.": "Hindi tumatanggap ang komunidad na ito ng mensahe mula sa ibang komunidad.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "Basahin ang card",
   "{n} new notification|{n} new notifications": {
     "one": "{n} bagong notification",
     "other": "{n} bagong notification"
@@ -7211,26 +7199,6 @@
   "Sending the voice message is taking too long — please try again.": "Masyadong natatagalan ang pagpapadala ng mensaheng boses — pakisubukan ulit.",
   "Could not send the voice message.": "Hindi naipadala ang mensaheng boses.",
   "Voice message: shown when you accept": "Mensaheng boses: lalabas kapag tinanggap mo",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "{n} Munggo bawat araw",
-    "other": "{n} Munggo bawat araw"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "{n} Munggo bawat linggo",
-    "other": "{n} Munggo bawat linggo"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "{n} Munggo bawat buwan",
-    "other": "{n} Munggo bawat buwan"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "{n} munggo bawat taon",
-    "other": "{n} munggo bawat taon"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "{n} munggo bawat kilo",
-    "other": "{n} munggo bawat kilo"
-  },
   "The contacts list on this phone can't be opened.": "Hindi mabuksan ang listahan ng mga contact sa teleponong ito.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "Na-save ang listahan ng mga contact na ito ng mas bagong BeanPool. I-update ang BeanPool para mabuksan ito.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "Isantabi ito, at ibabalik ng BeanPool ang kopyang itinatago ng mga komunidad mo. Kung wala sa kanila ang nagtatabi nito, magsisimula ka ng bagong listahan.",
@@ -7265,12 +7233,8 @@
   "Type a name, a number or an email.": "Mag-type ng pangalan, numero, o email.",
   "You can keep up to {max} contacts.": "Maaari kang magtago ng hanggang {max} contact.",
   "/yr\u0004price per year": "/taon",
-  "Example Valley": "Lambak ng Halimbawa",
   "Couldn't load Learn. Check your connection and try again.": "Hindi ma-load ang Alamin. Suriin ang koneksyon mo at subukang muli.",
   "See all {n} in {topic}": "Tingnan ang lahat ng {n} sa {topic}",
-  "{amount} Beans": "{amount} munggo",
-  "Vouchers": "Mga tagapagpatunay",
-  "No limit": "Walang limitasyon",
   "Choose what the card shows": "Piliin kung ano ang ipapakita ng card",
   "Tap a photo to choose what its card shows.": "Mag-tap ng larawan para piliin kung ano ang ipapakita ng card nito.",
   "/ Yr\u0004price per year": "/ Taon",
@@ -7294,7 +7258,6 @@
   "yearly\u0004price type": "taunan",
   "per kilo\u0004price type": "bawat kilo",
   "Your invite is ready. Tap the same button again to send it.": "Handa na ang imbitasyon mo. I-tap muli ang parehong button para ipadala ito.",
-  "The invite was not made.": "Hindi nagawa ang imbitasyon.",
   "Couldn't read your phone's contacts. Try again.": "Hindi mabasa ang mga contact ng telepono mo. Subukang muli.",
   "Couldn't read that file. Try again.": "Hindi mabasa ang file na iyon. Subukang muli.",
   "Android phone": "Teleponong Android",
@@ -7359,12 +7322,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "Opsyonal ito. Walang kinukuha mula sa telepono mo maliban kung pipiliin mo rito.",
   "Your private contacts": "Mga pribadong contact mo",
   "Credit": "Credit",
-  "{n} live Offer|{n} live Offers": {
-    "one": "{n} aktibong Alok",
-    "other": "{n} aktibong Alok"
-  },
   "You vouched {amount}": "Nagpatunay ka ng {amount}",
-  "No credit yet": "Wala pang credit",
   "Has Offers": "May mga Alok",
   "My people": "Mga tao ko",
   "Connect to your community to see credit lines.": "Kumonekta sa komunidad mo para makita ang mga credit line.",
@@ -7383,7 +7341,6 @@
   "Their card ›": "Kanilang card ›",
   "Executed successfully": "Matagumpay na naisakatuparan",
   "Subject does not exist or was pruned": "Wala o inalis na ang paksa",
-  "{time} your time": "{time} sa iyong oras",
   "Server update needed": "Kailangan i-update ang server",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Ang server ng komunidad na ito ay gumagamit ng BeanPool {version}. Kailangan ng app na ito ang {minimum} o mas bago. Dapat mag-update ang operator nito.",
   "Their credit line is now {line}.": "Ang credit line nila ay {line} na ngayon.",
@@ -7405,7 +7362,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "May kasalukuyang deal ang post na ito, kaya hindi mababago ang presyo nito hangga't hindi natatapos ang deal. Para baguhin ang presyo, kanselahin o tanggihan muna ang deal.",
   "Lendable offers stay active for repeat loans.": "Nananatiling aktibo ang mga ipinapahiram na alok para sa paulit-ulit na paghiram.",
   "Who can see it stays as it is.": "Mananatili kung sino ang makakakita nito.",
-  "Notifications": "Mga Notification",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "I-drag o i-tap ang bahagi ng larawan na pananatilihin. Lalabas pa rin ang buong larawan kapag binuksan ng iba ang post.",
   "Photo with the card frame over it": "Larawan na may nakapatong na frame ng card",
   "Drag or tap to move the frame": "I-drag o i-tap para ilipat ang frame",
@@ -7418,28 +7374,19 @@
     "one": "Ginamit sa {n} listing",
     "other": "Ginamit sa {n} listing"
   },
-  "Copy": "Kopyahin",
-  "Their budget": "Kanilang badyet",
-  "Set budget to": "Itakda ang badyet sa",
-  "Set budget to: {level}": "Itakda ang badyet sa: {level}",
-  "no trades yet": "wala pang palitan",
-  "+ Make someone a voucher": "+ Gawing tagapagpatunay ang isang tao",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "Pakidagdagan nang kaunti ang tungkol sa iyo: hindi bababa sa {n} karakter.",
     "other": "Pakidagdagan nang kaunti ang tungkol sa iyo: hindi bababa sa {n} karakter."
   },
-  "From the forum": "Mula sa forum",
   "{name} wasn’t added as your friend: you have blocked them.": "Hindi naidagdag si {name} bilang kaibigan mo: na-block mo siya.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "Hindi naidagdag bilang kaibigan mo ang isang taong idinagdag mo habang offline: na-block mo siya.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "Hindi naidagdag si {name} bilang kaibigan mo: hindi siya miyembro ng komunidad na ito.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "Hindi naidagdag bilang kaibigan mo ang isang taong idinagdag mo habang offline: hindi siya miyembro ng komunidad na ito.",
-  "A chat": "Isang usapan",
   "A code to link a device": "Isang code para mag-link ng device",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "Kinokopya ng code na iyon ang sarili mong account sa isang browser. Buksan ang Mga Setting → Mag-link ng device at i-scan ito roon.",
   "{label}, opens in your browser": "{label}, magbubukas sa iyong browser",
   "Report this page": "I-report ang pahinang ito",
   "Local knowledge: {title}, checked {date}": "Lokal na kaalaman: {title}, nasuri noong {date}",
-  "Local knowledge: {title}": "Lokal na kaalaman: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "Sa Alamin: {n} para sa \"{words}\". Bubuksan ang Alamin.",
   "To check": "Susuriin",
   "Waiting ({n})": "Naghihintay ({n})",
@@ -7517,7 +7464,6 @@
   "Voice messages can't be sent in this chat.": "Hindi makakapagpadala ng mensaheng boses sa usapang ito.",
   "This voice message can't be sent. Record it again.": "Hindi maipadala ang mensaheng boses na ito. I-record ulit.",
   "Failed to send the voice message.": "Nabigong ipadala ang mensaheng boses.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "Mababa sa zero si @{name}: maaaring makatulong ang regalong credit line o isang Desisyon.",
   "@{name} can’t be given part of a credit line right now.": "Hindi maaaring bigyan ng bahagi ng credit line si @{name} ngayon.",
   "known floor {amount}": "kilalang floor na {amount}",
   "vouched {amount}": "pinatunayan na {amount}",

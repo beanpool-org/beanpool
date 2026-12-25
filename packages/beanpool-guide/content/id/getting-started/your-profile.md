@@ -3,7 +3,7 @@ slug: your-profile
 title: Profilmu
 summary: Nama, foto, beberapa patah kata tentangmu, dan siapa yang bisa melihat rincian kontakmu.
 related: privacy, trust-badges, joining, people
-source-hash: 7adea0e9b76c043c
+source-hash: 6b9c624f3bd6e64f
 ---
 
 ## Mengubah nama, foto, atau bio
@@ -13,10 +13,12 @@ source-hash: 7adea0e9b76c043c
 - Ubah apa yang kamu sukai:
 - **Callsign** adalah nama yang dilihat orang.
 - **Bio** adalah beberapa patah kata tentangmu, hingga 200 karakter.
-- Ketuk foto untuk mengubahnya.
+- Ketuk foto untuk mengubahnya: pilih foto atau salah satu gambar siap pakai. Dengan foto, seret dan cubit (atau ketuk **−** dan **+**) sampai bagian yang kamu inginkan berada di dalam lingkaran, lalu ketuk **Selesai**: bagian itulah yang menjadi gambarmu. **Batal** mempertahankan gambar yang lama.
 - Ketuk **Simpan Profil**.
 
-Di web app, ketuk **Edit Profil**, ubah foto dengan **Kamera** atau **Galeri**, lalu ketuk **Simpan Perubahan Profil**.
+Di web app, ketuk **Edit Profil**, ubah foto dengan **Kamera**, **Galeri**, atau salah satu gambar siap pakai, lalu ketuk **Simpan Perubahan Profil**. Dengan foto, seret dan perbesar (dengan penggeser, **−** dan **+**, atau dua jari) sampai bagian yang kamu inginkan berada di dalam lingkaran, lalu ketuk **Selesai**. Dengan keyboard, tombol panah menggesernya, sedangkan + dan − memperbesar atau memperkecil.
+
+Di ponsel, kartumu menampilkan namamu di komunitas yang aktif, seperti "Nama Anda di Sydney". Tarik ke bawah untuk memperbarui profilmu dari komunitas jika namamu diubah di perangkat lain.
 
 Kamu juga dapat mengetuk **Jalankan Ulang Pengaturan** di Pengaturan. Ini akan memandu ulang pengisian nama dan fotomu, perkiraan lokasimu (di komunitas global, pada aplikasi ponsel), dan tur singkat tentang cara kerja BeanPool. Di browser web, atur wilayahmu di **Pengaturan**, di bawah **Wilayahmu**.
 
@@ -31,7 +33,7 @@ Di bawah **Detail kontak** kamu dapat menambahkan nomor telepon, email, atau nom
 Setelah kamu menambahkannya, pilih **Siapa yang dapat melihat ini?**:
 
 - **Tersembunyi:** tidak seorang pun.
-- **Mitra Pertukaran:** anggota yang memiliki kesepakatan denganmu. Ini dihitung sejak salah satu dari kalian mengetuk **Accept Offer** atau **Offer to Fulfill** pada postingan pihak lain, bahkan jika kesepakatan tersebut kemudian dibatalkan atau ditolak. Mengirim kacang secara langsung saja bukanlah sebuah kesepakatan.
+- **Mitra Pertukaran:** anggota yang memiliki kesepakatan denganmu. Ini dihitung sejak salah satu dari kalian mengetuk **Terima Penawaran** atau **Saya bisa melakukan ini** pada postingan pihak lain, bahkan jika kesepakatan tersebut kemudian dibatalkan atau ditolak. Mengirim kacang secara langsung saja bukanlah sebuah kesepakatan.
 - **Teman:** orang-orang yang telah kamu tambahkan sebagai teman.
 - **Komunitas:** setiap anggota komunitasmu.
 
@@ -51,4 +53,4 @@ Di ponsel, dalam komunitas dengan Kacang, mereka juga melihat lencana kepercayaa
 
 ## Gaya kerjamu
 
-Pada profilmu terdapat kuis singkat yang opsional, **Take 60s Quiz**. Kuis ini menjelaskan preferensimu dalam bekerja sama dengan orang lain. Pada profil orang lain, ini menunjukkan seberapa cocok gaya kerja kalian. Ini tidak mengubah hal lain apa pun.
+Pada profilmu terdapat kuis singkat yang opsional, **Ikuti Kuis 60d**. Kuis ini menjelaskan preferensimu dalam bekerja sama dengan orang lain. Pada profil orang lain, ini menunjukkan seberapa cocok gaya kerja kalian. Ini tidak mengubah hal lain apa pun.

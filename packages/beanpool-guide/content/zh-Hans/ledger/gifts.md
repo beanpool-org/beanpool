@@ -3,7 +3,7 @@ slug: gifts
 title: 赠送豆子
 summary: 无需任何交易即可向他人赠送豆子。
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## 使用条件

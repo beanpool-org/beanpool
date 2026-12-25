@@ -1007,7 +1007,7 @@ export default function NamesListScreen() {
                         <Text style={styles.smallBtnText}>−</Text>
                     </Pressable>
                     <Text style={{ fontSize: 18, fontWeight: '700', color: colors.text.heading }}>
-                        {t('{amount} Beans', { amount: formatHundredths(makeVoucherAmount) })}
+                        {tn(makeVoucherAmount / 100, '{amount} Bean', '{amount} Beans', { amount: formatHundredths(makeVoucherAmount) })}
                     </Text>
                     <Pressable
                         style={[styles.smallBtn, (budgetLevelUp(makeVoucherAmount) === null || off) && styles.disabled]}

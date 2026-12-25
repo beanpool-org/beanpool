@@ -15,7 +15,7 @@
  * same id again is never a second payment, and those screens already say so.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { word } from '@beanpool/core';
+import { isHundredths, word } from '@beanpool/core';
 
 /** What a read of the node says about a held payment. */
 export type HoldRead = 'went' | 'notThere' | 'unread';
@@ -97,6 +97,31 @@ export function giftInOffer(roomBefore: number, amount_c: number, after: { room:
     return after.room <= roomBefore - amount_c ? 'went' : 'notThere';
 }
 
+/**
+ * The gift offer once a gift has answered: the node's own `room` and `canGive` from that answer (engine/credit-gift.ts
+ * answers both), so the next gift's room before is the node's figure, not the read from before this gift (review of
+ * #3476, ledger.tsx:653: gift 1 answered, then gift 2 held, lost and not gone, read gift 1's fall as its own and said
+ * "✓ Given!"). An answer whose figures aren't whole hundredths is never taken as one: the offer then gives nothing
+ * (`canGive` 0) until the node is read again, so no gift is pressed against a room from before this one.
+ */
+export function offerAfterGift<O extends { room: number; canGive: number }>(offer: O | null, answer: unknown): O | null {
+    if (!offer) return offer;
+    const a = (answer && typeof answer === 'object' ? answer : {}) as { room?: unknown; canGive?: unknown };
+    if (isHundredths(a.room) && isHundredths(a.canGive)) return { ...offer, room: a.room, canGive: a.canGive };
+    return { ...offer, canGive: 0 };
+}
+
+/** The ids of the rows a read handed back (a row with no id of its own names nothing). */
+export function rowIds(rows: readonly unknown[] | null | undefined): string[] {
+    if (!Array.isArray(rows)) return [];
+    const ids: string[] = [];
+    for (const row of rows) {
+        const id = row && typeof row === 'object' ? (row as { id?: unknown }).id : undefined;
+        if (typeof id === 'string' && id) ids.push(id);
+    }
+    return ids;
+}
+
 /** A row of an enterprise's ledger as the node sends it (utils/db.ts EnterpriseLedgerEntry), only what a sweep's read uses. */
 export interface EnterpriseEntryLike {
     id?: unknown;
@@ -111,15 +136,18 @@ export const COMMONS_ACCOUNT = 'COMMONS_POOL';
 
 /**
  * A sweep to the Commons: whether the enterprise's ledger (null: no answer) holds a spend of the amount to the Commons,
- * stamped no earlier than the press less the clock's slack. (The ledger names who signed a row by their name, not their
- * key, so the signer is not matched: another keeper's sweep of the same amount in those minutes reads as this one. That
- * errs towards "swept", which sends nothing; the other way would let a second sweep go.)
+ * stamped no earlier than the press less the clock's slack, and not among the entries this screen had already read before
+ * the press (`seen`). (The ledger names who signed a row by their name, not their key, so the signer is not matched:
+ * another keeper's sweep of the same amount in those minutes reads as this one, and so does an earlier sweep of this
+ * screen's whose answer came, since that answer names no entry. That errs towards "swept", which sends nothing; the other
+ * way would let a second sweep go.)
  */
-export function sweepInLedger(held: { amount_c: number; pressedAt: number }, entries: readonly EnterpriseEntryLike[] | null): HoldRead {
+export function sweepInLedger(held: { amount_c: number; pressedAt: number; seen?: ReadonlySet<string> }, entries: readonly EnterpriseEntryLike[] | null): HoldRead {
     if (!Array.isArray(entries)) return 'unread';
     const found = entries.some((e) => {
         if (!e || typeof e !== 'object') return false;
         if (e.direction !== 'spend' || e.amount_c !== held.amount_c || e.counterparty !== COMMONS_ACCOUNT) return false;
+        if (typeof e.id === 'string' && held.seen?.has(e.id)) return false;
         const at = stampMs(e.timestamp);
         return at === null || at >= held.pressedAt - HOLD_CLOCK_SLACK_MS;
     });
@@ -140,6 +168,15 @@ export interface PaymentHold {
     hold: (read: () => Promise<HoldRead>, settle: HoldSettle) => void;
     /** Read the node again for the payment held (the form's Check again). Nothing while a read is out, or nothing is held. */
     checkAgain: () => void;
+    /**
+     * The ids of every row this screen has been handed (noteSeen), taken at a press. Each was there before that press, so
+     * none of them is its payment: a Send held and then found isn't in the phone's copy until the Wallet reads again, and a
+     * pledge's row (its answer's txId) never is, so without this a second payment of the same amount, held after a lost
+     * answer, would read the first as itself.
+     */
+    seenNow: () => Set<string>;
+    /** Keep the ids of rows the node handed back: a held payment's read, or a payment's own answer ([{ id }]). */
+    noteSeen: (rows: readonly unknown[] | null | undefined) => void;
 }
 
 /**
@@ -151,6 +188,8 @@ export function usePaymentHold(): PaymentHold {
     const job = useRef<{ read: () => Promise<HoldRead>; settle: HoldSettle } | null>(null);
     // The hold whose read is out now: never two reads for one hold at once.
     const reading = useRef<object | null>(null);
+    // The rows this screen has been handed (seenNow, noteSeen): as long as the screen, as the hold.
+    const seen = useRef(new Set<string>());
     const mounted = useRef(true);
     useEffect(() => () => { mounted.current = false; }, []);
 
@@ -180,6 +219,10 @@ export function usePaymentHold(): PaymentHold {
     }, [run]);
 
     const checkAgain = useCallback(() => { void run(); }, [run]);
+    const seenNow = useCallback(() => new Set(seen.current), []);
+    const noteSeen = useCallback((rows: readonly unknown[] | null | undefined) => {
+        for (const id of rowIds(rows)) seen.current.add(id);
+    }, []);
 
-    return { held: phase !== null, phase, hold, checkAgain };
+    return { held: phase !== null, phase, hold, checkAgain, seenNow, noteSeen };
 }

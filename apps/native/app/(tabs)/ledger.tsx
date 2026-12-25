@@ -56,7 +56,7 @@ import { sampleBalance, sampleEscrowTotal, sampleTransactions, SAMPLE_MEMBER } f
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../../utils/credit-line-card';
 import { paymentAnswerLost, paymentFailedWords } from '../../components/signed-request-lines';
 import { PaymentHeld } from '../../components/PaymentHeld';
-import { HOLD_WORDS, giftInOffer, transferInRows, usePaymentHold } from '../../utils/payment-hold';
+import { HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, usePaymentHold } from '../../utils/payment-hold';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../../utils/credit-gift';
 import { CreditSeenByGivers } from '../../components/CreditSeenByGivers';
 import { fetchCardByKey } from '../../utils/members-lookup';
@@ -271,6 +271,14 @@ export default function LedgerScreen() {
     // A Send or a gift whose answer was lost (utils/payment-hold.ts): what was typed stays, and Confirm stays off until the
     // node has been read again (walk of 26 Dec, "Also seen" 2: "Give credit line" stayed live, one tap from a second gift).
     const payHold = usePaymentHold();
+    // Each read of the gift offer, and each gift that answered, counts here: an offer read asked before the latest of them
+    // never lands. It would hold the line from before a gift, and a gift held after it would read that gift's fall as its
+    // own (review of #3476, ledger.tsx:653: a false "✓ Given!").
+    const giftOfferSeq = useRef(0);
+    const readGiftOffer = (still: () => boolean = () => true) => {
+        const seq = ++giftOfferSeq.current;
+        getCreditGiftOffer().then((offer) => { if (seq === giftOfferSeq.current && still()) setGiftOffer(offer); }).catch(() => {});
+    };
 
     // Labels drawn in capitals are written in capitals in the words themselves (never textTransform, which upper-cases a
     // translation by the phone's rules, not its language's).
@@ -500,7 +508,7 @@ export default function LedgerScreen() {
         if (heldSample) { setBalanceState(NO_BALANCE); setTxns(NO_TXNS); setEscrowTotal(0); setHeldSample(false); }
         const latest = <T,>(set: (v: T) => void) => (v: T) => { if (gen === loadGen.current) set(v); };
         if (identity?.publicKey) {
-            getCreditGiftOffer().then(latest(setGiftOffer)).catch(() => {});
+            readGiftOffer(() => gen === loadGen.current);
             const key = identity.publicKey;
             // With none of the node's figures on this phone yet, the node is asked: its answer reloads the screen
             // (sync_data_updated), and no answer at all means the line couldn't be read.
@@ -610,8 +618,10 @@ export default function LedgerScreen() {
         const sentTo = recipientName ?? null;
         const from = identity.publicKey;
         const to = sendTo;
-        // The rows the copy held at the press (none of them is this payment), read beside the send, and the press's time.
+        // The rows the copy held at the press (none of them is this payment), read beside the send, the rows this screen's
+        // earlier reads were handed (a Send held and then found isn't in the copy yet), and the press's time.
         const seenBefore = sentTransactionIds(from).catch(() => [] as string[]);
+        const readBefore = payHold.seenNow();
         const pressedAt = Date.now();
         const sent = () => {
             setSendError(null);
@@ -621,7 +631,8 @@ export default function LedgerScreen() {
             loadData();
         };
         try {
-            await sendTransfer(from, to, amount_c, sendMemo || '');
+            const answer = await sendTransfer(from, to, amount_c, sendMemo || '');
+            payHold.noteSeen(answer?.transaction ? [answer.transaction] : null);
             hapticSuccess();
             sent();
         } catch (e: any) {
@@ -630,7 +641,12 @@ export default function LedgerScreen() {
                 // No payment id: it may have paid. The form keeps what was typed, Confirm stays off, and the node's Ledger
                 // is read: there, it says it was sent; not there after a read that answered, Confirm comes back on.
                 payHold.hold(
-                    async () => transferInRows({ from, to: [to], amount_c, pressedAt, seen: new Set(await seenBefore) }, await readNodeTransactions(from)),
+                    async () => {
+                        const rows = await readNodeTransactions(from);
+                        const said = transferInRows({ from, to: [to], amount_c, pressedAt, seen: new Set([...(await seenBefore), ...readBefore]) }, rows);
+                        payHold.noteSeen(rows);
+                        return said;
+                    },
                     { went: sent, notThere: () => setSendError(t(HOLD_WORDS.notThere)) },
                 );
                 return;
@@ -660,7 +676,11 @@ export default function LedgerScreen() {
         };
         try {
             // Whole hundredths (a gift is whole Beans: the node refuses any other figure in its own words).
-            await giveCreditLine(identity.publicKey, sendTo, amount_c);
+            const answer = await giveCreditLine(identity.publicKey, sendTo, amount_c);
+            // The node's own room and canGive from its answer, before anything reads the offer again: the next gift's room
+            // before, and the button's figure (utils/payment-hold.ts offerAfterGift). A read asked before this never lands.
+            giftOfferSeq.current++;
+            setGiftOffer((offer) => offerAfterGift(offer, answer));
             hapticSuccess();
             given();
         } catch (e: any) {
@@ -668,7 +688,14 @@ export default function LedgerScreen() {
             if (paymentAnswerLost(e)) {
                 // As a lost Send: held until the node is read; the gift went if the line someone gave them fell by it.
                 payHold.hold(
-                    async () => (typeof roomBefore === 'number' ? giftInOffer(roomBefore, amount_c, await getCreditGiftOffer()) : 'unread'),
+                    async () => {
+                        if (typeof roomBefore !== 'number') return 'unread';
+                        const seq = ++giftOfferSeq.current;
+                        const after = await getCreditGiftOffer();
+                        // The node's offer now is the next gift's room before, whatever this read says of this one.
+                        if (after && seq === giftOfferSeq.current) setGiftOffer(after);
+                        return giftInOffer(roomBefore, amount_c, after);
+                    },
                     { went: given, notThere: () => setSendError(t(HOLD_WORDS.notThere)) },
                 );
                 return;
@@ -713,7 +740,7 @@ export default function LedgerScreen() {
         setSendError(null); setSendSuccess(false);
         setSendKind(canSend ? 'beans' : 'credit');
         setShowSend(true);
-        getCreditGiftOffer().then(setGiftOffer).catch(() => {});
+        readGiftOffer();
     };
 
     /**
@@ -734,7 +761,7 @@ export default function LedgerScreen() {
         setSendError(null); setSendSuccess(false);
         setSendKind('beans');
         setShowSend(true);
-        getCreditGiftOffer().then(setGiftOffer).catch(() => {});
+        readGiftOffer();
     };
     /** The request as the member list names its recipient (and that list, for the form's name); null when it holds no such member. */
     const fromMemberList = async (ask: SendRequest): Promise<SendPrefill | null> => {

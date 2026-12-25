@@ -632,8 +632,10 @@ export default function TreasuryDetailScreen() {
         setPledgeNotThere(false);
         const from: string | null = identity?.publicKey ?? null;
         const to = treasuryKey;
-        // The rows the copy held at the press (none of them is this pledge), read beside the pledge, and the press's time.
+        // The rows the copy held at the press (none of them is this pledge), read beside the pledge, the rows this screen
+        // was handed before (an earlier pledge's answer, its txId: the copy never holds it), and the press's time.
         const seenBefore = from ? sentTransactionIds(from).catch(() => [] as string[]) : Promise.resolve([] as string[]);
+        const readBefore = pledgeHold.seenNow();
         const pressedAt = Date.now();
         const pledged = () => {
             Alert.alert(t('Pledge Successful! 🌱'), t('Thank you for pledging {amount} 🫘 to {name}.', { amount: formatHundredths(amt), name }));
@@ -642,7 +644,9 @@ export default function TreasuryDetailScreen() {
             load();
         };
         try {
-            await treasuryPledge(treasuryKey, amt, pledgeMemo.trim() || undefined);
+            const answer = await treasuryPledge(treasuryKey, amt, pledgeMemo.trim() || undefined);
+            // Its row's id (the node answers { txId }): a later pledge of the same amount, held, never reads this one as itself.
+            pledgeHold.noteSeen(typeof answer?.txId === 'string' ? [{ id: answer.txId }] : null);
             pledged();
         } catch (e: any) {
             if (e?.code !== 'project_closed' && paymentAnswerLost(e)) {
@@ -654,7 +658,10 @@ export default function TreasuryDetailScreen() {
                         // then it is loaded here, so the hold never waits on a key it doesn't have.
                         const who = from ?? (await loadIdentity().catch(() => null))?.publicKey ?? null;
                         if (!who) return 'unread';
-                        return transferInRows({ from: who, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen: new Set(await seenBefore) }, await readNodeTransactions(who));
+                        const rows = await readNodeTransactions(who);
+                        const said = transferInRows({ from: who, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen: new Set([...(await seenBefore), ...readBefore]) }, rows);
+                        pledgeHold.noteSeen(rows);
+                        return said;
                     },
                     { went: pledged, notThere: () => setPledgeNotThere(true) },
                 );

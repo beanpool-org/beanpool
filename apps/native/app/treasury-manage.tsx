@@ -408,6 +408,8 @@ export default function TreasuryManageScreen() {
         setSweeping(true);
         setSweepNotThere(false);
         const treasury = treasuryKey;
+        // The entries this screen's earlier reads were handed (a sweep held and then found): none of them is this sweep.
+        const readBefore = sweepHold.seenNow();
         const pressedAt = Date.now();
         const swept = () => {
             Alert.alert(t('Swept to the Commons 🌱'), t('{amount} 🫘 moved from {name} into the shared Commons pool.', { amount: formatHundredths(amt), name }));
@@ -424,7 +426,10 @@ export default function TreasuryManageScreen() {
                 sweepHold.hold(
                     async () => {
                         const ledger = await getEnterpriseLedger(treasury, { since: new Date(pressedAt - HOLD_CLOCK_SLACK_MS).toISOString() }).catch(() => null);
-                        return sweepInLedger({ amount_c: amt, pressedAt }, ledger && Array.isArray(ledger.entries) ? ledger.entries : null);
+                        const entries = ledger && Array.isArray(ledger.entries) ? ledger.entries : null;
+                        const said = sweepInLedger({ amount_c: amt, pressedAt, seen: readBefore }, entries);
+                        sweepHold.noteSeen(entries);
+                        return said;
                     },
                     { went: swept, notThere: () => setSweepNotThere(true) },
                 );

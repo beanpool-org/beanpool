@@ -15,7 +15,7 @@ import * as path from 'node:path';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import {
-    COMMONS_ACCOUNT, HOLD_CLOCK_SLACK_MS, giftInOffer, sweepInLedger, transferInRows, usePaymentHold,
+    COMMONS_ACCOUNT, HOLD_CLOCK_SLACK_MS, giftInOffer, offerAfterGift, rowIds, sweepInLedger, transferInRows, usePaymentHold,
     type HeldTransfer, type HoldRead, type PaymentHold,
 } from '../payment-hold';
 
@@ -62,9 +62,63 @@ describe("each form's read of the node: went, not there, or no answer", () => {
         ['sweep: income of the amount', () => sweepInLedger({ amount_c: 4000, pressedAt: PRESSED }, [{ id: 's', direction: 'income', amount_c: 4000, counterparty: COMMONS_ACCOUNT, timestamp: at(500) }]), 'notThere'],
         ['sweep: an older sweep', () => sweepInLedger({ amount_c: 4000, pressedAt: PRESSED }, [{ id: 's', direction: 'spend', amount_c: 4000, counterparty: COMMONS_ACCOUNT, timestamp: at(-HOLD_CLOCK_SLACK_MS - 1) }]), 'notThere'],
         ['sweep: an empty ledger', () => sweepInLedger({ amount_c: 4000, pressedAt: PRESSED }, []), 'notThere'],
+        ['sweep: the spend an earlier read handed this screen (a sweep held, then found)', () => sweepInLedger({ amount_c: 4000, pressedAt: PRESSED, seen: new Set(['s']) }, [{ id: 's', direction: 'spend', amount_c: 4000, counterparty: COMMONS_ACCOUNT, timestamp: at(-500) }]), 'notThere'],
+        ['sweep: a new spend beside one read before', () => sweepInLedger({ amount_c: 4000, pressedAt: PRESSED, seen: new Set(['s']) }, [{ id: 's', direction: 'spend', amount_c: 4000, counterparty: COMMONS_ACCOUNT, timestamp: at(-500) }, { id: 's2', direction: 'spend', amount_c: 4000, counterparty: COMMONS_ACCOUNT, timestamp: at(500) }]), 'went'],
     ];
     it.each(rows)('%s', (_form, read, want) => {
         expect(read()).toBe(want);
+    });
+});
+
+// The class of review of #3476 (ledger.tsx:653): a held payment's "before" must be from after every earlier payment of the
+// screen, or an earlier payment of the same amount reads as the held one, and a payment that never went says it went. Each
+// row: two payments in turn, the first gone, the second's answer lost and NOT gone; what the second's read says.
+describe('a second payment held after a first one that went: the first never reads as the second', () => {
+    const OFFER = { offered: true, max: 10_000, room: 10_000, canGive: 10_000, why: null };
+    // [the way, the second's read] → never 'went': the second payment did not go.
+    const rows: Array<[string, () => HoldRead]> = [
+        // Gift: the room before the second gift is the node's figure after the first (its answer's room), not the old read.
+        ['gift: the first answered (room from its answer)', () => giftInOffer(offerAfterGift(OFFER, { amount: 1000, room: 9_000, canGive: 9_000 })!.room, 500, { room: 9_000 })],
+        ['gift: the first held, then found (room from that read)', () => giftInOffer({ ...OFFER, room: 9_000 }.room, 500, { room: 9_000 })],
+        // Send: the first's row is among the rows the screen was handed before the second press (its answer, or its read).
+        ['Send: the first answered (its answer\'s row)', () => {
+            const seen = new Set(rowIds([{ id: 'first' }]));
+            return transferInRows({ from: ME, to: [MIA], amount_c: 100, pressedAt: PRESSED, seen }, [{ id: 'first', from_pubkey: ME, to_pubkey: MIA, amount_c: 100, timestamp: at(-30_000) }]);
+        }],
+        ['Send: the first held, then found (the rows its read was handed)', () => {
+            const seen = new Set(rowIds([{ id: 'first', from_pubkey: ME, to_pubkey: MIA, amount_c: 100 }, { id: 'older' }]));
+            return transferInRows({ from: ME, to: [MIA], amount_c: 100, pressedAt: PRESSED, seen }, [{ id: 'first', from_pubkey: ME, to_pubkey: MIA, amount_c: 100, timestamp: at(-30_000) }]);
+        }],
+        // Pledge: the first's answer names its row ({ txId }); the copy never holds a pledge's row.
+        ['pledge: the first answered (its txId)', () => transferInRows({ from: ME, to: [`escrow_${PROJECT}`, PROJECT], amount_c: 2500, pressedAt: PRESSED, seen: new Set(['tx-first']) }, [{ id: 'tx-first', from_pubkey: ME, to_pubkey: `escrow_${PROJECT}`, amount_c: 2500, timestamp: at(-30_000) }])],
+        // Sweep: the first held, then found (the entries its read was handed).
+        ['sweep: the first held, then found', () => sweepInLedger({ amount_c: 4000, pressedAt: PRESSED, seen: new Set(['sweep-first']) }, [{ id: 'sweep-first', direction: 'spend', amount_c: 4000, counterparty: COMMONS_ACCOUNT, timestamp: at(-30_000) }])],
+    ];
+    it.each(rows)('%s', (_way, read) => {
+        expect(read()).toBe('notThere');
+    });
+
+    // The offer after a gift's answer: the node's figures when they are whole hundredths; otherwise nothing to give until
+    // the node is read again (never a room from before the gift).
+    const offers: Array<[string, unknown, { room: number; canGive: number } | null]> = [
+        ['the node\'s answer', { amount: 1000, room: 9_000, canGive: 8_000 }, { room: 9_000, canGive: 8_000 }],
+        ['all of it given', { amount: 10_000, room: 0, canGive: 0 }, { room: 0, canGive: 0 }],
+        ['a figure that isn\'t whole hundredths', { amount: 1000, room: 90.5, canGive: 90 }, { room: 10_000, canGive: 0 }],
+        ['a figure as a string', { amount: 1000, room: '9000', canGive: 9000 }, { room: 10_000, canGive: 0 }],
+        ['no figures (an older node)', { success: true }, { room: 10_000, canGive: 0 }],
+        ['no answer body', null, { room: 10_000, canGive: 0 }],
+    ];
+    it.each(offers)('the offer after a gift: %s', (_way, answer, want) => {
+        const after = offerAfterGift(OFFER, answer);
+        expect(after && { room: after.room, canGive: after.canGive }).toEqual(want);
+        expect(after?.offered).toBe(true);
+    });
+    it('no offer held: none after either', () => {
+        expect(offerAfterGift(null, { room: 1, canGive: 1 })).toBeNull();
+    });
+    it('rowIds: only string ids, from rows that are objects', () => {
+        expect(rowIds([{ id: 'a' }, { id: 7 }, null, 'b', { id: '' }, { id: 'c', x: 1 }])).toEqual(['a', 'c']);
+        expect(rowIds(null)).toEqual([]);
     });
 });
 
@@ -115,6 +169,17 @@ describe('the hold: off while it reads, let go by went or not there, kept with C
         expect([hold.held, hold.phase]).toEqual([true, 'unread']);
     });
 
+    it('the rows a screen was handed: kept for every later press, never for a press taken before them', async () => {
+        const atFirstPress = hold.seenNow();
+        hold.noteSeen([{ id: 'r1' }, { id: 'r2' }, { nope: true }]);
+        hold.noteSeen(null);
+        const atSecondPress = hold.seenNow();
+        hold.noteSeen([{ id: 'r3' }]);
+        expect([...atFirstPress]).toEqual([]);
+        expect([...atSecondPress].sort()).toEqual(['r1', 'r2']);
+        expect([...hold.seenNow()].sort()).toEqual(['r1', 'r2', 'r3']);
+    });
+
     it('Check again while a read is out asks nothing more', async () => {
         let reads = 0;
         await act(async () => { hold.hold(() => { reads++; return new Promise<HoldRead>(() => {}); }, { went() {}, notThere() {} }); });
@@ -159,5 +224,16 @@ describe('every screen that calls a write that moves Beans with no payment id ho
         expect(src).toContain(`if (${hold}.held) return;`);
         // And the held lines are drawn from the hold.
         expect(src).toContain(`<PaymentHeld phase={${hold}.phase} onCheckAgain={${hold}.checkAgain}`);
+        // Its "before" is from after every earlier payment of the screen (review of #3476, ledger.tsx:653): a gift's room is
+        // the node's figure from the last gift's answer or read; every other form takes the rows the screen was handed at
+        // the press, and keeps the rows each read hands it.
+        const handler = src.slice(src.lastIndexOf(`if (${hold}.held) return;`, call), done);
+        if (fn === 'giveCreditLine') {
+            expect(handler).toMatch(/setGiftOffer\(\(offer\) => offerAfterGift\(offer, answer\)\)/);
+            expect(handler).toMatch(/if \(after && seq === giftOfferSeq\.current\) setGiftOffer\(after\)/);
+        } else {
+            expect(handler).toContain(`${hold}.seenNow()`);
+            expect(handler).toMatch(new RegExp(`${hold}\\.noteSeen\\((rows|entries)\\)`));
+        }
     });
 });

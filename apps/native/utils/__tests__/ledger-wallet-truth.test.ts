@@ -438,6 +438,27 @@ describe('Send after "may have gone through": the form waits for the Ledger (wal
         expect(node.sends).toHaveLength(1);
     });
 
+    // Review of #3476's class (ledger.tsx:653): a payment held after an earlier one of the same amount never reads the
+    // earlier one as itself. A Send held and then found is on the node but not yet in the phone's copy (sendTransfer never
+    // wrote it, and the Wallet hasn't read again), so the rows the first read was handed count as seen at the next press.
+    it('a Send held and then found, then a second of the same amount held, lost and not gone: it says it didn\'t go, never Sent', async () => {
+        node.ledger = [[sentRow()]];
+        await sendTwentyLost();
+        expect(byTestId('send-ok')?.textContent).toBe('✓ Sent 20 Beans to Mia');
+        // The second: the node's Ledger holds only the first, which the copy still doesn't.
+        node.thrown = LOST;
+        node.ledger = [[sentRow()]];
+        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Select recipient...')), 'Select recipient');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
+        await type(byLabel('Amount to send'), '20');
+        await click(confirm(), 'Confirm');
+        expect(node.sends).toHaveLength(2);
+        expect(node.ledgerReads).toBe(2);
+        expect(byTestId('send-ok'), 'no Sent line for a payment that never went').toBeNull();
+        expect(text()).toContain(NOT_THERE);
+        expect(amount()).toBe('20');
+    });
+
     it('closed and opened again while held: the amount, the lost-answer line and the off button are all still there', async () => {
         await sendTwentyLost();
         await click(byLabel('Cancel'), 'Cancel');

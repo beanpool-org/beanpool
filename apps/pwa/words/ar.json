@@ -5582,7 +5582,7 @@
   "Listing type stays as posted. To switch between Offer and Need, create a new post.": "يبقى نوع الإعلان كما نُشر. للتبديل بين العرض والطلب، أنشئ منشورًا جديدًا.",
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "يحتوي هذا المنشور على صفقة قيد التنفيذ، لذا لا يمكن تغيير سعره حتى تنتهي تلك الصفقة. لتغيير السعر، ألغِ الصفقة أو ارفضها أولًا.",
   "Lendable offers stay active for repeat loans.": "تبقى عروض الإعارة نشطة للإعارات المتكررة.",
-  "Could not get your location. Try 'Drop a pin' instead.": "تعذر تحديد موقعك. جرّب 'إسقاط دبوس' بدلًا من ذلك.",
+  "Could not get your location. Try 'Drop a pin' instead.": "تعذر تحديد موقعك. جرّب 'ضع دبوسًا' بدلًا من ذلك.",
   "/yr\u0004price per year": "/سنة",
   "/kg\u0004price per kilo": "/كجم",
   "{n} invite|{n} invites": {

@@ -26,9 +26,7 @@ const bare = (text) => String(text).replace(/^[^\p{L}\p{N}]+/u, '').replace(/[\s
 const ROWS = [
     ["Could not get your location. Try 'Drop a pin' instead.", 'Drop a pin'],
     ['Your community’s server didn’t answer, so you may have paid {seller} already. Press Confirm again to find out: it is never paid twice.', 'Confirm'],
-    ['An earlier payment from here got no answer, so you may have paid {seller} for it already: Your deals show whether you did. Confirm makes a new payment.', 'Confirm'],
     ['Your community’s server didn’t answer, so {stall} may have paid {seller} already. Press Confirm again to find out: it is never paid twice.', 'Confirm'],
-    ['An earlier sale from here got no answer, so {stall} may have paid {seller} for it already: the enterprise’s deals show whether it did. Confirm makes a new sale.', 'Confirm'],
 ];
 
 const LANGS = fs.readdirSync(path.join(ROOT, DIRS.core))

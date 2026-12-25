@@ -29,7 +29,7 @@ import { useNodeProfile } from '../utils/use-node-profile';
 import { membersByKey, outsideMessagesOn } from '../utils/node-profile';
 import { keepCards, lookUpMembers, searchPath } from '../utils/members-lookup';
 import { joinedWords, pickerEmpty, pickerHeading } from '../utils/community-list-note';
-import { t, tn, type MessagePath } from '@beanpool/core';
+import { personAccountSql, t, tn, type MessagePath } from '@beanpool/core';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { signedRequestWords } from '../components/signed-request-lines';
 import { useTheme, useStyles } from './ThemeContext';
@@ -213,15 +213,14 @@ export default function NewMessageScreen() {
             try {
                 const database = await getDb();
 
-                // Paginated initial load — pull all non-pruned members
+                // Paginated initial load — pull all non-pruned members, people only by the node's one rule (core
+                // personAccountSql; the phone's copy holds no treasury column): never the system account, an escrow or a project.
                 const members = await database.getAllAsync<any>(
                     `SELECT public_key, callsign, avatar_url, joined_at
                      FROM members
                      WHERE public_key != ?
                        AND (status IS NULL OR status != 'pruned')
-                       AND public_key NOT LIKE 'escrow_%'
-                       AND public_key NOT LIKE 'project_%'
-                       AND public_key != 'SYSTEM'
+                       AND ${personAccountSql('public_key', null)}
                      ORDER BY callsign COLLATE NOCASE ASC`,
                     [identity.publicKey]
                 );

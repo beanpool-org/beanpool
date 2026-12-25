@@ -10132,8 +10132,9 @@ export function adminBroadcastAnnouncement(title: string, body: string, severity
  * how many it was for.
  */
 export function noticeToEveryMember(title: string, body: string, data: Record<string, unknown>): number {
-    const members = (db.prepare(`SELECT public_key FROM members WHERE status != 'disabled' AND status != 'pruned' AND public_key != 'SYSTEM'
-                                 AND COALESCE(is_visitor, 0) = 0 AND COALESCE(is_treasury, 0) = 0`).all() as { public_key: string }[])
+    // People by the one rule (core personAccountSql): never the SYSTEM row, a treasury, an escrow or a project wallet.
+    const members = (db.prepare(`SELECT public_key FROM members WHERE status != 'disabled' AND status != 'pruned' AND ${personAccountSql()}
+                                 AND COALESCE(is_visitor, 0) = 0`).all() as { public_key: string }[])
         .map(m => m.public_key);
     tellMembers(moderationNoticeCb, members, title, body, data);
     return members.length;

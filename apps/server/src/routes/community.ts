@@ -203,9 +203,10 @@ router.post('/api/admin/seed-invite', async (ctx) => {
         let genesisMember = issuedBy !== 'owner:password' ? members.find(m => m.publicKey === issuedBy) : undefined;
         if (!genesisMember) genesisMember = members.find(m => m.invitedBy === 'genesis');
         if (!genesisMember) {
-            // Restored DB fallback: find the 'Admin' or first non-system member to act as genesis
+            // Restored DB fallback: find the 'Admin' or the first person (core isPersonAccount: never the system account, an
+            // escrow, a project or a treasury) to act as genesis
             genesisMember = members.find(m => m.callsign === 'Admin')
-                || members.find(m => m.publicKey !== 'SYSTEM' && !m.publicKey.startsWith('escrow_'))
+                || members.find(m => isPersonAccount(m.publicKey, m.isTreasury))
                 || members[0];
         }
         if (genesisMember) {

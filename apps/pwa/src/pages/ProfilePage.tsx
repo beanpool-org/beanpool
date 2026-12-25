@@ -12,9 +12,11 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { AvatarPresetPicker } from '../components/AvatarPresetPicker';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
 import { usePictureCrop } from '../components/PictureCropDialog';
-import { parseArchetype, ARCHETYPES, AVATAR_PICTURE, CONTACT_VALUE_LIMIT, notANameLine, profileChangesToSend, t, word, type ProfileFields, type QuizResult, type ReadState } from '@beanpool/core';
+import { parseArchetype, ARCHETYPES, AVATAR_PICTURE, CONTACT_VALUE_LIMIT, MEMBER_NAME_MAX, memberNameLine, profileChangesToSend, t, word, type ProfileFields, type QuizResult, type ReadState } from '@beanpool/core';
+import { useNameAvailability } from '../lib/use-name-availability';
 import { adoptWorkingStyle, keepQuizResult, publishQuizResult, shownWorkingStyle, workingStyleToCarry } from '../lib/working-style';
 import { RemoveWorkingStyleButton } from '../components/RemoveWorkingStyleButton';
+import { NameLine } from '../components/NameLine';
 
 /** Who can see the contact details: the phone's Settings → Profile options and words (word() keys, shown through t()). */
 const CONTACT_VISIBILITY = [
@@ -33,8 +35,11 @@ interface Props {
 export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
     const [avatar, setAvatar] = useState<string | null>(null);
     const [callsign, setCallsign] = useState(identity.callsign);
-    /** The one line when the name box holds an invite or a web address (handleSave), shown under the box. */
-    const [nameRefusal, setNameRefusal] = useState<string | null>(null);
+    // The line under the name box as the member types (core memberNameLine, the phone's too): what the node would refuse
+    // (too short, too long, an invite or a web address), else whether the community says the name is free, asked once the
+    // field rests. The name this browser holds is left alone: nothing said, nothing checked, nothing sent.
+    const nameAvailability = useNameAvailability(callsign, identity.callsign, identity);
+    const nameLine = memberNameLine(callsign, identity.callsign, nameAvailability);
     const [bio, setBio] = useState('');
     const [contactValue, setContactValue] = useState('');
     const [contactVisibility, setContactVisibility] = useState<'hidden' | 'trade_partners' | 'community' | 'friends'>('hidden');
@@ -96,11 +101,10 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
             alert(t('You must be online to update your profile.'));
             return;
         }
-        // An invite or a web address is no name (core name-box.ts): said under the box, nothing sent. The name already held
-        // is not checked, whatever it is (no conversion code), and not sent.
-        const notAName = callsign.trim() !== identity.callsign ? notANameLine(callsign) : null;
-        setNameRefusal(notAName);
-        if (notAName) return;
+        // A name the node would refuse (core memberNameLine: too short or long, an invite or a web address, taken) is said
+        // under the box, and Save waits (it is not drawn as ready then). The name already held is not checked, whatever it
+        // is (no conversion code), and not sent. A check still out, or one that could not answer, holds nothing back.
+        if (nameLine?.blocksSave) return;
         // Only what the member changed from what was read: the node keeps a field it is not sent, and reads null or '' as
         // "clear it". Nothing read, nothing sent (the Save is not drawn then).
         const changes = profileChangesToSend(shownRef.current, {
@@ -284,14 +288,13 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                     id="profile-callsign"
                     type="text"
                     value={callsign}
-                    onChange={(e) => { setCallsign(e.target.value); setNameRefusal(null); }}
-                    maxLength={20}
-                    aria-describedby={nameRefusal ? 'profile-callsign-refused' : undefined}
+                    onChange={(e) => setCallsign(e.target.value)}
+                    maxLength={MEMBER_NAME_MAX}
+                    aria-describedby={nameLine ? 'profile-callsign-line' : undefined}
+                    aria-invalid={nameLine?.blocksSave || undefined}
                     className="w-full py-3 px-4 rounded-xl border border-terra-400 dark:border-terra-600 bg-terra-50/40 dark:bg-terra-950/30 text-nature-900 dark:text-white text-base focus:outline-none focus:ring-2 focus:ring-terra-300 font-semibold transition-all"
                 />
-                {nameRefusal && (
-                    <p id="profile-callsign-refused" role="alert" className="text-red-600 dark:text-red-300 text-sm mt-2 font-semibold break-words">{nameRefusal}</p>
-                )}
+                <NameLine id="profile-callsign-line" line={nameLine} />
                 <p className="text-nature-500 dark:text-nature-400 text-xs mt-2 font-medium">
                     {t('Changing your callsign updates your display name everywhere')}
                 </p>
@@ -465,11 +468,11 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
             {/* Save Button */}
             <button
                 onClick={handleSave}
-                disabled={saving}
+                disabled={saving || !!nameLine?.blocksSave}
                 className={`w-full py-4 rounded-xl font-bold transition-all shadow-md text-[15px] cursor-pointer ${
                     saved 
                         ? 'bg-bp-commit-fill text-bp-commit-on border-bp-commit-fill' 
-                        : saving 
+                        : saving || nameLine?.blocksSave
                             ? 'bg-nature-300 text-white cursor-not-allowed' 
                             : 'bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover'
                 }`}

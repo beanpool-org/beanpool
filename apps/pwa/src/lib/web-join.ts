@@ -61,6 +61,7 @@
  * to the work route, and the node is the check that decides.
  */
 
+import { JOIN_NAME_MAX, MEMBER_NAME_MAX } from '@beanpool/core';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 import { getNodeApiUrl, signedFetchWithKey } from './api';
@@ -87,8 +88,8 @@ export function providerLabel(provider: JoinProvider): string {
     return PROVIDER_LABELS[provider];
 }
 
-/** The door's cap on a joining name (apps/server/src/routes/open-join.ts MAX_JOIN_CALLSIGN). */
-export const MAX_JOIN_CALLSIGN = 20;
+/** The door's cap on a joining name: core JOIN_NAME_MAX, as the node's doors read it (apps/server/src/routes/open-join.ts). */
+export const MAX_JOIN_CALLSIGN = JOIN_NAME_MAX;
 
 // ===================== THE REQUEST TO THE PROVIDER (design §3) =====================
 
@@ -773,7 +774,7 @@ const NAME_WORDS = [
 ];
 
 /** "<base> <word>" within `maxLength`, the word kept whole and the base cut between its words (as the phone app does). */
-export function nameSuggestionFor(base: string, word: string, maxLength = 32): string {
+export function nameSuggestionFor(base: string, word: string, maxLength = MEMBER_NAME_MAX): string {
     const full = `${base} ${word}`;
     if (full.length <= maxLength) return full;
     let head = base.slice(0, Math.max(0, maxLength - word.length - 1));
@@ -787,7 +788,7 @@ export function nameSuggestionFor(base: string, word: string, maxLength = 32): s
  * time, stopping once there are enough, so a burst doesn't meet the node's rate limit. [] when none could be checked:
  * the name field is the way on either way, and the node has the last word when the name is sent.
  */
-export async function suggestCallsigns(base: string, signer?: BeanPoolIdentity | null, count = 3, maxLength = 32): Promise<string[]> {
+export async function suggestCallsigns(base: string, signer?: BeanPoolIdentity | null, count = 3, maxLength = MEMBER_NAME_MAX): Promise<string[]> {
     const clean = base.trim().replace(/\s+/g, ' ');
     if (!clean) return [];
     const words = [...NAME_WORDS];

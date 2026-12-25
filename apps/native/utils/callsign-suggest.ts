@@ -12,12 +12,13 @@
  * so the user is never blocked; the server has the final say at publish time.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { MEMBER_NAME_MAX } from '@beanpool/core';
 import type { BeanPoolIdentity } from './identity';
 
 export type CallsignStatus = 'available' | 'taken' | 'too_short' | 'unknown';
 
 // Friendly, culturally-neutral suffix words (nature / birds / plants). Kept short so
-// "<name> <word>" stays well under the 32-char callsign cap. Mixed AU + generic flora
+// "<name> <word>" stays well under a member's name (core MEMBER_NAME_MAX). Mixed AU + generic flora
 // and fauna to suit the target communities without leaning on any one culture.
 const FUN_WORDS = [
     'Fox', 'Wren', 'Maple', 'River', 'Willow', 'Otter', 'Clover', 'Finch', 'Reed',
@@ -77,7 +78,7 @@ export async function checkCallsignAvailable(
  * a cut word ("Sarah Jane Smith Jun") is a name nobody would choose. The base is cut between its words
  * where it has a space to cut at ("Sarah Jane Juniper", not "Sarah Jane S Juniper").
  */
-export function suggestionFor(base: string, word: string, maxLength = 32): string {
+export function suggestionFor(base: string, word: string, maxLength = MEMBER_NAME_MAX): string {
     const full = `${base} ${word}`;
     if (full.length <= maxLength) return full;
     let head = base.slice(0, Math.max(0, maxLength - word.length - 1));
@@ -101,7 +102,7 @@ export async function suggestCallsigns(
     base: string,
     count = 3,
     anchorUrlOverride?: string,
-    maxLength = 32,
+    maxLength = MEMBER_NAME_MAX,
     options: { signal?: AbortSignal; signer?: BeanPoolIdentity } = {},
 ): Promise<string[]> {
     const clean = base.trim().replace(/\s+/g, ' ');

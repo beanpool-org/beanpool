@@ -84,7 +84,7 @@ import {
     type NodeNonce,
     type SsoProvider,
 } from './sso-signin';
-import { checkVaultTicket } from '@beanpool/core';
+import { JOIN_NAME_MAX, checkVaultTicket } from '@beanpool/core';
 import { extractSub } from './sso-sheet-connect';
 import { enrolmentFromJoin, enrolmentFromVault, sealSsoShares, type KeeperEnrolmentResult } from './keeper-enrolment';
 import { depositWithVault, signInCopiesAt, vaultConfig, vaultTicket, VaultError, type SignInCopies } from './vault';
@@ -101,8 +101,8 @@ import { readDoorCheck, type DoorCheck } from './door-check';
 export const JOIN_NONCE_PATH = '/api/join/sso-nonce';
 export const JOIN_PATH = '/api/join';
 
-/** The name the server keeps: `/api/join` cuts a longer one at 20 characters. */
-export const MAX_JOIN_NAME = 20;
+/** The name the server keeps: `/api/join` cuts a longer one at core JOIN_NAME_MAX (20) characters. */
+export const MAX_JOIN_NAME = JOIN_NAME_MAX;
 
 /**
  * Give up on a door request (the nonce, the join) rather than hold a spinner with no answer. Nothing else

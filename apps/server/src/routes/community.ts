@@ -97,7 +97,7 @@ import { clientLimiterKey } from '../client-ip.js';
 import { doorRateLimit, rekeyStatusRateLimit } from '../auth-rate-limit.js';
 import { noteSecurityEvent, OWNER_ALERT_WORDS } from '../services/security-signal.js';
 import { requireAdminRole, type AdminRole } from '../admin-auth.js';
-import { avatarUrlOf, word, CALLSIGN_LINK_CODE, notANameIn, notANameWords, enterpriseSendRefusal, type EnterpriseSendRefusal } from '@beanpool/core';
+import { avatarUrlOf, word, CALLSIGN_LINK_CODE, JOIN_NAME_MAX, notANameIn, notANameWords, enterpriseSendRefusal, type EnterpriseSendRefusal } from '@beanpool/core';
 import { giftOf } from '../engine/credit-unlock.js';
 import { isPausedMember, revokeInvite, InviteRevokeError } from '../engine/invites.js';
 import { tellOwedWatcher } from '../services/directory-mirror.js';
@@ -1096,7 +1096,7 @@ router.post('/api/community/register', async (ctx) => {
         return;
     }
     try {
-        const member = registerMember(publicKey, callsign.slice(0, 20));
+        const member = registerMember(publicKey, callsign.slice(0, JOIN_NAME_MAX));
         if (!member) {
             ctx.status = 400;
             ctx.body = { error: word('Failed to register member') };
@@ -1324,7 +1324,7 @@ router.post('/api/invite/redeem', async (ctx) => {
 
     // Invites off (the global node): 404 feature_off, from the feature gate before this route, and from the engine.
     let result: ReturnType<typeof redeemInvite>;
-    try { result = redeemInvite(code, joiner, callsign.slice(0, 20), true); } catch (e) { if (respondNotAName(ctx, e, callsign) || respondProfileRefusal(ctx, e)) return; throw e; }
+    try { result = redeemInvite(code, joiner, callsign.slice(0, JOIN_NAME_MAX), true); } catch (e) { if (respondNotAName(ctx, e, callsign) || respondProfileRefusal(ctx, e)) return; throw e; }
     if (!result.success) {
         ctx.status = 400;
         ctx.body = result.code ? { error: result.error, code: result.code } : { error: result.error };
@@ -1349,7 +1349,7 @@ router.post('/api/invite/redeem-offline', async (ctx) => {
     if (!joiner) return badRedeemKey(ctx);
     if (!requireRedeemSignature(ctx, joiner)) return;
     let result: ReturnType<typeof redeemOfflineTicket>;
-    try { result = redeemOfflineTicket(ticketB64, joiner, callsign.slice(0, 20), true); } catch (e) { if (respondNotAName(ctx, e, callsign) || respondProfileRefusal(ctx, e)) return; throw e; }
+    try { result = redeemOfflineTicket(ticketB64, joiner, callsign.slice(0, JOIN_NAME_MAX), true); } catch (e) { if (respondNotAName(ctx, e, callsign) || respondProfileRefusal(ctx, e)) return; throw e; }
     if (!result.success) {
         ctx.status = 400;
         ctx.body = result.code ? { error: result.error, code: result.code } : { error: result.error };

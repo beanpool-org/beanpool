@@ -150,7 +150,7 @@ import {
     VAULT_TICKET_TTL_MS,
     type DoorWorkDoor,
     type VaultTicketRefusal, word, wordsFor,
-    CALLSIGN_LINK_CODE, notANameIn, notANameWords,
+    CALLSIGN_LINK_CODE, JOIN_NAME_MAX, notANameIn, notANameWords,
 } from '@beanpool/core';
 import { getProfileSwitches } from '../config/node-profile.js';
 import { alreadyJoined, broadcast, getActingMember } from '../state-engine.js';
@@ -203,8 +203,8 @@ import type { RouteDeps } from './types.js';
 // again in the member's language (member-words.ts).
 const { t: tr } = wordsFor('en');
 
-/** The same cap `/api/invite/redeem` puts on a joining name; the wizard-on-join renames with the full rules. */
-const MAX_JOIN_CALLSIGN = 20;
+/** The same cap `/api/invite/redeem` puts on a joining name (core JOIN_NAME_MAX); the wizard-on-join renames with the full rules. */
+const MAX_JOIN_CALLSIGN = JOIN_NAME_MAX;
 
 /**
  * 400 `callsign_link` for a name that is an invite or a web address (core name-box.ts), read whole before the cut, so

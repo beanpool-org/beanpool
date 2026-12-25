@@ -1,7 +1,8 @@
 /**
- * ProfileSetup's name goes to the node as a register (/api/community/register), which numbers a name another member holds
- * ("Sam" becomes "Sam2", engine/members.ts registerMemberInternal) and answers with the member's row. This browser keeps
- * the name the node answers for this key, so it says what everyone else sees (#1231's confirmation, 4113964261).
+ * ProfileSetup's name goes to the node as a rename (/api/profile/update, as the phone's wizard sends it; sweep B20: it went
+ * as a register, which keeps a join's 20 characters), and the node answers with the member's profile. This browser keeps
+ * the name the node answers for this key, so it says what everyone else sees (#1231's confirmation, 4113964261). A name
+ * someone took meanwhile is a 409: the wizard goes back to the name step in the community's words and keeps nothing.
  *
  * The stored identity is real (an in-memory IndexedDB); the node's routes are mocked at lib/api.
  */
@@ -49,19 +50,34 @@ async function setName(name: string, onIdentityUpdated: (i: BeanPoolIdentity) =>
 }
 
 describe("ProfileSetup's name is the one the node keeps", () => {
-    it('the register numbers a name another member has (Sam → Sam2): this browser keeps Sam2, and the app is handed it', async () => {
-        vi.mocked(api.registerMember).mockImplementation(async (publicKey) => ({ success: true, member: { publicKey, callsign: 'Sam2' } as any }));
+    it('the name goes as a rename, alone: this browser keeps the name the node answers for this key, and the app is handed it', async () => {
+        // The node keeps its own spelling of what it was sent (here it cut the outer spaces): the member goes by the node's.
+        vi.mocked(api.updateMemberProfile).mockImplementation(async (publicKey) => ({ success: true, profile: { publicKey, callsign: 'Sam B' } as any }));
         const onIdentityUpdated = vi.fn();
         await setName('Sam', onIdentityUpdated);
 
         await waitFor(() => expect(onIdentityUpdated).toHaveBeenCalledTimes(1));
-        expect(api.registerMember).toHaveBeenCalledWith(saved.publicKey, 'Sam');
-        expect(onIdentityUpdated.mock.calls[0][0]).toEqual({ ...saved, callsign: 'Sam2' });
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Sam2' });
+        expect(api.updateMemberProfile).toHaveBeenCalledTimes(1);
+        expect(api.updateMemberProfile).toHaveBeenCalledWith(saved.publicKey, { callsign: 'Sam' });
+        expect(api.registerMember).not.toHaveBeenCalled();
+        expect(onIdentityUpdated.mock.calls[0][0]).toEqual({ ...saved, callsign: 'Sam B' });
+        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Sam B' });
+    });
+
+    it('a name someone took meanwhile (409): back on the name step in the community\'s words, and this browser keeps its name', async () => {
+        const taken = Object.assign(new Error('That name is already taken on this community. Try another.'), { status: 409 });
+        vi.mocked(api.updateMemberProfile).mockRejectedValue(taken);
+        const onIdentityUpdated = vi.fn();
+        await setName('Sam', onIdentityUpdated);
+
+        expect(await screen.findByText('That name is already taken on this community. Try another.')).toBeInTheDocument();
+        expect(screen.getByLabelText('Your name')).toBeInTheDocument();
+        expect(onIdentityUpdated).not.toHaveBeenCalled();
+        expect(await loadIdentity()).toEqual(saved);
     });
 
     it('an answer about another key changes nothing: this browser keeps the name it sent', async () => {
-        vi.mocked(api.registerMember).mockResolvedValue({ success: true, member: { publicKey: 'a-neighbour', callsign: 'Sam' } as any });
+        vi.mocked(api.updateMemberProfile).mockResolvedValue({ success: true, profile: { publicKey: 'a-neighbour', callsign: 'Sam' } as any });
         const onIdentityUpdated = vi.fn();
         await setName('Sam', onIdentityUpdated);
 

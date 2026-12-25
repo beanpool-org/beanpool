@@ -29,7 +29,7 @@ Kila ukweli uko kwenye seva ya jumuiya yako yenyewe. Aina tatu:
 
 - **Mambo ambayo mwanachama yeyote tayari anaweza kusoma kwenye wasifu:** mtu alijiunga lini na nani alimwalika, na ni biashara zake ngapi zilikamilika na ngapi zilighairiwa.
 - **Salio na kikomo cha mkopo:** mtu anatumia kiasi gani cha kikomo chake. Kila mtoaji wa mkopo huona hili. Kwa siku 30 pia huhesabu deni lililolipwa na zawadi ya Maharagwe (tazama hapa chini).
-- **Mambo ambayo wamiliki na wasimamizi pekee huona:** iwapo wamethibitishwa, nani aliwadhamini na kwa kiasi gani, iwapo msimamizi aligandisha kikomo chao cha mkopo, iwapo biashara zao zinaonekana kama mduara, mzozo ambao msimamizi aliamua dhidi yao, mara ya mwisho walipouza kitu, na hali ya watu waliowadhamini.
+- **Mambo ambayo wamiliki na wasimamizi pekee huona:** iwapo wamethibitishwa, nani aliwadhamini na kwa kiasi gani, iwapo msimamizi aligandisha kikomo chao cha mkopo, iwapo biashara zao zinaonekana kama mduara, mzozo ambao msimamizi aliamua dhidi yao, mara ya mwisho walipouza kitu, na hali ya watu ambao wao waliwadhamini.
 
 Takwimu zilizo katika sababu zilizo hapa chini ni mifano.
 

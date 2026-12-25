@@ -60,7 +60,7 @@ Lumalago ang iyong linya ng kredito kasama ng iyong **tiwala**:
 Kung gaano kalaki ng iyong linya ng kredito ang magagamit mo ay nakadepende sa iyong Mga Alok.
 
 - Binubuksan ng iyong unang Alok ang lahat ng sinasagot ng mga tao para sa iyo (isang vouch, regalong linya ng kredito, ang kilalang floor), at nananatili itong bukas: hindi ito isasara ng pag-alis sa Alok na iyon sa ibang pagkakataon. Tingnan ang "Credit na ibinigay sa iyo".
-- Ang kinita mo sa pakikipagkalakalan ay nagbubukas kasabay ng iyong mga live na Alok, nang paunti-unti: binubuksan ng 1 live na Alok ang unang 200 nito, ng 2 ang 500, ng 3 ang 1,000, ng 4 ang 1,500 at ng 5 ang 2,000. Kapag walang live na Alok, walang bahagi nito ang bukas.
+- Ang kinita mo sa pakikipagkalakalan ay nagbubukas kasabay ng iyong mga live na Alok, nang paunti-unti: binubuksan ng 1 live na Alok ang unang 200 nito, ng 2 ang 500, ng 3 ang 1,000, ng 4 ang 1,500 at ng 5 ang 2,000. Kapag walang live na Alok, walang bukas dito.
 
 Kung aalisin mo ang Mga Alok habang ikaw ay nasa ilalim ng zero, maaaring mas maliit ang sakop ng kreditong kinita mo kaysa sa utang mo. Pagkatapos ay hindi ka na maaaring gumastos ng higit pa hanggang sa makabalik ka sa loob ng iyong limitasyon. Maaari ka pa ring kumita ng munggo, at walang kukunin mula sa iyo.
 

@@ -60,7 +60,7 @@ Kikomo chako cha mkopo hukua kulingana na **uaminifu** wako:
 Kiasi cha kikomo chako cha mkopo unachoweza kutumia kinategemea Ofa zako.
 
 - Ofa yako ya kwanza hufungua kila kitu ambacho watu wanakudhamini (dhamana, zawadi ya kikomo cha mkopo, kima cha chini kinachojulikana), na kinabaki wazi: kuiondoa Ofa hiyo baadaye hakukifungi. Tazama "Mkopo uliopewa na mtu".
-- Ulichojipatia kwa biashara hufunguka pamoja na Ofa zako zilizo mtandaoni, kwa hatua: Ofa 1 iliyo mtandaoni hufungua 200 za kwanza zake, 2 hufungua 500, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000. Bila Ofa iliyo mtandaoni, hakuna sehemu yake iliyo wazi.
+- Ulichojipatia kwa biashara hufunguka kwa Ofa zako zinazotumika, kwa hatua: Ofa 1 inayotumika hufungua 200 zake za kwanza, 2 hufungua 500, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000. Bila Ofa inayotumika, hakuna sehemu yake iliyo wazi.
 
 Ukiondoa Ofa wakati uko chini ya sifuri, mkopo uliojipatia unaweza kutosheleza kidogo kuliko unachodaiwa. Basi huwezi kutumia zaidi hadi utakapokuwa tena ndani ya kikomo chako. Bado unaweza kupata maharagwe, na hakuna kinachochukuliwa kutoka kwako.
 

@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "Μια επεξεργασία μπορεί να αφαιρέσει φωτογραφία από αυτή τη σελίδα, ποτέ να προσθέσει.",
   "This page’s photos changed. Open it again.": "Οι φωτογραφίες αυτής της σελίδας άλλαξαν. Ανοίξτε την ξανά.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "Τα {n} φασόλια σας από {name} σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "Τα {n} φασόλια σας από {name} και {other} σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Τα {n} φασόλια σας από {name} σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση.",
+    "other": "Τα {n} φασόλια σας από {name} σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Τα {n} φασόλια σας από {name} και {other} σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση.",
+    "other": "Τα {n} φασόλια σας από {name} και {other} σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Τα {beans} φασόλια σας από {name} και {n} ακόμη άτομο σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση.",
+    "other": "Τα {beans} φασόλια σας από {name} και {n} ακόμη άτομα σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "Τα {beans} φασόλια σας από {name} και {n} ακόμη άτομο σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση.",
     "other": "Τα {beans} φασόλια σας από {name} και {n} ακόμη άτομα σας περιμένουν. Μοιραστείτε ένα πράγμα που θα μπορούσατε να προσφέρετε, και θα είναι δικά σας για χρήση."
   },
@@ -1341,10 +1351,16 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "Η πιστωτική γραμμή του {name} ανοίγει όσο έχει δημοσιευμένη μια Προσφορά. Δημοσιεύστε μία για το {name}, και {n} φασόλια από αυτήν θα είναι έτοιμα για χρήση.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Ποιο είναι ένα πράγμα που θα μπορούσατε να προσφέρετε στην κοινότητά σας; Μοιραστείτε ένα, και θα είναι δικά σας για χρήση.",
   "They're yours to use.": "Είναι δικά σας για χρήση.",
-  "{name} gave you {n} Beans of credit": "{name}: σας δόθηκαν {n} φασόλια πίστωσης",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name}: σας δόθηκαν {n} φασόλια πίστωσης",
+    "other": "{name}: σας δόθηκαν {n} φασόλια πίστωσης"
+  },
   "{name} just shared their first offer": "{name}: μόλις μοιράστηκε την πρώτη προσφορά",
   "“{title}”. Take a look.": "«{title}». Ρίξτε μια ματιά.",
-  "{name} and {other} gave you {n} Beans of credit": "Λάβατε {n} φασόλια πίστωσης από {name} και {other}",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "Λάβατε {n} φασόλια πίστωσης από {name} και {other}",
+    "other": "Λάβατε {n} φασόλια πίστωσης από {name} και {other}"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "Λάβατε {beans} φασόλια πίστωσης από {name} και {n} ακόμη άτομο",
     "other": "Λάβατε {beans} φασόλια πίστωσης από {name} και {n} ακόμη άτομα"
@@ -1562,5 +1578,9 @@
   "Directory push is only allowed on primary nodes": "Η προώθηση στον κατάλογο επιτρέπεται μόνο σε πρωτεύοντες διακομιστές",
   "P2P node not ready": "Ο κόμβος P2P δεν είναι έτοιμος",
   "Inviter is not a formally recognized member of this decentralized mesh": "Αυτός που προσκαλεί δεν είναι επισήμως αναγνωρισμένο μέλος αυτού του αποκεντρωμένου δικτύου",
-  "Invalid cryptographic signature structure": "Μη έγκυρη δομή κρυπτογραφικής υπογραφής"
+  "Invalid cryptographic signature structure": "Μη έγκυρη δομή κρυπτογραφικής υπογραφής",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "Λάβατε {beans} φασόλια πίστωσης από {name} και {n} ακόμη άτομο",
+    "other": "Λάβατε {beans} φασόλια πίστωσης από {name} και {n} ακόμη άτομα"
+  }
 }

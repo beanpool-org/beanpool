@@ -1361,9 +1361,25 @@
   },
   "An edit can take a photo off this page, never add one.": "Під час редагування можна прибрати фото з цієї сторінки, але не додати.",
   "This page’s photos changed. Open it again.": "Фото на цій сторінці змінилися. Відкрийте її знову.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "Ваші {n} боби від {name} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "Ваші {n} боби від {name} та {other} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Ваші {n} боби від {name} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "few": "Ваші {n} боби від {name} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "many": "Ваші {n} боби від {name} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "other": "Ваші {n} боби від {name} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Ваші {n} боби від {name} та {other} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "few": "Ваші {n} боби від {name} та {other} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "many": "Ваші {n} боби від {name} та {other} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "other": "Ваші {n} боби від {name} та {other} чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Ваші {beans} боби від {name} та ще {n} людини чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "few": "Ваші {beans} боби від {name} та ще {n} людей чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "many": "Ваші {beans} боби від {name} та ще {n} людей чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
+    "other": "Ваші {beans} боби від {name} та ще {n} людини чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "Ваші {beans} боби від {name} та ще {n} людини чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
     "few": "Ваші {beans} боби від {name} та ще {n} людей чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
     "many": "Ваші {beans} боби від {name} та ще {n} людей чекають на вас. Поділіться чимось одним, що ви могли б запропонувати, і зможете ними користуватися.",
@@ -1375,10 +1391,20 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "Кредитна лінія {name} відкрита, поки в неї розміщена Пропозиція. Розмістіть одну для {name}, і {n} боби з неї будуть готові до використання.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Що одне ви могли б запропонувати своїй громаді? Поділіться чимось одним, і зможете ними користуватися.",
   "They're yours to use.": "Тепер ви можете ними користуватися.",
-  "{name} gave you {n} Beans of credit": "{name} дарує вам {n} боби кредиту",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} дарує вам {n} боби кредиту",
+    "few": "{name} дарує вам {n} боби кредиту",
+    "many": "{name} дарує вам {n} боби кредиту",
+    "other": "{name} дарує вам {n} боби кредиту"
+  },
   "{name} just shared their first offer": "{name} ділиться першою пропозицією",
   "“{title}”. Take a look.": "«{title}». Погляньте.",
-  "{name} and {other} gave you {n} Beans of credit": "Кредит від {name} та {other}: {n} боби",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "Кредит від {name} та {other}: {n} боби",
+    "few": "Кредит від {name} та {other}: {n} боби",
+    "many": "Кредит від {name} та {other}: {n} боби",
+    "other": "Кредит від {name} та {other}: {n} боби"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "Кредит від {name} та ще {n} людини: {beans} боби",
     "few": "Кредит від {name} та ще {n} людей: {beans} боби",
@@ -1598,5 +1624,11 @@
   "Directory push is only allowed on primary nodes": "Надсилання до каталогу дозволено лише на основних вузлах",
   "P2P node not ready": "P2P-вузол ще не готовий",
   "Inviter is not a formally recognized member of this decentralized mesh": "Запрошувач не є офіційно визнаним учасником цієї децентралізованої мережі",
-  "Invalid cryptographic signature structure": "Недійсна структура криптографічного підпису"
+  "Invalid cryptographic signature structure": "Недійсна структура криптографічного підпису",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "Кредит від {name} та ще {n} людини: {beans} боби",
+    "few": "Кредит від {name} та ще {n} людей: {beans} боби",
+    "many": "Кредит від {name} та ще {n} людей: {beans} боби",
+    "other": "Кредит від {name} та ще {n} людини: {beans} боби"
+  }
 }

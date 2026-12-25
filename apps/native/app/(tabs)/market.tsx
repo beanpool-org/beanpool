@@ -50,7 +50,7 @@ import { FilterChipRow, FilterChipBar } from '../../components/FilterChipRow';
 import { FilterChipButton, FilterChipPanel } from '../../components/FilterChipPicker';
 import { CATEGORY_FILTER_CHIPS, categoryChipLabel, categoryPanelReducer } from '../../utils/map-filters';
 import {
-    MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, forYouEmojis, marketFiltersActive, marketFilterSummary, marketFeedQuery, distanceChipLabel, trustChipLabel, beansChipLabel,
+    MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, forYouEmojis, marketFiltersActive, marketFilterSet, marketFilterSummary, marketFeedQuery, distanceChipLabel, trustChipLabel, beansChipLabel,
     type MarketTypeFilter, type MarketFilterState,
     marketSearchQuery, marketAnswerStands, marketSearchMatches, marketSearchToSave, saveSearchParam,
 } from '../../utils/market-filters';
@@ -1098,6 +1098,9 @@ export default function MarketScreen() {
 
     const selectedTrustFilter = TRUST_FILTERS.find(f => f.id === trustFilter);
     const hasActiveFilters = marketFiltersActive(filterState) || searchQuery.trim().length > 0 || !!selectedTag || !!selectedFree;
+    // A filter the member set, as the web counts one (Events and For You are not): what an empty list's "Try adjusting your
+    // filters" and Clear All Filters answer to (utils/market-filters.ts marketFilterSet).
+    const filterSet = marketFilterSet(filterState) || searchQuery.trim().length > 0 || !!selectedTag || !!selectedFree;
     // What the stamp is taken from, and where the line may show: the whole Market, under no search and no filter.
     const seenEligible = !hasActiveFilters && !isSearching && searchResults === null;
     const newestListedOnScreen = useMemo(
@@ -2144,16 +2147,22 @@ export default function MarketScreen() {
                         <Text style={{ fontSize: 18, fontWeight: '800', color: colors.text.body, marginBottom: 8 }}>
                             {filter === 'events' && !searchQuery.trim() ? calendarNoEventsComingUpText() : t('No items found')}
                         </Text>
-                        <Text style={{ fontSize: 14, color: colors.text.secondary, textAlign: 'center', marginBottom: 20 }}>
-                            {t('Try adjusting your filters to see more results.')}
-                        </Text>
-                        <Pressable
-                            accessibilityRole="button"
-                            style={{ backgroundColor: colors.surface.subtle, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 12, marginBottom: 12 }}
-                            onPress={() => { setFilter('all'); dispatchCategoryPanel({ kind: 'pick', category: 'all' }); setEventWindow('all'); setRadiusKm(null); setLocationCenter(null); setTrustFilter('all'); setBeansOnly(false); setGroupFilter('all'); }}
-                        >
-                            <Text style={{ fontWeight: '700', color: theme === 'dark' ? colors.text.secondary : palette.gray600, fontSize: 14 }}>{t('Clear All Filters')}</Text>
-                        </Pressable>
+                        {/* Only where the member set a filter: Events with its window on All says only its own line and
+                            Start one (walk of 25 Dec 2026). */}
+                        {filterSet && (
+                            <>
+                                <Text style={{ fontSize: 14, color: colors.text.secondary, textAlign: 'center', marginBottom: 20 }}>
+                                    {t('Try adjusting your filters to see more results.')}
+                                </Text>
+                                <Pressable
+                                    accessibilityRole="button"
+                                    style={{ backgroundColor: colors.surface.subtle, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 12, marginBottom: 12 }}
+                                    onPress={() => { setFilter('all'); dispatchCategoryPanel({ kind: 'pick', category: 'all' }); setEventWindow('all'); setRadiusKm(null); setLocationCenter(null); setTrustFilter('all'); setBeansOnly(false); setGroupFilter('all'); }}
+                                >
+                                    <Text style={{ fontWeight: '700', color: theme === 'dark' ? colors.text.secondary : palette.gray600, fontSize: 14 }}>{t('Clear All Filters')}</Text>
+                                </Pressable>
+                            </>
+                        )}
                         <Pressable
                             accessibilityRole="button"
                             style={{ backgroundColor: palette.gray900, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 12 }}

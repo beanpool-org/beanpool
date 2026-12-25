@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "திருத்தத்தில் இந்தப் பக்கத்திலிருந்து படத்தை நீக்கலாம், ஒருபோதும் சேர்க்க முடியாது.",
   "This page’s photos changed. Open it again.": "இந்தப் பக்கத்தின் படங்கள் மாறிவிட்டன. மீண்டும் திறக்கவும்.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name} தந்த உங்கள் {n} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name}, {other} தந்த உங்கள் {n} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} தந்த உங்கள் {n} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்.",
+    "other": "{name} தந்த உங்கள் {n} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name}, {other} தந்த உங்கள் {n} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்.",
+    "other": "{name}, {other} தந்த உங்கள் {n} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} மற்றும் இன்னும் {n} நபர் தந்த உங்கள் {beans} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்.",
+    "other": "{name} மற்றும் இன்னும் {n} பேர் தந்த உங்கள் {beans} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{name} மற்றும் இன்னும் {n} நபர் தந்த உங்கள் {beans} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்.",
     "other": "{name} மற்றும் இன்னும் {n} பேர் தந்த உங்கள் {beans} பயறு காத்திருக்கிறது. நீங்கள் வழங்கக்கூடிய ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்."
   },
@@ -1341,11 +1351,21 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "{name}-இன் கடன் வரம்பு, ஒரு சலுகை பதிவிடப்பட்டிருக்கும் வரை திறந்திருக்கும். {name}-க்காக ஒன்றைப் பதிவிடுங்கள், அதில் {n} பயறு பயன்படுத்தத் தயாராகும்.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "உங்கள் சமூகத்துக்கு நீங்கள் வழங்கக்கூடிய ஒன்று என்ன? ஒன்றைப் பகிருங்கள், அவை பயன்படுத்த உங்களுடையதாகும்.",
   "They're yours to use.": "அவை பயன்படுத்த உங்களுடையவை.",
-  "{name} gave you {n} Beans of credit": "{name} உங்களுக்கு {n} பயறு கடன் வழங்கினார்",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} உங்களுக்கு {n} பயறு கடன் வழங்கினார்",
+    "other": "{name} உங்களுக்கு {n} பயறு கடன் வழங்கினார்"
+  },
   "{name} just shared their first offer": "{name} இப்போதுதான் தங்கள் முதல் சலுகையைப் பகிர்ந்தார்",
   "“{title}”. Take a look.": "“{title}”. ஒருமுறை பாருங்கள்.",
-  "{name} and {other} gave you {n} Beans of credit": "{name}, {other} இருவரும் உங்களுக்கு {n} பயறு கடன் வரம்பு வழங்கினர்",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name}, {other} இருவரும் உங்களுக்கு {n} பயறு கடன் வரம்பு வழங்கினர்",
+    "other": "{name}, {other} இருவரும் உங்களுக்கு {n} பயறு கடன் வரம்பு வழங்கினர்"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "one": "{name} மற்றும் இன்னும் {n} நபர் உங்களுக்கு {beans} பயறு கடன் வரம்பு வழங்கினர்",
+    "other": "{name} மற்றும் இன்னும் {n} பேர் உங்களுக்கு {beans} பயறு கடன் வரம்பு வழங்கினர்"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} மற்றும் இன்னும் {n} நபர் உங்களுக்கு {beans} பயறு கடன் வரம்பு வழங்கினர்",
     "other": "{name} மற்றும் இன்னும் {n} பேர் உங்களுக்கு {beans} பயறு கடன் வரம்பு வழங்கினர்"
   }

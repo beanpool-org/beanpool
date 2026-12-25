@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "Une modification peut retirer une photo de cette page, jamais en ajouter une.",
   "This page’s photos changed. Open it again.": "Les photos de cette page ont changé. Ouvrez-la à nouveau.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "Vos {n} haricots de {name} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "Vos {n} haricots de {name} et {other} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Vos {n} haricots de {name} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+    "other": "Vos {n} haricots de {name} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Vos {n} haricots de {name} et {other} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+    "other": "Vos {n} haricots de {name} et {other} vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Vos {beans} haricots de {name} et de {n} autre personne vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
+    "other": "Vos {beans} haricots de {name} et de {n} autres personnes vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "Vos {beans} haricots de {name} et de {n} autre personne vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser.",
     "other": "Vos {beans} haricots de {name} et de {n} autres personnes vous attendent. Partagez une chose que vous pourriez offrir, et vous pourrez les utiliser."
   },
@@ -1341,11 +1351,21 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "La ligne de crédit de {name} est ouverte tant qu’elle a une Offre publiée. Publiez-en une pour {name}, et {n} haricots seront prêts à être utilisés.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Quelle chose pourriez-vous offrir à votre communauté ? Partagez-en une, et vous pourrez les utiliser.",
   "They're yours to use.": "Vous pouvez les utiliser.",
-  "{name} gave you {n} Beans of credit": "{name} vous a donné {n} haricots de crédit",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} vous a donné {n} haricots de crédit",
+    "other": "{name} vous a donné {n} haricots de crédit"
+  },
   "{name} just shared their first offer": "{name} vient de partager sa première offre",
   "“{title}”. Take a look.": "« {title} ». Jetez un œil.",
-  "{name} and {other} gave you {n} Beans of credit": "{name} et {other} vous ont donné {n} haricots de crédit",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} et {other} vous ont donné {n} haricots de crédit",
+    "other": "{name} et {other} vous ont donné {n} haricots de crédit"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "one": "{name} et {n} autre personne vous ont donné {beans} haricots de crédit",
+    "other": "{name} et {n} autres personnes vous ont donné {beans} haricots de crédit"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} et {n} autre personne vous ont donné {beans} haricots de crédit",
     "other": "{name} et {n} autres personnes vous ont donné {beans} haricots de crédit"
   }

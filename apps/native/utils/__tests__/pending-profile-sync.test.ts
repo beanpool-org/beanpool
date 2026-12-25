@@ -228,18 +228,20 @@ describe('a change made in one community while offline is kept for that communit
         expect(await pendingProfileChange(A, ME)).toBeNull();
     });
 
-    it('a bio written in A: never sent to B; A gets it from A\'s own row once A is back', async () => {
+    // The bio waits in A's change, as the Save keeps it (walk 25 Dec, row F): never read back from the row, which may be
+    // older than what A holds.
+    it('a bio written in A: never sent to B; A gets it from the change kept for A once A is back', async () => {
         const { keepPendingProfileChange, pendingProfileChange } = await pendingModule();
         nodeAt(A).mode = 'offline';
         await openCommunity(A);
         await rowHere({ callsign: 'Marty', bio: 'Grows tomatoes in A' });
-        await keepPendingProfileChange(A, ME, {});
+        await keepPendingProfileChange(A, ME, { bio: 'Grows tomatoes in A' });
 
         await openCommunity(B);
         await rowHere({ callsign: 'Marty', bio: 'Bio in B' });
         await performSync();
         expect(sentTo(B)).toEqual([]);
-        expect(await pendingProfileChange(A, ME)).toEqual({ publicKey: ME });
+        expect(await pendingProfileChange(A, ME)).toEqual({ publicKey: ME, bio: 'Grows tomatoes in A' });
 
         nodeAt(A).mode = 'ok';
         await openCommunity(A);
@@ -345,7 +347,7 @@ describe('a change made in one community while offline is kept for that communit
         await rowHere({ callsign: 'Marty', bio: 'Bio in B' });
         await openCommunity(A);
         await rowHere({ callsign: 'Marty Renamed', bio: 'Grows tomatoes in A' });
-        await keepPendingProfileChange(A, ME, { callsign: 'Marty Renamed' });
+        await keepPendingProfileChange(A, ME, { callsign: 'Marty Renamed', bio: 'Grows tomatoes in A' });
         // A takes the update, and the member switches to B while its answer is on the way.
         const asNodesAnswer = fetchMock.getMockImplementation()!;
         fetchMock.mockImplementationOnce(async (url: string, init?: { method?: string; body?: string }) => {
@@ -421,7 +423,7 @@ describe('a name the community refuses for good leaves the change, and the rest 
         nodeAt(A).taken.add('Taken');
         await openCommunity(A);
         await rowHere({ callsign: name, avatar_url: PHOTO, bio: 'Grows tomatoes' });
-        await keepPendingProfileChange(A, ME, { callsign: name, avatar: PHOTO });
+        await keepPendingProfileChange(A, ME, { callsign: name, avatar: PHOTO, bio: 'Grows tomatoes' });
 
         for (let i = 0; i < 4; i++) await performSync();
 
@@ -455,12 +457,12 @@ describe('a name the community refuses for good leaves the change, and the rest 
         const { keepPendingProfileChange, pendingProfileChange, takeNameRefusal } = await pendingModule();
         await openCommunity(A);
         await rowHere({ callsign: 'Marty Renamed', avatar_url: PHOTO, bio: 'Grows tomatoes' });
-        await keepPendingProfileChange(A, ME, { callsign: 'Marty Renamed', avatar: PHOTO });
+        await keepPendingProfileChange(A, ME, { callsign: 'Marty Renamed', avatar: PHOTO, bio: 'Grows tomatoes' });
         nodeAt(A).mode = mode;
 
         await performSync();
         await performSync();
-        expect(await pendingProfileChange(A, ME)).toEqual({ publicKey: ME, callsign: 'Marty Renamed', avatar: PHOTO });
+        expect(await pendingProfileChange(A, ME)).toEqual({ publicKey: ME, callsign: 'Marty Renamed', avatar: PHOTO, bio: 'Grows tomatoes' });
         expect(await takeNameRefusal(A, ME)).toBeNull();
 
         nodeAt(A).mode = 'ok';
@@ -621,12 +623,14 @@ describe('a phone updated from a build with one flag for the phone', () => {
 
         expect(sentTo(A).map(u => u.avatar)).not.toContain(OTHER_PHOTO);
         expect(JSON.stringify(sentTo(A))).not.toContain('in B');
-        expect(nodeAt(A).held).toEqual({ callsign: 'Marty', avatar: null, bio: 'Bio in A' });
+        // Nor A's own row's bio (walk 25 Dec, row F): a bare change sends no bio or contact the member did not save into a
+        // change, so A keeps what it holds. Before, the bare change republished the row's, which may be older than A's.
+        expect(nodeAt(A).held).toEqual({ callsign: 'Marty', avatar: null, bio: null });
         expect(sentTo(B)).toEqual([]);
         for (const old of ['pending_profile_sync', 'pending_profile_sync_anchor', 'pending_profile_avatar']) expect(store.has(old)).toBe(false);
     });
 
-    it('a flag naming a community other than the one open moves bare: that community republishes its own row, with no photo', async () => {
+    it('a flag naming a community other than the one open moves bare: that community gets a change with no photo in it', async () => {
         const { pendingProfileChange } = await pendingModule();
         await openCommunity(B);
         store.set('pending_profile_sync', 'true');

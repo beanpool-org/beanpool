@@ -70,7 +70,7 @@ function fittedTitle(render: (name: string) => string, name: string): string {
 
 /** "{name} gave you {n} Beans of credit", within 80 characters (DESIGN §2.4, N). */
 export function gaveYouTitle(name: string, amount_c: number): string {
-    return fittedTitle((who) => tr('{name} gave you {n} Beans of credit', { name: who, n: B(amount_c) }), name);
+    return fittedTitle((who) => trn(amount_c / 100, '{name} gave you {n} Bean of credit', '{name} gave you {n} Beans of credit', { name: who, n: B(amount_c) }), name);
 }
 
 /**
@@ -86,8 +86,11 @@ export function gaveYouTitleFor(g: Gift, community: string): string {
     if (withCommunity) names.push(community);
     const givers = g.people + (withCommunity ? 1 : 0);
     const n = B(g.held_c);
-    const render = (who: string[]): string => givers <= 1 ? tr('{name} gave you {n} Beans of credit', { name: who[0] ?? '', n })
-        : givers === 2 ? tr('{name} and {other} gave you {n} Beans of credit', { name: who[0] ?? '', other: who[1] ?? '', n })
+    // "1 Bean", "1.5 Beans": counted as core's gift-words counts them (English here: one is exactly 1).
+    const beans = g.held_c / 100;
+    const render = (who: string[]): string => givers <= 1 ? trn(beans, '{name} gave you {n} Bean of credit', '{name} gave you {n} Beans of credit', { name: who[0] ?? '', n })
+        : givers === 2 ? trn(beans, '{name} and {other} gave you {n} Bean of credit', '{name} and {other} gave you {n} Beans of credit', { name: who[0] ?? '', other: who[1] ?? '', n })
+        : g.held_c === 100 ? trn(givers - 1, '{name} and {n} other gave you {beans} Bean of credit', '{name} and {n} others gave you {beans} Bean of credit', { name: who[0] ?? '', beans: n })
         : trn(givers - 1, '{name} and {n} other gave you {beans} Beans of credit', '{name} and {n} others gave you {beans} Beans of credit', { name: who[0] ?? '', beans: n });
     const whole = render(names);
     if (whole.length <= NOTICE_LIMITS.title) return whole;

@@ -1,4 +1,4 @@
-import { clearPendingProfileChange } from './pending-profile-sync';
+import { pendingPickRetired } from './pending-profile-sync';
 
 /**
  * Is an avatar value ours to publish, or is it something a node handed us?
@@ -195,9 +195,10 @@ export async function resolveProfilePublishAvatar(input: {
  * reached nothing: exactly the defect this round fixes. Callers must not call it until the node
  * has answered 2xx AND (where they check) the echo confirmed the avatar stored. Only
  * `community`'s change goes (pending-profile-sync.ts): one waiting for another community waits, and so does a working
- * style waiting beside it, which this publish said nothing about.
+ * style waiting beside it, which this publish said nothing about, and a bio or contact still waiting in it (a wizard's
+ * publish carries the name and photo only: the retry still sends them, walk 25 Dec, row F).
  */
 export async function retireParkedPickAfterPublish(decision: ProfilePublishAvatar, community: string | null): Promise<void> {
     if (!decision.clearsParkedPick) return;
-    await clearPendingProfileChange(community, undefined, undefined, true);
+    await pendingPickRetired(community);
 }

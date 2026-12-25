@@ -3482,8 +3482,22 @@
   "See my Offer": "شاهد عرضي",
   "Add one photo: you, your garden, your tools, anything that shows it.": "أضف صورة واحدة: أنت، أو حديقتك، أو أدواتك، أو أي شيء يُظهره.",
   "Remind them": "ذكّرهم",
-  "{name} gave you {n} Beans of credit": "منحك {name} ائتمانًا بقيمة {n} فاصوليا",
-  "{name} and {other} gave you {n} Beans of credit": "منحك {name} و{other} ائتمانًا بقيمة {n} فاصوليا",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "zero": "منحك {name} ائتمانًا بقيمة {n} فاصوليا",
+    "one": "منحك {name} ائتمانًا بقيمة {n} فاصوليا",
+    "two": "منحك {name} ائتمانًا بقيمة {n} فاصوليا",
+    "few": "منحك {name} ائتمانًا بقيمة {n} فاصوليا",
+    "many": "منحك {name} ائتمانًا بقيمة {n} فاصوليا",
+    "other": "منحك {name} ائتمانًا بقيمة {n} فاصوليا"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "zero": "منحك {name} و{other} ائتمانًا بقيمة {n} فاصوليا",
+    "one": "منحك {name} و{other} ائتمانًا بقيمة {n} فاصوليا",
+    "two": "منحك {name} و{other} ائتمانًا بقيمة {n} فاصوليا",
+    "few": "منحك {name} و{other} ائتمانًا بقيمة {n} فاصوليا",
+    "many": "منحك {name} و{other} ائتمانًا بقيمة {n} فاصوليا",
+    "other": "منحك {name} و{other} ائتمانًا بقيمة {n} فاصوليا"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "zero": "منحك {name} و{n} آخرين ائتمانًا بقيمة {beans} فاصوليا",
     "one": "منحك {name} و{n} شخص آخر ائتمانًا بقيمة {beans} فاصوليا",
@@ -3492,8 +3506,30 @@
     "many": "منحك {name} و{n} شخصًا آخر ائتمانًا بقيمة {beans} فاصوليا",
     "other": "منحك {name} و{n} شخص آخر ائتمانًا بقيمة {beans} فاصوليا"
   },
-  "Your {n} Beans from {name} are waiting": "{n} فاصوليا من {name} بانتظارك",
-  "Your {n} Beans from {name} and {other} are waiting": "{n} فاصوليا من {name} و{other} بانتظارك",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "zero": "منحك {name} و{n} آخرين ائتمانًا بقيمة {beans} فاصوليا",
+    "one": "منحك {name} و{n} شخص آخر ائتمانًا بقيمة {beans} فاصوليا",
+    "two": "منحك {name} و{n} شخصين آخرين ائتمانًا بقيمة {beans} فاصوليا",
+    "few": "منحك {name} و{n} أشخاص آخرين ائتمانًا بقيمة {beans} فاصوليا",
+    "many": "منحك {name} و{n} شخصًا آخر ائتمانًا بقيمة {beans} فاصوليا",
+    "other": "منحك {name} و{n} شخص آخر ائتمانًا بقيمة {beans} فاصوليا"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "zero": "{n} فاصوليا من {name} بانتظارك",
+    "one": "{n} فاصوليا من {name} بانتظارك",
+    "two": "{n} فاصوليا من {name} بانتظارك",
+    "few": "{n} فاصوليا من {name} بانتظارك",
+    "many": "{n} فاصوليا من {name} بانتظارك",
+    "other": "{n} فاصوليا من {name} بانتظارك"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "zero": "{n} فاصوليا من {name} و{other} بانتظارك",
+    "one": "{n} فاصوليا من {name} و{other} بانتظارك",
+    "two": "{n} فاصوليا من {name} و{other} بانتظارك",
+    "few": "{n} فاصوليا من {name} و{other} بانتظارك",
+    "many": "{n} فاصوليا من {name} و{other} بانتظارك",
+    "other": "{n} فاصوليا من {name} و{other} بانتظارك"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "zero": "{beans} فاصوليا من {name} و{n} آخرين بانتظارك",
     "one": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك",
@@ -3502,8 +3538,30 @@
     "many": "{beans} فاصوليا من {name} و{n} شخصًا آخر بانتظارك",
     "other": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك"
   },
-  "Your {n} Beans from {name} are yours to use.": "{n} فاصوليا من {name} صارت لك لتستخدمها.",
-  "Your {n} Beans from {name} and {other} are yours to use.": "{n} فاصوليا من {name} و{other} صارت لك لتستخدمها.",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "zero": "{beans} فاصوليا من {name} و{n} آخرين بانتظارك",
+    "one": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك",
+    "two": "{beans} فاصوليا من {name} و{n} شخصين آخرين بانتظارك",
+    "few": "{beans} فاصوليا من {name} و{n} أشخاص آخرين بانتظارك",
+    "many": "{beans} فاصوليا من {name} و{n} شخصًا آخر بانتظارك",
+    "other": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "zero": "{n} فاصوليا من {name} صارت لك لتستخدمها.",
+    "one": "{n} فاصوليا من {name} صارت لك لتستخدمها.",
+    "two": "{n} فاصوليا من {name} صارت لك لتستخدمها.",
+    "few": "{n} فاصوليا من {name} صارت لك لتستخدمها.",
+    "many": "{n} فاصوليا من {name} صارت لك لتستخدمها.",
+    "other": "{n} فاصوليا من {name} صارت لك لتستخدمها."
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "zero": "{n} فاصوليا من {name} و{other} صارت لك لتستخدمها.",
+    "one": "{n} فاصوليا من {name} و{other} صارت لك لتستخدمها.",
+    "two": "{n} فاصوليا من {name} و{other} صارت لك لتستخدمها.",
+    "few": "{n} فاصوليا من {name} و{other} صارت لك لتستخدمها.",
+    "many": "{n} فاصوليا من {name} و{other} صارت لك لتستخدمها.",
+    "other": "{n} فاصوليا من {name} و{other} صارت لك لتستخدمها."
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "zero": "{beans} فاصوليا من {name} و{n} آخرين صارت لك لتستخدمها.",
     "one": "{beans} فاصوليا من {name} و{n} شخص آخر صارت لك لتستخدمها.",
@@ -3512,7 +3570,22 @@
     "many": "{beans} فاصوليا من {name} و{n} شخصًا آخر صارت لك لتستخدمها.",
     "other": "{beans} فاصوليا من {name} و{n} شخص آخر صارت لك لتستخدمها."
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "أُزيل عرضك، لذا عادت {n} فاصوليا لتنتظرك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "zero": "{beans} فاصوليا من {name} و{n} آخرين صارت لك لتستخدمها.",
+    "one": "{beans} فاصوليا من {name} و{n} شخص آخر صارت لك لتستخدمها.",
+    "two": "{beans} فاصوليا من {name} و{n} شخصين آخرين صارت لك لتستخدمها.",
+    "few": "{beans} فاصوليا من {name} و{n} أشخاص آخرين صارت لك لتستخدمها.",
+    "many": "{beans} فاصوليا من {name} و{n} شخصًا آخر صارت لك لتستخدمها.",
+    "other": "{beans} فاصوليا من {name} و{n} شخص آخر صارت لك لتستخدمها."
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "zero": "أُزيل عرضك، لذا عادت {n} فاصوليا لتنتظرك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "one": "أُزيل عرضك، لذا عادت {n} فاصوليا لتنتظرك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "two": "أُزيل عرضك، لذا عادت {n} فاصوليا لتنتظرك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "few": "أُزيل عرضك، لذا عادت {n} فاصوليا لتنتظرك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "many": "أُزيل عرضك، لذا عادت {n} فاصوليا لتنتظرك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "other": "أُزيل عرضك، لذا عادت {n} فاصوليا لتنتظرك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها."
+  },
   "Thank you, {me}": "شكرًا لك، {me}",
   "Not sure? Ask {name} ›": "لست متأكدًا؟ اسأل {name} ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -3541,9 +3614,31 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "توقف الإنفاق: {open} من خطك الائتماني البالغ {line} مفتوح، وعليك {owed}.",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "أعطيت بقدر ما استلمت. {open} من خطك الائتماني البالغ {line} مفتوح.",
   "You have no live Offer: {open} of your {line} is open.": "ليس لديك عرض نشط: {open} من خطك الائتماني البالغ {line} مفتوح.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{n} فاصوليا من {name} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{n} فاصوليا من {name} و{other} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "zero": "{n} فاصوليا من {name} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "one": "{n} فاصوليا من {name} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "two": "{n} فاصوليا من {name} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "few": "{n} فاصوليا من {name} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "many": "{n} فاصوليا من {name} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "other": "{n} فاصوليا من {name} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "zero": "{n} فاصوليا من {name} و{other} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "one": "{n} فاصوليا من {name} و{other} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "two": "{n} فاصوليا من {name} و{other} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "few": "{n} فاصوليا من {name} و{other} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "many": "{n} فاصوليا من {name} و{other} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "other": "{n} فاصوليا من {name} و{other} بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "zero": "{beans} فاصوليا من {name} و{n} آخرين بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "one": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "two": "{beans} فاصوليا من {name} و{n} شخصين آخرين بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "few": "{beans} فاصوليا من {name} و{n} أشخاص آخرين بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "many": "{beans} فاصوليا من {name} و{n} شخصًا آخر بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
+    "other": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "zero": "{beans} فاصوليا من {name} و{n} آخرين بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
     "one": "{beans} فاصوليا من {name} و{n} شخص آخر بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",
     "two": "{beans} فاصوليا من {name} و{n} شخصين آخرين بانتظارك. شارك شيئًا واحدًا يمكنك تقديمه، وتصبح لك لتستخدمها.",

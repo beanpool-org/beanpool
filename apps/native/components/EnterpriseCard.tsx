@@ -78,7 +78,7 @@ function getDaysRemaining(deadline: string | null | undefined): { text: string; 
     const days = deadlineDaysRemaining(deadline);
     if (days < 0) return { text: t('Expired'), expired: true };
     if (days === 0) return { text: t('Ends today'), expired: false };
-    // English writes one form for both, as it always has.
+    // "1 day left" for one, "days" for more; a language with more forms has them.
     return { text: tn(days, '{n} day left', '{n} days left'), expired: false };
 }
 

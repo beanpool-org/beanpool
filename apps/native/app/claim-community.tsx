@@ -591,7 +591,7 @@ export default function ClaimCommunityScreen() {
                 <Text style={styles.error}>
                     {status.kind === 'no-code' ? t('This server has no claim code. Restart it to make one.')
                         : status.kind === 'busy'
-                            // One English form for both, as the screen wrote it ("in 1 seconds"): the other languages get theirs.
+                            // "in 1 second", never "1 seconds"; each language has its own forms.
                             ? (status.retryAfter ? tn(status.retryAfter, 'The server is busy. Try again in {n} second.', 'The server is busy. Try again in {n} seconds.') : t('The server is busy. Try again in a moment.'))
                             : keyLineWords(status.message)}
                 </Text>

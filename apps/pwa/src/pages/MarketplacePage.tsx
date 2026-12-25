@@ -2638,7 +2638,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             <span className="text-amber-600 dark:text-amber-400">🤝</span> <span className="underline decoration-nature-300 underline-offset-2">{requesterCallsign}</span>
                                         </button>
                                         <span className="text-xs text-amber-500 mt-0.5 font-semibold">
-                                            {/* The English has always said "reviews" and "hours" whatever the count: both forms keep it. */}
+                                            {/* "1 review" for one, "reviews" for more; a language with more forms has them. */}
                                             {req.bidderRating?.count > 0
                                                 ? tn(req.bidderRating.count, '★ {average} ({n} review)', '★ {average} ({n} reviews)', { average: formatNumber(req.bidderRating.average, 1) })
                                                 : t('☆☆☆☆☆ No ratings yet')}
@@ -3023,7 +3023,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             keeper would act at all — "they owe us 480" is a different decision
                                             from "we have discretion to spend 500 we do not have yet". */}
                                         <p className="text-[13px] leading-snug text-nature-700 dark:text-nature-400 mb-2">
-                                            {/* The English has always said "beans" whatever the count: both forms keep it. */}
+                                            {/* "1 bean" for one, "beans" for more; a language with more forms has them. */}
                                             {commissionLink.redeemable > 0
                                                 ? tn(commissionLink.redeemable / 100, '{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', '{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.', { community: commissionLink.name.replace(/ Link$/, ''), n: formatHundredths(commissionLink.redeemable) })
                                                 : commissionLink.ceiling > 0

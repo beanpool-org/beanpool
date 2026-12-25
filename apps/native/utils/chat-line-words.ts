@@ -127,7 +127,7 @@ const BEANS_COUNTED: ReadonlyArray<[RegExp, (n: number, values: { n: string }) =
     [new RegExp(`^Payment of ${NUMBER} Beans released to you\\.$`), (n, v) => tn(n, 'Payment of {n} Bean released to you.', 'Payment of {n} Beans released to you.', v)],
     [new RegExp(`^Payment of ${NUMBER} Beans released to the provider\\.$`), (n, v) => tn(n, 'Payment of {n} Bean released to the provider.', 'Payment of {n} Beans released to the provider.', v)],
 ];
-/** Sentences with a number in them; English writes one form for both where it always has. */
+/** Sentences with a number in them, each with its English singular and plural; a language with more forms has them. */
 const COUNTED: ReadonlyArray<[RegExp, (n: number) => string]> = [
     // utils/group-history-unlock.ts lockedHistoryRowText.
     [new RegExp(`^🔒 ${NUMBER} messages? from before you changed phones\\. Unlock →$`), (n) => tn(n, '🔒 {n} message from before you changed phones. Unlock →', '🔒 {n} messages from before you changed phones. Unlock →')],

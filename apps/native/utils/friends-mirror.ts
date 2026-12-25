@@ -36,3 +36,24 @@ export function friendsAfterNodeList(here: readonly string[], node: readonly str
         settled: once(unsent.filter(k => nodeSet.has(k))),
     };
 }
+
+/**
+ * The codes POST /api/friends/add marks a refusal final with (apps/server/src/routes/community.ts): `blocked`, the member
+ * blocked them, and `not_member`, the community holds no member row for that key (it never joined, or a re-key moved its
+ * row to a new key; one who left keeps their row, and an add of them is taken, as a visitor's is). Sent again, such an
+ * add is refused again, so an add this phone made off-grid that the community answers with one is not sent any more: it
+ * leaves this phone's list and is said once on the Friends view (components/FriendAddsRefusedLines.tsx). Any other
+ * answer (past the day's adds, a busy community) and no answer at all leave it unsent, for the next sync to send again.
+ */
+export const FRIEND_ADD_FINAL_CODES = ['blocked', 'not_member'] as const;
+export type FriendAddFinalCode = typeof FRIEND_ADD_FINAL_CODES[number];
+
+/** The final code of a refused add (the signed request's error: the node's own `code`, `nodeAnswered`), or null. */
+export function friendAddRefusedFor(err: unknown): FriendAddFinalCode | null {
+    const e = err as { nodeAnswered?: unknown; code?: unknown } | null;
+    if (!e || e.nodeAnswered !== true || typeof e.code !== 'string') return null;
+    return (FRIEND_ADD_FINAL_CODES as readonly string[]).includes(e.code) ? e.code as FriendAddFinalCode : null;
+}
+
+/** Emitted when an off-grid add was refused for good: the Friends view's line reads them again. */
+export const FRIEND_ADDS_REFUSED_EVENT = 'friend_adds_refused';

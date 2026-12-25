@@ -90,7 +90,7 @@ import { groupPhotoCache, forgetGroupPhotos, forgetRemovedGroupPhotos } from './
 import type { GroupLineView, ServedGroupLine } from './group-line-display';
 import { sealLine, GROUP_NONCE_PREFIX } from './group-chat-crypto';
 import { languageHeader } from './language-choice';
-import { friendsAfterNodeList } from './friends-mirror';
+import { friendsAfterNodeList, friendAddRefusedFor, FRIEND_ADDS_REFUSED_EVENT, type FriendAddFinalCode } from './friends-mirror';
 import { SHOP_COMPOSER_WAIT_MS, clearShopChoice, peekShopChoice, sayOutsideShop, shopChoiceFor } from './shop-choice';
 
 // Decrypted chat images live here — in the filesystem, NOT SQLite — so they survive a
@@ -533,6 +533,8 @@ const CACHE_TABLES = [
     'forum_kept',
 ] as const;
 const DROP_CACHE_TABLES_SQL = CACHE_TABLES.map((table) => `DROP TABLE IF EXISTS ${table};`).join(' ');
+/** The friends this phone added off-grid (6c) and those of them refused for good (6d): the account's own, dropped as it leaves. */
+const OWN_FRIEND_ADDS_DROP_SQL = ' DROP TABLE IF EXISTS friend_adds_unsent; DROP TABLE IF EXISTS friend_adds_refused;';
 
 /**
  * Make the copy `database` opens: the schema below, a copy below this build's number cleared first, and `clear`'s tables
@@ -860,6 +862,17 @@ ${GROUP_KEY_TABLES_SQL}
         CREATE TABLE IF NOT EXISTS friend_adds_unsent (
             owner_pubkey TEXT NOT NULL,
             friend_pubkey TEXT NOT NULL,
+            PRIMARY KEY (owner_pubkey, friend_pubkey)
+        );
+
+        -- 6d. An off-grid add (6c) the community refused for good (utils/friends-mirror.ts FRIEND_ADD_FINAL_CODES): never sent
+        -- again, and said once on the Friends view until the member taps OK (components/FriendAddsRefusedLines.tsx), with
+        -- the name this phone knew them by. The phone's own, as 6c: kept by a re-sync, gone as the account leaves the phone.
+        CREATE TABLE IF NOT EXISTS friend_adds_refused (
+            owner_pubkey TEXT NOT NULL,
+            friend_pubkey TEXT NOT NULL,
+            name TEXT,
+            code TEXT NOT NULL,
             PRIMARY KEY (owner_pubkey, friend_pubkey)
         );
 
@@ -1456,7 +1469,7 @@ async function clearCopyInUse(opts: { identityLeaves?: boolean }) {
         cleared = openCopy(file, null, {
             // The tools' documents and the friends added while off-grid are the account's own, not a copy of the node's: kept
             // by a re-sync, gone as it leaves.
-            alsoDrop: opts.identityLeaves ? ' DROP TABLE IF EXISTS group_chat_epochs; DROP TABLE IF EXISTS group_chat_key_state; DROP TABLE IF EXISTS group_line_verdicts; DROP TABLE IF EXISTS group_line_signers; DROP TABLE IF EXISTS tool_docs; DROP TABLE IF EXISTS friend_adds_unsent;' + OUTSIDE_CHAT_DROP_SQL : '',
+            alsoDrop: opts.identityLeaves ? ' DROP TABLE IF EXISTS group_chat_epochs; DROP TABLE IF EXISTS group_chat_key_state; DROP TABLE IF EXISTS group_line_verdicts; DROP TABLE IF EXISTS group_line_signers; DROP TABLE IF EXISTS tool_docs;' + OWN_FRIEND_ADDS_DROP_SQL + OUTSIDE_CHAT_DROP_SQL : '',
         });
     } finally {
         releaseSyncLock();
@@ -11885,20 +11898,89 @@ export async function addFriendLocal(ownerPubkey: string, friendPubkey: string):
             : 'DELETE FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?',
         [ownerPubkey, friendPubkey]
     );
+    // Added again (unblocked, or back as a member): an earlier refusal of them is no longer news.
+    await database.runAsync('DELETE FROM friend_adds_refused WHERE owner_pubkey = ? AND friend_pubkey = ?', [ownerPubkey, friendPubkey]);
 }
 
-/** Each add this phone made off-grid, sent again after a sync (applyDelta); taken, it is no longer unsent. Never throws. */
+/**
+ * Each add this phone made off-grid, sent again after a sync (applyDelta); taken, it is no longer unsent. Refused for good
+ * (utils/friends-mirror.ts friendAddRefusedFor: the member blocked them, or they are no member here), it is never sent
+ * again: it leaves this phone's list and waits to be said once (friend_adds_refused, components/FriendAddsRefusedLines.tsx),
+ * and an open Friends tab reads its list again. Any other answer, or none, leaves it unsent for the next sync. Never throws.
+ */
 async function resendUnsentFriendAdds(ownerPubkey: string, friendPubkeys: string[]): Promise<void> {
+    let refused = 0;
     await Promise.all(friendPubkeys.map(async (friendPubkey) => {
         try {
             await _syncFriendToServer('add', ownerPubkey, friendPubkey);
             const database = await getDb();
             await database.runAsync('DELETE FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?', [ownerPubkey, friendPubkey]);
         } catch (e: any) {
-            // Still unsent: the next sync sends it again, as every off-grid add has been.
-            console.warn('[Friends] An off-grid add was not taken yet:', e?.message);
+            const code = friendAddRefusedFor(e);
+            if (!code) {
+                // Still unsent: the next sync sends it again, as every off-grid add has been.
+                console.warn('[Friends] An off-grid add was not taken yet:', e?.message);
+                return;
+            }
+            try {
+                if (await settleRefusedFriendAdd(ownerPubkey, friendPubkey, code)) refused++;
+            } catch (err: any) {
+                // Still marked unsent: the next sync is refused again and settles it then.
+                console.warn('[Friends] Could not set aside a refused off-grid add:', err?.message);
+            }
         }
     }));
+    if (refused > 0) {
+        emitAppEvent('sync_data_updated');
+        emitAppEvent(FRIEND_ADDS_REFUSED_EVENT);
+    }
+}
+
+/**
+ * An off-grid add the community refused for good, set aside in the copy that holds it: written down to be said (with the
+ * name this phone knows them by), then off this phone's list, then no longer unsent. In that order, so a phone stopped
+ * part way is refused again at the next sync and lands on the same one row: said once, never lost. False when this copy
+ * holds no such unsent add (the member switched community meanwhile, or it was settled already).
+ */
+async function settleRefusedFriendAdd(ownerPubkey: string, friendPubkey: string, code: FriendAddFinalCode): Promise<boolean> {
+    const database = await getDb();
+    const held = await database.getFirstAsync('SELECT 1 FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?', [ownerPubkey, friendPubkey]);
+    if (!held) return false;
+    const member = await database.getFirstAsync<{ callsign: string | null }>('SELECT callsign FROM members WHERE public_key = ?', [friendPubkey]);
+    const name = typeof member?.callsign === 'string' && member.callsign.trim() ? member.callsign.trim() : null;
+    await database.runAsync(
+        'INSERT OR REPLACE INTO friend_adds_refused (owner_pubkey, friend_pubkey, name, code) VALUES (?, ?, ?, ?)',
+        [ownerPubkey, friendPubkey, name, code]
+    );
+    await database.runAsync('DELETE FROM friends WHERE owner_pubkey = ? AND friend_pubkey = ?', [ownerPubkey, friendPubkey]);
+    await database.runAsync('DELETE FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?', [ownerPubkey, friendPubkey]);
+    return true;
+}
+
+/** An off-grid add the community refused for good, still to be said on the Friends view. */
+export interface RefusedFriendAdd {
+    friendPubkey: string;
+    /** The name this phone knew them by when it was refused; null when it held none. */
+    name: string | null;
+    code: FriendAddFinalCode;
+}
+
+/** The refused off-grid adds the member hasn't been told of yet (components/FriendAddsRefusedLines.tsx). */
+export async function getRefusedFriendAdds(ownerPubkey: string): Promise<RefusedFriendAdd[]> {
+    const database = await getDb();
+    const rows = await database.getAllAsync<{ friend_pubkey: string; name: string | null; code: string }>(
+        'SELECT friend_pubkey, name, code FROM friend_adds_refused WHERE owner_pubkey = ? ORDER BY rowid',
+        [ownerPubkey]
+    );
+    return rows.flatMap(r => (r.code === 'blocked' || r.code === 'not_member')
+        ? [{ friendPubkey: r.friend_pubkey, name: r.name ?? null, code: r.code }]
+        : []);
+}
+
+/** The member tapped OK on a refused add's line: told, so it goes. */
+export async function dismissRefusedFriendAdd(ownerPubkey: string, friendPubkey: string): Promise<void> {
+    const database = await getDb();
+    await database.runAsync('DELETE FROM friend_adds_refused WHERE owner_pubkey = ? AND friend_pubkey = ?', [ownerPubkey, friendPubkey]);
 }
 
 /** Someone who added you lately and whom you haven't added back (GET /api/friends/added-you, your own only). */

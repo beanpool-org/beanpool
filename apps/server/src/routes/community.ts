@@ -2578,8 +2578,17 @@ router.post('/api/friends/add', async (ctx) => {
         throw e;
     }
     if (!entry) {
+        // `not_member` when the key added has no member row here (it never joined, or a re-key moved its row to a new key,
+        // engine/key-move.ts): addFriend takes any row, a visitor's or one who left included, so for a member signer only
+        // a key with no row lands here (a visitor's row counts too only when the signer's own row is what addFriend
+        // refused). Final, as `blocked`
+        // is, since sent again it is refused again, and a phone's off-grid add of them stops being sent
+        // (apps/native/utils/friends-mirror.ts). The signer's own row, or adding themselves, carries no code.
+        const friendNotHere = friendPubkey !== activeOwner && (!getMember(friendPubkey) || isVisitorKey(friendPubkey));
         ctx.status = 400;
-        ctx.body = { error: word('Failed — both must be registered members') };
+        ctx.body = friendNotHere
+            ? { error: word('Failed — both must be registered members'), code: 'not_member' }
+            : { error: word('Failed — both must be registered members') };
         return;
     }
     ctx.body = { success: true, friend: entry };

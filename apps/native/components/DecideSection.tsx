@@ -131,7 +131,7 @@ export function DecideSection({
     const formatTimeLeft = (closesAt: string) => {
         const diffMs = new Date(closesAt).getTime() - Date.now();
         if (diffMs <= 0) return t('Closing now');
-        // English writes one form for both, as it always has.
+        // "{n}m" and "{n}h" read the same for every count; days say "1 day left" for one.
         const mins = Math.floor(diffMs / 60000);
         if (mins < 60) return tn(mins, '{n}m left', '{n}m left');
         const hours = Math.floor(diffMs / 3600000);
@@ -977,7 +977,7 @@ export function DecideSection({
                             const debtAmount = debt_c !== null ? Math.abs(debt_c) : (balance_c !== null ? Math.abs(Math.min(0, balance_c)) : 0);
                             const poolAmount = isHundredths(item.params?.commonsPool_c) ? item.params.commonsPool_c
                                 : (isHundredths(balanceState.commons_c) ? balanceState.commons_c : 0);
-                            // Whole sentences; English writes "beans" for one and many, as it always has.
+                            // Whole sentences: "1 bean" for one, "beans" for more.
                             const debtWriteOffLine = !knowsDebt
                                 // Each figure from whole hundredths (formatHundredths); the count, in Beans, only picks the form.
                                 ? tn(poolAmount / 100, "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.", "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.", { name: targetName, n: formatHundredths(poolAmount) })
@@ -1128,7 +1128,7 @@ export function DecideSection({
                                         {item.franchise === 'quadratic_trade' && (
                                             <View style={styles.qvStepper}>
                                                 <Text style={styles.qvLabel}>
-                                                    {/* English writes one form for both, as it always has. */}
+                                                    {/* "1 credit" for one, "credits" for more; a language with more forms has them. */}
                                                     {tn(currentCount * currentCount, 'Votes: {count} (Cost: {n} credit)', 'Votes: {count} (Cost: {n} credits)', { count: currentCount })}
                                                 </Text>
                                                 <View style={{ flexDirection: 'row', gap: 8, alignItems: 'center' }}>

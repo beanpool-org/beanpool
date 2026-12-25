@@ -191,7 +191,7 @@ export function applicantBackingText(canBackPledge: boolean | null | undefined):
 export function successionTallyText(p: SuccessionLite, w: KeeperWords = ENTERPRISE): string {
     const values = { yes: p.votesCount, no: p.noVotesCount ?? 0, need: p.requiredVotes ?? 0 };
     const of = p.totalEligible ?? 0;
-    // Counted on the keepers, whose word takes the plural; English writes "keepers" for every count, as it always has.
+    // Counted on the keepers, whose word takes the plural: "1 keeper" for one, "keepers" for more.
     return isProject(w)
         ? tn(of, '{yes} yes, {no} no. Needs {need} yes of {n} collaborator.', '{yes} yes, {no} no. Needs {need} yes of {n} collaborators.', values)
         : tn(of, '{yes} yes, {no} no. Needs {need} yes of {n} keeper.', '{yes} yes, {no} no. Needs {need} yes of {n} keepers.', values);

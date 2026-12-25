@@ -1209,7 +1209,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
             )}
 
             {securing && (
-                // Shown from 10 people up; English writes one form for both, a language with more forms has them.
+                // Shown from 10 people up, so it reads "people"; "1 person" is the singular, and a language with more forms has them.
                 <Text style={styles.securing} accessibilityRole="progressbar" accessibilityLabel={tn(securing.total, 'Securing the chat for {n} person', 'Securing the chat for {n} people')}>
                     {tn(securing.total, 'Securing the chat for {n} person… {done} of {n}', 'Securing the chat for {n} people… {done} of {n}', { done: securing.done })}
                 </Text>

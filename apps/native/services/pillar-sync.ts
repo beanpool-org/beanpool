@@ -1466,8 +1466,10 @@ export async function performSync(onProgress?: (step: number, total: number, sta
 
         // Notify active screens to re-render only when something actually changed —
         // an unconditional emit here made every mounted screen reload every cycle.
-        // A take-over's replace changes the listings even when the node answered none (it removed them all).
-        if (gatedDelta.postsReplace || gatedDelta.posts?.length > 0 ||gatedDelta.projects?.length > 0 || gatedDelta.accounts?.length > 0 || gatedDelta.transactions?.length > 0 || gatedDelta.marketplaceTransactions?.length > 0 || gatedDelta.members?.length > 0 || gatedDelta.friends?.length > 0) {
+        // A take-over's replace changes the listings even when the node answered none (it removed them all). The friends
+        // list is the community's whole list, and it is in the gated delta only when it changed (the stringify gate above),
+        // so an EMPTY list there is a change too: the last friend went, and an open Friends tab must say so now.
+        if (gatedDelta.postsReplace || gatedDelta.posts?.length > 0 ||gatedDelta.projects?.length > 0 || gatedDelta.accounts?.length > 0 || gatedDelta.transactions?.length > 0 || gatedDelta.marketplaceTransactions?.length > 0 || gatedDelta.members?.length > 0 || Array.isArray(gatedDelta.friends)) {
             try {
                 const { DeviceEventEmitter } = require('react-native');
                 DeviceEventEmitter.emit('sync_data_updated');

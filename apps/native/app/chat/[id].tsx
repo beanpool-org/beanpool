@@ -1268,7 +1268,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         // In place (slice S6c) it is released in the deal's own community, by name (`at`), never in the one in use.
         if (!pendingTx || !identity?.publicKey) return;
         await KeyboardController.dismiss(); // Alert = separate window; see review-modal note
-        // English writes one form for both; a language with more forms has them.
+        // "1 Bean" for one, "Beans" for more; a language with more forms has them.
         Alert.alert(
             t('Release Beans'),
             tn((pendingTx.amount_c ?? 0) / 100, 'Release {n} Bean to the provider? This action cannot be undone.', 'Release {n} Beans to the provider? This action cannot be undone.', { n: formatHundredths(pendingTx.amount_c) }),
@@ -2142,7 +2142,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                         <MaterialCommunityIcons name="shopping-outline" size={24} color={colors.brand.primary} />
                         <View style={{ marginLeft: 12 }}>
                             <Text style={styles.stickyPostTitle} numberOfLines={1}>{postContext.title}</Text>
-                            {/* English writes one form for both; a language with more forms has them. */}
+                            {/* "1 Bean" for one, "Beans" for more; a language with more forms has them. */}
                             {/* Priced at 0 it reads Free (core listing-price.ts), as on every card, whatever the unit. */}
                             {/* Whole hundredths (price_c): the figure by formatHundredths, "—" for none, never a number made up. */}
                             {showsBeans && <Text style={styles.stickyPostCredits}>{freePriceWords(postContext.price_c, null) ?? (() => {

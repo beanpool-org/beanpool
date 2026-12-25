@@ -3,7 +3,8 @@
  *
  * The invariant: the community removes first and the app's list follows; a removal that didn't go through is said and
  * they stay listed; every place that removes asks first; and the phone's sync never sends back, as an add, a friend the
- * community's list lacks (apps/native/utils/friends-mirror.ts). This file holds the shared reading of the community's
+ * community's list lacks (apps/native/utils/friends-mirror.ts); an add the phone made off-grid leaves its list only when the
+ * community refuses it for good, in its own answer (utils/db.ts settleRefusedFriendAdd). This file holds the shared reading of the community's
  * answer, and enumerates every removal on both apps FROM THE CODE, so a new one that skips the ask or the community
  * fails here. apps/native/utils/__tests__/friend-removal-sticks.test.ts walks each answer and the sync on the phone's
  * real schema; apps/pwa/src/pages/PeoplePage.removeFriend.test.tsx walks the web's.
@@ -75,14 +76,65 @@ describe('every friend removal on both apps, read from the code', () => {
         expect(PHONE.filter(f => /\bremoveFriendLocal\b/.test(read(f)))).toEqual([]);
     });
 
-    it("the phone: a friends row leaves this phone only after the community took the removal, or by the community's own list", () => {
+    it("the phone: a friends row leaves this phone only after the community took the removal, or by the community's own list, or on its final refusal of an off-grid add", () => {
         const db = read(DB);
         const deletes = [...db.matchAll(/DELETE FROM friends\b(?!_)/g)].map(m => /function (\w+)/.exec(enclosing(db, m.index!))?.[1]);
         expect(deletes.length).toBeGreaterThan(0);
-        expect([...new Set(deletes)].sort()).toEqual(['applyDelta', 'removeFriendOnNode']);
+        expect([...new Set(deletes)].sort()).toEqual(['applyDelta', 'removeFriendOnNode', 'settleRefusedFriendAdd']);
         // The sync's old heal: every friend the community's list lacked was sent back to it as an add.
         const applyDelta = db.slice(db.indexOf('export async function applyDelta('));
         expect(applyDelta.slice(0, applyDelta.indexOf('\nexport ')).includes("_syncFriendToServer('add'")).toBe(false);
+    });
+
+    it("the phone: an off-grid add leaves this phone's list only on the community's own final refusal of it", () => {
+        // settleRefusedFriendAdd (the third removal above) drops a friends row with no removal asked for, so each link of
+        // the chain that keeps it to the community's own final answer is read here, and breaking any one fails.
+        const db = read(DB);
+        /** A top-level function of db.ts, from its start to its closing brace. */
+        const body = (name: string) => {
+            const at = db.indexOf(`async function ${name}(`);
+            expect(at, name).toBeGreaterThan(0);
+            const rest = db.slice(at);
+            return rest.slice(0, rest.indexOf('\n}\n') + 2);
+        };
+        // Nothing but db.ts can run it.
+        expect(/export\s+(?:async\s+)?function\s+settleRefusedFriendAdd\b/.test(db)).toBe(false);
+        expect(PHONE.filter(f => f !== DB && /\bsettleRefusedFriendAdd\b/.test(read(f)))).toEqual([]);
+        // Run only where an add this phone sent was answered: in that add's own catch, once the community's final code
+        // was read off the answer, after a missing code has returned (still unsent, sent again), and with that code.
+        const calls = [...db.matchAll(/\bsettleRefusedFriendAdd\(/g)].filter(m => !/function\s+$/.test(db.slice(m.index! - 20, m.index!)));
+        expect(calls.length).toBeGreaterThan(0);
+        for (const m of calls) {
+            const fn = enclosing(db, m.index!);
+            expect(/function (\w+)/.exec(fn)?.[1]).toBe('resendUnsentFriendAdds');
+            const sent = fn.indexOf("await _syncFriendToServer('add'");
+            const caught = fn.slice(sent).search(/\} catch \(e\b/) + sent;
+            const final = fn.indexOf('const code = friendAddRefusedFor(e);', caught);
+            const none = fn.indexOf('if (!code) {', final);
+            expect(sent, 'the add is sent').toBeGreaterThan(0);
+            expect(caught, "in the add's own catch").toBeGreaterThan(sent);
+            expect(final, 'the final code read off its answer').toBeGreaterThan(caught);
+            expect(none, 'a missing code is looked for').toBeGreaterThan(final);
+            expect(/^if \(!code\) \{[^}]*\breturn;\s*\}/.test(fn.slice(none)), 'a missing code returns before any settle').toBe(true);
+            expect(db.slice(m.index!).startsWith('settleRefusedFriendAdd(ownerPubkey, friendPubkey, code)'), 'settled with that code').toBe(true);
+        }
+        // Only an add this copy still holds as unsent: never a friend the community took, nor one added on the web.
+        const settle = body('settleRefusedFriendAdd');
+        const held = settle.indexOf('SELECT 1 FROM friend_adds_unsent WHERE owner_pubkey = ? AND friend_pubkey = ?');
+        const gate = settle.indexOf('if (!held) return false;');
+        const drop = settle.search(/DELETE FROM friends\b(?!_)/);
+        expect(held, 'looks for the unsent add').toBeGreaterThan(0);
+        expect(gate, 'none held, nothing dropped').toBeGreaterThan(held);
+        expect(drop, 'the row goes after both').toBeGreaterThan(gate);
+        // The final code is the community's own: read only off an answer in its own words (`nodeAnswered`), and only the
+        // two codes POST /api/friends/add itself refuses with.
+        const mirror = read('apps/native/utils/friends-mirror.ts');
+        expect(/e\.nodeAnswered !== true[^\n]*return null/.test(mirror)).toBe(true);
+        expect(/FRIEND_ADD_FINAL_CODES = \[([^\]]*)\]/.exec(mirror)?.[1]).toBe("'blocked', 'not_member'");
+        const route = read('apps/server/src/routes/community.ts');
+        const add = route.slice(route.indexOf("router.post('/api/friends/add'"));
+        const addRoute = add.slice(0, add.indexOf('\n});'));
+        for (const code of ['blocked', 'not_member']) expect(addRoute.includes(`code: '${code}'`), code).toBe(true);
     });
 
     it('the phone: every place that removes asks first, in one way', () => {

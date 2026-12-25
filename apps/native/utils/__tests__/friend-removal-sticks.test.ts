@@ -50,9 +50,13 @@ vi.mock('../crypto', async (orig) => ({
     ...(await orig<any>()),
     buildSignedHeaders: vi.fn(async (method: string, url: string) => ({ 'X-Signed': `${method} ${url}` })),
 }));
+/** What the screens were told (utils/app-events.ts emitAppEvent). */
+const told = vi.hoisted(() => [] as string[]);
+vi.mock('../app-events', async (orig) => ({ ...(await orig<any>()), emitAppEvent: vi.fn((name: string) => { told.push(name); }) }));
 
-import { getDb, addFriendLocal, removeFriendOnNode, applyDelta, fetchFriendsFromServer } from '../db';
-import { friendsAfterNodeList } from '../friends-mirror';
+import { getDb, addFriendLocal, removeFriendOnNode, applyDelta, fetchFriendsFromServer, getRefusedFriendAdds, dismissRefusedFriendAdd } from '../db';
+import { friendsAfterNodeList, friendAddRefusedFor, FRIEND_ADDS_REFUSED_EVENT } from '../friends-mirror';
+import { refusedFriendAddLine } from '../../components/friend-add-refused-lines';
 
 const sql = (globalThis as any).__phoneSql as import('node:sqlite').DatabaseSync;
 const ME = 'me-pub';
@@ -60,7 +64,8 @@ const UNREACHABLE = 'Couldn’t reach your community, so they are still your fri
 /** POST /api/friends/remove's answer for a pair it holds no friendship for (apps/server/src/routes/community.ts). */
 const NONE_THERE = 'Failed to remove friend — friend relationship not found';
 
-type Answer = 'took' | 'none-there' | 'refused' | 'unreachable';
+/** `blocked` and `not-member`: the add's two refusals the community marks final (its `code`); `day-limit`: one it doesn't. */
+type Answer = 'took' | 'none-there' | 'refused' | 'unreachable' | 'blocked' | 'not-member' | 'day-limit';
 /** One community: its friends list for ME, and how it answers each kind of send. */
 const node = {
     friends: new Set<string>(),
@@ -83,6 +88,10 @@ const fetchMock = vi.fn(async (url: string, init?: { method?: string; body?: str
         const answer = node[kind];
         if (answer === 'unreachable') throw new TypeError('Network request failed');
         if (answer === 'refused') return reply(400, { error: kind === 'add' ? 'You have blocked them. Unblock them first to add them.' : 'The community is busy. Try again soon.' });
+        // POST /api/friends/add's own refusals (apps/server/src/routes/community.ts), each with its code.
+        if (answer === 'blocked') return reply(400, { error: 'You have blocked them. Unblock them first to add them.', code: 'blocked' });
+        if (answer === 'not-member') return reply(400, { error: 'Failed — both must be registered members', code: 'not_member' });
+        if (answer === 'day-limit') return reply(429, { error: 'You can add 100 people in any 24 hours. You can add someone again in about 5 hours.', code: 'friend_adds_per_day', resetsAt: '2026-12-26T00:00:00.000Z' });
         if (kind === 'remove') {
             if (answer === 'none-there' || !node.friends.has(friendPubkey)) return reply(400, { error: NONE_THERE });
             node.friends.delete(friendPubkey);
@@ -111,7 +120,8 @@ async function sync(list?: string[]) {
 
 beforeEach(async () => {
     await getDb();
-    sql.exec('DELETE FROM friends; DELETE FROM friend_adds_unsent;');
+    sql.exec('DELETE FROM friends; DELETE FROM friend_adds_unsent; DELETE FROM friend_adds_refused; DELETE FROM members;');
+    told.length = 0;
     node.friends = new Set();
     node.remove = 'took';
     node.add = 'took';
@@ -225,5 +235,93 @@ describe('friendsAfterNodeList, the rule itself', () => {
         });
         expect(friendsAfterNodeList(['a', 'u'], ['a', 'u'], ['u'])).toEqual({ write: [], drop: [], resend: [], settled: ['u'] });
         expect(friendsAfterNodeList(['a', 'a'], ['b', 'b'], [])).toEqual({ write: ['b'], drop: ['a'], resend: [], settled: [] });
+    });
+});
+
+describe('an off-grid add the community refuses for good is never sent again, and is said once (follow-up 2512)', () => {
+    const refusedHere = () => sql.prepare('SELECT friend_pubkey AS k, name, code FROM friend_adds_refused WHERE owner_pubkey = ? ORDER BY friend_pubkey').all(ME) as any[];
+    const named = (k: string, name: string) => sql.prepare('INSERT INTO members (public_key, callsign) VALUES (?, ?)').run(k, name);
+
+    // [the community's answer to the add, here after, unsent after, refused after, adds sent over two syncs, screens told]
+    const ROWS: Array<[Answer, string[], string[], Array<{ k: string; name: string; code: string }>, string[], boolean]> = [
+        ['blocked', ['ana'], [], [{ k: 'cy', name: 'Cy', code: 'blocked' }], ['add:cy'], true],
+        ['not-member', ['ana'], [], [{ k: 'cy', name: 'Cy', code: 'not_member' }], ['add:cy'], true],
+        // Refused, but not for good: sent again at the next sync, as before.
+        ['day-limit', ['ana', 'cy'], ['cy'], [], ['add:cy', 'add:cy'], false],
+        ['refused', ['ana', 'cy'], ['cy'], [], ['add:cy', 'add:cy'], false],
+        // No answer at all: sent again.
+        ['unreachable', ['ana', 'cy'], ['cy'], [], ['add:cy', 'add:cy'], false],
+    ];
+    it.each(ROWS)('the community answers %s: here %j, unsent %j, refused %j, sent %j', async (answer, after, marksAfter, refused, sent, toldScreens) => {
+        named('cy', 'Cy');
+        holdHere(['ana', 'cy']);
+        holdUnsent(['cy']);
+        node.friends = new Set(['ana']);
+        node.add = answer;
+        await sync();
+        await sync();
+        expect(here()).toEqual(after);
+        expect(unsent()).toEqual(marksAfter);
+        expect(refusedHere()).toEqual(refused);
+        expect(node.sent).toEqual(sent);
+        // Told once, on the sync that settled it: the list reads again, and the Friends view's line.
+        expect(told.filter(e => e === FRIEND_ADDS_REFUSED_EVENT).length).toBe(toldScreens ? 1 : 0);
+        expect(told.includes('sync_data_updated')).toBe(toldScreens);
+    });
+
+    it('the line stays until OK, then goes for good; a later sync sends nothing', async () => {
+        named('cy', 'Cy');
+        holdHere(['cy']);
+        holdUnsent(['cy']);
+        node.add = 'blocked';
+        await sync();
+        expect(await getRefusedFriendAdds(ME)).toEqual([{ friendPubkey: 'cy', name: 'Cy', code: 'blocked' }]);
+        expect(await getRefusedFriendAdds(ME)).toHaveLength(1);
+        await dismissRefusedFriendAdd(ME, 'cy');
+        expect(await getRefusedFriendAdds(ME)).toEqual([]);
+        await sync();
+        expect(node.sent).toEqual(['add:cy']);
+        expect(here()).toEqual([]);
+    });
+
+    it('a phone stopped part way (the refusal written, the mark still there) is refused again and keeps the one line', async () => {
+        named('cy', 'Cy');
+        holdHere(['cy']);
+        holdUnsent(['cy']);
+        sql.prepare("INSERT INTO friend_adds_refused (owner_pubkey, friend_pubkey, name, code) VALUES (?, 'cy', 'Cy', 'blocked')").run(ME);
+        node.add = 'blocked';
+        await sync();
+        expect(refusedHere()).toEqual([{ k: 'cy', name: 'Cy', code: 'blocked' }]);
+        expect(unsent()).toEqual([]);
+        expect(here()).toEqual([]);
+    });
+
+    it('one this phone holds no name for still reads; adding them again takes the line away', async () => {
+        holdHere(['dee']);
+        holdUnsent(['dee']);
+        node.add = 'not-member';
+        await sync();
+        expect(await getRefusedFriendAdds(ME)).toEqual([{ friendPubkey: 'dee', name: null, code: 'not_member' }]);
+        node.add = 'took';
+        await addFriendLocal(ME, 'dee');
+        expect(await getRefusedFriendAdds(ME)).toEqual([]);
+        expect(here()).toEqual(['dee']);
+    });
+
+    it('only the two final codes, from the community itself, count as final', () => {
+        expect(friendAddRefusedFor({ nodeAnswered: true, code: 'blocked' })).toBe('blocked');
+        expect(friendAddRefusedFor({ nodeAnswered: true, code: 'not_member' })).toBe('not_member');
+        expect(friendAddRefusedFor({ nodeAnswered: true, code: 'friend_adds_per_day' })).toBeNull();
+        expect(friendAddRefusedFor({ nodeAnswered: false, code: 'blocked' })).toBeNull();
+        expect(friendAddRefusedFor({ nodeAnswered: true })).toBeNull();
+        expect(friendAddRefusedFor(new TypeError('Network request failed'))).toBeNull();
+        expect(friendAddRefusedFor(null)).toBeNull();
+    });
+
+    it('the line says who and why, in plain words', () => {
+        expect(refusedFriendAddLine('blocked', 'Cy')).toBe('Cy wasn’t added as your friend: you have blocked them.');
+        expect(refusedFriendAddLine('not_member', 'Cy')).toBe('Cy wasn’t added as your friend: they aren’t a member of this community.');
+        expect(refusedFriendAddLine('blocked', null)).toBe('Someone you added while offline wasn’t added as your friend: you have blocked them.');
+        expect(refusedFriendAddLine('not_member', null)).toBe('Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.');
     });
 });

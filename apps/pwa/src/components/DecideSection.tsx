@@ -623,7 +623,7 @@ export function DecideSection({
                                                             text={t('Vote Count: {count} (Cost: {cost})')}
                                                             parts={{
                                                                 count: <strong className="text-white">{currentCount}</strong>,
-                                                                // English writes one form for both, as it always has.
+                                                                // "1 credit" for one, "credits" for more; a language with more forms has them.
                                                                 cost: <strong className="text-emerald-400">{tn(currentCount * currentCount, '{n} credit', '{n} credits')}</strong>,
                                                             }}
                                                         />

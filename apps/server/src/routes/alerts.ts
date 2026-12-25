@@ -57,7 +57,7 @@ export function createAlertsRoutes(deps: RouteDeps): Router {
     });
 
     // "Seen": the security events told so far leave the banner, and a replaced server's urgent alert ends. The history
-    // keeps them, and who marked them seen: an owner's key, or the admin password.
+    // keeps them, and who marked them seen: an owner signed in with their key (ownerOnly refuses every other sign-in).
     router.post('/api/local/admin/alerts/acknowledge', async (ctx) => {
         if (!(await ownerOnly(ctx))) return;
         const result = await acknowledgeSecurityAlerts((ctx.state as any).isKeySession ? 'owner' : 'password');

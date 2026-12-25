@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { MemberAvatar } from '../../components/MemberAvatar';
 import { AddedYouLines } from '../../components/AddedYouLines';
+import { FriendAddsRefusedLines } from '../../components/FriendAddsRefusedLines';
 import { View, Text, StyleSheet, FlatList, Pressable, Image, ActivityIndicator, Platform, DeviceEventEmitter, Modal, Switch } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { getDb, getFriendsLocal, addFriendLocal, createConversationApi } from '../../utils/db';
@@ -1222,7 +1223,7 @@ export default function PeopleScreen() {
                     </View>
                 ) : friends.length === 0 ? (
                     <View style={styles.emptyContainer}>
-                        {identity?.publicKey ? <View style={{ alignSelf: 'stretch' }}><AddedYouLines myKey={identity.publicKey} onAddedBack={() => loadFriends(true)} /></View> : null}
+                        {identity?.publicKey ? <View style={{ alignSelf: 'stretch' }}><FriendAddsRefusedLines myKey={identity.publicKey} /><AddedYouLines myKey={identity.publicKey} onAddedBack={() => loadFriends(true)} /></View> : null}
                         <Text style={styles.emptyEmoji}>👫</Text>
                         <Text style={styles.emptyTitle}>{t('No friends yet')}</Text>
                         {/* The line takes the member there, as the web's "Community" does (the pill above, the same way). */}
@@ -1238,7 +1239,7 @@ export default function PeopleScreen() {
                     <FlatList
                         ref={listRef}
                         data={friends}
-                        ListHeaderComponent={identity?.publicKey ? <AddedYouLines myKey={identity.publicKey} onAddedBack={() => loadFriends(true)} /> : null}
+                        ListHeaderComponent={identity?.publicKey ? <><FriendAddsRefusedLines myKey={identity.publicKey} /><AddedYouLines myKey={identity.publicKey} onAddedBack={() => loadFriends(true)} /></> : null}
                         keyExtractor={(item, index) => `${item.publicKey}_${index}`}
                         contentContainerStyle={[styles.list, { paddingBottom: keyboardHeight > 0 ? keyboardHeight + 20 : 16 }]}
                         renderItem={({ item, index }) => {

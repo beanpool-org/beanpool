@@ -452,7 +452,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             } else {
                 const count = res.proposal?.votesCount ?? res.votesCount ?? 1;
                 const req = res.proposal?.requiredVotes ?? res.votesRequired ?? 2;
-                // English says "votes" for every count; another language may not.
+                // Counted on the votes needed: "1 vote" for one, "votes" for more; a language with more forms has them.
                 setActionFeedback({
                     type: 'success',
                     message: project
@@ -609,7 +609,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         const days = deadlineDaysRemaining(deadline);
         if (days < 0) return { text: t('Expired'), expired: true };
         if (days === 0) return { text: t('Ends today'), expired: false };
-        // English says "days" for every count, as it always has here; another language may not.
+        // "1 day left" for one, "days" for more; a language with more forms has them.
         return { text: tn(days, '{n} day left', '{n} days left'), expired: false };
     };
 

@@ -7150,7 +7150,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "Το «{title}» θα αφαιρεθεί οριστικά από τον Παλμό.",
   "Delete permanently": "Οριστική διαγραφή",
   "Could not delete that item.": "Δεν ήταν δυνατή η διαγραφή αυτού του στοιχείου.",
-  "Kept on this phone only. Your community keeps no copy.": "Φυλάσσεται μόνο σε αυτό το τηλέφωνο. Η κοινότητά σου δεν κρατά αντίγραφο.",
   "Import contacts": "Εισαγωγή επαφών",
   "Bring your contacts with you.": "Φέρε τις επαφές σου μαζί σου.",
   "A private list only you can open, on any phone.": "Μια ιδιωτική λίστα που μόνο εσύ μπορείς να ανοίξεις, σε οποιοδήποτε τηλέφωνο.",
@@ -7167,7 +7166,6 @@
     "one": "Επίπεδο {level} από {levels} · πιστωτικό όριο {n} φασόλι",
     "other": "Επίπεδο {level} από {levels} · πιστωτικό όριο {n} φασόλια"
   },
-  "Your credit line": "Το πιστωτικό σας όριο",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Τα επίπεδα είναι σήματα αξίας — δεν περιορίζουν καμία ενέργεια και δεν δίνουν πίστωση. Οι απευθείας αποστολές απαιτούν θετικό υπόλοιπο και μία ολοκληρωμένη συναλλαγή. Το πιστωτικό όριό σου είναι αυτό που σου δίνουν οι συναλλαγές σου και η κοινότητά σου.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Τα επίπεδα είναι σήματα αξίας — δεν περιορίζουν καμία ενέργεια και δεν δίνουν πίστωση. Ο καθένας μπορεί να προσκαλέσει. Οι απευθείας αποστολές απαιτούν θετικό υπόλοιπο και μία ολοκληρωμένη συναλλαγή. Το πιστωτικό όριό σου είναι αυτό που σου δίνουν οι συναλλαγές σου και η κοινότητά σου.",
   "{n} person|{n} people": {
@@ -7178,16 +7176,10 @@
     "one": "{n} πρόσκληση",
     "other": "{n} προσκλήσεις"
   },
-  "Budget history": "Ιστορικό προϋπολογισμού",
-  "No budget history yet.": "Δεν υπάρχει ιστορικό προϋπολογισμού ακόμα.",
-  "Ask for more": "Ζητήστε περισσότερα",
-  "To get a bigger vouching budget, ask an owner of this community.": "Για να αποκτήσετε μεγαλύτερο προϋπολογισμό εγγυήσεων, ζητήστε από έναν ιδιοκτήτη αυτής της κοινότητας.",
   "/Yr\u0004price per year": "/έτος",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "Δεν ήταν δυνατή η προσθήκη του αιτήματος πληρωμής",
   "Show credit": "Εμφάνιση πίστωσης",
   "Give credit to people already here ›": "Δώσε πίστωση σε άτομα που είναι ήδη εδώ ›",
-  "How it works": "Πώς λειτουργεί",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "Ροή «Πώς λειτουργεί», {n} στοιχείο",
     "other": "Ροή «Πώς λειτουργεί», {n} στοιχεία"
@@ -7199,10 +7191,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "Δεν ήταν δυνατή η φόρτωση των ρυθμίσεων ειδοποιήσεων. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "Διαγράφει το ιδιωτικό σου κλειδί και την τοπική βάση δεδομένων από αυτό το τηλέφωνο. Ο λογαριασμός και οι καταχωρήσεις σου παραμένουν ενεργά στον διακομιστή της κοινότητας.",
   "Couldn’t load your blocked members from your community. Try again.": "Δεν ήταν δυνατή η φόρτωση των αποκλεισμένων μελών από την κοινότητά σου. Δοκίμασε ξανά.",
-  "That isn't an address card, or it was changed after it was made.": "Αυτή δεν είναι κάρτα διεύθυνσης ή άλλαξε αφού δημιουργήθηκε.",
-  "This community doesn't take messages from other communities.": "Αυτή η κοινότητα δεν δέχεται μηνύματα από άλλες κοινότητες.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "Ανάγνωση της κάρτας",
   "{n} new notification|{n} new notifications": {
     "one": "{n} νέα ειδοποίηση",
     "other": "{n} νέες ειδοποιήσεις"
@@ -7211,26 +7199,6 @@
   "Sending the voice message is taking too long — please try again.": "Η αποστολή του φωνητικού μηνύματος αργεί πολύ — δοκίμασε ξανά.",
   "Could not send the voice message.": "Δεν στάλθηκε το φωνητικό μήνυμα.",
   "Voice message: shown when you accept": "Φωνητικό μήνυμα: εμφανίζεται όταν αποδεχτείς",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "{n} φασόλι την ημέρα",
-    "other": "{n} φασόλια την ημέρα"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "{n} φασόλι την εβδομάδα",
-    "other": "{n} φασόλια την εβδομάδα"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "{n} φασόλι τον μήνα",
-    "other": "{n} φασόλια τον μήνα"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "{n} φασόλι τον χρόνο",
-    "other": "{n} φασόλια τον χρόνο"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "{n} φασόλι το κιλό",
-    "other": "{n} φασόλια το κιλό"
-  },
   "The contacts list on this phone can't be opened.": "Η λίστα επαφών σε αυτό το τηλέφωνο δεν μπορεί να ανοιχτεί.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "Αυτή η λίστα επαφών αποθηκεύτηκε από νεότερη έκδοση του BeanPool. Ενημέρωσε το BeanPool για να την ανοίξεις.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "Άφησέ την στην άκρη και το BeanPool επαναφέρει το αντίγραφο που κρατούν οι κοινότητές σου. Αν καμία δεν κρατά αντίγραφο, ξεκινάς μια νέα λίστα.",
@@ -7265,12 +7233,8 @@
   "Type a name, a number or an email.": "Πληκτρολόγησε ένα όνομα, έναν αριθμό ή ένα email.",
   "You can keep up to {max} contacts.": "Μπορείς να κρατήσεις έως {max} επαφές.",
   "/yr\u0004price per year": "/έτος",
-  "Example Valley": "Κοιλάδα του Παραδείγματος",
   "Couldn't load Learn. Check your connection and try again.": "Δεν ήταν δυνατή η φόρτωση της Μάθησης. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.",
   "See all {n} in {topic}": "Προβολή όλων ({n}) σε: {topic}",
-  "{amount} Beans": "{amount} φασόλια",
-  "Vouchers": "Εγγυητές",
-  "No limit": "Χωρίς όριο",
   "Choose what the card shows": "Επίλεξε τι δείχνει η κάρτα",
   "Tap a photo to choose what its card shows.": "Πάτησε μια φωτογραφία για να επιλέξεις τι δείχνει η κάρτα της.",
   "/ Yr\u0004price per year": "/ έτος",
@@ -7294,7 +7258,6 @@
   "yearly\u0004price type": "ετησίως",
   "per kilo\u0004price type": "ανά κιλό",
   "Your invite is ready. Tap the same button again to send it.": "Η πρόσκλησή σου είναι έτοιμη. Πάτησε ξανά το ίδιο κουμπί για να τη στείλεις.",
-  "The invite was not made.": "Η πρόσκληση δεν δημιουργήθηκε.",
   "Couldn't read your phone's contacts. Try again.": "Δεν ήταν δυνατή η ανάγνωση των επαφών του τηλεφώνου σου. Δοκίμασε ξανά.",
   "Couldn't read that file. Try again.": "Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου. Δοκίμασε ξανά.",
   "Android phone": "Τηλέφωνο Android",
@@ -7359,12 +7322,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "Είναι προαιρετικό. Τίποτα δεν λαμβάνεται από το τηλέφωνό σου εκτός αν το επιλέξεις εδώ.",
   "Your private contacts": "Οι ιδιωτικές επαφές σου",
   "Credit": "Πίστωση",
-  "{n} live Offer|{n} live Offers": {
-    "one": "{n} ενεργή Προσφορά",
-    "other": "{n} ενεργές Προσφορές"
-  },
   "You vouched {amount}": "Εγγυήθηκες {amount}",
-  "No credit yet": "Χωρίς πίστωση ακόμη",
   "Has Offers": "Έχει Προσφορές",
   "My people": "Οι δικοί μου",
   "Connect to your community to see credit lines.": "Συνδέσου στην κοινότητά σου για να δεις τα πιστωτικά όρια.",
@@ -7383,7 +7341,6 @@
   "Their card ›": "Η κάρτα του μέλους ›",
   "Executed successfully": "Εκτελέστηκε επιτυχώς",
   "Subject does not exist or was pruned": "Το αντικείμενο δεν υπάρχει ή έχει εκκαθαριστεί",
-  "{time} your time": "{time} στη δική σου ώρα",
   "Server update needed": "Απαιτείται ενημέρωση διακομιστή",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Ο διακομιστής αυτής της κοινότητας εκτελεί το BeanPool {version}. Αυτή η εφαρμογή χρειάζεται {minimum} ή νεότερη έκδοση. Ο φορέας λειτουργίας του πρέπει να τον ενημερώσει.",
   "Their credit line is now {line}.": "Το πιστωτικό όριό τους είναι τώρα {line}.",
@@ -7405,7 +7362,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "Αυτή η ανάρτηση έχει μια συμφωνία σε εξέλιξη, οπότε η τιμή της δεν μπορεί να αλλάξει μέχρι να ολοκληρωθεί η συμφωνία. Για να αλλάξετε την τιμή, ακυρώστε ή απορρίψτε πρώτα τη συμφωνία.",
   "Lendable offers stay active for repeat loans.": "Οι προσφορές δανεισμού παραμένουν ενεργές για επαναλαμβανόμενους δανεισμούς.",
   "Who can see it stays as it is.": "Το ποιος μπορεί να τη δει μένει ως έχει.",
-  "Notifications": "Ειδοποιήσεις",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "Σύρε ή πάτησε το τμήμα της φωτογραφίας που θα κρατηθεί. Ολόκληρη η φωτογραφία εξακολουθεί να εμφανίζεται όταν κάποιος ανοίγει την ανάρτηση.",
   "Photo with the card frame over it": "Φωτογραφία με το πλαίσιο της κάρτας από πάνω",
   "Drag or tap to move the frame": "Σύρε ή πάτησε για να μετακινήσεις το πλαίσιο",
@@ -7418,28 +7374,19 @@
     "one": "Χρησιμοποιείται σε {n} καταχώρηση",
     "other": "Χρησιμοποιείται σε {n} καταχωρήσεις"
   },
-  "Copy": "Αντιγραφή",
-  "Their budget": "Ο προϋπολογισμός τους",
-  "Set budget to": "Ορισμός προϋπολογισμού σε",
-  "Set budget to: {level}": "Ορισμός προϋπολογισμού σε: {level}",
-  "no trades yet": "δεν υπάρχουν συναλλαγές ακόμα",
-  "+ Make someone a voucher": "+ Ορισμός μέλους ως εγγυητή",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "Πες λίγα περισσότερα για εσένα: τουλάχιστον {n} χαρακτήρα.",
     "other": "Πες λίγα περισσότερα για εσένα: τουλάχιστον {n} χαρακτήρες."
   },
-  "From the forum": "Από το φόρουμ",
   "{name} wasn’t added as your friend: you have blocked them.": "Το μέλος {name} δεν προστέθηκε στους φίλους σου: το έχεις αποκλείσει.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "Κάποιος που πρόσθεσες εκτός σύνδεσης δεν προστέθηκε στους φίλους σου: τον έχεις αποκλείσει.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "Το μέλος {name} δεν προστέθηκε στους φίλους σου: δεν είναι μέλος αυτής της κοινότητας.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "Κάποιος που πρόσθεσες εκτός σύνδεσης δεν προστέθηκε στους φίλους σου: δεν είναι μέλος αυτής της κοινότητας.",
-  "A chat": "Μια συνομιλία",
   "A code to link a device": "Κωδικός για σύνδεση συσκευής",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "Αυτός ο κωδικός αντιγράφει τον δικό σου λογαριασμό σε ένα πρόγραμμα περιήγησης. Άνοιξε Ρυθμίσεις → Σύνδεση συσκευής και σάρωσέ τον εκεί.",
   "{label}, opens in your browser": "{label}, ανοίγει στο πρόγραμμα περιήγησής σου",
   "Report this page": "Αναφορά αυτής της σελίδας",
   "Local knowledge: {title}, checked {date}": "Τοπική γνώση: {title}, ελέγχθηκε {date}",
-  "Local knowledge: {title}": "Τοπική γνώση: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "Στη Μάθηση: {n} για «{words}». Ανοίγει τη Μάθηση.",
   "To check": "Για έλεγχο",
   "Waiting ({n})": "Σε αναμονή ({n})",
@@ -7517,7 +7464,6 @@
   "Voice messages can't be sent in this chat.": "Σε αυτή τη συνομιλία δεν μπορούν να σταλούν φωνητικά μηνύματα.",
   "This voice message can't be sent. Record it again.": "Αυτό το φωνητικό μήνυμα δεν μπορεί να σταλεί. Ηχογράφησέ το ξανά.",
   "Failed to send the voice message.": "Αποτυχία αποστολής του φωνητικού μηνύματος.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "Το μέλος @{name} είναι κάτω από το μηδέν: ένα δώρο πιστωτικού ορίου ή μια Απόφαση μπορεί να βοηθήσει.",
   "@{name} can’t be given part of a credit line right now.": "Δεν είναι δυνατή η παραχώρηση μέρους του πιστωτικού ορίου στο μέλος @{name} αυτή τη στιγμή.",
   "known floor {amount}": "κατώτατο όριο γνωριμίας {amount}",
   "vouched {amount}": "εγγύηση {amount}",

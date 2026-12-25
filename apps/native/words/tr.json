@@ -7150,7 +7150,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" Nabız'dan kalıcı olarak kaldırılacaktır.",
   "Delete permanently": "Kalıcı olarak sil",
   "Could not delete that item.": "Bu öğe silinemedi.",
-  "Kept on this phone only. Your community keeps no copy.": "Yalnızca bu telefonda tutulur. Topluluğunuz kopya tutmaz.",
   "Import contacts": "Kişileri içe aktar",
   "Bring your contacts with you.": "Kişilerini yanında getir.",
   "A private list only you can open, on any phone.": "Herhangi bir telefonda yalnızca senin açabileceğin özel bir liste.",
@@ -7167,7 +7166,6 @@
     "one": "Seviye {level} / {levels} · kredi limiti {n} Fasulye",
     "other": "Seviye {level} / {levels} · kredi limiti {n} Fasulye"
   },
-  "Your credit line": "Kredi limitiniz",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Seviyeler takdir rozetleridir — hiçbir işlemi kısıtlamaz ve kredi vermez. Doğrudan gönderimler artı bakiye ve tamamlanmış bir takas gerektirir. Kredi limitin, takaslarının ve topluluğunun sana sağladığı limittir.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Seviyeler takdir rozetleridir — hiçbir işlemi kısıtlamaz ve kredi vermez. Herkes davet edebilir. Doğrudan gönderimler artı bakiye ve tamamlanmış bir takas gerektirir. Kredi limitin, takaslarının ve topluluğunun sana sağladığı limittir.",
   "{n} person|{n} people": {
@@ -7178,16 +7176,10 @@
     "one": "{n} davet",
     "other": "{n} davet"
   },
-  "Budget history": "Bütçe geçmişi",
-  "No budget history yet.": "Henüz bütçe geçmişi yok.",
-  "Ask for more": "Daha fazlasını iste",
-  "To get a bigger vouching budget, ask an owner of this community.": "Daha büyük bir kefalet bütçesi almak için bu topluluğun bir sahibine danışın.",
   "/Yr\u0004price per year": "/yıl",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "Ödeme isteği eklenemedi",
   "Show credit": "Krediyi göster",
   "Give credit to people already here ›": "Buradaki kişilere kredi ver ›",
-  "How it works": "Nasıl çalışır",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "Nasıl çalışır akışı, {n} öğe",
     "other": "Nasıl çalışır akışı, {n} öğe"
@@ -7199,10 +7191,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "Bildirim ayarların yüklenemedi. Bağlantını kontrol edip tekrar dene.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "Özel anahtarını ve yerel veritabanını bu telefondan temizler. Hesabın ve ilanların topluluk sunucusunda etkin kalır.",
   "Couldn’t load your blocked members from your community. Try again.": "Engellenen üyeleriniz topluluğunuzdan yüklenemedi. Tekrar deneyin.",
-  "That isn't an address card, or it was changed after it was made.": "Bu bir adres kartı değil ya da oluşturulduktan sonra değiştirilmiş.",
-  "This community doesn't take messages from other communities.": "Bu topluluk diğer topluluklardan mesaj almıyor.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "Kartı oku",
   "{n} new notification|{n} new notifications": {
     "one": "{n} yeni bildirim",
     "other": "{n} yeni bildirim"
@@ -7211,26 +7199,6 @@
   "Sending the voice message is taking too long — please try again.": "Sesli mesajın gönderilmesi çok uzun sürüyor — lütfen tekrar deneyin.",
   "Could not send the voice message.": "Sesli mesaj gönderilemedi.",
   "Voice message: shown when you accept": "Sesli mesaj: kabul ettiğinizde görünür",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "günde {n} fasulye",
-    "other": "günde {n} fasulye"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "haftada {n} fasulye",
-    "other": "haftada {n} fasulye"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "ayda {n} fasulye",
-    "other": "ayda {n} fasulye"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "Yılda {n} Fasulye",
-    "other": "Yılda {n} Fasulye"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "Kilosu {n} Fasulye",
-    "other": "Kilosu {n} Fasulye"
-  },
   "The contacts list on this phone can't be opened.": "Bu telefondaki kişi listesi açılamıyor.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "Bu kişi listesi daha yeni bir BeanPool sürümü tarafından kaydedilmiş. Açmak için BeanPool'u güncelle.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "Onu bir kenara bırakırsan BeanPool topluluklarının sakladığı kopyayı geri getirir. Hiçbiri saklamıyorsa yeni bir liste başlatırsın.",
@@ -7265,12 +7233,8 @@
   "Type a name, a number or an email.": "Bir ad, numara veya e-posta yaz.",
   "You can keep up to {max} contacts.": "En fazla {max} kişi saklayabilirsin.",
   "/yr\u0004price per year": "/yıl",
-  "Example Valley": "Örnek Vadi",
   "Couldn't load Learn. Check your connection and try again.": "Öğren yüklenemedi. Bağlantını kontrol edip tekrar dene.",
   "See all {n} in {topic}": "{topic} içindeki {n} öğenin tümünü gör",
-  "{amount} Beans": "{amount} fasulye",
-  "Vouchers": "Kefiller",
-  "No limit": "Sınırsız",
   "Choose what the card shows": "Kartın ne göstereceğini seç",
   "Tap a photo to choose what its card shows.": "Kartının ne göstereceğini seçmek için bir fotoğrafa dokun.",
   "/ Yr\u0004price per year": "/yıl",
@@ -7294,7 +7258,6 @@
   "yearly\u0004price type": "yıllık",
   "per kilo\u0004price type": "kilo başına",
   "Your invite is ready. Tap the same button again to send it.": "Davetin hazır. Göndermek için aynı düğmeye tekrar dokun.",
-  "The invite was not made.": "Davet oluşturulmadı.",
   "Couldn't read your phone's contacts. Try again.": "Telefonunun kişileri okunamadı. Tekrar dene.",
   "Couldn't read that file. Try again.": "Bu dosya okunamadı. Tekrar dene.",
   "Android phone": "Android telefon",
@@ -7359,12 +7322,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "İsteğe bağlıdır. Sen buradan seçmedikçe telefonundan hiçbir şey alınmaz.",
   "Your private contacts": "Özel kişilerin",
   "Credit": "Kredi",
-  "{n} live Offer|{n} live Offers": {
-    "one": "{n} yayında Teklif",
-    "other": "{n} yayında Teklif"
-  },
   "You vouched {amount}": "{amount} kefil oldun",
-  "No credit yet": "Henüz kredi yok",
   "Has Offers": "Teklifleri var",
   "My people": "Kişilerim",
   "Connect to your community to see credit lines.": "Kredi limitlerini görmek için topluluğuna bağlan.",
@@ -7383,7 +7341,6 @@
   "Their card ›": "Kartı ›",
   "Executed successfully": "Başarıyla yürütüldü",
   "Subject does not exist or was pruned": "Konu mevcut değil veya temizlendi",
-  "{time} your time": "{time} yerel saatinizle",
   "Server update needed": "Sunucu güncellemesi gerekiyor",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Bu topluluğun sunucusu BeanPool {version} çalıştırıyor. Bu uygulama için {minimum} veya daha yenisi gerekiyor. İşletmecisinin güncelleme yapması gerek.",
   "Their credit line is now {line}.": "Kredi limiti artık {line}.",
@@ -7405,7 +7362,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "Bu gönderinin süren bir takası var, bu yüzden takas bitene kadar fiyatı değişemez. Fiyatı değiştirmek için önce takası iptal et veya reddet.",
   "Lendable offers stay active for repeat loans.": "Ödünç verilebilir teklifler tekrar eden ödünçler için etkin kalır.",
   "Who can see it stays as it is.": "Kimlerin görebileceği olduğu gibi kalır.",
-  "Notifications": "Bildirimler",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "Tutulacak fotoğraf bölümünü sürükle veya dokun. Biri gönderiyi açtığında yine tüm fotoğraf görünür.",
   "Photo with the card frame over it": "Üzerinde kart çerçevesi bulunan fotoğraf",
   "Drag or tap to move the frame": "Çerçeveyi taşımak için sürükle veya dokun",
@@ -7418,28 +7374,19 @@
     "one": "{n} ilanda kullanıldı",
     "other": "{n} ilanda kullanıldı"
   },
-  "Copy": "Kopyala",
-  "Their budget": "Bütçeleri",
-  "Set budget to": "Bütçeyi şuna ayarla",
-  "Set budget to: {level}": "Bütçeyi şuna ayarla: {level}",
-  "no trades yet": "henüz takas yok",
-  "+ Make someone a voucher": "+ Birini kefil yap",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "Lütfen kendin hakkında biraz daha fazla şey yaz: en az {n} karakter.",
     "other": "Lütfen kendin hakkında biraz daha fazla şey yaz: en az {n} karakter."
   },
-  "From the forum": "Forumdan",
   "{name} wasn’t added as your friend: you have blocked them.": "{name} arkadaşın olarak eklenmedi: onu engellemişsin.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "Çevrimdışıyken eklediğin biri arkadaşın olarak eklenmedi: onu engellemişsin.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name} arkadaşın olarak eklenmedi: bu topluluğun bir üyesi değil.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "Çevrimdışıyken eklediğin biri arkadaşın olarak eklenmedi: bu topluluğun bir üyesi değil.",
-  "A chat": "Bir sohbet",
   "A code to link a device": "Cihaz bağlamak için bir kod",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "Bu kod kendi hesabını bir tarayıcıya kopyalar. Ayarlar → Cihaz bağla bölümünü açıp orada tara.",
   "{label}, opens in your browser": "{label}, tarayıcında açılır",
   "Report this page": "Bu sayfayı bildir",
   "Local knowledge: {title}, checked {date}": "Yerel bilgi: {title}, {date} tarihinde kontrol edildi",
-  "Local knowledge: {title}": "Yerel bilgi: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "Öğren'de: \"{words}\" için {n} sonuç. Öğren'i açar.",
   "To check": "Kontrol edilecek",
   "Waiting ({n})": "Bekleyen ({n})",
@@ -7517,7 +7464,6 @@
   "Voice messages can't be sent in this chat.": "Bu sohbette sesli mesaj gönderilemez.",
   "This voice message can't be sent. Record it again.": "Bu sesli mesaj gönderilemiyor. Yeniden kaydedin.",
   "Failed to send the voice message.": "Sesli mesaj gönderilemedi.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} sıfırın altında: bir kredi limiti hediyesi veya bir Karar yardımcı olabilir.",
   "@{name} can’t be given part of a credit line right now.": "@{name} kişisine şu anda kredi limitinin bir kısmı verilemez.",
   "known floor {amount}": "bilinen taban {amount}",
   "vouched {amount}": "kefil olunan {amount}",

@@ -7154,7 +7154,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "«{title}» برای همیشه از نبض حذف خواهد شد.",
   "Delete permanently": "حذف همیشگی",
   "Could not delete that item.": "حذف آن مورد انجام نشد.",
-  "Kept on this phone only. Your community keeps no copy.": "فقط روی این تلفن نگهداری می‌شود. جامعهٔ شما نسخه‌ای نگه نمی‌دارد.",
   "Import contacts": "وارد کردن مخاطبین",
   "Bring your contacts with you.": "مخاطبین خود را با خود بیاورید.",
   "A private list only you can open, on any phone.": "فهرستی خصوصی که فقط شما می‌توانید آن را روی هر تلفنی باز کنید.",
@@ -7171,7 +7170,6 @@
     "one": "سطح {level} از {levels} · خط اعتباری {n} لوبیا",
     "other": "سطح {level} از {levels} · خط اعتباری {n} لوبیا"
   },
-  "Your credit line": "خط اعتباری شما",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "سطح‌ها نشان‌های شایستگی هستند — هیچ کاری را محدود نمی‌کنند و اعتباری نمی‌دهند. ارسال مستقیم نیازمند موجودی مثبت و یک معاملهٔ تکمیل‌شده است. خط اعتباری شما همان چیزی است که معاملات و جامعه‌تان به شما می‌دهند.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "سطح‌ها نشان‌های شایستگی هستند — هیچ کاری را محدود نمی‌کنند و اعتباری نمی‌دهند. هر کسی می‌تواند دعوت کند. ارسال مستقیم نیازمند موجودی مثبت و یک معاملهٔ تکمیل‌شده است. خط اعتباری شما همان چیزی است که معاملات و جامعه‌تان به شما می‌دهند.",
   "{n} person|{n} people": {
@@ -7182,13 +7180,10 @@
     "one": "{n} دعوت‌نامه",
     "other": "{n} دعوت‌نامه"
   },
-  "To get a bigger vouching budget, ask an owner of this community.": "برای دریافت بودجه ضمانت بیشتر، از یکی از مالکان این جامعه بخواهید.",
   "/Yr\u0004price per year": "/سال",
   "/kg\u0004price per kilo": "/کیلو",
-  "Could not add the bill": "افزودن صورت‌حساب ممکن نشد",
   "Show credit": "نمایش اعتبار",
   "Give credit to people already here ›": "دادن اعتبار به افرادی که اینجا هستند ›",
-  "How it works": "نحوه کارکرد",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "فید نحوه کارکرد، {n} مورد",
     "other": "فید نحوه کارکرد، {n} مورد"
@@ -7200,10 +7195,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "تنظیمات اعلان‌های شما بارگیری نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "کلید خصوصی و پایگاه دادهٔ محلی شما را از این گوشی پاک می‌کند. حساب و آگهی‌های شما روی سرور جامعه فعال می‌مانند.",
   "Couldn’t load your blocked members from your community. Try again.": "بارگیری اعضای مسدودشده شما از جامعه انجام نشد. دوباره امتحان کنید.",
-  "That isn't an address card, or it was changed after it was made.": "این کارت نشانی نیست، یا پس از ساخته شدن تغییر کرده است.",
-  "This community doesn't take messages from other communities.": "این جامعه از جوامع دیگر پیام نمی‌پذیرد.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "خواندن کارت",
   "{n} new notification|{n} new notifications": {
     "one": "{n} اعلان جدید",
     "other": "{n} اعلان جدید"
@@ -7212,26 +7203,6 @@
   "Sending the voice message is taking too long — please try again.": "ارسال پیام صوتی بیش از حد طول کشید — لطفاً دوباره امتحان کنید.",
   "Could not send the voice message.": "پیام صوتی فرستاده نشد.",
   "Voice message: shown when you accept": "پیام صوتی: پس از پذیرفتن شما نمایش داده می‌شود",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "{n} لوبیا در روز",
-    "other": "{n} لوبیا در روز"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "{n} لوبیا در هفته",
-    "other": "{n} لوبیا در هفته"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "{n} لوبیا در ماه",
-    "other": "{n} لوبیا در ماه"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "{n} لوبیا در سال",
-    "other": "{n} لوبیا در سال"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "{n} لوبیا در کیلو",
-    "other": "{n} لوبیا در کیلو"
-  },
   "The contacts list on this phone can't be opened.": "فهرست مخاطبین روی این گوشی باز نمی‌شود.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "این فهرست مخاطبین با نسخهٔ جدیدتری از BeanPool ذخیره شده است. برای باز کردن آن BeanPool را به‌روزرسانی کنید.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "آن را کنار بگذارید تا BeanPool نسخه‌ای را که جوامع شما نگه می‌دارند برگرداند. اگر هیچ‌کدام نسخه‌ای نگه نمی‌دارند، یک فهرست تازه شروع می‌کنید.",
@@ -7266,12 +7237,8 @@
   "Type a name, a number or an email.": "یک نام، شماره یا ایمیل بنویسید.",
   "You can keep up to {max} contacts.": "می‌توانید تا {max} مخاطب نگه دارید.",
   "/yr\u0004price per year": "/سال",
-  "Example Valley": "دره نمونه",
   "Couldn't load Learn. Check your connection and try again.": "یادگیری بارگیری نشد. اتصال خود را بررسی کنید و دوباره تلاش کنید.",
   "See all {n} in {topic}": "دیدن همهٔ {n} مورد در {topic}",
-  "{amount} Beans": "{amount} لوبیا",
-  "Vouchers": "ضامن‌ها",
-  "No limit": "بدون سقف",
   "Choose what the card shows": "انتخاب کنید کارت چه نشان دهد",
   "Tap a photo to choose what its card shows.": "روی یک عکس بزنید تا انتخاب کنید کارتش چه نشان دهد.",
   "/ Yr\u0004price per year": "/ سال",
@@ -7295,7 +7262,6 @@
   "yearly\u0004price type": "سالانه",
   "per kilo\u0004price type": "به ازای هر کیلو",
   "Your invite is ready. Tap the same button again to send it.": "دعوت شما آماده است. برای ارسال آن دوباره همان دکمه را بزنید.",
-  "The invite was not made.": "دعوت ساخته نشد.",
   "Couldn't read your phone's contacts. Try again.": "خواندن مخاطبین گوشی شما ممکن نشد. دوباره تلاش کنید.",
   "Couldn't read that file. Try again.": "خواندن آن فایل ممکن نشد. دوباره تلاش کنید.",
   "Android phone": "گوشی اندروید",
@@ -7360,12 +7326,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "اختیاری است. تا زمانی که خودتان اینجا انتخاب نکنید، چیزی از گوشی شما برداشته نمی‌شود.",
   "Your private contacts": "مخاطبین خصوصی شما",
   "Credit": "اعتبار",
-  "{n} live Offer|{n} live Offers": {
-    "one": "{n} پیشنهاد فعال",
-    "other": "{n} پیشنهاد فعال"
-  },
   "You vouched {amount}": "شما {amount} ضمانت کردید",
-  "No credit yet": "هنوز اعتباری ندارد",
   "Has Offers": "دارای پیشنهاد",
   "My people": "افراد من",
   "Connect to your community to see credit lines.": "برای دیدن خط‌های اعتباری به جامعهٔ خود متصل شوید.",
@@ -7405,7 +7366,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "این پست یک معامله در جریان دارد، پس قیمتش تا پایان آن معامله تغییر نمی‌کند. برای تغییر قیمت، نخست معامله را لغو یا رد کنید.",
   "Lendable offers stay active for repeat loans.": "پیشنهادهای امانتی برای قرض‌های مکرر فعال می‌مانند.",
   "Who can see it stays as it is.": "اینکه چه کسانی می‌توانند آن را ببینند همان‌طور که هست می‌ماند.",
-  "Notifications": "اعلان‌ها",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "بخشی از عکس را که می‌خواهید بماند بکشید یا لمس کنید. وقتی کسی پست را باز کند، کل عکس همچنان نمایش داده می‌شود.",
   "Photo with the card frame over it": "عکس با کادر کارت روی آن",
   "Drag or tap to move the frame": "برای جابه‌جایی کادر بکشید یا لمس کنید",
@@ -7418,28 +7378,19 @@
     "one": "استفاده‌شده در {n} آگهی",
     "other": "استفاده‌شده در {n} آگهی"
   },
-  "Copy": "کپی",
-  "Their budget": "بودجه آن‌ها",
-  "Set budget to": "تنظیم بودجه روی",
-  "Set budget to: {level}": "تنظیم بودجه روی: {level}",
-  "no trades yet": "هنوز معامله‌ای نیست",
-  "+ Make someone a voucher": "+ یک نفر را ضامن کنید",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "لطفاً کمی بیشتر دربارهٔ خودتان بنویسید: دست‌کم {n} نویسه.",
     "other": "لطفاً کمی بیشتر دربارهٔ خودتان بنویسید: دست‌کم {n} نویسه."
   },
-  "From the forum": "از انجمن",
   "{name} wasn’t added as your friend: you have blocked them.": "{name} به‌عنوان دوست اضافه نشد: او را مسدود کرده‌اید.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "کسی که هنگام آفلاین بودن اضافه کردید به‌عنوان دوست اضافه نشد: او را مسدود کرده‌اید.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name} به‌عنوان دوست اضافه نشد: او عضو این جامعه نیست.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "کسی که هنگام آفلاین بودن اضافه کردید به‌عنوان دوست اضافه نشد: او عضو این جامعه نیست.",
-  "A chat": "یک گفتگو",
   "A code to link a device": "کدی برای اتصال یک دستگاه",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "این کد حساب خودتان را به یک مرورگر کپی می‌کند. تنظیمات ← اتصال دستگاه را باز کرده و آن را آنجا اسکن کنید.",
   "{label}, opens in your browser": "{label}، در مرورگر شما باز می‌شود",
   "Report this page": "گزارش این صفحه",
   "Local knowledge: {title}, checked {date}": "دانش محلی: {title}، بررسی‌شده در {date}",
-  "Local knowledge: {title}": "دانش محلی: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "در یادگیری: {n} مورد برای «{words}». یادگیری را باز می‌کند.",
   "To check": "برای بررسی",
   "Waiting ({n})": "در انتظار ({n})",
@@ -7517,7 +7468,6 @@
   "Voice messages can't be sent in this chat.": "در این گفتگو نمی‌شود پیام صوتی فرستاد.",
   "This voice message can't be sent. Record it again.": "این پیام صوتی فرستاده نمی‌شود. دوباره ضبطش کنید.",
   "Failed to send the voice message.": "ارسال پیام صوتی ناموفق بود.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} زیر صفر است: یک هدیه خط اعتباری یا یک تصمیم می‌تواند کمک کند.",
   "@{name} can’t be given part of a credit line right now.": "در حال حاضر نمی‌توان به @{name} بخشی از خط اعتباری را داد.",
   "known floor {amount}": "حداقل اعتبار شناخته‌شده {amount}",
   "vouched {amount}": "ضمانت‌شده {amount}",

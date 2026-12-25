@@ -4,7 +4,7 @@
  * (utils/__tests__/needs-you.test.ts); the component only loads the data and draws the result.
  */
 
-import { capitalFirst, dealsNeedingMe, fitNeedsYou, formatDate, standingNeedsLines, type StandingAsk, type StandingPeriodUnit, type StandingPhase, inviteAskNeedsLine, isOwnInviteChange, knowledgeToCheckLine, NEEDS_YOU_PRIORITY, NEEDS_YOU_SLOT, needsYouRowOrder, t, tn, type NeedsYouKind } from '@beanpool/core';
+import { capitalFirst, closingDaysAway, dealsNeedingMe, fitNeedsYou, formatDate, standingNeedsLines, type StandingAsk, type StandingPeriodUnit, type StandingPhase, inviteAskNeedsLine, isOwnInviteChange, knowledgeToCheckLine, NEEDS_YOU_PRIORITY, NEEDS_YOU_SLOT, needsYouRowOrder, t, tn, type NeedsYouKind } from '@beanpool/core';
 import type { DecisionWithTally, MyPoolVoting } from './db';
 import { isMuted, type YourChatMute } from './your-groups';
 import { isOwnRemoval, poolVoteBlocker } from './decision-card';
@@ -246,8 +246,8 @@ export function closesInWords(closesAt: string, now: number): string {
     const hours = Math.floor(ms / 3600_000);
     if (hours < 1) return t('closes within the hour');
     if (hours < 12) return tn(hours, 'closes in {n} hour', 'closes in {n} hours');
-    const startOfDay = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    const days = Math.round((startOfDay(closes) - startOfDay(new Date(now))) / 86400_000);
+    // Days on the member's calendar, core's one count, as the poll's card and Decide say them (closing-days.ts).
+    const days = closingDaysAway(closes, now);
     if (days <= 0) return closes.getHours() >= 17 ? t('closes tonight') : t('closes later today');
     if (days === 1) return t('closes tomorrow');
     return tn(days, 'closes in {n} day', 'closes in {n} days');

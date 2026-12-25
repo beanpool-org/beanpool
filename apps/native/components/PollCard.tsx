@@ -37,7 +37,7 @@ import { isPostPinned, pinnedDetailLine, showPinMenu, pinFailureText } from '../
 import { usePinRole } from '../utils/use-pin-role';
 import { PinSheet } from './PinSheet';
 import { INFORMAL_POLL_NOTE } from '../utils/node-profile';
-import { pollVoteOriginsLine, pollOptionOriginsLine, pollOriginsShown, pollIsSealed, pollOtherLines, pollOtherOption, POLL_OTHER_WORDS_MAX, LOCAL_COMMUNITY_LINES, t, tn } from '@beanpool/core';
+import { pollClosesWords, pollVoteOriginsLine, pollOptionOriginsLine, pollOriginsShown, pollIsSealed, pollOtherLines, pollOtherOption, POLL_OTHER_WORDS_MAX, LOCAL_COMMUNITY_LINES, t, tn } from '@beanpool/core';
 import { PollOtherAnswers } from './PollOtherAnswers';
 import { LocalCommunityMark } from './showcase/LocalCommunityMark';
 import { signedRequestWords } from './signed-request-lines';
@@ -99,15 +99,8 @@ interface PollCardProps {
  * words, so the grid tile (PollGridTile) can never say it differently.
  */
 export function pollStatusWords(post: any, isClosed: boolean, now = Date.now()): string {
-    if (isClosed) return t('Closed', undefined, 'poll');
-    const closesAt = post.pollClosesAt || post.poll_closes_at;
-    if (!closesAt) return t('Active', undefined, 'poll');
-    const diffMs = new Date(closesAt).getTime() - now;
-    if (diffMs <= 0) return t('Closed', undefined, 'poll');
-    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-    if (diffHours < 24) return t('Closes in {n}h', { n: diffHours });
-    const diffDays = Math.floor(diffHours / 24);
-    return t('Closes in {n}d', { n: diffDays });
+    // Core's rule on both apps (closing-days.ts): its days are days on the member's calendar, as Home says them.
+    return pollClosesWords(post.pollClosesAt || post.poll_closes_at, isClosed, now);
 }
 
 /**

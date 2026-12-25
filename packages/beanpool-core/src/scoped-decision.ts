@@ -11,6 +11,7 @@
  * members wrote (a vote's title and why) and the node's own words (an execution reason) are shown as written.
  */
 import { amountRefusalWords } from './amount-input.js';
+import { closingDaysAway } from './closing-days.js';
 import { feeOf, formatHundredths, parseHundredths, type Hundredths } from './hundredths.js';
 import { t, tn, word } from './words.js';
 
@@ -229,12 +230,15 @@ export function scopedOutcomeWords(d: Pick<ScopedDecisionCard, 'status' | 'execu
     }
 }
 
-/** When it closes, in the reader's own time ("closes in 3 days", "closes in 5 hours", "closes within the hour"). */
+/**
+ * When it closes, in the reader's own time ("closes in 3 days", "closes in 5 hours", "closes within the hour"). Its days are
+ * days on the reader's calendar (closing-days.ts), as Home and Decide count them.
+ */
 export function scopedClosesWords(closesAt: string, now: number): string {
     const ms = Date.parse(closesAt) - now;
     if (!(ms > 0)) return t('closing now');
     const hours = Math.floor(ms / 3600_000);
-    if (hours >= 48) return tn(Math.floor(hours / 24), 'closes in {n} day', 'closes in {n} days');
+    if (hours >= 48) return tn(closingDaysAway(closesAt, now), 'closes in {n} day', 'closes in {n} days');
     if (hours >= 1) return tn(hours, 'closes in {n} hour', 'closes in {n} hours');
     return t('closes within the hour');
 }

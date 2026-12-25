@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/bn by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ধার দেওয়া ও নেওয়া — BeanPool members' guide</title>
+    <meta name="description" content="সরঞ্জামের ঘর রাখে আপনার যা আছে এবং যা ধার দিতে পারেন, আর সেটি কার কাছে আছে। বাজারে কোনো জিনিস দিন, BeanPool-এর বাইরে ধার দিন, এবং দেখুন কী বাইরে আছে।">
+    <link rel="canonical" href="https://beanpool.org/guide/bn/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="ধার দেওয়া ও নেওয়া — BeanPool members' guide">
+    <meta property="og:description" content="সরঞ্জামের ঘর রাখে আপনার যা আছে এবং যা ধার দিতে পারেন, আর সেটি কার কাছে আছে। বাজারে কোনো জিনিস দিন, BeanPool-এর বাইরে ধার দিন, এবং দেখুন কী বাইরে আছে।">
+    <meta property="og:url" content="https://beanpool.org/guide/bn/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="bn_BD">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">বাজার</a></p>
+        <h1>ধার দেওয়া ও নেওয়া</h1>
+        <p class="lede">সরঞ্জামের ঘর রাখে আপনার যা আছে এবং যা ধার দিতে পারেন, আর সেটি কার কাছে আছে। বাজারে কোনো জিনিস দিন, BeanPool-এর বাইরে ধার দিন, এবং দেখুন কী বাইরে আছে।</p>
+        <h2>সরঞ্জামের ঘর খোলা</h2>
+        <p><strong>যৌথ তহবিল</strong> ট্যাবটি খুলুন, <strong>সরঞ্জাম</strong> ট্যাপ করুন, তারপর <strong>সরঞ্জামের ঘর</strong>। আপনি সরঞ্জামের ঘরকে আপনার হোমে রেখে থাকলে, এর কার্ডটিও এটি খোলে।</p>
+        <p>প্রথমবার এটি জিজ্ঞাসা করে আপনি কীভাবে শুরু করছেন। <strong>আমি ইতিমধ্যে এটি করি</strong> সরাসরি ভেতরে নিয়ে যায়। <strong>আমি নতুন শুরু করছি</strong> কয়েকটি উদাহরণ দেখায় এবং এই পাতার লিংক দেয়।</p>
+        <h2>আপনার জিনিসগুলো</h2>
+        <p><strong>একটি জিনিস যোগ করুন</strong> ট্যাপ করুন। এর একটি নাম দিন। বাকিটা আপনার ইচ্ছা: একটি ছবি, একটি বিভাগ, এর অবস্থা, হারিয়ে গেলে বা ভেঙে গেলে এর মূল্য কত, আপনি কীভাবে এটি ধার দেন, দিনের হিসেবে সবচেয়ে দীর্ঘ ধারের মেয়াদ, এবং কেবল আপনি দেখতে পান এমন একটি নোট।</p>
+        <ul>
+            <li>ছবিটি আপনার ফোনে থাকে (ওয়েব অ্যাপে, এই ব্রাউজারে)। এটি কেবল আপনার পোস্ট করা কোনো তালিকার সাথেই বাজারে যায়।</li>
+            <li><strong>হারিয়ে গেলে বা ভেঙে গেলে</strong> আপনার নিজের ভাষায় ও আপনার নিজের মুদ্রায় লেখা, যেমন &quot;$120&quot; বা &quot;একই রকম একটি জিনিস&quot;। এটি আপনার ও ধারগ্রহীতার মধ্যে মীমাংসা হয়। BeanPool কখনই এটি ধরে রাখে না বা আদায় করে না।</li>
+            <li><strong>আপনার নিজের নোট</strong> আপনার জন্য: এটি কোথায় থাকে, একটি সিরিয়াল নম্বর।</li>
+        </ul>
+        <p>তালিকাটি আপনার নতুনতম জিনিসগুলো আগে দেখায়, প্রতিটির সাথে এটি কোথায় আছে: <strong>আপনার তাকে</strong>, <strong>আপনার দোকানে</strong>, <strong>ধারে দেওয়া আছে</strong>, অথবা যাকে আপনি এটি ধার দিয়েছেন <strong>তার কাছে</strong>। <strong>সব</strong>, <strong>আপনার দোকানে</strong>, <strong>বাইরে</strong> এবং <strong>আপনার তাকে</strong> তালিকাটি ছোট করে।</p>
+        <p>সরঞ্জামের ঘরে কয়েকশো জিনিসের জায়গা আছে। এটি জিনিসগুলোর সংখ্যা নয়, সেগুলো যতটা জায়গা নেয় তা গণনা করে, তাই লম্বা নোট ও শর্ত বেশি জায়গা নেয়। <strong>একটি জিনিস যোগ করুন</strong>-এর নিচে এটি আপনার জিনিসগুলোর হিসেবে মোটামুটি আর কতগুলো ধরবে তা বলে। পূর্ণ হয়ে গেলে এটি তা জানায়, এবং আপনি কিছু মুছে না ফেলা বা কিছু নোট ছোট না করা পর্যন্ত নতুন কিছু রাখে না। একটি জিনিস মুছে ফেললে এটি যতটা জায়গা নিয়েছিল তার সবটা ফেরত পাওয়া যায়। যে কমিউনিটি সার্ভার এখনও হালনাগাদ হয়নি তা অর্ধেক পরিমাণ রাখে, এবং আপনার সার্ভারের কপিটি চালু থাকা অবস্থায় সরঞ্জামের ঘর সেই হিসেবেই জায়গা গণনা করে। সেই সার্ভার যতটা রাখে তার চেয়ে বেশি নিয়ে কপিটি চালু করলে কিছুই বদলায় না: এটি বলে আগে মোটামুটি কতগুলো জিনিস মুছতে হবে। অথবা কপিটি বন্ধ রাখুন, তাহলে আপনার জিনিসগুলো তাদের পুরো জায়গাসহ আপনার ফোনে থাকে (ওয়েব অ্যাপে, এই ব্রাউজারে)।</p>
+        <h2>BeanPool-এর মাধ্যমে ধার দেওয়া</h2>
+        <p>একটি জিনিস খুলুন এবং <strong>আপনার দোকানে তালিকাভুক্ত করুন</strong> ট্যাপ করুন। ফোনে, প্রথমে একটি ফি বেছে নিন: <strong>বিনামূল্যে</strong>, <strong>প্রতিদিন শিম</strong>, <strong>প্রতি সপ্তাহে শিম</strong> অথবা <strong>নির্দিষ্ট পরিমাণের শিম</strong> (যেখানে শিম বন্ধ, সেখানে এটি বিনামূল্যে), তারপর <strong>পোস্ট করতে এগিয়ে যান</strong> ট্যাপ করুন। আপনার দোকান আপাতত বন্ধ না থাকলে সেখানে <strong>এটি আপনার দোকানে রাখুন</strong>-এ টিক দেওয়া থাকে (&quot;আপনার দোকান&quot; দেখুন)। প্রস্তাবের ফর্মটি জিনিসটির নাম, ছবি এবং আপনি কীভাবে এটি ধার দেন তা সহ খোলে। এটি পরীক্ষা করুন এবং <strong>পোস্ট করুন</strong> ট্যাপ করুন। এর আগে কিছুই পোস্ট হয় না, এবং আপনার কমিউনিটি আগে একটি প্রোফাইল ছবি চাইলে ফর্মটি তা জানায়।</p>
+        <p>তারপর জিনিসটি আবার খুলুন, <strong>আপনার প্রস্তাবের সঙ্গে লিংক করুন</strong> ট্যাপ করুন এবং আপনার পোস্ট করা প্রস্তাবটি বেছে নিন। এখন সরঞ্জামের ঘর জানে যে এটি আপনার দোকানে আছে।</p>
+        <p>যেখানে আপনার কমিউনিটির মূল্য নির্দেশিকায় এর মতো কিছু আছে, সেখানে জিনিসটি দেখায় নির্দেশিকা দিনে বা সপ্তাহে কত প্রস্তাব করে। বিনামূল্যেও ঠিক আছে।</p>
+        <p>যিনি এটি ধার নিতে চান তিনি যেকোনো প্রস্তাবের মতোই প্রস্তাবটির মাধ্যমে অনুরোধ করেন, এবং আপনি চুক্তিতে তাতে সম্মত হন (&quot;ধাপে ধাপে একটি চুক্তি&quot; দেখুন)। তাদের প্রস্তাবের কপিতে লেখা থাকে <strong>আপনি এটি ধার নিতে চেয়েছেন · কিছুই আটকে রাখা হয় না যতক্ষণ না</strong> আপনার নাম <strong>সম্মতি দেন</strong>, এবং বাজারে এর কার্ডে লেখা থাকে <strong>✋ চাওয়া হয়েছে</strong>। এটি বাইরে থাকাকালীন জিনিসটি বলে <strong>ধারে দেওয়া আছে</strong>, আপনার প্রস্তাব ধারটিকে <strong>চলমান লেনদেন</strong>-এর অধীনে তালিকাভুক্ত করে, এবং অন্য কেউ এটি খুললে পড়েন <strong>এখন অন্য কেউ এটি নিয়েছেন।</strong> চুক্তি শেষ হলে এর প্রস্তাবও শেষ হয়, তাই জিনিসটি বলে <strong>এর প্রস্তাবটি বাজার থেকে চলে গেছে</strong>। নতুন একটি পোস্ট করতে <strong>আবার তালিকাভুক্ত করুন</strong> ট্যাপ করুন, অথবা এটি আপনার তাকে রাখতে <strong>ভুলে যান</strong> ট্যাপ করুন।</p>
+        <p><strong>আপনার দোকান থেকে সরান</strong> এর প্রস্তাবটি বিরতিতে রাখে। <strong>আপনার দোকানে ফিরিয়ে রাখুন</strong> একই প্রস্তাবটি বাজারে ফিরিয়ে দেয়।</p>
+        <p>দোকান থেকে সরানো কোনো জিনিসের প্রস্তাব সরঞ্জামের ঘর ছাড়াও বাজারে ফিরে আসতে পারে: আপনি বাজারেই এটি আবার তুলেছেন, অথবা এটি ধরে রাখা কোনো দোকান আবার খুলেছেন। জিনিসটি তখন বলে <strong>এর প্রস্তাবটি বাজারে আবার দেখা যাচ্ছে</strong>: <strong>আপনার দোকানে ফিরিয়ে রাখুন</strong> ট্যাপ করুন, এবং সরঞ্জামের ঘরও এটিকে আপনার দোকানে দেখায়। এর মধ্যে কেউ এটি ধার নিলে এটি বলে <strong>ধারে দেওয়া আছে</strong> এবং <strong>ঋণ</strong>-এ থাকে।</p>
+        <p>আপনার দোকান আপাতত বন্ধ থাকলে, আপনি আবার না খোলা পর্যন্ত এতে কিছুই ফিরে যায় না: <strong>আপনার দোকানে ফিরিয়ে রাখুন</strong> তা জানায়, এবং কিছুই বদলায় না। বন্ধ থাকার সময় <strong>আপনার দোকান থেকে সরান</strong> সেখানে থাকে না। বন্ধ থাকার সময় যে জিনিস আপনি BeanPool-এর বাইরে ধার দেন বা মুছে ফেলেন, আবার খোলার সময় তার প্রস্তাব বাজারের বাইরেই থাকে, এবং বন্ধ করার আগে যে জিনিস বের করে নিয়েছিলেন সেটিরও তাই হয়।</p>
+        <h2>BeanPool-এর বাইরে ধার দেওয়া</h2>
+        <p><strong>BeanPool-এর বাইরের কাউকে ধার দেওয়া হয়েছে</strong> ট্যাপ করুন। কার কাছে আছে এবং কবে ফেরত আসা উচিত তা লিখুন: ৩, ৭, ১৪ বা ৩০ দিনে, অথবা কোনো তারিখ ছাড়া। এটি আপনার দোকানে থাকলে, বাইরে থাকার সময় এর প্রস্তাব বিরতিতে থাকে।</p>
+        <p>এটি ফিরে এলে <strong>এটি ফিরে এসেছে</strong> ট্যাপ করুন। এটি আপনার দোকানে থাকলে এর প্রস্তাব বাজারে ফিরে যায়। আপনার দোকান আপাতত বন্ধ থাকলে, জিনিসটি তার বদলে দোকান থেকে সরানো অবস্থায় ফিরে আসে: আবার খোলার পর <strong>আপনার দোকানে ফিরিয়ে রাখুন</strong> ট্যাপ করুন।</p>
+        <p>ফোনে, BeanPool-এর বাইরে ধার দেওয়া কোনো কিছু ফেরত আসার সময় হলে সরঞ্জামের ঘর আপনাকে মনে করিয়ে দেয়। আপনি সরঞ্জামের ঘরের <strong>সেটিংস</strong>-এ (উপরের <strong>…</strong>) এটি বন্ধ করতে পারেন।</p>
+        <h2>ঋণ</h2>
+        <p><strong>ঋণ</strong> আপনার যা কিছু বাইরে আছে, অথবা কেউ ধার নিতে চেয়েছেন, সব তালিকাভুক্ত করে, মেয়াদ পেরোনোগুলো আগে। খুলতে একটিতে ট্যাপ করুন।</p>
+        <h2>এটি কোথায় রাখা হয়</h2>
+        <p>সরঞ্জামের ঘর আপনার ফোনে রাখা হয় (ওয়েব অ্যাপে, এই ব্রাউজারে), সাথে আপনার কমিউনিটির সার্ভারে একটি ব্যক্তিগত কপি, যা অ্যাপের মাধ্যমে কেবল আপনিই পড়তে পারেন। সেই সার্ভারের সবকিছুর মতো, এর পরিচালক তা পড়তে পারেন। আপনি সরঞ্জামের ঘরের <strong>সেটিংস</strong>-এ কপিটি বন্ধ করতে পারেন, এবং সেখানে <strong>আমার ডেটা সরিয়ে ফেলুন</strong> এর সবকিছু সরিয়ে নেয়।</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>প্রস্তাব বা প্রয়োজন পোস্ট করা</strong><span>আপনি অন্যদের জন্য যা দেবেন বা করবেন, অথবা যা খুঁজছেন, তা পোস্ট করুন।</span></a></li>
+            <li><a href="your-shop.html"><strong>আপনার দোকান</strong><span>আপনার নিজের অ্যাকাউন্টের একটি সামনের জানালা, আপনার বেছে নেওয়া প্রস্তাবগুলোর জন্য, এক নামের অধীনে।</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>ধাপে ধাপে একটি চুক্তি</strong><span>অনুরোধ থেকে অর্থ প্রদান পর্যন্ত, প্রস্তাব ও প্রয়োজনের জন্য, এবং একটি পর্যালোচনা রেখে যাওয়া।</span></a></li>
+            <li><a href="my-deals.html"><strong>আপনার চুক্তিগুলো</strong><span>আপনার সমস্ত চলমান লেনদেন, আপনার সমস্ত সক্রিয় পোস্ট এবং অতীতের লেনদেনের এক স্থান।</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>চুক্তিতে সমস্যা হলে</strong><span>চুক্তি বাতিল করা, এবং যখন আপনারা একমত হতে পারেন না তখন কী ঘটে।</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

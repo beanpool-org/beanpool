@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/id by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menjual lebih dari satu — BeanPool members' guide</title>
+    <meta name="description" content="Beri harga per buah pada Penawaran, sebutkan berapa yang kamu punya, dan tambahkan harga untuk semuanya. Cara pembeli memilih jumlah, dan bagaimana hitungannya berubah saat kesepakatan dimulai, selesai, dan dibatalkan.">
+    <link rel="canonical" href="https://beanpool.org/guide/id/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Menjual lebih dari satu — BeanPool members' guide">
+    <meta property="og:description" content="Beri harga per buah pada Penawaran, sebutkan berapa yang kamu punya, dan tambahkan harga untuk semuanya. Cara pembeli memilih jumlah, dan bagaimana hitungannya berubah saat kesepakatan dimulai, selesai, dan dibatalkan.">
+    <meta property="og:url" content="https://beanpool.org/guide/id/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Pasar</a></p>
+        <h1>Menjual lebih dari satu</h1>
+        <p class="lede">Beri harga per buah pada Penawaran, sebutkan berapa yang kamu punya, dan tambahkan harga untuk semuanya. Cara pembeli memilih jumlah, dan bagaimana hitungannya berubah saat kesepakatan dimulai, selesai, dan dibatalkan.</p>
+        <h2>Kapan menggunakannya</h2>
+        <p>Sebuah postingan memiliki satu harga untuk satu kesepakatan. Untuk sekumpulan barang yang sama, seperti 20 panel surya, stoples madu, atau bibit tomat, beri harga Penawaran itu <strong>Satuan</strong>. Harga ini memuat tiga hal:</p>
+        <ul>
+            <li><strong>harga untuk satu buah</strong>,</li>
+            <li><strong>berapa banyak yang kamu punya</strong>, dan</li>
+            <li>jika kamu mau, <strong>harga untuk semuanya</strong>.</li>
+        </ul>
+        <p>Contoh di halaman ini adalah seorang penjual, Rob, dengan 20 panel surya seharga 300 Kacang per buah, atau semua 20 seharga 5.500 Kacang.</p>
+        <p>Pembeli kemudian memilih berapa banyak yang ingin diambil. Postingan dengan satu harga berfungsi persis seperti sebelumnya. <strong>Satuan</strong> hanya untuk Penawaran: Permintaan, barang yang kamu pinjamkan, dan postingan mingguan atau bulanan tidak dapat diberi harga <strong>Satuan</strong>.</p>
+        <h2>Memasangnya</h2>
+        <p>Mulai postingan seperti biasa (lihat &quot;Memasang Penawaran atau Permintaan&quot;), pilih <strong>Penawaran</strong>, dan pilih <strong>Satuan</strong> sebagai unitnya, tepat setelah <strong>Total</strong>. Tiga kotak muncul:</p>
+        <ul>
+            <li><strong>HARGA SATUAN:</strong> berapa harga satu buah. Ketuk <strong>GRATIS</strong> (di web app, ketik 0) untuk memberikannya secara cuma-cuma.</li>
+            <li><strong>KAMU PUNYA BERAPA?</strong> Bilangan bulat dari 1 sampai 9.999.</li>
+            <li><strong>ATAU SEMUANYA SEHARGA (OPSIONAL):</strong> satu harga untuk semua barang sekaligus. Kosongkan untuk hanya menjual satu per satu.</li>
+        </ul>
+        <p>Sebuah baris di bawah kotak terakhir memberi tahu posisimu:</p>
+        <ul>
+            <li>Kosong: <strong>Kosongkan untuk menjual satu per satu saja.</strong></li>
+            <li>Harga yang baik, lebih murah daripada satu per satu atau sama: <strong>Semua 20 seharga 5.500 kacang. Satu per satu jadinya 6.000.</strong></li>
+            <li>Lebih mahal daripada membeli satu per satu: <strong>Satu per satu, 20 jadi 6.000 kacang. Harga untuk semuanya tidak boleh lebih tinggi.</strong> Postingan ditolak sampai kamu menurunkannya.</li>
+        </ul>
+        <p>Di bawah harga, aplikasi menampilkan apa yang kamu terima setelah biaya pasar 1,5%, untuk satu buah dan untuk semuanya: <strong>1,5% untuk komunitas. Kamu menerima 295,50 kacang untuk tiap buah, atau 5.417,50 kacang untuk semuanya.</strong> Postingan gratis tidak memiliki harga untuk semuanya, dan harga untuk semuanya hanya berlaku untuk 2 barang atau lebih.</p>
+        <p>Jika kamu sudah mengetik seluruh harga sebagai <strong>Total</strong> lalu memilih <strong>Satuan</strong>, angka itu pindah ke kotak untuk semuanya, dan kotak untuk satu buah dibiarkan kosong untuk kamu isi.</p>
+        <p>Sisa formulir sama seperti Penawaran lainnya: setidaknya satu foto, tag, tempat, dan siapa yang dapat melihatnya. <strong>Dapat diulang</strong> tidak tersedia pada Penawaran dengan harga <strong>Satuan</strong>: jumlah barang menggantikannya, dan postingan ditutup saat semuanya terjual.</p>
+        <h2>Yang dilihat pembeli</h2>
+        <p>Pada kartu, barisnya berbunyi <strong>300 kacang per buah · tersisa 20 · atau semua: 5.500</strong>. Pada kartu kecil, harga berada di ujung baris sebagai <strong>300 🫘 per buah</strong>, dengan <strong>tersisa 20 · atau semua: 5.500 🫘</strong> di bawah judul, dan petak menampilkan <strong>SISA 20</strong>. Yang gratis bertuliskan <strong>Gratis</strong> dengan <strong>tersisa 20</strong> di bawahnya. Pada postingan itu sendiri, kotak harga menampilkan harga satu buah, berapa yang tersisa, dan <strong>atau semua 20 seharga 5.500 kacang</strong>.</p>
+        <p>Harga untuk semuanya berlaku untuk tepat sejumlah itu. Harga ini hanya tampil selama setiap barang masih ada:</p>
+        <ul>
+            <li>Begitu seseorang mengambil satu secara terpisah, harga itu berhenti tampil, dan postingan bertuliskan <strong>tersisa 19</strong>. Harga untuk semua 20 tidak cocok untuk 19.</li>
+            <li>Jika kesepakatan itu dibatalkan, 20 barang itu kembali dan harga untuk semuanya tampil lagi.</li>
+            <li>Jika sebagian sudah terjual untuk seterusnya, buka <strong>Edit Postingan</strong> dan atur harga baru untuk sisanya.</li>
+        </ul>
+        <p>Saat tidak ada yang tersisa tetapi kesepakatan masih berjalan, postingan bertuliskan <strong>Semua sedang diambil</strong>. Jika kesepakatan itu dibatalkan, barang-barangnya kembali. Saat tidak ada yang tersisa dan setiap kesepakatan sudah selesai, postingan ditutup sebagai <strong>Habis terjual</strong>, seperti Penawaran mana pun yang terjual.</p>
+        <h2>Mengambil sebagian</h2>
+        <p>Buka Penawaran itu dan ketuk <strong>🤝 Terima Penawaran</strong>. Sebuah kotak bertanya <strong>Kamu mau berapa?</strong></p>
+        <ul>
+            <li><strong>Pilih jumlah:</strong> gunakan <strong>−</strong> dan <strong>+</strong>, atau ketik angkanya. Ini adalah bilangan bulat dari 1 sampai jumlah yang tersisa, dan kotak itu menampilkan harga satu buah dan berapa yang tersisa.</li>
+            <li><strong>Semua 20 seharga 5.500 kacang:</strong> hanya ditampilkan selama harga untuk semuanya ditawarkan, beserta berapa lebih hemat dibandingkan satu per satu (tanpa keterangan tambahan jika harganya sama). Menaikkan jumlah sampai semua 20 otomatis memilih pilihan ini untukmu, sehingga tidak ada yang membayar 6.000 saat 5.500 ditawarkan.</li>
+        </ul>
+        <p>Di bawah pilihan-pilihan itu, kotak menampilkan apa yang akan kamu bayar dan apa yang terjadi padanya: <strong>3 × 300 = 900 kacang</strong>, lalu <strong>900 kacang kini ditahan dalam jaminan. Rob menerima 886,50 saat kamu melepaskannya (1,5% untuk komunitas).</strong> Untuk semuanya: <strong>Semua 20 seharga 5.500 kacang</strong>, dan <strong>5.500 kacang kini ditahan dalam jaminan. Rob menerima 5.417,50 saat kamu melepaskannya (1,5% untuk komunitas).</strong></p>
+        <p>Ketuk <strong>Konfirmasi</strong>. Tepat sejumlah Kacang yang ditampilkan ditahan dalam jaminan, dan pada langkah yang sama barang-barang itu keluar dari hitungan, sehingga tidak ada orang lain yang dapat mengambilnya. Tidak perlu menunggu penjual menyetujui, dan tidak ada cara untuk bertanya dulu lalu menyetujui kemudian. Seperti Penawaran mana pun, kamu hanya dapat memiliki satu kesepakatan pada satu waktu untuk postingan yang sama.</p>
+        <p>Jika ada yang berubah saat kamu sedang melihat, kotak itu memberitahukannya dan menampilkan postingan seperti keadaannya sekarang. Tidak pernah ada yang ditahan dengan jumlah yang tidak kamu lihat. Kamu mungkin membaca:</p>
+        <ul>
+            <li><strong>Sekarang tersisa 2. Pilih 2 atau kurang.</strong></li>
+            <li><strong>Semuanya sudah diambil.</strong></li>
+            <li><strong>Satu baru saja diambil, jadi harga untuk semuanya tidak berlaku lagi. Kamu masih bisa mengambil sisanya satu per satu.</strong></li>
+            <li><strong>Harganya berubah saat kamu melihat. Periksa lalu coba lagi.</strong></li>
+            <li><strong>Pilih bilangan bulat, 1 atau lebih.</strong></li>
+        </ul>
+        <h2>Kesepakatan, dari kedua sisi</h2>
+        <p>Postingan pembeli bertuliskan <strong>✅ Kamu mengambil 3 pada 11 Nov · 900 kacang ditahan dalam jaminan</strong> (untuk semuanya, <strong>✅ Kamu mengambil semua 20 pada 11 Nov · 5.500 kacang ditahan dalam jaminan</strong>). Penjual diberi tahu: <strong>Dana mengambil 3 dari &quot;Panel Surya&quot;. 900 kacang ditahan dalam jaminan.</strong></p>
+        <p>Postingan penjual bertuliskan <strong>tersisa 17 · 3 ditahan untuk pembeli</strong>, dan di bawah <strong>Kesepakatan berjalan</strong> setiap kesepakatan menjadi satu baris: <strong>Dana · 3 seharga 900 kacang ditahan · sejak 11 Nov</strong>, atau <strong>Dana · semua 20 seharga 5.500 kacang ditahan · sejak 11 Nov</strong>. Di <strong>Kesepakatan Anda</strong> dan di obrolan, judul kesepakatannya adalah <strong>3 × Panel Surya</strong>, atau <strong>Semua 20 × Panel Surya</strong>.</p>
+        <p>Selebihnya sama seperti di &quot;Tahapan kesepakatan&quot;. Lakukan pekerjaannya atau serahkan barangnya, dan pembeli mengetuk <strong>Lepaskan kacang</strong> saat semuanya selesai. Kesepakatan untuk sejumlah barang membayar apa yang ditahan: tidak ada kotak untuk berapa banyak yang kamu terima. Jika yang berpindah tangan lebih sedikit, salah satu dari kalian membatalkan kesepakatan dan pembeli mengambil lagi dengan jumlah yang benar. Biaya pasar 1,5% diambil sekali, dari seluruh kesepakatan, dan masuk ke Sarana Bersama komunitasmu.</p>
+        <h2>Bagaimana hitungan bergerak</h2>
+        <p>Hitungan itu tidak pernah berupa uang, dan tidak pernah mengubah saldo. Hitungan bergerak mengikuti kesepakatan:</p>
+        <ul>
+            <li><strong>Kacang pembeli masuk ke jaminan:</strong> hitungan berkurang sebanyak yang mereka ambil.</li>
+            <li><strong>Kesepakatan dibatalkan, oleh salah satu dari kalian:</strong> barang-barang itu kembali. Postingan yang sedang dijeda tetap dijeda.</li>
+            <li><strong>Kesepakatan dilepaskan:</strong> barang-barang itu terjual, dan tetap di luar hitungan.</li>
+            <li><strong>Admin menyelesaikan kesepakatan yang bermasalah</strong> (lihat &quot;Jika kesepakatan bermasalah&quot;): pengembalian dana mengembalikan barang-barang itu; pelepasan, atau pembagian, menghitungnya sebagai terjual.</li>
+        </ul>
+        <h2>Mengubahnya</h2>
+        <p>Buka postinganmu dan ketuk <strong>Edit Postingan</strong>. Kamu melihat kotak yang sama, dan hitungannya bertuliskan <strong>SISANYA ADA BERAPA?</strong> Saat pembeli sedang menahan sebagian, sebuah baris menyatakannya: <strong>3 sedang ditahan untuk pembeli. Tidak dihitung di sini.</strong> Ketik berapa yang tersisa padamu, di luar yang ditahan itu.</p>
+        <ul>
+            <li>Kamu dapat mengubah hitungan dan harga untuk semuanya selama kesepakatan berjalan. Itu adalah stokmu, dan setiap kesepakatan tetap memakai angka saat kesepakatan itu dibuat.</li>
+            <li>Kamu tidak dapat mengubah harga satuan selama kesepakatan berjalan, seperti Penawaran mana pun. Tolak atau batalkan kesepakatan itu terlebih dahulu.</li>
+            <li>Harga untuk semuanya berlaku untuk satu angka, yaitu hitungan saat kamu menyimpannya. Jika pembeli telah mengambil sebagian sejak itu, sehingga harga itu tidak cocok lagi, kotaknya terbuka kosong dengan baris seperti <strong>Harga untuk semuanya tadinya untuk 20. Sekarang tersisa 17, jadi tidak ditampilkan. Atur harga untuk 17 yang tersisa, atau kosongkan.</strong> Biarkan kosong dan harga itu kembali dengan sendirinya jika kesepakatan-kesepakatan itu dibatalkan. Harga yang kamu atur sekarang berlaku untuk hitungan yang kamu simpan bersamanya.</li>
+            <li>Jika pembeli mengambil sebagian saat kamu sedang mengedit, penyimpanan berhenti dengan <strong>Seseorang mengambil sebagian saat kamu mengedit. Sekarang tersisa 17. Periksa jumlahnya lalu simpan lagi.</strong> Tidak ada bagian dari penyimpanan itu yang disimpan.</li>
+            <li>Hitungan 0 ditolak: <strong>Untuk berhenti menjual, jeda atau hapus iklan.</strong> Kamu dapat menggunakan <strong>Jeda Penawaran</strong> seperti Penawaran lainnya.</li>
+            <li>Kamu tidak dapat menghapus postingan selama salah satu kesepakatannya sedang ditahan. Aplikasi akan memberitahukannya; selesaikan atau batalkan kesepakatan itu terlebih dahulu.</li>
+        </ul>
+        <h2>Di komunitas global</h2>
+        <p>Salinan postingan Satuan di komunitas global hanya menampilkan harga satu buah, seperti <strong>300 kacang per buah di Byron</strong>. Salinan itu tidak menampilkan hitungan atau harga untuk semuanya, karena angka-angka itu berubah dari jam ke jam di komunitas asalnya. Tidak ada yang dapat mengambilnya di sana, seperti salinan lainnya. Untuk membeli, seseorang meminta bergabung ke komunitasmu.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Memasang Penawaran atau Permintaan</strong><span>Pasang sesuatu yang akan kamu berikan atau lakukan untuk orang lain, atau sesuatu yang kamu cari.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Tahapan kesepakatan</strong><span>Dari permintaan hingga pembayaran, untuk Penawaran maupun Permintaan, serta memberikan ulasan.</span></a></li>
+            <li><a href="my-deals.html"><strong>Kesepakatanmu</strong><span>Satu tempat untuk setiap transaksi yang sedang berlangsung, semua kirimanmu, dan riwayat transaksimu.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Jika kesepakatan bermasalah</strong><span>Membatalkan kesepakatan, dan apa yang terjadi jika tidak ada kata sepakat.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Menjelajahi pasar</strong><span>Cari Penawaran dan Permintaan dengan pencarian, filter, dan jarak.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

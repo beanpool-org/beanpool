@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hant by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>他人給你的信用 — BeanPool members' guide</title>
+    <meta name="description" content="有人給你信用後，你發布第一個提供時即可使用。任何提供都算，小的也可以。之後它會一直保持可用。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hant/credit-someone-gave-you">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="他人給你的信用 — BeanPool members' guide">
+    <meta property="og:description" content="有人給你信用後，你發布第一個提供時即可使用。任何提供都算，小的也可以。之後它會一直保持可用。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hant/credit-someone-gave-you">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">帳本</a></p>
+        <h1>他人給你的信用</h1>
+        <p class="lede">有人給你信用後，你發布第一個提供時即可使用。任何提供都算，小的也可以。之後它會一直保持可用。</p>
+        <h2>這是什麼</h2>
+        <p>有人可以給你信用：為你擔保的擔保人、把自己的部分信用額度送給你的成員，或在管理員確認你時，由你的社群給你（已知底線）。信用讓你可以支出到零以下。餘額低於零不需要任何費用。</p>
+        <p>你會被告知是誰給的，例如「Marty 給了你 100 豆子的信用額度」。</p>
+        <h2>你的第一則「提供」會開啟它</h2>
+        <p>只要你分享過一則「提供」，別人給你的信用就歸你使用。一則「提供」，一次，永久有效。</p>
+        <ul>
+            <li>任何「提供」都算，小的也可以：你一小時的時間、載人一程、你樹上的檸檬、一件可以借用的工具。</li>
+            <li>你為自己擔任管理人的在地事業發布的「提供」也算。</li>
+            <li>「需求」、活動或投票不會開啟它。</li>
+            <li>在那之前，你持有的豆子仍然歸你支出。你可以用它們接受一則「提供」，也可以發布一則它們足以支付的「需求」。</li>
+        </ul>
+        <h2>在首頁上</h2>
+        <p>在你的信用等待期間，首頁上會有一張卡片，寫著給你信用的人的名字，例如「Marty 給了你 100 豆子的信用額度」，下方是「分享一件你可以提供的事，它們就歸你使用。」</p>
+        <p>卡片上有一些可以參考的點子：<strong>載你進城</strong>、<strong>我樹上的檸檬</strong>、<strong>花園裡的一小時</strong>、<strong>教我會的東西</strong>和<strong>出借工具</strong>。</p>
+        <ul>
+            <li>在手機或窄視窗上，卡片會顯示前三個。<strong>更多想法 ›</strong>會顯示全部五個，接著是幾個來自你加星號的項目，然後是開啟空白表單的<strong>其他</strong>。</li>
+            <li>點一下某個點子，「提供」表單會開啟，並已填入文字。每個字都可以由你修改，在你自己發布之前，不會發布任何內容。</li>
+            <li>表單仍然需要一張照片：「新增一張照片：你自己、你的花園、你的工具，任何能展示它的東西。」</li>
+            <li>不確定要提供什麼？點子旁邊的「不確定？問問 Marty ›」會開啟與給你信用的人的聊天。</li>
+        </ul>
+        <p><strong>先不要</strong>會收起卡片，只留下一行，例如「來自 Marty 的 100 豆子正在等你 ›」。點一下它就能再次看到卡片。如果有人再給你更多信用，整張卡片會再出現一次。</p>
+        <h2>當你嘗試使用它時</h2>
+        <p>如果你點的東西需要那筆正在等待的信用（一則「提供」、一張帳單、對你「需求」上的幫手說好），應用程式會告訴你，例如「來自 Marty 的 100 豆子正在等你。分享一件你可以提供的事，它們就歸你使用。」<strong>發布我的提供</strong>會開啟點子。<strong>先不要</strong>會關閉它。</p>
+        <p>只有在分享一則「提供」就足以讓你支付時，它才會這樣說。如果價格超過你的信用所能支付的範圍，應用程式會說明額度不夠。</p>
+        <p>你持有的豆子不足以支付的「需求」，也要等你的第一則「提供」。如果沒有人給過你信用，應用程式會顯示「先分享一件你可以提供的事。然後想要什麼都可以請求。」</p>
+        <h2>當你分享第一則「提供」時</h2>
+        <p>應用程式會感謝你：「謝謝你，Sam」，然後是「你的提供已經可以讓鄰居們看到了。」以及「來自 Marty 的 100 豆子歸你使用了。」<strong>查看我的提供</strong>會開啟它。</p>
+        <p>給你信用的人（最多三位）會收到一則簡短通知「Sam 剛剛分享了第一個提供」，附上你「提供」的標題。它絕不會提到你的豆子或你的餘額。如果只有你的社群給了你信用，則由邀請你的人收到通知（如果有人邀請你的話）。</p>
+        <h2>之後</h2>
+        <ul>
+            <li>它會保持開啟。之後下架、賣出或暫停你的「提供」，都不會讓它關閉。</li>
+            <li>如果版主移除了你唯一的「提供」，你的信用會再次進入等待，首頁也會告訴你。再分享一則「提供」，它就會再次開啟。只是被隱藏的貼文，或已下架但仍可恢復的貼文，仍然算數。</li>
+            <li>如果發生這種情況時你欠著豆子，支出會暫停，直到你再分享一則「提供」或回到零為止。不會從你身上扣除任何東西。</li>
+        </ul>
+        <h2>你賺到的信用</h2>
+        <p>你持有的豆子永遠歸你支出。你透過交易賺到的信用照舊運作：你有效的「提供」會開啟它，一則有效「提供」開啟前 200，之後每多一則就開啟更多，最多到五則。參見「信用額度」。</p>
+        <h2>所有者看到什麼</h2>
+        <p>你社群的所有者會看到有多少人的信用正在等待，只顯示人數，不顯示名字。所有者可以向每個人發送一次提醒，30 天內最多一次。和以前一樣，在這裡給予信用的人（所有者、管理員和擔保人）會在成員清單上看到每個人的信用額度，以及它是否正在等待：參見「管理員可見內容」。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>信用額度</strong><span>你的餘額最多可以透支多少，以及額度如何增長。</span></a></li>
+            <li><a href="posting.html"><strong>發布提供或需求</strong><span>發布你願意為他人提供或去做的事，或者你正在尋找的東西。</span></a></li>
+            <li><a href="your-balance.html"><strong>餘額與帳目歷史</strong><span>你有多少豆子、暫扣了多少、每一筆交易與贈送，以及誰能看到你的餘額。</span></a></li>
+            <li><a href="joining.html"><strong>加入 BeanPool</strong><span>兩種加入方式：憑成員邀請加入在地社群，或在開放時憑 12 個助記詞或一次登入加入全球社群。申請加入社群以及如何邀請他人。</span></a></li>
+            <li><a href="rules.html"><strong>規則與決策機制</strong><span>投票、投票率、無記名投票、投票資格、暫停資格、移除成員、小型社群、管理人以及召集人和首席召集人。</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>管理員可見內容</strong><span>誰能看到你的餘額和信用額度，以及每次查看都會被記錄。在管理員保留實名名單的社群中：名單記錄了你的什麼、誰可以查看，以及已確認的含義。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

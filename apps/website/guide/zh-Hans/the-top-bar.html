@@ -67,7 +67,6 @@
         <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">新手入门</a></p>
         <h1>顶部栏</h1>
         <p class="lede">豆子图标、有待处理事项时显示的小图标，以及右上角的按钮。</p>
-        <p class="guide-stale-note">This page is newer in English.</p>
         <h2>包含的内容</h2>
         <p>在手机上，每个标签页顶部的栏目都是相同的。从左到右依次为：</p>
         <ul>
@@ -75,13 +74,19 @@
             <li><strong>“需要你处理”图标：</strong>仅在有事项等待你处理时显示。</li>
             <li><strong>? 图标、邀请图标、“设置”以及你的头像。</strong></li>
         </ul>
-        <p>在网页浏览器中，顶部栏更为简洁。左侧显示连接状态和页面名称，右侧显示个人资料、<strong>?</strong> 和“设置”。它没有豆子面板，没有“需要你处理”小图标，也没有邀请图标：<strong>Invites</strong> 位于<strong>成员</strong>下方。各个标签页位于底部，或在宽屏显示器上排列在左侧。</p>
+        <p>在网页浏览器中，顶部栏更为简洁。左侧显示连接状态，接着是页面名称，右侧是你的个人资料、<strong>?</strong> 和“设置”。它没有豆子面板，也没有邀请图标：<strong>邀请</strong>位于<strong>成员</strong>下方。各个标签页位于底部，或在宽屏上排列在左侧。</p>
+        <p>网页版也有“需要你处理”小图标，只要有空间就会显示：</p>
+        <ul>
+            <li><strong>在手机上：</strong>位于顶部栏中，页面名称与你的个人资料之间。页面名称总是排在最前面。如果空间放不下所有图标，最后几个会收进 <strong>•••</strong>。如果空间连一个图标都放不下，会显示一个小数字，表示有多少事项需要你处理。如果完全没有空间，它们就不显示。点按 <strong>•••</strong> 或该数字即可查看全部。</li>
+            <li><strong>在手机的“地图”标签页上：</strong>它们不会显示，因此永远不会遮住顶部的 <strong>BeanPool</strong>。</li>
+            <li><strong>在宽屏上：</strong>位于侧边栏底部，在连接状态、<strong>?</strong> 和“设置”的上方。</li>
+        </ul>
         <h2>豆子图标</h2>
         <p>点按左上角的豆子图标可打开 <strong>BeanPool</strong> 面板。它包含：</p>
         <ul>
             <li><strong>你的社区：</strong>顶部显示其名称，以及当前是否可以连接。</li>
-            <li><strong>你的社区：</strong>点按其中一个即可切换，或点按<strong>添加社区</strong>。<strong>全球社区</strong>始终是其中之一：其第二行会说明你是否可以加入。</li>
-            <li><strong>搜索指南</strong>，接下来是<strong>指南</strong>（BeanPool 的运作方式、规则、常见问题）、<strong>如何使用应用</strong>（本指南的分板块内容）以及 <strong>BeanPool 项目</strong>（附带 <strong>What's new</strong>）。</li>
+            <li><strong>你的社区：</strong>点按其中一个即可切换，或点按<strong>添加社区</strong>。社区旁边的小数字表示那里有多少条未读消息在等你（以你的手机所收到的为准）。<strong>全球社区</strong>始终是其中之一：其第二行会说明你是否可以加入。</li>
+            <li><strong>搜索指南</strong>，接下来是<strong>指南</strong>（BeanPool 的运作方式、规则、常见问题）、<strong>如何使用本应用</strong>（本指南的分板块内容）以及 <strong>BeanPool 项目</strong>（附带<strong>最新动态</strong>）。</li>
             <li><strong>beanpool.org：</strong>公开官方网站，附带<strong>分享</strong>按钮可将其发送给朋友。</li>
         </ul>
         <p>豆子图标上的小圆点会反映当前的连接状态：</p>
@@ -94,11 +99,12 @@
         <h2>“需要你处理”小图标</h2>
         <p>在豆子图标与右侧按钮之间，只有在有事项需要你处理时才会出现小图标。每个图标对应一类事项。轻点即可直接前往相应界面。</p>
         <ul>
-            <li><strong>握手图标：</strong>有交易等待你处理。有人正在等待你接受请求，或者你参与的某笔交易尚未完成。如果只有一笔，点按会直接打开该交易。如果有更多笔，则会打开<strong>我的交易</strong>。</li>
+            <li><strong>握手图标：</strong>有交易在等你处理。有人申请了你的发布，正在等你回复；或者你的豆子正被托管，等你释放。如果是你在等对方，它不会显示。如果只有一笔，点按会直接打开该交易。如果有更多笔，则会打开<strong>你的交易</strong>。</li>
             <li><strong>投票箱图标：</strong>你尚未参与的投票。点按会打开<strong>公共资金池</strong>中的<strong>决策</strong>。如果首个待投项目属于群组投票或企业管理者投票，则会改为打开该群组或企业。你目前尚无资格参与的投票不会计入此处，例如需要你先完成一笔交易才能参与的投票。</li>
-            <li><strong>气泡对话框图标：</strong>来自个人的未读消息。如果是来自单人，点按会打开该聊天。如果来自多人，则会打开<strong>聊天</strong>中的<strong>消息</strong>，并仅展示未读项。</li>
+            <li><strong>信封图标：</strong>你被邀请加入某个群组。如果只有一个邀请，点按会打开它：群组是做什么的、谁邀请了你，以及<strong>加入群组</strong>。如果有更多邀请，则会打开<strong>公共资金池</strong>中的<strong>群组</strong>，每个邀请都标有<strong>已邀请</strong>。当你加入、拒绝，或召集人撤回邀请后，它就会消失。成员已关闭的群组发来的邀请不计入；你的账户被暂停期间，任何邀请都不计入。</li>
+            <li><strong>气泡对话框图标：</strong>来自个人的未读消息。如果来自一个人，点按会打开该聊天。如果来自多人，则会打开<strong>聊天</strong>中的<strong>消息</strong>，并仅显示未读项。</li>
             <li><strong>人群图标：</strong>群组、企业聊天或活动聊天中的新动态。你已设为静音的聊天不会在此提醒。点按会打开该聊天；若有多个，则打开<strong>聊天</strong>中的<strong>群组</strong>。</li>
-            <li><strong>盾牌图标：</strong>仅面向协助运维社区的人员显示。当有管理工作等待处理时（例如待审查的举报或需要裁决的搁置交易）出现。点按会要求手机锁屏验证，然后打开社区设置并定位到该工作项。如果社区设置配置了登录验证码，此时也会要求输入。</li>
+            <li><strong>盾牌图标：</strong>仅面向协助运营社区的人员显示（在手机上）。当有管理工作等待处理时出现，例如待审查的举报或需要裁决的搁置交易。点按会要求手机锁屏验证，然后打开社区设置并定位到该工作项。如果社区设置使用登录验证码，此时也会要求输入。在网页版上，请直接打开社区设置。</li>
         </ul>
         <p>图标从右侧开始向左排列。最重要的图标紧邻 ? 图标，在其他图标出现或消失时依然保持其位置。</p>
         <h3>数字与颜色</h3>
@@ -113,14 +119,14 @@
         <h2>“加入”或“连接”</h2>
         <p>顶栏有时可能会显示按钮而非小图标：</p>
         <ul>
-            <li><strong>加入</strong>（琥珀色）：你当前正以访客身份浏览。点按它打开 <strong>Invites</strong>。在本地社区中，你在那里凭邀请加入。在全球社区中，点按 <strong>Join with 12 words or a sign-in</strong>（在仅接受登录的社区中为 <strong>Join with a sign-in</strong>）。</li>
+            <li><strong>加入</strong>（琥珀色）：你当前正以访客身份浏览。点按它打开<strong>邀请</strong>。在本地社区中，你在那里凭邀请加入。在全球社区中，点按<strong>通过 12 个助记词或登录加入</strong>（在仅接受登录的社区中为<strong>通过登录加入</strong>）。</li>
             <li><strong>连接</strong>（红色）：此手机尚未连接到社区。点按它打开<strong>设置</strong>，你可以在那里添加社区。</li>
         </ul>
         <p>当显示上述按钮之一时，邀请图标会被隐藏。</p>
         <h2>右侧按钮</h2>
         <ul>
             <li><strong>? 图标</strong>（圆圈中的问号）：当前屏幕的帮助信息。它会打开一个简要面板说明当前屏幕的用途，并提供<strong>阅读指南页面</strong>、<strong>搜索指南</strong>和<strong>重新查看导览</strong>。它存在于每个标签页上，供成员和访客使用。在网页版中，它位于顶部头像与“设置”之间；在宽屏显示器上则位于侧边栏底部“设置”旁边。</li>
-            <li><strong>邀请图标</strong>（带加号的小人）：打开 <strong>Invites</strong>，用于邀请他人或加入其他社区。参见“加入 BeanPool”。</li>
+            <li><strong>邀请图标</strong>（带加号的小人）：打开<strong>邀请</strong>，用于邀请他人或加入其他社区。参见“加入 BeanPool”。</li>
             <li><strong>设置</strong>（滑块图标）：打开<strong>设置</strong>。再次点按可返回你之前所在的界面。</li>
             <li><strong>你的头像：</strong>打开你自己的个人资料，展示他人所见到的样貌。</li>
         </ul>
@@ -131,19 +137,19 @@
             <li><strong>你的应用版本过旧，无法在此社区使用：</strong>你需要先进行更新，然后应用才能在此正常运行。此条提示无法关闭。点按<strong>升级</strong>。</li>
         </ul>
         <h2>各个标签页</h2>
-        <p>顶部栏下方是各个标签页：<strong>首页</strong>、<strong>市集</strong>、<strong>地图</strong>、<strong>聊天</strong>、<strong>公共资金池</strong>和<strong>账本</strong>。每个标签页的名称位于其图标上方。在手机上，不使用豆子的本地社区不会显示<strong>公共资金池</strong>或<strong>账本</strong>。全球社区会同时显示两者，并配以来自本地社区的示例。参见“豆子与全球社区”。</p>
+        <p>顶部栏下方是各个标签页：<strong>首页</strong>、<strong>市集</strong>、<strong>地图</strong>、<strong>聊天</strong>、<strong>公共资金池</strong>和<strong>账本</strong>。每个标签页的名称位于其图标上方。在手机上，不使用豆子的本地社区不会显示<strong>账本</strong>；如果“决策”也已关闭，还会隐藏<strong>公共资金池</strong>（开启“决策”时，<strong>公共资金池</strong>会保留，用于决策和群组）。全球社区会同时显示两者，并配以来自本地社区的示例。参见“豆子与全球社区”。</p>
         <p>在较长的页面中，点按你当前所在的标签页即可直接跳转回顶部。除 <strong>地图</strong> 外，该功能在每个标签页上均有效。</p>
         <h2 class="guide-related">Related</h2>
         <ul class="guide-list">
             <li><a href="home.html"><strong>首页</strong><span>首页是什么、在手机与网页版上显示的卡片、如何添加、移动或移除卡片、选择兴趣偏好以及退出登录时的隐私保护。</span></a></li>
             <li><a href="the-bean.html"><strong>本指南</strong><span>在哪里找到本指南、如何搜索内容以及指南如何保持最新。</span></a></li>
             <li><a href="communities.html"><strong>加入多个社区</strong><span>用一个账户加入多个社区、在它们之间切换、跟随你的社区迁移到新地址，以及查看全球社区向你展示的内容。</span></a></li>
-            <li><a href="my-deals.html"><strong>我的交易</strong><span>集中管理你参与的每一笔交易、发布的每一条信息以及过去的交易历史。</span></a></li>
+            <li><a href="my-deals.html"><strong>你的交易</strong><span>集中管理你参与的每一笔交易、发布的每一条信息以及过去的交易历史。</span></a></li>
             <li><a href="decisions.html"><strong>参与决策投票</strong><span>查找进行中的决策、投票、更改你的投票并查看投票结果。</span></a></li>
             <li><a href="messages.html"><strong>消息</strong><span>发起对话、发送照片、回复、表情回应、编辑、删除、静音以及隐私说明。</span></a></li>
-            <li><a href="notifications.html"><strong>通知设置</strong><span>选择哪些提醒会推送到你的手机，以及活动何时向你发出提醒。</span></a></li>
+            <li><a href="notifications.html"><strong>通知设置</strong><span>选择哪些提醒会推送到你的手机或浏览器，以及活动何时向你发出提醒。</span></a></li>
         </ul>
-        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
     </main>
 </body>
 </html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/tr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Düzenli takaslar — BeanPool members' guide</title>
+    <meta name="description" content="Bir şey için haftalık ya da aylık ödeme. Her hafta ya da ay başladığında ödenir, hiçbir şey bekletilmez ve ikinizden biri onu durdurabilir.">
+    <link rel="canonical" href="https://beanpool.org/guide/tr/standing-deals">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Düzenli takaslar — BeanPool members' guide">
+    <meta property="og:description" content="Bir şey için haftalık ya da aylık ödeme. Her hafta ya da ay başladığında ödenir, hiçbir şey bekletilmez ve ikinizden biri onu durdurabilir.">
+    <meta property="og:url" content="https://beanpool.org/guide/tr/standing-deals">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Pazar</a></p>
+        <h1>Düzenli takaslar</h1>
+        <p class="lede">Bir şey için haftalık ya da aylık ödeme. Her hafta ya da ay başladığında ödenir, hiçbir şey bekletilmez ve ikinizden biri onu durdurabilir.</p>
+        <h2>Düzenli takas nedir</h2>
+        <p>Düzenli takas, her hafta veya her ay yeniden ödeme yapan tek bir anlaşmadır: bir arabayı saklamak, her hafta birini arabayla bir yere götürmek, düzenli bir temizlik. Bir kez anlaşırsınız. Ondan sonra, ikinizden biri durdurana ya da seçtiğiniz hafta veya ay sayısı dolana kadar, her haftanın veya ayın başında aynı tutar ödeyen kişiden hizmeti sağlayan kişiye gider.</p>
+        <p><strong>Haftalık</strong> veya <strong>aylık</strong> fiyatlandırılmış bir ilanı üstlendiğinizde başlar. Kartta <strong>hf</strong> veya <strong>ay</strong> yazar. Diğer tüm ilanlar &quot;Adım adım bir takas&quot; bölümündeki tek seferlik takası başlatır: saatlik veya günlük bir fiyat, sabit bir toplam, ücretsiz bir ilan ve ödünç verdiğiniz bir eşya.</p>
+        <p>Bu sayfada iki ad kullanılır. <strong>Ödeyen</strong>, ödeme yapan kişidir: bir Teklifi üstlenen ya da bir İhtiyaç paylaşan kişi. <strong>Sağlayıcı</strong>, ödeme alan kişidir.</p>
+        <h2>Hiçbir şey emanette tutulmaz</h2>
+        <p>Tek seferlik bir takas, iş bitene kadar ödeyenin fasulyelerini emanette tutar. Düzenli bir takas hiçbir şey tutmaz. Her hafta veya ay, peşin ödenen kira gibi <strong>başladığında ödenir</strong>; böylece sağlayıcı fasulyeleri işten önce almış olur.</p>
+        <ul>
+            <li>Düzenli bir takasta <strong>Fasulyeleri serbest bırak</strong>, <strong>Emanet Tutmayı İptal Et</strong> ve <strong>Geri tut</strong> yoktur. Serbest bırakılacak tutulan bir şey olmadığından kimsenin her ay bir yere dokunması gerekmez.</li>
+            <li>%1,5 pazar ücreti, her takasta olduğu gibi sağlayıcıya ödenen tutardan düşülür ve topluluğunuzun Ortak Alanına gider.</li>
+            <li>Bir ödeme kesindir. Bir ay için ödeme yapıp hiçbir şey alamazsanız, kaybedebileceğiniz en fazla o aydır, çünkü kalanını tek dokunuşla durdurabilirsiniz. Uygulama ödenmiş bir ayı geri alamaz ve tutulan bir şey olmadığından bir yöneticinin çözüme bağlayacağı bir şey de yoktur. &quot;Takasta sorun çıktığında&quot; bölümüne bakın.</li>
+        </ul>
+        <h2>Bir Teklifi üstlenme</h2>
+        <ul>
+            <li>Teklifi açın ve <strong>Teklifi Kabul Et</strong> seçeneğine dokunun. Saatlerin yerine <strong>Üstlenilsin mi?</strong> adlı bir ekran açılır. Ekranda başlık, tutar ve kimden olduğu yazar, örneğin <strong>Araç Saklama · ayda 50 fasulye · Rob tarafından</strong>.</li>
+            <li><strong>Ne kadar süreyle?</strong> altında <strong>İkimizden biri durdurana kadar</strong> veya <strong>6 ay için</strong> (ya da hafta) seçeneğini seçin. <strong>−</strong> ve <strong>+</strong> sayıyı 1 ile 52 arasında değiştirir.</li>
+            <li><strong>Başlangıç:</strong> altında <strong>Bugün</strong> veya <strong>En fazla 30 gün sonrasına kadar</strong> seçeneğini seçin ve günü belirlemek için <strong>−</strong> ve <strong>+</strong> düğmelerini kullanın.</li>
+            <li>Altındaki satırları okuyun. Şimdi ne olacağını söylerler, örneğin <strong>İlk ay (9 Kasım – 9 Aralık) için şimdi Rob'a 50 Fasulye gider, ardından sizden biri durdurana kadar her ayın başında 50 Fasulye ödenir.</strong> Daha sonraki bir başlangıç seçtiyseniz ilk dönem yine Kabul et'e dokunduğunuzda ödenir ve başlangıç gününüzde başlayan dönemi kapsar.</li>
+            <li>Son satırlar fasulyenizin yetmemesiyle ilgilidir: <strong>Bir ayın ödemesi geldiğinde fasulyen yetmezse, birkaç gün önceden haber verilir.</strong> ve <strong>Bir ay eksiğin mi var? Rob'dan düşürmesini isteyebilirsin.</strong> (Haftalık bir takasta: <strong>bir gün önceden</strong> ve <strong>Bir hafta eksiğin mi var?</strong>) Aşağıdaki &quot;Sıkışık bir hafta: bir dönem için daha az ödeme&quot; bölümüne bakın.</li>
+            <li><strong>Kabul et ve 50 Fasulye öde</strong> seçeneğine dokunun. Ya da <strong>Vazgeç</strong> seçeneğine dokunun; hiçbir şey olmaz.</li>
+        </ul>
+        <p>Kabul et'e dokunduğunuzda telefonunuz (veya tarayıcınız) anahtarınızla tek bir anlaşma imzalar. Anlaşmada tutar, hafta mı ay mı olduğu, kaç tane olduğu, kime ödeneceği ve başlangıç günü yazar. Topluluğunuzun sunucusu yalnızca tam olarak bunu ödeyebilir: asla daha fazlasını, asla daha sık, asla sayıyı aşarak, asla başka birine.</p>
+        <p>İlk dönemi ödeyecek alanınız yoksa <strong>Kabul et</strong> soluk görünür ve ekran nedenini söyler, örneğin <strong>50 Fasulye kadar alana ihtiyacın var; sende 30 var</strong>. Alanınız, bakiyeniz artı kullanabileceğiniz kredi limitidir. &quot;Kredi limitiniz&quot; bölümüne bakın.</p>
+        <h2>Bir İhtiyaca yardım etme</h2>
+        <ul>
+            <li>Haftalık veya aylık fiyatlandırılmış bir İhtiyaçta, her İhtiyaçta olduğu gibi <strong>Bunu yapabilirim</strong> seçeneğine dokunun. Size kaç hafta veya ay olduğu sorulmaz. Siz yardım etmeyi teklif edersiniz; ne kadar süreceğini İhtiyacı paylaşan kişi seçer.</li>
+            <li>İhtiyacı paylaşan kişi talebinizi görür ve <strong>Onayla ve Taahhüt Et</strong> seçeneğine dokunur (web uygulamasında <strong>Onayla ve Güvencede Tut</strong>, ancak düzenli bir takasta hiçbir şey tutulmaz). Aynı <strong>Üstlenilsin mi?</strong> ekranı onların tarafında açılır ve <strong>Kabul et ve öde</strong> seçeneğine dokunurlar.</li>
+            <li>İhtiyacı paylaşan kişi ödeyendir. İlk dönemi size hemen öder, sonraki her dönemi de başladığında öder.</li>
+        </ul>
+        <h2>Her birinizin gördükleri</h2>
+        <p>Takas ilanın üzerinde görünür, böylece onu hiç aramanız gerekmez; telefon uygulamasında da web uygulamasında da. Anlaşmaların bölümü onu <strong>DÜZENLİ</strong> olarak işaretler ve ilandakiyle aynı satırı gösterir.</p>
+        <ul>
+            <li><strong>Ödeyen şunu görür:</strong> <strong>🔁 9 Kasım tarihinden beri düzenli takas · ayda 50 fasulye</strong>, ardından <strong>Bu ayın 50 Fasulyesi 9 Kasım'da Rob'a gitti · sonraki 50 Fasulye 9 Aralık'ta gider</strong>. Bir sayı seçtiyseniz ayrıca <strong>Ay 3 / 6</strong> yazar.</li>
+            <li><strong>Sağlayıcı şunu görür:</strong> <strong>Marty'nin düzenli takası · ayda 50 Fasulye · bu ay için 9 Kasım'da ödendi · sonraki 9 Aralık'ta</strong>.</li>
+            <li>İkisinde de <strong>Durdur…</strong> ve <strong>Mesaj</strong> vardır. Satırın altında, ilanın üzerinde, bir dönemi düşürmek için sessiz bir bağlantı daha bulunur: ödeyen için <strong>Gelecek ay daha az ödemek için sor…</strong>, sağlayıcı için <strong>Gelecek ayı düşür…</strong>. Aşağıdaki &quot;Sıkışık bir hafta: bir dönem için daha az ödeme&quot; bölümüne bakın. Serbest bırakma, iptal ve geri tutma yoktur.</li>
+        </ul>
+        <p>Sorunsuz işleyen düzenli bir takas, <strong>Anlaşmaların</strong> üzerindeki kırmızı sayıya veya zildeki sayıya asla eklenmez: kimseyi beklemez.</p>
+        <p>Her dönem ödendiğinde:</p>
+        <ul>
+            <li><strong>Ödeyen</strong>, <strong>Düzenli takas · Araç Saklama · ay 3</strong> gibi bir Defter satırı ve takasın sohbetinde bir satır alır. Uyarı gelmez: bu sizin kendi otomatik ödeme talimatınızdır.</li>
+            <li><strong>Sağlayıcı</strong>, her ödemede olduğu gibi bir uyarı ve aynı Defter satırını ve sohbet satırını alır: <strong>Marty'den Araç Saklama için 50 Fasulye geldi · 3. ay</strong>.</li>
+        </ul>
+        <h2>Tarihler</h2>
+        <p>Haftalar tam olarak 7 gündür. Bir ay, başladığınız günü ve günün yaklaşık aynı saatini korur; o gün olmayan bir ay kendi son gününü kullanır. 31 Ocak'ta başlayan bir takas yeniden 28 Şubat'ta (artık yılda 29 Şubat'ta), sonra 31 Mart'ta, sonra 30 Nisan'da ödenir. Asla kaymaz: her tarih bir öncekinden değil, başlangıçtan hesaplanır.</p>
+        <h2>Durdurma</h2>
+        <p>İkinizden biri düzenli bir takası istediği zaman durdurabilir. <strong>Durdur…</strong> seçeneğine dokunun; uygulama önce sorar.</p>
+        <ul>
+            <li><strong>Ödeyen</strong>, <strong>Bu ayın ardından durdurulsun mu?</strong> ve <strong>Bu ayın ödemesini yaptın; Rob bunu tutar; başka ödeme yapılmaz.</strong> sözlerini görür.</li>
+            <li><strong>Sağlayıcı</strong>, <strong>Bu ayın ardından durdurulsun mu?</strong> ve <strong>9 Aralık tarihinden sonra sana başka ödeme yapılmayacaktır.</strong> sözlerini görür.</li>
+            <li>Devam etmek için <strong>Durdur</strong>, sürmesini istiyorsanız <strong>Kalsın</strong> seçeneğine dokunun. Web uygulamasında düğmeler <strong>Tamam</strong> ve <strong>Vazgeç</strong> şeklindedir. (Haftalık bir takasta <strong>hafta</strong> yazar.)</li>
+        </ul>
+        <p>Ödenmiş dönem ödenmiş olarak kalır ve takas o dönem bitince sona erer. Kartta <strong>9 Aralık tarihinde durur · bu ay ödendi</strong> yazar ve diğer kişiye haber verilir. Tekrarlanabilir olmayan bir ilan, takas sona erdiğinde yeniden pazara çıkar. Bir ilanı duraklatmak, onun düzenli takaslarını durdurmaz.</p>
+        <h2>Sonraki dönem ödenemediğinde</h2>
+        <p>Bir dönemin ödemesi, dönem başladığında gelir. Ödeyenin bunu ödeyecek alanı yoksa takas <strong>eksik</strong> duruma düşer ve kimse tahminde bulunmak zorunda kalmaz.</p>
+        <p><strong>Ön uyarı.</strong> Birkaç gün önce (bir ay için 3, bir hafta için 1), ödeyenin alanı yetmeyecekse ödeyene bunu söyleyen bir uyarı gelir: <strong>Araç Saklama: 9 Aralık'ta Rob'a 50 Fasulye gidecek ve 30 eksiğin var. O zamana kadar Fasulye kazan veya al, ya da düzenli takası durdur.</strong> Sağlayıcıya bu aşamada hiçbir şey söylenmez. Ödeyenin bakiyesini veya ne kadar eksiği olduğunu hiçbir zaman ödeyenden başkası duymaz.</p>
+        <p><strong>Ek süre.</strong> Dönemin ödemesi gelir ve ödenmezse takasa <strong>yarım dönem</strong> ek süre tanınır: aylık bir takasta yaklaşık 15 gün, haftalık bir takasta 3½ gün. Uygulama son günü belirtir. Ek süre boyunca:</p>
+        <ul>
+            <li>Sunucu her saat yeniden dener.</li>
+            <li><strong>Fasulyeler ödeyene ulaştığı anda</strong>, hangi yolla olursa olsun (bir şey için ödeme, bir hediye, bir iade), dönemin tamamı hemen sağlayıcıya ödenir. Asla parça parça ödenmez ve tarihler aynı kalır.</li>
+            <li>Ödeyenin alanı fasulye gelmeden büyürse, örneğin kredi limiti yükselirse, bunu bir sonraki saatlik deneme öder; bu yüzden bir saate kadar sürebilir.</li>
+            <li><strong>Artık ikinizden biri de durdurabilir</strong> (aşağıya bakın).</li>
+            <li>Hiçbir şey gelmezse ve kimse durdurmazsa takas, ek süre bittiğinde sona erer.</li>
+        </ul>
+        <p><strong>Örnek, bir ay.</strong> Marty, Araç Saklama için Rob'a ayda 50 fasulye öder. İkinci ayın ödemesi 9 Aralık'ta gelir ve Marty'nin 30 fasulye eksiği vardır.</p>
+        <ul>
+            <li>6 Aralık: Marty'ye 30 eksiği olacağı bildirilir. Rob hiçbir şey duymaz.</li>
+            <li>9 Aralık: 50 fasulye ödenemez. İkisine de haber verilir. Marty'nin kartında <strong>⚠️ Bu ayın 50 Fasulyesi ödenemedi · 24 Aralık tarihine kadar 50 gerekiyor, yoksa sona erer</strong> yazar. Rob'un kartında <strong>Bu ay henüz ödenmedi · 24 Aralık tarihine kadar denemeye devam edeceğiz</strong> yazar ve Rob artık takası durdurabilir.</li>
+            <li>Yaklaşık 16 Aralık, yarı yolda: ikisi de bir hatırlatma alır, örneğin <strong>Araç Saklama: 50 Fasulye 7 gün gecikti. 24 Aralık tarihine kadar Fasulye kazan veya al, yoksa sona erer.</strong></li>
+            <li>17 Aralık: biri bir iş için Marty'ye bunu karşılayacak kadar öder. 50 fasulye hemen Rob'a gider ve ikisine de haber verilir: <strong>Araç Saklama: bu ayın 50 Fasulyesi Rob'a gitti.</strong> Sonraki 50 fasulyenin ödemesi yine 9 Ocak'ta gelir.</li>
+            <li>Hiçbir şey gelmeseydi: 23 Aralık'ta ikisine de, 50 fasulye Rob'a ulaşmazsa takasın yarın sona ereceği söylenirdi. 24 Aralık'ta sona ererdi. Marty'ye <strong>Araç Saklama sona erdi: bu ayın Fasulyeleri ödenemedi. Başka bir şey alınmayacaktır. Bunu Rob ile konuş.</strong> denirdi. Rob'a <strong>Marty'nin Araç Saklama takası sona erdi: bu ayın Fasulyeleri ödenemedi. 9 Aralık tarihinden beri geçen günler için uygulama üzerinden borç yoktur.</strong> denirdi.</li>
+        </ul>
+        <p><strong>Örnek, bir hafta.</strong> Ana, her hafta arabayla bir yere götürülmek için Sam'e haftada 20 fasulye öder; ödeme her pazartesi gelir. Ek süre 3½ gündür, bu yüzden pazartesi ödenmeyen bir haftanın yaklaşık perşembeye kadar süresi vardır. Haftalık bir takasta yarı yol hatırlatması yoktur, çünkü yarın sona ereceğini söyleyen bildirimden yalnızca 18 saat önce gelirdi. Gerisi aynıdır: bir gün önce ön uyarı, pazartesi ikisine de haber, fasulyeler geldiği anda ödeme ve çarşamba günü, 20 fasulye gelmezse takasın sona ereceğinin ikisine de söylenmesi.</p>
+        <h2>Eksikken: Hemen dur</h2>
+        <p>Eksik bir takasta iki karttaki düğme de <strong>Hemen dur</strong> olur; sağlayıcı için olduğu gibi ödeyen için de.</p>
+        <ul>
+            <li><strong>Ödeyen</strong>, <strong>Şimdi durdurulsun mu?</strong> ve <strong>Şimdi sona eriyor. Bu ayın 50 Fasulyesi ödenmedi ve ödenmeyecek; 9 Aralık tarihinden beri geçen günler için uygulama üzerinden borç yoktur. Bunu Rob ile konuş.</strong> sözlerini görür.</li>
+            <li><strong>Sağlayıcı</strong>, <strong>Şimdi durdurulsun mu?</strong> ve <strong>Şimdi sona eriyor. Bu ayın 50 Fasulyesi gelmeyecek; 9 Aralık tarihinden beri geçen günler için uygulama üzerinden borç yoktur.</strong> sözlerini görür.</li>
+            <li><strong>Durdur</strong> takası hemen sona erdirir. O dönem için ne şimdi ne de daha sonra bir şey ödenir ve Defter bunun için hiçbir şey göstermez. Diğer kişiye şuna benzer sözlerle haber verilir: <strong>Marty, Araç Saklama takasını durdurdu. Bu ayın 50 Fasulyesi ödenmedi; 9 Aralık tarihinden beri geçen günler için uygulama üzerinden borç yoktur.</strong></li>
+            <li><strong>Kalsın</strong> takasın sürmesini sağlar.</li>
+            <li>Web uygulamasında düğmeler <strong>Tamam</strong> ve <strong>Vazgeç</strong> şeklindedir.</li>
+        </ul>
+        <p><strong>&quot;Uygulama üzerinden borç yoktur&quot;</strong>, BeanPool'un ödenmemiş günler için hesap tutmadığı anlamına gelir. Rob arabayı o ayın iki haftası boyunca sakladıysa ve ikiniz bir borç olduğunu düşünüyorsanız, bunu aranızda halledin. Uygulama bunu saymaz ve içindeki hiçbir şey bunu tahsil edemez.</p>
+        <h2>Nerede görürsünüz</h2>
+        <p>Eksik bir takas ödeyen için bir adımdır, bu yüzden eksik kaldığı sürece:</p>
+        <ul>
+            <li>Zilin (<strong>Bildirimler</strong>) en üstündeki <strong>Sana ihtiyacı var</strong> altında ve Ana Sayfa'daki <strong>Sana ihtiyacı var</strong> kartında ödeyenin bir satırı olur: <strong>Araç Saklama: 50 Fasulye 3 gün gecikti · 24 Aralık tarihine kadar</strong>. Satır kehribar rengindedir ve sayıya dahil edilir. Ödeme günü geldiğinde <strong>bugün vadesi doluyor</strong> yazar.</li>
+            <li>Sağlayıcının da bir satırı olur: <strong>Marty'nin Araç Saklama için 50 Fasulyesi: 3 gün gecikti · 24 Aralık tarihine kadar deneriz · şimdi durdurabilirsin</strong>. Listelenir ama sayıya dahil edilmez, çünkü bu onların adımı değildir.</li>
+            <li>Satır, gün sayısını her gün kendiliğinden günceller. <strong>✕</strong> ve <strong>Tümünü temizle</strong> onu kaldırmaz. Dönem ödendiğinde ya da takas durdurulduğunda veya sona erdiğinde kendiliğinden gider. Takası açmak için satıra dokunun.</li>
+            <li>Yukarıdaki her uyarı, zilde <strong>Sana ihtiyacı var</strong> altında bir duyuru olarak da saklanır. Bunları temizleyebilirsiniz ve 7 gün sonra kendiliğinden giderler. Kilit ekranınızda bir uyarı yalnızca <strong>Takaslarından biriyle ilgili haber var.</strong> der. Ayrıntılar zildedir. &quot;Bildirimler&quot; bölümüne bakın.</li>
+        </ul>
+        <h2>Sıkışık bir hafta: bir dönem için daha az ödeme</h2>
+        <p>Düzenli bir takasın bir haftası veya ayı, fiyatından daha az tutabilir: 0 fasulyeden başlayarak. Sağlayıcı bunu tek başına düşürebilir. Ödeyen bunu isteyebilir; sağlayıcı evet veya hayır der. Her zaman tek seferde bir dönemdir: sıradaki dönem ya da takas eksikken ödenemeyen dönem. Asla zaten ödenmiş bir dönem olmaz; durdurulmakta olan veya son dönemine ulaşmış bir takasta da olmaz. Sonraki dönem kendiliğinden yeniden tam fiyata döner.</p>
+        <p>Düşürülen bir dönem uygulamada <strong>tamamen ödenmiş sayılır</strong>. Tarihler değişmez, takas devam eder ve o dönem için uygulama üzerinden başka borç kalmaz. O dönem için ikinizin anlaştığı başka her şey aranızdadır: BeanPool bunun kaydını tutmaz.</p>
+        <p><strong>Sağlayıcı düşürür.</strong></p>
+        <ul>
+            <li>İlanın üzerinde <strong>Gelecek ayı düşür…</strong> seçeneğine dokunun (takas eksikken <strong>Bu ayı düşür…</strong>; haftalık bir takasta <strong>hafta</strong>).</li>
+            <li>Açılan <strong>Gelecek ay düşürülsün mü?</strong> paneli, şu anki tutarın yarısını sunar, örneğin <strong>25 Fasulye (yarısı)</strong>, ardından <strong>0 Fasulye</strong> ve <strong>Başka bir miktar</strong>. Panelde şu yazar: <strong>Marty, 9 Aralık başlangıçlı ay için 50 Fasulye yerine bunu öder ve o ay burada tamamen ödenmiş sayılır. Bunu tekrar düşürebilirsin, geri yükseltemezsin. Ondan sonraki ay yine 50 Fasulyedir.</strong></li>
+            <li><strong>25 fasulyeye düşür</strong> veya <strong>Vazgeç</strong> seçeneğine dokunun. Hemen geçerli olur.</li>
+            <li>Ödeyene bir uyarı, zilde bir duyuru ve takasın sohbetinde bir satır gelir: <strong>Rob, Araç Saklama için 9 Aralık başlangıçlı ayı 25 Fasulyeye düşürdü. Burada tamamen ödenmiş sayılır.</strong></li>
+        </ul>
+        <p><strong>Ödeyen ister.</strong></p>
+        <ul>
+            <li>İlanın üzerinde <strong>Gelecek ay daha az ödemek için sor…</strong> seçeneğine dokunun (takas eksikken <strong>…bu ay…</strong>).</li>
+            <li>Açılan <strong>Daha az ödemek için sorulsun mu?</strong> panelinde <strong>Araç Saklama · 9 Aralık başlangıçlı ay · 50 Fasulye</strong> yazar ve aynı seçenekler bulunur. Panelde şu yazar: <strong>Rob evet demelidir. O zamana kadar hiçbir şey değişmez: elinde varsa 9 Aralık tarihinde tam 50 Fasulye gider.</strong> (Takas eksikken: <strong>…24 Aralık tarihine kadar tam 50 Fasulye için denemeye devam ederiz.</strong>) Ve: <strong>Rob evet derse, o ay burada tamamen ödenmiş sayılır. İkinizin anlaştığı başka her şey aranızdadır; BeanPool bunun kaydını tutmaz.</strong></li>
+            <li><strong>Rob'a sor</strong> veya <strong>Vazgeç</strong> seçeneğine dokunun. Bundan sonra kartınızda <strong>9 Aralık başlangıçlı ay için 25 Fasulye ödemeyi istedin · Rob bekleniyor</strong> yazar, yanında da <strong>Geri al</strong> bulunur.</li>
+            <li>Aynı anda yalnızca bir istek bekleyebilir ve bir dönem için en fazla 3 kez isteyebilirsiniz. Üçüncüden sonra bağlantı bir sonraki döneme kadar kaybolur.</li>
+        </ul>
+        <p><strong>Sağlayıcı yanıtlar.</strong> Sağlayıcıya bir uyarı ve <strong>Sana ihtiyacı var</strong> altında kehribar renkli ve sayıya dahil edilen bir satır gelir, çünkü bu onun adımıdır: <strong>Marty, Araç Saklama için 9 Aralık başlangıçlı ayda 50 yerine 25 Fasulye ödemek istiyor.</strong> Kartında <strong>⚠️ Marty, 9 Aralık başlangıçlı ay için 25 Fasulye ödemek istiyor</strong> yazar, yanında da <strong>Yanıtla</strong> bulunur. Panelde <strong>50 yerine 25 Fasulye</strong> ve <strong>Evet dersen, o ay burada tamamen ödenmiş sayılır: bunun için uygulama üzerinden başka borç kalmaz. Ondan sonraki ay yine 50 Fasulyedir.</strong> yazar.</p>
+        <ul>
+            <li><strong>Evet, 25 Fasulye</strong>: ödeyene bir uyarı, bir duyuru ve bir sohbet satırı gelir: <strong>Rob evet dedi: Araç Saklama için 9 Aralık başlangıçlı ay 50 yerine 25 Fasulye oldu. Burada tamamen ödenmiş sayılır.</strong></li>
+            <li><strong>Hayır, 50 kalsın</strong>: ödeyene bir uyarı ve bir duyuru gelir: <strong>Rob hayır dedi: Araç Saklama için 9 Aralık başlangıçlı ay 50 Fasulye olarak kalır.</strong> Sohbete hiçbir şey yazılmaz.</li>
+            <li>Bir istek beklerken sağlayıcı tek başına düşürmek yerine isteği yanıtlar. Yanıttan sonra dönemi yeniden düşürebilir.</li>
+            <li>Hiçbir şey dememek evet demek değildir. Dönemin ödemesi geldiğinde her zamanki gibi tam fiyat denenir. Ödenirse istek kapanır. Ödenemezse istek ek süre boyunca açık kalır ve sağlayıcı hâlâ evet diyebilir. Yanıtlanmadan kapanan bir istek ödeyene uyarı göndermeden zilde bir duyuru bırakır: <strong>9 Aralık başlangıçlı ay için daha az ödeme isteğin zamanında yanıtlanmadı.</strong> Takası durdurmak, açık bir isteği hiçbir şey söylemeden kapatır.</li>
+        </ul>
+        <p><strong>Düşürülen bir dönemin etkisi.</strong></p>
+        <ul>
+            <li>Diğerleri gibi başında ödenir, ama daha düşük tutarla; birkaç gün önceki ön uyarı da daha düşük tutarı kullanır. %1,5 ücret bu tutardan düşülür. Defter satırında <strong>Düzenli takas · Araç Saklama · 2. ay · anlaşma gereği 50 yerine 25 Fasulye</strong> yazar; Anlaşmaların içindeki <strong>Geçmiş</strong> bölümünde takasın satırında da aynısı yazar.</li>
+            <li>0'da hiçbir şey hareket etmez: Defter satırı da ücret de olmaz. <strong>Geçmiş</strong> bölümünde <strong>Düzenli takas · Araç Saklama · 2. ay · anlaşma gereği 50 yerine 0 Fasulye</strong> yazar.</li>
+            <li>Kartlar bunu belirtir. Ödeme gelmeden önce ödeyen <strong>…· gelecek ay anlaşma gereği 25 Fasulye, 9 Aralık tarihinde</strong> sözlerini okur. Ödendikten sonra: <strong>Bu ayın 25 Fasulyesi 9 Aralık'ta Rob'a gitti (anlaşma gereği 50 değil) · sonraki 50 Fasulye 9 Ocak'ta gider</strong>; sağlayıcı ise <strong>Marty'nin düzenli takası · ayda 50 Fasulye · bu ay için 9 Aralık'ta ödendi: anlaşma gereği 25 · sonraki 50, 9 Ocak'ta</strong> sözlerini okur. 0'da: <strong>Bu ay anlaşma gereği 0 Fasulye · sonraki 50 Fasulye 9 Ocak'ta gider</strong>.</li>
+            <li><strong>Ek süre içinde</strong> bir düşürme veya bir evet, ödeyenin alanı yetiyorsa daha düşük tutarı hemen öder; 0'da dönem doğrudan ödenmiş olur. Alan yetmiyorsa takas, aynı son günle, daha düşük tutarda eksik kalır. O andan itibaren hatırlatmalar, <strong>Sana ihtiyacı var</strong> satırları ve gelmesi gereken tutar hep daha düşük tutarı kullanır. Bir istek hâlâ yanıt beklerken ödeyene ulaşan fasulyeler, her zamanki gibi tam fiyatı hemen öder.</li>
+            <li>Düşürülen bir dönem yeniden düşürülebilir, asla geri yükseltilemez.</li>
+            <li>Bir istek beklerken satırı <strong>Anlaşmaların</strong> içindeki takas kartında da görünür. <strong>Yanıtla</strong> ve <strong>Geri al</strong> düğmelerinin bulunduğu ilanı açmak için karta dokunun.</li>
+        </ul>
+        <p>Düşürmek daha az fasulye aktarır; asla fasulye yaratmaz. Burada hiçbir şey fasulye satın almaz veya satmaz.</p>
+        <h2>Başka nasıl sona erer</h2>
+        <ul>
+            <li><strong>Sayı dolar.</strong> Son dönem ödendiğinde size haber verilir ve takas o dönemin bittiği gün sona erer: <strong>Araç Saklama: bu düzenli takasın son ayı ödendi. 9 Haziran tarihinde sona erer.</strong></li>
+            <li><strong>İlanı paylaşan kişi ilanı kaldırır.</strong> Zaten ödenmiş dönem ödenmiş kalır ve takas o dönem bitince sona erer. Eksik bir takasta hemen sona erer. Diğer kişiye haber verilir.</li>
+            <li><strong>Bir yönetici ilanı kaldırır.</strong> Takas hemen sona erer ve ikisine de haber verilir. Zaten ödenmiş dönemler ödenmiş kalır.</li>
+            <li><strong>İkinizden biri hesabını siler veya topluluktan çıkarılır.</strong> Takas hemen sona erer.</li>
+            <li><strong>Sunucu kapalıydı.</strong> Kısa bir süre kapalı kalırsa dönem, sunucu geri geldiğinde tarihler değişmeden ödenir. Ödeyecek kimse olmadan koca bir hafta veya ay geçerse o dönem için hiçbir şey ödenmez ve takas sona erer. İkisine de haber verilir: <strong>Bu topluluğun sunucusu tam bir dönemden daha uzun süre kapalı kaldı, bu yüzden Araç Saklama için düzenli takas sona erdi ve bunun için ödeme yapılmadı. Birbirinizle konuşun ve ikiniz de isterseniz yeniden başlatın.</strong></li>
+            <li><strong>Devam edemez.</strong> Artık bir şey buna izin vermiyorsa takas sona erer ve ikisine de haber verilir: <strong>Araç Saklama için düzenli takas devam edemiyor, bu yüzden sona erdi. Başka ödeme yapılmayacaktır.</strong></li>
+        </ul>
+        <h2>Haftalık veya aylık fiyatlandırma</h2>
+        <p>Haftalık veya aylık bir fiyat paylaşmadan önce ödeyenin gerçekte ne kadar fasulye kazanabileceğini hesaplayın. Kabaca bir ölçü, birinin zamanının saati başına 40 fasulyedir.</p>
+        <ul>
+            <li><strong>Haftada 200 fasulye, yaklaşık 5 saatlik çalışma demektir</strong>; ödeyen bunu takas sürdüğü müddetçe her hafta diğer üyelere satmak zorundadır: yılda 10.400 fasulye. Kendi satışlarındaki %1,5 ücretten sonra elinde 200 kalması için yaklaşık 203 satması gerekir.</li>
+            <li><strong>Bir kredi limiti birkaç haftayı yalnızca bir kez karşılar.</strong> Bir gelir değildir: ondan harcanan fasulyeler geri kazanılana kadar gitmiştir. Yalnızca açık kısım sayılır ve ilk haftayı veya ayı ödeyemediği sürece <strong>Kabul et</strong> soluk görünür. Birinin ödeyene verdiği kredi, ödeyenin ilk Teklifiyle açılır. Ödeyenin kazandığı kısım yayındaki Teklifleriyle açılır: yayındaki bir Teklif bunun ilk 200 kısmını açar, bu da haftada 200'den bir haftadır. Teyit edilmiş bir üyenin bilinen tabanı, topluluğunuz başka bir miktar seçmedikçe 1.000 fasulye, beş haftadır. En derin limit, topluluğunuz daha fazlasını seçmedikçe 2.000 fasulye, on haftadır. &quot;Kredi limitiniz&quot; bölümüne bakın.</li>
+            <li><strong>Tek bir kişiye ödeme yapmak az kredi oluşturur.</strong> Herhangi bir kişiyle yapılan takas, güvene yalnızca 500 fasulyeye kadar sayılır. &quot;500 fasulye ortak limiti&quot; bölümüne bakın.</li>
+            <li><strong>Sağlayıcının da bunu harcaması gerekir.</strong> Haftada 200'de sağlayıcı 197 alır (3'ü Ortak Alana gider); bu, toplulukta harcanacak yılda 10.000 fasulyeden fazlasıdır. 200'ün üzerinde tutulan fasulyeler, üzerindeki kısım için aylık dolaşım ücreti öder. &quot;Dolaşım ücreti&quot; bölümüne bakın.</li>
+        </ul>
+        <p>Bu yüzden ilana sizin harcayabileceğiniz ve ödeyenin gerçekten kazanabileceği fasulyeyi yazın, örneğin haftada 50 veya 100, ve gerisini BeanPool dışında aranızda halledin. Bunu açıklamada kendi sözlerinizle belirtin. Bir dönemi düşürmeyi her hafta için değil, ara sıra gelen kötü haftalar için saklayın: bu tek bir haftayı düzeltir; takası hafta hafta yürüten yalnızca ilandaki fiyattır.</p>
+        <p>BeanPool yalnızca fasulye taşır. Burada hiçbir şey fasulye satın almaz, satmaz veya parayı fasulyeye çevirmez.</p>
+        <h2>Bilmekte fayda var</h2>
+        <ul>
+            <li><strong>Tatil Modu.</strong> Ödeyen, kendisine ait bir düzenli takas sürerken Tatil Modunu açamaz. Uygulama <strong>Önce Araç Saklama için düzenli takasını durdur.</strong> der. Sağlayıcı ise kendi takasları sürerken uzaklaşabilir.</li>
+            <li><strong>Girişimler.</strong> Düzenli bir takas, kendisini ödeyen girişimin bir sorumlusuna ödeme yapamaz. Bunun yerine her işi ayrı bir takas olarak ödeyin.</li>
+            <li><strong>Değerlendirmeler.</strong> Düzenli bir takas her ay bir değil, ilk döneminde tek bir değerlendirme ister.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="a-deal-step-by-step.html"><strong>Adım adım bir takas</strong><span>Teklif ve İhtiyaç için sormaktan ödeme almaya kadar tüm aşamalar ve değerlendirme bırakma.</span></a></li>
+            <li><a href="my-deals.html"><strong>Anlaşmaların</strong><span>Dahil olduğunuz her takas, yayındaki her ilanınız ve geçmiş takaslarınız için tek bir yer.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Takasta sorun çıktığında</strong><span>Bir takası iptal etme ve anlaşmazlık durumunda neler olacağı.</span></a></li>
+            <li><a href="posting.html"><strong>Teklif veya İhtiyaç paylaşma</strong><span>Başkaları için vereceğiniz ya da yapacağınız bir şeyi veya aradığınız bir şeyi paylaşın.</span></a></li>
+            <li><a href="credit-line.html"><strong>Kredi limitiniz</strong><span>Sıfırın ne kadar altına inebileceğiniz ve bu limitin nasıl büyüdüğü.</span></a></li>
+            <li><a href="holiday-mode.html"><strong>Tatil Modu</strong><span>Tatil Modu siz uzaktayken Tekliflerinizi gizler ve yeni talepleri duraklatır.</span></a></li>
+            <li><a href="notifications.html"><strong>Bildirimler</strong><span>Hangi uyarıların telefonunuza veya tarayıcınıza ulaşacağını ve etkinliklerin ne zaman hatırlatılacağını seçin.</span></a></li>
+            <li><a href="bills.html"><strong>Ödeme isteği</strong><span>Birinden size bir şey karşılığında fasulye ödemesini istemek. Ödeme isteği kendiliğinden ödenmez; ödeyip ödemeyeceğine karşı taraf karar verir. Şimdilik bir ödeme isteği bir davetle birlikte gidebilir.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

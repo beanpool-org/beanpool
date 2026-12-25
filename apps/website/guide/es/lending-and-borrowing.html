@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/es by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestar y pedir prestado — BeanPool members' guide</title>
+    <meta name="description" content="El Cobertizo de herramientas guarda lo que tienes y podrías prestar, y quién lo tiene. Publica una cosa en el Mercado, préstala fuera de BeanPool y mira qué está prestado.">
+    <link rel="canonical" href="https://beanpool.org/guide/es/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Prestar y pedir prestado — BeanPool members' guide">
+    <meta property="og:description" content="El Cobertizo de herramientas guarda lo que tienes y podrías prestar, y quién lo tiene. Publica una cosa en el Mercado, préstala fuera de BeanPool y mira qué está prestado.">
+    <meta property="og:url" content="https://beanpool.org/guide/es/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercado</a></p>
+        <h1>Prestar y pedir prestado</h1>
+        <p class="lede">El Cobertizo de herramientas guarda lo que tienes y podrías prestar, y quién lo tiene. Publica una cosa en el Mercado, préstala fuera de BeanPool y mira qué está prestado.</p>
+        <h2>Abrir el Cobertizo de herramientas</h2>
+        <p>Abre la pestaña <strong>Bienes comunes</strong>, toca <strong>Herramientas</strong> y luego <strong>Cobertizo de herramientas</strong>. Si pusiste el Cobertizo de herramientas en tu Inicio, su tarjeta también lo abre.</p>
+        <p>La primera vez, te pregunta cómo empiezas. <strong>Ya hago esto</strong> entra directamente. <strong>Estoy comenzando</strong> muestra algunos ejemplos y enlaza a esta página.</p>
+        <h2>Tus cosas</h2>
+        <p>Toca <strong>Añadir una cosa</strong>. Ponle un nombre. Lo demás depende de ti: una foto, una categoría, su estado, cuánto vale si se pierde o se rompe, cómo la prestas, el préstamo más largo en días y una nota que solo ves tú.</p>
+        <ul>
+            <li>La foto se queda en tu teléfono (en la app web, en este navegador). Solo va al Mercado con una publicación que tú publiques.</li>
+            <li><strong>Si se pierde o se rompe</strong> va con tus propias palabras y en tu moneda, como &quot;$120&quot; u &quot;otro igual&quot;. Se resuelve entre tú y quien la pide prestada. BeanPool nunca lo retiene ni lo cobra.</li>
+            <li><strong>Tu propia nota</strong> es para ti: dónde se guarda, un número de serie.</li>
+        </ul>
+        <p>La lista muestra primero tus cosas más nuevas, cada una con dónde está: <strong>En tu estante</strong>, <strong>En tu tienda</strong>, <strong>Prestado</strong> o <strong>Con</strong> la persona a quien se la prestaste. <strong>Todos</strong>, <strong>En tu tienda</strong>, <strong>Prestadas</strong> y <strong>En tu estante</strong> acotan la lista.</p>
+        <p>El Cobertizo de herramientas tiene espacio para algunos cientos de cosas. Cuenta el espacio que ocupan, no cuántas son, así que las notas y condiciones largas ocupan más. Bajo <strong>Añadir una cosa</strong> indica aproximadamente cuántas más caben, según las cosas que tienes. Cuando está lleno, lo indica y no guarda nada nuevo hasta que elimines algo o acortes algunas notas. Eliminar una cosa libera todo el espacio que ocupaba. Un servidor de comunidad que aún no se ha actualizado guarda la mitad, y mientras la copia en tu servidor está activada, el Cobertizo de herramientas cuenta el espacio según ese límite. Si activas la copia con más de lo que ese servidor guarda, no cambia nada: te indica aproximadamente cuántas cosas eliminar primero. O deja la copia desactivada, y tus cosas se quedan en tu teléfono (en la app web, en este navegador) con todo su espacio.</p>
+        <h2>Prestarla a través de BeanPool</h2>
+        <p>Abre una cosa y toca <strong>Publicar en tu tienda</strong>. En el teléfono, elige primero una tarifa: <strong>Gratis</strong>, <strong>Frijoles por día</strong>, <strong>Frijoles por semana</strong> o <strong>Una cantidad fija de frijoles</strong> (donde los frijoles están desactivados, es gratis), y luego toca <strong>Continuar para publicar</strong>. <strong>Poner esto en tu tienda</strong> está marcado allí, a menos que tu tienda esté cerrada por ahora (consulta &quot;Tu tienda&quot;). El formulario de Oferta se abre con el nombre, la foto y la forma de prestar de la cosa. Revísalo y toca <strong>Publicar</strong>. No se publica nada antes de eso, y si tu comunidad pide primero una foto de perfil, el formulario lo indica.</p>
+        <p>Luego abre la cosa otra vez, toca <strong>Vincúlala con tu Oferta</strong> y elige la Oferta que publicaste. Ahora el Cobertizo de herramientas sabe que está en tu tienda.</p>
+        <p>Donde la guía de precios de tu comunidad tiene algo parecido, la cosa indica lo que la guía sugiere por día o por semana. Gratis también está bien.</p>
+        <p>Quien quiera pedirla prestada la solicita a través de la Oferta, como con cualquier Oferta, y ustedes lo acuerdan en el trato (consulta &quot;Un trato paso a paso&quot;). Su copia de la Oferta dice <strong>Pediste que te lo presten · no se retiene nada hasta que</strong> tu nombre <strong>diga que sí</strong>, y su tarjeta en el Mercado dice <strong>✋ PEDIDO</strong>. Mientras está prestada, la cosa dice <strong>Prestado</strong>, tu Oferta muestra el préstamo en <strong>Tratos en curso</strong>, y cualquier otra persona que la abra lee <strong>Otra persona lo ha tomado por ahora.</strong> Cuando el trato termina, su Oferta también termina, así que la cosa dice <strong>Su Oferta ya no está en el Mercado</strong>. Toca <strong>Publícala de nuevo</strong> para publicar una nueva, u <strong>Olvidarlo</strong> para dejarla en tu estante.</p>
+        <p><strong>Sacar de tu tienda</strong> pausa su Oferta. <strong>Volver a poner en tu tienda</strong> vuelve a poner la misma Oferta en el Mercado.</p>
+        <p>Una cosa que sacaste de tu tienda puede tener su Oferta de nuevo en el Mercado sin pasar por el Cobertizo de herramientas: la volviste a publicar en el propio Mercado, o reabriste una tienda que la tenía guardada. La cosa dice entonces <strong>Su Oferta vuelve a estar en el Mercado</strong>: toca <strong>Volver a poner en tu tienda</strong> y el Cobertizo de herramientas también la muestra en tu tienda. Si alguien la pide prestada mientras tanto, dice <strong>Prestado</strong> y aparece en <strong>Préstamos</strong>.</p>
+        <p>Si tu tienda está cerrada por ahora, nada vuelve a ella hasta que la reabras: <strong>Volver a poner en tu tienda</strong> lo indica y no cambia nada. <strong>Sacar de tu tienda</strong> no aparece mientras está cerrada. Una cosa que prestas fuera de BeanPool o que eliminas mientras está cerrada mantiene su Oferta fuera del Mercado cuando la reabres, y lo mismo pasa con una que sacaste antes de cerrarla.</p>
+        <h2>Prestarla fuera de BeanPool</h2>
+        <p>Toca <strong>Prestada a alguien fuera de BeanPool</strong>. Escribe quién la tiene y cuándo debería volver: en 3, 7, 14 o 30 días, o sin fecha. Si está en tu tienda, su Oferta se pausa mientras está fuera.</p>
+        <p>Cuando vuelve a casa, toca <strong>Ya volvió</strong>. Si estaba en tu tienda, su Oferta vuelve al Mercado. Si tu tienda está cerrada por ahora, la cosa vuelve a casa fuera de tu tienda: toca <strong>Volver a poner en tu tienda</strong> cuando la reabras.</p>
+        <p>En el teléfono, el Cobertizo de herramientas te recuerda cuando algo que prestaste fuera de BeanPool debe volver. Puedes desactivarlo en los <strong>Ajustes</strong> del Cobertizo de herramientas (el <strong>…</strong> de arriba).</p>
+        <h2>Préstamos</h2>
+        <p><strong>Préstamos</strong> muestra todo lo tuyo que está prestado, o que alguien pidió prestado, con lo vencido primero. Toca uno para abrirlo.</p>
+        <h2>Dónde se guarda</h2>
+        <p>El Cobertizo de herramientas se guarda en tu teléfono (en la app web, en este navegador), con una copia privada en el servidor de tu comunidad que solo tú puedes leer a través de la app. Como todo lo que hay en ese servidor, quien lo opera podría leerla. Puedes desactivar la copia en los <strong>Ajustes</strong> del Cobertizo de herramientas, y <strong>Eliminar mis datos</strong> allí borra todo lo que contiene.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Publicar Oferta o Necesidad</strong><span>Publica algo que darás o harás por otros, o algo que estás buscando.</span></a></li>
+            <li><a href="your-shop.html"><strong>Tu tienda</strong><span>Un escaparate en tu propia cuenta, para las Ofertas que elijas, bajo un solo nombre.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Un trato paso a paso</strong><span>Desde consultar hasta recibir el pago, para una Oferta y una Necesidad, y dejar una reseña.</span></a></li>
+            <li><a href="my-deals.html"><strong>Tus tratos</strong><span>Un solo lugar para cada trato en curso, cada publicación activa y tus tratos pasados.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Si un trato sale mal</strong><span>Cancelar un trato y qué ocurre si no logran ponerse de acuerdo.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

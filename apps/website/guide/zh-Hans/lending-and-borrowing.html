@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hans by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>借出与借入 — BeanPool members' guide</title>
+    <meta name="description" content="工具棚记录你拥有、可能借出的东西，以及现在在谁手上。在市集上架物品、在 BeanPool 之外借出，并查看借出了什么。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hans/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="借出与借入 — BeanPool members' guide">
+    <meta property="og:description" content="工具棚记录你拥有、可能借出的东西，以及现在在谁手上。在市集上架物品、在 BeanPool 之外借出，并查看借出了什么。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hans/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">市集</a></p>
+        <h1>借出与借入</h1>
+        <p class="lede">工具棚记录你拥有、可能借出的东西，以及现在在谁手上。在市集上架物品、在 BeanPool 之外借出，并查看借出了什么。</p>
+        <h2>打开工具棚</h2>
+        <p>打开<strong>公共资金池</strong>标签页，点按<strong>工具借用</strong>，然后点按<strong>工具棚</strong>。如果你把工具棚放到了首页，点按它的卡片也能打开。</p>
+        <p>第一次打开时，它会询问你从哪里开始。<strong>我已经在做</strong>会直接进入。<strong>我刚刚开始</strong>会显示几个示例，并链接到本页。</p>
+        <h2>你的物品</h2>
+        <p>点按<strong>添加物品</strong>。给它起个名字。其余的由你决定：照片、分类、状况、丢失或损坏时的价值、你的出借方式、最长借期（天数），以及一条只有你能看到的备注。</p>
+        <ul>
+            <li>照片保留在你的手机上（在 Web 应用中，保留在此浏览器中）。只有随你发布的帖子，它才会进入市集。</li>
+            <li><strong>如果丢失或损坏</strong>由你用自己的话和金额填写，例如“$120”或“以同类物品赔偿”。这由你与借用人之间自行解决。BeanPool 绝不会代为保管或收取这笔赔偿。</li>
+            <li><strong>你自己的备注</strong>只给你自己看：例如存放位置、序列号。</li>
+        </ul>
+        <p>列表会先显示你最新的物品，每件都标明所在位置：<strong>在你的架子上</strong>、<strong>在你的店铺里</strong>、<strong>已借出</strong>，或<strong>交易方</strong>加上你借给的那个人。<strong>全部</strong>、<strong>在你的店铺里</strong>、<strong>已借出</strong>和<strong>在你的架子上</strong>可以筛选列表。</p>
+        <p>工具棚可以容纳几百件物品。它计算的是物品占用的空间，而不是件数，所以较长的备注和条款会占用更多空间。在<strong>添加物品</strong>下方，它会根据你现有的物品，显示大约还能放下多少件。满了时，它会告诉你，并且在你删除某些物品或缩短一些备注之前，不会保存任何新内容。删除一件物品会归还它占用的全部空间。尚未更新的社区服务器只能保存一半的量；当你服务器上的副本开启时，工具棚会按这个上限计算空间。如果你在物品超过该服务器容量时开启副本，什么都不会改变：它会告诉你大约需要先删除多少件物品。或者保持副本关闭，你的物品会连同全部空间保留在你的手机上（在 Web 应用中，保留在此浏览器中）。</p>
+        <h2>通过 BeanPool 出借</h2>
+        <p>打开一件物品，点按<strong>上架到你的店铺</strong>。在手机上，先选择费用：<strong>免费</strong>、<strong>每天豆子数</strong>、<strong>每周豆子数</strong>或<strong>固定数量的豆子</strong>（在关闭豆子的社区中则为免费），然后点按<strong>继续发布</strong>。那里会勾选<strong>把这个放进你的店铺</strong>，除非你的店铺暂时关闭（参见“你的店铺”）。“提供”表单会打开，并填好物品的名称、照片和出借方式。检查后点按<strong>发布</strong>。在此之前不会发布任何内容；如果你的社区要求先设置个人资料照片，表单会告诉你。</p>
+        <p>然后再次打开该物品，点按<strong>把它关联到你的提供</strong>，并选择你发布的那条“提供”。现在工具棚就知道它在你的店铺里了。</p>
+        <p>如果你所在社区的价格指南中有类似的物品，该物品会显示指南建议的每天或每周价格。免费也完全可以。</p>
+        <p>想借用的人会像对待任何“提供”一样，通过该“提供”提出申请，你们在交易中商定（参见“交易步骤详解”）。对方看到的那条“提供”会显示<strong>你申请了借用 · 在</strong>你的名字<strong>同意之前不会托管任何东西</strong>，它在市集中的卡片显示 <strong>✋ 已申请</strong>。物品借出期间，它会显示<strong>已借出</strong>，你的“提供”会在<strong>进行中的交易</strong>下列出这笔借用，其他打开它的人会看到<strong>暂时已被别人接下。</strong> 交易完成后，它的“提供”也随之结束，因此物品会显示<strong>它的提供已从市集中消失</strong>。点按<strong>再次上架</strong>可发布一条新的，或点按<strong>放弃</strong>将它留在你的架子上。</p>
+        <p><strong>从你的店铺下架</strong>会暂停它的“提供”。<strong>放回你的店铺</strong>会把同一条“提供”重新放回市集。</p>
+        <p>从你的店铺下架的物品，其“提供”也可能不经工具棚就回到市集：你在市集中直接把它重新上架，或者你重新开放了保留着它的店铺。这时物品会显示<strong>它的提供已重新在市集中上架</strong>：点按<strong>放回你的店铺</strong>，工具棚也会将它显示在你的店铺里。如果在此期间有人借用了它，它会显示<strong>已借出</strong>，并出现在<strong>借出</strong>中。</p>
+        <p>如果你的店铺暂时关闭，在你重新开放之前，任何东西都不会放回其中：<strong>放回你的店铺</strong>会告诉你这一点，并且不做任何更改。店铺关闭期间没有<strong>从你的店铺下架</strong>。在店铺关闭期间你在 BeanPool 之外出借或删除的物品，在你重新开放时，其“提供”不会回到市集；你在关闭之前就已下架的物品也是如此。</p>
+        <h2>在 BeanPool 之外出借</h2>
+        <p>点按<strong>借给了 BeanPool 之外的人</strong>。写下谁拿着它，以及应在何时归还：3、7、14 或 30 天后，或不设日期。如果它在你的店铺里，它不在期间其“提供”会暂停。</p>
+        <p>物品回来后，点按<strong>已归还</strong>。如果它原本在你的店铺里，它的“提供”会回到市集。如果你的店铺暂时关闭，物品回来后则处于从你的店铺下架的状态：重新开放后点按<strong>放回你的店铺</strong>。</p>
+        <p>在手机上，当在 BeanPool 之外借出的物品到期应归还时，工具棚会提醒你。你可以在工具棚的<strong>设置</strong>（顶部的 <strong>…</strong>）中关闭此提醒。</p>
+        <h2>借出</h2>
+        <p><strong>借出</strong>会列出你所有已借出的物品，或有人申请借用的物品，逾期的排在最前。点按一项即可打开。</p>
+        <h2>保存在哪里</h2>
+        <p>工具棚保存在你的手机上（在 Web 应用中，保存在此浏览器中），并在你所在社区的服务器上有一份私密副本，只有你能通过应用读取。与该服务器上的所有内容一样，服务器的运营者也可以读取。你可以在工具棚的<strong>设置</strong>中关闭该副本，那里的<strong>移除我的数据</strong>会删除其中的所有内容。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>发布提供或需求</strong><span>发布你愿意为他人提供或去做的事，或者你正在寻找的东西。</span></a></li>
+            <li><a href="your-shop.html"><strong>你的店铺</strong><span>你自己账户上的一扇门面窗口，用来展示你选择的提供，集中在同一个名称下。</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>交易步骤详解</strong><span>从发起询问到完成付款，针对提供与需求的流程，以及留下评价。</span></a></li>
+            <li><a href="my-deals.html"><strong>你的交易</strong><span>集中管理你参与的每一笔交易、发布的每一条信息以及过去的交易历史。</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>交易出现问题时</strong><span>取消交易，以及双方无法达成一致时该如何处理。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

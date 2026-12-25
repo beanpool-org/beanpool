@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ur by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ادھار دینا اور لینا — BeanPool members' guide</title>
+    <meta name="description" content="ٹول شیڈ وہ چیزیں رکھتا ہے جو آپ کی ہیں اور آپ ادھار دے سکتے ہیں، اور یہ کہ وہ کس کے پاس ہیں۔ مارکیٹ میں کوئی چیز لگائیں، BeanPool سے باہر ادھار دیں، اور دیکھیں کیا باہر ہے۔">
+    <link rel="canonical" href="https://beanpool.org/guide/ur/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="ادھار دینا اور لینا — BeanPool members' guide">
+    <meta property="og:description" content="ٹول شیڈ وہ چیزیں رکھتا ہے جو آپ کی ہیں اور آپ ادھار دے سکتے ہیں، اور یہ کہ وہ کس کے پاس ہیں۔ مارکیٹ میں کوئی چیز لگائیں، BeanPool سے باہر ادھار دیں، اور دیکھیں کیا باہر ہے۔">
+    <meta property="og:url" content="https://beanpool.org/guide/ur/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ur_PK">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">مارکیٹ</a></p>
+        <h1>ادھار دینا اور لینا</h1>
+        <p class="lede">ٹول شیڈ وہ چیزیں رکھتا ہے جو آپ کی ہیں اور آپ ادھار دے سکتے ہیں، اور یہ کہ وہ کس کے پاس ہیں۔ مارکیٹ میں کوئی چیز لگائیں، BeanPool سے باہر ادھار دیں، اور دیکھیں کیا باہر ہے۔</p>
+        <h2>ٹول شیڈ کھولنا</h2>
+        <p><strong>کامنز</strong> ٹیب کھولیں، <strong>اوزار</strong> پر ٹیپ کریں، پھر <strong>ٹول شیڈ</strong> پر۔ اگر آپ نے ٹول شیڈ کو اپنے ہوم پر رکھا ہے، تو اس کا کارڈ بھی اسے کھولتا ہے۔</p>
+        <p>پہلی بار، یہ پوچھتا ہے کہ آپ کیسے شروع کر رہے ہیں۔ <strong>میں یہ پہلے سے کرتا ہوں</strong> سیدھا اندر لے جاتا ہے۔ <strong>میں نیا آغاز کر رہا ہوں</strong> چند مثالیں دکھاتا ہے اور اس صفحے کا لنک دیتا ہے۔</p>
+        <h2>آپ کی چیزیں</h2>
+        <p><strong>کوئی چیز شامل کریں</strong> پر ٹیپ کریں۔ اسے ایک نام دیں۔ باقی آپ کی مرضی ہے: ایک تصویر، ایک زمرہ، اس کی حالت، اگر یہ گم ہو جائے یا ٹوٹ جائے تو اس کی قیمت کیا ہے، آپ اسے کیسے ادھار دیتے ہیں، دنوں میں سب سے لمبا ادھار، اور ایک نوٹ جو صرف آپ دیکھتے ہیں۔</p>
+        <ul>
+            <li>تصویر آپ کے فون پر رہتی ہے (ویب ایپ میں، اس براؤزر میں)۔ یہ مارکیٹ میں صرف اسی لسٹنگ کے ساتھ جاتی ہے جو آپ پوسٹ کریں۔</li>
+            <li><strong>اگر گم ہو جائے یا ٹوٹ جائے</strong> آپ کے اپنے الفاظ اور آپ کی اپنی رقم میں ہوتا ہے، جیسے &quot;$120&quot; یا &quot;ویسی ہی چیز کے بدلے&quot;۔ یہ آپ اور ادھار لینے والے کے درمیان طے ہوتا ہے۔ BeanPool اسے کبھی نہ اپنے پاس رکھتا ہے نہ وصول کرتا ہے۔</li>
+            <li><strong>آپ کا اپنا نوٹ</strong> آپ کے لیے ہے: یہ کہاں رکھی جاتی ہے، کوئی سیریل نمبر۔</li>
+        </ul>
+        <p>فہرست آپ کی تازہ ترین چیزیں پہلے دکھاتی ہے، ہر ایک کے ساتھ یہ کہ وہ کہاں ہے: <strong>آپ کی شیلف پر</strong>، <strong>آپ کی دکان میں</strong>، <strong>ادھار پر باہر</strong>، یا <strong>کس کے ساتھ</strong>، یعنی وہ شخص جسے آپ نے ادھار دیا۔ <strong>سب</strong>، <strong>آپ کی دکان میں</strong>، <strong>باہر</strong> اور <strong>آپ کی شیلف پر</strong> فہرست کو محدود کرتے ہیں۔</p>
+        <p>ٹول شیڈ میں چند سو چیزوں کی گنجائش ہے۔ یہ ان کی لی ہوئی جگہ گنتا ہے، ان کی تعداد نہیں، اس لیے لمبے نوٹ اور شرائط زیادہ جگہ لیتے ہیں۔ <strong>کوئی چیز شامل کریں</strong> کے نیچے یہ بتاتا ہے کہ آپ کی موجودہ چیزوں کے حساب سے تقریباً کتنی مزید چیزیں سما سکتی ہیں۔ جب یہ بھر جائے، تو یہ بتا دیتا ہے اور کوئی نئی چیز نہیں رکھتا جب تک آپ کچھ حذف نہ کریں یا کچھ نوٹ مختصر نہ کریں۔ کسی چیز کو حذف کرنے سے اس کی لی ہوئی ساری جگہ واپس مل جاتی ہے۔ جو کمیونٹی سرور ابھی اپ ڈیٹ نہیں ہوا وہ آدھی جگہ رکھتا ہے، اور جب تک آپ کے سرور پر کاپی آن ہے، ٹول شیڈ جگہ کو اسی کے حساب سے گنتا ہے۔ اگر آپ اس سرور کی گنجائش سے زیادہ چیزوں کے ساتھ کاپی آن کریں، تو کچھ نہیں بدلتا: یہ بتاتا ہے کہ پہلے تقریباً کتنی چیزیں حذف کرنی ہیں۔ یا کاپی بند رہنے دیں، اور آپ کی چیزیں اپنی پوری جگہ کے ساتھ آپ کے فون پر (ویب ایپ میں، اس براؤزر میں) رہتی ہیں۔</p>
+        <h2>BeanPool کے ذریعے ادھار دینا</h2>
+        <p>کوئی چیز کھولیں اور <strong>اپنی دکان میں درج کریں</strong> پر ٹیپ کریں۔ فون پر، پہلے فیس چنیں: <strong>مفت</strong>، <strong>پھلیاں فی دن</strong>، <strong>پھلیاں فی ہفتہ</strong> یا <strong>پھلیوں کی ایک مقررہ تعداد</strong> (جہاں پھلیاں بند ہوں، وہاں یہ مفت ہے)، پھر <strong>پوسٹ کرنے کے لیے آگے بڑھیں</strong> پر ٹیپ کریں۔ وہاں <strong>اسے اپنی دکان میں رکھیں</strong> پر نشان لگا ہوتا ہے، سوائے اس کے کہ آپ کی دکان فی الحال بند ہو (&quot;آپ کی دکان&quot; دیکھیں)۔ پیشکش کا فارم چیز کے نام، تصویر اور آپ کے ادھار دینے کے طریقے کے ساتھ کھلتا ہے۔ اسے چیک کریں اور <strong>پوسٹ کریں</strong> پر ٹیپ کریں۔ اس سے پہلے کچھ بھی پوسٹ نہیں ہوتا، اور اگر آپ کی کمیونٹی پہلے پروفائل تصویر مانگتی ہے، تو فارم یہ بتا دیتا ہے۔</p>
+        <p>پھر چیز دوبارہ کھولیں، <strong>اسے اپنی پیشکش سے جوڑیں</strong> پر ٹیپ کریں اور وہ پیشکش چنیں جو آپ نے پوسٹ کی تھی۔ اب ٹول شیڈ جانتا ہے کہ یہ آپ کی دکان میں ہے۔</p>
+        <p>جہاں آپ کی کمیونٹی کی قیمت کی رہنمائی میں اس جیسی کوئی چیز ہو، وہاں چیز بتاتی ہے کہ رہنمائی ایک دن یا ایک ہفتے کے لیے کیا تجویز کرتی ہے۔ مفت بھی ٹھیک ہے۔</p>
+        <p>اسے ادھار لینے کے خواہشمند لوگ پیشکش کے ذریعے پوچھتے ہیں، جیسے کسی بھی پیشکش کے لیے، اور آپ سودے میں اس پر اتفاق کرتے ہیں (&quot;سودا، قدم بہ قدم&quot; دیکھیں)۔ ان کی پیشکش کی کاپی میں لکھا ہوتا ہے <strong>آپ نے اسے ادھار مانگا · جب تک</strong> آپ کا نام <strong>ہاں نہ کہے، کچھ بھی امانت میں نہیں رکھا جاتا</strong>، اور مارکیٹ میں اس کا کارڈ <strong>مانگا گیا</strong> کہتا ہے۔ جب تک یہ باہر ہے، چیز <strong>ادھار پر باہر</strong> کہتی ہے، آپ کی پیشکش ادھار کو <strong>جاری سودے</strong> کے تحت دکھاتی ہے، اور اسے کھولنے والے دوسرے لوگ پڑھتے ہیں <strong>ابھی کسی اور نے اسے لیا ہے۔</strong> جب سودا مکمل ہو جاتا ہے، تو اس کی پیشکش بھی مکمل ہو جاتی ہے، اس لیے چیز کہتی ہے <strong>اس کی پیشکش مارکیٹ سے ہٹ گئی ہے</strong>۔ نئی پوسٹ کرنے کے لیے <strong>دوبارہ درج کریں</strong> پر ٹیپ کریں، یا اسے اپنی شیلف پر رکھنے کے لیے <strong>اسے فراموش کریں</strong> پر۔</p>
+        <p><strong>اپنی دکان سے نکال لیں</strong> اس کی پیشکش کو موقوف کرتا ہے۔ <strong>اپنی دکان میں واپس رکھیں</strong> وہی پیشکش مارکیٹ میں واپس لے آتا ہے۔</p>
+        <p>جو چیز آپ کی دکان سے نکالی گئی ہو اس کی پیشکش ٹول شیڈ کے بغیر بھی مارکیٹ میں واپس آ سکتی ہے: آپ نے اسے خود مارکیٹ میں دوبارہ لگا دیا ہو، یا آپ نے وہ دکان دوبارہ کھول دی ہو جس میں یہ رکی ہوئی تھی۔ تب چیز کہتی ہے <strong>اس کی پیشکش مارکیٹ میں دوبارہ لگ گئی ہے</strong>: <strong>اپنی دکان میں واپس رکھیں</strong> پر ٹیپ کریں اور ٹول شیڈ بھی اسے آپ کی دکان میں دکھاتا ہے۔ اگر اس دوران کوئی اسے ادھار لے لے، تو یہ <strong>ادھار پر باہر</strong> کہتی ہے اور <strong>ادھار</strong> میں ہوتی ہے۔</p>
+        <p>اگر آپ کی دکان فی الحال بند ہے، تو جب تک آپ اسے دوبارہ نہ کھولیں اس میں کچھ واپس نہیں جاتا: <strong>اپنی دکان میں واپس رکھیں</strong> یہ بتا دیتا ہے، اور کچھ نہیں بدلتا۔ دکان بند ہونے کے دوران <strong>اپنی دکان سے نکال لیں</strong> موجود نہیں ہوتا۔ جو چیز آپ دکان بند ہونے کے دوران BeanPool سے باہر ادھار دیں یا حذف کریں، اس کی پیشکش دکان دوبارہ کھولنے پر مارکیٹ سے باہر رہتی ہے، اور اسی طرح وہ چیز بھی جسے آپ نے دکان بند کرنے سے پہلے نکال لیا تھا۔</p>
+        <h2>BeanPool سے باہر ادھار دینا</h2>
+        <p><strong>BeanPool سے باہر کسی کو ادھار دیا</strong> پر ٹیپ کریں۔ لکھیں کہ یہ کس کے پاس ہے اور کب واپس آنی چاہیے: 3، 7، 14 یا 30 دن میں، یا کوئی تاریخ نہیں۔ اگر یہ آپ کی دکان میں ہے، تو جب تک یہ باہر ہے اس کی پیشکش موقوف رہتی ہے۔</p>
+        <p>جب یہ گھر واپس آئے، تو <strong>واپس آ گیا</strong> پر ٹیپ کریں۔ اگر یہ آپ کی دکان میں تھی، تو اس کی پیشکش مارکیٹ میں واپس چلی جاتی ہے۔ اگر آپ کی دکان فی الحال بند ہے، تو چیز اس کے بجائے دکان سے نکالی ہوئی حالت میں واپس آتی ہے: دکان دوبارہ کھولنے کے بعد <strong>اپنی دکان میں واپس رکھیں</strong> پر ٹیپ کریں۔</p>
+        <p>فون پر، جب BeanPool سے باہر ادھار دی گئی کوئی چیز واپس آنے والی ہو تو ٹول شیڈ آپ کو یاد دلاتا ہے۔ آپ اسے ٹول شیڈ کی <strong>سیٹنگز</strong> (اوپر <strong>…</strong>) میں بند کر سکتے ہیں۔</p>
+        <h2>ادھار</h2>
+        <p><strong>ادھار</strong> آپ کی ہر وہ چیز دکھاتا ہے جو باہر ہے، یا جسے کسی نے ادھار مانگا ہے، اور جس کی واپسی میں تاخیر ہو وہ سب سے پہلے۔ کھولنے کے لیے کسی ایک پر ٹیپ کریں۔</p>
+        <h2>یہ کہاں رکھا جاتا ہے</h2>
+        <p>ٹول شیڈ آپ کے فون پر رکھا جاتا ہے (ویب ایپ میں، اس براؤزر میں)، اور آپ کی کمیونٹی کے سرور پر اس کی ایک نجی کاپی ہوتی ہے جسے ایپ کے ذریعے صرف آپ پڑھ سکتے ہیں۔ اس سرور کی ہر چیز کی طرح، اس کا آپریٹر اسے پڑھ سکتا ہے۔ آپ ٹول شیڈ کی <strong>سیٹنگز</strong> میں کاپی بند کر سکتے ہیں، اور وہاں <strong>میرا ڈیٹا ہٹائیں</strong> اس میں موجود سب کچھ ہٹا دیتا ہے۔</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>پیشکش یا ضرورت پوسٹ کرنا</strong><span>کوئی ایسی چیز لگائیں جو آپ دوسروں کو دیں گے یا ان کے لیے کریں گے، یا جس کی آپ کو تلاش ہے۔</span></a></li>
+            <li><a href="your-shop.html"><strong>آپ کی دکان</strong><span>آپ کے اپنے اکاؤنٹ پر ایک سامنے کی کھڑکی، ان پیشکشوں کے لیے جو آپ چنتے ہیں، ایک نام کے تحت۔</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>سودا، قدم بہ قدم</strong><span>پیشکش اور ضرورت کے لیے پوچھنے سے لے کر ادائیگی وصول کرنے اور ریویو چھوڑنے تک۔</span></a></li>
+            <li><a href="my-deals.html"><strong>آپ کے معاہدے</strong><span>آپ کے ہر جاری سودے، پوسٹ اور ماضی کی تجارت کے لیے ایک جگہ۔</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>جب سودے میں مسئلہ ہو</strong><span>سودا منسوخ کرنا، اور جب آپ متفق نہ ہو سکیں تو کیا ہوتا ہے۔</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

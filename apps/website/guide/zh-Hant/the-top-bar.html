@@ -67,7 +67,6 @@
         <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">開始使用</a></p>
         <h1>頂端列</h1>
         <p class="lede">豆子圖示、有待處理事項時顯示的小圖示，以及右上角的按鈕。</p>
-        <p class="guide-stale-note">This page is newer in English.</p>
         <h2>包含哪些內容</h2>
         <p>在手機上，螢幕頂端的橫列在每個分頁上都是相同的。從左到右依序為：</p>
         <ul>
@@ -75,13 +74,19 @@
             <li><strong>「需要你」小圖示：</strong>僅在有事項等待你處理時顯示。</li>
             <li><strong>? 圖示、邀請圖示、「設定」以及你的大頭貼照。</strong></li>
         </ul>
-        <p>在網頁瀏覽器中，頂端列較為簡潔。其左側為連線狀態與頁面名稱，右側則有你的個人檔案、<strong>?</strong> 與「設定」。它沒有豆子工作表，沒有「需要你」小圖示，也沒有邀請圖示：<strong>邀請</strong>位於<strong>成員</strong>下方。分頁則位於螢幕底部，或在寬螢幕上位於左側。</p>
+        <p>在網頁瀏覽器中，頂端列較為簡潔。其左側為連線狀態與頁面名稱，右側則有你的個人檔案、<strong>?</strong> 與「設定」。它沒有豆子工作表，也沒有邀請圖示：<strong>邀請</strong>位於<strong>成員</strong>下方。分頁則位於螢幕底部，或在寬螢幕上位於左側。</p>
+        <p>網頁版應用程式也有「需要你」小圖示，只要有空間就會顯示：</p>
+        <ul>
+            <li><strong>在手機上：</strong>位於頂端列中，頁面名稱與你的個人檔案之間。頁面名稱永遠排在最前面。空間不足以容納所有圖示時，最後幾個會收進 <strong>•••</strong>。空間連一個圖示都放不下時，會以小數字顯示有多少事項需要你。完全沒有空間時，就不會顯示。點擊 <strong>•••</strong> 或該數字即可查看全部。</li>
+            <li><strong>在手機的「地圖」分頁上：</strong>不會顯示，所以絕不會遮住頂端的 <strong>BeanPool</strong>。</li>
+            <li><strong>在寬螢幕上：</strong>位於側邊欄底部，在連線狀態、<strong>?</strong> 與「設定」上方。</li>
+        </ul>
         <h2>豆子圖示</h2>
         <p>點擊左上角的豆子圖示可開啟 <strong>BeanPool</strong> 工作表。它顯示：</p>
         <ul>
             <li><strong>你的社群：</strong>頂端顯示其名稱，以及目前是否能連線至該社群。</li>
-            <li><strong>你的社群：</strong>點擊其中一個即可切換至該社群，或點擊<strong>新增社群</strong>。<strong>全球社群</strong>始終是其中一員：其第二行會說明你是否可以加入。</li>
-            <li><strong>搜尋指南</strong>，接著是<strong>各項指南</strong>（BeanPool 的運作方式、規則、常見問題）、<strong>如何使用應用程式</strong>（本指南的分節內容）以及 <strong>BeanPool 專案</strong>（包含<strong>最新動態</strong>）。</li>
+            <li><strong>你的社群：</strong>點擊其中一個即可切換至該社群，或點擊<strong>新增社群</strong>。社群旁的小數字表示該處有多少則未讀訊息（以你的手機所得知的為準）。<strong>全球社群</strong>始終是其中一員：其第二行會說明你是否可以加入。</li>
+            <li><strong>搜尋指南</strong>，接著是<strong>指南</strong>（BeanPool 的運作方式、規則、常見問題）、<strong>如何使用應用程式</strong>（本指南的分節內容）以及 <strong>BeanPool 專案</strong>（包含<strong>最新動態</strong>）。</li>
             <li><strong>beanpool.org：</strong>官方公開網站，並附有<strong>分享</strong>以傳送給朋友。</li>
         </ul>
         <p>豆子圖示上的小圓點代表當前的連線狀態：</p>
@@ -94,11 +99,12 @@
         <h2>「需要你」小圖示</h2>
         <p>在豆子圖示與右側按鈕之間，僅在有事項需要你關注時才會出現小型圖示。每個圖示代表一種事項。點擊它可直接前往該處。</p>
         <ul>
-            <li><strong>握手圖示：</strong>有一筆交易等待你處理。有人正在等待你接受其請求，或你參與的交易尚未完成。若只有一筆，點擊會開啟該筆交易。若有多筆，則會開啟<strong>我的交易</strong>。</li>
+            <li><strong>握手圖示：</strong>有一筆交易等待你處理。有人請求了你的刊登，正在等你回覆；或你的豆子已被託管，正在等你放款。當你是在等對方時，不會顯示。若只有一筆，點擊會開啟該筆交易。若有多筆，則會開啟<strong>你的交易</strong>。</li>
             <li><strong>投票箱圖示：</strong>你尚未參與的投票。點擊會開啟<strong>公共板塊</strong>中的<strong>決策</strong>。若第一張選票屬於群組投票或事業中的管理人投票，則點擊會改為開啟該群組或事業。你目前尚無權參與的投票不會計入此處，例如需要你先完成一筆交易才能參與的投票。</li>
+            <li><strong>信封圖示：</strong>有人邀請你加入群組。若只有一則邀請，點擊會開啟它：群組的介紹、邀請你的人，以及<strong>加入群組</strong>。若有多則，則會開啟<strong>公共板塊</strong>中的<strong>群組</strong>，每則邀請都標示為<strong>已邀請</strong>。當你加入、婉拒，或召集人收回邀請後，它就會消失。成員已關閉的群組所發出的邀請不會計入；你的帳號遭停權期間，所有邀請都不會計入。</li>
             <li><strong>對話氣泡圖示：</strong>來自他人的未讀訊息。若來自單一人員，點擊會開啟該聊天室。若來自多個人員，則會開啟<strong>聊天</strong>中的<strong>訊息</strong>，並僅列出未讀訊息。</li>
-            <li><strong>人群圖示：</strong>你所在群組、事業聊天室或活動聊天室中的新發言。你已靜音的聊天室不會在此提示。點擊會開啟該聊天室；若有多個，則會開啟<strong>聊天</strong>中的<strong>群組</strong>。</li>
-            <li><strong>盾牌圖示：</strong>僅對協助營運社群的成員顯示。當有待處理的管理工作時出現，例如待審核的檢舉或需要裁決的停滯交易。點擊會要求驗證手機的螢幕鎖定，然後在該項工作處開啟社群的「設定」。若你社群的「設定」使用登入代碼，也會要求輸入該代碼。</li>
+            <li><strong>人群圖示：</strong>你所在群組、在地事業聊天室或活動聊天室中的新發言。你已靜音的聊天室不會在此提示。點擊會開啟該聊天室；若有多個，則會開啟<strong>聊天</strong>中的<strong>群組</strong>。</li>
+            <li><strong>盾牌圖示：</strong>僅對協助營運社群的成員顯示（在手機上）。當有待處理的管理工作時出現，例如待審核的檢舉或需要裁決的停滯交易。點擊會要求驗證手機的螢幕鎖定，然後在該項工作處開啟社群的「設定」。若你社群的「設定」使用登入代碼，也會要求輸入該代碼。在網頁上，請直接開啟你社群的「設定」。</li>
         </ul>
         <p>這些圖示從右側向左排列。最重要的事項位於 ? 圖示旁邊，當其他圖示出現或消失時，其位置保持不變。</p>
         <h3>數字與顏色</h3>
@@ -113,7 +119,7 @@
         <h2>加入或連線</h2>
         <p>取代這些小圖示的，有時會是一個按鈕：</p>
         <ul>
-            <li><strong>加入</strong>（琥珀色）：你目前以訪客身分瀏覽。點擊它可開啟<strong>邀請</strong>。在地社群中你可以在該處憑邀請加入。在全球社群中，點擊<strong>憑 12 個助記詞或登入加入</strong>（在只接受登入的社群中為<strong>透過登入加入</strong>）。</li>
+            <li><strong>加入</strong>（琥珀色）：你目前以訪客身分瀏覽。點擊它可開啟<strong>邀請</strong>。在地社群中你可以在該處憑邀請加入。在全球社群中，點擊<strong>使用 12 個助記詞或登入加入</strong>（在只接受登入的社群中為<strong>使用登入加入</strong>）。</li>
             <li><strong>連線</strong>（紅色）：此手機尚未連線至社群。點擊它可開啟<strong>設定</strong>，你在該處可以新增社群。</li>
         </ul>
         <p>當顯示其中一個按鈕時，邀請圖示會被隱藏。</p>
@@ -131,19 +137,19 @@
             <li><strong>你的應用程式版本過舊，無法用於本社群：</strong>你需要先更新應用程式，才能在該社群中正常運作。此提示無法關閉。點擊<strong>升級</strong>。</li>
         </ul>
         <h2>各個分頁</h2>
-        <p>頂端列下方是各個分頁：<strong>首頁</strong>、<strong>市集</strong>、<strong>地圖</strong>、<strong>聊天</strong>、<strong>公共板塊</strong>與<strong>帳本</strong>。每個分頁的名稱位於其圖示上方。在手機上，未啟用豆子的在地社群不會顯示<strong>公共板塊</strong>或<strong>帳本</strong>。全球社群則兩者皆顯示，並帶有來自在地社群的範例。參見「豆子與全球社群」。</p>
+        <p>頂端列下方是各個分頁：<strong>首頁</strong>、<strong>市集</strong>、<strong>地圖</strong>、<strong>聊天</strong>、<strong>公共板塊</strong>與<strong>帳本</strong>。每個分頁的名稱位於其圖示上方。在手機上，未啟用豆子的在地社群不會顯示<strong>帳本</strong>；若「決策」也已關閉，還會隱藏<strong>公共板塊</strong>（若「決策」開啟，<strong>公共板塊</strong>會保留，用於決策與群組）。全球社群則兩者皆顯示，並帶有來自在地社群的範例。參見「豆子與全球社群」。</p>
         <p>在較長的頁面上，點擊你當前所在的分頁可快速返回頂端。除<strong>地圖</strong>外，此功能在所有分頁上均有效。</p>
         <h2 class="guide-related">Related</h2>
         <ul class="guide-list">
             <li><a href="home.html"><strong>首頁</strong><span>首頁是什麼、在手機與網頁版上顯示的卡片、如何新增、移動或移除卡片、選擇興趣偏好以及登出時的隱私保護。</span></a></li>
             <li><a href="the-bean.html"><strong>本指南</strong><span>在哪裡找到本指南、如何搜尋內容以及指南如何保持最新。</span></a></li>
             <li><a href="communities.html"><strong>加入多個社群</strong><span>用一個帳號加入多個社群、在它們之間切換、跟隨你的社群遷移到新位址，以及查看全球社群向你展示的內容。</span></a></li>
-            <li><a href="my-deals.html"><strong>我的交易</strong><span>集中管理你參與的每一筆交易、發布的每一則刊登以及過去的交易紀錄。</span></a></li>
+            <li><a href="my-deals.html"><strong>你的交易</strong><span>集中管理你參與的每一筆交易、發布的每一則刊登以及過去的交易紀錄。</span></a></li>
             <li><a href="decisions.html"><strong>參與決策投票</strong><span>尋找進行中的決策、投票、更改你的投票並查看投票結果。</span></a></li>
             <li><a href="messages.html"><strong>訊息</strong><span>發起聊天、傳送相片、回覆、表情回應、編輯、刪除、靜音以及隱私說明。</span></a></li>
-            <li><a href="notifications.html"><strong>通知設定</strong><span>選擇哪些提醒會推送到你的手機，以及活動何時向你發出提醒。</span></a></li>
+            <li><a href="notifications.html"><strong>通知設定</strong><span>選擇哪些提醒會推送到你的手機或瀏覽器，以及活動何時向你發出提醒。</span></a></li>
         </ul>
-        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
     </main>
 </body>
 </html>

@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/es by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tratos periódicos — BeanPool members' guide</title>
+    <meta name="description" content="Pagar algo por semana o por mes. Cada semana o mes se paga cuando empieza, no se retiene nada y cualquiera de los dos puede detenerlo.">
+    <link rel="canonical" href="https://beanpool.org/guide/es/standing-deals">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Tratos periódicos — BeanPool members' guide">
+    <meta property="og:description" content="Pagar algo por semana o por mes. Cada semana o mes se paga cuando empieza, no se retiene nada y cualquiera de los dos puede detenerlo.">
+    <meta property="og:url" content="https://beanpool.org/guide/es/standing-deals">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercado</a></p>
+        <h1>Tratos periódicos</h1>
+        <p class="lede">Pagar algo por semana o por mes. Cada semana o mes se paga cuando empieza, no se retiene nada y cualquiera de los dos puede detenerlo.</p>
+        <h2>Qué es un trato periódico</h2>
+        <p>Un trato periódico es un solo acuerdo que vuelve a pagar cada semana o cada mes: guardar un auto, un viaje semanal, una limpieza regular. Se acuerda una sola vez. Después, el mismo monto pasa de quien paga a quien provee al comienzo de cada semana o mes, hasta que una de las dos partes lo detenga o se acabe el número de semanas o meses que se eligió.</p>
+        <p>Empieza cuando aceptas una publicación con precio <strong>por semana</strong> o <strong>por mes</strong>. La tarjeta muestra <strong>/sem</strong> o <strong>/mes</strong>. Cualquier otra publicación crea el trato único de &quot;Un trato paso a paso&quot;: un precio por hora o por día, un total fijo, una publicación gratuita y algo que prestas.</p>
+        <p>En esta página se usan dos nombres. <strong>Quien paga</strong> es la persona que paga: quien acepta una Oferta o quien publicó una Necesidad. <strong>Quien provee</strong> es la persona a la que se le paga.</p>
+        <h2>No se retiene nada</h2>
+        <p>Un trato único retiene en custodia los frijoles de quien paga hasta que el trabajo está hecho. Un trato periódico no retiene nada. Cada semana o mes se <strong>paga cuando empieza</strong>, como un alquiler pagado por adelantado, así que quien provee tiene los frijoles antes del trabajo.</p>
+        <ul>
+            <li>En un trato periódico no hay <strong>Liberar frijoles</strong>, ni <strong>Cancelar retención en custodia</strong>, ni <strong>Retener</strong>. No hay nada retenido que liberar, así que nadie tiene que tocar nada cada mes.</li>
+            <li>La comisión de mercado de 1.5% se descuenta de lo que se le paga a quien provee, como en cualquier trato, y va a los Bienes comunes de tu comunidad.</li>
+            <li>Un pago es definitivo. Si pagas un mes y no recibes nada, lo máximo que pierdes es ese mes, porque puedes detener el resto con un toque. La app no puede devolver un mes pagado, y como no hay nada retenido, no hay nada que un administrador pueda resolver. Consulta &quot;Si un trato sale mal&quot;.</li>
+        </ul>
+        <h2>Aceptar una Oferta</h2>
+        <ul>
+            <li>Abre la Oferta y toca <strong>Aceptar Oferta</strong>. Se abre una pantalla, <strong>¿Aceptar este trato?</strong>, en lugar de las horas. Indica el título, el monto y de quién es, como <strong>Resguardo de vehículo · 50 frijoles al mes · de Rob</strong>.</li>
+            <li>En <strong>¿Por cuánto tiempo?</strong> elige <strong>Hasta que uno de nosotros lo detenga</strong>, o <strong>Por 6 meses</strong> (o semanas). Los botones <strong>−</strong> y <strong>+</strong> cambian el número, de 1 a 52.</li>
+            <li>En <strong>Inicio:</strong> elige <strong>Hoy</strong>, o <strong>Hasta 30 días por adelantado</strong> y usa <strong>−</strong> y <strong>+</strong> para elegir el día.</li>
+            <li>Lee las líneas de abajo. Dicen lo que pasa ahora, como <strong>50 frijoles van a Rob ahora por el primer mes (9 nov – 9 dic), y luego 50 al comienzo de cada mes, hasta que alguno de los dos lo detenga.</strong> Si elegiste un inicio posterior, el primer período se paga igualmente cuando tocas Acordar, y cubre el período que empieza en tu día de inicio.</li>
+            <li>Las últimas líneas tratan de qué pasa si te falta saldo: <strong>Si te falta saldo cuando toque un mes, te avisaremos unos días antes.</strong> y <strong>¿Vas justo este mes? Puedes pedir a Rob bajarlo.</strong> (En un trato semanal: <strong>el día antes</strong> y <strong>¿Vas justo esta semana?</strong>) Consulta &quot;Una semana con poco saldo: pagar menos por un período&quot; más abajo.</li>
+            <li>Toca <strong>Acordar y pagar 50 frijoles</strong>. O toca <strong>Cancelar</strong> y no pasa nada.</li>
+        </ul>
+        <p>Tu teléfono (o tu navegador) firma un solo acuerdo con tu clave cuando tocas Acordar. Indica el monto, si es por semana o por mes, cuántos períodos, a quién se le paga y el día de inicio. El servidor de tu comunidad solo puede pagar exactamente eso: nunca más, nunca con más frecuencia, nunca más allá del número de períodos, nunca a nadie más.</p>
+        <p>Si no tienes margen para pagar el primer período, <strong>Acordar</strong> aparece en gris y la pantalla explica por qué, como <strong>Necesitas 50 frijoles de margen; tienes 30</strong>. Tu margen es tu saldo más la línea de crédito que puedes usar. Consulta &quot;Tu línea de crédito&quot;.</p>
+        <h2>Ayudar con una Necesidad</h2>
+        <ul>
+            <li>En una Necesidad con precio por semana o por mes, toca <strong>Puedo hacerlo</strong> como en cualquier Necesidad. No se te pregunta cuántas semanas o meses. Te ofreces a ayudar, y la persona que la publicó elige cuánto dura.</li>
+            <li>La persona que publicó la Necesidad ve tu solicitud y toca <strong>Aprobar y comprometer</strong> (en la app web, <strong>Aprobar y retener en custodia</strong>, aunque en un trato periódico no se retiene nada). La misma pantalla <strong>¿Aceptar este trato?</strong> se abre de su lado, y toca <strong>Acordar y pagar</strong>.</li>
+            <li>La persona que publicó la Necesidad es quien paga. Te paga el primer período de inmediato, y cada uno de los siguientes cuando empieza.</li>
+        </ul>
+        <h2>Lo que ve cada parte</h2>
+        <p>La publicación muestra el trato, así que nunca tienes que buscarlo, tanto en la app para teléfono como en la app web. Tus tratos lo marca como <strong>🔁 PERIÓDICO</strong> y muestra la misma línea que la publicación.</p>
+        <ul>
+            <li><strong>Quien paga ve:</strong> <strong>🔁 Trato periódico desde el 9 nov · 50 frijoles al mes</strong>, luego <strong>Los 50 de este mes fueron a Rob el 9 nov · los próximos 50 van el 9 dic</strong>. Si elegiste un número, también dice <strong>Mes 3 de 6</strong>.</li>
+            <li><strong>Quien provee ve:</strong> <strong>Trato periódico de Marty · 50 frijoles al mes · pagado este mes el 9 nov · próximo el 9 dic</strong>.</li>
+            <li>Las dos partes tienen <strong>Detener…</strong> y <strong>Mensaje</strong>. Debajo de la línea, en la publicación, hay un enlace discreto más para bajar un período: <strong>Pedir pagar menos el próximo mes…</strong> para quien paga, <strong>Bajar el próximo mes…</strong> para quien provee. Consulta &quot;Una semana con poco saldo: pagar menos por un período&quot; más abajo. No hay Liberar, ni Cancelar, ni Retener.</li>
+        </ul>
+        <p>Un trato periódico que funciona bien nunca suma al número rojo de <strong>Tus tratos</strong> ni al recuento de la campana: no está esperando a nadie.</p>
+        <p>Cada vez que se paga un período:</p>
+        <ul>
+            <li><strong>Quien paga</strong> recibe una fila en el Registro, como <strong>Trato periódico · Resguardo de vehículo · mes 3</strong>, y una línea en el chat del trato. No hay alerta: es tu propio pago programado.</li>
+            <li><strong>Quien provee</strong> recibe una alerta, como con cualquier pago, y la misma fila en el Registro y la misma línea en el chat: <strong>Llegaron 50 frijoles por Resguardo de vehículo de parte de Marty · mes 3</strong>.</li>
+        </ul>
+        <h2>Fechas</h2>
+        <p>Las semanas son de exactamente 7 días. Un mes conserva el día en que empezaste, más o menos a la misma hora, y un mes que no tiene ese día usa su último día. Un trato que empieza el 31 de enero se paga de nuevo el 28 de febrero (29 en un año bisiesto), luego el 31 de marzo y luego el 30 de abril. Nunca se desplaza: cada fecha se calcula desde el inicio, no desde la anterior.</p>
+        <h2>Detenerlo</h2>
+        <p>Cualquiera de las dos partes puede detener un trato periódico en cualquier momento. Toca <strong>Detener…</strong> y la app pregunta primero.</p>
+        <ul>
+            <li><strong>Quien paga</strong> ve <strong>¿Detener después de este mes?</strong> y <strong>Ya pagaste este mes; Rob lo conserva; no se paga nada más.</strong></li>
+            <li><strong>Quien provee</strong> ve <strong>¿Detener después de este mes?</strong> y <strong>No se te pagará nada más después del 9 dic.</strong></li>
+            <li>Toca <strong>Detenerlo</strong> para seguir adelante, o <strong>Conservarlo</strong> para dejarlo activo. En la app web los botones son <strong>Aceptar</strong> y <strong>Cancelar</strong>. (En un trato semanal dice <strong>semana</strong>.)</li>
+        </ul>
+        <p>El período pagado queda pagado, y el trato termina cuando termina ese período. La tarjeta dice <strong>Termina el 9 dic · este mes está pagado</strong>, y se avisa a la otra persona. Una publicación que no es Repetible vuelve al mercado cuando termina el trato. Pausar una publicación no detiene sus tratos periódicos.</p>
+        <h2>Cuando el próximo período no se puede pagar</h2>
+        <p>Un período vence cuando empieza. Si quien paga no tiene margen para pagarlo, el trato queda <strong>sin cubrir</strong>, y nadie se queda adivinando.</p>
+        <p><strong>El aviso.</strong> Unos días antes (3 para un mes, 1 para una semana), si el margen de quien paga no alcanzara para cubrirlo, quien paga recibe una alerta que lo dice: <strong>Resguardo de vehículo: 50 frijoles van a Rob el 9 dic y te faltan 30. Gana o recibe frijoles antes de entonces, o detén el trato periódico.</strong> A quien provee no se le dice nada en este momento. Nunca nadie más que quien paga se entera de su saldo o de cuánto le falta.</p>
+        <p><strong>La gracia.</strong> Si el período vence y no se paga, el trato recibe una gracia de <strong>medio período</strong>: unos 15 días en un trato mensual, 3½ días en uno semanal. La app indica el último día. Durante la gracia:</p>
+        <ul>
+            <li>El servidor vuelve a intentarlo cada hora.</li>
+            <li><strong>En el momento en que llegan frijoles a quien paga</strong>, de cualquier forma (un pago por algo, un regalo, un reembolso), el período completo se paga a quien provee de inmediato. Nunca se paga por partes, y las fechas siguen siendo las mismas.</li>
+            <li>Si el margen de quien paga crece sin que lleguen frijoles, como con una línea de crédito más alta, el siguiente intento por hora lo paga, así que puede tardar hasta una hora.</li>
+            <li><strong>Cualquiera de las dos partes puede detenerlo ya</strong> (ver más abajo).</li>
+            <li>Si no llega nada y nadie lo detiene, el trato termina cuando termina la gracia.</li>
+        </ul>
+        <p><strong>Ejemplo, un mes.</strong> Marty le paga a Rob 50 frijoles al mes por Resguardo de vehículo. El segundo mes vence el 9 de diciembre, y a Marty le faltan 30 frijoles.</p>
+        <ul>
+            <li>6 dic: se avisa a Marty de que le faltarán 30. Rob no se entera de nada.</li>
+            <li>9 dic: los 50 no se pueden pagar. Se avisa a las dos partes. La tarjeta de Marty dice <strong>⚠️ No se pudieron pagar los 50 frijoles de este mes · hacen falta 50 para el 24 dic o termina</strong>. La de Rob dice <strong>Este mes aún no está pagado · seguiremos intentando hasta el 24 dic</strong>, y Rob puede detenerlo ya.</li>
+            <li>Hacia el 16 dic, a mitad de camino: las dos partes reciben un recordatorio, como <strong>Resguardo de vehículo: 50 frijoles con 7 días de atraso. Gana o recibe frijoles antes del 24 dic, o termina.</strong></li>
+            <li>17 dic: alguien le paga a Marty por un trabajo lo suficiente para cubrirlo. Los 50 van a Rob de inmediato, y se avisa a las dos partes: <strong>Resguardo de vehículo: los 50 frijoles de este mes fueron a Rob.</strong> Los próximos 50 siguen venciendo el 9 ene.</li>
+            <li>Si no hubiera llegado nada: el 23 dic se avisa a las dos partes de que termina mañana a menos que los 50 lleguen a Rob. El 24 dic termina. A Marty se le dice <strong>Resguardo de vehículo terminó: no se pudieron pagar los frijoles de este mes. No se cobrará nada más. Habla con Rob al respecto.</strong> A Rob se le dice <strong>Resguardo de vehículo de Marty terminó: no se pudieron pagar los frijoles de este mes. No se debe nada a través de la app por los días desde el 9 dic.</strong></li>
+        </ul>
+        <p><strong>Ejemplo, una semana.</strong> Ana le paga a Sam 20 frijoles a la semana por un viaje semanal en auto, que vence cada lunes. La gracia es de 3½ días, así que una semana que no se paga el lunes tiene hasta más o menos el jueves. Un trato semanal no tiene recordatorio a mitad de camino, porque llegaría solo 18 horas antes del que dice que termina mañana. El resto es igual: el aviso el día antes, se avisa a las dos partes el lunes, se paga en el momento en que llegan frijoles, y el miércoles se avisa a las dos partes de que termina a menos que lleguen los 20.</p>
+        <h2>Mientras está sin cubrir: Detener ya</h2>
+        <p>En un trato sin cubrir, el botón de las dos tarjetas pasa a ser <strong>Detener ya</strong>, tanto para quien paga como para quien provee.</p>
+        <ul>
+            <li><strong>Quien paga</strong> ve <strong>¿Detener ya?</strong> y <strong>Termina ahora. Los 50 frijoles de este mes no están pagados ni se pagarán; no se debe nada a través de la app por los días desde el 9 dic. Habla con Rob al respecto.</strong></li>
+            <li><strong>Quien provee</strong> ve <strong>¿Detener ya?</strong> y <strong>Termina ahora. Los 50 frijoles de este mes no llegarán; no se debe nada a través de la app por los días desde el 9 dic.</strong></li>
+            <li><strong>Detenerlo</strong> termina el trato de inmediato. No se paga nada por ese período, ni ahora ni después, y el Registro no muestra nada por él. Se avisa a la otra persona con palabras como <strong>Marty detuvo Resguardo de vehículo. Los 50 frijoles de este mes no se pagaron; no se debe nada a través de la app por los días desde el 9 dic.</strong></li>
+            <li><strong>Conservarlo</strong> lo deja activo.</li>
+            <li>En la app web los botones son <strong>Aceptar</strong> y <strong>Cancelar</strong>.</li>
+        </ul>
+        <p><strong>«No se debe nada a través de la app»</strong> significa que BeanPool no lleva ninguna cuenta de los días sin pagar. Si Rob guardó el vehículo durante dos semanas de ese mes y ustedes dos creen que se debe algo, arréglenlo entre ustedes. La app no lo contará, y nada en ella puede cobrarlo.</p>
+        <h2>Dónde lo ves</h2>
+        <p>Un trato sin cubrir es un paso que le toca a quien paga, así que mientras está sin cubrir:</p>
+        <ul>
+            <li>Bajo <strong>Te necesita</strong>, en la parte superior de la campana (<strong>Notificaciones</strong>), y en la tarjeta <strong>Te necesita</strong> de Inicio, quien paga tiene una línea: <strong>Resguardo de vehículo: 50 frijoles con 3 días de atraso · hasta el 24 dic</strong>. Es ámbar y cuenta en el número. El día en que vence, dice <strong>vencen hoy</strong>.</li>
+            <li>Quien provee también tiene una: <strong>Los 50 frijoles de Marty por Resguardo de vehículo: 3 días de atraso · intentamos hasta el 24 dic · puedes detenerlo ahora</strong>. Aparece en la lista pero no cuenta, porque no es su paso.</li>
+            <li>La línea reescribe sus propios días cada día. <strong>✕</strong> y <strong>Borrar todo</strong> no la quitan. Se va sola cuando se paga el período o cuando el trato se detiene o termina. Tócala para abrir el trato.</li>
+            <li>Cada alerta de arriba también se guarda como aviso en la campana, bajo <strong>Te necesita</strong>. Puedes borrar esos avisos, y se van solos después de 7 días. En tu pantalla de bloqueo, una alerta solo dice <strong>Hay novedades en uno de tus tratos.</strong> Las palabras están en la campana. Consulta &quot;Notificaciones&quot;.</li>
+        </ul>
+        <h2>Una semana con poco saldo: pagar menos por un período</h2>
+        <p>Una semana o un mes de un trato periódico puede costar menos que su precio, desde 0 frijoles en adelante. Quien provee puede bajarlo por su cuenta. Quien paga puede pedirlo, y quien provee dice que sí o que no. Siempre es un período a la vez: el que vence a continuación o, mientras el trato está sin cubrir, el que no se pudo pagar. Nunca un período ya pagado, y no en un trato que se está deteniendo o que llegó a su último período. El período siguiente vuelve a costar el precio completo por sí solo.</p>
+        <p>Un período rebajado <strong>cuenta como pagado por completo</strong> en la app. Las fechas no se mueven, el trato continúa, y no se debe nada más a través de la app por él. Cualquier otra cosa que ustedes dos acuerden para ese período queda entre ustedes: BeanPool no guarda registro de ello.</p>
+        <p><strong>Quien provee lo baja.</strong></p>
+        <ul>
+            <li>En la publicación, toca <strong>Bajar el próximo mes…</strong> (<strong>Bajar este mes…</strong> mientras el trato está sin cubrir; en un trato semanal, <strong>semana</strong>).</li>
+            <li>Un panel, <strong>¿Bajar el próximo mes?</strong>, ofrece la mitad de lo que cuesta ahora, como <strong>25 frijoles (mitad)</strong>, luego <strong>0 frijoles</strong> y <strong>Otro monto</strong>. Dice <strong>Marty paga esto en vez de 50 frijoles por el mes desde el 9 dic, y ese mes cuenta aquí como pagado por completo. Puedes volver a bajarlo, no subirlo de nuevo. El mes siguiente vuelve a ser de 50 frijoles.</strong></li>
+            <li>Toca <strong>Bajar a 25 frijoles</strong>, o <strong>Cancelar</strong>. Se aplica de inmediato.</li>
+            <li>Quien paga recibe una alerta, un aviso en la campana y una línea en el chat del trato: <strong>Rob bajó el mes desde el 9 dic de Resguardo de vehículo a 25 frijoles. Cuenta aquí como pagado por completo.</strong></li>
+        </ul>
+        <p><strong>Quien paga lo pide.</strong></p>
+        <ul>
+            <li>En la publicación, toca <strong>Pedir pagar menos el próximo mes…</strong> (<strong>…este mes…</strong> mientras el trato está sin cubrir).</li>
+            <li>Un panel, <strong>¿Pedir pagar menos?</strong>, dice <strong>Resguardo de vehículo · el mes desde el 9 dic · 50 frijoles</strong>, con las mismas opciones. Dice <strong>Rob debe decir que sí. Hasta entonces nada cambia: los 50 frijoles completos van el 9 dic si los tienes.</strong> (Mientras el trato está sin cubrir: <strong>…seguimos intentando los 50 frijoles completos hasta el 24 dic.</strong>) Y: <strong>Si Rob dice que sí, ese mes cuenta aquí como pagado por completo. Cualquier otra cosa que acuerden queda entre ustedes; BeanPool no guarda registro de ello.</strong></li>
+            <li>Toca <strong>Preguntar a Rob</strong>, o <strong>Cancelar</strong>. Tu tarjeta dice entonces <strong>Pediste pagar 25 frijoles por el mes desde el 9 dic · esperando a Rob</strong>, con <strong>Retirar</strong>.</li>
+            <li>Solo puede haber un pedido en espera a la vez, y puedes pedir por un mismo período 3 veces como máximo. Después del tercero, el enlace desaparece hasta el siguiente período.</li>
+        </ul>
+        <p><strong>Quien provee responde.</strong> Quien provee recibe una alerta y una línea bajo <strong>Te necesita</strong>, en ámbar y contada, porque es su paso: <strong>Marty pide pagar 25 frijoles, en vez de 50, por el mes desde el 9 dic de Resguardo de vehículo.</strong> Su tarjeta dice <strong>⚠️ Marty pide pagar 25 frijoles por el mes desde el 9 dic</strong>, con <strong>Responder</strong>. El panel dice <strong>25 frijoles en vez de 50</strong> y <strong>Si dices que sí, ese mes cuenta aquí como pagado por completo: no se debe nada más a través de la app por él. El mes siguiente vuelve a ser de 50 frijoles.</strong></p>
+        <ul>
+            <li><strong>Sí, 25 frijoles</strong>: quien paga recibe una alerta, un aviso y una línea en el chat: <strong>Rob dijo que sí: el mes desde el 9 dic de Resguardo de vehículo es de 25 frijoles, no 50. Cuenta aquí como pagado por completo.</strong></li>
+            <li><strong>No, mantener 50</strong>: quien paga recibe una alerta y un aviso, <strong>Rob dijo que no: el mes desde el 9 dic de Resguardo de vehículo sigue en 50 frijoles.</strong> No se pone nada en el chat.</li>
+            <li>Mientras un pedido espera, quien provee lo responde en lugar de bajar el período por su cuenta. Después de la respuesta, puede volver a bajar el período.</li>
+            <li>No decir nada no es un sí. Cuando vence el período, se intenta pagar el precio completo como siempre. Si se paga, el pedido se cierra. Si no se puede pagar, el pedido sigue abierto durante la gracia, y quien provee todavía puede decir que sí. Un pedido que se cierra sin respuesta le deja a quien paga un aviso en la campana, sin alerta: <strong>Tu pedido de pagar menos por el mes desde el 9 dic no se respondió a tiempo.</strong> Detener el trato cierra un pedido abierto sin decir nada.</li>
+        </ul>
+        <p><strong>Qué hace un período rebajado.</strong></p>
+        <ul>
+            <li>Se paga cuando empieza, como cualquier otro, por el monto más bajo, y el aviso de unos días antes también usa el monto más bajo. La comisión de 1.5% se descuenta de ese monto. La fila del Registro dice <strong>Trato periódico · Resguardo de vehículo · mes 2 · 25 de 50 frijoles por acuerdo</strong>, y lo mismo dice la línea del trato en <strong>Historial</strong> en Tus tratos.</li>
+            <li>En 0, no se mueve nada: no hay fila en el Registro ni comisión. <strong>Historial</strong> dice <strong>Trato periódico · Resguardo de vehículo · mes 2 · 0 de 50 frijoles por acuerdo</strong>.</li>
+            <li>Las tarjetas lo indican. Antes de que venza, quien paga lee <strong>…· el próximo mes es de 25 frijoles por acuerdo, el 9 dic</strong>. Una vez pagado: <strong>Los 25 de este mes fueron a Rob el 9 dic (por acuerdo, no 50) · los próximos 50 van el 9 ene</strong>, y quien provee lee <strong>Trato periódico de Marty · 50 frijoles al mes · pagado este mes el 9 dic: 25 por acuerdo · próximos 50 el 9 ene</strong>. En 0: <strong>Este mes es de 0 frijoles por acuerdo · los próximos 50 van el 9 ene</strong>.</li>
+            <li><strong>Durante la gracia</strong>, una rebaja o un sí paga de inmediato el monto más bajo si el margen de quien paga lo cubre, y en 0 el período simplemente queda pagado. Si el margen no lo cubre, el trato sigue sin cubrir por el monto más bajo, con el mismo último día. A partir de entonces, los recordatorios, las líneas de <strong>Te necesita</strong> y lo que tiene que llegar usan el monto más bajo. Los frijoles que llegan a quien paga mientras un pedido todavía espera respuesta pagan el precio completo de inmediato, como siempre.</li>
+            <li>Un período rebajado se puede volver a bajar, nunca subir de nuevo.</li>
+            <li>Mientras un pedido espera, su línea también está en la tarjeta del trato en <strong>Tus tratos</strong>. Toca la tarjeta para abrir la publicación, donde están <strong>Responder</strong> y <strong>Retirar</strong>.</li>
+        </ul>
+        <p>Bajar un período mueve menos frijoles; nunca crea ninguno. Nada aquí compra ni vende frijoles.</p>
+        <h2>Otras formas en que termina</h2>
+        <ul>
+            <li><strong>Se acaba el número de períodos.</strong> Se te avisa cuando se paga el último período, y el trato termina el día en que termina ese período: <strong>Resguardo de vehículo: el último mes de este trato periódico está pagado. Termina el 9 jun.</strong></li>
+            <li><strong>Quien la publicó retira la publicación.</strong> El período ya pagado queda pagado y el trato termina cuando termina ese período. En un trato sin cubrir termina de inmediato. Se avisa a la otra persona.</li>
+            <li><strong>Un administrador quita la publicación.</strong> El trato termina ahora, y se avisa a las dos partes. Los períodos ya pagados quedan pagados.</li>
+            <li><strong>Una de las dos partes elimina su cuenta o es retirada de la comunidad.</strong> El trato termina de inmediato.</li>
+            <li><strong>El servidor estuvo fuera de línea.</strong> Si está apagado por poco tiempo, el período se paga cuando vuelve, con las fechas sin cambios. Si pasa una semana o un mes entero sin nadie que lo pague, no se paga nada por él y el trato termina. Se avisa a las dos partes: <strong>El servidor de esta comunidad estuvo fuera de línea más de un período completo, así que el trato periódico por Resguardo de vehículo terminó y no se pagó nada por él. Hablen entre ustedes y retómenlo si ambos quieren.</strong></li>
+            <li><strong>No puede continuar.</strong> Si algo ya no lo permite, termina y se avisa a las dos partes: <strong>El trato periódico por Resguardo de vehículo no puede continuar, así que terminó. No se pagará nada más.</strong></li>
+        </ul>
+        <h2>Poner precio por semana o por mes</h2>
+        <p>Antes de publicar un precio semanal o mensual, calcula lo que quien paga realmente puede ganar en frijoles. Una guía aproximada es 40 frijoles por hora del tiempo de una persona.</p>
+        <ul>
+            <li><strong>200 frijoles a la semana son unas 5 horas de trabajo</strong> que quien paga tiene que vender a otros miembros, cada semana, mientras dure el trato: 10,400 frijoles al año. Para que le queden 200 después de la comisión de 1.5% sobre sus propias ventas, necesita vender unos 203.</li>
+            <li><strong>Una línea de crédito cubre unas pocas semanas, una sola vez.</strong> No es un ingreso: los frijoles gastados de ella desaparecen hasta que se vuelven a ganar. Solo cuenta la parte abierta, y <strong>Acordar</strong> aparece en gris mientras no alcance para pagar la primera semana o el primer mes. El crédito que alguien le dio a quien paga se abre con su primera Oferta. El crédito que ganó se abre con sus Ofertas activas: una Oferta activa abre sus primeros 200, que es una semana a 200. El límite mínimo conocido de un miembro confirmado, 1,000 frijoles a menos que tu comunidad haya elegido otra cantidad, son cinco semanas. La línea más profunda, 2,000 frijoles a menos que tu comunidad haya elegido más, son diez semanas. Consulta &quot;Tu línea de crédito&quot;.</li>
+            <li><strong>Pagarle a una sola persona genera poco crédito.</strong> El intercambio con una misma persona cuenta para la confianza solo hasta 500 frijoles. Consulta &quot;Límite de 500 frijoles por socio&quot;.</li>
+            <li><strong>Quien provee también tiene que gastarlos.</strong> A 200 por semana, quien provee recibe 197 (3 van a los Bienes comunes), más de 10,000 frijoles al año para gastar en la comunidad. Los frijoles que se tienen por encima de 200 pagan la comisión de circulación mensual sobre la parte que excede. Consulta &quot;La cuota de circulación&quot;.</li>
+        </ul>
+        <p>Así que pon en la publicación los frijoles que puedes gastar y que quien paga realmente puede ganar, digamos 50 o 100 por semana, y arreglen el resto entre ustedes fuera de BeanPool. Dilo en la descripción, con tus propias palabras. Reserva la rebaja de un período para alguna semana mala, no la uses todas las semanas: arregla una semana, y solo el precio de la publicación hace que el trato funcione semana tras semana.</p>
+        <p>BeanPool nunca mueve otra cosa que frijoles. Nada aquí compra frijoles, los vende ni convierte dinero en frijoles.</p>
+        <h2>Información útil</h2>
+        <ul>
+            <li><strong>Modo vacaciones.</strong> Quien paga no puede activar el Modo vacaciones mientras tenga un trato periódico en curso. La app dice <strong>Primero detén tu trato periódico de Resguardo de vehículo.</strong> Quien provee puede ausentarse mientras los suyos siguen en curso.</li>
+            <li><strong>Emprendimientos.</strong> Un trato periódico no puede pagar a un custodio del emprendimiento que lo paga. En su lugar, paga cada trabajo como un trato.</li>
+            <li><strong>Reseñas.</strong> Un trato periódico pide una sola reseña, en su primer período, no una por mes.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="a-deal-step-by-step.html"><strong>Un trato paso a paso</strong><span>Desde consultar hasta recibir el pago, para una Oferta y una Necesidad, y dejar una reseña.</span></a></li>
+            <li><a href="my-deals.html"><strong>Tus tratos</strong><span>Un solo lugar para cada trato en curso, cada publicación activa y tus tratos pasados.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Si un trato sale mal</strong><span>Cancelar un trato y qué ocurre si no logran ponerse de acuerdo.</span></a></li>
+            <li><a href="posting.html"><strong>Publicar Oferta o Necesidad</strong><span>Publica algo que darás o harás por otros, o algo que estás buscando.</span></a></li>
+            <li><a href="credit-line.html"><strong>Tu línea de crédito</strong><span>Hasta cuánto puedes tener saldo negativo y cómo se incrementa.</span></a></li>
+            <li><a href="holiday-mode.html"><strong>Ausentarse</strong><span>El Modo vacaciones oculta tus Ofertas y pausa nuevas solicitudes mientras no estás.</span></a></li>
+            <li><a href="notifications.html"><strong>Notificaciones</strong><span>Elige qué alertas llegan a tu teléfono o a tu navegador y cuándo te avisan los eventos.</span></a></li>
+            <li><a href="bills.html"><strong>Facturas</strong><span>Pedirle a alguien que te pague frijoles por algo. Una factura nunca se paga sola: la otra persona decide si pagar. Por ahora, una factura puede ir con una invitación.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

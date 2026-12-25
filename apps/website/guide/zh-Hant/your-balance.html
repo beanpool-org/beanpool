@@ -5,12 +5,12 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>餘額與帳目歷史 — BeanPool members' guide</title>
-    <meta name="description" content="你擁有的豆子數量、交易中暫扣的豆子，以及每一筆交易與贈送紀錄。">
+    <meta name="description" content="你有多少豆子、暫扣了多少、每一筆交易與贈送，以及誰能看到你的餘額。">
     <link rel="canonical" href="https://beanpool.org/guide/zh-Hant/your-balance">
     <meta property="og:type" content="website">
     <meta property="og:site_name" content="BeanPool">
     <meta property="og:title" content="餘額與帳目歷史 — BeanPool members' guide">
-    <meta property="og:description" content="你擁有的豆子數量、交易中暫扣的豆子，以及每一筆交易與贈送紀錄。">
+    <meta property="og:description" content="你有多少豆子、暫扣了多少、每一筆交易與贈送，以及誰能看到你的餘額。">
     <meta property="og:url" content="https://beanpool.org/guide/zh-Hant/your-balance">
     <meta property="og:image" content="https://beanpool.org/og-image.jpg">
     <meta property="og:image:width" content="1200">
@@ -66,8 +66,7 @@
     <main class="legal-content glass-panel guide">
         <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">帳本</a></p>
         <h1>餘額與帳目歷史</h1>
-        <p class="lede">你擁有的豆子數量、交易中暫扣的豆子，以及每一筆交易與贈送紀錄。</p>
-        <p class="guide-stale-note">This page is newer in English.</p>
+        <p class="lede">你有多少豆子、暫扣了多少、每一筆交易與贈送，以及誰能看到你的餘額。</p>
         <h2>如何開啟</h2>
         <p>點擊分頁列中的<strong>帳本</strong>。你的餘額顯示在右上角，單位為<strong>豆子</strong>。餘額可以為負數；參見「信用額度」。</p>
         <p>在全球社群上沒有豆子，因此「帳本」會顯示在地社群 Example Valley 的成員範例，標有 <strong>🏘️ 在地社群</strong>。其按鈕會說明為何豆子屬於在地社群，且不會傳送任何內容。參見「豆子與全球社群」。</p>
@@ -76,16 +75,17 @@
         <ul>
             <li><strong>你的餘額</strong>，按每小時 40 顆豆子計算大約相當於多少小時的幫助，以及你的信用額度。</li>
             <li><strong>公共板塊：</strong>你所在社群的共享資金池。</li>
-            <li><strong>信用額度：</strong>你最多能降到零以下多少，以數字表示：500 表示最低可降到 −500。參見「信用額度」。</li>
-            <li>若有進行中的交易，顯示有多少豆子暫扣於其中。</li>
+            <li><strong>信用額度：</strong>你可以低於零多少，以數字表示：500 表示你最低可以到 −500。參見「信用額度」。</li>
+            <li>若有進行中的交易，顯示有多少豆子暫扣於其中。點擊它會開啟<strong>你的交易</strong>中的<strong>進行中</strong>，那些交易就在那裡。在網頁上，則是<strong>代管中</strong>方框。</li>
             <li><strong>社群循環流轉：</strong>當你持有豆子時顯示。參見「流通費」。</li>
             <li><strong>專案認捐：</strong>你向專案認捐的豆子（若有）。</li>
             <li><strong>傳送豆子：</strong>發送贈送款項。參見「贈送豆子」。</li>
         </ul>
-        <p>在網頁版應用程式中，「錢包」分頁較為簡短：包含<strong>信用額度</strong>、<strong>公共資金池</strong>、<strong>傳送豆子</strong>與<strong>社群循環流轉</strong>。你的餘額顯示在「帳本」的頂部。</p>
+        <p>在網頁版應用程式中，「錢包」分頁較為簡短：包含<strong>信用額度</strong>、<strong>公共資金池</strong>、<strong>代管中</strong>（有豆子被暫扣時）、<strong>傳送豆子</strong>與<strong>社群循環流轉</strong>。你的餘額顯示在「帳本」的頂部。</p>
         <h2>近期交易明細</h2>
         <p>按時間由新到舊列出每筆交易、贈送與手續費，並附帶備註、時間以及正負號。在手機上，每行還會註明交易對象；在網頁版應用程式中，則顯示<strong>已傳送</strong>或<strong>收到</strong>。若備註中提及某則刊登，點擊<strong>查看供應</strong>即可將其開啟。</p>
-        <p>只有你能看見自己的餘額與這些交易明細。你社群中的其他任何人都無法查閱。<strong>匯出 CSV</strong>（在網頁版應用程式中為<strong>匯出我的紀錄</strong>）可將你自己的交易明細儲存為檔案。</p>
+        <p>代表交易中暫扣的豆子（或從交易中付出、退回的豆子）的那一行，在手機和網頁版應用程式中點擊後都會開啟該筆交易。你會來到貼文頁面，在那裡撥付或取消交易。</p>
+        <p>在這裡授予信用額度的人（所有者、管理員與擔保人）可以看到你的餘額與信用額度，但絕對看不到這些交易明細，而且每一次查看都會被記錄。不授予信用額度的成員兩者都看不到，這些交易明細只屬於你。此畫面上的<strong>授予信用額度者所看到的資訊</strong>會顯示他們能看到你的哪些資訊。你社群的規則（包括這一條）列在「這個社群如何運作」中。其餘內容請參見「管理員可見內容」與「個人隱私」。<strong>匯出 CSV</strong>（在網頁版應用程式中為<strong>匯出我的紀錄</strong>）會將你自己的交易明細儲存為檔案。</p>
         <p>此清單目前尚無搜尋或篩選功能。</p>
         <h2>ⓘ 按鈕</h2>
         <p>在手機上，點擊「你的餘額」旁邊的 <strong>ⓘ</strong> 可查看關於你的餘額與信用額度的簡短說明。帳本頂部的卡片會自己說明：點擊它（手機或網頁均可），可查看<strong>你的豆子與信用額度</strong>。</p>
@@ -94,10 +94,10 @@
             <li><a href="credit-line.html"><strong>信用額度</strong><span>你的餘額最多可以透支多少，以及額度如何增長。</span></a></li>
             <li><a href="gifts.html"><strong>贈送豆子</strong><span>無需任何交易即可向他人贈送豆子。</span></a></li>
             <li><a href="circulation-fee.html"><strong>流通費</strong><span>對高額餘額每月收取的小額費用，以促使豆子保持流通。前 200 豆免收費用。</span></a></li>
-            <li><a href="my-deals.html"><strong>我的交易</strong><span>集中管理你參與的每一筆交易、發布的每一則刊登以及過去的交易紀錄。</span></a></li>
+            <li><a href="my-deals.html"><strong>你的交易</strong><span>集中管理你參與的每一筆交易、發布的每一則刊登以及過去的交易紀錄。</span></a></li>
             <li><a href="beans-and-the-global-community.html"><strong>豆子與全球社群</strong><span>全球社群的用途、眾多社群中的一員，以及你在那裡看到的內容：🏘️ 在地社區標記、範例社群 Example Valley、為什麼豆子在那裡等待，以及如何發起或尋找在地社群。</span></a></li>
         </ul>
-        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
     </main>
 </body>
 </html>

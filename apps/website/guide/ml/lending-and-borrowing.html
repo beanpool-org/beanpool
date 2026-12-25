@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ml by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>കടം കൊടുക്കലും വാങ്ങലും — BeanPool members' guide</title>
+    <meta name="description" content="നിങ്ങളുടെ കൈവശമുള്ളതും കടം കൊടുക്കാവുന്നതും അത് ആരുടെ പക്കലാണെന്നും ഉപകരണ ഷെഡ് സൂക്ഷിക്കുന്നു. മാർക്കറ്റിൽ ഒരു സാധനം ലിസ്റ്റ് ചെയ്യുക, BeanPool-ന് പുറത്ത് കടം കൊടുക്കുക, പുറത്തുള്ളത് കാണുക.">
+    <link rel="canonical" href="https://beanpool.org/guide/ml/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="കടം കൊടുക്കലും വാങ്ങലും — BeanPool members' guide">
+    <meta property="og:description" content="നിങ്ങളുടെ കൈവശമുള്ളതും കടം കൊടുക്കാവുന്നതും അത് ആരുടെ പക്കലാണെന്നും ഉപകരണ ഷെഡ് സൂക്ഷിക്കുന്നു. മാർക്കറ്റിൽ ഒരു സാധനം ലിസ്റ്റ് ചെയ്യുക, BeanPool-ന് പുറത്ത് കടം കൊടുക്കുക, പുറത്തുള്ളത് കാണുക.">
+    <meta property="og:url" content="https://beanpool.org/guide/ml/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ml_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">മാർക്കറ്റ്</a></p>
+        <h1>കടം കൊടുക്കലും വാങ്ങലും</h1>
+        <p class="lede">നിങ്ങളുടെ കൈവശമുള്ളതും കടം കൊടുക്കാവുന്നതും അത് ആരുടെ പക്കലാണെന്നും ഉപകരണ ഷെഡ് സൂക്ഷിക്കുന്നു. മാർക്കറ്റിൽ ഒരു സാധനം ലിസ്റ്റ് ചെയ്യുക, BeanPool-ന് പുറത്ത് കടം കൊടുക്കുക, പുറത്തുള്ളത് കാണുക.</p>
+        <h2>ഉപകരണ ഷെഡ് തുറക്കൽ</h2>
+        <p><strong>കോമൺസ്</strong> ടാബ് തുറന്ന് <strong>ഉപകരണങ്ങൾ</strong> ടാപ്പ് ചെയ്യുക, തുടർന്ന് <strong>ഉപകരണ ഷെഡ്</strong>. ഉപകരണ ഷെഡ് നിങ്ങളുടെ ഹോമിൽ ചേർത്തിട്ടുണ്ടെങ്കിൽ, അതിന്റെ കാർഡും അത് തുറക്കും.</p>
+        <p>ആദ്യ തവണ, നിങ്ങൾ എങ്ങനെ തുടങ്ങുന്നു എന്ന് അത് ചോദിക്കും. <strong>ഞാൻ ഇതിനകം ഇത് ചെയ്യുന്നുണ്ട്</strong> നേരെ അകത്തേക്ക് കൊണ്ടുപോകുന്നു. <strong>ഞാൻ ആരംഭിക്കുകയാണ്</strong> ഏതാനും ഉദാഹരണങ്ങൾ കാണിക്കുകയും ഈ പേജിലേക്കുള്ള ലിങ്ക് നൽകുകയും ചെയ്യുന്നു.</p>
+        <h2>നിങ്ങളുടെ സാധനങ്ങൾ</h2>
+        <p><strong>ഒരു സാധനം ചേർക്കുക</strong> ടാപ്പ് ചെയ്യുക. അതിന് ഒരു പേര് നൽകുക. ബാക്കിയെല്ലാം നിങ്ങളുടെ ഇഷ്ടം: ഒരു ഫോട്ടോ, ഒരു വിഭാഗം, അതിന്റെ അവസ്ഥ, നഷ്ടപ്പെടുകയോ കേടാകുകയോ ചെയ്താൽ അതിന്റെ മൂല്യം, നിങ്ങൾ അത് എങ്ങനെ കടം കൊടുക്കുന്നു, ദിവസങ്ങളിൽ ഏറ്റവും നീണ്ട വായ്പാ കാലയളവ്, നിങ്ങൾക്ക് മാത്രം കാണാവുന്ന ഒരു കുറിപ്പ്.</p>
+        <ul>
+            <li>ഫോട്ടോ നിങ്ങളുടെ ഫോണിൽ തന്നെ തുടരും (വെബ് ആപ്പിൽ, ഈ ബ്രൗസറിൽ). നിങ്ങൾ പോസ്റ്റ് ചെയ്യുന്ന ഒരു ലിസ്റ്റിംഗിനൊപ്പം മാത്രമേ അത് മാർക്കറ്റിലേക്ക് പോകൂ.</li>
+            <li><strong>ഇത് നഷ്ടപ്പെടുകയോ കേടാകുകയോ ചെയ്താൽ</strong> എന്നത് നിങ്ങളുടെ സ്വന്തം വാക്കുകളിലും പണത്തിലുമാണ്, &quot;$120&quot; അല്ലെങ്കിൽ &quot;അതേപോലൊന്ന്&quot; എന്നപോലെ. അത് നിങ്ങളും കടം വാങ്ങുന്നയാളും തമ്മിൽ തീർപ്പാക്കുന്നു. BeanPool ഒരിക്കലും അത് കൈവശം വയ്ക്കുകയോ പിരിക്കുകയോ ചെയ്യുന്നില്ല.</li>
+            <li><strong>നിങ്ങളുടെ സ്വന്തം കുറിപ്പ്</strong> നിങ്ങൾക്കുള്ളതാണ്: അത് എവിടെ സൂക്ഷിക്കുന്നു, ഒരു സീരിയൽ നമ്പർ.</li>
+        </ul>
+        <p>ലിസ്റ്റ് നിങ്ങളുടെ ഏറ്റവും പുതിയ സാധനങ്ങൾ ആദ്യം കാണിക്കുന്നു, ഓരോന്നും എവിടെയാണ് എന്നതിനൊപ്പം: <strong>നിങ്ങളുടെ ഷെൽഫിൽ</strong>, <strong>നിങ്ങളുടെ ഷോപ്പിൽ</strong>, <strong>വായ്പയ്ക്ക് നൽകിയിരിക്കുന്നു</strong>, അല്ലെങ്കിൽ നിങ്ങൾ കടം കൊടുത്ത വ്യക്തിയുടെ <strong>കൈവശം</strong>, അവരുടെ പേരോടെ. <strong>എല്ലാം</strong>, <strong>നിങ്ങളുടെ ഷോപ്പിൽ</strong>, <strong>പുറത്ത്</strong>, <strong>നിങ്ങളുടെ ഷെൽഫിൽ</strong> എന്നിവ ലിസ്റ്റ് ചുരുക്കുന്നു.</p>
+        <p>ഉപകരണ ഷെഡിൽ നൂറുകണക്കിന് സാധനങ്ങൾക്ക് ഇടമുണ്ട്. എത്ര എണ്ണമുണ്ട് എന്നല്ല, അവ എടുക്കുന്ന ഇടമാണ് അത് കണക്കാക്കുന്നത്, അതിനാൽ നീണ്ട കുറിപ്പുകളും നിബന്ധനകളും കൂടുതൽ ഇടം എടുക്കും. നിങ്ങളുടെ പക്കലുള്ള സാധനങ്ങളെ അടിസ്ഥാനമാക്കി, ഏകദേശം എത്രയെണ്ണം കൂടി ഉൾക്കൊള്ളുമെന്ന് <strong>ഒരു സാധനം ചേർക്കുക</strong> എന്നതിന് താഴെ അത് പറയുന്നു. നിറഞ്ഞാൽ, അത് അങ്ങനെ പറയും, നിങ്ങൾ എന്തെങ്കിലും ഇല്ലാതാക്കുകയോ ചില കുറിപ്പുകൾ ചുരുക്കുകയോ ചെയ്യുന്നതുവരെ പുതിയതൊന്നും സൂക്ഷിക്കില്ല. ഒരു സാധനം ഇല്ലാതാക്കുമ്പോൾ അത് എടുത്ത ഇടം മുഴുവൻ തിരികെ ലഭിക്കും. ഇതുവരെ അപ്‌ഡേറ്റ് ചെയ്യാത്ത ഒരു കമ്മ്യൂണിറ്റി സെർവർ ഇതിന്റെ പകുതി മാത്രമേ സൂക്ഷിക്കൂ, നിങ്ങളുടെ സെർവറിലെ പകർപ്പ് ഓണായിരിക്കുമ്പോൾ, ഉപകരണ ഷെഡ് ഇടം അതനുസരിച്ച് കണക്കാക്കുന്നു. ആ സെർവർ സൂക്ഷിക്കുന്നതിനേക്കാൾ കൂടുതൽ ഉള്ളപ്പോൾ നിങ്ങൾ പകർപ്പ് ഓണാക്കിയാൽ, ഒന്നും മാറില്ല: ആദ്യം ഏകദേശം എത്ര സാധനങ്ങൾ ഇല്ലാതാക്കണമെന്ന് അത് പറയും. അല്ലെങ്കിൽ പകർപ്പ് ഓഫാക്കി വയ്ക്കുക, നിങ്ങളുടെ സാധനങ്ങൾ മുഴുവൻ ഇടത്തോടും കൂടി നിങ്ങളുടെ ഫോണിൽ (വെബ് ആപ്പിൽ, ഈ ബ്രൗസറിൽ) തുടരും.</p>
+        <h2>BeanPool വഴി കടം കൊടുക്കൽ</h2>
+        <p>ഒരു സാധനം തുറന്ന് <strong>നിങ്ങളുടെ ഷോപ്പിൽ ലിസ്റ്റ് ചെയ്യുക</strong> ടാപ്പ് ചെയ്യുക. ഫോണിൽ, ആദ്യം ഒരു ഫീസ് തിരഞ്ഞെടുക്കുക: <strong>സൗജന്യം</strong>, <strong>പ്രതിദിന പയർ</strong>, <strong>പ്രതിവാര പയർ</strong> അല്ലെങ്കിൽ <strong>ഒരു നിശ്ചിത എണ്ണം പയർ</strong> (പയർ ഓഫ് ആയിടത്ത്, ഇത് സൗജന്യമാണ്), തുടർന്ന് <strong>പോസ്റ്റിലേക്ക് തുടരുക</strong> ടാപ്പ് ചെയ്യുക. നിങ്ങളുടെ ഷോപ്പ് തൽക്കാലം അടച്ചിട്ടില്ലെങ്കിൽ, അവിടെ <strong>ഇത് നിങ്ങളുടെ ഷോപ്പിൽ ചേർക്കുക</strong> ടിക്ക് ചെയ്തിരിക്കും (&quot;നിങ്ങളുടെ ഷോപ്പ്&quot; കാണുക). സാധനത്തിന്റെ പേര്, ഫോട്ടോ, നിങ്ങൾ അത് എങ്ങനെ കടം കൊടുക്കുന്നു എന്നിവയോടെ ഓഫർ ഫോം തുറക്കുന്നു. അത് പരിശോധിച്ച് <strong>പോസ്റ്റ് ചെയ്യുക</strong> ടാപ്പ് ചെയ്യുക. അതിന് മുമ്പ് ഒന്നും പോസ്റ്റ് ചെയ്യില്ല, നിങ്ങളുടെ കമ്മ്യൂണിറ്റി ആദ്യം ഒരു പ്രൊഫൈൽ ഫോട്ടോ ആവശ്യപ്പെടുന്നുണ്ടെങ്കിൽ, ഫോം അങ്ങനെ പറയും.</p>
+        <p>തുടർന്ന് സാധനം വീണ്ടും തുറന്ന്, <strong>നിങ്ങളുടെ ഓഫറുമായി ലിങ്ക് ചെയ്യുക</strong> ടാപ്പ് ചെയ്ത്, നിങ്ങൾ പോസ്റ്റ് ചെയ്ത ഓഫർ തിരഞ്ഞെടുക്കുക. ഇപ്പോൾ അത് നിങ്ങളുടെ ഷോപ്പിലുണ്ടെന്ന് ഉപകരണ ഷെഡിന് അറിയാം.</p>
+        <p>നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ വില ഗൈഡിൽ ഇതുപോലൊന്ന് ഉള്ളിടത്ത്, ഗൈഡ് ഒരു ദിവസത്തിനോ ഒരാഴ്ചയ്ക്കോ എത്ര നിർദ്ദേശിക്കുന്നു എന്ന് സാധനം പറയും. സൗജന്യവും നല്ലതാണ്.</p>
+        <p>ഇത് കടം വാങ്ങാൻ ആഗ്രഹിക്കുന്ന ഒരാൾ, ഏതൊരു ഓഫറിനും എന്നപോലെ ഓഫറിലൂടെ ചോദിക്കുന്നു, നിങ്ങൾ ഇടപാടിൽ അത് സമ്മതിക്കുന്നു (&quot;ഒരു ഇടപാട്, ഘട്ടം ഘട്ടമായി&quot; കാണുക). അവർ കാണുന്ന ഓഫറിൽ <strong>നിങ്ങൾ ഇത് കടം ചോദിച്ചു ·</strong> നിങ്ങളുടെ പേര് <strong>സമ്മതിക്കും വരെ ഒന്നും സൂക്ഷിക്കില്ല</strong> എന്ന് കാണിക്കും, മാർക്കറ്റിലെ അതിന്റെ കാർഡിൽ <strong>✋ ചോദിച്ചു</strong> എന്നും. അത് പുറത്തായിരിക്കുമ്പോൾ, സാധനം <strong>വായ്പയ്ക്ക് നൽകിയിരിക്കുന്നു</strong> എന്ന് പറയും, നിങ്ങളുടെ ഓഫർ ആ വായ്പ <strong>നടക്കുന്ന ഇടപാടുകൾ</strong> എന്നതിന് കീഴിൽ കാണിക്കും, അത് തുറക്കുന്ന മറ്റാരും <strong>ഇപ്പോൾ മറ്റൊരാൾ ഇത് ഏറ്റെടുത്തു.</strong> എന്ന് വായിക്കും. ഇടപാട് പൂർത്തിയാകുമ്പോൾ, അതിന്റെ ഓഫറും പൂർത്തിയാകും, അതിനാൽ സാധനം <strong>ഇതിന്റെ ഓഫർ മാർക്കറ്റിൽ നിന്ന് പോയി</strong> എന്ന് പറയും. പുതിയൊന്ന് പോസ്റ്റ് ചെയ്യാൻ <strong>വീണ്ടും ലിസ്റ്റ് ചെയ്യുക</strong> ടാപ്പ് ചെയ്യുക, അല്ലെങ്കിൽ അത് നിങ്ങളുടെ ഷെൽഫിൽ സൂക്ഷിക്കാൻ <strong>ഒഴിവാക്കുക</strong>.</p>
+        <p><strong>നിങ്ങളുടെ ഷോപ്പിൽ നിന്ന് എടുത്തുമാറ്റുക</strong> അതിന്റെ ഓഫർ താൽക്കാലികമായി നിർത്തുന്നു. <strong>നിങ്ങളുടെ ഷോപ്പിൽ തിരികെ വയ്ക്കുക</strong> അതേ ഓഫർ മാർക്കറ്റിൽ തിരികെ കൊണ്ടുവരുന്നു.</p>
+        <p>ഷോപ്പിൽ നിന്ന് എടുത്തുമാറ്റിയ ഒരു സാധനത്തിന്റെ ഓഫർ ഉപകരണ ഷെഡ് ഇല്ലാതെയും മാർക്കറ്റിൽ തിരികെ വരാം: നിങ്ങൾ മാർക്കറ്റിൽ തന്നെ അത് വീണ്ടും ഇട്ടു, അല്ലെങ്കിൽ അത് ഉൾക്കൊണ്ടിരുന്ന ഒരു ഷോപ്പ് നിങ്ങൾ വീണ്ടും തുറന്നു. അപ്പോൾ സാധനം <strong>ഇതിന്റെ ഓഫർ മാർക്കറ്റിൽ വീണ്ടും വന്നിരിക്കുന്നു</strong> എന്ന് പറയും: <strong>നിങ്ങളുടെ ഷോപ്പിൽ തിരികെ വയ്ക്കുക</strong> ടാപ്പ് ചെയ്താൽ ഉപകരണ ഷെഡും അത് നിങ്ങളുടെ ഷോപ്പിൽ കാണിക്കും. ഇതിനിടയിൽ ആരെങ്കിലും അത് കടം വാങ്ങിയാൽ, അത് <strong>വായ്പയ്ക്ക് നൽകിയിരിക്കുന്നു</strong> എന്ന് പറയും, <strong>വായ്പകൾ</strong> എന്നതിൽ ഉണ്ടാകും.</p>
+        <p>നിങ്ങളുടെ ഷോപ്പ് തൽക്കാലം അടച്ചിരിക്കുകയാണെങ്കിൽ, നിങ്ങൾ അത് വീണ്ടും തുറക്കുന്നതുവരെ ഒന്നും അതിലേക്ക് തിരികെ പോകില്ല: <strong>നിങ്ങളുടെ ഷോപ്പിൽ തിരികെ വയ്ക്കുക</strong> അങ്ങനെ പറയുന്നു, ഒന്നും മാറ്റുന്നില്ല. ഷോപ്പ് അടച്ചിരിക്കുമ്പോൾ <strong>നിങ്ങളുടെ ഷോപ്പിൽ നിന്ന് എടുത്തുമാറ്റുക</strong> ഉണ്ടാകില്ല. ഷോപ്പ് അടച്ചിരിക്കുമ്പോൾ നിങ്ങൾ BeanPool-ന് പുറത്ത് കടം കൊടുക്കുകയോ ഇല്ലാതാക്കുകയോ ചെയ്യുന്ന ഒരു സാധനത്തിന്റെ ഓഫർ, നിങ്ങൾ വീണ്ടും തുറക്കുമ്പോൾ മാർക്കറ്റിൽ നിന്ന് മാറിനിൽക്കും; ഷോപ്പ് അടയ്ക്കുന്നതിന് മുമ്പ് നിങ്ങൾ എടുത്തുമാറ്റിയ ഒന്നിന്റേതും അങ്ങനെ തന്നെ.</p>
+        <h2>BeanPool-ന് പുറത്ത് കടം കൊടുക്കൽ</h2>
+        <p><strong>BeanPool-ന് പുറത്തുള്ള ഒരാൾക്ക് കടം കൊടുത്തു</strong> ടാപ്പ് ചെയ്യുക. അത് ആരുടെ കൈവശമാണെന്നും എപ്പോൾ തിരികെ വരണമെന്നും എഴുതുക: 3, 7, 14 അല്ലെങ്കിൽ 30 ദിവസത്തിനുള്ളിൽ, അല്ലെങ്കിൽ തീയതി ഇല്ലാതെ. അത് നിങ്ങളുടെ ഷോപ്പിലുണ്ടെങ്കിൽ, അത് പുറത്തായിരിക്കുമ്പോൾ അതിന്റെ ഓഫർ താൽക്കാലികമായി നിർത്തും.</p>
+        <p>അത് തിരികെ എത്തുമ്പോൾ, <strong>ഇത് തിരികെ എത്തി</strong> ടാപ്പ് ചെയ്യുക. അത് നിങ്ങളുടെ ഷോപ്പിലായിരുന്നെങ്കിൽ, അതിന്റെ ഓഫർ മാർക്കറ്റിൽ തിരികെ വരും. നിങ്ങളുടെ ഷോപ്പ് തൽക്കാലം അടച്ചിരിക്കുകയാണെങ്കിൽ, പകരം സാധനം ഷോപ്പിൽ നിന്ന് എടുത്തുമാറ്റിയ നിലയിൽ തിരികെ എത്തും: നിങ്ങൾ വീണ്ടും തുറന്നുകഴിഞ്ഞാൽ <strong>നിങ്ങളുടെ ഷോപ്പിൽ തിരികെ വയ്ക്കുക</strong> ടാപ്പ് ചെയ്യുക.</p>
+        <p>ഫോണിൽ, BeanPool-ന് പുറത്ത് കടം കൊടുത്ത എന്തെങ്കിലും തിരികെ വരേണ്ട സമയമാകുമ്പോൾ ഉപകരണ ഷെഡ് നിങ്ങളെ ഓർമ്മിപ്പിക്കും. ഉപകരണ ഷെഡിന്റെ <strong>ക്രമീകരണങ്ങൾ</strong> (മുകളിലെ <strong>…</strong>) എന്നതിൽ നിങ്ങൾക്ക് അത് ഓഫാക്കാം.</p>
+        <h2>വായ്പകൾ</h2>
+        <p><strong>വായ്പകൾ</strong> നിങ്ങളുടേതായി പുറത്തുള്ളതോ ആരെങ്കിലും കടം വാങ്ങാൻ ചോദിച്ചതോ ആയ എല്ലാം കാണിക്കുന്നു, സമയം കഴിഞ്ഞവ ആദ്യം. തുറക്കാൻ ഒന്നിൽ ടാപ്പ് ചെയ്യുക.</p>
+        <h2>ഇത് എവിടെ സൂക്ഷിക്കുന്നു</h2>
+        <p>ഉപകരണ ഷെഡ് നിങ്ങളുടെ ഫോണിൽ (വെബ് ആപ്പിൽ, ഈ ബ്രൗസറിൽ) സൂക്ഷിക്കുന്നു, ഒപ്പം നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവറിൽ ഒരു സ്വകാര്യ പകർപ്പും; ആപ്പിലൂടെ നിങ്ങൾക്ക് മാത്രമേ അത് വായിക്കാൻ കഴിയൂ. എന്നാൽ ആ സെർവറിലുള്ള എല്ലാത്തിനെയും പോലെ, സെർവർ നടത്തുന്നവർക്ക് അത് വായിക്കാൻ കഴിയും. ഉപകരണ ഷെഡിന്റെ <strong>ക്രമീകരണങ്ങൾ</strong> എന്നതിൽ നിങ്ങൾക്ക് പകർപ്പ് ഓഫാക്കാം, അവിടെയുള്ള <strong>എന്റെ ഡാറ്റ നീക്കം ചെയ്യുക</strong> അതിലുള്ളതെല്ലാം നീക്കം ചെയ്യുന്നു.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>ഒരു ഓഫറോ ആവശ്യമോ പോസ്റ്റ് ചെയ്യൽ</strong><span>മറ്റുള്ളവർക്ക് നിങ്ങൾ നൽകുന്നതോ ചെയ്യുന്നതോ, അല്ലെങ്കിൽ നിങ്ങൾ അന്വേഷിക്കുന്നതോ ആയ കാര്യം പോസ്റ്റ് ചെയ്യുക.</span></a></li>
+            <li><a href="your-shop.html"><strong>നിങ്ങളുടെ ഷോപ്പ്</strong><span>നിങ്ങൾ തിരഞ്ഞെടുക്കുന്ന ഓഫറുകൾക്കായി, ഒരു പേരിൽ, നിങ്ങളുടെ സ്വന്തം അക്കൗണ്ടിന്റെ ഒരു മുൻ ജനാല.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>ഒരു ഇടപാട്, ഘട്ടം ഘട്ടമായി</strong><span>ചോദിക്കുന്നത് മുതൽ പണം ലഭിക്കുന്നത് വരെ, ഓഫറുകൾക്കും ആവശ്യങ്ങൾക്കും, അവലോകനം നൽകുന്നതും.</span></a></li>
+            <li><a href="my-deals.html"><strong>നിങ്ങളുടെ ഇടപാടുകൾ</strong><span>നിങ്ങൾ ഉൾപ്പെട്ടിട്ടുള്ള എല്ലാ ഇടപാടുകൾക്കും നിങ്ങൾ പോസ്റ്റ് ചെയ്തതിനും മുൻ ഇടപാടുകൾക്കും ഒരു സ്ഥലം.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>ഇടപാടിൽ പ്രശ്നമുണ്ടാകുമ്പോൾ</strong><span>ഇടപാട് റദ്ദാക്കലും, യോജിപ്പിലെത്താൻ കഴിയാതെ വരുമ്പോൾ എന്ത് സംഭവിക്കുമെന്നതും.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 11.</p>
+    </main>
+</body>
+</html>

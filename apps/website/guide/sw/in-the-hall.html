@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/sw by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ukumbini — BeanPool members' guide</title>
+    <meta name="description" content="Intaneti na mtandao wa simu vikikatika, jumuiya yako inaweza kuendelea kutoka kwa kompyuta mpakato ukumbini. Mistari minne kwenye bango, kinachoendelea kufanya kazi, wengine kwenye Wi-Fi ya ukumbi wanachoweza kusoma, rekodi ni ya zamani kiasi gani, na jinsi ya kurudi nyumbani.">
+    <link rel="canonical" href="https://beanpool.org/guide/sw/in-the-hall">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Ukumbini — BeanPool members' guide">
+    <meta property="og:description" content="Intaneti na mtandao wa simu vikikatika, jumuiya yako inaweza kuendelea kutoka kwa kompyuta mpakato ukumbini. Mistari minne kwenye bango, kinachoendelea kufanya kazi, wengine kwenye Wi-Fi ya ukumbi wanachoweza kusoma, rekodi ni ya zamani kiasi gani, na jinsi ya kurudi nyumbani.">
+    <meta property="og:url" content="https://beanpool.org/guide/sw/in-the-hall">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="sw_KE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">Kuanza</a></p>
+        <h1>Ukumbini</h1>
+        <p class="lede">Intaneti na mtandao wa simu vikikatika, jumuiya yako inaweza kuendelea kutoka kwa kompyuta mpakato ukumbini. Mistari minne kwenye bango, kinachoendelea kufanya kazi, wengine kwenye Wi-Fi ya ukumbi wanachoweza kusoma, rekodi ni ya zamani kiasi gani, na jinsi ya kurudi nyumbani.</p>
+        <h2>Hiki ni nini</h2>
+        <p>Intaneti na mtandao wa simu vikikatika, jumuiya yako haihitaji kusimama. Mmoja wa wamiliki wake anaweza kuleta rekodi yake kwenye kompyuta mpakato katika ukumbi, shule au jikoni, kuwasha ukumbi, na kubandika bango. Unaunganisha kwenye Wi-Fi ya kompyuta mpakato kwa simu uliyo nayo tayari, na kuendelea kutoa, kuomba, kufanya biashara na kutumiana ujumbe na majirani zako.</p>
+        <p><strong>Inakuja na toleo lijalo.</strong> Mlango wa ukumbi katika programu ya BeanPool unajengwa. Hadi utakapotolewa, hakuna chochote hapa kinachofanya kazi bado, na ukurasa huu unakuambia cha kutarajia.</p>
+        <h2>Mistari minne kwenye bango</h2>
+        <p>Bango lina mistari minne, na ndiyo yote yaliyomo:</p>
+        <ul>
+            <li><strong>Washa hali ya ndege, kisha washa Wi-Fi tena.</strong> Hii inazuia simu yako kutuma kila kitu kupitia mtandao wa simu, ambao hauna la kusema kwa sasa.</li>
+            <li><strong>Unganisha kwenye Wi-Fi ya ukumbi. Simu yako ikiuliza kama ibaki imeunganishwa, jibu ndiyo.</strong> Jina na nenosiri la Wi-Fi vimeandikwa kwenye bango. Simu yako inaweza kusema haina intaneti. Hiyo ni kweli, na ni sawa.</li>
+            <li><strong>Fungua programu ya BeanPool na uchanganue msimbo huu. Utakupeleka kwenye kompyuta mpakato ya ukumbini.</strong> Programu yako hukagua kwamba kompyuta mpakato kweli ni jumuiya yako kabla ya kuhamia, na hapo tu ndipo inahamia. Tumia msimbo, au katika programu andika anwani ya kompyuta mpakato kutoka kwenye bango.</li>
+            <li><strong>Huna programu kwenye simu yako ya Android? Changanua msimbo huu uipate kutoka kwa kompyuta mpakato.</strong> Inakuja baadaye. Hadi wakati huo, weka programu kwenye simu yako sasa, kabla taa hazijazimika.</li>
+        </ul>
+        <p>Ikiwa haiunganishi, hakikisha tarehe na saa ya simu yako ni sahihi.</p>
+        <h2>Kinachoendelea kufanya kazi</h2>
+        <p>Karibu kila kitu: Soko, kutoa na kuomba, makubaliano kuanzia mwanzo hadi mwisho, kutuma maharagwe, salio lako na leja ya jumuiya, ujumbe wa moja kwa moja na gumzo za vikundi, matukio, kura za maoni na vikundi vyako, picha, na kuingia kwenye simu ya pili kwa maneno yako 12.</p>
+        <p>Ukumbi una <strong>rekodi moja</strong>, ile ya kompyuta mpakato. Chochote unachofanya huenda huko.</p>
+        <h2>Kisichofanya kazi</h2>
+        <ul>
+            <li><strong>Programu ya wavuti.</strong> Ukumbini haifanyi kazi, kwa sababu Safari haiwezi kutengeneza au kutumia ufunguo wako kwenye ukurasa usiotumia https. <strong>Ikiwa unatumia iPhone, sakinisha programu kabla taa hazijazimika.</strong> Ukurasa wa Mipangilio wa mmiliki hufanya kazi.</li>
+            <li><strong>Arifa</strong> kwa programu iliyofungwa, na <strong>mitaa ya ramani</strong>.</li>
+            <li><strong>Kuingia kwa Google, Apple au Facebook</strong>, na <strong>jumuiya nyingine</strong>. Maneno yako 12 hufanya kazi kila wakati.</li>
+        </ul>
+        <h2>Kile ambacho wengine kwenye Wi-Fi ya ukumbi wanaweza kusoma</h2>
+        <p>Kwenye Wi-Fi ya ukumbi, unachochapisha na salio lako vinaweza kusomwa na wengine walio kwenye Wi-Fi hiyo: machapisho, salio, nani anafanya biashara na nani, na picha. <strong>Jumbe zako zinabaki za faragha.</strong> Ujumbe wa moja kwa moja na gumzo za vikundi hufungwa kwenye simu, kwa hivyo kompyuta mpakato huzishikilia tu kama mistari iliyofungwa ambayo hakuna anayeweza kuisoma.</p>
+        <h2>Rekodi ina umri gani</h2>
+        <p>Rekodi ya kompyuta mpakato ina umri sawa na nakala yake ya mwisho, na programu inasema hivyo katika mstari ulio juu: &quot;Rekodi ni ya Jumanne 3 Nov, 14:02. Biashara zilizofanywa tangu hapo kwenye seva ya zamani hazipo hapa.&quot; Ikiwa ulifanya biashara baada ya wakati huo, mwambie mmiliki. Anaiandika kwa ajili ya wakati intaneti itakaporudi, nawe unaimaliza kwa kutuma maharagwe kwa kawaida.</p>
+        <h2>Kurudi nyumbani</h2>
+        <p>Intaneti inaporudi, mmiliki huzima ukumbi. Programu yako hukagua kwamba anwani ya jumuiya yako yenyewe inajibu kama jumuiya ileile, na hubeba nakala yako kurudi nyumbani. Hugusi chochote, na mstari ulio juu hubadilika kusema intaneti imerudi. Ikiwa kompyuta mpakato imeshafungashwa, programu yako hujaribu anwani ya jumuiya yako mara kwa mara, na kutoa kadi moja: &quot;Ungependa kurudi huko?&quot;</p>
+        <p>Rekodi ya ukumbi ndiyo inayohesabika. Kile ambacho seva ya zamani ilirekodi baada ya nakala ya mwisho ya kompyuta mpakato, na kile ambacho watu walio nje ya ukumbi walifanya kwenye seva hiyo, hakipo ukumbini. Hakuna chochote ulichochapisha ukumbini kinachopotea.</p>
+        <h2>Cha kufanya sasa</h2>
+        <ul>
+            <li><strong>Kuwa na programu kwenye simu yako.</strong> Hasa kwenye iPhone.</li>
+            <li><strong>Andika maneno yako 12</strong> na uyaweke mahali salama (tazama Maneno yako 12).</li>
+            <li><strong>Hakikisha tarehe na saa ya simu yako</strong> ni sahihi.</li>
+            <li><strong>Wajue wamiliki wako ni nani.</strong> Wao ndio wanaowasha ukumbi.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="web-app.html"><strong>Kutumia BeanPool kwenye kivinjari</strong><span>Programu ya wavuti hufanya mengi sawa na ya simu. Kujiunga na jumuiya ya kimataifa kwenye kivinjari, kurejesha akaunti, kuiweka kwenye simu, na tofauti za majina ya vitufe.</span></a></li>
+            <li><a href="your-12-words.html"><strong>Maneno yako 12</strong><span>Maneno 12 ndio ufunguo wa akaunti yako. Umuhimu wake, mahali pa kuyapata, jinsi ya kuyaweka salama, na kuongeza njia ya kuingia kwa usalama.</span></a></li>
+            <li><a href="getting-help.html"><strong>Kupata usaidizi</strong><span>Mahali pa kuangalia unapokwama, na nani wa kumwuliza.</span></a></li>
+            <li><a href="how-your-community-works.html"><strong>Jinsi jumuiya hii inavyoendeshwa</strong><span>Kanuni na mipangilio ya jumuiya yako: nani anaweza kujiunga, maharagwe, maamuzi, maombi ya ujumbe, na usalama.</span></a></li>
+            <li><a href="privacy.html"><strong>Faragha yako</strong><span>Kile wengine wanachoweza kuona kukuhusu, na mipangilio inayodhibiti.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

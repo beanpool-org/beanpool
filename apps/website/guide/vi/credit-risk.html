@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/vi by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rủi ro tín dụng: dựa trên gì — BeanPool members' guide</title>
+    <meta name="description" content="Một từ mà chủ sở hữu, quản trị viên và người bảo lãnh thấy bên cạnh hạn mức tín dụng của thành viên: nó được tạo từ đâu, mọi lý do nó có thể đưa ra, và cách người ta có thể lách nó.">
+    <link rel="canonical" href="https://beanpool.org/guide/vi/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Rủi ro tín dụng: dựa trên gì — BeanPool members' guide">
+    <meta property="og:description" content="Một từ mà chủ sở hữu, quản trị viên và người bảo lãnh thấy bên cạnh hạn mức tín dụng của thành viên: nó được tạo từ đâu, mọi lý do nó có thể đưa ra, và cách người ta có thể lách nó.">
+    <meta property="og:url" content="https://beanpool.org/guide/vi/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="vi_VN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Sổ cái</a></p>
+        <h1>Rủi ro tín dụng: dựa trên gì</h1>
+        <p class="lede">Một từ mà chủ sở hữu, quản trị viên và người bảo lãnh thấy bên cạnh hạn mức tín dụng của thành viên: nó được tạo từ đâu, mọi lý do nó có thể đưa ra, và cách người ta có thể lách nó.</p>
+        <h2>Đó là gì</h2>
+        <p><strong>Rủi ro tín dụng</strong> là một từ mà những người cấp tín dụng ở đây (chủ sở hữu, quản trị viên và người bảo lãnh) nhìn thấy bên cạnh hạn mức tín dụng của một thành viên. Nó giúp họ quyết định có cấp thêm cho ai đó hay không. Đó là lời khuyên dành cho một con người. Nó không phải là điểm số, không phải là huy hiệu tin cậy, và không hiện trên hồ sơ của bạn.</p>
+        <p>Từ đó là một trong bốn từ, mỗi từ có một hình dạng riêng để không bao giờ chỉ dựa vào màu sắc:</p>
+        <ul>
+            <li>○ <strong>Rủi ro tín dụng: chưa rõ.</strong></li>
+            <li>✓ <strong>Rủi ro tín dụng: thấp.</strong></li>
+            <li>! <strong>Rủi ro tín dụng: trung bình.</strong></li>
+            <li>✕ <strong>Rủi ro tín dụng: cao.</strong></li>
+        </ul>
+        <p>Bên dưới từ đó là các lý do, mỗi lý do một câu. Quy tắc nặng nhất đang đúng sẽ quyết định từ đó, nên chỉ một lý do ở mức cao cũng làm nó thành cao, dù có bao nhiêu lý do ở mức thấp.</p>
+        <p><strong>Chưa rõ không phải là điểm xấu.</strong> Đó là điều mà một người mới sẽ thấy, và có nghĩa là hãy bắt đầu từ mức nhỏ.</p>
+        <p>Bạn có thể đọc những gì người cấp tín dụng thấy về bạn: <strong>Những gì người cấp tín dụng nhìn thấy</strong>, trên Sổ cái của bạn.</p>
+        <h2>Nó được xây dựng từ đâu</h2>
+        <p>Mọi dữ kiện đều nằm trên máy chủ riêng của cộng đồng bạn. Có ba loại:</p>
+        <ul>
+            <li><strong>Dữ kiện mà bất kỳ thành viên nào cũng đã có thể đọc trên hồ sơ:</strong> khi nào một người tham gia và ai đã mời họ, và bao nhiêu giao dịch của họ đã hoàn tất và bị hủy.</li>
+            <li><strong>Số dư và hạn mức tín dụng:</strong> một người đang dùng bao nhiêu trong hạn mức. Mọi người cấp tín dụng đều thấy điều này. Trong 30 ngày, nó cũng tính cả khoản nợ đã được một món quà bằng Đậu trả hết (xem bên dưới).</li>
+            <li><strong>Dữ kiện chỉ chủ sở hữu và quản trị viên thấy:</strong> họ đã được xác nhận hay chưa, ai đã bảo lãnh cho họ và bao nhiêu, quản trị viên có đóng băng hạn mức tín dụng của họ hay không, các giao dịch của họ có giống một vòng khép kín hay không, một tranh chấp mà quản trị viên đã xử bất lợi cho họ, lần cuối họ bán được hàng là khi nào, và những người mà họ đứng ra bảo lãnh đang thế nào.</li>
+        </ul>
+        <p>Các con số trong các lý do dưới đây chỉ là ví dụ.</p>
+        <h2>Các lý do, theo từng mức</h2>
+        <h3>Cao</h3>
+        <p>Chỉ cần một trong những điều này là thành cao.</p>
+        <ul>
+            <li><strong>Một quản trị viên đã đóng băng hạn mức tín dụng của họ.</strong> Chủ sở hữu và quản trị viên đọc được điều này.</li>
+            <li><strong>Họ đang nợ 900, vượt quá hạn mức tín dụng cho phép 100.</strong> Mọi người cấp tín dụng đều đọc được điều này. Hạn mức đã bị hạ xuống hoặc bị đóng băng sau khi họ chi tiêu.</li>
+            <li><strong>Đã tạm dừng chi tiêu: họ đang nợ 900, nhiều hơn mức 300 mà các Chia sẻ của họ mở khóa.</strong> Mọi người cấp tín dụng đều đọc được điều này.</li>
+            <li><strong>Các giao dịch của họ giống một vòng khép kín: cùng một số đậu quay vòng trong một nhóm nhỏ.</strong> Chủ sở hữu và quản trị viên đọc được điều này.</li>
+            <li><strong>Họ đang nợ 900 trên 1.000, gần như toàn bộ hạn mức, và không có giao dịch bán nào trong 60 ngày.</strong> Chủ sở hữu và quản trị viên đọc được điều này. Gần như toàn bộ nghĩa là từ chín phần mười trở lên.</li>
+            <li><strong>Quản trị viên đã xử bất lợi cho họ trong một tranh chấp trong 12 tháng qua.</strong> Chủ sở hữu và quản trị viên đọc được điều này.</li>
+            <li><strong>Chưa đến một nửa số giao dịch của họ được hoàn tất.</strong> Mọi người cấp tín dụng đều đọc được điều này. Lý do này được tính khi đã có từ 4 giao dịch trở lên kết thúc, giống như trên hồ sơ.</li>
+            <li><strong>Khoản tín dụng họ đứng ra bảo lãnh đã bị xóa nợ.</strong> Chủ sở hữu và quản trị viên đọc được điều này.</li>
+        </ul>
+        <h3>Trung bình</h3>
+        <ul>
+            <li><strong>Họ đang nợ 900 trên 1.000: hơn một nửa.</strong> Mọi người cấp tín dụng đều đọc được điều này.</li>
+            <li><strong>Dưới 0 (900) và không có giao dịch bán nào trong 60 ngày.</strong> Chủ sở hữu và quản trị viên đọc được điều này.</li>
+            <li><strong>2 trong số 4 người họ đứng ra bảo lãnh đang có số dư dưới 0.</strong> Chủ sở hữu và quản trị viên đọc được điều này. Cần ít nhất 2 người, và ít nhất một nửa.</li>
+            <li><strong>Đến nay chỉ giao dịch trong nhóm quen của riêng họ.</strong> Chủ sở hữu và quản trị viên đọc được điều này. Nhóm quen của họ gồm người đã mời họ, những người họ đã mời, những người đã bảo lãnh cho họ và những người họ đã bảo lãnh.</li>
+            <li><strong>3 giao dịch bị hủy.</strong> Mọi người cấp tín dụng đều đọc được điều này. Cần từ 2 giao dịch bị hủy trở lên, và dưới 8 trên 10 giao dịch được hoàn tất.</li>
+        </ul>
+        <h3>Thấp</h3>
+        <p>Không có điều nào ở trên, và có một lý do để tin tưởng:</p>
+        <ul>
+            <li><strong>Đã được quản trị viên xác nhận là người quen biết.</strong> Chủ sở hữu và quản trị viên đọc được điều này.</li>
+            <li><strong>5 giao dịch hoàn tất với 3 người khác nhau ngoài nhóm quen của họ.</strong> Chủ sở hữu và quản trị viên đọc được điều này. Cần ít nhất 3 giao dịch với 2 người, và 30 ngày ở đây.</li>
+        </ul>
+        <p>Số dư trên 0 không bao giờ là lý do để tin tưởng. Một người bạn có thể gửi Đậu cho mượn trong một buổi chiều, và trong 30 ngày, một món quà cũng không xóa được khoản mà ai đó đã nợ.</p>
+        <h3>Chưa rõ</h3>
+        <p>Không có điều nào ở trên.</p>
+        <ul>
+            <li><strong>Thành viên mới: chưa có giao dịch hoàn tất nào.</strong> Mọi người cấp tín dụng đều đọc được điều này.</li>
+            <li><strong>Đã hoàn tất 2 giao dịch cho đến nay.</strong> Mọi người cấp tín dụng đều đọc được điều này.</li>
+        </ul>
+        <h2>Khi một món quà bằng Đậu đã trả khoản nợ</h2>
+        <p>Nếu một người đang nợ Đậu và một thành viên khác gửi Đậu cho họ như một món quà, số dư trên dòng của họ là số dư thật, ngay lập tức. Từ đánh giá thì chờ. Trong 30 ngày, nó vẫn đọc khoản mà họ sẽ nợ nếu chỉ tính giao dịch của chính họ, cho đến khi doanh số bán hàng của chính họ kiếm lại được số đó. Khi đó, năm lý do được xây dựng từ khoản nợ của một người sẽ đọc như sau.</p>
+        <p>Ở mức cao:</p>
+        <ul>
+            <li><strong>Chỉ tính giao dịch của chính họ, họ sẽ nợ 900, nhiều hơn 100 so với hạn mức tín dụng cho phép. Một món quà bằng đậu đã trả 900 trong khoản nợ đó trong 30 ngày qua.</strong> Mọi người cấp tín dụng đều đọc được điều này.</li>
+            <li><strong>Chỉ tính giao dịch của chính họ, họ sẽ nợ 900, nhiều hơn 300 mà các Lời đề nghị của họ mở khóa. Một món quà bằng đậu đã trả 900 trong khoản nợ đó trong 30 ngày qua.</strong> Mọi người cấp tín dụng đều đọc được điều này.</li>
+            <li><strong>Chỉ tính giao dịch của chính họ, họ sẽ nợ 900 trên 1.000, gần như toàn bộ, và không bán được gì trong 60 ngày. Một món quà bằng đậu đã trả 900 trong khoản nợ đó trong 30 ngày qua.</strong> Chủ sở hữu và quản trị viên đọc được điều này.</li>
+        </ul>
+        <p>Ở mức trung bình:</p>
+        <ul>
+            <li><strong>Chỉ tính giao dịch của chính họ, họ sẽ nợ 900 trên 1.000: hơn một nửa. Một món quà bằng đậu đã trả 900 trong khoản nợ đó trong 30 ngày qua.</strong> Mọi người cấp tín dụng đều đọc được điều này.</li>
+            <li><strong>Chỉ tính giao dịch của chính họ, số dư của họ sẽ âm (900), không bán được gì trong 60 ngày. Một món quà bằng đậu đã trả 900 trong khoản nợ đó trong 30 ngày qua.</strong> Chủ sở hữu và quản trị viên đọc được điều này.</li>
+        </ul>
+        <p>Một món quà cho người không nợ gì sẽ không được tính, nên không ai bị đánh giá xấu đi vì được gửi Đậu. Một lần bán hàng, một khoản hoàn tiền, một hóa đơn đã thanh toán hay một khoản tài trợ từ Commons không phải là quà. Một giao dịch họ nhận mà sau đó bị hủy trong vòng 30 ngày không kiếm lại được gì: số Đậu đã đi vào giao dịch đó rồi quay lại được tính như thể chưa từng di chuyển. Lý do không bao giờ cho biết ai đã gửi Đậu hoặc gửi khi nào.</p>
+        <h2>Người bảo lãnh thấy gì</h2>
+        <p>Người bảo lãnh thấy cùng một từ như chủ sở hữu hoặc quản trị viên. Họ đọc các lý do mà bất kỳ thành viên nào cũng có thể đọc và các lý do được xây dựng từ số dư và hạn mức. Khi một dữ kiện chỉ chủ sở hữu và quản trị viên thấy đã làm thay đổi từ đó, họ đọc thêm một dòng:</p>
+        <ul>
+            <li><strong>Chủ sở hữu hoặc quản trị viên có thể cho biết thêm.</strong></li>
+        </ul>
+        <p>Vì vậy, một người bảo lãnh xem một người đang nợ 900 trên 1.000 và đã không bán được gì trong 60 ngày sẽ đọc thấy mức cao, rồi <strong>Họ đang nợ 900 trên 1.000: hơn một nửa.</strong>, rồi <strong>Chủ sở hữu hoặc quản trị viên có thể cho biết thêm.</strong> Họ không bao giờ được cho biết về việc đóng băng, vòng khép kín, tranh chấp hay ai đứng ra bảo lãnh cho một người. Nếu sau đó một người bạn gửi cho người đó 900 Đậu, người bảo lãnh sẽ đọc thấy cùng một từ và cùng một lý do theo dạng ở trên, kèm theo số tiền mà món quà đã trả.</p>
+        <h2>Một nửa, 60 ngày, chín phần mười và 30 ngày</h2>
+        <p>&quot;Hơn một nửa&quot; và &quot;60 ngày&quot; là hai mức riêng của cộng đồng bạn, những mức mà chủ sở hữu đặt ra và màn hình tham gia nêu rõ. Nếu chủ sở hữu thay đổi chúng, các lý do sẽ thay đổi theo. Gần như toàn bộ hạn mức là chín phần mười.</p>
+        <p>Một món quà bằng Đậu tiếp tục được tính trong 30 ngày. Danh sách các thành viên đang nợ hơn một nửa hạn mức của cộng đồng bạn đọc khoản họ đang nợ hiện tại; trong 30 ngày đó, từ đánh giá cũng tính cả khoản nợ mà một món quà đã trả.</p>
+        <h2>Nó có thể bị lợi dụng như thế nào</h2>
+        <p>Nói thẳng ra, vì những người cấp tín dụng nên biết từ đánh giá có thể sai ở đâu:</p>
+        <ul>
+            <li><strong>Bạn bè giao dịch với nhau để trông như đã có uy tín.</strong> Ba giao dịch nhỏ với hai người bạn có thể đọc là thấp. Chỉ những giao dịch với người ngoài nhóm quen của một người mới được tính, và việc kiểm tra vòng khép kín sẽ tìm cùng một số Đậu quay vòng. Một vòng khép kín trải rộng qua các tài khoản không liên quan vẫn lọt qua. Việc đó tốn kém, nhưng không phải là không thể.</li>
+            <li><strong>Nạp thêm trước khi xin.</strong> Một người bạn gửi Đậu, và dòng đó hiện Số dư 0 hoặc cộng 50, đúng như thực tế. Từ đánh giá không đi theo món quà: trong 30 ngày, nó đọc khoản mà họ sẽ nợ nếu chỉ tính giao dịch của chính họ, và cho biết một món quà đã trả bao nhiêu. Món quà không phải là một lần bán hàng, nên lần bán hàng cuối cùng của họ không thay đổi, và số dư trên 0 không bao giờ là lý do để tin tưởng. Không thể gửi trả lại một món quà từ số dư bằng 0: cách để trả lại là một lần mua hàng, điều này đưa khoản nợ và từ đánh giá trở lại như cũ.</li>
+            <li><strong>Một khóa mới xóa sạch hồ sơ xấu.</strong> Các lần hủy và tranh chấp vẫn ở lại với tài khoản cũ. Một tài khoản mới đọc là chưa rõ. Nó chỉ đọc là thấp khi một quản trị viên xác nhận nó, hoặc sau các giao dịch thật với người ngoài nhóm quen của nó trong ba mươi ngày. Một lần xác nhận là một người trên một mục của danh sách tên, bị từ chối nếu còn một khoản nợ chưa trả, và có tên của quản trị viên trên đó để chủ sở hữu và quản trị viên thấy.</li>
+            <li><strong>Một người bảo lãnh dễ dãi hoặc một lời mời bị chuyển tiếp.</strong> Việc được xác nhận chỉ đáng tin bằng người quản trị viên đã xác nhận. Một lời mời dành cho một người có tên, nếu bị chuyển tiếp, sẽ xác nhận bất kỳ ai dùng nó. Thẻ mà chủ sở hữu và quản trị viên thấy có nêu tên ai đứng ra bảo lãnh cho một người, để họ cũng có thể đánh giá điều đó. Người bảo lãnh không được cho biết là ai. Với một người đã được quản trị viên xác nhận, người bảo lãnh đọc thấy Rủi ro tín dụng: thấp, lý do mà bất kỳ thành viên nào cũng có thể đọc, và &quot;Chủ sở hữu hoặc quản trị viên có thể cho biết thêm.&quot;</li>
+            <li><strong>Chờ cho qua.</strong> Ba mươi ngày thì dễ chờ. Nó chỉ chuyển chưa rõ thành thấp khi đi cùng các giao dịch thật.</li>
+            <li><strong>Một con số dễ gây ảo tưởng về độ chính xác.</strong> Âm 40 là nhỏ trên một hạn mức 2.000 nhưng gần như là toàn bộ trên một hạn mức 50, vì vậy số dư luôn đi kèm với hạn mức bên cạnh.</li>
+            <li><strong>Chi tiêu nhanh để được nạp lại.</strong> Một người bảo lãnh dùng toàn bộ ngân sách bảo lãnh cho bạn bè, xin thêm và được nạp lại. Lời xin đó đi kèm tình hình của những người họ bảo lãnh, mỗi người bảo lãnh chỉ có thể xin một lần mỗi tuần, và mức trần 2.000 cùng các giới hạn đối với một người vẫn được giữ nguyên.</li>
+            <li><strong>Xem mà không cấp.</strong> Mỗi lần xem đều được ghi lại cùng với ai đã xem và xem ai, và ủy ban tín dụng có thể đọc được một người bảo lãnh đã xem bao nhiêu người bên cạnh số người họ đã bảo lãnh. Việc dừng ngân sách của một người bảo lãnh sẽ chấm dứt quyền xem của họ ngay lập tức.</li>
+            <li><strong>Một món quà đội lốt một lần bán hàng hoặc một hóa đơn.</strong> Người bạn mua một Lời đề nghị hoặc trả một hóa đơn thay vì gửi quà, và điều đó được tính là giao dịch của chính thành viên đó. Việc này tốn 1,5% phí chợ mỗi chiều, để lại một giao dịch hoặc một hóa đơn trong hồ sơ, và việc kiểm tra nhóm quen và vòng khép kín sẽ đọc giao dịch đó. Việc đó tốn kém, nhưng không phải là không thể.</li>
+            <li><strong>Để yên số Đậu trong 30 ngày.</strong> Người bạn để số Đậu ở đó suốt 30 ngày, và từ đánh giá trở lại bình thường. Đến lúc đó, đó là một khoản cho vay một tháng không thể quay lại dưới dạng quà, và thành viên đó đã không nợ gì trong một tháng.</li>
+            <li><strong>Trả nợ cho người của mình trước khi xin.</strong> Một người bảo lãnh gửi Đậu cho những người họ đã bảo lãnh, để &quot;2 trong 9 dưới 0&quot; thành 0 trong 9 khi họ xin thêm. Con số đó chỉ đơn giản đếm ai đang dưới 0 lúc này. Người bảo lãnh tốn số Đậu thật mà họ không thể lấy lại, và từ đánh giá của chính từng người đó vẫn tính món quà.</li>
+        </ul>
+        <h2>Nó không làm gì</h2>
+        <p>Máy chủ của cộng đồng bạn không áp đặt điều gì dựa trên từ đánh giá này. Các giới hạn vẫn là các giới hạn: mức tối đa một người có thể nợ, ngân sách của người bảo lãnh, một người bảo lãnh có thể bảo lãnh cho một người tới mức nào, và quy tắc rằng một thành viên đang dưới 0 không thể được bảo lãnh.</p>
+        <p>Một món quà nâng ai đó lên mức 0 thì có cho phép họ được bảo lãnh trở lại: quy tắc đó đọc số dư đúng như hiện tại.</p>
+        <p>Xem &quot;Hạn mức tín dụng&quot; và &quot;Quản trị viên có thể thấy gì&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Hạn mức tín dụng</strong><span>Mức âm tối đa bạn có thể chi tiêu và cách hạn mức này tăng lên.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Quản trị viên có thể thấy gì</strong><span>Ai có thể thấy số dư và hạn mức tín dụng của bạn, và mỗi lần xem đều được ghi lại. Trong cộng đồng có quản trị viên giữ danh sách tên: danh sách ghi gì về bạn, ai có thể đọc, và được xác nhận nghĩa là gì.</span></a></li>
+            <li><a href="people.html"><strong>Mọi người và bạn bè</strong><span>Tìm thành viên trong cộng đồng, kết bạn, và nếu bạn cấp tín dụng, xem hạn mức tín dụng của mọi người và bảo lãnh cho một người.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Huy hiệu tin cậy</strong><span>Người mới, Cư dân, Quản lý và Trưởng bối. Ý nghĩa của chúng và lý do chúng không mở khóa quyền hạn nào.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>Hạn mức 500 đậu cho đối tác</strong><span>Lý do giao dịch với nhiều người giúp xây dựng lòng tin hơn là giao dịch nhiều với chỉ một người.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

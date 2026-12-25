@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prêter et emprunter — BeanPool members' guide</title>
+    <meta name="description" content="La Remise à outils garde ce que vous possédez et pourriez prêter, et qui l’a. Mettez un objet sur le Marché, prêtez-le en dehors de BeanPool et voyez ce qui est prêté.">
+    <link rel="canonical" href="https://beanpool.org/guide/fr/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Prêter et emprunter — BeanPool members' guide">
+    <meta property="og:description" content="La Remise à outils garde ce que vous possédez et pourriez prêter, et qui l’a. Mettez un objet sur le Marché, prêtez-le en dehors de BeanPool et voyez ce qui est prêté.">
+    <meta property="og:url" content="https://beanpool.org/guide/fr/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Marché</a></p>
+        <h1>Prêter et emprunter</h1>
+        <p class="lede">La Remise à outils garde ce que vous possédez et pourriez prêter, et qui l’a. Mettez un objet sur le Marché, prêtez-le en dehors de BeanPool et voyez ce qui est prêté.</p>
+        <h2>Ouvrir la Remise à outils</h2>
+        <p>Ouvrez l'onglet <strong>Communs</strong>, touchez <strong>Outils</strong>, puis <strong>Remise à outils</strong>. Si vous avez mis la Remise à outils sur votre Accueil, sa carte l'ouvre aussi.</p>
+        <p>La première fois, elle vous demande comment vous commencez. <strong>Je le fais déjà</strong> vous fait entrer directement. <strong>Je débute</strong> montre quelques exemples et renvoie à cette page.</p>
+        <h2>Vos objets</h2>
+        <p>Touchez <strong>Ajouter un objet</strong>. Donnez-lui un nom. Le reste dépend de vous : une photo, une catégorie, son état, ce qu'il vaut s'il est perdu ou cassé, comment vous le prêtez, la durée de prêt maximale en jours, et une note que personne d'autre que vous ne voit.</p>
+        <ul>
+            <li>La photo reste sur votre téléphone (dans l'application web, dans ce navigateur). Elle ne va sur le Marché qu'avec une annonce que vous publiez.</li>
+            <li><strong>En cas de perte ou de casse</strong> s'exprime avec vos propres mots et votre propre monnaie, comme « 120 $ » ou « remplacement à l'identique ». Cela se règle entre vous et la personne qui emprunte. BeanPool ne le retient ni ne le perçoit jamais.</li>
+            <li><strong>Votre propre note</strong> est pour vous : où l'objet est rangé, un numéro de série.</li>
+        </ul>
+        <p>La liste montre vos objets les plus récents en premier, chacun avec l'endroit où il se trouve : <strong>Sur votre étagère</strong>, <strong>Dans votre boutique</strong>, <strong>En prêt</strong>, ou <strong>Avec</strong> la personne à qui vous l'avez prêté. <strong>Tout</strong>, <strong>Dans votre boutique</strong>, <strong>Prêté</strong> et <strong>Sur votre étagère</strong> filtrent la liste.</p>
+        <p>La Remise à outils peut contenir quelques centaines d'objets. Elle compte la place qu'ils prennent, pas leur nombre, donc les longues notes et conditions en prennent davantage. Sous <strong>Ajouter un objet</strong>, elle indique environ combien d'objets peuvent encore tenir, d'après ceux que vous avez. Quand elle est pleine, elle le dit et n'enregistre rien de nouveau tant que vous n'avez pas supprimé quelque chose ou raccourci des notes. Supprimer un objet libère toute la place qu'il prenait. Un serveur de communauté qui n'a pas encore été mis à jour en conserve deux fois moins, et tant que la copie sur votre serveur est activée, la Remise à outils compte la place par rapport à cette limite. Si vous activez la copie alors que vous avez plus que ce que ce serveur conserve, rien ne change : elle indique environ combien d'objets supprimer d'abord. Ou laissez la copie désactivée, et vos objets restent sur votre téléphone (dans l'application web, dans ce navigateur) avec toute leur place.</p>
+        <h2>Le prêter via BeanPool</h2>
+        <p>Ouvrez un objet et touchez <strong>Publier dans votre boutique</strong>. Sur le téléphone, choisissez d'abord un tarif : <strong>Gratuit</strong>, <strong>Haricots par jour</strong>, <strong>Haricots par semaine</strong> ou <strong>Un nombre fixe de haricots</strong> (là où les haricots sont désactivés, c'est gratuit), puis touchez <strong>Continuer pour publier</strong>. <strong>Mettre ceci dans votre boutique</strong> y est coché, sauf si votre boutique est fermée pour le moment (voir « Votre boutique »). Le formulaire d'Offre s'ouvre avec le nom de l'objet, sa photo et la façon dont vous le prêtez. Vérifiez-le et touchez <strong>Publier</strong>. Rien n'est publié avant cela, et si votre communauté demande d'abord une photo de profil, le formulaire le dit.</p>
+        <p>Ensuite, rouvrez l'objet, touchez <strong>Liez-le à votre Offre</strong> et choisissez l'Offre que vous avez publiée. La Remise à outils sait maintenant qu'il est dans votre boutique.</p>
+        <p>Là où le guide des prix de votre communauté a quelque chose de semblable, l'objet indique ce que le guide suggère par jour ou par semaine. Gratuit, c'est très bien aussi.</p>
+        <p>Une personne qui veut l'emprunter le demande via l'Offre, comme pour toute Offre, et vous en convenez dans l'accord (voir « Un accord pas à pas »). Sa copie de l'Offre indique <strong>Vous avez demandé à l'emprunter · rien n'est retenu tant que</strong> suivi de votre nom <strong>n'a pas dit oui</strong>, et sa carte sur le Marché affiche <strong>✋ DEMANDÉ</strong>. Pendant le prêt, l'objet indique <strong>En prêt</strong>, votre Offre liste le prêt sous <strong>Échanges en cours</strong>, et toute autre personne qui l'ouvre lit <strong>Pris par quelqu'un d'autre pour le moment.</strong> Quand l'accord est terminé, son Offre est terminée aussi, et l'objet indique donc <strong>Son Offre a disparu du Marché</strong>. Touchez <strong>Publier à nouveau</strong> pour en publier une nouvelle, ou <strong>Oublier</strong> pour le garder sur votre étagère.</p>
+        <p><strong>Retirer de votre boutique</strong> met son Offre en pause. <strong>Remettre dans votre boutique</strong> remet la même Offre sur le Marché.</p>
+        <p>Un objet retiré de votre boutique peut voir son Offre revenir sur le Marché sans passer par la Remise à outils : vous l'avez remise en ligne depuis le Marché lui-même, ou vous avez rouvert une boutique qui la gardait. L'objet indique alors <strong>Son Offre est de nouveau en ligne dans le Marché</strong> : touchez <strong>Remettre dans votre boutique</strong> et la Remise à outils le montre aussi dans votre boutique. Si quelqu'un l'emprunte entre-temps, il indique <strong>En prêt</strong> et figure dans <strong>Prêts</strong>.</p>
+        <p>Si votre boutique est fermée pour le moment, rien n'y retourne tant que vous ne l'avez pas rouverte : <strong>Remettre dans votre boutique</strong> le dit, et ne change rien. <strong>Retirer de votre boutique</strong> n'apparaît pas tant qu'elle est fermée. Un objet que vous prêtez en dehors de BeanPool ou que vous supprimez pendant qu'elle est fermée garde son Offre hors du Marché quand vous la rouvrez, de même qu'un objet que vous aviez retiré avant de la fermer.</p>
+        <h2>Le prêter en dehors de BeanPool</h2>
+        <p>Touchez <strong>Prêté à quelqu'un en dehors de BeanPool</strong>. Indiquez qui l'a et quand il doit revenir : dans 3, 7, 14 ou 30 jours, ou sans date. S'il est dans votre boutique, son Offre est mise en pause pendant son absence.</p>
+        <p>Quand il revient, touchez <strong>Il est de retour</strong>. S'il était dans votre boutique, son Offre retourne sur le Marché. Si votre boutique est fermée pour le moment, l'objet revient plutôt retiré de votre boutique : touchez <strong>Remettre dans votre boutique</strong> une fois que vous l'avez rouverte.</p>
+        <p>Sur le téléphone, la Remise à outils vous rappelle quand un objet prêté en dehors de BeanPool doit revenir. Vous pouvez désactiver ce rappel dans les <strong>Réglages</strong> de la Remise à outils (les <strong>…</strong> en haut).</p>
+        <h2>Prêts</h2>
+        <p><strong>Prêts</strong> liste tout ce qui vous appartient et qui est sorti, ou que quelqu'un a demandé à emprunter, avec les retards en premier. Touchez-en un pour l'ouvrir.</p>
+        <h2>Où elle est conservée</h2>
+        <p>La Remise à outils est conservée sur votre téléphone (dans l'application web, dans ce navigateur), avec une copie privée sur le serveur de votre communauté que vous êtes la seule personne à pouvoir lire via l'application. Comme pour tout ce qui se trouve sur ce serveur, la personne qui le gère pourrait la lire. Vous pouvez désactiver la copie dans les <strong>Réglages</strong> de la Remise à outils, et <strong>Supprimer mes données</strong> y efface tout ce qu'elle contient.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Publier Offre ou Demande</strong><span>Publiez ce que vous donnerez ou ferez pour les autres, ou ce que vous cherchez.</span></a></li>
+            <li><a href="your-shop.html"><strong>Votre boutique</strong><span>Une vitrine sur votre propre compte, pour les Offres que vous choisissez, sous un seul nom.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Un accord pas à pas</strong><span>De la demande au règlement, pour une Offre et une Demande, et laisser une évaluation.</span></a></li>
+            <li><a href="my-deals.html"><strong>Vos accords</strong><span>Un seul endroit pour chaque accord en cours, chaque annonce active et vos échanges passés.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Si un accord tourne mal</strong><span>Annuler un accord et que faire en cas de désaccord persistant.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

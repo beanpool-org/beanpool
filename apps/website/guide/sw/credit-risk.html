@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/sw by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="sw">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hatari ya mkopo: inatokana na nini — BeanPool members' guide</title>
+    <meta name="description" content="Neno moja ambalo wamiliki, wasimamizi na wadhamini huona kando ya kikomo cha mkopo cha mwanachama, linatokana na nini, kila sababu linaloweza kutoa, na jinsi linavyoweza kudanganywa.">
+    <link rel="canonical" href="https://beanpool.org/guide/sw/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Hatari ya mkopo: inatokana na nini — BeanPool members' guide">
+    <meta property="og:description" content="Neno moja ambalo wamiliki, wasimamizi na wadhamini huona kando ya kikomo cha mkopo cha mwanachama, linatokana na nini, kila sababu linaloweza kutoa, na jinsi linavyoweza kudanganywa.">
+    <meta property="og:url" content="https://beanpool.org/guide/sw/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="sw_KE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Leja</a></p>
+        <h1>Hatari ya mkopo: inatokana na nini</h1>
+        <p class="lede">Neno moja ambalo wamiliki, wasimamizi na wadhamini huona kando ya kikomo cha mkopo cha mwanachama, linatokana na nini, kila sababu linaloweza kutoa, na jinsi linavyoweza kudanganywa.</p>
+        <h2>Ni nini</h2>
+        <p><strong>Hatari ya mkopo</strong> ni neno moja ambalo watu wanaotoa mkopo hapa (wamiliki, wasimamizi na wadhamini) huona kando ya kikomo cha mkopo cha mwanachama. Huwasaidia kuamua iwapo wampe mtu zaidi. Ni ushauri kwa mtu. Si kipimo cha alama, si beji ya uaminifu, na halipo kwenye wasifu wako.</p>
+        <p>Neno hilo ni mojawapo ya manne, kila moja likiwa na umbo lake ili lisitegemee rangi peke yake kamwe:</p>
+        <ul>
+            <li>○ <strong>Hatari ya mkopo: haijulikani bado.</strong></li>
+            <li>✓ <strong>Hatari ya mkopo: ndogo.</strong></li>
+            <li>! <strong>Hatari ya mkopo: ya wastani.</strong></li>
+            <li>✕ <strong>Hatari ya mkopo: kubwa.</strong></li>
+        </ul>
+        <p>Chini ya neno kuna sababu, kila moja sentensi moja. Kanuni mbaya zaidi inayotimia ndiyo huweka neno, kwa hivyo sababu moja ya kiwango cha kubwa hulifanya neno kuwa kubwa, hata sababu za kiwango cha ndogo ziwe nyingi kiasi gani.</p>
+        <p><strong>Haijulikani bado si alama mbaya.</strong> Ndicho mgeni anachosoma, na kinamaanisha anza kidogo.</p>
+        <p>Unaweza kusoma kile ambacho watoaji wa mkopo wanaona kukuhusu: <strong>Kile ambacho watu wanaotoa mkopo wanaona</strong>, kwenye Leja yako.</p>
+        <h2>Limejengwa kutokana na nini</h2>
+        <p>Kila ukweli uko kwenye seva ya jumuiya yako yenyewe. Aina tatu:</p>
+        <ul>
+            <li><strong>Mambo ambayo mwanachama yeyote tayari anaweza kusoma kwenye wasifu:</strong> mtu alijiunga lini na nani alimwalika, na ni biashara zake ngapi zilikamilika na ngapi zilighairiwa.</li>
+            <li><strong>Salio na kikomo cha mkopo:</strong> mtu anatumia kiasi gani cha kikomo chake. Kila mtoaji wa mkopo huona hili. Kwa siku 30 pia huhesabu deni lililolipwa na zawadi ya Maharagwe (tazama hapa chini).</li>
+            <li><strong>Mambo ambayo wamiliki na wasimamizi pekee huona:</strong> iwapo wamethibitishwa, nani aliwadhamini na kwa kiasi gani, iwapo msimamizi aligandisha kikomo chao cha mkopo, iwapo biashara zao zinaonekana kama mduara, mzozo ambao msimamizi aliamua dhidi yao, mara ya mwisho walipouza kitu, na hali ya watu ambao wao waliwadhamini.</li>
+        </ul>
+        <p>Takwimu zilizo katika sababu zilizo hapa chini ni mifano.</p>
+        <h2>Sababu, kwa kiwango</h2>
+        <h3>Kubwa</h3>
+        <p>Yoyote kati ya hizi hulifanya neno kuwa kubwa.</p>
+        <ul>
+            <li><strong>Msimamizi aligandisha kikomo chao cha mkopo.</strong> Wamiliki na wasimamizi husoma hili.</li>
+            <li><strong>Wanadaiwa 900, 100 zaidi ya kile ambacho kikomo chao cha mkopo kinaruhusu.</strong> Kila mtoaji wa mkopo husoma hili. Kikomo kilishushwa au kiligandishwa baada ya wao kutumia.</li>
+            <li><strong>Matumizi yamesitishwa: wanadaiwa 900, zaidi ya 300 ambazo Ofa zao zinafungua.</strong> Kila mtoaji wa mkopo husoma hili.</li>
+            <li><strong>Biashara zao zinaonekana kama mduara: maharagwe yale yale yanazunguka kikundi kidogo.</strong> Wamiliki na wasimamizi husoma hili.</li>
+            <li><strong>Wanadaiwa 900 kati ya 1,000, karibu chote, na hawajauza chochote kwa siku 60.</strong> Wamiliki na wasimamizi husoma hili. Karibu chote maana yake ni sehemu tisa kwa kumi au zaidi.</li>
+            <li><strong>Msimamizi aliamua mzozo dhidi yao katika miezi 12 iliyopita.</strong> Wamiliki na wasimamizi husoma hili.</li>
+            <li><strong>Chini ya nusu ya biashara zao zilikamilika.</strong> Kila mtoaji wa mkopo husoma hili. Huhesabiwa mara biashara 4 au zaidi zimekwisha, kama wasifu unavyofanya.</li>
+            <li><strong>Mkopo walioudhamini ulifutwa.</strong> Wamiliki na wasimamizi husoma hili.</li>
+        </ul>
+        <h3>Ya wastani</h3>
+        <ul>
+            <li><strong>Wanadaiwa 900 kati ya 1,000: zaidi ya nusu.</strong> Kila mtoaji wa mkopo husoma hili.</li>
+            <li><strong>Chini ya sifuri (900) bila mauzo kwa siku 60.</strong> Wamiliki na wasimamizi husoma hili.</li>
+            <li><strong>2 kati ya watu 4 waliowadhamini wako chini ya sifuri.</strong> Wamiliki na wasimamizi husoma hili. Inahitaji angalau 2, na angalau nusu.</li>
+            <li><strong>Biashara ndani ya mduara wao wenyewe pekee hadi sasa.</strong> Wamiliki na wasimamizi husoma hili. Mduara wao ni mtu aliyewaalika, watu waliowaalika, wale waliowadhamini, na wale ambao wao waliwadhamini.</li>
+            <li><strong>Biashara 3 zimeghairiwa.</strong> Kila mtoaji wa mkopo husoma hili. Inahitaji 2 au zaidi, na chini ya 8 kati ya 10 kukamilika.</li>
+        </ul>
+        <h3>Ndogo</h3>
+        <p>Hakuna kati ya hayo hapo juu, na kuna sababu ya kuamini:</p>
+        <ul>
+            <li><strong>Amethibitishwa kuwa anajulikana na msimamizi.</strong> Wamiliki na wasimamizi husoma hili.</li>
+            <li><strong>Biashara 5 zilizokamilika na watu 3 tofauti nje ya mduara wao wenyewe.</strong> Wamiliki na wasimamizi husoma hili. Inahitaji angalau biashara 3 na watu 2, na siku 30 hapa.</li>
+        </ul>
+        <p>Salio lililo juu ya sifuri si sababu ya kuamini kamwe. Rafiki anaweza kutuma Maharagwe kwa mchana mmoja, na kwa siku 30 zawadi haifuti kile ambacho mtu alidaiwa pia.</p>
+        <h3>Haijulikani bado</h3>
+        <p>Hakuna kati ya hayo hapo juu.</p>
+        <ul>
+            <li><strong>Mgeni hapa: hakuna biashara iliyokamilika bado.</strong> Kila mtoaji wa mkopo husoma hili.</li>
+            <li><strong>Biashara 2 zilizokamilika hadi sasa.</strong> Kila mtoaji wa mkopo husoma hili.</li>
+        </ul>
+        <h2>Zawadi ya Maharagwe ilipolipa deni</h2>
+        <p>Ikiwa mtu alidaiwa Maharagwe na mwanachama mwingine akamtumia Maharagwe kama zawadi, salio kwenye safu yake ndilo halisi, mara moja. Neno husubiri. Kwa siku 30 bado husoma kile ambacho angedaiwa kwa biashara zake mwenyewe, hadi mauzo yake mwenyewe yatakapokirudisha. Kisha sababu tano zilizojengwa kutokana na kile ambacho mtu anadaiwa husomeka hivi.</p>
+        <p>Kwa kiwango cha kubwa:</p>
+        <ul>
+            <li><strong>Kwa biashara zao wenyewe wangedaiwa 900, 100 zaidi ya kikomo chao cha mkopo kinavyoruhusu. Zawadi ya maharagwe ililipa 900 ya deni hilo katika siku 30 zilizopita.</strong> Kila mtoaji wa mkopo husoma hili.</li>
+            <li><strong>Kwa biashara zao wenyewe wangedaiwa 900, zaidi ya 300 zinazofunguliwa na Ofa zao. Zawadi ya maharagwe ililipa 900 ya deni hilo katika siku 30 zilizopita.</strong> Kila mtoaji wa mkopo husoma hili.</li>
+            <li><strong>Kwa biashara zao wenyewe wangedaiwa 900 kati ya 1,000, karibu yote, na hawajauza chochote kwa siku 60. Zawadi ya maharagwe ililipa 900 ya deni hilo katika siku 30 zilizopita.</strong> Wamiliki na wasimamizi husoma hili.</li>
+        </ul>
+        <p>Kwa kiwango cha wastani:</p>
+        <ul>
+            <li><strong>Kwa biashara zao wenyewe wangedaiwa 900 kati ya 1,000: zaidi ya nusu. Zawadi ya maharagwe ililipa 900 ya deni hilo katika siku 30 zilizopita.</strong> Kila mtoaji wa mkopo husoma hili.</li>
+            <li><strong>Kwa biashara zao wenyewe wangekuwa chini ya sifuri (900), bila kuuza chochote kwa siku 60. Zawadi ya maharagwe ililipa 900 ya deni hilo katika siku 30 zilizopita.</strong> Wamiliki na wasimamizi husoma hili.</li>
+        </ul>
+        <p>Zawadi kwa mtu asiyedaiwa chochote haihesabiwi, kwa hivyo hakuna ambaye neno lake huwa baya zaidi kwa sababu alitumiwa Maharagwe. Mauzo, marejesho, bili iliyolipwa au ruzuku kutoka Mali za Pamoja si zawadi. Makubaliano wanayochukua ambayo kisha yanaghairiwa ndani ya siku 30 hayarudishi chochote: Maharagwe yaliyoingia ndani yake na kurudi huhesabiwa kana kwamba hayakuwahi kusogea. Sababu haisemi kamwe nani alituma Maharagwe au lini.</p>
+        <h2>Kile ambacho mdhamini anaona</h2>
+        <p>Mdhamini huona neno lilelile kama mmiliki au msimamizi. Husoma sababu ambazo mwanachama yeyote angeweza kusoma na sababu zilizojengwa kutokana na salio na kikomo. Pale ambapo ukweli unaoonwa na wamiliki na wasimamizi pekee ulisogeza neno, husoma mstari mmoja zaidi:</p>
+        <ul>
+            <li><strong>Mmiliki au msimamizi anaweza kusema zaidi.</strong></li>
+        </ul>
+        <p>Kwa hivyo mdhamini anayemtazama mtu anayedaiwa 900 kati ya 1,000 na ambaye hajauza kwa siku 60 husoma &quot;kubwa&quot;, kisha <strong>Wanadaiwa 900 kati ya 1,000: zaidi ya nusu.</strong>, kisha <strong>Mmiliki au msimamizi anaweza kusema zaidi.</strong> Mdhamini haambiwi kamwe kuhusu kugandishwa, mduara wa biashara, mzozo au nani anamdhamini mtu. Rafiki akimtumia mtu huyo Maharagwe 900 baadaye, mdhamini husoma neno lilelile na sababu ileile katika umbo lililo hapo juu, pamoja na kiasi ambacho zawadi ililipa.</p>
+        <h2>Nusu, siku 60, sehemu tisa kwa kumi na siku 30</h2>
+        <p>&quot;Zaidi ya nusu&quot; na &quot;siku 60&quot; ni mistari miwili ya jumuiya yako yenyewe, ile ambayo mmiliki huweka na skrini ya kujiunga hueleza. Mmiliki akiisogeza, sababu husogea nayo. Karibu kikomo chote ni sehemu tisa kwa kumi.</p>
+        <p>Zawadi ya Maharagwe huendelea kuhesabiwa kwa siku 30. Orodha ya jumuiya yako ya wanachama wanaodaiwa zaidi ya nusu husoma kile wanachodaiwa sasa; kwa siku hizo 30 neno pia huhesabu deni ambalo zawadi ililipa.</p>
+        <h2>Jinsi linavyoweza kudanganywa</h2>
+        <p>Imesemwa waziwazi, kwa sababu watu wanaotoa mkopo wanapaswa kujua mahali neno linaweza kukosea:</p>
+        <ul>
+            <li><strong>Marafiki kufanya biashara ili kuonekana wamejiimarisha.</strong> Biashara tatu ndogo na marafiki wawili zinaweza kusomeka ndogo. Biashara na watu walio nje ya mduara wa mtu mwenyewe pekee ndizo huhesabiwa, na ukaguzi wa mduara wa biashara hutafuta maharagwe yale yale yakizunguka. Mduara wa biashara uliotawanyika kwenye akaunti zisizohusiana bado hupita. Ni ghali, lakini si jambo lisilowezekana.</li>
+            <li><strong>Kujaza kabla ya kuomba.</strong> Rafiki hutuma Maharagwe, na safu husomeka Salio 0 au jumlisha 50, kama ilivyo. Neno halifuati zawadi: kwa siku 30 husoma kile ambacho mtu angedaiwa kwa biashara zake mwenyewe, na husema zawadi ililipa kiasi gani. Zawadi si mauzo, kwa hivyo mauzo yake ya mwisho hayasogei, na salio lililo juu ya sifuri si sababu ya kuamini kamwe. Zawadi haiwezi kurudishwa kutoka salio la sifuri: njia ya kuirudisha ni ununuzi, ambao hurudisha deni na neno kama yalivyokuwa.</li>
+            <li><strong>Ufunguo mpya hufuta rekodi mbaya.</strong> Ughairi na mizozo hubaki na akaunti ya zamani. Akaunti mpya husomeka haijulikani bado. Husomeka ndogo pale tu msimamizi anapoithibitisha, au baada ya biashara halisi na watu walio nje ya mduara wake kwa siku thelathini. Uthibitisho ni mtu mmoja kwenye kipengee kimoja cha orodha ya majina, hukataliwa kukiwa na deni lililo wazi, na jina la msimamizi huwa juu yake kwa ajili ya wamiliki na wasimamizi.</li>
+            <li><strong>Mdhamini rafiki au mwaliko uliopelekwa kwa mwingine.</strong> Kuthibitishwa ni kuzuri tu kama msimamizi aliyethibitisha. Mwaliko wa mtu aliyetajwa kwa jina ukipelekwa kwa mwingine humthibitisha yeyote anayeutumia. Kadi ambayo wamiliki na wasimamizi huona inamtaja anayemdhamini mtu, ili waweze kupima hilo pia. Mdhamini haambiwi ni nani. Kwa mtu ambaye msimamizi amemthibitisha, mdhamini husoma Hatari ya mkopo: ndogo, sababu ambayo mwanachama yeyote angeweza kusoma, na &quot;Mmiliki au msimamizi anaweza kusema zaidi.&quot;</li>
+            <li><strong>Kungoja muda upite.</strong> Siku thelathini ni rahisi kungoja. Husogeza tu haijulikani bado hadi ndogo pamoja na biashara halisi.</li>
+            <li><strong>Takwimu hualika usahihi wa uongo.</strong> Hasi 40 ni kidogo kwenye kikomo cha 2,000 na karibu kila kitu kwenye kikomo cha 50, kwa hivyo salio daima huja na kikomo kando yake.</li>
+            <li><strong>Kutumia haraka ili kujazwa tena.</strong> Mdhamini huwadhamini marafiki kwa bajeti yake yote, huomba zaidi na hujazwa tena. Ombi hubeba hali ya watu wake, mdhamini anaweza kuomba mara moja tu kwa wiki, na kiwango cha juu cha 2,000 na mipaka kwa mtu mmoja huendelea kushikilia.</li>
+            <li><strong>Kutazama, si kutoa.</strong> Kila utazamaji hurekodiwa pamoja na aliyetazama na aliyetazamwa, na kamati ya mikopo inaweza kusoma ni watu wangapi mdhamini aliwatazama kando ya wangapi aliowadhamini. Kusimamisha bajeti ya mdhamini humaliza uwezo wake wa kuona mara moja.</li>
+            <li><strong>Zawadi iliyovalishwa kama mauzo au bili.</strong> Rafiki hununua Ofa au hulipa bili badala ya kutuma zawadi, na hilo huhesabiwa kama biashara ya mwanachama mwenyewe. Hugharimu ada ya soko ya 1.5% kila upande, huacha makubaliano au bili kwenye kumbukumbu, na ukaguzi wa mduara wa mtu mwenyewe na wa mduara wa biashara husoma makubaliano hayo. Ni ghali, lakini si jambo lisilowezekana.</li>
+            <li><strong>Kuacha Maharagwe kwa siku 30.</strong> Rafiki huacha Maharagwe hapo kwa siku zote 30, na neno linarudi safi. Kufikia hapo ni mkopo wa mwezi mmoja ambao hauwezi kurudi kama zawadi, na mwanachama hajadaiwa chochote kwa mwezi mmoja.</li>
+            <li><strong>Kulipa madeni ya watu wako kabla ya kuomba.</strong> Mdhamini hutuma Maharagwe kwa watu aliowadhamini, ili &quot;2 kati ya 9 chini ya sifuri&quot; isomeke 0 kati ya 9 anapoomba zaidi. Hesabu hiyo ni hesabu tu ya walio chini ya sifuri sasa. Humgharimu mdhamini Maharagwe halisi ambayo hawezi kuyarudisha, na neno la kila mmoja wa watu hao bado huhesabu zawadi hiyo.</li>
+        </ul>
+        <h2>Kile ambacho halifanyi</h2>
+        <p>Seva ya jumuiya yako hailazimishi chochote kutokana na neno hili. Mipaka inabaki kuwa mipaka: kiwango cha juu ambacho mtu anaweza kudaiwa, bajeti ya mdhamini, kiasi ambacho mdhamini mmoja anaweza kumdhamini mtu mmoja, na kanuni kwamba mwanachama aliye chini ya sifuri hawezi kudhaminiwa.</p>
+        <p>Zawadi inayomwinua mtu hadi sifuri humruhusu kudhaminiwa tena: kanuni hiyo husoma salio kama lilivyo.</p>
+        <p>Tazama &quot;Kikomo chako cha mkopo&quot; na &quot;Wanachoweza kuona wasimamizi&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Kikomo chako cha mkopo</strong><span>Jinsi unavyoweza kwenda chini ya sifuri, na jinsi inavyoongezeka.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Wanachoweza kuona wasimamizi</strong><span>Nani anaweza kuona salio lako na kikomo cha mkopo, na kwamba kila kuangalia hurekodiwa. Katika jumuiya ambayo wasimamizi wana orodha ya majina: inachoshikilia kukuhusu, nani anaweza kusoma, na maana ya kuthibitishwa.</span></a></li>
+            <li><a href="people.html"><strong>Watu na marafiki</strong><span>Tafuta wanachama wa jumuiya yako, ongeza marafiki, na, ukitoa mkopo, ona vikomo vya mkopo vya watu na umdhamini mtu.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Beji za uaminifu</strong><span>Mgeni, Mkazi, Msimamizi na Mzee. Maana yake, na kwa nini hazifungui kitu chochote.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>Kikomo cha 500 kwa mshirika</strong><span>Kwa nini kufanya biashara na watu wengi hujenga uaminifu zaidi kuliko kufanya biashara nyingi na mtu mmoja.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

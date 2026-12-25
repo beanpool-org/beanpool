@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/uk by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Позичати й брати в позику — BeanPool members' guide</title>
+    <meta name="description" content="Комора інструментів зберігає те, що у вас є і що ви можете позичити, і в кого це зараз. Виставте річ на Ринку, позичте її поза BeanPool і подивіться, що зараз позичено.">
+    <link rel="canonical" href="https://beanpool.org/guide/uk/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Позичати й брати в позику — BeanPool members' guide">
+    <meta property="og:description" content="Комора інструментів зберігає те, що у вас є і що ви можете позичити, і в кого це зараз. Виставте річ на Ринку, позичте її поза BeanPool і подивіться, що зараз позичено.">
+    <meta property="og:url" content="https://beanpool.org/guide/uk/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="uk_UA">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Ринок</a></p>
+        <h1>Позичати й брати в позику</h1>
+        <p class="lede">Комора інструментів зберігає те, що у вас є і що ви можете позичити, і в кого це зараз. Виставте річ на Ринку, позичте її поза BeanPool і подивіться, що зараз позичено.</p>
+        <h2>Як відкрити Комору інструментів</h2>
+        <p>Відкрийте вкладку <strong>Спільне</strong>, торкніться <strong>Інструменти</strong>, потім <strong>Комора інструментів</strong>. Якщо ви додали Комору інструментів на Головну, її картка теж відкриває її.</p>
+        <p>Першого разу вона запитує, з чого ви починаєте. <strong>Я вже цим займаюся</strong> веде одразу всередину. <strong>Я тільки починаю</strong> показує кілька прикладів і посилання на цю сторінку.</p>
+        <h2>Ваші речі</h2>
+        <p>Торкніться <strong>Додати річ</strong>. Дайте їй назву. Решта — на ваш розсуд: фото, категорія, стан, скільки вона варта, якщо її загублять чи зламають, як ви її позичаєте, найдовший строк позики в днях і нотатка, яку бачите лише ви.</p>
+        <ul>
+            <li>Фото залишається на вашому телефоні (у вебдодатку — у цьому браузері). На Ринок воно потрапляє лише разом з оголошенням, яке ви публікуєте.</li>
+            <li><strong>Якщо воно загублене або зламане</strong> — це ваші власні слова й гроші, наприклад «$120» або «таке саме на заміну». Це вирішується між вами та тим, хто позичає. BeanPool ніколи цього не утримує й не стягує.</li>
+            <li><strong>Ваша власна нотатка</strong> — для вас: де річ зберігається, серійний номер.</li>
+        </ul>
+        <p>Список показує ваші найновіші речі першими, кожну з тим, де вона: <strong>На вашій полиці</strong>, <strong>У вашій крамниці</strong>, <strong>Позичено</strong> або <strong>З ким</strong> і людина, якій ви її позичили. <strong>Усі</strong>, <strong>У вашій крамниці</strong>, <strong>Позичено</strong> і <strong>На вашій полиці</strong> звужують список.</p>
+        <p>Комора інструментів вміщує кілька сотень речей. Вона рахує місце, яке вони займають, а не їхню кількість, тож довгі нотатки й умови займають більше. Під <strong>Додати річ</strong> вказано, скільки приблизно ще речей поміститься, судячи з тих, що у вас є. Коли вона заповнена, вона про це повідомляє й не зберігає нічого нового, доки ви щось не видалите або не скоротите якісь нотатки. Видалення речі повертає все місце, яке вона займала. Сервер спільноти, який ще не оновлено, зберігає вдвічі менше, і поки копію на вашому сервері ввімкнено, Комора інструментів рахує місце відповідно до цього. Якщо ви вмикаєте копію, маючи більше, ніж зберігає цей сервер, нічого не змінюється: вона повідомляє, скільки приблизно речей треба спершу видалити. Або залиште копію вимкненою, і ваші речі залишаться на вашому телефоні (у вебдодатку — у цьому браузері) з усім своїм місцем.</p>
+        <h2>Позичання через BeanPool</h2>
+        <p>Відкрийте річ і торкніться <strong>Виставити у вашій крамниці</strong>. На телефоні спершу виберіть плату: <strong>Безкоштовно</strong>, <strong>Бобів на день</strong>, <strong>Бобів на тиждень</strong> або <strong>Фіксована кількість бобів</strong> (якщо боби вимкнено, це безкоштовно), потім торкніться <strong>Перейти до публікації</strong>. Позначку <strong>Додати до вашої крамниці</strong> там встановлено, якщо ваша крамниця не закрита тимчасово (див. «Ваша крамниця»). Відкривається форма Пропозиції з назвою речі, фото та тим, як ви її позичаєте. Перевірте її й торкніться <strong>Опублікувати</strong>. До цього нічого не публікується, а якщо ваша спільнота спершу вимагає фото профілю, форма про це повідомить.</p>
+        <p>Потім знову відкрийте річ, торкніться <strong>Прив’язати до вашої Пропозиції</strong> і виберіть опубліковану Пропозицію. Тепер Комора інструментів знає, що річ у вашій крамниці.</p>
+        <p>Якщо в довіднику цін вашої спільноти є щось подібне, річ показує, скільки довідник пропонує за день або за тиждень. Безкоштовно — теж добре.</p>
+        <p>Той, хто хоче її позичити, просить через Пропозицію, як і для будь-якої Пропозиції, і ви домовляєтеся про це в угоді (див. «Обмін крок за кроком»). У копії Пропозиції цієї людини написано <strong>Ви попросили позичити · нічого не утримується, доки</strong> ваше ім'я <strong>не погодиться</strong>, а її картка на Ринку показує <strong>✋ ЗАПИТАНО</strong>. Поки річ позичено, вона показує <strong>Позичено</strong>, ваша Пропозиція показує позику в розділі <strong>Угоди в процесі</strong>, а кожен інший, хто її відкриє, бачить <strong>Зараз це взяв хтось інший.</strong> Коли угоду завершено, її Пропозиція теж завершується, тож річ показує <strong>Її Пропозиція зникла з Ринку</strong>. Торкніться <strong>Виставити знову</strong>, щоб опублікувати нову, або <strong>Забути</strong>, щоб залишити річ на полиці.</p>
+        <p><strong>Прибрати з вашої крамниці</strong> призупиняє її Пропозицію. <strong>Повернути у вашу крамницю</strong> повертає ту саму Пропозицію на Ринок.</p>
+        <p>Річ, прибрана з вашої крамниці, може повернути свою Пропозицію на Ринок і без Комори інструментів: ви знову виставили її на самому Ринку або знову відкрили крамницю, яка її тримала. Тоді річ показує <strong>Її Пропозиція знову на Ринку</strong>: торкніться <strong>Повернути у вашу крамницю</strong>, і Комора інструментів теж покаже її у вашій крамниці. Якщо тим часом хтось її позичить, вона показує <strong>Позичено</strong> і є в розділі <strong>Позичене</strong>.</p>
+        <p>Якщо ваша крамниця тимчасово закрита, нічого до неї не повертається, доки ви її знову не відкриєте: <strong>Повернути у вашу крамницю</strong> про це повідомляє й нічого не змінює. <strong>Прибрати з вашої крамниці</strong> немає, поки вона закрита. Річ, яку ви позичаєте поза BeanPool або видаляєте, поки крамниця закрита, тримає свою Пропозицію поза Ринком, коли ви знову відкриєте крамницю, як і річ, яку ви прибрали до того, як її закрили.</p>
+        <h2>Позичання поза BeanPool</h2>
+        <p>Торкніться <strong>Позичено комусь поза BeanPool</strong>. Напишіть, у кого річ і коли вона має повернутися: через 3, 7, 14 або 30 днів, або без дати. Якщо вона у вашій крамниці, її Пропозицію призупинено, поки річ відсутня.</p>
+        <p>Коли вона повертається додому, торкніться <strong>Воно повернулося</strong>. Якщо вона була у вашій крамниці, її Пропозиція повертається на Ринок. Якщо ваша крамниця тимчасово закрита, річ натомість повертається прибраною з крамниці: торкніться <strong>Повернути у вашу крамницю</strong>, щойно знову відкриєте її.</p>
+        <p>На телефоні Комора інструментів нагадує вам, коли річ, позичена поза BeanPool, має повернутися. Це можна вимкнути в розділі <strong>Налаштування</strong> Комори інструментів (<strong>…</strong> угорі).</p>
+        <h2>Позичене</h2>
+        <p><strong>Позичене</strong> показує все ваше, що позичено або що хтось попросив позичити, — прострочене першим. Торкніться, щоб відкрити.</p>
+        <h2>Де це зберігається</h2>
+        <p>Комора інструментів зберігається на вашому телефоні (у вебдодатку — у цьому браузері), а приватна копія — на сервері вашої спільноти, і прочитати її через додаток можете лише ви. Як і все на цьому сервері, її міг би прочитати його оператор. Ви можете вимкнути копію в розділі <strong>Налаштування</strong> Комори інструментів, а <strong>Видалити мої дані</strong> там прибирає все, що в ній є.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Публікація Пропозиції чи Потреби</strong><span>Розмістіть те, що ви віддасте чи зробите для інших, або те, що ви шукаєте.</span></a></li>
+            <li><a href="your-shop.html"><strong>Ваша крамниця</strong><span>Вітрина на вашому акаунті для Пропозицій, які ви оберете, під однією назвою.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Обмін крок за кроком</strong><span>Від запиту до отримання оплати для Пропозицій і Потреб, а також залишення відгуку.</span></a></li>
+            <li><a href="my-deals.html"><strong>Ваші угоди</strong><span>Єдине місце для кожного вашого обміну, кожного активного оголошення та минулих угод.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Коли в обміні виникли проблеми</strong><span>Скасування обміну та що відбувається, коли не вдається дійти згоди.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

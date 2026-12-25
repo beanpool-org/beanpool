@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/bn by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>এই কমিউনিটি কীভাবে চলে — BeanPool members' guide</title>
+    <meta name="description" content="আপনার কমিউনিটির নিয়ম ও সেটিংস: কারা যোগ দিতে পারেন, শিম, সিদ্ধান্ত, বার্তার অনুরোধ এবং নিরাপত্তা।">
+    <link rel="canonical" href="https://beanpool.org/guide/bn/how-your-community-works">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="এই কমিউনিটি কীভাবে চলে — BeanPool members' guide">
+    <meta property="og:description" content="আপনার কমিউনিটির নিয়ম ও সেটিংস: কারা যোগ দিতে পারেন, শিম, সিদ্ধান্ত, বার্তার অনুরোধ এবং নিরাপত্তা।">
+    <meta property="og:url" content="https://beanpool.org/guide/bn/how-your-community-works">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="bn_BD">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">শুরু করা</a></p>
+        <h1>এই কমিউনিটি কীভাবে চলে</h1>
+        <p class="lede">আপনার কমিউনিটির নিয়ম ও সেটিংস: কারা যোগ দিতে পারেন, শিম, সিদ্ধান্ত, বার্তার অনুরোধ এবং নিরাপত্তা।</p>
+        <h2>এই কমিউনিটি যেভাবে চলে</h2>
+        <p>প্রতিটি BeanPool কমিউনিটি নিজের নিয়ম ও সেটিংস বেছে নেয়। আপনি যেকোনো সময় আপনার কমিউনিটির নিয়মগুলো দেখে নিতে পারেন: হোম-এ, সংখ্যাগুলোর নিচের শেষ কার্ডে <strong>এটি কীভাবে কাজ করে</strong>-এ ট্যাপ করে, অথবা <strong>সেটিংস → এই কমিউনিটি যেভাবে চলে</strong>-এ।</p>
+        <p>প্রতিটি নিয়মের অর্থ এখানে দেওয়া হলো।</p>
+        <h2>যোগদান</h2>
+        <p><strong>যোগদান</strong> জানায় কারা কমিউনিটিতে নতুন মানুষ আনতে পারেন। বেশিরভাগ কমিউনিটিতে যেকোনো সদস্য কাউকে আমন্ত্রণ জানাতে পারেন এবং মানুষ যোগ দেওয়ার অনুরোধ করতে পারেন। কিছু কমিউনিটিতে কেবল অ্যাডমিনরাই মানুষকে আমন্ত্রণ জানান। যোগদান স্থগিত থাকলে আপাতত কোনো নতুন সদস্য নেওয়া হয় না, এবং মানুষ যোগ দেওয়ার অনুরোধ করতে পারেন না। একটি উন্মুক্ত কমিউনিটিতে যে কেউ ১২টি গোপন শব্দ বা একটি সাইন-ইন দিয়ে যোগ দিতে পারেন।</p>
+        <h2>ব্যক্তিগত প্রিভিউ</h2>
+        <p><strong>ব্যক্তিগত প্রিভিউ</strong> চালু থাকলে কমিউনিটিটি প্রস্তুত হচ্ছে। কেবল মালিক বা কোনো অ্যাডমিন যাদের আমন্ত্রণ জানান তারাই ভেতরে আসতে পারেন, এবং বাইরের দর্শনার্থীরা কমিউনিটি সম্পর্কে কিছুই দেখতে পান না।</p>
+        <h2>শিম</h2>
+        <p><strong>শিম</strong> হলো কমিউনিটির পারস্পরিক ক্রেডিট মুদ্রা। শিম চালু থাকলে সদস্যরা লেনদেন করতে পারেন, দাম দেখানো হয়, ক্রেডিট পাওয়া যায়, এবং কমিউনিটির একটি যৌথ তহবিল থাকে। শিম বন্ধ থাকলে কমিউনিটি দাম বা ব্যালেন্স ছাড়াই পারস্পরিক সহায়তা ও উপহারে চলে।</p>
+        <h2>কারা আপনার ব্যালেন্স ও ক্রেডিট লাইন দেখতে পারেন</h2>
+        <p>শিম আছে এমন কমিউনিটিতে এই পৃষ্ঠায় লেখা থাকে: &quot;এখানে যাঁরা ক্রেডিট দেন (মালিক, অ্যাডমিন এবং জামিনদাররা) তাঁরা আপনার ব্যালান্স ও ক্রেডিট লাইন দেখতে পারেন, এবং প্রতিবার দেখা লিপিবদ্ধ হয়।&quot; টিক দেওয়ার কিছু নেই। তারা কী দেখেন তা জানতে &quot;অ্যাডমিনরা যা দেখতে পান&quot; এবং &quot;ক্রেডিট ঝুঁকি: কী দেখে তৈরি&quot; দেখুন।</p>
+        <h2>নিশ্চিত সদস্য এবং পরিচিত সীমা</h2>
+        <p>যেসব কমিউনিটিতে শিম এবং সদস্য নিশ্চিতকরণ চালু আছে, সেখানে <strong>নিশ্চিত সদস্যরা</strong> একটি প্রস্তাব তালিকাভুক্ত রেখে একটি সম্মত পরিমাণ পর্যন্ত শিম দেনা রাখতে পারেন — পরিচিত সীমা। এতে সদস্যরা প্রথম দিন থেকেই লেনদেন শুরু করার আত্মবিশ্বাস পান। পৃষ্ঠাটি তারপর জানায় অ্যাডমিনরা কীসের ওপর নজর রাখেন: &quot;অ্যাডমিনরা সেই নিশ্চিত সদস্যদের একটি তালিকাও রাখেন, যাঁদের দেনা ক্রেডিট লাইনের অর্ধেকের বেশি, অথবা যাঁরা দেনায় আছেন এবং ৬০ দিন ধরে কোনো বিক্রি করেননি&quot;, আপনার কমিউনিটির নিজস্ব সংখ্যায়।</p>
+        <h2>বার্তা</h2>
+        <p><strong>বার্তা</strong> নিয়ন্ত্রণ করে, যিনি আপনার সাথে কথা বলেননি বা আপনাকে যোগ করেননি, তিনি প্রথমবার আপনাকে লিখলে কী হয়। বার্তার অনুরোধ চালু থাকলে, তাদের প্রথম বার্তাটি আপনি গ্রহণ না করা পর্যন্ত <strong>বার্তার অনুরোধ</strong>-এর অধীনে অপেক্ষা করে, কোনো বিজ্ঞপ্তি ছাড়াই। বার্তার অনুরোধ বন্ধ থাকলে, সব সরাসরি বার্তা সঙ্গে সঙ্গে আপনার চ্যাট তালিকায় আসে।</p>
+        <h2>সিদ্ধান্তসমূহ</h2>
+        <p><strong>সিদ্ধান্তসমূহ</strong> হলো কমিউনিটি যেভাবে একসাথে আনুষ্ঠানিক সিদ্ধান্ত নেয়। সিদ্ধান্ত চালু থাকলে সদস্যরা প্রস্তাবনায় ভোট দিতে পারেন, এবং যে কেউ একটি লেনদেন সম্পন্ন করেছেন (এবং অ্যাডমিনরাও) তিনি একটি প্রস্তাবনা জমা দিতে পারেন। সিদ্ধান্ত বন্ধ থাকলে মডারেটররা কমিউনিটির কার্যক্রম দেখাশোনা করেন।</p>
+        <h2>নতুন অ্যাকাউন্টের সীমা</h2>
+        <p>নতুন অ্যাকাউন্টের সীমা চালু থাকলে, নতুন সদস্যরা তাদের প্রথম দিনগুলোতে প্রতিদিন অল্প কিছু পোস্ট ও বার্তা পাঠাতে পারেন। নবাগতরা থিতু হওয়ার সময় এটি স্প্যাম ও প্রতারণা দূরে রাখতে সাহায্য করে।</p>
+        <h2>রিপোর্ট করা পোস্ট</h2>
+        <p>রিপোর্ট করা পোস্ট স্বয়ংক্রিয়ভাবে লুকানো চালু থাকলে, তিনটি স্বাধীন চক্রের প্রতিষ্ঠিত সদস্যরা কোনো পোস্ট রিপোর্ট করলে একজন মডারেটর পর্যালোচনা না করা পর্যন্ত সেটি লুকানো থাকে।</p>
+        <h2>বারবার নিয়ম ভাঙা</h2>
+        <p>বারবার নিয়ম ভাঙার নিয়ম চালু থাকলে, যে অ্যাকাউন্টের পোস্ট ৩০ দিনে তিনবার মডারেটররা সরিয়ে দিয়েছেন, সেটি একজন মডারেটর তুলে না নেওয়া পর্যন্ত পোস্ট ও বার্তা পাঠানো থেকে স্বয়ংক্রিয়ভাবে মিউট হয়ে যায়।</p>
+        <h2>নিয়ম নিয়ে প্রশ্ন</h2>
+        <p>কমিউনিটি যেভাবে বদলায় তার সাথে মিল রেখে আপনার কমিউনিটির মালিকরা এই সেটিংস হালনাগাদ করতে পারেন। কোনো কাঠামোগত নিয়ম বদলালে সদস্যদের হোম-এ জানানো হয়। আপনার কমিউনিটি কীভাবে চলে সে বিষয়ে প্রশ্ন থাকলে অ্যাডমিনদের জিজ্ঞাসা করুন।</p>
+        <p>আপনার কমিউনিটির মালিকরা এর মূল সেটিংস (কারা যোগ দিতে পারে, শিম, ভোট, বাইরে শেয়ার করা, কপি কোথায় যায়) একবার, শুরু করার সময় ঠিক করেন এবং লক করে দেন। পরে কোনোটি বদলাতে একজন মালিক সেটি আনলক করেন, এবং আপনাকে হোম-এ জানানো হয়।</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>হোম</strong><span>হোম কী, ফোনে এবং ওয়েব অ্যাপে এটি কোন কার্ডগুলো দেখায়, কীভাবে সেগুলো যোগ, স্থানান্তর বা অপসারণ করবেন, পছন্দ নির্বাচন এবং সাইন আউটের সময় গোপনীয়তা।</span></a></li>
+            <li><a href="joining.html"><strong>BeanPool-এ যোগ দেওয়া</strong><span>যুক্ত হওয়ার দুটি উপায়: একজন সদস্যের আমন্ত্রণে একটি কমিউনিটি, অথবা বিশ্বব্যাপী কমিউনিটি খোলা থাকলে 12টি গোপন শব্দ বা একটি সাইন-ইন দিয়ে। কোনো কমিউনিটিতে প্রবেশের অনুরোধ করা এবং অন্যকে আমন্ত্রণ জানানো।</span></a></li>
+            <li><a href="rules.html"><strong>নিয়ম ও সিদ্ধান্ত যেভাবে হয়</strong><span>ভোটদান, উপস্থিতি, গোপন ব্যালট, কারা ভোট দিতে পারবেন, স্থগিতাদেশ, সদস্য অপসারণ, ছোট কমিউনিটি, রক্ষক এবং আহ্বায়ক ও প্রধান আহ্বায়ক।</span></a></li>
+            <li><a href="messages.html"><strong>বার্তাসমূহ</strong><span>একটি চ্যাট শুরু করুন, ছবি পাঠান, উত্তর দিন, প্রতিক্রিয়া দিন, সম্পাদনা করুন, মুছুন, মিউট করুন এবং কী গোপনীয়।</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>অ্যাডমিনরা যা দেখতে পান</strong><span>কে আপনার ব্যালেন্স ও ক্রেডিট সীমা দেখতে পারেন, এবং প্রতিবার দেখা লিখে রাখা হয়। যে কমিউনিটির অ্যাডমিনরা নামের তালিকা রাখেন: সেখানে আপনার সম্পর্কে কী থাকে, কে পড়তে পারে এবং নিশ্চিত হওয়ার অর্থ কী।</span></a></li>
+            <li><a href="credit-risk.html"><strong>ক্রেডিট ঝুঁকি: কী দেখে তৈরি</strong><span>মালিক, অ্যাডমিন ও নিশ্চয়তাকারীরা একজন সদস্যের ক্রেডিট সীমার পাশে যে একটি শব্দ দেখেন, এটি কী দিয়ে তৈরি, এর দেওয়া সব কারণ, এবং কীভাবে এর সঙ্গে চালাকি করা যায়।</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ko by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>신용 위험: 무엇을 보고 정하나 — BeanPool members' guide</title>
+    <meta name="description" content="소유자, 관리자, 보증인이 멤버의 신용 한도 옆에서 보는 한 단어. 무엇으로 정해지는지, 보여 줄 수 있는 모든 이유, 그리고 어떻게 악용될 수 있는지.">
+    <link rel="canonical" href="https://beanpool.org/guide/ko/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="신용 위험: 무엇을 보고 정하나 — BeanPool members' guide">
+    <meta property="og:description" content="소유자, 관리자, 보증인이 멤버의 신용 한도 옆에서 보는 한 단어. 무엇으로 정해지는지, 보여 줄 수 있는 모든 이유, 그리고 어떻게 악용될 수 있는지.">
+    <meta property="og:url" content="https://beanpool.org/guide/ko/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">장부</a></p>
+        <h1>신용 위험: 무엇을 보고 정하나</h1>
+        <p class="lede">소유자, 관리자, 보증인이 멤버의 신용 한도 옆에서 보는 한 단어. 무엇으로 정해지는지, 보여 줄 수 있는 모든 이유, 그리고 어떻게 악용될 수 있는지.</p>
+        <h2>무엇인가요</h2>
+        <p><strong>신용 위험</strong>은 이곳에서 신용을 주는 사람(소유자, 관리자, 보증인)이 멤버의 신용 한도 옆에서 보는 한 단어예요. 누군가에게 신용을 더 줄지 정하는 데 도움이 돼요. 사람이 판단하도록 돕는 조언이에요. 점수가 아니고, 신뢰 배지가 아니며, 프로필에 나오지도 않아요.</p>
+        <p>이 단어는 네 가지 중 하나이며, 색깔에만 의존하지 않도록 각각 모양이 있어요:</p>
+        <ul>
+            <li>○ <strong>신용 위험: 아직 알 수 없음.</strong></li>
+            <li>✓ <strong>신용 위험: 낮음.</strong></li>
+            <li>! <strong>신용 위험: 보통.</strong></li>
+            <li>✕ <strong>신용 위험: 높음.</strong></li>
+        </ul>
+        <p>단어 아래에는 이유가 각각 한 문장으로 나와요. 해당하는 규칙 중 가장 나쁜 것이 단어를 정하므로, 높음에 해당하는 이유가 하나라도 있으면 낮음에 해당하는 이유가 아무리 많아도 높음이 돼요.</p>
+        <p><strong>아직 알 수 없음은 나쁜 표시가 아니에요.</strong> 새로 온 사람에게 나오는 단어이며, 작게 시작하라는 뜻이에요.</p>
+        <p>신용을 주는 사람들이 나에 대해 무엇을 보는지 내 장부의 <strong>신용을 부여하는 사람에게 보이는 내용</strong>에서 읽을 수 있어요.</p>
+        <h2>무엇으로 만들어지나요</h2>
+        <p>모든 사실은 내 커뮤니티의 자체 서버에 있어요. 세 종류예요:</p>
+        <ul>
+            <li><strong>어떤 멤버든 이미 프로필에서 읽을 수 있는 사실:</strong> 언제 가입했고 누가 초대했는지, 거래 중 몇 건이 완료되고 몇 건이 취소되었는지예요.</li>
+            <li><strong>잔액과 신용 한도:</strong> 신용 한도를 얼마나 쓰고 있는지예요. 신용을 주는 사람은 모두 이것을 봐요. 30일 동안은 콩 선물로 갚은 빚도 함께 세요(아래 참조).</li>
+            <li><strong>소유자와 관리자만 보는 사실:</strong> 확인된 멤버인지, 누가 얼마나 보증했는지, 관리자가 신용 한도를 동결했는지, 거래가 순환 거래처럼 보이는지, 관리자가 그 사람에게 불리하게 결정한 분쟁, 마지막으로 판매한 때, 그리고 그 사람이 보증해 준 사람들이 어떻게 지내는지예요.</li>
+        </ul>
+        <p>아래 이유에 나오는 숫자는 예시예요.</p>
+        <h2>단계별 이유</h2>
+        <h3>높음</h3>
+        <p>다음 중 하나라도 해당하면 높음이에요.</p>
+        <ul>
+            <li><strong>관리자가 이 사람의 신용 한도를 동결했어요.</strong> 소유자와 관리자가 읽어요.</li>
+            <li><strong>빚진 금액이 900이며, 허용된 신용 한도보다 100 많아요.</strong> 신용을 주는 사람 모두가 읽어요. 쓴 뒤에 신용 한도가 낮아졌거나 동결된 경우예요.</li>
+            <li><strong>지출 일시 중지: 빚진 금액 900이(가) 제공으로 열리는 한도 300보다 많아요.</strong> 신용을 주는 사람 모두가 읽어요.</li>
+            <li><strong>거래가 순환 거래처럼 보여요: 같은 콩이 작은 그룹 안에서만 돌고 있어요.</strong> 소유자와 관리자가 읽어요.</li>
+            <li><strong>신용 한도 1,000 중 거의 전부인 900을 빚지고 있으며, 60일 동안 판매가 없었어요.</strong> 소유자와 관리자가 읽어요. 거의 전부란 10분의 9 이상을 뜻해요.</li>
+            <li><strong>최근 12개월 이내에 관리자가 이 사람에게 불리한 분쟁 결정을 내렸어요.</strong> 소유자와 관리자가 읽어요.</li>
+            <li><strong>완료된 거래가 절반 미만이에요.</strong> 신용을 주는 사람 모두가 읽어요. 프로필과 마찬가지로 끝난 거래가 4건 이상일 때부터 세요.</li>
+            <li><strong>보증했던 신용이 대손 상각되었어요.</strong> 소유자와 관리자가 읽어요.</li>
+        </ul>
+        <h3>보통</h3>
+        <ul>
+            <li><strong>신용 한도 1,000 중 절반이 넘는 900을 빚지고 있어요.</strong> 신용을 주는 사람 모두가 읽어요.</li>
+            <li><strong>잔액이 0 아래(900)이며 60일 동안 판매가 없었어요.</strong> 소유자와 관리자가 읽어요.</li>
+            <li><strong>보증한 4명 중 2명이 마이너스 잔액이에요.</strong> 소유자와 관리자가 읽어요. 최소 2명, 그리고 최소 절반이어야 해요.</li>
+            <li><strong>지금까지는 본인 모임 안에서만 거래했어요.</strong> 소유자와 관리자가 읽어요. 본인 모임이란 그 사람을 초대한 사람, 그 사람이 초대한 사람들, 그 사람을 보증한 사람들, 그 사람이 보증한 사람들이에요.</li>
+            <li><strong>취소된 거래 3건.</strong> 신용을 주는 사람 모두가 읽어요. 2건 이상이고, 완료된 거래가 10건 중 8건 미만이어야 해요.</li>
+        </ul>
+        <h3>낮음</h3>
+        <p>위의 어느 것에도 해당하지 않고, 신뢰할 이유가 있을 때:</p>
+        <ul>
+            <li><strong>관리자가 지인으로 확인했어요.</strong> 소유자와 관리자가 읽어요.</li>
+            <li><strong>본인 모임 밖의 서로 다른 3명과 거래 5건을 완료했어요.</strong> 소유자와 관리자가 읽어요. 최소 2명과 3건의 거래, 그리고 이곳에서 30일이 필요해요.</li>
+        </ul>
+        <p>0보다 많은 잔액은 절대 신뢰할 이유가 되지 않아요. 친구가 오후 한나절 동안 콩을 보내 줄 수도 있고, 30일 동안은 선물로 빚을 갚은 것으로 치지도 않아요.</p>
+        <h3>아직 알 수 없음</h3>
+        <p>위의 어느 것에도 해당하지 않을 때.</p>
+        <ul>
+            <li><strong>새로 오셨어요: 아직 완료된 거래가 없어요.</strong> 신용을 주는 사람 모두가 읽어요.</li>
+            <li><strong>지금까지 완료한 거래 2건.</strong> 신용을 주는 사람 모두가 읽어요.</li>
+        </ul>
+        <h2>콩 선물로 빚을 갚았을 때</h2>
+        <p>누군가 콩을 빚지고 있었는데 다른 멤버가 선물로 콩을 보냈다면, 그 사람 줄의 잔액은 곧바로 실제 잔액이 돼요. 단어는 기다려요. 30일 동안, 또는 본인의 판매로 그만큼을 다시 벌 때까지는 본인의 거래만으로 빚지게 될 금액을 계속 읽어요. 그동안 빚진 금액에서 나오는 다섯 가지 이유는 이렇게 읽혀요.</p>
+        <p>높음:</p>
+        <ul>
+            <li><strong>본인의 거래만으로는 900을 빚지게 되며, 신용 한도보다 100 더 많아요. 콩 선물이 지난 30일 동안 그중 900을 갚았어요.</strong> 신용을 주는 사람 모두가 읽어요.</li>
+            <li><strong>본인의 거래만으로는 900을 빚지게 되며, 제공으로 열리는 300보다 많아요. 콩 선물이 지난 30일 동안 그중 900을 갚았어요.</strong> 신용을 주는 사람 모두가 읽어요.</li>
+            <li><strong>본인의 거래만으로는 1,000 중 900을 빚지게 되며, 거의 전부이고, 60일 동안 판매가 없어요. 콩 선물이 지난 30일 동안 그중 900을 갚았어요.</strong> 소유자와 관리자가 읽어요.</li>
+        </ul>
+        <p>보통:</p>
+        <ul>
+            <li><strong>본인의 거래만으로는 1,000 중 900을 빚지게 되며, 절반이 넘어요. 콩 선물이 지난 30일 동안 그중 900을 갚았어요.</strong> 신용을 주는 사람 모두가 읽어요.</li>
+            <li><strong>본인의 거래만으로는 잔액이 마이너스(900)이고, 60일 동안 판매가 없어요. 콩 선물이 지난 30일 동안 그중 900을 갚았어요.</strong> 소유자와 관리자가 읽어요.</li>
+        </ul>
+        <p>아무것도 빚지지 않은 사람에게 준 선물은 세지 않으므로, 콩을 받았다고 누구의 단어가 나빠지지는 않아요. 판매, 환불, 결제된 청구서, 공유지의 지원금은 선물이 아니에요. 그 사람이 받은 거래가 30일 안에 취소되면 다시 번 것으로 치지 않아요: 그 거래에 들어갔다가 돌아온 콩은 전혀 움직이지 않은 것처럼 세요. 이유에는 누가 언제 콩을 보냈는지 절대 나오지 않아요.</p>
+        <h2>보증인에게 보이는 것</h2>
+        <p>보증인은 소유자나 관리자와 같은 단어를 봐요. 보증인은 어떤 멤버든 읽을 수 있는 이유와, 잔액과 신용 한도에서 나오는 이유를 읽어요. 소유자와 관리자만 보는 사실이 단어를 바꿨다면 한 줄을 더 읽어요:</p>
+        <ul>
+            <li><strong>소유자나 관리자가 더 자세히 알려줄 수 있어요.</strong></li>
+        </ul>
+        <p>그래서 1,000 중 900을 빚지고 60일 동안 판매하지 않은 사람을 보증인이 보면 높음이 나오고, 이어서 <strong>신용 한도 1,000 중 절반이 넘는 900을 빚지고 있어요.</strong>, 그다음 <strong>소유자나 관리자가 더 자세히 알려줄 수 있어요.</strong>가 나와요. 보증인에게는 동결, 순환 거래, 분쟁, 누가 그 사람을 보증하는지가 절대 알려지지 않아요. 그 뒤 친구가 그 사람에게 900 콩을 보내면, 보증인은 같은 단어와 같은 이유를 위의 형태로, 선물이 얼마를 갚았는지와 함께 읽어요.</p>
+        <h2>절반, 60일, 10분의 9, 30일</h2>
+        <p>&quot;절반이 넘는&quot;과 &quot;60일&quot;은 우리 커뮤니티 자체의 두 기준선으로, 소유자가 정하고 가입 화면에 나오는 기준이에요. 소유자가 기준을 바꾸면 이유도 함께 바뀌어요. 신용 한도의 거의 전부란 10분의 9예요.</p>
+        <p>콩 선물은 30일 동안 계속 세요. 커뮤니티의 &quot;절반 넘게&quot; 빚진 멤버 목록은 지금 빚진 금액을 읽어요. 그 30일 동안 단어는 선물로 갚은 빚도 함께 세요.</p>
+        <h2>악용될 수 있는 방법</h2>
+        <p>신용을 주는 사람들은 이 단어가 어디서 틀릴 수 있는지 알아야 하므로, 솔직하게 적어요:</p>
+        <ul>
+            <li><strong>자리 잡은 것처럼 보이려고 친구끼리 거래하기.</strong> 친구 두 명과 작은 거래 세 건을 하면 낮음으로 나올 수 있어요. 본인 모임 밖의 사람과 한 거래만 세며, 순환 거래 검사는 같은 콩이 돌고 도는지를 찾아요. 서로 관계없는 계정들에 퍼진 순환 거래는 여전히 통과해요. 비용이 많이 들 뿐, 불가능하지는 않아요.</li>
+            <li><strong>요청하기 전에 잔액 채우기.</strong> 친구가 콩을 보내면 그 줄에는 있는 그대로 잔액 0 또는 플러스 50이 나와요. 단어는 선물을 따라가지 않아요: 30일 동안은 본인의 거래만으로 빚지게 될 금액을 읽고, 선물이 얼마를 갚았는지 알려줘요. 선물은 판매가 아니므로 마지막 판매 시점은 바뀌지 않으며, 0보다 많은 잔액은 절대 신뢰할 이유가 되지 않아요. 잔액이 0이면 선물을 되돌려 보낼 수 없어요: 되돌리는 방법은 구매뿐이며, 그러면 빚과 단어가 원래대로 돌아가요.</li>
+            <li><strong>새 키로 나쁜 기록 지우기.</strong> 취소와 분쟁은 이전 계정에 남아요. 새 계정은 아직 알 수 없음으로 나와요. 관리자가 확인하거나, 30일에 걸쳐 본인 모임 밖의 사람들과 실제로 거래한 뒤에야 낮음으로 나와요. 확인 한 번은 이름 목록의 한 항목에 있는 한 사람에게만 해당돼요. 갚지 않은 빚이 있으면 거부되고, 소유자와 관리자에게는 확인한 관리자의 이름이 보여요.</li>
+            <li><strong>호의적인 보증인이나 전달된 초대장.</strong> 확인은 확인한 관리자만큼만 믿을 수 있어요. 특정인을 위한 초대장이 다른 사람에게 전달되면 그것을 쓰는 사람이 누구든 확인돼요. 소유자와 관리자가 보는 카드에는 누가 그 사람을 보증하는지 나오므로, 그것도 판단할 수 있어요. 보증인에게는 그게 누구인지 알려 주지 않아요. 관리자가 확인한 사람에 대해 보증인은 신용 위험: 낮음, 어떤 멤버든 읽을 수 있는 이유, 그리고 &quot;소유자나 관리자가 더 자세히 알려줄 수 있어요.&quot;를 읽어요.</li>
+            <li><strong>시간 끌기.</strong> 30일은 기다리기 쉬워요. 그래서 시간은 실제 거래와 함께일 때만 아직 알 수 없음을 낮음으로 바꿔요.</li>
+            <li><strong>숫자는 잘못된 정밀함을 부르기 쉬워요.</strong> 마이너스 40은 신용 한도 2,000에서는 작지만 신용 한도 50에서는 거의 전부예요. 그래서 잔액은 언제나 신용 한도와 함께 나와요.</li>
+            <li><strong>빨리 써서 다시 채워 받기.</strong> 보증인이 예산 전부를 친구들에게 보증해 주고, 더 달라고 요청해 다시 채워 받아요. 요청에는 그 보증인이 보증한 사람들이 어떻게 지내는지가 함께 가고, 보증인은 일주일에 한 번만 요청할 수 있으며, 상한 2,000과 한 사람에 대한 한도는 그대로 적용돼요.</li>
+            <li><strong>주지는 않고 보기만 하기.</strong> 모든 조회는 누가 누구를 봤는지와 함께 기록되며, 신용 위원회는 보증인이 몇 명을 봤는지와 몇 명을 보증했는지를 나란히 볼 수 있어요. 보증인의 예산을 멈추면 즉시 볼 수 없게 돼요.</li>
+            <li><strong>판매나 청구서로 꾸민 선물.</strong> 친구가 선물을 보내는 대신 제공을 사거나 청구서를 결제하면, 그것은 그 멤버 본인의 거래로 세져요. 주고받는 양쪽에서 각각 1.5% 장터 수수료가 들고, 거래나 청구서가 기록으로 남으며, 모임 검사와 순환 거래 검사가 그 거래를 읽어요. 비용이 많이 들 뿐, 불가능하지는 않아요.</li>
+            <li><strong>콩을 30일 동안 묵혀 두기.</strong> 친구가 30일 내내 콩을 그대로 두면 단어가 깨끗해져요. 그때쯤이면 선물로 되돌려 받을 수 없는 한 달짜리 대출이 되고, 그 멤버는 한 달 동안 아무것도 빚지지 않은 상태예요.</li>
+            <li><strong>요청하기 전에 내가 보증한 사람들의 빚 갚아 주기.</strong> 보증인이 자신이 보증한 사람들에게 콩을 보내서, 더 요청할 때 &quot;9명 중 2명 마이너스&quot;가 9명 중 0명으로 나오게 해요. 그 수는 지금 마이너스인 사람을 그대로 센 것이에요. 보증인은 되돌려 받을 수 없는 실제 콩을 쓰게 되며, 그 사람들 각자의 단어는 여전히 선물을 세요.</li>
+        </ul>
+        <h2>이 단어가 하지 않는 것</h2>
+        <p>커뮤니티 서버는 이 단어로 아무것도 강제하지 않아요. 한도는 그대로 한도예요: 한 사람이 빚질 수 있는 최대 금액, 보증인의 예산, 보증인 한 명이 한 사람을 보증할 수 있는 금액, 그리고 마이너스인 멤버는 보증받을 수 없다는 규칙이에요.</p>
+        <p>선물로 잔액이 0까지 올라가면 다시 보증받을 수 있어요: 그 규칙은 있는 그대로의 잔액을 읽어요.</p>
+        <p>&quot;내 신용 한도&quot;와 &quot;관리자가 볼 수 있는 정보&quot;를 참조하세요.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>내 신용 한도</strong><span>잔액이 마이너스로 내려갈 수 있는 범위와 한도 상향 방식이에요.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>관리자가 볼 수 있는 정보</strong><span>누가 내 잔액과 신용 한도를 볼 수 있는지, 그리고 볼 때마다 기록된다는 것. 관리자가 실명 명단을 관리하는 커뮤니티에서: 나에 대해 담긴 정보, 누가 읽을 수 있는지, 확인 완료의 의미예요.</span></a></li>
+            <li><a href="people.html"><strong>이웃과 친구</strong><span>커뮤니티 멤버를 찾고, 친구를 추가하고, 신용을 주는 사람이라면 멤버의 신용 한도를 보고 누군가를 보증하세요.</span></a></li>
+            <li><a href="trust-badges.html"><strong>신뢰 배지</strong><span>새내기, 주민, 지기, 어르신 배지의 의미와 배지가 특정 권한을 잠금 해제하는 것이 아닌 이유를 안내해요.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>500콩 거래 상대 한도</strong><span>한 사람과 많이 거래하는 것보다 여러 이웃과 거래할 때 신뢰가 더 쌓이는 이유예요.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

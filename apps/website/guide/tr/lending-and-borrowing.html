@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/tr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ödünç verme ve alma — BeanPool members' guide</title>
+    <meta name="description" content="Alet kulübesi sahip olduğunuz ve ödünç verebileceğiniz şeyleri ve kimde olduklarını tutar. Pazar'da bir şey listeleyin, BeanPool dışında ödünç verin ve dışarıda ne olduğunu görün.">
+    <link rel="canonical" href="https://beanpool.org/guide/tr/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Ödünç verme ve alma — BeanPool members' guide">
+    <meta property="og:description" content="Alet kulübesi sahip olduğunuz ve ödünç verebileceğiniz şeyleri ve kimde olduklarını tutar. Pazar'da bir şey listeleyin, BeanPool dışında ödünç verin ve dışarıda ne olduğunu görün.">
+    <meta property="og:url" content="https://beanpool.org/guide/tr/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Pazar</a></p>
+        <h1>Ödünç verme ve alma</h1>
+        <p class="lede">Alet kulübesi sahip olduğunuz ve ödünç verebileceğiniz şeyleri ve kimde olduklarını tutar. Pazar'da bir şey listeleyin, BeanPool dışında ödünç verin ve dışarıda ne olduğunu görün.</p>
+        <h2>Alet kulübesini açma</h2>
+        <p><strong>Ortak</strong> sekmesini açın, <strong>Aletler</strong>'e, ardından <strong>Alet kulübesi</strong>'ne dokunun. Alet kulübesini Ana Sayfanıza koyduysanız kartı da onu açar.</p>
+        <p>İlk seferde nasıl başladığınızı sorar. <strong>Bunu zaten yapıyorum</strong> doğrudan içeri götürür. <strong>Yeni başlıyorum</strong> birkaç örnek gösterir ve bu sayfaya bağlantı verir.</p>
+        <h2>Eşyalarınız</h2>
+        <p><strong>Bir şey ekle</strong> seçeneğine dokunun. Ona bir ad verin. Gerisi size kalmış: bir fotoğraf, bir kategori, durumu, kaybolursa veya bozulursa değeri, onu nasıl ödünç verdiğiniz, gün olarak en uzun ödünç süresi ve yalnızca sizin gördüğünüz bir not.</p>
+        <ul>
+            <li>Fotoğraf telefonunuzda kalır (web uygulamasında bu tarayıcıda). Pazar'a yalnızca paylaştığınız bir ilanla gider.</li>
+            <li><strong>Kaybolursa veya bozulursa</strong> kendi sözlerinizle ve paranızla yazılır, örneğin &quot;$120&quot; veya &quot;aynısıyla&quot;. Bu, sizinle ödünç alan kişi arasında çözülür. BeanPool bunu asla tutmaz veya tahsil etmez.</li>
+            <li><strong>Kendi notun</strong> sizin içindir: nerede durduğu, bir seri numarası.</li>
+        </ul>
+        <p>Liste en yeni eşyalarınızı önce gösterir; her birinin nerede olduğuyla birlikte: <strong>Rafında</strong>, <strong>Dükkânında</strong>, <strong>Ödünç verildi</strong> ya da ödünç verdiğiniz kişiyle birlikte <strong>Kiminle</strong>. <strong>Tümü</strong>, <strong>Dükkânında</strong>, <strong>Dışarıda</strong> ve <strong>Rafında</strong> listeyi daraltır.</p>
+        <p>Alet kulübesinde birkaç yüz eşyalık yer vardır. Kaç tane olduklarını değil, kapladıkları yeri sayar; bu yüzden uzun notlar ve koşullar daha fazla yer kaplar. <strong>Bir şey ekle</strong> altında, sahip olduğunuz eşyalara göre yaklaşık kaç tane daha sığacağını söyler. Dolduğunda bunu söyler ve siz bir şey silene veya bazı notları kısaltana kadar yeni hiçbir şey saklamaz. Bir eşyayı silmek kapladığı yerin tamamını geri verir. Henüz güncellenmemiş bir topluluk sunucusu bunun yarısı kadarını saklar ve sunucunuzdaki kopya açıkken Alet kulübesi yeri buna göre sayar. Kopyayı o sunucunun sakladığından fazlasıyla açarsanız hiçbir şey değişmez: önce yaklaşık kaç eşya silmeniz gerektiğini söyler. Ya da kopyayı kapalı bırakın; eşyalarınız tüm yerleriyle telefonunuzda (web uygulamasında bu tarayıcıda) kalır.</p>
+        <h2>BeanPool üzerinden ödünç verme</h2>
+        <p>Bir eşyayı açın ve <strong>Dükkânında listele</strong> seçeneğine dokunun. Telefonda önce bir ücret seçin: <strong>Ücretsiz</strong>, <strong>Günlük fasulye</strong>, <strong>Haftalık fasulye</strong> veya <strong>Sabit sayıda fasulye</strong> (Fasulyenin kapalı olduğu yerde ücretsizdir), ardından <strong>Paylaşmaya devam et</strong> seçeneğine dokunun. Dükkânınız şimdilik kapalı değilse orada <strong>Bunu dükkânına koy</strong> işaretlidir (bkz. &quot;Dükkânınız&quot;). Teklif formu eşyanın adı, fotoğrafı ve onu nasıl ödünç verdiğinizle açılır. Kontrol edin ve <strong>Paylaş</strong> seçeneğine dokunun. Ondan önce hiçbir şey paylaşılmaz ve topluluğunuz önce bir profil fotoğrafı istiyorsa form bunu söyler.</p>
+        <p>Ardından eşyayı yeniden açın, <strong>Teklifine bağla</strong> seçeneğine dokunun ve paylaştığınız Teklifi seçin. Artık Alet kulübesi onun dükkânınızda olduğunu bilir.</p>
+        <p>Topluluğunuzun fiyat rehberinde ona benzer bir şey varsa eşya, rehberin günlük veya haftalık ne önerdiğini söyler. Ücretsiz de olur.</p>
+        <p>Onu ödünç almak isteyen biri, her Teklifte olduğu gibi Teklif üzerinden ister ve siz bunu anlaşmada kabul edersiniz (bkz. &quot;Adım adım bir takas&quot;). Onların Teklif kopyasında <strong>Ödünç istediniz · (adınız) kabul edene kadar hiçbir şey tutulmaz</strong> yazar ve Pazar'daki kartında <strong>İSTENDİ</strong> yazar. Eşya dışarıdayken <strong>Ödünç verildi</strong> yazar, Teklifiniz ödüncü <strong>Süren anlaşmalar</strong> altında listeler ve onu açan diğer herkes <strong>Şu an başka biri aldı.</strong> okur. Anlaşma bittiğinde Teklifi de biter; bu yüzden eşyada <strong>Teklifi Pazar'dan kalktı</strong> yazar. Yeni bir tane paylaşmak için <strong>Yeniden listele</strong> seçeneğine, rafınızda tutmak için <strong>Unut</strong> seçeneğine dokunun.</p>
+        <p><strong>Dükkânından çıkar</strong> Teklifini duraklatır. <strong>Dükkânına geri koy</strong> aynı Teklifi Pazar'a geri koyar.</p>
+        <p>Dükkânınızdan çıkarılmış bir eşyanın Teklifi, Alet kulübesi olmadan da Pazar'a geri dönebilir: onu Pazar'ın kendisinde yeniden yayına alırsınız ya da onu tutan bir dükkânı yeniden açarsınız. Eşyada o zaman <strong>Teklifi Pazar'da yeniden yayında</strong> yazar: <strong>Dükkânına geri koy</strong> seçeneğine dokunun, Alet kulübesi onu dükkânınızda da gösterir. Bu arada biri onu ödünç alırsa <strong>Ödünç verildi</strong> yazar ve <strong>Ödünçler</strong> içindedir.</p>
+        <p>Dükkânınız şimdilik kapalıysa siz onu yeniden açana kadar içine hiçbir şey geri girmez: <strong>Dükkânına geri koy</strong> bunu söyler ve hiçbir şeyi değiştirmez. Dükkân kapalıyken <strong>Dükkânından çıkar</strong> görünmez. Dükkân kapalıyken BeanPool dışında ödünç verdiğiniz veya sildiğiniz bir eşya, dükkânı yeniden açtığınızda Teklifini Pazar dışında tutar; kapatmadan önce dükkândan çıkardığınız bir eşya da öyle.</p>
+        <h2>BeanPool dışında ödünç verme</h2>
+        <p><strong>BeanPool dışında birine ödünç verildi</strong> seçeneğine dokunun. Kimde olduğunu ve ne zaman geri gelmesi gerektiğini yazın: 3, 7, 14 veya 30 gün içinde ya da tarih yok. Dükkânınızdaysa, dışarıdayken Teklifi duraklatılır.</p>
+        <p>Eve döndüğünde <strong>Geri döndü</strong> seçeneğine dokunun. Dükkânınızdaysa Teklifi Pazar'a geri döner. Dükkânınız şimdilik kapalıysa eşya bunun yerine dükkânınızdan çıkarılmış olarak eve döner: dükkânı yeniden açtığınızda <strong>Dükkânına geri koy</strong> seçeneğine dokunun.</p>
+        <p>Telefonda Alet kulübesi, BeanPool dışında ödünç verilen bir şeyin geri dönme zamanı geldiğinde size hatırlatır. Bunu Alet kulübesinin <strong>Ayarlar</strong> bölümünden (üstteki <strong>…</strong>) kapatabilirsiniz.</p>
+        <h2>Ödünçler</h2>
+        <p><strong>Ödünçler</strong>, sizin dışarıda olan veya birinin ödünç istediği her şeyinizi, süresi geçenler önce olmak üzere listeler. Açmak için birine dokunun.</p>
+        <h2>Nerede saklanır</h2>
+        <p>Alet kulübesi telefonunuzda (web uygulamasında bu tarayıcıda) saklanır; topluluğunuzun sunucusunda da uygulama üzerinden yalnızca sizin okuyabildiğiniz özel bir kopyası bulunur. O sunucudaki her şey gibi, sunucuyu işleten kişi de onu okuyabilir. Kopyayı Alet kulübesinin <strong>Ayarlar</strong> bölümünden kapatabilirsiniz; oradaki <strong>Verilerimi kaldır</strong> içindeki her şeyi kaldırır.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Teklif veya İhtiyaç paylaşma</strong><span>Başkaları için vereceğiniz ya da yapacağınız bir şeyi veya aradığınız bir şeyi paylaşın.</span></a></li>
+            <li><a href="your-shop.html"><strong>Dükkânınız</strong><span>Kendi hesabınızın bir vitrini: seçtiğiniz Teklifler için, tek bir ad altında.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Adım adım bir takas</strong><span>Teklif ve İhtiyaç için sormaktan ödeme almaya kadar tüm aşamalar ve değerlendirme bırakma.</span></a></li>
+            <li><a href="my-deals.html"><strong>Anlaşmaların</strong><span>Dahil olduğunuz her takas, yayındaki her ilanınız ve geçmiş takaslarınız için tek bir yer.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Takasta sorun çıktığında</strong><span>Bir takası iptal etme ve anlaşmazlık durumunda neler olacağı.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

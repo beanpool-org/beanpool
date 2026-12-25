@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/vi by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tín dụng người khác cấp — BeanPool members' guide</title>
+    <meta name="description" content="Khi ai đó cấp hạn mức cho bạn, bạn mở được hạn mức đó ngay khi đăng Chia sẻ đầu tiên. Chia sẻ nào cũng tính, nhỏ cũng được. Sau đó nó luôn mở.">
+    <link rel="canonical" href="https://beanpool.org/guide/vi/credit-someone-gave-you">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Tín dụng người khác cấp — BeanPool members' guide">
+    <meta property="og:description" content="Khi ai đó cấp hạn mức cho bạn, bạn mở được hạn mức đó ngay khi đăng Chia sẻ đầu tiên. Chia sẻ nào cũng tính, nhỏ cũng được. Sau đó nó luôn mở.">
+    <meta property="og:url" content="https://beanpool.org/guide/vi/credit-someone-gave-you">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="vi_VN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Sổ cái</a></p>
+        <h1>Tín dụng người khác cấp</h1>
+        <p class="lede">Khi ai đó cấp hạn mức cho bạn, bạn mở được hạn mức đó ngay khi đăng Chia sẻ đầu tiên. Chia sẻ nào cũng tính, nhỏ cũng được. Sau đó nó luôn mở.</p>
+        <h2>Đó là gì</h2>
+        <p>Một người có thể cấp tín dụng cho bạn: một người bảo lãnh đứng ra bảo lãnh cho bạn, một thành viên tặng bạn một phần hạn mức tín dụng của họ, hoặc cộng đồng của bạn, khi một quản trị viên xác nhận bạn (mức sàn quy định). Tín dụng cho phép bạn chi tiêu xuống dưới mức 0. Việc ở dưới mức 0 không tốn bất kỳ chi phí nào.</p>
+        <p>Bạn được cho biết ai đã cấp, ví dụ &quot;Marty đã cấp cho bạn 100 đậu tín dụng&quot;.</p>
+        <h2>Lời đề nghị đầu tiên của bạn sẽ mở nó</h2>
+        <p>Tín dụng người khác cấp cho bạn sẽ thuộc quyền sử dụng của bạn khi bạn đã chia sẻ một Lời đề nghị. Một Lời đề nghị, một lần, mãi mãi.</p>
+        <ul>
+            <li>Lời đề nghị nào cũng được tính, và nhỏ cũng được: một giờ của bạn, một chuyến đi nhờ xe, chanh từ cây nhà bạn, một dụng cụ cho mượn.</li>
+            <li>Một Lời đề nghị bạn đăng cho doanh nghiệp mà bạn quản lý cũng được tính.</li>
+            <li>Một Nhu cầu, một sự kiện hay một cuộc thăm dò không mở được nó.</li>
+            <li>Cho đến lúc đó, số Đậu bạn đang có vẫn là của bạn để chi tiêu. Bạn có thể nhận một Lời đề nghị bằng số Đậu đó, và đăng một Nhu cầu mà số Đậu đó đủ trả.</li>
+        </ul>
+        <h2>Trên Trang chủ</h2>
+        <p>Trong khi tín dụng của bạn đang chờ, Trang chủ có một thẻ ghi tên người đã cấp, chẳng hạn như &quot;Marty đã cấp cho bạn 100 đậu tín dụng&quot;, và bên dưới là &quot;Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó.&quot;</p>
+        <p>Thẻ có các ý tưởng để bắt đầu: <strong>Chở bạn vào thị trấn</strong>, <strong>Chanh từ cây nhà tôi</strong>, <strong>Một giờ trong vườn</strong>, <strong>Dạy điều tôi biết</strong> và <strong>Cho mượn đồ nghề</strong>.</p>
+        <ul>
+            <li>Trên điện thoại hoặc cửa sổ hẹp, thẻ hiển thị ba ý tưởng đầu tiên. <strong>Thêm ý tưởng ›</strong> hiển thị cả năm, sau đó là một vài ý tưởng từ những gì bạn đã gắn sao, rồi <strong>Việc khác</strong> cho một biểu mẫu trống.</li>
+            <li>Nhấn vào một ý tưởng và biểu mẫu Lời đề nghị sẽ mở ra với nội dung đã được điền sẵn. Bạn có thể thay đổi mọi từ, và không có gì được đăng cho đến khi bạn tự đăng.</li>
+            <li>Biểu mẫu vẫn cần một ảnh: &quot;Thêm một ảnh: bạn, khu vườn, dụng cụ của bạn, bất cứ thứ gì cho thấy điều đó.&quot;</li>
+            <li>Chưa biết nên đề nghị gì? Cùng với các ý tưởng, &quot;Chưa chắc? Hỏi Marty ›&quot; sẽ mở một cuộc trò chuyện với người đã cấp tín dụng cho bạn.</li>
+        </ul>
+        <p><strong>Không phải bây giờ</strong> sẽ cất thẻ đi và để lại một dòng, chẳng hạn như &quot;100 đậu của bạn từ Marty đang chờ ›&quot;. Nhấn vào đó để xem lại thẻ. Nếu có người cấp thêm tín dụng cho bạn, toàn bộ thẻ sẽ quay lại một lần.</p>
+        <h2>Khi bạn thử chi tiêu nó</h2>
+        <p>Nếu một thao tác bạn nhấn cần đến khoản tín dụng đang chờ (nhận một Lời đề nghị, trả một hóa đơn, đồng ý với một người giúp cho Nhu cầu của bạn), ứng dụng sẽ cho biết, ví dụ &quot;100 đậu của bạn từ Marty đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó.&quot; <strong>Đăng lời đề nghị của tôi</strong> mở các ý tưởng. <strong>Không phải bây giờ</strong> đóng thông báo lại.</p>
+        <p>Ứng dụng chỉ báo như vậy khi một Lời đề nghị là đủ để thanh toán. Nếu giá cao hơn số tín dụng của bạn có thể đáp ứng, ứng dụng sẽ báo là không đủ.</p>
+        <p>Một Nhu cầu mà số Đậu bạn đang có không đủ trả cũng sẽ chờ Lời đề nghị đầu tiên của bạn. Nếu chưa có ai cấp tín dụng cho bạn, ứng dụng sẽ báo &quot;Hãy chia sẻ trước một điều bạn có thể đề nghị. Sau đó hãy xin bất cứ thứ gì.&quot;</p>
+        <h2>Khi bạn chia sẻ Lời đề nghị đầu tiên</h2>
+        <p>Ứng dụng cảm ơn bạn: &quot;Cảm ơn bạn, Sam&quot;, sau đó là &quot;Lời đề nghị của bạn đã sẵn sàng để hàng xóm xem.&quot; và &quot;100 đậu của bạn từ Marty giờ bạn dùng được rồi.&quot; <strong>Xem lời đề nghị của tôi</strong> sẽ mở nó.</p>
+        <p>Những người đã cấp tín dụng cho bạn (tối đa ba người) nhận được một ghi chú ngắn, &quot;Sam vừa đăng món Chia sẻ đầu tiên&quot;, kèm tiêu đề Lời đề nghị của bạn. Ghi chú không bao giờ nói đến số Đậu hay số dư của bạn. Nếu chỉ có cộng đồng cấp tín dụng cho bạn, người đã mời bạn sẽ nhận được ghi chú đó, nếu có người mời bạn.</p>
+        <h2>Sau đó</h2>
+        <ul>
+            <li>Tín dụng luôn mở. Việc gỡ Lời đề nghị của bạn sau này, bán nó hoặc tạm dừng nó không đóng tín dụng lại.</li>
+            <li>Nếu kiểm duyệt viên gỡ Lời đề nghị duy nhất của bạn, tín dụng của bạn sẽ chờ lại, và Trang chủ sẽ cho biết điều đó. Chia sẻ một Lời đề nghị khác và tín dụng sẽ mở lại. Một bài đăng chỉ bị ẩn, hoặc bị gỡ nhưng vẫn có thể được khôi phục, vẫn được tính.</li>
+            <li>Nếu bạn đang nợ Đậu khi điều đó xảy ra, việc chi tiêu sẽ tạm dừng cho đến khi bạn chia sẻ một Lời đề nghị khác hoặc trở lại mức 0. Không có gì bị lấy đi từ bạn.</li>
+        </ul>
+        <h2>Tín dụng bạn kiếm được</h2>
+        <p>Số Đậu bạn đang có luôn là của bạn để chi tiêu. Tín dụng bạn kiếm được qua giao dịch hoạt động như trước: các Lời đề nghị đang đăng của bạn mở nó, 200 đầu tiên với một Lời đề nghị đang đăng và nhiều hơn với mỗi Lời đề nghị, tối đa năm. Xem &quot;Hạn mức tín dụng&quot;.</p>
+        <h2>Chủ sở hữu thấy gì</h2>
+        <p>Chủ sở hữu cộng đồng của bạn thấy có bao nhiêu người đang có tín dụng chờ, dưới dạng một con số không kèm tên. Một chủ sở hữu có thể gửi cho mỗi người một lời nhắc, tối đa một lần trong 30 ngày. Như trước đây, những người cấp tín dụng ở đây (chủ sở hữu, quản trị viên và người bảo lãnh) thấy hạn mức tín dụng của từng người trong danh sách Mọi người, và liệu nó có đang chờ hay không: xem &quot;Quản trị viên có thể thấy gì&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Hạn mức tín dụng</strong><span>Mức âm tối đa bạn có thể chi tiêu và cách hạn mức này tăng lên.</span></a></li>
+            <li><a href="posting.html"><strong>Đăng Lời đề nghị hoặc Nhu cầu</strong><span>Đăng thứ bạn sẽ trao hoặc làm cho người khác, hoặc thứ bạn đang tìm kiếm.</span></a></li>
+            <li><a href="your-balance.html"><strong>Số dư và lịch sử giao dịch</strong><span>Bạn có bao nhiêu đậu, số đang bị giữ, mọi giao dịch và quà tặng, và ai có thể thấy số dư của bạn.</span></a></li>
+            <li><a href="joining.html"><strong>Tham gia BeanPool</strong><span>Hai cách tham gia: cộng đồng qua lời mời từ thành viên, hoặc cộng đồng toàn cầu khi mở, bằng 12 từ bí mật hoặc đăng nhập. Xin gia nhập và mời người khác.</span></a></li>
+            <li><a href="rules.html"><strong>Quy tắc và cách quyết định vận hành</strong><span>Bỏ phiếu, tỷ lệ tham gia, bỏ phiếu kín, ai có quyền bỏ phiếu, đình chỉ, xóa thành viên, cộng đồng nhỏ, người quản lý, điều hành viên và trưởng ban điều hành.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Quản trị viên có thể thấy gì</strong><span>Ai có thể thấy số dư và hạn mức tín dụng của bạn, và mỗi lần xem đều được ghi lại. Trong cộng đồng có quản trị viên giữ danh sách tên: danh sách ghi gì về bạn, ai có thể đọc, và được xác nhận nghĩa là gì.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

@@ -67,7 +67,6 @@
         <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Bate-papo</a></p>
         <h1>Se a chave do chat mudou</h1>
         <p class="lede">O que significa a linha cinza sobre uma chave alterada, como conferir um código de chave com a pessoa e o que faz Marcar como verificado.</p>
-        <p class="guide-stale-note">This page is newer in English.</p>
         <h2>O que isso significa</h2>
         <p>Toda mensagem entre duas pessoas é protegida para que apenas o celular da outra pessoa possa abri-la. Ela é protegida pela <strong>chave</strong> dessa pessoa, não pelo nome dela. Sua comunidade lista qual chave pertence à pessoa, e seu celular se lembra de qual chave tem usado para proteger sua conversa.</p>
         <p>Quando sua comunidade lista uma nova chave para a pessoa, o que seu celular faz depende de uma coisa só: se você marcou a pessoa como verificada neste celular.</p>
@@ -91,8 +90,8 @@
         <p>O código não é segredo. É seguro lê-lo em voz alta.</p>
         <h2>Marcar como verificado</h2>
         <p><strong>Marcar como verificado</strong> faz seu celular perguntar a você antes de enviar para uma nova chave dessa pessoa. A tela do código de chave passa a mostrar <strong>Verificado ✓</strong>, e o topo da conversa também, ao lado de <strong>🔒 Criptografia de ponta a ponta</strong>, abaixo do nome dela.</p>
-        <p>A marca fica guardada apenas neste celular, para esta conversa nesta comunidade. O app web não tem essa marca, e redefinir a memória do bate-papo da comunidade (abaixo) a remove.</p>
-        <p>Para desfazer, abra <strong>Código de chave</strong> de novo, toque em <strong>Remover verificação</strong> e confirme com <strong>Remover verificação</strong>.</p>
+        <p>A marca é da chave da pessoa e vale em todas as comunidades deste celular: qualquer conversa com essa mesma chave, em qualquer uma das suas comunidades, também mostra <strong>Verificado ✓</strong>, sem um segundo toque. Ela fica guardada apenas neste celular. O app web não tem essa marca, e redefinir a memória do bate-papo de uma comunidade (abaixo) não a remove.</p>
+        <p>Para desfazer, abra <strong>Código de chave</strong> em uma conversa com a pessoa, toque em <strong>Remover verificação</strong> e confirme com <strong>Remover verificação</strong>. Isso desfaz a marca dessa chave em todas as comunidades deste celular.</p>
         <h2>Se a chave de alguém que você marcou como verificado mudar</h2>
         <p>Seu celular para e pergunta a você, em vez de enviar para a nova chave. No topo da conversa, você vê <strong>A chave de “Ben” mudou.</strong> O aviso começa com <strong>Você marcou Ben como pessoa verificada, então este celular pergunta antes de enviar para uma chave nova.</strong> e mostra o novo código de chave.</p>
         <p>A caixa de mensagem fica esmaecida, e acima dela aparece <strong>A chave de Ben mudou, por isso os envios estão pausados.</strong> Uma mensagem da nova chave exibe <strong>Enviado com a nova chave. Será exibido após você continuar.</strong> até que você decida. A conversa mostra a etiqueta <strong>chave mudou</strong> em <strong>Bate-papo</strong>.</p>
@@ -100,6 +99,7 @@
         <p>Se o código não coincidir, ou se você não puder conferir, toque em <strong>Agora não</strong>. Nada é enviado e nada muda. A conversa fica pausada até você continuar: sua comunidade mantém uma única conversa para vocês dois, portanto iniciar uma nova conversa com a mesma pessoa abre esta mesma conversa.</p>
         <p>Se o código não coincidir, não continue. Avise a pessoa e os administradores da sua comunidade: alguém pode estar tentando ler suas mensagens.</p>
         <p>Na tela do código de chave, <strong>Remover verificação</strong> também encerra a pausa: a conversa continua com a nova chave, sem a conferência.</p>
+        <p>Se você tem a mesma pessoa em mais de uma comunidade, a conversa de cada comunidade pergunta a você separadamente, quando aquela comunidade lista a nova chave da pessoa. Uma comunidade que ainda lista a chave que você conferiu continua como antes: a lista de uma comunidade nunca pausa uma conversa em outra.</p>
         <h2>Se a comunidade informar uma data</h2>
         <p>Quando a comunidade pode comprovar que a conta teve sua chave alterada, o aviso informa isso, por exemplo: <strong>Esta comunidade informa que a conta foi reconfigurada com nova chave em 3 de out de 2026.</strong> Isso ajuda a entender o que aconteceu, mas não substitui conferir o código: um servidor também poderia dizer isso.</p>
         <h2>Se não houver chave para continuar</h2>
@@ -110,10 +110,10 @@
         <p>Seu celular verifica cada conversa em relação às mensagens anteriores que guarda. Se essas mensagens vieram de uma chave mais antiga do que a que a sua comunidade lista agora, a conversa continua com a chave listada, as mensagens anteriores continuam legíveis e a linha cinza aparece uma vez.</p>
         <p>Se o seu celular não conseguir associar algumas delas a nenhuma chave, a conversa continua mesmo assim com a chave que a sua comunidade lista, sem linha. Uma mensagem que ele não conseguiu abrir exibe <strong>Esta mensagem não pôde ser verificada, por isso não é exibida.</strong> Ela continua assim.</p>
         <h2>Memória do bate-papo</h2>
-        <p>Seu celular guarda uma pequena memória para cada comunidade: com qual chave cada uma das suas conversas é feita, quem você marcou como verificado e quais conversas são privadas. Ela fica guardada no aparelho. Ela permanece no aparelho quando você sai da conta, portanto sair e entrar de novo não a apaga. O celular nunca a redefine sozinho.</p>
+        <p>Seu celular guarda uma pequena memória para cada comunidade: com qual chave cada uma das suas conversas é feita e quais conversas são privadas. Quem você marcou como verificado fica guardado à parte, uma única vez para todas as suas comunidades. A memória fica guardada no aparelho. Ela permanece no aparelho quando você sai da conta, portanto sair e entrar de novo não a apaga. O celular nunca a redefine sozinho.</p>
         <p>Você pode redefini-la para uma comunidade: abra <strong>Configurações</strong>, toque em <strong>Memória do bate-papo</strong> em <strong>Conta e identidade</strong>, toque em <strong>Redefinir</strong> ao lado da comunidade, leia o aviso e toque em <strong>Redefinir</strong> novamente. O app direciona você para cá apenas quando informa que não conseguiu ler essa memória e tentar de novo não resolveu.</p>
         <p>Após a redefinição, seu celular verifica todas as conversas daquela comunidade novamente desde o início, a partir das mensagens que guarda, como faz após uma restauração.</p>
-        <p>O aviso diz o que pode mudar antes de você confirmar. Uma conversa que estava pausada por troca de chave pode se abrir com a nova chave. Uma conversa privada que havia sumido de Bate-papo pode voltar como uma conversa em grupo que a comunidade pode ler. As pessoas que você marcou como verificadas nesta comunidade voltam a não estar verificadas. Confira o código de chave, ou quem participa da conversa, antes de enviar.</p>
+        <p>O aviso diz o que pode mudar antes de você confirmar. Uma conversa que estava pausada por troca de chave pode se abrir com a nova chave. Uma conversa privada que havia sumido de Bate-papo pode voltar como uma conversa em grupo que a comunidade pode ler. Confira o código de chave, ou quem participa da conversa, antes de enviar. As pessoas que você marcou como verificadas continuam verificadas.</p>
         <p>Isso ocorre no aplicativo para celular. O app web não tem memória de bate-papo.</p>
         <h2>No app web</h2>
         <p>O app web não memoriza chaves. Cada vez que você envia, ele protege sua mensagem com a única chave que a sua comunidade lista para a pessoa, e se ela listar várias ou nenhuma, sua mensagem não é enviada. Por isso ele não mostra linha cinza nem aviso, e não tem <strong>Marcar como verificado</strong>: alguém que você marcou como verificado no celular não tem pausa no app web.</p>
@@ -125,9 +125,9 @@
         <ul class="guide-list">
             <li><a href="messages.html"><strong>Mensagens</strong><span>Iniciar uma conversa, enviar fotos, responder, reagir, editar, apagar, silenciar e o que é privado.</span></a></li>
             <li><a href="your-12-words.html"><strong>Suas 12 palavras</strong><span>As 12 palavras são a chave da sua conta. Por que importam, onde encontrá-las, como mantê-las seguras e como adicionar um login como alternativa.</span></a></li>
-            <li><a href="people.html"><strong>Pessoas e amigos</strong><span>Encontre membros da sua comunidade, adicione amigos e apoie alguém.</span></a></li>
+            <li><a href="people.html"><strong>Pessoas e amigos</strong><span>Encontre membros da sua comunidade, adicione amigos e, se você dá crédito, veja as linhas de crédito das pessoas e apoie alguém.</span></a></li>
         </ul>
-        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
     </main>
 </body>
 </html>

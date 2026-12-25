@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/es by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riesgo crediticio: en qué se basa — BeanPool members' guide</title>
+    <meta name="description" content="La palabra que propietarios, administradores y avalistas ven junto a la línea de crédito de un miembro, de qué se compone, cada motivo que puede dar y cómo se puede manipular.">
+    <link rel="canonical" href="https://beanpool.org/guide/es/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Riesgo crediticio: en qué se basa — BeanPool members' guide">
+    <meta property="og:description" content="La palabra que propietarios, administradores y avalistas ven junto a la línea de crédito de un miembro, de qué se compone, cada motivo que puede dar y cómo se puede manipular.">
+    <meta property="og:url" content="https://beanpool.org/guide/es/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Registro</a></p>
+        <h1>Riesgo crediticio: en qué se basa</h1>
+        <p class="lede">La palabra que propietarios, administradores y avalistas ven junto a la línea de crédito de un miembro, de qué se compone, cada motivo que puede dar y cómo se puede manipular.</p>
+        <h2>Qué es</h2>
+        <p>El <strong>riesgo crediticio</strong> es una palabra que las personas que dan crédito aquí (los propietarios, administradores y avalistas) ven junto a la línea de crédito de un miembro. Les ayuda a decidir si darle más a alguien. Es un consejo para una persona. No es una puntuación, no es una insignia de confianza y no aparece en tu perfil.</p>
+        <p>La palabra es una de cuatro, cada una con una forma, para que nunca dependa solo del color:</p>
+        <ul>
+            <li>○ <strong>Riesgo crediticio: aún desconocido.</strong></li>
+            <li>✓ <strong>Riesgo crediticio: bajo.</strong></li>
+            <li>! <strong>Riesgo crediticio: medio.</strong></li>
+            <li>✕ <strong>Riesgo crediticio: alto.</strong></li>
+        </ul>
+        <p>Debajo de la palabra están los motivos, cada uno en una frase. La regla más grave que se cumple fija la palabra, así que un solo motivo de nivel alto la hace alta, por muchos motivos bajos que haya.</p>
+        <p><strong>Aún desconocido no es una mala señal.</strong> Es lo que ve una persona recién llegada, y significa empezar con poco.</p>
+        <p>Puedes leer lo que ven sobre ti las personas que dan crédito: <strong>Lo que ven quienes dan crédito</strong>, en tu Registro.</p>
+        <h2>De qué se compone</h2>
+        <p>Cada dato está en el propio servidor de tu comunidad. Hay tres tipos:</p>
+        <ul>
+            <li><strong>Datos que cualquier miembro ya puede leer en un perfil:</strong> cuándo se unió alguien y quién lo invitó, y cuántos de sus intercambios se completaron y se cancelaron.</li>
+            <li><strong>El saldo y la línea de crédito:</strong> cuánto de la línea está usando alguien. Toda persona que da crédito ve esto. Durante 30 días también cuenta la deuda que se pagó con un regalo de frijoles (consulta más abajo).</li>
+            <li><strong>Datos que solo ven los propietarios y administradores:</strong> si está confirmado, quién lo avaló y por cuánto, si un administrador congeló su línea de crédito, si sus intercambios parecen un circuito cerrado, una disputa que un administrador decidió en su contra, cuándo hizo su última venta, y cómo les va a las personas a las que respaldó.</li>
+        </ul>
+        <p>Las cifras de los motivos de abajo son ejemplos.</p>
+        <h2>Los motivos, por nivel</h2>
+        <h3>Alto</h3>
+        <p>Cualquiera de estos lo hace alto.</p>
+        <ul>
+            <li><strong>Un administrador congeló su línea de crédito.</strong> Lo leen los propietarios y administradores.</li>
+            <li><strong>Debe 900, 100 más de lo que permite su línea de crédito.</strong> Lo lee toda persona que da crédito. La línea se redujo o se congeló después de que gastara.</li>
+            <li><strong>Gasto en pausa: debe 900, más que los 300 que habilitan sus Ofertas.</strong> Lo lee toda persona que da crédito.</li>
+            <li><strong>Sus intercambios parecen un circuito cerrado: los mismos frijoles dando vueltas en un grupo pequeño.</strong> Lo leen los propietarios y administradores.</li>
+            <li><strong>Debe 900 de 1,000, casi todo, y no ha hecho ninguna venta en 60 días.</strong> Lo leen los propietarios y administradores. Casi todo significa 9 décimas partes o más.</li>
+            <li><strong>Un administrador decidió una disputa en su contra en los últimos 12 meses.</strong> Lo leen los propietarios y administradores.</li>
+            <li><strong>Menos de la mitad de sus intercambios se completaron.</strong> Lo lee toda persona que da crédito. Cuenta una vez que han terminado 4 o más, igual que en un perfil.</li>
+            <li><strong>El crédito que respaldó fue dado de baja.</strong> Lo leen los propietarios y administradores.</li>
+        </ul>
+        <h3>Medio</h3>
+        <ul>
+            <li><strong>Debe 900 de 1,000: más de la mitad.</strong> Lo lee toda persona que da crédito.</li>
+            <li><strong>Bajo cero (900) sin ventas en 60 días.</strong> Lo leen los propietarios y administradores.</li>
+            <li><strong>2 de las 4 personas a las que respaldó están bajo cero.</strong> Lo leen los propietarios y administradores. Requiere al menos 2, y al menos la mitad.</li>
+            <li><strong>Por ahora solo intercambios dentro de su propio círculo.</strong> Lo leen los propietarios y administradores. Su círculo es la persona que lo invitó, las personas que invitó, quienes lo avalaron y a quienes avaló.</li>
+            <li><strong>3 intercambios cancelados.</strong> Lo lee toda persona que da crédito. Requiere 2 o más, y menos de 8 de cada 10 completados.</li>
+        </ul>
+        <h3>Bajo</h3>
+        <p>Nada de lo anterior, y un motivo para confiar:</p>
+        <ul>
+            <li><strong>Confirmado como conocido por un administrador.</strong> Lo leen los propietarios y administradores.</li>
+            <li><strong>5 intercambios completados con 3 personas distintas fuera de su propio círculo.</strong> Lo leen los propietarios y administradores. Requiere al menos 3 intercambios con 2 personas, y 30 días aquí.</li>
+        </ul>
+        <p>Un saldo por encima de cero nunca es un motivo para confiar. Una amistad puede enviar frijoles por una tarde, y durante 30 días un regalo tampoco borra lo que alguien debía.</p>
+        <h3>Aún desconocido</h3>
+        <p>Nada de lo anterior.</p>
+        <ul>
+            <li><strong>Nuevo aquí: aún sin intercambios completados.</strong> Lo lee toda persona que da crédito.</li>
+            <li><strong>2 intercambios completados hasta ahora.</strong> Lo lee toda persona que da crédito.</li>
+        </ul>
+        <h2>Cuando un regalo de frijoles pagó la deuda</h2>
+        <p>Si alguien debía frijoles y otro miembro le envió frijoles como regalo, el saldo en su fila es el real, de inmediato. La palabra espera. Durante 30 días sigue leyendo lo que debería por sus propios intercambios, hasta que sus propias ventas lo hayan recuperado. Entonces los 5 motivos basados en lo que alguien debe se leen así.</p>
+        <p>En nivel alto:</p>
+        <ul>
+            <li><strong>Por sus propios intercambios, debería 900, 100 más de lo que permite su línea de crédito. Un regalo de frijoles pagó 900 de esa deuda en los últimos 30 días.</strong> Lo lee toda persona que da crédito.</li>
+            <li><strong>Por sus propios intercambios, debería 900, más de los 300 que desbloquean sus Ofertas. Un regalo de frijoles pagó 900 de esa deuda en los últimos 30 días.</strong> Lo lee toda persona que da crédito.</li>
+            <li><strong>Por sus propios intercambios, debería 900 de 1,000, casi todo, y no ha hecho ninguna venta en 60 días. Un regalo de frijoles pagó 900 de esa deuda en los últimos 30 días.</strong> Lo leen los propietarios y administradores.</li>
+        </ul>
+        <p>En nivel medio:</p>
+        <ul>
+            <li><strong>Por sus propios intercambios, debería 900 de 1,000: más de la mitad. Un regalo de frijoles pagó 900 de esa deuda en los últimos 30 días.</strong> Lo lee toda persona que da crédito.</li>
+            <li><strong>Por sus propios intercambios, estaría bajo cero (900), sin ninguna venta en 60 días. Un regalo de frijoles pagó 900 de esa deuda en los últimos 30 días.</strong> Lo leen los propietarios y administradores.</li>
+        </ul>
+        <p>Un regalo a alguien que no debe nada no se cuenta, así que la palabra de una persona nunca empeora porque le hayan enviado frijoles. Una venta, un reembolso, una factura pagada o un subsidio de los Bienes comunes no es un regalo. Un trato que esa persona toma y que luego se cancela dentro de los 30 días no recupera nada: los frijoles que entraron en él y volvieron cuentan como si nunca se hubieran movido. El motivo nunca dice quién envió los frijoles ni cuándo.</p>
+        <h2>Lo que ve un avalista</h2>
+        <p>Un avalista ve la misma palabra que un propietario o administrador. Lee los motivos que cualquier miembro podría leer y los motivos basados en el saldo y la línea. Cuando un dato que solo ven los propietarios y administradores movió la palabra, lee una línea más:</p>
+        <ul>
+            <li><strong>Un propietario o administrador puede decir más.</strong></li>
+        </ul>
+        <p>Así, un avalista que mira a alguien que debe 900 de 1,000 y no ha vendido en 60 días lee alto, luego <strong>Debe 900 de 1,000: más de la mitad.</strong> y luego <strong>Un propietario o administrador puede decir más.</strong> Nunca se le informa de un congelamiento, un circuito cerrado, una disputa ni de quién respalda a alguien. Si luego una amistad le envía 900 frijoles a esa persona, el avalista lee la misma palabra y el mismo motivo en la forma de arriba, con cuánto pagó el regalo.</p>
+        <h2>La mitad, 60 días, 9 décimas partes y 30 días</h2>
+        <p>&quot;Más de la mitad&quot; y &quot;60 días&quot; son los dos umbrales propios de tu comunidad, los que fija el propietario y que indica la pantalla de ingreso. Si un propietario los cambia, los motivos cambian con ellos. Casi toda la línea son 9 décimas partes.</p>
+        <p>Un regalo de frijoles sigue contando durante 30 días. La lista de tu comunidad de miembros que deben más de la mitad lee lo que deben ahora; durante esos 30 días, la palabra también cuenta la deuda que pagó un regalo.</p>
+        <h2>Cómo se puede manipular</h2>
+        <p>Dicho claramente, porque las personas que dan crédito deben saber dónde puede equivocarse la palabra:</p>
+        <ul>
+            <li><strong>Amistades que intercambian para parecer establecidas.</strong> 3 intercambios pequeños con 2 amistades pueden dar un riesgo bajo. Solo cuentan los intercambios con personas de fuera del propio círculo de alguien, y la comprobación de circuitos cerrados busca los mismos frijoles dando vueltas. Un circuito repartido entre cuentas sin relación aún pasa. Es caro, no imposible.</li>
+            <li><strong>Recargar antes de pedir.</strong> Una amistad envía frijoles, y la fila muestra Saldo 0 o más 50, tal como es. La palabra no sigue al regalo: durante 30 días lee lo que debería por sus propios intercambios, y dice cuánto pagó un regalo. Un regalo no es una venta, así que su última venta no cambia, y un saldo por encima de cero nunca es un motivo para confiar. Un regalo no se puede devolver desde un saldo de cero: la forma de devolverlo es una compra, que deja la deuda y la palabra como estaban.</li>
+            <li><strong>Una clave nueva borra un mal historial.</strong> Las cancelaciones y disputas se quedan con la cuenta anterior. Una cuenta nueva lee aún desconocido. Solo lee bajo cuando un administrador la confirma, o después de intercambios reales con personas fuera de su círculo durante 30 días. Una confirmación es una persona en una sola entrada de la lista de nombres; se rechaza si hay una deuda pendiente, y lleva el nombre del administrador, visible para los propietarios y administradores.</li>
+            <li><strong>Un avalista complaciente o una invitación reenviada.</strong> Estar confirmado vale lo que vale el administrador que confirmó. Una invitación reenviada para una persona con nombre confirma a quien la use. La tarjeta que ven los propietarios y administradores indica quién respalda a alguien, para que también puedan juzgar eso. A un avalista no se le dice quién. Para alguien que un administrador confirmó, un avalista lee Riesgo crediticio: bajo, el motivo que cualquier miembro podría leer, y &quot;Un propietario o administrador puede decir más.&quot;</li>
+            <li><strong>Esperar a que pase el tiempo.</strong> Esperar 30 días cuesta poco. Solo lleva de aún desconocido a bajo si va acompañado de intercambios reales.</li>
+            <li><strong>Una cifra invita a una falsa precisión.</strong> Menos 40 es poco en una línea de 2,000 y casi todo en una línea de 50, por eso un saldo siempre viene con la línea al lado.</li>
+            <li><strong>Gastar rápido para que te recarguen.</strong> Un avalista da todo su presupuesto en avales a sus amistades, pide más y se lo recargan. La solicitud lleva cómo les va a las personas que avaló, un avalista puede pedir una vez por semana, y el tope de 2,000 y los límites por persona se mantienen.</li>
+            <li><strong>Mirar, no dar.</strong> Cada consulta queda registrada con quién miró y a quién, y el comité de crédito puede leer a cuántas personas miró un avalista junto a cuántas avaló. Detener el presupuesto de un avalista pone fin de inmediato a lo que puede ver.</li>
+            <li><strong>Un regalo disfrazado de venta o de factura.</strong> La amistad compra una Oferta o paga una factura en lugar de enviar un regalo, y eso cuenta como intercambio propio del miembro. Cuesta la comisión de mercado del 1.5% en cada sentido, deja un trato o una factura registrados, y las comprobaciones de círculo y de circuito cerrado leen el trato. Es caro, no imposible.</li>
+            <li><strong>Dejar los frijoles quietos durante 30 días.</strong> La amistad deja los frijoles ahí durante los 30 días completos, y la palabra se limpia. Para entonces es un préstamo de un mes que no puede volver como regalo, y el miembro no ha debido nada durante un mes.</li>
+            <li><strong>Pagar las deudas de tu gente antes de pedir.</strong> Un avalista envía frijoles a las personas a las que respaldó, para que &quot;2 de 9 bajo cero&quot; se lea 0 de 9 cuando pida más. Ese recuento es un simple recuento de quién está bajo cero ahora. Le cuesta al avalista frijoles reales que no puede recuperar, y la propia palabra de cada una de esas personas sigue contando el regalo.</li>
+        </ul>
+        <h2>Lo que no hace</h2>
+        <p>El servidor de tu comunidad no impone nada a partir de esta palabra. Los límites siguen siendo los límites: lo máximo que una persona puede deber, el presupuesto de un avalista, cuánto puede respaldar un avalista a una persona, y la regla de que no se puede avalar a un miembro que está bajo cero.</p>
+        <p>Un regalo que lleva a alguien a cero sí permite volver a avalarlo: esa regla lee el saldo tal como es.</p>
+        <p>Consulta &quot;Tu línea de crédito&quot; y &quot;Qué ven los administradores&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Tu línea de crédito</strong><span>Hasta cuánto puedes tener saldo negativo y cómo se incrementa.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Qué ven los administradores</strong><span>Quién puede ver tu saldo y tu línea de crédito, y que cada consulta queda registrada. En comunidades donde la administración lleva una lista de nombres: qué contiene sobre ti, quién la lee y qué implica estar confirmado.</span></a></li>
+            <li><a href="people.html"><strong>Personas y amistades</strong><span>Encuentra miembros de tu comunidad, agrega amistades y, si das crédito, ve las líneas de crédito de las personas y avala a alguien.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Insignias</strong><span>Recién llegado, Residente, Cuidador y Anciano. Qué significan y por qué no desbloquean nada.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>Límite de 500 frijoles por socio</strong><span>Por qué intercambiar con muchas personas genera más confianza que comerciar mucho con una sola.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

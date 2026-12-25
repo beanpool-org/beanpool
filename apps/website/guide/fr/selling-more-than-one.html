@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendre plusieurs exemplaires — BeanPool members' guide</title>
+    <meta name="description" content="Fixez le prix d’une Offre à l’unité, dites combien vous en avez et ajoutez un prix pour le tout. Comment un acheteur choisit une quantité, et comment le compte évolue quand des accords commencent, se terminent ou sont annulés.">
+    <link rel="canonical" href="https://beanpool.org/guide/fr/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Vendre plusieurs exemplaires — BeanPool members' guide">
+    <meta property="og:description" content="Fixez le prix d’une Offre à l’unité, dites combien vous en avez et ajoutez un prix pour le tout. Comment un acheteur choisit une quantité, et comment le compte évolue quand des accords commencent, se terminent ou sont annulés.">
+    <meta property="og:url" content="https://beanpool.org/guide/fr/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Marché</a></p>
+        <h1>Vendre plusieurs exemplaires</h1>
+        <p class="lede">Fixez le prix d’une Offre à l’unité, dites combien vous en avez et ajoutez un prix pour le tout. Comment un acheteur choisit une quantité, et comment le compte évolue quand des accords commencent, se terminent ou sont annulés.</p>
+        <h2>Quand l'utiliser</h2>
+        <p>Une publication a un prix pour un accord. Pour un lot d'une même chose, comme 20 panneaux solaires, des pots de miel ou des plants de tomates, choisissez <strong>Pièce</strong> comme unité de prix de l'Offre. Elle comporte alors 3 éléments :</p>
+        <ul>
+            <li>le <strong>prix pour un</strong>,</li>
+            <li><strong>combien vous en avez</strong>, et</li>
+            <li>si vous le souhaitez, un <strong>prix pour le tout</strong>.</li>
+        </ul>
+        <p>Les exemples de cette page suivent Rob, qui vend 20 panneaux solaires à 300 haricots l'unité, ou les 20 pour 5 500 haricots.</p>
+        <p>La personne qui achète choisit ensuite combien en prendre. Une publication à prix unique fonctionne exactement comme avant. <strong>Pièce</strong> est réservé aux Offres : une Demande, un objet que vous prêtez et une publication hebdomadaire ou mensuelle ne peuvent pas avoir le prix <strong>Pièce</strong>.</p>
+        <h2>La publier</h2>
+        <p>Commencez une publication comme d'habitude (voir « Publier Offre ou Demande »), choisissez <strong>Offre</strong>, puis <strong>Pièce</strong> comme unité, juste après <strong>Total</strong>. 3 cases apparaissent :</p>
+        <ul>
+            <li><strong>PRIX POUR UN :</strong> ce que coûte un exemplaire. Touchez <strong>GRATUIT</strong> (dans l'application web, tapez 0) pour les donner.</li>
+            <li><strong>COMBIEN EN AVEZ-VOUS ?</strong> Un nombre entier de 1 à 9 999.</li>
+            <li><strong>OU LE TOUT POUR (FACULTATIF) :</strong> un seul prix pour tous les exemplaires ensemble. Laissez vide pour les vendre uniquement à l'unité.</li>
+        </ul>
+        <p>Une ligne sous la dernière case vous indique où vous en êtes :</p>
+        <ul>
+            <li>Vide : <strong>Laissez vide pour les vendre uniquement à l'unité.</strong></li>
+            <li>Un bon prix, inférieur ou égal au total à l'unité : <strong>Tous les 20 pour 5 500 haricots. À l'unité, cela fait 6 000.</strong></li>
+            <li>Plus cher qu'à l'unité : <strong>À l'unité, 20 font 6 000 haricots. Le prix pour le tout ne peut pas être supérieur.</strong> La publication est refusée tant que vous ne le baissez pas.</li>
+        </ul>
+        <p>Sous le prix, l'application montre ce que vous recevez après les frais de marché de 1,5 %, pour un et pour le tout : <strong>1,5 % va à la communauté. Vous recevez 295,50 haricots pour chacun, ou 5 417,50 haricots pour le tout.</strong> Une publication gratuite n'a pas de prix pour le tout, et un prix pour le tout concerne 2 exemplaires ou plus.</p>
+        <p>Si vous aviez déjà tapé le prix entier en <strong>Total</strong> puis choisissez <strong>Pièce</strong>, ce montant passe dans la case du prix pour le tout, et la case du prix pour un reste vide pour que vous la remplissiez.</p>
+        <p>Le reste du formulaire est comme pour toute Offre : au moins une photo, des étiquettes, un lieu et qui peut la voir. <strong>Répétable</strong> n'est pas proposé sur une Offre au prix <strong>Pièce</strong> : le compteur le remplace, et la publication se ferme quand tout est vendu.</p>
+        <h2>Ce que voient les acheteurs</h2>
+        <p>Sur une carte, la ligne indique <strong>300 haricots l'unité · 20 dispo · ou le tout pour 5 500</strong>. Sur une petite carte, le prix se place en bout de ligne sous la forme <strong>300 🫘 l'unité</strong>, avec <strong>20 dispo · ou le tout pour 5 500 🫘</strong> sous le titre, et une vignette affiche <strong>20 DISPO</strong>. Une Offre gratuite affiche <strong>Gratuit</strong> avec <strong>20 dispo</strong> en dessous. Sur la publication elle-même, l'encadré du prix montre le prix pour un, combien il en reste, et <strong>ou les 20 pour 5 500 haricots</strong>.</p>
+        <p>Le prix pour le tout vaut pour exactement ce nombre. Il ne s'affiche que tant que tous les exemplaires sont encore là :</p>
+        <ul>
+            <li>Dès que quelqu'un en prend un seul, il cesse de s'afficher, et la publication indique <strong>19 dispo</strong>. Un prix pour les 20 ne convient pas à 19.</li>
+            <li>Si cet accord est annulé, les 20 sont de retour et le prix pour le tout s'affiche de nouveau.</li>
+            <li>Si certains sont vendus pour de bon, ouvrez <strong>Modifier l'annonce</strong> et fixez un nouveau prix pour ce qui reste.</li>
+        </ul>
+        <p>Quand il n'en reste plus mais qu'un accord est encore en cours, la publication indique <strong>Tout est pris pour l'instant</strong>. Si cet accord est annulé, les exemplaires reviennent. Quand il n'en reste plus et que chaque accord est terminé, la publication se ferme avec <strong>Épuisé</strong>, comme toute Offre qui se vend.</p>
+        <h2>En prendre quelques-uns</h2>
+        <p>Ouvrez l'Offre et touchez <strong>🤝 Accepter l'Offre</strong>. Une fenêtre demande <strong>Combien en voulez-vous ?</strong></p>
+        <ul>
+            <li><strong>Choisissez la quantité :</strong> utilisez <strong>−</strong> et <strong>+</strong>, ou tapez le nombre. C'est un nombre entier de 1 jusqu'à ce qui reste, et la fenêtre montre le prix pour un et combien il en reste.</li>
+            <li><strong>Tous les 20 pour 5 500 haricots :</strong> affiché seulement tant que le prix pour le tout est proposé, avec l'économie par rapport au prix à l'unité (rien de plus quand c'est le même prix). Monter jusqu'à 20 choisit cette option pour vous, afin que personne ne paie 6 000 quand 5 500 est proposé.</li>
+        </ul>
+        <p>Sous les choix, la fenêtre montre ce que vous allez payer et ce qu'il en advient : <strong>3 × 300 = 900 haricots</strong>, puis <strong>900 haricots passent en fiducie maintenant. Rob reçoit 886,50 quand vous les débloquez (1,5 % va à la communauté).</strong> Pour le tout : <strong>Tous les 20 pour 5 500 haricots</strong>, et <strong>5 500 haricots passent en fiducie maintenant. Rob reçoit 5 417,50 quand vous les débloquez (1,5 % va à la communauté).</strong></p>
+        <p>Touchez <strong>Confirmer</strong>. Exactement les haricots affichés sont retenus en fiducie, et dans la même étape ces exemplaires quittent le compteur, si bien que personne d'autre ne peut les prendre. Il n'y a pas à attendre que la personne qui vend dise oui, et pas moyen de demander d'abord pour se mettre d'accord ensuite. Comme pour toute Offre, vous pouvez avoir un seul accord à la fois sur la même publication.</p>
+        <p>Si quelque chose a changé pendant que vous regardiez, la fenêtre le dit et montre la publication telle qu'elle est maintenant. Rien n'est jamais retenu pour un montant que vous n'avez pas vu. Vous pouvez lire :</p>
+        <ul>
+            <li><strong>Il n'en reste que 2 maintenant. Choisissez 2 ou moins.</strong></li>
+            <li><strong>Tout a été pris.</strong></li>
+            <li><strong>Un vient d'être pris, donc le prix pour le tout n'est plus valable. Vous pouvez encore prendre le reste à l'unité.</strong></li>
+            <li><strong>Le prix a changé pendant que vous regardiez. Vérifiez-le et réessayez.</strong></li>
+            <li><strong>Choisissez un nombre entier, 1 ou plus.</strong></li>
+        </ul>
+        <h2>L'accord, des deux côtés</h2>
+        <p>Côté acheteur, la publication indique <strong>✅ Vous en avez accepté 3 le 11 nov. · 900 haricots retenus en fiducie</strong> (pour le tout, <strong>✅ Vous avez accepté tous les 20 le 11 nov. · 5 500 haricots retenus en fiducie</strong>). Côté vendeur, l'avis dit : <strong>Dana a pris 3 de « Panneaux solaires ». 900 haricots sont retenus en fiducie.</strong></p>
+        <p>Côté vendeur, la publication indique <strong>17 dispo · 3 réservés pour des acheteurs</strong>, et sous <strong>Échanges en cours</strong> chaque accord est une ligne : <strong>Dana · 3 pour 900 haricots retenus · depuis le 11 nov.</strong>, ou <strong>Dana · tous les 20 pour 5 500 haricots retenus · depuis le 11 nov.</strong> Dans <strong>Vos accords</strong> et dans le chat, le titre de l'accord est <strong>3 × Panneaux solaires</strong>, ou <strong>Tous les 20 × Panneaux solaires</strong>.</p>
+        <p>Le reste se passe comme dans « Un accord pas à pas ». Faites le travail ou remettez l'objet, et la personne qui achète touche <strong>Débloquer les haricots</strong> une fois que c'est fait. Un accord pour un nombre d'exemplaires paie ce qui a été retenu : il n'y a pas de case pour le nombre reçu. Si moins d'exemplaires ont changé de mains, l'un de vous deux annule l'accord et la personne qui achète accepte de nouveau le bon nombre. Les frais de marché de 1,5 % sont prélevés une seule fois, sur l'accord entier, et vont aux Communs de votre communauté.</p>
+        <h2>Comment le compteur évolue</h2>
+        <p>Le compteur n'est jamais de l'argent, et ne change jamais un solde. Il évolue avec les accords :</p>
+        <ul>
+            <li><strong>Les haricots de la personne qui achète passent en fiducie :</strong> le compteur baisse du nombre pris.</li>
+            <li><strong>Un accord est annulé, par l'un de vous deux :</strong> ces exemplaires reviennent. Une publication qui était en pause reste en pause.</li>
+            <li><strong>Un accord est débloqué :</strong> les exemplaires sont vendus, et restent hors du compteur.</li>
+            <li><strong>Un administrateur règle un accord qui a mal tourné</strong> (voir « Si un accord tourne mal ») : un remboursement remet les exemplaires dans le compteur ; un déblocage, ou un partage, les compte comme vendus.</li>
+        </ul>
+        <h2>La modifier</h2>
+        <p>Ouvrez votre publication et touchez <strong>Modifier l'annonce</strong>. Vous voyez les mêmes cases, et le compteur indique <strong>COMBIEN EN AVEZ-VOUS ENCORE ?</strong> Quand des acheteurs en retiennent, une ligne le dit : <strong>3 sont réservés pour des acheteurs en ce moment. Ils ne sont pas comptés ici.</strong> Tapez combien il vous en reste en dehors de ceux-là.</p>
+        <ul>
+            <li>Vous pouvez changer le compteur et le prix pour le tout pendant que des accords sont en cours. C'est votre stock, et chaque accord garde les chiffres auxquels il a été conclu.</li>
+            <li>Vous ne pouvez pas changer le prix pour un pendant qu'un accord est en cours, comme pour toute Offre. Refusez ou annulez d'abord l'accord.</li>
+            <li>Un prix pour le tout vaut pour un seul nombre, celui avec lequel vous l'avez enregistré. Si des acheteurs en ont pris depuis, et qu'il ne convient donc plus, sa case s'ouvre vide avec une ligne comme <strong>Votre prix pour le tout concernait 20. Il en reste 17, donc il ne s'affiche pas. Fixez un prix pour les 17 restants, ou laissez vide.</strong> Laissez-la vide et il revient de lui-même si ces accords sont annulés. Un prix que vous fixez maintenant vaut pour le nombre avec lequel vous l'enregistrez.</li>
+            <li>Si quelqu'un en achète pendant que vous modifiez, l'enregistrement s'arrête avec <strong>Quelqu'un en a pris pendant que vous modifiiez. Il en reste 17 maintenant. Vérifiez le nombre et enregistrez à nouveau.</strong> Rien de cet enregistrement n'a été conservé.</li>
+            <li>Un compteur à 0 est refusé : <strong>Pour arrêter de vendre, mettez l'annonce en pause ou retirez-la.</strong> Vous pouvez utiliser <strong>Mettre l'Offre en pause</strong> comme pour toute Offre.</li>
+            <li>Vous ne pouvez pas supprimer une publication tant que l'un de ses accords a des haricots retenus. L'application vous le dit ; terminez ou annulez d'abord l'accord.</li>
+        </ul>
+        <h2>Sur la communauté globale</h2>
+        <p>Une copie d'une publication au prix Pièce sur la communauté globale ne montre que le prix pour un, comme <strong>300 haricots l'unité dans Byron</strong>. Elle ne montre ni compteur ni prix pour le tout, car ceux-ci changent d'heure en heure dans votre communauté. Personne ne peut l'accepter là-bas, comme pour toute copie. Pour acheter, une personne demande à rejoindre votre communauté.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Publier Offre ou Demande</strong><span>Publiez ce que vous donnerez ou ferez pour les autres, ou ce que vous cherchez.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Un accord pas à pas</strong><span>De la demande au règlement, pour une Offre et une Demande, et laisser une évaluation.</span></a></li>
+            <li><a href="my-deals.html"><strong>Vos accords</strong><span>Un seul endroit pour chaque accord en cours, chaque annonce active et vos échanges passés.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Si un accord tourne mal</strong><span>Annuler un accord et que faire en cas de désaccord persistant.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Explorer le Marché</strong><span>Trouver des Offres et Demandes grâce à la recherche, aux filtres et à la distance.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

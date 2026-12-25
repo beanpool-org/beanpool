@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/it by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vendere più di uno — BeanPool members' guide</title>
+    <meta name="description" content="Dai a un'Offerta un prezzo unitario, indica quanti ne hai e aggiungi un prezzo per tutti. Come chi compra sceglie una quantità e come cambia il conteggio quando gli accordi iniziano, finiscono o vengono annullati.">
+    <link rel="canonical" href="https://beanpool.org/guide/it/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Vendere più di uno — BeanPool members' guide">
+    <meta property="og:description" content="Dai a un'Offerta un prezzo unitario, indica quanti ne hai e aggiungi un prezzo per tutti. Come chi compra sceglie una quantità e come cambia il conteggio quando gli accordi iniziano, finiscono o vengono annullati.">
+    <meta property="og:url" content="https://beanpool.org/guide/it/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercato</a></p>
+        <h1>Vendere più di uno</h1>
+        <p class="lede">Dai a un'Offerta un prezzo unitario, indica quanti ne hai e aggiungi un prezzo per tutti. Come chi compra sceglie una quantità e come cambia il conteggio quando gli accordi iniziano, finiscono o vengono annullati.</p>
+        <h2>Quando usarlo</h2>
+        <p>Un post ha un solo prezzo per un solo accordo. Per una partita della stessa cosa, come 20 pannelli solari, vasetti di miele o piantine di pomodoro, dai all'Offerta il prezzo <strong>Cadauno</strong>. Contiene tre cose:</p>
+        <ul>
+            <li>il <strong>prezzo per uno</strong>,</li>
+            <li><strong>quanti ne hai</strong>, e</li>
+            <li>se vuoi, un <strong>prezzo per tutti</strong>.</li>
+        </ul>
+        <p>Gli esempi in questa pagina riguardano Rob, che vende 20 pannelli solari a 300 fagioli l'uno, o tutti e 20 per 5.500 fagioli.</p>
+        <p>Chi compra sceglie poi quanti prenderne. Un post con un solo prezzo funziona esattamente come prima. <strong>Cadauno</strong> vale solo per le Offerte: una Richiesta, una cosa che presti e un post settimanale o mensile non possono avere il prezzo <strong>Cadauno</strong>.</p>
+        <h2>Pubblicarlo</h2>
+        <p>Inizia un post come al solito (vedi &quot;Pubblicare un'offerta o richiesta&quot;), scegli <strong>Offerta</strong>, e scegli <strong>Cadauno</strong> come unità, subito dopo <strong>Totale</strong>. Compaiono tre caselle:</p>
+        <ul>
+            <li><strong>PREZZO PER UNO:</strong> quanto costa uno. Tocca <strong>GRATIS</strong> (nell'app web, scrivi 0) per regalarli.</li>
+            <li><strong>QUANTI NE HAI?</strong> Un numero intero da 1 a 9.999.</li>
+            <li><strong>O TUTTI INSIEME PER (FACOLTATIVO):</strong> un unico prezzo per tutti gli articoli insieme. Lasciala vuota per venderli solo uno alla volta.</li>
+        </ul>
+        <p>Una riga sotto l'ultima casella ti dice a che punto sei:</p>
+        <ul>
+            <li>Vuota: <strong>Lascia vuoto per vendere solo uno alla volta.</strong></li>
+            <li>Un buon prezzo, inferiore o uguale a quello uno a uno: <strong>Tutti i 20 per 5.500 fagioli. Uno a uno fanno 6.000.</strong></li>
+            <li>Più che comprarli uno a uno: <strong>Uno a uno, 20 fanno 6.000 fagioli. Il prezzo per tutti non può essere più alto.</strong> Il post viene rifiutato finché non lo abbassi.</li>
+        </ul>
+        <p>Sotto il prezzo, l'app mostra cosa ricevi dopo la commissione di mercato dell'1,5%, per uno e per tutti: <strong>L'1,5% va alla comunità. Ricevi 295,50 fagioli per ciascuno, o 5.417,50 fagioli per tutti.</strong> Un post gratuito non ha un prezzo per tutti, e un prezzo per tutti vale per 2 o più articoli.</p>
+        <p>Se avevi già scritto il prezzo intero come <strong>Totale</strong> e poi scegli <strong>Cadauno</strong>, quella cifra passa nella casella per tutti, e la casella per uno resta vuota perché tu la compili.</p>
+        <p>Il resto del modulo è come per qualsiasi Offerta: almeno una foto, i tag, un luogo e chi può vederla. <strong>Ripetibile</strong> non è disponibile per un'Offerta con prezzo <strong>Cadauno</strong>: il conteggio ne prende il posto, e il post si chiude quando tutto è venduto.</p>
+        <h2>Cosa vede chi compra</h2>
+        <p>Su una scheda, la riga dice <strong>300 fagioli cadauno · restano 20 · o tutti per 5.500</strong>. Su una scheda piccola, il prezzo sta alla fine della riga come <strong>300 🫘 cadauno</strong>, con <strong>restano 20 · o tutti per 5.500 🫘</strong> sotto il titolo, e un riquadro mostra <strong>RESTANO 20</strong>. Uno gratuito dice <strong>Gratuito</strong> con <strong>restano 20</strong> sotto. Nel post stesso, il riquadro del prezzo mostra il prezzo per uno, quanti ne restano e <strong>o tutti i 20 per 5.500 fagioli</strong>.</p>
+        <p>Il prezzo per tutti vale esattamente per quel numero. Si vede solo finché ci sono ancora tutti:</p>
+        <ul>
+            <li>Appena qualcuno ne prende uno da solo, smette di vedersi, e il post dice <strong>restano 19</strong>. Un prezzo per tutti i 20 non va bene per 19.</li>
+            <li>Se quell'accordo viene annullato, i 20 tornano e il prezzo per tutti si vede di nuovo.</li>
+            <li>Se alcuni sono venduti definitivamente, apri <strong>Modifica annuncio</strong> e imposta un nuovo prezzo per quelli rimasti.</li>
+        </ul>
+        <p>Quando non ne resta nessuno ma un accordo è ancora in corso, il post dice <strong>Tutti presi per ora</strong>. Se quell'accordo viene annullato, tornano disponibili. Quando non ne resta nessuno e ogni accordo è concluso, il post si chiude come <strong>Esaurito</strong>, come qualsiasi Offerta che vende.</p>
+        <h2>Prenderne alcuni</h2>
+        <p>Apri l'Offerta e tocca <strong>🤝 Accetta Offerta</strong>. Una finestra chiede <strong>Quanti ne vuoi?</strong></p>
+        <ul>
+            <li><strong>Scegli quanti:</strong> usa <strong>−</strong> e <strong>+</strong>, o scrivi il numero. È un numero intero da 1 a quanti ne restano, e la finestra mostra il prezzo per uno e quanti ne restano.</li>
+            <li><strong>Tutti i 20 per 5.500 fagioli:</strong> si vede solo finché il prezzo per tutti è disponibile, con quanto costa in meno rispetto a uno a uno (nient'altro quando il prezzo è lo stesso). Salire fino a tutti e 20 sceglie questa opzione per te, così nessuno paga 6.000 dove ne vengono offerti 5.500.</li>
+        </ul>
+        <p>Sotto le opzioni, la finestra mostra cosa pagherai e cosa succede a quei fagioli: <strong>3 × 300 = 900 fagioli</strong>, poi <strong>Ora 900 fagioli vanno in garanzia. Rob riceve 886,50 quando li sblocchi (l'1,5% va alla comunità).</strong> Per tutti: <strong>Tutti i 20 per 5.500 fagioli</strong>, e <strong>Ora 5.500 fagioli vanno in garanzia. Rob riceve 5.417,50 quando li sblocchi (l'1,5% va alla comunità).</strong></p>
+        <p>Tocca <strong>Conferma</strong>. Vengono vincolati esattamente i fagioli mostrati, e nello stesso passaggio quegli articoli escono dal conteggio, così nessun altro può prenderli. Non c'è da aspettare che chi vende dica di sì, e non c'è modo di chiedere prima e accordarsi dopo. Come per qualsiasi Offerta, puoi avere un solo accordo alla volta sullo stesso post.</p>
+        <p>Se qualcosa è cambiato mentre guardavi, la finestra lo dice e mostra il post com'è adesso. Nulla viene mai vincolato per un importo che non hai visto. Potresti leggere:</p>
+        <ul>
+            <li><strong>Ne restano solo 2 adesso. Scegline al massimo 2.</strong></li>
+            <li><strong>Sono già stati presi tutti.</strong></li>
+            <li><strong>Ne è stato appena preso uno, quindi il prezzo per tutti non vale più. Puoi ancora prendere quelli rimasti uno alla volta.</strong></li>
+            <li><strong>Il prezzo è cambiato mentre guardavi. Controllalo e riprova.</strong></li>
+            <li><strong>Scegli un numero intero, 1 o più.</strong></li>
+        </ul>
+        <h2>L'accordo, da entrambe le parti</h2>
+        <p>Il post di chi compra dice <strong>✅ Hai accettato 3 l'11 nov · 900 fagioli trattenuti in garanzia</strong> (per tutti, <strong>✅ Hai accettato tutti i 20 l'11 nov · 5.500 fagioli trattenuti in garanzia</strong>). Chi vende riceve questo avviso: <strong>Dana ha preso 3 di &quot;Pannelli solari&quot;. 900 fagioli sono trattenuti in garanzia.</strong></p>
+        <p>Il post di chi vende dice <strong>restano 17 · 3 riservati per acquirenti</strong>, e sotto <strong>Scambi in corso</strong> ogni accordo è una riga: <strong>Dana · 3 per 900 fagioli trattenuti · dall'11 nov</strong>, o <strong>Dana · tutti i 20 per 5.500 fagioli trattenuti · dall'11 nov</strong>. In <strong>I tuoi accordi</strong> e nella chat, il titolo dell'accordo è <strong>3 × Pannelli solari</strong>, o <strong>Tutti i 20 × Pannelli solari</strong>.</p>
+        <p>Il resto è come in &quot;Accordo passo dopo passo&quot;. Fai il lavoro o consegna la cosa, e chi compra tocca <strong>Sblocca fagioli</strong> quando è fatto. Un accordo per un certo numero di articoli paga quanto è stato vincolato: non c'è una casella per indicare quanti ne hai ricevuti. Se ne sono passati di mano meno, uno di voi due annulla l'accordo e chi compra prende di nuovo il numero giusto. La commissione di mercato dell'1,5% viene presa una sola volta, sull'intero accordo, e va ai Beni comuni della tua comunità.</p>
+        <h2>Come si muove il conteggio</h2>
+        <p>Il conteggio non è mai denaro, e non cambia mai un saldo. Si muove con gli accordi:</p>
+        <ul>
+            <li><strong>I fagioli di chi compra vanno in garanzia:</strong> il conteggio scende di quanti ne sono stati presi.</li>
+            <li><strong>Un accordo viene annullato, da uno di voi due:</strong> quegli articoli tornano. Un post che era in pausa resta in pausa.</li>
+            <li><strong>Un accordo viene sbloccato:</strong> gli articoli sono venduti, e restano fuori dal conteggio.</li>
+            <li><strong>Un amministratore risolve un accordo andato storto</strong> (vedi &quot;Se un accordo va storto&quot;): un rimborso rimette gli articoli nel conteggio; uno sblocco, o una divisione, li conta come venduti.</li>
+        </ul>
+        <h2>Modificarlo</h2>
+        <p>Apri il tuo post e tocca <strong>Modifica annuncio</strong>. Vedi le stesse caselle, e il conteggio dice <strong>QUANTI NE HAI ANCORA?</strong> Quando alcuni sono riservati per degli acquirenti, una riga lo dice: <strong>3 sono riservati per acquirenti adesso. Non sono conteggiati qui.</strong> Scrivi quanti ne hai ancora, esclusi quelli.</p>
+        <ul>
+            <li>Puoi cambiare il conteggio e il prezzo per tutti mentre ci sono accordi in corso. Sono le tue scorte, e ogni accordo mantiene le cifre con cui è stato fatto.</li>
+            <li>Non puoi cambiare il prezzo per uno mentre un accordo è in corso, come per qualsiasi Offerta. Prima rifiuta o annulla l'accordo.</li>
+            <li>Un prezzo per tutti vale per un solo numero, il conteggio con cui l'hai salvato. Se da allora qualcuno ne ha presi alcuni, e quindi non va più bene, la sua casella si apre vuota con una riga come <strong>Il tuo prezzo per tutti era per 20. Ne restano 17, quindi non viene mostrato. Imposta un prezzo per i 17 rimasti, o lascia vuoto.</strong> Se la lasci vuota, il prezzo torna da solo se quegli accordi vengono annullati. Un prezzo che imposti ora vale per il conteggio con cui lo salvi.</li>
+            <li>Se qualcuno ne prende alcuni mentre stai modificando, il salvataggio si ferma con <strong>Qualcuno ne ha presi alcuni mentre modificavi. Ora ne restano 17. Controlla il numero e salva di nuovo.</strong> Di quel salvataggio non è stato tenuto nulla.</li>
+            <li>Un conteggio di 0 viene rifiutato: <strong>Per smettere di vendere, metti in pausa o rimuovi l'annuncio.</strong> Puoi usare <strong>Metti in pausa Offerta</strong> come per qualsiasi Offerta.</li>
+            <li>Non puoi eliminare un post mentre uno dei suoi accordi ha fagioli vincolati. L'app lo dice; prima completa o annulla l'accordo.</li>
+        </ul>
+        <h2>Nella comunità globale</h2>
+        <p>Una copia di un post Cadauno nella comunità globale mostra solo il prezzo per uno, come <strong>300 fagioli cadauno a Byron</strong>. Non mostra né il conteggio né il prezzo per tutti, perché nella comunità d'origine cambiano di ora in ora. Lì nessuno può accettarlo, come per qualsiasi copia. Per comprare, qualcuno chiede di unirsi alla tua comunità.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Pubblicare un'offerta o richiesta</strong><span>Pubblica qualcosa che darai o farai per gli altri, oppure qualcosa che stai cercando.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Accordo passo dopo passo</strong><span>Dalla richiesta al pagamento, sia per un'Offerta che per una Richiesta, fino alla recensione.</span></a></li>
+            <li><a href="my-deals.html"><strong>I tuoi accordi</strong><span>Un unico posto per ogni scambio in corso, ogni tuo annuncio e le transazioni passate.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Se un accordo va storto</strong><span>Annullare un accordo e cosa succede quando non si riesce a trovare un'intesa.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Esplorare il mercato</strong><span>Trova Offerte e Richieste tramite ricerca, filtri e distanza.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

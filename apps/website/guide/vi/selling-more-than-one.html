@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/vi by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bán nhiều hơn một — BeanPool members' guide</title>
+    <meta name="description" content="Đặt giá cho mỗi món trong một Chia sẻ, cho biết bạn có bao nhiêu, và thêm giá cho tất cả. Người mua chọn số lượng thế nào, và số đếm thay đổi ra sao khi giao dịch bắt đầu, hoàn tất hoặc bị hủy.">
+    <link rel="canonical" href="https://beanpool.org/guide/vi/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Bán nhiều hơn một — BeanPool members' guide">
+    <meta property="og:description" content="Đặt giá cho mỗi món trong một Chia sẻ, cho biết bạn có bao nhiêu, và thêm giá cho tất cả. Người mua chọn số lượng thế nào, và số đếm thay đổi ra sao khi giao dịch bắt đầu, hoàn tất hoặc bị hủy.">
+    <meta property="og:url" content="https://beanpool.org/guide/vi/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="vi_VN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Chợ</a></p>
+        <h1>Bán nhiều hơn một</h1>
+        <p class="lede">Đặt giá cho mỗi món trong một Chia sẻ, cho biết bạn có bao nhiêu, và thêm giá cho tất cả. Người mua chọn số lượng thế nào, và số đếm thay đổi ra sao khi giao dịch bắt đầu, hoàn tất hoặc bị hủy.</p>
+        <h2>Khi nào nên dùng</h2>
+        <p>Một bài đăng có một mức giá cho một giao dịch. Với một lô hàng cùng loại, chẳng hạn 20 tấm pin mặt trời, những hũ mật ong hay cây giống cà chua, hãy đặt giá cho Lời đề nghị theo <strong>Mỗi cái</strong>. Cách này gồm ba điều:</p>
+        <ul>
+            <li><strong>giá cho một cái</strong>,</li>
+            <li><strong>bạn có bao nhiêu cái</strong>, và</li>
+            <li>nếu muốn, một <strong>giá cho tất cả</strong>.</li>
+        </ul>
+        <p>Các ví dụ trên trang này là một người bán, Rob, có 20 tấm pin mặt trời giá 300 Đậu mỗi tấm, hoặc cả 20 tấm với giá 5.500 Đậu.</p>
+        <p>Sau đó, người mua chọn nhận bao nhiêu cái. Một bài đăng có một mức giá vẫn hoạt động y như trước. <strong>Mỗi cái</strong> chỉ dành cho Lời đề nghị: một Nhu cầu, một món đồ bạn cho mượn, và một bài đăng hằng tuần hoặc hằng tháng không thể đặt giá theo <strong>Mỗi cái</strong>.</p>
+        <h2>Đăng bài</h2>
+        <p>Bắt đầu một bài đăng như thường lệ (xem &quot;Đăng Lời đề nghị hoặc Nhu cầu&quot;), chọn <strong>Chia sẻ</strong>, và chọn <strong>Mỗi cái</strong> làm đơn vị, ngay sau <strong>Tổng cộng</strong>. Ba ô sẽ xuất hiện:</p>
+        <ul>
+            <li><strong>GIÁ CHO MỘT CÁI:</strong> giá của một cái. Nhấn <strong>MIỄN PHÍ</strong> (trong ứng dụng web, nhập 0) để tặng miễn phí.</li>
+            <li><strong>BẠN CÓ BAO NHIÊU?</strong> Một số nguyên từ 1 đến 9.999.</li>
+            <li><strong>HOẶC TẤT CẢ VỚI GIÁ (KHÔNG BẮT BUỘC):</strong> một mức giá cho tất cả các món cùng lúc. Để trống nếu chỉ bán từng cái một.</li>
+        </ul>
+        <p>Một dòng dưới ô cuối cùng cho bạn biết tình hình:</p>
+        <ul>
+            <li>Để trống: <strong>Để trống nếu chỉ bán từng cái một.</strong></li>
+            <li>Một mức giá tốt, thấp hơn hoặc bằng giá bán từng cái: <strong>Cả 20 với giá 5.500 đậu. Mua từng cái thì tổng là 6.000.</strong></li>
+            <li>Cao hơn giá mua từng cái: <strong>Mua từng cái, 20 cái tổng cộng là 6.000 đậu. Giá cho tất cả không thể cao hơn mức đó.</strong> Bài đăng sẽ bị từ chối cho đến khi bạn hạ giá xuống.</li>
+        </ul>
+        <p>Dưới giá, ứng dụng hiển thị số bạn nhận được sau khi trừ phí chợ 1,5%, cho một cái và cho tất cả: <strong>1,5% dành cho cộng đồng. Bạn nhận 295,50 đậu cho mỗi cái, hoặc 5.417,50 đậu cho tất cả.</strong> Một bài đăng miễn phí không có giá cho tất cả, và giá cho tất cả chỉ dành cho từ 2 món trở lên.</p>
+        <p>Nếu bạn đã nhập toàn bộ giá vào <strong>Tổng cộng</strong> rồi mới chọn <strong>Mỗi cái</strong>, con số đó sẽ chuyển sang ô giá cho tất cả, và ô giá cho một cái được để trống để bạn điền vào.</p>
+        <p>Phần còn lại của biểu mẫu giống như mọi Lời đề nghị: ít nhất một ảnh, thẻ, một địa điểm và ai có thể xem. <strong>Có thể lặp lại</strong> không có trên Lời đề nghị đặt giá theo <strong>Mỗi cái</strong>: số lượng thay thế nó, và bài đăng sẽ đóng khi mọi thứ đã bán hết.</p>
+        <h2>Người mua thấy gì</h2>
+        <p>Trên thẻ, dòng giá ghi <strong>300 đậu mỗi cái · còn 20 · hoặc tất cả với giá 5.500</strong>. Trên thẻ nhỏ, giá nằm ở cuối hàng dưới dạng <strong>300 🫘 mỗi cái</strong>, với <strong>còn 20 · hoặc tất cả với giá 5.500 🫘</strong> dưới tiêu đề, và một ô hiển thị <strong>CÒN 20</strong>. Một bài miễn phí ghi <strong>Miễn phí</strong> với <strong>còn 20</strong> bên dưới. Trên chính bài đăng, ô giá hiển thị giá cho một cái, còn lại bao nhiêu cái, và <strong>hoặc cả 20 với giá 5.500 đậu</strong>.</p>
+        <p>Giá cho tất cả chỉ dành cho đúng số lượng đó. Nó chỉ hiển thị khi mọi cái vẫn còn:</p>
+        <ul>
+            <li>Ngay khi có người nhận riêng một cái, giá đó không còn hiển thị, và bài đăng ghi <strong>còn 19</strong>. Giá cho cả 20 không áp dụng cho 19.</li>
+            <li>Nếu giao dịch đó bị hủy, 20 cái quay lại và giá cho tất cả lại hiển thị.</li>
+            <li>Nếu một số đã bán hẳn, hãy mở <strong>Chỉnh sửa bài đăng</strong> và đặt giá mới cho phần còn lại.</li>
+        </ul>
+        <p>Khi không còn cái nào nhưng vẫn còn một giao dịch đang diễn ra, bài đăng ghi <strong>Tạm thời đã nhận hết</strong>. Nếu giao dịch đó bị hủy, các món sẽ quay lại. Khi không còn cái nào và mọi giao dịch đã hoàn tất, bài đăng đóng với trạng thái <strong>Đã bán hết</strong>, như mọi Lời đề nghị đã bán.</p>
+        <h2>Nhận một phần</h2>
+        <p>Mở Lời đề nghị và nhấn <strong>🤝 Chấp nhận chia sẻ</strong>. Một hộp hỏi <strong>Bạn muốn lấy bao nhiêu?</strong></p>
+        <ul>
+            <li><strong>Chọn số lượng:</strong> dùng <strong>−</strong> và <strong>+</strong>, hoặc nhập số. Đó là một số nguyên từ 1 đến số còn lại, và hộp hiển thị giá cho một cái và số còn lại.</li>
+            <li><strong>Cả 20 với giá 5.500 đậu:</strong> chỉ hiển thị khi giá cho tất cả đang được áp dụng, kèm theo mức rẻ hơn bao nhiêu so với mua từng cái (không ghi thêm gì khi giá bằng nhau). Tăng lên đủ 20 sẽ tự chọn lựa chọn này cho bạn, để không ai phải trả 6.000 khi đã có giá 5.500.</li>
+        </ul>
+        <p>Dưới các lựa chọn, hộp hiển thị số bạn sẽ trả và điều gì xảy ra với số đó: <strong>3 × 300 = 900 đậu</strong>, rồi <strong>900 đậu được đưa vào ủy thác ngay bây giờ. Rob nhận 886,50 khi bạn giải phóng số đậu đó (1,5% dành cho cộng đồng).</strong> Với tất cả: <strong>Cả 20 với giá 5.500 đậu</strong>, và <strong>5.500 đậu được đưa vào ủy thác ngay bây giờ. Rob nhận 5.417,50 khi bạn giải phóng số đậu đó (1,5% dành cho cộng đồng).</strong></p>
+        <p>Nhấn <strong>Xác nhận</strong>. Đúng số Đậu đã hiển thị được giữ ủy thác, và trong cùng bước đó các món này được trừ khỏi số lượng, nên không ai khác có thể nhận chúng. Không phải chờ người bán đồng ý, và không có cách nào để hỏi trước rồi thỏa thuận sau. Như với mọi Lời đề nghị, bạn chỉ có thể có một giao dịch tại một thời điểm trên cùng một bài đăng.</p>
+        <p>Nếu có gì thay đổi trong lúc bạn đang xem, hộp sẽ báo và hiển thị bài đăng như hiện tại. Không bao giờ có khoản nào bị giữ ở mức bạn chưa thấy. Bạn có thể đọc thấy:</p>
+        <ul>
+            <li><strong>Hiện chỉ còn 2. Hãy chọn 2 hoặc ít hơn.</strong></li>
+            <li><strong>Tất cả đã có người nhận.</strong></li>
+            <li><strong>Vừa có người nhận một cái, nên giá cho tất cả không còn áp dụng. Bạn vẫn có thể nhận phần còn lại từng cái một.</strong></li>
+            <li><strong>Giá đã thay đổi khi bạn đang xem. Hãy kiểm tra rồi thử lại.</strong></li>
+            <li><strong>Hãy chọn một số nguyên từ 1 trở lên.</strong></li>
+        </ul>
+        <h2>Giao dịch, ở cả hai phía</h2>
+        <p>Bài đăng phía người mua ghi <strong>✅ Bạn đã nhận 3 cái vào 11 thg 11 · 900 đậu đang được giữ ủy thác</strong> (với tất cả, <strong>✅ Bạn đã nhận cả 20 cái vào 11 thg 11 · 5.500 đậu đang được giữ ủy thác</strong>). Người bán được báo: <strong>Dana đã nhận 3 &quot;Tấm pin mặt trời&quot;. 900 đậu đang được giữ ủy thác.</strong></p>
+        <p>Bài đăng phía người bán ghi <strong>còn 17 · 3 đang giữ cho người mua</strong>, và dưới <strong>Giao dịch đang diễn ra</strong> mỗi giao dịch là một hàng: <strong>Dana · 3 cái với 900 đậu đang giữ · từ 11 thg 11</strong>, hoặc <strong>Dana · cả 20 cái với 5.500 đậu đang giữ · từ 11 thg 11</strong>. Trong <strong>Giao dịch của bạn</strong> và trong đoạn chat, tiêu đề của giao dịch là <strong>3 × Tấm pin mặt trời</strong>, hoặc <strong>Cả 20 × Tấm pin mặt trời</strong>.</p>
+        <p>Phần còn lại như trong &quot;Giao dịch từng bước một&quot;. Làm công việc hoặc trao món đồ, và người mua nhấn <strong>Giải phóng đậu</strong> khi xong. Một giao dịch cho nhiều món trả đúng số đã được giữ: không có ô nào để nhập bạn đã nhận bao nhiêu cái. Nếu số món được trao ít hơn, một trong hai người hủy giao dịch và người mua nhận lại đúng số lượng. Phí chợ 1,5% chỉ được trừ một lần, trên toàn bộ giao dịch, và được chuyển vào Commons của cộng đồng bạn.</p>
+        <h2>Số lượng thay đổi thế nào</h2>
+        <p>Số lượng không bao giờ là tiền, và không bao giờ thay đổi số dư. Nó thay đổi theo các giao dịch:</p>
+        <ul>
+            <li><strong>Đậu của người mua được đưa vào ủy thác:</strong> số lượng giảm đi đúng số họ đã nhận.</li>
+            <li><strong>Một giao dịch bị hủy, bởi bất kỳ ai trong hai người:</strong> các món đó quay lại. Một bài đăng đang tạm dừng vẫn tạm dừng.</li>
+            <li><strong>Một giao dịch được giải phóng:</strong> các món đã bán, và không quay lại số lượng.</li>
+            <li><strong>Quản trị viên giải quyết một giao dịch trục trặc</strong> (xem &quot;Khi giao dịch trục trặc&quot;): hoàn lại thì các món quay về số lượng; giải phóng, hoặc chia ra, thì các món được tính là đã bán.</li>
+        </ul>
+        <h2>Thay đổi bài đăng</h2>
+        <p>Mở bài đăng của bạn và nhấn <strong>Chỉnh sửa bài đăng</strong>. Bạn thấy các ô giống như trước, và ô số lượng ghi <strong>BẠN CÒN BAO NHIÊU?</strong> Khi người mua đang giữ một phần, có một dòng cho biết: <strong>3 đang được giữ cho người mua. Không tính ở đây.</strong> Nhập số bạn còn lại ngoài những cái đó.</p>
+        <ul>
+            <li>Bạn có thể thay đổi số lượng và giá cho tất cả khi các giao dịch đang diễn ra. Đó là hàng của bạn, và mỗi giao dịch giữ nguyên các con số lúc nó được tạo.</li>
+            <li>Bạn không thể thay đổi giá cho một cái khi có giao dịch đang diễn ra, như với mọi Lời đề nghị. Hãy từ chối hoặc hủy giao dịch trước.</li>
+            <li>Giá cho tất cả chỉ dành cho một con số, là số lượng lúc bạn lưu giá đó. Nếu từ đó người mua đã nhận một phần, khiến giá không còn phù hợp, ô của nó sẽ mở ra trống với một dòng như <strong>Giá cho tất cả trước đây dành cho 20. Hiện còn 17 nên giá này không hiển thị. Hãy đặt giá cho 17 còn lại, hoặc để trống.</strong> Để trống thì giá đó sẽ tự quay lại nếu các giao dịch kia bị hủy. Giá bạn đặt bây giờ dành cho số lượng bạn lưu cùng với nó.</li>
+            <li>Nếu người mua nhận một phần trong lúc bạn đang sửa, việc lưu sẽ dừng với <strong>Có người vừa nhận một phần trong lúc bạn sửa. Hiện còn 17. Hãy kiểm tra số lượng rồi lưu lại.</strong> Không có gì của lần lưu đó được giữ lại.</li>
+            <li>Số lượng 0 sẽ bị từ chối: <strong>Để ngừng bán, hãy tạm dừng hoặc xóa tin đăng.</strong> Bạn có thể dùng <strong>Tạm dừng bài chia sẻ</strong> như với mọi Lời đề nghị.</li>
+            <li>Bạn không thể xóa một bài đăng khi một trong các giao dịch của nó đang được giữ. Ứng dụng sẽ báo điều đó; hãy hoàn tất hoặc hủy giao dịch trước.</li>
+        </ul>
+        <h2>Trên cộng đồng toàn cầu</h2>
+        <p>Bản sao của một bài đăng theo Mỗi cái trên cộng đồng toàn cầu chỉ hiển thị giá cho một cái, chẳng hạn <strong>300 đậu mỗi cái ở Byron</strong>. Nó không hiển thị số lượng hay giá cho tất cả, vì những con số đó thay đổi theo từng giờ tại cộng đồng gốc. Không ai có thể nhận nó ở đó, như với mọi bản sao. Để mua, người muốn mua sẽ xin tham gia cộng đồng của bạn.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Đăng Lời đề nghị hoặc Nhu cầu</strong><span>Đăng thứ bạn sẽ trao hoặc làm cho người khác, hoặc thứ bạn đang tìm kiếm.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Giao dịch từng bước một</strong><span>Từ yêu cầu đến khi nhận thanh toán, cho Lời đề nghị và Nhu cầu, cùng việc để lại đánh giá.</span></a></li>
+            <li><a href="my-deals.html"><strong>Giao dịch</strong><span>Một nơi cho mọi giao dịch bạn tham gia, mọi tin bạn đã đăng và các giao dịch trước đây.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Khi giao dịch trục trặc</strong><span>Hủy giao dịch và những gì xảy ra khi hai bên không thể thống nhất ý kiến.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Xem qua chợ</strong><span>Tìm Lời đề nghị và Nhu cầu bằng tìm kiếm, bộ lọc và khoảng cách.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

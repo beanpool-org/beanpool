@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/es by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vender más de uno — BeanPool members' guide</title>
+    <meta name="description" content="Pon a una Oferta un precio por unidad, di cuántos tienes y añade un precio por todos. Cómo elige una cantidad quien compra y cómo cambia la cuenta cuando los tratos empiezan, terminan o se cancelan.">
+    <link rel="canonical" href="https://beanpool.org/guide/es/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Vender más de uno — BeanPool members' guide">
+    <meta property="og:description" content="Pon a una Oferta un precio por unidad, di cuántos tienes y añade un precio por todos. Cómo elige una cantidad quien compra y cómo cambia la cuenta cuando los tratos empiezan, terminan o se cancelan.">
+    <meta property="og:url" content="https://beanpool.org/guide/es/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="es_ES">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercado</a></p>
+        <h1>Vender más de uno</h1>
+        <p class="lede">Pon a una Oferta un precio por unidad, di cuántos tienes y añade un precio por todos. Cómo elige una cantidad quien compra y cómo cambia la cuenta cuando los tratos empiezan, terminan o se cancelan.</p>
+        <h2>Cuándo usarlo</h2>
+        <p>Una publicación tiene un precio para un trato. Para un lote de lo mismo, como 20 paneles solares, frascos de miel o plantines de tomate, ponle a la Oferta un precio por <strong>Unidad</strong>. Incluye tres cosas:</p>
+        <ul>
+            <li>el <strong>precio por uno</strong>,</li>
+            <li><strong>cuántos tienes</strong>, y</li>
+            <li>si quieres, un <strong>precio por todos</strong>.</li>
+        </ul>
+        <p>Los ejemplos de esta página usan a Rob, que vende 20 paneles solares a 300 frijoles cada uno, o los 20 por 5,500 frijoles.</p>
+        <p>Luego, quien compra elige cuántos tomar. Una publicación con un solo precio funciona exactamente como antes. <strong>Unidad</strong> es solo para Ofertas: una Necesidad, una cosa que prestas y una publicación semanal o mensual no pueden tener precio por <strong>Unidad</strong>.</p>
+        <h2>Publicarlo</h2>
+        <p>Empieza una publicación como de costumbre (consulta &quot;Publicar Oferta o Necesidad&quot;), elige <strong>Oferta</strong> y elige <strong>Unidad</strong> como unidad, justo después de <strong>Total</strong>. Aparecen tres cuadros:</p>
+        <ul>
+            <li><strong>PRECIO POR UNO:</strong> lo que cuesta uno. Toca <strong>GRATIS</strong> (en la app web, escribe 0) para regalarlos.</li>
+            <li><strong>¿CUÁNTOS TIENES?</strong> Un número entero de 1 a 9,999.</li>
+            <li><strong>O TODOS JUNTOS POR (OPCIONAL):</strong> un solo precio por todos los artículos juntos. Déjalo vacío para vender solo de uno en uno.</li>
+        </ul>
+        <p>Una línea bajo el último cuadro te dice cómo vas:</p>
+        <ul>
+            <li>Vacío: <strong>Déjalo vacío para vender solo de uno en uno.</strong></li>
+            <li>Un buen precio, menor que de uno en uno o igual: <strong>Los 20 por 5,500 frijoles. De uno en uno suman 6,000.</strong></li>
+            <li>Más que comprarlos de uno en uno: <strong>De uno en uno, 20 suman 6,000 frijoles. Un precio por todos no puede ser mayor.</strong> La publicación se rechaza hasta que lo bajes.</li>
+        </ul>
+        <p>Debajo del precio, la app muestra lo que recibes después de la comisión de mercado del 1.5%, por uno y por todos: <strong>El 1.5% va a la comunidad. Recibes 295.50 frijoles por cada uno, o 5,417.50 frijoles por todos.</strong> Una publicación gratuita no tiene precio por todos, y un precio por todos es para 2 o más artículos.</p>
+        <p>Si ya habías escrito el precio completo como <strong>Total</strong> y luego eliges <strong>Unidad</strong>, esa cifra pasa al cuadro de todos, y el cuadro de uno queda vacío para que lo completes.</p>
+        <p>El resto del formulario es como en cualquier Oferta: al menos una foto, etiquetas, un lugar y quién puede verla. <strong>Repetible</strong> no se ofrece en una Oferta con precio por <strong>Unidad</strong>: el recuento ocupa su lugar, y la publicación se cierra cuando todo se vende.</p>
+        <h2>Lo que ven quienes compran</h2>
+        <p>En una tarjeta, la línea dice <strong>300 frijoles c/u · quedan 20 · o todos por 5,500</strong>. En una tarjeta pequeña, el precio aparece al final de la fila como <strong>300 🫘 c/u</strong>, con <strong>Quedan 20 · o todos por 5,500 🫘</strong> bajo el título, y un mosaico muestra <strong>QUEDAN 20</strong>. Uno gratuito dice <strong>Gratis</strong> con <strong>Quedan 20</strong> debajo. En la propia publicación, el cuadro de precio muestra el precio por uno, cuántos quedan y <strong>o los 20 por 5,500 frijoles</strong>.</p>
+        <p>El precio por todos es para exactamente esa cantidad. Solo se muestra mientras siguen todos disponibles:</p>
+        <ul>
+            <li>En cuanto alguien toma uno por separado, deja de mostrarse, y la publicación dice <strong>Quedan 19</strong>. Un precio por los 20 no sirve para 19.</li>
+            <li>Si ese trato se cancela, los 20 vuelven y el precio por todos se muestra de nuevo.</li>
+            <li>Si algunos se venden definitivamente, abre <strong>Editar publicación</strong> y pon un nuevo precio para los que quedan.</li>
+        </ul>
+        <p>Cuando no queda ninguno pero un trato sigue en curso, la publicación dice <strong>Todos reservados por ahora</strong>. Si ese trato se cancela, vuelven. Cuando no queda ninguno y todos los tratos han terminado, la publicación se cierra como <strong>Agotado</strong>, como cualquier Oferta que se vende.</p>
+        <h2>Tomar algunos</h2>
+        <p>Abre la Oferta y toca <strong>🤝 Aceptar Oferta</strong>. Un cuadro pregunta <strong>¿Cuántos quieres?</strong></p>
+        <ul>
+            <li><strong>Elige cuántos:</strong> usa <strong>−</strong> y <strong>+</strong>, o escribe el número. Es un número entero de 1 hasta los que quedan, y el cuadro muestra el precio por uno y cuántos quedan.</li>
+            <li><strong>Los 20 por 5,500 frijoles:</strong> se muestra solo mientras el precio por todos está disponible, con cuánto menos es que de uno en uno (nada más cuando es el mismo precio). Al subir hasta los 20 se elige esta opción por ti, así que nadie paga 6,000 cuando se ofrecen por 5,500.</li>
+        </ul>
+        <p>Bajo las opciones, el cuadro muestra lo que pagarás y qué pasa con eso: <strong>3 × 300 = 900 frijoles</strong>, luego <strong>900 frijoles pasan a custodia ahora. Rob recibe 886.50 cuando los liberes (el 1.5% va a la comunidad).</strong> Por todos: <strong>Los 20 por 5,500 frijoles</strong>, y <strong>5,500 frijoles pasan a custodia ahora. Rob recibe 5,417.50 cuando los liberes (el 1.5% va a la comunidad).</strong></p>
+        <p>Toca <strong>Confirmar</strong>. Se retienen en custodia exactamente los frijoles que se muestran y, en el mismo paso, esos artículos salen del recuento, para que nadie más pueda tomarlos. No hay que esperar a que quien vende diga que sí, ni forma de preguntar primero y acordar después. Como con cualquier Oferta, puedes tener un trato a la vez en la misma publicación.</p>
+        <p>Si algo cambió mientras mirabas, el cuadro lo indica y muestra la publicación como está ahora. Nunca se retiene nada por un monto que no viste. Puedes leer:</p>
+        <ul>
+            <li><strong>Solo quedan 2 ahora. Elige 2 o menos.</strong></li>
+            <li><strong>Ya se reservaron todos.</strong></li>
+            <li><strong>Acaban de tomar uno, así que el precio por todos ya no vale. Aún puedes tomar los que quedan de uno en uno.</strong></li>
+            <li><strong>El precio cambió mientras mirabas. Revísalo e inténtalo de nuevo.</strong></li>
+            <li><strong>Elige un número entero, 1 o más.</strong></li>
+        </ul>
+        <h2>El trato, en ambos lados</h2>
+        <p>La publicación de quien compra dice <strong>✅ Tomaste 3 el 11 nov · 900 frijoles retenidos en custodia</strong> (por todos, <strong>✅ Tomaste los 20 el 11 nov · 5,500 frijoles retenidos en custodia</strong>). A quien vende se le avisa: <strong>Dana tomó 3 de &quot;Paneles solares&quot;. 900 frijoles están retenidos en custodia.</strong></p>
+        <p>La publicación de quien vende dice <strong>Quedan 17 · 3 reservados para compradores</strong>, y bajo <strong>Tratos en curso</strong> cada trato es una fila: <strong>Dana · 3 por 900 frijoles retenidos · desde el 11 nov</strong>, o <strong>Dana · los 20 por 5,500 frijoles retenidos · desde el 11 nov</strong>. En <strong>Tus tratos</strong> y en el chat, el título del trato es <strong>3 × Paneles solares</strong>, o <strong>Los 20 × Paneles solares</strong>.</p>
+        <p>El resto es como en &quot;Un trato paso a paso&quot;. Haz el trabajo o entrega la cosa, y quien compra toca <strong>Liberar frijoles</strong> cuando está hecho. Un trato por varios artículos paga lo que se retuvo: no hay un cuadro para indicar cuántos recibiste. Si cambiaron de manos menos, cualquiera de los dos cancela el trato y quien compra vuelve a tomar la cantidad correcta. La comisión de mercado del 1.5% se cobra una sola vez, sobre todo el trato, y va a los Bienes comunes de tu comunidad.</p>
+        <h2>Cómo se mueve el recuento</h2>
+        <p>El recuento nunca es dinero y nunca cambia un saldo. Se mueve con los tratos:</p>
+        <ul>
+            <li><strong>Los frijoles de quien compra pasan a custodia:</strong> el recuento baja en lo que tomó.</li>
+            <li><strong>Cualquiera de los dos cancela un trato:</strong> esos artículos vuelven. Una publicación que estaba en pausa sigue en pausa.</li>
+            <li><strong>Se libera un trato:</strong> los artículos quedan vendidos y fuera del recuento.</li>
+            <li><strong>Un administrador resuelve un trato que salió mal</strong> (consulta &quot;Si un trato sale mal&quot;): un reembolso devuelve los artículos; una liberación, o una división, los cuenta como vendidos.</li>
+        </ul>
+        <h2>Cambiarlo</h2>
+        <p>Abre tu publicación y toca <strong>Editar publicación</strong>. Ves los mismos cuadros, y el recuento dice <strong>¿CUÁNTOS TE QUEDAN?</strong> Cuando hay compradores con algunos reservados, una línea lo indica: <strong>3 están reservados para compradores ahora. No se cuentan aquí.</strong> Escribe cuántos te quedan aparte de esos.</p>
+        <ul>
+            <li>Puedes cambiar el recuento y el precio por todos mientras hay tratos en curso. Son tus existencias, y cada trato conserva las cifras con las que se hizo.</li>
+            <li>No puedes cambiar el precio por uno mientras hay un trato en curso, como en cualquier Oferta. Primero rechaza o cancela el trato.</li>
+            <li>Un precio por todos es para un número, el recuento con el que lo guardaste. Si desde entonces hubo compradores que tomaron algunos, y ya no corresponde, su cuadro se abre vacío con una línea como <strong>Tu precio por todos era para 20. Quedan 17, así que no se muestra. Pon un precio para los 17 que quedan o déjalo vacío.</strong> Déjalo vacío y vuelve solo si esos tratos se cancelan. Un precio que pongas ahora es para el recuento con el que lo guardes.</li>
+            <li>Si alguien toma algunos mientras editas, el guardado se detiene con <strong>Alguien tomó algunos mientras editabas. Ahora quedan 17. Revisa el número y guarda de nuevo.</strong> No se conservó nada de ese guardado.</li>
+            <li>Un recuento de 0 se rechaza: <strong>Para dejar de vender, pausa o quita la publicación.</strong> Puedes usar <strong>Pausar Oferta</strong> como en cualquier Oferta.</li>
+            <li>No puedes eliminar una publicación mientras uno de sus tratos tiene frijoles retenidos. La app lo indica; primero completa o cancela el trato.</li>
+        </ul>
+        <h2>En la comunidad global</h2>
+        <p>Una copia de una publicación con precio por Unidad en la comunidad global muestra solo el precio por uno, como <strong>300 frijoles c/u en Byron</strong>. No muestra recuento ni precio por todos, porque eso cambia de hora en hora en la comunidad de origen. Nadie puede tomarla allí, como con cualquier copia. Para comprar, alguien pide unirse a tu comunidad.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Publicar Oferta o Necesidad</strong><span>Publica algo que darás o harás por otros, o algo que estás buscando.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Un trato paso a paso</strong><span>Desde consultar hasta recibir el pago, para una Oferta y una Necesidad, y dejar una reseña.</span></a></li>
+            <li><a href="my-deals.html"><strong>Tus tratos</strong><span>Un solo lugar para cada trato en curso, cada publicación activa y tus tratos pasados.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Si un trato sale mal</strong><span>Cancelar un trato y qué ocurre si no logran ponerse de acuerdo.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Explorar el Mercado</strong><span>Encuentra Ofertas y Necesidades con búsqueda, filtros y distancia.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

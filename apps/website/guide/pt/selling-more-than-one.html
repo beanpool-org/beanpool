@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/pt by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vender mais de um — BeanPool members' guide</title>
+    <meta name="description" content="Dê a uma Oferta um preço por unidade, diga quantos você tem e adicione um preço para todos. Como quem compra escolhe uma quantidade e como a contagem muda quando acordos começam, terminam ou são cancelados.">
+    <link rel="canonical" href="https://beanpool.org/guide/pt/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Vender mais de um — BeanPool members' guide">
+    <meta property="og:description" content="Dê a uma Oferta um preço por unidade, diga quantos você tem e adicione um preço para todos. Como quem compra escolhe uma quantidade e como a contagem muda quando acordos começam, terminam ou são cancelados.">
+    <meta property="og:url" content="https://beanpool.org/guide/pt/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercado</a></p>
+        <h1>Vender mais de um</h1>
+        <p class="lede">Dê a uma Oferta um preço por unidade, diga quantos você tem e adicione um preço para todos. Como quem compra escolhe uma quantidade e como a contagem muda quando acordos começam, terminam ou são cancelados.</p>
+        <h2>Quando usar</h2>
+        <p>Uma publicação tem um preço para um acordo. Para um lote da mesma coisa, como 20 painéis solares, potes de mel ou mudas de tomate, defina o preço da Oferta por <strong>Unidade</strong>. Ela guarda três coisas:</p>
+        <ul>
+            <li>o <strong>preço por um</strong>,</li>
+            <li><strong>quantos você tem</strong>, e</li>
+            <li>se quiser, um <strong>preço por todos</strong>.</li>
+        </ul>
+        <p>Os exemplos desta página vêm de Rob, que vende 20 painéis solares a 300 feijões cada um, ou os 20 por 5.500 feijões.</p>
+        <p>Quem compra escolhe então quantos quer levar. Uma publicação com um só preço funciona exatamente como antes. <strong>Unidade</strong> é só para Ofertas: um Pedido, uma coisa que você empresta e uma publicação semanal ou mensal não podem ter preço por <strong>Unidade</strong>.</p>
+        <h2>Como publicar</h2>
+        <p>Comece uma publicação como de costume (consulte &quot;Publicar Oferta ou Pedido&quot;), escolha <strong>Oferta</strong> e escolha <strong>Unidade</strong> como unidade, logo depois de <strong>Total</strong>. Aparecem três caixas:</p>
+        <ul>
+            <li><strong>PREÇO POR UM:</strong> quanto custa um. Toque em <strong>GRÁTIS</strong> (no aplicativo web, digite 0) para doá-los.</li>
+            <li><strong>QUANTOS VOCÊ TEM?</strong> Um número inteiro de 1 a 9.999.</li>
+            <li><strong>OU TODOS JUNTOS POR (OPCIONAL):</strong> um preço para todos os itens juntos. Deixe vazio para vender só um a um.</li>
+        </ul>
+        <p>Uma linha abaixo da última caixa diz como você está:</p>
+        <ul>
+            <li>Vazio: <strong>Deixe vazio para vender só um a um.</strong></li>
+            <li>Um bom preço, menor que um a um ou igual: <strong>Todos os 20 por 5.500 feijões. Um a um somam 6.000.</strong></li>
+            <li>Mais caro do que comprar um a um: <strong>Um a um, 20 somam 6.000 feijões. O preço por todos não pode ser maior.</strong> A publicação é recusada até você baixar o preço.</li>
+        </ul>
+        <p>Abaixo do preço, o aplicativo mostra o que você recebe depois da taxa de mercado de 1,5%, por um e por todos: <strong>1.5% vai para a comunidade. Você recebe 295,50 feijões por cada um, ou 5.417,50 feijões por todos.</strong> Uma publicação grátis não tem preço por todos, e um preço por todos vale para 2 itens ou mais.</p>
+        <p>Se você já tinha digitado o preço inteiro como <strong>Total</strong> e depois escolhe <strong>Unidade</strong>, esse valor passa para a caixa de todos, e a caixa de um fica vazia para você preencher.</p>
+        <p>O resto do formulário é como em qualquer Oferta: pelo menos uma foto, etiquetas, um lugar e quem pode ver. <strong>Recorrente</strong> não é oferecido em uma Oferta com preço por <strong>Unidade</strong>: a contagem ocupa o lugar dessa opção, e a publicação fecha quando tudo for vendido.</p>
+        <h2>O que quem compra vê</h2>
+        <p>Em um cartão, a linha diz <strong>300 feijões cada um · restam 20 · ou todos por 5.500</strong>. Em um cartão pequeno, o preço fica no fim da linha como <strong>300 🫘 cada</strong>, com <strong>restam 20 · ou todos por 5.500 🫘</strong> abaixo do título, e um bloco mostra <strong>RESTAM 20</strong>. Um item grátis diz <strong>Grátis</strong> com <strong>restam 20</strong> abaixo. Na própria publicação, a caixa de preço mostra o preço por um, quantos restam e <strong>ou todos os 20 por 5.500 feijões</strong>.</p>
+        <p>O preço por todos vale para exatamente essa quantidade. Ele só aparece enquanto todos ainda estão disponíveis:</p>
+        <ul>
+            <li>No momento em que alguém leva um sozinho, ele deixa de aparecer, e a publicação diz <strong>restam 19</strong>. Um preço para os 20 não serve para 19.</li>
+            <li>Se esse acordo for cancelado, os 20 voltam e o preço por todos aparece de novo.</li>
+            <li>Se alguns forem vendidos de vez, abra <strong>Editar anúncio</strong> e defina um novo preço para o que restou.</li>
+        </ul>
+        <p>Quando não resta nenhum mas um acordo ainda está em andamento, a publicação diz <strong>Todos reservados por enquanto</strong>. Se esse acordo for cancelado, eles voltam. Quando não resta nenhum e todos os acordos terminaram, a publicação fecha como <strong>Esgotado</strong>, como qualquer Oferta que vende.</p>
+        <h2>Aceitar alguns</h2>
+        <p>Abra a Oferta e toque em <strong>🤝 Aceitar Oferta</strong>. Uma caixa pergunta <strong>Quantos você quer?</strong></p>
+        <ul>
+            <li><strong>Escolha quantos:</strong> use <strong>−</strong> e <strong>+</strong>, ou digite o número. É um número inteiro de 1 até o que resta, e a caixa mostra o preço por um e quantos restam.</li>
+            <li><strong>Todos os 20 por 5.500 feijões:</strong> aparece só enquanto o preço por todos está valendo, com quanto ele é menor do que um a um (nada mais quando é o mesmo preço). Subir até os 20 escolhe esta opção para você, para que ninguém pague 6.000 onde 5.500 é oferecido.</li>
+        </ul>
+        <p>Abaixo das opções, a caixa mostra quanto você vai pagar e o que acontece com isso: <strong>3 × 300 = 900 feijões</strong>, depois <strong>900 feijões ficam em custódia agora. Rob recebe 886,50 quando você liberar (1.5% vai para a comunidade).</strong> Para todos: <strong>Todos os 20 por 5.500 feijões</strong>, e <strong>5.500 feijões ficam em custódia agora. Rob recebe 5.417,50 quando você liberar (1.5% vai para a comunidade).</strong></p>
+        <p>Toque em <strong>Confirmar</strong>. Exatamente os feijões mostrados ficam retidos em custódia e, no mesmo passo, esses itens saem da contagem, para que ninguém mais possa levá-los. Não há espera pelo sim de quem vende, nem como pedir primeiro e combinar depois. Como em qualquer Oferta, você pode ter um acordo por vez na mesma publicação.</p>
+        <p>Se algo mudou enquanto você olhava, a caixa avisa e mostra a publicação como está agora. Nada nunca fica retido por um valor que você não viu. Você pode ler:</p>
+        <ul>
+            <li><strong>Restam só 2 agora. Escolha 2 ou menos.</strong></li>
+            <li><strong>Todos já foram reservados.</strong></li>
+            <li><strong>Alguém acabou de levar um, então o preço por todos deixou de valer. Você ainda pode levar o que restou, um a um.</strong></li>
+            <li><strong>O preço mudou enquanto você olhava. Confira e tente de novo.</strong></li>
+            <li><strong>Escolha um número inteiro, 1 ou mais.</strong></li>
+        </ul>
+        <h2>O acordo, dos dois lados</h2>
+        <p>A publicação de quem compra diz <strong>✅ Você aceitou 3 em 11 nov · 900 feijões retidos em custódia</strong> (para todos, <strong>✅ Você aceitou todos os 20 em 11 nov · 5.500 feijões retidos em custódia</strong>). Quem vende recebe o aviso: <strong>Dana pegou 3 de &quot;Painéis solares&quot;. 900 feijões estão retidos em custódia.</strong></p>
+        <p>A publicação de quem vende diz <strong>restam 17 · 3 reservados para compradores</strong> e, em <strong>Negócios em andamento</strong>, cada acordo é uma linha: <strong>Dana · 3 por 900 feijões retidos · desde 11 nov</strong>, ou <strong>Dana · todos os 20 por 5.500 feijões retidos · desde 11 nov</strong>. Em <strong>Seus acordos</strong> e na conversa, o título do acordo é <strong>3 × Painéis solares</strong>, ou <strong>Todos os 20 × Painéis solares</strong>.</p>
+        <p>O resto é como em &quot;Um acordo passo a passo&quot;. Faça o trabalho ou entregue a coisa, e quem compra toca em <strong>Liberar feijões</strong> quando estiver feito. Um acordo por uma quantidade de itens paga o que foi retido: não há caixa para quantos você recebeu. Se menos itens mudaram de mãos, qualquer um de vocês cancela o acordo e quem compra aceita de novo a quantidade certa. A taxa de mercado de 1,5% é cobrada uma vez, sobre o acordo inteiro, e vai para os Bens comuns da sua comunidade.</p>
+        <h2>Como a contagem muda</h2>
+        <p>A contagem nunca é dinheiro e nunca muda um saldo. Ela acompanha os acordos:</p>
+        <ul>
+            <li><strong>Os feijões de quem compra ficam em custódia:</strong> a contagem cai na quantidade que a pessoa levou.</li>
+            <li><strong>Um acordo é cancelado, por qualquer um de vocês:</strong> esses itens voltam. Uma publicação que estava pausada continua pausada.</li>
+            <li><strong>Um acordo é liberado:</strong> os itens estão vendidos e continuam fora da contagem.</li>
+            <li><strong>Um administrador resolve um acordo que deu errado</strong> (consulte &quot;Se um acordo der errado&quot;): um reembolso devolve os itens; uma liberação, ou uma divisão, conta os itens como vendidos.</li>
+        </ul>
+        <h2>Como mudar</h2>
+        <p>Abra a sua publicação e toque em <strong>Editar anúncio</strong>. Você vê as mesmas caixas, e a contagem diz <strong>QUANTOS VOCÊ AINDA TEM?</strong> Quando há itens reservados para compradores, uma linha avisa: <strong>3 estão reservados para compradores agora. Não são contados aqui.</strong> Digite quantos você ainda tem além desses.</p>
+        <ul>
+            <li>Você pode mudar a contagem e o preço por todos enquanto há acordos em andamento. Eles são o seu estoque, e cada acordo mantém os valores com que foi feito.</li>
+            <li>Você não pode mudar o preço por um enquanto um acordo está em andamento, como em qualquer Oferta. Recuse ou cancele o acordo primeiro.</li>
+            <li>Um preço por todos vale para um número, a contagem com que você o salvou. Se compradores levaram alguns desde então e ele não serve mais, a caixa dele abre vazia com uma linha como <strong>Seu preço por todos era para 20. Restam 17, então ele não aparece. Defina um preço para os 17 restantes ou deixe vazio.</strong> Deixe vazia e ele volta sozinho se esses acordos forem cancelados. Um preço que você definir agora vale para a contagem com que você o salvar.</li>
+            <li>Se alguém levar alguns enquanto você edita, o salvamento para com <strong>Alguém pegou alguns enquanto você editava. Agora restam 17. Confira o número e salve de novo.</strong> Nada desse salvamento foi guardado.</li>
+            <li>Uma contagem de 0 é recusada: <strong>Para parar de vender, pause ou remova o anúncio.</strong> Você pode usar <strong>Pausar Oferta</strong> como em qualquer Oferta.</li>
+            <li>Você não pode excluir uma publicação enquanto um dos acordos dela tem feijões retidos. O aplicativo avisa; conclua ou cancele o acordo primeiro.</li>
+        </ul>
+        <h2>Na comunidade global</h2>
+        <p>Uma cópia de uma publicação com preço por Unidade na comunidade global mostra só o preço por um, como <strong>300 feijões cada um em Byron</strong>. Ela não mostra contagem nem preço por todos, porque eles mudam de hora em hora na comunidade de origem. Ninguém pode aceitá-la lá, como em qualquer cópia. Para comprar, a pessoa pede para entrar na sua comunidade.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Publicar Oferta ou Pedido</strong><span>Publique algo que você vai dar ou fazer pelos outros, ou algo que está procurando.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Um acordo passo a passo</strong><span>Do contato inicial ao pagamento, para uma Oferta e um Pedido, e avaliação.</span></a></li>
+            <li><a href="my-deals.html"><strong>Seus acordos</strong><span>Um só lugar para cada troca em andamento, cada anúncio ativo e suas trocas passadas.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Se um acordo der errado</strong><span>Cancelar um acordo e o que acontece quando vocês não chegam a um consenso.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Explorar o Mercado</strong><span>Encontre Ofertas e Pedidos com busca, filtros e distância.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

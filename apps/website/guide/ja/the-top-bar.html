@@ -67,7 +67,6 @@
         <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">はじめに</a></p>
         <h1>トップバー</h1>
         <p class="lede">豆のアイコン、確認が必要な項目を示す小さなアイコン、右上のボタンについて説明します。</p>
-        <p class="guide-stale-note">This page is newer in English.</p>
         <h2>構成要素</h2>
         <p>スマートフォンでは、画面上部のバーはすべてのタブで共通です。左から右へ順に以下のものが並びます。</p>
         <ul>
@@ -75,12 +74,18 @@
             <li><strong>「要対応」アイコン:</strong> あなたへの対応待ちの用件があるときのみ表示されます。</li>
             <li><strong>？アイコン、招待アイコン、設定、プロフィール写真。</strong></li>
         </ul>
-        <p>Webブラウザでは、トップバーはよりシンプルです。左側に接続状態とページ名が表示され、右側にプロフィール、<strong>？</strong>、設定が並びます。豆シート、「要対応」アイコン、招待アイコンはありません（<strong>招待</strong>は<strong>仲間</strong>の中にあります）。タブは画面下部、またはワイド画面では左側に並びます。</p>
+        <p>Webブラウザでは、トップバーはよりシンプルです。左側に接続状態とページ名が表示され、右側にプロフィール、<strong>？</strong>、設定が並びます。豆シートと招待アイコンはありません（<strong>招待</strong>は<strong>仲間</strong>の中にあります）。タブは画面下部、またはワイド画面では左側に並びます。</p>
+        <p>Webアプリにも、表示できる余裕がある場所では「要対応」アイコンが表示されます：</p>
+        <ul>
+            <li><strong>スマートフォンの場合:</strong> トップバーの、ページ名とプロフィールの間に表示されます。ページ名がいつも先に来ます。すべてのアイコンを表示する余裕がないときは、最後のものが<strong>•••</strong>にまとめられます。アイコン1つ分の余裕もないときは、対応が必要な件数が小さな数字で表示されます。まったく余裕がないときは表示されません。<strong>•••</strong>か数字をタップすると、すべて表示されます。</li>
+            <li><strong>スマートフォンの地図タブの場合:</strong> 表示されません。そのため、上部の<strong>BeanPool</strong>が隠れることはありません。</li>
+            <li><strong>ワイド画面の場合:</strong> サイドバーの下部の、接続状態、<strong>？</strong>、設定の上に表示されます。</li>
+        </ul>
         <h2>豆のアイコン</h2>
         <p>左上の豆をタップすると、<strong>BeanPool</strong>シートが開きます。以下の内容が表示されます。</p>
         <ul>
             <li><strong>あなたのコミュニティ:</strong> 最上部にコミュニティ名が表示され、現在接続可能かどうかが示されます。</li>
-            <li><strong>あなたのコミュニティ一覧:</strong> タップして切り替えたり、<strong>コミュニティを追加</strong>をタップしたりできます。<strong>グローバルコミュニティ</strong>は常にその1つとして表示され、2行目に参加できるかどうかが示されます。</li>
+            <li><strong>あなたのコミュニティ一覧:</strong> タップして切り替えたり、<strong>コミュニティを追加</strong>をタップしたりできます。横に小さな数字があれば、スマートフォンが受け取っている範囲で、そこに未読メッセージが何件あるかを示します。<strong>グローバルコミュニティ</strong>は常にその1つとして表示され、2行目に参加できるかどうかが示されます。</li>
             <li><strong>ガイドを検索</strong>、続いて<strong>ガイド</strong>（BeanPoolの仕組み、ルール、よくある質問）、<strong>アプリの使い方</strong>（本ガイドの各セクション）、および<strong>BeanPoolプロジェクト</strong>（<strong>更新情報</strong>付き）。</li>
             <li><strong>beanpool.org:</strong> 公式ウェブサイトへのリンク（友達に送信できる<strong>共有</strong>ボタン付き）。</li>
         </ul>
@@ -94,11 +99,12 @@
         <h2>「要対応」アイコン</h2>
         <p>豆と右側のボタンの間に、あなたへの用件があるときだけ小さなアイコンが表示されます。それぞれが特定の種類の用件を表しています。タップすると該当の場所に直接移動できます。</p>
         <ul>
-            <li><strong>握手:</strong> あなたの対応待ちの取引があります。誰かがリクエストの承認を待っているか、進行中の取引がまだ完了していません。1件の場合はその取引が開きます。複数ある場合は<strong>自分の取引</strong>が開きます。</li>
+            <li><strong>握手:</strong> あなたの対応待ちの取引があります。誰かがあなたの出品を依頼して返事を待っているか、あなたの豆が預かられていて、あなたが渡すのを待っています。あなたが相手を待っているときは表示されません。1件の場合はその取引が開きます。複数ある場合は<strong>あなたの取引</strong>が開きます。</li>
             <li><strong>投票箱:</strong> まだ投票していない投票があります。タップすると<strong>コモンズ</strong>の<strong>決定</strong>が開きます。最初の投票がグループ内の投票や事業体の運営者投票である場合は、代わりにそのグループや事業体が開きます。まだ投票権がない投票（取引を完了することが条件になっているものなど）はここには含まれません。</li>
+            <li><strong>封筒:</strong> グループに招待されています。招待が1件の場合は、タップするとその招待が開き、グループの内容、招待した人、<strong>グループに参加</strong>が表示されます。複数ある場合は<strong>コモンズ</strong>の<strong>グループ</strong>が開き、それぞれに<strong>招待中</strong>と表示されます。参加するか、断るか、まとめ役が招待を取り消すと消えます。メンバーが閉じたグループへの招待は数えられず、アカウントが停止されている間はどの招待も数えられません。</li>
             <li><strong>吹き出し:</strong> 個人からの未読メッセージがあります。1人からの場合はそのチャットが開きます。複数人からの場合は<strong>チャット</strong>の<strong>メッセージ</strong>が開き、未読のものだけが表示されます。</li>
             <li><strong>人の集まり:</strong> 参加グループ、事業体チャット、イベントチャットの新着メッセージです。ミュートしたチャットはここには反映されません。該当のチャットが開くか、複数ある場合は<strong>チャット</strong>の<strong>グループ</strong>が開きます。</li>
-            <li><strong>盾:</strong> コミュニティの運営に携わっている人のみに表示されます。確認待ちの通報や、裁定が必要な滞った取引など、対応待ちの管理業務がある間表示されます。タップするとスマートフォンの画面ロック解除が求められ、該当の業務画面でコミュニティの設定が開きます。コミュニティの設定でサインインコードを使用している場合は、それも求められます。</li>
+            <li><strong>盾:</strong> コミュニティの運営に携わっている人のみに表示されます（スマートフォン）。確認待ちの通報や、裁定が必要な滞った取引など、対応待ちの管理業務がある間表示されます。タップするとスマートフォンの画面ロック解除が求められ、該当の業務画面でコミュニティの設定が開きます。コミュニティの設定でサインインコードを使用している場合は、それも求められます。Webでは、コミュニティの設定を直接開いてください。</li>
         </ul>
         <p>アイコンは右側から順に並びます。最も重要なアイコンが？アイコンのすぐ横に配置され、他のアイコンが出現・消滅してもその位置を維持します。</p>
         <h3>数字と色</h3>
@@ -131,19 +137,19 @@
             <li><strong>アプリのバージョンが古いため、このコミュニティに対応していません:</strong> アプリが正常に機能するためにアップデートが必要です。この通知は閉じることができません。<strong>アップグレード</strong>をタップしてください。</li>
         </ul>
         <h2>各タブ</h2>
-        <p>トップバーの下には各タブが並びます。<strong>ホーム</strong>、<strong>マーケット</strong>、<strong>地図</strong>、<strong>チャット</strong>、<strong>コモンズ</strong>、<strong>台帳</strong>です。各タブの名前はアイコンの上に表示されます。スマートフォンでは、豆を使用しないローカルコミュニティには<strong>コモンズ</strong>と<strong>台帳</strong>は表示されません。グローバルコミュニティでは、ローカルコミュニティのサンプルとともに両方が表示されます。「豆とグローバルコミュニティ」を参照してください。</p>
+        <p>トップバーの下には各タブが並びます。<strong>ホーム</strong>、<strong>マーケット</strong>、<strong>地図</strong>、<strong>チャット</strong>、<strong>コモンズ</strong>、<strong>台帳</strong>です。各タブの名前はアイコンの上に表示されます。スマートフォンでは、豆を使用しないローカルコミュニティには<strong>台帳</strong>が表示されず、決定もオフの場合は<strong>コモンズ</strong>も表示されません（決定がオンなら、<strong>コモンズ</strong>は決定とグループのために残ります）。グローバルコミュニティでは、ローカルコミュニティのサンプルとともに両方が表示されます。「豆とグローバルコミュニティ」を参照してください。</p>
         <p>縦に長いページでは、現在開いているタブをもう一度タップすると最上部にジャンプして戻ります。これは<strong>地図</strong>を除くすべてのタブで機能します。</p>
         <h2 class="guide-related">Related</h2>
         <ul class="guide-list">
             <li><a href="home.html"><strong>ホーム</strong><span>ホームの概要、スマートフォンやWebアプリで表示されるカード、追加・移動・削除方法、興味の設定、サインアウト時のプライバシーについて説明します。</span></a></li>
             <li><a href="the-bean.html"><strong>本ガイド</strong><span>本ガイドの確認場所、検索方法、最新の状態に保たれる仕組みについて説明します。</span></a></li>
             <li><a href="communities.html"><strong>複数のコミュニティ</strong><span>1つのアカウントで複数のコミュニティに参加し、切り替えたり、コミュニティの移転先に追従したり、グローバルコミュニティの表示内容を確認する方法を説明します。</span></a></li>
-            <li><a href="my-deals.html"><strong>自分の取引</strong><span>参加中のすべての取引、公開中の投稿、過去の取引を一か所で管理します。</span></a></li>
+            <li><a href="my-deals.html"><strong>あなたの取引</strong><span>参加中のすべての取引、公開中の投稿、過去の取引を一か所で管理します。</span></a></li>
             <li><a href="decisions.html"><strong>決定への投票</strong><span>進行中の決定事項を確認し、投票や投票内容の変更を行い、結果を確認できます。</span></a></li>
             <li><a href="messages.html"><strong>メッセージ</strong><span>チャットの開始、写真の送信、返信、リアクション、編集、削除、ミュート、公開範囲について説明します。</span></a></li>
-            <li><a href="notifications.html"><strong>通知設定</strong><span>スマートフォンに届く通知と、イベントのリマインダーを受け取るタイミングを選択します。</span></a></li>
+            <li><a href="notifications.html"><strong>通知設定</strong><span>スマートフォンやブラウザに届く通知と、イベントのリマインダーを受け取るタイミングを選択します。</span></a></li>
         </ul>
-        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
     </main>
 </body>
 </html>

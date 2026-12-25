@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/it by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prestare e farsi prestare — BeanPool members' guide</title>
+    <meta name="description" content="Il Ripostiglio degli attrezzi tiene ciò che possiedi e potresti prestare, e chi ce l'ha. Metti una cosa nel Mercato, prestala fuori da BeanPool e vedi cosa è in prestito.">
+    <link rel="canonical" href="https://beanpool.org/guide/it/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Prestare e farsi prestare — BeanPool members' guide">
+    <meta property="og:description" content="Il Ripostiglio degli attrezzi tiene ciò che possiedi e potresti prestare, e chi ce l'ha. Metti una cosa nel Mercato, prestala fuori da BeanPool e vedi cosa è in prestito.">
+    <meta property="og:url" content="https://beanpool.org/guide/it/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercato</a></p>
+        <h1>Prestare e farsi prestare</h1>
+        <p class="lede">Il Ripostiglio degli attrezzi tiene ciò che possiedi e potresti prestare, e chi ce l'ha. Metti una cosa nel Mercato, prestala fuori da BeanPool e vedi cosa è in prestito.</p>
+        <h2>Aprire il Ripostiglio degli attrezzi</h2>
+        <p>Apri la scheda <strong>Beni comuni</strong>, tocca <strong>Attrezzi</strong>, poi <strong>Ripostiglio degli attrezzi</strong>. Se hai messo il Ripostiglio degli attrezzi nella tua Home, anche la sua scheda lo apre.</p>
+        <p>La prima volta, ti chiede come parti. <strong>Lo faccio già</strong> entra direttamente. <strong>Sto iniziando</strong> mostra qualche esempio e un collegamento a questa pagina.</p>
+        <h2>I tuoi oggetti</h2>
+        <p>Tocca <strong>Aggiungi un oggetto</strong>. Dagli un nome. Il resto dipende da te: una foto, una categoria, le sue condizioni, quanto vale se si perde o si rompe, come lo presti, il prestito più lungo in giorni, e una nota che vedi solo tu.</p>
+        <ul>
+            <li>La foto resta sul tuo telefono (nell'app web, in questo browser). Va nel Mercato solo con un annuncio che pubblichi.</li>
+            <li><strong>Se si perde o si rompe</strong> è scritto con parole e denaro tuoi, come &quot;$120&quot; o &quot;uno uguale&quot;. Si risolve tra te e chi lo prende in prestito. BeanPool non lo trattiene né lo riscuote mai.</li>
+            <li><strong>La tua nota</strong> è per te: dove sta, un numero di serie.</li>
+        </ul>
+        <p>L'elenco mostra prima i tuoi oggetti più recenti, ognuno con dove si trova: <strong>Sul tuo scaffale</strong>, <strong>Nel tuo negozio</strong>, <strong>In prestito</strong>, o <strong>Controparte</strong> con la persona a cui l'hai prestato. <strong>Tutti</strong>, <strong>Nel tuo negozio</strong>, <strong>Fuori</strong> e <strong>Sul tuo scaffale</strong> restringono l'elenco.</p>
+        <p>Il Ripostiglio degli attrezzi ha spazio per alcune centinaia di oggetti. Conta lo spazio che occupano, non quanti sono, quindi note e condizioni di prestito lunghe ne occupano di più. Sotto <strong>Aggiungi un oggetto</strong> dice più o meno quanti altri ne entrano, in base agli oggetti che hai. Quando è pieno, lo dice e non tiene nulla di nuovo finché non elimini qualcosa o accorci alcune note. Eliminare un oggetto restituisce tutto lo spazio che occupava. Un server della comunità non ancora aggiornato ne tiene la metà, e finché la copia sul tuo server è attiva, il Ripostiglio degli attrezzi conta lo spazio rispetto a quel limite. Se attivi la copia con più di quanto quel server tiene, non cambia nulla: ti dice circa quanti oggetti eliminare prima. Oppure lascia la copia disattivata, e i tuoi oggetti restano sul tuo telefono (nell'app web, in questo browser) con tutto il loro spazio.</p>
+        <h2>Prestarlo tramite BeanPool</h2>
+        <p>Apri un oggetto e tocca <strong>Metti nel tuo negozio</strong>. Sul telefono, scegli prima una tariffa: <strong>Gratuito</strong>, <strong>Fagioli al giorno</strong>, <strong>Fagioli a settimana</strong> o <strong>Un numero fisso di fagioli</strong> (dove i fagioli sono disattivati, è gratuito), poi tocca <strong>Continua per pubblicare</strong>. Lì <strong>Metti questo nel tuo negozio</strong> è spuntato, a meno che il tuo negozio non sia chiuso per ora (vedi &quot;Il tuo negozio&quot;). Si apre il modulo dell'Offerta con il nome dell'oggetto, la sua foto e come lo presti. Controllalo e tocca <strong>Pubblica</strong>. Prima di allora non viene pubblicato nulla, e se la tua comunità chiede prima una foto profilo, il modulo lo dice.</p>
+        <p>Poi apri di nuovo l'oggetto, tocca <strong>Collegalo alla tua Offerta</strong> e scegli l'Offerta che hai pubblicato. Ora il Ripostiglio degli attrezzi sa che è nel tuo negozio.</p>
+        <p>Dove la guida ai prezzi della tua comunità ha qualcosa di simile, l'oggetto dice quanto suggerisce la guida al giorno o alla settimana. Anche gratis va bene.</p>
+        <p>Chi vuole prenderlo in prestito lo chiede tramite l'Offerta, come per qualsiasi Offerta, e lo concordate nell'accordo (vedi &quot;Accordo passo dopo passo&quot;). La sua copia dell'Offerta dice <strong>Hai chiesto di prenderlo in prestito · nulla è vincolato finché</strong> il tuo nome <strong>non dice sì</strong>, e la sua scheda nel Mercato dice <strong>✋ RICHIESTO</strong>. Mentre è fuori, l'oggetto dice <strong>In prestito</strong>, la tua Offerta elenca il prestito sotto <strong>Scambi in corso</strong>, e chiunque altro la apra legge <strong>Preso da qualcun altro per ora.</strong> Quando l'accordo è concluso, anche la sua Offerta è conclusa, quindi l'oggetto dice <strong>La sua Offerta non è più nel Mercato</strong>. Tocca <strong>Pubblicalo di nuovo</strong> per pubblicarne una nuova, o <strong>Dimentica</strong> per tenerlo sul tuo scaffale.</p>
+        <p><strong>Togli dal tuo negozio</strong> mette in pausa la sua Offerta. <strong>Rimetti nel tuo negozio</strong> rimette la stessa Offerta nel Mercato.</p>
+        <p>Un oggetto tolto dal tuo negozio può avere di nuovo la sua Offerta nel Mercato senza passare dal Ripostiglio degli attrezzi: l'hai rimessa tu nel Mercato stesso, o hai riaperto un negozio che la teneva. L'oggetto allora dice <strong>La sua Offerta è di nuovo nel Mercato</strong>: tocca <strong>Rimetti nel tuo negozio</strong> e il Ripostiglio degli attrezzi lo mostra anche nel tuo negozio. Se nel frattempo qualcuno lo prende in prestito, dice <strong>In prestito</strong> ed è in <strong>Prestiti</strong>.</p>
+        <p>Se il tuo negozio è chiuso per ora, non vi torna nulla finché non lo riapri: <strong>Rimetti nel tuo negozio</strong> lo dice, e non cambia nulla. <strong>Togli dal tuo negozio</strong> non c'è mentre è chiuso. Un oggetto che presti fuori da BeanPool o che elimini mentre è chiuso tiene la sua Offerta fuori dal Mercato quando riapri, e lo stesso vale per uno che hai tolto prima di chiudere.</p>
+        <h2>Prestarlo fuori da BeanPool</h2>
+        <p>Tocca <strong>Prestato a qualcuno fuori da BeanPool</strong>. Scrivi chi ce l'ha e quando dovrebbe tornare: tra 3, 7, 14 o 30 giorni, o nessuna data. Se è nel tuo negozio, la sua Offerta resta in pausa finché è via.</p>
+        <p>Quando torna a casa, tocca <strong>È tornato</strong>. Se era nel tuo negozio, la sua Offerta torna nel Mercato. Se il tuo negozio è chiuso per ora, l'oggetto torna invece a casa tolto dal tuo negozio: tocca <strong>Rimetti nel tuo negozio</strong> quando riapri.</p>
+        <p>Sul telefono, il Ripostiglio degli attrezzi ti ricorda quando qualcosa prestato fuori da BeanPool deve tornare. Puoi disattivare il promemoria nelle <strong>Impostazioni</strong> del Ripostiglio degli attrezzi (i <strong>…</strong> in alto).</p>
+        <h2>Prestiti</h2>
+        <p><strong>Prestiti</strong> elenca tutto ciò che è tuo ed è fuori, o che qualcuno ha chiesto in prestito, con prima ciò che è in ritardo. Toccane uno per aprirlo.</p>
+        <h2>Dove viene conservato</h2>
+        <p>Il Ripostiglio degli attrezzi è conservato sul tuo telefono (nell'app web, in questo browser), con una copia privata sul server della tua comunità che solo tu puoi leggere tramite l'app. Come per tutto ciò che è su quel server, chi lo gestisce potrebbe leggerla. Puoi disattivare la copia nelle <strong>Impostazioni</strong> del Ripostiglio degli attrezzi, e lì <strong>Rimuovi i miei dati</strong> porta via tutto ciò che contiene.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Pubblicare un'offerta o richiesta</strong><span>Pubblica qualcosa che darai o farai per gli altri, oppure qualcosa che stai cercando.</span></a></li>
+            <li><a href="your-shop.html"><strong>Il tuo negozio</strong><span>Una vetrina sul tuo account, per le Offerte che scegli, sotto un unico nome.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Accordo passo dopo passo</strong><span>Dalla richiesta al pagamento, sia per un'Offerta che per una Richiesta, fino alla recensione.</span></a></li>
+            <li><a href="my-deals.html"><strong>I tuoi accordi</strong><span>Un unico posto per ogni scambio in corso, ogni tuo annuncio e le transazioni passate.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Se un accordo va storto</strong><span>Annullare un accordo e cosa succede quando non si riesce a trovare un'intesa.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fonctionnement de la communauté — BeanPool members' guide</title>
+    <meta name="description" content="Les règles et réglages de votre communauté : qui peut rejoindre, haricots, décisions, demandes de message et sécurité.">
+    <link rel="canonical" href="https://beanpool.org/guide/fr/how-your-community-works">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Fonctionnement de la communauté — BeanPool members' guide">
+    <meta property="og:description" content="Les règles et réglages de votre communauté : qui peut rejoindre, haricots, décisions, demandes de message et sécurité.">
+    <meta property="og:url" content="https://beanpool.org/guide/fr/how-your-community-works">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">Premiers pas</a></p>
+        <h1>Fonctionnement de la communauté</h1>
+        <p class="lede">Les règles et réglages de votre communauté : qui peut rejoindre, haricots, décisions, demandes de message et sécurité.</p>
+        <h2>Comment fonctionne cette communauté</h2>
+        <p>Chaque communauté BeanPool choisit ses propres règles et réglages. Vous pouvez consulter les règles de votre communauté à tout moment sur l'Accueil, sur la carte du bas sous les chiffres, en touchant <strong>Comment ça marche</strong>, ou dans <strong>Paramètres → Comment fonctionne cette communauté</strong>.</p>
+        <p>Voici ce que signifie chaque règle.</p>
+        <h2>Adhésion</h2>
+        <p><strong>Adhésion</strong> indique qui peut faire entrer de nouvelles personnes dans la communauté. Dans la plupart des communautés, tout membre peut inviter quelqu'un et on peut demander à rejoindre. Dans certaines communautés, seuls les administrateurs invitent des personnes. Quand l'adhésion est en pause, aucun nouveau membre n'est accepté pour le moment, et personne ne peut demander à rejoindre. Dans une communauté ouverte, tout le monde peut rejoindre avec 12 mots secrets ou une connexion.</p>
+        <h2>Aperçu privé</h2>
+        <p>Quand un <strong>Aperçu privé</strong> est actif, la communauté se prépare. Seules les personnes invitées par le propriétaire ou un administrateur peuvent entrer, et les visiteurs extérieurs ne voient rien de la communauté.</p>
+        <h2>Haricots</h2>
+        <p>Les <strong>haricots</strong> sont la monnaie de crédit mutuel de la communauté. Quand les haricots sont activés, les membres peuvent échanger, les prix sont affichés, du crédit est disponible et la communauté dispose d'une réserve de haricots des Communs. Quand les haricots sont désactivés, la communauté fonctionne par l'entraide et les dons, sans prix ni soldes.</p>
+        <h2>Qui peut voir votre solde et votre ligne de crédit</h2>
+        <p>Dans une communauté avec des haricots, cette page indique : « Les personnes qui accordent du crédit ici (les propriétaires, les administrateurs et les parrains) peuvent voir votre solde et votre ligne de crédit, et chaque consultation est enregistrée. » Rien à cocher. Voir « Ce que voient les admins » pour ce qu'elles voient, et « Risque de crédit : d’où il vient ».</p>
+        <h2>Membres confirmés et plancher connu</h2>
+        <p>Dans les communautés où les haricots et la confirmation des membres sont activés, les <strong>membres confirmés</strong> peuvent devoir jusqu'à un montant convenu de haricots — le plancher connu — tout en gardant une Offre publiée. Cela donne aux membres la confiance nécessaire pour commencer à échanger dès le premier jour. La page indique ensuite ce que surveillent les administrateurs : « Les administrateurs tiennent aussi une liste des membres confirmés dont la dette dépasse la moitié de leur ligne de crédit, ou dont le solde est en débit sans aucune vente depuis 60 jours », avec les chiffres de votre communauté.</p>
+        <h2>Messages</h2>
+        <p><strong>Messages</strong> détermine ce qui se passe lorsqu'une personne avec qui vous n'avez jamais discuté, et qui ne vous compte pas parmi ses contacts, vous écrit pour la première fois. Quand les demandes de message sont activées, son premier message attend dans <strong>Demandes de message</strong> jusqu'à ce que vous l'acceptiez, sans notification. Quand elles sont désactivées, tous les messages directs arrivent immédiatement dans votre liste de discussions.</p>
+        <h2>Décisions</h2>
+        <p>Les <strong>Décisions</strong> sont la façon dont la communauté fait des choix formels ensemble. Quand les décisions sont activées, les membres peuvent voter sur des propositions, et toute personne ayant terminé un échange (ainsi que les administrateurs) peut soumettre une proposition. Quand les décisions sont désactivées, les modérateurs veillent au fonctionnement de la communauté.</p>
+        <h2>Limites des nouveaux comptes</h2>
+        <p>Quand les limites des nouveaux comptes sont actives, les nouveaux membres disposent de petits quotas quotidiens de publications et de messages pendant leurs premiers jours. Cela aide à tenir le spam et la fraude à l'écart pendant que les nouveaux venus s'installent.</p>
+        <h2>Publications signalées</h2>
+        <p>Quand le masquage automatique des publications signalées est activé, une publication signalée par des membres établis issus de trois cercles indépendants est masquée jusqu'à ce qu'un modérateur l'examine.</p>
+        <h2>Récidivistes</h2>
+        <p>Quand les règles sur les récidivistes sont actives, un compte dont les publications ont été retirées trois fois en 30 jours par les modérateurs est automatiquement mis en sourdine : il ne peut plus publier ni envoyer de messages jusqu'à ce qu'un modérateur lève la mesure.</p>
+        <h2>Questions sur les règles</h2>
+        <p>Les propriétaires de votre communauté peuvent mettre à jour ces réglages selon l'évolution de la communauté. Chaque fois qu'une règle structurelle change, les membres en sont informés sur l'Accueil. Si vous avez des questions sur le fonctionnement de votre communauté, posez-les aux administrateurs.</p>
+        <p>Les propriétaires de votre communauté fixent ses réglages fondamentaux (qui peut rejoindre, haricots, votes, partage à l'extérieur, destination des copies) une seule fois, au lancement, et les verrouillent. Pour en modifier un plus tard, un propriétaire le déverrouille, et l'Accueil vous le signale.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="home.html"><strong>Accueil</strong><span>Ce qu'est l'Accueil, les cartes sur téléphone et sur le web, comment les ajouter, déplacer ou retirer, choisir vos centres d'intérêt et confidentialité à la déconnexion.</span></a></li>
+            <li><a href="joining.html"><strong>Rejoindre BeanPool</strong><span>Deux façons d'entrer : une communauté sur invitation d'un membre, ou la communauté globale si elle est ouverte, avec 12 mots secrets ou un compte. Demander l'accès et inviter d'autres personnes.</span></a></li>
+            <li><a href="rules.html"><strong>Règles et décisions</strong><span>Vote, participation, vote secret, qui peut voter, suspension, exclusion d’un membre, petites communautés, gestionnaires, coordinateurs et coordinateurs principaux.</span></a></li>
+            <li><a href="messages.html"><strong>Messages</strong><span>Lancer une discussion, envoyer des photos, répondre, réagir, modifier, supprimer, mettre en sourdine et ce qui reste privé.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Ce que voient les admins</strong><span>Qui peut voir votre solde et votre ligne de crédit, et que chaque consultation est enregistrée. Dans une communauté où les admins tiennent une liste des noms : ce qu’elle contient sur vous, qui peut la lire et ce que signifie être confirmé.</span></a></li>
+            <li><a href="credit-risk.html"><strong>Risque de crédit : d’où il vient</strong><span>Le mot que les propriétaires, admins et parrains voient à côté de la ligne de crédit d’un membre, ce sur quoi il repose, chaque raison qu’il peut donner et comment on peut le fausser.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

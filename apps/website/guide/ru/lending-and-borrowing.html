@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ru by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Одалживать и брать взаймы — BeanPool members' guide</title>
+    <meta name="description" content="Кладовая инструментов хранит то, что у вас есть и что вы можете одолжить, и у кого это сейчас. Выставьте вещь на Рынок, одолжите её вне BeanPool и смотрите, что сейчас на руках.">
+    <link rel="canonical" href="https://beanpool.org/guide/ru/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Одалживать и брать взаймы — BeanPool members' guide">
+    <meta property="og:description" content="Кладовая инструментов хранит то, что у вас есть и что вы можете одолжить, и у кого это сейчас. Выставьте вещь на Рынок, одолжите её вне BeanPool и смотрите, что сейчас на руках.">
+    <meta property="og:url" content="https://beanpool.org/guide/ru/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Рынок</a></p>
+        <h1>Одалживать и брать взаймы</h1>
+        <p class="lede">Кладовая инструментов хранит то, что у вас есть и что вы можете одолжить, и у кого это сейчас. Выставьте вещь на Рынок, одолжите её вне BeanPool и смотрите, что сейчас на руках.</p>
+        <h2>Как открыть Кладовую инструментов</h2>
+        <p>Откройте вкладку <strong>Общие проекты</strong>, нажмите <strong>Инструменты</strong>, затем <strong>Кладовая инструментов</strong>. Если вы добавили Кладовую инструментов на Главную, её карточка тоже её открывает.</p>
+        <p>В первый раз она спрашивает, с чего вы начинаете. <strong>Я уже это делаю</strong> сразу открывает её. <strong>Я только начинаю</strong> показывает несколько примеров и ссылку на эту страницу.</p>
+        <h2>Ваши вещи</h2>
+        <p>Нажмите <strong>Добавить вещь</strong>. Дайте ей название. Остальное — на ваше усмотрение: фото, категория, состояние, сколько она стоит, если её потеряют или сломают, как вы её одалживаете, самый долгий срок займа в днях и заметка, которую видите только вы.</p>
+        <ul>
+            <li>Фото остаётся на вашем телефоне (в веб-приложении — в этом браузере). На Рынок оно попадает только вместе с объявлением, которое вы публикуете.</li>
+            <li><strong>Если оно потеряно или сломано</strong> — заполняется вашими словами и в ваших деньгах, например «$120» или «такое же взамен». Это решается между вами и заёмщиком. BeanPool никогда не удерживает и не взыскивает это.</li>
+            <li><strong>Ваша собственная заметка</strong> — для вас: где хранится вещь, серийный номер.</li>
+        </ul>
+        <p>Список показывает сначала самые новые вещи, у каждой — где она: <strong>На вашей полке</strong>, <strong>В вашей витрине</strong>, <strong>Одолжено</strong> или <strong>С кем</strong> и имя человека, которому вы её одолжили. <strong>Все</strong>, <strong>В вашей витрине</strong>, <strong>Одолжено</strong> и <strong>На вашей полке</strong> сужают список.</p>
+        <p>В Кладовой инструментов есть место для нескольких сотен вещей. Она считает место, которое они занимают, а не их количество, поэтому длинные заметки и условия занимают больше. Под <strong>Добавить вещь</strong> указано, примерно сколько ещё поместится, исходя из ваших вещей. Когда она заполнена, приложение сообщает об этом и не сохраняет ничего нового, пока вы что-нибудь не удалите или не сократите заметки. Удаление вещи освобождает всё занятое ею место. Сервер сообщества, который ещё не обновлён, хранит вдвое меньше, и пока копия на вашем сервере включена, Кладовая инструментов считает место по этому пределу. Если вы включаете копию, когда вещей больше, чем хранит такой сервер, ничего не меняется: приложение подскажет, примерно сколько вещей сначала удалить. Или оставьте копию выключенной, и ваши вещи останутся на телефоне (в веб-приложении — в этом браузере) со всем своим местом.</p>
+        <h2>Как одолжить через BeanPool</h2>
+        <p>Откройте вещь и нажмите <strong>Выставить в вашей витрине</strong>. На телефоне сначала выберите плату: <strong>Бесплатно</strong>, <strong>Бобов в день</strong>, <strong>Бобов в неделю</strong> или <strong>Фиксированное количество бобов</strong> (там, где бобы выключены, — бесплатно), затем нажмите <strong>Перейти к публикации</strong>. Отметка <strong>Добавить в вашу витрину</strong> там стоит, если только ваша витрина не закрыта на время (см. «Ваша витрина»). Открывается форма Предложения с названием вещи, фото и тем, как вы её одалживаете. Проверьте её и нажмите <strong>Опубликовать</strong>. До этого ничего не публикуется, а если ваше сообщество сначала требует фото профиля, форма сообщит об этом.</p>
+        <p>Затем снова откройте вещь, нажмите <strong>Привязать к вашему Предложению</strong> и выберите опубликованное Предложение. Теперь Кладовая инструментов знает, что вещь в вашей витрине.</p>
+        <p>Если в справочнике цен вашего сообщества есть что-то похожее, у вещи указано, сколько справочник предлагает брать за день или за неделю. Бесплатно — тоже хорошо.</p>
+        <p>Тот, кто хочет взять вещь на время, просит её через Предложение, как с любым Предложением, и вы договариваетесь в сделке (см. «Сделка шаг за шагом»). В копии Предложения у этого человека написано <strong>Вы попросили взять это на время · ничего не удерживается, пока</strong> ваше имя <strong>не согласится</strong>, а на карточке на Рынке — <strong>✋ ЗАПРОШЕНО</strong>. Пока вещь одолжена, у неё написано <strong>Одолжено</strong>, ваше Предложение показывает займ в разделе <strong>Сделки в процессе</strong>, а любой другой, кто его откроет, увидит <strong>Сейчас это взял кто-то другой.</strong> Когда сделка завершена, завершается и её Предложение, так что у вещи написано <strong>Его Предложения больше нет на Рынке</strong>. Нажмите <strong>Выставить снова</strong>, чтобы опубликовать новое, или <strong>Забыть</strong>, чтобы оставить вещь на полке.</p>
+        <p><strong>Убрать из вашей витрины</strong> приостанавливает её Предложение. <strong>Вернуть в вашу витрину</strong> возвращает то же Предложение на Рынок.</p>
+        <p>Вещь, убранная из вашей витрины, может снова получить своё Предложение на Рынке без Кладовой инструментов: если вы вернули его прямо на Рынке или снова открыли витрину, в которой оно было. Тогда у вещи написано <strong>Его Предложение снова на Рынке</strong>: нажмите <strong>Вернуть в вашу витрину</strong>, и Кладовая инструментов тоже покажет её в вашей витрине. Если кто-то тем временем возьмёт её, у неё будет написано <strong>Одолжено</strong>, и она окажется в разделе <strong>Одолженное</strong>.</p>
+        <p>Если ваша витрина закрыта на время, в неё ничего не возвращается, пока вы её снова не откроете: <strong>Вернуть в вашу витрину</strong> сообщит об этом и ничего не изменит. Кнопки <strong>Убрать из вашей витрины</strong> нет, пока витрина закрыта. Вещь, которую вы одалживаете вне BeanPool или удаляете, пока витрина закрыта, после её открытия оставляет своё Предложение вне Рынка — как и вещь, которую вы убрали до закрытия.</p>
+        <h2>Как одолжить вне BeanPool</h2>
+        <p>Нажмите <strong>Одолжено кому-то вне BeanPool</strong>. Напишите, у кого вещь и когда она должна вернуться: через 3, 7, 14 или 30 дней или без даты. Если вещь в вашей витрине, её Предложение приостанавливается, пока вещи нет.</p>
+        <p>Когда вещь вернётся, нажмите <strong>Оно вернулось</strong>. Если она была в вашей витрине, её Предложение возвращается на Рынок. Если ваша витрина закрыта на время, вещь вместо этого возвращается убранной из витрины: нажмите <strong>Вернуть в вашу витрину</strong>, когда снова откроете витрину.</p>
+        <p>На телефоне Кладовая инструментов напоминает вам, когда вещь, одолженная вне BeanPool, должна вернуться. Это можно выключить в разделе <strong>Настройки</strong> Кладовой инструментов (кнопка <strong>…</strong> вверху).</p>
+        <h2>Одолженное</h2>
+        <p><strong>Одолженное</strong> показывает всё ваше, что сейчас у других или что кто-то попросил взять, сначала просроченное. Нажмите на любое, чтобы открыть.</p>
+        <h2>Где это хранится</h2>
+        <p>Кладовая инструментов хранится на вашем телефоне (в веб-приложении — в этом браузере), с личной копией на сервере вашего сообщества, которую через приложение можете прочитать только вы. Как и всё на этом сервере, её может прочитать его оператор. Копию можно выключить в разделе <strong>Настройки</strong> Кладовой инструментов, а <strong>Удалить мои данные</strong> там убирает всё, что в ней есть.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Публикация объявления</strong><span>Разместите то, что вы отдадите или сделаете для других, или то, что вы ищете.</span></a></li>
+            <li><a href="your-shop.html"><strong>Ваша витрина</strong><span>Окно вашего аккаунта для Предложений, которые вы выберете, под одним названием.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Сделка шаг за шагом</strong><span>От первого вопроса до оплаты, для Предложения и для Спроса, и написание отзыва.</span></a></li>
+            <li><a href="my-deals.html"><strong>Ваши сделки</strong><span>Единое место для текущих обменов, активных объявлений и истории сделок.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Если сделка не удалась</strong><span>Отмена сделки и порядок действий, если не получается договориться.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fil by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fil">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pagpapahiram at panghihiram — BeanPool members' guide</title>
+    <meta name="description" content="Itinatala ng Kamalig ng Kagamitan ang mga pag-aari mong maaaring ipahiram, at kung sino ang may hawak nito. Ilista ang isang bagay sa Merkado, ipahiram ito sa labas ng BeanPool, at tingnan kung ano ang nakapahiram.">
+    <link rel="canonical" href="https://beanpool.org/guide/fil/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Pagpapahiram at panghihiram — BeanPool members' guide">
+    <meta property="og:description" content="Itinatala ng Kamalig ng Kagamitan ang mga pag-aari mong maaaring ipahiram, at kung sino ang may hawak nito. Ilista ang isang bagay sa Merkado, ipahiram ito sa labas ng BeanPool, at tingnan kung ano ang nakapahiram.">
+    <meta property="og:url" content="https://beanpool.org/guide/fil/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fil_PH">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Merkado</a></p>
+        <h1>Pagpapahiram at panghihiram</h1>
+        <p class="lede">Itinatala ng Kamalig ng Kagamitan ang mga pag-aari mong maaaring ipahiram, at kung sino ang may hawak nito. Ilista ang isang bagay sa Merkado, ipahiram ito sa labas ng BeanPool, at tingnan kung ano ang nakapahiram.</p>
+        <h2>Pagbubukas ng Kamalig ng Kagamitan</h2>
+        <p>Buksan ang tab na <strong>Komun</strong>, i-tap ang <strong>Kagamitan</strong>, pagkatapos ay <strong>Kamalig ng Kagamitan</strong>. Kung inilagay mo ang Kamalig ng Kagamitan sa iyong Home, binubuksan din ito ng card nito.</p>
+        <p>Sa unang pagkakataon, itinatanong nito kung paano ka magsisimula. Ang <strong>Ginagawa ko na ito</strong> ay diretsong papasok. Ang <strong>Nagsisimula pa lang ako</strong> ay nagpapakita ng ilang halimbawa at may link sa pahinang ito.</p>
+        <h2>Ang iyong mga gamit</h2>
+        <p>I-tap ang <strong>Magdagdag ng gamit</strong>. Bigyan ito ng pangalan. Ikaw na ang bahala sa iba: isang larawan, isang kategorya, ang kondisyon nito, kung magkano ang halaga nito kung mawala o masira, kung paano mo ito ipinapahiram, ang pinakamahabang pahiram sa mga araw, at isang tala na ikaw lang ang nakakakita.</p>
+        <ul>
+            <li>Nananatili ang larawan sa iyong telepono (sa web app, sa browser na ito). Napupunta lamang ito sa Merkado kasama ng isang listing na ipo-post mo.</li>
+            <li>Ang <strong>Kung nawala o nasira ito</strong> ay nasa sarili mong mga salita at pera, gaya ng &quot;$120&quot; o &quot;kapalit na kapareho&quot;. Inaayos ito sa pagitan mo at ng nanghiram. Hindi kailanman ito hinahawakan o sinisingil ng BeanPool.</li>
+            <li>Ang <strong>Sarili mong tala</strong> ay para sa iyo: kung saan ito nakalagay, isang serial number.</li>
+        </ul>
+        <p>Ipinapakita ng listahan ang pinakabago mong mga gamit muna, bawat isa kasama kung nasaan ito: <strong>Nasa istante mo</strong>, <strong>Nasa tindahan mo</strong>, <strong>Naipahiram</strong>, o <strong>Kasama</strong> ang taong pinahiraman mo nito. Pinapaikli ng <strong>Lahat</strong>, <strong>Nasa tindahan mo</strong>, <strong>Nakapahiram</strong> at <strong>Nasa istante mo</strong> ang listahan.</p>
+        <p>May puwang ang Kamalig ng Kagamitan para sa ilang daang gamit. Binibilang nito ang puwang na kinukuha ng mga ito, hindi kung ilan ang mga ito, kaya mas malaki ang kinukuha ng mahahabang tala at kondisyon. Sa ilalim ng <strong>Magdagdag ng gamit</strong>, sinasabi nito kung humigit-kumulang ilan pa ang kasya, batay sa mga gamit na mayroon ka. Kapag puno na ito, sinasabi nito iyon at walang bagong itinatabi hanggang sa magbura ka ng isang bagay o paikliin ang ilang tala. Ibinabalik ng pagbura ng isang gamit ang lahat ng puwang na kinuha nito. Ang server ng komunidad na hindi pa na-update ay nagtatabi ng kalahati lamang, at habang naka-on ang kopya sa iyong server, binibilang ng Kamalig ng Kagamitan ang puwang batay doon. Kung i-on mo ang kopya nang higit sa kayang itabi ng server na iyon, walang magbabago: sinasabi nito kung humigit-kumulang ilang gamit ang kailangang burahin muna. O iwanang naka-off ang kopya, at mananatili ang iyong mga gamit sa iyong telepono (sa web app, sa browser na ito) kasama ang lahat ng kanilang puwang.</p>
+        <h2>Pagpapahiram nito sa pamamagitan ng BeanPool</h2>
+        <p>Buksan ang isang gamit at i-tap ang <strong>I-list sa tindahan mo</strong>. Sa telepono, pumili muna ng singil: <strong>Libre</strong>, <strong>Munggo bawat araw</strong>, <strong>Munggo bawat linggo</strong> o <strong>Nakatakdang bilang ng munggo</strong> (kung saan naka-off ang Munggo, libre ito), pagkatapos ay i-tap ang <strong>Magpatuloy sa pag-post</strong>. May tsek doon ang <strong>Ilagay ito sa tindahan mo</strong> maliban kung sarado muna ang iyong tindahan (tingnan ang &quot;Iyong Tindahan&quot;). Bubukas ang form ng Alok na may pangalan, larawan ng gamit at kung paano mo ito ipinapahiram. Suriin ito at i-tap ang <strong>I-post</strong>. Walang naipo-post bago iyon, at kung humihingi muna ang iyong komunidad ng larawan sa profile, sinasabi iyon ng form.</p>
+        <p>Pagkatapos ay buksan muli ang gamit, i-tap ang <strong>I-link ito sa Alok mo</strong> at piliin ang Alok na ipinost mo. Ngayon ay alam na ng Kamalig ng Kagamitan na nasa tindahan mo ito.</p>
+        <p>Kung may katulad nito sa gabay sa presyo ng iyong komunidad, sinasabi ng gamit kung magkano ang iminumungkahi ng gabay bawat araw o bawat linggo. Ayos din ang libre.</p>
+        <p>Ang taong gustong humiram nito ay humihiling sa pamamagitan ng Alok, gaya ng sa anumang Alok, at pinagkakasunduan ninyo ito sa deal (tingnan ang &quot;Ang deal, hakbang-hakbang&quot;). Sinasabi ng kanilang kopya ng Alok ang <strong>Humiling kang hiramin ito · walang hawak hangga't hindi pumapayag si</strong> (ang iyong pangalan), at sinasabi ng card nito sa Merkado ang <strong>✋ HININGI</strong>. Habang nakapahiram ito, sinasabi ng gamit ang <strong>Naipahiram</strong>, inililista ng iyong Alok ang pahiram sa ilalim ng <strong>Mga kasunduang nagaganap</strong>, at mababasa ng sinumang iba pang magbukas nito ang <strong>May ibang kumuha nito sa ngayon.</strong> Kapag natapos na ang deal, tapos na rin ang Alok nito, kaya sinasabi ng gamit ang <strong>Nawala na sa Merkado ang Alok nito</strong>. I-tap ang <strong>I-list itong muli</strong> para mag-post ng bago, o <strong>Kalimutan ito</strong> para panatilihin ito sa iyong istante.</p>
+        <p>Pina-pause ng <strong>Alisin sa tindahan mo</strong> ang Alok nito. Ibinabalik ng <strong>Ibalik sa tindahan mo</strong> ang parehong Alok sa Merkado.</p>
+        <p>Ang isang gamit na inalis sa iyong tindahan ay maaaring maibalik ang Alok nito sa Merkado nang hindi dumadaan sa Kamalig ng Kagamitan: ibinalik mo ito sa Merkado mismo, o muli mong binuksan ang isang tindahan na humahawak dito. Sinasabi pagkatapos ng gamit ang <strong>Nasa Merkado muli ang Alok nito</strong>: i-tap ang <strong>Ibalik sa tindahan mo</strong> at ipapakita rin ito ng Kamalig ng Kagamitan sa iyong tindahan. Kung may humiram nito samantala, sinasabi nito ang <strong>Naipahiram</strong> at nasa <strong>Mga Pahiram</strong> ito.</p>
+        <p>Kung sarado muna ang iyong tindahan, walang maibabalik dito hanggang sa muli mo itong buksan: sinasabi iyon ng <strong>Ibalik sa tindahan mo</strong>, at walang binabago. Wala ang <strong>Alisin sa tindahan mo</strong> habang sarado ito. Ang isang gamit na ipinahiram mo sa labas ng BeanPool o binura habang sarado ito ay hindi ibabalik ang Alok nito sa Merkado kapag muli mong binuksan, at ganoon din ang isang inalis mo bago mo ito isinara.</p>
+        <h2>Pagpapahiram nito sa labas ng BeanPool</h2>
+        <p>I-tap ang <strong>Ipinahiram sa isang tao sa labas ng BeanPool</strong>. Isulat kung sino ang may hawak nito at kung kailan ito dapat maibalik: sa loob ng 3, 7, 14 o 30 araw, o walang petsa. Kung nasa tindahan mo ito, naka-pause ang Alok nito habang wala ito.</p>
+        <p>Kapag nakauwi na ito, i-tap ang <strong>Nakabalik na ito</strong>. Kung nasa tindahan mo ito, babalik ang Alok nito sa Merkado. Kung sarado muna ang iyong tindahan, uuwi ang gamit na nakaalis sa iyong tindahan sa halip: i-tap ang <strong>Ibalik sa tindahan mo</strong> kapag muli mo itong binuksan.</p>
+        <p>Sa telepono, pinapaalalahanan ka ng Kamalig ng Kagamitan kapag dapat nang ibalik ang isang bagay na ipinahiram sa labas ng BeanPool. Maaari mo itong i-off sa <strong>Mga Setting</strong> ng Kamalig ng Kagamitan (ang <strong>…</strong> sa itaas).</p>
+        <h2>Mga Pahiram</h2>
+        <p>Inililista ng <strong>Mga Pahiram</strong> ang lahat ng iyong gamit na nakapahiram, o na may humiling na hiramin, na nauuna ang anumang lampas na sa takdang araw. I-tap ang isa para buksan ito.</p>
+        <h2>Saan ito iniingatan</h2>
+        <p>Iniingatan ang Kamalig ng Kagamitan sa iyong telepono (sa web app, sa browser na ito), na may pribadong kopya sa server ng iyong komunidad na ikaw lang ang makakabasa sa pamamagitan ng app. Tulad ng lahat sa server na iyon, mababasa rin ito ng operator nito. Maaari mong i-off ang kopya sa <strong>Mga Setting</strong> ng Kamalig ng Kagamitan, at aalisin ng <strong>Alisin ang aking data</strong> doon ang lahat ng nasa loob nito.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Pag-post ng Alok o Kahilingan</strong><span>Maglagay ng bagay na ibibigay o gagawin mo para sa iba, o bagay na hinahanap mo.</span></a></li>
+            <li><a href="your-shop.html"><strong>Iyong Tindahan</strong><span>Isang bintana sa harap ng sarili mong account, para sa mga Alok na pipiliin mo, sa ilalim ng isang pangalan.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Ang deal, hakbang-hakbang</strong><span>Mula paghingi hanggang sa mabayaran, para sa Alok at para sa Kahilingan, at pag-iwan ng review.</span></a></li>
+            <li><a href="my-deals.html"><strong>Kasunduan mo</strong><span>Isang lugar para sa bawat palitan kung saan ka kasali, bawat post mo, at mga nakaraang palitan.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Kapag nagkaproblema sa deal</strong><span>Pagkansela ng deal, at kung ano ang mangyayari kapag hindi kayo magkasundo.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

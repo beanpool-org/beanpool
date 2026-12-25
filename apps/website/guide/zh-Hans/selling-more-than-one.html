@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hans by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>出售多件 — BeanPool members' guide</title>
+    <meta name="description" content="为提供设定单件价格、说明你有多少件，并添加全部的总价。买家如何选择数量，以及交易开始、完成和取消时数量如何变化。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hans/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="出售多件 — BeanPool members' guide">
+    <meta property="og:description" content="为提供设定单件价格、说明你有多少件，并添加全部的总价。买家如何选择数量，以及交易开始、完成和取消时数量如何变化。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hans/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">市集</a></p>
+        <h1>出售多件</h1>
+        <p class="lede">为提供设定单件价格、说明你有多少件，并添加全部的总价。买家如何选择数量，以及交易开始、完成和取消时数量如何变化。</p>
+        <h2>何时使用</h2>
+        <p>一条帖子对应一笔交易的一个价格。对于一批相同的东西，例如 20 块太阳能板、几罐蜂蜜或番茄苗，请将“提供”按<strong>每个</strong>定价。它包含三项内容：</p>
+        <ul>
+            <li><strong>单价</strong>，</li>
+            <li><strong>你有多少个</strong>，以及</li>
+            <li>如果你愿意，还可以设置<strong>全部一起的价格</strong>。</li>
+        </ul>
+        <p>本页的示例是卖家 Rob：有 20 块太阳能板，每块 300 豆子，或全部 20 块共 5,500 豆子。</p>
+        <p>买家再选择要承接多少个。只有一个价格的帖子与以前完全一样。<strong>每个</strong>仅适用于“提供”：“需求”、出借的物品以及每周或每月的帖子都不能按<strong>每个</strong>定价。</p>
+        <h2>发布</h2>
+        <p>像平常一样开始发布（参见“发布提供或需求”），选择<strong>提供</strong>，然后选择<strong>每个</strong>作为单位，它紧跟在<strong>总额</strong>之后。会出现三个输入框：</p>
+        <ul>
+            <li><strong>单价：</strong>一个的价格。点按<strong>免费</strong>（在 Web 应用中输入 0）即可免费赠送。</li>
+            <li><strong>你有多少个？</strong>从 1 到 9,999 的整数。</li>
+            <li><strong>或全部一起的价格（可选）：</strong>所有物品合在一起的一个价格。留空则只能逐个出售。</li>
+        </ul>
+        <p>最后一个输入框下方的一行字会告诉你当前的情况：</p>
+        <ul>
+            <li>留空时：<strong>留空则只能逐个出售。</strong></li>
+            <li>价格合理，低于或等于逐个出售的合计：<strong>全部 20 个共 5,500 豆子。逐个买则合计 6,000。</strong></li>
+            <li>高于逐个购买的合计：<strong>逐个买，20 个合计 6,000 豆子。全部一起的价格不能更高。</strong> 在你调低之前，帖子会被拒绝。</li>
+        </ul>
+        <p>价格下方，应用会显示扣除 1.5% 市集费用后你收到的金额，包括单个和全部：<strong>1.5% 归社区。每个你将收到 295.50 豆子，或全部一起收到 5,417.50 豆子。</strong> 免费帖子没有全部一起的价格，而全部一起的价格只适用于 2 个或更多物品。</p>
+        <p>如果你已经把整个价格填作<strong>总额</strong>，然后再选择<strong>每个</strong>，那个数字会移到全部一起的输入框中，单价输入框则留空，供你填写。</p>
+        <p>表单其余部分与任何“提供”相同：至少一张照片、标签、地点以及谁可以看到。按<strong>每个</strong>定价的“提供”不提供<strong>可重复</strong>选项：数量取代了它，全部售出后帖子就会关闭。</p>
+        <h2>买家看到的内容</h2>
+        <p>在卡片上，这一行显示为<strong>每个 300 豆子 · 剩余 20 · 或全部 5,500</strong>。在小卡片上，价格位于该行末尾，显示为<strong>每个 300 🫘</strong>，标题下方显示<strong>剩余 20 · 或全部 5,500 🫘</strong>，图块上显示<strong>剩余 20</strong>。免费的显示为<strong>免费</strong>，下方显示<strong>剩余 20</strong>。在帖子本身，价格框会显示单价、剩余数量以及<strong>或全部 20 个共 5,500 豆子</strong>。</p>
+        <p>全部一起的价格只适用于恰好那么多个。只有在每一个都还在时才会显示：</p>
+        <ul>
+            <li>一旦有人单独承接了一个，它就不再显示，帖子显示<strong>剩余 19</strong>。全部 20 个的价格不适用于 19 个。</li>
+            <li>如果那笔交易被取消，20 个就会回来，全部一起的价格也会再次显示。</li>
+            <li>如果有些已经确定售出，请打开<strong>编辑帖子</strong>，为剩下的设置新价格。</li>
+        </ul>
+        <p>当没有剩余、但仍有交易在进行时，帖子显示<strong>暂时都被接下了</strong>。如果那笔交易被取消，它们就会回来。当没有剩余且所有交易都已完成时，帖子会以<strong>已售完</strong>关闭，就像任何售出的“提供”一样。</p>
+        <h2>承接一部分</h2>
+        <p>打开该“提供”并点按 <strong>🤝 接受提供</strong>。一个对话框会询问<strong>你想要几个？</strong></p>
+        <ul>
+            <li><strong>选择数量：</strong>使用 <strong>−</strong> 和 <strong>+</strong>，或输入数字。它是从 1 到剩余数量的整数，对话框会显示单价和剩余数量。</li>
+            <li><strong>全部 20 个共 5,500 豆子：</strong>仅在全部一起的价格有效时显示，并标明比逐个购买便宜多少（价格相同时不显示其他内容）。数量加到全部 20 个时，会自动为你选中这一项，这样在有 5,500 的价格时，就没有人会支付 6,000。</li>
+        </ul>
+        <p>在选项下方，对话框会显示你将支付多少以及这些豆子会怎样：<strong>3 × 300 = 900 豆子</strong>，然后是<strong>900 豆子现在进入托管。你释放后，Rob 将收到 886.50（1.5% 归社区）。</strong> 全部一起时：<strong>全部 20 个共 5,500 豆子</strong>，以及<strong>5,500 豆子现在进入托管。你释放后，Rob 将收到 5,417.50（1.5% 归社区）。</strong></p>
+        <p>点按<strong>确认</strong>。被托管的正是所显示的豆子数，并且在同一步中，这些物品会从数量中扣除，因此其他人无法再承接它们。不需要等待卖家同意，也无法先申请、之后再商定。与任何“提供”一样，你在同一条帖子上一次只能有一笔交易。</p>
+        <p>如果你查看期间有变化，对话框会告诉你，并显示帖子当前的样子。绝不会按你没有看到的金额托管任何豆子。你可能会看到：</p>
+        <ul>
+            <li><strong>现在只剩 2 个。请选择 2 个或更少。</strong></li>
+            <li><strong>已经全部被接下了。</strong></li>
+            <li><strong>刚刚有一个被接下了，所以全部一起的价格不再适用。剩下的仍可逐个接下。</strong></li>
+            <li><strong>你查看期间价格变了。请确认后再试一次。</strong></li>
+            <li><strong>请选择 1 或更大的整数。</strong></li>
+        </ul>
+        <h2>交易双方看到的内容</h2>
+        <p>买家的帖子显示<strong>✅ 你在 11 月 11 日承接了 3 个 · 900 豆子托管中</strong>（全部一起时为<strong>✅ 你在 11 月 11 日承接了全部 20 个 · 5,500 豆子托管中</strong>）。卖家会收到通知：<strong>Dana 承接了“太阳能板”的 3 个。900 豆子已托管。</strong></p>
+        <p>卖家的帖子显示<strong>剩余 17 · 为买家预留 3</strong>，在<strong>进行中的交易</strong>下，每笔交易一行：<strong>Dana · 3 个，托管 900 豆子 · 自 11 月 11 日</strong>，或 <strong>Dana · 全部 20 个，托管 5,500 豆子 · 自 11 月 11 日</strong>。在<strong>你的交易</strong>和聊天中，交易标题为 <strong>3 × 太阳能板</strong>或<strong>全部 20 × 太阳能板</strong>。</p>
+        <p>其余部分与“交易步骤详解”相同。完成工作或交付物品，买家在完成后点按<strong>释放豆子</strong>。按数量进行的交易支付的是已托管的金额：没有填写你收到多少个的输入框。如果实际交付的数量较少，你们任何一方都可以取消交易，由买家重新承接正确的数量。1.5% 的市集费用只从整笔交易中收取一次，并汇入你所在社区的公共资金池。</p>
+        <h2>数量如何变化</h2>
+        <p>数量从来不是钱，也从不改变任何余额。它随交易而变化：</p>
+        <ul>
+            <li><strong>买家的豆子进入托管：</strong>数量减去其承接的个数。</li>
+            <li><strong>交易被你们任何一方取消：</strong>这些物品会回来。已暂停的帖子仍保持暂停。</li>
+            <li><strong>交易被释放：</strong>它们已售出，不再计入数量。</li>
+            <li><strong>管理员处理出了问题的交易</strong>（参见“交易出现问题时”）：退款会把物品放回；释放或拆分则将其计为已售出。</li>
+        </ul>
+        <h2>修改</h2>
+        <p>打开你的帖子并点按<strong>编辑帖子</strong>。你会看到相同的输入框，数量一栏显示为<strong>你还剩多少个？</strong> 当买家预留了一些时，会有一行字说明：<strong>3 个现在已为买家预留，不计入这里。</strong> 请输入除这些之外你还剩多少个。</p>
+        <ul>
+            <li>交易进行期间，你可以修改数量和全部一起的价格。它们是你的库存，每笔交易都保留成交时的数字。</li>
+            <li>与任何“提供”一样，交易进行期间你不能修改单价。请先谢绝或取消该交易。</li>
+            <li>全部一起的价格只针对一个数字，即你保存它时的数量。如果之后买家承接了一些，导致它不再适用，它的输入框会以空白打开，并附上一行字，例如<strong>你为全部设置的价格是针对 20 个的。现在剩 17 个，所以没有显示。请为剩下的 17 个设置价格，或留空。</strong> 如果留空，当那些交易被取消时，它会自动恢复。你现在设置的价格针对的是你保存时的数量。</li>
+            <li>如果你编辑期间有买家承接了一些，保存会停止并显示<strong>你编辑期间有人接下了一些。现在剩 17 个。请核对数量后重新保存。</strong> 这次保存的内容都不会保留。</li>
+            <li>数量为 0 会被拒绝：<strong>要停止出售，请暂停或移除这条刊登信息。</strong> 你可以像任何“提供”一样使用<strong>暂停提供</strong>。</li>
+            <li>当某笔交易的豆子处于托管中时，你不能删除该帖子。应用会提示你；请先完成或取消该交易。</li>
+        </ul>
+        <h2>在全球社区中</h2>
+        <p>按“每个”定价的帖子在全球社区中的副本只显示单价，例如<strong>在 Byron：每个 300 豆子</strong>。它不显示数量，也不显示全部一起的价格，因为这些在本地社区里每时每刻都在变化。与任何副本一样，没有人能在那里承接它。想购买的人需要申请加入你的社区。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>发布提供或需求</strong><span>发布你愿意为他人提供或去做的事，或者你正在寻找的东西。</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>交易步骤详解</strong><span>从发起询问到完成付款，针对提供与需求的流程，以及留下评价。</span></a></li>
+            <li><a href="my-deals.html"><strong>你的交易</strong><span>集中管理你参与的每一笔交易、发布的每一条信息以及过去的交易历史。</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>交易出现问题时</strong><span>取消交易，以及双方无法达成一致时该如何处理。</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>浏览市集</strong><span>通过搜索、分类筛选和距离范围查找提供与需求。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

@@ -43,12 +43,7 @@ export const CATALOG_DIRS = Object.freeze(['apps/native/words', 'apps/pwa/words'
  * Deliberate exceptions: a problem's key (`<lang>/<section>/<slug>.md: **<English bold>**`, or `: "<English title>"`
  * for a page name), with why in a comment above it. Empty to start (16 Nov 2026): every label follows the app.
  */
-export const LABEL_EXCEPTIONS = Object.freeze([
-    // The web app's sign-in button says "Apple" in every language (apps/pwa/src/lib/web-join.ts, PROVIDER_LABELS: a
-    // company's name, in no catalog). The only catalog "Apple" is a Market tag, the fruit ("Apple\u0004tag": Apfel,
-    // Pomme, Manzana…), which would send the reader looking for a button called "Apfel" (words round, 26 Dec 2026).
-    ...GUIDE_LANGS.map(lang => `${lang}/getting-started/web-app.md: **Apple**`),
-]);
+export const LABEL_EXCEPTIONS = Object.freeze([]);
 
 const CONTEXT_SEPARATOR = '\u0004';
 /**

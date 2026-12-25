@@ -4,7 +4,7 @@ title: Grup
 summary: Grupmu dan obrolannya, berbicara di dalamnya, membuat grup, mengundang orang, bergabung dengan undangan, dan pemungutan suara internal grup.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Grup dan obrolanmu. Buat grup, undang orang, atau buka untuk berbincang dan memilih bersama.
-source-hash: 7669768827172c66
+source-hash: 93d0257be9c09b36
 ---
 
 ## Apa itu grup
@@ -20,6 +20,7 @@ Ketuk **Obrolan**, lalu **Grup**. Setiap grup tempat kamu bergabung tercantum di
 - Angka pada **Grup** di bagian atas menjumlahkan pesan yang belum dibaca, kecuali dalam obrolan yang telah kamu bisukan.
 - Ketuk grup untuk membuka obrolannya. Tindakan itu menandainya telah dibaca.
 - Tarik daftar ke bawah untuk menyegarkannya.
+- Di ponsel, grup yang kamu ikuti di komunitas lain yang kamu ikuti di ponsel itu juga tercantum di sini, masing-masing dengan nama komunitasnya di bawah nama grup. Ketuk salah satunya untuk membaca dan menulis di dalamnya: ponselmu tetap di tempatnya, dan apa yang kamu tulis dikirim ke komunitas tersebut. Foto dan pesan suaranya juga dapat dilihat dan didengar di sana. Untuk mengirimnya, mengundang orang, atau membuka halaman grup, ketuk **⋮**, lalu **Buka Riverside ›** (dengan nama komunitas tersebut). Untuk keluar dari grup, ketuk **⋮**, lalu **Keluar dari Grup**. Obrolan acara yang dapat kamu baca di sana juga tercantum: lihat "Obrolan acara". Proyek dan usaha komunitas itu tidak ada dalam daftar ini.
 
 Di ponsel, **Sarana Bersama** menampilkan **Milikmu** di bagian atas **Grup**: usaha dan proyek yang kamu kelola lebih dulu (dengan tombol **Kelola** untuk menjalankannya), lalu grup tempat kamu bergabung, yang membuka obrolan yang sama.
 
@@ -78,7 +79,7 @@ Obrolan grup bekerja persis seperti obrolan dengan satu orang. Ketuk pesan dan t
 - **Beri reaksi** membuka tujuh emoji. Satu untuk setiap orang; ketuk lagi untuk membatalkannya. Reaksi muncul sebagai lencana di bawah pesan.
 - **Edit**, pada pesanmu sendiri, selama 15 menit. Pesan tersebut kemudian menampilkan **diedit**. Foto tidak dapat diedit.
 - **Hapus**, pada pesanmu sendiri, kapan saja. Aplikasi menanyakan **Hapus untuk semua orang?** sekali, dan pesan tersebut kemudian bertuliskan **Pesan ini telah dihapus** bagi semua orang di grup.
-- **Hapus**, untuk koordinator, pada pesan orang lain mana pun. Aplikasi menanyakannya sekali, dan pesan tersebut kemudian bertuliskan **Dihapus oleh pengelola**. Pesanmu sendiri adalah **Hapus**, bukan penghapusan oleh koordinator.
+- **Hapus**, untuk koordinator, pada pesan orang lain mana pun. Aplikasi menanyakannya sekali, dan pesan tersebut kemudian bertuliskan **Dihapus oleh pengelola**. Untuk pesanmu sendiri, tombolnya adalah **Hapus** (menghapus pesanmu sendiri), bukan **Hapus** (penghapusan oleh koordinator).
 - **Laporkan** (sebuah bendera), pada pesan orang lain. Pilih alasan, tambahkan beberapa kata jika mau, lalu ketuk **Kirim laporan**. Moderator komunitasmu menerima satu pesan itu saja, beserta fotonya jika ada, dan siapa pengirimnya, tanpa isi obrolan lainnya. Lihat "Melaporkan masalah".
 
 Dua pesan atau lebih berturut-turut yang dihapus penulisnya ditampilkan sebagai satu baris, seperti **3 pesan telah dihapus**. Dua atau lebih yang dihapus koordinator ditampilkan sebagai **3 pesan dihapus oleh pengelola**.

@@ -4,7 +4,7 @@ title: Wilayahmu
 summary: Perkiraan wilayah yang digunakan komunitas global untuk menampilkan kiriman terdekat, dan cara mengubah atau menghapusnya.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: Perkiraan lokasi untuk menampilkan kiriman di dekatmu. Ubah atau hapus di sini; bukan alamat tepatmu.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## Apa itu wilayahmu
@@ -19,6 +19,7 @@ Komunitasmu yang lain tidak memintanya. Komunitas yang servernya disiapkan untuk
 
 - Buka Pengaturan: ketuk tombol penggeser di kanan atas layar (pada layar komputer yang lebar, roda gigi di bilah sisi kiri).
 - Di bawah **PENGATURAN APLIKASI**, ketuk **Wilayahmu**. Di ponsel letaknya tepat di bawah **Lokasi**.
+- Kamu juga dapat membukanya dari **Orang** → **Komunitas** saat belum ada wilayah yang diatur, dengan mengetuk **Atur wilayah Anda**.
 
 Tertulis **Radius sekitar 10 km dari** dan kota yang kamu ketik, atau dua angka koordinat jika kamu menggunakan lokasimu, atau **Belum diatur**. Nama kota hanya disimpan di ponsel atau di browser tempat kamu mengetiknya, jadi di tempat lain kamu melihat dua angka tersebut. Jika aplikasi tidak dapat menjangkau komunitas, baris tersebut bertuliskan **Tidak dapat memeriksa saat ini**.
 
@@ -36,7 +37,7 @@ Ketika wilayahmu berubah, ponselmu menukar listing yang disimpannya dengan listi
 
 - Di **Wilayahmu**, ketuk **Hapus**. Tombol itu hanya ada saat kamu memiliki wilayah yang diatur.
 
-Tanpa wilayah, kamu tetap menggunakan komunitas global seperti sebelumnya. Ponselmu menyimpan 100 listing terbaru dari mana saja alih-alih yang ada di dekatmu, dan sebuah baris di atas Pasar bertuliskan **Anda melihat listing terbaru di seluruh dunia. Atur wilayahmu untuk melihat apa yang ada di dekatmu.** Ketuk baris tersebut untuk mengaturnya. Di aplikasi web, Pasar dan Peta menampilkan listing terbaru dari mana saja: lihat "Menemukan berbagai hal di dekatmu".
+Tanpa wilayah, kamu tetap menggunakan komunitas global seperti sebelumnya. Ponselmu menyimpan 100 listing terbaru dari mana saja alih-alih yang ada di dekatmu, dan sebuah baris di atas Pasar bertuliskan **Anda melihat listing terbaru di seluruh dunia. Atur wilayahmu untuk melihat apa yang ada di dekatmu.** Ketuk baris tersebut untuk mengaturnya. Di aplikasi web, Pasar dan Peta menampilkan listing terbaru dari mana saja: lihat "Menemukan hal di dekatmu".
 
 ## Siapa melihat apa
 

@@ -3,7 +3,7 @@ slug: leaving-or-deleting
 title: Keluar atau menghapus akun
 summary: Keluar dari ponsel ini, atau hapus akunmu secara permanen, dan apa yang terjadi pada kacangmu.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: 4042db711bf5b10d
+source-hash: e973cebb2a5a92e7
 ---
 
 ## Dua pilihan
@@ -23,9 +23,9 @@ Pergi untuk sementara waktu? Mode Liburan mungkin adalah yang kamu inginkan. Lih
 
 Di aplikasi web, ketuk **Keluar (Hanya Perangkat)**, lalu **Konfirmasi Keluar**. Tidak ada kata **WIPE** yang perlu diketik dan tidak ada langkah kunci layar.
 
-Akunmu dan setiap komunitas yang kamu simpan akan dihapus dari ponsel ini. Begitu juga tautan ke Instagram atau TikTok yang kamu buat untuk kanalmu, serta kategori yang kamu beri bintang di bawah **Untuk Anda**. Di aplikasi ponsel, komunitasmu menyimpan kategori-kategori tersebut bersama akunmu, jadi kategori itu akan kembali saat kamu kembali. Daftar blokirmu tetap berada di ponsel, disimpan untuk akunmu: kembali dengan akun yang sama dan pemblokiranmu masih ada. Akun lain di ponsel ini tidak mendapatkannya. Di aplikasi web, komunitasmu menyimpan pemblokiranmu bersama akunmu: masuk lagi di browser mana pun, dan daftar itu kembali. Tidak ada informasi tentang pemblokiran tersebut yang tersisa di komputer. **Tanpa 12 katamu kamu tidak dapat masuk kembali.** Pastikan kamu memilikinya terlebih dahulu.
+Akunmu dan setiap komunitas yang kamu simpan akan dihapus dari ponsel ini. Begitu juga tautan ke Instagram atau TikTok yang kamu buat untuk kanalmu, serta apa yang kamu beri bintang di bawah **Untuk Anda**. Di aplikasi ponsel, komunitasmu menyimpan bintang-bintangmu bersama akunmu, jadi bintang itu akan kembali saat kamu kembali. Daftar blokirmu tetap berada di ponsel, disimpan untuk akunmu: kembali dengan akun yang sama dan pemblokiranmu masih ada. Akun lain di ponsel ini tidak mendapatkannya. Di aplikasi web, komunitasmu menyimpan pemblokiranmu bersama akunmu: masuk lagi di browser mana pun, dan daftar itu kembali. Tidak ada informasi tentang pemblokiran tersebut yang tersisa di komputer. **Tanpa 12 katamu kamu tidak dapat masuk kembali.** Pastikan kamu memilikinya terlebih dahulu.
 
-Ponsel yang dipulihkan dengan akun masuk mungkin tidak memiliki 12 kata. Pengaturan menyatakan hal itu. Di sana, **tanpa akun masuk yang terhubung kamu tidak dapat masuk kembali.** Aplikasi menyatakan hal itu sebelum kamu keluar, dan **Periksa Perlindungan Akun terlebih dahulu** membawamu ke sana. Jika kamu telah mencatat kata-kata tersebut, tambahkan kata-kata itu ke ponsel terlebih dahulu (lihat "12 kata Anda").
+Ponsel yang dipulihkan dengan akun masuk mungkin tidak memiliki 12 kata. Pengaturan menyatakan hal itu. Di sana, **tanpa akun masuk yang terhubung kamu tidak dapat masuk kembali.** Aplikasi menyatakan hal itu sebelum kamu keluar, dan **Periksa Perlindungan Akun terlebih dahulu** membawamu ke sana. Jika kamu telah mencatat kata-kata tersebut, tambahkan kata-kata itu ke ponsel terlebih dahulu (lihat "12 katamu").
 
 ## Menghapus akunmu
 
@@ -41,13 +41,15 @@ Tindakan ini tidak dapat dibatalkan, bahkan dengan 12 katamu.
 - Kamu tidak dapat menghapus akun saat kamu memiliki kesepakatan yang sedang berlangsung. Selesaikan atau batalkan terlebih dahulu.
 - Jika kamu memegang kacang, kacang tersebut akan diserahkan ke Sarana Bersama.
 - Jika saldomu di bawah nol, Sarana Bersama akan menutupi hutang tersebut.
-- Jika admin telah mengonfirmasimu dan kamu berhutang Kacang, daftar nama admin menyimpan catatan mengenai jumlah hutangmu selama 3 tahun, dan tidak ada yang dapat dikonfirmasi terhadap entri tersebut sampai hutang diselesaikan. Lihat "Apa yang dapat dilihat oleh admin".
+- Jika admin telah mengonfirmasimu dan kamu berhutang Kacang, daftar nama admin menyimpan catatan mengenai jumlah hutangmu selama 3 tahun, dan tidak ada yang dapat dikonfirmasi terhadap entri tersebut sampai hutang diselesaikan. Lihat "Yang bisa dilihat admin".
 - Profilmu menjadi "Deleted Member".
 - Postinganmu diturunkan, dan kata-kata, foto, serta lokasinya dihapus, juga dari postingan yang telah selesai atau telah diturunkan sebelumnya. Kesepakatan yang dibuat pada postingan tersebut masih muncul, sebagai "Postingan Dihapus".
-- Setiap pesan yang kamu tulis akan terbaca **Pesan ini telah dihapus**: dalam obrolan dengan seseorang, obrolan grup, obrolan acara, serta diskusi proyek dan usaha. Foto yang kamu kirimkan akan dihapus. Pesan orang lain tetap seperti semula, sehingga percakapan tetap dapat dipahami. Ini tidak dapat menjangkau salinan yang disimpan seseorang, tangkapan layar, atau cadangan server yang dibuat sebelum kamu menghapus akun (lihat "Yang bertahan untuk sementara waktu" di bawah). Aplikasi orang lain juga mengosongkan pesan-pesan lamamu yang telah tersimpan di perangkat mereka, dan menghapus foto-fotomu yang telah mereka buka, pada saat sinkronisasi berikutnya. Versi aplikasi yang lebih lama mungkin tetap menyimpan pesan-pesan lama tersebut, seperti halnya tangkapan layar atau cadangan.
+- Setiap pesan yang kamu tulis akan terbaca **Pesan ini telah dihapus**: dalam obrolan dengan seseorang, obrolan grup, obrolan acara, serta diskusi proyek dan usaha. Foto yang kamu kirimkan akan dihapus. Pesan orang lain tetap seperti semula, sehingga percakapan tetap dapat dipahami. Ini tidak dapat menjangkau salinan yang disimpan seseorang, tangkapan layar, pesan yang dilaporkan seseorang, atau cadangan server yang dibuat sebelum kamu menghapus akun (lihat "Yang bertahan untuk sementara waktu" di bawah). Aplikasi orang lain juga mengosongkan pesan-pesan lamamu yang telah tersimpan di perangkat mereka, dan menghapus foto-fotomu yang telah mereka buka, pada saat sinkronisasi berikutnya. Versi aplikasi yang lebih lama mungkin tetap menyimpan pesan-pesan lama tersebut, seperti halnya tangkapan layar atau cadangan.
+- Jika kamu membalas kasus pada pemungutan suara untuk mengeluarkanmu, balasanmu dihapus, baik pemungutan suaranya masih terbuka maupun sudah ditutup. Pemungutan suara dan kasusnya tetap ada.
 - Acara yang kamu adakan dibatalkan dan dihapus dengan cara yang sama. Orang yang berencana hadir masih dapat membaca sisa obrolan acara tersebut hingga 30 hari setelah acara.
 - Jajak pendapat yang kamu ajukan ditutup. Jajak pendapat tetap menyimpan pertanyaan dan suaranya.
 - Daftar blokir yang disimpan komunitasmu untukmu juga ikut dihapus.
+- Salinan terkunci daftar kontak pribadimu yang disimpan komunitasmu dihapus, begitu juga salinan lama yang disimpan setelah penggantian kunci. Ponselmu dan komunitasmu yang lain tetap menyimpan salinan mereka. Lihat "Kontak pribadimu".
 - Jika kamu membantu menjalankan proyek atau mengelola usaha, kamu berhenti menjadi salah satu kolaborator atau pengurusnya. Jika kamu adalah pemimpin proyek atau pengurus utama usaha, orang yang telah berada di sana paling lama akan mengambil alih. Jika kamu adalah satu-satunya pengelola, proyek atau usaha tersebut akan dijeda. Kacang yang dimilikinya tetap bersamanya.
 - Ini hanya menghapus akunmu di komunitas yang sedang kamu gunakan. Akunmu di komunitas lain tetap ada.
 - Komunitasmu tidak akan pernah dapat memulihkan akun tersebut. Untuk kembali, bergabunglah lagi dengan undangan baru. Komunitas global tidak menerima undangan: untuk kembali ke sana, bergabunglah kembali sebagai akun baru, dengan 12 kata baru atau akun masuk baru, dari ponsel atau browser yang tidak menyimpan akun ini. Komunitas global menolak akun yang dihapus untuk selamanya, dan ponsel yang masih berada di komunitas lain tetap menyimpannya. Pada ponsel semacam itu aplikasi menampilkan **Keanggotaan akun ini di komunitas global telah ditutup, jadi tidak bisa bergabung lagi.** dan berhenti menawarkan jalan masuk untuk akun tersebut. Kalimat yang sama muncul untuk anggota yang dikeluarkan oleh komunitas.
@@ -56,8 +58,9 @@ Jika kamu menjalankan server komunitasmu dan kamu adalah satu-satunya pemiliknya
 
 ### Yang bertahan untuk sementara waktu
 
-Server komunitasmu menghapus semua hal di atas secara seketika. Server juga menghapus nama dan kuncimu dari lognya. Beberapa salinan masih bertahan untuk sementara waktu:
+Server komunitasmu menghapus semua hal di atas secara seketika, kecuali pesan yang dilaporkan seseorang. Server juga menghapus nama dan kuncimu dari lognya. Beberapa salinan masih bertahan untuk sementara waktu:
 
+- **Pesan yang dilaporkan seseorang.** Jika seseorang melaporkan pesan langsungmu, laporan itu menyimpannya: pesan yang masih tersegel, tanda tangannya, dan kata-katanya sebagaimana dibaca oleh pelapor. Pesan itu tetap bersama laporan setelah akunmu hilang, dan laporan tidak dihapus berdasarkan batas waktu.
 - **Server siaga.** Jika komunitasmu memiliki salinan siaga dari servernya, server siaga menghapusnya pada penyalinan berikutnya.
 - **Snapshot.** Server menyimpan salinan dirinya sendiri dari setiap hari, untuk membatalkan kesalahan. Setiap salinan masih menyimpan akunmu seperti sediakala sampai salinan tersebut dihapus. Itu terjadi setelah satu minggu dengan pengaturan biasa, dan tidak pernah lebih dari 14 hari.
 - **Cadangan.** Cadangan yang diunduh oleh pemilik server sebelum kamu menghapus akun menyimpan semuanya sampai mereka menghapusnya. Server tidak dapat menjangkaunya.
@@ -73,11 +76,11 @@ Server komunitasmu menghapus semua hal di atas secara seketika. Server juga meng
 - Komunitas yang tidak dapat dijangkau oleh aplikasi tetap dihitung sebagai komunitas tempat kamu masih bergabung, sehingga koneksi yang buruk tidak akan pernah menghilangkan kuncimu.
 - **Jika ini adalah komunitas terakhir di ponsel ini tempat kamu menjadi anggota,** kunci dan 12 katamu juga akan hilang dari ponsel, seperti saat kamu keluar. Catat 12 katamu terlebih dahulu: kata-kata itu membuatmu bisa masuk kembali ke komunitas mana pun yang tidak terdaftar di ponsel ini.
 - **Jika brankas kunci BeanPool menyimpan salinan kuncimu,** dari akun masuk yang kamu hubungkan, aplikasi akan menghapusnya terlebih dahulu, saat kuncimu masih ada di ponsel. Hanya kuncimu yang dapat menghapusnya, jadi setelah itu tidak ada yang bisa. Brankas menghapusnya seketika, dan dari cadangannya dalam waktu 30 hari.
-- Jika brankas tidak mengonfirmasinya, aplikasi akan memberitahukan hal itu, dan kuncimu tetap berada di ponsel untuk saat ini. Ketuk **Coba lagi**, atau **Tetap Hapus**: kuncimu keluar dari ponsel dan salinan di brankas tetap ada, terkunci pada akun masukmu. Untuk menghapusnya nanti, kamu memerlukan kuncimu kembali, dengan 12 katamu atau akun masuk itu, dan komunitas tempat kamu berada, untuk mengetuk **Putuskan sambungan** di **Perlindungan Akun**.
+- Jika brankas tidak mengonfirmasinya, aplikasi akan memberitahukan hal itu, dan kuncimu tetap berada di ponsel untuk saat ini. Ketuk **Coba Lagi**, atau **Tetap Hapus**: kuncimu keluar dari ponsel dan salinan di brankas tetap ada, terkunci pada akun masukmu. Untuk menghapusnya nanti, kamu memerlukan kuncimu kembali, dengan 12 katamu atau akun masuk itu, dan komunitas tempat kamu masih terdaftar: di **Perlindungan Akun**, buka **Tempat akunmu bisa dipulihkan** dan ketuk **Hapus** di sampingnya.
 - Untuk menghapus BeanPool sepenuhnya dari ponsel, gunakan **Keluar (Hanya Perangkat)**.
 - Jika komunitas menolak penghapusan, atau tidak merespons dalam waktu 20 detik, tidak ada yang berubah di ponsel. Aplikasi menyatakan hal itu, dan kamu dapat mencoba lagi.
 
-Aplikasi web menyimpan kuncimu di browser untuk alamat web setiap komunitas, dan menghapus akun hanya akan menghilangkannya untuk alamat tersebut saja. Aplikasi ponsel dan alamat web komunitas lain tetap menyimpan salinannya masing-masing. Jika kamu mengarahkan aplikasi web ke komunitas lain di bawah **Tingkat Lanjut / Subsistem**, dan komunitas yang memiliki alamat web tersebut masih memiliki akunmu, kuncinya tetap ada dan aplikasi web akan kembali ke komunitas tersebut. Jika aplikasi ponsel menempatkan salinan kuncimu di brankas kunci BeanPool, menghapus di aplikasi web tidak akan menghapusnya: hapus di aplikasi ponsel terlebih dahulu, dengan **Putuskan sambungan** di **Perlindungan Akun**.
+Aplikasi web menyimpan kuncimu di browser untuk alamat web setiap komunitas, dan menghapus akun hanya akan menghilangkannya untuk alamat tersebut saja. Aplikasi ponsel dan alamat web komunitas lain tetap menyimpan salinannya masing-masing. Jika kamu mengarahkan aplikasi web ke komunitas lain di bawah **Tingkat Lanjut / Subsistem**, dan komunitas yang memiliki alamat web tersebut masih memiliki akunmu, kuncinya tetap ada dan aplikasi web akan kembali ke komunitas tersebut. Jika aplikasi ponsel menempatkan salinan kuncimu di brankas kunci BeanPool, menghapus di aplikasi web tidak akan menghapusnya: hapus di aplikasi ponsel terlebih dahulu: di **Perlindungan Akun**, buka **Tempat akunmu bisa dipulihkan** dan ketuk **Hapus** di sampingnya.
 
 ### Jika komunitas tidak mengenalimu
 
@@ -98,5 +101,6 @@ Ketika komunitas mengeluarkan seorang anggota, komunitas menyimpan profil mereka
 
 - Nama, foto, bio, rincian kontak, teman, dan salinan pemulihan akun masukmu akan dihapus, begitu juga kata-kata, foto, dan lokasi dari postinganmu, kecuali jajak pendapatmu.
 - Setiap pesan yang kamu tulis akan terbaca **Pesan ini telah dihapus**, dan foto yang kamu kirimkan akan dihapus.
+- Jika kamu membalas kasus pada pemungutan suara tentang dirimu, balasanmu dihapus. Pemungutan suara dan kasusnya tetap ada.
 - Setelah itu, komunitasmu tidak dapat melakukan pemungutan suara untuk mengembalikan akun tersebut. Untuk kembali, bergabunglah lagi dengan undangan baru. Komunitas global tidak menerima undangan, dan akun masuk yang telah dikeluarkannya tidak dapat bergabung lagi.
 - Jika kesepakatanmu masih berlangsung, anggota lain atau admin harus menyelesaikannya terlebih dahulu.

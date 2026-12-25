@@ -11,7 +11,7 @@
  * phone sends. utils/__tests__/events-words-render.test.ts and shared-sentences-words.test.ts hold each to the throw in
  * db.ts it stands for.
  */
-import { LOST_ANSWER_TITLE, LOST_ANSWER_WORDS, t, word, type WordKey } from '@beanpool/core';
+import { LOST_ANSWER_TITLE_WORDS, LOST_ANSWER_WORDS, t, word, type WordKey } from '@beanpool/core';
 import { chatLineWords } from '../utils/chat-line-words';
 
 const FIXED: Readonly<Record<string, WordKey>> = {
@@ -137,14 +137,14 @@ export function paymentFailedWords(e: unknown, fallback: string): string {
 
 /**
  * The title over a failed write's line in an alert: `failed` ("Not removed", "Redemption Failed", "Couldn't join", "Pledge
- * Failed", "Sweep failed") over a line that says it didn't happen or why, and core's LOST_ANSWER_TITLE ("No answer") over a
- * lost answer's line, which says the community may have done it (a friend's removal, an invite's redeem, a payment with no
- * id): a title never says nothing happened above a line that says it may have. Read from the line as shown (each a t()'d
- * sentence of core's or this file's), so every alert that shows one of them gets it, whichever error brought it.
+ * Failed", "Sweep failed") over a line that says it didn't happen or why, and core's LOST_ANSWER_TITLE_WORDS ("No answer")
+ * over a lost answer's line, which says the community may have done it (a friend's removal, an invite's redeem, a payment
+ * with no id): a title never says nothing happened above a line that says it may have. Read from the line as shown (each a
+ * t()'d sentence of core's or this file's), so every alert that shows one of them gets it, whichever error brought it.
  */
 export function failedTitle(line: string, failed: string): string {
     const lost = [t(LOST_ANSWER_WORDS.friendRemoval), t(LOST_ANSWER_WORDS.join), t(PAY_UNANSWERED_WORDS.line)];
-    return lost.includes(line) ? t(LOST_ANSWER_TITLE) : failed;
+    return lost.includes(line) ? t(LOST_ANSWER_TITLE_WORDS.title) : failed;
 }
 
 /** One of db.ts's sentences in the member's language; a node's own words, or anything else, exactly as given. */

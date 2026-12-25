@@ -27,4 +27,6 @@ export const LOST_ANSWER_WORDS = {
  * ("Not removed", "Redemption Failed", "Pledge Failed") over a line that says it may have gone through. The same words as a
  * bill's lost answer (bills.ts inviteBillAfter). The web shows these lines with no title.
  */
-export const LOST_ANSWER_TITLE = word('No answer');
+export const LOST_ANSWER_TITLE_WORDS = {
+    title: word('No answer'),
+} as const;

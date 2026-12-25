@@ -36,10 +36,6 @@
  * never the row's words), and the message the admin page sends (metadata DM_FROM_ADMINS_KEY), shown marked as from the
  * community's admins and readable by the server.
  *
- * Old chat, read-only (conversion code, log row OLDCHAT, remove after 12 Dec 2026; the block "Old chat" at the end of this file):
- * a line from before 1.4.0 is shown again, its words opened as they were then, marked old (DmLineView.old) and under one
- * label in both apps, never answered, quoted, edited or reacted to.
- *
  * Not covered, by design: the node can still withhold or delay a line, and put an edit's earlier words back (an edit keeps
  * its line's id, and both versions are the sender's own, each signed).
  */
@@ -51,7 +47,6 @@ import { bytesToHex, concatBytes, hexToBytes, randomBytes, utf8ToBytes } from '@
 import { Buffer } from 'buffer';
 import { toEd25519Seed } from './ed25519-key.js';
 import { readVoicePart, voicePartBytes, voiceSealedTooBig, VoiceRefusedError, VOICE_PART, type VoiceInput, type VoicePart } from './voice.js';
-import { word } from './words.js';
 
 /** The nonce column's prefix for every encrypted line. */
 export const DM_NONCE_PREFIX = 'x25519-xc20p-v2:';
@@ -616,11 +611,6 @@ export interface DmLineView {
     format: 4 | null;
     after: string | null;
     mark: DmLineMark;
-    /**
-     * A line from before 1.4.0 whose words opened as they did then, in its named author's bubble, shown read-only under
-     * DM_OLD_LINES_WORDS.label (dmLineIsOld; conversion code, log row OLDCHAT, remove after 12 Dec 2026). Absent on every other line.
-     */
-    old?: true;
 }
 
 function decodeReadable(ciphertext: string): string | null {
@@ -654,9 +644,6 @@ export function checkDmThread(lines: readonly DmThreadLine[], keys: DmKeys | nul
     const former = keys ? formerPeers.filter((k) => !!k && k !== keys.peerEdPubHex) : [];
     const position = new Map<string, number>();
     lines.forEach((l, i) => { if (!position.has(l.id)) position.set(l.id, i); });
-    // Old chat: conversion code, log row OLDCHAT, remove after 12 Dec 2026. `oldSealings`: each shown old line's nonce.
-    const oldCaches = new Map<string, KeyCache>();
-    const oldSealings = new Set<string>();
 
     lines.forEach((l, i) => {
         if (views.has(l.id)) return;
@@ -696,19 +683,6 @@ export function checkDmThread(lines: readonly DmThreadLine[], keys: DmKeys | nul
             }
         }
         if (!opened) {
-            // Old chat (conversion code, log row OLDCHAT, remove after 12 Dec 2026): a line from before 1.4.0, opened as it was then,
-            // unless the line it says it was written after is newer than the cutover (then it was written after it too).
-            const old = keys && myPubHex ? openOldLineOfThread(l, keys, conversationId, myPubHex, former, oldCaches) : null;
-            const afterAt = old?.after ? position.get(old.after) : undefined;
-            // One sealing, one line: a later line with a shown old line's nonce is a copy the node stored again (format 2
-            // binds no message id, so a copy opens), hidden; the line shown first holds the words.
-            const sealing = old ? bytesToHex(nonceBytes(l.nonce as string)) : '';
-            if (old && !oldSealings.has(sealing) && (afterAt === undefined || dmLineHasOldShape(lines[afterAt]))) {
-                oldSealings.add(sealing);
-                const oldMark: DmLineMark = old.moved ? 'moved' : afterAt !== undefined && afterAt > i ? 'out-of-order' : null;
-                views.set(l.id, { text: old.text, format: null, after: old.after, mark: oldMark, old: true });
-                return;
-            }
             views.set(l.id, { text: null, format: null, after: null, mark: 'not-verified' });
             return;
         }
@@ -803,274 +777,3 @@ export function dmLineMarkText(mark: DmLineMark | undefined): string | null {
         default: return null;
     }
 }
-
-// ─── Old chat, read-only ─────────────────────────────────────────────────────────────────────────────────────────────
-// conversion code, log row OLDCHAT, remove after 12 Dec 2026
-//
-// Marty, 12 Nov 2026, after the 1.4.0 live run: bring back members' chat from before 1.4.0, the same on the phone and the
-// web, read-only. Nothing was deleted at the cutover: every line is still on every node, in the formats 1.2.x and 1.3.x
-// apps wrote, which 1.4.0 doesn't open (format 4 only), so each reads as DM_LINE_NOT_VERIFIED_TEXT. The key and the
-// cipher never changed, so each still opens as it did then: format 3 (the associated data 'beanpool-dm-line/3' names the
-// conversation, the sender, the message id, the part and a reply's answered id; the sealed bytes are framed [3][length of
-// after][after][words]), else format 2 (the associated data is the conversation id alone; the sealed bytes are the words).
-//
-// A line is old only if it is NOT in format 4's form AND the node's time for it is before DM_OLD_LINE_CUTOFF, the 1.4.0
-// deploy. Anything else without a valid signature stays hidden exactly as before: a format-4 line that doesn't verify,
-// whatever time it carries, and an old-format line from after the cutover (a 1.4.0 node refuses one: engine/messaging.ts).
-// The node chooses the time, so it can always make an old line new (it is hidden then, as the node could already withhold
-// it); it cannot make a new line old: a forged line in format 4's form is never old, and an old-format line the node can't
-// write (it holds no key) and the apps no longer send. Only the other person, who shares the key, could seal one in format
-// 3 naming you, and only a node that took it in for them could store it: format 3's own hole (no signature), the reason
-// format 4 came, which the label says. One check catches a careless one: a line whose sealed "after" names a line newer
-// than the cutover was written after it, so it is hidden as a forgery. Format 2 binds only the conversation, so the node
-// could store one again under another id: a later line with a shown old line's nonce is hidden as that copy. It could also
-// name the other of the two as a format-2 line's author, which 1.2.36 marked on each such line ("can't confirm who wrote
-// it", a mark 1.4.0 removed); here the run's one label says no old line was signed.
-//
-// Shown: a sealed line that opens, in its named author's bubble (with the mark a moved or reordered line had before), under
-// DM_OLD_LINES_WORDS.label once above its run (dmOldLineRunStarts); neither app answers, quotes, edits or reacts to one
-// (dmLineIsOld). Its photo and its listing card open as part of it (openDmOldLinePart, below).
-//
-// NOT shown: a readable row (plaintext-v1, 00000) stays the hidden line it is today, whatever its time. The node holds no
-// key, but it can write a readable row in anyone's name dated whenever it likes, so nothing can show one is old: shown, a
-// row written today and dated last month would pass as an old line, which the rule above refuses (and the apps' tests pin
-// that such a row never shows its words: MessagesPage.dm-lines.test.tsx, "a row in Ben's name that isn't an encrypted line").
-
-/** The 1.4.0 deploy: a line the node dates before this, not in format 4's form, is from before every message was signed. */
-export const DM_OLD_LINE_CUTOFF = '2026-11-11T19:16:00.000Z';
-const DM_OLD_LINE_CUTOFF_MS = Date.UTC(2026, 10, 11, 19, 16, 0, 0);
-
-/** The one label above a run of old lines, in both apps: t(DM_OLD_LINES_WORDS.label) where it is shown. */
-export const DM_OLD_LINES_WORDS = {
-    label: word('Older messages from before 12 November 2026. They were sent before BeanPool signed every message.'),
-} as const;
-
-/** The first word of format 3's associated data, as 1.2.x and 1.3.x apps sealed it. */
-const DM_OLD_FORMAT3_AAD_TAG = 'beanpool-dm-line/3';
-
-/**
- * A time as the node stores one (strftime('%Y-%m-%dT%H:%M:%fZ') or Date.toISOString(); a first-release row may carry
- * SQLite's 'YYYY-MM-DD HH:MM:SS', which is UTC), parsed the same way on every engine: Date.parse differs between them on the
- * space form, and the two apps must agree which lines are old.
- */
-const DM_OLD_STAMP = /^(\d{4})-(\d{2})-(\d{2})[T ](\d{2}):(\d{2}):(\d{2})(\.\d{1,9})?(Z|[+-]\d{2}:\d{2})?$/;
-
-function stampMs(timestamp: unknown): number | null {
-    if (typeof timestamp !== 'string') return null;
-    const m = DM_OLD_STAMP.exec(timestamp);
-    if (!m) return null;
-    const [y, mo, d, h, mi, s] = m.slice(1, 7).map(Number);
-    const ms = Date.UTC(y, mo - 1, d, h, mi, s, m[7] ? Math.floor(Number(`0${m[7]}`) * 1000) : 0);
-    const dt = new Date(ms);
-    // A field out of range (month 13, 31 February) rolls over in Date.UTC: not a time the node wrote.
-    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== mo - 1 || dt.getUTCDate() !== d || dt.getUTCHours() !== h || dt.getUTCMinutes() !== mi || dt.getUTCSeconds() !== s) return null;
-    const zone = m[8];
-    if (!zone || zone === 'Z') return ms;
-    const offset = (Number(zone.slice(1, 3)) * 60 + Number(zone.slice(4, 6))) * 60_000;
-    return zone[0] === '-' ? ms + offset : ms - offset;
-}
-
-/** True when the node dates a line before DM_OLD_LINE_CUTOFF. A missing or unreadable time is never old. */
-export function dmLineSentBeforeCutover(timestamp: unknown): boolean {
-    const ms = stampMs(timestamp);
-    return ms !== null && ms < DM_OLD_LINE_CUTOFF_MS;
-}
-
-/** A line in the shape only an old line has: not in format 4's form, dated before the cutover. Says nothing about who wrote it. */
-export function dmLineHasOldShape(l: { ciphertext?: unknown; nonce?: unknown; timestamp?: string | null } | null | undefined): boolean {
-    return !!l && !isDmLineForm(l.ciphertext, l.nonce) && dmLineSentBeforeCutover(l.timestamp);
-}
-
-/** True for a line shown old: read-only, under DM_OLD_LINES_WORDS.label; never answered, quoted, edited or reacted to. */
-export function dmLineIsOld(view: DmLineView | undefined | null): boolean {
-    return view?.old === true;
-}
-
-/**
- * Where DM_OLD_LINES_WORDS.label goes: once above each run of old lines, in the order a thread is shown (oldest first). `old`
- * says of each line whether it is old (dmLineIsOld), or null for a line a run passes over (the node's own notice, a day's
- * label): such a line neither starts a run nor ends one. Returns, line by line, whether the label goes above it.
- */
-export function dmOldLineRunStarts(old: ReadonlyArray<boolean | null>): boolean[] {
-    let inRun = false;
-    return old.map((o) => {
-        if (o === null) return false;
-        const starts = o && !inRun;
-        inRun = o;
-        return starts;
-    });
-}
-
-/** An old line's words, opened. */
-export interface OpenedDmOldLine {
-    text: string;
-    format: 2 | 3;
-    /** Format 3: the newest line the sender had from the node when they wrote it; null if none, or format 2. */
-    after: string | null;
-    conversationId: string;
-    moved: boolean;
-}
-
-function openOldWith(
-    payload: DmPayload, keys: DmKeys, line: DmLineRef, myPubHex: string, cache?: KeyCache,
-    only?: { format: 2 | 3; conversationId: string },
-): OpenedDmOldLine {
-    // Only the two of them share this key; a line the node names as anyone else's is no line of theirs.
-    if (line.senderPubHex !== myPubHex && line.senderPubHex !== keys.peerEdPubHex) throw new DmLineNotVerifiedError();
-    const nonce = nonceBytes(payload.nonce);
-    // Read as 1.2.x and 1.3.x read it (the cipher's tag is the check, not the spelling).
-    const sealed = unb64(payload.ciphertext);
-    const ids = dmConversationIdsToTry(line.conversationId, line.metadata);
-    const replyToId = dmReplyToOf(line.metadata);
-    const part = line.part ?? 'body';
-    for (const format of [3, 2] as const) {
-        // A reply id no app writes: no format-3 line was sealed to it. Format 2 sealed words and photos, never a listing.
-        if (format === 3 && replyToId === undefined) continue;
-        if (format === 2 && part === 'about') continue;
-        // A photo or a card opens only in the format its words opened in (openDmOldLinePart), as 1.2.36 opened a photo.
-        if (only && format !== only.format) continue;
-        for (const conversationId of ids) {
-            if (only && conversationId !== only.conversationId) continue;
-            let key: Uint8Array;
-            try { key = keyFor(keys, conversationId, cache); } catch { throw new DmLineNotVerifiedError(); }
-            const aad = format === 3
-                ? utf8ToBytes(JSON.stringify([DM_OLD_FORMAT3_AAD_TAG, conversationId, line.senderPubHex, line.messageId, part, ...(replyToId ? [replyToId] : [])]))
-                : utf8ToBytes(conversationId);
-            let pt: Uint8Array;
-            try { pt = xchacha20poly1305(key, nonce, aad).decrypt(sealed); } catch { continue; }
-            const moved = conversationId !== line.conversationId;
-            if (format === 2) return { text: utf8(pt), format, after: null, conversationId, moved };
-            if (pt.length < 2 || pt[0] !== 3 || pt.length < 2 + pt[1]) throw new DmLineNotVerifiedError();
-            const len = pt[1];
-            return { text: utf8(pt.subarray(2 + len)), format, after: len ? utf8(pt.subarray(2, 2 + len)) : null, conversationId, moved };
-        }
-    }
-    throw new DmLineNotVerifiedError();
-}
-
-/**
- * Open one part of a line from before 1.4.0 as it opened then: format 3 under each conversation id it may have been written
- * under, then format 2. Only a line with the old shape (dmLineHasOldShape; `timestamp` is the node's time for the line):
- * throws DmLineNotVerifiedError for anything else, and when none opens. No signature is checked: these lines had none.
- */
-export function openDmOldLine(payload: DmPayload, keys: DmKeys, line: DmLineRef & { timestamp: string | null | undefined }): OpenedDmOldLine {
-    if (!dmLineHasOldShape({ ...payload, timestamp: line.timestamp })) throw new DmLineNotVerifiedError();
-    return openOldWith(payload, keys, line, dmPublicKeyOf(keys.myEdPrivHex));
-}
-
-/** checkDmThread's old reader: the pinned key, then each former one, as the format-4 reader tries them (keys cached per key). */
-function openOldLineOfThread(
-    l: DmThreadLine, keys: DmKeys, conversationId: string, myPubHex: string, former: readonly string[], caches: Map<string, KeyCache>,
-): OpenedDmOldLine | null {
-    if (!dmLineHasOldShape(l)) return null;
-    const payload = { ciphertext: l.ciphertext, nonce: l.nonce as string };
-    const cacheOf = (peer: string) => {
-        let c = caches.get(peer);
-        if (!c) caches.set(peer, c = new Map());
-        return c;
-    };
-    try {
-        return openOldWith(payload, keys, { conversationId, senderPubHex: l.authorPubkey, messageId: l.id, part: 'body', metadata: l.metadata }, myPubHex, cacheOf(keys.peerEdPubHex));
-    } catch { /* a former key */ }
-    const mine = l.authorPubkey === myPubHex;
-    for (const peer of former) {
-        if (!mine && l.authorPubkey !== keys.peerEdPubHex && l.authorPubkey !== peer) continue;
-        try {
-            return openOldWith(payload, { myEdPrivHex: keys.myEdPrivHex, peerEdPubHex: peer },
-                { conversationId, senderPubHex: mine ? myPubHex : peer, messageId: l.id, part: 'body', metadata: l.metadata }, myPubHex, cacheOf(peer));
-        } catch { /* the next former key */ }
-    }
-    return null;
-}
-
-// Old chat's photos and listing cards (conversion code, log row OLDCHAT, remove after 12 Dec 2026; Marty, 13 Nov 2026: "if they
-// are there why not view them?"). An old line's photo, and the listing it is about, open as 1.2.36 opened a photo: only as
-// part of the line's words, under the same key, sender, conversation id and format the words opened in. The words decide;
-// the part never opens on its own. Format 3 bound each part to its message id and part name, so no other line's photo or
-// card stands in. Format 2 bound only the conversation: a format-2 line's photo is any format-2 sealing of that conversation
-// the node chooses to serve (1.2.36's own hole, as with format 2's words; the run's label says no old line was signed), and
-// only a picture is shown (DM_OLD_PHOTO_URI), so words served in a photo's place stay locked. Format 2 never sealed a listing.
-
-/** An old line's words, opened, with the key and the sender they opened under (checkDmThread's order: pinned, then former). */
-interface OpenedDmOldWords {
-    opened: OpenedDmOldLine;
-    keys: DmKeys;
-    senderPubHex: string;
-}
-
-function openDmOldWords(words: DmPayload, keys: DmKeys, line: DmOldPartLine, myPubHex: string, formerPeers: readonly string[]): OpenedDmOldWords {
-    const ref = { conversationId: line.conversationId, messageId: line.messageId, part: 'body' as const, metadata: line.metadata };
-    try {
-        return { opened: openOldWith(words, keys, { ...ref, senderPubHex: line.senderPubHex }, myPubHex), keys, senderPubHex: line.senderPubHex };
-    } catch { /* a former key */ }
-    const mine = line.senderPubHex === myPubHex;
-    for (const peer of formerPeers) {
-        if (!peer || peer === keys.peerEdPubHex) continue;
-        if (!mine && line.senderPubHex !== keys.peerEdPubHex && line.senderPubHex !== peer) continue;
-        const former: DmKeys = { myEdPrivHex: keys.myEdPrivHex, peerEdPubHex: peer };
-        const senderPubHex = mine ? myPubHex : peer;
-        try {
-            return { opened: openOldWith(words, former, { ...ref, senderPubHex }, myPubHex), keys: former, senderPubHex };
-        } catch { /* the next former key */ }
-    }
-    throw new DmLineNotVerifiedError();
-}
-
-/** The old line a photo or a card belongs to: as the node stores it, with the node's time for it. */
-export interface DmOldPartLine {
-    /** The conversation the line is stored in. */
-    conversationId: string;
-    /** Its author, as the row names them. */
-    senderPubHex: string;
-    messageId: string;
-    /** Its metadata as stored (older conversation ids, a reply's answered id). */
-    metadata?: unknown;
-    /** The node's time for the line. */
-    timestamp: string | null | undefined;
-}
-
-/**
- * An old line's words, opened as checkDmThread opens them: under `keys`, then each of `formerPeers`. Only with the old shape at
- * the line's time (dmLineHasOldShape). Throws DmLineNotVerifiedError when none opens. For a reader that must know the words
- * open before it shows anything of the line (the phone's photo cache, kept by message id: utils/db.ts getDecryptedAttachment).
- */
-export function openDmOldLineWords(words: DmPayload, keys: DmKeys, line: DmOldPartLine, formerPeers: readonly string[] = []): OpenedDmOldLine {
-    if (!dmLineHasOldShape({ ...words, timestamp: line.timestamp })) throw new DmLineNotVerifiedError();
-    return openDmOldWords(words, keys, line, dmPublicKeyOf(keys.myEdPrivHex), formerPeers).opened;
-}
-
-/**
- * One more part of a line from before 1.4.0, its photo ('attachment') or the listing it is about ('about'), opened only as
- * part of its words (`words`, the line's own ciphertext and nonce): the words open as an old line first (under `keys`, then
- * each of `formerPeers` as checkDmThread tries them), then the part under the same key, sender, conversation id and format,
- * a sealing other than the words' own. Both must have the old shape at the line's time (dmLineHasOldShape). Throws
- * DmLineNotVerifiedError otherwise. A caller opens one only for a line its thread check showed old (dmLineIsOld).
- */
-export function openDmOldLinePart(
-    words: DmPayload, partPayload: DmPayload, keys: DmKeys, line: DmOldPartLine, part: 'attachment' | 'about', formerPeers: readonly string[] = [],
-): OpenedDmOldLine {
-    if (!dmLineHasOldShape({ ...words, timestamp: line.timestamp }) || !dmLineHasOldShape({ ...partPayload, timestamp: line.timestamp })) {
-        throw new DmLineNotVerifiedError();
-    }
-    // One sealing is one part: the words' own bytes never stand in for their photo or card.
-    if (bytesToHex(nonceBytes(words.nonce)) === bytesToHex(nonceBytes(partPayload.nonce))) throw new DmLineNotVerifiedError();
-    const myPubHex = dmPublicKeyOf(keys.myEdPrivHex);
-    const w = openDmOldWords(words, keys, line, myPubHex, formerPeers);
-    return openOldWith(partPayload, w.keys,
-        { conversationId: line.conversationId, senderPubHex: w.senderPubHex, messageId: line.messageId, part, metadata: line.metadata },
-        myPubHex, undefined, { format: w.opened.format, conversationId: w.opened.conversationId });
-}
-
-/** A photo as the old apps sealed one: a data URI of an image, in base64. Anything else is no photo, and stays locked. */
-const DM_OLD_PHOTO_URI = /^data:image\/\w+;base64,[A-Za-z0-9+/]+={0,2}$/;
-
-/**
- * An old line's photo (openDmOldLinePart's 'attachment'), as the data URI an image is drawn from. Throws
- * DmLineNotVerifiedError when it doesn't open, or what opens isn't a picture: the bubble then stays "🔒 Image unavailable".
- */
-export function openDmOldPhoto(words: DmPayload, photo: DmPayload, keys: DmKeys, line: DmOldPartLine, formerPeers: readonly string[] = []): string {
-    const { text } = openDmOldLinePart(words, photo, keys, line, 'attachment', formerPeers);
-    if (!DM_OLD_PHOTO_URI.test(text)) throw new DmLineNotVerifiedError();
-    return text;
-}
-// ─── end of old chat (OLDCHAT) ───────────────────────────────────────────────────────────────────────────────────────

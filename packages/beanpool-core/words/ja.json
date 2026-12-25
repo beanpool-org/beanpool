@@ -2295,7 +2295,6 @@
   "Make a window sign (A4)": "窓用サインを作る (A4)",
   "Make a stall card (A6)": "屋台用カードを作る (A6)",
   "The sign couldn’t be made. Try again.": "サインを作れませんでした。もう一度お試しください。",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "2026年11月12日より前の古いメッセージです。BeanPool がすべてのメッセージに署名するようになる前に送られたものです。",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "ここでクレジットを与える人（オーナー、管理者、保証人）は、あなたの残高とクレジット枠を見ることができ、閲覧のたびに記録されます。",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "本人の取引だけで見ると{owed}の借りがあり、クレジット枠の上限を{over}超えています。{paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "本人の取引だけで見ると{owed}の借りがあり、提供の投稿で使える{usable}を超えています。{paid}",
@@ -2921,5 +2920,16 @@
   "A project's deadline can be at most {n} days away.": "プロジェクトの期限は、最長でも{n}日先までです。",
   "Forgive a debt of {amount}": "{amount}の借りを免除する",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "退会したメンバーはコモンズに{owed}の借りがありました。免除しても豆は動きません。メンバーが退会したときに、コモンズがその借りを引き受けました。記録は免除済みとして残ります。",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "退会したメンバーはコモンズに{owed}の借りがあり、そのうち{repaid}は返済されました。免除しても豆は動きません。メンバーが退会したときに、コモンズがその借りを引き受けました。記録は免除済みとして残ります。"
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "退会したメンバーはコモンズに{owed}の借りがあり、そのうち{repaid}は返済されました。免除しても豆は動きません。メンバーが退会したときに、コモンズがその借りを引き受けました。記録は免除済みとして残ります。",
+  "Closed\u0004poll": "終了",
+  "Active\u0004poll": "受付中",
+  "Closes in {n}h": "あと{n}時間で終了",
+  "Closes in {n}d": "あと{n}日で終了",
+  "Closing now": "まもなく終了",
+  "{n}m left|{n}m left": {
+    "other": "残り{n}分"
+  },
+  "{n}h left|{n}h left": {
+    "other": "残り{n}時間"
+  }
 }

@@ -2372,7 +2372,6 @@
   "Make a window sign (A4)": "ജനൽ ബോർഡ് ഉണ്ടാക്കുക (A4)",
   "Make a stall card (A6)": "സ്റ്റാൾ കാർഡ് ഉണ്ടാക്കുക (A6)",
   "The sign couldn’t be made. Try again.": "ബോർഡ് ഉണ്ടാക്കാൻ കഴിഞ്ഞില്ല. വീണ്ടും ശ്രമിക്കുക.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "2026 നവംബർ 12-ന് മുമ്പുള്ള പഴയ സന്ദേശങ്ങൾ. BeanPool എല്ലാ സന്ദേശങ്ങളിലും ഒപ്പിടുന്നതിന് മുമ്പ് അയച്ചവയാണ് ഇവ.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "ഇവിടെ ക്രെഡിറ്റ് നൽകുന്നവർക്ക് (ഉടമകൾ, അഡ്മിൻമാർ, ജാമ്യക്കാർ) നിങ്ങളുടെ ബാലൻസും ക്രെഡിറ്റ് ലൈനും കാണാം, ഓരോ കാഴ്ചയും രേഖപ്പെടുത്തും.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "സ്വന്തം ഇടപാടുകൾ പ്രകാരം അവർക്ക് {owed} കടമുണ്ടാകുമായിരുന്നു, അവരുടെ ക്രെഡിറ്റ് ലൈൻ അനുവദിക്കുന്നതിലും {over} കൂടുതൽ. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "സ്വന്തം ഇടപാടുകൾ പ്രകാരം അവർക്ക് {owed} കടമുണ്ടാകുമായിരുന്നു, അവരുടെ ഓഫറുകൾ തുറക്കുന്ന {usable}-നേക്കാൾ കൂടുതൽ. {paid}",
@@ -3054,5 +3053,18 @@
   "A project's deadline can be at most {n} days away.": "ഒരു പ്രോജക്റ്റിന്റെ അവസാന തീയതി പരമാവധി {n} ദിവസം അകലെയാകാം.",
   "Forgive a debt of {amount}": "{amount} കടം ഒഴിവാക്കുക",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "വിട്ടുപോയ ഒരു അംഗം കോമൺസിന് {owed} കടപ്പെട്ടിരുന്നു. ഇത് ഒഴിവാക്കുന്നത് ഒരു പയറും നീക്കുന്നില്ല: അംഗം പോയപ്പോൾ കോമൺസ് കടം ഏറ്റെടുത്തു. രേഖ നിലനിൽക്കും, ഒഴിവാക്കിയതായി അടയാളപ്പെടുത്തി.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "വിട്ടുപോയ ഒരു അംഗം കോമൺസിന് {owed} കടപ്പെട്ടിരുന്നു, അതിൽ {repaid} തിരിച്ചടച്ചു. ഇത് ഒഴിവാക്കുന്നത് ഒരു പയറും നീക്കുന്നില്ല: അംഗം പോയപ്പോൾ കോമൺസ് കടം ഏറ്റെടുത്തു. രേഖ നിലനിൽക്കും, ഒഴിവാക്കിയതായി അടയാളപ്പെടുത്തി."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "വിട്ടുപോയ ഒരു അംഗം കോമൺസിന് {owed} കടപ്പെട്ടിരുന്നു, അതിൽ {repaid} തിരിച്ചടച്ചു. ഇത് ഒഴിവാക്കുന്നത് ഒരു പയറും നീക്കുന്നില്ല: അംഗം പോയപ്പോൾ കോമൺസ് കടം ഏറ്റെടുത്തു. രേഖ നിലനിൽക്കും, ഒഴിവാക്കിയതായി അടയാളപ്പെടുത്തി.",
+  "Closed\u0004poll": "അവസാനിച്ചു",
+  "Active\u0004poll": "സജീവം",
+  "Closes in {n}h": "{n} മണിക്കൂറിൽ അവസാനിക്കും",
+  "Closes in {n}d": "{n} ദിവസത്തിൽ അവസാനിക്കും",
+  "Closing now": "ഇപ്പോൾ അവസാനിക്കുന്നു",
+  "{n}m left|{n}m left": {
+    "one": "{n} മിനിറ്റ് ബാക്കി",
+    "other": "{n} മിനിറ്റ് ബാക്കി"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} മണിക്കൂർ ബാക്കി",
+    "other": "{n} മണിക്കൂർ ബാക്കി"
+  }
 }

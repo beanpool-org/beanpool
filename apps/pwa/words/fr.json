@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "Action requise : évaluer votre partenaire",
   "Action Required": "Action requise",
   "Active": "Actif",
-  "Active\u0004poll": "Actif",
   "Active Deals": "Transactions actives",
   "Active Node:": "Serveur actif :",
   "Active Posts": "Publications actives",
@@ -479,11 +478,7 @@
   "Closed\u0004a group": "Fermé",
   "Closed\u0004a listing": "Fermée",
   "Closed\u0004an enterprise": "Fermée",
-  "Closed\u0004poll": "Fermé",
-  "Closes in {n}d": "Ferme dans {n} j",
-  "Closes in {n}h": "Ferme dans {n} h",
   "Closes {date} — {time}.": "Se clôture le {date} — {time}.",
-  "Closing now": "Clôture imminente",
   "Closing poll...": "Clôture du sondage...",
   "Closing...": "Clôture en cours...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "Les codes créés précédemment restent valides jusqu'à expiration, 30 jours après leur création.",
@@ -3163,17 +3158,9 @@
   "{n}/5 photos": "{n}/5 photos",
   "{n}d ago": "il y a {n} j",
   "{n}h ago": "il y a {n} h",
-  "{n}h left|{n}h left": {
-    "one": "{n} h restante",
-    "other": "{n} h restantes"
-  },
   "{n}km": "{n} km",
   "{n}m": "{n} m",
   "{n}m ago": "il y a {n} min",
-  "{n}m left|{n}m left": {
-    "one": "{n} min restante",
-    "other": "{n} min restantes"
-  },
   "{n}mo ago": "Il y a {n} mois",
   "{n}w ago": "Il y a {n} sem",
   "{n}y ago": "Il y a {n} an",

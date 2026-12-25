@@ -1111,10 +1111,6 @@
   "Close Poll": "வாக்கெடுப்பை முடி",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "இந்த வாக்கெடுப்பை முன்கூட்டியே முடிக்க விரும்புகிறீர்களா? இனி வாக்குகள் ஏற்கப்படாது.",
   "Failed to close poll": "வாக்கெடுப்பை முடிக்க முடியவில்லை",
-  "Closed\u0004poll": "முடிந்தது",
-  "Active\u0004poll": "செயலில் உள்ளது",
-  "Closes in {n}h": "{n} மணியில் முடிவடையும்",
-  "Closes in {n}d": "{n} நாளில் முடிவடையும்",
   "🗳️ POLL": "🗳️ வாக்கெடுப்பு",
   "Closing poll...": "வாக்கெடுப்பை முடிக்கிறது...",
   "Close poll": "வாக்கெடுப்பை முடி",
@@ -2658,15 +2654,6 @@
   "Executed\u0004Decision history filter": "செயல்படுத்தப்பட்டது",
   "Failed\u0004Decision history filter": "தோல்வியடைந்தது",
   "Void\u0004Decision history filter": "செல்லாது",
-  "Closing now": "இப்போது முடிகிறது",
-  "{n}m left|{n}m left": {
-    "one": "{n} நிமிடம் மீதமுள்ளது",
-    "other": "{n} நிமிடங்கள் மீதமுள்ளன"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n} மணி நேரம் மீதமுள்ளது",
-    "other": "{n} மணி நேரங்கள் மீதமுள்ளன"
-  },
   "Touches: {what}": "தொடர்புடையது: {what}",
   "Not Logged In": "உள்நுழையவில்லை",
   "You must be connected with an active account to vote.": "வாக்களிக்க நீங்கள் செயலில் உள்ள கணக்குடன் இணைக்கப்பட்டிருக்க வேண்டும்.",

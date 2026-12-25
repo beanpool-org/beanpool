@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "Hatua Inahitajika: Tathmini Mshirika",
   "Action Required": "Hatua Inahitajika",
   "Active": "Amilifu",
-  "Active\u0004poll": "Amilifu",
   "Active Deals": "Makubaliano Amilifu",
   "Active Node:": "Seva Amilifu:",
   "Active Posts": "Machapisho Yanayotumika",
@@ -479,11 +478,7 @@
   "Closed\u0004a group": "Kimefungwa",
   "Closed\u0004a listing": "Imefungwa",
   "Closed\u0004an enterprise": "Imefungwa",
-  "Closed\u0004poll": "Imefungwa",
-  "Closes in {n}d": "Inafungwa baada ya siku {n}",
-  "Closes in {n}h": "Inafungwa baada ya saa {n}",
   "Closes {date} — {time}.": "Inafungwa {date} — {time}.",
-  "Closing now": "Inafungwa sasa",
   "Closing poll...": "Inafunga kura ya maoni...",
   "Closing...": "Inafunga...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "Misimbo uliyotengeneza awali bado inafanya kazi hadi itakapokwisha muda wake, siku 30 baada ya kutengenezwa.",
@@ -3163,17 +3158,9 @@
   "{n}/5 photos": "Picha {n}/5",
   "{n}d ago": "siku {n} zilizopita",
   "{n}h ago": "saa {n} zilizopita",
-  "{n}h left|{n}h left": {
-    "one": "imebaki saa {n}",
-    "other": "zimebaki saa {n}"
-  },
   "{n}km": "{n}km",
   "{n}m": "{n}m",
   "{n}m ago": "dakika {n} zilizopita",
-  "{n}m left|{n}m left": {
-    "one": "imebaki dakika {n}",
-    "other": "zimebaki dakika {n}"
-  },
   "{n}mo ago": "miezi {n} iliyopita",
   "{n}w ago": "wiki {n} zilizopita",
   "{n}y ago": "miaka {n} iliyopita",

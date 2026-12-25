@@ -80,7 +80,7 @@ const poll = (over: Record<string, unknown> = {}): any => ({
     authorPublicKey: ME.publicKey, authorCallsign: 'Alice', createdAt: new Date().toISOString(), status: 'active', active: true,
     credits: 0, priceType: 'fixed', repeatable: false,
     pollOptions: [{ id: 'o1', text: 'North Gate', votes: 3, percentage: 60 }, { id: 'o2', text: 'South Barn', votes: 2, percentage: 40 }],
-    pollClosesAt: new Date(Date.now() + 6.5 * DAY).toISOString(), totalVotes: 5, userVotedOptionId: 'o1', pollOpenVote: true,
+    pollClosesAt: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 6, 12).toISOString(), totalVotes: 5, userVotedOptionId: 'o1', pollOpenVote: true,
     pollVotes: [
         { voterPubkey: 'v1', voterCallsign: 'Bob', optionId: 'o1', createdAt: new Date().toISOString() },
         { voterPubkey: 'v2', voterCallsign: 'Charlie', optionId: 'o2', createdAt: new Date().toISOString() },

@@ -37,10 +37,6 @@ import {
     decodePlaintext, checkDmThread, openDmLine, dmAfterReference, dmLineMarkText, dmLineShownText, dmLineIsUnattributed, dmReplyToOf,
     dmThreadInShownOrder, dmQuoteFrom, dmQuoteLabel, newDmMessageId, isEncryptedNonce, DM_LINE_DELETED_TEXT, DM_LINE_NOT_VERIFIED_TEXT, type DMKeyContext,
 } from '../lib/e2e-crypto';
-// Old chat, read-only: conversion code, log row OLDCHAT, remove after 12 Dec 2026 (core, as the thread check that marks the lines).
-import { dmLineIsOld, dmOldLineRunStarts, DM_OLD_LINES_WORDS } from '@beanpool/core';
-// Old chat's photos and cards: conversion code, log row OLDCHAT, remove after 12 Dec 2026 (core, as the phone opens them).
-import { chatAboutOfOldLine } from '@beanpool/core';
 import { chatAuthorWords, chatLineWords } from '../lib/chat-line-words';
 import { dmKeyContext, dmListedPeer, lockForDm, lineMetadata, payloadForChat, isDmNotLocked, DmNotLockedError, dmNotLockedLine, isNodeReadableChat, type DmLineSeal, type LockedLine } from '../lib/dm-lock';
 import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, dealChatLine } from '@beanpool/core';
@@ -155,7 +151,7 @@ function nodeSaidNo(err: unknown): boolean {
 
 /**
  * A deleted line, by the rule the thread draws one by (`isTombstone` below; the phone's chat-actions.ts isTombstone): the
- * old-chat label's runs pass over it (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
+ * "Not seen yet" mark (notSeenHere) and the newest line the named line hangs under (newestLine) pass over it.
  */
 function isDeletedRow(m: { type?: string; metadata?: string }): boolean {
     if (m.type === 'removed') return true;
@@ -718,35 +714,12 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         const keys = { myEdPrivHex: ctx.myEdPrivHex, peerEdPubHex: ctx.peerEdPubHex };
         for (const m of shownMessages) {
             if (m.type === 'removed' || !hasChatAbout(m.metadata)) continue;
-            // An old line's card opens as part of its words, only on a line the thread check showed old (core chatAboutOfOldLine;
-            // conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-            if (dmLineIsOld(lineViews.get(m.id)) && m.nonce) {
-                const old = chatAboutOfOldLine(keys, { conversationId: ctx.conversationId, senderPubHex: m.authorPubkey, messageId: m.id, metadata: m.metadata, timestamp: m.timestamp },
-                    { ciphertext: m.ciphertext, nonce: m.nonce });
-                if (old) found.set(m.id, old);
-                continue;
-            }
             if (lineViews.get(m.id)?.format == null) continue;
             const about = chatAboutOfLine(keys, { conversationId: ctx.conversationId, senderPubHex: m.authorPubkey, messageId: m.id, metadata: m.metadata });
             if (about) found.set(m.id, about);
         }
         return found;
     }, [shownMessages, lineViews, activeConv, identity, isDmThread]);
-    // Old chat (conversion code, log row OLDCHAT, remove after 12 Dec 2026): a DM line from before 1.4.0 the thread check opened (core
-    // dmLineIsOld) is read-only, never answered, quoted, edited or reacted to; one label goes above each run of them, in the
-    // order the thread is drawn (core dmOldLineRunStarts), as the phone's list does. A node notice (it has no view), a deleted
-    // line and a row shown as nobody's neither start a run nor end one, so one run of old chat gets one label.
-    const isOldLine = (m: ApiMessage | null | undefined): boolean => !!m && dmLineIsOld(lineViews?.get(m.id));
-    const oldLineLabelAbove = useMemo(() => {
-        const above = new Set<string>();
-        if (!lineViews) return above;
-        const starts = dmOldLineRunStarts(searchedMessages.map((m) => {
-            const v = lineViews.get(m.id);
-            return v && !isDeletedRow(m) && !dmLineIsUnattributed(v) ? dmLineIsOld(v) : null;
-        }));
-        searchedMessages.forEach((m, i) => { if (starts[i]) above.add(m.id); });
-        return above;
-    }, [searchedMessages, lineViews]);
     const userTransactionsByPostId = useMemo(() => {
         const map = new Map<string, MarketplaceTransaction>();
         for (const tx of userTransactions) {
@@ -1295,8 +1268,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     }
 
     function handleStartReply(msg: ApiMessage) {
-        // A line from before 1.4.0 is never answered or quoted (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-        if (isOldLine(msg)) return;
         if (editingMessage) {
             setEditingMessage(null);
             setDraft('');
@@ -1307,8 +1278,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     }
 
     function handleStartEdit(msg: ApiMessage) {
-        // Nor edited (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-        if (isOldLine(msg)) return;
         setEditingMessage(msg);
         setReplyToMessage(null);
         setActiveEmojiPickerId(null);
@@ -1324,8 +1293,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
     async function handleToggleReaction(messageId: string, emoji: string) {
         if (!activeConv) return;
-        // Nor reacted to (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-        if (isOldLine(messages.find((m) => m.id === messageId))) return;
         // Optimistic update
         setMessages(prev => prev.map(m => {
             if (m.id !== messageId) return m;
@@ -2931,18 +2898,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             {t('No messages in this chat match.')}
                         </p>
                     )}
-                    {/* Old chat (conversion code, log row OLDCHAT, remove after 12 Dec 2026): one label above each run of lines from
-                        before 1.4.0 (core dmOldLineRunStarts), in the middle of the chat, as the app's own words. */}
-                    {searchedMessages.map((msg, index) => <Fragment key={msg.id}>{oldLineLabelAbove.has(msg.id) && (
-                        <div data-testid="dm-old-lines-label" role="note" style={{ alignSelf: 'center', margin: '0.75rem 0 0.25rem', maxWidth: '90%' }}>
-                            <div style={{
-                                background: 'var(--bg-hover)', color: 'var(--text-secondary)', borderRadius: '12px', padding: '0.4rem 0.8rem',
-                                fontSize: '0.8rem', fontWeight: 500, textAlign: 'center', whiteSpace: 'normal',
-                            }}>
-                                {t(DM_OLD_LINES_WORDS.label)}
-                            </div>
-                        </div>
-                    )}{((): ReactNode => {
+                    {searchedMessages.map((msg, index) => <Fragment key={msg.id}>{((): ReactNode => {
                         const isSystem = msg.type === 'system' || msg.authorPubkey === 'SYSTEM';
                         const lineView = lineViews?.get(msg.id);
                         const groupLine = groupShown?.get(msg.id) ?? null;
@@ -3103,10 +3059,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         } catch {}
 
                         const isTombstone = msg.type === 'removed' || metaObj?.removed === true;
-                        // From before 1.4.0 (conversion code, log row OLDCHAT, remove after 12 Dec 2026): read-only. Copy and Report stay.
-                        const oldLine = isOldLine(msg);
                         const isConvenor = isGroupChat && !!openGroup?.answer?.isConvenor;
-                        const isTextEditable = isMe && !isTombstone && !oldLine && msg.type !== 'image' && msg.type !== 'voice' && msg.type !== 'system' && !msg.systemType &&
+                        const isTextEditable = isMe && !isTombstone && msg.type !== 'image' && msg.type !== 'voice' && msg.type !== 'system' && !msg.systemType &&
                             (!isGroupChat || openGroup?.answer?.canPost !== false);
                         const elapsedMs = isTextEditable ? Date.now() - new Date(msg.timestamp).getTime() : 0;
                         const canEdit = isTextEditable && elapsedMs <= MESSAGE_EDIT_WINDOW_MS;
@@ -3114,7 +3068,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         // Group chats and DMs, as on the phone: an enterprise chat refuses it (403). In a DM with a blocked peer the
                         // phone's canPost is false, so it offers no Delete either.
                         const canDelete = ((isGroupChat && openGroup?.answer?.canPost !== false) || (activeConv.type === 'dm' && !isPeerBlocked)) &&
-                            isMe && !isTombstone && !oldLine && msg.type !== 'system' && !msg.systemType;
+                            isMe && !isTombstone && msg.type !== 'system' && !msg.systemType;
                         const canRemove = isGroupChat && isConvenor && !isMe && !isTombstone && msg.type !== 'system' && !msg.systemType;
 
                         const reactions: { emoji: string; author: string }[] = Array.isArray(metaObj?.reactions)
@@ -3127,7 +3081,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         const uniqueEmojis = Object.keys(reactionCounts);
                         const totalReactionsCount = reactions.length;
                         const myReaction = reactions.find((r: any) => r && r.author === identity.publicKey);
-                        const showEmojiPicker = !inRequest && !oldLine && activeEmojiPickerId === msg.id;
+                        const showEmojiPicker = !inRequest && activeEmojiPickerId === msg.id;
                         const isTopMessage = index < 2;
                         // A long message folds with "…more" (FoldedChatText); never a removed line, nor one being edited.
                         const foldable = !isTombstone && editingMessage?.id !== msg.id;
@@ -3288,8 +3242,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                         peerPubHex={ctx.peerEdPubHex}
                                                         myPrivHex={ctx.myEdPrivHex}
                                                         onOpen={setViewerUri}
-                                                        // An old line's photo opens as part of its words (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-                                                        old={isOldLine(msg) && msg.nonce ? { words: { ciphertext: msg.ciphertext, nonce: msg.nonce }, timestamp: msg.timestamp } : null}
                                                     />
                                                     {caption && (
                                                         <div style={{ marginTop: '4px', whiteSpace: 'pre-wrap', wordBreak: 'break-word' }}>
@@ -3367,7 +3319,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             refused until it is accepted, and the person it is for decides first. Nor on
                                             a deleted line: the node refuses a reaction to it (403), as the phone hides them. */}
                                         {!inRequest && !isTombstone && <>
-                                        {!oldLine && <>
                                         <button
                                             type="button"
                                             onClick={(e) => { e.stopPropagation(); handleStartReply(msg); }}
@@ -3418,7 +3369,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         >
                                             {t('React')}
                                         </button>
-                                        </>}
                                         {/* Someone else's line of a locked group chat, opened here: reported with its own key (S6);
                                             or of a direct message: reported as sealed, with its sender's signature (R0). */}
                                         {(groupLine
@@ -3605,8 +3555,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         type="button"
                                         onClick={(e) => {
                                             e.stopPropagation();
-                                            // An old line's reactions show as they were, no new one (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-                                            if (oldLine) return;
                                             setActiveEmojiPickerId(activeEmojiPickerId === msg.id ? null : msg.id);
                                         }}
                                         style={{

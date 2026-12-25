@@ -26,7 +26,7 @@ const poll: any = {
         { id: 'a', text: 'Better matches between offers and needs', votes: 3, percentage: 60 },
         { id: 'b', text: 'More events', votes: 2, percentage: 40 },
     ],
-    pollClosesAt: new Date(Date.now() + 11 * DAY + 3_600_000).toISOString(), totalVotes: 5, userVotedOptionId: null, pollOpenVote: false,
+    pollClosesAt: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 11, 12).toISOString(), totalVotes: 5, userVotedOptionId: null, pollOpenVote: false,
 };
 const withOther = [...poll.pollOptions, { id: 'o', text: 'Other', other: true, votes: 1, percentage: 10 }];
 const me: any = { publicKey: 'me-pk', privateKey: 'k', callsign: 'Me' };

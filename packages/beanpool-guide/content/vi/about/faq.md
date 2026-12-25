@@ -46,7 +46,7 @@ Bạn, và những người cấp tín dụng trong một cộng đồng có Đ�
 
 Không mất, nếu bạn đã giữ lại cụm 12 từ khôi phục bằng tiếng Anh của mình. Hãy cài đặt ứng dụng và khôi phục tài khoản của bạn bằng 12 từ đó. Nếu bạn đã liên kết một tài khoản đăng nhập trong phần Bảo vệ tài khoản, bạn cũng có thể sử dụng phương thức đó. Hãy giữ 12 từ tiếng Anh của bạn ở một nơi an toàn và riêng tư. Bất kỳ ai có chúng đều có thể sử dụng tài khoản của bạn.
 
-Bạn cũng mất cả 12 từ? Một quản trị viên của cộng đồng bạn có thể trực tiếp chuyển tài khoản của bạn sang một chiếc điện thoại mới: xem "Khi mất điện thoại và mất cả 12 từ" trong "Khôi phục tài khoản của bạn".
+Bạn cũng mất cả 12 từ? Một quản trị viên của cộng đồng bạn có thể trực tiếp chuyển tài khoản của bạn sang một chiếc điện thoại mới: xem "Mất điện thoại và 12 từ của bạn" trong "Khôi phục tài khoản của bạn".
 
 ## Tôi có cần tài khoản Google, Apple hoặc Facebook không?
 

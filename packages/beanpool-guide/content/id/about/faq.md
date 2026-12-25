@@ -46,7 +46,7 @@ Kamu, dan orang-orang yang memberikan kredit di komunitas dengan Kacang: pemilik
 
 Tidak, jika kamu menyimpan frasa pemulihan 12 kata bahasa Inggrismu. Pasang aplikasi dan pulihkan akunmu dengan 12 kata tersebut. Jika kamu menghubungkan akun masuk di Perlindungan Akun, kamu juga dapat menggunakan itu. Simpan 12 katamu di tempat yang aman dan pribadi. Siapa pun yang memilikinya dapat menggunakan akunmu.
 
-Kehilangan 12 katamu juga? Admin komunitasmu dapat memindahkan akunmu ke ponsel baru, secara langsung tatap muka: lihat "Lost your phone and your 12 words" di "Memulihkan akunmu".
+Kehilangan 12 katamu juga? Admin komunitasmu dapat memindahkan akunmu ke ponsel baru, secara langsung tatap muka: lihat "Kehilangan ponsel dan 12 katamu" di "Memulihkan akunmu".
 
 ## Apakah saya memerlukan akun Google, Apple, atau Facebook?
 

@@ -15,7 +15,7 @@ Kunci akunmu tidak ada dalam cadangan ponselmu. Ponsel baru memerlukan 12 katamu
 - Di layar pertama, ketuk **Saya pernah memakai BeanPool**. Di browser web, ketuk tombol yang sama, atau **Sudah punya BeanPool?** jika halaman menampilkan itu sebagai gantinya.
 - Pilih **Pulihkan dengan Sosial** atau **Pulihkan dengan 12 Kata**.
 - Tidak bisa memulihkan akunmu? **Buat akun baru saja**, di bawah pilihan-pilihan itu, membuat akun baru. Akun lamamu tetap seperti apa adanya, dan keduanya tidak pernah dapat digabungkan menjadi satu. Di web app, tombol itu ada di bawah pilihan yang sama.
-- Masih memakai BeanPool di browser web? Pilih **Pindai dari browser** sebagai gantinya dan pindai kode yang ditampilkan browser: lihat "Memasang akun web Anda di ponsel" di halaman web app.
+- Masih memakai BeanPool di browser web? Pilih **Pindai dari browser** sebagai gantinya dan pindai kode yang ditampilkan browser: lihat "Memasang akun webmu di ponsel" di halaman web app.
 
 ## Dengan 12 katamu
 

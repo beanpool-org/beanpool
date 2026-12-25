@@ -41,7 +41,7 @@ Ini aturan yang dijalankan server komunitasmu untuk setiap tagihan.
 
 - Membayar memindahkan kacang seketika dan untuk selamanya. Tidak bisa dibatalkan.
 - Biaya komunitas 1,5% dipotong dari yang diterima pengirim, seperti dalam kesepakatan apa pun. Tagihan 60 kacang memberi pengirim 59,10, dan 0,90 masuk ke Sarana Bersama komunitasmu.
-- **Tagihan pertama memakai kacang yang kamu pegang.** Jika kamu dan pengirim sudah menyelesaikan kesepakatan pada sebuah daftar (siapa pun yang membayar), atau sedang menjalankan kesepakatan tetap, kamu bisa membayar tagihannya dari batas kreditmu, sejauh batas itu terbuka (lihat "Batas kreditmu"). Jika tidak, tagihan darinya hanya bisa dibayar dengan kacang yang kamu pegang: tidak pernah membuatmu di bawah nol.
+- **Tagihan pertama memakai kacang yang kamu pegang.** Jika kamu dan pengirim sudah menyelesaikan kesepakatan pada sebuah iklan (siapa pun di antara kalian yang membayar), atau sedang menjalankan kesepakatan tetap, kamu bisa membayar tagihannya dari batas kreditmu, sejauh batas itu terbuka (lihat "Batas kreditmu"). Jika tidak, tagihan darinya hanya bisa dibayar dengan kacang yang kamu pegang: tidak pernah membuatmu di bawah nol.
 - Menolak itu tenang. Pengirim tidak diberi tahu: tagihannya tertulis "belum dibayar" sampai kedaluwarsa.
 - Tagihan menunggu 30 hari sejak sampai kepadamu, lalu kedaluwarsa. Selama belum dibayar, pengirim bisa menariknya.
 - Aplikasi tidak pernah mengingatkanmu tentang tagihan. Tagihan dari seseorang yang belum pernah kamu tambahkan, kamu kirimi pesan, atau ajak bertransaksi tidak membuat pemberitahuan dan tidak menambah hitungan apa pun.

@@ -93,6 +93,7 @@ vi.mock('expo-location', () => ({
 }));
 
 import ProfileSetupScreen from '../../app/profile-setup';
+import { checkCallsignAvailable } from '../callsign-suggest';
 import { keepPendingProfileChange, pendingProfileChange } from '../pending-profile-sync';
 import { NAME_BOX_WORDS } from '@beanpool/core';
 
@@ -281,6 +282,37 @@ describe('Re-run Setup starts from this community\'s own name, not the phone-wid
         expect(text()).toContain(NAME_BOX_WORDS.webLink);
         expect(calls.updateMemberProfile).toEqual([]);
         expect(calls.updateCallsign).toEqual([]);
+    });
+
+    // Review of #3460, as the web's: the check said free, someone took the name before Done, and the node said 409. Back on
+    // the name step, Next was ready again while the name was asked about again: a tap sent the same name to the same 409.
+    it.each([
+        { again: 'taken' as const, ready: false },
+        { again: 'unknown' as const, ready: false },
+        { again: 'available' as const, ready: true },
+    ])('a name taken between the check and Done (409 callsign_taken): taken on the name step, Next waits, until a check asked since says otherwise ($again)', async ({ again, ready }) => {
+        community.row = { public_key: KEY, callsign: 'Rosa 2', avatar_url: null };
+        await render();
+        await click('Back');
+        await typeName('Rosa Bean');
+        expect(text()).toContain('✓ Available on this community');
+        let answerAgain: (a: 'available' | 'taken' | 'unknown') => void = () => {};
+        vi.mocked(checkCallsignAvailable).mockImplementationOnce(() => new Promise((r) => { answerAgain = r; }));
+        status = 409;
+        responseBody = { error: 'callsign_taken', message: 'That name was just taken — please pick another.' };
+        await click('Next →');
+        await pickPhoto();
+        await click('Done');
+        expect(published().map((p) => p.callsign)).toEqual(['Rosa Bean']);
+        expect(nameBox()?.value, 'back on the name step').toBe('Rosa Bean');
+        expect(text(), 'not the answer from before Done').not.toContain('✓ Available on this community');
+        expect(text()).toContain("✗ That name's taken here.");
+        expect(button('Next →')?.getAttribute('aria-disabled')).toBe('true');
+        await act(async () => { await new Promise(r => setTimeout(r, 450)); });
+        await act(async () => { answerAgain(again); });
+        await settle();
+        expect(button('Next →')?.getAttribute('aria-disabled') ?? null).toBe(ready ? null : 'true');
+        expect(text().includes('✓ Available on this community')).toBe(ready);
     });
 
     it('when the 409 is not callsign_taken, the name is not marked as refused', async () => {

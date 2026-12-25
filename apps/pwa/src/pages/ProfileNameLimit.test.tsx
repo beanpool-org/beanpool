@@ -5,7 +5,7 @@
  * 25-character name sent whole, a name over the limit refused in a plain line, and the community's answer under the box,
  * which holds back a save only where the node would refuse it.
  */
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ProfilePage } from './ProfilePage';
 import { ProfileSetup } from '../components/ProfileSetup';
@@ -155,6 +155,48 @@ describe.each(SCREENS)('the profile name on $name (sweep B20)', (s) => {
         await waitFor(() => expect(webJoin.checkCallsign).toHaveBeenCalled());
         await waitFor(() => expect(screen.queryByText(CHECKING)).toBeNull());
         expect(screen.queryByTestId('name-line')).toBeNull();
+        expect(s.go()).not.toBeDisabled();
+    });
+
+    // Review of #3460: the check said free, someone took the name before the save, and the node said 409. The "✓ Available"
+    // said before stayed beside the node's "already taken", with Next and Save ready.
+    const takenMeanwhile = async () => {
+        let again: (a: 'available' | 'taken' | 'unknown') => void = () => {};
+        vi.mocked(webJoin.checkCallsign).mockReset()
+            .mockResolvedValueOnce('available')
+            .mockImplementationOnce(() => new Promise((r) => { again = r; }));
+        vi.mocked(api.updateMemberProfile).mockReset().mockRejectedValueOnce(Object.assign(new Error(TAKEN), { status: 409, code: 'callsign_taken' }));
+        await s.open();
+        fireEvent.change(s.box(), { target: { value: 'Sam' } });
+        expect(await screen.findByText(FREE)).toBeInTheDocument();
+        await s.save();
+        await waitFor(() => expect(namesSent()).toEqual(['Sam']));
+        await waitFor(() => expect(screen.getByTestId('name-line').textContent).toBe(TAKEN));
+        expect(screen.queryByText(FREE), 'the answer from before the save').toBeNull();
+        expect(screen.getAllByText(TAKEN), 'said once, under the box').toHaveLength(1);
+        expect(s.go()).toBeDisabled();
+        await waitFor(() => expect(webJoin.checkCallsign, 'asked again after the refusal').toHaveBeenCalledTimes(2));
+        return (a: 'available' | 'taken' | 'unknown') => act(async () => { again(a); });
+    };
+
+    it('a name taken between the check and the save (409): the line says taken, not "✓ Available", and it waits', async () => {
+        const answer = await takenMeanwhile();
+        await answer('taken');
+        expect(screen.getByTestId('name-line').textContent).toBe(TAKEN);
+        expect(s.go()).toBeDisabled();
+    });
+
+    it('after that 409, a check that cannot answer leaves the node\'s word standing', async () => {
+        const answer = await takenMeanwhile();
+        await answer('unknown');
+        expect(screen.getByTestId('name-line').textContent).toBe(TAKEN);
+        expect(s.go()).toBeDisabled();
+    });
+
+    it('after that 409, only a check asked since can say the name is free again', async () => {
+        const answer = await takenMeanwhile();
+        await answer('available');
+        expect(screen.getByTestId('name-line').textContent).toBe(FREE);
         expect(s.go()).not.toBeDisabled();
     });
 

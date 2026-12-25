@@ -104,6 +104,10 @@ export default function ProfileSetupScreen() {
     // check, 'checking' while a lookup is in flight. Suggestions are populated only
     // when the typed name is taken.
     const [nameStatus, setNameStatus] = useState<CallsignStatus | 'checking' | 'idle'>('idle');
+    // A name the node refused at Done with a 409 (someone took it after the check said it was free): it reads as taken, so
+    // Next waits, until a check asked after the refusal says otherwise; one that cannot answer leaves the node's word
+    // standing (the web's wizard and both Edit profiles too, review of #3460).
+    const takenAtSave = useRef<string | null>(null);
     const [suggestions, setSuggestions] = useState<string[]>([]);
 
     // Seed from the existing profile, and open at the first thing that's missing
@@ -176,12 +180,14 @@ export default function ProfileSetupScreen() {
         const c = callsign.trim();
         if (c.length < 2) { setNameStatus('too_short'); setSuggestions([]); return; }
         let cancelled = false;
-        setNameStatus('checking');
+        const refusedAtSave = takenAtSave.current === c;
+        setNameStatus(refusedAtSave ? 'taken' : 'checking');
         const timer = setTimeout(async () => {
             // Signed by the member's key, so their own current name reads as theirs (the node takes it from the signature).
             const signer = identity ?? undefined;
-            const status = await checkCallsignAvailable(c, undefined, { signer });
+            const asked = await checkCallsignAvailable(c, undefined, { signer });
             if (cancelled) return;
+            const status = refusedAtSave && asked === 'unknown' ? 'taken' : asked;
             setNameStatus(status);
             if (status === 'taken') {
                 const sugg = await suggestCallsigns(c, 3, undefined, undefined, { signer });
@@ -271,6 +277,7 @@ export default function ProfileSetupScreen() {
                         if (pending && sentName !== undefined && sentName === pending.callsign && nameRefusedForGood(res.status, answer?.error)) {
                             await pendingNameRefused(url, pending, sentName);
                         }
+                        if (res.status === 409 && answer?.error === 'callsign_taken' && sentName) takenAtSave.current = sentName;
                         setStep('name');
                         setError(serverMsg || (res.status === 409
                             ? t('That name was just taken — please pick another.')

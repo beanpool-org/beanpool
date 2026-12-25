@@ -1957,4 +1957,45 @@ describe("Edit Profile's name: the node's length, and whether it is free as the 
         await click(byLabel('Save Profile'), 'Save Profile');
         expect(sentProfiles.map((p) => p.callsign)).toEqual(['Sam']);
     });
+
+    // Review of #3460, as the web's: the check said free, someone took the name before Save, and the node said 409. The
+    // "✓ Available" said before stayed under the box and Save stayed ready.
+    it.each([
+        { again: 'taken', after: TAKEN, sends: false },
+        { again: 'unknown', after: TAKEN, sends: false },
+        { again: 'available', after: FREE, sends: true },
+    ])('a name taken between the check and Save (409): taken under the box until a check asked since says otherwise ($again)', async ({ again, after, sends }) => {
+        let answerAgain: (a: string) => void = () => {};
+        nameCheck.answer.mockReset()
+            .mockResolvedValueOnce('available')
+            .mockImplementationOnce(() => new Promise((r) => { answerAgain = r; }));
+        const answered = globalThis.fetch;
+        let refusals = 1;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => {
+            if (String(url).includes('/api/profile/update') && refusals > 0) {
+                refusals -= 1;
+                sentProfiles.push(JSON.parse(String(init?.body ?? '{}')));
+                return new Response(JSON.stringify({ error: 'callsign_taken', message: TAKEN }), { status: 409 });
+            }
+            return answered(url, init);
+        }) as typeof fetch;
+        await typeName('Sam');
+        expect(line()).toBe(FREE);
+        await click(byLabel('Save Profile'), 'Save Profile');
+        expect(sentProfiles.map((p) => p.callsign)).toEqual(['Sam']);
+        expect(line(), 'not the answer from before the save').toBe(TAKEN);
+        await act(async () => { await new Promise((r) => setTimeout(r, 450)); });
+        expect(nameCheck.answer, 'asked again after the refusal').toHaveBeenCalledTimes(2);
+        await act(async () => { answerAgain(again); });
+        await settle(4);
+        expect(line()).toBe(after);
+        alerts.said.length = 0;
+        await click(byLabel('Save Profile'), 'Save Profile');
+        if (sends) {
+            expect(sentProfiles.map((p) => p.callsign)).toEqual(['Sam', 'Sam']);
+        } else {
+            expect(alerts.said).toContain(TAKEN);
+            expect(sentProfiles.map((p) => p.callsign)).toEqual(['Sam']);
+        }
+    });
 });

@@ -196,6 +196,9 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
         setNextCursor(null);
         setMoreFailed(false);
         setLoading(true);
+        // A refresh read still running belongs to the chip before: its finally won't end the wait for this chip, so end it
+        // here, or the page shows "No posts in this category yet" with no spinner and Refresh stays off (review of #3462).
+        setRefreshing(false);
         setSelectedCategory(cat);
     };
 

@@ -313,6 +313,28 @@ const BUSY: BusyCase[] = [
         },
     },
     {
+        name: 'Pulse › a chip tapped while a refresh reads (review of #3462): the new chip shows its spinner, never "No posts", and Refresh comes back',
+        run: async () => {
+            vi.mocked(api.getPulseFeed).mockResolvedValueOnce({ items: [feedItem('p0', 'Everything at once')], nextCursor: null } as any);
+            const again = held<any>();
+            const art = held<any>();
+            vi.mocked(api.getPulseFeed).mockReturnValueOnce(again.promise).mockReturnValueOnce(art.promise);
+            inBox(<PulsePage identity={me} onOpenProfile={() => {}} />);
+            await screen.findByText('Everything at once');
+            await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Refresh feed' })); });
+            const chips = screen.getAllByRole('button').filter((b) => b.getAttribute('aria-pressed') === 'false');
+            await act(async () => { fireEvent.click(chips[0]); });
+            expect(screen.getByText('Loading community feed…')).toBeInTheDocument();
+            expect(screen.queryByText('No posts in this category yet')).toBeNull();
+            await act(async () => { again.resolve({ items: [feedItem('p1', 'The refresh, late')], nextCursor: null }); });
+            expect(screen.queryByText('The refresh, late')).toBeNull();
+            expect(screen.getByText('Loading community feed…')).toBeInTheDocument();
+            await act(async () => { art.resolve({ items: [feedItem('p2', 'From the chip')], nextCursor: null }); });
+            expect(screen.getByText('From the chip')).toBeInTheDocument();
+            expect(screen.getByRole('button', { name: 'Refresh feed' })).toBeEnabled();
+        },
+    },
+    {
         name: 'Channels › Remove: Removing… on its card, then the failure on that card',
         run: async () => {
             vi.mocked(api.getMemberChannels).mockResolvedValue({ channels: [channel({})] } as any);

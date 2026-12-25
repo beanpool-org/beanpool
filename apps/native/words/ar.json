@@ -8165,5 +8165,6 @@
   "Delete this post?": "هل تريد حذف هذا المنشور؟",
   "\"{title}\" will be permanently removed from The Pulse.": "ستتم إزالة \"{title}\" نهائيًا من النبض.",
   "Delete permanently": "حذف نهائيًا",
-  "Could not delete that item.": "تعذر حذف ذلك العنصر."
+  "Could not delete that item.": "تعذر حذف ذلك العنصر.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "لم يردّ خادم مجتمعك، لذا ربما تمت هذه الدفعة. تحقق من «السجل» قبل أن تدفع مجددًا."
 }

@@ -50,6 +50,7 @@ import zlib from 'node:zlib';
 import { spawn, spawnSync, type ChildProcess } from 'node:child_process';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import Database from 'better-sqlite3';
+import { personAccountSql } from '@beanpool/core';
 import { initStateEngine, seedGenesisMember } from './state-engine.js';
 import { db } from './db/db.js';
 import { ensureGenesis } from './genesis.js';
@@ -258,12 +259,13 @@ const controlsIn = (s: string) => [...s].filter((ch) => {
     const c = ch.codePointAt(0)!;
     return (c < 0x20 && ch !== '\n') || (c >= 0x7f && c <= 0x9f) || (c >= 0x202a && c <= 0x202e) || (c >= 0x2066 && c <= 0x2069);
 });
-/** People in the community, as the prompt counts them (#2017 confirmation review N9). */
+/** People in the community, as the prompt counts them (#2017 confirmation review N9): who is a person by core's one rule
+ *  (personAccountSql), never a copy of it. */
 function peopleCount(file = STATE): number {
     const c = new Database(file, { readonly: true, fileMustExist: true });
     try {
-        return (c.prepare(`SELECT COUNT(*) AS n FROM members WHERE COALESCE(status, '') != 'pruned' AND COALESCE(is_treasury, 0) = 0
-            AND public_key NOT IN ('SYSTEM', 'genesis', 'COMMONS_POOL') AND public_key NOT LIKE 'escrow_%'`).get() as { n: number }).n;
+        return (c.prepare(`SELECT COUNT(*) AS n FROM members WHERE COALESCE(status, '') != 'pruned' AND ${personAccountSql()}
+            AND public_key NOT IN ('genesis', 'COMMONS_POOL')`).get() as { n: number }).n;
     } finally { c.close(); }
 }
 /** The way out a waiting node names (N7), and the cause it adds after a minute (N8). */

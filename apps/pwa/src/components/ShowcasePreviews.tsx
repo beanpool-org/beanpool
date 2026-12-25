@@ -61,7 +61,10 @@ export interface LedgerRowView {
     sent: boolean;
     note: string;
     when: string;
+    /** What moved on the member's own account, in whole hundredths: received, less its fee (core walletRowAmount). */
     amount: number;
+    /** The fee a received row's Beans paid to the Commons, said under it; none for Example Valley's rows. */
+    fee?: number;
 }
 
 /**

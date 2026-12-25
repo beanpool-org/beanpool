@@ -233,6 +233,22 @@ describe('a failed read is not an empty list, on the web (B4)', () => {
         expect(screen.getByTestId('profile-trades-count').textContent?.trim()).toBe('0');
     });
 
+    // Walk of 25 Dec, row D (the phone's twin): a key nobody has is never a believable member. The node's own 404 or 403
+    // for another member's profile, and no answer: [the way, the tick and Message / + Add friend shown].
+    it.each([
+        { way: 'the node\'s own 404 (Member not found)', reject: nodeSays(404, 'Member not found'), member: false },
+        { way: 'the node\'s own refusal (403)', reject: nodeSays(403, 'This is for members of this community'), member: true },
+        { way: 'unreachable', reject: unreachable, member: true },
+    ])('another member\'s profile, $way: the tick and Message shown = $member', async ({ reject, member }) => {
+        vi.mocked(api.getMemberProfile).mockImplementation(reject);
+        render(<PublicProfilePage identity={me} pubkey={PEER} onBack={() => {}} onMessage={() => {}} onNavigatePost={() => {}} />);
+        await waitFor(() => expect(document.querySelector('.animate-spin')).toBeNull());
+        await waitFor(() => expect(screen.queryByText('Loading...')).toBeNull());
+        expect(!!screen.queryByText('✓'), 'the tick').toBe(member);
+        expect(!!screen.queryByRole('button', { name: /Message/ }), 'Message').toBe(member);
+        expect(!!screen.queryByRole('button', { name: '+ Add friend' }), '+ Add friend').toBe(member);
+    });
+
     it('a profile read that did not answer says nothing of "Member not found"', async () => {
         vi.mocked(api.getMemberProfile).mockImplementation(unreachable);
         await open('profile');

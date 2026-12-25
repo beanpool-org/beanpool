@@ -7580,5 +7580,6 @@
   "this member": "ce membre",
   "A Need is already waiting": "Une Demande attend déjà",
   "Post your first Offer, and the Need you started comes back to you. Then you can post this one.": "Publiez votre première Offre, et la Demande commencée vous reviendra. Vous pourrez ensuite publier celle-ci.",
-  "The Need you started can be posted now. Continue it first, then you can post this one.": "La Demande commencée peut être publiée maintenant. Poursuivez-la d’abord, puis vous pourrez publier celle-ci."
+  "The Need you started can be posted now. Continue it first, then you can post this one.": "La Demande commencée peut être publiée maintenant. Poursuivez-la d’abord, puis vous pourrez publier celle-ci.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Le serveur de votre communauté n’a pas répondu, donc ce paiement a peut-être abouti. Vérifiez votre Registre avant de payer à nouveau."
 }

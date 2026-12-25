@@ -28,6 +28,7 @@ delete process.env.NODE_PROFILE;
 delete process.env.ENFORCE_READ_AUTH;
 
 import crypto from 'node:crypto';
+import { isPersonAccount } from '@beanpool/core';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
 
 let BASE = '';
@@ -94,11 +95,12 @@ async function main() {
 
     /**
      * The route as it was before this change (origin/main 2a0547c0), the oracle: every non-pruned member as a Member,
-     * filtered in JavaScript.
+     * filtered in JavaScript by the one rule for who is a person (core isPersonAccount, never a copy of it: the directory
+     * leaves the system account out too since the walk of 25 Dec 2026, row 8).
      */
     const oracle = (updatedAfter: any, point: { lat: number; lng: number } | null): string => {
         let all = getMembers()
-            .filter(m => !m.publicKey.startsWith('escrow_') && !m.publicKey.startsWith('project_') && !m.isTreasury);
+            .filter(m => isPersonAccount(m.publicKey, m.isTreasury));
         if (updatedAfter) {
             all = all.filter(m =>
                 (m.joinedAt && m.joinedAt > updatedAfter) ||

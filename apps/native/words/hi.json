@@ -7153,5 +7153,6 @@
   "Delete this post?": "यह पोस्ट हटाएं?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" को The Pulse से स्थायी रूप से हटा दिया जाएगा।",
   "Delete permanently": "स्थायी रूप से हटाएं",
-  "Could not delete that item.": "वह आइटम हटाया नहीं जा सका।"
+  "Could not delete that item.": "वह आइटम हटाया नहीं जा सका।",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "आपके समुदाय के सर्वर ने उत्तर नहीं दिया, इसलिए हो सकता है यह भुगतान हो गया हो। दोबारा भुगतान करने से पहले अपना खाता जाँच लें।"
 }

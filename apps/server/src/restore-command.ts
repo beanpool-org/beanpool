@@ -39,7 +39,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import Database from 'better-sqlite3';
 import { peerIdFromString } from '@libp2p/peer-id';
-import { parseRecoveryCode } from '@beanpool/core';
+import { parseRecoveryCode, personAccountSql } from '@beanpool/core';
 import { dataDir } from './recover-command.js';
 import { listRestorePoints } from './services/restore-point-names.js';
 import {
@@ -539,9 +539,10 @@ function describeCommunity(db: Database.Database, name: string | null | undefine
     let members = '? members';
     let owners = '';
     try {
+        // People by the one rule (core personAccountSql: no system account, escrow, project or treasury), and no visitor.
         const n = (db.prepare(`SELECT COUNT(*) AS c FROM members WHERE COALESCE(status, '') != 'pruned'
-            AND COALESCE(is_treasury, 0) = 0 AND public_key NOT IN ('SYSTEM', 'genesis', 'COMMONS_POOL')
-            AND public_key NOT LIKE 'escrow_%' AND COALESCE(is_visitor, 0) = 0`).get() as { c: number }).c;
+            AND ${personAccountSql()} AND public_key NOT IN ('genesis', 'COMMONS_POOL')
+            AND COALESCE(is_visitor, 0) = 0`).get() as { c: number }).c;
         members = `${n} ${n === 1 ? 'member' : 'members'}`;
     } catch { /* said as unknown */ }
     try {

@@ -24,6 +24,7 @@ import { createConversationApi, declineBill, getBills, payBill, refreshBalanceFr
 import { Alert } from '../utils/keyboard-alert';
 import { blockUser, getBlockedUsers } from '../utils/blocklist';
 import { ReportReasonBox } from './ReportReasonBox';
+import { signedRequestWords } from './signed-request-lines';
 import { reportedAlertBody } from '../utils/reportReasons';
 
 const day = (iso: string) => formatDate(new Date(iso), 'day-month');
@@ -96,7 +97,8 @@ export function BillsTab({ me, openBillId, onBillOpened, leave, gift }: { me: st
                     leave();
                     router.push(`/chat/${conv.id}`);
                 } catch (e: any) {
-                    Alert.alert(t('Error'), typeof e?.message === 'string' && e.message ? e.message : t('Connect to your community to start a chat.'));
+                    // db.ts's own sentences in the member's language, and never the platform's "Network request failed" (walk of 25 Dec).
+                    Alert.alert(t('Error'), typeof e?.message === 'string' && e.message ? signedRequestWords(e.message) : t('Connect to your community to start a chat.'));
                 }
             }}
             onOpenPost={(postId) => { leave(); router.push(`/post/${postId}`); }}

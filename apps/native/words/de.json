@@ -7577,5 +7577,6 @@
   "👥 Your contacts": "👥 Deine Kontakte",
   "📖 In Learn: {n} for \"{words}\" ›": "📖 In Lernen: {n} für „{words}“ ›",
   "🚩 Report": "🚩 Melden",
-  "＋ Add": "＋ Hinzufügen"
+  "＋ Add": "＋ Hinzufügen",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Der Server deiner Community hat nicht geantwortet, daher ist diese Zahlung möglicherweise durchgegangen. Prüfe dein Hauptbuch, bevor du erneut zahlst."
 }

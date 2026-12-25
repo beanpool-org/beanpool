@@ -529,19 +529,22 @@ describe('Send after "may have gone through": the form waits for the Ledger (wal
     // taken for this one.
     describe('the Wallet\'s read of the node got no answer: the press reads the member\'s rows before it pays', () => {
         const NOT_READ = 'Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.';
-        const earlier = () => sentRow({ id: 'sent-before-restart', timestamp: new Date(Date.now() - 60_000).toISOString() });
+        // The clock read once per case (`now`), each row its own time: this Send's row now, the earlier one a minute before.
+        const earlier = (now: number) => sentRow({ id: 'sent-before-restart', timestamp: new Date(now - 60_000).toISOString() });
+        const mine = (now: number) => sentRow({ timestamp: new Date(now).toISOString() });
         type Then = { sends: number; reads: number; sent: boolean; notRead: boolean; notThere: boolean };
         // [the case, the press's read, the Send's answer lost, the hold's reads] → what the form does.
-        const CASES: Array<[string, () => unknown[] | null, boolean, () => Array<unknown[] | null>, Then]> = [
+        const CASES: Array<[string, (now: number) => unknown[] | null, boolean, (now: number) => Array<unknown[] | null>, Then]> = [
             ['the press\'s read answers, and the Send is answered', () => [], false, () => [], { sends: 1, reads: 1, sent: true, notRead: false, notThere: false }],
             ['the press\'s read gets no answer: nothing is sent', () => null, false, () => [], { sends: 0, reads: 1, sent: false, notRead: true, notThere: false }],
-            ['an earlier Send of the same amount is there, and this one is lost and never went', () => [earlier()], true, () => [[earlier()]], { sends: 1, reads: 2, sent: false, notRead: false, notThere: true }],
-            ['an earlier Send of the same amount is there, and this one is lost and went', () => [earlier()], true, () => [[sentRow(), earlier()]], { sends: 1, reads: 2, sent: true, notRead: false, notThere: false }],
+            ['an earlier Send of the same amount is there, and this one is lost and never went', (now) => [earlier(now)], true, (now) => [[earlier(now)]], { sends: 1, reads: 2, sent: false, notRead: false, notThere: true }],
+            ['an earlier Send of the same amount is there, and this one is lost and went', (now) => [earlier(now)], true, (now) => [[mine(now), earlier(now)]], { sends: 1, reads: 2, sent: true, notRead: false, notThere: false }],
         ];
         for (const [name, pressRead, lost, holdReads, want] of CASES) {
             it(name, async () => {
+                const now = Date.now();
                 node.list = 'rows, node missed first';
-                node.ledger = [pressRead(), ...holdReads()];
+                node.ledger = [pressRead(now), ...holdReads(now)];
                 node.thrown = lost ? LOST : null;
                 await openWallet();
                 await click(byLabel('Send Beans'), 'Send Beans');

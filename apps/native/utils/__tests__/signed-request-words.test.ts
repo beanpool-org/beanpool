@@ -93,10 +93,15 @@ describe("db.ts's own sentences, read from its source", () => {
         expect(welcomeLineWords('No identity to register')).toBe(xx('No identity to register'));
     });
 
-    it("a node's own words, and the platform's, exactly as given", () => {
+    it("a node's own words exactly as given; the platform's own words for no answer never (walk of 25 Dec)", () => {
         setLanguage('xx');
-        for (const s of ['Only the creator can cancel this initiative.', 'Network request failed', 'Aborted', '']) {
+        for (const s of ['Only the creator can cancel this initiative.', '']) {
             expect(signedRequestWords(s), s).toBe(s);
+        }
+        // The platform's sentences reached the member as they came ("Not saved" said "Network request failed"): now the
+        // one plain line for no answer, in the member's language.
+        for (const s of ['Network request failed', 'Aborted']) {
+            expect(signedRequestWords(s), s).toBe(xx("Couldn't reach your community. Check your connection and try again."));
         }
     });
 });

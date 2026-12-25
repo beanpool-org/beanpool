@@ -380,10 +380,11 @@ describe('an event\'s page in the pseudo-locale: every word came through t() (wo
         expect(signedRequestWords(filled[1])).toBe(xx('Server returned {status}').replace('{status}', '502'));
         expect(eventLineWords(filled[0])).toBe(xx('Offline or anchor node unreachable: {reason}').replace('{reason}', xx('Failed to remove post on Node')));
         expect(eventLineWords(filled[1])).toBe(xx('Server returned {status}').replace('{status}', '502'));
-        // A node's own words, or the platform's, exactly as given (slice S4); inside db.ts's sentence, that sentence is worded.
+        // A node's own words exactly as given (slice S4); inside db.ts's sentence, that sentence is worded, and the platform's
+        // own words for no answer are the one plain line (walk of 25 Dec: never "Network request failed").
         expect(eventLineWords('Only the host can cancel this event.')).toBe('Only the host can cancel this event.');
         expect(eventLineWords('Offline or anchor node unreachable: Network request failed'))
-            .toBe(xx('Offline or anchor node unreachable: {reason}').replace('{reason}', 'Network request failed'));
+            .toBe(xx('Offline or anchor node unreachable: {reason}').replace('{reason}', xx("Couldn't reach your community. Check your connection and try again.")));
         setLanguage('en');
     });
 

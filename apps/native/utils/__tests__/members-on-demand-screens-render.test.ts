@@ -283,7 +283,9 @@ const node = {
     online: true,
     members: [nodeMember(RIVER, 'Riverstone Bakehouse and Community Kitchen Collective', 1), nodeMember(ROSA, 'Rosa', 3), nodeMember(KOFI, 'Kofi', 12)],
     requests: [] as string[],
-    // POST /api/trust/profile's answer; null (the default) answers 404, as before this was added.
+    // POST /api/trust/profile's answer; null (the default) refuses the reader, as the node does one who isn't its member
+    // (routes/viewer.ts refuseMembersOnly: 403): no trust panel, as before. Its 404 now means "Member not found", which the
+    // profile says instead of the member (walk of 25 Dec, row D), so it is not the default for the members it lists.
     trust: null as null | Record<string, unknown>,
 };
 /** Another member's trust profile as the worldwide node answers it (measured on it, 16 Oct audit): Newcomer, nothing earned. */
@@ -303,7 +305,7 @@ async function nodeFetch(input: unknown): Promise<Response> {
     if (!node.online) throw new TypeError('Network request failed');
     node.requests.push(`${url.pathname}${url.search}`);
     const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
-    if (url.pathname === '/api/trust/profile' && node.trust) return json(node.trust);
+    if (url.pathname === '/api/trust/profile') return node.trust ? json(node.trust) : json({ error: 'This is for members of this community', code: 'members_only' }, 403);
     if (url.pathname === '/api/members') {
         const keys = url.searchParams.get('keys');
         const q = url.searchParams.get('q');

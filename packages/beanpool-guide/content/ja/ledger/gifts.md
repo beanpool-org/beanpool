@@ -3,7 +3,7 @@ slug: gifts
 title: ギフトを送る
 summary: 取引を伴わずに、誰かに豆をプレゼントします。
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## ギフトを送るための条件

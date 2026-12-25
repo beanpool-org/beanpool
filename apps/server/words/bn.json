@@ -1471,7 +1471,7 @@
   "Cryptographically signed session or header is required": "ক্রিপ্টোগ্রাফিকভাবে স্বাক্ষরিত সেশন বা হেডার আবশ্যক",
   "Re-enrolment code is required": "পুনরায় তালিকাভুক্তির কোড আবশ্যক",
   "Valid 64-character hex new public key is required": "বৈধ 64-অক্ষরের হেক্স নতুন পাবলিক কী আবশ্যক",
-  "Signature is required: proof of possession of new private key must be provided": "স্বাক্ষর আবশ্যক: নতুন প্রাইভেট কী-এর মালিকানার প্রমাণ দিতে হবে",
+  "Signature is required: proof of possession of new private key must be provided": "স্বাক্ষর আবশ্যক: নতুন ব্যক্তিগত চাবির মালিকানার প্রমাণ দিতে হবে",
   "Invalid signature: proof of possession failed for new public key": "অবৈধ স্বাক্ষর: নতুন পাবলিক কী-এর মালিকানা যাচাই ব্যর্থ হয়েছে",
   "This enterprise isn't open for trade, so it can't be sent Beans.": "এই উদ্যোগটি লেনদেনের জন্য খোলা নয়, তাই এতে শিম পাঠানো যাবে না।",
   "A project takes Beans as pledges: use Pledge on its page.": "একটি প্রকল্প অঙ্গীকার হিসেবে শিম নেয়: এর পাতায় 'অঙ্গীকার' ব্যবহার করুন।",

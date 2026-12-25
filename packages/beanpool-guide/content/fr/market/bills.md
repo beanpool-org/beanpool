@@ -3,7 +3,7 @@ slug: bills
 title: Factures
 summary: Demander à quelqu'un de vous payer des haricots pour quelque chose. Une facture ne se paie jamais d'elle-même : l'autre personne choisit de payer ou non. Pour l'instant, une facture peut accompagner une invitation.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: c53eee0e25384e01
+source-hash: 2ec43d1271fd4011
 ---
 
 ## Ce qu'est une facture
@@ -23,7 +23,7 @@ Pour l'instant, le seul endroit où envoyer une facture est une invitation : vo
 ## Ajouter une facture à une invitation
 
 - Ouvrez **Invitations** : sur le téléphone, la personne avec un plus en haut à droite ; dans l'application web, **Membres**, puis **Invitations**. Voir « Rejoindre BeanPool ».
-- Sous la note (et sous **Parrainer**, si vous parrainez des personnes), touchez **Ajouter une facture pour cette personne (facultatif)**. Deux zones s'ouvrent : **À quoi ça sert ?** et **Combien de haricots ?**
+- Sous la note (et sous **Parrainer**, si vous parrainez des personnes), touchez **Ajouter une facture pour cette personne (facultatif)**. Deux zones s'ouvrent : **C’est pour quoi ?** et **Combien de haricots ?**
 - Dessous, il est écrit ce que vous recevriez, par exemple **Vous recevez 59,10 sur 60 haricots : 1,5 % vont à la communauté.**, et **La personne choisit de payer ou non, une fois qu'elle a rejoint. Rien n'est pris tout seul.**
 - Touchez **Créer un ticket** (dans l'application web, **Créer une nouvelle invitation**). La facture accompagne l'invitation seulement tant que la section repliable est ouverte : fermez-la et l'invitation part sans facture. Ce que vous avez saisi reste, au cas où vous la rouvririez.
 - Une facture par invitation. Une facture ne peut pas aller sur un ticket créé sans connexion. Si aucune réponse ne revient, l'application indique qu'on ne sait pas si l'invitation a été créée, et **Réessayez la même facture quand vous serez en ligne : si elle a été créée, vous obtiendrez cette invitation, pas une seconde.**
@@ -41,7 +41,7 @@ Voici les règles que le serveur de votre communauté applique à chaque facture
 
 - Payer déplace les haricots tout de suite et pour de bon. Cela ne peut pas être annulé.
 - Les frais communautaires de 1,5 % sont déduits de ce que reçoit la personne qui envoie, comme dans tout accord. Une facture de 60 haricots donne 59,10 à la personne qui l'envoie, et 0,90 va aux Communs de votre communauté.
-- **Une première facture utilise des haricots que vous détenez.** Si vous et la personne qui l'envoie avez terminé un accord sur une annonce (l'une ou l'autre payant), ou avez un accord permanent en cours, vous pouvez payer sa facture avec votre ligne de crédit, dans la mesure où vos Offres actives l'ouvrent (voir « Votre ligne de crédit »). Sinon, une facture de sa part ne peut être payée qu'avec des haricots que vous détenez : elle ne peut jamais vous faire passer sous zéro.
+- **Une première facture utilise des haricots que vous détenez.** Si vous et la personne qui l'envoie avez terminé un accord sur une annonce (l'une ou l'autre payant), ou avez un accord récurrent en cours, vous pouvez payer sa facture avec votre ligne de crédit, dans la mesure où elle est ouverte (voir « Votre ligne de crédit »). Sinon, une facture de sa part ne peut être payée qu'avec des haricots que vous détenez : elle ne peut jamais vous faire passer sous zéro.
 - Dire non est discret. La personne qui a envoyé n'en est pas informée : sa facture reste « non payée » jusqu'à son expiration.
 - Une facture attend 30 jours à partir du moment où elle vous parvient, puis expire. Tant qu'elle n'est pas payée, la personne qui l'a envoyée peut la retirer.
 - L'application ne vous rappelle jamais une facture. Une facture de quelqu'un que vous n'avez jamais ajouté, à qui vous n'avez jamais écrit et avec qui vous n'avez jamais échangé ne déclenche aucune alerte et n'ajoute rien à aucun compteur.

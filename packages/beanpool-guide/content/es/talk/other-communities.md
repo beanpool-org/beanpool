@@ -4,7 +4,7 @@ title: Personas de otras comunidades
 summary: Escribe a alguien que pertenece a otra comunidad. Tu tarjeta de dirección, los interruptores que permiten que te escriban, encontrar a alguien por su nombre exacto y lo que guarda cada comunidad.
 related: messages, contacts, blocking, privacy, communities
 help: Muestra tu tarjeta de dirección, o encuentra a alguien por su nombre exacto si dijo que sí. Su primer mensaje es una solicitud: tú eliges si aceptarla.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## Qué es
@@ -30,7 +30,9 @@ Entonces, alguien de otra comunidad que escriba tu nombre exacto, tal como lo us
 
 ## Escribir a alguien
 
-En **Chat**, abre **Nuevo mensaje** (el botón del lápiz; en la aplicación web, **✉️ Nuevo mensaje directo**), luego **Alguien de otra comunidad**.
+Si esa persona está en tus contactos, no necesitas ninguna tarjeta: en **Contactos**, toca **Mensaje** junto a su nombre. Se abre el chat que tienes con ella o, si no comparten ninguna comunidad, un chat nuevo entre comunidades. Debajo de tu primer mensaje dice **Lo verán si reciben mensajes de otras comunidades.**
+
+Si no, en **Chat**, abre **Nuevo mensaje** (el botón del lápiz; en la aplicación web, **✉️ Nuevo mensaje directo**), luego **Alguien de otra comunidad**.
 
 - **Su tarjeta:** toca **Escanear una tarjeta** y apunta la cámara al código QR de su tarjeta, o pega el enlace que te envió en **Pegar el enlace de una tarjeta**, y luego toca **Leer la tarjeta**. En la aplicación web, **Escanear una tarjeta** solo aparece donde el navegador puede leer un código QR.
 - **Su nombre:** en **Alguien de otra comunidad**, escribe **Dirección de su comunidad**, luego **Su nombre exacto**, y toca **Buscar**. Solo se puede encontrar a quienes dijeron que sí.

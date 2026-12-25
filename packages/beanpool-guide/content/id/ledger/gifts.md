@@ -3,7 +3,7 @@ slug: gifts
 title: Mengirim hadiah
 summary: Kirim kacang ke seseorang tanpa pertukaran barang atau jasa.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## Syarat sebelum mengirim

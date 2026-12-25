@@ -4,14 +4,14 @@ title: Pesan suara
 summary: Rekam pesan alih-alih mengetiknya, di obrolan dengan satu orang atau obrolan grup yang terkunci. Di mana kamu bisa mengirimnya, mendengarkan, berapa lama server menyimpannya, dan apa yang tetap pribadi.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Tahan mikrofon untuk merekam dan lepas untuk mengirim. Geser ke kiri untuk membatalkan, ke atas untuk mengunci. Hingga 3 menit. Server menyimpannya 30 hari.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Di mana kamu bisa mengirimnya
 
 - **Di obrolan dengan satu orang**, setelah menjadi obrolan biasa: bukan selagi pesan pertamamu masih berupa permintaan pesan.
 - **Di obrolan grup**, yang terkunci dari ujung ke ujung.
-- Di ponsel, dan di aplikasi web pada Chrome, Edge, dan Safari.
+- Di ponsel, dan di aplikasi web pada browser apa pun yang mengizinkan situs memakai mikrofon (Chrome, Edge, Safari, Firefox, Brave).
 
 Pesan suara tidak bisa dikirim di obrolan acara atau obrolan usaha (server komunitas bisa membacanya), dalam permintaan pesan, di forum, atau di obrolan dengan seseorang dari komunitas lain. Mikrofon hanya tampil di tempat server komunitasmu menerima pesan suara: server yang lebih lama tidak menerimanya, dan di sana tidak ada mikrofon. Jika itu berubah saat kamu sedang merekam, rekamannya disimpan dan kotaknya berbunyi "Komunitas ini belum menerima pesan suara. Tidak ada yang terkirim."
 
@@ -36,7 +36,8 @@ Beralih ke aplikasi lain menghentikan rekaman dan menyimpannya agar kamu kirim a
 
 Klik mikrofon untuk mulai, dan berhenti saat selesai. Lalu putar ulang, hapus, atau kirim. Klik pertama meminta browsermu mengizinkan situs memakai mikrofon. Jika browser menolak, aplikasi web berbunyi "Mikrofon mati untuk situs ini. Izinkan di pengaturan situs browser, lalu coba lagi." Yang lebih pendek dari satu detik tidak mengirim apa pun: "Terlalu pendek untuk dikirim. Rekam minimal satu detik."
 
-- **Firefox** bisa memutar pesan suara tetapi tidak bisa merekamnya. Sebagai gantinya aplikasi web berbunyi "Browser ini tidak bisa merekam pesan suara. Chrome, Edge, Safari, dan aplikasi ponsel bisa."
+- **Firefox, dan Brave di Android,** merekam lewat perekam milik aplikasi web sendiri, yang membuat jenis file yang sama dengan ponsel. Perekam itu diambil dari server komunitasmu saat pertama kali kamu mengklik mikrofon di sana, dan tidak pernah sebelumnya. Jika tidak termuat, aplikasi web berbunyi "Perekam suara tidak termuat di browser ini. Tidak ada yang direkam. Anda masih bisa mengetik pesan."
+- **Browser yang sama sekali tidak bisa merekam** menampilkan "Browser ini tidak bisa merekam pesan suara. Aplikasi ponsel bisa." di tempat mikrofon.
 - **Halaman komunitas yang dibuka lewat http biasa**, seperti di jaringan rumah, juga tidak bisa merekam: "Pesan suara tidak bisa direkam di alamat ini. Aplikasi ponsel bisa."
 
 ## Mendengarkan

@@ -4,20 +4,21 @@ title: Bloquear alguém
 summary: Oculte as publicações e mensagens de alguém e desfaça isso quando quiser.
 related: reporting, messages, privacy, getting-help
 help: Pessoas que você bloqueou. As publicações e mensagens delas ficam ocultas para você; desbloqueie alguém aqui.
-source-hash: 2fa23652f09ffb9b
+source-hash: d1dac7cc33d37214
 ---
 
 ## Como bloquear
 
 - No perfil da pessoa: toque em **Bloquear**, ou em **Bloquear** e o nome dela mais abaixo.
 - Em uma de suas publicações (no celular): toque em **Bloquear usuário**. Uma publicação no aplicativo web não tem botão de bloqueio.
-- A partir de uma conversa: toque no nome da pessoa no topo para abrir o perfil dela, depois em **Bloquear**. No aplicativo web, uma conversa com uma pessoa também tem **Bloquear** no topo.
+- A partir de uma conversa: toque no nome da pessoa no topo para abrir o perfil dela (a página do empreendimento, no caso de um empreendimento), no celular e na web, depois em **Bloquear**. No aplicativo web, uma conversa com uma pessoa também tem **Bloquear** no topo.
 
-No aplicativo para celular, confirme com **Bloquear usuário**. No aplicativo web, o navegador pede confirmação: toque em **OK**.
+No aplicativo para celular, confirme com **Bloquear usuário** (**Bloquear** na página de um empreendimento). No aplicativo web, o navegador pede confirmação: toque em **OK**.
 
 ## O que isso faz
 
 - As publicações da pessoa no Mercado ficam ocultas para você.
+- Os tópicos e respostas dela no fórum ficam ocultos para você, nas listas e na busca. Você também pode bloquear alguém a partir de uma publicação no fórum: toque em **⋯** nela e depois em **Bloquear** e o nome da pessoa. Consulte "O fórum".
 - Ela desaparece de suas conversas e da lista de Pessoas, e vocês não podem trocar mensagens. No aplicativo para celular, alguém adicionado por você ainda aparece na aba **Amigos**: consulte "O que isso não faz" abaixo. O aplicativo web oculta a pessoa de todas as listas.
 - As publicações dela no Pulso continuam aparecendo. No celular, os marcadores dela no Mapa continuam aparecendo também. O Mapa do aplicativo web os oculta.
 - No seu Registro, feijões enviados por ela exibem "Feijões de um membro que você bloqueou" em vez de qualquer mensagem enviada.
@@ -25,13 +26,18 @@ No aplicativo para celular, confirme com **Bloquear usuário**. No aplicativo we
 
 ## O que a sua comunidade faz a respeito
 
-A sua comunidade aplica isso aos bloqueios mantidos para você. Hoje, são os bloqueios feitos no aplicativo web. Um bloqueio feito no aplicativo para celular fica salvo apenas naquele aparelho, e a comunidade não toma conhecimento dele.
+A sua comunidade guarda seus bloqueios para você, tanto do aplicativo para celular quanto do aplicativo web. Um bloqueio feito no aplicativo para celular chega à sua comunidade assim que o celular se conecta. Sem conexão, o celular bloqueia a pessoa na hora e avisa a sua comunidade quando voltar a ficar online.
+
+Se você participa de mais de uma comunidade no celular, um bloqueio feito nele chega a todas elas, assim que cada uma estiver conectada. Uma comunidade que você só está visitando como convidado não recebe nenhum deles. Se você entrar nela, eles chegam nesse momento.
+
+Se o servidor da sua comunidade for antigo demais para guardar bloqueios, um bloqueio feito no aplicativo para celular fica naquele celular. O celular tenta de novo todos os dias, até o servidor ser atualizado.
 
 - As mensagens diretas da pessoa nunca chegam a você. A sua comunidade não as entrega, em nenhum celular ou computador, e você não recebe notificações nem contagem de mensagens não lidas.
 - Se a pessoa iniciar uma nova conversa com você, ela não aparecerá nas suas conversas.
 - Se você desbloquear a pessoa, nada do que ela enviou enquanto esteve bloqueada chegará. Apenas mensagens enviadas após o desbloqueio serão recebidas.
 - Se ela reagir a uma mensagem sua ou editar uma mensagem antiga dela, você não verá.
 - Você não recebe notificação quando ela escreve em uma conversa em grupo, mesmo que mencione você com @.
+- Se a pessoa convidar você para um grupo, o convite ainda aparece em **Precisa de você** e em **Bens comuns**, sem notificação. Você pode recusar.
 - Se ela solicitar uma negociação em um dos seus anúncios, o pedido aguardará nos seus acordos sem notificação. Se você não responder, ele se encerrará após 7 dias, também sem notificação.
 - Se ela aceitar uma de suas Ofertas de imediato, você não recebe notificação, nem se ela cancelar o acordo em seguida. O acordo ainda aparece nos seus acordos e as mensagens na sua conversa com ela, como com qualquer pessoa. Os feijões dela ficam retidos e são devolvidos normalmente.
 - Ela não pode criar um anúncio direcionado apenas a você.
@@ -47,17 +53,21 @@ A sua comunidade aplica isso aos bloqueios mantidos para você. Hoje, são os bl
 - Se você já negociou com ela antes, ela ainda pode enviar feijões para você. Cada feijão é entregue, sem notificação.
 - Avisos da sua comunidade continuam chegando, mesmo que iniciados por ela. Por exemplo, você é avisado quando alguém abre uma votação para substituir você como coordenador principal de um grupo, e recebe mensagens das pessoas que administram a sua comunidade.
 - Ela ainda pode ver suas publicações.
-- No aplicativo para celular, o bloqueio fica salvo apenas neste aparelho, para a sua conta. Outra conta neste celular não herda seus bloqueios.
+- O aplicativo para celular também guarda seus bloqueios no celular, apenas para a sua conta, para que funcionem sem conexão. Outra conta neste celular não herda seus bloqueios.
 - No aplicativo para celular, se você sair da conta ou substituí-la por outra, seus bloqueios continuam no aparelho. Retorne com a mesma conta e eles ainda estarão lá.
-- No aplicativo para celular, se você reinstalar o aplicativo ou trocar de aparelho, precisará bloquear a pessoa novamente.
-- No aplicativo web, a sua comunidade mantém seus bloqueios vinculados à sua conta. Entre em qualquer navegador e eles retornam. Sair da conta não deixa nada sobre eles naquele computador. Consulte "O aplicativo web".
-- Quem administra o servidor da sua comunidade pode ver quem você bloqueou no aplicativo web, assim como vê denúncias.
-- O aplicativo para celular e o aplicativo web mantêm listas separadas. Um bloqueio em um não aparece no outro.
+- No aplicativo para celular, se você reinstalar o aplicativo ou trocar de aparelho, a sua comunidade continua guardando seus bloqueios, então as mensagens da pessoa continuam sem chegar a você. O aplicativo para celular não recupera a sua lista: bloqueie a pessoa de novo ali para ocultar as publicações dela.
+- No aplicativo web, a sua comunidade mantém seus bloqueios vinculados à sua conta. Entre em qualquer navegador e eles retornam. Sair da conta não deixa nada sobre eles naquele computador. Consulte "BeanPool no navegador".
+- Quem administra o servidor da sua comunidade pode ver quem você bloqueou, em qualquer um dos aplicativos, assim como vê denúncias.
+- Um bloqueio feito no aplicativo para celular também aparece no aplicativo web. Um bloqueio feito no aplicativo web não aparece no aplicativo para celular, mas a sua comunidade o guarda, então as mensagens da pessoa não chegam a você em nenhum dos dois. O aplicativo para celular também o lê: ele não mostra nenhum pedido de mensagem dessa pessoa, em nenhuma comunidade no celular, e nunca aceita um por você.
+- Um bloqueio feito no aplicativo web vale apenas naquela comunidade. Para bloquear alguém em todas as suas comunidades, bloqueie no aplicativo para celular.
+- Se você desbloquear no aplicativo web alguém que bloqueou no aplicativo para celular, desbloqueie também no aplicativo para celular. O celular mantém a própria lista e continua ocultando a pessoa.
 
 ## Como desbloquear
 
 - Abra **Configurações**. Em **Jurídico e privacidade**, toque em **Gerenciar usuários bloqueados**.
 - Toque em **Desbloquear** ao lado de um nome ou em **Desbloquear todos**.
 - No aplicativo para celular, você também pode desbloquear alguém pelo perfil dela. Abaixo do nome aparece "Você bloqueou" e o nome da pessoa. Toque em **Desbloquear** ali.
+
+No aplicativo para celular, bloquear e desbloquear funcionam sem conexão. O celular avisa a sua comunidade quando voltar a ficar online. Se você tocar em **Desbloquear todos** depois de bloquear muitas pessoas, o celular informa a sua comunidade sobre elas aos poucos, então isso pode levar alguns minutos.
 
 No aplicativo web, bloquear e desbloquear exigem conexão com a sua comunidade. Sem ela, o aplicativo avisa e nada é alterado. Tente novamente quando estiver online.

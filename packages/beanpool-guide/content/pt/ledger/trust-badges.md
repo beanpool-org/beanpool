@@ -3,7 +3,7 @@ slug: trust-badges
 title: Emblemas
 summary: Recém-chegado, Morador, Guardião e Ancião. O que significam e por que não desbloqueiam nada.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 9cb2cc1e373c7763
+source-hash: 02666fe9d2a39450
 ---
 
 ## O que são
@@ -17,7 +17,7 @@ Seu emblema de confiança mostra quanta confiança você construiu:
 
 Um membro que ainda não negociou exibe **🔑 FUNDADOR** em suas publicações.
 
-A confiança vem de trocas concluídas e de confiança concedida por um administrador. Em uma comunidade que confirma seus membros, ser confirmado concede um limite de crédito maior, não uma insígnia superior: sua insígnia reflete apenas o que você realizou, nunca indicando que você é confirmado.
+A confiança vem de trocas concluídas. Em uma comunidade que confirma seus membros, a confirmação dá a você um limite de crédito maior, não um emblema superior: seu emblema conta apenas o que você realizou, então nunca mostra a sua confirmação.
 
 ## Eles não liberam nada
 
@@ -35,4 +35,4 @@ No celular, o filtro **Confiança** do Mercado pode mostrar apenas publicações
 
 ## Administradores e emblemas
 
-Os administradores de uma comunidade podem conceder um emblema a um membro. Isso aprofunda a linha de crédito dele, assim como a confiança obtida. Isso não conta como trocas: não adiciona créditos de voz e não permite que ele envie presentes.
+Os proprietários e administradores de uma comunidade podem conceder um emblema a um membro, mas nunca a si mesmos. Um emblema é apenas reconhecimento: não dá crédito, não conta como trocas, não adiciona créditos de voz e não permite que o membro envie presentes. O membro exibe o que for mais alto: o emblema concedido ou o que as próprias trocas lhe dão. O membro é avisado de quem o concedeu. Escolher Recém-chegado retira um emblema.

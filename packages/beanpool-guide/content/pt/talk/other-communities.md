@@ -4,7 +4,7 @@ title: Pessoas de outras comunidades
 summary: Envie mensagens para alguém que pertence a outra comunidade. Seu cartão de endereço, os interruptores que permitem que as pessoas falem com você, como encontrar alguém pelo nome exato e o que cada comunidade guarda.
 related: messages, contacts, blocking, privacy, communities
 help: Mostre seu cartão de endereço, ou encontre alguém pelo nome exato, se a pessoa disse sim. A primeira mensagem dela é um pedido: você escolhe se aceita.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## O que é
@@ -30,7 +30,9 @@ Então, alguém de outra comunidade que digitar seu nome exato, como você o usa
 
 ## Escrevendo para alguém
 
-Em **Bate-papo**, abra **Nova mensagem** (o botão de lápis; no app web, **✉️ Nova mensagem direta**) e depois **Alguém de outra comunidade**.
+Se a pessoa estiver nos seus contatos, você não precisa de cartão: em **Contatos**, toque em **Mensagem** ao lado do nome dela. Abre-se uma conversa que você já tem com ela ou, se vocês não compartilham nenhuma comunidade, uma nova conversa entre comunidades. Abaixo da sua primeira mensagem aparece **Vão ver isto se receberem mensagens de outras comunidades.**
+
+Caso contrário, em **Bate-papo**, abra **Nova mensagem** (o botão de lápis; no app web, **✉️ Nova mensagem direta**) e depois **Alguém de outra comunidade**.
 
 - **O cartão da pessoa:** toque em **Escanear um cartão** e aponte a câmera para o código QR do cartão dela, ou cole o link que ela enviou em **Colar o link de um cartão** e depois toque em **Ler o cartão**. No app web, **Escanear um cartão** só aparece onde o navegador consegue ler um código QR.
 - **O nome da pessoa:** em **Alguém de outra comunidade**, digite **Endereço da comunidade da pessoa**, depois **Nome exato da pessoa**, e toque em **Buscar**. Só podem ser encontradas as pessoas que disseram sim.

@@ -3,7 +3,7 @@ slug: event-chat
 title: Obrolan acara
 summary: Mengobrol dengan tuan rumah dan semua orang yang menghadiri acara.
 related: events, messages, pin-locations, reporting
-source-hash: 6da207cb35f1e3c7
+source-hash: 470a038ec48801a1
 ---
 
 ## Siapa yang ada di dalamnya
@@ -14,6 +14,7 @@ Setiap acara memiliki obrolannya sendiri. Penyelenggara dan setiap orang yang te
 
 - Buka acara dan ketuk **Mengobrol dengan yang akan hadir**. Jika ada pesan yang belum kamu baca, tombol itu menunjukkan jumlahnya, misalnya **3 baru**.
 - Setelah ada yang menulis di dalamnya, obrolan ini juga ada di **Obrolan**, di bawah **Grup**, bertanda 📅 **Acara**. Di aplikasi web, obrolan ini berada di tab **Obrolan**, bersama obrolanmu yang lain. Sebelum itu, obrolan ini tidak ada di daftar tersebut: bukalah dari acaranya.
+- Di ponsel, obrolan acara yang dapat kamu baca di komunitas lain yang sudah kamu ikuti di ponsel itu juga ada di bawah **Grup**, masing-masing dengan nama komunitasnya di bawah nama acara. Ketuk salah satunya untuk membaca dan menulis di dalamnya: ponselmu tetap berada di tempatnya, dan apa yang kamu tulis dikirim ke komunitas itu. Kamu dapat membisukannya di sana, atau melaporkan acara itu kepada moderator komunitas tersebut (ketuk **⋮**, lalu **Laporkan acara**). Untuk membuka acara itu sendiri, ketuk **⋮**, lalu **Buka Riverside ›** (dengan nama komunitas itu). Jika kamu tidak lagi hadir di sana, atau penyelenggara belum mengizinkanmu masuk, obrolan menyatakan hal itu, dengan **Buka Riverside ›** di bawahnya.
 
 Di bagian atas, kotak yang disematkan menampilkan **Catatan untuk yang hadir** dari penyelenggara, seperti alamat persisnya. Ketuk nama acara di bagian paling atas (di aplikasi web, **Lihat acara**) untuk kembali ke acara tersebut.
 

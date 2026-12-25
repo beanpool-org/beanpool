@@ -4,80 +4,119 @@ title: Esplorare il mercato
 summary: Trova Offerte e Richieste tramite ricerca, filtri e distanza.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Offerte e Richieste dalle persone vicine. Cerca, filtra per categoria o distanza, oppure tocca + PUBBLICA per inserire il tuo annuncio.
-source-hash: 24606918c00ac034
+source-hash: de9d50b34370980b
 ---
 
 ## La scheda Mercato
 
-Tocca **Mercato** nella riga delle schede. Vedi cosa offrono e cercano le persone nella tua comunità, dai post più recenti, sotto **Oggi**, **Ieri**, **Questa settimana** e **Annunci precedenti**, in base al giorno in cui ciascuno è stato pubblicato. Il telefono e l'app web lo elencano allo stesso modo.
+Tocca **Mercato** nella riga delle schede. Vedi cosa offrono e cercano le persone della tua comunità, dai più recenti, sotto **Oggi**, **Ieri**, **Questa settimana** e **Annunci precedenti**, in base al giorno in cui ciascuno è stato pubblicato. Il telefono e l'app web li elencano allo stesso modo.
 
-- **Un evento torna una volta.** Il giorno prima che inizi, un evento viene elencato di nuovo sotto **Oggi**, tra i nuovi post di quel giorno, e poi scende come qualsiasi altro. Un evento settimanale torna una volta a settimana.
+- **Un evento torna una volta.** Il giorno prima che inizi, un evento viene elencato di nuovo sotto **Oggi**, tra i nuovi annunci di quel giorno, e poi scende come tutti gli altri. Un evento settimanale torna una volta a settimana.
 - **Anche un sondaggio torna una volta**, il giorno prima che si chiuda.
-- **Nessuno occupa più di due posti al giorno.** Il terzo post di una persona in un giorno, e quelli successivi, vengono dopo quelli di tutti gli altri di quel giorno.
-- **Modificare un post non lo fa salire.** Neppure metterlo in pausa, né una risposta. Per essere visto di nuovo, pubblica di nuovo.
-- **Una riga mostra dove ti sei fermato.** **Novità dall'ultima volta che hai guardato** sta sopra il primo post che era già elencato l'ultima volta che hai lasciato il Mercato su questo telefono o in questo browser; non c'è la prima volta, quando nulla è più recente, né mentre cerchi o filtri, e la griglia del telefono non la mostra.
-- **Un post fissato da un proprietario** sta in cima, sotto **Fissato**, a prescindere da quanto sia vecchio.
+- **Nessuno occupa più di due posti al giorno.** Il terzo annuncio di una persona in un giorno, e quelli successivi, vengono dopo quelli di tutti gli altri di quel giorno.
+- **Modificare un annuncio non lo fa risalire.** Nemmeno metterlo in pausa, né una risposta. Per tornare in vista, pubblica di nuovo.
+- **Una riga segna il punto in cui avevi lasciato.** **Novità dall'ultima volta che hai guardato** sta sopra il primo annuncio che era già elencato l'ultima volta che hai lasciato il Mercato su questo telefono o in questo browser; non c'è la prima volta, quando non c'è nulla di più recente, né mentre cerchi o filtri, e la griglia del telefono non la mostra.
+- **Un annuncio fissato da un proprietario** sta in cima, sotto **Fissato**, qualunque sia la sua età.
 
-Nelle visualizzazioni a elenco e compatta vedi i titoli dei giorni. La griglia mostra lo stesso ordine senza. Sul telefono il Mercato si apre come elenco; nell'app web, a schede. **Per Te** mantiene il proprio ordine. Sotto **Eventi** viene per primo il più vicino nel tempo, con **Oggi**, **Questo fine settimana** e **Prossimi 7 giorni**. Una ricerca mostra i post che corrispondono meglio alle tue parole. Sul telefono, trascina l'elenco verso il basso per aggiornarlo.
+Nelle visualizzazioni a elenco e compatta vedi i titoli dei giorni. La griglia mostra lo stesso ordine senza titoli. Sul telefono il Mercato si apre come elenco; nell'app web si apre a schede. **Per Te** ha un ordine tutto suo. Sotto **Eventi** viene prima il più vicino nel tempo, con **Oggi**, **Questo fine settimana** e **Prossimi 7 giorni**. Una ricerca mostra gli annunci che corrispondono meglio alle tue parole. Sul telefono, trascina l'elenco verso il basso per aggiornarlo.
 
-Sulla comunità globale, il Mercato mostra i più recenti entro 250 km dalla tua zona (la località approssimativa fornita alla comunità quando ti unisci, o in **Impostazioni**), ciascun post con la distanza a cui si trova. Una riga sopra l'elenco lo indica: **Il più recente entro 250 km dalla tua zona.** È uguale sul telefono e nell'app web, e sul telefono non serve che tu consenta all'app di usare la tua posizione. Con una **Distanza**, entrambe le app mostrano i più recenti entro quella distanza. Nell'app web la riga dice allora **Il più recente entro 5 km dal luogo che hai scelto.** e ogni post mostra a che distanza si trova. Nell'app web, vicino alla tua zona la riga ha **Mostra ovunque** per i più recenti da ogni luogo. Con una **Distanza**, apri **Distanza** e tocca **Reimposta** per tornare alla tua zona, poi tocca **Mostra ovunque**. Vedi "Trovare cose vicino a te".
+Sulla comunità globale, il Mercato mostra i più recenti entro 250 km dalla tua zona (il luogo approssimativo che indichi alla comunità quando entri, o in **Impostazioni**), ciascun annuncio con la sua distanza. Una riga sopra l'elenco lo dice: **Il più recente entro 250 km dalla tua zona.** È uguale sul telefono e nell'app web, e sul telefono non serve che tu permetta all'app di usare la tua posizione. Con una **Distanza**, entrambe le app mostrano i più recenti entro quella distanza. Nell'app web la riga dice allora **Il più recente entro 5 km dal luogo che hai scelto.**, e ogni annuncio mostra a che distanza si trova. Nell'app web, vicino alla tua zona la riga ha **Mostra ovunque** per i più recenti da ogni luogo. Con una **Distanza**, apri **Distanza** e tocca **Reimposta** per tornare alla tua zona, poi tocca **Mostra ovunque**. Quando vicino a te ce ne sono meno di 8, sotto compaiono i più recenti da altri luoghi, con il titolo **Le più recenti da altrove**, sul telefono e nell'app web. Non compaiono quando hai scelto una **Distanza**, hai digitato una ricerca o stai guardando **Eventi**. Vedi "Trovare cose vicino a te".
 
-Sulla comunità globale, quando ci sono solo pochi annunci, il Mercato mostra anche alcune schede contrassegnate come **Esempio**. Sono fittizie, create per mostrare cosa pubblicano le persone, e non possono essere aperte né ricevere risposte. Scompaiono quando ci sono abbastanza annunci reali.
+Sulla comunità globale, finché ci sono pochi annunci, il Mercato mostra anche alcune schede contrassegnate come **Esempio**. Sono inventate, per mostrare cosa pubblicano le persone, e non si possono aprire né ricevere risposte. Spariscono quando ci sono abbastanza annunci veri.
 
-Sul telefono, la ricerca e i filtri scorrono via man mano che scorri verso il basso, così vedi più post. Scorri leggermente verso l'alto e ricompaiono. Per tornare direttamente in cima, tocca di nuovo **Mercato**.
+Sul telefono, la ricerca e i filtri scorrono via mentre scorri verso il basso, così vedi più annunci. Scorri un po' verso l'alto e ricompaiono. Per tornare subito in cima, tocca di nuovo **Mercato**.
 
 ## Ricerca
 
-Digita in **Cerca nel mercato...** in alto. Su un telefono piccolo potrebbe semplicemente dire **Cerca**. La ricerca trova anche parole correlate: "frutta" trova "limone". Trova parole anche in cinese, giapponese e thailandese, ed esclude i post delle persone che hai bloccato. Senza connessione, cerca tra i contenuti già presenti sul telefono.
+Scrivi in **Cerca nel mercato...** in alto. Su un telefono piccolo potrebbe dire solo **Cerca**. La ricerca trova anche parole correlate: "frutta" trova "limone". Trova anche parole in cinese, giapponese e thailandese, ed esclude gli annunci delle persone che hai bloccato. Senza connessione, cerca tra ciò che è già sul tuo telefono.
 
-Mentre ci sono parole nella ricerca, compare il pulsante **Salva questa ricerca nella Home**. Apre la Home con una ricerca salvata pronta da aggiungere: le tue parole, **Offerte** o **Richieste** se ne stavi consultando solo una, la categoria e la distanza. Non è presente alcun pulsante sotto **Eventi** o **Sondaggi**. Vedi "Inizio".
+La ricerca trova anche le parole delle etichette che le persone hanno scritto sui loro annunci. Un'etichetta su un annuncio, sotto la descrizione, è un pulsante: toccane una e il Mercato mostra gli annunci con quell'etichetta. Un'etichetta scritta da qualcuno compare come **#** seguito dalle sue parole, e trova esattamente quelle parole, nella lingua in cui sono state scritte. Tocca **✕** su di essa per tornare indietro.
+
+Quando nella ricerca ci sono parole, compare il pulsante **Salva questa ricerca nella Home**. Apre la Home con una ricerca salvata pronta da aggiungere: le tue parole, **Offerte** o **Richieste** se stavi guardando solo una delle due, la categoria e la distanza. Non c'è alcun pulsante sotto **Eventi** o **Sondaggi**. Vedi "Home".
 
 ## Filtri
 
-La riga di pulsanti sotto la ricerca sceglie cosa visualizzare:
+La riga di pulsanti sotto la ricerca sceglie cosa vedi:
 
 - **Tutti**, **Offerte** o **Richieste**.
-- **Per Te:** post nelle categorie che contrassegni con una stella sotto **Personalizza interessi** (le stesse stelle che imposti nella Home), e i tuoi eventi in programma, quelli a cui hai indicato di partecipare o che ti interessano.
+- **Per Te:** gli annunci che corrispondono a ciò che segni con una stella in **Personalizza interessi** (le stesse stelle che imposti nella Home), e i tuoi prossimi eventi, quelli a cui hai detto che parteciperai o che ti interessano.
 - **Eventi** e **Sondaggi**.
 
-La seconda riga restringe i risultati. Sul telefono:
+La seconda riga restringe la scelta. Sul telefono:
 
 - **Tutte le categorie:** scegli una categoria, come Cibo, Attrezzi o Giardino.
-- **Distanza:** solo post entro una certa distanza da un punto. Vedi "Trovare cose vicino a te".
-- **Fiducia:** solo post di membri che non hanno ancora scambiato (**Fondatori**), di **Nuovi arrivati**, o di membri con almeno un determinato badge di fiducia.
-- **Solo fagioli:** nasconde i post che richiedono anche contanti.
+- **Distanza:** solo annunci entro una certa distanza da un punto. Vedi "Trovare cose vicino a te".
+- **Fiducia:** solo annunci di membri che non hanno ancora scambiato (**Fondatori**), dei **Nuovi arrivati**, o di membri con almeno un certo badge di fiducia.
+- **Solo fagioli:** nasconde gli annunci che chiedono anche un po' di contanti.
 
-Nell'app web i pulsanti sono **Categoria**, **Distanza**, **🌱 Nuovi membri** (membri che non hanno ancora scambiato) e **🫘 Solo fagioli**. Non c'è alcun filtro Fiducia.
+Nell'app web i pulsanti sono **Categoria**, **Distanza**, **🌱 Nuovi membri** (membri che non hanno ancora scambiato) e **🫘 Solo fagioli**. Non c'è un filtro Fiducia.
 
-Se appartieni a dei gruppi, compare anche una riga di pulsanti dei gruppi. **Tutti i gruppi e pubblico** mostra tutto; il pulsante di un gruppo mostra solo i post per quel gruppo. Nell'app web i gruppi si trovano in un menu a discesa invece che in una riga.
+Se fai parte di gruppi, compare anche una riga di pulsanti dei gruppi. **Tutti i gruppi e pubblico** mostra tutto; il pulsante di un gruppo mostra solo gli annunci per quel gruppo. Nell'app web i gruppi sono in un menu a tendina invece che in una riga.
 
-Sul telefono, se nessun risultato corrisponde, tocca **Cancella tutti i filtri**. Nell'app web un elenco vuoto riporta **Nessun elemento trovato**, e tale pulsante non è presente.
+Sul telefono, se non corrisponde nulla, tocca **Cancella tutti i filtri**. Nell'app web un elenco vuoto dice **Nessun elemento trovato**, e quel pulsante non c'è.
 
-Sul telefono, dopo aver fatto scorrere la pagina verso il basso con una ricerca o un filtro attivo, una piccola etichetta in alto ne mostra lo stato. Toccala per modificarla. Tocca **✕** su di essa per cancellare la ricerca e ogni filtro.
+Sul telefono, quando hai fatto scorrere verso il basso con una ricerca o un filtro attivo, un piccolo indicatore in alto mostra qual è. Tocca l'indicatore per cambiarlo. Tocca **✕** su di esso per cancellare la ricerca e tutti i filtri.
 
-Il pulsante accanto a **I miei accordi** modifica l'aspetto dell'elenco: elenco, griglia o compatto.
+Il pulsante accanto a **I tuoi accordi** cambia l'aspetto dell'elenco: elenco, griglia o compatto.
 
-## Cosa mostra un post
+## Cosa mostra un annuncio
 
-- una foto, o l'immagine della categoria;
+- una foto, oppure un riquadro colorato con l'immagine e il nome della categoria;
 - **OFFERTA** o **RICHIESTA**;
-- il prezzo in fagioli, con **/ora** se tariffato a ore;
-- **RICORRENTE** se rimane aperto dopo ogni accordo;
-- **ANCHE CONTANTI** se la persona ha bisogno anche di contanti, per carburante o materiali;
-- un lucchetto e il nome del gruppo se è visibile solo a quel gruppo;
-- chi lo ha pubblicato, con il suo badge di fiducia e le stelle. Un membro che non ha ancora scambiato mostra **FOUNDING**.
+- il prezzo in fagioli, con **/Ora** se è a ore;
+- **RICORRENTE** se resta aperto dopo ogni accordo;
+- **ANCHE CONTANTI** se passano di mano anche dei contanti, per carburante o materiali: su un'Offerta servono anche a chi la pubblica, su una Richiesta è chi la pubblica a pagarli;
+- **🤝 IN GARANZIA** se hai un accordo su di esso con fagioli trattenuti, oppure **✋ RICHIESTO** se l'hai chiesto tu, o se qualcuno ha chiesto il tuo. Lo vedono solo le due persone dell'accordo: a nessun altro viene detto chi ha scambiato;
+- un lucchetto e il nome di un gruppo se solo quel gruppo può vederlo;
+- chi lo ha pubblicato, con il suo badge di fiducia e le stelle. Un membro che non ha ancora scambiato mostra 🔑 nella riga dell'autore.
 
-Tocca un post per aprirlo.
+Tocca un annuncio per aprirlo. Non c'è un pulsante VEDI separato: toccando un punto qualsiasi della scheda lo apri.
 
-## Su un post
+## Su un annuncio
 
-- **Messaggio** e il loro nome: fai una domanda prima di impegnarti.
-- Tocca il loro nome per visualizzarne il profilo, le recensioni e la fiducia.
-- **Segnala annuncio** se è una truffa, offensivo, ingannevole o mette a rischio un minore (**Sicurezza dei minori**).
-- **Blocca utente** per nascondere i suoi post e le chat sul tuo telefono. Ne informa anche gli amministratori. Vedi "Bloccare qualcuno".
+- **Messaggio** e il suo nome: fai una domanda prima di impegnarti.
+- Tocca il suo nome per vedere il profilo, le recensioni e la fiducia.
+- **Segnala annuncio** se è una truffa, è offensivo, ingannevole o mette a rischio un minore (**Sicurezza dei minori**).
+- **Blocca utente** per nascondere i suoi annunci e le sue chat sul tuo telefono. Lo comunica anche agli amministratori. Vedi "Bloccare qualcuno".
+- Il tuo accordo su di esso, se ne hai uno: cosa è trattenuto, a chi tocca il prossimo passo e i relativi pulsanti, al posto di **Accetta Offerta** o **Posso farlo io**. Sul tuo annuncio, ogni accordo in corso su di esso. Vedi "Accordo passo dopo passo".
+- **Preso da qualcun altro per ora.** se qualcun altro lo ha preso e non è uno di quelli che restano aperti.
 
-Nell'app web i pulsanti su un post sono **💬 Messaggio** e **🚩 Segnala**. Blocca una persona dal suo profilo.
+Nell'app web i pulsanti su un annuncio sono **💬 Messaggio** e **🚩 Segnala**. Blocca una persona dal suo profilo.
 
-Sulla comunità globale un post non ha un prezzo in fagioli: indica cosa la persona desidera in cambio. Dove si troverebbe il prezzo, compare "🏘️ In una comunità locale questo è un prezzo in fagioli ›". Al posto di richiederlo, il post mostra **Richiesta · Fagioli custoditi al sicuro 🏘️**: toccalo per vedere come funziona un accordo in una comunità locale. Inviare messaggi alla persona funziona come ovunque. Vedi "Fagioli e comunità globale".
+Sulla comunità globale un annuncio non ha un prezzo in fagioli: dice cosa la persona vorrebbe in cambio. Dove ci sarebbe il prezzo, dice "🏘️ In una comunità locale questo è un prezzo in fagioli ›". Al posto della richiesta, l'annuncio mostra **Richiesta · Fagioli custoditi al sicuro 🏘️**: toccalo per vedere come funziona un accordo in una comunità locale. Scrivere alla persona funziona come ovunque. Vedi "Fagioli e comunità globale".
 
-Non è ancora possibile salvare o condividere un post.
+Non puoi ancora salvare un annuncio.
+
+## Condividere un annuncio
+
+Prima che tu tocchi, una semplice riga sotto i pulsanti ti dice cosa farà il link, in base alle regole della tua comunità e al tuo ruolo:
+
+- **Condivisione esterna consentita:** vedi **Condividi con i membri** e **Condividi fuori dalla comunità**. Sotto **Condividi con i membri**, la riga ti ricorda che questo link si apre solo per i membri. Sotto **Condividi fuori dalla comunità**, ti dice che chiunque può leggere questo annuncio (o evento) per 7 giorni e, dove la tua comunità accetta richieste di adesione, che poi può chiedere di unirsi. Dove le adesioni sono in pausa, questo non lo dice. La stessa breve nota dice che il link non mostra nomi né volti, e che puoi fermarlo quando vuoi.
+- **Condivisione esterna disattivata:** vedi **Condividi con i membri** e la riga che dice che si apre solo per i membri.
+- **Solo gli amministratori invitano:** i membri vedono **Condividi con i membri** e la riga che dice che si apre solo per i membri e che qui invitano solo gli amministratori. Dove la tua comunità lo prevede, sotto quella riga c'è un pulsante in più: **Chiedi a un amministratore di invitare qualcuno**. Apre lo stesso breve modulo di **Persone**, poi **Inviti**: un nome di battesimo e come conosci la persona. Un amministratore lo legge e decide, e la risposta ti arriva sotto **Inviti**. Proprietari e amministratori vedono la riga solita e **Invita e condividi**.
+- **In una comunità aperta:** il link si apre già per chiunque, quindi non compare nessuna riga in più.
+- **In un'anteprima privata:** invitano solo proprietari e amministratori, quindi i membri vedono che qui invitano solo gli amministratori.
+
+Quando tocchi **Condividi con i membri**, si apre il menu di condivisione del telefono con il titolo dell'annuncio e un link; su un computer il link viene copiato perché tu possa incollarlo. Chiunque nella tua comunità lo tocchi apre l'annuncio. Chi non è membro arriva alla porta d'ingresso della tua comunità.
+
+Dove la tua comunità lo consente, puoi anche toccare **Condividi fuori dalla comunità**. Serve per mostrare un annuncio a una persona amica o del vicinato che non è ancora su BeanPool, in una chat o in un messaggio:
+
+- Il link mostra quell'unico annuncio per 7 giorni: titolo, testo, foto, prezzo e più o meno dove si trova (la zona, mai il luogo esatto).
+- Non mostra mai un nome, un volto o qualsiasi altra cosa sulla persona che lo ha pubblicato, né su di te. Dice solo che lo ha condiviso un membro della tua comunità.
+- Non apre nient'altro: nessun altro annuncio, nessun membro, niente sulla tua comunità oltre a ciò che dice la sua scheda pubblica.
+- Chi lo apre può chiedere di unirsi alla tua comunità, aprirlo nell'app o dare un'occhiata alla comunità globale.
+- Un annuncio che può vedere solo il tuo gruppo o una sola persona non si può condividere fuori.
+
+Ogni link che condividi fuori è elencato in **Impostazioni**, **Condiviso all'esterno**, finché non scade. Quando qualcuno chiede di unirsi dopo averlo letto, la sua riga lo conta, ad esempio **2 persone hanno chiesto di unirsi da questo link**, e il tuo telefono ti avvisa: **Qualcuno ha chiesto di unirsi dopo un annuncio che hai condiviso.** Non dice mai chi. Dove alle richieste rispondono solo gli amministratori, vedi soltanto il conteggio. Chi ha scritto l'annuncio non viene avvisato. Tocca **Smetti di condividere** e quel link smette subito di funzionare. Un link smette di funzionare anche se l'annuncio viene rimosso, se lasci la comunità o se i proprietari della tua comunità disattivano la condivisione esterna.
+
+### Invitare una persona amica dall'annuncio
+
+Dove puoi invitare persone nella tua comunità, un annuncio ha anche un pulsante di invito, **Invita e condividi**, qualunque delle righe sopra tu veda. Serve per una persona amica che non è ancora su BeanPool e a cui vorresti far vedere proprio questo annuncio una volta entrata. Su un annuncio non c'è nessun altro pulsante di invito.
+
+- Toccalo e vedi una riga che dice cosa crea: un invito, per una persona. Un invito funziona una volta. Se puoi garantire per le persone, c'è anche **Garantisci**, su **Nessuno** finché non scegli.
+- Tocca **Crea l’invito e condividi**. Si apre il menu di condivisione del telefono con il titolo dell'annuncio e un link; su un computer il link viene copiato perché tu possa incollarlo. L'invito compare anche sotto **Inviti** come tutti gli altri.
+- La persona entra come chiunque con un invito, nell'app o nel browser, e una volta entrata arriva su quell'annuncio. Prima di allora vede solo ciò che mostra un invito: il link non le permette di guardare l'annuncio.
+- Se non può vedere quell'annuncio, perché è stato rimosso o lo può vedere solo un gruppo, arriva sulla Home come ogni nuovo membro. Nulla spiega perché, e non c'è niente che non va.
+- Serve una connessione. Un biglietto creato senza connessione non può portare nessuno a un annuncio, quindi l'app te lo dice e non viene creato alcun invito.
+- Dove nella tua comunità invitano solo gli amministratori, proprietari e amministratori vedono il pulsante e gli altri membri no: vedono la riga che dice che qui invitano solo gli amministratori. Finché BeanPool non conosce il tuo ruolo, non ci sono né la riga né il pulsante.
+- Dove la tua comunità non accetta inviti, o stai solo dando un'occhiata come ospite, il pulsante non c'è.

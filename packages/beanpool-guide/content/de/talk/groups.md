@@ -4,7 +4,7 @@ title: Gruppen
 summary: Einer Gruppe beitreten, eine gründen, Gruppenchats, offene und geschlossene Gruppen, Koordinatoren und neue Leitung wählen.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Deine Gruppen und Gruppen zum Beitreten. Tippe auf eine Gruppe zum Öffnen des Chats oder auf + zum Starten.
-source-hash: 7669768827172c66
+source-hash: 93d0257be9c09b36
 ---
 
 ## Was eine Gruppe ist
@@ -20,6 +20,7 @@ Tippe auf **Chat**, dann auf **Gruppen**. Jede Gruppe, in der du bist, ist dort 
 - Die Zahl auf **Gruppen** ganz oben summiert deine ungelesenen Nachrichten, außer in stummgeschalteten Chats.
 - Tippe auf eine Gruppe, um ihren Chat zu öffnen. Dadurch wird sie als gelesen markiert.
 - Ziehe die Liste nach unten, um sie zu aktualisieren.
+- Auf dem Telefon werden hier auch die Gruppen aufgeführt, in denen du in den anderen Communitys bist, denen du auf diesem Telefon beigetreten bist, jeweils mit dem Namen ihrer Community unter dem der Gruppe. Tippe auf eine, um darin zu lesen und zu schreiben: Dein Telefon bleibt, wo es ist, und was du schreibst, geht an diese Community. Ihre Fotos und Sprachnachrichten kannst du dort ebenfalls sehen und hören. Um selbst welche zu senden, Personen einzuladen oder die Seite der Gruppe zu öffnen, tippe auf **⋮** und dann auf **Riverside öffnen ›** (mit dem Namen dieser Community). Um die Gruppe zu verlassen, tippe auf **⋮** und dann auf **Gruppe verlassen**. Auch die Event-Chats, die du dort lesen kannst, werden aufgeführt: Siehe „Event-Chat“. Ihre Projekte und Betriebe stehen nicht in dieser Liste.
 
 Auf dem Telefon zeigt **Gemeingut** ganz oben unter **Gruppen** den Bereich **Deine**: zuerst die Betriebe und Projekte, die du verwaltest (mit einer Schaltfläche **Verwalten**, um sie zu führen), dann die Gruppen, in denen du bist; sie öffnen dieselben Chats.
 

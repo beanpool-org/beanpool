@@ -3,7 +3,7 @@ slug: circulation-fee
 title: 流通費
 summary: 對高額餘額每月收取的小額費用，以促使豆子保持流通。前 200 豆免收費用。
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: ca0e05542371d98d
+source-hash: f4415523bd1ca68b
 ---
 
 ## 為什麼收取

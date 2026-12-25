@@ -2,9 +2,9 @@
 slug: the-pulse
 title: Der Puls
 summary: Was Nachbarn anderswo erstellen und teilen, gesammelt in einem Feed.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Beiträge, die Nachbarn erstellt oder geteilt haben, in einem Feed. Tippe darauf zum Öffnen.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## Was es ist
@@ -16,7 +16,7 @@ Auch auf der **Startseite** ist er als Kachel **Der Puls** zu sehen, wenn ein Na
 Der Pulse sammelt, was Mitglieder deiner Community auf anderen Websites veröffentlichen: Videos, Musik, Blogs, Fotos. Er bietet eine Möglichkeit zu entdecken, was deine Nachbarn schaffen und tun.
 
 - **Nachbarn:** Beiträge aus den Kanälen der Mitglieder. Die Schaltflächen oben wählen ein Thema, wie Essen & Anbau oder Reparieren & Wiederverwenden. **Alle** zeigt alles.
-- **Lernen** (Smartphone-App): Videos darüber, wie BeanPool funktioniert, und eine kurze tägliche Reflexion. Siehe „Die Lernspur“. In der Web-App stehen sie direkt im Feed, und **So funktioniert's** oben zeigt nur diese an.
+- **So funktioniert es:** Videos darüber, wie BeanPool funktioniert. Siehe „So funktioniert's: Videos“. Auf dem Smartphone haben sie ihre eigene Spur; in der Web-App stehen sie auch im Feed, und **So funktioniert es** oben zeigt nur diese an.
 
 Ziehe nach unten, um zu aktualisieren. Tippe in der Web-App stattdessen oben auf 🔄.
 
@@ -36,7 +36,7 @@ Du kannst ein Video jederzeit stattdessen direkt auf YouTube öffnen: Tippe auf 
 
 ## Etwas stimmt mit einem Beitrag nicht
 
-- **Der Beitrag einer anderen Person:** Tippe auf die Flagge, wähle den Grund (**Spam oder Betrug**, **Anstößiger Inhalt**, **Irreführender Beitrag**, **Kinderschutz** oder **Sonstiges**) und tippe auf **Meldung absenden** (**Meldung absenden** in der Web-App). Die Personen, die den Server deiner Community betreiben, prüfen die Meldung.
+- **Der Beitrag einer anderen Person:** Tippe auf die Flagge, wähle den Grund (**Spam oder Betrug**, **Anstößiger Inhalt**, **Irreführender Beitrag**, **Kinderschutz** oder **Sonstiges**) und tippe auf **Meldung absenden**. Die Personen, die den Server deiner Community betreiben, prüfen die Meldung.
 - **Dein eigener Beitrag:** Tippe auf **Ausblenden** und dann auf **Im Feed verbergen**. Der Beitrag verschwindet für alle aus dem Pulse. Ein ausgeblendeter Beitrag kann nicht wiederhergestellt werden. In der Web-App kannst du auch auf **Löschen** und dann auf **Dauerhaft löschen** tippen, um deinen Beitrag endgültig zu entfernen.
 
 Du kannst den Beitrag einer anderen Person nicht nur für dich allein ausblenden.

@@ -1,9 +1,9 @@
 ---
 slug: reporting
 title: Denunciar problema
-summary: Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto ou empreendimento.
-related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse
-source-hash: 95007803d7bf6c40
+summary: Avise os moderadores da sua comunidade sobre uma publicação, evento, post no Pulso, projeto, empreendimento, mensagem de uma conversa ou publicação do fórum.
+related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
+source-hash: 77e1731812e4509a
 ---
 
 ## O que você pode denunciar
@@ -12,25 +12,34 @@ source-hash: 95007803d7bf6c40
 - **Um evento:** abra-o e toque em **Denunciar evento**.
 - **Uma publicação no Pulso:** toque na bandeira que aparece nela.
 - **Um projeto ou empreendimento:** abra-o e toque em **Denunciar projeto** ou **Denunciar empreendimento** na parte inferior.
+- **Uma mensagem em uma conversa:** no chat de um grupo ou em uma conversa com uma pessoa, no celular, toque na mensagem e depois na bandeira (**Denunciar mensagem**). No app web, toque em **Denunciar** abaixo dela. Você pode denunciar a mensagem de qualquer pessoa, menos as suas.
+- **Uma publicação no fórum:** toque em **⋯** nela e depois em **Denunciar**. Veja "O fórum".
+- **Um pedido de mensagem:** toque em **Denunciar** no pedido. Isso também bloqueia a pessoa que o enviou. Se a pessoa tiver apagado a mensagem, ou se a sua comunidade não a aceitar, sua denúncia sobre essa pessoa vai sem as palavras. A pessoa continua bloqueada.
 
 Depois:
 
-Escolha um motivo (**Spam ou golpe**, **Conteúdo ofensivo**, **Anúncio enganoso**, **Segurança infantil** ou **Outro**), adicione algumas palavras se houver um campo para isso e toque em **Enviar denúncia** (**Enviar denúncia** no app web). Todas as telas de denúncia oferecem os mesmos motivos, no app de celular e no app web.
+Escolha um motivo (**Spam ou golpe**, **Conteúdo ofensivo**, **Anúncio enganoso**, **Segurança infantil** ou **Outro**), adicione algumas palavras se houver um campo para isso e toque em **Enviar denúncia**. Todas as telas de denúncia oferecem os mesmos motivos, no app de celular e no app web.
 
 **Segurança infantil** é para crianças em risco ou conteúdo sexual envolvendo menores. Escolha essa opção sempre que for isso o que você viu, mesmo que outro motivo também se aplique: os responsáveis pelo servidor da sua comunidade são avisados imediatamente e analisam isso primeiro. O alerta deles diz apenas que uma denúncia foi recebida. Na fila de denúncias, os moderadores da sua comunidade a veem como veem qualquer denúncia: o motivo que você escolheu, quaisquer palavras que você adicionou (o celular omite suas palavras quando sabe que o item denunciado foi uma conversa privada, ou quando não consegue verificar quais conversas aqui são privadas, e a mensagem **Denunciado** informa isso) e a indicação de que partiu de você. Se as palavras que você adicionou parecerem uma denúncia sobre a segurança de uma criança, a denúncia é enviada como **Segurança infantil** mesmo que o texto seja omitido, e a mensagem também avisa isso. Não confie apenas nisso: escolha você mesmo a opção **Segurança infantil**. Ninguém mais é informado sobre quem denunciou. Se você já fez a denúncia com outro motivo, denuncie novamente e escolha **Segurança infantil**. Se uma criança estiver em perigo imediato, ligue primeiro para o número de emergência da sua região.
 
 ## Uma pessoa ou uma mensagem
 
-Ainda não há um botão separado para denunciar uma pessoa ou uma única mensagem no app de celular. Bloqueie a pessoa em vez disso: bloquear também envia uma denúncia aos moderadores da sua comunidade. Veja "Bloquear alguém".
+O chat de um grupo é criptografado de ponta a ponta, então os moderadores da sua comunidade não conseguem lê-lo. Quando você denuncia uma mensagem ali, seu app envia junto com a denúncia a chave própria daquela única mensagem. Com ela, os moderadores conseguem abrir aquela mensagem, e a foto dela, se houver, ver quem a enviou e conferir se ela é mesmo dessa pessoa: uma mensagem que alguém alterou, ou uma inventada, aparece para eles como **Could not be verified**. A chave não abre mais nada no chat. A caixa de denúncia informa o que é enviado. Você pode denunciar cada mensagem uma vez. A única exceção é **Segurança infantil**: se um moderador já tiver tratado a sua denúncia e você então escolher **Segurança infantil**, ela chega aos moderadores como uma nova denúncia.
+
+Uma conversa com uma pessoa também é criptografada de ponta a ponta, mas não tem chave para uma única mensagem: a única chave abre a conversa inteira, então seu app nunca a envia. Quando você denuncia uma mensagem ali, seu app envia essa mensagem ainda selada, a assinatura de quem a enviou e as palavras como você as leu. Os moderadores conseguem conferir quem enviou essa mensagem selada para você, mesmo que ela seja apagada depois. Eles não conseguem conferir as palavras, então as leem como o seu relato. Uma foto continua selada. Nada mais da conversa vai junto com a denúncia.
+
+Uma mensagem de voz é denunciada como qualquer outra mensagem. Os moderadores da sua comunidade ainda não conseguem ouvir uma mensagem de voz denunciada em Configurações: eles veem que ela foi denunciada, quem a enviou e o seu motivo. Veja "Mensagens de voz".
+
+Para denunciar uma pessoa no app de celular, em vez de uma mensagem, bloqueie a pessoa: bloquear também envia uma denúncia aos moderadores da sua comunidade. Veja "Bloquear alguém".
 
 No app web, uma conversa com uma pessoa tem um botão de denúncia na parte superior: uma bandeira, acompanhada da palavra **Denunciar** em telas largas. O perfil de um membro no app web também possui um: a bandeira no topo ou **Denunciar membro** mais abaixo. Ambos usam os mesmos motivos.
 
 ## O que acontece em seguida
 
-Sua denúncia vai para os moderadores da sua comunidade: os proprietários e administradores que operam o servidor dela, e quaisquer membros que eles tenham designado como moderadores. Eles decidem o que fazer. Um moderador pode remover uma publicação ou uma postagem no Pulso. Apenas os proprietários e administradores podem suspender um membro, enquanto a comunidade vota sobre isso.
+Sua denúncia vai para os moderadores da sua comunidade: os proprietários e administradores que operam o servidor dela, e quaisquer membros que eles tenham designado como moderadores. Eles decidem o que fazer. Um moderador pode remover uma publicação ou uma postagem no Pulso. Apenas os proprietários e administradores podem suspender um membro e, onde a comunidade vota, ela então vota sobre a remoção desse membro.
 
 - **Um anúncio no Mercado ou um evento:** se eles o removerem, você receberá um alerta: "O anúncio que você denunciou foi removido". Se eles analisarem e mantiverem, você também será avisado. Se o autor tiver retirado antes de eles olharem, você é informado de que ele não está mais no ar.
-- **Uma postagem no Pulso, um projeto, um empreendimento ou uma pessoa:** você não recebe o resultado no app.
+- **Uma postagem no Pulso, um projeto, um empreendimento, uma pessoa ou uma mensagem no chat de um grupo:** você não recebe o resultado no app.
 - Os moderadores veem quem enviou cada denúncia. Ninguém mais fica sabendo quem denunciou: nem a pessoa denunciada, nem qualquer outra pessoa que tenha feito a mesma denúncia.
 
 Esses alertas chegam sob **Atividade no mercado** nas suas preferências de notificação. Na tela de bloqueio do celular, cada um diz apenas "Sua comunidade tem um aviso para você."; abra o BeanPool para ler. Veja "Notificações". O app web não tem notificações de celular: ele exibe cada alerta enquanto estiver aberto ou na próxima vez que você abri-lo.
@@ -38,6 +47,10 @@ Esses alertas chegam sob **Atividade no mercado** nas suas preferências de noti
 Os proprietários e administradores são avisados quando qualquer denúncia chega: apenas o tipo dela e quantas estão na fila, nunca quem enviou ou sobre o que se trata. Denúncias que chegam logo em seguida são agrupadas em uma única linha.
 
 Se uma das suas próprias publicações for removida pelos moderadores, você receberá um alerta avisando sobre isso e informando o motivo, caso eles tenham dado uma justificativa. O alerta não revela quem a denunciou.
+
+## Uma acusação falsa em uma votação sobre você
+
+Se a sua comunidade está votando sobre a sua remoção e o caso contra você é falso, abra **Bens comuns**, depois **Decidir**, e toque em **Denunciar este caso como falso** na votação. A denúncia vai para os proprietários e administradores como qualquer outra, e identifica quem apresentou o caso. Você também pode responder ao caso na própria votação, onde todos leem a resposta ao lado do caso. Se ficar demonstrado que o caso é falso, um administrador pode ocultá-lo, com um motivo que todos podem ler no lugar dele. Veja "Regras e decisões".
 
 De tempos em tempos, os administradores limpam anúncios antigos para manter o Mercado organizado. Se algum dos seus anúncios for limpo nessa triagem, você recebe um alerta avisando a quantidade. Isso é uma limpeza rotineira, e não uma denúncia.
 
@@ -55,6 +68,6 @@ A comunidade global em global.beanpool.org é aberta a qualquer pessoa, com 12 p
 - **Não há votações comunitárias lá.** Quando um administrador suspende alguém, a suspensão dura 7 dias e termina por conta própria, a menos que um administrador a revogue antes.
 - **As enquetes lá são informais.** Cada uma exibe "Uma enquete informal; não decide nada". Qualquer pessoa pode entrar, com 12 palavras ou um login, portanto uma pessoa com várias contas poderia distorcer a contagem.
 
-Nada disso ocorre na sua comunidade local: lá, cada denúncia aguarda os moderadores.
+Nada disso acontece na sua própria comunidade local, a menos que os proprietários ativem: por padrão, cada denúncia lá aguarda os moderadores. Veja "Como esta comunidade funciona" para conferir quais regras a sua tem.
 
 Se alguém estiver em perigo, contate primeiro os serviços de emergência da sua região.

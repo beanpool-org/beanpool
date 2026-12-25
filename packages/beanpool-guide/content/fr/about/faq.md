@@ -2,8 +2,8 @@
 slug: faq
 title: Questions
 summary: Réponses courtes aux questions les plus posées par les membres.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
-source-hash: 7f3d3c20a35ef66a
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
+source-hash: 6a368d5a9317d6a0
 ---
 
 ## Qui gère ma communauté ?
@@ -24,11 +24,11 @@ Un don nécessite deux conditions. Vous devez avoir conclu un échange sur le ma
 
 ## Pourquoi ne puis-je pas dépenser sous zéro ?
 
-Deux éléments déterminent jusqu'où vous pouvez descendre sous zéro. Votre confiance acquise par les échanges fixe le maximum absolu où vous pourriez aller. Vos Offres actives déterminent la part de ce montant que vous pouvez utiliser pour le moment. Sans aucune Offre active, vous ne pouvez pas du tout passer sous zéro. La plupart des gens commencent par vendre : publiez une Offre, et quand quelqu'un l'accepte, vous gagnez des haricots et votre première confiance.
+Deux éléments déterminent jusqu'où vous pouvez descendre sous zéro. Votre ligne de crédit fixe le maximum où vous pourriez jamais aller : la confiance acquise par les échanges, et tout crédit qu'on vous a accordé. Vos Offres déterminent la part de ce montant que vous pouvez utiliser pour le moment : votre première Offre ouvre pour de bon le crédit qu'on vous a accordé, et vos Offres actives ouvrent ce que vous avez gagné. Tant que vous n'avez pas partagé votre première Offre, vous ne pouvez pas du tout passer sous zéro. La plupart des gens commencent par vendre : publiez une Offre, et quand quelqu'un l'accepte, vous gagnez des haricots et votre première confiance.
 
 ## Mon badge indique Pilier. Pourquoi puis-je dépenser si peu ?
 
-Votre badge indique votre confiance. Ce que vous pouvez dépenser pour le moment dépend également du nombre d'Offres actives dont vous disposez. Les badges ne débloquent jamais rien d'eux-mêmes.
+Votre badge indique votre confiance. Ce que vous pouvez dépenser pour le moment dépend également du nombre d'Offres actives dont vous disposez. Les badges ne débloquent jamais rien.
 
 ## Puis-je modifier mon vote ?
 
@@ -38,15 +38,15 @@ Sur une Décision ou un Sondage, oui, jusqu'à la clôture du vote. Sur un vote 
 
 Sur une Décision, l'application ne montre que les totaux, et votre propre vote à vous seul. Votre vote est stocké sur le serveur de votre communauté. Les propriétaires et administrateurs qui gèrent le serveur peuvent prendre une copie de ses fichiers, et pourraient y retrouver votre vote. Un Sondage est anonyme de la même manière, sauf si la personne qui l'a lancé en a fait un **vote public** : les membres peuvent alors voir qui a choisi quoi. Le sondage indique dans quel mode il se trouve avant que vous ne votiez.
 
-## Les autres membres peuvent-ils voir mon solde ?
+## Qui peut voir mon solde ?
 
-Non. Les autres membres ne voient jamais votre solde. Sur le téléphone, dans une communauté avec des haricots, ils voient votre badge de confiance et combien d'échanges vous avez réalisés. Un échange n'affiche que ses deux participants. Si la communauté vote sur votre exclusion, les membres pouvant voter y voient votre solde et toute éventuelle dette, lors de ce vote uniquement. Les administrateurs peuvent en voir davantage dans certains cas, et ces consultations sont enregistrées : voir « Ce que voient les admins ».
+Vous, et les personnes qui accordent du crédit dans une communauté avec des haricots : ses propriétaires, ses administrateurs et ses parrains. Ces personnes voient votre solde et votre ligne de crédit pour pouvoir décider de vous accorder davantage de crédit, et chaque consultation est enregistrée. Les membres qui n'accordent pas de crédit ne voient pas votre solde. Sur le téléphone, dans une communauté avec des haricots, ils voient votre badge de confiance et combien d'échanges vous avez réalisés. Un échange n'affiche que ses deux participants. Si la communauté vote sur votre exclusion, les membres pouvant voter y voient votre solde et toute éventuelle dette, lors de ce vote uniquement. Les administrateurs peuvent en voir davantage dans certains cas, et ces consultations sont enregistrées : voir « Ce que voient les admins ».
 
 ## J'ai perdu mon téléphone. Mon compte est-il perdu ?
 
 Non, si vous avez conservé votre phrase de récupération de 12 mots. Installez l'application et restaurez votre compte avec ces 12 mots (ce sont des mots en anglais). Si vous avez associé un compte de connexion dans Protection du compte, vous pouvez également l'utiliser. Gardez vos 12 mots dans un endroit sûr et privé. Quiconque les possède peut utiliser votre compte.
 
-Vous avez également perdu vos 12 mots ? Un administrateur de votre communauté peut transférer votre compte vers un nouveau téléphone, en personne : voir « Téléphone et 12 mots perdus » dans « Récupérer votre compte ».
+Vous avez également perdu vos 12 mots ? Un administrateur de votre communauté peut transférer votre compte vers un nouveau téléphone, en personne : voir « Perte du téléphone et de vos 12 mots » dans « Récupérer votre compte ».
 
 ## Ai-je besoin d'un compte Google, Apple ou Facebook ?
 
@@ -64,6 +64,10 @@ Touchez **Créer une communauté** dans l'application. Une communauté tourne su
 
 Oui. Sur le téléphone, vous pouvez enregistrer plusieurs communautés et basculer entre elles, en utilisant la même identité dans chacune. Dans l'application web, chaque communauté s'ouvre à sa propre adresse. Chaque communauté possède ses propres haricots, ses propres règles et ses propres membres.
 
+## Existe-t-il une application pour ordinateur ? Puis-je utiliser BeanPool sur un ordinateur ?
+
+Il n'existe pas d'application pour ordinateur. BeanPool sur un ordinateur : ouvrez l'adresse de votre communauté dans un navigateur ; c'est le même compte. Dans l'application mobile, les **Paramètres** affichent l'adresse sous **Utiliser BeanPool sur un ordinateur**, avec **Copier** et **Partager**. Pour transférer votre compte, touchez **Lier un appareil** dans les **Paramètres** du téléphone. Voir « BeanPool sur le web ».
+
 ## Puis-je rejoindre une autre communauté ouverte à tous ?
 
 Oui, avec le compte que vous possédez. Certaines communautés permettent à tout le monde de les rejoindre, tout comme la communauté globale, et leurs propres membres les gèrent à leurs propres adresses. Quand votre téléphone accède à l'une d'entre elles où vous n'êtes pas encore membre, il affiche **Vous n'êtes pas encore membre ici** et propose **Rejoindre ‹son nom› avec ce compte**. Vous la rejoignez de la même manière que la communauté globale : avec les 12 mots déjà présents sur votre téléphone, ou avec une connexion si elle en demande une. C'est sous le nom propre de cette communauté, et son adresse est indiquée afin que vous sachiez où vous vous inscrivez. Votre clé et vos 12 mots restent les mêmes, et rien ne change dans vos autres communautés. Un lien ouvre seulement cet écran, et personne ne rejoint tant que vous n'avez pas touché. Pour l'afficher, votre téléphone interroge cette communauté sur son nom et pour savoir si elle accepte les adhésions, de sorte que la personne gérant cette adresse peut voir que quelqu'un a ouvert le lien (aucune information sur votre compte n'est envoyée).
@@ -78,4 +82,4 @@ Vous pouvez supprimer votre compte dans les Paramètres. Terminez ou annulez d'a
 
 ## Quelque chose ne va pas ou pourrait être amélioré. À qui m'adresser ?
 
-Pour les problèmes avec une personne ou un échange, parlez-en aux administrateurs de votre communauté. Pour signaler une annonce, un événement ou une publication du Pouls, touchez le drapeau **🚩 Signaler** (sur le téléphone, le bouton d'une annonce indique **Signaler l'annonce**). Dans l'application web, une discussion avec une personne comporte également un bouton **Signaler**. Les administrateurs de votre communauté en sont informés. Choisissez **Protection de l'enfance** si un enfant peut être en danger. Voir « Signaler un problème ». Pour soumettre des idées concernant l'application elle-même, visitez beanpool.org.
+Pour les problèmes avec une personne ou un échange, parlez-en aux administrateurs de votre communauté. Pour signaler une annonce, un événement ou une publication du Pouls, touchez le drapeau **🚩 Signaler** (sur le téléphone, le bouton d'une annonce indique **Signaler l'annonce**). Dans la discussion d'un groupe, touchez un message puis le drapeau pour le signaler (dans l'application web, **Signaler** en dessous). Dans l'application web, une discussion avec une personne comporte également un bouton **Signaler**. Les administrateurs de votre communauté en sont informés. Choisissez **Protection de l'enfance** si un enfant peut être en danger. Voir « Signaler un problème ». Pour soumettre des idées concernant l'application elle-même, visitez beanpool.org.

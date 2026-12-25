@@ -2,8 +2,8 @@
 slug: when-a-deal-goes-wrong
 title: Si un trato sale mal
 summary: Cancelar un trato y qué ocurre si no logran ponerse de acuerdo.
-related: a-deal-step-by-step, getting-help, reporting, rules
-source-hash: cee2b46dd7c0de9b
+related: a-deal-step-by-step, standing-deals, getting-help, reporting, rules
+source-hash: 61847c0e30c0aca7
 ---
 
 ## Hablar primero
@@ -14,6 +14,7 @@ La mayoría de los problemas se deben a un malentendido. Toca **Mensaje** en la 
 
 - **Antes de llegar a un acuerdo:** la persona que solicitó toca **Retirar solicitud**. La persona que publicó una Necesidad toca **Rechazar**, luego **Rechazar**, y puede añadir un mensaje breve. Una solicitud a la que nadie responde finaliza por sí sola después de 7 días.
 - **Mientras los frijoles están retenidos:** cualquiera de los dos puede tocar **Cancelar retención en custodia**, luego **Sí, cancelar**. Todos los frijoles retenidos regresan a la persona que paga, y la publicación vuelve al mercado. Se le notifica a la otra persona.
+- **Un trato periódico:** no se retiene nada, así que no hay retención que cancelar. Cualquiera de los dos puede tocar **Detener…** en cualquier momento, y luego **Detenerlo** (**Aceptar** en la app web). La semana o el mes ya pagado sigue pagado, y no se cobra nada más. Si no se pudo pagar el siguiente, el botón dice **Detener ya**, y termina de inmediato sin que se deba nada a través de la app. Consulta "Tratos periódicos".
 
 En la app web, **Retirar solicitud** es **Cancelar oferta**, y **Rechazar** rechaza de inmediato, sin ningún mensaje. Para cancelar un trato retenido allí, toca **Cancelar retención**, luego **Aceptar**.
 
@@ -28,6 +29,8 @@ No hay un botón de "disputa" en la app. Pide ayuda a los administradores de tu 
 - dividirlos a la mitad.
 
 Un administrador no puede resolver un trato del que forme parte, ni uno que involucre a un emprendimiento que custodie.
+
+Estas opciones resuelven frijoles retenidos. Un trato periódico no retiene ninguno, así que un administrador no tiene nada que resolver en él. Si pagaste un mes y no recibiste nada, toca **Detener…** para que no se pague más, habla con esa persona, deja una reseña justa y repórtala si es necesario.
 
 Ambos reciben una alerta ("Hay novedades en uno de tus intercambios.") y una línea en su chat indicando cómo se resolvió. La línea del chat nombra al administrador por su distintivo, o dice "un administrador de la comunidad". La alerta en sí no nombra a nadie.
 

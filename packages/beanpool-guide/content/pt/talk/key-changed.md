@@ -3,7 +3,7 @@ slug: key-changed
 title: Se a chave do chat mudou
 summary: O que significa a linha cinza sobre uma chave alterada, como conferir um código de chave com a pessoa e o que faz Marcar como verificado.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## O que isso significa
@@ -39,9 +39,9 @@ O código não é segredo. É seguro lê-lo em voz alta.
 
 **Marcar como verificado** faz seu celular perguntar a você antes de enviar para uma nova chave dessa pessoa. A tela do código de chave passa a mostrar **Verificado ✓**, e o topo da conversa também, ao lado de **🔒 Criptografia de ponta a ponta**, abaixo do nome dela.
 
-A marca fica guardada apenas neste celular, para esta conversa nesta comunidade. O app web não tem essa marca, e redefinir a memória do bate-papo da comunidade (abaixo) a remove.
+A marca é da chave da pessoa e vale em todas as comunidades deste celular: qualquer conversa com essa mesma chave, em qualquer uma das suas comunidades, também mostra **Verificado ✓**, sem um segundo toque. Ela fica guardada apenas neste celular. O app web não tem essa marca, e redefinir a memória do bate-papo de uma comunidade (abaixo) não a remove.
 
-Para desfazer, abra **Código de chave** de novo, toque em **Remover verificação** e confirme com **Remover verificação**.
+Para desfazer, abra **Código de chave** em uma conversa com a pessoa, toque em **Remover verificação** e confirme com **Remover verificação**. Isso desfaz a marca dessa chave em todas as comunidades deste celular.
 
 ## Se a chave de alguém que você marcou como verificado mudar
 
@@ -56,6 +56,8 @@ Se o código não coincidir, ou se você não puder conferir, toque em **Agora n
 Se o código não coincidir, não continue. Avise a pessoa e os administradores da sua comunidade: alguém pode estar tentando ler suas mensagens.
 
 Na tela do código de chave, **Remover verificação** também encerra a pausa: a conversa continua com a nova chave, sem a conferência.
+
+Se você tem a mesma pessoa em mais de uma comunidade, a conversa de cada comunidade pergunta a você separadamente, quando aquela comunidade lista a nova chave da pessoa. Uma comunidade que ainda lista a chave que você conferiu continua como antes: a lista de uma comunidade nunca pausa uma conversa em outra.
 
 ## Se a comunidade informar uma data
 
@@ -77,13 +79,13 @@ Se o seu celular não conseguir associar algumas delas a nenhuma chave, a conver
 
 ## Memória do bate-papo
 
-Seu celular guarda uma pequena memória para cada comunidade: com qual chave cada uma das suas conversas é feita, quem você marcou como verificado e quais conversas são privadas. Ela fica guardada no aparelho. Ela permanece no aparelho quando você sai da conta, portanto sair e entrar de novo não a apaga. O celular nunca a redefine sozinho.
+Seu celular guarda uma pequena memória para cada comunidade: com qual chave cada uma das suas conversas é feita e quais conversas são privadas. Quem você marcou como verificado fica guardado à parte, uma única vez para todas as suas comunidades. A memória fica guardada no aparelho. Ela permanece no aparelho quando você sai da conta, portanto sair e entrar de novo não a apaga. O celular nunca a redefine sozinho.
 
 Você pode redefini-la para uma comunidade: abra **Configurações**, toque em **Memória do bate-papo** em **Conta e identidade**, toque em **Redefinir** ao lado da comunidade, leia o aviso e toque em **Redefinir** novamente. O app direciona você para cá apenas quando informa que não conseguiu ler essa memória e tentar de novo não resolveu.
 
 Após a redefinição, seu celular verifica todas as conversas daquela comunidade novamente desde o início, a partir das mensagens que guarda, como faz após uma restauração.
 
-O aviso diz o que pode mudar antes de você confirmar. Uma conversa que estava pausada por troca de chave pode se abrir com a nova chave. Uma conversa privada que havia sumido de Bate-papo pode voltar como uma conversa em grupo que a comunidade pode ler. As pessoas que você marcou como verificadas nesta comunidade voltam a não estar verificadas. Confira o código de chave, ou quem participa da conversa, antes de enviar.
+O aviso diz o que pode mudar antes de você confirmar. Uma conversa que estava pausada por troca de chave pode se abrir com a nova chave. Uma conversa privada que havia sumido de Bate-papo pode voltar como uma conversa em grupo que a comunidade pode ler. Confira o código de chave, ou quem participa da conversa, antes de enviar. As pessoas que você marcou como verificadas continuam verificadas.
 
 Isso ocorre no aplicativo para celular. O app web não tem memória de bate-papo.
 

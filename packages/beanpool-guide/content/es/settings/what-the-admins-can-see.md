@@ -1,16 +1,36 @@
 ---
 slug: what-the-admins-can-see
 title: Qué ven los administradores
-summary: En comunidades donde la administración lleva una lista de nombres: qué contiene sobre ti, quién la lee, qué guarda el servidor de tu comunidad y qué implica estar confirmado.
-related: privacy, joining, leaving-or-deleting, admins-ai-assistants
-source-hash: 88d60b236e7653ab
+summary: Quién puede ver tu saldo y tu línea de crédito, y que cada consulta queda registrada. En comunidades donde la administración lleva una lista de nombres: qué contiene sobre ti, quién la lee y qué implica estar confirmado.
+related: privacy, joining, leaving-or-deleting, admins-ai-assistants, how-your-community-works, credit-line, credit-risk
+source-hash: c7d892dd8faa02bd
 ---
+
+## Quién puede ver tu saldo y tu línea de crédito
+
+En una comunidad con frijoles, la pantalla para unirse y "Cómo funciona esta comunidad" dicen:
+
+"Quienes dan crédito aquí (los propietarios, los administradores y los avalistas) pueden ver tu saldo y tu línea de crédito, y cada consulta queda registrada."
+
+Un **avalista** es un miembro al que un propietario o el comité de crédito le dio un **Presupuesto de avales**: lo que puede dar a otros miembros como línea de crédito cuando los avala, no frijoles ni su propio gasto. Los propietarios y administradores dan crédito por su función. No hay nada que aceptar ni nada que retirar, y no hace falta ninguna lista de nombres: es igual tanto si un administrador te ha confirmado como si no.
+
+- **Lo que ve toda persona que da crédito:** tu línea de crédito y cuánto de ella puedes usar ahora, tus Ofertas activas, tu saldo con su signo y su cifra (más o menos), cuánto de tu línea estás usando, y tu riesgo crediticio con los motivos que puede leer cualquier persona que da crédito. Consulta "Riesgo crediticio: en qué se basa".
+- **Lo que solo ven los propietarios y administradores:** de qué se compone tu línea (el piso conocido, los avales y lo que ganaste), quién te confirmó y quién te avaló, un congelamiento, y los motivos que se desprenden de todo eso: un circuito cerrado, una disputa que decidió un administrador, cuándo hiciste tu última venta y cómo les va a las personas que respaldaste.
+- **Lo que no ve nadie que da crédito:** tus intercambios ni ningún historial. Ven tu saldo actual. Una sola cifra mira hacia atrás: durante 30 días, la palabra de riesgo crediticio tiene en cuenta la deuda que se pagó con un regalo de frijoles, y dice cuánto, nunca quién lo envió ni cuándo. Nunca aparece en una notificación, y no se guarda en su teléfono: la vista existe en la memoria solo mientras la pantalla está abierta.
+- **Quién no ve nada de esto:** un miembro que no da crédito, y un moderador. Sus apps nunca lo piden. Tampoco está en la comunidad global, ni en una comunidad con los frijoles desactivados.
+- **Termina con el presupuesto.** El servidor de tu comunidad decide en cada solicitud. Cuando un propietario o el comité de crédito retira a un avalista, ese avalista no ve nada a partir de la siguiente solicitud.
+
+**Cada consulta queda registrada:** quién miró, a quién, qué día y en calidad de qué (propietario, administrador o avalista). Hay una línea por cada persona, cada lugar y cada día, así que una página de 30 personas son 30 líneas la primera vez ese día y ninguna si se repite. La línea se escribe antes de la respuesta, así que una consulta que no se puede registrar no se responde. El registro no guarda ningún saldo. Todos los propietarios y administradores pueden leerlo en Ajustes, junto al registro de quién consultó un saldo: agrupado por quién miró y por día, y en el panel de cada miembro. Un avalista no puede leerlo. No se te muestran los nombres, pero se te dice que las consultas quedan registradas y que los propietarios y administradores pueden decir quién fue. Una línea se conserva 12 meses y luego se borra.
+
+**Puedes leer lo que ven sobre ti quienes dan crédito.** En tu Registro, **Lo que ven quienes dan crédito** muestra la respuesta que recibe un avalista sobre ti, y esta frase. Omite lo que solo ven los propietarios y administradores: una señal de circuito cerrado mostrada a las personas del circuito solo serviría para alertarlas.
 
 ## La lista de nombres
 
 Los administradores de algunas comunidades llevan una **lista de nombres**: quiénes son los miembros, por su nombre real, de la misma manera que un comité de un LETS lleva una lista de miembros. No todas las comunidades llevan una. Pregunta a tus administradores si la tuya lo hace.
 
 Una entrada contiene tu nombre y, a veces, una nota breve que escribe un administrador, como la forma en que la comunidad te conoce. Nada más: ni dirección, ni fecha de nacimiento, ni número de identificación.
+
+Un administrador puede añadir tu nombre a la lista cuando te invita.
 
 ## Quién puede leerla
 
@@ -33,56 +53,68 @@ Un administrador puede **confirmarte**: declara que tu cuenta corresponde a la p
 - Si dejas la comunidad o eliminas tu cuenta, tu confirmación termina. Tu entrada permanece en la lista de los administradores hasta que un administrador la elimine: pídeles que lo hagan.
 - Si estás confirmado y te marchas, eres expulsado o eliminas tu cuenta mientras debes frijoles, los Bienes comunes cubren la deuda como siempre. La lista de los administradores también conserva una nota en tu entrada con lo que debías, por qué y cuándo, durante 3 años, y los administradores la ven junto a tu nombre en sus teléfonos. Nadie puede ser confirmado respecto a esa entrada hasta que se pague, se compense trabajando o se perdone.
 
+## Quién invitó a quién
+
+Todos los miembros pueden ver en tu perfil quién te invitó, con **propietario** o **administrador** junto a su nombre si tiene ese rol, a menos que hayas desactivado **Mostrar a otros miembros quién me invitó** en Ajustes. Los propietarios y administradores siempre lo ven, esté o no activado el interruptor, y también la persona que te invitó. En el perfil de cualquier persona, los propietarios y administradores también ven **Trajo a** y un número: las personas que ese miembro invitó, cuándo se unió cada una y si siguen aquí. Consultarlo no se registra.
+
 ## Qué no muestra la lista de nombres a los administradores
 
-La lista contiene nombres y notas, y a quién pertenece cada cuenta. Aparte de la nota mencionada arriba de una deuda que dejaste pendiente, no muestra a nadie tu saldo ni tus intercambios (un administrador puede ver tu saldo en los casos que figuran más abajo, y algunos de tus tratos: consulta el final de esta página). Consulta «Tu privacidad» para conocer qué más pueden ver los miembros y administradores.
+La lista contiene nombres y notas, y a quién pertenece cada cuenta. Aparte de la nota mencionada arriba de una deuda que dejaste pendiente, no muestra a nadie tu saldo ni tus intercambios. Quienes dan crédito ven tu saldo y tu línea de crédito como indica la sección de arriba, y un administrador ve tu saldo en los otros casos que figuran más abajo y algunos de tus tratos (consulta el final de esta página). Consulta "Tu privacidad" para saber qué más pueden ver los miembros y administradores.
 
-## Qué aceptas en una comunidad conocida
+## La lista de los administradores en una comunidad conocida
 
-Una comunidad que confirma a sus miembros, una **comunidad conocida**, funciona como siempre ha funcionado un LETS: los administradores vigilan las deudas que crecen demasiado o permanecen por mucho tiempo. Cuando te unes a una, la pantalla de registro indica exactamente cuándo, con las cifras propias de tu comunidad, por ejemplo:
+Una comunidad que confirma a sus miembros, una **comunidad conocida**, funciona como siempre ha funcionado un LETS: los administradores vigilan las deudas que crecen demasiado o duran demasiado. La pantalla para unirse y "Cómo funciona esta comunidad" explican cómo, con las cifras de tu comunidad. Con las cifras habituales, la pantalla para unirse dice cuánto puede deber un miembro confirmado (el piso conocido), luego la frase de arriba y después:
 
-"En esta comunidad, los administradores pueden ver tu saldo si supera el 50% de tu línea de crédito o si permaneces en saldo negativo durante 60 días sin realizar ninguna venta. Así es como siempre ha funcionado un sistema LETS. Cada vez que un administrador abre la lista de miembros que superan esos límites, y cada vez que un administrador consulta tu saldo al expulsarte, queda registrado. En una votación sobre tu expulsión, todos los que pueden votar en ella ven tu saldo y cualquier deuda, únicamente en esa votación, y esas consultas no se registran. Puedes retirar este consentimiento en cualquier momento en Ajustes. Independientemente de lo que elijas, cualquier administrador puede ver algunos de tus tratos: un trato que aún no ha finalizado o que un administrador resolvió (con quién, el anuncio, el precio y tu chat individual con esa persona, el cual no pueden leer si es privado), para que se pueda resolver un trato atascado; un trato cuyos frijoles quedaron atascados cuando se expulsó a un miembro en un servidor anterior (el estado del trato, el anuncio, el precio, sus fechas, los frijoles que quedaron atascados, cuántos pagos pasaron por él, y el monto y nota del último); una alerta de fraude que te nombra si tú y un miembro se compran mutuamente de forma recurrente, de manera casi equitativa, superando un límite, con los frijoles en total y cuán equitativos fueron en cada sentido; una que te nombra, con los frijoles en total y cuántos de los miembros que invitaste han comerciado únicamente contigo, si los miembros que invitaste te envían frijoles superando un límite en un plazo determinado de días, o si tú eres uno de esos miembros; una que te nombra, con qué proporción del comercio del grupo es entre sí pero sin mostrar frijoles, si estás en un grupo de miembros, de los cuales al menos la mitad son nuevos, que comercian principalmente entre sí; y una alerta que te nombra si no se han movido frijoles hacia o desde tu cuenta durante un número determinado de días. Cada consulta a uno de esos tratos queda registrada, con quién miró, cuándo y qué tratos; una consulta a las alertas que te nombran se registra la primera vez que cada administrador las abre, y nuevamente en la primera consulta de ese administrador después de 24 horas, y las consultas intermedias no agregan ninguna línea. El propietario y los administradores pueden ver ese registro. Las estadísticas de miembros que ven los administradores muestran cuántas publicaciones tienes activas y cuántos mensajes has enviado, y de los tratos solo los totales de toda la comunidad, no los tuyos. Cada miembro, incluidos los administradores, ve tu perfil de confianza: cuántos de tus intercambios se finalizaron y cuántos se cancelaron, y la proporción finalizada, cuántos pagos en frijoles has enviado a miembros o recibido de ellos más los intercambios que has finalizado, con cuántos miembros diferentes has pagado, cobrado o intercambiado, cuántos pagos e intercambios has hecho con el miembro que está mirando, y tus Puntos de confianza. Eso no se registra, porque todos los miembros pueden verlo. Nada más de tus tratos. Quien administra el servidor de esta comunidad tiene toda su base de datos, incluidos tu saldo y tus tratos, y sus respaldos, instantáneas y copias de respaldo."
+"Los administradores también llevan una lista de los miembros confirmados que deben más de la mitad de su línea de crédito, o que están en débito y no han hecho ninguna venta en 60 días."
 
-Aceptar eso constituye tu consentimiento. Luego, y solo mientras un administrador te haya confirmado:
+Eso viene con la confirmación: no hay nada que aceptar ni nada que retirar. Mientras tengas la confirmación de un administrador:
 
-- Si tu saldo supera cualquiera de los dos límites, tu cuenta aparece en los teléfonos de los administradores con tu saldo, para que un administrador que te conozca pueda hablar contigo. Esa lista no muestra nada más sobre ti ni ninguno de tus tratos.
+- Si estás en débito y pasas cualquiera de los dos límites, tu cuenta aparece en los teléfonos de los administradores con tu saldo y tu línea de crédito, para que un administrador que te conozca pueda hablar contigo. Esa lista no muestra nada más sobre ti ni ninguno de tus tratos.
 - Cada vez que un administrador abre esa lista, los demás administradores y el propietario pueden ver quién la abrió y cuándo.
-- Si no has dado tu consentimiento, o nadie te ha confirmado, o tu comunidad no confirma a los miembros, esa lista nunca te muestra.
+- Si nadie te ha confirmado, o tu comunidad no confirma a los miembros, esa lista no te muestra, con una excepción: si renuncias a tu confirmación mientras debes más que tu línea de crédito ordinaria, sigues en ella hasta que vuelvas a estar dentro de esa línea.
 
-Si te uniste antes de que tu comunidad lo solicitara, tu app te lo propone. Decir que no o no responder no cambia nada más: sigues siendo miembro. Si la comunidad modifica sus límites más adelante, tu app te lo preguntará de nuevo.
+Solo un propietario mueve los dos límites. Un límite más estricto se aplica 14 días después del cambio, y "Cómo funciona esta comunidad" dice desde cuándo; uno más flexible se aplica de inmediato.
 
-Puedes retirar tu consentimiento en cualquier momento: abre **Ajustes**, donde tu app muestra qué aceptaste y cuándo, y toca **Retirar**. A partir de ese momento quedas fuera de la lista. Tu comunidad guarda un registro de que diste tu consentimiento y de que lo retiraste, y puedes volver a aceptarlo más adelante.
+## Otras ocasiones en que se ve tu saldo
 
-## Cuándo ve un administrador tu saldo de todos modos
+En cualquier comunidad, con confirmación o sin ella:
 
-Hayas aceptado o no algo, en cualquier comunidad:
-
-- **Cuando un administrador elimina tu cuenta.** El administrador que inicia tu eliminación ve tu saldo y cuántos intercambios tienes abiertos, para que lo que tengas o debas pueda liquidarse. Los demás administradores y el propietario pueden ver quién miró, el saldo de quién y cuándo.
+- **Cuando se elimina tu cuenta.** En una comunidad que vota, eso ocurre después de que votó para expulsarte, o después de que un propietario lo decidió porque había muy pocos miembros que pudieran votar; donde las votaciones están desactivadas, ocurre cuando un administrador elimina tu cuenta. En cualquier comunidad, también ocurre cuando un propietario expulsa a un miembro junto con todas las personas que invitó, y tú estás entre ellas. El administrador que se encarga de liquidarla ve tu saldo y cuántos intercambios tienes abiertos, para que se pueda saldar lo que tengas o debas. Los demás administradores y el propietario pueden ver quién miró, el saldo de quién y cuándo.
 - **Cuando tu comunidad vota para expulsarte.** Todos los que pueden votar en ella ven tu saldo y cualquier deuda, únicamente en esa votación. Un administrador o propietario que no pueda votar en ella no los ve allí. Esas consultas no se registran.
 - **Quien administra el servidor de tu comunidad** tiene toda su base de datos, incluidos tu saldo y tus intercambios, y sus respaldos, instantáneas y copias de respaldo.
 
 ## Qué puede ver cualquier administrador de tus tratos
 
-Hayas aceptado o no algo, en cualquier comunidad, cualquier administrador puede ver:
+En cualquier comunidad, con confirmación o sin ella, cualquier administrador puede ver:
 
 - **Un trato que aún no ha finalizado o que un administrador resolvió.** Ambos miembros, el anuncio, el precio y los mensajes en el chat individual de los dos miembros. Un administrador no puede leer un chat privado, solo ver quién escribió y cuándo. Esto es para que un administrador pueda resolver un trato que se quede atascado.
 - **Un trato cuyos frijoles quedaron atascados cuando se expulsó a un miembro en un servidor anterior.** El estado del trato, el anuncio, el precio, sus fechas, los frijoles que quedaron atascados, cuántos pagos pasaron por él, y el monto y nota del último, para que un propietario pueda condonar los frijoles atascados.
 - **Alertas de fraude que nombran a miembros,** con frijoles. Una nombra a dos miembros que se compran mutuamente de forma recurrente, de manera casi equitativa, superando un límite. Muestra los frijoles en total y cuán equitativos fueron en cada sentido. Otra nombra a un miembro y a los miembros que invitó, cuando esos miembros le envían frijoles superando un límite en un plazo determinado de días. Muestra los frijoles en total y cuántos de los miembros que invitó han comerciado únicamente con él.
 - **Una alerta de fraude que nombra a un grupo de miembros,** de los cuales al menos la mitad son nuevos, que comercian principalmente entre sí. Muestra qué proporción del comercio del grupo es entre sí, pero sin mostrar frijoles.
-- **Una alerta que nombra a los miembros que no han tenido movimientos de frijoles entrantes o salientes** durante un número determinado de días.
+- **Si alguien te avaló:** cualquier propietario o administrador puede abrir la tarjeta de ese avalista. Muestra que te avaló, con cuánto, cuándo te uniste, si estás por debajo de cero (nunca por cuánto) y una marca de hasta dónde llegan tus intercambios terminados: "intercambia con otros", "solo intercambia dentro" (solo con el avalista y las personas a las que llegaron sus avales) o "sin intercambios aún". La marca nunca dice con quién intercambiaste. Si pasas a otros parte de una línea de crédito que alguien te dio, la tarjeta del avalista de quien provino solo muestra totales: cuánto se pasó, a cuántas personas y cuánto de eso tiene ahora alguien que está por debajo de cero. Nunca dice quién lo dio ni quién lo tiene.
 
-**Cada consulta a uno de estos tratos queda registrada:** quién miró, cuándo y qué tratos. **Una consulta a las alertas que nombran a un miembro se registra** la primera vez que cada administrador las abre, y nuevamente en la primera consulta de ese administrador después de 24 horas; las consultas intermedias no agregan ninguna línea. El propietario y los administradores pueden ver ese registro en Salud de la comunidad, como una lista independiente junto a la lista de quién consultó un saldo. Una consulta realizada por un token de automatización (un script configurado por un propietario) así lo indica: la línea dice «por token» y el nombre del token, junto al propietario que lo creó.
+**Cada consulta a uno de estos tratos queda registrada:** quién miró, cuándo y qué tratos. **Una consulta a las alertas que nombran a un miembro se registra** la primera vez que cada administrador las abre, y nuevamente en la primera consulta de ese administrador después de 24 horas; las consultas intermedias no agregan ninguna línea. El propietario y los administradores pueden ver ese registro en Salud de la comunidad, como una lista independiente junto a la lista de quién consultó un saldo. Una consulta realizada por un token de automatización (un script configurado por un propietario) así lo indica: la línea dice "por token" y el nombre del token, junto al propietario que lo creó. **Una consulta a la tarjeta de un avalista también se registra,** en el registro del piso conocido, que todos los propietarios y administradores pueden leer: la primera vez que cada administrador abre esa tarjeta, y nuevamente en la primera consulta de ese administrador después de 24 horas.
 
-Las estadísticas de miembros que ven los administradores muestran cuántas publicaciones tiene activas cada miembro y cuántos mensajes ha enviado, y de los tratos solo los totales de toda la comunidad: cuántos intercambios se finalizaron o cancelaron y a cuánto ascendieron los finalizados, nunca los de un miembro individual.
+Las estadísticas de miembros que ven los administradores muestran cuántas publicaciones tiene activas cada miembro y cuántos mensajes ha enviado, y de los tratos solo los totales de toda la comunidad: cuántos intercambios se finalizaron o cancelaron y a cuánto ascendieron los finalizados, nunca los de un miembro individual. Salud de la comunidad también muestra al propietario y a los administradores hasta dónde llegan los miembros nuevos, en conjunto: cuántos llegaron a un primer intercambio, en pasos de 5, y cuánto tardaron normalmente. No nombra a nadie, y no muestra ninguna cifra de primeros intercambios ni tiempo típico para menos de 5 personas.
 
 Cada miembro, incluidos los administradores, ve el **perfil de confianza** de cada miembro: cuántos de sus intercambios se finalizaron y cuántos se cancelaron, y la proporción finalizada, cuántos pagos en frijoles ha enviado a miembros o recibido de ellos más los intercambios que ha finalizado, con cuántos miembros diferentes ha pagado, cobrado o intercambiado, cuántos pagos e intercambios ha hecho con el miembro que está mirando, y sus Puntos de confianza. No se registra, porque todos los miembros pueden verlo.
 
 Nada más de tus tratos.
 
+## El foro y los mensajes de voz
+
+Los propietarios, administradores y moderadores de tu comunidad pueden leer todos los temas y respuestas de su foro, y sus fotos: el foro no está cifrado como un chat. También ven los reportes sobre publicaciones del foro y, en la comunidad global, los primeros temas que esperan su primera revisión. Consulta "El foro".
+
+Un mensaje de voz en un chat con una persona o en el chat de un grupo cifrado está cifrado como una foto: no pueden escucharlo. Consulta "Mensajes de voz".
+
 ## El asistente de IA de un administrador
 
-Un propietario o un administrador puede conectar su propio asistente de IA al servidor para que le ayude. Este ve menos que ellos: nunca tus mensajes, saldo, tratos, claves, fotos ni la lista de nombres, y nunca quién reportó a alguien. Consulta «Cuando un administrador usa un asistente de IA».
+Un propietario o un administrador puede conectar su propio asistente de IA al servidor para que le ayude. Este ve menos que ellos: nunca tus mensajes, saldo, tratos, claves, fotos ni la lista de nombres, y nunca quién reportó a alguien. Consulta "Si se usa un asistente de IA".
 
 ## Preguntar sobre tu entrada
 
 Puedes preguntar a tus administradores qué dice tu entrada, para corregirla o para eliminarla cuando ya no pertenezcas a la comunidad. Ellos conservan la lista, no BeanPool.
+
+## Cambios en las reglas de la comunidad
+
+Los propietarios de tu comunidad pueden cambiar estas reglas (como quién puede unirse, los frijoles y las solicitudes de mensaje), y los miembros reciben automáticamente un aviso en Inicio cada vez que cambia una regla. Consulta "Cómo funciona esta comunidad".

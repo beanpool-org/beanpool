@@ -3,7 +3,7 @@ slug: bills
 title: Hóa đơn
 summary: Nhờ ai đó trả đậu cho bạn vì một việc gì đó. Hóa đơn không tự trả; người nhận tự quyết định có trả hay không. Hiện tại, hóa đơn có thể đi kèm một lời mời.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: c53eee0e25384e01
+source-hash: 2ec43d1271fd4011
 ---
 
 ## Hóa đơn là gì
@@ -23,7 +23,7 @@ Hiện tại, nơi duy nhất để gửi hóa đơn là lời mời: bạn có 
 ## Thêm hóa đơn vào lời mời
 
 - Mở **Lời mời**: trên điện thoại, biểu tượng người có dấu cộng ở góc trên bên phải; trên ứng dụng web, **Mọi người**, rồi **Lời mời**. Xem "Tham gia BeanPool".
-- Dưới phần ghi chú (và dưới **Bảo lãnh cho họ**, nếu bạn là người bảo lãnh), nhấn **Thêm hóa đơn cho họ (không bắt buộc)**. Hai ô mở ra: **Hóa đơn này để làm gì?** và **Bao nhiêu đậu?**
+- Dưới phần ghi chú (và dưới **Bảo lãnh cho họ**, nếu bạn là người bảo lãnh), nhấn **Thêm hóa đơn cho họ (không bắt buộc)**. Hai ô mở ra: **Hóa đơn cho việc gì?** và **Bao nhiêu đậu?**
 - Bên dưới sẽ cho biết bạn nhận được bao nhiêu, ví dụ **Bạn nhận 59.10 trên 60 đậu: 1.5% thuộc về cộng đồng.**, và **Họ tự chọn có trả hay không, sau khi đã tham gia. Không có gì bị tự động trừ.**
 - Nhấn **Tạo vé** (trên ứng dụng web, **Tạo lời mời mới**). Hóa đơn chỉ đi kèm lời mời khi phần này đang mở: đóng lại thì lời mời đi không có hóa đơn. Những gì bạn đã nhập vẫn còn, phòng khi bạn mở lại.
 - Mỗi lời mời một hóa đơn. Không thể gắn hóa đơn vào vé tạo khi không có kết nối. Nếu không có phản hồi, ứng dụng sẽ báo chưa biết lời mời đã được tạo hay chưa, và **Hãy thử lại đúng hóa đơn đó khi có mạng: nếu lời mời đã được tạo, bạn sẽ nhận lại chính lời mời đó, không phải lời mời thứ hai.**
@@ -41,7 +41,7 @@ Hiện tại, nơi duy nhất để gửi hóa đơn là lời mời: bạn có 
 
 - Trả hóa đơn chuyển đậu ngay lập tức và vĩnh viễn. Không thể hoàn tác.
 - Phí cộng đồng 1.5% được trừ vào số người gửi nhận, như trong mọi giao dịch. Hóa đơn 60 đậu cho người gửi 59.10, và 0.90 vào Commons của cộng đồng bạn.
-- **Hóa đơn đầu tiên dùng đậu bạn đang có.** Nếu bạn và người gửi đã hoàn tất một giao dịch trên một tin đăng (bên nào trả cũng được), hoặc đang có một giao dịch định kỳ, bạn có thể trả hóa đơn của họ từ hạn mức tín dụng, trong phạm vi các Lời đề nghị đang đăng của bạn mở ra (xem "Hạn mức tín dụng"). Nếu không, hóa đơn từ họ chỉ có thể được trả bằng đậu bạn đang có: không bao giờ đưa bạn xuống dưới mức không.
+- **Hóa đơn đầu tiên dùng đậu bạn đang có.** Nếu bạn và người gửi đã hoàn tất một giao dịch trên một tin đăng (bên nào trả cũng được), hoặc đang có một giao dịch định kỳ, bạn có thể trả hóa đơn của họ từ hạn mức tín dụng, trong phạm vi hạn mức đó đang mở (xem "Hạn mức tín dụng"). Nếu không, hóa đơn từ họ chỉ có thể được trả bằng đậu bạn đang có: không bao giờ đưa bạn xuống dưới mức không.
 - Từ chối là âm thầm. Người gửi không được báo: hóa đơn của họ hiển thị "chưa trả" cho đến khi hết hạn.
 - Hóa đơn chờ 30 ngày kể từ lúc đến tay bạn, rồi hết hạn. Cho đến khi được trả, người gửi có thể rút lại.
 - Ứng dụng không bao giờ nhắc bạn về hóa đơn. Hóa đơn từ người bạn chưa từng thêm, nhắn tin hay giao dịch cùng không tạo cảnh báo và không cộng vào bất kỳ số đếm nào.

@@ -1,21 +1,24 @@
 ---
 slug: appearance
-title: Modo claro y oscuro
-summary: La app del teléfono inicia en modo claro y la web en oscuro. Cámbialo o sigue el tema de tu dispositivo.
+title: Clásico, Claro y Oscuro
+summary: Elige cómo se ve BeanPool en tu teléfono o en tu navegador. Empieza en Clásico. Cámbialo o sigue tu dispositivo.
 related: privacy, notifications, the-bean, web-app
-help: Pon la app en modo claro u oscuro, o sigue el tema de tu teléfono.
-source-hash: 29148b517fb8ae87
+help: Elige Clásico, Claro u Oscuro, o sigue tu teléfono.
+source-hash: 815f06f0818326f4
 ---
 
 ## Cómo elegir
 
 - Abre **Ajustes**. Bajo **Ajustes de la app**, busca **Apariencia**.
-- Elige una opción:
-- **Igual que el teléfono** (**Igual que el dispositivo** en la app web): la app es oscura cuando tu teléfono o computadora está configurado en oscuro, y clara cuando está en claro.
-- **Claro:** siempre claro. Así es como inicia la app del teléfono.
-- **Oscuro:** siempre oscuro. Así es como inicia la app web.
+- Toca una. Cambia al instante; no hay botón de Guardar. La que elegiste tiene una marca de verificación y un borde más grueso.
+- **Igual que el teléfono** (**Igual que el dispositivo** en la app web): **Claro** cuando tu teléfono o computadora está configurado en claro, y **Clásico** cuando está configurado en oscuro. Sigue al dispositivo, incluso mientras la app está abierta.
+- **Clásico:** oscuro, con verde oliva. Así es como empieza BeanPool, en el teléfono y en la app web.
+- **Claro:** siempre claro, pálido y cálido.
+- **Oscuro:** siempre oscuro, gris carbón y azul.
 
-Hay un conjunto de colores para el tema claro y otro para el oscuro.
+Tu elección se guarda en ese teléfono o en ese navegador, y es la misma en todas las comunidades a las que perteneces. No se envía al servidor de tu comunidad, y ningún propietario ni administrador puede cambiarla por ti. Un teléfono o navegador que ya tiene una elección la conserva. La app del teléfono antes empezaba en claro, así que si la tuya está en claro y prefieres Clásico, toca **Clásico**.
+
+Elijas lo que elijas, los colores conservan su significado: verde para el dinero, rojo para el peligro, naranja para una Necesidad.
 
 Bajo **Ajustes de la app** también, **Patrón de fondo** coloca dibujos detrás de la app. Desactívalo para obtener un fondo liso. Está activado al principio y se guarda en cada dispositivo.
 

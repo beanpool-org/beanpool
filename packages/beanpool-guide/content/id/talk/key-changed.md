@@ -3,7 +3,7 @@ slug: key-changed
 title: Saat kunci atau nama berubah
 summary: Arti baris abu-abu tentang kunci yang berubah, cara memeriksa kode kunci dengan orang tersebut, dan apa fungsi Tandai terverifikasi.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Apa artinya
@@ -39,9 +39,9 @@ Kode ini bukan rahasia. Kode ini aman untuk dibacakan.
 
 **Tandai terverifikasi** membuat ponselmu bertanya dulu kepadamu sebelum mengirim ke kunci baru untuk orang ini. Layar kode kunci lalu menampilkan **Terverifikasi ✓**, begitu juga bagian atas obrolan, di samping **🔒 Terenkripsi ujung-ke-ujung** di bawah nama mereka.
 
-Tanda ini hanya disimpan di ponsel ini, untuk obrolan ini di komunitas ini. Aplikasi web tidak memilikinya, dan mengatur ulang memori obrolan komunitas (di bawah) menghapusnya.
+Tanda ini melekat pada kunci mereka, dan berlaku di setiap komunitas di ponsel ini: obrolan mana pun dengan kunci yang sama, di komunitas mana pun milikmu, juga menampilkan **Terverifikasi ✓**, tanpa perlu mengetuk lagi. Tanda ini hanya disimpan di ponsel ini. Aplikasi web tidak memilikinya, dan mengatur ulang memori obrolan suatu komunitas (di bawah) tidak menghapusnya.
 
-Untuk membatalkannya, buka **Kode kunci** lagi, ketuk **Hapus verifikasi**, dan konfirmasi dengan **Hapus verifikasi**.
+Untuk membatalkannya, buka **Kode kunci** di obrolan dengan mereka, ketuk **Hapus verifikasi**, dan konfirmasi dengan **Hapus verifikasi**. Itu membatalkan tanda untuk kunci tersebut di setiap komunitas di ponsel ini.
 
 ## Jika kunci seseorang yang kamu tandai sebagai terverifikasi berubah
 
@@ -56,6 +56,8 @@ Jika kode tidak cocok, atau kamu tidak dapat memeriksanya, ketuk **Nanti saja**.
 Jika kode tidak cocok, jangan lanjutkan. Beri tahu orang tersebut dan admin komunitasmu: seseorang mungkin mencoba membaca pesan-pesanmu.
 
 Di layar kode kunci, **Hapus verifikasi** juga mengakhiri jeda: obrolan berlanjut dengan kunci baru, tanpa pemeriksaan.
+
+Jika kamu memiliki orang yang sama di lebih dari satu komunitas, obrolan di setiap komunitas bertanya kepadamu secara terpisah, saat komunitas itu mencantumkan kunci baru mereka. Komunitas yang masih mencantumkan kunci yang sudah kamu periksa tetap berlanjut seperti sebelumnya: daftar satu komunitas tidak pernah menjeda obrolan di komunitas lain.
 
 ## Jika komunitas memberikan tanggal
 
@@ -77,13 +79,13 @@ Jika ponselmu tidak dapat mencocokkan sebagian pesan itu ke kunci mana pun, obro
 
 ## Memori obrolan
 
-Ponselmu menyimpan memori kecil untuk setiap komunitas: kunci mana yang menjadi lawan bicara di setiap obrolanmu, siapa yang kamu tandai sebagai terverifikasi, dan obrolan mana yang bersifat pribadi. Memori ini disimpan di ponsel. Memori ini tetap ada di ponsel saat kamu keluar, jadi keluar dan masuk kembali tidak membersihkannya. Ponsel tidak pernah mengaturnya ulang sendiri.
+Ponselmu menyimpan memori kecil untuk setiap komunitas: kunci mana yang menjadi lawan bicara di setiap obrolanmu, dan obrolan mana yang bersifat pribadi. Siapa yang kamu tandai sebagai terverifikasi disimpan terpisah darinya, satu kali untuk semua komunitasmu. Memori ini disimpan di ponsel. Memori ini tetap ada di ponsel saat kamu keluar, jadi keluar dan masuk kembali tidak membersihkannya. Ponsel tidak pernah mengaturnya ulang sendiri.
 
 Kamu dapat mengaturnya ulang untuk satu komunitas: buka **Pengaturan**, ketuk **Memori obrolan** di bawah **AKUN & IDENTITAS**, ketuk **Atur ulang** di sebelah komunitas, baca peringatannya, dan ketuk **Atur ulang** lagi. Aplikasi mengarahkanmu ke sini hanya ketika dinyatakan bahwa aplikasi tidak dapat membaca memori tersebut dan mencoba lagi tidak membantu.
 
 Setelah pengaturan ulang, ponselmu memeriksa setiap obrolan di komunitas itu lagi dari awal, dari pesan-pesan yang disimpannya, seperti yang dilakukannya setelah pemulihan.
 
-Peringatan menyatakan apa yang dapat berubah sebelum kamu mengonfirmasi. Obrolan yang dijeda karena kuncinya berubah dapat terbuka dengan kunci baru. Obrolan pribadi yang telah menghilang dari Obrolan dapat kembali sebagai obrolan grup yang dapat dibaca oleh komunitas. Orang yang kamu tandai sebagai terverifikasi di komunitas ini kembali menjadi belum terverifikasi. Periksa kode kunci, atau siapa yang ada di dalam obrolan, sebelum kamu mengirim pesan.
+Peringatan menyatakan apa yang dapat berubah sebelum kamu mengonfirmasi. Obrolan yang dijeda karena kuncinya berubah dapat terbuka dengan kunci baru. Obrolan pribadi yang telah menghilang dari Obrolan dapat kembali sebagai obrolan grup yang dapat dibaca oleh komunitas. Periksa kode kunci, atau siapa yang ada di dalam obrolan, sebelum kamu mengirim pesan. Orang yang kamu tandai sebagai terverifikasi tetap terverifikasi.
 
 Ini berlaku di aplikasi ponsel. Aplikasi web tidak memiliki memori obrolan.
 

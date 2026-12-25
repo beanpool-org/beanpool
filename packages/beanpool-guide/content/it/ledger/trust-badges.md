@@ -3,7 +3,7 @@ slug: trust-badges
 title: Badge di fiducia
 summary: Nuovo arrivato, Residente, Custode e Saggio. Cosa significano e perché non sbloccano privilegi.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 9cb2cc1e373c7763
+source-hash: 02666fe9d2a39450
 ---
 
 ## Cosa sono
@@ -15,9 +15,9 @@ Il tuo badge di fiducia mostra quanta fiducia hai costruito:
 - **Custode:** 600 di fiducia;
 - **Saggio:** 1.400 di fiducia.
 
-Un membro che non ha ancora effettuato scambi mostra **FOUNDING** sui propri post.
+Un membro che non ha ancora effettuato scambi mostra **FONDATORE** sui propri post.
 
-La fiducia deriva dagli scambi completati e dalla fiducia concessa da un amministratore. In una comunità che conferma i propri membri, essere confermati garantisce un limite di credito più elevato, non un badge superiore: il badge conta solo ciò che hai fatto, quindi non indica mai la conferma dell'identità.
+La fiducia deriva dagli scambi completati. In una comunità che conferma i propri membri, la conferma ti dà un limite di credito più elevato, non un badge superiore: il badge conta solo ciò che hai fatto, quindi non mostra mai la tua conferma.
 
 ## Non sbloccano nulla
 
@@ -35,4 +35,4 @@ Sul telefono, il filtro **Fiducia** del Mercato può mostrare solo i post di mem
 
 ## Amministratori e badge
 
-Gli amministratori di una comunità possono assegnare un badge a un membro. Ciò amplia la loro linea di credito, come la fiducia guadagnata. Non viene conteggiato come scambi: non aggiunge crediti di voto e non consente loro di inviare doni.
+I proprietari e gli amministratori di una comunità possono assegnare un badge a un membro, ma mai a sé stessi. Un badge è solo un riconoscimento: non dà credito, non conta come scambi, non aggiunge crediti di voto e non permette di inviare doni. Un membro mostra il più alto tra il badge che gli è stato assegnato e quello ottenuto con i propri scambi. Al membro viene detto chi glielo ha assegnato. Scegliere Nuovo arrivato ritira un badge.

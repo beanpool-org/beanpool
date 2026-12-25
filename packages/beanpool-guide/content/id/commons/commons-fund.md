@@ -3,7 +3,7 @@ slug: commons-fund
 title: Sarana Bersama
 summary: Kacang bersama milik komunitasmu: dari mana asalnya, dan bagaimana penggunaannya.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 8c87826df2ea323a
+source-hash: 416fee7816ac0759
 ---
 
 ## Apa itu Sarana Bersama
@@ -14,7 +14,7 @@ Kacang masuk ke dalamnya dari:
 
 - biaya pasar 1,5% pada setiap transaksi yang selesai;
 - biaya peredaran pada saldo yang besar. Lihat "Biaya peredaran".
-- anggota yang menyetor sendiri, dengan **Bayar ke Sarana Bersama** di **Buku kas**. Anggota yang membayar kembali utang ke Sarana Bersama memasukkan kode bayar-kembali yang dibagikan admin, dan pembayaran langsung mengurangi utang seketika.
+- anggota yang menyetor sendiri, dengan **Bayar ke Sarana Bersama** di tab **Dompet** pada **Buku kas**. Anggota yang membayar kembali utang ke Sarana Bersama memasukkan kode bayar-kembali yang dibagikan admin, dan pembayaran itu langsung mengurangi utang seketika.
 
 ## Melihatnya
 

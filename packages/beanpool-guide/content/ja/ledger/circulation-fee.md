@@ -3,7 +3,7 @@ slug: circulation-fee
 title: 流通手数料
 summary: 豆の循環を促すための、高額残高に対する少額の月額手数料です。最初の200豆は無料です。
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: ca0e05542371d98d
+source-hash: f4415523bd1ca68b
 ---
 
 ## 理由

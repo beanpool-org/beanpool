@@ -3,7 +3,7 @@ slug: gifts
 title: Enviar un regalo
 summary: Envía frijoles a alguien, sin ningún intercambio de por medio.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## Antes de que puedas

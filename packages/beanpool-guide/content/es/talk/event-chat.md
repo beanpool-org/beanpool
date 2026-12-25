@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat de evento
 summary: Conversa con el anfitrión y todos los asistentes al evento.
 related: events, messages, pin-locations, reporting
-source-hash: 6da207cb35f1e3c7
+source-hash: 470a038ec48801a1
 ---
 
 ## Quién está en él
@@ -14,6 +14,7 @@ Cada evento tiene su propio chat. El anfitrión y todas las personas que hayan t
 
 - Abre el evento y toca **Chatea con quienes van**. Cuando haya mensajes que no has leído, el botón dice cuántos, por ejemplo **3 nuevos**.
 - Una vez que alguien haya escrito en él, también está en **Chat**, en **Grupos**, marcado como 📅 **Evento**. En la aplicación web está en la pestaña **Chat**, con tus otros chats. Hasta entonces no aparece en esas listas: ábrelo desde el evento.
+- En el teléfono, los chats de eventos que puedes leer en las otras comunidades a las que te uniste en él también están en **Grupos**, cada uno con el nombre de su comunidad debajo del nombre del evento. Toca uno para leerlo y escribir en él: tu teléfono se queda donde está, y lo que escribes va a esa comunidad. Allí puedes silenciarlo, o reportar el evento a los moderadores de esa comunidad (toca **⋮** y luego **Reportar evento**). Para abrir el evento en sí, toca **⋮** y luego **Abrir Riverside ›** (con el nombre de esa comunidad). Si ya no vas a asistir, o el anfitrión no te ha dado acceso, el chat lo indica, con **Abrir Riverside ›** debajo.
 
 En la parte superior, un cuadro fijado muestra la **Nota para quienes van a asistir** del anfitrión, como la dirección exacta. Toca el nombre del evento en la parte superior (en la aplicación web, **Ver evento**) para volver al evento.
 

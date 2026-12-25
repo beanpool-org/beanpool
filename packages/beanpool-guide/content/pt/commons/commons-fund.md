@@ -3,7 +3,7 @@ slug: commons-fund
 title: Bens comuns
 summary: Os feijões compartilhados da sua comunidade: de onde vêm e como são usados.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 8c87826df2ea323a
+source-hash: 416fee7816ac0759
 ---
 
 ## O que é
@@ -13,8 +13,8 @@ Os **Bens comuns** são o fundo compartilhado de feijões da sua comunidade. Ele
 Os feijões entram nele por meio de:
 
 - a taxa de mercado de 1,5% em cada troca concluída;
-- a taxa de circulação sobre saldos altos. Consulte "A taxa de circulação".
-- membros que pagam por conta própria, usando **Pagar aos Bens comuns** no **Registro**. Um membro pagando uma dívida com os Bens comuns digita o código de pagamento compartilhado por um administrador, e o pagamento é abatido da dívida imediatamente.
+- a taxa de circulação sobre saldos altos. Consulte "Taxa de circulação".
+- membros que pagam por conta própria, usando **Pagar aos Bens comuns** na aba **Carteira** do **Registro**. Um membro pagando uma dívida com os Bens comuns digita o código de pagamento compartilhado por um administrador, e o pagamento é abatido da dívida imediatamente.
 
 ## Como ver
 
@@ -24,7 +24,7 @@ Os empreendimentos, incluindo os que atuam em prol dos Bens comuns, estão lista
 
 ## Como gastar
 
-Os feijões dos Bens comuns são gastos por meio de uma Decisão da comunidade: uma concessão para um empreendimento, um auxílio emergencial para um membro ou o cancelamento de uma dívida. Consulte "Propor uma decisão". As Decisões sobre os feijões dos Bens comuns são computadas com créditos de voz, obtidos em trocas concluídas.
+Os feijões dos Bens comuns são gastos por meio de uma Decisão da comunidade: uma concessão para um empreendimento, um auxílio emergencial para um membro ou o cancelamento de uma dívida. Consulte "Propor uma Decisão". As Decisões sobre os feijões dos Bens comuns são computadas com créditos de voz, obtidos em trocas concluídas.
 
 Os Bens comuns também cobrem a dívida de um membro quando ele sai ou é removido. Consulte "Sair ou excluir sua conta".
 

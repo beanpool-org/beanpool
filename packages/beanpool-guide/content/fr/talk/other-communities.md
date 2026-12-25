@@ -4,7 +4,7 @@ title: Personnes d'autres communautés
 summary: Écrire à quelqu'un qui appartient à une autre communauté. Votre carte d'adresse, les interrupteurs qui permettent de vous joindre, trouver quelqu'un par son nom exact, et ce que garde chaque communauté.
 related: messages, contacts, blocking, privacy, communities
 help: Montrez votre carte d'adresse, ou trouvez quelqu'un par son nom exact s'il a dit oui. Son premier message est une demande : à vous de l'accepter ou non.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## Ce que c'est
@@ -30,7 +30,9 @@ Ensuite, quelqu'un d'une autre communauté qui tape votre nom exact, tel que vou
 
 ## Écrire à quelqu'un
 
-Dans **Chat**, ouvrez **Nouveau message** (le bouton du crayon ; dans l'application web, **✉️ Nouveau message direct**), puis **Quelqu’un d’une autre communauté**.
+Si la personne figure dans vos contacts, vous n'avez pas besoin de carte : dans **Contacts**, touchez **Message** à côté de son nom. Une discussion que vous avez avec elle s'ouvre, ou, si vous ne partagez aucune communauté, une nouvelle discussion entre communautés. Sous votre premier message, il est écrit **Ils le verront s’ils reçoivent des messages d’autres communautés.**
+
+Sinon, dans **Chat**, ouvrez **Nouveau message** (le bouton du crayon ; dans l'application web, **✉️ Nouveau message direct**), puis **Quelqu’un d’une autre communauté**.
 
 - **Sa carte :** touchez **Scanner une carte** et pointez l'appareil photo vers le code QR de sa carte, ou collez le lien que la personne vous a envoyé sous **Coller le lien d'une carte**, puis touchez **Lire la carte**. Dans l'application web, **Scanner une carte** n'apparaît que si le navigateur sait lire un code QR.
 - **Son nom :** sous **Quelqu’un d’une autre communauté**, tapez **Adresse de sa communauté**, puis **Son nom exact**, et touchez **Rechercher**. Seules les personnes qui ont dit oui peuvent être trouvées.

@@ -3,7 +3,7 @@ slug: your-profile
 title: Dein Profil
 summary: Dein Name, Foto, ein paar Worte über dich und wer deine Kontaktdaten sehen kann.
 related: privacy, trust-badges, joining, people
-source-hash: 7adea0e9b76c043c
+source-hash: 6b9c624f3bd6e64f
 ---
 
 ## Deinen Namen, dein Foto oder deine Biografie ändern
@@ -13,12 +13,14 @@ source-hash: 7adea0e9b76c043c
 - Ändere nach Wunsch:
 - **Rufzeichen** ist der Name, den die Leute sehen.
 - **Bio** sind ein paar Worte über dich, bis zu 200 Zeichen.
-- Tippe auf das Foto, um es zu ändern.
+- Tippe auf das Foto, um es zu ändern: Wähle ein Foto oder eines der vorgefertigten Bilder. Bei einem Foto ziehst du es und zoomst mit zwei Fingern (oder tippst auf **−** und **+**), bis der gewünschte Teil im Kreis ist, und tippst dann auf **Fertig**: Dieser Teil ist dein Bild. **Abbrechen** behält das bisherige.
 - Tippe auf **Profil speichern**.
 
-Tippe in der Web-App auf **Profil bearbeiten**, ändere das Foto mit **Kamera** oder **Galerie** und tippe auf **Profiländerungen speichern**.
+Tippe in der Web-App auf **Profil bearbeiten**, ändere das Foto mit **Kamera**, **Galerie** oder einem der vorgefertigten Bilder und tippe auf **Profiländerungen speichern**. Bei einem Foto ziehst und zoomst du es (mit dem Schieberegler, **−** und **+** oder zwei Fingern), bis der gewünschte Teil im Kreis ist, und tippst dann auf **Fertig**. Mit einer Tastatur verschieben die Pfeiltasten es, und + und − zoomen.
 
-Du kannst in den Einstellungen auch auf **Einrichtung erneut ausführen** tippen. Es führt dich noch einmal durch deinen Namen und dein Foto, deinen ungefähren Aufenthaltsort (in der globalen Community in der Smartphone-App) und die kurze Tour darüber, wie BeanPool funktioniert. Lege dein Gebiet im Webbrowser in den **Einstellungen** unter **Dein Gebiet** fest.
+Auf dem Smartphone zeigt deine Karte deinen Namen in der aktiven Community, etwa „Dein Name in Sydney“. Zieh nach unten, um dein Profil von der Community zu aktualisieren, falls dein Name auf einem anderen Gerät geändert wurde.
+
+Du kannst in den Einstellungen auch auf **Einrichtung erneut ausführen** tippen. Es führt dich noch einmal durch deinen Namen und dein Foto, deinen ungefähren Standort (in der globalen Community, in der Smartphone-App) und die kurze Tour, wie BeanPool funktioniert. Lege deine Gegend im Webbrowser in den **Einstellungen** unter **Deine Gegend** fest.
 
 ## Bevor du etwas veröffentlichst
 
@@ -31,7 +33,7 @@ Unter **Kontaktdaten** kannst du eine Telefonnummer, eine E-Mail-Adresse oder ei
 Sobald du Angaben hinzugefügt hast, wähle **Wer kann das sehen?**:
 
 - **Ausgeblendet:** Niemand.
-- **Tauschpartner:** Mitglieder, mit denen du einen Deal hast. Dies zählt ab dem Moment, in dem einer von euch beim Beitrag des anderen auf **Angebot annehmen** oder **Erfüllung anbieten** tippt, selbst wenn der Deal später abgebrochen oder abgelehnt wird. Das alleinige Senden von Bohnen ist kein Deal.
+- **Tauschpartner:** Mitglieder, mit denen du einen Deal hast. Das zählt ab dem Moment, in dem einer von euch beim Beitrag des anderen auf **Angebot annehmen** oder **Das kann ich** tippt, selbst wenn der Deal später abgebrochen oder abgelehnt wird. Nur Bohnen zu senden ist kein Deal.
 - **Freunde:** Personen, die du als Freunde hinzugefügt hast.
 - **Community:** Jedes Mitglied deiner Community.
 

@@ -2,9 +2,9 @@
 slug: the-pulse
 title: El Pulso
 summary: Lo que tus vecinos crean y comparten en otros sitios, reunido en un solo muro.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Enlaces que tus vecinos crearon o compartieron en otros sitios, en un solo muro. Toca uno para abrirlo.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## Qué es
@@ -16,7 +16,7 @@ También está en **Inicio**, como la tarjeta **El Pulso**, cuando un vecino ha 
 El Pulso reúne lo que los miembros de tu comunidad publican en otros sitios: videos, música, blogs, fotos. Es una forma de enterarte de lo que tus vecinos hacen y crean.
 
 - **Vecinos:** publicaciones de los canales de los miembros. Los botones a lo largo de la parte superior eligen un tema, como Alimentos y cultivo o Reparación y reutilización. **Todos** muestra todo.
-- **Aprender** (app del teléfono): videos sobre cómo funciona BeanPool y una breve reflexión diaria. Consulta "La sección Aprender". En la app web están en el feed, y **Cómo funciona** en la parte superior muestra solo estos.
+- **Cómo funciona:** videos sobre cómo funciona BeanPool. Consulta "Videos de Cómo funciona". En el teléfono tienen su propia sección; en la app web también están en el feed, y **Cómo funciona** en la parte superior muestra solo estos.
 
 Desliza hacia abajo para actualizar. En la app web, toca 🔄 en la parte superior en su lugar.
 

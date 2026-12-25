@@ -3,7 +3,7 @@ slug: your-profile
 title: Votre profil
 summary: Votre nom, photo, quelques mots sur vous et qui peut voir vos coordonnées.
 related: privacy, trust-badges, joining, people
-source-hash: 7adea0e9b76c043c
+source-hash: 6b9c624f3bd6e64f
 ---
 
 ## Modifier votre nom, votre photo ou votre bio
@@ -13,10 +13,12 @@ source-hash: 7adea0e9b76c043c
 - Modifiez ce que vous souhaitez :
 - **Pseudo** est le nom que les personnes voient.
 - **Bio** correspond à quelques mots sur vous, jusqu'à 200 caractères.
-- Touchez la photo pour la changer.
+- Touchez la photo pour la changer : choisissez une photo ou l'une des images toutes faites. Avec une photo, faites-la glisser et pincez-la (ou touchez **−** et **+**) jusqu'à ce que la partie voulue soit dans le cercle, puis touchez **Terminé** : cette partie devient votre image. **Annuler** conserve celle que vous aviez.
 - Touchez **Enregistrer le profil**.
 
-Dans l'application web, touchez **Modifier le profil**, changez la photo avec **Appareil photo** ou **Galerie**, puis touchez **Enregistrer les modifications du profil**.
+Dans l'application web, touchez **Modifier le profil**, changez la photo avec **Appareil photo**, **Galerie**, ou l'une des images toutes faites, puis touchez **Enregistrer les modifications du profil**. Avec une photo, faites-la glisser et zoomez (avec le curseur, **−** et **+**, ou deux doigts) jusqu'à ce que la partie voulue soit dans le cercle, puis touchez **Terminé**. Avec un clavier, les touches fléchées la déplacent, et + et − zooment.
+
+Sur le téléphone, votre carte affiche votre nom dans la communauté active, par exemple « Votre nom dans Sydney ». Tirez vers le bas pour actualiser votre profil depuis la communauté si votre nom a été modifié sur un autre appareil.
 
 Vous pouvez également toucher **Relancer la configuration** dans les Paramètres. Cela vous guide à nouveau pour votre nom et votre photo, votre localisation approximative (sur la communauté globale, dans l'application mobile), et la courte visite expliquant le fonctionnement de BeanPool. Dans un navigateur web, définissez votre zone dans les **Paramètres**, sous **Votre zone**.
 
@@ -31,7 +33,7 @@ Sous **Coordonnées**, vous pouvez ajouter un numéro de téléphone, une adress
 Une fois ajouté, choisissez **Qui peut voir cela ?** :
 
 - **Masqué :** personne.
-- **Partenaires d'échange :** les membres avec lesquels vous avez un accord. Cela compte à partir du moment où l'un de vous deux touche **Accepter l'Offre** ou **Proposer vos services** sur l'annonce de l'autre, même si l'accord est annulé ou refusé par la suite. Envoyer des haricots seuls ne constitue pas un accord.
+- **Partenaires d'échange :** les membres avec lesquels vous avez un accord. Cela compte à partir du moment où l'un de vous deux touche **Accepter l'Offre** ou **Je peux m'en charger** sur l'annonce de l'autre, même si l'accord est annulé ou refusé par la suite. Envoyer des haricots seuls ne constitue pas un accord.
 - **Amis :** les personnes que vous avez ajoutées comme amis.
 - **Communauté :** tous les membres de votre communauté.
 

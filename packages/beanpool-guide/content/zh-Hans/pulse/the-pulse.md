@@ -2,9 +2,9 @@
 slug: the-pulse
 title: 社区动态
 summary: 邻居在外部平台创作和分享的内容，汇总于一条动态流中。
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: 邻居在其他平台制作或分享的链接汇总。点击即可打开。
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## 什么是社区动态
@@ -16,7 +16,7 @@ source-hash: 48edba7a67cbc8e2
 社区动态汇集了你所在社区成员在其他网站上发布的内容：视频、音乐、博客、照片。这是一种了解邻居们在创作什么、做些什么的途径。
 
 - **邻里：**来自成员频道的内容。顶部的按钮用于选取主题，例如“食物与种植”或“维修与再利用”。**全部**显示所有内容。
-- **学习**（手机应用）：关于 BeanPool 运作方式的视频，以及简短的每日心得。参见““学习”板块”。在 Web 应用中，它们直接显示在动态流中，顶部的**运作方式**仅显示这些教学内容。
+- **运作方式：**关于 BeanPool 运作方式的视频。参见“运作方式视频”。在手机上，它们有自己的板块；在 Web 应用中，它们也显示在动态流中，顶部的**运作方式**仅显示这些视频。
 
 向下拉动即可刷新。在 Web 应用中，改为点按顶部的 🔄。
 

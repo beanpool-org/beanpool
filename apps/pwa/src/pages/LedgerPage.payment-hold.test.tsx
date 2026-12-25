@@ -66,6 +66,8 @@ const node = vi.hoisted(() => ({
     readsFailAfterLost: false,
     pending: null as null | { resolve: (v: unknown) => void; reject: (e: unknown) => void },
     holdNextRead: false,
+    /** This case's row ids (tx-<serial>-…): the node's are never reused, and the rows a page was handed are kept for the app. */
+    serial: 0,
 }));
 const nextWrite = (): Promise<unknown> | 'lost' => node.writes.shift() ?? 'ok';
 
@@ -84,6 +86,7 @@ beforeEach(() => {
     node.readsFailAfterLost = false;
     node.pending = null;
     node.holdNextRead = false;
+    node.serial += 1;
     vi.mocked(getBalance).mockResolvedValue({ balance_c: 10000, earnedCredit_c: 200, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
     vi.mocked(getMembers).mockResolvedValue([{ publicKey: DANA, callsign: 'Dana' }] as any);
     vi.mocked(getTransactions).mockImplementation((async (_key: string, limit?: number) => {
@@ -99,7 +102,7 @@ beforeEach(() => {
     vi.mocked(sendTransfer).mockImplementation(async (_from, to, amount_c) => {
         node.sends += 1;
         if (nextWrite() === 'lost') throw lost();
-        return { success: true, transaction: { id: `tx-${node.sends}`, from: ME, to, amount_c, memo: '', timestamp: new Date().toISOString() } };
+        return { success: true, transaction: { id: `tx-${node.serial}-${node.sends}`, from: ME, to, amount_c, memo: '', timestamp: new Date().toISOString() } };
     });
     vi.mocked(request).mockImplementation(async (method: string, path: string, body?: unknown) => {
         if (path !== '/api/credit/gift') throw Object.assign(new Error('not found'), { status: 404 });
@@ -158,7 +161,7 @@ describe('Send and gift after a lost answer: held until the node is read (web, a
         node.writes = [ending === 'answered' ? 'ok' : 'lost'];
         // What the held read finds.
         if (kind === 'beans') {
-            node.rows = ending === 'lost, went' ? [{ id: 'tx-new', from: ME, to: DANA, amount_c: 2000, memo: '', timestamp: new Date().toISOString() }]
+            node.rows = ending === 'lost, went' ? [{ id: `tx-${node.serial}-new`, from: ME, to: DANA, amount_c: 2000, memo: '', timestamp: new Date().toISOString() }]
                 : ending === 'lost, the read fails' ? 'fail' : [];
         } else {
             // The gift's write is lost: the node did it first (its offer read after shows the room fallen), or didn't, or
@@ -233,12 +236,12 @@ describe('Send and gift after a lost answer: held until the node is read (web, a
 });
 
 describe('a payment that answered never reads as a second one that was lost (review of #3476, ledger.tsx:653)', () => {
-    it('Send: the first answered (its row tx-1); the second, lost, finds only tx-1: not there', async () => {
+    it('Send: the first answered (its row from its answer); the second, lost, finds only that row: not there', async () => {
         node.writes = ['ok', 'lost'];
         await pay('beans');
         await waitFor(() => expect(wentWords('beans')).toMatch(/✓ Sent 20 Beans to Dana/));
         // The node's latest rows hold the first send, stamped a moment ago, of the same amount to the same member.
-        node.rows = [{ id: 'tx-1', from: ME, to: DANA, amount_c: 2000, memo: '', timestamp: new Date().toISOString() }];
+        node.rows = [{ id: `tx-${node.serial}-1`, from: ME, to: DANA, amount_c: 2000, memo: '', timestamp: new Date().toISOString() }];
         await pay('beans');
         // Red if the first send's row reads as the second's.
         await waitFor(() => expect(screen.getByTestId('send-not-there')).toHaveTextContent(NOT_THERE));

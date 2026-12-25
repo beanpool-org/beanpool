@@ -1369,7 +1369,7 @@
   "Member no longer holds a node role": "Wala nang tungkulin sa server ang miyembro",
   "No session provided": "Walang ibinigay na session",
   "Session not found": "Hindi nahanap ang session",
-  "Session expired (12h hard limit reached)": "Nag-expire na ang session (naabot ang 12h na pinakamataas na limitasyon)",
+  "Session expired (12h hard limit reached)": "Nag-expire na ang session (naabot ang pinakamataas na limitasyon na 12 oras)",
   "Session revoked via epoch bump": "Binawi ang session sa pamamagitan ng epoch bump",
   "Decision is {status}": "Ang Desisyon ay {status}",
   "Cannot execute decision in status {status}": "Hindi maisakatuparan ang desisyon sa status na {status}",

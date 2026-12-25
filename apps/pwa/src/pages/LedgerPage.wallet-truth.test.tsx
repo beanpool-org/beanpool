@@ -329,8 +329,17 @@ describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 202
         ['its hours', 'ledger-tile-hours', '≈ — hrs capacity', '≈ 0.2 hrs capacity'],
         ['the Commons Pool tile', 'ledger-tile-commons', '—', '0.16'],
     ];
+    // The whole page, less the two places that list every level by name as a catalogue (the shelf and the level it inspects),
+    // names no level while the standing is unread: a level claimed anywhere else (a header, a card, a line added later) fails
+    // here, not only the ones listed above (deciding review of #3475, which found the phone's header chip so).
+    const LEVEL_NAME = /Newcomer|Resident|Steward|Elder/;
+    const claims = () => {
+        const copy = document.body.cloneNode(true) as HTMLElement;
+        for (const id of ['levels-shelf', 'level-detail']) copy.querySelector(`[data-testid="${id}"]`)?.remove();
+        return copy.textContent ?? '';
+    };
     for (const read of ['unread', 'read'] as const) {
-        it(`${read === 'unread' ? 'offline at open: every figure a dash, no level claimed' : 'read as a Steward: every figure is the node\'s'}`, async () => {
+        it(`${read === 'unread' ? 'offline at open: every figure a dash, no level claimed anywhere on the page' : 'read as a Steward: every figure is the node\'s'}`, async () => {
             if (read === 'unread') vi.mocked(getBalance).mockRejectedValue(new TypeError('Failed to fetch'));
             else vi.mocked(getBalance).mockResolvedValue(STEWARD);
             vi.mocked(request).mockImplementation(async () => { throw Object.assign(new Error('not found'), { status: 404 }); });
@@ -342,13 +351,19 @@ describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 202
                 if (read === 'unread') expect(got, what).toBe(unread);
                 else if (steward !== null) expect(got, what).toBe(steward);
             }
+            expect(screen.queryByTestId('levels-shelf'), 'the shelf is drawn (so the whole-page check is not vacuous)').toBeTruthy();
             if (read === 'unread') {
                 expect(screen.queryByText('Reached')).toBeNull();
                 expect(screen.queryByText(/to go\)/)).toBeNull();
                 expect(text('ledger-trust-card')).not.toMatch(/Newcomer|credit line \d|\b0 Beans/);
+                expect(claims(), 'the Levels tab, outside the list of levels').not.toMatch(LEVEL_NAME);
+            } else {
+                expect(claims(), 'the Levels tab claims the level read').toMatch(/Steward/);
             }
             fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
             for (const [what, id, unread, steward] of TILES) expect(text(id), what).toBe(read === 'unread' ? unread : steward);
+            if (read === 'unread') expect(claims(), 'the Wallet tab').not.toMatch(LEVEL_NAME);
+            else expect(text('ledger-level-badge'), 'the header badge stays on the Wallet tab').toBe('🏛️Steward');
         });
     }
 });

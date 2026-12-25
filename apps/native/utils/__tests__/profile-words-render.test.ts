@@ -450,6 +450,25 @@ describe('in English nothing is bracketed, and the words are as they were', () =
         // The vouching reset (R0): no vouch word on the member's own profile either.
         expect(host.textContent).not.toMatch(/vouch/i);
     });
+
+    // The member's own trust card claims a level only once the standing is read. On a first open the phone holds none of the
+    // node's figures (db.ts getBalance's `lineKnown: false`), and getBalance's stand-in names Newcomer and 0 trust for
+    // everyone: the card waits, as the web's waits for its read, never "🌱 Newcomer · 0 trust points" for a member who may be
+    // a Steward (re-walk of 26 Dec 2026, Also seen 1; deciding review of #3475). [getBalance's answer] → the card drawn.
+    const STANDINGS: Array<[string, Record<string, unknown>, boolean]> = [
+        ['read from the node', { balance_c: 1250, earnedCredit_c: 4000, tier: { name: 'Resident', emoji: '🏡' }, trustStats: { tradeCount: 3 }, lineKnown: true }, true],
+        ["none of the node's figures here yet", { balance_c: 0, earnedCredit_c: 0, tier: { name: 'Newcomer', emoji: '🌱' }, trustStats: null, lineKnown: false }, false],
+    ];
+    for (const [standing, balance, card] of STANDINGS) {
+        it(`the member's own, its standing ${standing}: ${card ? 'the trust card, with the level read' : 'no trust card, no level claimed'}`, async () => {
+            data.balance = balance;
+            nav.params = { publicKey: OWN };
+            await renderIn('en');
+            expect(host.textContent, 'the profile drew').toContain('My Profile');
+            expect(/Newcomer|Resident|Steward|Elder/.test(host.textContent ?? ''), 'a level named').toBe(card);
+            expect((host.textContent ?? '').includes('trust points'), 'the trust points').toBe(card);
+        });
+    }
 });
 
 describe('the profile at 320 dp with 1.3× text, in the pseudo-locale', () => {

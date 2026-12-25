@@ -880,7 +880,7 @@ export default function LedgerScreen() {
             {/* Levels are merit badges (#1838): one not reached yet keeps its own colours and a dashed edge, something to
                 grow into. Never a lock, never faded or greyed as if it were out of bounds. */}
             <Text style={styles.sectionLabel}>{t('ALL LEVELS')}</Text>
-            <View style={styles.shelf}>
+            <View style={styles.shelf} testID="levels-shelf">
                 {TIERS.map((lvl, i: number) => {
                     // Unread: each level's threshold, and neither "You're here" nor "Reached" nor the dashed edge of one ahead.
                     const reached = !standingUnread && tierIdx >= i;
@@ -905,7 +905,7 @@ export default function LedgerScreen() {
             </View>
 
             {/* ── Selected-level detail ── */}
-            <View style={[styles.detailCard, { borderColor: sel.border }]}>
+            <View style={[styles.detailCard, { borderColor: sel.border }]} testID="level-detail">
                 <View style={styles.detailHeader}>
                     <TrustBadge level={LEVEL_KEYS[selLevel]} size={44} ahead={!selReached && !standingUnread} />
                     <View style={{ flex: 1 }}>
@@ -1405,10 +1405,12 @@ export default function LedgerScreen() {
                     </View>
                     <View>
                         <Text style={styles.profileName}>{preview ? SAMPLE_MEMBER : own.callsign || identity?.callsign || t('GUEST')}</Text>
-                        <View style={[styles.tierChip, { backgroundColor: tier.bg, borderColor: tier.border }]}>
+                        {/* No level is claimed while the standing is unread: a Steward opening the app offline for the first
+                            time is never shown as a Newcomer above a trust card that reads the dash (the web hides its badge too). */}
+                        {!standingUnread && <View testID="ledger-tier-chip" style={[styles.tierChip, { backgroundColor: tier.bg, borderColor: tier.border }]}>
                             <Text style={styles.tierChipEmoji}>{tier.emoji}</Text>
                             <Text style={[styles.tierChipText, { color: tier.color }]}>{t(TIER_WORDS[tier.name])}</Text>
-                        </View>
+                        </View>}
                     </View>
                 </Pressable>
 

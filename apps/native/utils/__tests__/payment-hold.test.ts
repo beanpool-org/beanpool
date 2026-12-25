@@ -77,7 +77,7 @@ describe('the hold: off while it reads, let go by went or not there, kept with C
         host = document.createElement('div');
         document.body.appendChild(host);
         root = createRoot(host);
-        await act(async () => { root.render(createElement(Probe)); });
+        await act(async () => { root.render(createElement(Probe) as any); });
     });
     afterEach(() => { act(() => root.unmount()); host.remove(); });
     const flush = async () => { for (let i = 0; i < 4; i++) await act(async () => { await Promise.resolve(); }); };

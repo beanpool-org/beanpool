@@ -57,7 +57,7 @@ describe('the box itself, laid out', () => {
     it.each([[320, 1.3, SHORT], [411, 1.0, LONG]] as Array<[number, number, string]>)('%i dp at %f×: the placeholder reads "%s"', async (width, scale, words) => {
         screen.width = width;
         screen.fontScale = scale;
-        await act(async () => { root.render(createElement(ContactDetailsInput, { accessibilityLabel: 'Contact details' })); });
+        await act(async () => { root.render(createElement(ContactDetailsInput, { accessibilityLabel: 'Contact details' }) as any); });
         await act(async () => { await Promise.resolve(); });
         expect(host.querySelector('input')?.getAttribute('placeholder')).toBe(words);
     });

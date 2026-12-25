@@ -46,7 +46,7 @@ Vous, et les personnes qui accordent du crédit dans une communauté avec des ha
 
 Non, si vous avez conservé votre phrase de récupération de 12 mots. Installez l'application et restaurez votre compte avec ces 12 mots (ce sont des mots en anglais). Si vous avez associé un compte de connexion dans Protection du compte, vous pouvez également l'utiliser. Gardez vos 12 mots dans un endroit sûr et privé. Quiconque les possède peut utiliser votre compte.
 
-Vous avez également perdu vos 12 mots ? Un administrateur de votre communauté peut transférer votre compte vers un nouveau téléphone, en personne : voir « Téléphone et 12 mots perdus » dans « Récupérer votre compte ».
+Vous avez également perdu vos 12 mots ? Un administrateur de votre communauté peut transférer votre compte vers un nouveau téléphone, en personne : voir « Perte du téléphone et de vos 12 mots » dans « Récupérer votre compte ».
 
 ## Ai-je besoin d'un compte Google, Apple ou Facebook ?
 

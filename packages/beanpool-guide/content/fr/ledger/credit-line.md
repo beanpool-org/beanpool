@@ -82,7 +82,7 @@ Vous pouvez donner une partie de votre ligne de crédit à un autre membre. Si v
 - **Uniquement ce que vous n'utilisez pas :** vous ne pouvez donner que le crédit que votre solde et vos Offres laissent inutilisé, si bien que donner du crédit ne met jamais vos dépenses en pause.
 - **Après votre premier échange :** vous pouvez donner du crédit une fois votre premier échange conclu sur le marché, la même règle que pour envoyer des haricots.
 - **Dans la limite du réglage de la communauté :** un don est de 100 haricots au plus, ou moins si un propriétaire l'a fixé plus bas. Un réglage à 0 désactive les dons.
-- **Elle lui appartient pour de bon :** la ligne de crédit passe définitivement à la personne qui la reçoit. Cela ne fait jamais de cette personne un parrain. Vous ne pouvez pas vous donner du crédit à vous-même, ni en donner à une entreprise ou à un membre dont le compte est en pause ou suspendu.
+- **Elle lui appartient pour de bon :** la ligne de crédit passe définitivement à la personne qui la reçoit. Cela ne fait jamais de cette personne un parrain. Vous ne pouvez pas vous donner du crédit à vous-même, ni en donner à une entreprise ou à un membre qui est en pause ou dont la ligne de crédit est suspendue.
 - **Jamais de retour au parrain :** le crédit issu du parrainage de quelqu'un ne peut pas aller à ce parrain, même après être passé par d'autres membres. Si seule une partie du vôtre le peut, l'application indique combien.
 - **Dans le maximum de la communauté :** un don ne peut pas porter la ligne de crédit de la personne qui le reçoit au-delà du maximum autorisé par votre communauté.
 

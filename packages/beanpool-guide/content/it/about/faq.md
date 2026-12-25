@@ -46,7 +46,7 @@ Tu, e le persone che danno credito in una comunità con i fagioli: i proprietari
 
 No, se hai conservato la tua frase di recupero di 12 parole (parole in lingua inglese). Installa l'app e ripristina il tuo account con quelle 12 parole. Se hai collegato un account di accesso in Protezione dell'account, puoi usare anche quello. Conserva le tue 12 parole in un luogo sicuro e riservato. Chiunque le possieda può usare il tuo account.
 
-Hai perso anche le 12 parole? Un amministratore della tua comunità può trasferire il tuo account su un nuovo telefono, di persona: vedi "Telefono e 12 parole smarriti" in "Recuperare il tuo account".
+Hai perso anche le 12 parole? Un amministratore della tua comunità può trasferire il tuo account su un nuovo telefono, di persona: vedi "Telefono e 12 parole persi" in "Recuperare il tuo account".
 
 ## Ho bisogno di un account Google, Apple o Facebook?
 

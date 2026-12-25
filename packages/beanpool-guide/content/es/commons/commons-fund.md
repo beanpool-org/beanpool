@@ -26,6 +26,6 @@ Los emprendimientos, incluidos aquellos que funcionan para los Bienes comunes, e
 
 Los frijoles de los Bienes comunes se gastan mediante una Decisión comunitaria: una subvención para un emprendimiento, una ayuda por dificultades para un miembro o la condonación de una deuda. Consulta "Proponer una Decisión". Las Decisiones sobre los frijoles de los Bienes comunes se cuentan con créditos de voz, procedentes de intercambios completados.
 
-Los Bienes comunes también cubren la deuda de un miembro que se va o al que la comunidad remueve. Consulta "Salir o eliminar tu cuenta".
+Los Bienes comunes también cubren la deuda de un miembro cuando se va o es removido. Consulta "Salir o eliminar tu cuenta".
 
 Unos pocos ajustes pequeños no necesitan una Decisión. Dos ejemplos son el reembolso de una comisión cuando se anula una compra entre comunidades y un propietario que liquida la cuenta de un trato cancelado.

@@ -46,7 +46,7 @@ Você e as pessoas que dão crédito em uma comunidade com feijões: os propriet
 
 Não, caso você tenha guardado suas 12 palavras de recuperação em inglês. Instale o aplicativo e restaure sua conta com essas 12 palavras. Se você vinculou uma conta de login na Proteção da conta, também poderá usá-la. Guarde suas 12 palavras em um local seguro e reservado. Qualquer pessoa que tiver acesso a elas pode usar sua conta.
 
-Perdeu suas 12 palavras também? Um administrador da sua comunidade pode transferir sua conta para um novo celular, presencialmente: consulte "Perdeu o celular e as 12 palavras" em "Recuperar sua conta".
+Perdeu suas 12 palavras também? Um administrador da sua comunidade pode transferir sua conta para um novo celular, presencialmente: consulte "Se perdeu o celular e as 12 palavras" em "Recuperar sua conta".
 
 ## Preciso de uma conta Google, Apple ou Facebook?
 

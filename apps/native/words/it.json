@@ -3805,8 +3805,8 @@
     "one": "La liquidazione restituisce {amount} fagioli ai Beni comuni, libera {n} custode e chiude definitivamente {name}. Qualsiasi custode può interrompere questa operazione nei prossimi 7 giorni.",
     "other": "La liquidazione restituisce {amount} fagioli ai Beni comuni, libera {n} custodi e chiude definitivamente {name}. Qualsiasi custode può interrompere questa operazione nei prossimi 7 giorni."
   },
-  "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Impossibile liquidare un progetto in disavanzo ({amount} 🫘). Il debito deve essere prima saldato o ripianato.",
-  "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Impossibile liquidare un'impresa in disavanzo ({amount} 🫘). Il debito deve essere prima saldato o ripianato.",
+  "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Impossibile liquidare un progetto in disavanzo ({amount} 🫘). Il debito deve essere prima saldato o cancellato.",
+  "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Impossibile liquidare un'impresa in disavanzo ({amount} 🫘). Il debito deve essere prima saldato o cancellato.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "L'annullamento della liquidazione ripristina immediatamente {name} allo stato attivo. I collaboratori rimangono nominati e gli annunci possono riprendere.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "L'annullamento della liquidazione ripristina immediatamente {name} allo stato attivo. I custodi rimangono nominati e gli annunci possono riprendere.",
   "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
@@ -7480,7 +7480,7 @@
     "one": "Garantiti {amount} a {n} persona",
     "other": "Garantiti {amount} a {n} persone"
   },
-  "{below} of {people} below zero · written off {amount}": "{below} su {people} sotto zero · ripianati {amount}",
+  "{below} of {people} below zero · written off {amount}": "{below} su {people} sotto zero · cancellati {amount}",
   "Their credit line is frozen, so their budget can’t be raised.": "La sua linea di credito è bloccata, quindi il suo budget non può essere aumentato.",
   "Their account is paused, so their budget can’t be raised.": "Il suo account è in pausa, quindi il suo budget non può essere aumentato.",
   "At the most a voucher can hold.": "Al massimo consentito per un garante.",

@@ -22,7 +22,7 @@
   "{n} minute ago|{n} minutes ago": {
     "other": "{n} 分鐘前"
   },
-  "Roughly where are you?": "你大概在哪裡?",
+  "Roughly where are you?": "你大概在哪裡？",
   "We keep your area to about 10 km, never your exact spot. Other members see how far away you are, and a poll you make is shown at your area.": "我們只會記錄你所在的大致區域(約 10 公里範圍),絕不會記錄你的確切位置。其他成員只會看到你離他們多遠,你發起的投票則會顯示在你的區域。",
   "Use my location": "使用我的位置",
   "Type a town or suburb": "輸入城鎮或區域",
@@ -2221,7 +2221,7 @@
   "Offer": "提供",
   "Need": "需求",
   "A community answered your request to join.": "有社群回覆了你的加入申請。",
-  "After reading '{title}', which {sharer} shared outside.": "閱讀「{title}」後，{sharer} 將其分享到了外部。",
+  "After reading '{title}', which {sharer} shared outside.": "在閱讀了 {sharer} 分享到外部的「{title}」之後。",
   "Notifications": "通知",
   "Notifications: {n} new|Notifications: {n} new": {
     "other": "通知：{n} 則新通知"
@@ -2256,7 +2256,7 @@
   "Whoever has the link can’t use it.": "持有連結的人將無法使用。",
   "Whoever has the link can’t use it. {name}’s name stays on the names list, not confirmed.": "持有連結的人將無法使用。{name} 的名字仍留在名單上,未確認。",
   "Whoever has the link can’t use it. The name stays on the names list, not confirmed.": "持有連結的人將無法使用。名字仍留在名單上,未確認。",
-  "Revoke this invite?": "撤銷此邀請?",
+  "Revoke this invite?": "撤銷此邀請？",
   "Revoke": "撤銷",
   "Revoking…": "正在撤銷…",
   "Couldn’t revoke this invite. Check your connection and try again.": "無法撤銷此邀請。請檢查網路連線後重試。",

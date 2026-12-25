@@ -24,7 +24,7 @@ Mientras la comunidad global tenga pocas publicaciones, su **Mercado** también 
 
 Si llegaste desde un enlace que alguien compartió a una publicación o a un evento, se abre primero. Únete desde esa página y, una vez que estés dentro, se abrirá nuevamente, esta vez con quién la publicó.
 
-- Toca **Unirse**, luego **Soy nuevo en BeanPool**.
+- Toca **Unirse**, luego **Es mi primera vez en BeanPool**.
 - Elige el nombre que verán las personas. Necesita al menos 2 letras y como máximo 20.
 - Elige cómo unirte. **Crear una cuenta con 12 palabras secretas** no necesita ninguna otra cuenta. O bien, bajo **O inicia sesión**, inicia sesión una vez con una de las cuentas que muestra la página: **Google**, **Apple** o **Facebook**. La página te lleva al inicio de sesión de esa empresa y te trae de vuelta. Donde la comunidad solo admite inicios de sesión, la página muestra únicamente los inicios de sesión.
 - Luego los mismos pasos que todos: una foto, aproximadamente dónde estás, tus 12 palabras y un breve recorrido. La barra superior dice **Iniciar sesión** (o **Tu nombre**, cuando te uniste con 12 palabras), **Tu foto**, **Tu zona**, **Copia de seguridad** y **Cómo funciona**. En **Tu zona**, **Usar mi ubicación** le consulta a tu navegador una vez y redondea la respuesta a unos 10 km antes de enviarla; **Escribe una localidad o barrio** busca un lugar por nombre; **Omitir por ahora** no envía nada. No se vuelve a solicitar tu ubicación al navegador al final. Consulta "Unirse a BeanPool".

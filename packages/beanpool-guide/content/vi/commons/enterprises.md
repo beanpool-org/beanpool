@@ -44,7 +44,7 @@ Mọi thành viên đều có thể nhìn thấy:
 Nếu bạn quản lý một doanh nghiệp, hoặc hỗ trợ điều hành một dự án, trang của doanh nghiệp sẽ có mục **Kiểm soát của người vận hành**:
 
 - **Đăng lời đề nghị** và **Đăng nhu cầu:** đăng bài dưới danh nghĩa của doanh nghiệp.
-- **Đến Dự án chung:** chuyển một phần thặng dư của doanh nghiệp vào Commons.
+- **Đến Commons:** chuyển một phần thặng dư của doanh nghiệp vào Commons.
 - Trong ứng dụng web, **Đặt ghim bản đồ** đặt doanh nghiệp lên bản đồ.
 
 Việc tạm dừng và đóng cửa doanh nghiệp nằm trong cùng một bảng điều khiển trên ứng dụng web. Trên điện thoại, chúng nằm trong một thẻ riêng bên dưới, **Kiểm soát chu kỳ & mùa vụ**, thẻ này chỉ hiển thị các nút bạn có quyền sử dụng:

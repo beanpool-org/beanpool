@@ -2169,7 +2169,7 @@
     "other": "{n}週間"
   },
   "Free help wanted": "無料のお手伝いを求めています",
-  "How long?": "期間は?",
+  "How long?": "期間は？",
   "If you're short when a month is due, you'll be told a few days before.": "月の支払日に足りない場合は、数日前にお知らせします。",
   "If you're short when a week is due, you'll be told the day before.": "週の支払日に足りない場合は、前日にお知らせします。",
   "Makes your account here and sends your request to {name}. Its members decide. No invite needed.": "ここでアカウントを作成し、{name}に参加申請を送ります。承認するかどうかは、そのメンバーが決めます。招待は不要です。",
@@ -2256,7 +2256,7 @@
   "Whoever has the link can’t use it.": "リンクを持っている人は使えなくなります。",
   "Whoever has the link can’t use it. {name}’s name stays on the names list, not confirmed.": "リンクを持っている人は使えなくなります。{name}さんの名前は名前リストに残り、確認済みにはなりません。",
   "Whoever has the link can’t use it. The name stays on the names list, not confirmed.": "リンクを持っている人は使えなくなります。名前は名前リストに残り、確認済みにはなりません。",
-  "Revoke this invite?": "この招待を取り消しますか?",
+  "Revoke this invite?": "この招待を取り消しますか？",
   "Revoke": "取り消す",
   "Revoking…": "取り消し中…",
   "Couldn’t revoke this invite. Check your connection and try again.": "この招待を取り消せませんでした。接続を確認して、もう一度お試しください。",

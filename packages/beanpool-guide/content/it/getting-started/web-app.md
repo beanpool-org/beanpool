@@ -24,7 +24,7 @@ Mentre la comunità globale conta solo pochi annunci, il suo **Mercato** mostra 
 
 Se sei arrivato da un link condiviso relativo a un annuncio o a un evento, questo si apre per primo. Entra da quella pagina e, una volta dentro, si apre di nuovo, questa volta mostrando chi lo ha pubblicato.
 
-- Tocca **Partecipa**, poi **Sono nuovo su BeanPool**.
+- Tocca **Partecipa**, poi **È la mia prima volta su BeanPool**.
 - Scegli il nome che le persone vedranno. Deve contenere almeno 2 lettere e al massimo 20.
 - Scegli come entrare. **Crea un account con 12 parole segrete** non richiede alcun altro account. Oppure, sotto **Oppure accedi**, accedi una volta con uno degli account mostrati dalla pagina: **Google**, **Apple** o **Facebook**. La pagina ti reindirizza all'accesso di tale servizio e ti riporta indietro. Dove la comunità accetta solo accessi esterni, la pagina mostra solo questi ultimi.
 - Poi segui gli stessi passaggi validi per tutti: una foto, la tua posizione approssimativa, le tue 12 parole (parole in inglese) e un breve tour. La barra in alto indica **Accedi** (o **Il tuo nome**, se sei entrato con 12 parole), **La tua foto**, **La tua zona**, **Backup sicuro** e **Come funziona**. In **La tua zona**, **Usa la mia posizione** chiede il consenso al tuo browser una sola volta e arrotonda la risposta a circa 10 km prima di inviarla; **Scrivi una città o un quartiere** cerca un luogo per nome; **Salta per ora** non invia nulla. Al termine non verrà chiesta nuovamente la posizione al browser. Vedi "Entrare in BeanPool".
@@ -39,7 +39,7 @@ Se preferisci che la comunità non conservi quella copia, l'app web non può anc
 
 Se qualcun altro ha già il nome che hai scelto, lo ricevi con un numero aggiunto. Puoi modificarlo nelle Impostazioni.
 
-**Usi già BeanPool?** Non creare un secondo account. Dopo **Partecipa**, scegli **Uso BeanPool sul mio telefono** per collegarlo dall'app per telefono, oppure **Ho le mie 12 parole**. Se quell'account non è ancora entrato nella comunità globale, la pagina propone gli stessi metodi di accesso (le tue 12 parole, oppure un accesso esterno per una volta), ed entra con l'account che già possiedi. Se in precedenza sei entrato nella comunità globale con un accesso, scegli **Mi sono già iscritto con un accesso** (vedi sotto).
+**Usi già BeanPool?** Non creare un secondo account. Dopo **Partecipa**, scegli **Uso BeanPool sul mio telefono** per collegarlo dall'app per telefono, oppure **Ho le mie 12 parole**. Se quell'account non è ancora entrato nella comunità globale, la pagina propone gli stessi metodi di accesso (le tue 12 parole, oppure un accesso esterno per una volta), ed entra con l'account che già possiedi. Se in precedenza sei entrato nella comunità globale con un accesso, scegli **Ho già un account con un accesso** (vedi sotto).
 
 Se chiudi la pagina a metà procedura, riaprila entro 10 minuti e riprenderà con lo stesso nome.
 
@@ -66,7 +66,7 @@ La tua comunità locale non applica nessuno di questi limiti.
 
 Sulla comunità globale, l'accesso con cui ti sei iscritto permette di recuperare il tuo account in un browser: in uno in cui i dati salvati sono stati cancellati, oppure in uno nuovo su un altro computer. Ottieni lo stesso account, mai un secondo.
 
-- Tocca **Hai già BeanPool?**, poi **Usa il mio accesso**. (Dopo **Partecipa**, **Mi sono già iscritto con un accesso** fa la stessa cosa.)
+- Tocca **Hai già BeanPool?**, poi **Usa il mio accesso**. (Dopo **Partecipa**, **Ho già un account con un accesso** fa la stessa cosa.)
 - Un browser troppo obsoleto per gestire un account BeanPool lo segnala qui invece di offrire queste opzioni, esattamente come fa al posto di **Partecipa**. Usa una versione aggiornata di Chrome, Firefox, Safari o Edge.
 - Digita il tuo nome qui. Tocca il tuo account quando compare.
 - Scegli l'accesso con cui ti sei iscritto: **Google**, **Apple** o **Facebook**. Come al momento dell'iscrizione, la pagina ti reindirizza all'accesso del servizio e ti riporta indietro.

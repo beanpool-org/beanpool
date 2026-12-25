@@ -17,6 +17,7 @@
  * (components/WordsOnScreen.tsx, the welcome sweep's), the add-words form and App Lock's surface (the key sweep's).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import Module from 'node:module';
@@ -164,6 +165,7 @@ import GuideScreen from '../../app/guide/[slug]';
 import GuideSectionScreen from '../../app/guide/section/[id]';
 import { rekeyPromptWords } from '../../components/shell-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
+import { failedTitle } from '../../components/signed-request-lines';
 import { KEY_SUCCESSION_PROMPT_NO, KEY_SUCCESSION_PROMPT_YES, keySuccessionPromptText } from '../key-succession';
 import { getBundledGuide, findGuidePage, findGuideSection, relatedPages, sectionPages, splitBold } from '../guide';
 import { lightColors } from '../../constants/colors';
@@ -373,7 +375,7 @@ describe('"Update required" in the pseudo-locale: every page, every word through
     });
 
     it('a language picked while it is up redraws it (it is outside the navigator a pick redraws)', async () => {
-        const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, unknown>;
+        const fr = phoneCatalog('fr') as Record<string, unknown>;
         await act(async () => {
             root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'] },
                 createElement(ForceUpdateBlock), createElement(LanguagePickerSheet, { visible: true, onClose() {} })) as any);
@@ -524,15 +526,18 @@ describe('"Redemption Failed" (app/_layout.tsx): an invite link whose redeem fai
         // The root layout isn't drawn here: both alerts are read from its source. welcome-lines.test.ts holds the
         // table's redeem sentences to utils/db.ts redeemInvite.
         const layout = fs.readFileSync(path.resolve(__dirname, '../../app/_layout.tsx'), 'utf8');
-        const bodies = [...layout.matchAll(/Alert\.alert\(t\('Redemption Failed'\), ([^;]+)\);/g)].map((m) => m[1]);
+        // Each line is drawn under failedTitle's title: "Redemption Failed", or "No answer" over a lost answer's line.
+        const bodies = [...layout.matchAll(/const line = ([^;]+);\s*Alert\.alert\(failedTitle\(line, t\('Redemption Failed'\)\), line\);/g)].map((m) => m[1]);
         expect(bodies).toEqual(['welcomeLineWords(errStr)', 'welcomeLineWords(errStr)']);
         expect(layout.split("t('Redemption Failed')").length - 1).toBe(2);
         setLanguage('xx');
-        expect(welcomeLineWords('Relay Node Offline: The selected community node is currently unreachable (HTTP 502).'))
-            .toBe(xx('Relay Node Offline: The selected community node is currently unreachable (HTTP {status}).').replace('{status}', '502'));
-        expect(welcomeLineWords('Failed to redeem invite (HTTP 500)')).toBe(xx('Failed to redeem invite (HTTP {status})').replace('{status}', '500'));
-        const noAnswer = 'No answer from the community node in time. Check your connection and try again.';
+        expect(welcomeLineWords('Failed to redeem invite (HTTP 404)')).toBe(xx('Failed to redeem invite (HTTP {status})').replace('{status}', '404'));
+        // A lost answer (none, a gateway's page, a 5xx): they may have joined (utils/db.ts REDEEM_NO_ANSWER).
+        const noAnswer = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
         expect(welcomeLineWords(noAnswer)).toBe(xx(noAnswer));
         expect(welcomeLineWords('Invite code expired')).toBe('Invite code expired');
+        // The title over each: never "Redemption Failed" over a line that says they may have joined.
+        expect(failedTitle(welcomeLineWords(noAnswer), xx('Redemption Failed'))).toBe(xx('No answer'));
+        expect(failedTitle(welcomeLineWords('Invite code expired'), xx('Redemption Failed'))).toBe(xx('Redemption Failed'));
     });
 });

@@ -38,9 +38,9 @@ Uma página põe a resposta primeiro: o tema, o título e o que saber, depois **
 - **Conferido** e um mês: quando um proprietário ou administrador confirmou a página pela última vez. **Conferido há mais de um ano**, em âmbar, significa que ninguém a confirma há mais de um ano.
 - **Escrito por**: o membro que a escreveu. Toque nele para ver o perfil. Uma página que um proprietário ou administrador montou com seu assistente de IA diz **Reunido com o assistente a partir das fontes acima. Conferido por** e o nome da pessoa.
 - **Escrito em** e um idioma: a página está em um idioma diferente do que você usa no BeanPool.
-- **Pode estar desatualizado.**, em uma caixa âmbar: quem a escreveu, um proprietário ou um administrador acha que alguma parte pode ter mudado. Leia a nota embaixo e confira as fontes.
+- **Isto pode estar desatualizado.**, em uma caixa âmbar: quem a escreveu, um proprietário ou um administrador acha que alguma parte pode ter mudado. Leia a nota embaixo e confira as fontes.
 
-Toda página termina com a mesma linha: "O conhecimento local é escrito por membros. Confira a fonte antes de confiar."
+Toda página termina com a mesma linha: "O Conhecimento local é escrito por membros. Confira a fonte antes de confiar nele."
 
 ## Ajudou
 
@@ -64,11 +64,11 @@ Toque em **＋ Sugerir conhecimento** no fim de Aprender, ou escolha **📖 Conh
 
 Você pode ter 3 sugestões esperando ao mesmo tempo e enviar 5 por dia. Para sugerir uma, seu perfil precisa de um nome e uma foto, como para publicar no Mercado.
 
-A resposta chega como um aviso: **Seu conhecimento local entrou**, ou **Seu conhecimento local não foi adicionado**, com o motivo e as palavras que o proprietário ou administrador tiver acrescentado. Um aviso nunca diz quem respondeu.
+A resposta chega como um aviso: **Seu conhecimento local foi adicionado**, ou **Seu conhecimento local não foi adicionado**, com o motivo e as palavras que o proprietário ou administrador tiver acrescentado. Um aviso nunca diz quem respondeu.
 
 ## Minhas sugestões
 
-Quando você tem algo esperando, Aprender mostra uma linha como **1 sua está esperando um administrador ›**. Toque nela para ver **Minhas sugestões**: cada uma diz **Novo** ou **Correção** e desde quando espera. Toque em **Retirar** para retirar uma antes que seja respondida. As respondidas ficam na lista por 30 dias, marcadas **Adicionado** ou **Não adicionado**, com o motivo.
+Quando você tem algo esperando, Aprender mostra uma linha como **1 sugestão sua está aguardando um administrador ›**. Toque nela para ver **Minhas sugestões**: cada uma diz **Novo** ou **Correção** e desde quando espera. Toque em **Retirar** para retirar uma antes que seja respondida. As respondidas ficam na lista por 30 dias, marcadas **Adicionado** ou **Não adicionado**, com o motivo.
 
 ## Algo mudou?
 
@@ -79,10 +79,10 @@ Quem escreveu uma página também pode tocar em **Marcar como desatualizado** e 
 ## Para proprietários e administradores
 
 - O que você mesmo escreve entra em Aprender na hora: o botão diz **＋ Adicionar conhecimento local**, depois **Publicar**. O Pulso anuncia.
-- **A conferir** fica no aplicativo web: Aprender mostra uma linha como **3 a conferir ›**, e o sino avisa quando um membro sugere algo. Abra uma sugestão para vê-la como os membros verão. Numa correção, você vê o que mudou ao lado da página como está agora. Depois **Aprovar**, **Editar antes**, ou **Esta não** com um motivo. Aprovar uma página nova a adiciona a Aprender e a anuncia no Pulso. Um rascunho de um assistente de IA espera até você marcar **Abri as fontes e elas dizem isto.**
+- **Para conferir** fica no aplicativo web: Aprender mostra uma linha como **3 a conferir ›**, e o sino avisa quando um membro sugere algo. Abra uma sugestão para vê-la como os membros verão. Numa correção, você vê o que mudou ao lado da página como está agora. Depois **Aprovar**, **Editar antes**, ou **Esta não** com um motivo. Aprovar uma página nova a adiciona a Aprender e a anuncia no Pulso. Um rascunho de um assistente de IA espera até você marcar **Eu abri as fontes e elas dizem isso.**
 - Em qualquer página: **Editar** a altera na hora, **Continua certa** a confirma como está e põe **Conferido** neste mês, e **Marcar como desatualizado** ou **Tirar a marca** põe ou tira a caixa âmbar.
-- **A conferir** também lista as páginas que ninguém confirma há um ano, em **Sem conferir há um ano**.
-- Para tirar uma página do ar, abra Configurações: em **People & Safety → Triage & Moderation**, escolha **Local knowledge** no **Type Filter** da lista de publicações e exclua-a.
+- **Para conferir** também lista as páginas que ninguém confirma há um ano, em **Sem conferir há um ano**.
+- Para tirar uma página do ar, abra Configurações: em **People & Safety → Triage & Moderation**, escolha **Conhecimento local** no **Type Filter** da lista de publicações e exclua-a.
 
 No celular, A conferir chega em uma atualização posterior: use o aplicativo web para isso.
 

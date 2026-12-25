@@ -591,7 +591,6 @@
   "Couldn’t reach your community, so nobody was unblocked. Check your connection and try again.": "無法連線至你的社群，因此未解除任何人的封鎖。請檢查網路連線後重試。",
   "Couldn’t reach your community, so they are not blocked. Check your connection and try again.": "無法連線至你的社群，因此未封鎖該成員。請檢查網路連線後重試。",
   "Couldn’t reach your community, so they are still blocked. Check your connection and try again.": "無法連線至你的社群，因此該成員仍處於封鎖狀態。請檢查網路連線後重試。",
-  "Couldn’t reach your community, so they are still your friend. Check your connection and try again.": "無法連線至社群，因此對方仍是你的好友。請檢查網路連線後重試。",
   "Couldn’t reach your community. Check your connection: you can try again, and the code still works until it expires.": "無法連線至你的社群。請檢查網路連線：你可以再試一次，代碼在過期前仍然有效。",
   "Cover\u0004a listing's cover photo": "封面照片",
   "Create Group (You become Convenor)": "建立群組（你將成為召集人）",

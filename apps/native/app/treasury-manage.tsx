@@ -36,7 +36,7 @@ import { ManageFace, ManageFeatured } from '../components/shopfront/Manage';
 import { BeansSignButtons } from '../components/BeansSignButtons';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
 import { useTheme, useStyles } from './ThemeContext';
-import { paymentAnswerLost, paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
+import { failedTitle, paymentAnswerLost, paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
 import { PaymentHeld } from '../components/PaymentHeld';
 import { HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, usePaymentHold } from '../utils/payment-hold';
 import { useReaderFeatures } from '../utils/use-reader-features';
@@ -435,8 +435,10 @@ export default function TreasuryManageScreen() {
                 );
                 return;
             }
-            // No payment id: a lost answer may have swept, so never "try again" (paymentFailedWords).
-            Alert.alert(t('Sweep failed'), paymentFailedWords(e, t('Could not sweep to the Commons.')));
+            // No payment id: a lost answer may have swept, so never "try again" (paymentFailedWords), and its title says no
+            // answer, never "Sweep failed" (failedTitle).
+            const line = paymentFailedWords(e, t('Could not sweep to the Commons.'));
+            Alert.alert(failedTitle(line, t('Sweep failed')), line);
         } finally {
             setSweeping(false);
         }

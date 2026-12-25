@@ -13,6 +13,7 @@
  * rows and above Back, and Back from the 12 words and from the sign-in restore to the ways back.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { act, createElement } from 'react';
@@ -148,7 +149,7 @@ describe('Restore your account: five rows, best first (vault rethink VR4; front 
     const NATIVE_WORDS = path.resolve(__dirname, '../../words');
     for (const lang of ['en', ...fs.readdirSync(NATIVE_WORDS).filter((f) => /^[A-Za-z-]+\.json$/.test(f)).map((f) => f.slice(0, -5))]) {
         it(`${lang}: the third row is there, and no word in it or its hint is wider than its button`, () => {
-            const cat = lang === 'en' ? {} : JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, `${lang}.json`), 'utf8')) as Record<string, string>;
+            const cat = lang === 'en' ? {} : phoneCatalog(lang) as Record<string, string>;
             const say = (k: string) => (lang === 'en' ? k : cat[k]);
             for (const k of [LABELS[2], HINT_LINE]) {
                 expect(typeof say(k), k).toBe('string');

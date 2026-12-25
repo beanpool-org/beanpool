@@ -13,9 +13,8 @@
  * model widths as talk-words-render.test.ts does (a generous 0.62 em a letter).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import Module from 'node:module';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { act, createElement, Fragment, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -984,8 +983,7 @@ describe('the Pulse lane How it works (amended §2.1, Question 3: the phone\'s "
 });
 
 describe('the Pulse follows a language picked in Settings', () => {
-    const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-    const fr = JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, 'fr.json'), 'utf8')) as Record<string, string>;
+    const fr = phoneCatalog('fr') as Record<string, string>;
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws the tab in the new language: Back\'s spoken name and a category, with nothing by hand', async () => {

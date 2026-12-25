@@ -38,9 +38,9 @@ Una página pone primero la respuesta: su tema, el título y lo que hay que sabe
 - **Revisado** y un mes: cuándo confirmó la página por última vez un propietario o administrador. **Revisado hace más de un año**, en ámbar, significa que nadie la confirma desde hace más de un año.
 - **Escrito por**: el miembro que la escribió. Tócalo para ver su perfil. Una página que un propietario o administrador armó con su asistente de IA dice **Reunido con el asistente a partir de las fuentes de arriba. Revisado por** y su nombre.
 - **Escrito en** y un idioma: la página está en un idioma distinto del que usas en BeanPool.
-- **Puede estar desactualizado.**, en un recuadro ámbar: quien la escribió, un propietario o un administrador piensa que algo pudo cambiar. Lee la nota que hay debajo y comprueba las fuentes.
+- **Esto puede estar desactualizado.**, en un recuadro ámbar: quien la escribió, un propietario o un administrador piensa que algo pudo cambiar. Lee la nota que hay debajo y comprueba las fuentes.
 
-Cada página termina con la misma línea: "El conocimiento local lo escriben los miembros. Comprueba la fuente antes de fiarte."
+Cada página termina con la misma línea: "El conocimiento local lo escriben los miembros. Revisa la fuente antes de confiar en él."
 
 ## Me ayudó
 
@@ -64,11 +64,11 @@ Toca **＋ Sugerir conocimiento** al final de Aprender, o elige **📖 Conocimie
 
 Puedes tener 3 sugerencias en espera a la vez y enviar 5 al día. Para sugerir una, tu perfil necesita un nombre y una foto, igual que para publicar en el Mercado.
 
-La respuesta te llega como aviso: **Tu conocimiento local ya está**, o **Tu conocimiento local no se agregó**, con el motivo y las palabras que haya añadido el propietario o administrador. Un aviso nunca dice quién respondió.
+La respuesta te llega como aviso: **Tu conocimiento local ya está publicado**, o **No se agregó tu conocimiento local**, con el motivo y las palabras que haya añadido el propietario o administrador. Un aviso nunca dice quién respondió.
 
 ## Mis sugerencias
 
-Cuando tienes algo en espera, Aprender muestra una línea como **1 tuya espera a un administrador ›**. Tócala para ver **Mis sugerencias**: cada una dice **Nuevo** o **Corrección** y desde cuándo espera. Toca **Retirar** para retirar una antes de que la respondan. Las respondidas quedan en la lista 30 días, marcadas **Se agregó** o **No se agregó** con el motivo.
+Cuando tienes algo en espera, Aprender muestra una línea como **1 de las tuyas espera a un administrador ›**. Tócala para ver **Mis sugerencias**: cada una dice **Nuevo** o **Corrección** y desde cuándo espera. Toca **Retirar** para retirar una antes de que la respondan. Las respondidas quedan en la lista 30 días, marcadas **Se agregó** o **No se agregó** con el motivo.
 
 ## ¿Algo cambió?
 
@@ -79,10 +79,10 @@ Quien escribió una página también puede tocar **Marcar como desactualizado** 
 ## Para propietarios y administradores
 
 - Lo que escribes tú mismo entra en Aprender de inmediato: el botón dice **＋ Agregar conocimiento local**, y luego **Publicar**. El Pulso lo anuncia.
-- **Por revisar** está en la app web: Aprender muestra una línea como **3 por revisar ›**, y la campana avisa cuando un miembro sugiere algo. Abre una sugerencia para verla como la verán los miembros. En una corrección, ves lo que cambió junto a la página tal como está ahora. Luego **Aprobar**, **Editar primero**, o **Esta no** con un motivo. Aprobar una página nueva la agrega a Aprender y la anuncia en el Pulso. Un borrador de un asistente de IA espera hasta que marques **Abrí las fuentes y dicen esto.**
+- **Por revisar** está en la app web: Aprender muestra una línea como **3 por revisar ›**, y la campana avisa cuando un miembro sugiere algo. Abre una sugerencia para verla como la verán los miembros. En una corrección, ves lo que cambió junto a la página tal como está ahora. Luego **Aprobar**, **Editar primero**, o **Este no** con un motivo. Aprobar una página nueva la agrega a Aprender y la anuncia en el Pulso. Un borrador de un asistente de IA espera hasta que marques **Abrí las fuentes y dicen esto.**
 - En cualquier página: **Editar** la cambia al instante, **Sigue vigente** la confirma tal como está y pone **Revisado** en este mes, y **Marcar como desactualizado** o **Quitar la marca** pone o quita el recuadro ámbar.
 - **Por revisar** también lista las páginas que nadie confirma desde hace un año, bajo **Sin revisar en un año**.
-- Para retirar una página, abre Ajustes: en **People & Safety → Triage & Moderation**, elige **Local knowledge** en el **Type Filter** de la lista de publicaciones y bórrala.
+- Para retirar una página, abre Ajustes: en **People & Safety → Triage & Moderation**, elige **Conocimiento local** en el **Type Filter** de la lista de publicaciones y bórrala.
 
 En el teléfono, Por revisar llega en una actualización posterior: usa la app web para eso.
 

@@ -65,6 +65,7 @@ import { forgetKnockMark, isEstablishedKey, isKnockKey, knockWaitingKey, waitWit
 import { handoffJoined } from '../lib/handoff';
 import { readKnockStatus } from '../lib/knock';
 import { thisCommunityOrigin } from '../components/AskHere';
+import { joinLostWords, writeAnswerLost } from '../lib/lost-answer';
 import { sha256 } from '@noble/hashes/sha2.js';
 import { bytesToHex, utf8ToBytes } from '@noble/hashes/utils.js';
 
@@ -1000,13 +1001,15 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                             setKnockRefused(refused);
                             setError(refused
                                 ? t("This yes from {name} couldn't be used. Go back to your request to see where it stands.", { name: knockYes?.name ?? '' })
-                                : t("Can't reach the community right now. Try again in a minute."));
+                                : writeAnswerLost(redeemErr) ? joinLostWords() : t("Can't reach the community right now. Try again in a minute."));
                             setLoading(false);
                             return;
                         }
+                        // A lost answer may have joined them (the node answers this key's next redeem as a member): said
+                        // so, never "can't reach" (lib/lost-answer.ts).
                         setError(typeof status === 'number' && status < 500 && redeemErr.message
                             ? redeemErr.message
-                            : t("Can't reach the community right now. Try again in a minute."));
+                            : writeAnswerLost(redeemErr) ? joinLostWords() : t("Can't reach the community right now. Try again in a minute."));
                         setLoading(false);
                         return;
                     }

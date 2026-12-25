@@ -25,6 +25,7 @@ import { type BeanPoolIdentity } from '../lib/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { blankedWithAccount } from '../lib/chat-tombstone';
 import { chatLineWords } from '../lib/chat-line-words';
+import { paymentFailedWords } from '../lib/lost-answer';
 import { MARKETPLACE_CATEGORIES } from '../lib/marketplace';
 import { pledgeClosedLine, pledgeReturnLine } from '../lib/enterprise-pledge';
 import {
@@ -594,9 +595,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             });
             await load();
         } catch (err: any) {
-            const message = err.code === 'project_closed'
+            // A pledge carries no payment id, so a second one pays twice: a lost answer may have paid (lib/lost-answer.ts).
+            const message = err?.code === 'project_closed'
                 ? t("This project's deadline has passed: it takes no more pledges.")
-                : (err.message || t('Failed to complete pledge.'));
+                : paymentFailedWords(err, t('Failed to complete pledge.'));
             setActionFeedback({ at: 'pledge', type: 'error', message });
         } finally {
             setPledging(false);
@@ -909,8 +911,9 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setSweepAmount('');
             setActionFeedback({ type: 'success', message: t('Successfully swept {amount} 🫘 to the shared Commons pool.', { amount: formatHundredths(amt) }) });
             await load(true);
-        } catch (e: any) {
-            setActionFeedback({ type: 'error', message: e.message || t('Failed to sweep surplus to the Commons.') });
+        } catch (e) {
+            // A sweep carries no id either: a lost answer may have moved the Beans (lib/lost-answer.ts).
+            setActionFeedback({ type: 'error', message: paymentFailedWords(e, t('Failed to sweep surplus to the Commons.')) });
         } finally {
             setSweeping(false);
         }

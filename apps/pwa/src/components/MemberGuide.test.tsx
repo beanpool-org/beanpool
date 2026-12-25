@@ -16,11 +16,13 @@ import { MemberGuide } from './MemberGuide';
 import { BeanPoolSettingsGroup } from '../pages/SettingsPage';
 import { getBundledGuide, resetGuideSessionForTests } from '../lib/guide';
 import { showLanguage } from '../lib/language';
-import ptWords from '../../words/pt.json';
 import {
     validateGuide, manualSections, sectionPages, relatedPages, findGuidePage, FEEDBACK_LIVE, GUIDE_SLUGS, guideBodyHash, guideCacheKey, guideSourceHash, pseudoLocalise, setLanguage,
     type Guide, type GuidePage, type GuideSection,
 } from '@beanpool/core';
+import { webCatalog } from '../web-catalog.test-support';
+/** The pt words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const ptWords = webCatalog('pt');
 
 const repo = path.resolve(__dirname, '../../../..');
 const read = (rel: string) => fs.readFileSync(path.join(repo, rel), 'utf8');

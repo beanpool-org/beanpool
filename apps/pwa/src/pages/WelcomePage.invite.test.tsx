@@ -24,6 +24,8 @@ function json(status: number, body: unknown): Response {
     return new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
 }
 
+/** An invite redeem whose answer was lost: the node may have taken it, so never "can't reach" (lib/lost-answer.ts). */
+const JOIN_LOST = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
 const LOCAL = { memberCount: 3, postCount: 0, transactionCount: 0, commonsBalance_c: 0, profile: 'local', features: { openJoin: false } };
 const GLOBAL_SHUT = { ...LOCAL, profile: 'global' };
 const CODE = 'BP-7K3X-9M2W';
@@ -106,7 +108,7 @@ describe('an invite join saves its key only once the node has taken the invite (
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
 
-        expect(await screen.findByText("Can't reach the community right now. Try again in a minute.")).toBeInTheDocument();
+        expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
         expect(await loadIdentity()).toBeNull();
 
@@ -140,7 +142,7 @@ describe('an invite join saves its key only once the node has taken the invite (
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
 
-        expect(await screen.findByText("Can't reach the community right now. Try again in a minute.")).toBeInTheDocument();
+        expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
         expect(await loadIdentity()).toBeNull();
 
@@ -168,7 +170,7 @@ describe('an invite join saves its key only once the node has taken the invite (
         });
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
-        expect(await screen.findByText("Can't reach the community right now. Try again in a minute.")).toBeInTheDocument();
+        expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
 
         tryAgain();
@@ -575,7 +577,7 @@ describe('← Back on the photo step changes the name on the same account (card 
         node.state.loseRedeem = true;
         render(<WelcomePage onComplete={vi.fn()} />);
         await submitInvite();
-        expect(await screen.findByText(/Can't reach the community right now/)).toBeInTheDocument();
+        expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
         const key = node.redeems()[0].body.publicKey;
         expect(await loadIdentity()).toBeNull();
 
@@ -695,7 +697,7 @@ describe('← Back on the photo step changes the name on the same account (card 
             node.state.loseRedeem = true;
             render(<WelcomePage onComplete={vi.fn()} />);
             await submitInvite('Sam');
-            expect(await screen.findByText("Can't reach the community right now. Try again in a minute.")).toBeInTheDocument();
+            expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
             await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
             const key = node.redeems()[0].body.publicKey;
             expect(node.state.members.get(key)).toBe('Sam2');
@@ -892,7 +894,7 @@ describe('a key sent with an invite survives a reload (deciding pass 4111943146)
 
     async function sendAndLoseTheAnswer() {
         await submitInvite();
-        expect(await screen.findByText(/Can't reach the community right now/)).toBeInTheDocument();
+        expect(await screen.findByText(JOIN_LOST)).toBeInTheDocument();
         await waitFor(() => expect(screen.getByTestId('name-step-join')).not.toBeDisabled());
     }
 

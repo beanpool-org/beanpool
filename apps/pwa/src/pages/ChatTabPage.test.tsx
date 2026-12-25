@@ -35,6 +35,7 @@ vi.mock('./ForumPage', () => ({
 }));
 
 import { ChatTabPage } from './ChatTabPage';
+import { webCatalog } from '../web-catalog.test-support';
 
 const ME: BeanPoolIdentity = { publicKey: 'my-pubkey', privateKey: 'my-privkey', callsign: 'Alice', createdAt: '2026-09-14T00:00:00Z' };
 const LOCAL = { beans: true, invites: true };
@@ -210,7 +211,7 @@ describe('the Chat tab where the forum is on', () => {
     it('in a real language: the names from core\'s catalog, the spoken name the Chat tab\'s own word from the web\'s', async () => {
         const read = (file: string) => JSON.parse(readFileSync(path.resolve(__dirname, file), 'utf8')) as Record<string, string>;
         const core = read('../../../../packages/beanpool-core/words/ar.json');
-        const web = read('../../words/ar.json');
+        const web = webCatalog('ar') as Record<string, string>;
         await act(async () => { await showIn('ar'); });
         render(<ChatTabPage identity={ME} />);
         expect(tabs().map((tb) => tb.textContent)).toEqual([core['Chats\u0004chat tab side'], core['Forum\u0004chat tab side']]);

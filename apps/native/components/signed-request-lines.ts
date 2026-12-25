@@ -11,7 +11,7 @@
  * phone sends. utils/__tests__/events-words-render.test.ts and shared-sentences-words.test.ts hold each to the throw in
  * db.ts it stands for.
  */
-import { t, word, type WordKey } from '@beanpool/core';
+import { LOST_ANSWER_TITLE_WORDS, LOST_ANSWER_WORDS, t, word, type WordKey } from '@beanpool/core';
 import { chatLineWords } from '../utils/chat-line-words';
 
 const FIXED: Readonly<Record<string, WordKey>> = {
@@ -40,6 +40,8 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     // addFriendLocal and removeFriendOnNode: a refusal without the node's words, and a removal the node never heard.
     'Your community did not add them.': word('Your community did not add them.'),
     'Couldn’t reach your community, so they are still your friend. Check your connection and try again.': word('Couldn’t reach your community, so they are still your friend. Check your connection and try again.'),
+    // removeFriendOnNode: a removal whose answer was lost, which the node may have taken (core's words, both apps').
+    [LOST_ANSWER_WORDS.friendRemoval]: LOST_ANSWER_WORDS.friendRemoval,
     // getGroupForLanding: no answer the phone can read.
     'Could not reach the node.': word('Could not reach the node.'),
     // Pledges: refusal when a project deadline has passed.
@@ -108,6 +110,14 @@ const NO_ANSWER_THROWN: ReadonlySet<string> = new Set([
  * paid nothing.
  */
 export function paymentAnswerLost(e: unknown): boolean {
+    return writeAnswerLost(e);
+}
+
+/**
+ * The same rule for any write whose answer was lost, payment or not: the node may have done it (a friend's removal,
+ * utils/db.ts removeFriendOnNode, says so in core's LOST_ANSWER_WORDS.friendRemoval).
+ */
+export function writeAnswerLost(e: unknown): boolean {
     const err = (e ?? {}) as { message?: unknown; status?: unknown; name?: unknown };
     if (typeof err.status === 'number') return err.status === 0 || err.status >= 500;
     if (err.name === 'SyntaxError') return true;
@@ -123,6 +133,18 @@ export function paymentFailedWords(e: unknown, fallback: string): string {
     if (paymentAnswerLost(e)) return t(PAY_UNANSWERED_WORDS.line);
     const message = (e as { message?: unknown } | null)?.message;
     return typeof message === 'string' && message ? signedRequestWords(message) : fallback;
+}
+
+/**
+ * The title over a failed write's line in an alert: `failed` ("Not removed", "Redemption Failed", "Couldn't join", "Pledge
+ * Failed", "Sweep failed") over a line that says it didn't happen or why, and core's LOST_ANSWER_TITLE_WORDS ("No answer")
+ * over a lost answer's line, which says the community may have done it (a friend's removal, an invite's redeem, a payment
+ * with no id): a title never says nothing happened above a line that says it may have. Read from the line as shown (each a
+ * t()'d sentence of core's or this file's), so every alert that shows one of them gets it, whichever error brought it.
+ */
+export function failedTitle(line: string, failed: string): string {
+    const lost = [t(LOST_ANSWER_WORDS.friendRemoval), t(LOST_ANSWER_WORDS.join), t(PAY_UNANSWERED_WORDS.line)];
+    return lost.includes(line) ? t(LOST_ANSWER_TITLE_WORDS.title) : failed;
 }
 
 /** One of db.ts's sentences in the member's language; a node's own words, or anything else, exactly as given. */

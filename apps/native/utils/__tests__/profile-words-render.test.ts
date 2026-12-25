@@ -12,8 +12,7 @@
  * sweep), held to the words layer here like every other sentence.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
+import { phoneCatalog } from './phone-catalog';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -475,7 +474,7 @@ describe('the profile at 320 dp with 1.3× text, in the pseudo-locale', () => {
 });
 
 describe('the profile follows a language picked while it is open', () => {
-    const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, unknown>;
+    const fr = phoneCatalog('fr') as Record<string, unknown>;
 
     it('a pick redraws it in French from the real catalog, with nothing by hand', async () => {
         nav.params = { publicKey: KOFI, callsign: 'Kofi' };

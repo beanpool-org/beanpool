@@ -11,8 +11,7 @@
  * as written: a community's name and its own refusal, a server's name, a typed town.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
+import { phoneCatalog } from './phone-catalog';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -261,19 +260,19 @@ describe('Find a community in the pseudo-locale: every word came through t() (wo
         expect(alerts.said).toEqual([xx("Couldn't join"), xx(UNSAFE_NODE_ADDRESS_MESSAGE)]);
         // redeemInvite's own sentences (utils/db.ts), rethrown by joinAnotherCommunity; the community's words as given.
         // REDEEM_NO_ANSWER, written again: db.ts isn't loaded here (welcome-lines.test.ts holds the table to the constant).
-        const REDEEM_NO_ANSWER = 'No answer from the community node in time. Check your connection and try again.';
-        const cases: Array<[string, string]> = [
-            ['Relay Node Offline: The selected community node is currently unreachable (HTTP 502).',
-                xx('Relay Node Offline: The selected community node is currently unreachable (HTTP {status}).').replace('{status}', '502')],
-            ['Failed to redeem invite (HTTP 500)', xx('Failed to redeem invite (HTTP {status})').replace('{status}', '500')],
-            [REDEEM_NO_ANSWER, xx(REDEEM_NO_ANSWER)],
-            ['This invite has expired.', 'This invite has expired.'],
+        // A lost answer (none, a gateway's page, a 5xx) is this one sentence now: they may have joined, so its title claims
+        // nothing ("No answer", components/signed-request-lines.ts failedTitle), never "Couldn't join" over it.
+        const REDEEM_NO_ANSWER = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
+        const cases: Array<[string, string, string]> = [
+            ['Failed to redeem invite (HTTP 404)', xx("Couldn't join"), xx('Failed to redeem invite (HTTP {status})').replace('{status}', '404')],
+            [REDEEM_NO_ANSWER, xx('No answer'), xx(REDEEM_NO_ANSWER)],
+            ['This invite has expired.', xx("Couldn't join"), 'This invite has expired.'],
         ];
-        for (const [thrown, body] of cases) {
+        for (const [thrown, title, body] of cases) {
             world.join = new Error(thrown);
             alerts.said.length = 0;
             await click(byLabel(xx('Join {name}').replace('{name}', 'Lismore Commons')), 'Join');
-            expect(alerts.said, thrown).toEqual([xx("Couldn't join"), body]);
+            expect(alerts.said, thrown).toEqual([title, body]);
         }
     });
 
@@ -403,7 +402,7 @@ describe('the two screens at 320 dp with 1.3× text, in the pseudo-locale', () =
 });
 
 describe('Find a community follows a language picked while it is open', () => {
-    const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, unknown>;
+    const fr = phoneCatalog('fr') as Record<string, unknown>;
 
     it('a pick redraws it in French from the real catalog', async () => {
         await act(async () => {

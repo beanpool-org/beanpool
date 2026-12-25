@@ -39,6 +39,7 @@ import { joinedNudgeWords } from '../utils/joined-nudge-words';
 import { copiesAtFor } from '../utils/copies-rule';
 import { findLineWords, findTownSearchWords, nearWords } from '../components/find-community-lines';
 import { welcomeLineWords } from '../components/welcome/welcome-lines';
+import { failedTitle } from '../components/signed-request-lines';
 import { useNotifyLine, useScreenShowing } from '../components/NotifyLine';
 import { DoorRuleLine } from '../components/DoorRuleLine';
 import { communityRecordByKey, directoryRowCommunity, recordAddresses } from '../utils/community-index';
@@ -546,9 +547,11 @@ export default function FindCommunityScreen() {
                     : []),
             ], { cancelable: false });
         } catch (e: any) {
-            // The redeem's own words (the community's) as given; the phone's (redeemInvite's: the node down, no answer in
-            // time, a refusal with no words; the refusal of an address) in the member's language, as the invite join says them.
-            Alert.alert(t("Couldn't join"), e?.message ? welcomeLineWords(e.message) : t('Please try again.'));
+            // The redeem's own words (the community's) as given; the phone's (redeemInvite's: a lost answer, a page that is
+            // no node's, a refusal with no words; the refusal of an address) in the member's language, as the invite join says
+            // them. A lost answer's line says they may have joined: its title says no answer, never "Couldn't join" (failedTitle).
+            const line = e?.message ? welcomeLineWords(e.message) : t('Please try again.');
+            Alert.alert(failedTitle(line, t("Couldn't join")), line);
         } finally {
             setJoining(null);
         }

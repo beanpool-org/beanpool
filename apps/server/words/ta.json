@@ -1369,7 +1369,7 @@
   "Member no longer holds a node role": "உறுப்பினரிடம் இனி சர்வர் பொறுப்பு இல்லை",
   "No session provided": "அமர்வு வழங்கப்படவில்லை",
   "Session not found": "அமர்வு காணப்படவில்லை",
-  "Session expired (12h hard limit reached)": "அமர்வு காலாவதியானது (12h உச்ச வரம்பு எட்டப்பட்டது)",
+  "Session expired (12h hard limit reached)": "அமர்வு காலாவதியானது (12 மணிநேர உச்ச வரம்பு எட்டப்பட்டது)",
   "Session revoked via epoch bump": "காலக்கட்ட உயர்வால் அமர்வு திரும்பப் பெறப்பட்டது",
   "Decision is {status}": "முடிவு {status} நிலையில் உள்ளது",
   "Cannot execute decision in status {status}": "{status} நிலையில் முடிவைச் செயல்படுத்த முடியாது",

@@ -118,7 +118,9 @@ type Way =
     | "the node's own 404 (Member not found)"
     | 'a 404 with no words (no such route)'
     | "the node's own refusal (403)"
-    | 'a gateway error (502)';
+    | 'a gateway error (502)'
+    | "a busy network's 429 page"
+    | "the node's own limit (429, in its words)";
 
 let way: Way = 'answers';
 const asked: string[] = [];
@@ -146,6 +148,8 @@ const fetchMock = vi.fn(async (url: string) => {
         case 'a 404 with no words (no such route)': return answer(404, 'Not Found');
         case "the node's own refusal (403)": return answer(403, { error: 'This is for members of this community' });
         case 'a gateway error (502)': return answer(502, '<html>Bad gateway</html>');
+        case "a busy network's 429 page": return answer(429, '<html><title>429 Too Many Requests</title></html>');
+        case "the node's own limit (429, in its words)": return answer(429, { error: 'Too many reads at once. Wait a minute.' });
     }
 });
 
@@ -221,6 +225,9 @@ describe("the Wallet's transactions: the phone's copy x each way the node answer
         ['network fails', 'throws', true],
         ['never answers (the fetch ignores its abort)', 'throws', true],
         ['a gateway error (502)', 'throws', true],
+        // A busy network's page answers in the node's place, as a gateway's 5xx does (review of #3465); the node's own limit is its answer.
+        ["a busy network's 429 page", 'throws', true],
+        ["the node's own limit (429, in its words)", [], false],
     ];
     for (const [w, empty, missed] of ROWS) {
         it(`an empty copy, the node ${w}: ${empty === 'throws' ? 'throws (never "No transactions yet")' : `the node's ${empty.length} row(s)`}`, async () => {

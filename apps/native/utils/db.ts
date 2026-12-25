@@ -3258,7 +3258,7 @@ export async function getBalance(pubkey: string) {
  * rows in the copy, the node's answer is waited for, and no answer throws, so the Wallet says it couldn't load them. With
  * rows in the copy they come at once, and `onNodeMissed` is told if the node then gives no answer: the Wallet keeps the
  * rows and says it couldn't update them. An answer the node gave, even a refusal, is an answer (only no answer, or a
- * gateway's 5xx in its place, is missed). With no community set there is nobody to ask: the copy is the answer.
+ * gateway's 5xx or busy 429 page in its place, is missed). With no community set there is nobody to ask: the copy is the answer.
  */
 export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: () => void }) {
     const database = await getDb();
@@ -3282,14 +3282,15 @@ const TRANSACTIONS_READ_DEADLINE_MS = 20_000;
 
 /**
  * Asks the node for the member's latest 20 transactions and keeps the new ones in the copy. Whether the node answered:
- * false only when it gave no answer (a network that failed, the read's deadline) or a gateway answered in its place (5xx).
+ * false only when it gave no answer (a network that failed, the read's deadline) or a gateway answered in its place (a 5xx, or a busy network's 429 page).
  * A new row tells the screens (sync_data_updated), as before, so the Wallet reads its copy again.
  */
 async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl: string, pubkey: string): Promise<boolean> {
     const { DeviceEventEmitter } = require('react-native');
     try {
         const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: TRANSACTIONS_READ_DEADLINE_MS });
-        if (res.status >= 500) return false;
+        // A gateway answering in the node's place is no answer: its 5xx, or a busy network's 429 page (core isBusyAnswer).
+        if (res.status >= 500 || (isBusyStatus(res.status) && await answerIsBusy(res))) return false;
         if (res.ok) {
             const txns = await res.json();
             if (Array.isArray(txns) && txns.length > 0) {
@@ -10360,13 +10361,13 @@ function _isProfilePhotoError(msg: string): boolean {
     return typeof msg === 'string' && /set a profile photo/i.test(msg);
 }
 
+/** How long a signed request waits for the node's whole answer before it gives up (readWithDeadline's words). */
+const SIGNED_REQUEST_DEADLINE_MS = 12_000;
+
 /**
  * A signed POST to the community the phone is on, or to `to` (a chat request's own community, chatCopyForRequest), so the
  * answer belongs to the file it is written into. Null `to`: no community, off-grid as before.
  */
-/** How long a signed request waits for the node's whole answer before it gives up (readWithDeadline's words). */
-const SIGNED_REQUEST_DEADLINE_MS = 12_000;
-
 async function _signedRequest(endpoint: string, payload: any, to?: string | null | ReadableTo) {
     const readable = to !== null && typeof to === 'object' ? to : null;
     const anchorUrl = to === undefined ? await AsyncStorage.getItem('beanpool_anchor_url') : readable ? readable.address : to as string | null;

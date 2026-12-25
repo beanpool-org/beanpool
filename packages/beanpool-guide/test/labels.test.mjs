@@ -133,10 +133,8 @@ test('lines pair by position; a page whose lines do not pair is not checked line
     assert.deepEqual(p.findings.map(f => [f.line, f.english]), [[10, 'Groups']]);
 });
 
-test('a deliberate exception is a problem\'s key; the list holds only the reasoned ones', () => {
-    // Empty at the start (16 Nov 2026). Since 26 Dec 2026 only the sign-in button Apple, whose one catalog match is the
-    // fruit tag (the comment above LABEL_EXCEPTIONS): a new exception is added here too, with its reason there.
-    assert.deepEqual([...LABEL_EXCEPTIONS], ['id', 'ja', 'ko', 'vi', 'zh-Hans', 'zh-Hant'].map(l => `${l}/getting-started/web-app.md: **Apple**`));
+test('a deliberate exception is a problem\'s key; the list starts empty', () => {
+    assert.deepEqual([...LABEL_EXCEPTIONS], []);
     const catalogs = [{ key: 'Groups', value: 'Groupes' }];
     const r = checkTranslatedPage({ file: 'fr/talk/one.md', english: page('Tap **Groups**.'), translated: page('Touchez **Groups**.'),
         index: labelIndex('fr', catalogs), exceptions: ['fr/talk/one.md: **Groups**'] });

@@ -1480,7 +1480,7 @@
   "Permanently Delete Account": "永久删除账户",
   "Permanently Delete Account & Node Data": "永久删除账户和节点数据",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "从此社区节点中永久清除你的账户。取消有效帖子，清除推送令牌，并与公共资金池结算你的余额。除非此 Web 应用打开的其他社区中仍有你的账户，否则你的密钥将从此浏览器中移除。手机应用以及其他社区的网址仍保留各自的副本。",
-  "Phone app push notification settings": "手机应用推送通知设置",
+  "Control push alerts by category": "按类别管理推送通知",
   "Phone, email, or WhatsApp": "电话、电子邮件或 WhatsApp",
   "Photo failed to load": "照片加载失败",
   "Photo message": "照片消息",

@@ -1503,7 +1503,7 @@
   "Permanently Delete Account": "Hesabı Kalıcı Olarak Sil",
   "Permanently Delete Account & Node Data": "Hesabı ve Düğüm Verilerini Kalıcı Olarak Sil",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "Hesabınızı bu topluluk sunucusundan kalıcı olarak siler. Aktif gönderileri iptal eder, bildirim belirteçlerini temizler ve bakiyenizi Ortak Havuz ile kapatır. Bu web uygulamasının açtığı başka bir toplulukta kaydınız yoksa anahtarınız bu tarayıcıdan ayrılır. Telefon uygulaması ve diğer toplulukların web adresleri kendi kopyalarını saklar.",
-  "Phone app push notification settings": "Telefon uygulaması anlık bildirim ayarları",
+  "Control push alerts by category": "Kategoriye göre anlık bildirimleri kontrol edin",
   "Phone, email, or WhatsApp": "Telefon, e-posta veya WhatsApp",
   "Photo failed to load": "Fotoğraf yüklenemedi",
   "Photo message": "Fotoğraflı mesaj",

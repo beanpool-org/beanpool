@@ -24,8 +24,8 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => void }> }));
-/** The feed list's onEndReached as last drawn: a test scrolls to the end by calling it. */
-const list = vi.hoisted(() => ({ onEndReached: null as null | (() => unknown) }));
+/** The feed list's onEndReached and its pull-to-refresh as last drawn: a test scrolls to the end or pulls by calling them. */
+const list = vi.hoisted(() => ({ onEndReached: null as null | (() => unknown), onRefresh: null as null | (() => unknown) }));
 
 vi.mock('react-native', () => {
     const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', radio: 'radio', alert: 'alert', switch: 'switch' };
@@ -52,7 +52,7 @@ vi.mock('react-native', () => {
         return createElement(tag, attrs, children);
     };
     const listener = () => ({ remove() {} });
-    const FlatList = ({ data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent, onEndReached }: Record<string, any>) => (list.onEndReached = onEndReached ?? null, createElement('div', null,
+    const FlatList = ({ data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent, onEndReached, refreshControl }: Record<string, any>) => (list.onEndReached = onEndReached ?? null, list.onRefresh = refreshControl?.props?.onRefresh ?? null, createElement('div', null,
         ListHeaderComponent,
         (data ?? []).length
             ? data.map((item: any, index: number) => createElement(Fragment, { key: keyExtractor ? keyExtractor(item, index) : index }, renderItem({ item, index })))
@@ -182,13 +182,15 @@ vi.mock('../pulse-oauth', () => {
     };
 });
 /** The feed's reads and the card's report, as utils/pulse.ts gives them: its own English when they fail. */
-/** `pages`: when set, the feed under All answers by cursor (the first page under ''), so a test can scroll it. */
-const feed = vi.hoisted(() => ({ items: [] as any[], byCategory: new Map<string, any[]>(), fail: null as null | string, reportFails: null as null | string, pages: null as null | Map<string, { items: any[]; nextCursor: string | null }> }));
+/** `pages`: when set, the feed under All answers by cursor (the first page under ''), so a test can scroll it. `reads`: each
+ *  read's cursor ('' for the first page), so a test can count what the screen asked for. */
+const feed = vi.hoisted(() => ({ items: [] as any[], byCategory: new Map<string, any[]>(), fail: null as null | string, reportFails: null as null | string, pages: null as null | Map<string, { items: any[]; nextCursor: string | null }>, reads: [] as string[] }));
 vi.mock('../pulse', async (importOriginal) => {
     const real = await importOriginal<Record<string, any>>();
     return {
         ...real,
         fetchPulseFeed: async ({ category, cursor }: { category?: string; cursor?: string | null } = {}) => {
+            feed.reads.push(cursor ?? '');
             if (feed.fail) throw new Error(feed.fail);
             if (!category && feed.pages) return feed.pages.get(cursor ?? '') ?? { items: [], nextCursor: null };
             return { items: category ? feed.byCategory.get(category) ?? [] : feed.items, nextCursor: null };
@@ -278,7 +280,9 @@ beforeEach(() => {
     feed.items = FEED;
     feed.byCategory = new Map();
     feed.pages = null;
+    feed.reads = [];
     list.onEndReached = null;
+    list.onRefresh = null;
     feed.fail = null;
     feed.reportFails = null;
     webview.props = null;
@@ -551,6 +555,66 @@ describe('the Pulse tab in the pseudo-locale (words S3f)', () => {
         expect(host.textContent).toContain(xx('Failed to load feed page ({status})').replace('{status}', '503'));
         expect(host.textContent).toContain(xx('Retry'));
         expect(bypassing(), 'error').toEqual([]);
+    });
+
+    // Sweep S14, as the web's: a page that did not come back is said at the foot of the list with Retry, never only logged.
+    it('scrolling on when the next page does not come back: said with Retry, and Retry reads it', async () => {
+        feed.pages = new Map([
+            ['', { items: FEED, nextCursor: 'c1' }],
+            ['c1', { items: [], nextCursor: null }],
+        ]);
+        await renderIn('xx', createElement(PulseScreen));
+        expect(list.onEndReached, 'the list scrolls on').toBeTruthy();
+        feed.fail = 'Network request failed';
+        await act(async () => { await list.onEndReached!(); });
+        await settle();
+        const said = host.querySelector('[data-testid="pulse-more-failed"]');
+        expect(said?.textContent).toContain(xx("Couldn't load more posts."));
+        expect(bypassing(), 'the foot of the list').toEqual([]);
+        feed.fail = null;
+        await click(Array.from(said!.querySelectorAll('button')).find((b) => b.textContent === xx('Retry')), 'Retry');
+        expect(host.querySelector('[data-testid="pulse-more-failed"]')).toBeNull();
+    });
+
+    // Review of #3462: the footer's height changes when the line shows, and the list calls onEndReached again at once. The
+    // end of the list doesn't ask again after a failure, so the line stays to be read and Retry is the one way to ask.
+    it('after a next page that did not come back, the end of the list asks no more: the line stays until Retry', async () => {
+        feed.pages = new Map([
+            ['', { items: FEED, nextCursor: 'c1' }],
+            ['c1', { items: [], nextCursor: null }],
+        ]);
+        await renderIn('xx', createElement(PulseScreen));
+        feed.fail = 'Network request failed';
+        await act(async () => { await list.onEndReached!(); });
+        await settle();
+        const asked = feed.reads.length;
+        for (let i = 0; i < 3; i++) { await act(async () => { await list.onEndReached!(); }); await settle(2); }
+        expect(feed.reads.length, 'reads after the failure line showed').toBe(asked);
+        expect(host.querySelector('[data-testid="pulse-more-failed"]')?.textContent).toContain(xx("Couldn't load more posts."));
+        expect(host.querySelector('[data-spinner]'), 'no spinner in its place').toBeNull();
+    });
+
+    // Review of #3462: a pull-to-refresh that came back is the list now, so an earlier Load more's failure is not said under
+    // it. Offline, the first page comes back empty with no cursor (utils/pulse offlineFeed), where Retry could do nothing.
+    it.each([
+        { name: 'offline: the first page comes back empty, with no next page', first: { items: [] as any[], nextCursor: null } },
+        { name: 'back online: the first page comes back with its posts and a next page', first: { items: FEED, nextCursor: 'c1' } },
+    ])('a pull-to-refresh that comes back clears an earlier "Couldn\'t load more posts." ($name)', async ({ first }) => {
+        feed.pages = new Map([
+            ['', { items: FEED, nextCursor: 'c1' }],
+            ['c1', { items: [], nextCursor: null }],
+        ]);
+        await renderIn('xx', createElement(PulseScreen));
+        feed.fail = 'Network request failed';
+        await act(async () => { await list.onEndReached!(); });
+        await settle();
+        expect(host.querySelector('[data-testid="pulse-more-failed"]'), 'the line shows first').toBeTruthy();
+        feed.fail = null;
+        feed.pages.set('', first);
+        expect(list.onRefresh, 'the list pulls to refresh').toBeTruthy();
+        await act(async () => { await list.onRefresh!(); });
+        await settle();
+        expect(host.querySelector('[data-testid="pulse-more-failed"]')).toBeNull();
     });
 });
 

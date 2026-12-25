@@ -855,7 +855,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Bạn là Bên nhận. Hãy hoàn thành đúng các điều khoản đã thỏa thuận, sau đó đề nghị Bên chi trả giải phóng tín dụng cho bạn. Bạn sẽ nhận số tiền thực sau khi trừ 1.5% phí giao dịch {owned} (giữ lại để cân đối quỹ chung).",
   "(100% community owned)": "(100% sở hữu bởi cộng đồng)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Lưu ý: Nếu bài đăng này vẫn còn hiển thị ở đây, nghĩa là bạn chưa nhận được tín dụng.",
-  "Failed to start chat.": "Không thể bắt đầu đoạn chat.",
   "💬 Message {name}": "💬 Nhắn tin cho {name}",
   "Cancels the transaction and returns the post to the market": "Hủy giao dịch và đưa bài đăng trở lại chợ",
   "Cancel Transaction": "Hủy giao dịch",

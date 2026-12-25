@@ -904,7 +904,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "നിങ്ങളാണ് കൈപ്പറ്റേണ്ടയാൾ. സമ്മതിച്ചതുപോലെ നിബന്ധനകൾ പാലിക്കുക, തുടർന്ന് ക്രെഡിറ്റുകൾ നൽകാൻ പണം നൽകേണ്ടയാളോട് ആവശ്യപ്പെടുക. 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചുള്ള തുക ലഭിക്കും (പൂൾ സന്തുലിതമാക്കാൻ ഇത് മാറ്റിവെക്കുന്നു).",
   "(100% community owned)": "(100% കമ്മ്യൂണിറ്റി ഉടമസ്ഥതയിലുള്ളത്)",
   "Note: If this post is still visible here, you have not yet received your credits.": "കുറിപ്പ്: ഈ പോസ്റ്റ് ഇപ്പോഴും ഇവിടെ കാണുന്നുണ്ടെങ്കിൽ, നിങ്ങൾക്ക് ക്രെഡിറ്റുകൾ ലഭിച്ചിട്ടില്ല.",
-  "Failed to start chat.": "ചാറ്റ് ആരംഭിക്കാനായില്ല.",
   "💬 Message {name}": "💬 {name}-ന് സന്ദേശം അയക്കുക",
   "Cancels the transaction and returns the post to the market": "ഇടപാട് റദ്ദാക്കി പോസ്റ്റ് തിരികെ മാർക്കറ്റിലേക്ക് അയക്കുന്നു",
   "Cancel Transaction": "ഇടപാട് റദ്ദാക്കുക",

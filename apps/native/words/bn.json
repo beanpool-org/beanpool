@@ -904,7 +904,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "আপনি প্রাপক। চুক্তি অনুযায়ী শর্ত পূরণ করুন, তারপর প্রদানকারীকে ক্রেডিট রিলিজ করতে বলুন। আপনি ১.৫% লেনদেন ফি {owned} বাদ দিয়ে নেট পরিমাণ পাবেন (যা তহবিলের ভারসাম্য রক্ষায় রাখা হয়)।",
   "(100% community owned)": "(১০০% সম্প্রদায়ের মালিকানাধীন)",
   "Note: If this post is still visible here, you have not yet received your credits.": "নোট: এই পোস্টটি এখনও এখানে দৃশ্যমান থাকলে আপনি এখনও ক্রেডিট পাননি।",
-  "Failed to start chat.": "চ্যাট শুরু করতে ব্যর্থ হয়েছে।",
   "💬 Message {name}": "💬 {name}-কে বার্তা পাঠান",
   "Cancels the transaction and returns the post to the market": "লেনদেন বাতিল করে এবং পোস্টটি বাজারে ফিরিয়ে দেয়",
   "Cancel Transaction": "লেনদেন বাতিল করুন",

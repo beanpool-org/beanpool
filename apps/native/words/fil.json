@@ -904,7 +904,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Ikaw ang Tumatanggap. Tuparin ang mga kondisyon ayon sa napagkasunduan, pagkatapos ay hilingin sa Nagbabayad na i-release ang kredito. Matatanggap mo ang netong halaga bawas ang 1.5% bayad sa transaksyon {owned} (inilalaan para sa pondo ng komunidad).",
   "(100% community owned)": "(100% pag-aari ng komunidad)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Paalala: Kung nakikita pa ang post na ito rito, hindi mo pa natatanggap ang iyong kredito.",
-  "Failed to start chat.": "Hindi masimulan ang chat.",
   "💬 Message {name}": "💬 I-message si {name}",
   "Cancels the transaction and returns the post to the market": "Kinakansela ang transaksyon at ibinabalik ang post sa merkado",
   "Cancel Transaction": "Kanselahin ang Transaksyon",

@@ -103,7 +103,7 @@ There are five distinct paths in the codebase through which an enterprise is bro
    - Parameters: Seeds "Community Eggs" with an inline egg SVG avatar and a 200-bean credit line.
    - State: `BUILT AND REACHABLE`.
 4. **BeanPool System Account** (the Pulse's learn channel):
-   - File: [`apps/server/src/engine/pulse-seed.ts#L59-L71`](file:///Users/marty/projects/bp-manual/apps/server/src/engine/pulse-seed.ts#L59-L71) ([`ensureBeanPoolIdentity`](file:///Users/marty/projects/bp-manual/apps/server/src/engine/pulse-seed.ts#L59)), called by `seedPulseCurated` from [`apps/server/src/state-engine.ts#L892`](file:///Users/marty/projects/bp-manual/apps/server/src/state-engine.ts#L892).
+   - File: [`apps/server/src/engine/pulse-seed.ts#L59-L72`](file:///Users/marty/projects/bp-manual/apps/server/src/engine/pulse-seed.ts#L59-L72) ([`ensureBeanPoolIdentity`](file:///Users/marty/projects/bp-manual/apps/server/src/engine/pulse-seed.ts#L59)), called by `seedPulseCurated` from [`apps/server/src/state-engine.ts#L892`](file:///Users/marty/projects/bp-manual/apps/server/src/state-engine.ts#L892).
    - Authority: Automatic at boot, on a main server only (a standby holds its main server's copy); the admin's Pulse channel routes (`/api/local/admin/pulse/channels`) create it the same way if it is missing.
    - Behavior: Seeds one official treasury, `BeanPool` with avatar `bundled://sprout`, which owns the curated learn channel and the channels an admin adds. If a regular member has taken the callsign, the system renames that member to `BeanPool ${pubkey.substring(0,6)}` without changing their status, freeing the callsign for the treasury. There is no `Daily Pulse` account any more: it and its one-time clean-up were removed (#3458).
    - State: `BUILT AND REACHABLE`.
@@ -560,7 +560,7 @@ The following architectural choices are framed as questions with options and con
 - [`apps/server/src/routes/treasury.ts#L161-L168`](file:///Users/marty/projects/bp-manual/apps/server/src/routes/treasury.ts#L161-L168): Admin route `POST /api/local/admin/treasury`.
 - [`apps/manager/src/lib/node-client.ts#L525-L541`](file:///Users/marty/projects/bp-manual/apps/manager/src/lib/node-client.ts#L525-L541): Fleet manager `createNodeTreasury` function.
 - [`scripts/bootstrap-community-eggs.mjs#L26-L30`](file:///Users/marty/projects/bp-manual/scripts/bootstrap-community-eggs.mjs#L26-L30): Bootstrap script calling `/api/local/admin/treasury` with 200 credit line.
-- [`apps/server/src/engine/pulse-seed.ts#L59-L71`](file:///Users/marty/projects/bp-manual/apps/server/src/engine/pulse-seed.ts#L59-L71): `ensureBeanPoolIdentity` seeding the BeanPool learn channel treasury and renaming a colliding member.
+- [`apps/server/src/engine/pulse-seed.ts#L59-L72`](file:///Users/marty/projects/bp-manual/apps/server/src/engine/pulse-seed.ts#L59-L72): `ensureBeanPoolIdentity` seeding the BeanPool learn channel treasury and renaming a colliding member.
 - [`apps/server/src/federation-link.ts#L85-L115`](file:///Users/marty/projects/bp-manual/apps/server/src/federation-link.ts#L85-L115): `createFederationLink` creating an enterprise for federation links.
 - [`apps/server/src/routes/community.ts#L712`](file:///Users/marty/projects/bp-manual/apps/server/src/routes/community.ts#L712): `GET /api/community/members` filtering `!m.isTreasury`.
 - [`apps/server/src/routes/community.ts#L1459`](file:///Users/marty/projects/bp-manual/apps/server/src/routes/community.ts#L1459): `GET /api/members` filtering `!m.isTreasury`.

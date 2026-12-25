@@ -277,7 +277,11 @@ export default function ProfileSetupScreen() {
                         if (pending && sentName !== undefined && sentName === pending.callsign && nameRefusedForGood(res.status, answer?.error)) {
                             await pendingNameRefused(url, pending, sentName);
                         }
-                        if (res.status === 409 && answer?.error === 'callsign_taken' && sentName) takenAtSave.current = sentName;
+                        // Said at once, not after the name step's effect runs: no frame of the "✓ Available" from before.
+                        if (res.status === 409 && answer?.error === 'callsign_taken' && sentName) {
+                            takenAtSave.current = sentName;
+                            if (sentName === callsign.trim()) setNameStatus('taken');
+                        }
                         setStep('name');
                         setError(serverMsg || (res.status === 409
                             ? t('That name was just taken — please pick another.')

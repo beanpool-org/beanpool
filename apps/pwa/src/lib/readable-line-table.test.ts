@@ -433,8 +433,9 @@ describe('the source: no other path', () => {
             expect(body, fn).toContain(`await ${ask}(`);
             expect(body, fn).toMatch(/request\('POST',[^;]*, leaving\);/);
         }
-        // And the request asks it with nothing awaited before the fetch.
-        expect(api).toMatch(/leaving\?\.\(\);\n\s+return fetch\(/);
+        // And the request asks it with nothing awaited before the fetch: the very next statement starts the fetch (request()
+        // then waits on it through lib/no-answer.ts answerWait, which a write passes through as it came).
+        expect(api).toMatch(/leaving\?\.\(\);\n\s+const asked = fetch\(/);
     });
 
     it('the rule sees a new one', () => {

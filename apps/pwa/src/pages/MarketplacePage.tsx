@@ -70,7 +70,8 @@ import {
 } from '../lib/live-posts';
 import { dealAmountFor, eventCopyOf, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths } from '@beanpool/core';
 // A price for each one: the price box's lines (slice P2; its own lines so a parallel slice's edits to the import above do not meet these).
-import { calendarNoEventsComingUpText, forumOn, perItemCard } from '@beanpool/core';
+import { calendarNoEventsComingUpText, calendarStartOneText, forumOn, perItemCard } from '@beanpool/core';
+import { ReadFailed } from '../components/ReadFailed';
 // For You: what a member can star here and the one rule a listing is matched by (core interests.ts, #3408).
 import { INTERESTS, INTERESTS_WORDS, interestsShown, isStarred } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
@@ -408,6 +409,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const [deleting, setDeleting] = useState<string | null>(null);
     const [toggling, setToggling] = useState(false);
     const [error, setError] = useState<string | null>(null);
+    // The list's own read failed (B5): said with Try again above the list it had, never the browser's words (lib/no-answer.ts).
+    const [loadError, setLoadError] = useState<string | null>(null);
     // A refusal from a control below the photo (Message, the convenor's Delete) shows beside that control, not on the
     // action's line above the photo, which a phone-width page has scrolled away by then (DW3 review, #2924).
     const [bodyError, setBodyError] = useState<{ at: 'message' | 'convenor'; words: string } | null>(null);
@@ -589,6 +592,31 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     const beansOnly = beansOnlyPicked && !priceMarked;
     // "New members" picks authors with no trade yet: where Beans are marked (global) that is everyone, so no chip and no filter.
     const foundingOnly = foundingOnlyPicked && !priceMarked;
+
+    // A filter the member set (the tab's own kind among them, but not Events or For You, which have their own next step):
+    // the empty list's "Clear filters" puts every one back, as the phone's "Clear All Filters" does (market.tsx clearAllFilters).
+    const marketFiltersOn = !!searchQuery.trim() || !!selectedTag || !!selectedFree || !!radiusSettings || categoryFilter !== 'all'
+        || (typeFilter !== 'all' && typeFilter !== 'event' && typeFilter !== 'for-you') || beansOnly || foundingOnly || groupFilter !== 'all'
+        || (typeFilter === 'event' && feedEventWindow !== 'all');
+    const clearMarketFilters = () => {
+        setSearchQuery('');
+        setSelectedTag(null);
+        setSelectedFree(null);
+        setTypeFilter('all');
+        setCategoryFilter('all');
+        setGroupFilter('all');
+        setFeedEventWindow('all');
+        setBeansOnly(false);
+        localStorage.setItem('bp_beans_only', 'false');
+        setFoundingOnly(false);
+        setRadiusSettings(null);
+        clearRadiusSettings();
+    };
+    // For You with nothing to show: the stars panel, open, at the top of the list.
+    const openStars = () => {
+        setIsCustomizerExpanded(true);
+        requestAnimationFrame(() => document.querySelector('[data-testid="for-you-panel-heading"]')?.scrollIntoView?.({ block: 'center' }));
+    };
     const dealMarked = marked(dealsMode);
     // Deals off here and not previewed (core's featureModeFor says `hidden`: an owner turned them off): an open listing
     // offers no take-up at all, as the phone's (post/[id].tsx escrowOn), so no Accept leads to a gate that waits for a photo
@@ -1123,6 +1151,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                 setPosts(replayLiveChanges(liveMark, allPosts, post => postFitsList(post, filter) && fitsNear(post)));
                 setError(null);
+                setLoadError(null);
                 setMembersOnly(false);
                 // Stamped on SUCCESS only. In `finally` a FAILED refresh counted as a refresh,
                 // so the cooldown then suppressed the retry — a blip could leave the view stale
@@ -1134,8 +1163,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 if (isMembersOnlyRefusal(e)) {
                     setMembersOnly(true);
                     setError(null);
+                    setLoadError(null);
                 } else {
-                    setError(e.message || t('Failed to load'));
+                    setLoadError(e.message || t('Failed to load'));
                 }
                 throw e;
             } finally {
@@ -4436,6 +4466,13 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             {/* Not a member here: a local community's listings are its members' */}
             {membersOnly && <MembersOnlyListings />}
 
+            {/* The list couldn't be read: the line, and Try again (the list it had stays under it). */}
+            {loadError && (
+                <div className="mb-4">
+                    <ReadFailed testId="market-read-failed" message={loadError} onRetry={() => { refresh().catch(() => {}); }} />
+                </div>
+            )}
+
             {/* Error */}
             {error && (
                 <div className="bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-900 rounded-xl p-3 mb-4 text-red-600 dark:text-red-300 text-sm text-center shadow-sm">
@@ -4559,7 +4596,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 // The whole Market, under no search, filter or picked distance: where the stamp is taken and the line may show.
                 const seenEligible = !visitor && !narrowed && searchResults === null && near?.from !== 'setting';
                 if (seenEligible) newestOnScreen.current = newestListed(unpinnedFiltered, orderNow) ?? newestOnScreen.current;
-                const examples = showExampleListings({ on: examplesOn, narrowed, failed: !!error, realInView: fillPending ? FILL_BELOW : filtered.length + fillRows.length })
+                const examples = showExampleListings({ on: examplesOn, narrowed, failed: !!error || !!loadError, realInView: fillPending ? FILL_BELOW : filtered.length + fillRows.length })
                     ? <ExampleListings narrow={narrowColumn} />
                     : null;
 
@@ -4588,6 +4625,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             ? t('No matches for "{query}".', { query: searchQuery })
                                             : posts.length > 0 ? t('Try adjusting your filters.') : t('Join to post the first offer.')}
                                     </p>
+                                    {marketFiltersOn && (
+                                        <button type="button" data-testid="market-empty-clear-filters" onClick={clearMarketFilters}
+                                            className="mt-4 min-h-[44px] px-4 rounded-xl font-bold text-sm border border-nature-300 dark:border-nature-700 text-nature-800 dark:text-nature-100 cursor-pointer">
+                                            {t('Clear filters')}
+                                        </button>
+                                    )}
                                 </div>
                             ) : (
                                 <div data-testid="visitor-list" className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
@@ -5015,8 +5058,33 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     <p className="text-nature-500 dark:text-nature-400 text-sm">
                                         {searchQuery.trim()
                                             ? t('No matches for "{query}".', { query: searchQuery })
-                                            : t('Try adjusting your filters or expanding your search to see more results.')}
+                                            : typeFilter === 'for-you'
+                                                ? t(INTERESTS_WORDS.line)
+                                                : typeFilter === 'event'
+                                                    ? null
+                                                    : t('Try adjusting your filters or expanding your search to see more results.')}
                                     </p>
+                                    {/* One next step on every empty list (W13, P11): Events starts one, For You opens the stars, a filtered list clears. */}
+                                    <div className="flex flex-wrap justify-center gap-2 mt-4">
+                                        {typeFilter === 'event' && !searchQuery.trim() && onNavigate && !isVisitor && (
+                                            <button type="button" data-testid="market-empty-start-event" onClick={() => onNavigate('map-post-event')}
+                                                className="min-h-[44px] px-4 rounded-xl font-bold text-sm bg-nature-900 text-white dark:bg-white dark:text-nature-900 cursor-pointer">
+                                                {calendarStartOneText()}
+                                            </button>
+                                        )}
+                                        {typeFilter === 'for-you' && !searchQuery.trim() && (
+                                            <button type="button" data-testid="market-empty-customize" onClick={openStars}
+                                                className="min-h-[44px] px-4 rounded-xl font-bold text-sm bg-violet-600 text-white cursor-pointer">
+                                                {t('Customize Interests')}
+                                            </button>
+                                        )}
+                                        {marketFiltersOn && (
+                                            <button type="button" data-testid="market-empty-clear-filters" onClick={clearMarketFilters}
+                                                className="min-h-[44px] px-4 rounded-xl font-bold text-sm border border-nature-300 dark:border-nature-700 text-nature-800 dark:text-nature-100 cursor-pointer">
+                                                {t('Clear filters')}
+                                            </button>
+                                        )}
+                                    </div>
                                 </div>
                             ) : (
                                 <div className="space-y-6">

@@ -1,6 +1,6 @@
 ---
 slug: your-balance
-title: 내 잔액 및 거래 내역
+title: 내 잔액 및 내역
 summary: 보유 콩 수량, 거래 대기 중인 수량, 모든 거래와 선물 내역이에요.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: 내 콩 현황이에요. 보유 수량, 거래 중 묶여 있는 수량, 모든 거래와 선물 내역이 표시돼요. 모두 0에서 시작해요.

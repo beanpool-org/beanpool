@@ -544,7 +544,7 @@
     },
     "your-balance": {
       "title": {
-        "text": "내 잔액 및 거래 내역",
+        "text": "내 잔액 및 내역",
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {

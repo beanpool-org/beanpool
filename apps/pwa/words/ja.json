@@ -514,7 +514,7 @@
   "Confidence: {n} listing|Confidence: {n} listings": {
     "other": "信頼度: {n}件の掲載"
   },
-  "Confirm": "確認",
+  "Confirm": "確定",
   "Confirm Pause for Season": "シーズン休止の確認",
   "Confirm Resume": "再開の確認",
   "Confirm Resume Enterprise": "事業体再開の確認",
@@ -4739,7 +4739,7 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "この投稿には進行中の取引があるため、その取引が終わるまで価格は変更できません。価格を変更するには、先に取引を取り消すか辞退してください。",
   "Lendable offers stay active for repeat loans.": "貸し出し可能な提供は、繰り返し貸し出せるよう公開のままになります。",
   "For this community. Who can see it stays as it is.": "このコミュニティ向けです。公開範囲はそのまま変わりません。",
-  "Could not get your location. Try 'Drop a pin' instead.": "現在地を取得できませんでした。代わりに「ピンを配置」をお試しください。",
+  "Could not get your location. Try 'Drop a pin' instead.": "現在地を取得できませんでした。代わりに「ピンを置く」をお試しください。",
   "/yr\u0004price per year": "/年",
   "/kg\u0004price per kilo": "/kg",
   "{n} invite|{n} invites": {

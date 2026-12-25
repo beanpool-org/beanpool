@@ -4709,7 +4709,7 @@
   "Listing type stays as posted. To switch between Offer and Need, create a new post.": "Loại tin đăng giữ nguyên như lúc đăng. Để chuyển giữa Chia sẻ và Nhu cầu, hãy tạo bài đăng mới.",
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "Bài đăng này đang có giao dịch tiến hành, nên giá không thể đổi cho đến khi giao dịch kết thúc. Để đổi giá, hãy hủy hoặc từ chối giao dịch trước.",
   "Lendable offers stay active for repeat loans.": "Các chia sẻ cho mượn vẫn hoạt động cho nhiều lần mượn lặp lại.",
-  "Could not get your location. Try 'Drop a pin' instead.": "Không thể lấy vị trí của bạn. Hãy thử «Thả ghim» thay thế.",
+  "Could not get your location. Try 'Drop a pin' instead.": "Không thể lấy vị trí của bạn. Hãy thử «Ghim một vị trí» thay thế.",
   "/yr\u0004price per year": "/năm",
   "/kg\u0004price per kilo": "/kg",
   "{n} invite|{n} invites": {

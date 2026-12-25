@@ -29,7 +29,7 @@ import { useGlobalGuestVisit } from '../utils/use-global-guest-visit';
 import { useIdentity } from './IdentityContext';
 import { SetUpServerRow } from '../components/SetUpServerRow';
 import appConfig from '../app.json';
-import { FEEDBACK_LIVE, t, tn, word, type WordKey } from '@beanpool/core';
+import { FEEDBACK_LIVE, own, t, tn, word, type WordKey } from '@beanpool/core';
 
 export { ErrorBoundary };
 
@@ -502,7 +502,7 @@ export default function BeanPoolSheet() {
                             {manualSections(guide).map((s, i) => (
                                 <Row
                                     key={s.id}
-                                    icon={SECTION_ICONS[s.id] ?? 'file-document-outline'}
+                                    icon={own(SECTION_ICONS, s.id) ?? 'file-document-outline'}
                                     title={s.title}
                                     sub={s.summary}
                                     first={i === 0}

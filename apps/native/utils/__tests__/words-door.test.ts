@@ -428,6 +428,13 @@ describe('adding a sign-in later (§2.5): one sign-in, two jobs', () => {
         const busy = readLinkAnswer(429, { error: 'Too many attempts. Try again in 200s' }, 'google', 200);
         expect(busy).toMatchObject({ reason: 'rate_limited', message: 'There were too many tries in a short time, so nothing was added. Please try again in 4 minutes.' });
     });
+
+    // The node's code read for its own keys only (own-key-lookups.test.ts's table): Object.prototype's names are no code of
+    // ours, so the answer goes by its status, as any code this build doesn't know (it threw in sentence() before).
+    it.each(['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf'])('a node code "%s" reads as an unknown code, by its status', (code) => {
+        expect(readLinkAnswer(503, { code, error: 'node text' }, 'google')).toMatchObject({ kind: 'refused', reason: 'try_again' });
+        expect(readLinkAnswer(401, { code, error: 'node text' }, 'google')).toMatchObject({ kind: 'refused', reason: 'sign_in_again' });
+    });
 });
 
 describe('a removed or replaced account adding a sign-in (PR #1452 review, finding 4), and a suspended one (#1454 finding 2)', () => {

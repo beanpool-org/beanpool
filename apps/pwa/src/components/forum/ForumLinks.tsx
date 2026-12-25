@@ -17,7 +17,7 @@
  */
 import { useEffect, useState, type ReactPortal } from 'react';
 import { createPortal } from 'react-dom';
-import { FORUM_LIMITS, t, timeAgo, tn, word, wordn, type ForumLink, type ForumLinkKind } from '@beanpool/core';
+import { FORUM_LIMITS, isForumLinkKind, own, t, timeAgo, tn, word, wordn, type ForumLink, type ForumLinkKind } from '@beanpool/core';
 import { getMarketplacePosts, getMyEvents, getYourGroups } from '../../lib/api';
 import { forumLinkedTopics, forumSectionOfGroup, type ForumLinkedTopic, type ForumTopic } from '../../lib/forum';
 import { useCoversScreen } from '../../lib/screen-cover';
@@ -87,10 +87,12 @@ const chipStyle = { background: 'var(--bg-secondary)', color: 'var(--text-primar
 
 /** The chips under a topic's opening words: each link exactly as the node sent it; a placeholder says its kind and opens nothing. */
 export function ForumLinkChips({ links, onOpen }: { links: ForumLink[] | undefined; onOpen?: (link: ForumLink) => void }) {
-    if (!links?.length) return null;
+    // A kind this build doesn't know (a newer node's, or "constructor", which ICON answers from Object.prototype) is not drawn.
+    const drawn = (links ?? []).filter((link) => isForumLinkKind(link.kind));
+    if (!drawn.length) return null;
     return (
         <ul data-testid="forum-link-chips" className="m-0 p-0 list-none flex flex-wrap gap-2">
-            {links.map((link, i) => (
+            {drawn.map((link, i) => (
                 <li key={link.shown ? `${link.kind}:${link.id}` : `${link.kind}:hidden:${i}`} className="max-w-full min-w-0">
                     {link.shown ? (
                         <button type="button" onClick={() => onOpen?.(link)} data-testid={`forum-link-${link.kind}`} className={chip} style={chipStyle}>
@@ -201,7 +203,7 @@ export function ForumLinkSheet({ me, linked, room, onPick, onTakeOff, onClose }:
                         {linked.map((p) => (
                             // Take off goes under the title where both don't fit (320 px at 1.3x): the title keeps whole words.
                             <div key={`${p.kind}:${p.id}`} className="flex flex-wrap items-center gap-x-2 gap-y-1 px-3 py-1 min-h-[48px]">
-                                <span aria-hidden="true">{ICON[p.kind]}</span>
+                                <span aria-hidden="true">{own(ICON, p.kind)}</span>
                                 <span className="min-w-[8rem] flex-1 text-sm break-words" style={{ color: 'var(--text-primary)' }}>{p.title}</span>
                                 {onTakeOff && (
                                     <button type="button" disabled={busy} onClick={() => void act(() => onTakeOff(p))} aria-label={t(LINK_WORDS.takeOffNamed, { title: p.title })}

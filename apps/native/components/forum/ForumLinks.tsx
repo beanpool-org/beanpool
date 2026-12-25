@@ -23,7 +23,7 @@
 import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import { router } from 'expo-router';
-import { t, tn, type ForumLink, type ForumLinkKind } from '@beanpool/core';
+import { isForumLinkKind, t, tn, type ForumLink, type ForumLinkKind } from '@beanpool/core';
 import { useForumStyles } from './forum-style';
 import { FORUM_WORDS, LINK_WORDS, TOPIC_WORDS } from './forum-words';
 import type { ForumLinkedTopic } from '../../utils/forum';
@@ -77,10 +77,12 @@ export async function linkCandidates(kind: PickKind, me: string): Promise<LinkCa
 
 export function ForumLinkChips({ links }: { links: ForumLink[] | undefined }) {
     const styles = useForumStyles();
-    if (!links?.length) return null;
+    // A kind this build doesn't know (a newer node's, or "constructor", which a words table answers from Object.prototype) is not drawn.
+    const drawn = (links ?? []).filter((link) => isForumLinkKind(link.kind));
+    if (!drawn.length) return null;
     return (
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 }} testID="forum-link-chips">
-            {links.map((link, i) => (link.shown
+            {drawn.map((link, i) => (link.shown
                 ? (
                     <Pressable key={`${link.kind}:${link.id}`} accessibilityRole="button" testID={`forum-link-${link.kind}`} onPress={() => router.push(forumLinkHref(link) as never)}
                         style={styles.linkChip}>

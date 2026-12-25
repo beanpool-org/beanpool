@@ -21,7 +21,7 @@
  * modal: Tab stays inside it, and when the last one is put away focus goes back to where the member was.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { inviteAskNoticeHere, requestsClearedNotice, t } from '@beanpool/core';
+import { inviteAskNoticeHere, own, requestsClearedNotice, t } from '@beanpool/core';
 import { onSystemAnnouncement, onSocketOpen } from '../lib/sync';
 import { getUnseenNotices, markNoticesSeen, type KeptNotice } from '../lib/api';
 
@@ -103,10 +103,12 @@ const LEADING_EMOJI = /^\s*(\p{Extended_Pictographic}[\p{Extended_Pictographic}\
  * "ℹ️ 🛡️ ..."). The icons are shown but hidden from a screen reader, which would read out each emoji's name.
  */
 function titleParts(title: string, severity: string): { icon: string; words: string } {
-    const own = LEADING_EMOJI.exec(title);
-    const words = own ? title.slice(own[0].length) : '';
-    if (!own || !words) return { icon: ICONS[severity] ?? 'ℹ️ ', words: title };
-    return { icon: `${ICONS[severity] ?? ''}${own[1]} `, words };
+    const lead = LEADING_EMOJI.exec(title);
+    const words = lead ? title.slice(lead[0].length) : '';
+    // The severity is the node's word: own keys only, so "constructor" is no icon (never Object.prototype's function as text).
+    const icon = own(ICONS, severity);
+    if (!lead || !words) return { icon: icon ?? 'ℹ️ ', words: title };
+    return { icon: `${icon ?? ''}${lead[1]} `, words };
 }
 
 export interface SystemAlertsProps {

@@ -16,7 +16,7 @@ import {
     FEEDBACK_LIVE, BEANPOOL_WEBSITE_URL, GUIDE_SLUGS,
     beanPoolSheetEntries, findGuidePage, findGuideSection, findGuideVideo, guidePageBodyInEnglish,
     guidePageNewerInEnglish, isMachineDraft, manualSections, relatedPages,
-    searchGuide, sectionPages, splitBold, t, tn,
+    own, searchGuide, sectionPages, splitBold, t, tn,
     type GuidePage,
 } from '@beanpool/core';
 import { useGuide, useLearnVideos } from '../lib/guide';
@@ -170,7 +170,7 @@ export function MemberGuide({ onBack, onSuggest, feedbackLive = FEEDBACK_LIVE, i
                         <div className={label}>{t('How to use the app')}</div>
                         <div className={card}>
                             {manualSections(guide).map(s => (
-                                <Row key={s.id} icon={SECTION_ICONS[s.id] ?? '📄'} title={s.title} sub={s.summary} onClick={() => go({ kind: 'section', id: s.id })} />
+                                <Row key={s.id} icon={own(SECTION_ICONS, s.id) ?? '📄'} title={s.title} sub={s.summary} onClick={() => go({ kind: 'section', id: s.id })} />
                             ))}
                         </div>
 

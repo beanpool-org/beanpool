@@ -38,7 +38,7 @@ import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
 import { AskForMore } from '../../components/AskForMore';
@@ -190,6 +190,11 @@ export default function LedgerScreen() {
     // which is untrue for most. `balanceUnread`: that read failed, so the card says so, with Try again.
     const [balanceUnread, setBalanceUnread] = useState(false);
     const creditUnread = balanceState === NO_BALANCE || balanceState.lineKnown === false;
+    // The same, for every figure drawn from the standing: with none read, each is a dash (core standingFigure) and no level is
+    // claimed, never 0 and never Newcomer for a member who may be a Steward (re-walk of 26 Dec 2026, Also seen 1; the web too).
+    const standingUnread = creditUnread && !preview;
+    /** A figure from the standing, or the dash while it is unread. */
+    const fromStanding = (c: number): string => standingFigure(standingUnread ? null : c);
     // "What people who give credit see" (slice C6) is asked of the node only where credit lives: a community whose Beans are
     // live for this reader (never a preview, read-only or hidden: the worldwide community's are a preview, a node with Beans
     // off hides them), with no further profile read. The node still decides: it answers 404 anywhere else, and the card then
@@ -767,7 +772,7 @@ export default function LedgerScreen() {
     const tierIdx = level.index;
     // The credit line the member actually has (the node's floor), shown beside the level: a level, and a badge an owner
     // or admin gave above all, is recognition only and gives none (Marty, 12 Nov 2026: "tiers badge only").
-    const creditLine = Math.max(0, PROTOCOL_CONSTANTS.CREDIT_BASE_FLOOR - (balanceState.floor_c || 0));
+    const creditLine = creditLineOf(balanceState.floor_c) ?? 0;
     const tier = TIERS[tierIdx];
     const nextTier = TIERS[tierIdx + 1] || null;
     const ELDER_MIN = TIERS[TIERS.length - 1].min;
@@ -803,14 +808,14 @@ export default function LedgerScreen() {
     // ─── Levels Tab ──────────────────────────────────────────────────────────
     const renderTrustTab = () => {
         const sel = TIERS[selLevel];
-        const selReached = tierIdx >= selLevel;
-        const selCurrent = tierIdx === selLevel;
+        const selReached = !standingUnread && tierIdx >= selLevel;
+        const selCurrent = !standingUnread && tierIdx === selLevel;
         const selNeeded = Math.max(0, sel.min - ec);
         return (
         <View>
 
             {/* ── Standing hero ── */}
-            <View style={[styles.tierHero, { backgroundColor: tier.bg, borderColor: tier.border }]}>
+            <View style={[styles.tierHero, standingUnread ? { borderColor: colors.border.default } : { backgroundColor: tier.bg, borderColor: tier.border }]} testID="ledger-trust-card">
                 <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={t('How trust works')}
@@ -822,20 +827,20 @@ export default function LedgerScreen() {
                 </Pressable>
 
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-                    <TrustBadge level={levelKey} size={76} ring ringPct={journeyPct} />
+                    {!standingUnread && <TrustBadge level={levelKey} size={76} ring ringPct={journeyPct} />}
                     <View style={{ flex: 1 }}>
                         <Text style={styles.tierHeroLabel}>{t('YOUR TRUST LEVEL')}</Text>
-                        <Text style={[styles.tierHeroName, { color: tier.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t(TIER_WORDS[tier.name])}</Text>
-                        <Text style={styles.heroSub}>{tn(creditLine / 100, 'Level {level} of {levels} · credit line {n} Bean', 'Level {level} of {levels} · credit line {n} Beans', { n: formatHundredths(creditLine), level: tierIdx + 1, levels: TIERS.length })}</Text>
+                        <Text testID="ledger-level-name" style={[styles.tierHeroName, { color: standingUnread ? colors.text.muted : tier.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{standingUnread ? WALLET_NO_FIGURE : t(TIER_WORDS[tier.name])}</Text>
+                        <Text testID="ledger-level-line" style={styles.heroSub}>{tn(standingUnread ? Number.NaN : creditLine / 100, 'Level {level} of {levels} · credit line {n} Bean', 'Level {level} of {levels} · credit line {n} Beans', { n: fromStanding(creditLine), level: standingUnread ? WALLET_NO_FIGURE : tierIdx + 1, levels: TIERS.length })}</Text>
                     </View>
                 </View>
 
-                <View style={styles.heroProgressRow}>
+                {!standingUnread && <View style={styles.heroProgressRow}>
                     {nextTier
                         ? <Text style={styles.heroProgressText}>{richWords(tn(creditsToNext / 100, '**{n}** more trust to {emoji} {tier}', '**{n}** more trust to {emoji} {tier}', { n: formatHundredths(creditsToNext), emoji: nextTier.emoji, tier: t(TIER_WORDS[nextTier.name]) }), { fontWeight: '900', color: tier.color })}</Text>
                         : <Text style={[styles.heroProgressText, { color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg, fontWeight: '800' }]}>{t('✨ Highest level reached')}</Text>
                     }
-                </View>
+                </View>}
 
                 {/* Quick actions (in preview Send is the marker's action, as on the Wallet tab) */}
                 <View style={styles.perksRow}>
@@ -877,7 +882,8 @@ export default function LedgerScreen() {
             <Text style={styles.sectionLabel}>{t('ALL LEVELS')}</Text>
             <View style={styles.shelf}>
                 {TIERS.map((lvl, i: number) => {
-                    const reached = tierIdx >= i;
+                    // Unread: each level's threshold, and neither "You're here" nor "Reached" nor the dashed edge of one ahead.
+                    const reached = !standingUnread && tierIdx >= i;
                     const isSel = selLevel === i;
                     return (
                         <Pressable
@@ -885,13 +891,13 @@ export default function LedgerScreen() {
                             accessibilityRole="button"
                             accessibilityState={{ selected: isSel }}
                             onPress={() => setSelectedLevel(i)}
-                            style={[styles.shelfItem, !reached && !isSel && { borderColor: lvl.border, borderStyle: 'dashed' }, isSel && { borderColor: lvl.color, backgroundColor: lvl.bg }]}
+                            style={[styles.shelfItem, !reached && !isSel && !standingUnread && { borderColor: lvl.border, borderStyle: 'dashed' }, isSel && { borderColor: lvl.color, backgroundColor: lvl.bg }]}
                         >
-                            <TrustBadge level={LEVEL_KEYS[i]} size={46} ahead={!reached} />
+                            <TrustBadge level={LEVEL_KEYS[i]} size={46} ahead={!reached && !standingUnread} />
                             <Text style={[styles.shelfName, { color: lvl.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t(TIER_WORDS[lvl.name])}</Text>
                             {/* A quarter of the row: a longer language's words take a second line and shrink, never cut short. */}
                             <Text style={[styles.shelfState, { textAlign: 'center' }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                {tierIdx === i ? t("You're here") : reached ? t('Reached') : tn(lvl.min / 100, '{n} trust', '{n} trust', { n: formatHundredths(lvl.min) })}
+                                {!standingUnread && tierIdx === i ? t("You're here") : reached ? t('Reached') : tn(lvl.min / 100, '{n} trust', '{n} trust', { n: formatHundredths(lvl.min) })}
                             </Text>
                         </Pressable>
                     );
@@ -901,16 +907,16 @@ export default function LedgerScreen() {
             {/* ── Selected-level detail ── */}
             <View style={[styles.detailCard, { borderColor: sel.border }]}>
                 <View style={styles.detailHeader}>
-                    <TrustBadge level={LEVEL_KEYS[selLevel]} size={44} ahead={!selReached} />
+                    <TrustBadge level={LEVEL_KEYS[selLevel]} size={44} ahead={!selReached && !standingUnread} />
                     <View style={{ flex: 1 }}>
                         <Text style={[styles.detailName, { color: sel.color }]}>{t(TIER_WORDS[sel.name])}</Text>
                         <Text style={styles.shelfState}>{t('Level {level} of {levels}', { level: selLevel + 1, levels: TIERS.length })}</Text>
                     </View>
-                    <View style={[styles.detailStatePill, { borderColor: sel.border, borderStyle: selReached ? 'solid' : 'dashed', backgroundColor: sel.bg, flexShrink: 1 }]}>
+                    {!standingUnread && <View style={[styles.detailStatePill, { borderColor: sel.border, borderStyle: selReached ? 'solid' : 'dashed', backgroundColor: sel.bg, flexShrink: 1 }]}>
                         <Text style={[styles.detailStateText, { color: sel.color }]}>
                             {selCurrent ? t("You're here") : selReached ? t('Reached ✓') : selLevel === tierIdx + 1 ? t('Next level') : t('Up ahead')}
                         </Text>
-                    </View>
+                    </View>}
                 </View>
 
                 <Text style={styles.detailBlurb}>{selCurrent && selLevel === 0 && balanceState.floor_c < 0
@@ -934,7 +940,7 @@ export default function LedgerScreen() {
                     </View>
                     {selCurrent && (
                         <Text style={[styles.detailFloorVal, { color: sel.color }]}>
-                            {formatHundredths(creditLine)}
+                            {fromStanding(creditLine)}
                         </Text>
                     )}
                 </View>
@@ -946,7 +952,7 @@ export default function LedgerScreen() {
                     </View>
                 ))}
 
-                {!selReached && selNeeded > 0 && (
+                {!standingUnread && !selReached && selNeeded > 0 && (
                     <Text style={styles.detailNote}>{t('Reach {min} trust ({left} to go) from the real value you trade.', { min: formatHundredths(sel.min), left: formatHundredths(selNeeded) })}</Text>
                 )}
                 <Text style={styles.detailNote}>{preview
@@ -954,8 +960,8 @@ export default function LedgerScreen() {
                     : t("Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.")}</Text>
             </View>
 
-            {/* How to reach the next tier — leads with the highest-leverage lever */}
-            {nextTier && (
+            {/* How to reach the next tier — leads with the highest-leverage lever. Not while the standing is unread. */}
+            {nextTier && !standingUnread && (
                 <Pressable
                     style={styles.pathCard}
                     accessibilityRole="button"
@@ -996,9 +1002,10 @@ export default function LedgerScreen() {
             <Text style={styles.sectionLabel}>{t('WHAT BUILDS YOUR TRUST')}</Text>
             <View style={styles.achieveRow}>
                 {[
-                    { icon: '💰', label: t('VALUE TRADED'), big: formatHundredths(qualifiedValue), foot: tn(earned / 100, '+{n} trust', '+{n} trust', { n: formatHundredths(earned) }), pct: Math.min(1, qualifiedValue / valueForEarned(ELDER_MIN)), color: colors.brand.primary, trackBg: theme === 'dark' ? 'rgba(34,197,94,0.15)' : palette.green50 },
-                    { icon: '👥', label: t('PARTNERS'), big: formatNumber(uniquePartners), foot: t('diverse = faster'), pct: Math.min(1, uniquePartners / 20), color: palette.blue500, trackBg: theme === 'dark' ? 'rgba(59,130,246,0.15)' : palette.blue50 },
-                    { icon: '⭐', label: t('RATING'), big: reviewCount > 0 ? formatNumber(avgRating, 1) : '—', foot: reviewCount > 0 ? tn(reviewCount, '{n} review', '{n} reviews') : t('no reviews yet'), pct: reviewCount > 0 ? avgRating / 5 : 1, color: colors.market.need.fg, trackBg: theme === 'dark' ? 'rgba(249,115,22,0.15)' : palette.orange50 },
+                    // Unread: a dash for each figure and an empty bar; the feet that are figures or claims say nothing.
+                    { icon: '💰', label: t('VALUE TRADED'), big: fromStanding(qualifiedValue), foot: standingUnread ? WALLET_NO_FIGURE : tn(earned / 100, '+{n} trust', '+{n} trust', { n: formatHundredths(earned) }), pct: standingUnread ? 0 : Math.min(1, qualifiedValue / valueForEarned(ELDER_MIN)), color: colors.brand.primary, trackBg: theme === 'dark' ? 'rgba(34,197,94,0.15)' : palette.green50 },
+                    { icon: '👥', label: t('PARTNERS'), big: standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners), foot: t('diverse = faster'), pct: standingUnread ? 0 : Math.min(1, uniquePartners / 20), color: palette.blue500, trackBg: theme === 'dark' ? 'rgba(59,130,246,0.15)' : palette.blue50 },
+                    { icon: '⭐', label: t('RATING'), big: !standingUnread && reviewCount > 0 ? formatNumber(avgRating, 1) : '—', foot: standingUnread ? WALLET_NO_FIGURE : reviewCount > 0 ? tn(reviewCount, '{n} review', '{n} reviews') : t('no reviews yet'), pct: standingUnread ? 0 : reviewCount > 0 ? avgRating / 5 : 1, color: colors.market.need.fg, trackBg: theme === 'dark' ? 'rgba(249,115,22,0.15)' : palette.orange50 },
                 ].map(a => (
                     <Pressable
                         key={a.icon}
@@ -1082,14 +1089,14 @@ export default function LedgerScreen() {
                     <View style={styles.walletMetricRow}>
                         <Pressable style={styles.walletMetric} accessibilityRole="button" onPress={() => setShowCommonsInfo(true)}>
                             <MaterialCommunityIcons name="sprout" size={14} color={theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg} />
-                            <CurrencyDisplay asView style={[styles.walletMetricVal, { color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg }]} amount={formatHundredths(balanceState.commons_c)} />
+                            <CurrencyDisplay asView style={[styles.walletMetricVal, { color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg }]} amount={fromStanding(balanceState.commons_c)} />
                             <Text style={styles.walletMetricLabel}>{t('COMMONS ⓘ')}</Text>
                         </Pressable>
                         <View style={styles.walletMetricDivider} />
                         <View style={styles.walletMetric}>
                             <MaterialCommunityIcons name="scale-balance" size={14} color={colors.text.secondary} />
                             {/* One name everywhere (credit bar R4): the card's "credit line", as a figure: 500, not −500. */}
-                            <Text style={styles.walletMetricVal}>{formatHundredths(creditLine)}</Text>
+                            <Text testID="ledger-metric-credit-line" style={styles.walletMetricVal}>{fromStanding(creditLine)}</Text>
                             <Text style={styles.walletMetricLabel}>{t('CREDIT LINE')}</Text>
                         </View>
                         {escrowTotal > 0 && (
@@ -1531,7 +1538,7 @@ export default function LedgerScreen() {
 
             </View>
             <BalanceInfoModal isOpen={showBalanceInfo} onClose={() => setShowBalanceInfo(false)} />
-            <CommonsInfoModal isOpen={showCommonsInfo} onClose={() => setShowCommonsInfo(false)} commonsBalance={balanceState.commons_c} />
+            <CommonsInfoModal isOpen={showCommonsInfo} onClose={() => setShowCommonsInfo(false)} commonsBalance={standingUnread ? undefined : balanceState.commons_c} />
             <CirculationInfoModal isOpen={showCirculationInfo} onClose={() => setShowCirculationInfo(false)} />
             <TrustInfoModal isOpen={showTrustInfo} onClose={() => setShowTrustInfo(false)} initialTab={trustInfoTab} />
             <CreditSheet

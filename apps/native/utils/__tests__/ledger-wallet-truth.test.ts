@@ -343,6 +343,28 @@ describe('no balance read is never 0 Beans on the phone either (owed web walk, 2
     }
 });
 
+describe('an unread standing is never 0 and never a level on the phone either (re-walk of 26 Dec 2026, Also seen 1)', () => {
+    // The web read "Level 1 of 4 · credit line 0 Beans · 200 more trust" and "Credit line 0", "Commons Pool 0" offline; the
+    // phone drew its Levels and its Wallet strip from a stand-in of zeros the same way. [read] → what each figure reads.
+    for (const fails of [true, false]) {
+        it(fails ? 'its read failed: every figure a dash, no level claimed' : 'read: the node\'s figures and level', async () => {
+            node.balanceFails = fails;
+            await render();
+            const of = (id: string) => byTestId(id)?.textContent ?? null;
+            expect(of('ledger-level-name'), 'the level').toBe(fails ? '—' : 'Newcomer');
+            expect(of('ledger-level-line'), 'its line').toBe(fails ? 'Level — of 4 · credit line — Beans' : 'Level 1 of 4 · credit line 150 Beans');
+            expect(text().includes("You're here"), '"You\'re here"').toBe(!fails);
+            expect(/more trust to/.test(text()), '"more trust to" the next level').toBe(!fails);
+            expect(text().includes('🚀 Reach'), 'the next level card').toBe(!fails);
+            expect(/to go\) from the real value/.test(text()), '"Reach … (… to go)"').toBe(false);
+            if (fails) expect(of('ledger-trust-card') ?? '').not.toMatch(/Newcomer|credit line \d|\b0 Beans/);
+            await click(byTestId('ledger-wallet-tab'), 'Wallet');
+            expect(of('ledger-metric-credit-line'), 'the Credit line on the Wallet strip').toBe(fails ? '—' : '150');
+            expect(text().includes('12.50'), 'the Commons figure').toBe(!fails);
+        });
+    }
+});
+
 describe('a received row reads what arrived on the phone too (owed web walk, 25 Dec 2026, Also seen 3)', () => {
     it('a "+1 trust payout" that brought 0.99 reads +0.99 with its fee in small words; a send reads what left', async () => {
         const PAYOUT = { id: 'payout', type: 'credit', peer_pubkey: 'escrow_deal-1', peer: 'Held in trust', amount_c: 100, fee_c: 1, memo: 'trust payout', timestamp: '2026-12-25T01:18:00.000Z' };

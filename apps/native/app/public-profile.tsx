@@ -1061,8 +1061,9 @@ export default function PublicProfileScreen() {
         );
     }
 
-    // A key nobody has answered for, whose read got no answer: only Try again, and the key. No avatar or name line ("?'s
-    // avatar"), no Message, "+ Add friend" or Block: the phone can't know yet whether anyone is there.
+    // A key nobody has answered for, whose read got no answer: only Try again, and the key (and the name the door that opened
+    // it passed, as before). No avatar ("?'s avatar"), no Message, "+ Add friend" or Block: the phone can't know yet whether
+    // anyone is there.
     if (!keyKnown && !!pubKeyStr && pubKeyStr !== HIDDEN_AUTHOR && trustMissed?.kind === 'failed') {
         return (
             <SafeAreaView style={styles.container}>
@@ -1077,6 +1078,7 @@ export default function PublicProfileScreen() {
                     </Pressable>
                 </View>
                 <View style={{ margin: 16 }} testID="profile-key-unread">
+                    {!!passedName && <Text style={[styles.callsignText, { textAlign: 'center', marginBottom: 12 }]} numberOfLines={1}>{passedName}</Text>}
                     <ReadFailed onRetry={() => setReads((n) => n + 1)} testID="profile-read-failed" />
                     <Text style={[styles.pubkeyText, { marginTop: 4, alignSelf: 'center' }]}>{pubKeyStr.slice(0, 16)}...</Text>
                 </View>
@@ -2025,8 +2027,9 @@ export default function PublicProfileScreen() {
                                 )}
                             </View>
                         )}
-                        {/* Not for someone already blocked: their row offers Unblock, and this would promise a block and a report that never happen. */}
-                        {!isSelf && !isBlocked && (
+                        {/* Not for someone already blocked: their row offers Unblock, and this would promise a block and a report that never happen.
+                            Nor for a key nobody has answered for yet (keyKnown), as with the header's Block. */}
+                        {!isSelf && !isBlocked && keyKnown && (
                             <View style={{ marginHorizontal: 16, marginTop: 24, marginBottom: 32 }}>
                                 <Pressable
                                     accessibilityRole="button"

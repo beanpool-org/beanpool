@@ -129,7 +129,9 @@ describe('PublicProfilePage: an enterprise key opens the enterprise page', () =>
         profileReads();
         vi.spyOn(api, 'getMemberProfile').mockRejectedValue(new Error('offline'));
         const onOpenTreasury = profilePage(KOFI);
-        await waitFor(() => expect(screen.getByRole('button', { name: /Block user/ })).toBeTruthy());
+        // It says it couldn't read, with Try again; nothing person-shaped (Block) for a key nobody answered for (walk of 26 Dec).
+        await waitFor(() => expect(screen.getByTestId('profile-read-failed')).toBeTruthy());
+        expect(screen.queryByRole('button', { name: /Block user/ })).toBeNull();
         expect(onOpenTreasury).not.toHaveBeenCalled();
     });
 });

@@ -234,13 +234,16 @@ describe('a failed read is not an empty list, on the web (B4)', () => {
     });
 
     // Walk of 25 Dec, row D (the phone's twin): a key nobody has is never a believable member. The node's own 404 or 403
-    // for another member's profile, and no answer: [the way, the tick and Message / + Add friend shown].
+    // for another member's profile, and no answer: [the way, the tick and Message / + Add friend shown]. Walk of 26 Dec,
+    // "Also seen" 3: until the node has answered with someone, nothing person-shaped is offered, so the 403 and no-answer
+    // rows (true before) now draw neither: the web holds no card of its own to know the key by.
     it.each([
         { way: 'the node\'s own 404 (Member not found)', reject: nodeSays(404, 'Member not found'), member: false },
-        { way: 'the node\'s own refusal (403)', reject: nodeSays(403, 'This is for members of this community'), member: true },
-        { way: 'unreachable', reject: unreachable, member: true },
+        { way: 'the node\'s own refusal (403)', reject: nodeSays(403, 'This is for members of this community'), member: false },
+        { way: 'unreachable', reject: unreachable, member: false },
+        { way: 'answered', reject: null, member: true },
     ])('another member\'s profile, $way: the tick and Message shown = $member', async ({ reject, member }) => {
-        vi.mocked(api.getMemberProfile).mockImplementation(reject);
+        if (reject) vi.mocked(api.getMemberProfile).mockImplementation(reject);
         render(<PublicProfilePage identity={me} pubkey={PEER} onBack={() => {}} onMessage={() => {}} onNavigatePost={() => {}} />);
         await waitFor(() => expect(document.querySelector('.animate-spin')).toBeNull());
         await waitFor(() => expect(screen.queryByText('Loading...')).toBeNull());

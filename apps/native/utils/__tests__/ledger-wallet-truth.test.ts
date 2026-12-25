@@ -154,7 +154,11 @@ const FAILED_LIST = "Couldn't load your transactions.";
 // 'rows, node missed first|after': the phone's copy has the row, and the node then gave no answer (db.ts getTransactions'
 // onNodeMissed), told before the copy's rows land or after (walk of 25 Dec, row E).
 type Answer = 'rows' | 'none' | 'fails' | 'waits' | 'rows, node missed first' | 'rows, node missed after';
-const node = vi.hoisted(() => ({ list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null, thrown: null as unknown }));
+const node = vi.hoisted(() => ({
+    list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null, thrown: null as unknown,
+    // After a lost answer: each read of the node's Ledger in turn (rows, or null for no answer); none left = still reading.
+    ledger: [] as Array<unknown[] | null>, ledgerReads: 0, copyIds: [] as string[],
+}));
 
 let host: HTMLDivElement;
 let root: Root;
@@ -170,6 +174,9 @@ beforeEach(() => {
     node.sends = [];
     node.refuse = null;
     node.thrown = null;
+    node.ledger = [];
+    node.ledgerReads = 0;
+    node.copyIds = [];
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, showcase: false }, checkedAt: new Date().toISOString() } }));
@@ -194,6 +201,11 @@ beforeEach(() => {
             return node.refuse ? Promise.reject(new Error(node.refuse)) : Promise.resolve({ success: true });
         }
         if (name === 'signedGet' && args[0] === '/api/credit/gift') return Promise.resolve(new Response('{}', { status: 404 }));
+        if (name === 'sentTransactionIds') return Promise.resolve(node.copyIds);
+        if (name === 'readNodeTransactions') {
+            node.ledgerReads++;
+            return node.ledger.length ? Promise.resolve(node.ledger.shift()) : new Promise(() => {});
+        }
         return undefined;
     };
 });
@@ -354,5 +366,85 @@ describe('a received row reads what arrived on the phone too (owed web walk, 25 
         expect(text()).not.toMatch(/\+1(?![\d.,])/);
         expect(text()).toContain('-0.50');
         expect(Array.from(host.querySelectorAll('[data-testid="ledger-row-fee"]')).map((n) => n.textContent)).toEqual(['0.01 fee to the Commons']);
+    });
+});
+
+describe('Send after "may have gone through": the form waits for the Ledger (walk of 26 Dec 2026, "Also seen" 2)', () => {
+    const ME = me.identity.publicKey;
+    const LOST = new Error('Network request failed');
+    const NOT_THERE = 'Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.';
+    const sentRow = (o: Record<string, unknown> = {}) => ({ id: 'sent-1', from_pubkey: ME, to_pubkey: 'mia-key', amount_c: 2000, timestamp: new Date().toISOString(), ...o });
+    const amount = () => (byLabel('Amount to send') as HTMLInputElement | null)?.value;
+    const confirm = () => byTestId('send-confirm');
+    async function sendTwentyLost() {
+        node.thrown = LOST;
+        await openWallet();
+        await click(byLabel('Send Beans'), 'Send Beans');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Select recipient...')), 'Select recipient');
+        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
+        await type(byLabel('Amount to send'), '20');
+        await click(confirm(), 'Confirm');
+        expect(node.sends).toHaveLength(1);
+        node.thrown = null;
+    }
+    /** A tap on Confirm: whether it sent a second payment. */
+    async function tapConfirm(): Promise<boolean> {
+        const before = node.sends.length;
+        await act(async () => { (confirm() as HTMLElement).click(); });
+        await settle(4);
+        return node.sends.length > before;
+    }
+
+    // [the node's Ledger read(s), the rows the copy held at the press] → what the form does.
+    type Want = { sentLine: boolean; notThere: boolean; held: boolean; checkAgain: boolean; amountKept: boolean; secondTapPays: boolean };
+    const ROWS: Array<[string, Array<unknown[] | null>, string[], Want]> = [
+        ['the Ledger shows it', [[sentRow()]], [], { sentLine: true, notThere: false, held: false, checkAgain: false, amountKept: false, secondTapPays: false }],
+        ["a read that answered doesn't show it", [[]], [], { sentLine: false, notThere: true, held: false, checkAgain: false, amountKept: true, secondTapPays: true }],
+        ['the only such row is one the copy held before the press', [[sentRow()]], ['sent-1'], { sentLine: false, notThere: true, held: false, checkAgain: false, amountKept: true, secondTapPays: true }],
+        ['no answer', [null], [], { sentLine: false, notThere: false, held: true, checkAgain: true, amountKept: true, secondTapPays: false }],
+        ['still reading', [], [], { sentLine: false, notThere: false, held: true, checkAgain: false, amountKept: true, secondTapPays: false }],
+    ];
+    for (const [name, ledger, copyIds, want] of ROWS) {
+        it(name, async () => {
+            node.ledger = [...ledger];
+            node.copyIds = copyIds;
+            await sendTwentyLost();
+            expect(node.ledgerReads, 'the Ledger was read again').toBe(1);
+            expect(byTestId('send-ok')?.textContent === '✓ Sent 20 Beans to Mia', 'the Sent line').toBe(want.sentLine);
+            expect(text().includes(NOT_THERE), 'not there').toBe(want.notThere);
+            expect(!!byTestId('send-held'), 'held').toBe(want.held);
+            if (want.held) {
+                expect(byTestId('send-held')?.textContent).toContain(PAY_UNANSWERED);
+                expect(!!byTestId('send-held-checking'), 'Checking your Ledger…').toBe(!want.checkAgain);
+            }
+            expect(!!byTestId('send-held-check-again'), 'Check again').toBe(want.checkAgain);
+            expect(amount() === '20', 'the amount typed').toBe(want.amountKept);
+            // Never the plain line's "try again", and never the platform's words.
+            expect(text()).not.toContain("Couldn't reach your community. Check your connection and try again.");
+            expect(text()).not.toContain('Network request failed');
+            if (!want.sentLine) expect(await tapConfirm(), 'a second tap pays').toBe(want.secondTapPays);
+        });
+    }
+
+    it('no answer, then Check again: the Ledger shows it, so it says Sent and the form clears', async () => {
+        node.ledger = [null];
+        await sendTwentyLost();
+        expect(await tapConfirm()).toBe(false);
+        node.ledger = [[sentRow()]];
+        await click(byTestId('send-held-check-again'), 'Check again');
+        expect(node.ledgerReads).toBe(2);
+        expect(byTestId('send-ok')?.textContent).toBe('✓ Sent 20 Beans to Mia');
+        expect(byTestId('send-held')).toBeNull();
+        expect(node.sends).toHaveLength(1);
+    });
+
+    it('closed and opened again while held: the amount, the lost-answer line and the off button are all still there', async () => {
+        await sendTwentyLost();
+        await click(byLabel('Cancel'), 'Cancel');
+        expect(byTestId('send-held')).toBeNull();
+        await click(byLabel('Send Beans'), 'Send Beans');
+        expect(byTestId('send-held')?.textContent).toContain(PAY_UNANSWERED);
+        expect(amount()).toBe('20');
+        expect(await tapConfirm()).toBe(false);
     });
 });

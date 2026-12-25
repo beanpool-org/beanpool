@@ -92,10 +92,6 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     const [nobodyHere, setNobodyHere] = useState(false);
     const [tries, setTries] = useState(0);
     const anyFailed = !loading && Object.values(failed).some(Boolean);
-    // Someone is known to be behind this key: yourself, or the node's answer for it. Until then nothing person-shaped is
-    // offered, no tick, no Message, "+ Add friend", Report or Block (the phone's twin, walk of 26 Dec "Also seen" 3: a
-    // random key read offline offered Message and "+ Add friend" under "Couldn't reach your community").
-    const keyKnown = isSelf || !!profile;
 
     const [balanceInfo, setBalanceInfo] = useState<BalanceInfo | null>(null);
     const [given, setGiven] = useState<Rating[]>([]);
@@ -115,6 +111,10 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     const [vouchSuccess, setVouchSuccess] = useState<string | null>(null);
 
     const isSelf = pubkey === identity.publicKey;
+    // Someone is known to be behind this key: yourself, or the node's answer for it. Until then nothing person-shaped is
+    // offered, no tick, no Message, "+ Add friend", Report or Block (the phone's twin, walk of 26 Dec "Also seen" 3: a
+    // random key read offline offered Message and "+ Add friend" under "Couldn't reach your community").
+    const keyKnown = isSelf || !!profile;
     // The key whose profile has answered and is no enterprise's (or couldn't be read): until then nothing of a member's
     // profile is drawn, since the key may be an enterprise's (onOpenTreasury). The member's own is never one.
     const [kindFor, setKindFor] = useState<string | null>(null);

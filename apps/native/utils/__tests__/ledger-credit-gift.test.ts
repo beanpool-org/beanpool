@@ -161,6 +161,9 @@ const node = vi.hoisted(() => ({
     gifts: [] as unknown[][],
     refuse: null as string | null,
     offerReads: 0,
+    // A gift whose answer is lost (thrown), and the offer reads after it, in turn (null: no answer; none left: the node's offer).
+    thrown: null as unknown,
+    after: [] as Array<any | 'waits'>,
 }));
 
 let host: HTMLDivElement;
@@ -178,6 +181,8 @@ beforeEach(() => {
     node.gifts = [];
     node.refuse = null;
     node.offerReads = 0;
+    node.thrown = null;
+    node.after = [];
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, showcase: false }, checkedAt: new Date().toISOString() } }));
@@ -191,10 +196,16 @@ beforeEach(() => {
         if (name === 'refreshBalanceFromServer') return Promise.resolve(null);
         if (name === 'signedGet' && args[0] === '/api/credit/gift') {
             node.offerReads++;
+            if (node.thrown === 'done' && node.after.length) {
+                const next = node.after.shift();
+                if (next === 'waits') return new Promise(() => {});
+                return Promise.resolve(next ? new Response(JSON.stringify(next), { status: 200 }) : new Response('{}', { status: 404 }));
+            }
             return Promise.resolve(node.offer ? new Response(JSON.stringify(node.offer), { status: 200 }) : new Response('{}', { status: 404 }));
         }
         if (name === 'signedRequest' && args[0] === '/api/credit/gift') {
             node.gifts.push(args);
+            if (node.thrown && node.thrown !== 'done') { const e = node.thrown; node.thrown = 'done'; return Promise.reject(e); }
             return node.refuse ? Promise.reject(new Error(node.refuse)) : Promise.resolve({ amount: (args[1] as any).amount_c, room: 5000, canGive: 5000 });
         }
         return undefined;
@@ -357,4 +368,45 @@ describe('the Credit line tab beside Beans on Send (G1)', () => {
         await click(byTestId('send-kind-credit'), 'Credit line');
         expect(byTestId('credit-gift-words')?.getAttribute('data-lines')).toBeNull();
     });
+});
+
+describe('a gift after "may have gone through": the form waits for the node (walk of 26 Dec 2026, "Also seen" 2)', () => {
+    const NOT_THERE = 'Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.';
+    const LOST_LINE = 'Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.';
+    const amount = () => (byLabel('Credit line to give') as HTMLInputElement | null)?.value;
+    async function giveFiftyLost() {
+        node.thrown = new Error('Network request failed');
+        await openSend();
+        await click(byTestId('send-kind-credit'), 'Credit line');
+        await pickMia();
+        await type(byLabel('Credit line to give'), '50');
+        await click(buttonSaying('Give credit line'), 'Give credit line');
+        expect(node.gifts).toHaveLength(1);
+    }
+    async function tapGive(): Promise<boolean> {
+        const before = node.gifts.length;
+        await act(async () => { (byTestId('send-confirm') as HTMLElement).click(); });
+        await settle(4);
+        return node.gifts.length > before;
+    }
+    // The room was 100 Beans (10000) at the press; a gift of 50 (5000).
+    const ROWS: Array<[string, Array<any | 'waits'>, { given: boolean; notThere: boolean; held: boolean; checkAgain: boolean; secondTapGives: boolean }]> = [
+        ['the line someone gave them fell by the gift: it went', [{ offered: true, max: 10000, room: 5000, canGive: 5000, why: null }], { given: true, notThere: false, held: false, checkAgain: false, secondTapGives: false }],
+        ["a read that answered shows it as it was: it didn't go", [{ offered: true, max: 10000, room: 10000, canGive: 10000, why: null }], { given: false, notThere: true, held: false, checkAgain: false, secondTapGives: true }],
+        ['no answer', [null], { given: false, notThere: false, held: true, checkAgain: true, secondTapGives: false }],
+        ['still reading', ['waits'], { given: false, notThere: false, held: true, checkAgain: false, secondTapGives: false }],
+    ];
+    for (const [name, after, want] of ROWS) {
+        it(name, async () => {
+            node.after = [...after];
+            await giveFiftyLost();
+            expect(text().includes('✓ Given!'), '✓ Given!').toBe(want.given);
+            expect(text().includes(NOT_THERE), 'not there').toBe(want.notThere);
+            expect(!!byTestId('send-held'), 'held').toBe(want.held);
+            if (want.held) expect(byTestId('send-held')?.textContent).toContain(LOST_LINE);
+            expect(!!byTestId('send-held-check-again'), 'Check again').toBe(want.checkAgain);
+            expect(amount() === '50', 'the amount typed').toBe(!want.given);
+            if (!want.given) expect(await tapGive(), 'a second tap gives').toBe(want.secondTapGives);
+        });
+    }
 });

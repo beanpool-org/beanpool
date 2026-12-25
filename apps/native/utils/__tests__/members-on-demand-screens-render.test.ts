@@ -327,7 +327,7 @@ import { meetingTips } from '../market-global';
 import { MyDealsSheet } from '../../components/MyDealsSheet';
 import { InvitePeopleSheet } from '../../components/InvitePeopleSheet';
 import { splitRosterKeys } from '../../components/GroupChatView';
-import { LOCAL_COMMUNITY_LINES } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, personAccountSql } from '@beanpool/core';
 import { forgetRecentLookups } from '../members-lookup';
 import { contactsRecordChanged, contactsSyncStoreKey, emptySyncState } from '../contacts-store';
 
@@ -627,7 +627,9 @@ for (const scheme of ['light', 'dark'] as const) {
                 community.membersOnDemand = false;
                 await holdCard(ROSA, 'Rosa');
                 // The phone's copy of the profile (one storage read) beats the whole-members read (review of #1899, NB-A 1).
-                const open = holdReads(/SELECT \* FROM members WHERE public_key NOT LIKE/);
+                // Held by its statement, which reads core's one rule for who is a person (personAccountSql, the phone's copy
+                // has no treasury column), never by a copy of the rule's words.
+                const open = holdReads(new RegExp(`SELECT \\* FROM members WHERE ${personAccountSql('public_key', null).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
                 await render(createElement(PeopleScreen));
                 expect(text()).not.toMatch(/members on this node/);
                 expect(text()).toContain('Tap + Add to follow as a friend.');

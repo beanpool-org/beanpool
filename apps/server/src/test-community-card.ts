@@ -43,6 +43,7 @@ process.env.DIRECTORY_REGISTRY_URL = 'http://127.0.0.1:1/directory-register';
 const ADMIN_PASSWORD = 'CommunityCardAdmin123!';
 
 import crypto from 'node:crypto';
+import { personAccountSql } from '@beanpool/core';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost, setSignedForHost } from './signed-request-test-helper.js';
 
 let BASE = '';
@@ -132,9 +133,9 @@ async function main(): Promise<void> {
     createPost('offer', 'tools', 'Sentinel ladder to lend', 'Sentinel ladder, described', 5, 'fixed', alice.pk, PLACE.lat, PLACE.lng, undefined, false, undefined, false, {});
     const outsider = newId();
     const members = [alice, bob, carol];
-    // The people the directory lists: never the system account or a treasury (sweep A8), so the card says what Home says.
-    const memberCount = (db.prepare(`SELECT COUNT(*) AS c FROM members WHERE status != 'pruned' AND public_key != 'SYSTEM'
-        AND NOT coalesce(is_treasury, 0) AND substr(public_key, 1, 7) != 'escrow_' AND substr(public_key, 1, 8) != 'project_'`).get() as { c: number }).c;
+    // The people the directory lists, by the one rule (core personAccountSql): never the system account, a treasury, an
+    // escrow or a project (sweep A8), so the card says what Home says.
+    const memberCount = (db.prepare(`SELECT COUNT(*) AS c FROM members WHERE status != 'pruned' AND ${personAccountSql()}`).get() as { c: number }).c;
 
     updateLocalConfig({ communityName: NAME, contactEmail: 'sentinel-owner@example.invalid' } as any);
     updateNodeConfig({

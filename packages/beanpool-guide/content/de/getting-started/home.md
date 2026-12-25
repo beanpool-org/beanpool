@@ -60,7 +60,7 @@ Auf dem Smartphone und in der Web-App ist deine Startseite eine Liste von Karten
 - Wenn du vor dieser Änderung bereits Karten verschoben oder ausgeblendet hattest, behält deine Startseite deine Reihenfolge bei, ohne die ausgeblendeten Karten. Wenn nicht, siehst du die Liste oben.
 - **Etwas Lokales lernen** kommt einmal auf eine Startseite, die du angeordnet hast, bevor es die Karte gab: Sie erscheint nach deinen eigenen Karten, mit **Auf der Startseite behalten**. Tippe auf **Auf der Startseite behalten**, um sie dort zu behalten, oder entferne oder verschiebe sie wie jede Karte. So oder so kommt sie nie von selbst zurück; **Karte hinzufügen** bringt sie zurück.
 
-## Save a search from the Market
+## Eine Suche aus dem Markt speichern
 
 Solange Suchbegriffe in der Suche des Markts stehen, zeigt eine Schaltfläche darunter **Diese Suche auf der Startseite speichern**. Sie öffnet die Startseite mit einer gespeicherten Suche, die zum Hinzufügen bereitsteht: deine Suchbegriffe, **Angebote** oder **Gesuche**, falls du nur nach einem von beiden gesucht hast, die ausgewählte Kategorie und der gewählte Radius (die nächstgelegene Option aus 1, 2, 5, 10 oder 25 km, die den Bereich abdeckt). Ändere beliebig Angaben und tippe dann auf **Zur Startseite hinzufügen**: Die Karte wandert nach ganz oben. Sie zeigt die neuesten passenden Einträge zuerst; in der weltweiten Community die nächstgelegenen zuerst, genau wie ihr Markt. Befindet sich dieselbe Suche bereits auf der Startseite oder hast du bereits fünf, weist die Startseite darauf hin und fügt nichts hinzu. Unter **Veranstaltungen** und **Umfragen** gibt es keine Schaltfläche: Eine gespeicherte Suche sucht nach Angeboten und Gesuchen.
 

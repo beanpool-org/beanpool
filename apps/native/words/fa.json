@@ -905,7 +905,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "شما دریافت‌کننده هستید. شرایط را دقیقاً طبق توافق انجام دهید، سپس از پرداخت‌کننده بخواهید اعتبار را آزاد کند. مبلغ خالص را منهای ۱.۵٪ کارمزد {owned} دریافت خواهید کرد (برای توازن صندوق مشترک کسر می‌شود).",
   "(100% community owned)": "(۱۰۰٪ متعلق به جامعه)",
   "Note: If this post is still visible here, you have not yet received your credits.": "نکته: اگر این پست هنوز اینجا قابل مشاهده است، هنوز اعتبار خود را دریافت نکرده‌اید.",
-  "Failed to start chat.": "شروع چت ناموفق بود.",
   "💬 Message {name}": "💬 پیام به {name}",
   "Cancels the transaction and returns the post to the market": "معامله را لغو می‌کند و پست را به بازار برمی‌گرداند",
   "Cancel Transaction": "لغو معامله",

@@ -57,6 +57,10 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
     const [saving, setSaving] = useState(false);
     const [listError, setListError] = useState<string | null>(null);
     const [formError, setFormError] = useState<string | null>(null);
+    // A Make main or Remove under way (its channel), and a change the community didn't take, said on that channel's card
+    // where the member tapped, not at the top of the page (sweep B22).
+    const [busy, setBusy] = useState<{ id: string; what: 'main' | 'remove' } | null>(null);
+    const [cardError, setCardError] = useState<{ id: string; text: string } | null>(null);
 
     // Add channel form state
     const [adding, setAdding] = useState(false);
@@ -131,6 +135,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
     const handlePatch = async (id: string, body: Record<string, unknown>, optimistic?: Partial<MemberCreatorChannel>) => {
         if (!identity) return;
         const prev = channelsRef.current.find(c => c.id === id);
+        setCardError(null);
         if (optimistic) {
             setChannels(cs => cs.map(c => (c.id === id ? { ...c, ...optimistic } : c)));
         }
@@ -148,7 +153,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                     return restored;
                 }));
             }
-            setListError(e?.message || t('Could not save that change.'));
+            setCardError({ id, text: e?.message || t('Could not save that change.') });
         }
     };
 
@@ -164,7 +169,15 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [crossPostPrompt, channelToRemove]);
 
-    const handleSetPrimary = (id: string) => handlePatch(id, { isPrimaryVideo: true });
+    const handleSetPrimary = async (id: string) => {
+        if (busy) return;
+        setBusy({ id, what: 'main' });
+        try {
+            await handlePatch(id, { isPrimaryVideo: true });
+        } finally {
+            setBusy(null);
+        }
+    };
 
     const handleChangeCategory = (id: string, next: Category) => {
         setEditingId(null);
@@ -173,15 +186,19 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
     };
 
     const confirmRemoveChannel = async () => {
-        if (!channelToRemove) return;
+        if (!channelToRemove || busy) return;
         const channel = channelToRemove;
         setChannelToRemove(null);
+        setBusy({ id: channel.id, what: 'remove' });
+        setCardError(null);
 
         try {
             await deleteMemberChannel(channel.id);
             await load();
         } catch (e: any) {
-            setListError(e?.message || t('Could not remove that channel.'));
+            setCardError({ id: channel.id, text: e?.message || t('Could not remove that channel.') });
+        } finally {
+            setBusy(null);
         }
     };
 
@@ -245,16 +262,10 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                             <h3 className="text-base sm:text-lg font-bold text-nature-900 dark:text-white mb-2">
                                 {t('Already posting your work somewhere?')}
                             </h3>
-                            <p className="text-xs sm:text-sm text-nature-600 dark:text-nature-400 max-w-md mx-auto leading-relaxed mb-6">
+                            {/* No button of its own: "+ Add a channel" under it is the page's one (sweep W21), as on the phone. */}
+                            <p className="text-xs sm:text-sm text-nature-600 dark:text-nature-400 max-w-md mx-auto leading-relaxed m-0">
                                 {t("Add it here so your neighbours can find it — and trade with you. You won't have to post twice.")}
                             </p>
-                            <button
-                                type="button"
-                                onClick={() => { setAdding(true); setFormError(null); }}
-                                className="px-5 py-2.5 rounded-xl font-bold text-sm bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on cursor-pointer shadow-sm transition-transform active:scale-95"
-                            >
-                                {t('+ Add a channel')}
-                            </button>
                         </div>
                     )}
 
@@ -378,21 +389,30 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                                         {VIDEO_PLATFORMS.includes(channel.platform) && !channel.isPrimaryVideo && videoChannels.length > 1 && (
                                             <button
                                                 type="button"
-                                                onClick={() => handleSetPrimary(channel.id)}
-                                                className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-800 text-nature-700 dark:text-nature-200 hover:bg-nature-100 dark:hover:bg-nature-700 cursor-pointer transition-colors"
+                                                onClick={() => void handleSetPrimary(channel.id)}
+                                                disabled={busy !== null}
+                                                aria-busy={busy?.id === channel.id && busy.what === 'main'}
+                                                className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border border-nature-200 dark:border-nature-700 bg-nature-50 dark:bg-nature-800 text-nature-700 dark:text-nature-200 hover:bg-nature-100 dark:hover:bg-nature-700 cursor-pointer transition-colors disabled:opacity-50"
                                             >
-                                                {t('Make main')}
+                                                {busy?.id === channel.id && busy.what === 'main' ? t('Saving…') : t('Make main')}
                                             </button>
                                         )}
 
                                         <button
                                             type="button"
                                             onClick={() => setChannelToRemove(channel)}
-                                            className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/30 bg-transparent border-none cursor-pointer transition-colors ml-auto"
+                                            disabled={busy !== null}
+                                            aria-busy={busy?.id === channel.id && busy.what === 'remove'}
+                                            className="px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold text-red-600 dark:text-red-300 hover:bg-red-50 dark:hover:bg-red-950/30 bg-transparent border-none cursor-pointer transition-colors ml-auto disabled:opacity-50"
                                         >
-                                            {t('Remove')}
+                                            {busy?.id === channel.id && busy.what === 'remove' ? t('Removing…') : t('Remove')}
                                         </button>
                                     </div>
+                                    {cardError?.id === channel.id && (
+                                        <p role="alert" data-testid="channel-card-error" className="m-0 mt-2 text-xs sm:text-sm font-semibold text-bp-ink-danger break-words">
+                                            {cardError.text}
+                                        </p>
+                                    )}
                                 </div>
                             );
                         })}
@@ -545,7 +565,8 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                                     await handleSetPrimary(crossPostPrompt.newChannel.id);
                                     setCrossPostPrompt(null);
                                 }}
-                                className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on cursor-pointer"
+                                disabled={busy !== null}
+                                className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on cursor-pointer disabled:opacity-50"
                             >
                                 {crossPostPrompt.newChannel.supportsAutolist
                                     ? t('{platform} (updates itself)', { platform: platformName(crossPostPrompt.newChannel.platform) })
@@ -557,7 +578,8 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                                     await handleSetPrimary(crossPostPrompt.rivalChannel.id);
                                     setCrossPostPrompt(null);
                                 }}
-                                className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-800 dark:text-nature-200 hover:bg-nature-50 dark:hover:bg-nature-700 cursor-pointer"
+                                disabled={busy !== null}
+                                className="w-full py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-800 dark:text-nature-200 hover:bg-nature-50 dark:hover:bg-nature-700 cursor-pointer disabled:opacity-50"
                             >
                                 {crossPostPrompt.rivalChannel.supportsAutolist
                                     ? t('{platform} (updates itself)', { platform: platformName(crossPostPrompt.rivalChannel.platform) })

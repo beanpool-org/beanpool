@@ -905,7 +905,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Alıcı sensin. Şartları tam olarak anlaşıldığı gibi yerine getir, ardından Ödeyen kişiden kredilerini serbest bırakmasını iste. Havuzu dengelemek için %1.5 işlem ücreti {owned} düşüldükten sonraki net tutarı alacaksın.",
   "(100% community owned)": "(%100 topluluğa ait)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Not: Bu ilan hala burada görünüyorsa kredilerini henüz almadın demektir.",
-  "Failed to start chat.": "Sohbet başlatılamadı.",
   "💬 Message {name}": "💬 {name} kişisine mesaj gönder",
   "Cancels the transaction and returns the post to the market": "İşlemi iptal eder ve ilanı pazara geri döndürür",
   "Cancel Transaction": "İşlemi İptal Et",

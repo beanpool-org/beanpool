@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, TextInput, ActivityIndicator, Share, Linking, Platform, AppState, Modal, RefreshControl } from 'react-native';
 import { Alert } from '../../utils/keyboard-alert';
 import { KeyboardAwareScrollView } from 'react-native-keyboard-controller';
+import type { KeyboardAwareScrollViewRef } from 'react-native-keyboard-controller';
 import * as Clipboard from 'expo-clipboard';
 import { useIdentity } from '../IdentityContext';
 import * as SecureStore from 'expo-secure-store';
@@ -44,6 +45,7 @@ import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
 import { settingsBack, type SettingsMode, type WipeStep } from '../../utils/in-screen-back';
 import { useInScreenBack } from '../../utils/use-in-screen-back';
+import { useSubpageAtTop } from '../../utils/subpage-at-top';
 import { communitySwitched } from '../../utils/community-switch';
 import { whileCommunityMoves, writeCommunityAddress } from '../../utils/community-move-lock';
 import Constants from 'expo-constants';
@@ -320,6 +322,8 @@ export default function SettingsScreen() {
     }));
 
     const [mode, setMode] = useState<SettingsMode>('menu');
+    // A subpage opens at its top, and Back puts the list where the member left it (utils/subpage-at-top, sweep W31 = N13).
+    const settingsScroll = useSubpageAtTop<KeyboardAwareScrollViewRef, SettingsMode>(mode, 'menu');
 
     // --- Protection state ---
     const [protectionResult, setProtectionResult] = useState<KeeperEnrolmentResult | null>(null);
@@ -1962,6 +1966,8 @@ export default function SettingsScreen() {
         // the keyboard's height as bottom space itself. The old KeyboardAvoidingView did nothing on Android
         // (behavior undefined) and the extra bottom padding let the page scroll, but nothing moved the field into view.
         <KeyboardAwareScrollView
+            ref={settingsScroll.ref}
+            onScroll={settingsScroll.onScroll}
             style={styles.container}
             contentContainerStyle={[styles.content, { paddingBottom: 48 }]}
             bottomOffset={16}

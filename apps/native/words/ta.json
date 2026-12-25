@@ -906,7 +906,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "நீங்கள் பெறுநர். ஒப்புக்கொண்டபடி நிபந்தனைகளை நிறைவேற்றி, பின்னர் வரவுகளை விடுவிக்குமாறு செலுத்துபவரிடம் கேளுங்கள். 1.5% பரிவர்த்தனைக் கட்டணம் {owned} போக மீதமுள்ள நிகரத் தொகையைப் பெறுவீர்கள்.",
   "(100% community owned)": "(100% சமூகம் சார்ந்தது)",
   "Note: If this post is still visible here, you have not yet received your credits.": "குறிப்பு: இந்தப் பதிவு இன்னும் இங்கே தெரிந்தால், உங்கள் வரவுகளை நீங்கள் இன்னும் பெறவில்லை.",
-  "Failed to start chat.": "அரட்டையைத் தொடங்க முடியவில்லை.",
   "💬 Message {name}": "💬 {name}-க்கு செய்தி அனுப்பு",
   "Cancels the transaction and returns the post to the market": "பரிவர்த்தனையை ரத்து செய்து பதிவை மீண்டும் சந்தைக்குத் திருப்பும்",
   "Cancel Transaction": "பரிவர்த்தனையை ரத்து செய்",

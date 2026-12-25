@@ -1503,7 +1503,7 @@
   "Permanently Delete Account": "Permanenteng Tanggalin ang Account",
   "Permanently Delete Account & Node Data": "Permanenteng Tanggalin ang Account at Data ng Server",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "Permanenteng binubura ang iyong account mula sa server ng komunidad na ito. Kinakansela ang mga aktibong post, nililinis ang mga push token, at inaayos ang iyong balanse sa Commons Pool. Ang iyong susi ay aalis sa browser na ito maliban kung may isa pang komunidad na binubuksan ng web app na ito na kasali ka pa rin. Ang app sa telepono, at mga web address ng ibang komunidad, ay nagpapanatili ng sarili nilang kopya.",
-  "Phone app push notification settings": "Mga setting ng push notification ng phone app",
+  "Control push alerts by category": "Kontrolin ang mga push alert ayon sa kategorya",
   "Phone, email, or WhatsApp": "Telepono, email, o WhatsApp",
   "Photo failed to load": "Bigo sa pag-load ng larawan",
   "Photo message": "Mensaheng litrato",

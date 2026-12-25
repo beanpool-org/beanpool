@@ -34,6 +34,7 @@ import { BoldWords } from '../components/BoldWords';
 import { UsePhoneAppCard, isUsePhoneAppDismissed } from '../components/UsePhoneAppCard';
 import { ContactInviteSheet } from '../components/ContactInviteSheet';
 import { sameOrigin } from '../lib/contact-invite-names';
+import { useOpensAtTop } from '../lib/opens-at-top';
 
 type View =
     | { kind: 'list' } | { kind: 'import' } | { kind: 'add' } | { kind: 'contact'; id: string } | { kind: 'done'; added: number; fromPhone: boolean }
@@ -80,6 +81,8 @@ export function ContactsPage({ identity, start = 'list', onBack, onMessage, onMe
 }): ReactNode {
     const snap = useContacts();
     const [view, setView] = useState<View>(start === 'import' ? { kind: 'import' } : { kind: 'list' });
+    // A contact, Add or Import opens at its top, and Back puts the list where the member left it (lib/opens-at-top).
+    const pageTop = useOpensAtTop<HTMLDivElement, View['kind']>(view.kind, 'list');
     const [info, setInfo] = useState(false);
     const [error, setError] = useState<string | null>(null);
     // A plain word after an answer (No to "Is this Dee?"), not an error.
@@ -133,7 +136,7 @@ export function ContactsPage({ identity, start = 'list', onBack, onMessage, onMe
     );
     const alert = error ? <p role="alert" style={{ ...muted, color: 'var(--danger)' }}>{error}</p> : said && <p role="status" style={muted}>{said}</p>;
     const shell = (body: ReactNode) => (
-        <div className="p-4 max-w-xl mx-auto w-full" data-testid="contacts-page">
+        <div ref={pageTop} className="p-4 max-w-xl mx-auto w-full" data-testid="contacts-page">
             {body}
             {info && <ContactsInfo onClose={() => setInfo(false)} />}
             {inviting && <ContactInviteSheet contact={inviting} identity={identity} community={hostOf()} onClose={() => setInviting(null)} />}
@@ -245,6 +248,23 @@ function ListView({ list, where, keptAt, header, onBack, onOpen, onAdd, onImport
     const [q, setQ] = useState('');
     const [menu, setMenu] = useState<null | 'menu' | 'file' | 'removeAll'>(null);
     const [, setBlockTick] = useState(0);
+    // Unblock under way (the key), and one the community didn't take, said on its row (sweep S12; Settings' Blocked members says
+    // it the same way).
+    const [unblocking, setUnblocking] = useState<string | null>(null);
+    const [unblockFailed, setUnblockFailed] = useState<{ key: string; text: string } | null>(null);
+    const unblock = async (key: string) => {
+        if (unblocking) return;
+        setUnblocking(key);
+        setUnblockFailed(null);
+        try {
+            await unblockUser(key);
+            setBlockTick((n) => n + 1);
+        } catch (e) {
+            setUnblockFailed({ key, text: e instanceof Error && e.message ? e.message : t('Couldn’t reach your community, so they are still blocked. Check your connection and try again.') });
+        } finally {
+            setUnblocking(null);
+        }
+    };
     // A Message under way: no other starts until it has opened or said why not (it asks the community, a few seconds at most).
     const [messaging, setMessaging] = useState(false);
     // By contact: the address Message could not place for certain, so its row links to it (#3354 review, round 6).
@@ -309,10 +329,17 @@ function ListView({ list, where, keptAt, header, onBack, onOpen, onAdd, onImport
         }
         if (isUserBlocked(link.key)) {
             return (
-                <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
-                    <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--danger)' }}>{t('Blocked')}</span>
-                    <button type="button" style={btn} onClick={async () => { await unblockUser(link.key); setBlockTick((n) => n + 1); }}>{t('Unblock')}</button>
-                </span>
+                <>
+                    <span style={{ display: 'inline-flex', alignItems: 'center', gap: '0.5rem' }}>
+                        <span style={{ fontSize: '0.8rem', fontWeight: 700, color: 'var(--danger)' }}>{t('Blocked')}</span>
+                        <button type="button" style={btn} disabled={unblocking !== null} aria-busy={unblocking === link.key} onClick={() => void unblock(link.key)}>
+                            {unblocking === link.key ? t('Unblocking…') : t('Unblock')}
+                        </button>
+                    </span>
+                    {unblockFailed?.key === link.key && (
+                        <p role="alert" data-testid="contact-unblock-failed" style={{ flexBasis: '100%', margin: 0, color: 'var(--danger)', fontSize: '0.85rem', overflowWrap: 'anywhere' }}>{unblockFailed.text}</p>
+                    )}
+                </>
             );
         }
         return <button type="button" className={go} style={goStyle} disabled={messaging} onClick={() => onMessage(link.key)}>{t('Message', undefined, 'button: write to')}</button>;

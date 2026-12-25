@@ -160,10 +160,16 @@ describe('the screens that show them pass the message through the table (read fr
         const profile = source('app/public-profile.tsx');
         const settings = source('app/(tabs)/settings.tsx');
         for (const src of [people, profile]) {
-            expect(src).toContain("isOffline ? t('Connect to your community to start a chat.') : signedRequestWords(e.message)");
             expect(src).toContain("e?.message ? signedRequestWords(e.message) : t('Your community did not add them.')");
         }
-        expect(people).toContain("Alert.alert(t('Error'), signedRequestWords(e.message));");
+        expect(profile).toContain("isOffline ? t('Connect to your community to start a chat.') : signedRequestWords(e.message)");
+        // People's two 💬 (Friends and Community) start a DM through utils/open-dm (sweep S9): offline is said as such, and the
+        // community's own words go through the table there, once for every Message tap.
+        expect(people).toContain('useOpenDm()');
+        const openDm = source('utils/open-dm.ts');
+        expect(openDm).toContain("if (typeof said !== 'string' || !said || OFFLINE.test(said)) return t('Connect to your community to start a chat.');");
+        expect(openDm).toContain('return signedRequestWords(said);');
+        expect(openDm).toContain('Alert.alert(t(\'Error\'), openDmFailedWords(e));');
         for (const src of [people, settings]) expect(src).toContain("Alert.alert(t('Redemption Failed'), welcomeLineWords(e.message));");
         expect(settings).toContain("e?.message ? signedRequestWords(e.message) : t('Please try again.')");
         // The privacy and notification switches' "Not saved" is said in one place, the screen's on-the-spot saver (#3448).

@@ -855,7 +855,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "你是收款方。请完全按约定履行条款，然后请付款方发放你的信用额度。你将收到扣除 1.5% 交易费{owned}后的净额（留存用于平衡公共资金池）。",
   "(100% community owned)": "（100% 社区所有）",
   "Note: If this post is still visible here, you have not yet received your credits.": "注意：如果此帖子仍在此处显示，说明你尚未收到信用额度。",
-  "Failed to start chat.": "发起聊天失败。",
   "💬 Message {name}": "💬 发消息给 {name}",
   "Cancels the transaction and returns the post to the market": "取消交易并将帖子退回市集",
   "Cancel Transaction": "取消交易",

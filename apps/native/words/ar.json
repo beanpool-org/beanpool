@@ -1100,7 +1100,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "أنت المستلم. نفّذ الشروط كما تم الاتفاق، ثم اطلب من الدافع تحرير رصيدك. ستتلقى الصافي بعد خصم رسوم معاملة 1.5% {owned} (تُقتطع لدعم الصندوق المشترك).",
   "(100% community owned)": "(100% ملك للمجتمع)",
   "Note: If this post is still visible here, you have not yet received your credits.": "ملاحظة: إذا كان هذا المنشور لا يزال ظاهرًا هنا، فأنت لم تستلم رصيدك بعد.",
-  "Failed to start chat.": "تعذر بدء المحادثة.",
   "💬 Message {name}": "💬 مراسلة {name}",
   "Cancels the transaction and returns the post to the market": "إلغاء المعاملة وإعادة المنشور إلى السوق",
   "Cancel Transaction": "إلغاء المعاملة",

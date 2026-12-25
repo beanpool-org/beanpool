@@ -94,6 +94,7 @@ import { REPORT_REASONS, CHILD_SAFETY_REASON, CHILD_SAFETY_HINT, reportedAlertBo
 import { changedElsewhere } from '../../utils/changed-elsewhere';
 import { requestSync } from '../../services/pillar-sync';
 import { signedRequestWords } from '../../components/signed-request-lines';
+import { useOpenDm } from '../../utils/open-dm';
 import { eventLineWords } from '../../components/event-lines';
 import { openLookDoor } from '../../utils/look-door';
 import { KnowledgeDetail, KnowledgeMissing } from '../../components/learn/KnowledgeDetail';
@@ -124,6 +125,9 @@ function PostDetailModal() {
     // Whether this screen is the one in front: an event's named line goes when the page is covered (slice N2b).
     const inFront = useScreenShowing();
     const { theme, colors } = useTheme();
+    // Every Message on this page (the quiet row's, a held deal's, an offer's row, a deal row's): one chat at a time, its
+    // button busy until it opens, a failure said in plain words (utils/open-dm, sweep S9).
+    const { openingKey: openingChat, openDm } = useOpenDm();
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
         errorContainer: { flex: 1, justifyContent: 'center', alignItems: 'center', padding: 24, backgroundColor: colors.surface.app },
@@ -1278,14 +1282,10 @@ function PostDetailModal() {
         ]);
     };
     // A deal's other side, from its row: the Message the panel it replaced had (a recurring listing has one for each).
-    const messageRow = async (peer: string) => {
+    const messageRow = (peer: string, key = `row:${peer}`) => {
         if (!identity) return;
-        try {
-            const conv = await createConversationApi('dm', [peer, identity.publicKey], identity.publicKey, undefined, post.id);
-            if (conv) { chatAboutDrafts.set(conv.id, aboutOfPost(post)); router.push(`/chat/${conv.id}`); }
-        } catch (e: any) {
-            Alert.alert(t('Error'), e.message ? signedRequestWords(e.message) : t('Failed to start chat.'));
-        }
+        void openDm(key, () => createConversationApi('dm', [peer, identity.publicKey], identity.publicKey, undefined, post.id),
+            (id) => { chatAboutDrafts.set(id, aboutOfPost(post)); router.push(`/chat/${id}`); });
     };
     // The time a payer confirms at Release, in the listing's unit and with what changing it does: the panel's and each
     // row's, one field (a bare number left a daily rate's payer guessing whether "8" was hours or days).
@@ -1349,8 +1349,10 @@ function PostDetailModal() {
                     </Pressable>
                 )}
                 {!!otherKey && otherKey !== me && (
-                    <Pressable accessibilityRole="button" style={styles.messageBtn} onPress={() => messageRow(otherKey)}>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+                    <Pressable accessibilityRole="button" style={styles.messageBtn} onPress={() => messageRow(otherKey)}
+                        disabled={openingChat !== null} accessibilityState={{ busy: openingChat === `row:${otherKey}`, disabled: openingChat !== null }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                            {openingChat === `row:${otherKey}` && <ActivityIndicator size="small" color={colors.brand.primary} />}
                             <Text style={styles.messageBtnText}>{t('💬 Message {name}', { name: otherName })}</Text>
                             {unread > 0 && (
                                 <View style={styles.unreadBadge}>
@@ -2014,16 +2016,10 @@ function PostDetailModal() {
                         {/* Escrow Communication and Cancellation Actions */}
                         <View style={{ marginTop: 16, borderTopWidth: 1, borderTopColor: colors.border.default, paddingTop: 16, gap: 12 }}>
                             {targetPeerPubkey && (
-                                <Pressable accessibilityRole="button" style={styles.messageBtn} onPress={async () => {
-                                    if (!identity) return;
-                                    try {
-                                        const conv = await createConversationApi('dm', [targetPeerPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                                        if (conv) { chatAboutDrafts.set(conv.id, aboutOfPost(post)); router.push(`/chat/${conv.id}`); }
-                                    } catch (e: any) {
-                                        Alert.alert(t('Error'), e.message ? signedRequestWords(e.message) : t('Failed to start chat.'));
-                                    }
-                                }}>
-                                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center' }}>
+                                <Pressable accessibilityRole="button" style={styles.messageBtn} onPress={() => messageRow(targetPeerPubkey, 'held')}
+                                    disabled={openingChat !== null} accessibilityState={{ busy: openingChat === 'held', disabled: openingChat !== null }}>
+                                    <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
+                                        {openingChat === 'held' && <ActivityIndicator size="small" color={colors.brand.primary} />}
                                         <Text style={styles.messageBtnText}>{t('💬 Message {name}', { name: targetPeerCallsign })}</Text>
                                         {unreadCount > 0 && (
                                             <View style={styles.unreadBadge}>
@@ -2658,15 +2654,13 @@ function PostDetailModal() {
                                         <Pressable
                                             accessibilityRole="button"
                                             style={styles.reqMessageBtn}
-                                            onPress={async () => {
-                                                if (!identity || !reqPubkey) return;
-                                                try {
-                                                    const conv = await createConversationApi('dm', [reqPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                                                    if (conv) { chatAboutDrafts.set(conv.id, aboutOfPost(post)); router.push(`/chat/${conv.id}`); }
-                                                } catch (e: any) { Alert.alert(t('Error'), signedRequestWords(e.message)); }
-                                            }}
+                                            disabled={openingChat !== null}
+                                            accessibilityState={{ busy: openingChat === `ask:${req.id}`, disabled: openingChat !== null }}
+                                            onPress={() => { if (reqPubkey) messageRow(reqPubkey, `ask:${req.id}`); }}
                                         >
-                                            <Text style={styles.reqMessageBtnText}>{t('💬 Message')}</Text>
+                                            {openingChat === `ask:${req.id}`
+                                                ? <ActivityIndicator size="small" color={colors.brand.primary} />
+                                                : <Text style={styles.reqMessageBtnText}>{t('💬 Message')}</Text>}
                                             {(reqUnreadCounts[req.id] || 0) > 0 && (
                                                 <View style={styles.unreadBadgeSmall}>
                                                     <Text style={styles.unreadBadgeTextSmall}>{reqUnreadCounts[req.id]}</Text>
@@ -2770,16 +2764,10 @@ function PostDetailModal() {
                 {/* 9. The quiet row: Message {name} (its unread on it) and Share, in the neutral outline, wrapping by whole buttons, never cut. */}
                 <View style={styles.quietRow} testID="post-quiet-row">
                     {peerMessage && (
-                        <Pressable accessibilityRole="button" style={[styles.messageBtn, styles.quietItem]} testID="post-message" onPress={async () => {
-                            if (!identity) return;
-                            try {
-                                const conv = await createConversationApi('dm', [targetPeerPubkey, identity.publicKey], identity.publicKey, undefined, post.id);
-                                if (conv) { chatAboutDrafts.set(conv.id, aboutOfPost(post)); router.push(`/chat/${conv.id}`); }
-                            } catch (e: any) {
-                                Alert.alert(t('Error'), e.message ? signedRequestWords(e.message) : t('Failed to start chat.'));
-                            }
-                        }}>
+                        <Pressable accessibilityRole="button" style={[styles.messageBtn, styles.quietItem]} testID="post-message" onPress={() => messageRow(targetPeerPubkey, 'quiet')}
+                            disabled={openingChat !== null} accessibilityState={{ busy: openingChat === 'quiet', disabled: openingChat !== null }}>
                             <View style={styles.messageInner}>
+                                {openingChat === 'quiet' && <ActivityIndicator size="small" color={colors.brand.primary} />}
                                 <Text style={styles.messageBtnText}>{!isOwnPost ? t('💬 Message {name}', { name: targetPeerCallsign }) : t('💬 Message')}</Text>
                                 {unreadCount > 0 && (
                                     <View style={styles.unreadBadge}>

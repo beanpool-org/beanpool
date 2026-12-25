@@ -1480,7 +1480,7 @@
   "Permanently Delete Account": "계정 영구 삭제",
   "Permanently Delete Account & Node Data": "계정 및 노드 데이터 영구 삭제",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "이 커뮤니티 노드에서 내 계정을 영구적으로 삭제합니다. 활성 게시물이 취소되고 푸시 토큰이 지워지며 콩 잔액은 커먼즈 풀과 정산됩니다. 이 웹 앱이 여는 다른 커뮤니티에 내가 속해 있지 않다면 키는 이 브라우저에서 제거됩니다. 휴대폰 앱 및 다른 커뮤니티 웹 주소에는 각자의 사본이 유지됩니다.",
-  "Phone app push notification settings": "휴대폰 앱 푸시 알림 설정",
+  "Control push alerts by category": "카테고리별 푸시 알림 설정",
   "Phone, email, or WhatsApp": "전화번호, 이메일 또는 WhatsApp",
   "Photo failed to load": "사진을 불러오지 못했어요",
   "Photo message": "사진 메시지",

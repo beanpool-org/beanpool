@@ -855,7 +855,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "あなたは受取人です。取り決めた条件通りに完了させたら、相手に支払いを依頼してください。コモンズプールの維持手数料1.5%{owned}を差し引いた純額を受け取ります。",
   "(100% community owned)": "（100%コミュニティ所有）",
   "Note: If this post is still visible here, you have not yet received your credits.": "注: この投稿がここに表示されている間は、まだクレジットを受け取っていません。",
-  "Failed to start chat.": "チャットを開始できませんでした。",
   "💬 Message {name}": "💬 {name}さんにメッセージ",
   "Cancels the transaction and returns the post to the market": "取引をキャンセルして投稿をマーケットに戻します",
   "Cancel Transaction": "取引をキャンセル",

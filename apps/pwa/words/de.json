@@ -1503,7 +1503,7 @@
   "Permanently Delete Account": "Konto endgültig löschen",
   "Permanently Delete Account & Node Data": "Konto & Serverdaten endgültig löschen",
   "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": "Löscht dein Konto dauerhaft von diesem Community-Server. Bricht aktive Beiträge ab, löscht Push-Token und gleicht deinen Kontostand mit dem Gemeingut-Pool aus. Dein Schlüssel verlässt diesen Browser, es sei denn, eine andere von dieser Web-App geöffnete Community führt dich noch. Die Telefon-App und die Web-Adressen anderer Communitys behalten ihre eigene Kopie.",
-  "Phone app push notification settings": "Push-Benachrichtigungseinstellungen der Telefon-App",
+  "Control push alerts by category": "Push-Benachrichtigungen nach Kategorie steuern",
   "Phone, email, or WhatsApp": "Telefon, E-Mail oder WhatsApp",
   "Photo failed to load": "Foto konnte nicht geladen werden",
   "Photo message": "Fotonachricht",

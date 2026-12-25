@@ -1002,7 +1002,6 @@
   "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Ви отримувач. Виконайте домовленості повністю, потім попросіть платника виплатити ваші бали. Ви отримаєте чисту суму за вирахуванням 1.5% комісії {owned} (утримується на користь спільного фонду).",
   "(100% community owned)": "(100% належить спільноті)",
   "Note: If this post is still visible here, you have not yet received your credits.": "Примітка: якщо це оголошення все ще видно тут, ви ще не отримали свої бали.",
-  "Failed to start chat.": "Не вдалося розпочати чат.",
   "💬 Message {name}": "💬 Написати {name}",
   "Cancels the transaction and returns the post to the market": "Скасовує обмін та повертає оголошення на ринок",
   "Cancel Transaction": "Скасувати обмін",

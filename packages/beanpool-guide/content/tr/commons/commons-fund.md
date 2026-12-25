@@ -3,7 +3,7 @@ slug: commons-fund
 title: Ortak Alan Fonu
 summary: Topluluğunuzun ortak fasulyeleri: nereden gelirler ve nasıl harcanırlar.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 8c87826df2ea323a
+source-hash: 416fee7816ac0759
 ---
 
 ## Nedir
@@ -14,7 +14,7 @@ Fasulyeler buraya şunlardan gelir:
 
 - tamamlanan her takastaki %1,5 pazar ücreti;
 - büyük bakiyelerdeki dolaşım ücreti. "Dolaşım ücreti" bölümüne bakın.
-- **Defter** üzerindeki **Ortak'a Öde** ile kendileri ödeme yapan üyeler. Ortak Alana olan borcunu geri ödeyen bir üye, bir yöneticinin paylaştığı geri ödeme kodunu girer ve ödeme doğrudan borçtan düşülür.
+- **Defter**'in **Cüzdan** sekmesindeki **Ortak'a Öde** ile kendileri ödeme yapan üyeler. Ortak Alana olan borcunu geri ödeyen bir üye, bir yöneticinin paylaştığı geri ödeme kodunu girer ve ödeme hemen borçtan düşülür.
 
 ## Görüntüleme
 

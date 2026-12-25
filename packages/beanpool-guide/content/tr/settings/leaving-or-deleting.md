@@ -3,7 +3,7 @@ slug: leaving-or-deleting
 title: Ayrılma veya hesabı silme
 summary: Bu telefondan çıkış yapın veya hesabınızı kalıcı olarak silin; fasulyelerinize ne olacağını öğrenin.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: 4042db711bf5b10d
+source-hash: e973cebb2a5a92e7
 ---
 
 ## İki seçenek
@@ -23,7 +23,7 @@ Bir süreliğine uzaklaşıyor musunuz? İstediğiniz Tatil Modu olabilir. "Tati
 
 Web uygulamasında **Çıkış Yap (Yalnızca Bu Cihaz)**, ardından **Çıkışı Onayla** seçeneğine dokunun. Yazılacak **WIPE** ve kilit ekranı adımı yoktur.
 
-Hesabınız ve kaydettiğiniz her topluluk bu telefondan kaldırılır. Kanallarınız için yaptığınız Instagram veya TikTok bağlantıları ve **Sana özel** altında yıldızladığınız kategoriler de kaldırılır. Telefon uygulamasında topluluğunuz bu kategorileri hesabınızla birlikte saklar, böylece geri döndüğünüzde onlar da geri gelir. Engelleme listeniz bu telefonda kalır ve hesabınız için saklanır: aynı hesapla geri gelin ve engellemeleriniz hâlâ oradadır. Bu telefondaki başka bir hesap bunları almaz. Web uygulamasında topluluğunuz engellemelerinizi hesabınızla birlikte saklar: herhangi bir tarayıcıda yeniden oturum açtığınızda geri gelirler. Onlarla ilgili hiçbir şey bilgisayarda kalmaz. **12 kelimeniz olmadan tekrar içeri giremezsiniz.** Önce onlara sahip olduğunuzu kontrol edin.
+Hesabınız ve kaydettiğiniz her topluluk bu telefondan kaldırılır. Kanallarınız için yaptığınız Instagram veya TikTok bağlantıları ve **Sana Özel** altında yıldızladıklarınız da kaldırılır. Telefon uygulamasında topluluğunuz yıldızlarınızı hesabınızla birlikte saklar, böylece geri döndüğünüzde onlar da geri gelir. Engelleme listeniz bu telefonda kalır ve hesabınız için saklanır: aynı hesapla geri gelin ve engellemeleriniz hâlâ oradadır. Bu telefondaki başka bir hesap bunları almaz. Web uygulamasında topluluğunuz engellemelerinizi hesabınızla birlikte saklar: herhangi bir tarayıcıda yeniden oturum açtığınızda geri gelirler. Onlarla ilgili hiçbir şey bilgisayarda kalmaz. **12 kelimeniz olmadan tekrar içeri giremezsiniz.** Önce onlara sahip olduğunuzu kontrol edin.
 
 Oturum açma hesabıyla geri yüklenen bir telefonun 12 kelimesi olmayabilir. Ayarlar bunu belirtir. Orada, **bağlı bir oturum açma hesabı olmadan tekrar içeri giremezsiniz.** Siz çıkış yapmadan önce uygulama bunu söyler ve **Önce Hesap Korumasını kontrol edin** sizi oraya götürür. Kelimeleri kağıda yazdıysanız, önce onları telefona ekleyin ("12 kelimeniz" bölümüne bakın).
 
@@ -44,10 +44,12 @@ Bu işlem 12 kelimenizle bile geri alınamaz.
 - Bir yönetici sizi onayladıysa ve Fasulye borcunuz varsa, yöneticilerin isim listesi borcunuzun notunu 3 yıl boyunca saklar ve bu borç ödenene kadar hiç kimse bu kayıt üzerinden onaylanamaz. "Yöneticilerin görebildikleri" bölümüne bakın.
 - Profiliniz "Deleted Member" olur.
 - Gönderileriniz kaldırılır ve bunların kelimeleri, fotoğrafları ve konumları, daha önce tamamlanmış veya kaldırılmış olan gönderiler de dahil olmak üzere silinir. Bunlardan biri üzerinden yapılan bir takas, "Deleted post" olarak gösterilmeye devam eder.
-- Yazdığınız her mesajda **Bu mesaj silindi** yazar: bir kişiyle olan sohbetlerde, grup sohbetlerinde, etkinlik sohbetlerinde ve proje ile girişim tartışmalarında. Gönderdiğiniz fotoğraflar silinir. Konuşmanın mantıklı kalması için diğer insanların mesajları olduğu gibi kalır. Bu durum, birisinin kaydettiği bir kopyaya, bir ekran görüntüsüne veya siz silmeden önce alınan bir sunucu yedeğine ulaşamaz (aşağıdaki "Bir süre kalanlar" bölümüne bakın). Diğer kişinin uygulaması da bir sonraki eşitlemesinde sizden tuttuğu daha eski mesajları boşaltır ve açtığı fotoğraflarınızı siler. Uygulamanın daha eski bir sürümü, bir ekran görüntüsü veya bir yedek gibi bu eski mesajları tutabilir.
+- Yazdığınız her mesajda **Bu mesaj silindi** yazar: bir kişiyle olan sohbetlerde, grup sohbetlerinde, etkinlik sohbetlerinde ve proje ile girişim tartışmalarında. Gönderdiğiniz fotoğraflar silinir. Konuşmanın mantıklı kalması için diğer insanların mesajları olduğu gibi kalır. Bu durum, birisinin kaydettiği bir kopyaya, bir ekran görüntüsüne, birinin bildirdiği bir mesaja veya siz silmeden önce alınan bir sunucu yedeğine ulaşamaz (aşağıdaki "Bir süre kalanlar" bölümüne bakın). Diğer kişinin uygulaması da bir sonraki eşitlemesinde sizden tuttuğu daha eski mesajları boşaltır ve açtığı fotoğraflarınızı siler. Uygulamanın daha eski bir sürümü, bir ekran görüntüsü veya bir yedek gibi bu eski mesajları tutabilir.
+- Sizi çıkarma oylamasındaki gerekçeye yanıt verdiyseniz, oylama hâlâ açık ya da kapanmış olsun, yanıtınız silinir. Oylama ve gerekçesi kalır.
 - Düzenlediğiniz etkinlikler iptal edilir ve aynı şekilde temizlenir. Katılan kişiler etkinliğin sohbetinin geri kalanını etkinlikten sonraki 30 güne kadar okuyabilir.
 - Başlattığınız bir anket kapatılır. Sorusunu ve oylarını korur.
 - Topluluğunuzun sizin için tuttuğu engelleme listesi de silinir.
+- Topluluğunuzun, özel kişi listenizden tuttuğu kilitli kopya silinir; bir anahtar yenilemeden sonra saklanan eski bir kopya da silinir. Telefonunuz ve diğer topluluklarınız kendi kopyalarını tutar. "Özel kişi listeniz" bölümüne bakın.
 - Bir projeyi yürütmeye veya bir girişimi yönetmeye yardımcı oluyorsanız, onun işbirlikçilerinden veya sorumlularından biri olmayı bırakırsınız. Bir projenin lideri veya bir girişimin baş sorumlusu sizseniz, orada en uzun süredir bulunan kişi görevi devralır. Yalnızca siz vardıysanız, proje veya girişim duraklatılır. Fasulyeleri kendisinde kalır.
 - Hesabınızı yalnızca kullandığınız toplulukta siler. Diğer topluluklardaki hesaplarınız kalır.
 - Topluluğunuz hesabı asla geri getiremez. Geri dönmek için yeni bir davetle tekrar katılın. Küresel topluluk hiçbir davet almaz: oraya geri dönmek için bu hesabı barındırmayan bir telefondan veya tarayıcıdan, yeni 12 kelimeyle veya bir oturum açma yöntemiyle yeni bir hesap olarak tekrar katılın. Küresel topluluk silinen hesabı kalıcı olarak reddeder ve hâlâ başka bir toplulukta olan bir telefon bu hesabı saklar. Böyle bir telefonda uygulama **Bu hesabın küresel topluluktaki yeri kapatıldı, bu nedenle tekrar katılamaz.** der ve bu hesaba kapıyı sunmayı durdurur. Aynı cümle topluluğun çıkardığı bir üye için de geçerlidir.
@@ -56,8 +58,9 @@ Topluluğunuzun sunucusunu siz çalıştırıyorsanız ve tek sahibi sizseniz, b
 
 ### Bir süre kalanlar
 
-Topluluğunuzun sunucusu yukarıdakilerin tümünü hemen siler. Ayrıca adınızı ve anahtarınızı günlüğünden çıkarır. Bazı kopyalar bir süre varlığını korur:
+Topluluğunuzun sunucusu, birinin bildirdiği bir mesaj dışında, yukarıdakilerin tümünü hemen siler. Ayrıca adınızı ve anahtarınızı günlüğünden çıkarır. Bazı kopyalar bir süre varlığını korur:
 
+- **Birinin bildirdiği bir mesaj.** Biri size ait bir doğrudan mesajı bildirdiyse, bildirim onu saklar: hâlâ mühürlü haliyle mesajı, imzasını ve onu okudukları haliyle sözlerini. Hesabınız gittikten sonra da bildirimle birlikte kalır ve bir bildirim bir zamanlayıcıyla silinmez.
 - **Beklemedeki bir sunucu.** Topluluğunuzun sunucusunun beklemedeki bir kopyası varsa, beklemedeki sunucu bunları bir sonraki kopyalamasında siler.
 - **Anlık görüntüler.** Sunucu, bir hatayı geri almak için her günden kendisinin bir kopyasını saklar. Her kopya, silinene kadar hesabınızı olduğu gibi tutmaya devam eder. Bu, olağan ayarlarla bir hafta sonradır ve asla 14 günden fazla sürmez.
 - **Yedekler.** Siz silmeden önce sunucunun bir sahibinin indirdiği bir yedek, onlar silene kadar her şeyi saklar. Sunucu buna ulaşamaz.
@@ -73,11 +76,11 @@ Topluluğunuzun sunucusu yukarıdakilerin tümünü hemen siler. Ayrıca adını
 - Uygulamanın ulaşamadığı bir topluluk hâlâ içinde olduğunuz bir topluluk sayılır, bu nedenle kötü bir bağlantı anahtarınızı asla silmez.
 - **Bu telefonda üye olduğunuz son topluluk buysa,** tıpkı çıkış yaptığınızda olduğu gibi anahtarınız ve 12 kelimeniz de telefondan kaldırılır. Önce 12 kelimenizi bir yere yazın: bu telefonun listelemediği herhangi bir topluluğa tekrar girmenizi sağlarlar.
 - **BeanPool'un anahtar kasası anahtarınızın bir kopyasını saklıyorsa,** bağladığınız bir oturum açma hesabından, anahtarınız hâlâ telefondayken uygulama önce onu kaldırır. Yalnızca sizin anahtarınız onu kaldırabilir, dolayısıyla sonrasında bunu kimse yapamaz. Kasa onu hemen siler ve yedeklerinden 30 gün içinde siler.
-- Kasa bunu onaylamazsa, uygulama bunu belirtir ve anahtarınız şimdilik telefonda kalır. **Tekrar Dene** veya **Yine de Sil** seçeneğine dokunun: anahtarınız telefondan ayrılır ve kasa kopyası oturum açma hesabınıza kilitli olarak kalır. Daha sonra kaldırmak için, anahtarınızı 12 kelimenizle veya bu oturum açma hesabıyla geri almanız ve **Hesap Koruması** bölümünde **Bağlantıyı kes** seçeneğine dokunmak için sizi içeren bir topluluğa sahip olmanız gerekir.
+- Kasa bunu onaylamazsa, uygulama bunu belirtir ve anahtarınız şimdilik telefonda kalır. **Tekrar Dene** veya **Yine de Sil** seçeneğine dokunun: anahtarınız telefondan ayrılır ve kasa kopyası oturum açma hesabınıza kilitli olarak kalır. Daha sonra kaldırmak için anahtarınızı 12 kelimenizle veya bu oturum açma hesabıyla geri almanız ve sizi barındıran bir topluluğunuz olması gerekir: **Hesap Koruması** bölümünde **Hesabının geri getirilebileceği yerler**'i açın ve kasanın yanındaki **Kaldır**'a dokunun.
 - BeanPool'u telefondan tamamen kaldırmak için **Çıkış Yap (Yalnızca Bu Cihaz)** seçeneğini kullanın.
 - Topluluk silme işlemini reddederse veya 20 saniye içinde yanıt vermezse, telefonda hiçbir şey değişmez. Uygulama bunu belirtir ve tekrar deneyebilirsiniz.
 
-Web uygulaması, her topluluğun web adresi için anahtarınızı tarayıcıda saklar ve silme işlemi anahtarı yalnızca o adres için kaldırır. Telefon uygulaması ve diğer toplulukların web adresleri kendi kopyalarını saklar. Web uygulamasını **Gelişmiş / Alt Sistem** altında başka bir topluluğa yönlendirdiyseniz ve web adresinin ait olduğu toplulukta hâlâ varsanız, anahtar kalır ve web uygulaması o topluluğa geri döner. Telefon uygulaması anahtarınızın bir kopyasını BeanPool'un anahtar kasasına yerleştirdiyse, web uygulamasında silmek onu kaldırmaz: önce telefon uygulamasında, **Hesap Koruması** içindeki **Bağlantıyı kes** ile kaldırın.
+Web uygulaması, her topluluğun web adresi için anahtarınızı tarayıcıda saklar ve silme işlemi anahtarı yalnızca o adres için kaldırır. Telefon uygulaması ve diğer toplulukların web adresleri kendi kopyalarını saklar. Web uygulamasını **Gelişmiş / Alt Sistem** altında başka bir topluluğa yönlendirdiyseniz ve web adresinin ait olduğu toplulukta hâlâ varsanız, anahtar kalır ve web uygulaması o topluluğa geri döner. Telefon uygulaması anahtarınızın bir kopyasını BeanPool'un anahtar kasasına yerleştirdiyse, web uygulamasında silmek onu kaldırmaz: önce telefon uygulamasında kaldırın: **Hesap Koruması** bölümünde **Hesabının geri getirilebileceği yerler**'i açın ve kasanın yanındaki **Kaldır**'a dokunun.
 
 ### Bir topluluk sizi tanımıyorsa
 
@@ -98,5 +101,6 @@ Bir topluluk bir üyeyi çıkardığında, bir oylamanın onları geri getirebil
 
 - Adınız, fotoğrafınız, biyografiniz, iletişim bilgileriniz, arkadaşlarınız ve oturum açma kurtarma kopyalarınız silinir; anketleriniz hariç gönderilerinizin metinleri, fotoğrafları ve konumları da silinir.
 - Yazdığınız her mesajda **Bu mesaj silindi** yazar ve gönderdiğiniz fotoğraflar silinir.
+- Hakkınızdaki oylamadaki gerekçeye yanıt verdiyseniz, yanıtınız silinir. Oylama ve gerekçesi kalır.
 - Bundan sonra topluluğunuz hesabı geri getirmek için oy kullanamaz. Geri gelmek için yeni bir davetle tekrar katılın. Küresel topluluk hiçbir davet kabul etmez ve çıkardığı bir oturum açma hesabı ona tekrar katılamaz.
 - Hâlâ devam eden bir takasınız varsa, diğer üye veya bir yönetici önce onu kapatmalıdır.

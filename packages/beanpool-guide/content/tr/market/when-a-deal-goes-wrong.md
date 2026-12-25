@@ -2,8 +2,8 @@
 slug: when-a-deal-goes-wrong
 title: Takasta sorun çıktığında
 summary: Bir takası iptal etme ve anlaşmazlık durumunda neler olacağı.
-related: a-deal-step-by-step, getting-help, reporting, rules
-source-hash: cee2b46dd7c0de9b
+related: a-deal-step-by-step, standing-deals, getting-help, reporting, rules
+source-hash: 61847c0e30c0aca7
 ---
 
 ## Önce konuşun
@@ -14,6 +14,7 @@ source-hash: cee2b46dd7c0de9b
 
 - **Anlaşılmadan önce:** talepte bulunan kişi **Talebi Geri Çek** seçeneğine dokunur. Bir İhtiyaç paylaşan kişi **Reddet** seçeneğine, ardından **Reddet** seçeneğine dokunur ve kısa bir mesaj ekleyebilir. Kimsenin yanıt vermediği bir talep 7 gün sonra kendiliğinden sona erer.
 - **Fasulyeler emanette tutulurken:** her iki taraf da **Emanet Tutmayı İptal Et** seçeneğine, ardından **Evet, İptal Et** seçeneğine dokunabilir. Tutulan tüm fasulyeler ödeme yapan kişiye geri döner ve ilan tekrar pazara döner. Diğer kişiye haber verilir.
+- **Düzenli bir takas:** hiçbir şey emanette tutulmaz, bu yüzden iptal edilecek bir emanet yoktur. İkinizden biri istediği zaman **Durdur…**'a, ardından **Durdur**'a (web uygulamasında **Tamam**'a) dokunabilir. Zaten ödenmiş hafta veya ay ödenmiş olarak kalır ve başka hiçbir şey alınmaz. Bir sonraki ödenemediyse düğmede **Hemen dur** yazar ve takas, uygulama üzerinden hiçbir borç kalmadan hemen sona erer. "Düzenli takaslar" bölümüne bakın.
 
 Web uygulamasında **Talebi Geri Çek**, **Teklifi İptal Et** şeklindedir ve **Reddet** mesaj olmadan hemen reddeder. Orada tutulan bir takası iptal etmek için **Bekletmeyi İptal Et** seçeneğine, ardından **Tamam**'a dokunun.
 
@@ -28,6 +29,8 @@ Uygulamada bir "itiraz" düğmesi yoktur. Yardım için topluluğunuzun yönetic
 - fasulyeleri yarı yarıya bölüştürmek.
 
 Bir yönetici taraf olduğu bir takası veya yürüttüğü bir girişimi ilgilendiren bir takası çözemez.
+
+Bunlar emanetteki fasulyeleri sonuçlandırır. Düzenli bir takas hiç fasulye tutmaz, bu yüzden bir yöneticinin onda sonuçlandıracağı bir şey yoktur. Bir ay ödediyseniz ve hiçbir şey almadıysanız, başka ödeme yapılmasın diye **Durdur…**'a dokunun, karşı tarafla konuşun, adil bir değerlendirme bırakın ve gerekirse onu bildirin.
 
 Her ikiniz de bir bildirim ("Takaslarınızdan birinde yeni bir gelişme var.") ve sohbetinizde durumun nasıl çözüldüğünü belirten bir satır alırsınız. Sohbet satırı yöneticinin çağrı kodunu belirtir veya "bir topluluk yöneticisi" der. Bildirimin kendisi kimsenin adını vermez.
 

@@ -2,8 +2,8 @@
 slug: credit-line
 title: Kredi limitiniz
 summary: Sıfırın ne kadar altına inebileceğiniz ve bu limitin nasıl büyüdüğü.
-related: trust-badges, trading-partner-limit, how-it-works, posting
-source-hash: d966829d85d430b1
+related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
+source-hash: aff4b0e294266e83
 ---
 
 ## Nedir
@@ -12,24 +12,28 @@ Kredi limitiniz, sahip olduğunuzdan daha fazla fasulye harcamanıza ve sıfır�
 
 ## Nerede görünür
 
-**Defter** sekmesinin en üstünde bir kart nerede olduğunuzu gösterir. İki cümle toplamları verir, örneğin "50 fasulye borçlusunuz" ve "500 kredi limitinizden 450 daha harcayabilirsiniz."
+**Defter**'de en üstte bir kart nerede olduğunuzu gösterir. İki cümle toplamları verir, örneğin "50 Fasulye borçlusunuz" ve "500 kredi limitinizden 450 daha harcayabilirsiniz."
 
 Altlarında gökkuşağı gibi renklendirilmiş bir çubuk vardır:
 
 - nokta, bakiyenizin şu an olduğu yerdir;
 - ortadaki **0**, **dengede** demektir: aldığınız kadar verdiniz;
 - sol uç **limitiniz**dir: bakiyenizin inebileceği en düşük nokta;
-- **+200**, **aylık ücret başlıyor** noktasıdır: 200 fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar ("Dolaşım ücreti" bölümüne bakın);
+- **+200**, **aylık ücret başlıyor** noktasıdır: 200 Fasulyeden fazlasını tutarsanız üzerindeki kısma küçük bir aylık ücret başlar ("Dolaşım ücreti" bölümüne bakın);
 - sol yarının altındaki ince şerit kredi limitinizin neyden oluştuğunu gösterir: dolu blok takasla kazandığınız kredidir, çerçeveli blok birinin sizin için arkanızda durduğu kredidir;
 - çizgili bir kısım şimdilik kapalıdır: yayındaki Teklifleriniz onu açar.
 
 Çubuğun altındaki bir satır parçaları adlandırır ve her zaman limitin tamamını verir, örneğin "Kredi limiti 500: ■ Takasla şimdiye kadar kazanılan 0 · □ @Jane 500 kefil oldu". Kredi limitiniz olmadan önce sol yarı çizgilidir ve **henüz kredi limiti yok** yazar.
 
-Her bölümü açıklayan **Fasulyeleriniz ve kredi limitiniz** için karta dokunun, telefonda da webde de.
+Her bölümü açıklayan **Fasulyeleriniz ve kredi limitiniz** için telefonda ya da webde karta dokunun.
 
 ## Nasıl açılır
 
-Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda, ne kadar küçük olursa olsun, ya da sizi içeri alan davette veya profilinizde bir kefil size kefil olduğunda açılır. O zamana kadar kart **henüz kredi limiti yok** der. Elinizde tuttuğunuz fasulyelerle yine de takas yapabilirsiniz.
+Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda, ne kadar küçük olursa olsun, ya da sizi içeri alan davette veya profilinizde bir kefil size kefil olduğunda açılır. O zamana kadar kart **henüz kredi limiti yok** der. Elinizde tuttuğunuz Fasulyelerle yine de takas yapabilirsiniz.
+
+## Kimler görebilir
+
+Burada kredi verenler (sahipler, yöneticiler ve kefiller) kredi limitinizi ve bakiyenizi görebilir ve her bakış kaydedilir. Kredi vermeyen üyeler ikisini de görmez. Kredi verenler size daha fazla verip vermemeye karar vermek için bunu kullanır ve yanında **kredi riskinizi**, yani nedenleriyle birlikte tek bir kelimeyi görür: "Kredi riski: neye bakar" bölümüne bakın. Defterinizde **Kredi verebilen kişilerin gördüğü**, onların sizin hakkınızda ne gördüğünü size gösterir. "Yöneticilerin görebildikleri" bölümüne bakın.
 
 ## Nasıl büyür
 
@@ -39,21 +43,21 @@ Sıfırdan başlar. Pazarda ilk takasınızı tamamladığınızda, ne kadar kü
 
 ## Ne kadar kullanabileceğinizi Teklifleriniz belirler
 
-Kredi limitinizin yalnızca yayındaki Tekliflerinizin açtığı kadarını kullanabilirsiniz. Yayında Teklifiniz yoksa hiçbiri açık değildir.
+Kredi limitinizin ne kadarını kullanabileceğiniz Tekliflerinize bağlıdır.
 
-- Yayındaki bir Teklif, insanların sizin için arkanızda durduğu her şeyi (bir kefalet, bir kredi limiti hediyesi, bilinen taban) ve kazandığınızın ilk 200 kısmını açar.
-- Takasla kazandığınız kısım adım adım açılır: 2 Teklif bunun 500 kısmını açar, 3 Teklif 1.000, 4 Teklif 1.500 ve 5 Teklif 2.000 kısmını.
+- İlk Teklifiniz, insanların sizin için arkanızda durduğu her şeyi (bir kefalet, bir kredi limiti hediyesi, bilinen taban) açar ve bu kısım açık kalır: o Teklifi daha sonra kaldırmak onu kapatmaz. "Size verilen kredi" bölümüne bakın.
+- Takasla kazandığınız kısım, yayındaki Tekliflerinizle adım adım açılır: yayındaki 1 Teklif bunun ilk 200 kısmını açar, 2 Teklif 500, 3 Teklif 1.000, 4 Teklif 1.500 ve 5 Teklif 2.000 kısmını açar. Yayında Teklifiniz yoksa bu kısmın hiçbiri açık değildir.
 
-Kart neyin açık olduğunu söyler. Örneğin: "380 daha harcayabilirsiniz: yayındaki 1 Teklifiniz 900 kredi limitinizin 500 kısmını açıyor." ve altında "400 şimdilik kapalı. Yayında bir Teklif daha eklerseniz 900 tutarının 800 kısmı açılır, 3 yayındaki Teklif tamamını açar." Yayında Teklifiniz yoksa örneğin şöyle der: "500 kredi limitiniz uykuda. Bir Teklif paylaşın, tamamı açılır."
+Kart neyin açık olduğunu söyler. Örneğin: "380 daha harcayabilirsiniz: yayındaki Teklifiniz 900 kredi limitinizin 500 kısmını açıyor." ve altında "400 şimdilik kapalı. Yayında bir Teklif daha eklerseniz 900 tutarının 800 kısmı açılır, yayındaki 3 Teklif tamamını açar." İlk Teklifinizden önce örneğin şöyle der: "Marty tarafından verilen 100 Fasulyeniz sizi bekliyor. Sunabileceğiniz tek bir şey paylaşın, onları kullanabilirsiniz." ya da "500 kredi limitiniz uykuda. Bir Teklif paylaşın, tamamı açılır."
 
 ## Bilinen bir toplulukta
 
 Bazı topluluklarda her üyeyi adıyla tanıyan yöneticiler bulunur. Bir yöneticinin teyit ettiği üye doğrudan bir kredi limiti alır, **bilinen taban**: topluluğunuz başka bir miktar seçmedikçe 1.000 Fasulye. Bu, topluluğun size güvendiği yaklaşık 25 saatlik çalışmadır. Limitinizi yükseltir, seviyenizi değil: güven rozetiniz yalnızca yaptıklarınızı saymaya devam eder. Bilinen taban, sahibi kapatmadıkça Fasulyesi olan her toplulukta açıktır.
 
-- Yayındaki tek bir Teklif bunun tamamını kullanmanızı sağlar. Teklif yoksa kullanamazsınız.
+- İlk Teklifiniz bunun tamamını kullanmanızı sağlar ve açık kalır. Bir Teklif paylaşana kadar kullanamazsınız.
 - Takas yaparak kazandığınız güven, topluluğunuzun üst sınırına kadar buna eklenir (daha fazlasını seçmedikçe 2.000 Fasulye, 5.000'e kadar).
 - Bir yönetici sizin için örneğin yeni olduğunuz dönemde daha küçük bir limit belirleyebilir. Bu sizden asla Fasulye almaz: zaten bu sınırın altındaysanız, tekrar üzerine çıkana kadar harcama duraklatılır.
-- Daha önceki bir hesaptan kalan bir borcu ödüyorsanız, sıfırın üzerinde aldığınız Fasulyeler borç ödenene kadar Ortak Alana gider. Defteriniz ne kadar kaldığını belirtir. Ayrıca **Defter → Ortak'a Öde** bölümünden kendiniz de bir kısmını veya tamamını ödeyebilirsiniz: geri ödeme kodunuz orada doldurulmuştur (veya bir yöneticinin size verdiğini girin). Kodla ödediğiniz miktar doğrudan borçtan düşülür ve geriye hiçbir şey kalmadığında borç kapatılmış olur: bir ödemeyle veya aldığınız miktardan başka bir şey kesilmez. Kod olmadan yapılan bir ödeme Ortak Alana gider ancak borcunuzdan düşülmez ve uygulama bunu belirtir: sayılması için bir yöneticiden referansıyla birlikte bunu borcunuza saymasını isteyin. Bunu yapana kadar borç ödenmeye devam eder: bir dahaki sefere Fasulye aldığınızda, kalan miktar sıfırın üzerinde tuttuğunuz miktardan alınır. Yöneticinin mesajındaki miktar paylaştıkları anda kalan miktardır: şu anda daha az kaldıysa sunucunuz daha büyük bir ödemeyi reddeder, ne kadar kaldığını söyler ve hiçbir şey ödenmez. Uygulama bir ödemenin gerçekleşmiş olabileceğini söylerse aynı ekranda **Tekrar dene** seçeneğine dokunun: aynı ödeme asla iki kez ödenmez. O ekrandan ayrıldıysanız tekrar ödeme yapmadan önce Defterinizi kontrol edin.
+- Daha önceki bir hesaptan kalan bir borcu ödüyorsanız, 0'ın üzerinde aldığınız Fasulyeler borç ödenene kadar Ortak Alana gider. Defteriniz ne kadar kaldığını belirtir. Borcun bir kısmını veya tamamını Defterinizdeki o bildirimde **Şimdi geri öde** ile kendiniz de ödeyebilirsiniz: geri ödeme kodunuz orada doldurulmuştur. Ya da **Defter → Cüzdan** bölümünde **Ortak'a Öde**'ye dokunun ve bir yöneticinin size verdiği kodu girin. Kodla ödediğiniz miktar hemen borçtan düşülür ve geriye hiçbir şey kalmadığında borç kapanır: ne bir ödemeyle ne de aldığınız miktardan başka bir şey alınır. Kod olmadan yapılan bir ödeme Ortak Alana gider ancak borcunuzdan düşülmez ve uygulama bunu söyler: sayılması için bir yöneticiden, referansıyla birlikte onu borcunuza saymasını isteyin. Bunu yapana kadar borç ödenmeye devam eder: bir dahaki sefere Fasulye aldığınızda kalan miktar 0'ın üzerinde tuttuğunuz miktardan alınır. Yöneticinin mesajındaki miktar, paylaştığı anda kalan miktardır: şu anda daha az kaldıysa sunucunuz daha büyük bir ödemeyi reddeder, ne kadar kaldığını söyler ve hiçbir şey ödenmez. Uygulama bir ödemenin gerçekleşmiş olabileceğini söylerse aynı ekranda **Tekrar dene**'ye dokunun: aynı ödeme asla iki kez ödenmez. O ekrandan ayrıldıysanız yeniden ödemeden önce Defterinizi kontrol edin.
 
 ## Karma bir topluluk
 
@@ -64,10 +68,24 @@ Bazı topluluklarda herhangi bir üye insanları davet edebilir, bu nedenle yön
 Topluluğunuzun yöneticileri bir üyenin kredi limitini dondurabilir: tamamını veya bilinen bir toplulukta teyit edilmiş bir üye olmaktan gelen kısmını.
 
 - Tamamını dondururlarsa veya teyit edilen kısım sahip olduğunuz limitin tamamıysa, Defter **Kredi limitiniz donduruldu** der: sürdüğü müddetçe eksiye harcama yapamazsınız ancak Fasulye satmaya ve almaya, sıfırın üzerinde sahip olduğunuzu harcamaya devam edebilirsiniz. Dondurduklarında ekside idiyseniz Defter kaç Fasulye ekside olduğunuzu da belirtir: Fasulye satmak veya almak sizi tekrar yukarı taşır ve sıfırın üzerine çıktığınızda sahip olduğunuzu harcayabilirsiniz.
-- Teyit edilen kısmı dondururlarsa ve ayrıca bir kefaletten, takastan veya bir hibeden krediniz varsa, çubuk kalır ve altında teyit edilen kısmın dondurulduğu ve geri kalanının eskisi gibi çalıştığına dair bir not yer alır. Kalanın altındaysanız Defter **Harcama duraklatıldı** da der (aşağıda).
+- Teyit edilen kısmı dondururlarsa ve ayrıca bir kefaletten, bir kredi limiti hediyesinden, takastan veya bir hibeden krediniz varsa, çubuk kalır ve altında teyit edilen kısmın dondurulduğunu ve geri kalanının eskisi gibi çalıştığını söyleyen bir not yer alır. Kalanın altındaysanız Defter **Harcama duraklatıldı** da der (aşağıda).
 
-Seviyeniz değişmez; profilinizde de ilanlarınızda da aynı kalır: yaptıklarınızı sayar (bir kefalet, takaslarınız ve bir yöneticinin size tanıdığı herhangi bir güven), asla teyit edilmekten gelen limitinizi veya yöneticilerin bunun için belirlediği herhangi bir miktarı saymaz. Nedenini sormak veya tekrar açtırmak için yöneticilerden birine danışın.
+Kredi limitiniz donduruluyken bir kefil size kefil olamaz ve uygulama kefile bunu söyler.
+
+Seviyeniz değişmez; profilinizde de ilanlarınızda da aynı kalır: yaptıklarınızı sayar (takaslarınızı ya da bir sahibin veya yöneticinin size verdiği bir rozeti), asla limitinizin teyit edilmekten gelen kısmını veya yöneticilerin bunun için belirlediği herhangi bir miktarı saymaz. Nedenini sormak ya da yeniden açtırmak için yöneticilerden birine sorun.
+
+## Kredi limitinizin bir kısmını vermek
+
+Kredi limitinizin bir kısmını başka bir üyeye verebilirsiniz. Birinin size verdiği kredi limitiniz varsa ve topluluğunuzda verme açıksa **Gönder**, **Fasulye** sekmesinin yanında bir **Kredi limiti** sekmesi gösterir: onu açın. İkisi birden olmadan sekme yoktur.
+
+- **Yalnızca birinin size verdiği kredi:** yalnızca bir kefilin ya da başka bir üyenin size verdiği krediyi verebilirsiniz. Bilinen tabanınızı ya da takasla kazandığınız krediyi veremezsiniz.
+- **Yalnızca kullanmadığınız kısım:** yalnızca bakiyenizin ve Tekliflerinizin kullanılmadan bıraktığı kadar kredi verebilirsiniz; böylece kredi vermek harcamanızı asla duraklatmaz.
+- **İlk takasınızdan sonra:** pazardaki ilk takasınızı tamamladıktan sonra kredi verebilirsiniz; Fasulye göndermekle aynı kural.
+- **Topluluğun ayarına kadar:** bir hediye en fazla 100 Fasulyedir, bir sahip daha düşük ayarladıysa daha azdır. 0 ayarı vermeyi kapatır.
+- **Kalıcı olarak onundur:** kredi limiti alıcıya kalıcı olarak geçer. Alıcıyı asla kefil yapmaz. Kendinize, bir girişime ya da duraklatılmış veya dondurulmuş bir üyeye kredi veremezsiniz.
+- **Asla kefile geri dönmez:** birinin kefaleti olarak başlayan kredi, başka üyelerden geçtikten sonra bile o kefile gidemez. Sizinkinin yalnızca bir kısmı gidebiliyorsa uygulama ne kadar olduğunu söyler.
+- **Topluluğun en yüksek sınırı içinde:** bir hediye, alıcının kredi limitini topluluğunuzun izin verdiği en yüksek miktarın ötesine taşıyamaz.
 
 ## Harcama duraklatıldı
 
-Tekliflerinizin izin verdiğinin altına düşerseniz, örneğin bir Teklifi kaldırdığınız için, Defter **Harcama duraklatıldı** der. Yine de kazanabilir ve satış yapabilirsiniz. Bir Teklif paylaşın veya tekrar kazanarak yükselin, bu durum kalkar. Sizden hiçbir şey alınmaz.
+Tekliflerinizin izin verdiğinin altına düşerseniz, örneğin takasla kazandığınız krediyi kullanırken bir Teklifi kaldırdığınız ya da moderatörler tek Teklifinizi kaldırdığı için, Defter **Harcama duraklatıldı** der. Yine de kazanabilir ve satış yapabilirsiniz. Bir Teklif paylaşın ya da yeniden kazanarak yükselin, bu durum kalkar. Sizden hiçbir şey alınmaz.

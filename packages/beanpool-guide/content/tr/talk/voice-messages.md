@@ -4,14 +4,14 @@ title: Sesli mesajlar
 summary: Bir mesajı yazmak yerine kaydedin, bire bir bir sohbette ya da bir grubun kilitli sohbetinde. Nerede gönderebileceğiniz, dinleme, sunucunun onu ne kadar tuttuğu ve nelerin gizli kaldığı.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Kaydetmek için mikrofonu basılı tutun, göndermek için bırakın. İptal için sola, kilitlemek için yukarı kaydırın. En fazla 3 dakika. Sunucu 30 gün tutar.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Nerede gönderebilirsiniz
 
 - **Bire bir bir sohbette**, sıradan bir sohbet olduktan sonra: ilk mesajınız hâlâ bir mesaj isteğiyken değil.
 - **Bir grubun sohbetinde**, uçtan uca kilitli olduğu yerde.
-- Telefonda ve web uygulamasında Chrome, Edge ve Safari'de.
+- Telefonda ve web uygulamasında, sitenin mikrofon kullanmasına izin veren herhangi bir tarayıcıda (Chrome, Edge, Safari, Firefox, Brave).
 
 Sesli mesajlar etkinlik veya girişim sohbetlerinde (topluluğun sunucusu bunları okuyabilir), mesaj isteğinde, forumda ya da başka bir topluluktan biriyle olan sohbette gönderilemez. Mikrofon yalnızca topluluğunuzun sunucusunun sesli mesaj aldığı yerde görünür: eski bir sunucu almaz ve o zaman mikrofon yoktur. Siz kaydederken bu değişirse kayıt saklanır ve kutu şunu söyler: "Bu topluluk henüz sesli mesaj almıyor. Hiçbir şey gönderilmedi."
 
@@ -36,7 +36,8 @@ Başka bir uygulamaya geçmek kaydı durdurur ve göndermeniz ya da silmeniz iç
 
 Başlatmak için mikrofona tıklayın, işiniz bitince durdurun. Sonra dinleyin, silin veya gönderin. İlk tıklama tarayıcınızdan siteye mikrofonu kullanma izni vermesini ister. Tarayıcı reddederse web uygulaması "Mikrofon bu site için kapalı. Tarayıcının site ayarlarından izin verin, sonra tekrar deneyin." der. Bir saniyeden kısa olan hiçbir şey göndermez: "Göndermek için çok kısa. En az bir saniye kaydedin."
 
-- **Firefox** sesli mesajları oynatabilir ama kaydedemez. Bunun yerine web uygulaması "Bu tarayıcı sesli mesaj kaydedemiyor. Chrome, Edge, Safari ve telefon uygulaması kaydedebilir." der.
+- **Firefox ve Android'de Brave**, telefondakiyle aynı türde dosya oluşturan web uygulamasının kendi kaydedicisiyle kaydeder. Bu kaydedici, orada mikrofona ilk tıkladığınızda topluluğunuzun sunucusundan indirilir, asla daha önce değil. Yüklenmezse web uygulaması "Ses kaydedici bu tarayıcıda yüklenmedi. Hiçbir şey kaydedilmedi. Yine de mesaj yazabilirsiniz." der.
+- **Hiç kayıt yapamayan bir tarayıcı**, mikrofonun yerinde "Bu tarayıcı sesli mesaj kaydedemiyor. Telefon uygulaması kaydedebilir." gösterir.
 - **Düz http üzerinden açılan bir topluluk sayfası**, ev ağında olduğu gibi, o da kaydedemez: "Bu adreste sesli mesaj kaydedilemez. Telefon uygulaması kaydedebilir."
 
 ## Dinleme

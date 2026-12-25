@@ -66,6 +66,13 @@ export const LABEL_EXCEPTIONS = Object.freeze([
 ]);
 
 const CONTEXT_SEPARATOR = '\u0004';
+/**
+ * A catalog sentence with this context is a word a member tags a post with (the Market's and Learn's tag list, 529
+ * words: `Apple\u0004tag` is the fruit), never a button, tab or screen name, so it is not a label. Read as one, the
+ * Apple sign-in button on the web app's join screen had to be bolded as the fruit in every language (words round
+ * 26 Dec 2026: "Manzana", "Μήλο", "Elma", "سیب"), while the button itself says Apple.
+ */
+const TAG_CONTEXT = 'tag';
 const PLURAL_SEPARATOR = '|';
 const PLACEHOLDER = /\{([a-zA-Z0-9_]+)\}/g;
 
@@ -86,7 +93,8 @@ export function labelIndex(lang, catalogs) {
     const patterns = []; // sentences with a {placeholder}: matched against a bold that carries a number
     const plural = new Intl.PluralRules(lang);
     for (const { key, value } of catalogs) {
-        const source = key.split(CONTEXT_SEPARATOR)[0];
+        const [source, context] = key.split(CONTEXT_SEPARATOR);
+        if (context === TAG_CONTEXT) continue;
         const forms = source.includes(PLURAL_SEPARATOR) ? source.split(PLURAL_SEPARATOR) : [source];
         for (const english of forms) {
             const bare = bareLabel(english);

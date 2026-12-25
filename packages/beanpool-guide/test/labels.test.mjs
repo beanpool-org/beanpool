@@ -133,8 +133,16 @@ test('lines pair by position; a page whose lines do not pair is not checked line
     assert.deepEqual(p.findings.map(f => [f.line, f.english]), [[10, 'Groups']]);
 });
 
-test('a deliberate exception is a problem\'s key; the list starts empty', () => {
-    assert.deepEqual([...LABEL_EXCEPTIONS], []);
+test('a deliberate exception is a problem\'s key, and each one is still a problem the check reports', () => {
+    // Started empty (16 Nov 2026). An exception that no longer matches a problem (the page or the catalog changed) must
+    // come out, as a fixed baseline entry must: none may sit there to hide a future slip on that line.
+    const { findings } = checkGuideLabels({ exceptions: [] });
+    const reported = new Set(findings.map(f => f.key));
+    for (const key of LABEL_EXCEPTIONS) {
+        assert.match(key, /^[a-zA-Z-]+\/[a-z-]+\/[a-z0-9-]+\.md: (\*\*.+\*\*|".+")$/, key);
+        assert.ok(reported.has(key), `${key} is not a problem the check reports: take it out of LABEL_EXCEPTIONS`);
+    }
+    assert.equal(new Set(LABEL_EXCEPTIONS).size, LABEL_EXCEPTIONS.length);
     const catalogs = [{ key: 'Groups', value: 'Groupes' }];
     const r = checkTranslatedPage({ file: 'fr/talk/one.md', english: page('Tap **Groups**.'), translated: page('Touchez **Groups**.'),
         index: labelIndex('fr', catalogs), exceptions: ['fr/talk/one.md: **Groups**'] });

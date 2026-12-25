@@ -3,7 +3,7 @@ slug: gifts
 title: Magpadala ng regalo
 summary: Magpadala ng munggo sa isang tao, nang walang kalakalan.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## Bago mo magawa

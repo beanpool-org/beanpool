@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat sa event
 summary: Makipag-usap sa host at sa lahat ng pupunta sa isang event.
 related: events, messages, pin-locations, reporting
-source-hash: 6da207cb35f1e3c7
+source-hash: 470a038ec48801a1
 ---
 
 ## Sino ang kasama rito
@@ -14,6 +14,7 @@ Bawat kaganapan ay may sarili nitong chat. Mababasa at makakasulat dito ang host
 
 - Buksan ang kaganapan at i-tap ang **Makipag-chat sa mga pupunta**. Kapag may mga mensaheng hindi mo pa nababasa, sinasabi ng button kung ilan, gaya ng **3 bago**.
 - Kapag may sumulat na rito, nasa **Usapan** din ito, sa ilalim ng **Mga Grupo**, na minarkahang 📅 **Event**. Sa web app ito ay nasa tab na **Usapan**, kasama ng iba mo pang mga chat. Hanggang doon, wala ito sa mga listahang iyon: buksan ito mula sa kaganapan.
+- Sa telepono, ang mga event chat na mababasa mo sa iba pang mga komunidad na sinalihan mo rito ay nasa ilalim din ng **Mga Grupo**, bawat isa ay may pangalan ng komunidad nito sa ilalim ng pangalan ng event. I-tap ang isa para basahin ito at sumulat dito: nananatili ang iyong telepono kung nasaan ito, at ang isinusulat mo ay napupunta sa komunidad na iyon. Maaari mo itong i-mute doon, o iulat ang event sa mga moderator ng komunidad na iyon (i-tap ang **⋮**, pagkatapos ay **Iulat ang event**). Para buksan ang mismong event, i-tap ang **⋮**, pagkatapos ay **Buksan ang Riverside ›** (kasama ang pangalan ng komunidad na iyon). Kung hindi ka na pupunta roon, o hindi ka pa pinapasok ng host, sinasabi ito ng chat, kasama ang **Buksan ang Riverside ›** sa ilalim nito.
 
 Sa itaas, nagpapakita ang isang naka-pin na kahon ng **Paalala para sa mga pupunta** ng host, tulad ng eksaktong address. I-tap ang pangalan ng kaganapan sa pinakataas (sa web app, **Tingnan ang event**) upang bumalik sa kaganapan.
 

@@ -42,8 +42,20 @@ export const CATALOG_DIRS = Object.freeze(['apps/native/words', 'apps/pwa/words'
 /**
  * Deliberate exceptions: a problem's key (`<lang>/<section>/<slug>.md: **<English bold>**`, or `: "<English title>"`
  * for a page name), with why in a comment above it. Empty to start (16 Nov 2026): every label follows the app.
+ * Each one must still be a problem the check reports (test/labels.test.mjs), so a fixed one comes out.
  */
-export const LABEL_EXCEPTIONS = Object.freeze([]);
+export const LABEL_EXCEPTIONS = Object.freeze([
+    // The Tool shed list shows a thing lent out as "With {name}" (core: '{name}-এর কাছে', '{name} के पास', '{name}-ന്റെ
+    // കൈവശം', 'Iko kwa {name}', '{name}-இடம்'); the page bolds **With** before "the person you lent it to". The only
+    // catalog sentence whose English is "With" is the Ledger table's column header ('With\u0004ledger column': "with whom"),
+    // a word that list never shows. The page bolds the app's own words for "With {name}" instead. (fil's column header and
+    // its "With {name}" are the same word, Kasama, so it needs no exception.)
+    'bn/market/lending-and-borrowing.md: **With**',
+    'hi/market/lending-and-borrowing.md: **With**',
+    'ml/market/lending-and-borrowing.md: **With**',
+    'sw/market/lending-and-borrowing.md: **With**',
+    'ta/market/lending-and-borrowing.md: **With**',
+]);
 
 const CONTEXT_SEPARATOR = '\u0004';
 /**

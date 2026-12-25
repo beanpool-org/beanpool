@@ -2,8 +2,8 @@
 slug: faq
 title: Mga tanong
 summary: Maikling sagot sa mga tanong na pinakamadalas itanong ng mga miyembro.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
-source-hash: 7f3d3c20a35ef66a
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
+source-hash: 6a368d5a9317d6a0
 ---
 
 ## Sino ang nagpapatakbo ng aking komunidad?
@@ -24,11 +24,11 @@ Ang isang regalo ay nangangailangan ng dalawang bagay. Dapat ay nakakumpleto ka 
 
 ## Bakit hindi ako makagastos sa ilalim ng zero?
 
-Dalawang bagay ang nagtatakda kung gaano kalalim sa ilalim ng zero ang maaari mong marating. Ang iyong tiwala mula sa pakikipagkalakalan ang nagtatakda ng pinakamalalim na maaari mong marating. Ang iyong mga aktibong Alok ang nagtatakda kung gaano karami niyon ang magagamit mo sa ngayon. Kung walang aktibong Alok, hindi ka maaaring bumaba sa ilalim ng zero kahit kailan. Karamihan sa mga tao ay nagsisimula sa pamamagitan ng pagbebenta: mag-post ng isang Alok, at kapag may kumuha nito, kikita ka ng munggo at ng iyong unang tiwala.
+Dalawang bagay ang nagtatakda kung gaano kalalim sa ilalim ng zero ang maaari mong marating. Ang iyong credit line ang nagtatakda ng pinakamalalim na maaari mong marating: ang tiwalang kinita mo mula sa pakikipagkalakalan, at anumang credit na ibinigay sa iyo ng isang tao. Ang iyong mga Alok ang nagtatakda kung gaano karami niyon ang magagamit mo sa ngayon: binubuksan ng iyong unang Alok, nang tuluyan, ang credit na ibinigay sa iyo ng isang tao, at binubuksan ng iyong mga aktibong Alok ang kinita mo. Hangga't hindi mo pa naibabahagi ang iyong unang Alok, hindi ka maaaring bumaba sa ilalim ng zero kahit kailan. Karamihan sa mga tao ay nagsisimula sa pamamagitan ng pagbebenta: mag-post ng isang Alok, at kapag may kumuha nito, kikita ka ng munggo at ng iyong unang tiwala.
 
 ## Sinasabi ng aking badge na Katiwala. Bakit napakaliit ng maaari kong gastusin?
 
-Ipinapakita ng iyong badge ang iyong tiwala. Ang maaari mong gastusin sa ngayon ay nakadepende rin sa kung gaano karaming aktibong Alok ang mayroon ka. Ang mga badge ay hindi nagbubukas o nagkakandado ng anuman sa sarili nila.
+Ipinapakita ng iyong badge ang iyong tiwala. Ang maaari mong gastusin sa ngayon ay nakadepende rin sa kung gaano karaming aktibong Alok ang mayroon ka. Ang mga badge ay hindi kailanman nagbubukas ng anuman.
 
 ## Maaari ko bang palitan ang aking boto?
 
@@ -38,9 +38,9 @@ Sa isang Desisyon o Poll, oo, hanggang sa magsara ang botohan. Sa boto ng mga ta
 
 Sa isang Desisyon, ipinapakita lamang ng app ang mga kabuuan, at ang iyong sariling boto sa iyo. Ang iyong boto ay nakaimbak sa server ng iyong komunidad. Ang mga may-ari at admin na nagpapatakbo ng server ay maaaring kumuha ng kopya ng mga file nito, at maaaring hanapin ito roon. Ang isang Poll ay hindi rin nagpapakilala sa parehong paraan, maliban kung ginawa ito ng taong nagsimula nito na isang **bukas na botohan**: kung gayon ay makikita ng mga miyembro kung sino ang pumili ng ano. Sinasabi ng poll kung alin ito bago ka bumoto.
 
-## Makikita ba ng ibang miyembro ang aking balanse?
+## Sino ang makakakita ng aking balanse?
 
-Hindi. Hindi kailanman nakikita ng ibang miyembro ang iyong balanse. Sa telepono, sa isang komunidad na may Munggo, nakikita nila ang iyong trust badge at kung gaano karaming kalakalan ang nagawa mo. Ang isang kalakalan ay nagpapakita lamang ng dalawang tao nito. Kung bumoto ang komunidad sa pag-alis sa iyo, makikita ng mga miyembrong maaaring bumoto rito ang iyong balanse at anumang utang, sa botong iyon lamang. Mas marami ang makikita ng mga admin sa ilang sitwasyon, at naitatala ang mga pagtinging iyon: tingnan ang "Makikita ng mga admin".
+Ikaw, at ang mga taong nagbibigay ng credit sa isang komunidad na may Munggo: ang mga may-ari, admin at voucher (tagapagpatunay) nito. Nakikita nila ang iyong balanse at ang iyong credit line para makapagpasya sila kung bibigyan ka pa nila, at itinatala ang bawat pagtingin. Hindi nakikita ng mga miyembrong hindi nagbibigay ng credit ang iyong balanse. Sa telepono, sa isang komunidad na may Munggo, nakikita nila ang iyong trust badge at kung gaano karaming kalakalan ang nagawa mo. Ang isang kalakalan ay nagpapakita lamang ng dalawang tao nito. Kung bumoto ang komunidad sa pag-alis sa iyo, makikita ng mga miyembrong maaaring bumoto rito ang iyong balanse at anumang utang, sa botong iyon lamang. Mas marami ang makikita ng mga admin sa ilang sitwasyon, at naitatala ang mga pagtinging iyon: tingnan ang "Makikita ng mga admin".
 
 ## Nawala ang aking telepono. Nawala na ba ang aking account?
 
@@ -54,15 +54,19 @@ Hindi. Pinapapasok ka ng isang lokal na komunidad gamit ang imbitasyon mula sa i
 
 ## Bakit walang Munggo sa pandaigdigang komunidad?
 
-Ang munggo ay isang pangako sa pagitan ng mga taong maaaring matagpuan muli. Kahit sino ay maaaring sumali sa pandaigdigang komunidad gamit ang 12 salita, kaya wala pang makakapag-vouch doon kung sino ang sino sa ngayon. Ang Munggo, mga deal, mga negosyo at Mga Desisyon ay naninirahan sa mga lokal na komunidad. Ipinapakita ng pandaigdigang komunidad ang mga ito mula sa isang halimbawang komunidad, ang Example Valley, na minarkahang **🏘️ Lokal na komunidad**. Tingnan ang "Munggo at ang pandaigdigang komunidad".
+Ang munggo ay isang pangako sa pagitan ng mga taong maaaring matagpuan muli. Kahit sino ay maaaring sumali sa pandaigdigang komunidad gamit ang 12 salita, kaya wala pang makakapag-vouch doon kung sino ang sino sa ngayon. Ang Munggo, mga deal, mga negosyo at Mga Desisyon ay naninirahan sa mga lokal na komunidad. Ipinapakita ng pandaigdigang komunidad ang mga ito mula sa isang halimbawang komunidad, ang Example Valley, na minarkahang **🏘️ Lokal na komunidad**. Tingnan ang "Munggo at pandaigdigang komunidad".
 
 ## Paano ako magsisimula ng isang komunidad?
 
-I-tap ang **Magsimula ng komunidad** sa app. Tumatakbo ang isang komunidad sa sarili nitong maliit na server: isang reserbang computer sa bahay, o isang inupahan para sa ilang dolyar bawat buwan. Libre ang software, at hindi kailangan ng komunidad ang beanpool.org. Tingnan ang "Munggo at ang pandaigdigang komunidad".
+I-tap ang **Magsimula ng komunidad** sa app. Tumatakbo ang isang komunidad sa sarili nitong maliit na server: isang reserbang computer sa bahay, o isang inupahan para sa ilang dolyar bawat buwan. Libre ang software, at hindi kailangan ng komunidad ang beanpool.org. Tingnan ang "Munggo at pandaigdigang komunidad".
 
 ## Maaari ba akong mapabilang sa mahigit sa isang komunidad?
 
 Oo. Sa telepono maaari kang mag-save ng ilang komunidad at lumipat sa pagitan ng mga ito, gamit ang parehong pagkakakilanlan sa bawat isa. Sa web app, ang bawat komunidad ay nagbubukas sa sarili nitong address. Bawat komunidad ay may sariling munggo, mga tuntunin at mga miyembro.
+
+## May desktop app ba? Magagamit ko ba ang BeanPool sa computer?
+
+Walang desktop app. Ang BeanPool sa computer: buksan ang address ng iyong komunidad sa isang browser; iyon din ang parehong account. Sa phone app, ipinapakita ng **Mga Setting** ang address sa ilalim ng **Gamitin ang BeanPool sa computer**, kasama ang **Kopyahin** at **Ibahagi**. Para dalhin ang iyong account, i-tap ang **Mag-link ng device** sa **Mga Setting** ng telepono. Tingnan ang "Paggamit ng BeanPool sa web browser".
 
 ## Maaari ba akong sumali sa isa pang komunidad na maaaring salihan ng sinuman?
 
@@ -78,4 +82,4 @@ Maaari mong burahin ang iyong account sa Mga Setting. Tapusin o kanselahin muna 
 
 ## May mali o maaaring gawing mas maayos. Kanino ko sasabihin?
 
-Para sa mga problema sa isang tao o isang kalakalan, makipag-usap sa mga admin ng iyong komunidad. Upang mag-ulat ng isang post, isang event o isang post sa Pulse, i-tap ang watawat nito na **🚩 I-report** (sa telepono, sinasabi ng button ng isang post ang **I-report ang Post**). Sa web app ang chat sa isang tao ay may button ding **Iulat**. Sinasabihan ang mga admin ng iyong komunidad. Piliin ang **Kaligtasan ng bata** kung maaaring nasa panganib ang isang bata. Tingnan ang "Pag-ulat ng problema". Para sa mga ideya tungkol sa app mismo, bisitahin ang beanpool.org.
+Para sa mga problema sa isang tao o isang kalakalan, makipag-usap sa mga admin ng iyong komunidad. Upang mag-ulat ng isang post, isang event o isang post sa Pulse, i-tap ang watawat nito na **🚩 I-report** (sa telepono, sinasabi ng button ng isang post ang **I-report ang Post**). Sa chat ng isang grupo, i-tap ang isang mensahe at pagkatapos ang watawat para i-report ito (sa web app, ang **Iulat** sa ilalim nito). Sa web app ang chat sa isang tao ay may button ding **Iulat**. Sinasabihan ang mga admin ng iyong komunidad. Piliin ang **Kaligtasan ng bata** kung maaaring nasa panganib ang isang bata. Tingnan ang "Pag-ulat ng problema". Para sa mga ideya tungkol sa app mismo, bisitahin ang beanpool.org.

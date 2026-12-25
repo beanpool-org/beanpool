@@ -4,7 +4,7 @@ title: Eneo lako
 summary: Eneo la makadirio ambalo jumuiya ya kimataifa hutumia kuonyesha matangazo ya karibu, na jinsi ya kubadilisha au kuliondoa.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: Eneo la makadirio kuonyesha matangazo yaliyo karibu. Libadilishe au uliondoe hapa; si anwani yako halisi kamwe.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## Eneo lako ni nini
@@ -19,6 +19,7 @@ Jumuiya zako zingine haziombi hili. Jumuiya ambayo seva yake imesanidiwa kufanya
 
 - Fungua Mipangilio: gusa kitufe cha vitelezi vilivyo juu kulia mwa skrini (kwenye skrini pana ya kompyuta, gurudumu la gia kwenye upau wa kando wa kushoto).
 - Chini ya **Mipangilio ya Programu**, gusa **Eneo lako**. Kwenye simu lipo chini kidogo ya **Mahali**.
+- Unaweza pia kulifikia kutoka **Watu** → **Jumuiya** wakati hakuna eneo lililowekwa, kwa kugusa **Weka eneo lako**.
 
 Inasema **Takriban 10 km kuzunguka** na mji ulioandika, au nambari mbili ikiwa ulitumia mahali ulipo, au **Halijawekwa**. Jina la mji huwekwa tu kwenye simu au kwenye kivinjari ambapo uliliandika, kwa hivyo kwingineko unaona zile nambari mbili. Ikiwa programu haiwezi kuifikia jumuiya, safu hiyo inasema **Haikuweza kukagua sasa hivi**.
 

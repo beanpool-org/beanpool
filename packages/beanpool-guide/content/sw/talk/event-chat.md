@@ -3,7 +3,7 @@ slug: event-chat
 title: Soga ya tukio
 summary: Zungumza na mwenyeji na kila mtu anayeenda kwenye tukio.
 related: events, messages, pin-locations, reporting
-source-hash: 6da207cb35f1e3c7
+source-hash: 470a038ec48801a1
 ---
 
 ## Nani aliyemo
@@ -14,6 +14,7 @@ Kila tukio lina gumzo lake lenyewe. Mwenyeji na kila mtu aliyegusa **Ninahudhuri
 
 - Fungua tukio na uguse **Piga gumzo na wanaohudhuria**. Kukiwa na jumbe ambazo hujazisoma, kitufe kinaonyesha ni ngapi, kwa mfano **3 mpya**.
 - Mara mtu anapoandika ndani yake, linapatikana pia katika **Gumzo**, chini ya **Vikundi**, likiwa limetiwa alama ya 📅 **Tukio**. Kwenye programu ya wavuti lipo katika kichupo cha **Gumzo**, pamoja na gumzo zako zingine. Hadi wakati huo halipo kwenye orodha hizo: lifungue kutoka kwenye tukio.
+- Kwenye simu, gumzo za matukio unazoweza kusoma katika jumuiya nyingine ulizojiunga nazo kwenye simu hiyo zipo pia chini ya **Vikundi**, kila moja likiwa na jina la jumuiya yake chini ya jina la tukio. Gusa moja ili kulisoma na kuandika ndani yake: simu yako inabaki ilipo, na unachoandika huenda kwa jumuiya hiyo. Unaweza kulinyamazisha hapo, au kuripoti tukio kwa wasimamizi wa maudhui wa jumuiya hiyo (gusa **⋮**, kisha **Ripoti tukio**). Ili kufungua tukio lenyewe, gusa **⋮**, kisha **Fungua Riverside ›** (likiwa na jina la jumuiya hiyo). Ikiwa huhudhurii tena huko, au mwenyeji hajakuruhusu kuingia, gumzo linasema hivyo, pamoja na **Fungua Riverside ›** chini yake.
 
 Juu kabisa, kisanduku kilichobandikwa huonyesha **Dokezo kwa watu wanaokwenda** la mwenyeji, kama vile anwani kamili. Gusa jina la tukio juu kabisa (kwenye programu ya wavuti, **Tazama tukio**) ili kurudi kwenye tukio.
 

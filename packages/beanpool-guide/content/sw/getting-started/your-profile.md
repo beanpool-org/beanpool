@@ -3,7 +3,7 @@ slug: your-profile
 title: Wasifu wako
 summary: Jina lako, picha, maelezo machache kukuhusu, na nani anayeweza kuona mawasiliano yako.
 related: privacy, trust-badges, joining, people
-source-hash: 7adea0e9b76c043c
+source-hash: 6b9c624f3bd6e64f
 ---
 
 ## Badilisha jina lako, picha au wasifu
@@ -13,10 +13,12 @@ source-hash: 7adea0e9b76c043c
 - Badilisha kile unachopenda:
 - **Jina la utambulisho** ni jina ambalo watu wataliona.
 - **Wasifu** ni maneno machache kukuhusu, hadi herufi 200.
-- Gusa picha ili kuibadilisha.
+- Gusa picha ili kuibadilisha: chagua picha au mojawapo ya picha zilizo tayari. Ukiwa na picha, iburute na uibane kwa vidole (au uguse **−** na **+**) hadi sehemu unayotaka iwe ndani ya duara, kisha uguse **Imekamilika**: sehemu hiyo ndiyo picha yako. **Ghairi** huhifadhi ile uliyokuwa nayo.
 - Gusa **Hifadhi Wasifu**.
 
-Kwenye programu ya wavuti, gusa **Hariri Wasifu**, badilisha picha kwa **Kamera** au **Matunzio**, na uguse **Hifadhi Mabadiliko ya Wasifu**.
+Kwenye programu ya wavuti, gusa **Hariri Wasifu**, badilisha picha kwa **Kamera**, **Matunzio**, au mojawapo ya picha zilizo tayari, na uguse **Hifadhi Mabadiliko ya Wasifu**. Ukiwa na picha, iburute na uikuze (kwa kitelezi, **−** na **+**, au vidole viwili) hadi sehemu unayotaka iwe ndani ya duara, kisha uguse **Imekamilika**. Ukiwa na kibodi, vitufe vya mishale huisogeza, na + na − hukuza na kupunguza.
+
+Kwenye simu, kadi yako huonyesha jina lako katika jumuiya inayotumika, kama vile "Jina lako katika Sydney". Vuta chini ili kuonyesha upya wasifu wako kutoka kwa jumuiya ikiwa jina lako lilibadilishwa kwenye kifaa kingine.
 
 Unaweza pia kugusa **Tekeleza Upya Mipangilio** katika Mipangilio. Inakuongoza tena kupitia jina na picha yako, takriban mahali ulipo (kwenye jumuiya ya kimataifa, katika programu ya simu), na ziara fupi ya jinsi BeanPool inavyofanya kazi. Kwenye kivinjari cha wavuti, weka eneo lako katika **Mipangilio**, chini ya **Eneo lako**.
 
@@ -31,7 +33,7 @@ Chini ya **Maelezo ya mawasiliano** unaweza kuongeza nambari ya simu, barua pepe
 Ukishaiweka, chagua **Nani anaweza kuona hii?**:
 
 - **Imefichwa:** hakuna mtu.
-- **Washirika wa Biashara:** wanachama ambao una makubaliano nao. Inahesabiwa kuanzia wakati mmoja wenu anapogusa **Kubali Ofa** au **Jitolee Kutimiza** kwenye chapisho la mwingine, hata kama makubaliano yatafutwa au kukataliwa baadaye. Kutuma maharagwe peke yake si makubaliano.
+- **Washirika wa Biashara:** wanachama ambao una makubaliano nao. Inahesabiwa kuanzia wakati mmoja wenu anapogusa **Kubali Ofa** au **Naweza kufanya hili** kwenye chapisho la mwingine, hata kama makubaliano yatafutwa au kukataliwa baadaye. Kutuma maharagwe peke yake si makubaliano.
 - **Marafiki:** watu uliowaongeza kama marafiki.
 - **Jumuiya:** kila mwanachama wa jumuiya yako.
 

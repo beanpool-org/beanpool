@@ -4,7 +4,7 @@ title: Mga tao mula sa ibang komunidad
 summary: Magmensahe sa isang taong kabilang sa ibang komunidad. Ang address card mo, ang mga switch na nagbibigay-daan sa mga tao na maabot ka, ang paghahanap sa isang tao sa eksaktong pangalan niya, at kung ano ang iniingatan ng bawat komunidad.
 related: messages, contacts, blocking, privacy, communities
 help: Ipakita ang address card mo, o hanapin ang tao sa eksaktong pangalan niya kung pumayag siya. Hiling ang una niyang mensahe: ikaw ang pipili kung tatanggapin.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## Ano ito
@@ -30,7 +30,9 @@ Pagkatapos, ang taong nasa ibang komunidad na nagta-type ng eksaktong pangalan m
 
 ## Pagsulat sa isang tao
 
-Sa **Usapan**, buksan ang **Bagong Mensahe** (ang button na lapis; sa web app, **✉️ Bagong DM**), pagkatapos ay **Isang tao sa ibang komunidad**.
+Kung nasa iyong mga contact sila, hindi mo kailangan ng card: sa **Mga contact**, i-tap ang **Mensahe** sa tabi ng kanilang pangalan. Bubukas ang chat na mayroon ka sa kanila, o, kung wala kayong parehong komunidad, isang bagong chat sa pagitan ng mga komunidad. Sa ilalim ng iyong unang mensahe, sinasabi nito ang **Makikita nila ito kung tumatanggap sila ng mensahe mula sa ibang komunidad.**
+
+Kung hindi, sa **Usapan**, buksan ang **Bagong Mensahe** (ang button na lapis; sa web app, **✉️ Bagong DM**), pagkatapos ay **Isang tao sa ibang komunidad**.
 
 - **Ang card niya:** i-tap ang **I-scan ang card** at itutok ang camera sa QR code ng card niya, o i-paste ang link na ipinadala niya sa ilalim ng **I-paste ang link ng card**, pagkatapos ay i-tap ang **Basahin ang card**. Sa web app, lumalabas lamang ang **I-scan ang card** kung kaya ng browser na basahin ang QR code.
 - **Ang pangalan niya:** sa ilalim ng **Isang tao sa ibang komunidad**, i-type ang **Address ng komunidad nila**, pagkatapos ay **Eksaktong pangalan nila**, at i-tap ang **Hanapin**. Ang mga pumayag lamang ang mahahanap.

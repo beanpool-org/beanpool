@@ -4,14 +4,14 @@ title: Mensaheng boses
 summary: Mag-record ng mensahe sa halip na i-type ito, sa usapan ng dalawang tao o sa naka-lock na usapan ng grupo. Kung saan ka makakapadala, pakikinig, gaano katagal itong itinatago ng server, at ano ang nananatiling pribado.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Pindutin ang mikropono para mag-record, bitawan para ipadala. Pakaliwa para kanselahin, pataas para i-lock. Hanggang 3 minuto. Itinatago ng server nang 30 araw.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Kung saan ka makakapadala
 
 - **Sa usapan ng dalawang tao**, kapag karaniwang usapan na ito: hindi habang kahilingan pa ng mensahe ang una mong mensahe.
 - **Sa usapan ng grupo**, kung saan naka-lock ito mula dulo hanggang dulo.
-- Sa telepono, at sa web app sa Chrome, Edge at Safari.
+- Sa telepono, at sa web app sa anumang browser na nagpapahintulot sa site na gamitin ang mikropono (Chrome, Edge, Safari, Firefox, Brave).
 
 Hindi makapagpapadala ng mensaheng boses sa mga usapan ng event o ng negosyo (nababasa ng server ng komunidad ang mga iyon), sa kahilingan ng mensahe, sa forum, o sa usapan kasama ang taong mula sa ibang komunidad. Lumalabas lang ang mikropono kung saan tumatanggap ng mensaheng boses ang server ng komunidad mo: hindi tumatanggap ang mas lumang server, at walang mikropono roon. Kung magbago iyon habang nagre-record ka, itatabi ang recording at sasabihin ng kahon na "Hindi pa tumatanggap ng mensaheng boses ang komunidad na ito. Walang naipadala."
 
@@ -36,7 +36,8 @@ Ang paglipat sa ibang app ay humihinto sa recording at itinatabi ito para ipadal
 
 I-click ang mikropono para magsimula, at huminto kapag tapos ka na. Pagkatapos, pakinggan ulit, burahin, o ipadala. Ang unang pag-click ay hihingi sa browser mo ng pahintulot na magamit ng site ang mikropono. Kung tumanggi ang browser, sinasabi ng web app na "Naka-off ang mikropono para sa site na ito. Payagan ito sa mga setting ng site ng browser, saka subukan ulit." Kung mas maikli sa isang segundo, walang ipapadala: "Masyadong maikli para ipadala. Mag-record nang hindi bababa sa isang segundo."
 
-- **Ang Firefox** ay nakakapag-play ng mensaheng boses pero hindi nakakapag-record. Bilang kapalit, sinasabi ng web app na "Hindi makapag-record ng mensaheng boses ang browser na ito. Kaya ito ng Chrome, Edge, Safari, at ng app sa telepono."
+- **Ang Firefox, at ang Brave sa Android,** ay nagre-record gamit ang sariling recorder ng web app, na gumagawa ng parehong uri ng file gaya ng sa telepono. Kinukuha ito mula sa server ng komunidad mo sa unang pagkakataong i-click mo roon ang mikropono, at hindi kailanman bago iyon. Kung hindi ito mag-load, sinasabi ng web app na "Hindi nag-load ang voice recorder sa browser na ito. Walang na-record. Puwede ka pa ring mag-type ng mensahe."
+- **Ang browser na hindi talaga makapag-record** ay nagpapakita ng "Hindi makapag-record ng mensaheng boses ang browser na ito. Kaya ito ng app sa telepono." sa puwesto ng mikropono.
 - **Ang pahina ng komunidad na binuksan sa karaniwang http**, tulad ng sa home network, ay hindi rin makakapag-record: "Hindi makakapag-record ng mensaheng boses sa address na ito. Kaya ito ng app sa telepono."
 
 ## Pakikinig

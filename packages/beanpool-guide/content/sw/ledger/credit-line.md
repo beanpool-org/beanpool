@@ -2,8 +2,8 @@
 slug: credit-line
 title: Kikomo chako cha mkopo
 summary: Jinsi unavyoweza kwenda chini ya sifuri, na jinsi inavyoongezeka.
-related: trust-badges, trading-partner-limit, how-it-works, posting
-source-hash: d966829d85d430b1
+related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
+source-hash: aff4b0e294266e83
 ---
 
 ## Ni nini
@@ -14,7 +14,7 @@ Kikomo chako cha mkopo kinakuruhusu kutumia maharagwe mengi zaidi kuliko uliyo n
 
 Kwenye **Leja**, juu kabisa, kadi inaonyesha mahali ulipo. Sentensi mbili zinatoa jumla, kwa mfano "Unadaiwa maharagwe 50" na "Unaweza kutumia 450 zaidi kati ya kikomo chako cha mkopo cha 500."
 
-Chini yake kuna upau wenye rangi kama upinde wa mvua:
+Chini ya sentensi hizo kuna upau wenye rangi kama upinde wa mvua:
 
 - nukta ni mahali salio lako lilipo sasa;
 - **0**, katikati, ni **usawa**: umetoa kadiri ulivyopokea;
@@ -31,29 +31,33 @@ Gusa kadi, kwenye simu au wavuti, kwa ajili ya **Maharagwe yako na kikomo chako 
 
 Huanzia sifuri. Hufunguka unapokamilisha biashara yako ya kwanza sokoni, hata iwe ndogo kiasi gani, au mdhamini anapokudhamini kwenye mwaliko uliokuleta au kwenye wasifu wako. Hadi wakati huo kadi husema **bado hakuna kikomo cha mkopo**. Bado unaweza kufanya biashara kwa maharagwe unayoshikilia.
 
+## Nani anaweza kukiona
+
+Watu wanaotoa mkopo hapa (wamiliki, wasimamizi na wadhamini) wanaweza kuona kikomo chako cha mkopo na salio lako, na kila utazamaji hurekodiwa. Wanachama wasiotoa mkopo hawaoni chochote kati ya hivyo. Wanavitumia kuamua iwapo wakupe zaidi, na kando yake wanaona **hatari ya mkopo** yako, neno moja pamoja na sababu zake: tazama "Hatari ya mkopo: inatokana na nini". Kwenye Leja yako, **Kile ambacho watu wanaotoa mkopo wanaona** hukuonyesha kile wanachokiona kukuhusu. Tazama "Wanachoweza kuona wasimamizi".
+
 ## Jinsi kinavyokua
 
 - **Uaminifu:** biashara zilizokamilika hujenga uaminifu, hasa kwa watu wengi tofauti. Tazama "Kikomo cha 500 kwa mshirika".
 - **Ukadiriaji:** nyota zinaweza tu kupunguza uaminifu unaouchuma. Wastani wa nyota 5 huuhifadhi wote; wastani wa chini hupunguza kiasi fulani.
-- Kiwango cha chini kabisa ambacho kikomo chochote cha mkopo kinaweza kufikia ni maharagwe 2,000. Jumuiya inayowathibitisha wanachama wake inaweza kuweka kiwango cha juu zaidi, hadi 5,000 (tazama hapa chini).
+- Hakuna kikomo cha mkopo kinachozidi maharagwe 2,000. Jumuiya inayowathibitisha wanachama wake inaweza kuweka kiwango cha juu zaidi, hadi 5,000 (tazama hapa chini).
 
 ## Ofa zako huamua kiasi unachoweza kutumia
 
-Unaweza kutumia tu kiasi cha kikomo chako cha mkopo ambacho Ofa zako zinazotumika zinafungua. Bila Ofa inayotumika, hakuna kinachofunguka.
+Kiasi cha kikomo chako cha mkopo unachoweza kutumia kinategemea Ofa zako.
 
-- Ofa moja inayotumika hufungua kila kitu ambacho watu wanakudhamini (dhamana, zawadi ya kikomo cha mkopo, kima cha chini kinachojulikana) na 200 za kwanza ulizojipatia.
-- Ulichojipatia kwa biashara hufunguka kwa hatua: Ofa 2 hufungua 500 yake, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000.
+- Ofa yako ya kwanza hufungua kila kitu ambacho watu wanakudhamini (dhamana, zawadi ya kikomo cha mkopo, kima cha chini kinachojulikana), na kinabaki wazi: kuiondoa Ofa hiyo baadaye hakukifungi. Tazama "Mkopo uliopewa na mtu".
+- Ulichojipatia kwa biashara hufunguka kwa Ofa zako zinazotumika, kwa hatua: Ofa 1 inayotumika hufungua 200 zake za kwanza, 2 hufungua 500, 3 hufungua 1,000, 4 hufungua 1,500 na 5 hufungua 2,000. Bila Ofa inayotumika, hakuna sehemu yake iliyo wazi.
 
-Kadi hukueleza kilichofunguka. Kwa mfano: "Unaweza kutumia 380 zaidi: Ofa yako inayotumika inafungua 500 ya kikomo chako cha mkopo cha 900.", na chini yake "400 imefungwa kwa sasa. Ofa moja zaidi inayotumika itafungua 800 kati ya 900 yako, na Ofa 3 zinazotumika zitafungua yote." Bila Ofa inayotumika inasema, kwa mfano, "Kikomo chako cha mkopo cha 500 kimelala. Weka Ofa moja na kitafunguka chote."
+Kadi hukueleza kilichofunguka. Kwa mfano: "Unaweza kutumia 380 zaidi: Ofa yako inayotumika inafungua 500 ya kikomo chako cha mkopo cha 900.", na chini yake "400 imefungwa kwa sasa. Ofa moja zaidi inayotumika itafungua 800 kati ya 900 yako, na Ofa 3 zinazotumika zitafungua yote." Kabla ya Ofa yako ya kwanza inasema, kwa mfano, "Maharagwe yako 100 kutoka kwa Marty yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia." au "Kikomo chako cha mkopo cha 500 kimelala. Weka Ofa moja na kitafunguka chote."
 
 ## Katika jumuiya inayojulikana
 
 Baadhi ya jumuiya zina wasimamizi wanaomjua kila mwanachama kwa jina. Mwanachama ambaye msimamizi amemthibitisha hupata kikomo cha mkopo mara moja, **kima cha chini kinachojulikana**: Maharagwe 1,000 isipokuwa jumuiya yako iwe ilichagua kiasi kingine. Hiyo ni takriban saa 25 za kazi ambazo jumuiya inakuamini kwazo. Kinainua kikomo chako, si kiwango chako: beji yako ya uaminifu bado inahesabu tu kile ulichofanya. Kima cha chini kinachojulikana kimewashwa katika kila jumuiya yenye Maharagwe isipokuwa mmiliki wake awe amekizima.
 
-- Ofa moja inayotumika inakuruhusu kutumia chote. Bila Ofa zozote, huwezi kukitumia.
+- Ofa yako ya kwanza inakuruhusu kutumia chote, na kinabaki wazi. Hadi utakaposhiriki Ofa moja, huwezi kukitumia.
 - Uaminifu unaouchuma kwa kufanya biashara huongezwa juu yake, hadi kufikia kiwango cha juu cha jumuiya yako (Maharagwe 2,000 isipokuwa iwe ilichagua zaidi, hadi 5,000).
 - Msimamizi anaweza kukuwekea kikomo kidogo zaidi, kwa mfano ukiwa bado mpya. Hiyo haichukui Maharagwe kutoka kwako kamwe: ikiwa tayari uko chini yake, matumizi husitishwa hadi utakaporudi juu yake tena.
-- Ikiwa unalipa deni kutoka kwenye akaunti ya awali, Maharagwe unayopokea zaidi ya 0 huenda kwenye Mali za Pamoja hadi litakapolipwa. Leja yako husema kiasi gani kimebaki. Unaweza pia kulipa sehemu au lote mwenyewe katika **Leja → Lipa Hazina ya Pamoja**: msimbo wako wa kulipa deni umejazwa hapo (au weka ule ambao msimamizi anakupa). Kile unacholipa kwa msimbo huo kinapunguzwa kwenye deni mara moja, na kukiwa hakuna kilichosalia deni linamalizika: hakuna kingine kinachochukuliwa, kwa malipo au kutoka kwa unachopokea. Malipo bila msimbo huenda kwenye Mali za Pamoja lakini hayatoki kwenye deni lako, na programu inasema hivyo: ili lihesabiwe, mwombe msimamizi alihesabu kwenye deni lako kwa kumbukumbu yake. Hadi wafanye hivyo, deni bado linaendelea kulipwa: wakati ujao utakapopokea Maharagwe, yaliyosalia yanachukuliwa kutoka kwa yale unayoshikilia zaidi ya 0. Kiasi kilicho katika ujumbe wa msimamizi ndicho kilichokuwa kimesalia walipokishiriki: ikiwa kimesalia kidogo sasa, seva yako inakataa malipo makubwa zaidi na kusema ni kiasi gani kilichobaki, na hakuna kinacholipwa. Programu ikisema kuwa malipo yanaweza kuwa yamepita, gusa **Jaribu tena** kwenye skrini hiyohiyo: malipo yaleyale hayalipwi mara mbili kamwe. Ikiwa uliondoka kwenye skrini hiyo, kagua Leja yako kabla ya kulipa tena.
+- Ikiwa unalipa deni kutoka kwenye akaunti ya awali, Maharagwe unayopokea zaidi ya 0 huenda kwenye Mali za Pamoja hadi litakapolipwa. Leja yako husema kiasi gani kimebaki. Unaweza pia kulipa sehemu au lote mwenyewe kwa **Lipa deni sasa** katika taarifa hiyo kwenye Leja yako: msimbo wako wa kulipa deni umejazwa hapo. Au gusa **Lipa Hazina ya Pamoja** katika **Leja → Mkoba** na uweke ule ambao msimamizi anakupa. Kile unacholipa kwa msimbo huo kinapunguzwa kwenye deni mara moja, na kukiwa hakuna kilichosalia deni linamalizika: hakuna kingine kinachochukuliwa, kwa malipo au kutoka kwa unachopokea. Malipo bila msimbo huenda kwenye Mali za Pamoja lakini hayatoki kwenye deni lako, na programu inasema hivyo: ili lihesabiwe, mwombe msimamizi alihesabu kwenye deni lako kwa kumbukumbu yake. Hadi wafanye hivyo, deni bado linaendelea kulipwa: wakati ujao utakapopokea Maharagwe, yaliyosalia yanachukuliwa kutoka kwa yale unayoshikilia zaidi ya 0. Kiasi kilicho katika ujumbe wa msimamizi ndicho kilichokuwa kimesalia walipokishiriki: ikiwa kimesalia kidogo sasa, seva yako inakataa malipo makubwa zaidi na kusema ni kiasi gani kilichobaki, na hakuna kinacholipwa. Programu ikisema kuwa malipo yanaweza kuwa yamepita, gusa **Jaribu tena** kwenye skrini hiyohiyo: malipo yaleyale hayalipwi mara mbili kamwe. Ikiwa uliondoka kwenye skrini hiyo, kagua Leja yako kabla ya kulipa tena.
 
 ## Jumuiya mchanganyiko
 
@@ -64,10 +68,24 @@ Katika baadhi ya jumuiya mwanachama yeyote anaweza kualika watu, kwa hivyo wasim
 Wasimamizi wa jumuiya yako wanaweza kusimamisha kikomo cha mkopo cha mwanachama: chote, au, katika jumuiya inayojulikana, sehemu inayotokana na kuwa mwanachama aliyethibitishwa.
 
 - Wakikisimamisha chote, au sehemu iliyothibitishwa ikiwa ndicho kikomo chote ulicho nacho, Leja inasema **Mstari wako wa mkopo umesitishwa**: huwezi kutumia kuingia kwenye deni wakati kikiwa kimesitishwa, lakini bado unaweza kuuza na kupokea Maharagwe, na kutumia unayoshikilia zaidi ya sifuri. Ikiwa ulikuwa kwenye deni walipokisitisha, Leja pia inasema una deni la Maharagwe mangapi: kuuza au kupokea Maharagwe kunakurudisha juu, na mara unapokuwa juu ya sifuri unaweza kutumia unayoshikilia.
-- Wakigandisha sehemu iliyothibitishwa na ukiwa pia una mkopo kutokana na dhamana, kutokana na kufanya biashara au kutokana na ruzuku, upau unabaki, kukiwa na dokezo chini yake kwamba sehemu iliyothibitishwa imegandishwa na yaliyosalia yanafanya kazi kama awali. Ikiwa uko chini ya kile kilichobaki, Leja inasema **Matumizi yamesitishwa** pia (hapa chini).
+- Wakigandisha sehemu iliyothibitishwa na ukiwa pia una mkopo kutokana na dhamana, zawadi ya kikomo cha mkopo, kufanya biashara au ruzuku, upau unabaki, kukiwa na dokezo chini yake kwamba sehemu iliyothibitishwa imegandishwa na yaliyosalia yanafanya kazi kama awali. Ikiwa uko chini ya kile kilichobaki, Leja inasema **Matumizi yamesitishwa** pia (hapa chini).
 
-Kiwango chako hakibadiliki, kwenye wasifu wako na kwenye orodha zako pia: kinahesabu kile ulichofanya (udhamini, biashara zako na uaminifu wowote ambao msimamizi alikupa), kamwe si sehemu ya kikomo chako inayotokana na kuthibitishwa, au kiasi chochote ambacho wasimamizi waliweka kwa ajili yake. Ili kuuliza kwa nini, au kukifanya kifunguliwe tena, muulize mmoja wa wasimamizi.
+Wakati kikomo chako cha mkopo kimegandishwa, mdhamini hawezi kukudhamini, na programu humwambia hivyo.
+
+Kiwango chako hakibadiliki, kwenye wasifu wako na kwenye matangazo yako pia: kinahesabu kile ulichofanya (biashara zako, au beji ambayo mmiliki au msimamizi alikupa), kamwe si sehemu ya kikomo chako inayotokana na kuthibitishwa, au kiasi chochote ambacho wasimamizi waliweka kwa ajili yake. Ili kuuliza kwa nini, au kukifanya kifunguliwe tena, muulize mmoja wa wasimamizi.
+
+## Kutoa sehemu ya kikomo chako cha mkopo
+
+Unaweza kumpa mwanachama mwingine sehemu ya kikomo chako cha mkopo. Ikiwa unashikilia kikomo cha mkopo ulichopewa na mtu, na jumuiya yako imewasha kutoa, **Tuma** huonyesha kichupo cha **Kikomo cha mkopo** kando ya **Maharagwe**: kifungue. Bila mambo yote mawili, hakuna kichupo.
+
+- **Mkopo uliopewa na mtu pekee:** unaweza kutoa tu mkopo ambao mdhamini au mwanachama mwingine alikupa. Huwezi kutoa kima chako cha chini kinachojulikana au mkopo uliojipatia kwa biashara.
+- **Kile usichotumia pekee:** unaweza kutoa mkopo kiasi tu ambacho salio lako na Ofa zako zinaacha bila kutumika, kwa hivyo kutoa mkopo hakusitishi matumizi yako kamwe.
+- **Baada ya biashara yako ya kwanza:** unaweza kutoa mkopo mara tu unapokamilisha biashara yako ya kwanza sokoni, kanuni ileile kama ya kutuma Maharagwe.
+- **Hadi mpangilio wa jumuiya:** zawadi haizidi Maharagwe 100, au chini ya hapo ikiwa mmiliki aliuweka chini zaidi. Mpangilio wa 0 huzima kutoa.
+- **Ni yao milele:** kikomo cha mkopo huhamia kwa mpokeaji kabisa. Hakimfanyi kamwe kuwa mdhamini. Huwezi kutoa mkopo kwako mwenyewe, kwa biashara, au kwa mwanachama aliyesitishwa au aliyegandishwa.
+- **Kamwe si kurudi kwa mdhamini:** mkopo ulioanza kama dhamana ya mtu hauwezi kwenda kwa mdhamini huyo, hata baada ya kupita kwa wanachama wengine. Ikiwa ni sehemu tu ya mkopo wako inayoweza, programu husema ni kiasi gani.
+- **Ndani ya kiwango cha juu cha jumuiya:** zawadi haiwezi kupeleka kikomo cha mkopo cha mpokeaji zaidi ya kiwango cha juu ambacho jumuiya yako inaruhusu.
 
 ## Matumizi yamesitishwa
 
-Ukienda chini ya kile ambacho Ofa zako zinaruhusu, kwa mfano kwa sababu uliondoa Ofa, Leja inasema **Matumizi yamesitishwa**. Bado unaweza kuchuma na kuuza. Weka Ofa, au fanya biashara ili kurudi juu, na inaondolewa. Hakuna kinachochukuliwa kutoka kwako.
+Ukienda chini ya kile ambacho Ofa zako zinaruhusu, kwa mfano kwa sababu uliondoa Ofa wakati ukitumia mkopo uliojipatia kwa biashara, au wasimamizi wa maudhui waliondoa Ofa yako pekee, Leja inasema **Matumizi yamesitishwa**. Bado unaweza kuchuma na kuuza. Weka Ofa, au fanya biashara ili kurudi juu, na inaondolewa. Hakuna kinachochukuliwa kutoka kwako.

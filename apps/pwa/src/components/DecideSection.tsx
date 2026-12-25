@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { decisionShownWords, formatDate, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, upperCase, word, type WordKey, formatHundredths } from '@beanpool/core';
+import { decisionShownWords, decisionTimeLeft, formatDate, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, upperCase, word, type WordKey, formatHundredths } from '@beanpool/core';
 import {
     castDecisionVote,
     replyToRemovalCase,
@@ -103,17 +103,6 @@ export function DecideSection({
         if (historyFilter === 'void') return d.status === 'execution_void' || d.status === 'execution_blocked' || d.status === 'admin_halted';
         return true;
     });
-
-    const formatTimeLeft = (closesAt: string) => {
-        const diffMs = new Date(closesAt).getTime() - Date.now();
-        if (diffMs <= 0) return t('Closing now');
-        const mins = Math.floor(diffMs / 60000);
-        if (mins < 60) return tn(mins, '{n}m left', '{n}m left');
-        const hours = Math.floor(diffMs / 3600000);
-        if (hours < 48) return tn(hours, '{n}h left', '{n}h left');
-        const days = Math.ceil(diffMs / (24 * 3600000));
-        return tn(days, '{n} day left', '{n} days left');
-    };
 
     const formatEffectLabel = (effect: string) => {
         if (own(EFFECT_WORDS, effect)) return t(EFFECT_WORDS[effect]);
@@ -475,7 +464,7 @@ export function DecideSection({
                                             </div>
                                             <div className="flex items-center gap-1.5 bg-amber-500/15 text-amber-300 text-xs font-bold px-2.5 py-1 rounded-lg border border-amber-500/20">
                                                 <span aria-hidden="true">⏱️</span>
-                                                <span>{formatTimeLeft(item.closesAt)}</span>
+                                                <span>{decisionTimeLeft(item.closesAt)}</span>
                                             </div>
                                         </div>
 

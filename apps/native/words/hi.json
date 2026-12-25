@@ -1111,10 +1111,6 @@
   "Close Poll": "पोल बंद करें",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "क्या आप वाकई इस पोल को समय से पहले बंद करना चाहते हैं? इसके बाद कोई और वोट स्वीकार नहीं किया जाएगा।",
   "Failed to close poll": "पोल बंद करने में विफल",
-  "Closed\u0004poll": "बंद",
-  "Active\u0004poll": "सक्रिय",
-  "Closes in {n}h": "{n} घंटे में बंद होगा",
-  "Closes in {n}d": "{n} दिन में बंद होगा",
   "🗳️ POLL": "🗳️ पोल",
   "Closing poll...": "पोल बंद कर रहे हैं...",
   "Close poll": "पोल बंद करें",
@@ -2658,15 +2654,6 @@
   "Executed\u0004Decision history filter": "लागू किया गया",
   "Failed\u0004Decision history filter": "विफल",
   "Void\u0004Decision history filter": "रद्द",
-  "Closing now": "अभी समाप्त हो रहा है",
-  "{n}m left|{n}m left": {
-    "one": "{n} मिनट बाकी",
-    "other": "{n} मिनट बाकी"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n} घंटा बाकी",
-    "other": "{n} घंटे बाकी"
-  },
   "Touches: {what}": "संबंधित: {what}",
   "Not Logged In": "लॉग इन नहीं हैं",
   "You must be connected with an active account to vote.": "वोट करने के लिए आपका किसी सक्रिय खाते से कनेक्ट होना ज़रूरी है।",

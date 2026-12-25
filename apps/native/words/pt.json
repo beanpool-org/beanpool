@@ -1109,10 +1109,6 @@
   "Close Poll": "Encerrar enquete",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Tem certeza de que deseja encerrar esta enquete antes da hora? Nenhum outro voto será aceito.",
   "Failed to close poll": "Não foi possível encerrar a enquete",
-  "Closed\u0004poll": "Encerrada",
-  "Active\u0004poll": "Ativa",
-  "Closes in {n}h": "Encerra em {n} h",
-  "Closes in {n}d": "Encerra em {n} d",
   "🗳️ POLL": "🗳️ ENQUETE",
   "Closing poll...": "Encerrando enquete...",
   "Close poll": "Encerrar enquete",
@@ -2656,15 +2652,6 @@
   "Executed\u0004Decision history filter": "Executada",
   "Failed\u0004Decision history filter": "Rejeitada",
   "Void\u0004Decision history filter": "Anulada",
-  "Closing now": "Encerrando agora",
-  "{n}m left|{n}m left": {
-    "one": "resta {n} min",
-    "other": "restam {n} min"
-  },
-  "{n}h left|{n}h left": {
-    "one": "resta {n} h",
-    "other": "restam {n} h"
-  },
   "Touches: {what}": "Envolve: {what}",
   "Not Logged In": "Não conectado",
   "You must be connected with an active account to vote.": "Você precisa estar conectado com uma conta ativa para votar.",

@@ -2372,7 +2372,6 @@
   "Make a window sign (A4)": "Gumawa ng karatula sa bintana (A4)",
   "Make a stall card (A6)": "Gumawa ng card para sa puwesto (A6)",
   "The sign couldn’t be made. Try again.": "Hindi nagawa ang karatula. Subukan muli.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "Mga mas lumang mensahe mula bago ang 12 Nobyembre 2026. Ipinadala ang mga ito bago pa pinirmahan ng BeanPool ang bawat mensahe.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Makikita ng mga nagbibigay ng credit dito (ang mga owner, admin at voucher) ang iyong balanse at credit line, at itinatala ang bawat pagtingin.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "Sa sarili nilang palitan, may utang sila na {owed}, {over} na higit sa pinapayagan ng kanilang credit line. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "Sa sarili nilang palitan, may utang sila na {owed}, higit sa {usable} na binubuksan ng kanilang mga Alok. {paid}",
@@ -3054,5 +3053,18 @@
   "A project's deadline can be at most {n} days away.": "Ang deadline ng isang proyekto ay hindi hihigit sa {n} araw mula ngayon.",
   "Forgive a debt of {amount}": "Patawarin ang utang na {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ang isang miyembrong umalis ay may utang na {owed} sa Komun. Ang pagpapatawad dito ay hindi naglilipat ng anumang munggo: inako ng Komun ang utang nang umalis sila. Mananatili ang tala, minarkahang pinatawad.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ang isang miyembrong umalis ay may utang na {owed} sa Komun, at {repaid} nito ang naibalik na. Ang pagpapatawad dito ay hindi naglilipat ng anumang munggo: inako ng Komun ang utang nang umalis sila. Mananatili ang tala, minarkahang pinatawad."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ang isang miyembrong umalis ay may utang na {owed} sa Komun, at {repaid} nito ang naibalik na. Ang pagpapatawad dito ay hindi naglilipat ng anumang munggo: inako ng Komun ang utang nang umalis sila. Mananatili ang tala, minarkahang pinatawad.",
+  "Closed\u0004poll": "Isinara",
+  "Active\u0004poll": "Aktibo",
+  "Closes in {n}h": "Magtatapos sa loob ng {n} oras",
+  "Closes in {n}d": "Magtatapos sa loob ng {n} araw",
+  "Closing now": "Magtatapos na ngayon",
+  "{n}m left|{n}m left": {
+    "one": "{n}m na lang",
+    "other": "{n}m na lang"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n}h na lang",
+    "other": "{n}h na lang"
+  }
 }

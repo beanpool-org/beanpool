@@ -2295,7 +2295,6 @@
   "Make a window sign (A4)": "制作橱窗标牌（A4）",
   "Make a stall card (A6)": "制作摊位卡片（A6）",
   "The sign couldn’t be made. Try again.": "无法制作标牌。请重试。",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "2026年11月12日之前的较早消息。它们是在 BeanPool 为每条消息签名之前发送的。",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "在这里给予信用的人（所有者、管理员和担保人）可以看到你的余额和信用额度，每次查看都会被记录。",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "仅按其自身交易计算，其所欠为 {owed}，比信用额度允许的多出 {over}。{paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "仅按其自身交易计算，其所欠为 {owed}，超过其提供所解锁的 {usable}。{paid}",
@@ -2921,5 +2920,16 @@
   "A project's deadline can be at most {n} days away.": "项目的截止日期最多只能在 {n} 天之后。",
   "Forgive a debt of {amount}": "免除 {amount} 的债务",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "一位已离开的成员欠公共资金池 {owed}。免除它不会转移任何豆子：该成员离开时，公共资金池已承担了这笔债务。记录会保留，并标记为已免除。",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "一位已离开的成员欠公共资金池 {owed}，其中 {repaid} 已偿还。免除它不会转移任何豆子：该成员离开时，公共资金池已承担了这笔债务。记录会保留，并标记为已免除。"
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "一位已离开的成员欠公共资金池 {owed}，其中 {repaid} 已偿还。免除它不会转移任何豆子：该成员离开时，公共资金池已承担了这笔债务。记录会保留，并标记为已免除。",
+  "Closed\u0004poll": "已截止",
+  "Active\u0004poll": "进行中",
+  "Closes in {n}h": "{n} 小时后截止",
+  "Closes in {n}d": "{n} 天后截止",
+  "Closing now": "即将截止",
+  "{n}m left|{n}m left": {
+    "other": "剩余 {n} 分钟"
+  },
+  "{n}h left|{n}h left": {
+    "other": "剩余 {n} 小时"
+  }
 }

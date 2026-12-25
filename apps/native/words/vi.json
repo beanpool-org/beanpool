@@ -1054,10 +1054,6 @@
   "Close Poll": "Đóng cuộc thăm dò",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Bạn có chắc chắn muốn kết thúc sớm cuộc thăm dò này không? Sẽ không nhận thêm phiếu nữa.",
   "Failed to close poll": "Không thể đóng cuộc thăm dò",
-  "Closed\u0004poll": "Đã đóng",
-  "Active\u0004poll": "Đang mở",
-  "Closes in {n}h": "Đóng sau {n} giờ",
-  "Closes in {n}d": "Đóng sau {n} ngày",
   "🗳️ POLL": "🗳️ THĂM DÒ",
   "Closing poll...": "Đang đóng cuộc thăm dò...",
   "Close poll": "Đóng cuộc thăm dò",
@@ -2548,13 +2544,6 @@
   "Executed\u0004Decision history filter": "Đã thực thi",
   "Failed\u0004Decision history filter": "Không thông qua",
   "Void\u0004Decision history filter": "Vô hiệu",
-  "Closing now": "Sắp đóng",
-  "{n}m left|{n}m left": {
-    "other": "còn {n} phút"
-  },
-  "{n}h left|{n}h left": {
-    "other": "còn {n} giờ"
-  },
   "Touches: {what}": "Ảnh hưởng: {what}",
   "Not Logged In": "Chưa đăng nhập",
   "You must be connected with an active account to vote.": "Bạn phải kết nối với một tài khoản đang hoạt động để bỏ phiếu.",

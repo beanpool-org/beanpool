@@ -26,7 +26,7 @@ const four = [
 const poll: any = {
     id: 'poll-grid', type: 'poll', category: 'community', title: 'What would make trading with beans easier for you?',
     authorPublicKey: 'damo-pk', authorCallsign: 'Damo (The IT guy)', createdAt: new Date().toISOString(), status: 'active', active: true,
-    pollOptions: four, pollClosesAt: new Date(Date.now() + 10 * DAY + 3_600_000).toISOString(), totalVotes: 1, userVotedOptionId: null,
+    pollOptions: four, pollClosesAt: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 10, 12).toISOString(), totalVotes: 1, userVotedOptionId: null,
     pollOpenVote: false,
 };
 

@@ -1054,10 +1054,6 @@
   "Close Poll": "結束投票",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "確定要提前結束此投票嗎？將不再接受新的投票。",
   "Failed to close poll": "結束投票失敗",
-  "Closed\u0004poll": "已結束",
-  "Active\u0004poll": "進行中",
-  "Closes in {n}h": "{n} 小時後結束",
-  "Closes in {n}d": "{n} 天後結束",
   "🗳️ POLL": "🗳️ 投票",
   "Closing poll...": "正在結束投票...",
   "Close poll": "結束投票",
@@ -2548,13 +2544,6 @@
   "Executed\u0004Decision history filter": "已執行",
   "Failed\u0004Decision history filter": "未通過",
   "Void\u0004Decision history filter": "已作廢",
-  "Closing now": "即將截止",
-  "{n}m left|{n}m left": {
-    "other": "剩餘 {n} 分鐘"
-  },
-  "{n}h left|{n}h left": {
-    "other": "剩餘 {n} 小時"
-  },
   "Touches: {what}": "涉及：{what}",
   "Not Logged In": "未登入",
   "You must be connected with an active account to vote.": "你必須連線並持有有效帳號才能投票。",

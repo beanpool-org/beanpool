@@ -1110,10 +1110,6 @@
   "Close Poll": "Anketi Kapat",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Bu anketi erken kapatmak istediğinden emin misin? Artık oy kabul edilmeyecektir.",
   "Failed to close poll": "Anket kapatılamadı",
-  "Closed\u0004poll": "Kapandı",
-  "Active\u0004poll": "Aktif",
-  "Closes in {n}h": "{n}sa içinde kapanıyor",
-  "Closes in {n}d": "{n}g içinde kapanıyor",
   "🗳️ POLL": "🗳️ ANKET",
   "Closing poll...": "Anket kapatılıyor...",
   "Close poll": "Anketi kapat",
@@ -2658,15 +2654,6 @@
   "Executed\u0004Decision history filter": "Yürütüldü",
   "Failed\u0004Decision history filter": "Başarısız",
   "Void\u0004Decision history filter": "Geçersiz",
-  "Closing now": "Şimdi kapanıyor",
-  "{n}m left|{n}m left": {
-    "one": "{n} dk kaldı",
-    "other": "{n} dk kaldı"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n} sa kaldı",
-    "other": "{n} sa kaldı"
-  },
   "Touches: {what}": "Kapsam: {what}",
   "Not Logged In": "Giriş Yapılmadı",
   "You must be connected with an active account to vote.": "Oy kullanmak için aktif bir hesapla bağlı olmalısın.",

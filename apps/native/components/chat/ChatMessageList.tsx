@@ -25,9 +25,9 @@ import React, { useCallback, useLayoutEffect, useRef } from 'react';
 import { FlatList, View, type LayoutChangeEvent, type NativeSyntheticEvent, type NativeScrollEvent } from 'react-native';
 import { useKeyboardHandler } from 'react-native-keyboard-controller';
 import { scheduleOnRN } from 'react-native-worklets';
-import { isAtBottom, isDaySeparator, isOldLinesLabel, isRemovedRun, type ChatListItem } from '../../utils/chat-actions';
+import { isAtBottom, isDaySeparator, isRemovedRun, type ChatListItem } from '../../utils/chat-actions';
 import { chatMenuClosesOnDrag, chatMenuLineGone, type ChatOpenLine } from '../../utils/chat-column-fit';
-import { ChatDaySeparator, ChatOldLinesLabel, ChatRemovedRunLine } from './ChatBubble';
+import { ChatDaySeparator, ChatRemovedRunLine } from './ChatBubble';
 import { ChatFoldProvider } from './ChatFold';
 import { CHAT_EMOJI_ROW_PAST_CELL, type ChatStyles } from './styles';
 
@@ -134,8 +134,6 @@ export function ChatMessageList({
     const renderItem = useCallback(({ item }: { item: ChatListItem }) => {
         if (isDaySeparator(item)) return <ChatDaySeparator label={item.label} styles={styles} />;
         if (isRemovedRun(item)) return <ChatRemovedRunLine run={item} styles={styles} />;
-        // The label above DM lines from before 1.4.0: conversion code, log row OLDCHAT, remove after 12 Dec 2026.
-        if (isOldLinesLabel(item)) return <ChatOldLinesLabel label={item.label} />;
         return renderMessage(item);
     }, [renderMessage, styles]);
 

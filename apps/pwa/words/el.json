@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "Απαιτείται ενέργεια: Αξιολόγηση συνεργάτη",
   "Action Required": "Απαιτείται ενέργεια",
   "Active": "Ενεργός",
-  "Active\u0004poll": "Ενεργή",
   "Active Deals": "Ενεργές συμφωνίες",
   "Active Node:": "Ενεργός διακομιστής:",
   "Active Posts": "Ενεργές δημοσιεύσεις",
@@ -478,11 +477,7 @@
   "Closed\u0004a group": "Κλειστή",
   "Closed\u0004a listing": "Έκλεισε",
   "Closed\u0004an enterprise": "Έκλεισε",
-  "Closed\u0004poll": "Έκλεισε",
-  "Closes in {n}d": "Κλείνει σε {n}ημ",
-  "Closes in {n}h": "Κλείνει σε {n}ω",
   "Closes {date} — {time}.": "Κλείνει {date} — {time}.",
-  "Closing now": "Κλείνει τώρα",
   "Closing poll...": "Κλείσιμο ψηφοφορίας...",
   "Closing...": "Κλείσιμο...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "Οι κωδικοί που δημιούργησες νωρίτερα εξακολουθούν να λειτουργούν μέχρι να λήξουν, 30 ημέρες μετά τη δημιουργία τους.",
@@ -3162,17 +3157,9 @@
   "{n}/5 photos": "{n}/5 φωτογραφίες",
   "{n}d ago": "πριν από {n}ημ",
   "{n}h ago": "πριν από {n}ω",
-  "{n}h left|{n}h left": {
-    "one": "Απομένει {n}ω",
-    "other": "Απομένουν {n}ω"
-  },
   "{n}km": "{n} χλμ.",
   "{n}m": "{n} μ.",
   "{n}m ago": "πριν από {n}λ",
-  "{n}m left|{n}m left": {
-    "one": "Απομένει {n}λ",
-    "other": "Απομένουν {n}λ"
-  },
   "{n}mo ago": "πριν από {n}μήν.",
   "{n}w ago": "πριν από {n}εβδ.",
   "{n}y ago": "πριν από {n}χρ.",

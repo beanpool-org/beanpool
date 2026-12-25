@@ -3,12 +3,12 @@ slug: gifts
 title: 贈送豆子
 summary: 無需任何交易即可向他人贈送豆子。
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## 使用條件
 
-- 你需要在市集中完成過一筆交易（無論多小）。
+- 你需要在市集中完成過一筆交易，無論多小。
 - 你只能贈送自己持有的豆子。贈送豆子絕不能使你的餘額低於零。
 
 在此之前，按鈕會說明缺少什麼條件，例如**需完成 1 筆交易**或**需正數餘額**。

@@ -335,6 +335,59 @@ const BUSY: BusyCase[] = [
         },
     },
     {
+        name: 'Pulse › chip B, then back to A while A’s old refresh still reads (Sonnet on #3462): only the newest read shows or ends the wait',
+        run: async () => {
+            vi.mocked(api.getPulseFeed).mockResolvedValueOnce({ items: [feedItem('p0', 'Everything at once')], nextCursor: null } as any);
+            const old = held<any>();
+            const food = held<any>();
+            const fresh = held<any>();
+            vi.mocked(api.getPulseFeed).mockReturnValueOnce(old.promise).mockReturnValueOnce(food.promise).mockReturnValueOnce(fresh.promise);
+            inBox(<PulsePage identity={me} onOpenProfile={() => {}} />);
+            await screen.findByText('Everything at once');
+            await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Refresh feed' })); });
+            const all = screen.getAllByRole('button').find((b) => b.getAttribute('aria-pressed') === 'true')!;
+            const other = screen.getAllByRole('button').filter((b) => b.getAttribute('aria-pressed') === 'false')[0];
+            await act(async () => { fireEvent.click(other); });
+            await act(async () => { fireEvent.click(all); });
+            expect(all.getAttribute('aria-pressed')).toBe('true');
+            expect(vi.mocked(api.getPulseFeed)).toHaveBeenCalledTimes(4);
+            // The refresh began under A before B was tapped: it is not the read A asked for when it came back.
+            await act(async () => { old.resolve({ items: [feedItem('p1', 'The old refresh, late')], nextCursor: null }); });
+            expect(screen.queryByText('The old refresh, late')).toBeNull();
+            expect(screen.getByText('Loading community feed…')).toBeInTheDocument();
+            await act(async () => { food.resolve({ items: [feedItem('p2', 'From chip B')], nextCursor: null }); });
+            expect(screen.queryByText('From chip B')).toBeNull();
+            expect(screen.getByText('Loading community feed…')).toBeInTheDocument();
+            await act(async () => { fresh.resolve({ items: [feedItem('p3', 'A, read again')], nextCursor: null }); });
+            expect(screen.getByText('A, read again')).toBeInTheDocument();
+            expect(screen.queryByText('Loading community feed…')).toBeNull();
+            expect(screen.getByRole('button', { name: 'Refresh feed' })).toBeEnabled();
+        },
+    },
+    {
+        name: 'Pulse › a Load more begun under A lands after B and back to A: its page is not added to A’s new list',
+        run: async () => {
+            vi.mocked(api.getPulseFeed).mockResolvedValueOnce({ items: [feedItem('p0', 'Everything at once')], nextCursor: 'more' } as any);
+            const more = held<any>();
+            const food = held<any>();
+            const fresh = held<any>();
+            vi.mocked(api.getPulseFeed).mockReturnValueOnce(more.promise).mockReturnValueOnce(food.promise).mockReturnValueOnce(fresh.promise);
+            inBox(<PulsePage identity={me} onOpenProfile={() => {}} />);
+            fireEvent.click(await screen.findByRole('button', { name: 'Load more posts' }));
+            const all = screen.getAllByRole('button').find((b) => b.getAttribute('aria-pressed') === 'true')!;
+            const other = screen.getAllByRole('button').filter((b) => b.getAttribute('aria-pressed') === 'false')[0];
+            await act(async () => { fireEvent.click(other); });
+            await act(async () => { fireEvent.click(all); });
+            await act(async () => { fresh.resolve({ items: [feedItem('p3', 'A, read again')], nextCursor: null }); });
+            expect(screen.getByText('A, read again')).toBeInTheDocument();
+            await act(async () => { more.resolve({ items: [feedItem('p9', 'Page two of the old list')], nextCursor: 'older' }); });
+            expect(screen.queryByText('Page two of the old list')).toBeNull();
+            expect(screen.queryByRole('button', { name: 'Load more posts' }), 'the new list has no more pages').toBeNull();
+            await act(async () => { food.resolve({ items: [feedItem('p2', 'From chip B')], nextCursor: null }); });
+            expect(screen.queryByText('From chip B')).toBeNull();
+        },
+    },
+    {
         name: 'Channels › Remove: Removing… on its card, then the failure on that card',
         run: async () => {
             vi.mocked(api.getMemberChannels).mockResolvedValue({ channels: [channel({})] } as any);

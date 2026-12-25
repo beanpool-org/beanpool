@@ -27,7 +27,7 @@ Gusa **Rudi** ili kurudi ulipotoka.
 
 Jifunze imepangwa kwa mada, kamwe si kwa tarehe: 🚨 Dharura, 🚰 Huduma za hapa, 🚌 Kusafiri, 🌿 Kilimo na wanyama, ⛑️ Afya na msaada, 🏞️ Mahali na historia na 💡 Vizuri kujua. Kila mada inaonyesha hadi kurasa tatu, zile zilizosaidia wanachama wengi zaidi kwanza; gusa **Ona yote** kwa zilizobaki. Chipu zilizo juu zinaonyesha mada moja kwa wakati.
 
-Andika kwenye **Tafuta kwenye Jifunze** ili kutafuta vichwa, maneno, mahali na lebo. Kama hakuna kinacholingana, gusa **Tafuta "…" kwenye Soko ›** ili kutafuta huko. Kwenye ukurasa, gusa lebo ili kuitafuta kwenye Jifunze.
+Andika kwenye **Tafuta katika Jifunze** ili kutafuta vichwa, maneno, mahali na lebo. Kama hakuna kinacholingana, gusa **Tafuta "…" kwenye Soko ›** ili kutafuta huko. Kwenye ukurasa, gusa lebo ili kuitafuta kwenye Jifunze.
 
 Kwenye simu, Jifunze pia inafanya kazi bila muunganisho: inaonyesha kurasa ambazo simu yako tayari inazo, pamoja na "Haikuweza kufikia jumuiya yako; inaonyesha tulichokuwa nacho." Programu ya wavuti inahitaji muunganisho.
 
@@ -38,7 +38,7 @@ Ukurasa huweka jibu kwanza: mada yake, kichwa na kinachofaa kujulikana, kisha **
 - **Imekaguliwa** na mwezi: wakati mmiliki au msimamizi alipothibitisha ukurasa mara ya mwisho. **Imekaguliwa zaidi ya mwaka mmoja uliopita**, kwa rangi ya kaharabu, inamaanisha hakuna aliyeuthibitisha kwa zaidi ya mwaka.
 - **Imeandikwa na**: mwanachama aliyeandika. Mguse ili kuona wasifu wake. Ukurasa ambao mmiliki au msimamizi aliukusanya na msaidizi wao wa AI unasema **Imekusanywa na msaidizi kutoka vyanzo hapo juu. Imekaguliwa na** na jina lao.
 - **Imeandikwa kwa** na lugha: ukurasa uko katika lugha tofauti na ile unayotumia BeanPool.
-- **Huenda imepitwa na wakati.**, kwenye kisanduku cha kaharabu: mwandishi, mmiliki au msimamizi anadhani sehemu yake huenda imebadilika. Soma maelezo chini yake, na ukague vyanzo.
+- **Hili huenda limepitwa na wakati.**, kwenye kisanduku cha kaharabu: mwandishi, mmiliki au msimamizi anadhani sehemu yake huenda imebadilika. Soma maelezo chini yake, na ukague vyanzo.
 
 Kila ukurasa unaisha na mstari uleule: "Maarifa ya eneo yameandikwa na wanachama. Kagua chanzo kabla ya kutegemea."
 
@@ -64,11 +64,11 @@ Gusa **＋ Pendekeza maarifa** chini ya Jifunze, au chagua **📖 Maarifa ya ene
 
 Unaweza kuwa na mapendekezo 3 yanayosubiri kwa wakati mmoja, na kutuma 5 kwa siku. Ili kupendekeza, wasifu wako unahitaji jina na picha, kama kuchapisha kwenye Soko.
 
-Jibu linakujia kama arifa: **Maarifa yako ya eneo yameingia**, au **Maarifa yako ya eneo hayakuongezwa**, pamoja na sababu na maneno yoyote aliyoongeza mmiliki au msimamizi. Arifa haisemi kamwe nani alijibu.
+Jibu linakujia kama arifa: **Maarifa yako ya eneo yamewekwa**, au **Maarifa yako ya eneo hayakuongezwa**, pamoja na sababu na maneno yoyote aliyoongeza mmiliki au msimamizi. Arifa haisemi kamwe nani alijibu.
 
 ## Mapendekezo yangu
 
-Unapokuwa na kitu kinachosubiri, Jifunze inaonyesha mstari kama **1 chako kinasubiri msimamizi ›**. Gusa ili kuona **Mapendekezo yangu**: kila moja linasema **Jipya** au **Marekebisho** na tangu lini linasubiri. Gusa **Lirudishe** ili kuliondoa kabla halijajibiwa. Yaliyojibiwa yanabaki kwenye orodha kwa siku 30, yakiwa na alama **Imeongezwa** au **Haikuongezwa** pamoja na sababu.
+Unapokuwa na kitu kinachosubiri, Jifunze inaonyesha mstari kama **1 lako linamsubiri msimamizi ›**. Gusa ili kuona **Mapendekezo yangu**: kila moja linasema **Jipya** au **Marekebisho** na tangu lini linasubiri. Gusa **Lirudishe** ili kuliondoa kabla halijajibiwa. Yaliyojibiwa yanabaki kwenye orodha kwa siku 30, yakiwa na alama **Imeongezwa** au **Haikuongezwa** pamoja na sababu.
 
 ## Kuna kilichobadilika?
 
@@ -79,10 +79,10 @@ Mwandishi wa ukurasa pia anaweza kugusa **Weka alama kuwa imepitwa na wakati** n
 ## Kwa wamiliki na wasimamizi
 
 - Unachoandika mwenyewe kinaingia kwenye Jifunze mara moja: kitufe kinasema **＋ Ongeza maarifa ya eneo**, kisha **Chapisha**. Mwenendo unalitangaza.
-- **Za kukagua** ipo kwenye programu ya wavuti: Jifunze inaonyesha mstari kama **3 za kukagua ›**, na kengele inasema mwanachama anapopendekeza kitu. Fungua pendekezo ili kuliona kama wanachama watakavyoliona. Kwa marekebisho, unaona kilichobadilika kando ya ukurasa kama ulivyo sasa. Kisha **Idhinisha**, **Hariri kwanza**, au **Si huu** pamoja na sababu. Kuidhinisha ukurasa mpya kunauongeza kwenye Jifunze na kuutangaza kwenye Mwenendo. Rasimu kutoka kwa msaidizi wa AI inasubiri hadi utie alama kwenye **Nimefungua vyanzo na vinasema hivi.**
+- **Ya kukagua** ipo kwenye programu ya wavuti: Jifunze inaonyesha mstari kama **3 za kukagua ›**, na kengele inasema mwanachama anapopendekeza kitu. Fungua pendekezo ili kuliona kama wanachama watakavyoliona. Kwa marekebisho, unaona kilichobadilika kando ya ukurasa kama ulivyo sasa. Kisha **Idhinisha**, **Hariri kwanza**, au **Si hii** pamoja na sababu. Kuidhinisha ukurasa mpya kunauongeza kwenye Jifunze na kuutangaza kwenye Mwenendo. Rasimu kutoka kwa msaidizi wa AI inasubiri hadi utie alama kwenye **Nilifungua vyanzo na vinasema hivi.**
 - Kwenye ukurasa wowote: **Hariri** inaubadilisha mara moja, **Bado ni sahihi** inauthibitisha kama ulivyo na kuweka **Imekaguliwa** kuwa mwezi huu, na **Weka alama kuwa imepitwa na wakati** au **Ondoa alama** inaweka au kuondoa kisanduku cha kaharabu.
-- **Za kukagua** pia inaorodhesha kurasa ambazo hakuna aliyezithibitisha kwa mwaka, chini ya **Hazijakaguliwa kwa mwaka**.
-- Ili kuondoa ukurasa, fungua Mipangilio: chini ya **People & Safety → Triage & Moderation**, chagua **Local knowledge** kwenye **Type Filter** ya orodha ya machapisho na uufute.
+- **Ya kukagua** pia inaorodhesha kurasa ambazo hakuna aliyezithibitisha kwa mwaka, chini ya **Hazijakaguliwa kwa mwaka**.
+- Ili kuondoa ukurasa, fungua Mipangilio: chini ya **People & Safety → Triage & Moderation**, chagua **Local knowledge** (**Maarifa ya eneo**) kwenye **Type Filter** ya orodha ya machapisho na uufute.
 
 Kwenye simu, Za kukagua inakuja kwenye sasisho la baadaye: tumia programu ya wavuti kwa hilo.
 

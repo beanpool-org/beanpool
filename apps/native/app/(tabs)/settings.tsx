@@ -753,7 +753,7 @@ export default function SettingsScreen() {
     // The line under Edit Profile's name box as the member types (core memberNameLine, the web's too; sweep B20): what the
     // node would refuse (too short, too long, an invite or a web address), else whether this community says the name is
     // free, asked once the field rests and only while the editor is open. The name it holds is left alone.
-    const nameAvailability = useNameAvailability(editCallsign, knownCallsignRef.current, identity, mode === 'profile');
+    const [nameAvailability, nameTakenAtSave] = useNameAvailability(editCallsign, knownCallsignRef.current, identity, mode === 'profile');
     const nameLine = memberNameLine(editCallsign, knownCallsignRef.current, nameAvailability);
 
     // Reads the profile from whichever node we are currently anchored to. `getDb()` is
@@ -1450,6 +1450,9 @@ export default function SettingsScreen() {
                     if (pending && payloadObj.callsign !== undefined && payloadObj.callsign === pending.callsign && nameRefusedForGood(res.status, answer?.error)) {
                         await pendingNameRefused(url, pending, payloadObj.callsign);
                     }
+                    // Someone took the name since it was checked: the line under the box says it is taken now, not
+                    // "✓ Available", and Save waits until a new check says otherwise (the web's too, review of #3460).
+                    if (res.status === 409 && answer?.error === 'callsign_taken' && payloadObj.callsign !== undefined) nameTakenAtSave(payloadObj.callsign);
                     Alert.alert(
                         res.status === 409 ? t('Name Taken') : t('Could Not Save'),
                         serverMsg || t('The community node rejected this profile update. Please try again.')

@@ -144,17 +144,15 @@ export default function PulseScreen() {
         ? localItems
         : neighbourItems;
 
-    // Track active category and lane for async callbacks
-    const activeCategoryRef = useRef(selectedCategory);
-    const activeLaneRef = useRef(lane);
-    useEffect(() => {
-        activeCategoryRef.current = selectedCategory;
-    }, [selectedCategory]);
-    useEffect(() => {
-        activeLaneRef.current = lane;
-    }, [lane]);
+    // Each read of the list takes the next number, and a chip or lane tapped takes one too: an answer whose number is not
+    // the newest is dropped, and only the newest read ends the wait. A check on the chip and lane alone let an old read
+    // through when the member went to chip B and back to A while A's pull-to-refresh was still reading (as the web's,
+    // Sonnet on #3462).
+    const feedRead = useRef(0);
 
     const loadFeed = useCallback(async (isRefresh = false, currentLane = lane, category = selectedCategory) => {
+        const read = ++feedRead.current;
+        const stillNewest = () => feedRead.current === read;
         if (isRefresh) {
             setRefreshing(true);
         } else {
@@ -172,20 +170,20 @@ export default function PulseScreen() {
                 limit: 20,
             });
 
-            // Prevent race condition if category or lane switched mid-flight
-            if (activeCategoryRef.current !== category || activeLaneRef.current !== currentLane) return;
+            // A chip or lane switched, or a newer read began, while this one was out: its answer is not the list now.
+            if (!stillNewest()) return;
 
             setItems(pulseItemsOf(res));
             setNextCursor(res.nextCursor);
             // A read that came back is the list now: an earlier Load more's failure is not said under it (as the web's).
             setMoreFailed(false);
         } catch (e: any) {
-            if (activeCategoryRef.current === category && activeLaneRef.current === currentLane) {
+            if (stillNewest()) {
                 // utils/pulse.ts writes English (it signs requests): its sentences are translated here.
                 setError(e?.message ? pulseLineWords(e.message) : t('Could not load community feed.'));
             }
         } finally {
-            if (activeCategoryRef.current === category && activeLaneRef.current === currentLane) {
+            if (stillNewest()) {
                 setLoading(false);
                 setRefreshing(false);
             }
@@ -205,6 +203,8 @@ export default function PulseScreen() {
         if (loadingMore || !nextCursor || loading || refreshing) return;
         setLoadingMore(true);
         setMoreFailed(false);
+        // A page of the list as it is now: a chip or lane tapped, or a new read of the list, since makes it another list's.
+        const read = feedRead.current;
 
         const fetchCat = lane === 'learn'
             ? 'learn'
@@ -217,14 +217,14 @@ export default function PulseScreen() {
                 limit: 20,
             });
 
-            if (activeCategoryRef.current !== selectedCategory || activeLaneRef.current !== lane) return;
+            if (feedRead.current !== read) return;
 
             // Keyed by id: a Local knowledge card that comes again on a later page is one card, the newest copy (mergePulsePage).
             setItems(prev => mergePulsePage(prev, pulseItemsOf(res)));
             setNextCursor(res.nextCursor);
         } catch (e: any) {
             console.warn('[PulseScreen] Failed to load more items:', e);
-            if (activeCategoryRef.current === selectedCategory && activeLaneRef.current === lane) setMoreFailed(true);
+            if (feedRead.current === read) setMoreFailed(true);
         } finally {
             setLoadingMore(false);
         }
@@ -233,6 +233,7 @@ export default function PulseScreen() {
     const handleSelectCategory = (cat: ChannelCategory | 'all') => {
         if (cat === selectedCategory) return;
         void Haptics.selectionAsync().catch(() => {});
+        feedRead.current += 1;
         setMoreFailed(false);
         setSelectedCategory(cat);
     };
@@ -475,6 +476,7 @@ export default function PulseScreen() {
                                 key={l.id}
                                 onPress={() => {
                                     void Haptics.selectionAsync().catch(() => {});
+                                    if (l.id !== lane) feedRead.current += 1;
                                     setLane(l.id);
                                 }}
                                 style={[styles.laneTab, active && styles.laneTabActive]}

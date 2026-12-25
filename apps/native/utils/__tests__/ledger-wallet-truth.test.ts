@@ -151,7 +151,9 @@ const OLD_ROW = { id: 'old', type: 'credit', peer_pubkey: 'mia-key', peer: 'Mia'
 const NONE_YET = 'No transactions yet.';
 const FAILED_LIST = "Couldn't load your transactions.";
 
-type Answer = 'rows' | 'none' | 'fails' | 'waits';
+// 'rows, node missed first|after': the phone's copy has the row, and the node then gave no answer (db.ts getTransactions'
+// onNodeMissed), told before the copy's rows land or after (walk of 25 Dec, row E).
+type Answer = 'rows' | 'none' | 'fails' | 'waits' | 'rows, node missed first' | 'rows, node missed after';
 const node = vi.hoisted(() => ({ list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null }));
 
 let host: HTMLDivElement;
@@ -175,6 +177,9 @@ beforeEach(() => {
         if (name === 'getTransactions') {
             if (node.list === 'fails') return Promise.reject(new Error('database is locked'));
             if (node.list === 'waits') return new Promise(() => {});
+            const told = (args as any[])[1]?.onNodeMissed as (() => void) | undefined;
+            if (node.list === 'rows, node missed first') told?.();
+            if (node.list === 'rows, node missed after') setTimeout(() => told?.(), 0);
             return Promise.resolve(node.list === 'none' ? [] : [OLD_ROW]);
         }
         if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: null });
@@ -228,6 +233,8 @@ describe('the phone Wallet\'s list: every answer of its read (P33)', () => {
         ['none', { row: false, failed: false, noneYet: true, waiting: false }],
         ['fails', { row: false, failed: true, noneYet: false, waiting: false }],
         ['waits', { row: false, failed: false, noneYet: false, waiting: true }],
+        ['rows, node missed first', { row: true, failed: true, noneYet: false, waiting: false }],
+        ['rows, node missed after', { row: true, failed: true, noneYet: false, waiting: false }],
     ];
     for (const [answer, want] of cases) {
         it(`the read ${answer}`, async () => {

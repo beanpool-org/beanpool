@@ -113,9 +113,9 @@ const WENT: Record<Kind, string> = { pledge: 'Successfully pledged 20 🫘 to Ri
  */
 let rowSerial = 0;
 const freshId = () => `tx-new-${++rowSerial}`;
-const wentRow = (kind: Kind, id = freshId()) => (kind === 'pledge'
-    ? { id, from: MEMBER, to: `escrow_${ENT}`, amount_c: 2000, memo: '', timestamp: new Date().toISOString() }
-    : { id, direction: 'spend', amount_c: 2000, counterparty: 'COMMONS_POOL', timestamp: new Date().toISOString() });
+const wentRow = (kind: Kind, id = freshId(), at = Date.now()) => (kind === 'pledge'
+    ? { id, from: MEMBER, to: `escrow_${ENT}`, amount_c: 2000, memo: '', timestamp: new Date(at).toISOString() }
+    : { id, direction: 'spend', amount_c: 2000, counterparty: 'COMMONS_POOL', timestamp: new Date(at).toISOString() });
 
 type Ending = 'answered' | 'lost, went' | 'lost, not there' | 'lost, the read fails';
 const TABLE = (['pledge', 'sweep'] as const).flatMap((kind) => (['answered', 'lost, went', 'lost, not there', 'lost, the read fails'] as Ending[]).map((e) => [kind, e] as const));
@@ -169,7 +169,9 @@ describe('the page opened again after a pledge that answered (review of #3476, t
         // Left and opened again: a fresh page.
         first.unmount();
         const firstId = `tx-${pledgeSerial}-1`;
-        held = wentToo ? [wentRow('pledge'), wentRow('pledge', firstId)] : [wentRow('pledge', firstId)];
+        // The clock read once, each row its own time: the second pledge's row now, the first's a minute before.
+        const now = Date.now();
+        held = wentToo ? [wentRow('pledge', freshId(), now), wentRow('pledge', firstId, now - 60_000)] : [wentRow('pledge', firstId, now - 60_000)];
         await openPage('pledge');
         await pay('pledge');
         if (wentToo) {

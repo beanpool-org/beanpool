@@ -69,7 +69,7 @@ const node = vi.hoisted(() => ({
     /** This case's row ids (tx-<serial>-…): the node's are never reused, and the rows a page was handed are kept for the app. */
     serial: 0,
 }));
-const nextWrite = (): Promise<unknown> | 'lost' => node.writes.shift() ?? 'ok';
+const nextWrite = (): 'ok' | 'lost' => node.writes.shift() ?? 'ok';
 
 beforeEach(() => {
     vi.clearAllMocks();

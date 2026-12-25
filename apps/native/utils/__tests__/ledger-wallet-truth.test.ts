@@ -135,7 +135,7 @@ vi.mock('../../components/showcase/LocalCommunityMark', () => ({
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/TrustBadge', () => ({ TrustBadge: ({ level }: { level: string }) => createElement('span', { 'data-badge': level }) }));
 
-import { setLanguage, type UiLang } from '@beanpool/core';
+import { PAY_UNANSWERED, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import LedgerScreen from '../../app/(tabs)/ledger';
 
@@ -154,7 +154,7 @@ const FAILED_LIST = "Couldn't load your transactions.";
 // 'rows, node missed first|after': the phone's copy has the row, and the node then gave no answer (db.ts getTransactions'
 // onNodeMissed), told before the copy's rows land or after (walk of 25 Dec, row E).
 type Answer = 'rows' | 'none' | 'fails' | 'waits' | 'rows, node missed first' | 'rows, node missed after';
-const node = vi.hoisted(() => ({ list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null }));
+const node = vi.hoisted(() => ({ list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null, thrown: null as unknown }));
 
 let host: HTMLDivElement;
 let root: Root;
@@ -169,6 +169,7 @@ beforeEach(() => {
     node.balanceFails = false;
     node.sends = [];
     node.refuse = null;
+    node.thrown = null;
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, showcase: false }, checkedAt: new Date().toISOString() } }));
@@ -189,6 +190,7 @@ beforeEach(() => {
         if (name === 'refreshBalanceFromServer') return Promise.resolve(null);
         if (name === 'sendTransfer') {
             node.sends.push(args);
+            if (node.thrown) return Promise.reject(node.thrown);
             return node.refuse ? Promise.reject(new Error(node.refuse)) : Promise.resolve({ success: true });
         }
         if (name === 'signedGet' && args[0] === '/api/credit/gift') return Promise.resolve(new Response('{}', { status: 404 }));
@@ -301,4 +303,23 @@ describe('Send on the phone: the node took it', () => {
         expect(byTestId('send-ok')).toBeNull();
         expect(text()).toContain('You can only send to an active member.');
     });
+
+    // A Send carries no payment id: a second tap is a second transfer. Its lost answer may have paid, so it says core's
+    // PAY_UNANSWERED, never the plain line's "try again" (deciding review of #3465, blocking).
+    const LOST: Array<[string, unknown]> = [
+        ["React Native's no answer", new Error('Network request failed')],
+        ["db.ts's 12 s deadline", new Error('Could not reach the node.')],
+        ["a gateway's 502 page", Object.assign(new Error('Server returned 502'), { status: 502, nodeAnswered: false })],
+    ];
+    for (const [how, thrown] of LOST) {
+        it(`${how}: it may have gone through, check the Ledger; never "try again", no Sent line`, async () => {
+            node.thrown = thrown;
+            await sendTwenty();
+            expect(node.sends).toHaveLength(1);
+            expect(byTestId('send-ok')).toBeNull();
+            expect(text()).toContain(PAY_UNANSWERED);
+            expect(text()).not.toContain("Couldn't reach your community. Check your connection and try again.");
+            expect(text()).not.toContain('Network request failed');
+        });
+    }
 });

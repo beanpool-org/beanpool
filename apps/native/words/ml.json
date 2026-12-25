@@ -7163,5 +7163,6 @@
   "Delete this post?": "ഈ പോസ്റ്റ് ഇല്ലാതാക്കണോ?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" ദ പൾസിൽ നിന്ന് ശാശ്വതമായി നീക്കം ചെയ്യപ്പെടും.",
   "Delete permanently": "ശാശ്വതമായി ഇല്ലാതാക്കുക",
-  "Could not delete that item.": "ആ ഇനം ഇല്ലാതാക്കാൻ കഴിഞ്ഞില്ല."
+  "Could not delete that item.": "ആ ഇനം ഇല്ലാതാക്കാൻ കഴിഞ്ഞില്ല.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവർ മറുപടി നൽകിയില്ല, അതിനാൽ ഈ പേയ്മെന്റ് നടന്നിരിക്കാം. വീണ്ടും അടയ്ക്കുന്നതിന് മുമ്പ് നിങ്ങളുടെ ലെഡ്ജർ പരിശോധിക്കുക."
 }

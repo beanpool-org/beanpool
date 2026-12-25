@@ -54,7 +54,7 @@ import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
 import { sampleBalance, sampleEscrowTotal, sampleTransactions, SAMPLE_MEMBER } from '../../components/showcase/sample-screens';
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../../utils/credit-line-card';
-import { signedRequestWords } from '../../components/signed-request-lines';
+import { paymentFailedWords } from '../../components/signed-request-lines';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../../utils/credit-gift';
 import { CreditSeenByGivers } from '../../components/CreditSeenByGivers';
 import { fetchCardByKey } from '../../utils/members-lookup';
@@ -611,7 +611,8 @@ export default function LedgerScreen() {
             loadData();
         } catch (e: any) {
             hapticWarning();
-            setSendError(e.message ? signedRequestWords(e.message) : t('Transfer failed'));
+            // No payment id: a lost answer may have paid, so never "try again" (paymentFailedWords).
+            setSendError(paymentFailedWords(e, t('Transfer failed')));
         } finally { setSending(false); }
     };
 
@@ -632,7 +633,7 @@ export default function LedgerScreen() {
             loadData();
         } catch (e: any) {
             hapticWarning();
-            setSendError(e?.message ? signedRequestWords(e.message) : t('Transfer failed'));
+            setSendError(paymentFailedWords(e, t('Transfer failed')));
         } finally { setSending(false); }
     };
 

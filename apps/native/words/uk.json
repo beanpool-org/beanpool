@@ -7673,5 +7673,6 @@
   "Delete this post?": "Видалити цей допис?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" буде назавжди видалено з Пульсу.",
   "Delete permanently": "Видалити назавжди",
-  "Could not delete that item.": "Не вдалося видалити цей елемент."
+  "Could not delete that item.": "Не вдалося видалити цей елемент.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Сервер вашої спільноти не відповів, тому цей платіж міг пройти. Перевірте ваш Реєстр, перш ніж платити знову."
 }

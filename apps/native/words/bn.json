@@ -7167,5 +7167,6 @@
   "Delete this post?": "এই পোস্টটি মুছবেন?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" স্থায়ীভাবে স্পন্দন থেকে সরিয়ে দেওয়া হবে।",
   "Delete permanently": "স্থায়ীভাবে মুছুন",
-  "Could not delete that item.": "আইটেমটি মোছা যায়নি।"
+  "Could not delete that item.": "আইটেমটি মোছা যায়নি।",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "আপনার কমিউনিটির সার্ভার সাড়া দেয়নি, তাই এই পরিশোধ হয়ে গিয়ে থাকতে পারে। আবার পরিশোধ করার আগে আপনার খতিয়ান দেখে নিন।"
 }

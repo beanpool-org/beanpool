@@ -7167,5 +7167,6 @@
   "Delete this post?": "این پست حذف شود؟",
   "\"{title}\" will be permanently removed from The Pulse.": "«{title}» برای همیشه از نبض حذف خواهد شد.",
   "Delete permanently": "حذف همیشگی",
-  "Could not delete that item.": "حذف آن مورد انجام نشد."
+  "Could not delete that item.": "حذف آن مورد انجام نشد.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "سرور جامعه‌تان پاسخ نداد، پس ممکن است این پرداخت انجام شده باشد. پیش از اینکه دوباره پرداخت کنید «دفتر کل» خود را بررسی کنید."
 }

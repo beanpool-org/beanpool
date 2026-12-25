@@ -6908,5 +6908,6 @@
   "Delete this post?": "删除此帖子？",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" 将从动态中永久移除。",
   "Delete permanently": "永久删除",
-  "Could not delete that item.": "无法删除该项目。"
+  "Could not delete that item.": "无法删除该项目。",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "你社区的服务器没有应答，所以这笔付款可能已经成功。再次付款之前，请先查看你的账本。"
 }

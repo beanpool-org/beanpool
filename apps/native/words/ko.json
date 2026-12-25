@@ -6908,5 +6908,6 @@
   "Delete this post?": "이 게시물을 삭제할까요?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\"이(가) 펄스에서 완전히 삭제돼요.",
   "Delete permanently": "영구 삭제",
-  "Could not delete that item.": "해당 항목을 삭제할 수 없었어요."
+  "Could not delete that item.": "해당 항목을 삭제할 수 없었어요.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "커뮤니티의 서버가 응답하지 않아서 이 결제가 처리되었을 수 있어요. 다시 결제하기 전에 장부를 확인하세요."
 }

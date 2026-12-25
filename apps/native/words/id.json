@@ -6908,5 +6908,6 @@
   "Delete this post?": "Hapus postingan ini?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" akan dihapus secara permanen dari The Pulse.",
   "Delete permanently": "Hapus permanen",
-  "Could not delete that item.": "Tidak dapat menghapus item tersebut."
+  "Could not delete that item.": "Tidak dapat menghapus item tersebut.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Server komunitasmu tidak menjawab, jadi pembayaran ini mungkin sudah berhasil. Periksa Buku kasmu sebelum membayar lagi."
 }

@@ -6908,5 +6908,6 @@
   "Delete this post?": "この投稿を削除しますか？",
   "\"{title}\" will be permanently removed from The Pulse.": "「{title}」はパルスから完全に削除されます。",
   "Delete permanently": "完全に削除",
-  "Could not delete that item.": "項目を削除できませんでした。"
+  "Could not delete that item.": "項目を削除できませんでした。",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "コミュニティのサーバーが応答しなかったため、この支払いは通っている可能性があります。もう一度支払う前に、台帳を確認してください。"
 }

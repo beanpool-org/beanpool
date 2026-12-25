@@ -146,7 +146,9 @@ describe('the screens that show them pass the message through the table (read fr
     ])('%s: %i through the table', (file, n, left) => {
         const src = source(file);
         expect(rawLines(src), file).toEqual(left);
-        expect((src.match(/signedRequestWords\(/g) ?? []).length, file).toBeGreaterThanOrEqual(n);
+        // A write that moves Beans with no payment id (a Send, a gift, a pledge, a sweep) words it through paymentFailedWords,
+        // which hands all but a lost answer to signedRequestWords (utils/__tests__/payment-lost-answer.test.ts).
+        expect((src.match(/(?:signedRequestWords|paymentFailedWords)\(/g) ?? []).length, file).toBeGreaterThanOrEqual(n);
     });
 
     it("a post's page: every db.ts refusal, the trade gate's last line, and the camera's own words as given", () => {

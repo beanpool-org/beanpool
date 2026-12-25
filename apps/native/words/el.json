@@ -7163,5 +7163,6 @@
   "Delete this post?": "Διαγραφή αυτής της δημοσίευσης;",
   "\"{title}\" will be permanently removed from The Pulse.": "Το «{title}» θα αφαιρεθεί οριστικά από τον Παλμό.",
   "Delete permanently": "Οριστική διαγραφή",
-  "Could not delete that item.": "Δεν ήταν δυνατή η διαγραφή αυτού του στοιχείου."
+  "Could not delete that item.": "Δεν ήταν δυνατή η διαγραφή αυτού του στοιχείου.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Ο διακομιστής της κοινότητάς σου δεν απάντησε, οπότε αυτή η πληρωμή μπορεί να έχει προχωρήσει. Έλεγξε το Καθολικό σου πριν πληρώσεις ξανά."
 }

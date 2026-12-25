@@ -692,7 +692,7 @@ describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
  */
 const frShown = (key: string): string => {
     const [source, context] = key.split('\u0004');
-    return wordsFor('fr', catalogsFor('fr')).t(source, undefined, context);
+    return wordsFor('fr', catalogsFor('fr')).t(source as never, undefined, context); // any key: t() takes only literals in app code
 };
 
 describe('the Ledger follows a language picked in Settings', () => {

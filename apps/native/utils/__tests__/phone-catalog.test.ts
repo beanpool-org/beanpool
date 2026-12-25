@@ -26,7 +26,7 @@ describe('phoneCatalog reads a language the way the phone does', () => {
         for (const key of keys) {
             const [source, context] = key.split('\u0004');
             if (key.includes('|')) continue; // plural pairs: tn() picks a form from the object; the first case pins the files they come from
-            expect(mine[key] ?? source, key).toBe(words.t(source, undefined, context));
+            expect(mine[key] ?? source, key).toBe(words.t(source as never, undefined, context)); // every key: t() takes only literals in app code
             checked += 1;
         }
         if (lang === 'en' || lang === PSEUDO_LANG) expect(mine).toEqual({});

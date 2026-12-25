@@ -34,7 +34,7 @@ describe('webCatalog reads a language the way the web app does', () => {
         for (const key of keys) {
             if (key.includes('|')) continue; // plural pairs: tn() picks a form from the object; the row above pins their files
             const [source, context] = key.split('\u0004');
-            expect(mine[key] ?? source, key).toBe(words.t(source, undefined, context));
+            expect(mine[key] ?? source, key).toBe(words.t(source as never, undefined, context)); // every key: t() takes only literals in app code
             checked += 1;
         }
         expect(checked).toBeGreaterThan(100);

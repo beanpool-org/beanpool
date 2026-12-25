@@ -342,13 +342,16 @@ async function main(): Promise<void> {
     // ── 9. One member count everywhere (sweep A8: Home said 89, the phone's list held 78) ─────────────────────────
     // The count is the people the directory lists: never the system account, a treasury, an escrow or a project wallet,
     // and never a pruned person. Each kind of row, added one at a time: the count moves only for a person, and always
-    // equals the people GET /api/members hands a member (every entry but the system account's).
+    // equals the entries GET /api/members hands a member, every one of them a person: the directory never lists the system
+    // account either (walk of 25 Dec 2026, row 8: the web's People list offered "System" to message and befriend).
     {
         // A row written here, not through a join: the members version moves as a join moves it, so the directory reads it.
         const { bumpMembersVersion } = await import('./engine/versions.js');
         const directoryPeople = async (): Promise<number> => {
             const r = await get('/api/members', { id: alice });
-            return Array.isArray(r.body) ? r.body.filter((m: any) => m?.publicKey !== 'SYSTEM').length : -1;
+            if (!Array.isArray(r.body)) return -1;
+            assert(!r.body.some((m: any) => m?.publicKey === 'SYSTEM'), 'the directory never lists the system account');
+            return r.body.length;
         };
         const add = (key: string, sets: { status?: string; treasury?: boolean }) => {
             db.prepare(`INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code, is_treasury) VALUES (?, ?, ?, ?, 'seed', ?, ?)`)
@@ -387,6 +390,10 @@ async function main(): Promise<void> {
             const health = await healthMembers();
             assert(health === after, `${what}: the health's member count (the web's status panel and Diagnostics) is the same (${health} = ${after})`);
         }
+        // A search by name (the worldwide community's People and Send pickers) finds no system account either.
+        const found = await get('/api/members?q=Sys', { id: alice });
+        assert(found.status === 200 && Array.isArray(found.body) && !found.body.some((m: any) => m?.publicKey === 'SYSTEM'),
+            `a search for "Sys" never finds the system account (${found.status}, ${JSON.stringify(found.body).slice(0, 120)})`);
     }
 
     console.log(`\n${passed}/${run} checks passed.`);

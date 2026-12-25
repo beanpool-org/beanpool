@@ -45,7 +45,7 @@ import { nearbyPrune, nearbyReconcile, type NearbyHeld } from './posts-nearby';
 import { readGroupInvitations, type BillView, type GroupInvitations } from '@beanpool/core';
 import { archetypeIsAfter, archetypeIsNewer, eventCopyColumn, mayChooseLongPolls, POLL_BALLOT_SEALED, POLL_NEXT_START_PATH, pollNextStartMs, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, NOTIFY_WAITING_DAYS, type PinDays } from '@beanpool/core';
 import { dealAction } from './deal-rows';
-import { busyError, disputeRulingLine, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
+import { busyError, disputeRulingLine, isPersonAccount, personAccountSql, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
 import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
 import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
 import { friendRemovalNoneThere } from '@beanpool/core';
@@ -2395,7 +2395,7 @@ export async function getLetInHere(myPubkey: string): Promise<LetInRead | null> 
 const HELD_MEMBERS_SQL = `
     SELECT public_key, callsign, avatar_url, joined_at FROM members
     WHERE public_key != ? AND (status IS NULL OR status != 'pruned')
-      AND public_key NOT LIKE 'escrow_%' AND public_key NOT LIKE 'project_%' AND public_key != 'SYSTEM'
+      AND ${personAccountSql('public_key', null)}
       AND instr(lower(IFNULL(callsign, '')), lower(?)) > 0
     ORDER BY callsign COLLATE NOCASE ASC LIMIT 20
 `;
@@ -12187,7 +12187,7 @@ export async function getDatabaseStats() {
     try {
         // The people the node counts (its memberCount, sweep A8): never the system account, an escrow or a project wallet.
         const membersRow = await database.getFirstAsync<{ count: number }>(
-            "SELECT COUNT(*) as count FROM members WHERE public_key != 'SYSTEM' AND public_key NOT LIKE 'escrow_%' AND public_key NOT LIKE 'project_%'"
+            `SELECT COUNT(*) as count FROM members WHERE ${personAccountSql('public_key', null)}`
         );
         membersCount = membersRow?.count || 0;
     } catch (e) {}
@@ -13065,7 +13065,7 @@ export async function postEnterpriseChatMessage(treasury: string, text: string, 
  * treasury accounts), without the system account. Falls back to the phone's copy when offline.
  */
 export async function getInvitablePeople(options?: { membersOnDemand?: boolean }): Promise<{ publicKey: string; callsign: string; avatarUrl: string | null }[]> {
-    const notPeople = (pk: string) => pk === 'SYSTEM' || pk.startsWith('escrow_');
+    const notPeople = (pk: string) => !isPersonAccount(pk);
     // On a community that says `membersOnDemand` the whole list is never read (15 MB at 30k members): the cards held,
     // and the sheet's search asks the node (DESIGN-global-members-by-area §2.3).
     if (options?.membersOnDemand) {

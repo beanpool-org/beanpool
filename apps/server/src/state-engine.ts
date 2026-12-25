@@ -1,5 +1,5 @@
 import crypto from 'node:crypto';
-import { LedgerManager, COMMONS_BALANCE, setCommonsBalance, isHundredths, formatHundredths, beans, HUNDREDTHS_PER_BEAN, hundredthsAsDecimalText, halves, shareOf, getTier, offerCapForCount, offersRequiredForDepth, OFFER_BANDS, usableAllowance, PROTOCOL_CONSTANTS, isSyntheticAccount, isEscrowAccount, ESCROW_FLOOR, postTagsOf, freeTagsOf, isBeanAmount, BLOCKED_BEANS_NOTE } from '@beanpool/core';
+import { LedgerManager, COMMONS_BALANCE, setCommonsBalance, isHundredths, formatHundredths, beans, HUNDREDTHS_PER_BEAN, hundredthsAsDecimalText, halves, shareOf, getTier, offerCapForCount, offersRequiredForDepth, OFFER_BANDS, usableAllowance, PROTOCOL_CONSTANTS, isSyntheticAccount, isEscrowAccount, ESCROW_FLOOR, postTagsOf, freeTagsOf, isBeanAmount, BLOCKED_BEANS_NOTE, personAccountSql } from '@beanpool/core';
 import type { TrustStats, TierInfo, GenesisInviteType, TierName, AudienceScope, PushNoticeKind, TourRecord, UnreadAnswer, BillView, ItemTakeUpIn, AddressListFields } from '@beanpool/core';
 import { pushNoticeWords, PUSH_NOTICE_KINDS, DM_FROM_ADMINS_KEY, DM_LINE_DISCLOSURE_KIND, FORUM_PUSH_PREF, NEW_EVENT_PUSH_PREF, isLang, standingLines, type Lang } from '@beanpool/core';
 import { notifyReachCount, type NotifyReach, type NotifyReachRow } from '@beanpool/core';
@@ -7430,8 +7430,7 @@ interface CommunityCounts { memberCount: number; postCount: number; transactionC
  * number (sweep A8: 89 against 78). Never the system account, a treasury (an enterprise's or the BeanPool one every node
  * seeds), an escrow or a project wallet; a retired empty duplicate is no member either (engine/retire-duplicate.ts).
  */
-export const PEOPLE_COUNT_SQL = `SELECT COUNT(*) as c FROM members WHERE status != 'pruned' AND public_key != 'SYSTEM'
-    AND NOT coalesce(is_treasury, 0) AND substr(public_key, 1, 7) != 'escrow_' AND substr(public_key, 1, 8) != 'project_'
+export const PEOPLE_COUNT_SQL = `SELECT COUNT(*) as c FROM members WHERE status != 'pruned' AND ${personAccountSql()}
     AND NOT (status = 'disabled' AND public_key IN (SELECT member_pubkey FROM retired_accounts))`;
 
 /** The people this node counts as its members, counted afresh (PEOPLE_COUNT_SQL). */

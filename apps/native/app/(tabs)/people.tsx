@@ -30,7 +30,7 @@ import { useNodeProfile } from '../../utils/use-node-profile';
 import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
 import { sampleInvites, sampleInviteTree } from '../../components/showcase/sample-screens';
-import { LOCAL_COMMUNITY_LINES, MEMBER_SORT_WORDS, billsOn, formatDate, formatNumber, inviteBillAfter, inviteBillAnswerOf, inviteBillToSend, inviteRevokeWords, inviteShareText, isBusyAnswer, listWithInvite, BUSY_CODE, offersInviteAsk, shareAddress, t, tn, word, vouchPresets, type InviteBillAnswer, type InviteBillHeld, type InviteRowSource, type MemberSort, type WaitingVoucherRow, type WordKey } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, MEMBER_SORT_WORDS, personAccountSql, billsOn, formatDate, formatNumber, inviteBillAfter, inviteBillAnswerOf, inviteBillToSend, inviteRevokeWords, inviteShareText, isBusyAnswer, listWithInvite, BUSY_CODE, offersInviteAsk, shareAddress, t, tn, word, vouchPresets, type InviteBillAnswer, type InviteBillHeld, type InviteRowSource, type MemberSort, type WaitingVoucherRow, type WordKey } from '@beanpool/core';
 import { fetchPeekCommunityName } from '../../utils/peek';
 import { shareCommunityName } from '../../utils/invite-share-name';
 import { Sentence } from '../../components/Sentence';
@@ -1129,8 +1129,9 @@ export default function PeopleScreen() {
             }
             const database = await getDb();
             
-            // People only, as the node counts them (sweep A8): never an escrow or project wallet, nor the system account.
-            let sql = 'SELECT * FROM members WHERE public_key NOT LIKE \'escrow_%\' AND public_key NOT LIKE \'project_%\' AND public_key != \'SYSTEM\'';
+            // People only, by the node's one rule (core personAccountSql, sweep A8): never an escrow or project wallet, nor the
+            // system account. The phone's copy holds no treasury column: the node's directory never sends one.
+            let sql = `SELECT * FROM members WHERE ${personAccountSql('public_key', null)}`;
             const params: any[] = [];
             
             if (query.trim()) {

@@ -1054,10 +1054,6 @@
   "Close Poll": "설문 종료",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "이 설문을 조기 종료할까요? 더 이상 투표를 받지 않게 돼요.",
   "Failed to close poll": "설문을 종료하지 못했어요",
-  "Closed\u0004poll": "종료됨",
-  "Active\u0004poll": "진행 중",
-  "Closes in {n}h": "{n}시간 후 마감",
-  "Closes in {n}d": "{n}일 후 마감",
   "🗳️ POLL": "🗳️ 설문",
   "Closing poll...": "설문 종료 중...",
   "Close poll": "설문 종료",
@@ -2548,13 +2544,6 @@
   "Executed\u0004Decision history filter": "집행 완료",
   "Failed\u0004Decision history filter": "부결",
   "Void\u0004Decision history filter": "무효",
-  "Closing now": "곧 마감",
-  "{n}m left|{n}m left": {
-    "other": "{n}분 남음"
-  },
-  "{n}h left|{n}h left": {
-    "other": "{n}시간 남음"
-  },
   "Touches: {what}": "대상: {what}",
   "Not Logged In": "로그인되지 않음",
   "You must be connected with an active account to vote.": "투표하려면 활성 계정으로 연결되어 있어야 해요.",

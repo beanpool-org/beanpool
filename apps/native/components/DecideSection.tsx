@@ -18,7 +18,7 @@ import {
 } from '../utils/db';
 import { beansOn, type NodeFeatures } from '../utils/node-profile';
 import { ownVoteSummary, startingVoteCount, voteButtonStates } from '../utils/decision-own-vote';
-import { LOCAL_COMMUNITY_STRIP, decisionShownWords, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, word, type WordKey } from '@beanpool/core';
+import { LOCAL_COMMUNITY_STRIP, decisionShownWords, decisionTimeLeft, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, isJuryVote, juryTurnoutLine, juryTurnoutOf, t, tn, word, type WordKey } from '@beanpool/core';
 import {
     DECISION_CARD_WORDS, NO_TRADE_POOL_VOTE_MESSAGE, caseHiddenLine, electorateLine, isOwnRemoval, isPauseVote, keepSuspensionHeadline, minYesLine,
     notExecutedLine, ownerDecisionLine, pauseVoteBody, pauseVoteHeadline, poolVoteBlocker, proposedByLine, replyHeading, replyTakenDownLine, secondPauseLine, turnoutLine,
@@ -127,18 +127,6 @@ export function DecideSection({
         if (historyFilter === 'void') return d.status === 'execution_void' || d.status === 'execution_blocked' || d.status === 'admin_halted';
         return true;
     });
-
-    const formatTimeLeft = (closesAt: string) => {
-        const diffMs = new Date(closesAt).getTime() - Date.now();
-        if (diffMs <= 0) return t('Closing now');
-        // "{n}m" and "{n}h" read the same for every count; days say "1 day left" for one.
-        const mins = Math.floor(diffMs / 60000);
-        if (mins < 60) return tn(mins, '{n}m left', '{n}m left');
-        const hours = Math.floor(diffMs / 3600000);
-        if (hours < 48) return tn(hours, '{n}h left', '{n}h left');
-        const days = Math.ceil(diffMs / (24 * 3600000));
-        return tn(days, '{n} day left', '{n} days left');
-    };
 
     const formatEffectLabel = (effect: string) => {
         if (own(EFFECT_WORDS, effect)) return t(EFFECT_WORDS[effect]);
@@ -1004,7 +992,7 @@ export function DecideSection({
                                         </View>
                                         <View style={styles.timePill}>
                                             <MaterialCommunityIcons name="clock-outline" size={12} color={styles.timePillText.color} />
-                                            <Text style={styles.timePillText}>{formatTimeLeft(item.closesAt)}</Text>
+                                            <Text style={styles.timePillText}>{decisionTimeLeft(item.closesAt)}</Text>
                                         </View>
                                     </View>
 

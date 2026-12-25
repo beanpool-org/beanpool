@@ -22,17 +22,14 @@ export function dmKeyContextOf(change: Pick<DmKeyChange, 'offeredPeer' | 'firstS
  * Image bubble that lazily fetches + decrypts an encrypted attachment for display.
  * Tapping calls onOpen(uri) so the parent can show it full-screen.
  *
- * Whatever the photo opens with can arrive after the bubble's first paint: `oldLine` (the thread check showing the line old),
- * the DM's key (`keyContext`: the screen's own word for which key the chat is under now, so the bubble need not know the
- * key itself, which the open reads from the phone's pins). When any of them, or the line, changes the bubble starts over:
- * the last answer is cleared and the photo is asked for again. Only the latest attempt may answer (an earlier one that
- * comes back late is dropped), and a failure is final until one of those changes: nothing here retries on its own.
- *
- * `oldLine`: a line from before 1.4.0, shown read-only; its photo opens as part of its words
- * (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
+ * Whatever the photo opens with can arrive after the bubble's first paint: the DM's key (`keyContext`: the screen's own word
+ * for which key the chat is under now, so the bubble need not know the key itself, which the open reads from the phone's
+ * pins). When it, or the line, changes the bubble starts over: the last answer is cleared and the photo is asked for again.
+ * Only the latest attempt may answer (an earlier one that comes back late is dropped), and a failure is final until one of
+ * those changes: nothing here retries on its own.
  */
-export function ChatImage({ conversationId, messageId, onOpen, oldLine = false, keyContext = '', community }:
-    { conversationId: string; messageId: string; onOpen?: (uri: string) => void; oldLine?: boolean; keyContext?: string; community?: string }) {
+export function ChatImage({ conversationId, messageId, onOpen, keyContext = '', community }:
+    { conversationId: string; messageId: string; onOpen?: (uri: string) => void; keyContext?: string; community?: string }) {
     const { colors } = useTheme();
     const [uri, setUri] = useState<string | null>(null);
     const [failed, setFailed] = useState(false);
@@ -43,11 +40,11 @@ export function ChatImage({ conversationId, messageId, onOpen, oldLine = false, 
         setUri(null);
         setFailed(false);
         // `community`: a chat open in place (slice S2): the photo is that community's.
-        getDecryptedAttachment(conversationId, messageId, oldLine, community)
+        getDecryptedAttachment(conversationId, messageId, community)
             .then(u => { if (latest) { if (u) { setUri(u); } else { setFailed(true); } } })
             .catch(() => { if (latest) setFailed(true); });
         return () => { latest = false; };
-    }, [conversationId, messageId, oldLine, keyContext, community]);
+    }, [conversationId, messageId, keyContext, community]);
     if (failed) return <Text style={{ color: colors.text.muted, fontStyle: 'italic', padding: 8 }}>{t('🔒 Image unavailable')}</Text>;
     if (!uri) return <View style={{ width: 220, height: 220, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={colors.text.muted} /></View>;
     return (

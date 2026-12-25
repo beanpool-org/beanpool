@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "اقدام لازم: ثبت نظر برای شریک معامله",
   "Action Required": "نیازمند اقدام",
   "Active": "فعال",
-  "Active\u0004poll": "فعال",
   "Active Deals": "معاملات فعال",
   "Active Node:": "سرور فعال:",
   "Active Posts": "پست‌های فعال",
@@ -479,11 +478,7 @@
   "Closed\u0004a group": "بسته",
   "Closed\u0004a listing": "بسته شده",
   "Closed\u0004an enterprise": "بسته‌شده",
-  "Closed\u0004poll": "بسته شده",
-  "Closes in {n}d": "در {n} روز بسته می‌شود",
-  "Closes in {n}h": "در {n} ساعت بسته می‌شود",
   "Closes {date} — {time}.": "پایان در {date} — {time}.",
-  "Closing now": "در حال پایان",
   "Closing poll...": "در حال بستن نظرسنجی...",
   "Closing...": "در حال بستن...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "کدهایی که قبلاً ساخته‌اید تا زمان انقضا، یعنی ۳۰ روز پس از ایجاد، همچنان کار می‌کنند.",
@@ -3163,17 +3158,9 @@
   "{n}/5 photos": "{n}/۵ عکس",
   "{n}d ago": "{n} روز پیش",
   "{n}h ago": "{n} ساعت پیش",
-  "{n}h left|{n}h left": {
-    "one": "{n} ساعت باقی‌مانده",
-    "other": "{n} ساعت باقی‌مانده"
-  },
   "{n}km": "{n} کیلومتر",
   "{n}m": "{n} متر",
   "{n}m ago": "{n} دقیقه پیش",
-  "{n}m left|{n}m left": {
-    "one": "{n} دقیقه باقی‌مانده",
-    "other": "{n} دقیقه باقی‌مانده"
-  },
   "{n}mo ago": "{n} ماه پیش",
   "{n}w ago": "{n} هفته پیش",
   "{n}y ago": "{n} سال پیش",

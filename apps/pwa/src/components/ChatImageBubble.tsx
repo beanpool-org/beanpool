@@ -3,7 +3,7 @@
  * Moved out of the page unchanged but for the retry below, so a test can mount them.
  */
 import { useEffect, useState } from 'react';
-import { openDmOldPhoto, t } from '@beanpool/core';
+import { t } from '@beanpool/core';
 import { getMessageAttachmentApi } from '../lib/api';
 import { openDmLine } from '../lib/e2e-crypto';
 
@@ -13,27 +13,17 @@ import { openDmLine } from '../lib/e2e-crypto';
  * photo, and no picture the other person sealed in the author's name, can stand in for it. Words that didn't open
  * (`bodyFormat` null, from the thread check) leave the photo locked too.
  *
- * `old` (conversion code, log row OLDCHAT, remove after 12 Dec 2026): a line from before 1.4.0 the thread check showed old
- * (dmLineIsOld). Its photo opens as part of its words (`words`, the line's own ciphertext and nonce, at the node's `timestamp`
- * for it) under the key, sender, conversation id and format they opened in (core openDmOldPhoto), as 1.2.36 opened it; one
- * that doesn't, or isn't a picture, stays "🔒 Image unavailable".
- *
- * Whatever the photo opens with can arrive after the bubble's first paint: the thread check showing the line old or verified,
+ * Whatever the photo opens with can arrive after the bubble's first paint: the thread check showing the line verified,
  * the chat's key. When any of these props (they are all in the effect's list) change, the bubble starts over: the last answer
  * is cleared and the photo is opened again. Only the latest attempt may answer (an earlier one that comes back late is
  * dropped), and a failure is final until a prop changes: nothing here retries on its own.
  */
-export function ChatImageBubble({ messageId, conversationId, authorPubkey, metadata, bodyFormat, peerPubHex, myPrivHex, onOpen, old }:
+export function ChatImageBubble({ messageId, conversationId, authorPubkey, metadata, bodyFormat, peerPubHex, myPrivHex, onOpen }:
     {
         messageId: string; conversationId: string; authorPubkey: string; metadata?: string | null; bodyFormat: 4 | null; peerPubHex: string; myPrivHex: string; onOpen?: (uri: string) => void;
-        old?: { words: { ciphertext: string; nonce: string }; timestamp: string | null | undefined } | null;
     }) {
     const [uri, setUri] = useState<string | null>(null);
     const [failed, setFailed] = useState(false);
-    // Old chat (conversion code, log row OLDCHAT, remove after 12 Dec 2026): the old line's own sealing, as plain values for the effect.
-    const oldCiphertext = old?.words.ciphertext;
-    const oldNonce = old?.words.nonce;
-    const oldTimestamp = old?.timestamp;
     useEffect(() => {
         // Each run of this effect is one attempt; its cleanup (a prop changed, or the bubble left) ends it, and an ended
         // attempt's answer is ignored, so the latest attempt always wins.
@@ -43,14 +33,6 @@ export function ChatImageBubble({ messageId, conversationId, authorPubkey, metad
         (async () => {
             try {
                 const keys = { myEdPrivHex: myPrivHex, peerEdPubHex: peerPubHex };
-                // Old chat (conversion code, log row OLDCHAT, remove after 12 Dec 2026): a line the thread check showed old.
-                if (!bodyFormat && oldCiphertext !== undefined && oldNonce !== undefined) {
-                    const att = await getMessageAttachmentApi(messageId);
-                    const dataUri = openDmOldPhoto({ ciphertext: oldCiphertext, nonce: oldNonce }, { ciphertext: att.data, nonce: att.nonce }, keys,
-                        { conversationId, senderPubHex: authorPubkey, messageId, metadata, timestamp: oldTimestamp });
-                    if (active) setUri(dataUri);
-                    return;
-                }
                 if (!bodyFormat) throw new Error('not verified');
                 const att = await getMessageAttachmentApi(messageId);
                 const dataUri = openDmLine({ ciphertext: att.data, nonce: att.nonce }, keys,
@@ -59,7 +41,7 @@ export function ChatImageBubble({ messageId, conversationId, authorPubkey, metad
             } catch { if (active) setFailed(true); }
         })();
         return () => { active = false; };
-    }, [messageId, conversationId, authorPubkey, metadata, bodyFormat, peerPubHex, myPrivHex, oldCiphertext, oldNonce, oldTimestamp]);
+    }, [messageId, conversationId, authorPubkey, metadata, bodyFormat, peerPubHex, myPrivHex]);
     return <ChatPhotoShown uri={uri} failed={failed} onOpen={onOpen} />;
 }
 

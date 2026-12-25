@@ -1109,10 +1109,6 @@
   "Close Poll": "പോൾ അവസാനിപ്പിക്കുക",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "ഈ പോൾ നേരത്തെ അവസാനിപ്പിക്കണമെന്ന് ഉറപ്പാണോ? ഇനി വോട്ടുകൾ സ്വീകരിക്കില്ല.",
   "Failed to close poll": "പോൾ അവസാനിപ്പിക്കാനായില്ല",
-  "Closed\u0004poll": "അവസാനിച്ചു",
-  "Active\u0004poll": "സജീവം",
-  "Closes in {n}h": "{n} മണിക്കൂറിൽ അവസാനിക്കും",
-  "Closes in {n}d": "{n} ദിവസത്തിൽ അവസാനിക്കും",
   "🗳️ POLL": "🗳️ പോൾ",
   "Closing poll...": "പോൾ അവസാനിപ്പിക്കുന്നു...",
   "Close poll": "പോൾ അവസാനിപ്പിക്കുക",
@@ -2656,15 +2652,6 @@
   "Executed\u0004Decision history filter": "നടപ്പിലാക്കിയത്",
   "Failed\u0004Decision history filter": "പരാജയപ്പെട്ടത്",
   "Void\u0004Decision history filter": "അസാധുവായത്",
-  "Closing now": "ഇപ്പോൾ അവസാനിക്കുന്നു",
-  "{n}m left|{n}m left": {
-    "one": "{n} മിനിറ്റ് ബാക്കി",
-    "other": "{n} മിനിറ്റ് ബാക്കി"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n} മണിക്കൂർ ബാക്കി",
-    "other": "{n} മണിക്കൂർ ബാക്കി"
-  },
   "Touches: {what}": "ബാധിക്കുന്നത്: {what}",
   "Not Logged In": "ലോഗിൻ ചെയ്തിട്ടില്ല",
   "You must be connected with an active account to vote.": "വോട്ട് ചെയ്യുന്നതിന് സജീവമായ ഒരു അക്കൗണ്ടുമായി ബന്ധിപ്പിക്കേണ്ടതുണ്ട്.",

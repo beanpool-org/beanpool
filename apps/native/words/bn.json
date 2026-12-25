@@ -1109,10 +1109,6 @@
   "Close Poll": "পোল বন্ধ করুন",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "আপনি কি নিশ্চিত যে এই পোলটি আগেই বন্ধ করতে চান? এরপর আর কোনো ভোট গ্রহণ করা হবে না।",
   "Failed to close poll": "পোল বন্ধ করতে ব্যর্থ হয়েছে",
-  "Closed\u0004poll": "বন্ধ",
-  "Active\u0004poll": "সক্রিয়",
-  "Closes in {n}h": "{n} ঘণ্টার মধ্যে বন্ধ হবে",
-  "Closes in {n}d": "{n} দিনের মধ্যে বন্ধ হবে",
   "🗳️ POLL": "🗳️ পোল",
   "Closing poll...": "পোল বন্ধ করা হচ্ছে...",
   "Close poll": "পোল বন্ধ করুন",
@@ -2656,15 +2652,6 @@
   "Executed\u0004Decision history filter": "বাস্তবায়িত",
   "Failed\u0004Decision history filter": "প্রত্যাখ্যাত",
   "Void\u0004Decision history filter": "বাতিল",
-  "Closing now": "এখনই শেষ হচ্ছে",
-  "{n}m left|{n}m left": {
-    "one": "{n} মিনিট বাকি",
-    "other": "{n} মিনিট বাকি"
-  },
-  "{n}h left|{n}h left": {
-    "one": "{n} ঘণ্টা বাকি",
-    "other": "{n} ঘণ্টা বাকি"
-  },
   "Touches: {what}": "সম্পর্কিত: {what}",
   "Not Logged In": "লগ ইন করা নেই",
   "You must be connected with an active account to vote.": "ভোট দিতে আপনার একটি সক্রিয় অ্যাকাউন্টের সাথে যুক্ত থাকা আবশ্যক।",

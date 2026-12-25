@@ -2372,7 +2372,6 @@
   "Make a window sign (A4)": "জানালার সাইন তৈরি করুন (A4)",
   "Make a stall card (A6)": "স্টল কার্ড তৈরি করুন (A6)",
   "The sign couldn’t be made. Try again.": "সাইনটি তৈরি করা যায়নি। আবার চেষ্টা করুন।",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "12 নভেম্বর 2026-এর আগের পুরোনো বার্তা। BeanPool প্রতিটি বার্তায় স্বাক্ষর করার আগে এগুলো পাঠানো হয়েছিল।",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "এখানে যাঁরা ক্রেডিট দেন (মালিক, অ্যাডমিন এবং জামিনদাররা) তাঁরা আপনার ব্যালান্স ও ক্রেডিট লাইন দেখতে পারেন, এবং প্রতিবার দেখা লিপিবদ্ধ হয়।",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "নিজেদের লেনদেন অনুযায়ী তাঁদের দেনা হতো {owed}, যা তাঁদের ক্রেডিট লাইনের অনুমতির চেয়ে {over} বেশি। {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "নিজেদের লেনদেন অনুযায়ী তাঁদের দেনা হতো {owed}, যা তাঁদের প্রস্তাবগুলো যে {usable} খোলে তার চেয়ে বেশি। {paid}",
@@ -3863,5 +3862,18 @@
   "Loading…": "লোড হচ্ছে…",
   "✓ Sent {amount} Beans to {name}": "✓ {name}-কে {amount} শিম পাঠানো হয়েছে",
   "✓ Sent {amount} Beans": "✓ {amount} শিম পাঠানো হয়েছে",
-  "Splitting rounds and stacking cords for winter seasoning": "শীতকালে শুকানোর জন্য কাঠের গুঁড়ি ফাড়া ও স্তূপ করে সাজানো"
+  "Splitting rounds and stacking cords for winter seasoning": "শীতকালে শুকানোর জন্য কাঠের গুঁড়ি ফাড়া ও স্তূপ করে সাজানো",
+  "Closed\u0004poll": "বন্ধ",
+  "Active\u0004poll": "সক্রিয়",
+  "Closes in {n}h": "{n} ঘণ্টার মধ্যে বন্ধ হবে",
+  "Closes in {n}d": "{n} দিনের মধ্যে বন্ধ হবে",
+  "Closing now": "এখনই শেষ হচ্ছে",
+  "{n}m left|{n}m left": {
+    "one": "{n} মিনিট বাকি",
+    "other": "{n} মিনিট বাকি"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} ঘণ্টা বাকি",
+    "other": "{n} ঘণ্টা বাকি"
+  }
 }

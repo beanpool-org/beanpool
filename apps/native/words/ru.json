@@ -1219,10 +1219,6 @@
   "Close Poll": "Закрыть опрос",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Закрыть этот опрос досрочно? Новые голоса больше не будут приниматься.",
   "Failed to close poll": "Не удалось закрыть опрос",
-  "Closed\u0004poll": "Закрыт",
-  "Active\u0004poll": "Активен",
-  "Closes in {n}h": "Закрывается через {n} ч",
-  "Closes in {n}d": "Закрывается через {n} дн",
   "🗳️ POLL": "🗳️ ОПРОС",
   "Closing poll...": "Закрытие опроса...",
   "Close poll": "Закрыть опрос",
@@ -2872,19 +2868,6 @@
   "Executed\u0004Decision history filter": "Исполненные",
   "Failed\u0004Decision history filter": "Отклонённые",
   "Void\u0004Decision history filter": "Аннулированные",
-  "Closing now": "Закрывается сейчас",
-  "{n}m left|{n}m left": {
-    "one": "осталась {n} мин",
-    "few": "осталось {n} мин",
-    "many": "осталось {n} мин",
-    "other": "осталось {n} мин"
-  },
-  "{n}h left|{n}h left": {
-    "one": "остался {n} ч",
-    "few": "осталось {n} ч",
-    "many": "осталось {n} ч",
-    "other": "осталось {n} ч"
-  },
   "Touches: {what}": "Касается: {what}",
   "Not Logged In": "Вход не выполнен",
   "You must be connected with an active account to vote.": "Чтобы голосовать, необходимо подключиться с активным аккаунтом.",

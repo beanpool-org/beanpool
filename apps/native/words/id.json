@@ -1055,10 +1055,6 @@
   "Close Poll": "Tutup Jajak Pendapat",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Apakah Anda yakin ingin menutup jajak pendapat ini lebih awal? Tidak ada suara lagi yang akan diterima.",
   "Failed to close poll": "Gagal menutup jajak pendapat",
-  "Closed\u0004poll": "Ditutup",
-  "Active\u0004poll": "Aktif",
-  "Closes in {n}h": "Tutup dalam {n} jam",
-  "Closes in {n}d": "Tutup dalam {n} hari",
   "🗳️ POLL": "🗳️ JAJAK PENDAPAT",
   "Closing poll...": "Menutup jajak pendapat...",
   "Close poll": "Tutup jajak pendapat",
@@ -2550,13 +2546,6 @@
   "Executed\u0004Decision history filter": "Dilaksanakan",
   "Failed\u0004Decision history filter": "Ditolak",
   "Void\u0004Decision history filter": "Batal",
-  "Closing now": "Segera ditutup",
-  "{n}m left|{n}m left": {
-    "other": "Sisa {n}m"
-  },
-  "{n}h left|{n}h left": {
-    "other": "Sisa {n}j"
-  },
   "Touches: {what}": "Terkait: {what}",
   "Not Logged In": "Belum Masuk",
   "You must be connected with an active account to vote.": "Kamu harus terhubung dengan akun aktif untuk memberikan suara.",

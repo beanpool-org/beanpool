@@ -1909,9 +1909,8 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                         <Text aria-hidden={true} importantForAccessibility="no">🖼️ </Text>{t('Photo: shown when you accept')}
                     </Text>
                 ) : (
-                    // oldLine: conversion code, log row OLDCHAT, remove after 12 Dec 2026.
-                    <ChatImage conversationId={id as string} messageId={item.id} onOpen={openImageViewer} oldLine={!!item.oldLine} keyContext={dmKeyContextOf(keyChange)} community={at} />
-                )) : item.type === 'voice' && !item.oldLine ? (requestMode === 'to-me' ? (
+                    <ChatImage conversationId={id as string} messageId={item.id} onOpen={openImageViewer} keyContext={dmKeyContextOf(keyChange)} community={at} />
+                )) : item.type === 'voice' ? (requestMode === 'to-me' ? (
                     // No voice message comes from a request (design §3.5): one that came anyway stays closed, unfetched.
                     <Text testID="request-voice-closed" style={{ color: colors.text.muted, fontStyle: 'italic', padding: 8 }}>
                         <Text aria-hidden={true} importantForAccessibility="no">🎤 </Text>{t('Voice message: shown when you accept')}

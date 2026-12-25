@@ -530,7 +530,9 @@ export default function LedgerScreen() {
             // whichever lands first.
             let nodeMissed = false;
             const missed = () => { nodeMissed = true; latest(setTxnsReadFailed)(true); };
-            getTransactions(identity.publicKey, { onNodeMissed: missed }).then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(nodeMissed); })).catch(() => latest(setTxnsReadFailed)(true));
+            // The node's answer to it is a read of the member's own rows (core FormRows): once one comes, a Send pays without
+            // reading them again first.
+            getTransactions(identity.publicKey, { onNodeMissed: missed, onNodeRows: payHold.ownRowsReading() }).then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(nodeMissed); })).catch(() => latest(setTxnsReadFailed)(true));
             getBlockedUsers().then(list => setBlocked(new Set(list))).catch(() => {});
             getEscrowTotal(identity.publicKey).then(latest(setEscrowTotal)).catch(() => {});
             getPledgeHistory(identity.publicKey).then(latest(setPledgeHistory)).catch(() => {});
@@ -623,8 +625,16 @@ export default function LedgerScreen() {
         const sentTo = recipientName ?? null;
         const from = identity.publicKey;
         const to = sendTo;
+        // Every row of the member's from before the press must be known (core FormRows): the copy may lack some (a Send held
+        // and then found, before a restart), so until the node has answered the Wallet's read since the screen opened and
+        // since its last lost answer, they are read now, and Send pays only once the node answers.
+        if (!payHold.rowsKnown() && !(await payHold.readOwnRows(() => readNodeTransactions(from)))) {
+            setSendError(t(HOLD_WORDS.notRead));
+            setSending(false);
+            return;
+        }
         // The rows the copy held at the press (none of them is this payment), read beside the send, the rows this screen's
-        // earlier reads were handed (a Send held and then found isn't in the copy yet), and the press's time.
+        // reads were handed (a Send held and then found isn't in the copy yet), and the press's time.
         const seenBefore = sentTransactionIds(from).catch(() => [] as string[]);
         const readBefore = payHold.seenNow();
         const pressedAt = Date.now();
@@ -637,7 +647,7 @@ export default function LedgerScreen() {
         };
         try {
             const answer = await sendTransfer(from, to, amount_c, sendMemo || '');
-            payHold.noteSeen(answer?.transaction ? [answer.transaction] : null);
+            payHold.answered(answer?.transaction ?? null);
             hapticSuccess();
             sent();
         } catch (e: any) {
@@ -647,10 +657,8 @@ export default function LedgerScreen() {
                 // is read: there, it says it was sent; not there after a read that answered, Confirm comes back on.
                 payHold.hold(
                     async () => {
-                        const rows = await readNodeTransactions(from);
-                        const said = transferInRows({ from, to: [to], amount_c, pressedAt, seen: new Set([...(await seenBefore), ...readBefore]) }, rows);
-                        payHold.noteSeen(rows);
-                        return said;
+                        const rows = await payHold.readOwnRows(() => readNodeTransactions(from));
+                        return transferInRows({ from, to: [to], amount_c, pressedAt, seen: new Set([...(await seenBefore), ...readBefore]) }, rows);
                     },
                     { went: sent, notThere: () => setSendError(t(HOLD_WORDS.notThere)) },
                 );

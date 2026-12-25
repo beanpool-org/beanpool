@@ -16,7 +16,7 @@
  * same id again is never a second payment, and those screens already say so.
  */
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { noteRowsSeen, rowsSeenNow, type HoldPhase, type HoldRead, type HoldSettle } from '@beanpool/core';
+import { formRows, type HoldPhase, type HoldRead, type HoldSettle } from '@beanpool/core';
 
 export {
     COMMONS_ACCOUNT, HOLD_CLOCK_SLACK_MS, HOLD_WORDS, giftInOffer, offerAfterGift, rowIds, sweepInLedger, transferInRows,
@@ -32,16 +32,28 @@ export interface PaymentHold {
     /** Read the node again for the payment held (the form's Check again). Nothing while a read is out, or nothing is held. */
     checkAgain: () => void;
     /**
-     * The ids of every row the app has been handed (noteSeen, on any screen), taken at a press. Each was there before that
-     * press, so none of them is its payment: a Send held and then found isn't in the phone's copy until the Wallet reads
-     * again, and a pledge's row (its answer's txId) isn't until then either, so without this a second payment of the same
-     * amount, held after a lost answer, would read the first as itself. Kept for the app (core rowsSeenNow), not for the
-     * screen: a project opened again after its first pledge still knows that pledge's row (review of #3476,
-     * treasury-detail.tsx:649).
+     * The ids of the rows this form has been handed since it opened (core FormRows), taken at a press: none of them is its
+     * payment. Kept by the form, not the app, and read on its opening (readOwnRows): on a screen opened again, after a
+     * reload or a restart, the member's own rows are read afresh, so an earlier payment of the same amount is never taken
+     * for a later one held after a lost answer (review of #3477, the web's TreasuryDetailPage.tsx:598).
      */
     seenNow: () => Set<string>;
-    /** Keep the ids of rows the node handed back: a held payment's read, or a payment's own answer ([{ id }]). */
+    /** Keep the ids of rows the node handed back: a sweep's read of its enterprise's ledger. */
     noteSeen: (rows: readonly unknown[] | null | undefined) => void;
+    /** A payment's own answer, its row ({ id }): kept. One that names no row leaves the rows unknown until a read. */
+    answered: (row: unknown) => void;
+    /**
+     * Read the member's own latest rows (`read`: null or a throw is no answer) and keep them; answers the rows, or null.
+     * The form's opening read, a press's read when the rows aren't known, and a held Send's or pledge's read all go here.
+     */
+    readOwnRows: (read: () => Promise<readonly unknown[] | null>) => Promise<readonly unknown[] | null>;
+    /** A read of the member's own rows that runs elsewhere begins (the Wallet's list: db.ts getTransactions' node answer): hand it its answer. */
+    ownRowsReading: () => (rows: readonly unknown[] | null | undefined) => void;
+    /**
+     * Whether the rows kept hold every row of the member's that landed before now: a read of them answered since the form
+     * opened and since its last lost answer. Until then a press reads them first (readOwnRows) and pays only once it answers.
+     */
+    rowsKnown: () => boolean;
 }
 
 /**
@@ -51,6 +63,8 @@ export interface PaymentHold {
 export function usePaymentHold(): PaymentHold {
     const [phase, setPhase] = useState<HoldPhase>(null);
     const job = useRef<{ read: () => Promise<HoldRead>; settle: HoldSettle } | null>(null);
+    // The member's rows as this form knows them (core FormRows): as long as the form, as the hold.
+    const rows = useRef(formRows()).current;
     // The hold whose read is out now: never two reads for one hold at once.
     const reading = useRef<object | null>(null);
     const mounted = useRef(true);
@@ -77,13 +91,28 @@ export function usePaymentHold(): PaymentHold {
     }, []);
 
     const hold = useCallback((read: () => Promise<HoldRead>, settle: HoldSettle) => {
+        // A lost answer: a row may have landed that nothing handed back, so the rows are unknown until a read answers.
+        rows.lost();
         job.current = { read, settle };
         void run();
-    }, [run]);
+    }, [run, rows]);
 
     const checkAgain = useCallback(() => { void run(); }, [run]);
-    const seenNow = useCallback(() => rowsSeenNow(), []);
-    const noteSeen = useCallback((rows: readonly unknown[] | null | undefined) => { noteRowsSeen(rows); }, []);
+    const readOwnRows = useCallback(async (read: () => Promise<readonly unknown[] | null>) => {
+        const done = rows.reading();
+        let got: readonly unknown[] | null = null;
+        try {
+            const answer = await read();
+            got = Array.isArray(answer) ? answer : null;
+        } catch {
+            got = null;
+        }
+        done(got);
+        return got;
+    }, [rows]);
 
-    return { held: phase !== null, phase, hold, checkAgain, seenNow, noteSeen };
+    return {
+        held: phase !== null, phase, hold, checkAgain,
+        seenNow: rows.seenNow, noteSeen: rows.noteSeen, answered: rows.answered, readOwnRows, ownRowsReading: rows.reading, rowsKnown: rows.known,
+    };
 }

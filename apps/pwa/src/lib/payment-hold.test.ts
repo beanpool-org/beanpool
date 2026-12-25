@@ -66,5 +66,24 @@ describe('every web screen that calls a write that moves Beans with no payment i
         }
         // And the held lines are drawn from the hold.
         expect(src).toContain(`<PaymentHeld phase={${hold}.phase} onCheckAgain={${hold}.checkAgain}`);
+        // A Send or a pledge (review of #3477, TreasuryDetailPage.tsx:598): before its press takes the rows the form was
+        // handed, every row of the member's from before it is known, or read now and paid only once the node answers (core
+        // FormRows); its answer's row is kept, and the hold's read is a read of the member's own rows. The form reads them as
+        // it opens: the Wallet through its list read, a project's page once its pledge form shows.
+        if (fn === 'sendTransfer' || fn === 'treasuryPledge') {
+            const press = src.slice(refuse, call);
+            const known = press.indexOf(`!${hold}.rowsKnown() && !(await ${hold}.readOwnRows(() => getTransactions(`);
+            expect(known, 'the press reads the rows first when they aren\'t known').toBeGreaterThan(-1);
+            expect(press.indexOf(`${hold}.seenNow()`), 'before it takes the rows seen').toBeGreaterThan(known);
+            expect(press.slice(known)).toContain('t(HOLD_WORDS.notRead)');
+            expect(src.slice(call, caught)).toContain(`${hold}.answered(`);
+            expect(catchBlock).toContain(`${hold}.readOwnRows(() => getTransactions(`);
+            if (fn === 'sendTransfer') {
+                expect(src).toMatch(/const ownRows = ownRowsReading\(\);\s*try \{\s*const \[bal, txn, mem, gift\] = await Promise\.all\(/);
+                expect(src).toContain('ownRows(txn);');
+            } else {
+                expect(src).toMatch(/if \(!pledgeFormShows \|\| !pledgerKey \|\| pledgerRowsKnown\(\)\) return;\s*void readPledgerRows\(\(\) => getTransactions\(pledgerKey, 20\)\);/);
+            }
+        }
     });
 });

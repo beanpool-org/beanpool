@@ -3263,17 +3263,17 @@ export async function getBalance(pubkey: string) {
  * rows and says it couldn't update them. An answer the node gave, even a refusal, is an answer (only no answer, or a
  * gateway's 5xx or busy 429 page in its place, is missed). With no community set there is nobody to ask: the copy is the answer.
  */
-export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: () => void }) {
+export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: () => void; onNodeRows?: (rows: unknown[]) => void }) {
     const database = await getDb();
     const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     const held = await readTransactionsCopy(database, pubkey);
     if (!anchorUrl) return held;
     if (held.length === 0) {
         // Nothing to show yet: the node's answer decides between "none" and "couldn't load".
-        if (!(await askNodeForTransactions(database, anchorUrl, pubkey))) throw new Error(READ_GAVE_UP_TEXT);
+        if (!(await askNodeForTransactions(database, anchorUrl, pubkey, opts?.onNodeRows))) throw new Error(READ_GAVE_UP_TEXT);
         return readTransactionsCopy(database, pubkey);
     }
-    void askNodeForTransactions(database, anchorUrl, pubkey).then((answered) => { if (!answered) opts?.onNodeMissed?.(); });
+    void askNodeForTransactions(database, anchorUrl, pubkey, opts?.onNodeRows).then((answered) => { if (!answered) opts?.onNodeMissed?.(); });
     return held;
 }
 
@@ -3286,9 +3286,10 @@ const TRANSACTIONS_READ_DEADLINE_MS = 20_000;
 /**
  * Asks the node for the member's latest 20 transactions and keeps the new ones in the copy. Whether the node answered:
  * false only when it gave no answer (a network that failed, the read's deadline) or a gateway answered in its place (a 5xx, or a busy network's 429 page).
- * A new row tells the screens (sync_data_updated), as before, so the Wallet reads its copy again.
+ * A new row tells the screens (sync_data_updated), as before, so the Wallet reads its copy again. `onRows` is handed the rows
+ * the node sent, as it sent them, when it answered with a list: a read of the member's own rows (utils/payment-hold.ts).
  */
-async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl: string, pubkey: string): Promise<boolean> {
+async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl: string, pubkey: string, onRows?: (rows: unknown[]) => void): Promise<boolean> {
     const { DeviceEventEmitter } = require('react-native');
     try {
         const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: TRANSACTIONS_READ_DEADLINE_MS });
@@ -3296,6 +3297,7 @@ async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl
         if (res.status >= 500 || (isBusyStatus(res.status) && await answerIsBusy(res))) return false;
         if (res.ok) {
             const txns = await res.json();
+            if (Array.isArray(txns)) onRows?.(txns);
             if (Array.isArray(txns) && txns.length > 0) {
                 let newInserted = false;
                 await acquireSyncLock();

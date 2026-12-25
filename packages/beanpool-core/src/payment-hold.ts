@@ -28,15 +28,18 @@ export const HOLD_WORDS = {
     checking: word('Checking your Ledger…'),
     checkAgain: word('Check again'),
     notThere: word('Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.'),
+    // A press reads the member's Ledger before it pays when the form doesn't know their rows yet (FormRows): no answer, and
+    // nothing was sent.
+    notRead: word('Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.'),
 } as const;
 
 /**
  * How far before the press a row may be stamped and still be this payment: the node stamps it by its own clock, which may
- * be behind the device's. A row the app already held at the press is never this payment, whatever its stamp.
+ * be behind the device's. A row the form already held at the press is never this payment, whatever its stamp.
  */
 export const HOLD_CLOCK_SLACK_MS = 10 * 60_000;
 
-/** A Send or a pledge, as it was pressed: a row from `from` to one of `to`, of `amount_c`, that the app didn't hold. */
+/** A Send or a pledge, as it was pressed: a row from `from` to one of `to`, of `amount_c`, that the form didn't hold. */
 export interface HeldTransfer {
     from: string;
     /** The keys its row may name as the other side: the recipient; for a pledge, the project and its escrow. */
@@ -45,7 +48,7 @@ export interface HeldTransfer {
     amount_c: number;
     /** Date.now() at the press. */
     pressedAt: number;
-    /** The ids of the rows the app held at the press: none of them is this payment. */
+    /** The ids of the rows the form held at the press (FormRows; on the phone, its copy's too): none is this payment. */
     seen: ReadonlySet<string>;
 }
 
@@ -69,7 +72,7 @@ function stampMs(at: unknown): number | null {
 
 /**
  * A Send or a pledge: whether the node's latest transactions (null: no answer) hold it. A row counts when it is from the
- * sender, to one of the keys it may name, of the amount pressed, not among the rows the app held at the press, and not
+ * sender, to one of the keys it may name, of the amount pressed, not among the rows the form held at the press, and not
  * stamped before the press by more than the clock's slack (a row with no stamp counts: never a payment missed for a field).
  */
 export function transferInRows(held: HeldTransfer, rows: readonly unknown[] | null): HoldRead {
@@ -136,7 +139,7 @@ export const COMMONS_ACCOUNT = 'COMMONS_POOL';
 
 /**
  * A sweep to the Commons: whether the enterprise's ledger (null: no answer) holds a spend of the amount to the Commons,
- * stamped no earlier than the press less the clock's slack, and not among the entries the app had already read before
+ * stamped no earlier than the press less the clock's slack, and not among the entries the form had already read before
  * the press (`seen`). (The ledger names who signed a row by their name, not their key, so the signer is not matched:
  * another keeper's sweep of the same amount in those minutes reads as this one, and so does an earlier sweep whose answer
  * came, since that answer names no entry. That errs towards "swept", which sends nothing; the other way would let a
@@ -161,20 +164,58 @@ export interface HoldSettle {
 }
 
 /**
- * The ids of every row the app has been handed since it started (a payment's answer, a held payment's read, the Wallet's
- * list): each was there before any later press, so none of them is that press's payment. Kept for the app, not for one
- * screen: a project's page opened again after a pledge whose answer came starts afresh, and with the ids kept by that page
- * alone a second pledge of the same amount, held after a lost answer and never gone, read the first pledge's row as itself
- * and said "Pledge Successful!" (review of #3476, treasury-detail.tsx:649). Only ids, never what the rows say.
+ * The member's own rows as one form knows them (a Send, a pledge; a sweep keeps its enterprise's entries here too): the ids
+ * of the rows it has been handed since it opened, and whether those hold every row of the member's that landed before now.
+ * Kept by the form, not the app: on the web every load, new tab or restart starts afresh, and so does the phone after a
+ * restart, so ids kept for the app said nothing of a pledge made before (review of #3477, TreasuryDetailPage.tsx:598: a
+ * lost second pledge read the first pledge's row as itself after a reload and said "Successfully pledged").
+ *
+ * The rows are known once a read of the member's own latest rows (GET /api/ledger/transactions, the hold's read) has
+ * answered that began after the form's last lost answer: every row that landed before that read is in it, and every one
+ * after is a payment's own answer, which the form keeps (`answered`), or another lost answer, which makes them unknown
+ * again (`lost`). A read that began before a lost answer may not hold its row, so it never makes them known. Until they are
+ * known a press reads them first (`known`), so no row from before the press is ever taken for its payment. (Another
+ * device's payment in the seconds between that read and the press is not seen: the hold's own words still say to check.)
  */
-const seenRows = new Set<string>();
-
-/** Keep the ids of the rows the node handed back (rowIds). */
-export function noteRowsSeen(rows: readonly unknown[] | null | undefined): void {
-    for (const id of rowIds(rows)) seenRows.add(id);
+export interface FormRows {
+    /** The ids the form has been handed so far, taken at a press: a copy, so rows noted after the press never count for it. */
+    seenNow(): Set<string>;
+    /** Keep the ids of rows the node handed back (rowIds): a sweep's read of its enterprise's ledger. */
+    noteSeen(rows: readonly unknown[] | null | undefined): void;
+    /** A payment's own answer, its row ({ id }): kept. An answer that names no row leaves the rows unknown until a read. */
+    answered(row: unknown): void;
+    /** A read of the member's own latest rows begins: hand its answer (null: none came) to the function this returns. */
+    reading(): (rows: readonly unknown[] | null | undefined) => void;
+    /** A payment's answer was lost: a row of the member's may have landed that nothing handed back. */
+    lost(): void;
+    /** Whether the ids kept hold every row of the member's that landed before now (see FormRows). */
+    known(): boolean;
 }
 
-/** The ids kept so far, taken at a press: a copy, so rows noted after the press never count for it. */
-export function rowsSeenNow(): Set<string> {
-    return new Set(seenRows);
+/** A form's FormRows, as it opens: nothing seen, nothing known. */
+export function formRows(): FormRows {
+    const seen = new Set<string>();
+    const keep = (rows: readonly unknown[] | null | undefined) => { for (const id of rowIds(rows)) seen.add(id); };
+    // Lost answers so far, and how many there had been when the latest read that makes the rows known began (-1: none yet).
+    let lostCount = 0;
+    let knownAt = -1;
+    return {
+        seenNow: () => new Set(seen),
+        noteSeen: keep,
+        answered: (row) => {
+            const ids = rowIds([row]);
+            if (ids.length) keep([row]);
+            else lostCount += 1;
+        },
+        reading: () => {
+            const since = lostCount;
+            return (rows) => {
+                if (!Array.isArray(rows)) return;
+                keep(rows);
+                if (since === lostCount) knownAt = since;
+            };
+        },
+        lost: () => { lostCount += 1; },
+        known: () => knownAt === lostCount,
+    };
 }

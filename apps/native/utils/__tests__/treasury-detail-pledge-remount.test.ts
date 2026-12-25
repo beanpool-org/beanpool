@@ -3,9 +3,11 @@
  * A pledge whose answer was lost, on a project opened again (review of #3476, treasury-detail.tsx:649): app/treasury-detail.tsx
  * rendered for real, its stand-ins copied from treasury-detail-send-beans.test.ts. Pledge 1 is answered (its txId), the
  * screen is left and the project opened again (a fresh mount), and pledge 2 of the same amount loses its answer and never
- * went. The member's Ledger then still holds pledge 1's row, stamped a minute ago: with the rows kept by the screen alone the
- * fresh mount knew nothing of it and said "Pledge Successful!" for pledge 2. The rows are kept for the app (core
- * rowsSeenNow), so pledge 2 is not there and Pledge comes back on; and a pledge 2 that did go is found, as before.
+ * went. The member's Ledger then still holds pledge 1's row, stamped a minute ago: with nothing the fresh mount knew of it
+ * (the phone's copy holds a pledge only once the Wallet reads again, so after a restart it may not), it said "Pledge
+ * Successful!" for pledge 2. The screen reads the member's own rows when the pledge form can show, and a press reads them
+ * itself when that read hasn't answered (core FormRows; review of #3477), so pledge 2 is not there and Pledge comes back on;
+ * a pledge 2 that did go is found, as before; and with no read answered, nothing is pledged.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Module from 'node:module';
@@ -220,14 +222,32 @@ const PROJECT = { lifecycle: 'bounded', goalAmount_c: 50_000, currentAmount_c: 0
 const lost = () => Object.assign(new Error('Service Unavailable'), { status: 503 });
 const pledgeRow = (id: string, at: number) => ({ id, from_pubkey: ME, to_pubkey: `escrow_${ENT}`, amount_c: 2_500, timestamp: new Date(at).toISOString() });
 
-describe('a pledge whose answer was lost, on a project opened again', () => {
-    // [the case, the rows the node's Ledger holds when pledge 2 is read (pledge 1's row always), what the screen says]
-    const CASES: Array<[string, (now: number) => unknown[], 'notThere' | 'went']> = [
-        ['pledge 2 never went: only pledge 1\'s row', (now) => [pledgeRow('tx-1', now - 60_000)], 'notThere'],
-        ['pledge 2 went: its own row beside pledge 1\'s', (now) => [pledgeRow('tx-2', now), pledgeRow('tx-1', now - 60_000)], 'went'],
+describe('a pledge whose answer was lost, on a project opened again (or after a restart: the copy holds no pledge 1)', () => {
+    const NOT_THERE = 'Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.';
+    const NOT_READ = 'Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.';
+    // What the node's Ledger holds once `pledges` have been pressed: pledge 1's row, and pledge 2's once it went. Never a
+    // row before its pledge was pressed.
+    const held = (went2: boolean) => (now: number, pledges: number) => [
+        ...(went2 && pledges >= 2 ? [pledgeRow('tx-2', now)] : []),
+        ...(pledges >= 1 ? [pledgeRow('tx-1', now - 60_000)] : []),
     ];
-    it.each(CASES)('%s', async (_case, ledger, want) => {
+    // How each read after the project is opened again answers, in turn: the node's rows, no answer (null), or still out.
+    type Read = 'rows' | 'none' | 'out';
+    type Then = 'notThere' | 'went' | 'notRead';
+    // [the case, pledge 2 went, the reads after the project is opened again (its opening read, then any press read, then
+    // the hold's), what the screen says, reads made]
+    const CASES: Array<[string, boolean, Read[], Then, number]> = [
+        ['pledge 2 never went: only pledge 1\'s row', false, ['rows', 'rows'], 'notThere', 2],
+        ['pledge 2 went: its own row beside pledge 1\'s', true, ['rows', 'rows'], 'went', 2],
+        // Review of #3477 (the web's TreasuryDetailPage.tsx:598): the screen knew none of the member's rows at the press.
+        ['the opening read got no answer: the press reads first, and pledge 2 never went', false, ['none', 'rows', 'rows'], 'notThere', 3],
+        ['the opening read is still out at the press: the press reads first, and pledge 2 never went', false, ['out', 'rows', 'rows'], 'notThere', 3],
+        ['the opening read got no answer, and nor did the press\'s: nothing is pledged', false, ['none', 'none'], 'notRead', 2],
+    ];
+    it.each(CASES)('%s', async (_case, went2, after, want, reads) => {
         let pledges = 0;
+        let opened = false;
+        const asked: Read[] = [];
         const base = community([], LISTINGS, PROJECT);
         net.answer = (name, args) => {
             if (name === 'treasuryPledge') {
@@ -235,7 +255,13 @@ describe('a pledge whose answer was lost, on a project opened again', () => {
                 return pledges === 1 ? Promise.resolve({ success: true, txId: 'tx-1' }) : Promise.reject(lost());
             }
             if (name === 'sentTransactionIds') return Promise.resolve([]);
-            if (name === 'readNodeTransactions') return Promise.resolve(ledger(Date.now()));
+            if (name === 'readNodeTransactions') {
+                // Before the project is opened again, the node answers every read.
+                const read: Read = opened ? (after[asked.length] ?? 'out') : 'rows';
+                if (opened) asked.push(read);
+                if (read === 'out') return new Promise(() => {});
+                return Promise.resolve(read === 'none' ? null : held(went2)(Date.now(), pledges));
+            }
             return base(name, args);
         };
         const pledge = async () => {
@@ -256,24 +282,32 @@ describe('a pledge whose answer was lost, on a project opened again', () => {
         expect(alerts.said).toContain('Pledge Successful! 🌱');
         alerts.said.length = 0;
 
-        // The screen is left, and the project opened again: a fresh mount.
+        // The screen is left, and the project opened again: a fresh mount, as after a restart.
         act(() => root.unmount());
         root = createRoot(host);
+        opened = true;
         await renderScreen();
         expect(byId('pledge-held')).toBeNull();
 
         // Pledge 2 of the same amount: its answer is lost.
         await pledge();
         await settle();
+        expect(asked.length, 'reads of the node\'s Ledger after it opened again').toBe(reads);
         if (want === 'notThere') {
-            // Red if pledge 1's row reads as pledge 2 (the screen's rows were lost with the screen).
+            // Red if pledge 1's row reads as pledge 2 (the screen knew none of the member's rows at the press).
             expect(alerts.said).not.toContain('Pledge Successful! 🌱');
-            expect(byId('pledge-not-there')?.textContent).toBe('Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.');
+            expect(byId('pledge-not-there')?.textContent).toBe(NOT_THERE);
             expect(byId('pledge-held')).toBeNull();
-        } else {
+            expect(pledges).toBe(2);
+        } else if (want === 'went') {
             expect(alerts.said).toContain('Pledge Successful! 🌱');
             expect(byId('pledge-not-there')).toBeNull();
+            expect(pledges).toBe(2);
+        } else {
+            // No read answered, so pledge 2 never went to the node: nothing to hold, and the words say nothing was sent.
+            expect(pledges).toBe(1);
+            expect(alerts.said).toEqual(['Pledge Failed', NOT_READ]);
+            expect(byId('pledge-held')).toBeNull();
         }
-        expect(pledges).toBe(2);
     });
 });

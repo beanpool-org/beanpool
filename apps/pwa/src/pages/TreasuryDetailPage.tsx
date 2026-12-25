@@ -309,6 +309,17 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     // Ledger has been read again: there, it says it was pledged; not there after a read that answered, Pledge comes back on.
     const pledgeHold = usePaymentHold();
     const [pledgeNotThere, setPledgeNotThere] = useState(false);
+    // Once the pledge form can show, the member's own rows are read (core FormRows): a pledge then pays at once, and none of
+    // their rows from before it (a pledge made before a reload, in another tab, or before this page last opened) is ever
+    // taken for a later one whose answer was lost (review of #3477, :598). A press reads them itself if this hasn't answered.
+    const pledgerKey = identity?.publicKey ?? null;
+    const pledgeFormShows = !!pledgerKey && viewerIsMember && !isEffectivePreview && !!detail && detail.goalAmount_c > 0
+        && !pledgeClosedLine(detail.status, detail.lifecycle, detail.deadlineAt);
+    const { readOwnRows: readPledgerRows, rowsKnown: pledgerRowsKnown } = pledgeHold;
+    useEffect(() => {
+        if (!pledgeFormShows || !pledgerKey || pledgerRowsKnown()) return;
+        void readPledgerRows(() => getTransactions(pledgerKey, 20));
+    }, [pledgeFormShows, pledgerKey, readPledgerRows, pledgerRowsKnown]);
     const [cancelling, setCancelling] = useState(false);
     const [showReportModal, setShowReportModal] = useState(false);
     // The "…" menu at the foot, with Block (DESIGN-shops-round3-enterprise-shopfront §0 row 11, §3): a member may hide an
@@ -593,8 +604,19 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
         if (pledgeHold.held) return;
         const me = identity?.publicKey ?? null;
         const to = pubkey;
-        // The rows the app was handed before the press (an earlier pledge's answer, its txId; the Wallet's list; earlier
-        // reads): none of them is this pledge. Kept for the app, so this page opened again still knows them.
+        setPledging(true);
+        setActionFeedback(null);
+        setPledgeNotThere(false);
+        // Every row of the member's from before the press must be known (core FormRows): until the page's opening read has
+        // answered, or after a lost answer, read them now, and pledge only once the node answers. Without it, a reload or a
+        // new tab knew none of them, and a lost second pledge read the first pledge's row as itself (review of #3477, :598).
+        if (me && !pledgeHold.rowsKnown() && !(await pledgeHold.readOwnRows(() => getTransactions(me, 20)))) {
+            setActionFeedback({ at: 'pledge', type: 'error', message: t(HOLD_WORDS.notRead) });
+            setPledging(false);
+            return;
+        }
+        // The rows the page was handed before the press (its opening read, an earlier pledge's answer, its txId, earlier
+        // reads): none of them is this pledge.
         const seen = pledgeHold.seenNow();
         const pressedAt = Date.now();
         const amount = formatHundredths(amt);
@@ -611,24 +633,16 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             void load().catch(() => {});
         };
         try {
-            setPledging(true);
-            setActionFeedback(null);
-            setPledgeNotThere(false);
             const answer = await treasuryPledge(pubkey, amt, pledgeMemo.trim() || undefined);
             // Its row's id (the node answers { txId }): a later pledge of the same amount, held, never reads this one as itself.
-            pledgeHold.noteSeen(typeof answer?.txId === 'string' ? [{ id: answer.txId }] : null);
+            pledgeHold.answered(typeof answer?.txId === 'string' ? { id: answer.txId } : null);
             pledged();
         } catch (err: any) {
             if (err?.code !== 'project_closed' && writeAnswerLost(err) && me) {
                 // A pledge carries no payment id, so a second one pays twice: a lost answer may have pledged. Held until the
                 // member's Ledger is read: the pledge's row goes from the member to the project's escrow (pledgeToProject).
                 pledgeHold.hold(
-                    async () => {
-                        const rows = await getTransactions(me, 20);
-                        const said = transferInRows({ from: me, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen }, rows);
-                        pledgeHold.noteSeen(rows);
-                        return said;
-                    },
+                    async () => transferInRows({ from: me, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen }, await pledgeHold.readOwnRows(() => getTransactions(me, 20))),
                     { went: pledged, notThere: () => setPledgeNotThere(true) },
                 );
                 return;

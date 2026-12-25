@@ -261,3 +261,53 @@ describe('a payment that answered never reads as a second one that was lost (rev
         expect(node.gifts).toBe(2);
     });
 });
+
+// Review of #3477 (TreasuryDetailPage.tsx:598), its class on the Wallet's Send: every row of the member's from before a press
+// is known before it pays (core FormRows). The Wallet's list read makes them known; after a reload whose list read got no
+// answer, the press reads them first, so an earlier Send of the same amount (made before the reload, its answer handed to
+// a page that is gone) is never taken for this one.
+describe('the Wallet\'s list read got no answer: the press reads the member\'s rows before it sends', () => {
+    const NOT_READ = 'Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.';
+    type Then = 'notThere' | 'went' | 'notRead';
+    // [the case, the press's read answers, this Send went, what the form says, reads of the latest 20]
+    const CASES: Array<[string, boolean, boolean, Then, number]> = [
+        ['the press\'s read answers; the Send is lost and never went', true, false, 'notThere', 2],
+        ['the press\'s read answers; the Send is lost and went', true, true, 'went', 2],
+        ['the press\'s read gets no answer: nothing is sent', false, false, 'notRead', 1],
+    ];
+    it.each(CASES)('%s', async (_case, pressReadAnswers, wentToo, want, reads) => {
+        node.writes = ['lost'];
+        const now = Date.now();
+        // Sent before the reload: stamped a minute ago, the same amount to the same member.
+        const earlier = { id: `tx-${node.serial}-before-reload`, from: ME, to: DANA, amount_c: 2000, memo: '', timestamp: new Date(now - 60_000).toISOString() };
+        const mine = { id: `tx-${node.serial}-mine`, from: ME, to: DANA, amount_c: 2000, memo: '', timestamp: new Date(now).toISOString() };
+        vi.mocked(getTransactions).mockImplementation((async (_key: string, limit?: number) => {
+            // The Wallet's own list: no answer.
+            if (limit !== 20) throw Object.assign(new Error('Couldn’t reach your community.'), { offline: true });
+            node.reads += 1;
+            if (node.sends === 0) {
+                if (!pressReadAnswers) throw Object.assign(new Error('Couldn’t reach your community.'), { offline: true });
+                return [earlier];
+            }
+            return wentToo ? [mine, earlier] : [earlier];
+        }) as any);
+        await pay('beans');
+        if (want === 'notRead') {
+            // No read of the member's rows answered: nothing went to the node, and the words say nothing was sent.
+            await waitFor(() => expect(screen.getByText(NOT_READ)).toBeInTheDocument());
+            expect(node.sends).toBe(0);
+            expect(screen.queryByTestId('send-held')).toBeNull();
+            expect(amountBox('beans').value).toBe('20');
+            expect(payButton('beans')).not.toBeDisabled();
+        } else if (want === 'went') {
+            await waitFor(() => expect(wentWords('beans')).toMatch(/✓ Sent 20 Beans to Dana/));
+            expect(node.sends).toBe(1);
+        } else {
+            // Red if the earlier Send's row reads as this one: "✓ Sent" for a Send that never went.
+            await waitFor(() => expect(screen.getByTestId('send-not-there')).toHaveTextContent(NOT_THERE));
+            expect(wentWords('beans')).not.toMatch(/✓/);
+            expect(node.sends).toBe(1);
+        }
+        expect(node.reads, 'reads of the member\'s latest 20').toBe(reads);
+    });
+});

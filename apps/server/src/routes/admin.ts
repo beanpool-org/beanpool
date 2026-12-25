@@ -34,6 +34,7 @@ import {
     restoreHiddenPost, restoreHiddenForumPost, liftModerationMute, liftRequestsLimit, pushServiceRefusals,
     hideBurst, undoBurst,
     removalVoteRefusal, branchRemovalRefusal, REMOVAL_IS_THE_VOTE_CODE, reportPauseRefusal, branchPrunePreview,
+    countPeople,
 } from '../state-engine.js';
 import { listMutedMembers, onHold } from '../engine/auto-moderation.js';
 import { forumPostWriter, reportedForumPost } from '../engine/forum-moderation.js';
@@ -1222,10 +1223,10 @@ const getDiagnosticsHandler = async (ctx: any) => {
         const totalPeers = connectors.length;
 
         const config = getLocalConfig();
+        // The people, as every other count of members reads them (countPeople): never the system account, a wallet or a treasury.
         let userCount = 0;
         try {
-            const row = db.prepare("SELECT COUNT(*) as c FROM members WHERE status != 'pruned'").get() as any;
-            userCount = row?.c || 0;
+            userCount = countPeople();
         } catch (err) {}
 
         const procMem = process.memoryUsage();

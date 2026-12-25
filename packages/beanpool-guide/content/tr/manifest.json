@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Bakiyeniz, kredi limitiniz, hediyeler, güven rozetleri, takas ortağı başına limit ve dolaşım ücreti.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Bakiyeniz, kredi limitiniz, size verilen kredi, hediyeler, güven rozetleri, takas ortağı başına limit ve dolaşım ücreti.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Oylama, katılım, gizli oylama, kimlerin oy verebileceği, askıya alma, üye çıkarma, sorumlular ve kolaylaştırıcılar.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Oylama, katılım, gizli oylama, kimlerin oy verebileceği, askıya alma, üye çıkarma, küçük topluluklar, sorumlular, koordinatörler ve baş koordinatörler.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Burası Ana Sayfanız: size ihtiyaç duyan ve yakınınızda olan şeyleri gösterir. Alta kart ekleyin veya taşımak ya da kaldırmak için … simgesine dokunun.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Burası Ana Sayfanız: size ihtiyaç duyan ve yakında olan şeyler hakkında birkaç kart. Alta kart ekleyin veya düzenlemek için bir karta basılı tutun.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "Küresel topluluk ücretsizdir ve maliyetleri düşük tutmak için birkaç sınırı vardır. Bir ilan en son değişiklikten 90 gün sonra arşivlenir. En fazla 5 fotoğraf, telefonunuzda en yakın 500 ilan ve izlenebilecek 3 konum.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "Küresel topluluk ücretsizdir; sınırlar maliyeti sabit tutar. İlan son değişiklikten 90 gün sonra arşivlenir, etkinlik fotoğrafları bitişten bir hafta sonra silinir, anket kapanıştan bir hafta sonra panodan kalkar. İlan başına en fazla 5 fotoğraf, telefonunuzda en yakın 500 ilan, izlenecek 3 yer.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Yapabileceğiniz, verebileceğiniz bir şey veya aradığınız bir şeyi paylaşın.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Başkaları için vereceğiniz ya da yapacağınız bir şeyi veya aradığınız bir şeyi paylaşın.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "Takaslarım",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "Anlaşmaların",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Dahil olduğunuz her takas, yayındaki her ilanınız ve geçmiş takaslarınız için tek bir yer.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Topluluk üyelerini bulma, arkadaş ekleme ve birine kefil olma.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Topluluk üyelerini bulma, arkadaş ekleme ve kredi veriyorsanız insanların kredi limitlerini görme ve birine kefil olma.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "Topluluğunuzun üyeleri ve arkadaşlarınız. Profilini görmek için birine dokunun veya bir üyeye mesaj atmak için yanındaki 💬 simgesine dokunun.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Kaç fasulyeniz var, ne kadarı işlemde ve her bir takas ile hediye.",
-        "sourceHash": "61df521108b36035"
+        "text": "Kaç fasulyeniz var, ne kadarı bekletiliyor, her takas ve hediye, ve bakiyenizi kimlerin görebileceği.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "Fasulyeleriniz: Sahip olduklarınız, takasta tutulanlar, her takas ve hediye. Herkes sıfırdan başlar.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "Yöneticilerin isim listesi tuttuğu bir toplulukta: sizin hakkınızda neleri içerdiği, kimlerin okuyabileceği, sunucunun neleri tuttuğu ve onaylanmanın anlamı.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Bakiyenizi ve kredi limitinizi kimlerin görebileceği ve her bakışın kaydedildiği. Yöneticilerin isim listesi tuttuğu bir toplulukta: sizin hakkınızda neleri içerdiği, kimlerin okuyabileceği ve onaylanmanın anlamı.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Açık ve koyu tema",
-        "sourceHash": "596443341c105af1"
+        "text": "Klasik, Açık ve Koyu",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "Mobil uygulama açık, web uygulaması koyu temayla başlar. Temayı değiştirin veya cihazınızı takip etmesini sağlayın.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "BeanPool'un telefonunuzda veya tarayıcınızda nasıl görüneceğini seçin. Klasik ile başlar. Değiştirin veya cihazınızı takip etmesini sağlayın.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Uygulamayı açık veya koyu yapın ya da telefonunuzu takip etmesini sağlayın.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Klasik, Açık veya Koyu'yu seçin ya da telefonunuzu takip etmesini sağlayın.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Tüm Tekliflerin tek bir ad altında. Ona bir ad verin, ne tür olduğunu söyleyin, şimdilik kapatın ya da tamamen kapatın.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Teklifleriniz tek bir ad altında. Ona bir ad verin, kategorisini seçin, bir afiş fotoğrafı ekleyin, şimdilik kapatın ya da tamamen kapatın.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Öğren, topluluğunuzun bilmeye değer şeyler rafı: bir sayfayı bulmak, bir sayfa önermek, doğru tutmak ve bir sahibin ya da yöneticinin her birini nasıl kontrol ettiği.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "Bu topluluk nasıl işler",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "Topluluğunuzun kuralları ve ayarları: kimler katılabilir, fasulyeler, kararlar, mesaj istekleri ve güvenlik.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Bu sayfa topluluğunuzun kartındaki ayarları açıklar: insanlar nasıl katılır, fasulyeler, mesaj istekleri, oylar ve güvenlik kuralları.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "Salonda",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "İnternet ve telefon şebekesi çökerse topluluğunuz bir salondaki dizüstü bilgisayardan devam edebilir. Afişteki dört satır, neyin çalışmaya devam ettiği, salonun Wi-Fi'ındaki diğer kişilerin neyi okuyabileceği, kaydın ne kadar eski olduğu ve eve nasıl döneceğiniz.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Birden fazla satmak",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Bir Teklif için tane başına fiyat verin, kaç tane olduğunu söyleyin ve hepsi için bir fiyat ekleyin. Alıcının nasıl adet seçtiği ve takaslar başlayıp biterken ya da iptal edilirken sayının nasıl değiştiği.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Düzenli takaslar",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Bir şey için haftalık ya da aylık ödeme. Her hafta ya da ay başladığında ödenir, hiçbir şey bekletilmez ve ikinizden biri onu durdurabilir.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Ödünç verme ve alma",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "Alet kulübesi sahip olduğunuz ve ödünç verebileceğiniz şeyleri ve kimde olduklarını tutar. Pazar'da bir şey listeleyin, BeanPool dışında ödünç verin ve dışarıda ne olduğunu görün.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "Sahip olduğunuz ve ödünç verebileceğiniz şeyler ve kimde oldukları. Ortak'taki Aletler'den açın.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Size verilen kredi",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Biri size kredi verdiğinde, ilk Teklifinizi paylaştığınız anda onu kullanabilirsiniz. Her Teklif sayılır, küçük olması da olur. Ondan sonra açık kalır.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Kredi riski: neye bakar",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "Sahiplerin, yöneticilerin ve kefillerin bir üyenin kredi limitinin yanında gördüğü tek kelime: neyden oluştuğu, verebileceği her neden ve nasıl kandırılabileceği.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

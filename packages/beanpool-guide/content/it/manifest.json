@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Il tuo saldo, la linea di credito, doni, badge di fiducia, il limite per partner commerciale e la tassa di circolazione.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Il tuo saldo, la linea di credito, il credito che ti hanno dato, doni, badge di fiducia, il limite per partner commerciale e la tassa di circolazione.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Votazioni, partecipazione, voto segreto, chi può votare, sospensione, rimozione di un membro, custodi, coordinatori e coordinatori principali.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Votazioni, partecipazione, voto segreto, chi può votare, sospensione, rimozione di un membro, piccole comunità, custodi, coordinatori e coordinatori principali.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Questa è la tua Home: schede su ciò di cui hai bisogno e ciò che c'è nei dintorni. Aggiungi schede in basso o tocca … per spostarle o rimuoverle.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Questa è la tua Home: alcune schede su ciò che aspetta te e su ciò che c'è nei dintorni. Aggiungi una scheda in fondo o tieni premuta una scheda per sistemarle.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "La comunità globale è gratuita, con pochi limiti per contenerne i costi. Gli annunci vengono archiviati 90 giorni dopo l'ultima modifica. Fino a 5 foto per annuncio, il telefono conserva i 500 annunci più vicini e puoi seguire 3 luoghi.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "La comunità globale è gratis, con limiti che ne fissano i costi. Annuncio archiviato 90 giorni dopo l'ultima modifica, foto di un evento rimosse 7 giorni dopo la fine, sondaggio tolto dalla bacheca 7 giorni dopo la chiusura. Max 5 foto per annuncio, i 500 più vicini sul telefono, 3 luoghi seguiti.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Pubblica qualcosa che sai fare o che puoi offrire, oppure qualcosa di cui hai bisogno.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Pubblica qualcosa che darai o farai per gli altri, oppure qualcosa che stai cercando.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "I miei accordi",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "I tuoi accordi",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Un unico posto per ogni scambio in corso, ogni tuo annuncio e le transazioni passate.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Trovare membri della comunità, i loro profili e badge di fiducia, e contrassegnare gli amici per accorgersi se qualcuno esce.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Trova membri della tua comunità, aggiungi amici e, se dai credito, vedi le linee di credito delle persone e fai da garante a qualcuno.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "I membri della tua comunità e i tuoi amici. Tocca una persona per vedere il suo profilo, oppure tocca 💬 accanto a un membro per scrivere un messaggio.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Quanti fagioli hai, quanto è bloccato e ogni scambio e regalo effettuato.",
-        "sourceHash": "61df521108b36035"
+        "text": "Quanti fagioli hai, cosa è bloccato, ogni scambio e regalo, e chi può vedere il tuo saldo.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "I tuoi Fagioli: saldo disponibile, importi bloccati in accordi, scambi e doni. Tutti partono da zero.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "In una comunità i cui admin tengono una lista nomi: cosa contiene su di te, chi può leggerla, cosa conserva il server e cosa significa essere confermati.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Chi può vedere il tuo saldo e la tua linea di credito, e che ogni consultazione viene registrata. In una comunità i cui admin tengono un elenco dei nomi: cosa contiene su di te, chi può leggerlo e cosa significa essere confermati.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Chiaro e scuro",
-        "sourceHash": "596443341c105af1"
+        "text": "Classico, Chiaro e Scuro",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "L'app per telefono si avvia in tema chiaro, l'app web in tema scuro. Modifica l'aspetto o segui il dispositivo.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "Scegli l'aspetto di BeanPool sul telefono o nel browser. Parte in Classico. Cambialo o segui il dispositivo.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Imposta l'app su tema chiaro o scuro, oppure segui il tuo telefono.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Scegli Classico, Chiaro o Scuro, oppure segui il telefono.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Le tue Offerte sotto un unico nome. Dagli un nome, indica che tipo di negozio è, chiudilo per ora oppure chiudilo.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Le tue Offerte sotto un unico nome. Dagli un nome, scegli la categoria, dagli una foto del banner, chiudilo per ora o chiudilo.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Impara, lo scaffale della tua comunità con ciò che vale la pena sapere: trovare una pagina, suggerirne una, tenerla giusta e come un proprietario o un admin controlla ognuna.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "Come funziona questa comunità",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "Le regole e le impostazioni della tua comunità: chi può entrare, fagioli, decisioni, richieste di messaggio e sicurezza.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Questa pagina spiega le impostazioni sulla scheda della tua comunità: come si entra, fagioli, richieste di messaggio, votazioni e regole di sicurezza.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "Nella sala",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "Se internet e la rete telefonica cadono, la tua comunità può andare avanti da un portatile in una sala. Le quattro righe del cartello, cosa continua a funzionare, cosa possono leggere gli altri sul Wi-Fi della sala, quanto sono vecchi i dati e come tornare a casa.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Vendere più di uno",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Dai a un'Offerta un prezzo unitario, indica quanti ne hai e aggiungi un prezzo per tutti. Come chi compra sceglie una quantità e come cambia il conteggio quando gli accordi iniziano, finiscono o vengono annullati.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Accordi ricorrenti",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Pagare qualcosa a settimana o a mese. Ogni settimana o mese si paga quando inizia, nulla viene bloccato e ognuno di voi può interromperlo.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Prestare e farsi prestare",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "Il Ripostiglio degli attrezzi tiene ciò che possiedi e potresti prestare, e chi ce l'ha. Metti una cosa nel Mercato, prestala fuori da BeanPool e vedi cosa è in prestito.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "Ciò che possiedi e potresti prestare, e chi ce l'ha. Aprilo da Attrezzi nei Beni comuni.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Credito che ti hanno dato",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Quando qualcuno ti dà credito, puoi usarlo appena condividi la tua prima Offerta. Qualsiasi Offerta conta, anche piccola. Dopo resta aperto.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Rischio di credito: su cosa si basa",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "La parola che proprietari, admin e garanti vedono accanto alla linea di credito di un membro, da cosa è composta, ogni motivo che può dare e come si può aggirare.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

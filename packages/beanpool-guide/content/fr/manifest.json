@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Votre solde, votre ligne de crédit, dons, badges de mérite, la limite par partenaire d'échange et les frais de circulation.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Votre solde, votre ligne de crédit, le crédit qu’on vous a accordé, les dons, les badges de mérite, la limite par partenaire d’échange et les frais de circulation.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Vote, participation, vote secret, qui peut voter, suspension, exclusion d'un membre, gestionnaires, coordinateurs et coordinateurs principaux.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Vote, participation, vote secret, qui peut voter, suspension, exclusion d’un membre, petites communautés, gestionnaires, coordinateurs et coordinateurs principaux.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Voici votre Accueil : des cartes sur ce qui vous attend et ce qui se passe près d'ici. Ajoutez une carte en bas ou touchez … pour la déplacer ou la retirer.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Voici votre Accueil : quelques cartes sur ce qui vous attend et ce qui se passe près d’ici. Ajoutez une carte en bas, ou maintenez une carte pour les organiser.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "La communauté globale est gratuite, avec quelques limites pour maîtriser les coûts. Une annonce est archivée 90 jours après sa dernière modification. Elle compte jusqu'à 5 photos, votre téléphone garde les 500 annonces les plus proches et vous pouvez suivre 3 lieux.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "La communauté globale est gratuite et ses limites fixent son coût. Annonce archivée 90 jours après le dernier changement, photos d’événement retirées 7 jours après sa fin, sondage retiré du tableau 7 jours après sa clôture. 5 photos max par annonce, les 500 plus proches sur mobile, 3 lieux suivis.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Proposez un service ou un bien, ou exprimez un besoin que vous recherchez.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Publiez ce que vous donnerez ou ferez pour les autres, ou ce que vous cherchez.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "Mes accords",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "Vos accords",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Un seul endroit pour chaque accord en cours, chaque annonce active et vos échanges passés.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Trouver des membres de votre communauté, ajouter des amis et parrainer quelqu'un.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Trouver des membres de votre communauté, ajouter des amis et, si vous accordez du crédit, voir les lignes de crédit des gens et parrainer quelqu’un.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "Les membres de votre communauté et vos amis. Touchez une personne pour voir son profil, ou touchez 💬 près d'un membre pour lui écrire.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Combien de haricots vous possédez, ce qui est retenu, et chaque échange ou don.",
-        "sourceHash": "61df521108b36035"
+        "text": "Combien de haricots vous avez, ce qui est retenu, chaque échange et don, et qui peut voir votre solde.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "Vos haricots : ce que vous possédez, ce qui est retenu lors d'un accord, et chaque échange ou don. Tout le monde commence à zéro.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "Dans une communauté où les administrateurs tiennent un registre de noms : ce qu'il contient sur vous, qui peut le lire, ce que garde le serveur et ce que signifie être confirmé.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Qui peut voir votre solde et votre ligne de crédit, et que chaque consultation est enregistrée. Dans une communauté où les admins tiennent une liste des noms : ce qu’elle contient sur vous, qui peut la lire et ce que signifie être confirmé.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Clair et sombre",
-        "sourceHash": "596443341c105af1"
+        "text": "Classique, Clair et Sombre",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "L'application mobile démarre en mode clair et le web en mode sombre. Changez-le ou suivez les réglages de votre appareil.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "Choisissez l’apparence de BeanPool sur votre téléphone ou dans votre navigateur. Elle démarre en Classique. Changez-la ou suivez votre appareil.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Passez l'application en mode clair ou sombre, ou suivez votre téléphone.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Choisissez Classique, Clair ou Sombre, ou suivez votre téléphone.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Vos Offres sous un seul nom. Nommez-la, dites de quel type elle est, fermez-la pour le moment, ou fermez-la définitivement.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Vos Offres sous un seul nom. Nommez-la, choisissez sa catégorie, ajoutez une photo de bannière, fermez-la pour le moment ou fermez-la pour de bon.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Découvrir, l'étagère de votre communauté pour ce qui mérite d'être su : trouver une page, en suggérer une, la garder juste et comment un propriétaire ou un administrateur vérifie chacune.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "Fonctionnement de la communauté",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "Les règles et réglages de votre communauté : qui peut rejoindre, haricots, décisions, demandes de message et sécurité.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Cette page explique les réglages de la carte de votre communauté : comment on rejoint, haricots, demandes de message, votes et règles de sécurité.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "Dans la salle",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "Si internet et le réseau mobile tombent, votre communauté peut continuer depuis un ordinateur portable dans une salle. Les quatre lignes de l’affiche, ce qui marche encore, ce que les autres sur le Wi-Fi de la salle peuvent lire, l’âge des données et comment rentrer chez vous.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Vendre plusieurs exemplaires",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Fixez le prix d’une Offre à l’unité, dites combien vous en avez et ajoutez un prix pour le tout. Comment un acheteur choisit une quantité, et comment le compte évolue quand des accords commencent, se terminent ou sont annulés.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Accords récurrents",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Payer quelque chose à la semaine ou au mois. Chaque semaine ou mois est payé quand il commence, rien n’est retenu et chacun de vous peut l’arrêter.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Prêter et emprunter",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "La Remise à outils garde ce que vous possédez et pourriez prêter, et qui l’a. Mettez un objet sur le Marché, prêtez-le en dehors de BeanPool et voyez ce qui est prêté.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "Ce que vous possédez et pourriez prêter, et qui l’a. Ouvrez-la depuis Outils dans les Communs.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Crédit qu’on vous a accordé",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Quand quelqu’un vous accorde du crédit, vous pouvez l’utiliser dès que vous partagez votre première Offre. Toute Offre compte, même petite. Ensuite, il reste ouvert.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Risque de crédit : d’où il vient",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "Le mot que les propriétaires, admins et parrains voient à côté de la ligne de crédit d’un membre, ce sur quoi il repose, chaque raison qu’il peut donner et comment on peut le fausser.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

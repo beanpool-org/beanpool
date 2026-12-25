@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "Dein Kontostand, Kreditrahmen, Geschenke, Vertrauensabzeichen, das Limit je Handelspartner und die Umlaufgebühr.",
-        "sourceHash": "99d7457bf048947c"
+        "text": "Dein Kontostand, Kreditrahmen, Kredit, den du bekommen hast, Geschenke, Vertrauensabzeichen, das Limit je Handelspartner und die Umlaufgebühr.",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "Abstimmungen, Beteiligung, geheime Wahl, Stimmberechtigung, Suspendierung, Ausschluss, Verwalter sowie Koordinatoren und Hauptkoordinatoren.",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "Abstimmungen, Beteiligung, geheime Wahl, Stimmberechtigung, Suspendierung, Ausschluss, kleine Communitys, Verwalter sowie Koordinatoren und Hauptkoordinatoren.",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "Deine Startseite: Karten zu deinen Aufgaben und Events in der Nähe. Unten Karte hinzufügen oder über … verschieben bzw. entfernen.",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "Deine Startseite: ein paar Karten dazu, was auf dich wartet und was in der Nähe los ist. Unten eine Karte hinzufügen oder eine Karte halten, um sie anzuordnen.",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "Die globale Community ist kostenlos mit Limits für planbare Kosten: Archivierung nach 90 Tagen, bis zu 5 Fotos, die nächsten 500 Einträge auf dem Handy und 3 beobachtete Orte.",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "Die globale Community ist gratis, mit Limits für stabile Kosten. Einträge werden 90 Tage nach der letzten Änderung archiviert, Event-Fotos gehen 7 Tage nach dem Ende, Umfragen verlassen die Tafel 7 Tage nach Schluss. Bis zu 5 Fotos pro Eintrag, die nächsten 500 auf dem Handy, 3 beobachtete Orte.",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "Stelle etwas ein, das du tun oder geben kannst, oder etwas, das du suchst.",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "Stelle etwas ein, das du für andere gibst oder tust, oder etwas, das du suchst.",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "Meine Deals",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "Vereinbarungen",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "Ein Ort für alle deine laufenden Deals, aktiven Beiträge und vergangenen Abschlüsse.",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "Mitglieder finden, Freunde, Profile, jemanden in eine Gruppe einladen und wer dich sehen kann.",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "Mitglieder deiner Community finden, Freunde hinzufügen und, wenn du Kredit gibst, die Kreditrahmen anderer sehen und für jemanden bürgen.",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "Die Mitglieder deiner Community und deine Freunde. Tippe auf eine Person für das Profil oder auf 💬, um ihr zu schreiben.",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "Wie viele Bohnen du hast, was gebunden ist und jeder Handel sowie jedes Geschenk.",
-        "sourceHash": "61df521108b36035"
+        "text": "Wie viele Bohnen du hast, was gebunden ist, jeder Handel und jedes Geschenk und wer deinen Kontostand sehen kann.",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "Deine Bohnen: dein Guthaben, was in einem Deal gebunden ist, und jeder Handel sowie jedes Geschenk. Jeder startet bei null.",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "In einer Community mit Namensliste: was über dich gespeichert wird, wer es lesen darf, was der Server behält und was bestätigt bedeutet.",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "Wer deinen Kontostand und Kreditrahmen sehen kann und dass jeder Blick darauf festgehalten wird. In einer Community mit Namensliste: was darin über dich steht, wer sie lesen darf und was bestätigt bedeutet.",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "Hell und Dunkel",
-        "sourceHash": "596443341c105af1"
+        "text": "Klassisch, Hell und Dunkel",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "Die Smartphone-App startet hell und die Web-App dunkel. Passe es an oder folge deinem Gerät.",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "Wähle, wie BeanPool auf deinem Handy oder im Browser aussieht. Es startet in Klassisch. Ändere es oder folge deinem Gerät.",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "Stelle die App auf hell oder dunkel, oder passe sie an dein Smartphone an.",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "Wähle Klassisch, Hell oder Dunkel, oder folge deinem Handy.",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "Deine Angebote unter einem Namen. Gib ihm einen Namen, sag, was für ein Shop er ist, schließe ihn vorübergehend oder ganz.",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "Deine Angebote unter einem Namen. Gib ihm einen Namen, wähle seine Kategorie, gib ihm ein Bannerfoto, schließe ihn vorübergehend oder ganz.",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "Lernen, das Regal deiner Community mit Wissenswertem: eine Seite finden, eine vorschlagen, sie aktuell halten und wie ein Eigentümer oder Admin jede einzelne prüft.",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "So funktioniert diese Community",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "Die Regeln und Einstellungen deiner Community: wer beitreten kann, Bohnen, Beschlüsse, Nachrichtenanfragen und Sicherheit.",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "Diese Seite erklärt die Einstellungen auf der Karte deiner Community: wie man beitritt, Bohnen, Nachrichtenanfragen, Abstimmungen und Sicherheitsregeln.",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "Im Saal",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "Fallen Internet und Mobilfunknetz aus, kann deine Community von einem Laptop in einem Saal aus weitermachen. Die vier Zeilen auf dem Aushang, was weiter funktioniert, was andere im WLAN des Saals lesen können, wie alt der Stand ist und wie du heimkommst.",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "Mehr als eins verkaufen",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "Gib einem Angebot einen Preis pro Stück, sag, wie viele du hast, und füge einen Preis für alle hinzu. Wie Käufer eine Anzahl wählen und wie sich die Zahl ändert, wenn Vereinbarungen beginnen, enden oder abgebrochen werden.",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "Dauervereinbarungen",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "Etwas pro Woche oder Monat bezahlen. Jede Woche oder jeder Monat wird bezahlt, wenn er beginnt, nichts wird zurückgehalten, und jede Seite kann es beenden.",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "Verleihen und ausleihen",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "Der Werkzeugschuppen hält fest, was du besitzt und verleihen könntest, und wer es hat. Biete etwas im Markt an, verleih es außerhalb von BeanPool und sieh, was verliehen ist.",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "Was du besitzt und verleihen könntest, und wer es hat. Öffne ihn über Werkzeuge im Gemeingut.",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "Kredit, den du bekommen hast",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "Wenn dir jemand Kredit gibt, kannst du ihn nutzen, sobald du dein erstes Angebot teilst. Jedes Angebot zählt, auch ein kleines. Danach bleibt er offen.",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "Kreditrisiko: worauf es beruht",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "Das eine Wort, das Eigentümer, Admins und Bürgen neben dem Kreditrahmen eines Mitglieds sehen, woraus es entsteht, jeder Grund, den es nennen kann, und wie man es austricksen kann.",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

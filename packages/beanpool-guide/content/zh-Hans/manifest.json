@@ -76,8 +76,8 @@
         "sourceHash": "ee69eb4afc76aae0"
       },
       "summary": {
-        "text": "你的余额、信用额度、赠送、信任徽章、每位交易伙伴的限额以及流通费。",
-        "sourceHash": "99d7457bf048947c"
+        "text": "你的余额、信用额度、他人给你的信用、赠送、信任徽章、每位交易伙伴的限额以及流通费。",
+        "sourceHash": "0679e50652aea260"
       }
     },
     "settings": {
@@ -108,8 +108,8 @@
         "sourceHash": "482819c153332e58"
       },
       "summary": {
-        "text": "投票、投票率、匿名投票、投票资格、暂停资格、移除成员、管理者以及召集人和主召集人。",
-        "sourceHash": "b111b31338cdd2a3"
+        "text": "投票、投票率、无记名投票、投票资格、暂停资格、移除成员、小型社区、管理者以及召集人和首席召集人。",
+        "sourceHash": "7774470ba962b436"
       }
     },
     "faq": {
@@ -142,8 +142,8 @@
         "sourceHash": "a1c1ff42cd312dd2"
       },
       "help": {
-        "text": "这是你的首页：展示需要你关注的事项及附近动态的卡片。在底部添加卡片，或点击卡片上的 … 进行移动或移除。",
-        "sourceHash": "3842000d41b06fa3"
+        "text": "这是你的首页：几张卡片展示需要你的事项和附近的动态。在底部添加卡片，或长按卡片进行排列。",
+        "sourceHash": "c1f1a82bf697fcf2"
       }
     },
     "joining": {
@@ -186,8 +186,8 @@
         "sourceHash": "79186984a4ee4919"
       },
       "summary": {
-        "text": "全球社区免费开放，并通过少量限制来维持低成本。内容在最后修改 90 天后归档。每条信息最多 5 张照片，手机保留最近的 500 条信息，你可以关注 3 个地点。",
-        "sourceHash": "feba3e6c852b6d3b"
+        "text": "全球社区免费开放，并通过一些限制保持成本稳定。内容在最后修改 90 天后归档，活动结束一周后其照片会被删除，投票截止一周后会从公告板撤下。每条内容最多 5 张照片，手机保留最近的 500 条内容，可关注 3 个地点。",
+        "sourceHash": "55db6e595b999012"
       }
     },
     "your-12-words": {
@@ -280,14 +280,14 @@
         "sourceHash": "e218de31c1bbad00"
       },
       "summary": {
-        "text": "发布你能做或能给予的事情，或者你正在寻找的东西。",
-        "sourceHash": "9ffa9b1e66834bc0"
+        "text": "发布你愿意为他人提供或去做的事，或者你正在寻找的东西。",
+        "sourceHash": "bb92e5fb1be3cf9a"
       }
     },
     "my-deals": {
       "title": {
-        "text": "我的交易",
-        "sourceHash": "bfad6bb30e1876c5"
+        "text": "你的交易",
+        "sourceHash": "81f15d50afdb5a5c"
       },
       "summary": {
         "text": "集中管理你参与的每一笔交易、发布的每一条信息以及过去的交易历史。",
@@ -386,8 +386,8 @@
         "sourceHash": "99d59d29a0f3c756"
       },
       "summary": {
-        "text": "查找社区成员、添加好友以及为他人背书担保。",
-        "sourceHash": "4be4971d826d83fe"
+        "text": "查找社区成员、添加好友；如果你给予信用，还能查看成员的信用额度并为他人担保。",
+        "sourceHash": "8707c59444eb3d8c"
       },
       "help": {
         "text": "社区成员与你的好友。点击某人查看其个人资料，或点击成员旁的 💬 向其发送消息。",
@@ -548,8 +548,8 @@
         "sourceHash": "fb3a96eb2bfcd2a8"
       },
       "summary": {
-        "text": "你拥有的豆子数量、交易中暂扣的豆子，以及每一笔交易与赠送记录。",
-        "sourceHash": "61df521108b36035"
+        "text": "你有多少豆子、暂扣了多少、每一笔交易与赠送，以及谁能看到你的余额。",
+        "sourceHash": "f5611dc44bab8855"
       },
       "help": {
         "text": "你的豆子：当前拥有的、交易暂扣的，以及所有交易和赠送记录。每个人都从零开始。",
@@ -640,8 +640,8 @@
         "sourceHash": "261de35d8123a845"
       },
       "summary": {
-        "text": "在管理员保留实名名单的社区中：名单记录的内容、谁可以查看、服务器保留哪些数据以及确认身份的含义。",
-        "sourceHash": "5960a4392bb32b4b"
+        "text": "谁能看到你的余额和信用额度，以及每次查看都会被记录。在管理员保留实名名单的社区中：名单记录了你的什么、谁可以查看，以及已确认的含义。",
+        "sourceHash": "f94ba9783533480e"
       }
     },
     "admins-ai-assistants": {
@@ -694,16 +694,16 @@
     },
     "appearance": {
       "title": {
-        "text": "外观模式",
-        "sourceHash": "596443341c105af1"
+        "text": "经典、浅色和深色",
+        "sourceHash": "19c6db0522a67338"
       },
       "summary": {
-        "text": "手机端默认为浅色模式，网页端默认为深色模式。你可以手动调整或跟随系统设置。",
-        "sourceHash": "31cf0aeff28a2052"
+        "text": "选择 BeanPool 在你的手机或浏览器中的外观。默认为经典。你可以更改，或跟随设备设置。",
+        "sourceHash": "c01d54898a3a7c61"
       },
       "help": {
-        "text": "将应用设置为浅色或深色模式，或跟随你的手机系统。",
-        "sourceHash": "1ef643d6832c782a"
+        "text": "选择经典、浅色或深色，或跟随你的手机。",
+        "sourceHash": "6e1bb037c5e4ca4b"
       }
     },
     "holiday-mode": {
@@ -760,8 +760,8 @@
         "sourceHash": "43bf209526de6199"
       },
       "help": {
-        "text": "以同一个名称展示你的提供。可以为它命名、说明它的类型、暂时关店，或关闭它。",
-        "sourceHash": "129a28e32f7e3d56"
+        "text": "以同一个名称展示你的提供。为它命名、选择分类、添加横幅照片、暂时关店，或关闭它。",
+        "sourceHash": "406994f09f6ba392"
       }
     },
     "forum": {
@@ -838,6 +838,84 @@
       "summary": {
         "text": "“学习”是你的社区里值得了解的事的小书架：怎么找到一页、怎么建议一页、怎么保持准确，以及所有者或管理员如何逐页核对。",
         "sourceHash": "dac9ca5ca0ffb474"
+      }
+    },
+    "how-your-community-works": {
+      "title": {
+        "text": "这个社区如何运作",
+        "sourceHash": "b94f614fdb6cb4f5"
+      },
+      "summary": {
+        "text": "你所在社区的规则与设置：谁可以加入、豆子、决策、消息请求以及安全。",
+        "sourceHash": "046d4768a3e2d6bd"
+      },
+      "help": {
+        "text": "本页说明你所在社区卡片上的设置：如何加入、豆子、消息请求、投票和安全规则。",
+        "sourceHash": "a338144dc8677e6c"
+      }
+    },
+    "in-the-hall": {
+      "title": {
+        "text": "在会场",
+        "sourceHash": "5641706f8c8be62c"
+      },
+      "summary": {
+        "text": "如果互联网和手机网络中断，你的社区可以靠会场里的一台笔记本电脑继续运作。海报上的四行内容、哪些功能照常运作、会场 Wi-Fi 上的其他人能看到什么、记录有多旧，以及如何恢复正常。",
+        "sourceHash": "5e7f87615fb9d534"
+      }
+    },
+    "selling-more-than-one": {
+      "title": {
+        "text": "出售多件",
+        "sourceHash": "dcb42d9bbd271fa2"
+      },
+      "summary": {
+        "text": "为提供设定单件价格、说明你有多少件，并添加全部的总价。买家如何选择数量，以及交易开始、完成和取消时数量如何变化。",
+        "sourceHash": "8182805f8aacef61"
+      }
+    },
+    "standing-deals": {
+      "title": {
+        "text": "定期交易",
+        "sourceHash": "42f2d04f329224fc"
+      },
+      "summary": {
+        "text": "按周或按月为某样东西付款。每周或每月的款项在该期开始时支付，不暂扣任何款项，双方都可以停止。",
+        "sourceHash": "2b606190e994d35a"
+      }
+    },
+    "lending-and-borrowing": {
+      "title": {
+        "text": "借出与借入",
+        "sourceHash": "1f130196fed443ed"
+      },
+      "summary": {
+        "text": "工具棚记录你拥有、可能借出的东西，以及现在在谁手上。在市集上架物品、在 BeanPool 之外借出，并查看借出了什么。",
+        "sourceHash": "ca591057733ea5db"
+      },
+      "help": {
+        "text": "你拥有、可能借出的东西，以及现在在谁手上。从公共资金池的“工具借用”打开。",
+        "sourceHash": "5d4156c02ec9e94e"
+      }
+    },
+    "credit-someone-gave-you": {
+      "title": {
+        "text": "他人给你的信用",
+        "sourceHash": "6ecc5ccfd3e9cc67"
+      },
+      "summary": {
+        "text": "有人给你信用后，你发布第一个提供时即可使用。任何提供都算，小的也可以。之后它会一直保持可用。",
+        "sourceHash": "bb14c64b4da2e23f"
+      }
+    },
+    "credit-risk": {
+      "title": {
+        "text": "信用风险：依据什么",
+        "sourceHash": "186a4971cebc3a4e"
+      },
+      "summary": {
+        "text": "所有者、管理员和担保人在成员信用额度旁看到的一个词：它由什么构成、它可能给出的每个理由，以及它可能如何被钻空子。",
+        "sourceHash": "5cc4892c596a4270"
       }
     }
   }

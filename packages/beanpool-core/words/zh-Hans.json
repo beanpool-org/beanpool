@@ -2921,5 +2921,16 @@
   "A project's deadline can be at most {n} days away.": "项目的截止日期最多只能在 {n} 天之后。",
   "Forgive a debt of {amount}": "免除 {amount} 的债务",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "一位已离开的成员欠公共资金池 {owed}。免除它不会转移任何豆子：该成员离开时，公共资金池已承担了这笔债务。记录会保留，并标记为已免除。",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "一位已离开的成员欠公共资金池 {owed}，其中 {repaid} 已偿还。免除它不会转移任何豆子：该成员离开时，公共资金池已承担了这笔债务。记录会保留，并标记为已免除。"
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "一位已离开的成员欠公共资金池 {owed}，其中 {repaid} 已偿还。免除它不会转移任何豆子：该成员离开时，公共资金池已承担了这笔债务。记录会保留，并标记为已免除。",
+  "Closed\u0004poll": "已截止",
+  "Active\u0004poll": "进行中",
+  "Closes in {n}h": "{n} 小时后截止",
+  "Closes in {n}d": "{n} 天后截止",
+  "Closing now": "即将截止",
+  "{n}m left|{n}m left": {
+    "other": "剩余 {n} 分钟"
+  },
+  "{n}h left|{n}h left": {
+    "other": "剩余 {n} 小时"
+  }
 }

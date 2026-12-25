@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "परियोजना की समय-सीमा अधिकतम {n} दिन दूर हो सकती है।",
   "Forgive a debt of {amount}": "{amount} का कर्ज़ माफ़ करें",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "छोड़कर गए एक सदस्य पर साझा पूल का {owed} बकाया था। इसे माफ़ करने से कोई फली नहीं हिलती: सदस्य के जाने पर साझा पूल ने कर्ज़ अपने ऊपर ले लिया था। रिकॉर्ड बना रहता है, माफ़ के रूप में चिह्नित।",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "छोड़कर गए एक सदस्य पर साझा पूल का {owed} बकाया था, और उसमें से {repaid} चुका दिया गया था। इसे माफ़ करने से कोई फली नहीं हिलती: सदस्य के जाने पर साझा पूल ने कर्ज़ अपने ऊपर ले लिया था। रिकॉर्ड बना रहता है, माफ़ के रूप में चिह्नित।"
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "छोड़कर गए एक सदस्य पर साझा पूल का {owed} बकाया था, और उसमें से {repaid} चुका दिया गया था। इसे माफ़ करने से कोई फली नहीं हिलती: सदस्य के जाने पर साझा पूल ने कर्ज़ अपने ऊपर ले लिया था। रिकॉर्ड बना रहता है, माफ़ के रूप में चिह्नित।",
+  "Closed\u0004poll": "बंद",
+  "Active\u0004poll": "सक्रिय",
+  "Closes in {n}h": "{n} घंटे में बंद होगा",
+  "Closes in {n}d": "{n} दिन में बंद होगा",
+  "Closing now": "अभी समाप्त हो रहा है",
+  "{n}m left|{n}m left": {
+    "one": "{n} मिनट बाकी",
+    "other": "{n} मिनट बाकी"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} घंटा बाकी",
+    "other": "{n} घंटे बाकी"
+  }
 }

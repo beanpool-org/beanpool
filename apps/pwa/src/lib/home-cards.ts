@@ -26,7 +26,7 @@ import { starredFirst as interestsStarredFirst } from '@beanpool/core';
 import { learnHomeLines, type HomeLearnCard } from '@beanpool/core';
 import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, welcomeShape } from '@beanpool/core';
 import { FIND_COMMUNITY_WORDS, communitiesNear, communityPromiseLines, findCommunityState, isNearKm, knownCommunityCount, notAnsweringLately, t, type FindCommunityState } from '@beanpool/core';
-import { formatCount, formatDate, formatNumber, tn, word, type WordKey } from '@beanpool/core';
+import { closingDaysAway, formatCount, formatDate, formatNumber, tn, word, type WordKey } from '@beanpool/core';
 import { deviceLocalClock, eventWhenParts, repeatCaption, type RepeatPattern } from '@beanpool/core';
 import { LEARN_OPENS, STARTER_LAYOUT, cardOnNode, cardOrder, pinnedCards, type HomeCardInstance, type HomeLayoutV2 } from './home-layout';
 import { formatRelativeTime } from './pulse';
@@ -60,8 +60,6 @@ export const NOTICES_SEEN_EVENT = 'beanpool:notices-seen';
 
 /** The cards a visitor's Home is made of (§5.3), besides the Join card. */
 export const VISITOR_CARDS: readonly HomeCardId[] = ['find', 'market', 'events', 'community'];
-
-const DAY_MS = 86_400_000;
 
 // ── the answer, as GET /api/home sends it ─────────────────────────────────────────────────────────────────────────────
 
@@ -801,9 +799,8 @@ export function dayLabel(iso: string): string {
 export function closesWords(closesAt: string, now: number = Date.now()): string {
     const at = new Date(closesAt);
     if (!Number.isFinite(at.getTime())) return '';
-    const today = new Date(now);
-    const dayStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    const days = Math.round((dayStart(at) - dayStart(today)) / DAY_MS);
+    // Days on the member's calendar, core's one count, as the poll's card and Decide say them (closing-days.ts).
+    const days = closingDaysAway(at, now);
     if (days <= 0) return at.getHours() >= 18 ? 'closes tonight' : 'closes today';
     if (days === 1) return 'closes tomorrow';
     if (days < 7) return `closes ${at.toLocaleDateString('en-GB', { weekday: 'short' })}`;
@@ -814,9 +811,8 @@ export function closesWords(closesAt: string, now: number = Date.now()): string 
 export function closesIn(closesAt: string, now: number): string {
     const at = new Date(closesAt);
     if (!Number.isFinite(at.getTime())) return '';
-    const today = new Date(now);
-    const dayStart = (d: Date) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
-    const days = Math.round((dayStart(at) - dayStart(today)) / DAY_MS);
+    // Days on the member's calendar, core's one count, as the poll's card and Decide say them (closing-days.ts).
+    const days = closingDaysAway(at, now);
     if (days <= 0) return at.getHours() >= 18 ? t('closes tonight') : t('closes today');
     if (days === 1) return t('closes tomorrow');
     if (days < 7) return t('closes {day}', { day: formatDate(at, 'weekday') });

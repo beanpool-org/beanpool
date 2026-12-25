@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "Bir projenin son tarihi en fazla {n} gün sonra olabilir.",
   "Forgive a debt of {amount}": "{amount} tutarındaki borcu bağışla",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ayrılan bir üyenin Ortak’a {owed} borcu vardı. Bağışlamak hiç fasulye taşımaz: üye ayrıldığında borcu Ortak üstlendi. Kayıt, bağışlandı olarak işaretlenmiş şekilde kalır.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ayrılan bir üyenin Ortak’a {owed} borcu vardı ve bunun {repaid} kadarı geri ödendi. Bağışlamak hiç fasulye taşımaz: üye ayrıldığında borcu Ortak üstlendi. Kayıt, bağışlandı olarak işaretlenmiş şekilde kalır."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ayrılan bir üyenin Ortak’a {owed} borcu vardı ve bunun {repaid} kadarı geri ödendi. Bağışlamak hiç fasulye taşımaz: üye ayrıldığında borcu Ortak üstlendi. Kayıt, bağışlandı olarak işaretlenmiş şekilde kalır.",
+  "Closed\u0004poll": "Kapandı",
+  "Active\u0004poll": "Aktif",
+  "Closes in {n}h": "{n}sa içinde kapanıyor",
+  "Closes in {n}d": "{n}g içinde kapanıyor",
+  "Closing now": "Şimdi kapanıyor",
+  "{n}m left|{n}m left": {
+    "one": "{n} dk kaldı",
+    "other": "{n} dk kaldı"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} sa kaldı",
+    "other": "{n} sa kaldı"
+  }
 }

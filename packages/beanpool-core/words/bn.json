@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "একটি প্রকল্পের সময়সীমা সর্বোচ্চ {n} দিন দূরে হতে পারে।",
   "Forgive a debt of {amount}": "{amount}-এর ঋণ মওকুফ করুন",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "চলে যাওয়া একজন সদস্যের কাছে যৌথ তহবিলের {owed} পাওনা ছিল। মওকুফ করলে কোনো শিম সরে না: তিনি চলে যাওয়ার সময় যৌথ তহবিল ঋণটি নিজের কাঁধে নিয়েছিল। রেকর্ডটি থেকে যায়, মওকুফ হিসেবে চিহ্নিত।",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "চলে যাওয়া একজন সদস্যের কাছে যৌথ তহবিলের {owed} পাওনা ছিল, এবং তার মধ্যে {repaid} শোধ হয়েছিল। মওকুফ করলে কোনো শিম সরে না: তিনি চলে যাওয়ার সময় যৌথ তহবিল ঋণটি নিজের কাঁধে নিয়েছিল। রেকর্ডটি থেকে যায়, মওকুফ হিসেবে চিহ্নিত।"
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "চলে যাওয়া একজন সদস্যের কাছে যৌথ তহবিলের {owed} পাওনা ছিল, এবং তার মধ্যে {repaid} শোধ হয়েছিল। মওকুফ করলে কোনো শিম সরে না: তিনি চলে যাওয়ার সময় যৌথ তহবিল ঋণটি নিজের কাঁধে নিয়েছিল। রেকর্ডটি থেকে যায়, মওকুফ হিসেবে চিহ্নিত।",
+  "Closed\u0004poll": "বন্ধ",
+  "Active\u0004poll": "সক্রিয়",
+  "Closes in {n}h": "{n} ঘণ্টার মধ্যে বন্ধ হবে",
+  "Closes in {n}d": "{n} দিনের মধ্যে বন্ধ হবে",
+  "Closing now": "এখনই শেষ হচ্ছে",
+  "{n}m left|{n}m left": {
+    "one": "{n} মিনিট বাকি",
+    "other": "{n} মিনিট বাকি"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} ঘণ্টা বাকি",
+    "other": "{n} ঘণ্টা বাকি"
+  }
 }

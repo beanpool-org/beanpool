@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "La scadenza di un progetto può essere al massimo tra {n} giorni.",
   "Forgive a debt of {amount}": "Condonare un debito di {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un membro che se n’è andato doveva {owed} ai Beni comuni. Condonarlo non sposta fagioli: i Beni comuni si sono presi il debito quando se n’è andato. Il registro resta, segnato come condonato.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un membro che se n’è andato doveva {owed} ai Beni comuni, e {repaid} sono stati restituiti. Condonarlo non sposta fagioli: i Beni comuni si sono presi il debito quando se n’è andato. Il registro resta, segnato come condonato."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un membro che se n’è andato doveva {owed} ai Beni comuni, e {repaid} sono stati restituiti. Condonarlo non sposta fagioli: i Beni comuni si sono presi il debito quando se n’è andato. Il registro resta, segnato come condonato.",
+  "Closed\u0004poll": "Chiuso",
+  "Active\u0004poll": "Attivo",
+  "Closes in {n}h": "Chiude tra {n} h",
+  "Closes in {n}d": "Chiude tra {n} g",
+  "Closing now": "In chiusura",
+  "{n}m left|{n}m left": {
+    "one": "{n} min rimasto",
+    "other": "{n} min rimasti"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} ora rimasta",
+    "other": "{n} ore rimaste"
+  }
 }

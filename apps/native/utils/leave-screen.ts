@@ -69,6 +69,39 @@ export interface LeavingRouter {
     replace(href: never): void;
 }
 
+/** A screen in the root Stack, as `navigation.getState()` gives it: its file under app/ and its params. */
+export interface StackScreen {
+    name: string;
+    params?: object;
+}
+
+/** The screens that show one enterprise or project: its page and its keepers' console (Manage). */
+const ENTERPRISE_SCREENS = new Set(['treasury-detail', 'treasury-manage']);
+
+/** The enterprise a screen shows, by its `publicKey` (or `id`) param, as both screens read it; null for any other screen. */
+function enterpriseShownBy(screen: StackScreen | undefined): string | null {
+    if (!screen || !ENTERPRISE_SCREENS.has(screen.name)) return null;
+    const p = (screen.params ?? {}) as { publicKey?: unknown; id?: unknown };
+    const key = p.publicKey ?? p.id;
+    const one = Array.isArray(key) ? key[0] : key;
+    return typeof one === 'string' && one !== '' ? one : null;
+}
+
+/**
+ * How many screens to go back when `key`'s enterprise or project is gone (its keepers cancelled it in Manage): this one, and
+ * every screen directly under it that shows the same enterprise (its page, when Manage was opened from it), so the member lands
+ * exactly where they opened it from (the walk of 25 Dec 2026, Also seen 3).
+ *
+ * Manage has six doors: its page's Manage, Commons' and Home's Manage pills (YoursEnterpriseRow, HomeCardBodies), a Needs-you
+ * row, a deal's Release Payment, and a notice. Only the first has the page under it. A fixed two steps went back past Commons
+ * to Home, and from a deal's page past the deal too.
+ */
+export function stepsPastGoneEnterprise(routes: readonly StackScreen[], index: number, key: string): number {
+    let steps = 1;
+    while (index - steps >= 0 && enterpriseShownBy(routes[index - steps]) === key) steps++;
+    return steps;
+}
+
 /**
  * Leaves `screen`: back `steps` screens when there is one under it (a second step only while there is still one under), else
  * replaces it with its exit ({@link FIRST_SCREEN_EXITS}), or with `fallback` where the screen knows better (a claim with no account

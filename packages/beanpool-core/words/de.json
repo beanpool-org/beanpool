@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "Die Frist eines Projekts darf höchstens {n} Tage entfernt sein.",
   "Forgive a debt of {amount}": "Eine Schuld von {amount} erlassen",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ein Mitglied, das gegangen ist, schuldete dem Gemeingut {owed}. Der Erlass bewegt keine Bohnen: Das Gemeingut hat die Schuld übernommen, als es ging. Der Eintrag bleibt, als erlassen markiert.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ein Mitglied, das gegangen ist, schuldete dem Gemeingut {owed}, und {repaid} davon wurden zurückgezahlt. Der Erlass bewegt keine Bohnen: Das Gemeingut hat die Schuld übernommen, als es ging. Der Eintrag bleibt, als erlassen markiert."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ein Mitglied, das gegangen ist, schuldete dem Gemeingut {owed}, und {repaid} davon wurden zurückgezahlt. Der Erlass bewegt keine Bohnen: Das Gemeingut hat die Schuld übernommen, als es ging. Der Eintrag bleibt, als erlassen markiert.",
+  "Closed\u0004poll": "Geschlossen",
+  "Active\u0004poll": "Aktiv",
+  "Closes in {n}h": "Schließt in {n} Std.",
+  "Closes in {n}d": "Schließt in {n} T.",
+  "Closing now": "Endet jetzt",
+  "{n}m left|{n}m left": {
+    "one": "Noch {n} Min.",
+    "other": "Noch {n} Min."
+  },
+  "{n}h left|{n}h left": {
+    "one": "Noch {n} Std.",
+    "other": "Noch {n} Std."
+  }
 }

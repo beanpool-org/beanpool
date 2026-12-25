@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "Η προθεσμία ενός έργου μπορεί να απέχει το πολύ {n} ημέρες.",
   "Forgive a debt of {amount}": "Διαγραφή χρέους {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ένα μέλος που έφυγε όφειλε στα Κοινά {owed}. Η διαγραφή δεν μετακινεί κανένα φασόλι: τα Κοινά ανέλαβαν το χρέος όταν έφυγε. Η εγγραφή παραμένει, σημειωμένη ως διαγραμμένη.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ένα μέλος που έφυγε όφειλε στα Κοινά {owed}, και {repaid} από αυτά επιστράφηκαν. Η διαγραφή δεν μετακινεί κανένα φασόλι: τα Κοινά ανέλαβαν το χρέος όταν έφυγε. Η εγγραφή παραμένει, σημειωμένη ως διαγραμμένη."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ένα μέλος που έφυγε όφειλε στα Κοινά {owed}, και {repaid} από αυτά επιστράφηκαν. Η διαγραφή δεν μετακινεί κανένα φασόλι: τα Κοινά ανέλαβαν το χρέος όταν έφυγε. Η εγγραφή παραμένει, σημειωμένη ως διαγραμμένη.",
+  "Closed\u0004poll": "Έκλεισε",
+  "Active\u0004poll": "Ενεργή",
+  "Closes in {n}h": "Κλείνει σε {n}ω",
+  "Closes in {n}d": "Κλείνει σε {n}ημ",
+  "Closing now": "Κλείνει τώρα",
+  "{n}m left|{n}m left": {
+    "one": "Απομένει {n}λ",
+    "other": "Απομένουν {n}λ"
+  },
+  "{n}h left|{n}h left": {
+    "one": "Απομένει {n}ω",
+    "other": "Απομένουν {n}ω"
+  }
 }

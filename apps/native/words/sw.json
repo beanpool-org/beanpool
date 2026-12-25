@@ -1109,10 +1109,6 @@
   "Close Poll": "Funga Kura ya Maoni",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Una uhakika unataka kufunga kura hii ya maoni mapema? Hakuna kura zitakazokubaliwa tena.",
   "Failed to close poll": "Imeshindwa kufunga kura ya maoni",
-  "Closed\u0004poll": "Imefungwa",
-  "Active\u0004poll": "Amilifu",
-  "Closes in {n}h": "Inafungwa baada ya saa {n}",
-  "Closes in {n}d": "Inafungwa baada ya siku {n}",
   "🗳️ POLL": "🗳️ KURA YA MAONI",
   "Closing poll...": "Inafunga kura ya maoni...",
   "Close poll": "Funga kura ya maoni",
@@ -2656,15 +2652,6 @@
   "Executed\u0004Decision history filter": "Iliyotekelezwa",
   "Failed\u0004Decision history filter": "Iliyoshindwa",
   "Void\u0004Decision history filter": "Batili",
-  "Closing now": "Inafungwa sasa",
-  "{n}m left|{n}m left": {
-    "one": "imebaki dakika {n}",
-    "other": "zimebaki dakika {n}"
-  },
-  "{n}h left|{n}h left": {
-    "one": "imebaki saa {n}",
-    "other": "zimebaki saa {n}"
-  },
   "Touches: {what}": "Inagusa: {what}",
   "Not Logged In": "Hujaingia",
   "You must be connected with an active account to vote.": "Lazima uunganishwe na akaunti amilifu ili kupiga kura.",

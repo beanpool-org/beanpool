@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "L’échéance d’un projet peut être à {n} jours au maximum.",
   "Forgive a debt of {amount}": "Annuler une dette de {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un membre parti devait {owed} aux Communs. L’annuler ne déplace aucun haricot : les Communs ont pris la dette à son départ. L’enregistrement reste, marqué comme annulé.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un membre parti devait {owed} aux Communs, dont {repaid} ont été remboursés. L’annuler ne déplace aucun haricot : les Communs ont pris la dette à son départ. L’enregistrement reste, marqué comme annulé."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Un membre parti devait {owed} aux Communs, dont {repaid} ont été remboursés. L’annuler ne déplace aucun haricot : les Communs ont pris la dette à son départ. L’enregistrement reste, marqué comme annulé.",
+  "Closed\u0004poll": "Fermé",
+  "Active\u0004poll": "Actif",
+  "Closes in {n}h": "Ferme dans {n} h",
+  "Closes in {n}d": "Ferme dans {n} j",
+  "Closing now": "Clôture imminente",
+  "{n}m left|{n}m left": {
+    "one": "{n} min restante",
+    "other": "{n} min restantes"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} h restante",
+    "other": "{n} h restantes"
+  }
 }

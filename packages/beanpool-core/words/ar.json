@@ -3586,5 +3586,26 @@
   "A project's deadline can be at most {n} days away.": "يمكن أن يبعد الموعد النهائي للمشروع {n} يومًا على الأكثر.",
   "Forgive a debt of {amount}": "إسقاط دَين قدره {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "عضو غادر كان مدينًا للمشاع بـ {owed}. إسقاطه لا ينقل أي فاصوليا: تحمّل المشاع الدَّين عند مغادرته. يبقى السجل، موسومًا بأنه أُسقط.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "عضو غادر كان مدينًا للمشاع بـ {owed}، وسُدِّد منه {repaid}. إسقاطه لا ينقل أي فاصوليا: تحمّل المشاع الدَّين عند مغادرته. يبقى السجل، موسومًا بأنه أُسقط."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "عضو غادر كان مدينًا للمشاع بـ {owed}، وسُدِّد منه {repaid}. إسقاطه لا ينقل أي فاصوليا: تحمّل المشاع الدَّين عند مغادرته. يبقى السجل، موسومًا بأنه أُسقط.",
+  "Closed\u0004poll": "مغلق",
+  "Active\u0004poll": "نشط",
+  "Closes in {n}h": "يُغلق خلال {n} س",
+  "Closes in {n}d": "يُغلق خلال {n} ي",
+  "Closing now": "يغلق الآن",
+  "{n}m left|{n}m left": {
+    "zero": "بقي {n} د",
+    "one": "بقي {n} د",
+    "two": "بقي {n} د",
+    "few": "بقي {n} د",
+    "many": "بقي {n} د",
+    "other": "بقي {n} د"
+  },
+  "{n}h left|{n}h left": {
+    "zero": "بقي {n} س",
+    "one": "بقي {n} س",
+    "two": "بقي {n} س",
+    "few": "بقي {n} س",
+    "many": "بقي {n} س",
+    "other": "بقي {n} س"
+  }
 }

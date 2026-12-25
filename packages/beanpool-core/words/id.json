@@ -2921,5 +2921,16 @@
   "A project's deadline can be at most {n} days away.": "Tenggat sebuah proyek paling lama {n} hari dari sekarang.",
   "Forgive a debt of {amount}": "Bebaskan utang sebesar {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Seorang anggota yang pergi berutang {owed} kepada Sarana Bersama. Membebaskannya tidak memindahkan kacang apa pun: Sarana Bersama menanggung utang itu saat ia pergi. Catatannya tetap ada, ditandai dibebaskan.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Seorang anggota yang pergi berutang {owed} kepada Sarana Bersama, dan {repaid} di antaranya sudah dibayar kembali. Membebaskannya tidak memindahkan kacang apa pun: Sarana Bersama menanggung utang itu saat ia pergi. Catatannya tetap ada, ditandai dibebaskan."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Seorang anggota yang pergi berutang {owed} kepada Sarana Bersama, dan {repaid} di antaranya sudah dibayar kembali. Membebaskannya tidak memindahkan kacang apa pun: Sarana Bersama menanggung utang itu saat ia pergi. Catatannya tetap ada, ditandai dibebaskan.",
+  "Closed\u0004poll": "Ditutup",
+  "Active\u0004poll": "Aktif",
+  "Closes in {n}h": "Tutup dalam {n} jam",
+  "Closes in {n}d": "Tutup dalam {n} hari",
+  "Closing now": "Segera ditutup",
+  "{n}m left|{n}m left": {
+    "other": "Sisa {n}m"
+  },
+  "{n}h left|{n}h left": {
+    "other": "Sisa {n}j"
+  }
 }

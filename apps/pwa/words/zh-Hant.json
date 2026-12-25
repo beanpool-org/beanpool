@@ -129,7 +129,6 @@
   "Action Needed: Review Partner": "需要操作：評價對方",
   "Action Required": "需要處理",
   "Active": "活躍",
-  "Active\u0004poll": "進行中",
   "Active Deals": "進行中交易",
   "Active Node:": "目前伺服器：",
   "Active Posts": "活躍貼文",
@@ -470,11 +469,7 @@
   "Closed\u0004a group": "已關閉",
   "Closed\u0004a listing": "已結束",
   "Closed\u0004an enterprise": "已關閉",
-  "Closed\u0004poll": "已結束",
-  "Closes in {n}d": "{n} 天後結束",
-  "Closes in {n}h": "{n} 小時後結束",
   "Closes {date} — {time}.": "截止時間：{date} — {time}。",
-  "Closing now": "即將截止",
   "Closing poll...": "正在結束投票...",
   "Closing...": "正在關閉…",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "你稍早產生的代碼在建立 30 天內仍然有效，直至過期。",
@@ -3060,15 +3055,9 @@
   "{n}/5 photos": "{n}/5 張照片",
   "{n}d ago": "{n} 天前",
   "{n}h ago": "{n} 小時前",
-  "{n}h left|{n}h left": {
-    "other": "剩餘 {n} 小時"
-  },
   "{n}km": "{n} 公里",
   "{n}m": "{n} 公尺",
   "{n}m ago": "{n} 分鐘前",
-  "{n}m left|{n}m left": {
-    "other": "剩餘 {n} 分鐘"
-  },
   "{n}mo ago": "{n} 個月前",
   "{n}w ago": "{n} 週前",
   "{n}y ago": "{n} 年前",

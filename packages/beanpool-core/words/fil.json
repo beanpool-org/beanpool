@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "Ang deadline ng isang proyekto ay hindi hihigit sa {n} araw mula ngayon.",
   "Forgive a debt of {amount}": "Patawarin ang utang na {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ang isang miyembrong umalis ay may utang na {owed} sa Komun. Ang pagpapatawad dito ay hindi naglilipat ng anumang munggo: inako ng Komun ang utang nang umalis sila. Mananatili ang tala, minarkahang pinatawad.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ang isang miyembrong umalis ay may utang na {owed} sa Komun, at {repaid} nito ang naibalik na. Ang pagpapatawad dito ay hindi naglilipat ng anumang munggo: inako ng Komun ang utang nang umalis sila. Mananatili ang tala, minarkahang pinatawad."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Ang isang miyembrong umalis ay may utang na {owed} sa Komun, at {repaid} nito ang naibalik na. Ang pagpapatawad dito ay hindi naglilipat ng anumang munggo: inako ng Komun ang utang nang umalis sila. Mananatili ang tala, minarkahang pinatawad.",
+  "Closed\u0004poll": "Isinara",
+  "Active\u0004poll": "Aktibo",
+  "Closes in {n}h": "Magtatapos sa loob ng {n} oras",
+  "Closes in {n}d": "Magtatapos sa loob ng {n} araw",
+  "Closing now": "Magtatapos na ngayon",
+  "{n}m left|{n}m left": {
+    "one": "{n}m na lang",
+    "other": "{n}m na lang"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n}h na lang",
+    "other": "{n}h na lang"
+  }
 }

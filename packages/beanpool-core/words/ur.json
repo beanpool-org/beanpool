@@ -3054,5 +3054,18 @@
   "A project's deadline can be at most {n} days away.": "پروجیکٹ کی آخری تاریخ زیادہ سے زیادہ {n} دن دور ہو سکتی ہے۔",
   "Forgive a debt of {amount}": "{amount} کا قرض معاف کریں",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "چھوڑ کر جانے والے ایک رکن پر کامنز کا {owed} قرض تھا۔ اسے معاف کرنے سے کوئی پھلی منتقل نہیں ہوتی: رکن کے جانے پر کامنز نے قرض اپنے ذمے لے لیا تھا۔ ریکارڈ باقی رہتا ہے، معاف شدہ کے طور پر نشان زد۔",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "چھوڑ کر جانے والے ایک رکن پر کامنز کا {owed} قرض تھا، اور اس میں سے {repaid} واپس ادا ہو چکا تھا۔ اسے معاف کرنے سے کوئی پھلی منتقل نہیں ہوتی: رکن کے جانے پر کامنز نے قرض اپنے ذمے لے لیا تھا۔ ریکارڈ باقی رہتا ہے، معاف شدہ کے طور پر نشان زد۔"
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "چھوڑ کر جانے والے ایک رکن پر کامنز کا {owed} قرض تھا، اور اس میں سے {repaid} واپس ادا ہو چکا تھا۔ اسے معاف کرنے سے کوئی پھلی منتقل نہیں ہوتی: رکن کے جانے پر کامنز نے قرض اپنے ذمے لے لیا تھا۔ ریکارڈ باقی رہتا ہے، معاف شدہ کے طور پر نشان زد۔",
+  "Closed\u0004poll": "بند",
+  "Active\u0004poll": "فعال",
+  "Closes in {n}h": "{n} گھنٹے میں بند ہوگا",
+  "Closes in {n}d": "{n} دن میں بند ہوگا",
+  "Closing now": "ابھی ختم ہو رہا ہے",
+  "{n}m left|{n}m left": {
+    "one": "{n} منٹ باقی",
+    "other": "{n} منٹ باقی"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} گھنٹہ باقی",
+    "other": "{n} گھنٹے باقی"
+  }
 }

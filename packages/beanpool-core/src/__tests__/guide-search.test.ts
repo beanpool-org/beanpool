@@ -96,8 +96,8 @@ describe('searchGuide: a page skipped unread is only ever one counting would not
         body('list', 'Before you start:'),
         body('empty'),
     );
-    (g.guides[4].blocks as GuidePage['blocks']).push({ type: 'ul', items: ['Keep your twelve words safe.', 'Never share them.'] });
-    (g.guides[4].blocks as GuidePage['blocks']).push({ type: 'h2', text: 'Headings count too' });
+    g.guides[4].blocks.push({ type: 'ul', items: ['Keep your twelve words safe.', 'Never share them.'] });
+    g.guides[4].blocks.push({ type: 'h2', text: 'Headings count too' });
     const found = (q: string) => searchGuide(g, q).map(r => r.page.slug);
 
     it.each([

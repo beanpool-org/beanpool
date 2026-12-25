@@ -164,6 +164,7 @@ import GuideScreen from '../../app/guide/[slug]';
 import GuideSectionScreen from '../../app/guide/section/[id]';
 import { rekeyPromptWords } from '../../components/shell-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
+import { failedTitle } from '../../components/signed-request-lines';
 import { KEY_SUCCESSION_PROMPT_NO, KEY_SUCCESSION_PROMPT_YES, keySuccessionPromptText } from '../key-succession';
 import { getBundledGuide, findGuidePage, findGuideSection, relatedPages, sectionPages, splitBold } from '../guide';
 import { lightColors } from '../../constants/colors';
@@ -524,7 +525,8 @@ describe('"Redemption Failed" (app/_layout.tsx): an invite link whose redeem fai
         // The root layout isn't drawn here: both alerts are read from its source. welcome-lines.test.ts holds the
         // table's redeem sentences to utils/db.ts redeemInvite.
         const layout = fs.readFileSync(path.resolve(__dirname, '../../app/_layout.tsx'), 'utf8');
-        const bodies = [...layout.matchAll(/Alert\.alert\(t\('Redemption Failed'\), ([^;]+)\);/g)].map((m) => m[1]);
+        // Each line is drawn under failedTitle's title: "Redemption Failed", or "No answer" over a lost answer's line.
+        const bodies = [...layout.matchAll(/const line = ([^;]+);\s*Alert\.alert\(failedTitle\(line, t\('Redemption Failed'\)\), line\);/g)].map((m) => m[1]);
         expect(bodies).toEqual(['welcomeLineWords(errStr)', 'welcomeLineWords(errStr)']);
         expect(layout.split("t('Redemption Failed')").length - 1).toBe(2);
         setLanguage('xx');
@@ -533,5 +535,8 @@ describe('"Redemption Failed" (app/_layout.tsx): an invite link whose redeem fai
         const noAnswer = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
         expect(welcomeLineWords(noAnswer)).toBe(xx(noAnswer));
         expect(welcomeLineWords('Invite code expired')).toBe('Invite code expired');
+        // The title over each: never "Redemption Failed" over a line that says they may have joined.
+        expect(failedTitle(welcomeLineWords(noAnswer), xx('Redemption Failed'))).toBe(xx('No answer'));
+        expect(failedTitle(welcomeLineWords('Invite code expired'), xx('Redemption Failed'))).toBe(xx('Redemption Failed'));
     });
 });

@@ -78,6 +78,7 @@ import * as WebBrowser from 'expo-web-browser';
 import { postIdFromInviteLink, requestsClearedNotice, t } from '@beanpool/core';
 import { settingsLineWords } from '../components/settings/settings-lines';
 import { welcomeLineWords } from '../components/welcome/welcome-lines';
+import { failedTitle } from '../components/signed-request-lines';
 import { rekeyPromptWords } from '../components/shell-lines';
 
 // Complete any pending browser-based auth sessions (e.g. OAuth redirects)
@@ -589,8 +590,10 @@ function RootLayoutNav() {
                                                 );
                                             } else {
                                                 // redeemInvite's own sentences in the member's language, as the invite join says
-                                                // them; the node's words as given.
-                                                Alert.alert(t('Redemption Failed'), welcomeLineWords(errStr));
+                                                // them; the node's words as given. A lost answer's line says they may have
+                                                // joined: its title says no answer, never "Redemption Failed" (failedTitle).
+                                                const line = welcomeLineWords(errStr);
+                                                Alert.alert(failedTitle(line, t('Redemption Failed')), line);
                                             }
                                         });
                                 }
@@ -678,8 +681,10 @@ function RootLayoutNav() {
                                                         ]
                                                     );
                                                 } else {
-                                                    // As above: redeemInvite's own sentences worded, the node's as given.
-                                                    Alert.alert(t('Redemption Failed'), welcomeLineWords(errStr));
+                                                    // As above: redeemInvite's own sentences worded, the node's as given, and a
+                                                    // lost answer's title says no answer (failedTitle).
+                                                    const line = welcomeLineWords(errStr);
+                                                    Alert.alert(failedTitle(line, t('Redemption Failed')), line);
                                                 }
                                             });
                                     }

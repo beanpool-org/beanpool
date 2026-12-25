@@ -261,18 +261,19 @@ describe('Find a community in the pseudo-locale: every word came through t() (wo
         expect(alerts.said).toEqual([xx("Couldn't join"), xx(UNSAFE_NODE_ADDRESS_MESSAGE)]);
         // redeemInvite's own sentences (utils/db.ts), rethrown by joinAnotherCommunity; the community's words as given.
         // REDEEM_NO_ANSWER, written again: db.ts isn't loaded here (welcome-lines.test.ts holds the table to the constant).
-        // A lost answer (none, a gateway's page, a 5xx) is this one sentence now: they may have joined.
+        // A lost answer (none, a gateway's page, a 5xx) is this one sentence now: they may have joined, so its title claims
+        // nothing ("No answer", components/signed-request-lines.ts failedTitle), never "Couldn't join" over it.
         const REDEEM_NO_ANSWER = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
-        const cases: Array<[string, string]> = [
-            ['Failed to redeem invite (HTTP 404)', xx('Failed to redeem invite (HTTP {status})').replace('{status}', '404')],
-            [REDEEM_NO_ANSWER, xx(REDEEM_NO_ANSWER)],
-            ['This invite has expired.', 'This invite has expired.'],
+        const cases: Array<[string, string, string]> = [
+            ['Failed to redeem invite (HTTP 404)', xx("Couldn't join"), xx('Failed to redeem invite (HTTP {status})').replace('{status}', '404')],
+            [REDEEM_NO_ANSWER, xx('No answer'), xx(REDEEM_NO_ANSWER)],
+            ['This invite has expired.', xx("Couldn't join"), 'This invite has expired.'],
         ];
-        for (const [thrown, body] of cases) {
+        for (const [thrown, title, body] of cases) {
             world.join = new Error(thrown);
             alerts.said.length = 0;
             await click(byLabel(xx('Join {name}').replace('{name}', 'Lismore Commons')), 'Join');
-            expect(alerts.said, thrown).toEqual([xx("Couldn't join"), body]);
+            expect(alerts.said, thrown).toEqual([title, body]);
         }
     });
 

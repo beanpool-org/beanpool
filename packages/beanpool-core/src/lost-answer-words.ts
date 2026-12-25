@@ -20,3 +20,11 @@ export const LOST_ANSWER_WORDS = {
      */
     join: word('Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.'),
 } as const;
+
+/**
+ * The title over a lost answer's line where a dialog has one (the phone's alerts: a friend's removal, an invite's redeem, a
+ * pledge, a sweep): it claims no outcome, as the line under it says the community may have done it. Never a failure's title
+ * ("Not removed", "Redemption Failed", "Pledge Failed") over a line that says it may have gone through. The same words as a
+ * bill's lost answer (bills.ts inviteBillAfter). The web shows these lines with no title.
+ */
+export const LOST_ANSWER_TITLE = word('No answer');

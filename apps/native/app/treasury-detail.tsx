@@ -30,7 +30,7 @@ import { reportedAlertBody } from '../utils/reportReasons';
 import { blockUser, isUserBlocked } from '../utils/blocklist';
 import { pledgeClosedLine, pledgeReturnLine } from '../utils/enterprise-pledge';
 import { useTheme, useStyles } from './ThemeContext';
-import { paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
+import { failedTitle, paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
 import { sampleTreasuryDetail, sampleEnterpriseLedger } from '../components/showcase/sample-screens';
 import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../components/showcase/LocalCommunityMark';
 import { useReaderFeatures } from '../utils/use-reader-features';
@@ -633,7 +633,8 @@ export default function TreasuryDetailScreen() {
                 ? t("This project's deadline has passed: it takes no more pledges.")
                 // No payment id: a lost answer may have pledged, so never "try again" (paymentFailedWords).
                 : paymentFailedWords(e, t('Could not complete pledge.'));
-            Alert.alert(t('Pledge Failed'), message);
+            // A lost answer's line says it may have pledged: its title says no answer, never "Pledge Failed" (failedTitle).
+            Alert.alert(failedTitle(message, t('Pledge Failed')), message);
         } finally {
             setPledging(false);
         }

@@ -58,6 +58,7 @@ import {
 import { phoneIsWaiting } from '../waiting-to-join';
 import { draftIdentity, importIdentity, loadIdentity, type BeanPoolIdentity } from '../identity';
 import { boundSignatureValid } from './server-signature-check';
+import { LOST_ANSWER_WORDS } from '@beanpool/core';
 
 const NODE = 'https://riverside.example.org';
 const ANCHOR = 'beanpool_anchor_url';
@@ -86,14 +87,16 @@ function communityNode() {
          */
         async redeem(publicKey: string, how: 'answered' | 'lost' | 'stopped' | 'stoppedBefore' | 'offline' = 'answered'): Promise<void> {
             if (how === 'stoppedBefore') throw new AppStopped();
-            if (how === 'offline') throw new Error('Network request failed');
+            // utils/db.ts redeemInvite can't tell a redeem that never arrived from one whose answer was lost: both throw its
+            // REDEEM_NO_ANSWER (core's LOST_ANSWER_WORDS.join), as `lost` below.
+            if (how === 'offline') throw new Error(LOST_ANSWER_WORDS.join);
             node.redeems.push(publicKey);
             if (node.members.has(publicKey)) return;
             if (node.usedBy) throw new Error(USED_BY_ANOTHER);
             node.members.add(publicKey);
             node.usedBy = publicKey;
             if (how === 'stopped') throw new AppStopped();
-            if (how === 'lost') throw new Error('Relay Node Offline: The selected community node is currently unreachable (HTTP 502).');
+            if (how === 'lost') throw new Error(LOST_ANSWER_WORDS.join);
         },
     };
     return node;
@@ -218,7 +221,7 @@ describe("a yes's redeem that landed with its answer lost, then Join again: the 
         const key = await knockFromAPhoneWithNoAccount();
         expect(await phone()).toMatchObject({ anchorUrl: null, record: null, marked: true, waiting: true });
 
-        await expect(next('lost')).rejects.toThrow('Relay Node Offline');
+        await expect(next('lost')).rejects.toThrow(LOST_ANSWER_WORDS.join);
         // It landed: the community has the key, and the invite is spent.
         expect(node.members.has(key.publicKey)).toBe(true);
         expect(node.check()).toEqual({ valid: false, reason: 'used' });
@@ -285,7 +288,7 @@ describe('the app stopped during the yes\'s join: started again, the words are s
 describe("a yes's redeem that never arrived: the phone waits again exactly as it did", () => {
     it('no community, no record, the mark on; Join again joins with the words new', async () => {
         const key = await knockFromAPhoneWithNoAccount();
-        await expect(next('offline')).rejects.toThrow('Network request failed');
+        await expect(next('offline')).rejects.toThrow(LOST_ANSWER_WORDS.join);
         expect(node.members.size).toBe(0);
         expect(await phone()).toMatchObject({ anchorUrl: null, record: null, marked: true, waiting: true });
 

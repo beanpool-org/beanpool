@@ -112,7 +112,7 @@ import {
     deleteFailedWords, deletePlanFailedWords, deletedButWords, keepsKeyWords, lastCommunityWords, listNameWords, reminderBeforeWords,
     settingsLineWords, vaultCopyStaysWords,
 } from '../../components/settings/settings-lines';
-import { signedRequestWords } from '../../components/signed-request-lines';
+import { failedTitle, signedRequestWords } from '../../components/signed-request-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
 import { ReadFailed } from '../../components/ReadFailed';
 
@@ -1571,7 +1571,9 @@ export default function SettingsScreen() {
             Alert.alert(t('Success'), t('Invite redeemed successfully on current node! Syncing data...'));
             setRedeemInviteCode('');
         } catch (e: any) {
-            Alert.alert(t('Redemption Failed'), welcomeLineWords(e.message));
+            // A lost answer's line says they may have joined: its title says no answer, never "Redemption Failed" (failedTitle).
+            const line = welcomeLineWords(e.message);
+            Alert.alert(failedTitle(line, t('Redemption Failed')), line);
         } finally {
             setRedeemLoading(false);
         }

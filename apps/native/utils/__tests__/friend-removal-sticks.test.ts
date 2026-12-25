@@ -60,12 +60,13 @@ import { refusedFriendAddLine } from '../../components/friend-add-refused-lines'
 
 const sql = (globalThis as any).__phoneSql as import('node:sqlite').DatabaseSync;
 const ME = 'me-pub';
-const UNREACHABLE = 'Couldn’t reach your community, so they are still your friend. Check your connection and try again.';
+/** A removal whose answer was lost: the community may have taken it (core LOST_ANSWER_WORDS.friendRemoval). */
+const LOST = 'Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.';
 /** POST /api/friends/remove's answer for a pair it holds no friendship for (apps/server/src/routes/community.ts). */
 const NONE_THERE = 'Failed to remove friend — friend relationship not found';
 
 /** `blocked` and `not-member`: the add's two refusals the community marks final (its `code`); `day-limit`: one it doesn't. */
-type Answer = 'took' | 'none-there' | 'refused' | 'unreachable' | 'blocked' | 'not-member' | 'day-limit';
+type Answer = 'took' | 'none-there' | 'refused' | 'unreachable' | 'blocked' | 'not-member' | 'day-limit' | 'took-lost' | 'gateway';
 /** One community: its friends list for ME, and how it answers each kind of send. */
 const node = {
     friends: new Set<string>(),
@@ -87,6 +88,10 @@ const fetchMock = vi.fn(async (url: string, init?: { method?: string; body?: str
         node.sent.push(`${kind}:${friendPubkey}`);
         const answer = node[kind];
         if (answer === 'unreachable') throw new TypeError('Network request failed');
+        // A gateway's page in the node's place: it may have passed the ask on (here it didn't).
+        if (answer === 'gateway') return { ok: false, status: 502, headers: new Headers(), json: async () => { throw new SyntaxError('Unexpected token <'); }, text: async () => '<html>Bad Gateway</html>' };
+        // The node took it, and the answer was lost on the way back.
+        if (answer === 'took-lost') { node.friends.delete(friendPubkey); throw new TypeError('Network request failed'); }
         if (answer === 'refused') return reply(400, { error: kind === 'add' ? 'You have blocked them. Unblock them first to add them.' : 'The community is busy. Try again soon.' });
         // POST /api/friends/add's own refusals (apps/server/src/routes/community.ts), each with its code.
         if (answer === 'blocked') return reply(400, { error: 'You have blocked them. Unblock them first to add them.', code: 'blocked' });
@@ -137,7 +142,11 @@ describe('a friend removal, for every answer the community gives, then the next 
         ['took', null, false, false],
         ['none-there', null, false, false],
         ['refused', 'The community is busy. Try again soon.', true, true],
-        ['unreachable', UNREACHABLE, true, true],
+        // A lost answer, whether the node took it or not: never "still your friend". Listed here until the community's
+        // list says (the next sync), as the removal it may have taken.
+        ['unreachable', LOST, true, true],
+        ['gateway', LOST, true, true],
+        ['took-lost', LOST, true, false],
     ];
     it.each(ROWS)('the community %s: throws %s, listed %s, listed after the next sync %s', async (answer, words, listedAfter, listedAfterSync) => {
         node.friends = new Set(['bo', 'cy']);
@@ -154,6 +163,17 @@ describe('a friend removal, for every answer the community gives, then the next 
         // The community's list is never sent an add of them: the old sync's heal did that.
         expect(node.sent.filter(s => s.startsWith('add:'))).toEqual([]);
         expect(node.friends.has('bo')).toBe(listedAfterSync);
+    });
+
+    it('a removal whose answer was lost: Remove again finds out (the community answers "not found", read as done)', async () => {
+        node.friends = new Set(['bo']);
+        holdHere(['bo']);
+        node.remove = 'took-lost';
+        await expect(removeFriendOnNode(ME, 'bo')).rejects.toThrow(LOST);
+        node.remove = 'took';
+        await removeFriendOnNode(ME, 'bo');
+        expect(here()).toEqual([]);
+        expect(node.sent).toEqual(['remove:bo', 'remove:bo']);
     });
 
     it('a sync that read the list before the removal landed brings them back for one sync only, and never re-adds them', async () => {

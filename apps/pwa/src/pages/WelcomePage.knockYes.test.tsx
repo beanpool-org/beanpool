@@ -97,7 +97,8 @@ describe("a yes to this browser's request", () => {
             return ok(call);
         };
         render(<WelcomePage onComplete={vi.fn()} knockYes={YES} onBackToRequest={vi.fn()} />);
-        expect((await screen.findByTestId('knock-join-error')).textContent).toBe("Can't reach the community right now. Try again in a minute.");
+        // A lost answer: the yes may have joined them, and Try again finds out (lib/lost-answer.ts), never "can't reach".
+        expect((await screen.findByTestId('knock-join-error')).textContent).toBe('Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.');
         fireEvent.click(screen.getByTestId('knock-join-retry'));
         fireEvent.click(await screen.findByTestId('photo-step-choose'));
         fireEvent.click(screen.getByTitle('Green Bean'));

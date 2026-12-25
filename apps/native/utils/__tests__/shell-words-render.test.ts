@@ -528,10 +528,9 @@ describe('"Redemption Failed" (app/_layout.tsx): an invite link whose redeem fai
         expect(bodies).toEqual(['welcomeLineWords(errStr)', 'welcomeLineWords(errStr)']);
         expect(layout.split("t('Redemption Failed')").length - 1).toBe(2);
         setLanguage('xx');
-        expect(welcomeLineWords('Relay Node Offline: The selected community node is currently unreachable (HTTP 502).'))
-            .toBe(xx('Relay Node Offline: The selected community node is currently unreachable (HTTP {status}).').replace('{status}', '502'));
-        expect(welcomeLineWords('Failed to redeem invite (HTTP 500)')).toBe(xx('Failed to redeem invite (HTTP {status})').replace('{status}', '500'));
-        const noAnswer = 'No answer from the community node in time. Check your connection and try again.';
+        expect(welcomeLineWords('Failed to redeem invite (HTTP 404)')).toBe(xx('Failed to redeem invite (HTTP {status})').replace('{status}', '404'));
+        // A lost answer (none, a gateway's page, a 5xx): they may have joined (utils/db.ts REDEEM_NO_ANSWER).
+        const noAnswer = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
         expect(welcomeLineWords(noAnswer)).toBe(xx(noAnswer));
         expect(welcomeLineWords('Invite code expired')).toBe('Invite code expired');
     });

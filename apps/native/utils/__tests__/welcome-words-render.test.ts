@@ -573,16 +573,17 @@ describe('the join wizard in the pseudo-locale: every sentence through t(), at 3
         check('Join BeanPool, a spent invite');
     });
 
-    it("Join BeanPool: the redeem had no answer in time, and the reason is in the member's language too", async () => {
+    it("Join BeanPool: the redeem's answer was lost, said alone (they may have joined, never \"Failed to\") in the member's language", async () => {
         // utils/db.ts REDEEM_NO_ANSWER, the failure a member on a slow link gets (PR #2206 review; welcome-lines.test.ts holds it to db.ts).
-        const noAnswer = 'No answer from the community node in time. Check your connection and try again.';
+        const noAnswer = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
         phone.redeemFails = noAnswer;
         await mount('xx');
         await enterInvite('BP-ABCD-1234', 'xx');
         await type('Community name or address (e.g. riverside)', 'mullum', 'xx');
         await type('Your name or nickname', 'Sally', 'xx');
         await press('Join', 'xx');
-        expect(host!.textContent).toContain(pseudoLocalise('Failed to register identity: {reason}').replace('{reason}', pseudoLocalise(noAnswer)));
+        expect(host!.textContent).toContain(pseudoLocalise(noAnswer));
+        expect(host!.textContent).not.toContain(pseudoLocalise('Failed to register identity: {reason}').replace('{reason}', ''));
         check('Join BeanPool, the redeem with no answer');
     });
 

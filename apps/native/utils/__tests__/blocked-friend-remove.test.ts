@@ -199,7 +199,7 @@ describe('Manage Blocked Users: Also remove from friends (phone)', () => {
         expect(removeButton('Harasser')).toBeNull();
     });
 
-    it('Cancel removes nothing; a removal the node did not take is said, and they are still your friend here', async () => {
+    it('Cancel removes nothing; a removal whose answer was lost says it may have gone, and they stay listed here', async () => {
         await blockUser(HARASSER);
         await befriend(HARASSER);
         await draw(HARASSER, 'Harasser');
@@ -211,7 +211,9 @@ describe('Manage Blocked Users: Also remove from friends (phone)', () => {
         node.answer = 'offline';
         await pressRemoveAndConfirm('Harasser');
         expect(node.calls).toHaveLength(1);
-        expect(shown()).toContain('Couldn’t reach your community, so they are still your friend. Check your connection and try again.');
+        // No answer: the node may have taken it, so never "still your friend" (core LOST_ANSWER_WORDS.friendRemoval).
+        expect(shown()).toContain('Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.');
+        expect(shown()).not.toContain('still your friend');
         expect(await isFriendLocal(ME, HARASSER)).toBe(true);
         expect(removeButton('Harasser')).not.toBeNull();
         expect(shown()).not.toContain(BLOCKED_FRIEND_REMOVED);

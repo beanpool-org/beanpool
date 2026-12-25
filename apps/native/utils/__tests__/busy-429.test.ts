@@ -29,7 +29,7 @@ vi.mock('../crypto', async (orig) => ({
 }));
 
 import { pseudoLocalise, setLanguage } from '@beanpool/core';
-import { fetchGroupSuccession, fetchMyEvents, redeemInvite, setEventDateCancelled, setEventReminder, signedGet, signedRequest } from '../db';
+import { fetchGroupSuccession, fetchMyEvents, redeemInvite, REDEEM_NO_ANSWER, setEventDateCancelled, setEventReminder, signedGet, signedRequest } from '../db';
 import { buildSignedHeaders } from '../crypto';
 import { chatActionErrorMessage } from '../chat-actions';
 
@@ -225,10 +225,12 @@ describe('an invite redeemed against a busy network', () => {
         expect(fetchMock).toHaveBeenCalledTimes(1);
     });
 
-    it('a 503 still reads as the node being unreachable, as before', async () => {
+    // Was "Relay Node Offline … unreachable (HTTP 503)": a gateway's page may come after it passed the redeem on, so the
+    // node may have taken it (the lost-answer rule, lane lost-answer-web). Still never the busy sentence.
+    it('a 503 that is no busy page is a lost answer: they may have joined', async () => {
         fetchMock.mockResolvedValue(cloudflare(503, '<html>maintenance</html>'));
         const e = await thrown(redeemInvite('ABC-123', 'Me', ME));
-        expect(e.message).toBe('Relay Node Offline: The selected community node is currently unreachable (HTTP 503).');
+        expect(e.message).toBe(REDEEM_NO_ANSWER);
     });
 
     it('the node\'s own 429 keeps its own words', async () => {

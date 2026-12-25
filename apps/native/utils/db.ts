@@ -10015,9 +10015,10 @@ export async function checkInvite(code: string, nodeUrl: string): Promise<Invite
  * What a redeem whose answer was lost throws (redeemInvite): none came, none by its `timeoutMs`, a gateway's page in the
  * node's place, the node failing part way (a 5xx), or a 2xx whose body was not the node's JSON. The node may have taken
  * it, so never "unreachable" or "nothing happened": core's sentence says they may have joined, and that trying again finds
- * out (the node answers this key's next redeem `alreadyMember`, and spends no second invite).
+ * out (the node answers this key's next redeem `alreadyMember`, and spends no second invite). Core's LOST_ANSWER_WORDS.join
+ * word for word (utils/__tests__/lost-answer-phone.test.ts holds them together).
  */
-export const REDEEM_NO_ANSWER: string = LOST_ANSWER_WORDS.join;
+export const REDEEM_NO_ANSWER = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
 
 /**
  * Redeem an invite against the active node.

@@ -53,17 +53,19 @@ export function paymentFailedWords(e: unknown, fallback: string): string {
     return refusalWords(e) ?? fallback;
 }
 
-/** A friend's removal that didn't go through, nor may have: they stay listed (People's Friends, Settings → Blocked). */
-export const FRIEND_NOT_REMOVED = word('That did not go through, so they are still your friend. Please try again.');
+export const FRIEND_REMOVAL_WORDS = {
+    /** A friend's removal that didn't go through, nor may have: they stay listed (People's Friends, Settings → Blocked). */
+    notRemoved: word('That did not go through, so they are still your friend. Please try again.'),
+} as const;
 
 /**
  * What a friend's removal that threw says. A lost answer: they may have been removed, and Remove again finds out (the node
  * answers a second removal "not found", read as done: core friendRemovalNoneThere). Else the node's words, or
- * FRIEND_NOT_REMOVED: never "still your friend" for a removal the node may have taken.
+ * FRIEND_REMOVAL_WORDS.notRemoved: never "still your friend" for a removal the node may have taken.
  */
 export function friendNotRemovedWords(e: unknown): string {
     if (writeAnswerLost(e)) return t(LOST_ANSWER_WORDS.friendRemoval);
-    return refusalWords(e) ?? t(FRIEND_NOT_REMOVED);
+    return refusalWords(e) ?? t(FRIEND_REMOVAL_WORDS.notRemoved);
 }
 
 /** What an invite's redeem whose answer was lost says (WelcomePage): they may have joined, and Try again finds out. */

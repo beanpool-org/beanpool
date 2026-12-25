@@ -591,7 +591,6 @@
   "Couldn’t reach your community, so nobody was unblocked. Check your connection and try again.": "コミュニティに接続できなかったため、誰のブロックも解除されませんでした。通信環境を確認して、もう一度お試しください。",
   "Couldn’t reach your community, so they are not blocked. Check your connection and try again.": "コミュニティに接続できなかったため、ブロックされていません。通信環境を確認して、もう一度お試しください。",
   "Couldn’t reach your community, so they are still blocked. Check your connection and try again.": "コミュニティに接続できなかったため、ブロックされたままです。通信環境を確認して、もう一度お試しください。",
-  "Couldn’t reach your community, so they are still your friend. Check your connection and try again.": "コミュニティに接続できなかったため、友達のままです。通信環境を確認して、もう一度お試しください。",
   "Couldn’t reach your community. Check your connection: you can try again, and the code still works until it expires.": "コミュニティに接続できませんでした。通信状況を確認してください。再試行でき、コードは有効期限までそのまま使えます。",
   "Cover\u0004a listing's cover photo": "カバー",
   "Create Group (You become Convenor)": "グループを作成（あなたが世話人になります）",

@@ -7296,5 +7296,6 @@
   "this member": "このメンバー",
   "A Need is already waiting": "すでに「もとむ」が待機中です",
   "Post your first Offer, and the Need you started comes back to you. Then you can post this one.": "最初の「提供」を投稿すると、作りかけた「もとむ」が戻ってきます。それからこちらも投稿できます。",
-  "The Need you started can be posted now. Continue it first, then you can post this one.": "作りかけた「もとむ」は今すぐ投稿できます。先にそちらを続けてから、こちらも投稿してください。"
+  "The Need you started can be posted now. Continue it first, then you can post this one.": "作りかけた「もとむ」は今すぐ投稿できます。先にそちらを続けてから、こちらも投稿してください。",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "コミュニティのサーバーが応答しなかったため、この支払いは通っている可能性があります。もう一度支払う前に、台帳を確認してください。"
 }

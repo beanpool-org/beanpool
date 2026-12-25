@@ -55,10 +55,14 @@ async function main() {
     const aliceKey = '1111111111111111111111111111111111111111111111111111111111111111';
     const bobKey = '2222222222222222222222222222222222222222222222222222222222222222';
     const charlieKey = '3333333333333333333333333333333333333333333333333333333333333333';
+    // A fourth person, never placed: the nearest four were Alice, Bob, Charlie and the node's SYSTEM row until nearestPeople
+    // read core's rule for who is a person (review of #3467), so four people are seeded for a request of four.
+    const danaKey = '4444444444444444444444444444444444444444444444444444444444444444';
 
     seedGenesisMember(aliceKey, 'Alice');
     seedGenesisMember(bobKey, 'Bob');
     seedGenesisMember(charlieKey, 'Charlie');
+    seedGenesisMember(danaKey, 'Dana');
 
     // Initially none of them have an area set
     assert(readMemberArea(aliceKey) === null, 'Alice has no initial area');
@@ -105,6 +109,10 @@ async function main() {
     const nearest4 = nearestPeople(37.8, -122.4, 4);
     assert(nearest4.length === 4, 'nearestPeople returns requested count including unplaced members');
     assert(nearest4.some(p => p.publicKey === charlieKey && p.distanceKm === null), 'nearestPeople includes unplaced member Charlie');
+    // Never an account that is no person (core isPersonAccount): asked for more than there are, it hands back the people alone.
+    const nearestAll = nearestPeople(37.8, -122.4, 10);
+    assert(nearestAll.length === 4 && !nearestAll.some(p => p.publicKey === 'SYSTEM'),
+        `nearestPeople never hands back the system account: asked for 10, the 4 people (${nearestAll.map(p => p.publicKey.slice(0, 6)).join(', ')})`);
 
     // 8. Clearing area
     const aliceCleared = setMemberArea(aliceKey, null);

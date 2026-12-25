@@ -7296,5 +7296,6 @@
   "this member": "이 멤버",
   "A Need is already waiting": "이미 대기 중인 요청이 있어요",
   "Post your first Offer, and the Need you started comes back to you. Then you can post this one.": "첫 제공을 올리면 작성하던 요청이 돌아와요. 그다음 이 요청도 올릴 수 있어요.",
-  "The Need you started can be posted now. Continue it first, then you can post this one.": "작성하던 요청을 이제 올릴 수 있어요. 먼저 이어서 완료한 뒤 이 요청을 올리세요."
+  "The Need you started can be posted now. Continue it first, then you can post this one.": "작성하던 요청을 이제 올릴 수 있어요. 먼저 이어서 완료한 뒤 이 요청을 올리세요.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "커뮤니티의 서버가 응답하지 않아서 이 결제가 처리되었을 수 있어요. 다시 결제하기 전에 장부를 확인하세요."
 }

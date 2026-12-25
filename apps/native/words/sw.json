@@ -7153,5 +7153,6 @@
   "Delete this post?": "Futa chapisho hili?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" itaondolewa kabisa kwenye Mapigo ya Jumuiya.",
   "Delete permanently": "Futa kabisa",
-  "Could not delete that item.": "Haikuweza kufuta kipengee hicho."
+  "Could not delete that item.": "Haikuweza kufuta kipengee hicho.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Seva ya jumuiya yako haikujibu, kwa hivyo malipo haya huenda yalikamilika. Angalia Leja yako kabla ya kulipa tena."
 }

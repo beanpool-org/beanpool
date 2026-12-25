@@ -36,7 +36,7 @@ import { ManageFace, ManageFeatured } from '../components/shopfront/Manage';
 import { BeansSignButtons } from '../components/BeansSignButtons';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
 import { useTheme, useStyles } from './ThemeContext';
-import { signedRequestWords } from '../components/signed-request-lines';
+import { paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
 import { useReaderFeatures } from '../utils/use-reader-features';
 import { showcaseMode } from '../utils/node-profile';
 import { readEnterpriseOffers, type ShopListing } from '../utils/shop';
@@ -405,7 +405,8 @@ export default function TreasuryManageScreen() {
             setSweepAmount('');
             load();
         } catch (e: any) {
-            Alert.alert(t('Sweep failed'), e.message ? signedRequestWords(e.message) : t('Could not sweep to the Commons.'));
+            // No payment id: a lost answer may have swept, so never "try again" (paymentFailedWords).
+            Alert.alert(t('Sweep failed'), paymentFailedWords(e, t('Could not sweep to the Commons.')));
         } finally {
             setSweeping(false);
         }

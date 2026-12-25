@@ -7296,5 +7296,6 @@
   "this member": "這位成員",
   "A Need is already waiting": "已經有一則需求在等待發布",
   "Post your first Offer, and the Need you started comes back to you. Then you can post this one.": "發布你的第一則提供後，你先前開始撰寫的需求就會回到你身邊。然後你就能發布這一則。",
-  "The Need you started can be posted now. Continue it first, then you can post this one.": "你先前開始撰寫的需求現在已經可以發布了。請先完成那一則，然後再發布這一則。"
+  "The Need you started can be posted now. Continue it first, then you can post this one.": "你先前開始撰寫的需求現在已經可以發布了。請先完成那一則，然後再發布這一則。",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "你社群的伺服器沒有回應，所以這筆付款可能已經成功。再次付款之前，請先查看你的帳本。"
 }

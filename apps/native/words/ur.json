@@ -7153,5 +7153,6 @@
   "Delete this post?": "یہ پوسٹ حذف کریں؟",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" کو دی پلس سے مستقل طور پر ہٹا دیا جائے گا۔",
   "Delete permanently": "مستقل طور پر حذف کریں",
-  "Could not delete that item.": "وہ آئٹم حذف نہیں کیا جا سکا۔"
+  "Could not delete that item.": "وہ آئٹم حذف نہیں کیا جا سکا۔",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "آپ کی کمیونٹی کے سرور نے جواب نہیں دیا، اس لیے ہو سکتا ہے یہ ادائیگی ہو گئی ہو۔ دوبارہ ادائیگی سے پہلے اپنا «کھاتہ» چیک کریں۔"
 }

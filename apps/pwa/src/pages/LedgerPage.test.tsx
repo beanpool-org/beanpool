@@ -76,22 +76,27 @@ describe('LedgerPage for a guest', () => {
         expect(getBalance).not.toHaveBeenCalled();
         expect(getTransactions).not.toHaveBeenCalled();
         expect(screen.queryByText('Failed to load balance')).not.toBeInTheDocument();
+        expect(screen.queryByTestId('credit-card-unread')).not.toBeInTheDocument();
     });
 
+    // The balance's failure is said once, where the balance is: the credit card's "couldn't be read just now" with Try again
+    // (owed web walk, 25 Dec 2026: the pink "Failed to load balance" below said the same thing again).
     it('clears the error once the viewer turns out to be a guest', async () => {
         // App starts out assuming a member and learns guest status after its membership check.
         const { rerender } = render(<LedgerPage identity={identity} />);
-        expect(await screen.findByText('Failed to load balance')).toBeInTheDocument();
+        expect(await screen.findByTestId('credit-card-unread')).toBeInTheDocument();
 
         rerender(<LedgerPage identity={identity} isMember={false} />);
 
-        await waitFor(() => expect(screen.queryByText('Failed to load balance')).not.toBeInTheDocument());
+        await waitFor(() => expect(screen.queryByTestId('credit-card-unread')).not.toBeInTheDocument());
     });
 
-    it('still tells a member when their balance failed to load', async () => {
+    it('still tells a member when their balance failed to load, once, and draws no 0 for it', async () => {
         render(<LedgerPage identity={identity} isMember={true} />);
 
-        expect(await screen.findByText('Failed to load balance')).toBeInTheDocument();
+        expect(await screen.findByTestId('credit-card-unread')).toHaveTextContent('Your credit line couldn’t be read just now.');
+        expect(screen.queryByText('Failed to load balance')).not.toBeInTheDocument();
+        expect(screen.getByTestId('ledger-balance').textContent).toBe('—');
         expect(getBalance).toHaveBeenCalledWith('viewer-pubkey');
     });
 });

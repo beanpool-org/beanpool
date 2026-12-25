@@ -7149,5 +7149,6 @@
   "Delete this post?": "Bu gönderi silinsin mi?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" Nabız'dan kalıcı olarak kaldırılacaktır.",
   "Delete permanently": "Kalıcı olarak sil",
-  "Could not delete that item.": "Bu öğe silinemedi."
+  "Could not delete that item.": "Bu öğe silinemedi.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Topluluğunun sunucusu yanıt vermedi, bu yüzden bu ödeme gerçekleşmiş olabilir. Yeniden ödemeden önce “Defter”ini kontrol et."
 }

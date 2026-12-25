@@ -7296,5 +7296,6 @@
   "this member": "这位成员",
   "A Need is already waiting": "已有一个需求正在等待",
   "Post your first Offer, and the Need you started comes back to you. Then you can post this one.": "发布你的第一个提供后，你之前开始编辑的需求会恢复给你。之后你就可以发布这条需求了。",
-  "The Need you started can be posted now. Continue it first, then you can post this one.": "你之前开始编辑的需求现在可以发布了。请先继续完成它，然后再发布这一条。"
+  "The Need you started can be posted now. Continue it first, then you can post this one.": "你之前开始编辑的需求现在可以发布了。请先继续完成它，然后再发布这一条。",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "你社区的服务器没有应答，所以这笔付款可能已经成功。再次付款之前，请先查看你的账本。"
 }

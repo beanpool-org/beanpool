@@ -283,7 +283,9 @@ const node = {
     online: true,
     members: [nodeMember(RIVER, 'Riverstone Bakehouse and Community Kitchen Collective', 1), nodeMember(ROSA, 'Rosa', 3), nodeMember(KOFI, 'Kofi', 12)],
     requests: [] as string[],
-    // POST /api/trust/profile's answer; null (the default) answers 404, as before this was added.
+    // POST /api/trust/profile's answer; null (the default) refuses the reader, as the node does one who isn't its member
+    // (routes/viewer.ts refuseMembersOnly: 403): no trust panel, as before. Its 404 now means "Member not found", which the
+    // profile says instead of the member (walk of 25 Dec, row D), so it is not the default for the members it lists.
     trust: null as null | Record<string, unknown>,
 };
 /** Another member's trust profile as the worldwide node answers it (measured on it, 16 Oct audit): Newcomer, nothing earned. */
@@ -303,7 +305,7 @@ async function nodeFetch(input: unknown): Promise<Response> {
     if (!node.online) throw new TypeError('Network request failed');
     node.requests.push(`${url.pathname}${url.search}`);
     const json = (body: unknown, status = 200) => new Response(JSON.stringify(body), { status, headers: { 'Content-Type': 'application/json' } });
-    if (url.pathname === '/api/trust/profile' && node.trust) return json(node.trust);
+    if (url.pathname === '/api/trust/profile') return node.trust ? json(node.trust) : json({ error: 'This is for members of this community', code: 'members_only' }, 403);
     if (url.pathname === '/api/members') {
         const keys = url.searchParams.get('keys');
         const q = url.searchParams.get('q');
@@ -327,7 +329,7 @@ import { meetingTips } from '../market-global';
 import { MyDealsSheet } from '../../components/MyDealsSheet';
 import { InvitePeopleSheet } from '../../components/InvitePeopleSheet';
 import { splitRosterKeys } from '../../components/GroupChatView';
-import { LOCAL_COMMUNITY_LINES } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, personAccountSql } from '@beanpool/core';
 import { forgetRecentLookups } from '../members-lookup';
 import { contactsRecordChanged, contactsSyncStoreKey, emptySyncState } from '../contacts-store';
 
@@ -627,7 +629,9 @@ for (const scheme of ['light', 'dark'] as const) {
                 community.membersOnDemand = false;
                 await holdCard(ROSA, 'Rosa');
                 // The phone's copy of the profile (one storage read) beats the whole-members read (review of #1899, NB-A 1).
-                const open = holdReads(/SELECT \* FROM members WHERE public_key NOT LIKE/);
+                // Held by its statement, which reads core's one rule for who is a person (personAccountSql, the phone's copy
+                // has no treasury column), never by a copy of the rule's words.
+                const open = holdReads(new RegExp(`SELECT \\* FROM members WHERE ${personAccountSql('public_key', null).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}`));
                 await render(createElement(PeopleScreen));
                 expect(text()).not.toMatch(/members on this node/);
                 expect(text()).toContain('Tap + Add to follow as a friend.');

@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { guideBodyHash, parseGuideMarkdown } from '../src/guide.mjs';
+import { GUIDE_LANGS, guideBodyHash, parseGuideMarkdown } from '../src/guide.mjs';
 import {
     checkGuideLabels, checkTranslatedPage, labelIndex, bareLabel, againstBaseline, readBaseline, LABEL_EXCEPTIONS, pairBolds,
 } from '../src/labels.mjs';
@@ -122,8 +122,9 @@ test('lines pair by position; a page whose lines do not pair is not checked line
     assert.deepEqual(p.findings.map(f => [f.line, f.english]), [[10, 'Groups']]);
 });
 
-test('a deliberate exception is a problem\'s key; the list starts empty', () => {
-    assert.deepEqual([...LABEL_EXCEPTIONS], []);
+test('a deliberate exception is a problem\'s key; the list holds only the web app\'s Apple sign-in button', () => {
+    // "Apple" is a company's name on the web app's sign-in button, never the Market tag for the fruit (labels.mjs).
+    assert.deepEqual([...LABEL_EXCEPTIONS], GUIDE_LANGS.map(lang => `${lang}/getting-started/web-app.md: **Apple**`));
     const catalogs = [{ key: 'Groups', value: 'Groupes' }];
     const r = checkTranslatedPage({ file: 'fr/talk/one.md', english: page('Tap **Groups**.'), translated: page('Touchez **Groups**.'),
         index: labelIndex('fr', catalogs), exceptions: ['fr/talk/one.md: **Groups**'] });

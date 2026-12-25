@@ -3245,7 +3245,7 @@
     "other": "{price} फली प्रति किलो की दर से {n} किलो के कुल {total} फलियाँ होती हैं।"
   },
   "Buy for {enterprise}": "{enterprise} के लिए खरीदें",
-  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall}, “{title}” के {count} के लिए {seller} को {n} फलियाँ चुकाता है। {seller} को {net} फलियाँ मिलती हैं; {fee} फलियाँ साझा को जाती हैं। BeanPool केवल फलियाँ भेजता है। कोई भी नकद लेन-देन आपके और खरीदार के बीच है।",
+  "{stall} pays {seller} {n} Beans for {count} of “{title}”. {seller} gets {net} Beans; {fee} Beans go to the Commons. BeanPool moves Beans only. Any cash is between you and the buyer.": "{stall}, “{title}” के {count} के लिए {seller} को {n} फलियाँ चुकाता है। {seller} को {net} फलियाँ मिलती हैं; {fee} फलियाँ साझा कोष (Commons) में जाती हैं। BeanPool केवल फलियाँ भेजता है। कोई भी नकद लेन-देन आपके और खरीदार के बीच है।",
   "An enterprise can take up only an Offer priced for each one.": "कोई उद्यम केवल वही ऑफ़र ले सकता है जिसकी कीमत प्रति इकाई तय हो।",
   "That sale was cancelled, so nothing more was paid.": "वह बिक्री रद्द हो गई थी, इसलिए आगे कुछ भी भुगतान नहीं हुआ।",
   "This Offer is no longer on the board, so nothing was paid.": "यह ऑफ़र अब बोर्ड पर नहीं है, इसलिए कोई भुगतान नहीं हुआ।",
@@ -3389,7 +3389,7 @@
   "Clear": "हटाएँ",
   "Back": "वापस",
   "Pay now": "अभी भुगतान करें",
-  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "इससे {seller} को तुरंत भुगतान हो जाता है: उन्हें {net} फलियाँ मिलती हैं और {fee} फलियाँ साझा को जाती हैं, इसलिए इसका उपयोग तभी करें जब सामान आपके हाथ में हो।",
+  "This pays {seller} straight away: they get {net} Beans and {fee} Beans go to the Commons, so use it only with the goods in hand.": "इससे {seller} को तुरंत भुगतान हो जाता है: उन्हें {net} फलियाँ मिलती हैं और {fee} फलियाँ साझा कोष (Commons) में जाती हैं, इसलिए इसका उपयोग तभी करें जब सामान आपके हाथ में हो।",
   "Pay now is only for an Offer priced for each one. Take this one up and release it once you have what you paid for.": "अभी भुगतान करें केवल प्रति इकाई मूल्य वाले ऑफ़र के लिए है। इसे स्वीकार करें और जब आपको अपनी चीज़ मिल जाए तब इसे छोड़ें।",
   "You already have a deal under way on this Offer. Release it from Your deals once you have what you paid for.": "इस ऑफ़र पर आपका एक सौदा पहले से चल रहा है। जब आपको अपनी चीज़ मिल जाए तब इसे आपके सौदे से छोड़ें।",
   "Pay now didn’t go through, so nothing was paid.": "अभी भुगतान करें पूरा नहीं हो सका, इसलिए कोई भुगतान नहीं हुआ।",
@@ -3719,8 +3719,8 @@
   "{name}'s {n} Beans for this month of {title} couldn't be paid today. We'll keep trying until {date}. You can stop it now.": "{title} के इस महीने के लिए {name} की {n} फलियाँ आज नहीं चुकाई जा सकीं। हम {date} तक कोशिश करते रहेंगे। आप इसे अभी रोक सकते हैं।",
   "{name}'s {n} Beans for this week of {title} couldn't be paid today. We'll keep trying until {date}. You can stop it now.": "{title} के इस सप्ताह के लिए {name} की {n} फलियाँ आज नहीं चुकाई जा सकीं। हम {date} तक कोशिश करते रहेंगे। आप इसे अभी रोक सकते हैं।",
   "{title}: {beans} Beans {n} day overdue. Earn or receive Beans by {date}, or it ends.|{title}: {beans} Beans {n} days overdue. Earn or receive Beans by {date}, or it ends.": {
-    "one": "{title}: {beans} फलियों का भुगतान {n} दिन बाकी है। {date} तक फलियाँ कमाएँ या प्राप्त करें, वरना यह समाप्त हो जाएगा।",
-    "other": "{title}: {beans} फलियों का भुगतान {n} दिन बाकी है। {date} तक फलियाँ कमाएँ या प्राप्त करें, वरना यह समाप्त हो जाएगा।"
+    "one": "{title}: {beans} फलियाँ {n} दिन से बकाया हैं। {date} तक फलियाँ कमाएँ या प्राप्त करें, वरना यह समाप्त हो जाएगा।",
+    "other": "{title}: {beans} फलियाँ {n} दिनों से बकाया हैं। {date} तक फलियाँ कमाएँ या प्राप्त करें, वरना यह समाप्त हो जाएगा।"
   },
   "{name}'s {beans} Beans for {title} are {n} day overdue. We keep trying until {date}; you can stop it now.|{name}'s {beans} Beans for {title} are {n} days overdue. We keep trying until {date}; you can stop it now.": {
     "one": "{title} के लिए {name} की {beans} फलियों का भुगतान {n} दिन से बकाया है। हम {date} तक कोशिश करते रहेंगे; आप इसे अभी रोक सकते हैं।",

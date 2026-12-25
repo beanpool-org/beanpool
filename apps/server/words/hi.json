@@ -1413,7 +1413,7 @@
   "Unsupported avatar MIME type": "असमर्थित अवतार MIME प्रकार",
   "Avatar exceeds maximum size limit": "अवतार अधिकतम आकार सीमा से बड़ा है",
   "There is no such action here (an action is kept for 30 days).": "यहाँ ऐसी कोई कार्रवाई नहीं है (कोई कार्रवाई 30 दिनों तक रखी जाती है)।",
-  "Only a hide can be undone. A removal stays.": "केवल छिपाने की कार्रवाई वापस ली जा सकती है। हटाया गया खाता हटा ही रहता है।",
+  "Only a hide can be undone. A removal stays.": "केवल छिपाने की कार्रवाई वापस ली जा सकती है। हटाना वैसा ही रहता है।",
   "This hide was already undone.": "यह छिपाव पहले ही वापस लिया जा चुका है।",
   "Could not remove this account": "यह खाता हटाया नहीं जा सका",
   "This listing is priced per kilo, so say how many kilos you want. If your BeanPool app does not ask, update it and try again.": "इस लिस्टिंग की कीमत प्रति किलो है, इसलिए बताएँ कि आपको कितने किलो चाहिए। यदि आपका BeanPool ऐप नहीं पूछता है, तो इसे अपडेट करके फिर से कोशिश करें।",

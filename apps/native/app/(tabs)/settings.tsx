@@ -805,13 +805,6 @@ export default function SettingsScreen() {
             // On open and on pull-to-refresh: ask the active community for this key's own record
             const targetUrl = await getAnchorUrl().catch(() => null);
             if (targetUrl) {
-                // This community's own bio and contact, which the member directory never carries, into the row and then into
-                // the fields not being edited (utils/own-profile-fields.ts): one changed or emptied on the web shows here, and
-                // one the member saved here and the community has not taken yet stands.
-                if (await refreshOwnProfileFromNode({ community: targetUrl }) && seq === profileLoadSeqRef.current) {
-                    const fresh = await getMemberProfile(identity.publicKey).catch(() => null);
-                    if (fresh && seq === profileLoadSeqRef.current) showBioAndContact(fresh);
-                }
                 // A waiting name this community refused for good at a retry no one watched (db.ts pushProfileToServer):
                 // said here once, in the community's words, as a Save's refusal is.
                 const refusal = await takeNameRefusal(targetUrl, identity.publicKey);
@@ -820,6 +813,13 @@ export default function SettingsScreen() {
                         refusal.status === 409 ? t('Name Taken') : t('Could Not Save'),
                         refusal.message || t('The community node rejected this profile update. Please try again.')
                     );
+                }
+                // This community's own bio and contact, which the member directory never carries, into the row and then into
+                // the fields not being edited (utils/own-profile-fields.ts): one changed or emptied on the web shows here, and
+                // one the member saved here and the community has not taken yet stands.
+                if (await refreshOwnProfileFromNode({ community: targetUrl }) && seq === profileLoadSeqRef.current) {
+                    const fresh = await getMemberProfile(identity.publicKey).catch(() => null);
+                    if (fresh && seq === profileLoadSeqRef.current) showBioAndContact(fresh);
                 }
                 const remoteName = await fetchNodeCallsign(targetUrl, identity.publicKey, identity.privateKey);
                 if (remoteName) {

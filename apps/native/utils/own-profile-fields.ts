@@ -47,7 +47,8 @@ export function bioAndContactToSend(waiting: PendingProfileChange | null | undef
 export function columnsFromNode(answer: unknown, publicKey: string, waiting: PendingProfileChange | null | undefined): OwnProfileColumns | null {
     if (!answer || typeof answer !== 'object') return null;
     const a = answer as { publicKey?: unknown; bio?: unknown; contact?: unknown };
-    if (a.publicKey !== publicKey) return null;
+    // The node's key is in its one spelling, lower case (apps/server engine/member-key.ts).
+    if (typeof a.publicKey !== 'string' || a.publicKey.toLowerCase() !== publicKey.toLowerCase()) return null;
     if (typeof a.bio !== 'string') return null;
     if (a.contact !== null && !isContactChange(a.contact)) return null;
     const holdsWaiting = waiting && !waiting.chosenOnly ? waiting : null;

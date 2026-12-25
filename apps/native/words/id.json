@@ -2,10 +2,10 @@
   "_meta": {
     "language": "id",
     "name": "Indonesian",
-    "draftedBy": "claude-sonnet-5-5 (machine draft, slice S1); claude-opus-5-5 (two sentences, vault words fact check); gemini-3.8-flash-high (machine draft, top-up 16 Oct); claude-opus-5-5 (machine draft, pair-from-camera 16 Oct); claude-opus-5-5 (machine draft, pair-from-camera fix round 1, 16 Oct); claude-opus-5-5 (machine draft, Link a device four digits, 16 Oct); claude-opus-5-5 (machine draft, key paths KEY-04/KEY-07 16 Oct); claude-opus-5-5 (machine draft, global entry P2, 18 Oct); claude-opus-5-5 (machine draft, G1 global words, 18 Oct); gemini-3.8-flash-high (machine draft, S3a top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3b Market top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3c Talk top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3d Settings top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3e-S3g top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3i Ledger top-up 20 Oct); gemini-3.8-flash-high (machine draft, S3h enterprise top-up 20 Oct); gemini-3.8-flash-high (machine draft, S3k key screens top-up 20 Oct); gemini-3.8-flash-high (machine draft, S3j welcome top-up 20 Oct); gemini-3.8-flash-high (machine draft, W1 web top-up 20 Oct); gemini-3.8-flash-high (machine draft, all sweeps 20 Oct); gemini-3.8-flash-high (machine draft, tools & lending top-up 21 Oct); gemini-3.8-flash-high (machine draft, top-up 22 Oct); claude-sonnet-5-5 (machine draft, shop and probes top-up 23 Oct); claude-opus-5-5 (machine draft, front doors S12, 28 Oct); claude-sonnet-5-5 (machine draft, deals S7: My Deals is now Your deals); claude-sonnet-5-5 (machine draft, held-in-trust words 30 Oct: the old escrow sentences' drafts carried to the new held-in-trust sentences; meaning-check due); claude-opus-5-5 (machine draft, held-in-trust cancel labels from the existing \"…Refund Backers?\" draft, 30 Oct); claude-sonnet-5-5 (machine draft, market fill from elsewhere, 30 Oct); claude-opus-5-5 (machine draft, the assistant approval line: an owner's assistant takes a backup and posts with no approval, #2629, 30 Oct; meaning-check due); gemini-3.8-flash-high (machine draft, crowdfund cancel words name closed-account case, 30 Oct); claude-opus-5-5 (machine draft, #2626 bring-back words: RK- or BB-, 31 Oct); claude-opus-5-5 (machine draft, removal S4 second-pause line, 30 Oct); claude-opus-5-5 (machine draft, vault VR5 community list in the copy, 31 Oct; meaning-check due); claude-opus-5-5 (machine draft, vault VR5 fix round 1: the tick says it is for the next copy, the restore field names what it holds, 31 Oct; meaning-check due); claude-sonnet-5-5 (machine draft, vault VR4 shared placement, 1 Nov; meaning-check due); claude-opus-5-5 (machine draft, vault VR4 removed member, 1 Nov; meaning-check due); claude-opus-5-5 (machine draft, removal S6 small-community lines: the 3-Yes floor and an owner deciding when too few can vote, 31 Oct); claude-opus-5-5 (machine draft, removal S6: the owner's lines without their reason, cut from that day's drafts, 31 Oct); claude-opus-5-5 (machine draft, removal S6 fix round: once enough can vote, too few with the case hidden, a removal a reinstatement cancelled, 1 Nov); claude-opus-5-5 (machine draft, removal S6 fix round 2: a second pause after the Yes floor, a removal falls 7 days after the close, 1 Nov); claude-opus-5-5 (machine draft, vault VR4 review: a half this phone can't place yet, 1 Nov; meaning-check due); claude-opus-5-5 (machine draft, Lounge L7 bring my listings, 1 Nov); claude-opus-5-5 (machine draft, bring listings fix round: a Need waits for an Offer, 1 Nov); claude-opus-5-5 (machine draft, map bubble list, 2 Nov); claude-opus-5-5 (machine draft, GD: the door on a copy); claude-opus-5-5 (machine draft, home-layout L2 Arrange 3 Nov); claude-opus-5-5 (machine draft, balance rule S2, 2 Nov); claude-sonnet-5-5 (machine draft, market order S1: the Newest within line, 3 Nov); claude-sonnet-5-5 (machine draft, front doors S10, 4 Nov); claude-opus-5-5 (machine draft, DNS robustness S3 fallback card, 4 Nov); claude-sonnet-5-5 (machine draft, words-draft-f: the missing app words, 4 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, words-draft-final: the last missing app words, 4 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, open-door-web-2563: refusals naming another community, 4 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, the host's box on the event page: one label, 4 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, names list S0b: a copy saved under the community's other address, 5 Nov 2026; meaning-check due); claude-opus-5-5 (machine draft, names-list S0 merge: two devices, 5 Nov); claude-sonnet-5-5 (machine draft, cold-start N2: Asked near you and the First steps line for a Need, 5 Nov 2026, unreviewed); gemini-3.8-flash-high (machine draft, poll-change-confirm: ask before changing vote, 5 Nov 2026, unreviewed); gemini-3.8-flash-high (machine draft, vouch-presets-apps-fix2: vouch presets and card); claude-sonnet-5-5 (machine draft, words-draft-1106: the voucher and budget app words, 6 Nov 2026, unreviewed); gemini-3.8-flash-high (machine draft, dns-robust-s4 words, 6 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, home-chat-c2: the chat card, 7 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, invite-adds-voucher A2: the names-list boxes on the phone, 8 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, words-draft-1109: the standing-deal, invite, ask-to-join, copy-message and recovery-find app words, 9 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, knock-empty-landing: nobody is waiting to join, and another owner or admin may have answered, 9 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, owner-vouch-unlimited 9 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, words-draft-1109b: the last missing app words, 9 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, invites I2: Revoke and one live invite per entry, 10 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, invites I4: the Vouchers block, the profile button and the invite-out words, 10 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, invites I4 fix round 1: a profile arrival that finds the person already confirmed or already a voucher, 10 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, beans-words-addpost: Beans, not credits, in the deal release words, 11 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, colour themes T3: the Appearance list, 12 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, home D4: Welcome, First steps, the 12-words card and kit question, the notifications line, Reset’s Undo, the tour’s last step, 14 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, no-node-names: the examples name \"riverside\", not one of our communities, and the chat line says \"your community\", 14 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, cash-tick-needs: the Need's own cash words, 14 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, pulse-home r2 14 Nov: the Pulse door, Add to Pulse, Your channels, a quiet week; directed by claude-opus-5-5); claude-opus-5-5 (machine draft, account-retired-words: a retired empty duplicate told so, 14 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, credit bar R4: the credit card, its sheet, the vouching budget, Pay back now and one name for the credit line, directed by claude-opus-5-5, 14 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, credit bar R4 fix round: the two Trust & Tiers lines name a vouch of any size, a credit-line gift and the known floor, 14 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, recovery S2 14 Nov: two new sentences; eleven copied from the web app's catalog, same English); claude-opus-5-5 (machine draft, private contacts C3: the iPhone contacts question, 15 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, xchat X2b: each phone or browser has its own door, and what you write shows only where you wrote it, 15 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, forum F1-F6 + voice V2-V4 words, F12/V5 lane directed by claude-opus-5-5, 15 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, event chat button 16 Nov); claude-opus-5-5 (machine draft, words round 16 Nov: Learn K5 on both apps, This helped, Suggest a fix, Still right, Mark as out of date and the To check comparison; Remove photo in core copied from the apps' catalogs; Helped {n} on the phone copied from the web catalog; directed by claude-opus-5-5, 16 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, DM key change Signal's model S1: key code screen, key-changed notice, verified card, 16 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, addresses S7: the several-addresses words, Make main, Add an address, the scan refusals and the notice to members, 16 Nov 2026, unreviewed); claude-opus-5-5 (addresses S7: the three Home lines copied from the words-guide-today drafts, #3259, 16 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, words-guide-today: the words of the features merged 16 Nov (F9, F11, N1, S4, S6, K8, K9, G1b), 16 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, words-card-labels: the card screens (Show my card, Scan a card, Paste a card link and the rest), the outside and guest chats, forum links and the web forum page, spares, and the server's refusals those screens show; 52 drafted, 9 copied from the same English in another catalog or from the guide's own labels, 17 Nov 2026, unreviewed); claude-opus-5-5 (alerts-long-words, 17 Nov 2026: one joiner of two paragraphs, placeholders only, the same in every language); claude-opus-5-5 (machine draft, alerts-long-words r2, 17 Nov 2026: 'Contacts', a dialog title and the contacts screen's header, unreviewed); claude-opus-5-5 (machine draft, requests-row-visible: the Message requests row's count and its screen-reader words, the sender's line that no notification goes, and the line about a request waiting in another community, 19 Nov 2026, unreviewed; New since you last looked copied from core's catalog); claude-opus-5-5 (machine draft, S0 requests from every community on the phone: \"In {community}\", 19 Nov; meaning-check due); claude-opus-5-5 (machine draft, s1-held-chats: the grey line under a chat held in another community and its screen-reader words, 19 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, ob-home-welcome S5: the WELCOME TO BEANPOOL! tile, its band and First steps' ticks, 21 Nov 2026, unreviewed); claude-opus-5-5 (ob-home-welcome S5 fix round: Safety Backup's \"Nobody can reset them\" line copied from the web app's catalog, same English, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, ob-front-door front door + invite, 21 Nov); claude-opus-5-5 (machine draft, ob-front-door r2: the name screen's own line for an invite put in the name box, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, S7c verified once: the key code screen's three sentences say \"in every community on this phone\", and the list's two refusals, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, ob-s3 trims: Your name and Your photo, fewer words, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, ob-s4 way back: Keep a way back in, its one sentence, the two tiles and Let's go, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-8: the delete screen's line when the vault keeps only the half for a community's admins, 22 Nov 2026, unreviewed); claude-opus-5-5 (small-followups-sweep-8: the forum topic's line for a member who reads a group's section but does not write in it, copied from the server's catalog, same English, 22 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-9: the delete confirmation's vault line says the half kept for a community's admins goes too, 22 Nov 2026, unreviewed); claude-opus-5-5 (learn-webpics-p4-phone, 22 Nov 2026: the Edit's picture list; its line and Keep this photo copied from the web's own machine drafts of the same English, unreviewed); claude-opus-5-5 (machine draft, s6c deals in place: an account changed since a chat was opened, and a listing in another community, 23 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, words-round-23nov: the phone sentences added since 15 Nov that had no draft: Contacts' Switch and its question, Start a new account instead, the computer sign-in's ticked lines and its other-network warning, Open {community} ›, two Couldn't save lines, 23 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-14: the delete screen's line after the vault kept its copies names the half kept for a community's admins beside a sign-in's copy, 23 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-14 r2: the delete screen's lines after the vault kept its copies name Account Protection's Where your account can be brought back from and its Remove, 23 Nov 2026, unreviewed); AGY gemini-4-neon-high (learn-card-map fix round: Photo failed to load copied from the web catalog, same English, 25 Nov 2026); claude-opus-5-5 (machine draft, photo-focus-on-add: Adjust's Next ({n} of {count}) through the photos just added, 28 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-19 r2: the profile photo step's line while Done waits for a photo the member chooses, 30 Nov 2026, unreviewed); copied from the web catalog apps/pwa/words, same sentences (sweep B17 Pulse Delete, 23 Dec)",
+    "draftedBy": "claude-sonnet-5-5 (machine draft, slice S1); claude-opus-5-5 (two sentences, vault words fact check); gemini-3.8-flash-high (machine draft, top-up 16 Oct); claude-opus-5-5 (machine draft, pair-from-camera 16 Oct); claude-opus-5-5 (machine draft, pair-from-camera fix round 1, 16 Oct); claude-opus-5-5 (machine draft, Link a device four digits, 16 Oct); claude-opus-5-5 (machine draft, key paths KEY-04/KEY-07 16 Oct); claude-opus-5-5 (machine draft, global entry P2, 18 Oct); claude-opus-5-5 (machine draft, G1 global words, 18 Oct); gemini-3.8-flash-high (machine draft, S3a top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3b Market top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3c Talk top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3d Settings top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3e-S3g top-up 19 Oct); gemini-3.8-flash-high (machine draft, S3i Ledger top-up 20 Oct); gemini-3.8-flash-high (machine draft, S3h enterprise top-up 20 Oct); gemini-3.8-flash-high (machine draft, S3k key screens top-up 20 Oct); gemini-3.8-flash-high (machine draft, S3j welcome top-up 20 Oct); gemini-3.8-flash-high (machine draft, W1 web top-up 20 Oct); gemini-3.8-flash-high (machine draft, all sweeps 20 Oct); gemini-3.8-flash-high (machine draft, tools & lending top-up 21 Oct); gemini-3.8-flash-high (machine draft, top-up 22 Oct); claude-sonnet-5-5 (machine draft, shop and probes top-up 23 Oct); claude-opus-5-5 (machine draft, front doors S12, 28 Oct); claude-sonnet-5-5 (machine draft, deals S7: My Deals is now Your deals); claude-sonnet-5-5 (machine draft, held-in-trust words 30 Oct: the old escrow sentences' drafts carried to the new held-in-trust sentences; meaning-check due); claude-opus-5-5 (machine draft, held-in-trust cancel labels from the existing \"…Refund Backers?\" draft, 30 Oct); claude-sonnet-5-5 (machine draft, market fill from elsewhere, 30 Oct); claude-opus-5-5 (machine draft, the assistant approval line: an owner's assistant takes a backup and posts with no approval, #2629, 30 Oct; meaning-check due); gemini-3.8-flash-high (machine draft, crowdfund cancel words name closed-account case, 30 Oct); claude-opus-5-5 (machine draft, #2626 bring-back words: RK- or BB-, 31 Oct); claude-opus-5-5 (machine draft, removal S4 second-pause line, 30 Oct); claude-opus-5-5 (machine draft, vault VR5 community list in the copy, 31 Oct; meaning-check due); claude-opus-5-5 (machine draft, vault VR5 fix round 1: the tick says it is for the next copy, the restore field names what it holds, 31 Oct; meaning-check due); claude-sonnet-5-5 (machine draft, vault VR4 shared placement, 1 Nov; meaning-check due); claude-opus-5-5 (machine draft, vault VR4 removed member, 1 Nov; meaning-check due); claude-opus-5-5 (machine draft, removal S6 small-community lines: the 3-Yes floor and an owner deciding when too few can vote, 31 Oct); claude-opus-5-5 (machine draft, removal S6: the owner's lines without their reason, cut from that day's drafts, 31 Oct); claude-opus-5-5 (machine draft, removal S6 fix round: once enough can vote, too few with the case hidden, a removal a reinstatement cancelled, 1 Nov); claude-opus-5-5 (machine draft, removal S6 fix round 2: a second pause after the Yes floor, a removal falls 7 days after the close, 1 Nov); claude-opus-5-5 (machine draft, vault VR4 review: a half this phone can't place yet, 1 Nov; meaning-check due); claude-opus-5-5 (machine draft, Lounge L7 bring my listings, 1 Nov); claude-opus-5-5 (machine draft, bring listings fix round: a Need waits for an Offer, 1 Nov); claude-opus-5-5 (machine draft, map bubble list, 2 Nov); claude-opus-5-5 (machine draft, GD: the door on a copy); claude-opus-5-5 (machine draft, home-layout L2 Arrange 3 Nov); claude-opus-5-5 (machine draft, balance rule S2, 2 Nov); claude-sonnet-5-5 (machine draft, market order S1: the Newest within line, 3 Nov); claude-sonnet-5-5 (machine draft, front doors S10, 4 Nov); claude-opus-5-5 (machine draft, DNS robustness S3 fallback card, 4 Nov); claude-sonnet-5-5 (machine draft, words-draft-f: the missing app words, 4 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, words-draft-final: the last missing app words, 4 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, open-door-web-2563: refusals naming another community, 4 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, the host's box on the event page: one label, 4 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, names list S0b: a copy saved under the community's other address, 5 Nov 2026; meaning-check due); claude-opus-5-5 (machine draft, names-list S0 merge: two devices, 5 Nov); claude-sonnet-5-5 (machine draft, cold-start N2: Asked near you and the First steps line for a Need, 5 Nov 2026, unreviewed); gemini-3.8-flash-high (machine draft, poll-change-confirm: ask before changing vote, 5 Nov 2026, unreviewed); gemini-3.8-flash-high (machine draft, vouch-presets-apps-fix2: vouch presets and card); claude-sonnet-5-5 (machine draft, words-draft-1106: the voucher and budget app words, 6 Nov 2026, unreviewed); gemini-3.8-flash-high (machine draft, dns-robust-s4 words, 6 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, home-chat-c2: the chat card, 7 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, invite-adds-voucher A2: the names-list boxes on the phone, 8 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, words-draft-1109: the standing-deal, invite, ask-to-join, copy-message and recovery-find app words, 9 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, knock-empty-landing: nobody is waiting to join, and another owner or admin may have answered, 9 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, owner-vouch-unlimited 9 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, words-draft-1109b: the last missing app words, 9 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, invites I2: Revoke and one live invite per entry, 10 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, invites I4: the Vouchers block, the profile button and the invite-out words, 10 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, invites I4 fix round 1: a profile arrival that finds the person already confirmed or already a voucher, 10 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, beans-words-addpost: Beans, not credits, in the deal release words, 11 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, colour themes T3: the Appearance list, 12 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, home D4: Welcome, First steps, the 12-words card and kit question, the notifications line, Reset’s Undo, the tour’s last step, 14 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, no-node-names: the examples name \"riverside\", not one of our communities, and the chat line says \"your community\", 14 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, cash-tick-needs: the Need's own cash words, 14 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, pulse-home r2 14 Nov: the Pulse door, Add to Pulse, Your channels, a quiet week; directed by claude-opus-5-5); claude-opus-5-5 (machine draft, account-retired-words: a retired empty duplicate told so, 14 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, credit bar R4: the credit card, its sheet, the vouching budget, Pay back now and one name for the credit line, directed by claude-opus-5-5, 14 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, credit bar R4 fix round: the two Trust & Tiers lines name a vouch of any size, a credit-line gift and the known floor, 14 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, recovery S2 14 Nov: two new sentences; eleven copied from the web app's catalog, same English); claude-opus-5-5 (machine draft, private contacts C3: the iPhone contacts question, 15 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, xchat X2b: each phone or browser has its own door, and what you write shows only where you wrote it, 15 Nov 2026, unreviewed); claude-sonnet-5-5 (machine draft, forum F1-F6 + voice V2-V4 words, F12/V5 lane directed by claude-opus-5-5, 15 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, event chat button 16 Nov); claude-opus-5-5 (machine draft, words round 16 Nov: Learn K5 on both apps, This helped, Suggest a fix, Still right, Mark as out of date and the To check comparison; Remove photo in core copied from the apps' catalogs; Helped {n} on the phone copied from the web catalog; directed by claude-opus-5-5, 16 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, DM key change Signal's model S1: key code screen, key-changed notice, verified card, 16 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, addresses S7: the several-addresses words, Make main, Add an address, the scan refusals and the notice to members, 16 Nov 2026, unreviewed); claude-opus-5-5 (addresses S7: the three Home lines copied from the words-guide-today drafts, #3259, 16 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, words-guide-today: the words of the features merged 16 Nov (F9, F11, N1, S4, S6, K8, K9, G1b), 16 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, words-card-labels: the card screens (Show my card, Scan a card, Paste a card link and the rest), the outside and guest chats, forum links and the web forum page, spares, and the server's refusals those screens show; 52 drafted, 9 copied from the same English in another catalog or from the guide's own labels, 17 Nov 2026, unreviewed); claude-opus-5-5 (alerts-long-words, 17 Nov 2026: one joiner of two paragraphs, placeholders only, the same in every language); claude-opus-5-5 (machine draft, alerts-long-words r2, 17 Nov 2026: 'Contacts', a dialog title and the contacts screen's header, unreviewed); claude-opus-5-5 (machine draft, requests-row-visible: the Message requests row's count and its screen-reader words, the sender's line that no notification goes, and the line about a request waiting in another community, 19 Nov 2026, unreviewed; New since you last looked copied from core's catalog); claude-opus-5-5 (machine draft, S0 requests from every community on the phone: \"In {community}\", 19 Nov; meaning-check due); claude-opus-5-5 (machine draft, s1-held-chats: the grey line under a chat held in another community and its screen-reader words, 19 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, ob-home-welcome S5: the WELCOME TO BEANPOOL! tile, its band and First steps' ticks, 21 Nov 2026, unreviewed); claude-opus-5-5 (ob-home-welcome S5 fix round: Safety Backup's \"Nobody can reset them\" line copied from the web app's catalog, same English, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, ob-front-door front door + invite, 21 Nov); claude-opus-5-5 (machine draft, ob-front-door r2: the name screen's own line for an invite put in the name box, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, S7c verified once: the key code screen's three sentences say \"in every community on this phone\", and the list's two refusals, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, ob-s3 trims: Your name and Your photo, fewer words, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, ob-s4 way back: Keep a way back in, its one sentence, the two tiles and Let's go, 21 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-8: the delete screen's line when the vault keeps only the half for a community's admins, 22 Nov 2026, unreviewed); claude-opus-5-5 (small-followups-sweep-8: the forum topic's line for a member who reads a group's section but does not write in it, copied from the server's catalog, same English, 22 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-9: the delete confirmation's vault line says the half kept for a community's admins goes too, 22 Nov 2026, unreviewed); claude-opus-5-5 (learn-webpics-p4-phone, 22 Nov 2026: the Edit's picture list; its line and Keep this photo copied from the web's own machine drafts of the same English, unreviewed); claude-opus-5-5 (machine draft, s6c deals in place: an account changed since a chat was opened, and a listing in another community, 23 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, words-round-23nov: the phone sentences added since 15 Nov that had no draft: Contacts' Switch and its question, Start a new account instead, the computer sign-in's ticked lines and its other-network warning, Open {community} ›, two Couldn't save lines, 23 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-14: the delete screen's line after the vault kept its copies names the half kept for a community's admins beside a sign-in's copy, 23 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-14 r2: the delete screen's lines after the vault kept its copies name Account Protection's Where your account can be brought back from and its Remove, 23 Nov 2026, unreviewed); AGY gemini-4-neon-high (learn-card-map fix round: Photo failed to load copied from the web catalog, same English, 25 Nov 2026); claude-opus-5-5 (machine draft, photo-focus-on-add: Adjust's Next ({n} of {count}) through the photos just added, 28 Nov 2026, unreviewed); claude-opus-5-5 (machine draft, small-followups-sweep-19 r2: the profile photo step's line while Done waits for a photo the member chooses, 30 Nov 2026, unreviewed); copied from the web catalog apps/pwa/words, same sentences (sweep B17 Pulse Delete, 23 Dec); gemini-4-hydrogen-high (machine draft, sweep round 25 Dec)",
     "review": "machine",
     "reviewed": false,
-    "updated": "2026-11-23",
+    "updated": "2026-12-25",
     "note": "Machine draft: no native speaker has checked it yet; the app labels it in Settings. Keys are the English sentences; a key that is missing shows the English.",
     "glossary": {
       "Beans": "kacang",
@@ -6908,5 +6908,251 @@
   "Delete this post?": "Hapus postingan ini?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" akan dihapus secara permanen dari The Pulse.",
   "Delete permanently": "Hapus permanen",
-  "Could not delete that item.": "Tidak dapat menghapus item tersebut."
+  "Could not delete that item.": "Tidak dapat menghapus item tersebut.",
+  "Kept on this phone only. Your community keeps no copy.": "Hanya disimpan di ponsel ini. Komunitasmu tidak menyimpan salinan.",
+  "Import contacts": "Impor kontak",
+  "Bring your contacts with you.": "Bawa kontakmu bersamamu.",
+  "A private list only you can open, on any phone.": "Daftar pribadi yang hanya bisa kamu buka, di ponsel mana pun.",
+  "About your private contacts": "Tentang kontak pribadimu",
+  "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
+    "other": "Kontakmu kembali: {n} orang."
+  },
+  "Recognised by the community for the value you bring. A level is recognition only: it gives no credit.": "Diakui oleh komunitas atas nilai yang kamu berikan. Level hanyalah pengakuan: tidak memberi kredit.",
+  "Recognised as a community Resident": "Diakui sebagai Warga komunitas",
+  "A trusted trader with a broad circle of partners, recognised by the community. A level is recognition only: it gives no credit.": "Pelaku transaksi tepercaya dengan lingkaran mitra yang luas, diakui oleh komunitas. Level hanyalah pengakuan: tidak memberi kredit.",
+  "A pillar of the commons, with the community's highest recognition. A level is recognition only: it gives no credit.": "Pilar sarana bersama, dengan pengakuan tertinggi dari komunitas. Level hanyalah pengakuan: tidak memberi kredit.",
+  "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
+    "other": "Level {level} dari {levels} · batas kredit {n} Kacang"
+  },
+  "Your credit line": "Batas kredit Anda",
+  "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Level adalah lencana penghargaan — tidak membatasi tindakan apa pun dan tidak memberi kredit. Pengiriman langsung memerlukan saldo positif dan satu transaksi selesai. Batas kreditmu adalah apa yang diberikan oleh transaksimu dan komunitasmu.",
+  "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Level adalah lencana penghargaan — tidak membatasi tindakan apa pun dan tidak memberi kredit. Siapa saja bisa mengundang. Pengiriman langsung memerlukan saldo positif dan satu transaksi selesai. Batas kreditmu adalah apa yang diberikan oleh transaksimu dan komunitasmu.",
+  "{n} person|{n} people": {
+    "other": "{n} orang"
+  },
+  "{n} invite|{n} invites": {
+    "other": "{n} undangan"
+  },
+  "Budget history": "Riwayat anggaran",
+  "No budget history yet.": "Belum ada riwayat anggaran.",
+  "Ask for more": "Minta lebih banyak",
+  "To get a bigger vouching budget, ask an owner of this community.": "Untuk mendapatkan anggaran jaminan yang lebih besar, tanyakan kepada pemilik komunitas ini.",
+  "/Yr\u0004price per year": "/Thn",
+  "/kg\u0004price per kilo": "/kg",
+  "Your deals": "Kesepakatan Anda",
+  "Could not add the bill": "Tidak bisa menambahkan tagihan",
+  "Show credit": "Tampilkan kredit",
+  "Give credit to people already here ›": "Beri kredit ke orang yang sudah ada di sini ›",
+  "How it works": "Cara kerja",
+  "How it works feed, {n} item|How it works feed, {n} items": {
+    "other": "Feed cara kerja, {n} item"
+  },
+  "How it works feed": "Feed cara kerja",
+  "No videos here yet": "Belum ada video di sini",
+  "Short videos on how BeanPool works will appear here.": "Video singkat tentang cara kerja BeanPool akan muncul di sini.",
+  "Short videos on how BeanPool works": "Video singkat tentang cara kerja BeanPool",
+  "Couldn't load your notification settings. Check your connection and try again.": "Tidak bisa memuat pengaturan notifikasimu. Periksa koneksimu dan coba lagi.",
+  "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "Menghapus kunci privat dan basis data lokal dari ponsel ini. Akun dan postinganmu tetap aktif di node komunitas.",
+  "Couldn’t load your blocked members from your community. Try again.": "Tidak dapat memuat anggota yang diblokir dari komunitasmu. Coba lagi.",
+  "That isn't an address card, or it was changed after it was made.": "Itu bukan kartu alamat, atau kartunya diubah setelah dibuat.",
+  "This community doesn't take messages from other communities.": "Komunitas ini tidak menerima pesan dari komunitas lain.",
+  "{name} · {community}": "{name} · {community}",
+  "Read the card": "Baca kartunya",
+  "{n} new notification|{n} new notifications": {
+    "other": "{n} notifikasi baru"
+  },
+  "Wait for the last message to go.": "Tunggu pesan terakhir terkirim.",
+  "Sending the voice message is taking too long — please try again.": "Pengiriman pesan suara terlalu lama — coba lagi.",
+  "Could not send the voice message.": "Tidak bisa mengirim pesan suara.",
+  "Voice message: shown when you accept": "Pesan suara: tampil setelah kamu menerima",
+  "{n} Bean a day|{n} Beans a day": {
+    "other": "{n} Kacang per hari"
+  },
+  "{n} Bean a week|{n} Beans a week": {
+    "other": "{n} Kacang per minggu"
+  },
+  "{n} Bean a month|{n} Beans a month": {
+    "other": "{n} Kacang per bulan"
+  },
+  "{n} Bean a year|{n} Beans a year": {
+    "other": "{n} Kacang per tahun"
+  },
+  "{n} Bean a kilo|{n} Beans a kilo": {
+    "other": "{n} Kacang per kilo"
+  },
+  "The contacts list on this phone can't be opened.": "Daftar kontak di ponsel ini tidak bisa dibuka.",
+  "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "Daftar kontak ini disimpan oleh BeanPool versi lebih baru. Perbarui BeanPool untuk membukanya.",
+  "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "Kesampingkan saja, dan BeanPool akan memulihkan salinan yang disimpan komunitasmu. Jika tidak ada yang menyimpannya, kamu memulai daftar baru.",
+  "Set it aside": "Kesampingkan",
+  "Choose who to bring": "Pilih siapa yang akan dibawa",
+  "Add a contact": "Tambah kontak",
+  "Numbers": "Nomor",
+  "Emails": "Email",
+  "Note": "Catatan",
+  "On BeanPool": "Di BeanPool",
+  "Remove from contacts": "Hapus dari kontak",
+  "Remove {name} from your contacts? Nobody is told. Your chats, and your friendship in {community} if you have one, stay as they are.": "Hapus {name} dari kontakmu? Tidak ada yang diberi tahu. Obrolanmu, dan pertemananmu di {community} jika ada, tetap seperti semula.",
+  "Save a copy as a file (.vcf)": "Simpan salinan sebagai file (.vcf)",
+  "This file is not locked. Anyone who has it can read it. Keep it somewhere safe.": "File ini tidak terkunci. Siapa pun yang memilikinya bisa membacanya. Simpan di tempat yang aman.",
+  "Not on BeanPool yet": "Belum di BeanPool",
+  "Blocked": "Diblokir",
+  "Private to you. Locked with your account's key.": "Pribadi untukmu. Dikunci dengan kunci akunmu.",
+  "＋ Add": "＋ Tambah",
+  "Import": "Impor",
+  "More": "Lainnya",
+  "Remove everyone": "Hapus semua",
+  "Remove your {n} contact from every device and every community's copy? You can't undo this. Save a copy as a file first if you might want them.|Remove all {n} contacts from every device and every community's copy? You can't undo this. Save a copy as a file first if you might want them.": {
+    "other": "Hapus semua {n} kontak dari setiap perangkat dan salinan di setiap komunitas? Tindakan ini tidak bisa dibatalkan. Simpan salinan sebagai file lebih dulu jika kamu mungkin membutuhkannya nanti."
+  },
+  "Save a file": "Simpan file",
+  "How this is kept": "Cara penyimpanan",
+  "No contacts yet. Import them from this phone or a contacts file, or add someone by hand.": "Belum ada kontak. Impor dari ponsel ini atau file kontak, atau tambahkan seseorang secara manual.",
+  "Search your contacts": "Cari kontakmu",
+  "Nobody in your contacts matches that.": "Tidak ada di kontakmu yang cocok dengan itu.",
+  "Phone number": "Nomor telepon",
+  "Type a name, a number or an email.": "Ketik nama, nomor, atau email.",
+  "You can keep up to {max} contacts.": "Kamu bisa menyimpan hingga {max} kontak.",
+  "/yr\u0004price per year": "/thn",
+  "Example Valley": "Lembah Contoh",
+  "Couldn't load Learn. Check your connection and try again.": "Tidak bisa memuat Belajar. Periksa koneksimu dan coba lagi.",
+  "See all {n} in {topic}": "Lihat semua {n} di {topic}",
+  "{amount} Beans": "{amount} kacang",
+  "Vouchers": "Penjamin",
+  "No limit": "Tanpa batas",
+  "Choose what the card shows": "Pilih tampilan kartu",
+  "Tap a photo to choose what its card shows.": "Ketuk foto untuk memilih tampilan kartunya.",
+  "/ Yr\u0004price per year": "/ Thn",
+  "/ kg\u0004price per kilo": "/ kg",
+  "👥 Your contacts": "👥 Kontakmu",
+  "👥 Import contacts": "👥 Impor kontak",
+  "Chats between two people are end-to-end encrypted.": "Obrolan antara dua orang terenkripsi ujung ke ujung.",
+  "A code to sign a computer in": "Kode untuk masuk di komputer",
+  "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Kode itu memasukkan komputer ke Pengaturan komunitasmu. Untuk pemilik, admin, dan moderator: buka Pengaturan → Kelola komunitas ini dari komputer (Moderasi, untuk moderator) lalu pindai di sana.",
+  "Open Manage from a computer": "Buka Kelola dari komputer",
+  "1.5% fee: Helper receives {amount} Beans.": "Biaya 1.5%: Penolong menerima {amount} Kacang.",
+  "{n} partner|{n} partners": {
+    "other": "{n} mitra"
+  },
+  "{n} unique partner|{n} unique partners": {
+    "other": "{n} mitra berbeda"
+  },
+  "Open Link a device": "Buka Tautkan perangkat",
+  "yearly\u0004price type": "tahunan",
+  "per kilo\u0004price type": "per kilo",
+  "Your invite is ready. Tap the same button again to send it.": "Undanganmu sudah siap. Ketuk tombol yang sama lagi untuk mengirimnya.",
+  "The invite was not made.": "Undangan tidak dibuat.",
+  "Couldn't read your phone's contacts. Try again.": "Tidak bisa membaca kontak ponselmu. Coba lagi.",
+  "Couldn't read that file. Try again.": "Tidak bisa membaca file itu. Coba lagi.",
+  "Android phone": "Ponsel Android",
+  "1. Open the Contacts app. 2. Look for **Export**: it is often under Organise, under Manage contacts, or in the ⋮ menu. 3. Save the file. It ends in .vcf.": "1. Buka aplikasi Kontak. 2. Cari **Ekspor**: biasanya ada di bawah Atur, Kelola kontak, atau di menu ⋮. 3. Simpan filenya. Berakhiran .vcf.",
+  "iPhone": "iPhone",
+  "1. Open Contacts and tap **Lists**. 2. Press and hold **All Contacts**, then tap **Export**. 3. Save it to Files. It ends in .vcf.": "1. Buka Kontak lalu ketuk **Daftar**. 2. Tekan dan tahan **Semua Kontak**, lalu ketuk **Ekspor**. 3. Simpan ke File. Berakhiran .vcf.",
+  "Google Contacts on a computer": "Google Kontak di komputer",
+  "1. Open contacts.google.com. 2. Click **Export**. 3. Choose **vCard** and click Export.": "1. Buka contacts.google.com. 2. Klik **Ekspor**. 3. Pilih **vCard** lalu klik Ekspor.",
+  "Choose where your contacts are. WhatsApp uses your phone's contacts, so this brings those too.": "Pilih di mana kontakmu berada. WhatsApp memakai kontak ponselmu, jadi ini juga membawanya.",
+  "No problem. BeanPool can't see your phone's contacts. You can pick a contacts file instead, or add people by hand.": "Tidak masalah. BeanPool tidak bisa melihat kontak ponselmu. Kamu bisa memilih file kontak saja, atau menambahkan orang secara manual.",
+  "Pick a file": "Pilih file",
+  "Your phone is set not to let BeanPool see contacts. To change it, open your phone's Settings, then BeanPool, then Contacts.": "Ponselmu diatur agar BeanPool tidak melihat kontak. Untuk mengubahnya, buka Pengaturan ponselmu, lalu BeanPool, lalu Kontak.",
+  "Pick a file instead": "Pilih file saja",
+  "From this phone's contacts": "Dari kontak ponsel ini",
+  "BeanPool asks your phone for permission now, reads names, numbers and emails, and shows them to you first.": "BeanPool meminta izin ponselmu sekarang, membaca nama, nomor, dan email, lalu menunjukkannya kepadamu terlebih dahulu.",
+  "Contacts you saved only inside WhatsApp aren't in your phone's contacts. Save them to your phone in WhatsApp first.": "Kontak yang hanya kamu simpan di dalam WhatsApp tidak ada di kontak ponselmu. Simpan ke ponselmu di WhatsApp lebih dulu.",
+  "From a contacts file (.vcf)": "Dari file kontak (.vcf)",
+  "No permission needed. Pick a file you exported or were sent.": "Tidak perlu izin. Pilih file yang kamu ekspor atau dikirimkan kepadamu.",
+  "Type one in": "Ketik satu per satu",
+  "Add a person by hand.": "Tambahkan seseorang secara manual.",
+  "How do I export a contacts file? ›": "Bagaimana cara mengekspor file kontak? ›",
+  "Found {n} contact. Nothing has left your phone yet.|Found {n} contacts. Nothing has left your phone yet.": {
+    "other": "Ditemukan {n} kontak. Belum ada yang keluar dari ponselmu."
+  },
+  "The file ended part way through a contact. That one was left out.": "File berakhir di tengah data satu kontak. Kontak itu dilewati.",
+  "Only the first {max} were read: {n} more is in the file.|Only the first {max} were read: {n} more are in the file.": {
+    "other": "Hanya {max} pertama yang dibaca: masih ada {n} lagi di dalam file."
+  },
+  "Search the contacts found": "Cari kontak yang ditemukan",
+  "{n} ticked|{n} ticked": {
+    "other": "{n} dipilih"
+  },
+  "Untick all": "Hapus semua pilihan",
+  "Tick all": "Pilih semua",
+  "(already in your list)": "(sudah ada di daftarmu)",
+  "(no number or email)": "(tanpa nomor atau email)",
+  "You can keep up to {max} contacts. Untick {n} to continue.|You can keep up to {max} contacts. Untick {n} to continue.": {
+    "other": "Kamu bisa menyimpan hingga {max} kontak. Hapus centang {n} untuk melanjutkan."
+  },
+  "Import {n} contact|Import {n} contacts": {
+    "other": "Impor {n} kontak"
+  },
+  "{n} contact added. It's locked with your key and will be kept at: {places}.|{n} contacts added. They're locked with your key and will be kept at: {places}.": {
+    "other": "{n} kontak ditambahkan. Dikunci dengan kuncimu dan akan disimpan di: {places}."
+  },
+  "{n} contact added.|{n} contacts added.": {
+    "other": "{n} kontak ditambahkan."
+  },
+  "Kept on this phone only. Save a copy as a file to keep it safe.": "Hanya disimpan di ponsel ini. Simpan salinan sebagai file agar tetap aman.",
+  "BeanPool read your phone's contacts once, just now. It doesn't watch them. To bring new ones later, tap Import again.": "BeanPool baru saja membaca kontak ponselmu satu kali. Aplikasi ini tidak memantaunya terus-menerus. Untuk membawa kontak baru nanti, ketuk Impor lagi.",
+  "A contacts list that is yours. Sign in on any phone or browser and it's there, in every community you belong to.": "Daftar kontak milikmu sendiri. Masuk di ponsel atau browser mana saja dan daftarnya ada di sana, di setiap komunitas yang kamu ikuti.",
+  "It is locked on this device with your account's key, the one your 12 words make. Only you can open it. Each of your communities keeps a locked copy for you. The people who run those servers can't read it.": "Daftar ini dikunci di perangkat ini dengan kunci akunmu, yang dibuat oleh 12 katamu. Hanya kamu yang bisa membukanya. Setiap komunitasmu menyimpan salinan terkunci untukmu. Pengelola server tersebut tidak bisa membacanya.",
+  "Nobody is told they are in your list. BeanPool never matches phone numbers.": "Tidak ada yang diberi tahu bahwa mereka ada di daftarmu. BeanPool tidak pernah mencocokkan nomor telepon.",
+  "Chats between two people and group chats are end-to-end encrypted, always: there is nothing to turn on. Event chats and enterprise chats are not: the community's server can read those.": "Obrolan dua orang dan obrolan grup selalu terenkripsi ujung ke ujung: tidak ada yang perlu dinyalakan. Obrolan acara dan obrolan usaha tidak: server komunitas bisa membacanya.",
+  "It's optional. Nothing is taken from your phone unless you choose it here.": "Ini opsional. Tidak ada yang diambil dari ponselmu kecuali kamu memilihnya di sini.",
+  "Your private contacts": "Kontak pribadimu",
+  "Credit": "Kredit",
+  "{n} live Offer|{n} live Offers": {
+    "other": "{n} Penawaran aktif"
+  },
+  "You vouched {amount}": "Kamu menjamin {amount}",
+  "No credit yet": "Belum ada kredit",
+  "Has Offers": "Punya Penawaran",
+  "My people": "Orang-orangku",
+  "Connect to your community to see credit lines.": "Hubungkan ke komunitasmu untuk melihat batas kredit.",
+  "Credit lines could not be read just now. Try again in a moment.": "Batas kredit belum bisa dibaca saat ini. Coba lagi sebentar lagi.",
+  "Nobody to show here.": "Tidak ada yang ditampilkan di sini.",
+  "Hide why": "Sembunyikan alasan",
+  "Show why": "Tampilkan alasan",
+  "Owner · no limit": "Pemilik · tanpa batas",
+  "Voucher · {left} of {level} left": "Penjamin · sisa {left} dari {level}",
+  "Nothing left to vouch with": "Tidak ada sisa untuk menjamin",
+  "Running low": "Hampir habis",
+  "Asked for more on {day}": "Meminta tambahan pada {day}",
+  "Give credit to {name}": "Beri kredit ke {name}",
+  "Give credit": "Beri kredit",
+  "{name}’s budget is {level} now: {left} left to vouch with.": "Anggaran {name} sekarang {level}: tersisa {left} untuk menjamin.",
+  "Their card ›": "Kartunya ›",
+  "Executed successfully": "Berhasil dijalankan",
+  "Subject does not exist or was pruned": "Subjek tidak ada atau sudah dibersihkan",
+  "{time} your time": "{time} waktu setempatmu",
+  "Server update needed": "Pembaruan server diperlukan",
+  "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Server komunitas ini menjalankan BeanPool {version}. Aplikasi ini memerlukan {minimum} atau yang lebih baru. Operatornya harus memperbaruinya.",
+  "Their credit line is now {line}.": "Batas kredit mereka sekarang {line}.",
+  "Raised the known floor for @{name} to {amount} Beans.": "Batas bawah yang dikenal untuk @{name} dinaikkan menjadi {amount} Kacang.",
+  "Connect to your community to give credit.": "Hubungkan ke komunitasmu untuk memberi kredit.",
+  "Give @{name} credit": "Beri kredit ke @{name}",
+  "We couldn’t read your vouch budget just now.": "Kami tidak bisa membaca anggaran jaminanmu saat ini.",
+  "Adds the known floor: {amount} Beans": "Menambahkan batas bawah yang dikenal: {amount} Kacang",
+  "Confirm @{name} as known ›": "Konfirmasi @{name} sebagai dikenal ›",
+  "Raise their known floor": "Naikkan batas bawah yang dikenal",
+  "Lower the amount": "Kurangi jumlah",
+  "Raise the amount": "Tambah jumlah",
+  "Raise to {amount}": "Naikkan ke {amount}",
+  "Credit you give can’t be taken back.": "Kredit yang kamu berikan tidak bisa ditarik kembali.",
+  "🎤 Voice message": "🎤 Pesan suara",
+  "Couldn’t load this list. Check your connection and try again.": "Tidak dapat memuat daftar ini. Periksa koneksimu dan coba lagi.",
+  "Nobody yet.": "Belum ada.",
+  "Listing type stays as posted. To switch between Offer and Need, create a new post.": "Jenis postingan tetap seperti saat dipasang. Untuk beralih antara Penawaran dan Permintaan, buat postingan baru.",
+  "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "Postingan ini punya kesepakatan yang sedang berjalan, jadi harganya tidak dapat diubah sampai kesepakatan itu selesai. Untuk mengubah harga, batalkan atau tolak kesepakatan itu terlebih dahulu.",
+  "Lendable offers stay active for repeat loans.": "Penawaran yang dapat dipinjamkan tetap aktif untuk peminjaman berulang.",
+  "Who can see it stays as it is.": "Siapa yang bisa melihatnya tetap sama.",
+  "Notifications": "Notifikasi",
+  "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "Seret atau ketuk bagian foto yang ingin dipertahankan. Foto utuh tetap tampil saat seseorang membuka postingan.",
+  "Photo with the card frame over it": "Foto dengan bingkai kartu di atasnya",
+  "Drag or tap to move the frame": "Seret atau ketuk untuk memindahkan bingkai",
+  "On the card": "Di kartu",
+  "All Items": "Semua Barang",
+  "This item": "Item ini",
+  "Untitled": "Tanpa judul",
+  "Tags used here": "Tag yang dipakai di sini",
+  "Used on {n} listing|Used on {n} listings": {
+    "other": "Dipakai pada {n} postingan"
+  }
 }

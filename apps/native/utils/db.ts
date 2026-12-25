@@ -3325,6 +3325,31 @@ async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl
     }
 }
 
+/**
+ * The node's latest 20 transactions for this member, read now and handed back as the node sent them: a payment held after
+ * its answer was lost looks for itself here (utils/payment-hold.ts). Only rows the node gave count as a read: null when it
+ * gave no answer, a gateway answered in its place, or it refused. The copy is not touched (the Wallet's own read keeps it).
+ */
+export async function readNodeTransactions(pubkey: string): Promise<unknown[] | null> {
+    const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+    if (!anchorUrl) return null;
+    try {
+        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: TRANSACTIONS_READ_DEADLINE_MS });
+        if (!res.ok) return null;
+        const rows = await res.json();
+        return Array.isArray(rows) ? rows : null;
+    } catch {
+        return null;
+    }
+}
+
+/** The ids of the rows this member sent that the phone's copy holds: taken at a payment's press, none of them is that payment. */
+export async function sentTransactionIds(pubkey: string): Promise<string[]> {
+    const database = await getDb();
+    const rows = await database.getAllAsync<{ id: unknown }>('SELECT id FROM transactions WHERE from_pubkey = ?', [pubkey]);
+    return rows.map((r) => r.id).filter((id): id is string => typeof id === 'string');
+}
+
 /** The member's transactions as this phone's copy holds them, newest first, at most 50, each in the Ledger's shape. */
 async function readTransactionsCopy(database: SQLite.SQLiteDatabase, pubkey: string) {
     const rows = await database.getAllAsync<any>(`
@@ -11585,7 +11610,10 @@ export async function getMemberRatings(publicKey: string): Promise<MemberRatings
     }
     
     try {
-        const res = await signedGet(`/api/ratings/${publicKey}`);
+        // The trust profile's deadline (SIGNED_REQUEST_DEADLINE_MS, 12 s), not the 60 s backstop: on a network that never
+        // answers, the profile's ratings card ends when its "Couldn't reach your community" line comes, not up to 45 s later
+        // without a word (walk of 26 Dec, "Also seen" 1). A read that gives up falls back to the copy, as any failure does.
+        const res = await signedGet(`/api/ratings/${publicKey}`, { deadlineMs: SIGNED_REQUEST_DEADLINE_MS });
         if (!res.ok) {
             throw new Error(`Failed to fetch ratings: ${res.statusText}`);
         }

@@ -92,6 +92,10 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     const [nobodyHere, setNobodyHere] = useState(false);
     const [tries, setTries] = useState(0);
     const anyFailed = !loading && Object.values(failed).some(Boolean);
+    // Someone is known to be behind this key: yourself, or the node's answer for it. Until then nothing person-shaped is
+    // offered, no tick, no Message, "+ Add friend", Report or Block (the phone's twin, walk of 26 Dec "Also seen" 3: a
+    // random key read offline offered Message and "+ Add friend" under "Couldn't reach your community").
+    const keyKnown = isSelf || !!profile;
 
     const [balanceInfo, setBalanceInfo] = useState<BalanceInfo | null>(null);
     const [given, setGiven] = useState<Rating[]>([]);
@@ -375,6 +379,8 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     >
                         {t('✏️ Edit')}
                     </button>
+                ) : !keyKnown ? (
+                    <div className="shrink-0 min-w-[48px]" />
                 ) : (
                     <div className="shrink-0 flex items-center gap-1.5">
                         <button
@@ -435,7 +441,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     <div className="text-2xl font-black text-nature-900 dark:text-white flex items-center gap-2">
                         {profile?.callsign || (loading ? t('Loading...') : t('Member'))}
                         {/* No tick for a key the node holds nobody for (its own "Member not found"): never a believable member. */}
-                        {!nobodyHere && <span className="text-emerald-500">✓</span>}
+                        {!nobodyHere && keyKnown && <span className="text-emerald-500">✓</span>}
                     </div>
                     {notHere && !loading && (
                         <p data-testid="profile-not-here" className="mt-2 mb-0 text-sm font-semibold text-nature-700 dark:text-nature-300 text-center break-words">{notHere}</p>
@@ -463,7 +469,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     )}
 
                     {/* Nobody to write to or befriend where the node holds nobody for this key (walk of 25 Dec, row D: the phone's twin). */}
-                    {!isSelf && !nobodyHere && (
+                    {!isSelf && !nobodyHere && keyKnown && (
                         isBlocked ? (
                             <div className="mt-4 px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs font-bold flex flex-wrap items-center gap-2 break-words">
                                 <span>🚫</span> <span className="min-w-0 flex-1 break-words">{t('You have blocked this member. Messaging is disabled.')}</span>

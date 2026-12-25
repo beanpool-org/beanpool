@@ -10,7 +10,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { StatusBar } from 'expo-status-bar';
 import {
     getTreasuryDetail, getBalance, createConversationApi, treasuryPledge, reportAbuse, requestToJoinEnterprise,
-    getEnterpriseThread, postEnterpriseThreadMessage, getEnterpriseLedger, type EnterpriseLedgerResponse
+    getEnterpriseThread, postEnterpriseThreadMessage, getEnterpriseLedger, readNodeTransactions, sentTransactionIds, type EnterpriseLedgerResponse
 } from '../utils/db';
 import { changeEnterpriseShop } from '../utils/shop';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -30,7 +30,9 @@ import { reportedAlertBody } from '../utils/reportReasons';
 import { blockUser, isUserBlocked } from '../utils/blocklist';
 import { pledgeClosedLine, pledgeReturnLine } from '../utils/enterprise-pledge';
 import { useTheme, useStyles } from './ThemeContext';
-import { paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
+import { paymentAnswerLost, paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
+import { PaymentHeld } from '../components/PaymentHeld';
+import { HOLD_WORDS, transferInRows, usePaymentHold } from '../utils/payment-hold';
 import { sampleTreasuryDetail, sampleEnterpriseLedger } from '../components/showcase/sample-screens';
 import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../components/showcase/LocalCommunityMark';
 import { useReaderFeatures } from '../utils/use-reader-features';
@@ -80,6 +82,10 @@ export default function TreasuryDetailScreen() {
     const [pledgeAmount, setPledgeAmount] = useState('');
     const [pledgeMemo, setPledgeMemo] = useState('');
     const [pledging, setPledging] = useState(false);
+    // A pledge whose answer was lost (utils/payment-hold.ts): the amount stays, and Pledge stays off until the node's Ledger
+    // has been read again: there, it says it was pledged; not there after a read that answered, Pledge comes back on.
+    const pledgeHold = usePaymentHold();
+    const [pledgeNotThere, setPledgeNotThere] = useState(false);
     // Manage in a preview (Example Valley's): what a keeper would tap, saying why it lives in a local community.
     const [previewManage, setPreviewManage] = useState(false);
     const [showReportForm, setShowReportForm] = useState(false);
@@ -621,14 +627,35 @@ export default function TreasuryDetailScreen() {
             Alert.alert(t('Invalid Amount'), t('Please enter a positive number of Beans to pledge.'));
             return;
         }
+        if (pledgeHold.held) return;
         setPledging(true);
-        try {
-            await treasuryPledge(treasuryKey, amt, pledgeMemo.trim() || undefined);
+        setPledgeNotThere(false);
+        const from: string | null = identity?.publicKey ?? null;
+        const to = treasuryKey;
+        // The rows the copy held at the press (none of them is this pledge), read beside the pledge, and the press's time.
+        const seenBefore = from ? sentTransactionIds(from).catch(() => [] as string[]) : Promise.resolve([] as string[]);
+        const pressedAt = Date.now();
+        const pledged = () => {
             Alert.alert(t('Pledge Successful! 🌱'), t('Thank you for pledging {amount} 🫘 to {name}.', { amount: formatHundredths(amt), name }));
             setPledgeAmount('');
             setPledgeMemo('');
             load();
+        };
+        try {
+            await treasuryPledge(treasuryKey, amt, pledgeMemo.trim() || undefined);
+            pledged();
         } catch (e: any) {
+            if (e?.code !== 'project_closed' && paymentAnswerLost(e)) {
+                // No payment id: it may have pledged. Held until the node's Ledger is read: the pledge's row goes from the
+                // member to the project's escrow (the node's pledgeToProject).
+                pledgeHold.hold(
+                    async () => (from
+                        ? transferInRows({ from, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen: new Set(await seenBefore) }, await readNodeTransactions(from))
+                        : 'unread'),
+                    { went: pledged, notThere: () => setPledgeNotThere(true) },
+                );
+                return;
+            }
             const message = e?.code === 'project_closed'
                 ? t("This project's deadline has passed: it takes no more pledges.")
                 // No payment id: a lost answer may have pledged, so never "try again" (paymentFailedWords).
@@ -858,13 +885,16 @@ export default function TreasuryDetailScreen() {
                                                 onChangeText={setPledgeMemo}
                                             />
                                         </View>
+                                        <PaymentHeld phase={pledgeHold.phase} onCheckAgain={pledgeHold.checkAgain} testID="pledge-held" />
+                                        {pledgeNotThere && !pledgeHold.held && <Text style={styles.pledgeReturnText} testID="pledge-not-there">{t(HOLD_WORDS.notThere)}</Text>}
                                         <Pressable
-                                            style={[styles.pledgeButton, (pledging || !pledgeAmount.trim()) && { opacity: 0.6 }]}
-                                            disabled={pledging || !pledgeAmount.trim()}
+                                            style={[styles.pledgeButton, (pledging || pledgeHold.held || !pledgeAmount.trim()) && { opacity: 0.6 }]}
+                                            disabled={pledging || pledgeHold.held || !pledgeAmount.trim()}
                                             onPress={handlePledge}
                                             accessibilityRole="button"
                                             accessibilityLabel={t('Pledge Beans')}
-                                            accessibilityState={{ disabled: pledging || !pledgeAmount.trim(), busy: pledging }}
+                                            accessibilityState={{ disabled: pledging || pledgeHold.held || !pledgeAmount.trim(), busy: pledging }}
+                                            testID="pledge-confirm"
                                         >
                                             {pledging ? (
                                                 <ActivityIndicator color={colors.text.inverse} />

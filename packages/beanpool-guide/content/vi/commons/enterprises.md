@@ -3,7 +3,7 @@ slug: enterprises
 title: Dự án và sáng kiến chung
 summary: Các dự án chung có quỹ đậu riêng: tìm kiếm, ủng hộ hoặc khởi tạo một dự án.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Dự án và doanh nghiệp là gì
@@ -25,7 +25,7 @@ Nhấn **Chung**, sau đó nhấn **Nhóm**, và chọn **Dự án** hoặc **Do
 
 Trang của một doanh nghiệp là mặt tiền cửa hàng của nó. Mọi thành viên đều thấy, từ trên xuống:
 
-- ảnh bìa trải ngang phía trên (cho đến khi bạn chọn ảnh bìa, phần trên cùng hiển thị ảnh của bạn, được làm mờ và lặp lại, trên màu danh mục của cửa hàng), sau đó là logo, tên, danh mục và thời điểm nó có mặt ở đây;
+- ảnh bìa trải ngang phía trên (cho đến khi một người quản lý chọn ảnh bìa, phần trên cùng hiển thị logo, được làm mờ và lặp lại, trên màu danh mục), sau đó là logo, tên, danh mục và thời điểm nó có mặt ở đây;
 - mục đích của nó;
 - ai quản lý nó (**Được giữ bởi**; **Điều hành bởi** đối với dự án), mỗi người kèm cấp độ tin cậy, số sao và số giao dịch họ đã thực hiện. Các huy hiệu này cho thấy mỗi người đã làm được gì. Chúng không quyết định điều gì;
 - mục tiêu và hộp cam kết đóng góp của một dự án;

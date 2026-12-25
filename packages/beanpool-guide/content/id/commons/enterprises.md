@@ -3,7 +3,7 @@ slug: enterprises
 title: Proyek dan usaha
 summary: Inisiatif bersama dengan kacang mandiri: cari, dukung, atau mulai sendiri.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Apa itu proyek dan usaha
@@ -25,7 +25,7 @@ Ketuk **Sarana Bersama**, lalu **Grup**, dan pilih **Proyek** atau **Usaha**. Ma
 
 Halaman usaha adalah etalasenya. Setiap anggota melihat, dari atas:
 
-- foto bannernya yang membentang di bagian atas (sampai kamu memilih foto banner, bagian atas menampilkan fotomu, dipudarkan dan diulang, di atas warna kategori tokomu), lalu logonya, namanya, kategorinya, dan sejak kapan usaha itu ada di sini;
+- foto bannernya yang membentang di bagian atas (sampai salah satu pengelolanya memilih foto banner, bagian atas menampilkan logonya, dipudarkan dan diulang, di atas warna kategorinya), lalu logonya, namanya, kategorinya, dan sejak kapan usaha itu ada di sini;
 - untuk apa usaha itu;
 - siapa yang mengurusnya (**Diurus oleh**; **Dijalankan oleh** pada proyek), masing-masing dengan tingkat kepercayaan, bintang, dan berapa banyak transaksi yang telah mereka lakukan. Lencana-lencana ini menunjukkan apa yang telah dilakukan setiap orang. Lencana tidak menentukan apa pun;
 - target proyek dan kotak komitmennya;

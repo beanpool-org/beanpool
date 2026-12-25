@@ -3,7 +3,7 @@ slug: enterprises
 title: Progetti e imprese
 summary: Iniziative condivise con i propri fagioli: cercane una, sostienila o avviane una nuova.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Cosa sono
@@ -25,7 +25,7 @@ Tocca **Beni comuni**, poi **Gruppi** e scegli **Progetti** o **Imprese**. Ciasc
 
 La pagina di un'impresa è la sua vetrina. Ogni membro vede, dall'alto:
 
-- la foto del banner in alto (finché non scegli una foto del banner, in alto compare la tua immagine, sbiadita e ripetuta, sul colore della categoria del tuo negozio), poi il logo, il nome, la categoria e da quando è qui;
+- la foto del banner in alto (finché una persona responsabile non sceglie una foto del banner, in alto compare il logo, sbiadito e ripetuto, sul colore della categoria), poi il logo, il nome, la categoria e da quando è qui;
 - a cosa serve;
 - chi la gestisce (**Gestita da**; **Gestito da** per un progetto), ognuno con il suo livello di fiducia, le stelle e quanti scambi ha fatto. Questi badge mostrano cosa ha fatto ciascuno. Non decidono nulla;
 - l'obiettivo di un progetto e il suo riquadro delle promesse;

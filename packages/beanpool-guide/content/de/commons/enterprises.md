@@ -3,7 +3,7 @@ slug: enterprises
 title: Projekte und Betriebe
 summary: Gemeinsame Unternehmungen mit eigenen Bohnen: finden, unterstützen oder selbst gründen.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Was sie sind
@@ -25,7 +25,7 @@ Tippe auf **Gemeingut**, dann auf **Gruppen** und wähle **Projekte** oder **Bet
 
 Die Seite eines Betriebs ist sein Schaufenster. Jedes Mitglied sieht, von oben nach unten:
 
-- sein Bannerfoto über die ganze Breite oben (bis du ein Bannerfoto wählst, zeigt der obere Bereich dein Bild, verblasst und wiederholt, auf der Kategoriefarbe deines Shops), dann sein Logo, seinen Namen, seine Kategorie und seit wann es ihn hier gibt;
+- sein Bannerfoto über die ganze Breite oben (bis eine verantwortliche Person ein Bannerfoto wählt, zeigt der obere Bereich das Logo, verblasst und wiederholt, auf der Farbe der Kategorie), dann sein Logo, seinen Namen, seine Kategorie und seit wann es ihn hier gibt;
 - wofür er da ist;
 - wer ihn verwaltet (**Geführt von**; **Geleitet von** bei einem Projekt), jeweils mit Vertrauensstufe, Sternen und wie viele Handelsgeschäfte die Person getätigt hat. Diese Abzeichen zeigen, was jede Person getan hat. Sie entscheiden nichts;
 - das Ziel eines Projekts und sein Zusagefeld;

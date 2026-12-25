@@ -3,7 +3,7 @@ slug: enterprises
 title: Projetos e empreendimentos
 summary: Iniciativas conjuntas com feijões próprios: encontre uma, apoie ou crie a sua.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## O que são
@@ -25,7 +25,7 @@ Toque em **Bens comuns**, depois em **Grupos** e escolha **Projetos** ou **Empre
 
 A página de um empreendimento é a vitrine dele. Todo membro vê, de cima para baixo:
 
-- a foto do banner no topo (até você escolher uma foto de banner, o topo mostra a sua imagem, esmaecida e repetida, sobre a cor da categoria da sua loja), depois o logotipo, o nome, a categoria e desde quando ele está aqui;
+- a foto do banner no topo (até que uma pessoa responsável escolha uma foto de banner, o topo mostra o logo, esmaecido e repetido, sobre a cor da categoria), depois o logotipo, o nome, a categoria e desde quando ele está aqui;
 - para que ele serve;
 - quem o mantém (**Mantido por**; **Conduzido por** em um projeto), cada pessoa com o seu nível de confiança, as estrelas e quantas trocas fez. Esses emblemas mostram o que cada pessoa fez. Eles não decidem nada;
 - a meta de um projeto e a caixa de compromisso dele;

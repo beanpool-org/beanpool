@@ -3,7 +3,7 @@ slug: enterprises
 title: Projets et entreprises
 summary: Initiatives partagées avec leurs propres haricots : en trouver une, en soutenir une ou en lancer une.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Ce que c'est
@@ -25,7 +25,7 @@ Touchez **Communs**, puis **Groupes**, et choisissez **Projets** ou **Entreprise
 
 La page d'une entreprise est sa vitrine. Chaque membre y voit, de haut en bas :
 
-- sa photo de bannière sur toute la largeur du haut (tant que vous n'avez pas choisi de photo de bannière, le haut affiche votre image, estompée et répétée, sur la couleur de la catégorie de votre boutique), puis son logo, son nom, sa catégorie et depuis quand elle est là ;
+- sa photo de bannière sur toute la largeur du haut (tant qu'aucune personne responsable n'a choisi de photo de bannière, le haut affiche le logo, estompé et répété, sur la couleur de la catégorie), puis son logo, son nom, sa catégorie et depuis quand elle est là ;
 - sa raison d'être ;
 - qui la gère (**Gérée par** ; **Géré par** pour un projet), chaque personne avec son niveau de confiance, ses étoiles et le nombre d'échanges effectués. Ces badges montrent ce que chaque personne a fait. Ils ne décident de rien ;
 - l'objectif d'un projet et son encadré d'engagement ;

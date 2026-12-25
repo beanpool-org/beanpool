@@ -3,7 +3,7 @@ slug: gifts
 title: উপহার পাঠানো
 summary: বিনিময় ছাড়াই কাউকে শিম পাঠান।
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 51e9457f6d95368b
+source-hash: 9927e17d9a57c539
 ---
 
 ## আপনি পারার আগে

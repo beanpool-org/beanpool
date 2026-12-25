@@ -13,8 +13,7 @@
  * are translated in the components, and the last block holds those to the files, sentence by sentence, in English.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
+import { phoneCatalog } from './phone-catalog';
 import { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -235,7 +234,7 @@ describe('"Add a sign-in as a second way back" in the pseudo-locale', () => {
 });
 
 describe('the sign-in sheet follows a language picked while it is open', () => {
-    const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, unknown>;
+    const fr = phoneCatalog('fr') as Record<string, unknown>;
 
     it('a pick redraws it in the new language from the real catalog', async () => {
         await act(async () => {

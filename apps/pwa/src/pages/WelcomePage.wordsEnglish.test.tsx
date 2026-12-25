@@ -12,7 +12,9 @@ import { generateIdentity, savePendingJoin, PENDING_JOIN_TTL_MS, type BeanPoolId
 import { resetCapturedAuthReturn } from '../lib/web-join';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resetLanguageForTests, showLanguage } from '../lib/language';
-import ruWords from '../../words/ru.json';
+import { webCatalog } from '../web-catalog.test-support';
+/** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const ruWords = webCatalog('ru');
 
 const LINE = 'These 12 words are English in every language: write them and type them exactly as shown.';
 const RU = ruWords as Record<string, unknown>;

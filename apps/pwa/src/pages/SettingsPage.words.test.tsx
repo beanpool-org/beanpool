@@ -24,7 +24,9 @@ import { readMyArea, useNearbyLimits } from '../lib/member-area';
 import { loadBlocklist, resetBlocklistForTests } from '../lib/blocklist';
 import { backToEnglish, bracketed, showIn, xx } from '../words-xx.test-support';
 import { AS_WRITTEN, LANGUAGE_LIST, LanguageRoot, bypassing, guideStrings } from '../words-w3.test-support';
-import ruWords from '../../words/ru.json';
+import { webCatalog } from '../web-catalog.test-support';
+/** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const ruWords = webCatalog('ru');
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual('../lib/api');

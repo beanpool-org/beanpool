@@ -79,7 +79,9 @@ import { handedOverHere, markHandedOver } from '../lib/handoff';
 import { clearInAnotherTab, signOutInAnotherTab, signOutOnChannelOnly } from '../lib/another-tab';
 import { chooseAndShowLanguage, resetLanguageForTests } from '../lib/language';
 import { useLanguage } from '../lib/useLanguage';
-import ruWords from '../../words/ru.json';
+import { webCatalog } from '../web-catalog.test-support';
+/** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const ruWords = webCatalog('ru');
 
 const ME: BeanPoolIdentity = { publicKey: 'a'.repeat(64), privateKey: '00'.repeat(32), callsign: 'Ana', createdAt: '2026-01-01T00:00:00.000Z' } as BeanPoolIdentity;
 const NOW = new Date().toISOString();

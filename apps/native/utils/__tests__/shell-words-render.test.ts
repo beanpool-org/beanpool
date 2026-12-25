@@ -17,6 +17,7 @@
  * (components/WordsOnScreen.tsx, the welcome sweep's), the add-words form and App Lock's surface (the key sweep's).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import Module from 'node:module';
@@ -373,7 +374,7 @@ describe('"Update required" in the pseudo-locale: every page, every word through
     });
 
     it('a language picked while it is up redraws it (it is outside the navigator a pick redraws)', async () => {
-        const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, unknown>;
+        const fr = phoneCatalog('fr') as Record<string, unknown>;
         await act(async () => {
             root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'] },
                 createElement(ForceUpdateBlock), createElement(LanguagePickerSheet, { visible: true, onClose() {} })) as any);

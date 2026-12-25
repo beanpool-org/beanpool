@@ -11,6 +11,7 @@
  * does. The "screen" here is memoised and takes no props, as a navigator's screens are: only a remount redraws it.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import { act, createElement, memo, useEffect, useState } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import * as fs from 'node:fs';
@@ -62,8 +63,7 @@ import { DrawnInLanguage, LanguageProvider, SETTLE_MS, useWords } from '../../co
 import { LanguageRow } from '../../components/LanguagePicker';
 import { LANGUAGE_PREFERENCE_KEY } from '../language-choice';
 
-const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-const nativeWord = (lang: string, key: string) => JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, `${lang}.json`), 'utf8'))[key] as string;
+const nativeWord = (lang: string, key: string) => phoneCatalog(lang)[key] as string;
 const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
 const count = { screenMounts: 0, shellMounts: 0 };

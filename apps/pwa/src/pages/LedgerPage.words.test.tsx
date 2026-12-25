@@ -18,7 +18,9 @@ import { getBalance, getMemberCards, getMembers, getTransactions, request, sendT
 import type { BeanPoolIdentity } from '../lib/identity';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-w2.test-support';
 import { TIER_LEVELS, formatHundredths } from '@beanpool/core';
-import ruWords from '../../words/ru.json';
+import { webCatalog } from '../web-catalog.test-support';
+/** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const ruWords = webCatalog('ru');
 
 vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
 vi.mock('../lib/blocklist', () => ({ getBlockedUsers: vi.fn(() => [BLOCKED]), onBlocklistUpdated: vi.fn(() => () => {}) }));

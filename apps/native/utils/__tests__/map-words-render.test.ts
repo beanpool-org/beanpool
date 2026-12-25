@@ -15,10 +15,9 @@
  * React Native's host components are profile-events-words-harness.ts's plain tags.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { act, createElement, forwardRef, useImperativeHandle } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -925,7 +924,7 @@ describe('a double tap on any door never stacks two listing screens', () => {
 });
 
 describe('words in capitals, the language\'s way (never the English rule on a translation)', () => {
-    const catalog = (lang: string) => JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words', `${lang}.json`), 'utf8')) as Record<string, string>;
+    const catalog = (lang: string) => phoneCatalog(lang) as Record<string, string>;
 
     it('Turkish: the form\'s CATEGORY label keeps its dotted capital "İ"; ADD POST is the catalog\'s own capitals', async () => {
         const tr = catalog('tr');
@@ -942,7 +941,7 @@ describe('words in capitals, the language\'s way (never the English rule on a tr
 });
 
 describe('the Map follows a language picked in Settings', () => {
-    const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words', 'fr.json'), 'utf8')) as Record<string, string>;
+    const fr = phoneCatalog('fr') as Record<string, string>;
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws the top pill and ADD POST in French, with nothing by hand (Marty\'s screenshot, 20 Oct)', async () => {

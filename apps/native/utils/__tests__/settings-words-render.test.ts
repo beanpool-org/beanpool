@@ -18,9 +18,8 @@
  * label Settings hands it, so that label is checked.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import Module from 'node:module';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { act, createElement, Fragment, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -1523,8 +1522,7 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
 });
 
 describe('Settings follows a language picked on it', () => {
-    const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-    const fr = JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, 'fr.json'), 'utf8')) as Record<string, unknown>;
+    const fr = phoneCatalog('fr') as Record<string, unknown>;
 
     it('a pick redraws the tab in the new language, the Language row with it, with nothing by hand', async () => {
         await act(async () => {

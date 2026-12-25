@@ -4,7 +4,7 @@ title: Groupes
 summary: Vos groupes et leurs discussions, y échanger, créer un groupe, inviter des personnes, rejoindre sur invitation et les votes internes au groupe.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Vos groupes et leurs échanges. Créez un groupe, invitez des personnes ou ouvrez-en un pour échanger et voter ensemble.
-source-hash: 7669768827172c66
+source-hash: 93d0257be9c09b36
 ---
 
 ## Ce qu'est un groupe
@@ -20,6 +20,7 @@ Touchez **Chat**, puis **Groupes**. Tous les groupes dont vous faites partie y s
 - Le chiffre sur **Groupes** en haut cumule vos messages non lus, à l'exception des discussions mises en sourdine.
 - Touchez un groupe pour ouvrir sa discussion. Cela le marque comme lu.
 - Tirez la liste vers le bas pour l'actualiser.
+- Sur le téléphone, les groupes dont vous faites partie dans les autres communautés que vous y avez rejointes sont aussi listés ici, chacun avec le nom de sa communauté sous celui du groupe. Touchez-en un pour le lire et y écrire : votre téléphone reste sur la communauté où il se trouve, et ce que vous écrivez va à cette autre communauté. Ses photos et messages vocaux peuvent aussi y être vus et écoutés. Pour en envoyer, inviter des personnes ou ouvrir la page du groupe, touchez **⋮**, puis **Ouvrir Riverside ›** (avec le nom de cette communauté). Pour quitter le groupe, touchez **⋮**, puis **Quitter le groupe**. Les discussions d'événements que vous pouvez y lire sont aussi listées : voir « Chat événement ». Leurs projets et entreprises ne figurent pas dans cette liste.
 
 Sur le téléphone, **Communs** affiche **Les vôtres** en haut de **Groupes** : d'abord les entreprises et projets que vous gérez (avec un bouton **Gérer** pour les piloter), puis les groupes dont vous faites partie, qui ouvrent les mêmes discussions.
 

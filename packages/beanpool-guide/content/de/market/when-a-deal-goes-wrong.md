@@ -2,8 +2,8 @@
 slug: when-a-deal-goes-wrong
 title: Wenn ein Deal scheitert
 summary: Einen Deal abbrechen und was passiert, wenn ihr euch nicht einig werdet.
-related: a-deal-step-by-step, getting-help, reporting, rules
-source-hash: cee2b46dd7c0de9b
+related: a-deal-step-by-step, standing-deals, getting-help, reporting, rules
+source-hash: 61847c0e30c0aca7
 ---
 
 ## Zuerst miteinander sprechen
@@ -14,6 +14,7 @@ Die meisten Probleme sind ein Missverständnis. Tippe beim Beitrag auf **Nachric
 
 - **Bevor Einigkeit besteht:** Die anfragende Person tippt auf **Anfrage zurückziehen**. Die Person, die ein Gesuch eingestellt hat, tippt auf **Ablehnen**, dann auf **Ablehnen** und kann eine kurze Nachricht hinzufügen. Eine Anfrage, die niemand beantwortet, endet nach 7 Tagen automatisch.
 - **Während die Bohnen verwahrt werden:** Jeder von euch beiden kann auf **Treuhand-Halten abbrechen** und dann auf **Ja, abbrechen** tippen. Alle verwahrten Bohnen gehen an die zahlende Person zurück und der Beitrag erscheint wieder im Markt. Die andere Person wird benachrichtigt.
+- **Eine Dauervereinbarung:** Hier wird nichts verwahrt, also gibt es kein Treuhand-Halten, das abgebrochen werden könnte. Jeder von euch beiden kann jederzeit auf **Stopp…** und dann auf **Stoppen** tippen (**OK** in der Web-App). Die bereits bezahlte Woche oder der bereits bezahlte Monat bleibt bezahlt, und es wird nichts mehr abgebucht. Konnte die nächste Zahlung nicht geleistet werden, heißt die Schaltfläche **Stopp jetzt**, und die Vereinbarung endet sofort, ohne dass über die App etwas geschuldet wird. Siehe „Dauervereinbarungen“.
 
 In der Web-App heißt **Anfrage zurückziehen** **Angebot zurückziehen**, und **Ablehnen** lehnt sofort und ohne Nachricht ab. Um dort einen Deal mit verwahrten Bohnen abzusagen, tippe auf **Einbehalt aufheben** und dann auf **OK**.
 
@@ -28,6 +29,8 @@ Es gibt keine „Streitfall“-Schaltfläche in der App. Bitte die Admins deiner
 - die Bohnen hälftig aufteilen.
 
 Ein Admin kann keinen Deal beilegen, an dem er selbst beteiligt ist oder der einen von ihm verwalteten Betrieb betrifft.
+
+Diese Schlichtungen gelten für verwahrte Bohnen. Eine Dauervereinbarung verwahrt keine, daher hat ein Admin darin nichts beizulegen. Wenn du einen Monat bezahlt und nichts bekommen hast, tippe auf **Stopp…**, damit nichts mehr gezahlt wird, sprich mit der anderen Person, gib eine faire Bewertung ab und melde die Person, wenn nötig.
 
 Ihr beide erhaltet eine Benachrichtigung („Es gibt Neuigkeiten zu einem deiner Handelsgeschäfte.“) und eine Zeile in eurem Chat, die mitteilt, wie entschieden wurde. Die Chatzeile nennt den Admin mit seinem Rufzeichen oder besagt „ein Admin der Community“. Die Benachrichtigung selbst nennt niemanden namentlich.
 

@@ -3,7 +3,7 @@ slug: event-chat
 title: Chat événement
 summary: Échanger avec l'hôte et tous les participants à un événement.
 related: events, messages, pin-locations, reporting
-source-hash: 6da207cb35f1e3c7
+source-hash: 470a038ec48801a1
 ---
 
 ## Qui y participe
@@ -14,6 +14,7 @@ Chaque événement possède sa propre discussion. L'hôte et toutes les personne
 
 - Ouvrez l'événement et touchez **Discuter avec les personnes qui viennent**. Quand il y a des messages que vous n'avez pas lus, le bouton indique combien, par exemple **3 nouveaux**.
 - Dès que quelqu'un y a écrit, elle se trouve aussi dans **Chat**, sous **Groupes**, marquée du repère 📅 **Événement**. Dans l'application web, elle se trouve dans l'onglet **Chat**, avec vos autres échanges. D'ici là, elle n'apparaît pas dans ces listes : ouvrez-la depuis l'événement.
+- Sur le téléphone, les discussions d'événements que vous pouvez lire dans les autres communautés que vous y avez rejointes se trouvent aussi sous **Groupes**, chacune avec le nom de sa communauté sous celui de l'événement. Touchez-en une pour la lire et y écrire : votre téléphone reste sur la communauté où il se trouve, et ce que vous écrivez va à cette autre communauté. Vous pouvez l'y mettre en sourdine, ou signaler l'événement aux modérateurs de cette communauté (touchez **⋮**, puis **Signaler l'événement**). Pour ouvrir l'événement lui-même, touchez **⋮**, puis **Ouvrir Riverside ›** (avec le nom de cette communauté). Si vous n'y allez plus, ou si l'hôte n'a pas validé votre entrée, la discussion l'indique, avec **Ouvrir Riverside ›** en dessous.
 
 En haut, un encadré épinglé affiche la **Note pour les participants** de l'hôte, telle que l'adresse exacte. Touchez le nom de l'événement tout en haut (dans l'application web, **Voir l'événement**) pour revenir à la fiche de l'événement.
 

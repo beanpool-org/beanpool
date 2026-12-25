@@ -1,9 +1,9 @@
 ---
 slug: reporting
 title: Signaler un problème
-summary: Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet ou d'une entreprise.
-related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse
-source-hash: 95007803d7bf6c40
+summary: Alerter les modérateurs de votre communauté à propos d'une annonce, d'un événement, d'une publication du Pouls, d'un projet, d'une entreprise, d'un message dans une discussion ou d'une publication du forum.
+related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
+source-hash: 77e1731812e4509a
 ---
 
 ## Ce que vous pouvez signaler
@@ -12,6 +12,9 @@ source-hash: 95007803d7bf6c40
 - **Un événement :** ouvrez-le et touchez **Signaler l'événement**.
 - **Une publication du Pouls :** touchez le petit drapeau dessus.
 - **Un projet ou une entreprise :** ouvrez-le et touchez **Signaler le projet** ou **Signaler l'entreprise** en bas.
+- **Un message dans une discussion :** dans la discussion d'un groupe ou une discussion avec une personne, sur le téléphone, touchez le message, puis le drapeau (**Signaler le message**). Dans l'application web, touchez **Signaler** en dessous. Vous pouvez signaler les messages de n'importe qui, sauf les vôtres.
+- **Une publication du forum :** touchez **⋯** dessus, puis **Signaler**. Voir « Le forum ».
+- **Une demande de message :** touchez **Signaler** sur la demande. Cela bloque aussi la personne qui l'a envoyée. Si elle a supprimé le message, ou si votre communauté ne l'accepte pas, votre signalement la concernant part sans ses mots. Elle reste tout de même bloquée.
 
 Ensuite :
 
@@ -21,16 +24,22 @@ Choisissez un motif (**Spam ou escroquerie**, **Contenu offensant**, **Annonce t
 
 ## Une personne ou un message
 
-Il n'y a pas encore de bouton spécifique pour signaler une personne ou un message individuel dans l'application mobile. Bloquez la personne à la place : le blocage transmet également un signalement aux modérateurs de votre communauté. Voir « Bloquer quelqu'un ».
+La discussion d'un groupe est chiffrée de bout en bout, les modérateurs de votre communauté ne peuvent donc pas la lire. Lorsque vous y signalez un message, votre application envoie avec le signalement la clé propre à ce seul message. Grâce à elle, les modérateurs peuvent ouvrir ce message, et sa photo s'il en a une, voir qui l'a envoyé et vérifier qu'il vient bien de cette personne : pour un message que quelqu'un a modifié, ou un message inventé, ils voient **Impossible à vérifier**. La clé n'ouvre rien d'autre dans la discussion. La fenêtre de signalement vous indique ce qui est envoyé. Vous pouvez signaler chaque message une seule fois. La seule exception est **Protection de l'enfance** : si un modérateur a déjà traité votre signalement et que vous choisissez ensuite **Protection de l'enfance**, il lui parvient comme un nouveau signalement.
+
+Une discussion avec une personne est elle aussi chiffrée de bout en bout, mais elle n'a pas de clé pour un seul message : la seule clé ouvre toute la discussion, votre application ne l'envoie donc jamais. Lorsque vous y signalez un message, votre application envoie ce message toujours scellé, la signature de son expéditeur et les mots tels que vous les avez lus. Les modérateurs peuvent vérifier qui vous a envoyé ce message scellé, même s'il est supprimé par la suite. Ils ne peuvent pas vérifier les mots, ils les lisent donc comme votre version des faits. Une photo reste scellée. Rien d'autre de la discussion n'accompagne le signalement.
+
+Un message vocal se signale comme n'importe quel autre message. Les modérateurs de votre communauté ne peuvent pas encore écouter un message vocal signalé dans les Paramètres : ils voient qu'il a été signalé, qui l'a envoyé et votre motif. Voir « Messages vocaux ».
+
+Pour signaler une personne dans l'application mobile, plutôt qu'un message, bloquez-la : le blocage transmet également un signalement aux modérateurs de votre communauté. Voir « Bloquer quelqu'un ».
 
 Dans l'application web, une discussion avec une personne comporte un bouton de signalement en haut : un drapeau, accompagné du mot **Signaler** sur un écran large. Le profil d'un membre dans l'application web en possède un également : le drapeau en haut, ou **Signaler le membre** plus bas. Les deux utilisent les mêmes motifs.
 
 ## Que se passe-t-il ensuite
 
-Votre signalement parvient aux modérateurs de votre communauté : les propriétaires et administrateurs gérant son serveur, ainsi que les membres qu'ils ont désignés comme modérateurs. Ils décident de la suite à donner. Un modérateur peut retirer une annonce ou une publication du Pouls. Seuls les propriétaires et administrateurs peuvent suspendre un membre, dans l'attente d'un vote de la communauté.
+Votre signalement parvient aux modérateurs de votre communauté : les propriétaires et administrateurs gérant son serveur, ainsi que les membres qu'ils ont désignés comme modérateurs. Ils décident de la suite à donner. Un modérateur peut retirer une annonce ou une publication du Pouls. Seuls les propriétaires et administrateurs peuvent suspendre un membre, et là où la communauté vote, elle vote ensuite sur son exclusion.
 
 - **Une annonce du Marché ou un événement :** s'ils la retirent, vous recevez une alerte : « L'annonce que vous avez signalée a été retirée ». S'ils l'examinent et la maintiennent en ligne, vous en êtes également informé. Si son auteur l'a retirée avant leur examen, on vous indique qu'elle n'est plus en ligne.
-- **Une publication du Pouls, un projet, une entreprise ou une personne :** l'application ne vous communique pas l'issue du signalement.
+- **Une publication du Pouls, un projet, une entreprise, une personne ou un message dans la discussion d'un groupe :** l'application ne vous communique pas l'issue du signalement.
 - Les modérateurs voient qui a envoyé chaque signalement. Personne d'autre ne sait qui a signalé : ni la personne visée, ni d'autres membres ayant signalé la même chose.
 
 Ces alertes relèvent de la catégorie **Activité du marché** dans vos préférences de notification. Sur l'écran de verrouillage de votre téléphone, chacune se limite à la mention « Votre communauté a une information pour vous. » ; ouvrez BeanPool pour la lire. Voir « Notifications ». L'application web n'a pas de notifications système : elle affiche chaque alerte pendant qu'elle est ouverte, ou lors de sa prochaine ouverture.
@@ -38,6 +47,10 @@ Ces alertes relèvent de la catégorie **Activité du marché** dans vos préfé
 Les propriétaires et administrateurs sont prévenus dès qu'un signalement arrive : uniquement sa nature et le nombre en attente, jamais qui l'a envoyé ni sur quoi il porte. Les signalements qui se succèdent rapidement sont regroupés sur une seule ligne.
 
 Si l'une de vos propres publications est retirée par les modérateurs, vous recevez une alerte vous en informant, en précisant la raison s'ils en ont indiqué une. Elle n'indique pas qui l'a signalée.
+
+## Une fausse accusation dans un vote vous concernant
+
+Si votre communauté vote sur votre exclusion et que le dossier contre vous est faux, ouvrez **Communs**, puis **Décider**, et touchez **Signaler ce dossier comme faux** sur le vote. Le signalement parvient aux propriétaires et administrateurs comme n'importe quel autre, et nomme la personne qui a porté le dossier. Vous pouvez aussi répondre au dossier sur le vote lui-même, où tout le monde lit votre réponse à côté du dossier. S'il est démontré que le dossier est faux, un administrateur peut le masquer, avec un motif que tout le monde peut lire à sa place. Voir « Règles et décisions ».
 
 De temps en temps, les administrateurs nettoient les anciennes annonces pour préserver la clarté du Marché. Si certaines des vôtres sont nettoyées, vous recevez une alerte précisant leur nombre. Il s'agit d'un entretien de routine, pas d'un signalement.
 
@@ -55,6 +68,6 @@ La communauté globale sur global.beanpool.org est accessible à tous, avec 12 m
 - **Il n'y a pas de vote communautaire ici.** Lorsqu'un administrateur suspend un membre, la suspension dure 7 jours puis se lève automatiquement, à moins qu'un administrateur ne la lève plus tôt.
 - **Les sondages y sont informels.** Chacun d'eux affiche : « Un sondage informel ; il ne décide de rien ». N'importe qui pouvant s'inscrire, avec 12 mots ou une connexion, une seule personne avec plusieurs comptes pourrait faire basculer le résultat.
 
-Rien de tout cela ne s'applique dans votre communauté locale : ici, chaque signalement attend les modérateurs.
+Rien de tout cela ne s'applique dans votre propre communauté locale, sauf si ses propriétaires l'activent : par défaut, chaque signalement y attend les modérateurs. Voir « Fonctionnement de la communauté » pour vérifier quelles règles s'appliquent dans la vôtre.
 
 Si une personne est en danger, contactez d'abord les services d'urgence locaux.

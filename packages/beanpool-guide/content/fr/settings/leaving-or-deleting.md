@@ -3,7 +3,7 @@ slug: leaving-or-deleting
 title: Quitter ou supprimer le compte
 summary: Déconnectez-vous de ce téléphone ou supprimez définitivement votre compte, et découvrez ce que deviennent vos haricots.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: 4042db711bf5b10d
+source-hash: e973cebb2a5a92e7
 ---
 
 ## Deux choix
@@ -23,7 +23,7 @@ Vous vous absentez quelque temps ? Le Mode vacances est peut-être ce qu'il vous
 
 Dans l'application web, touchez **Déconnexion (cet appareil uniquement)**, puis **Confirmer la déconnexion**. Il n'y a pas de mot **WIPE** à taper ni d'étape d'écran de verrouillage.
 
-Votre compte et chaque communauté enregistrée sont retirés de ce téléphone. Il en va de même pour les liens vers Instagram ou TikTok configurés pour vos canaux, ainsi que les catégories mises en favoris sous **Pour vous**. Dans l'application mobile, votre communauté conserve ces catégories avec votre compte, elles reviennent donc en même temps que vous. Votre liste de blocage reste sur le téléphone, conservée pour votre compte : revenez avec le même compte et vos blocages sont toujours là. Un autre compte sur ce téléphone n'en hérite pas. Dans l'application web, votre communauté conserve vos blocages avec votre compte : reconnectez-vous, sur n'importe quel navigateur, et ils sont de retour. Rien ne reste à leur sujet sur l'ordinateur. **Sans vos 12 mots, vous ne pourrez pas revenir.** Vérifiez que vous les possédez avant de continuer.
+Votre compte et chaque communauté enregistrée sont retirés de ce téléphone. Il en va de même pour les liens vers Instagram ou TikTok configurés pour vos canaux, ainsi que ce que vous avez marqué d'une étoile sous **Pour vous**. Dans l'application mobile, votre communauté conserve vos étoiles avec votre compte, elles reviennent donc en même temps que vous. Votre liste de blocage reste sur le téléphone, conservée pour votre compte : revenez avec le même compte et vos blocages sont toujours là. Un autre compte sur ce téléphone n'en hérite pas. Dans l'application web, votre communauté conserve vos blocages avec votre compte : reconnectez-vous, sur n'importe quel navigateur, et ils sont de retour. Rien ne reste à leur sujet sur l'ordinateur. **Sans vos 12 mots, vous ne pourrez pas revenir.** Vérifiez que vous les possédez avant de continuer.
 
 Un téléphone restauré à l'aide d'un compte de connexion peut ne pas avoir de 12 mots. Les Paramètres l'indiquent. Dans ce cas, **sans compte de connexion associé, vous ne pourrez pas revenir.** L'application vous en avertit avant la déconnexion, et **Vérifier d'abord la Protection du compte** vous y conduit directement. Si vous avez noté vos mots sur papier, ajoutez-les d'abord au téléphone (voir « Vos 12 mots »).
 
@@ -34,7 +34,7 @@ Un téléphone restauré à l'aide d'un compte de connexion peut ne pas avoir de
 - Tapez **DELETE** ou votre nom et touchez **Purger définitivement le compte**.
 - Validez le contrôle de l'écran de verrouillage de votre téléphone, puis touchez **Purger définitivement** pour confirmer.
 
-Dans l'application web, tapez **DELETE** ou votre nom et touchez **Purger le compte**. Il n'y a pas d'étape d'écran de verrouillage.
+Dans l'application web, tapez **DELETE** ou votre nom et touchez **Supprimer définitivement le compte**. Il n'y a pas d'étape d'écran de verrouillage.
 
 Cette opération est irréversible, même avec vos 12 mots.
 
@@ -44,10 +44,12 @@ Cette opération est irréversible, même avec vos 12 mots.
 - Si un administrateur vous avait confirmé et que vous devez des haricots, la liste des noms des administrateurs conserve une trace de ce que vous deviez pendant 3 ans, et personne ne peut être confirmé sur cette entrée tant que ce n'est pas réglé. Voir « Ce que voient les admins ».
 - Votre profil devient « Deleted Member ».
 - Vos publications sont retirées, et leurs textes, photos et lieux sont effacés, y compris pour les publications déjà terminées ou retirées auparavant. Un accord conclu sur l'une d'elles continue d'apparaître sous le titre « Deleted post ».
-- Chaque message rédigé par vous affiche désormais **Ce message a été supprimé** : dans les échanges à deux, les discussions de groupe, les discussions d'événements et les échanges de projets et d'entreprises. Les photos que vous avez envoyées sont supprimées. Les messages des autres personnes restent inchangés, afin que la conversation conserve son sens. Cela ne peut pas atteindre une copie enregistrée par quelqu'un, une capture d'écran ou une sauvegarde du serveur réalisée avant la suppression (voir « Ce qui reste temporairement » ci-dessous). L'application de l'autre personne efface également vos anciens messages qu'elle détient déjà, et supprime les photos de vous qu'elle avait ouvertes, dès sa prochaine synchronisation. Une version plus ancienne de l'application pourrait conserver ces anciens messages, tout comme une capture d'écran ou une sauvegarde.
+- Chaque message rédigé par vous affiche désormais **Ce message a été supprimé** : dans les échanges à deux, les discussions de groupe, les discussions d'événements et les échanges de projets et d'entreprises. Les photos que vous avez envoyées sont supprimées. Les messages des autres personnes restent inchangés, afin que la conversation conserve son sens. Cela ne peut pas atteindre une copie enregistrée par quelqu'un, une capture d'écran, un message que quelqu'un a signalé, ni une sauvegarde du serveur réalisée avant la suppression (voir « Ce qui reste temporairement » ci-dessous). L'application de l'autre personne efface également vos anciens messages qu'elle détient déjà, et supprime les photos envoyées par vous qu'elle avait ouvertes, dès sa prochaine synchronisation. Une version plus ancienne de l'application pourrait conserver ces anciens messages, tout comme une capture d'écran ou une sauvegarde.
+- Si vous avez répondu au dossier lors d'un vote sur votre exclusion, votre réponse est supprimée, que le vote soit encore ouvert ou déjà clos. Le vote et son dossier restent.
 - Les événements que vous organisez sont annulés et effacés de la même manière. Les participants peuvent toujours lire le reste de la discussion de l'événement jusqu'à 30 jours après l'événement.
 - Un sondage que vous avez lancé est fermé. Il conserve sa question et ses votes.
 - La liste de blocage que votre communauté conservait pour vous disparaît également.
+- La copie verrouillée de votre liste de contacts privés que conserve votre communauté est supprimée, tout comme une ancienne copie conservée après un changement de clé. Votre téléphone et vos autres communautés conservent la leur. Voir « Vos contacts privés ».
 - Si vous participez à la gestion d'un projet ou d'une entreprise, vous cessez d'en être collaborateur ou gestionnaire. Si vous étiez le responsable d'un projet ou le gestionnaire principal d'une entreprise, la personne présente depuis le plus longtemps prend le relais. Si vous étiez seul, le projet ou l'entreprise se met en pause. Ses haricots restent avec lui.
 - La suppression ne concerne que la communauté en cours d'utilisation. Vos comptes dans les autres communautés sont préservés.
 - Votre communauté ne pourra jamais restaurer ce compte. Pour revenir, rejoignez-la à nouveau avec une nouvelle invitation. La communauté globale n'accepte pas d'invitations : pour y revenir, rejoignez-la comme un nouveau compte, avec 12 nouveaux mots ou un compte de connexion, depuis un téléphone ou un navigateur qui ne détient pas ce compte. La communauté globale refuse définitivement le compte supprimé, et un téléphone resté dans une autre communauté le conserve. Sur un tel téléphone, l'application affiche **L'accès de ce compte à la communauté globale a été fermé, il ne peut plus la rejoindre.** et cesse de proposer l'accès avec ce compte. Le même message s'affiche pour un membre exclu par la communauté.
@@ -56,8 +58,9 @@ Si vous administrez le serveur de votre communauté et en êtes le seul proprié
 
 ### Ce qui reste temporairement
 
-Le serveur de votre communauté supprime tout ce qui précède en une seule fois. Il retire également votre nom et votre clé de son journal. Certaines copies subsistent pendant un certain temps :
+Le serveur de votre communauté supprime immédiatement tout ce qui précède, à l'exception d'un message que quelqu'un a signalé. Il retire également votre nom et votre clé de son journal. Certaines copies subsistent pendant un certain temps :
 
+- **Un message que quelqu'un a signalé.** Si quelqu'un a signalé l'un de vos messages directs, le signalement le conserve : le message toujours scellé, sa signature et les mots tels que cette personne les a lus. Il reste avec le signalement après la disparition de votre compte, et un signalement n'est pas supprimé au bout d'un délai fixe.
 - **Un serveur de secours.** Si votre communauté dispose d'une copie de secours de son serveur, ce dernier les supprime lors de sa copie suivante.
 - **Les instantanés.** Le serveur conserve une copie quotidienne de son état, pour réparer une erreur éventuelle. Chaque copie conserve votre compte tel qu'il était jusqu'à la suppression de cette copie. Cela intervient après une semaine avec les réglages habituels, et jamais au-delà de 14 jours.
 - **Les sauvegardes.** Une sauvegarde téléchargée par un propriétaire du serveur avant votre suppression conserve tout jusqu'à ce qu'il la supprime. Le serveur ne peut pas y accéder.
@@ -73,11 +76,11 @@ Le serveur de votre communauté supprime tout ce qui précède en une seule fois
 - Une communauté que l'application ne parvient pas à joindre compte comme une communauté dont vous faites toujours partie : une mauvaise connexion ne vous prive donc jamais de votre clé.
 - **S'il s'agit de la dernière communauté sur ce téléphone dont vous êtes membre,** votre clé et vos 12 mots quittent également le téléphone, tout comme lors d'une déconnexion. Notez vos 12 mots au préalable : ils vous permettront de revenir dans toute communauté non répertoriée sur ce téléphone.
 - **Si le coffre-fort de clés de BeanPool conserve une copie de votre clé,** issue d'un compte de connexion associé, l'application la retire d'abord, tant que votre clé est encore présente sur le téléphone. Seule votre clé peut la retirer, après quoi personne ne le pourrait. Le coffre-fort la supprime immédiatement, et de ses sauvegardes sous 30 jours.
-- Si le coffre-fort ne confirme pas le retrait, l'application vous l'indique, et votre clé reste pour l'instant sur le téléphone. Touchez **Réessayer**, ou **Supprimer quand même** : votre clé quitte le téléphone et la copie du coffre-fort reste, verrouillée à votre compte de connexion. Pour la retirer plus tard, vous devrez récupérer votre clé, avec vos 12 mots ou ce compte de connexion, et rejoindre une communauté où vous êtes membre, afin de toucher **Déconnecter** dans **Protection du compte**.
+- Si le coffre-fort ne confirme pas le retrait, l'application vous l'indique, et votre clé reste pour l'instant sur le téléphone. Touchez **Réessayer**, ou **Supprimer quand même** : votre clé quitte le téléphone et la copie du coffre-fort reste, verrouillée à votre compte de connexion. Pour la retirer plus tard, il vous faudra récupérer votre clé, avec vos 12 mots ou ce compte de connexion, ainsi qu'une communauté dont vous êtes membre : dans **Protection du compte**, ouvrez **D'où votre compte peut être récupéré** et touchez **Retirer** à côté de cette copie.
 - Pour retirer totalement BeanPool de ce téléphone, utilisez **Déconnexion (cet appareil uniquement)**.
 - Si la communauté refuse la suppression ou ne répond pas dans les 20 secondes, rien ne change sur le téléphone. L'application le signale, et vous pouvez réessayer.
 
-L'application web conserve votre clé dans le navigateur pour l'adresse web de chaque communauté, et la suppression ne la retire que pour cette adresse. L'application mobile et les adresses web des autres communautés conservent leur propre copie. Si vous avez orienté l'application web vers une autre communauté sous **Avancé / Sous-système**, et que la communauté liée à cette adresse web vous compte toujours parmi ses membres, la clé reste et l'application web revient à cette communauté. Si l'application mobile a placé une copie de votre clé dans le coffre-fort de clés de BeanPool, la suppression dans l'application web ne la retire pas : retirez-la d'abord dans l'application mobile, avec **Déconnecter** dans **Protection du compte**.
+L'application web conserve votre clé dans le navigateur pour l'adresse web de chaque communauté, et la suppression ne la retire que pour cette adresse. L'application mobile et les adresses web des autres communautés conservent leur propre copie. Si vous avez orienté l'application web vers une autre communauté sous **Avancé / Sous-système**, et que la communauté liée à cette adresse web vous compte toujours parmi ses membres, la clé reste et l'application web revient à cette communauté. Si l'application mobile a placé une copie de votre clé dans le coffre-fort de clés de BeanPool, la suppression dans l'application web ne la retire pas. Retirez-la d'abord dans l'application mobile : dans **Protection du compte**, ouvrez **D'où votre compte peut être récupéré** et touchez **Retirer** à côté de cette copie.
 
 ### Si une communauté ne vous reconnaît pas
 
@@ -98,5 +101,6 @@ Lorsqu'une communauté retire un membre, elle conserve son profil, afin qu'un vo
 
 - Vos nom, photo, présentation, coordonnées, amis et copies de récupération par compte de connexion sont effacés, tout comme les textes, photos et lieux de vos publications, à l'exception de vos sondages.
 - Chaque message rédigé par vous affiche désormais **Ce message a été supprimé**, et les photos que vous avez envoyées sont supprimées.
+- Si vous avez répondu au dossier lors du vote vous concernant, votre réponse est supprimée. Le vote et son dossier restent.
 - Dès lors, votre communauté ne peut plus voter pour réintégrer votre compte. Pour revenir, rejoignez-la à nouveau au moyen d'une nouvelle invitation. La communauté globale n'accepte aucune invitation, et un compte de connexion qu'elle a retiré ne peut plus s'y réinscrire.
 - Si l'un de vos accords est encore en cours, l'autre membre ou un administrateur doit d'abord le clôturer.

@@ -3,7 +3,7 @@ slug: leaving-or-deleting
 title: Salir o eliminar tu cuenta
 summary: Cierra sesión en este teléfono o elimina tu cuenta definitivamente, y qué ocurre con tus frijoles.
 related: recovery, communities, holiday-mode, your-12-words
-source-hash: 4042db711bf5b10d
+source-hash: e973cebb2a5a92e7
 ---
 
 ## Dos opciones
@@ -23,7 +23,7 @@ Abre **Ajustes** y toca **Eliminación de cuenta y cierre de sesión**, en la pa
 
 En la app web, toca **Cerrar sesión (solo en este dispositivo)**, luego **Confirmar cierre de sesión**. No hay que escribir **WIPE** ni hay paso de pantalla de bloqueo.
 
-Tu cuenta y cada comunidad que hayas guardado se eliminan de este teléfono. También los enlaces a Instagram o TikTok que creaste para tus canales, y las categorías que marcaste con estrella bajo **Para ti**. En la app del teléfono, tu comunidad conserva esas categorías con tu cuenta, por lo que regresan cuando tú lo hagas. Tu lista de bloqueados permanece en el teléfono, guardada para tu cuenta: regresa con la misma cuenta y tus bloqueos seguirán allí. Otra cuenta en este teléfono no los recibe. En la app web, tu comunidad guarda tus bloqueos con tu cuenta: inicia sesión nuevamente, en cualquier navegador, y volverán a estar activos. Nada sobre ellos permanece en la computadora. **Sin tus 12 palabras no podrás volver a entrar.** Comprueba que las tengas primero.
+Tu cuenta y cada comunidad que hayas guardado se eliminan de este teléfono. También los enlaces a Instagram o TikTok que creaste para tus canales, y lo que marcaste con estrella en **Para ti**. En la app del teléfono, tu comunidad conserva tus estrellas con tu cuenta, así que regresan cuando tú regresas. Tu lista de bloqueados permanece en el teléfono, guardada para tu cuenta: regresa con la misma cuenta y tus bloqueos seguirán allí. Otra cuenta en este teléfono no los recibe. En la app web, tu comunidad guarda tus bloqueos con tu cuenta: inicia sesión nuevamente, en cualquier navegador, y volverán a estar activos. Nada sobre ellos permanece en la computadora. **Sin tus 12 palabras no podrás volver a entrar.** Comprueba que las tengas primero.
 
 Un teléfono restaurado con una cuenta de inicio de sesión puede no tener 12 palabras. Ajustes te lo advertirá. En ese caso, **sin una cuenta de inicio de sesión vinculada no podrás volver a entrar.** La app te lo advierte antes de cerrar sesión, y **Comprueba primero la protección de la cuenta** te lleva allí. Si tienes las palabras escritas en papel, añádelas al teléfono primero (consulta "Tus 12 palabras").
 
@@ -41,13 +41,15 @@ Esto no se puede deshacer, ni siquiera con tus 12 palabras.
 - No puedes eliminarla mientras tengas un trato en curso. Finalízalo o cancélalo primero.
 - Si tienes frijoles, van a los Bienes comunes.
 - Si estás por debajo de cero, los Bienes comunes cubren la deuda.
-- Si un administrador te había confirmado y debes frijoles, la lista de nombres de los administradores conserva una nota de lo que debías durante 3 años, y nadie puede ser confirmado contra esa entrada hasta que se salde. Consulta "Qué pueden ver los administradores".
+- Si un administrador te había confirmado y debes frijoles, la lista de nombres de los administradores conserva una nota de lo que debías durante 3 años, y nadie puede ser confirmado contra esa entrada hasta que se salde. Consulta "Qué ven los administradores".
 - Tu perfil pasa a ser "Miembro eliminado".
 - Tus publicaciones se retiran y su texto, fotos y ubicaciones se borran, también de las publicaciones que estaban finalizadas o retiradas antes. Un trato realizado en una de ellas sigue apareciendo, como "Publicación eliminada".
-- Cada mensaje que escribiste mostrará **Este mensaje fue eliminado**: en chats con una persona, chats grupales, chats de eventos y conversaciones de proyectos y emprendimientos. Las fotos que enviaste se eliminan. Los mensajes de otras personas permanecen como están, para que la conversación siga teniendo sentido. Esto no alcanza a una copia que alguien haya guardado, una captura de pantalla o una copia de seguridad del servidor realizada antes de que eliminaras tu cuenta (consulta "Qué se conserva durante un tiempo" más abajo). La app de la otra persona también borra los mensajes antiguos tuyos que ya conserva, y elimina las fotos tuyas que había abierto, la próxima vez que se sincronice. Una versión anterior de la app puede conservar esos mensajes antiguos, al igual que una captura de pantalla o una copia de seguridad.
+- Cada mensaje que escribiste mostrará **Este mensaje fue eliminado**: en chats con una persona, chats grupales, chats de eventos y conversaciones de proyectos y emprendimientos. Las fotos que enviaste se eliminan. Los mensajes de otras personas permanecen como están, para que la conversación siga teniendo sentido. Esto no alcanza a una copia que alguien haya guardado, una captura de pantalla, un mensaje que alguien haya reportado ni una copia de seguridad del servidor realizada antes de que eliminaras tu cuenta (consulta "Qué se conserva durante un tiempo" más abajo). La app de la otra persona también borra los mensajes antiguos tuyos que ya conserva, y elimina las fotos tuyas que había abierto, la próxima vez que se sincronice. Una versión anterior de la app puede conservar esos mensajes antiguos, al igual que una captura de pantalla o una copia de seguridad.
+- Si respondiste al caso en una votación para removerte, tu respuesta se elimina, tanto si la votación sigue abierta como si ya se cerró. La votación y su caso se mantienen.
 - Los eventos de los que eres anfitrión se cancelan y se borran de la misma manera. Las personas que asisten aún pueden leer el resto del chat del evento hasta 30 días después del evento.
 - Una encuesta que hayas formulado se cierra. Conserva su pregunta y sus votos.
 - La lista de bloqueados que tu comunidad guardaba para ti también desaparece.
+- La copia bloqueada que tu comunidad guarda de tu lista de contactos privados se elimina, y también una antigua conservada después de un cambio de clave. Tu teléfono y tus otras comunidades conservan las suyas. Consulta "Tus contactos privados".
 - Si ayudas a gestionar un proyecto o custodias un emprendimiento, dejas de ser uno de sus colaboradores o custodios. Si eras el líder de un proyecto o el custodio principal de un emprendimiento, quien haya estado allí por más tiempo asume el control. Si eras el único, el proyecto o emprendimiento se pausa. Sus frijoles permanecen con él.
 - Elimina tu cuenta únicamente en la comunidad que estás utilizando. Tus cuentas en otras comunidades se mantienen.
 - Tu comunidad nunca puede recuperar la cuenta. Para volver, únete nuevamente con una invitación nueva. La comunidad global no acepta invitaciones: para volver allí, únete de nuevo como una cuenta nueva, con 12 palabras nuevas o un inicio de sesión, desde un teléfono o navegador que no conserve esta cuenta. La comunidad global rechaza la cuenta eliminada definitivamente, y un teléfono que aún esté en otra comunidad la conserva. En dicho teléfono, la app dice **El lugar de esta cuenta en la comunidad global se cerró, por lo que no puede volver a unirse.** y deja de ofrecer la entrada para esa cuenta. El mismo mensaje aparece para un miembro que la comunidad haya eliminado.
@@ -56,8 +58,9 @@ Si gestionas el servidor de tu comunidad y eres su único propietario, no puedes
 
 ### Qué se conserva durante un tiempo
 
-El servidor de tu comunidad elimina todo lo anterior de inmediato. También retira tu nombre y tu clave de su registro. Algunas copias se mantienen durante un tiempo:
+El servidor de tu comunidad elimina todo lo anterior de inmediato, salvo un mensaje que alguien haya reportado. También retira tu nombre y tu clave de su registro. Algunas copias se mantienen durante un tiempo:
 
+- **Un mensaje que alguien reportó.** Si alguien reportó un mensaje directo tuyo, el reporte lo conserva: el mensaje aún sellado, su firma y el texto tal como esa persona lo leyó. Se queda con el reporte después de que tu cuenta desaparece, y un reporte no se borra solo al pasar un plazo.
 - **Un servidor de reserva.** Si tu comunidad tiene una copia de reserva de su servidor, el servidor de reserva las elimina en su siguiente sincronización.
 - **Instantáneas.** El servidor conserva una copia de sí mismo de cada día, para deshacer un error. Cada copia aún conserva tu cuenta como estaba hasta que se elimina la copia. Eso ocurre después de una semana con los ajustes habituales, y nunca más de 14 días.
 - **Copias de seguridad.** Una copia de seguridad que un propietario del servidor descargó antes de que la eliminaras conserva todo hasta que la elimine. El servidor no puede acceder a ella.
@@ -73,11 +76,11 @@ El servidor de tu comunidad elimina todo lo anterior de inmediato. También reti
 - Una comunidad a la que la app no pueda comunicarse cuenta como una en la que todavía estás, por lo que una mala conexión nunca se lleva tu clave.
 - **Si esta es la última comunidad en este teléfono donde eres miembro,** tu clave y tus 12 palabras desaparecen del teléfono también, como cuando cierras sesión. Escribe tus 12 palabras en papel primero: te permitirán volver a entrar en cualquier comunidad que este teléfono no incluya en su lista.
 - **Si el depósito de claves de BeanPool conserva una copia de tu clave,** de una cuenta de inicio de sesión que vinculaste, la app la elimina primero, mientras tu clave aún está en el teléfono. Solo tu clave puede eliminarla, por lo que después nadie podría hacerlo. El depósito la elimina de inmediato, y de sus copias de seguridad en un plazo de 30 días.
-- Si el depósito no lo confirma, la app te lo advierte, y tu clave permanece en el teléfono por ahora. Toca **Reintentar** o **Eliminar de todos modos**: tu clave sale del teléfono y la copia del depósito se queda, bloqueada para tu cuenta de inicio de sesión. Para eliminarla más adelante, necesitarás recuperar tu clave, con tus 12 palabras o esa cuenta de inicio de sesión, y una comunidad en la que estés, para tocar **Desconectar** en **Protección de la cuenta**.
+- Si el depósito no lo confirma, la app te lo advierte, y tu clave permanece en el teléfono por ahora. Toca **Intentar de nuevo** o **Eliminar de todos modos**: tu clave sale del teléfono y la copia del depósito se queda, bloqueada para tu cuenta de inicio de sesión. Para eliminarla más adelante, necesitas recuperar tu clave, con tus 12 palabras o esa cuenta de inicio de sesión, y una comunidad en la que estés: en **Protección de la cuenta**, abre **Desde dónde se puede recuperar tu cuenta** y toca **Quitar** junto a ella.
 - Para quitar BeanPool del teléfono por completo, usa **Cerrar sesión (solo en este dispositivo)**.
 - Si la comunidad rechaza la eliminación o no responde en 20 segundos, nada en el teléfono cambia. La app te lo advierte y puedes intentarlo de nuevo.
 
-La app web conserva tu clave en el navegador para la dirección web de cada comunidad, y la eliminación la retira solo para esa dirección. La app del teléfono y las direcciones web de otras comunidades conservan su propia copia. Si dirigiste la app web hacia otra comunidad bajo **Avanzado / Subsistema**, y la comunidad de cuya dirección web se trata todavía te tiene, la clave se queda y la app web regresa a esa comunidad. Si la app del teléfono puso una copia de tu clave en el depósito de claves de BeanPool, eliminar en la app web no la retira: retírala en la app del teléfono primero, con **Desconectar** en **Protección de la cuenta**.
+La app web conserva tu clave en el navegador para la dirección web de cada comunidad, y la eliminación la retira solo para esa dirección. La app del teléfono y las direcciones web de otras comunidades conservan su propia copia. Si dirigiste la app web hacia otra comunidad en **Avanzado / Subsistema**, y la comunidad de cuya dirección web se trata todavía te tiene, la clave se queda y la app web regresa a esa comunidad. Si la app del teléfono puso una copia de tu clave en el depósito de claves de BeanPool, eliminar en la app web no la retira: retírala primero en la app del teléfono; en **Protección de la cuenta**, abre **Desde dónde se puede recuperar tu cuenta** y toca **Quitar** junto a ella.
 
 ### Si una comunidad no te reconoce
 
@@ -98,5 +101,6 @@ Cuando una comunidad elimina a un miembro, conserva su perfil para que una votac
 
 - Tu nombre, foto, biografía, datos de contacto, amigos y copias de recuperación de inicio de sesión se borran, al igual que el texto, las fotos y las ubicaciones de tus publicaciones, excepto tus encuestas.
 - Cada mensaje que escribiste mostrará **Este mensaje fue eliminado**, y las fotos que enviaste se eliminan.
+- Si respondiste al caso en la votación sobre ti, tu respuesta se elimina. La votación y su caso se mantienen.
 - Después de eso, tu comunidad no puede votar para devolver la cuenta. Para volver, únete nuevamente con una invitación nueva. La comunidad global no acepta invitaciones, y un inicio de sesión que haya eliminado no puede unirse a ella otra vez.
 - Si un trato tuyo todavía está en curso, el otro miembro o un administrador debe cerrarlo primero.

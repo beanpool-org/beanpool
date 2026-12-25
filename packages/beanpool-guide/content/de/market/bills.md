@@ -3,7 +3,7 @@ slug: bills
 title: Rechnungen
 summary: Jemanden bitten, dir für etwas Bohnen zu zahlen. Eine Rechnung bezahlt sich nie von selbst: Die andere Person entscheidet, ob sie zahlt. Vorerst kann eine Rechnung zu einer Einladung gehören.
 related: joining, standing-deals, credit-line, a-deal-step-by-step, blocking, reporting
-source-hash: c53eee0e25384e01
+source-hash: 2ec43d1271fd4011
 ---
 
 ## Was eine Rechnung ist
@@ -23,7 +23,7 @@ Vorerst ist der einzige Ort, eine Rechnung zu schicken, eine Einladung: Du kanns
 ## Eine Rechnung zu einer Einladung hinzufügen
 
 - Öffne **Einladungen**: auf dem Telefon die Person mit dem Plus oben rechts; in der Web-App **Personen**, dann **Einladungen**. Siehe „BeanPool beitreten“.
-- Unter der Notiz (und unter **Bürgen**, wenn du bürgst) tippst du auf **Rechnung für diese Person hinzufügen (optional)**. Zwei Felder öffnen sich: **Wofür ist sie?** und **Wie viele Bohnen?**
+- Unter der Notiz (und unter **Bürgen**, wenn du bürgst) tippst du auf **Rechnung für diese Person hinzufügen (optional)**. Zwei Felder öffnen sich: **Wofür ist das?** und **Wie viele Bohnen?**
 - Darunter steht, was du erhalten würdest, zum Beispiel **Du erhältst 59,10 von 60 Bohnen: 1,5 % gehen an die Community.**, und **Die Person entscheidet, ob sie zahlt, sobald sie beigetreten ist. Es wird nichts von selbst abgebucht.**
 - Tippe auf **Ticket erstellen** (in der Web-App **Neue Einladung erstellen**). Die Rechnung geht nur mit der Einladung mit, solange der ausklappbare Bereich offen ist: Schließe ihn, und die Einladung geht ohne Rechnung raus. Was du eingetippt hast, bleibt, falls du ihn wieder öffnest.
 - Eine Rechnung pro Einladung. Zu einem Ticket, das ohne Verbindung erstellt wurde, kann keine Rechnung gehören. Kommt keine Antwort zurück, sagt die App es sei nicht bekannt, ob die Einladung erstellt wurde, und **Versuche dieselbe Rechnung erneut, wenn du online bist: Wurde sie erstellt, bekommst du diese Einladung, keine zweite.**
@@ -41,7 +41,7 @@ Das sind die Regeln, die der Server deiner Community für jede Rechnung einhält
 
 - Bezahlen bewegt die Bohnen sofort und endgültig. Es lässt sich nicht rückgängig machen.
 - Die Community-Gebühr von 1,5 % wird von dem abgezogen, was die absendende Person erhält, wie bei jeder Vereinbarung. Eine Rechnung über 60 Bohnen gibt der absendenden Person 59,10, und 0,90 gehen an das Gemeingut deiner Community.
-- **Eine erste Rechnung nutzt Bohnen, die du hältst.** Wenn du und die absendende Person eine Vereinbarung zu einem Eintrag abgeschlossen habt (egal wer von euch zahlt) oder eine Dauervereinbarung läuft, kannst du ihre Rechnung mit deinem Kreditrahmen bezahlen, soweit deine aktiven Angebote ihn öffnen (siehe „Dein Kreditrahmen“). Sonst kann eine Rechnung von ihr nur mit Bohnen bezahlt werden, die du hältst: Sie kann dich nie unter null bringen.
+- **Eine erste Rechnung nutzt Bohnen, die du hältst.** Wenn du und die absendende Person eine Vereinbarung zu einem Eintrag abgeschlossen habt (egal wer von euch zahlt) oder eine Dauervereinbarung läuft, kannst du ihre Rechnung mit deinem Kreditrahmen bezahlen, soweit er offen ist (siehe „Dein Kreditrahmen“). Sonst kann eine Rechnung von ihr nur mit Bohnen bezahlt werden, die du hältst: Sie kann dich nie unter null bringen.
 - Nein zu sagen geschieht leise. Die absendende Person erfährt es nicht: Ihre Rechnung steht als „nicht bezahlt“, bis sie abläuft.
 - Eine Rechnung wartet 30 Tage ab dem Eingang bei dir und läuft dann ab. Solange sie nicht bezahlt ist, kann die absendende Person sie zurückziehen.
 - Die App erinnert dich nie an eine Rechnung. Eine Rechnung von jemandem, den du nie hinzugefügt, dem du nie geschrieben und mit dem du nie gehandelt hast, löst keinen Hinweis aus und erhöht keine Zahl.

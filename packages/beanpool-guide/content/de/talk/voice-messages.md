@@ -4,14 +4,14 @@ title: Sprachnachrichten
 summary: Nimm eine Nachricht auf, statt sie zu tippen, in einem Chat mit einer Person oder im verschlüsselten Chat einer Gruppe. Wo du eine senden kannst, Zuhören, wie lange der Server sie aufbewahrt und was privat bleibt.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Halte das Mikrofon zum Aufnehmen und lass zum Senden los. Nach links wischen bricht ab, nach oben sperrt. Bis zu 3 Minuten. Der Server behält sie 30 Tage.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Wo du eine senden kannst
 
 - **In einem Chat mit einer Person**, sobald es ein gewöhnlicher Chat ist: nicht, solange deine erste Nachricht noch eine Nachrichtenanfrage ist.
 - **Im Chat einer Gruppe**, wo er Ende-zu-Ende verschlüsselt ist.
-- Auf dem Telefon und in der Web-App in Chrome, Edge und Safari.
+- Auf dem Telefon und in der Web-App in jedem Browser, der der Seite die Nutzung eines Mikrofons erlaubt (Chrome, Edge, Safari, Firefox, Brave).
 
 In Event-Chats oder Betriebs-Chats (die der Server der Community lesen kann), in einer Nachrichtenanfrage, im Forum oder in einem Chat mit jemandem aus einer anderen Community können keine Sprachnachrichten gesendet werden. Das Mikrofon erscheint nur dort, wo der Server deiner Community Sprachnachrichten annimmt: Ein älterer Server tut das nicht, und dann gibt es kein Mikrofon. Wenn sich das ändert, während du aufnimmst, bleibt die Aufnahme erhalten, und das Feld sagt „Diese Community nimmt noch keine Sprachnachrichten an. Es wurde nichts gesendet.“
 
@@ -36,7 +36,8 @@ Wenn du zu einer anderen App wechselst, stoppt eine Aufnahme und bleibt für dic
 
 Klicke auf das Mikrofon zum Starten und höre auf, wenn du fertig bist. Dann kannst du sie anhören, löschen oder senden. Beim ersten Klick fragt dein Browser, ob die Seite das Mikrofon nutzen darf. Wenn der Browser es verweigert, sagt die Web-App „Das Mikrofon ist für diese Seite aus. Erlaube es in den Seiteneinstellungen des Browsers und versuche es dann noch einmal.“ Kürzer als eine Sekunde sendet nichts: „Zu kurz zum Senden. Nimm mindestens 1 Sekunde lang auf.“
 
-- **Firefox** kann Sprachnachrichten abspielen, aber nicht aufnehmen. Stattdessen sagt die Web-App „Dieser Browser kann keine Sprachnachrichten aufnehmen. Chrome, Edge, Safari und die Handy-App können es.“
+- **Firefox und Brave auf Android** nehmen mit dem eigenen Rekorder der Web-App auf, der dieselbe Art von Datei erstellt wie das Telefon. Er wird vom Server deiner Community geladen, wenn du dort zum ersten Mal auf das Mikrofon klickst, und niemals vorher. Wenn er nicht lädt, sagt die Web-App „Die Sprachaufnahme hat in diesem Browser nicht geladen. Es wurde nichts aufgenommen. Du kannst trotzdem eine Nachricht schreiben.“
+- **Ein Browser, der überhaupt nicht aufnehmen kann,** zeigt anstelle des Mikrofons „Dieser Browser kann keine Sprachnachrichten aufnehmen. Die Handy-App kann es.“
 - **Die Seite einer Community, die über einfaches http geöffnet wird**, wie in einem Heimnetz, kann ebenfalls nicht aufnehmen: „Unter dieser Adresse lassen sich keine Sprachnachrichten aufnehmen. Die Handy-App kann es.“
 
 ## Zuhören

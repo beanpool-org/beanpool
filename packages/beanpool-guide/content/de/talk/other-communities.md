@@ -4,7 +4,7 @@ title: Menschen aus anderen Communities
 summary: Jemandem schreiben, der zu einer anderen Community gehört. Deine Adresskarte, die Schalter, über die man dich erreichen kann, jemanden über den genauen Namen finden und was jede Community aufbewahrt.
 related: messages, contacts, blocking, privacy, communities
 help: Zeige deine Adresskarte oder finde jemanden über den genauen Namen, wenn er Ja gesagt hat. Seine erste Nachricht ist eine Anfrage: Du wählst, ob du annimmst.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## Was es ist
@@ -30,7 +30,9 @@ Dann bekommt jemand aus einer anderen Community, der deinen genauen Namen eingib
 
 ## Jemandem schreiben
 
-Tippe im **Chat** auf **Neue Nachricht** (die Stift-Schaltfläche; in der Web-App **✉️ Neue Direktnachricht**), dann auf **Jemand aus einer anderen Community**.
+Wenn die Person in deinen Kontakten ist, brauchst du keine Karte: Tippe in **Kontakte** neben ihrem Namen auf **Nachricht**. Ein bestehender Chat mit ihr öffnet sich, oder, wenn ihr keine gemeinsame Community habt, ein neuer Chat über Communitys hinweg. Unter deiner ersten Nachricht steht **Sie sehen das, wenn sie Nachrichten aus anderen Communities annehmen.**
+
+Andernfalls tippe im **Chat** auf **Neue Nachricht** (die Stift-Schaltfläche; in der Web-App **✉️ Neue Direktnachricht**), dann auf **Jemand aus einer anderen Community**.
 
 - **Mit ihrer Karte:** Tippe auf **Karte scannen** und richte die Kamera auf den QR-Code ihrer Karte, oder füge den Link, den die Person dir geschickt hat, unter **Kartenlink einfügen** ein, und tippe dann auf **Karte lesen**. In der Web-App gibt es **Karte scannen** nur, wo der Browser einen QR-Code lesen kann.
 - **Mit ihrem Namen:** Gib unter **Jemand aus einer anderen Community** die Adresse in **Adresse ihrer Community** ein, dann den Namen in **Der genaue Name**, und tippe auf **Finden**. Nur wer Ja gesagt hat, kann gefunden werden.

@@ -1,10 +1,10 @@
 ---
 slug: your-balance
 title: Votre solde et historique
-summary: Combien de haricots vous possédez, ce qui est retenu, et chaque échange ou don.
+summary: Combien de haricots vous avez, ce qui est retenu, chaque échange et don, et qui peut voir votre solde.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Vos haricots : ce que vous possédez, ce qui est retenu lors d'un accord, et chaque échange ou don. Tout le monde commence à zéro.
-source-hash: fa72de1f20e20c32
+source-hash: 9a2cebf4cdf0ea95
 ---
 
 ## L'ouvrir
@@ -17,21 +17,23 @@ Le Registre comporte deux onglets : **Niveaux** (votre confiance, voir « Badges
 
 ## L'onglet Portefeuille
 
-- **Votre solde**, et approximativement le nombre d'heures d'aide qu'il représente, sur la base de 40 haricots de l'heure, et votre ligne de crédit.
+- **Votre solde**, approximativement le nombre d'heures d'aide qu'il représente, sur la base de 40 haricots de l'heure, et votre ligne de crédit.
 - **Communs :** la réserve partagée de votre communauté.
 - **Ligne de crédit :** jusqu'où vous pouvez descendre sous zéro, sous forme de chiffre : 500 signifie que vous pouvez descendre jusqu'à −500. Voir « Votre ligne de crédit ».
-- La part de vos haricots retenue dans des accords en cours, lorsqu'il y en a.
+- La part de vos haricots retenue dans des accords en cours, lorsqu'il y en a. Touchez-la pour ouvrir **Vos accords** sur **En cours**, où se trouvent ces accords. Sur le web, il s'agit de l'encadré **Retenu en fiducie**.
 - **Circulation communautaire :** apparaît dès que vous détenez des haricots. Voir « Frais de circulation ».
 - **Engagements de projets :** les haricots engagés sur des projets, le cas échéant.
 - **Envoyer des haricots :** envoyer un don. Voir « Envoyer un don ».
 
-Dans l'application web, l'onglet Portefeuille est plus concis : **Ligne de crédit**, **Fonds des Communs**, **Envoyer des haricots** et **Circulation communautaire**. Votre solde figure en haut du Registre.
+Dans l'application web, l'onglet Portefeuille est plus concis : **Ligne de crédit**, **Fonds des Communs**, **Retenu en fiducie** (lorsque des haricots sont retenus), **Envoyer des haricots** et **Circulation communautaire**. Votre solde figure en haut du Registre.
 
 ## Transactions récentes
 
 Chaque échange, don ou prélèvement de frais, du plus récent au plus ancien, avec une note, l'heure et un signe plus ou moins. Sur le téléphone, chaque ligne précise également avec qui la transaction a eu lieu ; dans l'application web, elle indique **Envoyé** ou **Reçu**. Si une note mentionne une publication, touchez **Voir l'offre** pour l'ouvrir.
 
-Vous êtes la seule personne à pouvoir voir votre solde et ces transactions. Personne d'autre dans votre communauté ne peut les consulter. **Exporter en CSV** (**Exporter mes données** dans l'application web) enregistre vos transactions dans un fichier.
+Une ligne concernant des haricots retenus dans un accord (ou versés ou restitués à l'issue d'un accord) ouvre cet accord quand vous la touchez, sur le téléphone comme dans l'application web. Vous arrivez sur la publication, où vous libérez ou annulez l'accord.
+
+Les personnes qui accordent du crédit ici (les propriétaires, les administrateurs et les parrains) peuvent voir votre solde et votre ligne de crédit, jamais ces transactions, et chaque consultation est enregistrée. Les membres qui n'accordent pas de crédit ne voient ni l'un ni l'autre, et ces transactions n'appartiennent qu'à vous. **Ce que voient les personnes qui accordent du crédit**, sur cet écran, montre ce qu'elles voient à votre sujet. Les règles de votre communauté, y compris celle-ci, se trouvent sous « Fonctionnement de la communauté ». Voir « Ce que voient les admins » et « Confidentialité » pour le reste. **Exporter en CSV** (**Exporter mes données** dans l'application web) enregistre vos propres transactions dans un fichier.
 
 La liste ne dispose pas encore de recherche ni de filtres.
 

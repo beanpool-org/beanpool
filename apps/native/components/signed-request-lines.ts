@@ -56,9 +56,37 @@ const FILLED: ReadonlyArray<[RegExp, (m: RegExpExecArray) => string]> = [
     [/^Failed to cancel initiative: ([\s\S]*)$/, (m) => t('Failed to cancel initiative: {reason}', { reason: m[1] })],
 ];
 
+/**
+ * The phone's (or a browser's) own words for a request that got no answer, which db.ts hands on as they came (`e.message ||
+ * …` in _signedRequest, createPost, a DM's start, an initiative's cancel): React Native's "Network request failed" and
+ * "Network request timed out", an abort's "Aborted", and the browsers' "Failed to fetch", "Load failed" and "NetworkError
+ * when attempting to fetch resource.". A member never reads them (walk of 25 Dec: "Not saved" said "Network request
+ * failed"): they read the one plain line B4 (#3452) and core use for no answer.
+ */
+const PLATFORM_NO_ANSWER: readonly RegExp[] = [
+    /^network request (failed|timed out)\.?$/i,
+    /^(the operation was |this operation was )?abort(ed)?\.?$/i,
+    /^signal is aborted without reason\.?$/i,
+    /^failed to fetch\.?$/i,
+    /^load failed\.?$/i,
+    /^networkerror when attempting to fetch resource\.?$/i,
+    /^the (internet|network) connection (appears to be offline|was lost)\.?$/i,
+    /^the request timed out\.?$/i,
+];
+
+/** The one line for no answer: B4's (#3452), core's UNREACHABLE (names-list-flows.ts), components/ReadFailed.tsx's. */
+export const NO_ANSWER_LINE = word("Couldn't reach your community. Check your connection and try again.");
+
+/** Whether `english` is the platform's own words for a request that got no answer (PLATFORM_NO_ANSWER). */
+export function isPlatformNoAnswer(english: string): boolean {
+    const said = english.trim();
+    return PLATFORM_NO_ANSWER.some((p) => p.test(said));
+}
+
 /** One of db.ts's sentences in the member's language; a node's own words, or anything else, exactly as given. */
 export function signedRequestWords(english: string): string {
     if (Object.prototype.hasOwnProperty.call(FIXED, english)) return t(FIXED[english]);
+    if (isPlatformNoAnswer(english)) return t(NO_ANSWER_LINE);
     for (const [pattern, say] of FILLED) {
         const m = pattern.exec(english);
         if (m) return say(m);

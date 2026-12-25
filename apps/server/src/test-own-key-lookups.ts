@@ -27,7 +27,7 @@ function assert(cond: boolean, msg: string): void {
     if (cond) { passed++; console.log(`✓ ${msg}`); } else console.error(`✗ ${msg}`);
 }
 function attempt<T>(fn: () => T): T | { threw: string } {
-    try { return fn(); } catch (e: any) { return { threw: String(e?.message ?? e) }; }
+    try { return fn(); } catch (e) { return { threw: e instanceof Error ? e.message : String(e) }; }
 }
 
 const PROTOTYPE_NAMES = ['constructor', '__proto__', 'toString', 'hasOwnProperty', 'valueOf'] as const;

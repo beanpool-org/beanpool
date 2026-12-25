@@ -51,11 +51,11 @@ function fromLive(a: any): ShownAlert | null {
     if (!a || (!text(a.title) && !text(a.body))) return null;
     const noticeId = text(a.noticeId) || undefined;
     // "Message requests cleared" is worded here, in the member's language, from its kind and date (core requests-cleared-words).
-    const own = requestsClearedNotice(a);
+    const cleared = requestsClearedNotice(a);
     return {
         key: noticeId ?? `live-${++liveSeq}`,
-        title: own?.title ?? text(a.title),
-        body: own?.body ?? text(a.body),
+        title: cleared?.title ?? text(a.title),
+        body: cleared?.body ?? text(a.body),
         severity: text(a.severity) || 'info',
         noticeId,
         kind: text(a.kind) || undefined,
@@ -64,11 +64,11 @@ function fromLive(a: any): ShownAlert | null {
 
 function fromKept(n: KeptNotice): ShownAlert | null {
     if (!n || !text(n.id) || (!text(n.title) && !text(n.body))) return null;
-    const own = requestsClearedNotice(n.data);
+    const cleared = requestsClearedNotice(n.data);
     return {
         key: n.id,
-        title: own?.title ?? inviteAskNoticeHere(text(n.title)),
-        body: own?.body ?? inviteAskNoticeHere(text(n.body)),
+        title: cleared?.title ?? inviteAskNoticeHere(text(n.title)),
+        body: cleared?.body ?? inviteAskNoticeHere(text(n.body)),
         severity: text(n.severity) || 'info',
         noticeId: n.id,
         kind: text(n.data?.kind) || undefined,

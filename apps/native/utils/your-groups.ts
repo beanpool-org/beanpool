@@ -413,8 +413,7 @@ export function inviteLandingFacts(p: { category?: string | null; memberCount?: 
     const bits: string[] = [];
     // Separate facts, each whole in the member's language, side by side. The tables' own names only: these come from the
     // route's params too, and a "constructor" there is not one.
-    const own = (table: object, name: string) => Object.prototype.hasOwnProperty.call(table, name);
-    if (p.category) bits.push(own(GROUP_CATEGORY_WORDS, p.category) ? t(GROUP_CATEGORY_WORDS[p.category as GroupCategory]) : t(OWNER_KIND_NAME.group));
+    if (p.category) bits.push(t(own(GROUP_CATEGORY_WORDS, p.category) ?? OWNER_KIND_NAME.group));
     if (typeof p.memberCount === 'number' && p.memberCount >= 0) bits.push(tn(p.memberCount, '{n} member', '{n} members'));
     if (p.joinPolicy && own(JOIN_POLICY_WORDS, p.joinPolicy)) bits.push(t(JOIN_POLICY_WORDS[p.joinPolicy]));
     return bits.join(' · ');

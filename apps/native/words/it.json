@@ -7153,7 +7153,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" verrà rimosso permanentemente da The Pulse.",
   "Delete permanently": "Elimina definitivamente",
   "Could not delete that item.": "Impossibile eliminare l'elemento.",
-  "Kept on this phone only. Your community keeps no copy.": "Conservati solo su questo telefono. La tua comunità non tiene alcuna copia.",
   "Import contacts": "Importa contatti",
   "Bring your contacts with you.": "Porta i tuoi contatti con te.",
   "A private list only you can open, on any phone.": "Una lista privata che solo tu puoi aprire, su qualsiasi telefono.",
@@ -7170,7 +7169,6 @@
     "one": "Livello {level} di {levels} · linea di credito {n} fagiolo",
     "other": "Livello {level} di {levels} · linea di credito {n} fagioli"
   },
-  "Your credit line": "La tua linea di credito",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "I livelli sono riconoscimenti di merito — non bloccano alcuna azione e non danno credito. Gli invii diretti richiedono un saldo positivo e uno scambio completato. La tua linea di credito è ciò che ti danno i tuoi scambi e la tua comunità.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "I livelli sono riconoscimenti di merito — non bloccano alcuna azione e non danno credito. Chiunque può invitare. Gli invii diretti richiedono un saldo positivo e uno scambio completato. La tua linea di credito è ciò che ti danno i tuoi scambi e la tua comunità.",
   "{n} person|{n} people": {
@@ -7181,16 +7179,10 @@
     "one": "{n} invito",
     "other": "{n} inviti"
   },
-  "Budget history": "Cronologia del budget",
-  "No budget history yet.": "Nessuna cronologia del budget ancora.",
-  "Ask for more": "Chiedi di più",
-  "To get a bigger vouching budget, ask an owner of this community.": "Per avere un budget di garanzia più ampio, chiedi a un proprietario di questa comunità.",
   "/Yr\u0004price per year": "/ Anno",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "Impossibile aggiungere la richiesta di pagamento",
   "Show credit": "Mostra credito",
   "Give credit to people already here ›": "Dai credito a chi è già qui ›",
-  "How it works": "Come funziona",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "one": "Feed Come funziona, {n} elemento",
     "other": "Feed Come funziona, {n} elementi"
@@ -7202,10 +7194,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "Impossibile caricare le impostazioni delle notifiche. Controlla la connessione e riprova.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "Cancella la tua chiave privata e il database locale da questo telefono. Il tuo account e i tuoi annunci restano attivi sul nodo della comunità.",
   "Couldn’t load your blocked members from your community. Try again.": "Impossibile caricare i membri bloccati dalla tua comunità. Riprova.",
-  "That isn't an address card, or it was changed after it was made.": "Questa non è una scheda indirizzo, oppure è stata modificata dopo la creazione.",
-  "This community doesn't take messages from other communities.": "Questa comunità non accetta messaggi da altre comunità.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "Leggi la scheda",
   "{n} new notification|{n} new notifications": {
     "one": "{n} nuova notifica",
     "other": "{n} nuove notifiche"
@@ -7214,26 +7202,6 @@
   "Sending the voice message is taking too long — please try again.": "L'invio del messaggio vocale sta richiedendo troppo tempo — riprova.",
   "Could not send the voice message.": "Impossibile inviare il messaggio vocale.",
   "Voice message: shown when you accept": "Messaggio vocale: visibile quando accetti",
-  "{n} Bean a day|{n} Beans a day": {
-    "one": "{n} fagiolo al giorno",
-    "other": "{n} fagioli al giorno"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "one": "{n} fagiolo a settimana",
-    "other": "{n} fagioli a settimana"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "one": "{n} fagiolo al mese",
-    "other": "{n} fagioli al mese"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "one": "{n} fagiolo all'anno",
-    "other": "{n} fagioli all'anno"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "one": "{n} fagiolo al chilo",
-    "other": "{n} fagioli al chilo"
-  },
   "The contacts list on this phone can't be opened.": "Impossibile aprire la lista contatti su questo telefono.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "Questa lista contatti è stata salvata da una versione più recente di BeanPool. Aggiorna BeanPool per aprirla.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "Mettila da parte e BeanPool ripristinerà la copia conservata dalle tue comunità. Se nessuna ne conserva una, inizi una nuova lista.",
@@ -7268,12 +7236,8 @@
   "Type a name, a number or an email.": "Scrivi un nome, un numero o un'email.",
   "You can keep up to {max} contacts.": "Puoi conservare fino a {max} contatti.",
   "/yr\u0004price per year": "/anno",
-  "Example Valley": "Valle d'Esempio",
   "Couldn't load Learn. Check your connection and try again.": "Impossibile caricare Impara. Controlla la connessione e riprova.",
   "See all {n} in {topic}": "Vedi tutti i {n} in {topic}",
-  "{amount} Beans": "{amount} fagioli",
-  "Vouchers": "Garanti",
-  "No limit": "Nessun limite",
   "Choose what the card shows": "Scegli cosa mostra la scheda",
   "Tap a photo to choose what its card shows.": "Tocca una foto per scegliere cosa mostra la sua scheda.",
   "/ Yr\u0004price per year": "/ Anno",
@@ -7297,7 +7261,6 @@
   "yearly\u0004price type": "annuale",
   "per kilo\u0004price type": "al chilo",
   "Your invite is ready. Tap the same button again to send it.": "Il tuo invito è pronto. Tocca di nuovo lo stesso pulsante per inviarlo.",
-  "The invite was not made.": "L'invito non è stato creato.",
   "Couldn't read your phone's contacts. Try again.": "Impossibile leggere i contatti del telefono. Riprova.",
   "Couldn't read that file. Try again.": "Impossibile leggere quel file. Riprova.",
   "Android phone": "Telefono Android",
@@ -7362,12 +7325,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "È facoltativo. Nulla viene preso dal tuo telefono a meno che tu non lo scelga qui.",
   "Your private contacts": "I tuoi contatti privati",
   "Credit": "Credito",
-  "{n} live Offer|{n} live Offers": {
-    "one": "{n} Offerta attiva",
-    "other": "{n} Offerte attive"
-  },
   "You vouched {amount}": "Hai garantito {amount}",
-  "No credit yet": "Nessun credito ancora",
   "Has Offers": "Ha Offerte",
   "My people": "La mia cerchia",
   "Connect to your community to see credit lines.": "Connettiti alla tua comunità per vedere le linee di credito.",
@@ -7386,7 +7344,6 @@
   "Their card ›": "La sua scheda ›",
   "Executed successfully": "Eseguita con successo",
   "Subject does not exist or was pruned": "L'elemento non esiste o è stato rimosso",
-  "{time} your time": "{time} ora locale",
   "Server update needed": "Aggiornamento del server necessario",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Il server di questa comunità esegue BeanPool {version}. Questa app richiede la versione {minimum} o successiva. Il gestore deve aggiornare.",
   "Their credit line is now {line}.": "La sua linea di credito ora è {line}.",
@@ -7408,7 +7365,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "Questo post ha un accordo in corso, quindi il prezzo non può cambiare finché l'accordo non si conclude. Per cambiare il prezzo, annulla o rifiuta prima l'accordo.",
   "Lendable offers stay active for repeat loans.": "Le offerte in prestito restano attive per prestiti ripetuti.",
   "Who can see it stays as it is.": "Chi può vederlo resta invariato.",
-  "Notifications": "Notifiche",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "Trascina o tocca la parte della foto da mantenere. La foto intera si vede comunque quando qualcuno apre il post.",
   "Photo with the card frame over it": "Foto con sopra la cornice della scheda",
   "Drag or tap to move the frame": "Trascina o tocca per spostare la cornice",
@@ -7421,28 +7377,19 @@
     "one": "Usata su {n} annuncio",
     "other": "Usata su {n} annunci"
   },
-  "Copy": "Copia",
-  "Their budget": "Il suo budget",
-  "Set budget to": "Imposta budget a",
-  "Set budget to: {level}": "Imposta budget a: {level}",
-  "no trades yet": "nessuno scambio ancora",
-  "+ Make someone a voucher": "+ Nomina qualcuno garante",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "one": "Scrivi qualcosa in più su di te: almeno {n} carattere.",
     "other": "Scrivi qualcosa in più su di te: almeno {n} caratteri."
   },
-  "From the forum": "Dal forum",
   "{name} wasn’t added as your friend: you have blocked them.": "{name} non è stato aggiunto come amico: lo hai bloccato.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "Qualcuno che hai aggiunto offline non è stato aggiunto come amico: lo hai bloccato.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name} non è stato aggiunto come amico: non è membro di questa comunità.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "Qualcuno che hai aggiunto offline non è stato aggiunto come amico: non è membro di questa comunità.",
-  "A chat": "Una chat",
   "A code to link a device": "Un codice per collegare un dispositivo",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "Quel codice copia il tuo account su un browser. Apri Impostazioni → Collega un dispositivo e scansionalo lì.",
   "{label}, opens in your browser": "{label}, si apre nel browser",
   "Report this page": "Segnala questa pagina",
   "Local knowledge: {title}, checked {date}": "Sapere locale: {title}, verificato il {date}",
-  "Local knowledge: {title}": "Sapere locale: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "In Impara: {n} per \"{words}\". Apre Impara.",
   "To check": "Da controllare",
   "Waiting ({n})": "In attesa ({n})",
@@ -7520,7 +7467,6 @@
   "Voice messages can't be sent in this chat.": "Non è possibile inviare messaggi vocali in questa chat.",
   "This voice message can't be sent. Record it again.": "Impossibile inviare questo messaggio vocale. Registralo di nuovo.",
   "Failed to send the voice message.": "Impossibile inviare il messaggio vocale.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} è sotto zero: un dono di linea di credito o una Decisione possono aiutare.",
   "@{name} can’t be given part of a credit line right now.": "@{name} non può ricevere parte di una linea di credito al momento.",
   "known floor {amount}": "limite noto {amount}",
   "vouched {amount}": "garantiti {amount}",

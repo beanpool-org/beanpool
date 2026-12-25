@@ -24,7 +24,7 @@ Tap **Commons**, then **Groups**, and pick **Projects** or **Enterprises**. Each
 
 An enterprise's page is its shop front. Every member sees, from the top:
 
-- its banner photo across the top (until you choose a banner photo, the top shows your picture, faded and repeated, on your shop's category colour), then its logo, its name, its category and since when it has been here;
+- its banner photo across the top (until one of its keepers chooses a banner photo, the top shows its logo, faded and repeated, on its category's colour), then its logo, its name, its category and since when it has been here;
 - what it is for;
 - who keeps it (**Kept by**; **Run by** on a project), each with their trust level, stars and how many trades they have done. These badges show what each person has done. They don't decide anything;
 - a project's goal and its pledge box;

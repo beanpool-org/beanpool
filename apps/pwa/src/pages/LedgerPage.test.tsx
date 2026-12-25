@@ -114,8 +114,9 @@ describe('LedgerPage at 320px with 1.3x text', () => {
         await screen.findByTestId('ledger-level-badge');
         const heading = screen.getByTestId('level-detail-heading');
         expect(heading).toHaveClass('flex-wrap');
-        // The name keeps at least 7rem, so the badge moves to its own line instead of squeezing it.
-        expect(heading.children[1]).toHaveClass('flex-1', 'min-w-[7rem]');
+        // The name keeps at least 11.5rem, so the badge moves to its own line instead of squeezing it: 7rem let the widest level
+        // name (Greek "Νεοεισερχόμενος", 229 px at 1.3x text) run past the card at 320 px (re-walk of 26 Dec 2026).
+        expect(heading.children[1]).toHaveClass('flex-1', 'min-w-[11.5rem]');
         expect(heading.children[2]).toHaveTextContent("You're here");
         expect(heading.children[2]).toHaveClass('whitespace-nowrap');
     });

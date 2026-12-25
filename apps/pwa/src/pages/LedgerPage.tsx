@@ -837,7 +837,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                     {/* ── Standing hero ── */}
                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm relative" style={standingUnread ? undefined : { borderColor: tier.border, backgroundColor: tier.bg }} data-testid="ledger-trust-card">
                         {/* Wraps, the ring above the words, where the level's name would not fit whole beside it: a word is never
-                            broken ("Newcom / er" at 320 px with 1.3x text, re-walk of 26 Dec 2026). */}
+                            broken ("Newcom / er" at 320 px with 1.3x text, re-walk of 26 Dec 2026). 11.5rem holds the widest
+                            level name of every language whole (Greek "Νεοεισερχόμενος", 229 px of the 239 at 1.3x text). */}
                         <div className="flex flex-wrap items-center gap-4">
                             {/* Circular progress ring around the emoji */}
                             <div className="shrink-0">
@@ -850,7 +851,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     {!standingUnread && <text x="50" y="60" textAnchor="middle" fontSize="32">{tier.emoji}</text>}
                                 </svg>
                             </div>
-                            <div className="flex-1 basis-[10rem] min-w-0">
+                            <div className="flex-1 basis-[11.5rem] min-w-0">
                                 <span className={`text-[10px] font-bold uppercase tracking-widest ${standingUnread ? 'text-nature-500 dark:text-nature-300' : ''}`} style={standingUnread ? undefined : { color: tier.color }}>{t('YOUR TRUST LEVEL')}</span>
                                 <div className={`text-xl sm:text-2xl font-black leading-tight mt-0.5 ${standingUnread ? 'text-nature-400 dark:text-nature-300' : ''}`} style={standingUnread ? undefined : { color: tier.color }} data-testid="ledger-level-name">{standingUnread ? WALLET_NO_FIGURE : t(TIER_WORDS[tier.name])}</div>
                                 <div className="text-xs font-semibold text-nature-500 dark:text-nature-300 mt-1" data-testid="ledger-level-line">{tn(standingUnread ? Number.NaN : creditLine / 100, 'Level {level} of {levels} · credit line {n} Bean', 'Level {level} of {levels} · credit line {n} Beans', { n: fromStanding(creditLine), level: standingUnread ? WALLET_NO_FIGURE : tierIdx + 1, levels: TIERS.length })}</div>
@@ -933,7 +934,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             dragged the whole Ledger page sideways. */}
                         <div className="flex flex-wrap items-center gap-3 mb-4" data-testid="level-detail-heading">
                             <span className="text-3xl leading-none">{sel.emoji}</span>
-                            <div className="flex-1 min-w-[7rem]">
+                            {/* 11.5rem: the widest level name of every language, whole (as the trust card above); else it wraps. */}
+                            <div className="flex-1 min-w-[11.5rem]">
                                 <div className="text-xl font-black" style={{ color: sel.color }}>{t(TIER_WORDS[sel.name])}</div>
                                 <div className="text-xs text-nature-400 font-semibold">{t('Level {level} of {levels}', { level: selLevel + 1, levels: TIERS.length })}</div>
                             </div>
@@ -1400,9 +1402,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                             type="button"
                                             onClick={() => onNavigate('marketplace', dealPostId)}
                                             data-testid="ledger-held-row"
-                                            className="w-full min-h-[44px] text-left cursor-pointer bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 flex justify-between items-center gap-2 shadow-sm transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40"
+                                            className="w-full min-h-[44px] text-left cursor-pointer bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 flex flex-wrap justify-between items-center gap-x-2 shadow-sm transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40"
                                         >
-                                            <span className="block min-w-0">
+                                            <span className="block min-w-0 flex-1">
                                                 <span className={`block text-[14px] font-bold ${isSent ? 'text-nature-900 dark:text-white' : 'text-emerald-700 dark:text-emerald-400'}`}>
                                                     {isSent ? t('↑ Sent') : t('↓ Received')}
                                                 </span>
@@ -1413,21 +1415,21 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 <span className="sr-only">{t('Opens the deal')}</span>
                                             </span>
                                             <span className="flex items-center gap-1 shrink-0">
-                                                <span className="flex flex-col items-end">
-                                                    <span style={{ whiteSpace: 'nowrap' }} className={`text-lg font-bold font-mono ${isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'} flex items-center`}>
-                                                        {isSent ? '−' : '+'}{formatHundredths(amount)}
-                                                        <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('B', undefined, 'the Beans sign')} />
-                                                    </span>
-                                                    {feeLine && <span data-testid="ledger-row-fee" className="text-[11px] text-nature-500 dark:text-nature-400 text-right">{feeLine}</span>}
+                                                <span style={{ whiteSpace: 'nowrap' }} className={`text-lg font-bold font-mono ${isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'} flex items-center`}>
+                                                    {isSent ? '−' : '+'}{formatHundredths(amount)}
+                                                    <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('B', undefined, 'the Beans sign')} />
                                                 </span>
                                                 <span aria-hidden="true" className="text-nature-400 text-lg leading-none">›</span>
                                             </span>
+                                            {/* The fee on a line of its own under the row, at its right: beside the figure its words took the
+                                                note's width, which wrapped to four short lines at 320 px (re-walk of 26 Dec 2026). */}
+                                            {feeLine && <span data-testid="ledger-row-fee" className="basis-full mt-1 text-[11px] text-nature-500 dark:text-nature-400 text-right">{feeLine}</span>}
                                         </button>
                                     );
                                 }
                                 return (
-                                    <div key={id} className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 flex justify-between items-center shadow-sm transition-transform hover:-translate-y-0.5">
-                                        <div>
+                                    <div key={id} className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 flex flex-wrap justify-between items-center gap-x-2 shadow-sm transition-transform hover:-translate-y-0.5">
+                                        <div className="min-w-0 flex-1">
                                             <p className={`text-[14px] font-bold ${isSent ? 'text-nature-900 dark:text-white' : 'text-emerald-700 dark:text-emerald-400'}`}>
                                                 {isSent ? t('↑ Sent') : t('↓ Received')}
                                             </p>
@@ -1444,13 +1446,12 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 {when}
                                             </p>
                                         </div>
-                                        <div className="flex flex-col items-end shrink-0">
-                                            <p style={{ whiteSpace: 'nowrap' }} className={`text-lg font-bold font-mono ${isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'} flex items-center`}>
-                                                {isSent ? '−' : '+'}{formatHundredths(amount)}
-                                                <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('B', undefined, 'the Beans sign')} />
-                                            </p>
-                                            {feeLine && <p data-testid="ledger-row-fee" className="text-[11px] text-nature-500 dark:text-nature-400 text-right">{feeLine}</p>}
-                                        </div>
+                                        <p style={{ whiteSpace: 'nowrap' }} className={`shrink-0 text-lg font-bold font-mono ${isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'} flex items-center`}>
+                                            {isSent ? '−' : '+'}{formatHundredths(amount)}
+                                            <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('B', undefined, 'the Beans sign')} />
+                                        </p>
+                                        {/* The fee under the row, at its right: beside the figure it took the note's width (as above). */}
+                                        {feeLine && <p data-testid="ledger-row-fee" className="basis-full mt-1 text-[11px] text-nature-500 dark:text-nature-400 text-right">{feeLine}</p>}
                                     </div>
                                 );
                             })}

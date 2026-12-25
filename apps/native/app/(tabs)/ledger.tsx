@@ -455,7 +455,7 @@ export default function LedgerScreen() {
         confirmBtnText: { color: colors.text.inverse, fontSize: 15, fontWeight: '700' },
         // Waiting for a recipient and an amount: the words still read on the grey (white was 1.2:1 there in light).
         confirmBtnTextOff: { color: colors.text.secondary },
-        txnRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surface.card, borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: colors.border.default },
+        txnRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', backgroundColor: colors.surface.card, borderRadius: 12, padding: 12, marginBottom: 8, borderWidth: 1, borderColor: colors.border.default },
         txnRowDoor: { minHeight: 44 },
         txnIcon: { width: 38, height: 38, borderRadius: 19, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
         txnIconCredit: { backgroundColor: colors.feedback.success.bg },
@@ -1362,15 +1362,15 @@ export default function LedgerScreen() {
                     <Text style={styles.txnTime}>{rowWhen(item)}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <View style={{ alignItems: 'flex-end' }}>
-                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                            <Text style={[styles.txnAmount, isCredit ? styles.pos : styles.neg]}>{isCredit ? '+' : '-'}{formatHundredths(moved.amount_c)}</Text>
-                            <Image source={require('../../assets/images/bean.png')} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" style={{ width: 16, height: 16, marginLeft: 2, resizeMode: 'contain', flexShrink: 0 }} />
-                        </View>
-                        {feeLine && <Text testID="ledger-row-fee" style={styles.txnTime}>{feeLine}</Text>}
+                    <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                        <Text style={[styles.txnAmount, isCredit ? styles.pos : styles.neg]}>{isCredit ? '+' : '-'}{formatHundredths(moved.amount_c)}</Text>
+                        <Image source={require('../../assets/images/bean.png')} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" style={{ width: 16, height: 16, marginLeft: 2, resizeMode: 'contain', flexShrink: 0 }} />
                     </View>
                     {deal && <MaterialCommunityIcons name="chevron-right" size={18} color={colors.text.muted} />}
                 </View>
+                {/* The fee on a line of its own under the row, at its right: beside the figure its words took the note's width
+                    (re-walk of 26 Dec 2026, Also seen 5; the web the same). */}
+                {feeLine && <Text testID="ledger-row-fee" style={[styles.txnTime, { width: '100%', textAlign: 'right', marginTop: 2 }]}>{feeLine}</Text>}
             </>
         );
         if (!deal) return <View style={styles.txnRow}>{body}</View>;

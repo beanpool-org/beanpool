@@ -299,6 +299,12 @@ describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also se
         const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ''));
         expect(rows).toEqual(['−0.50', '+0.99']);
         expect(screen.getAllByTestId('ledger-row-fee').map(n => n.textContent)).toEqual(['0.01 fee to the Commons']);
+        // The fee is a line of its own under the row, never in the figure's column, where its words took the note's width and
+        // wrapped it to four short lines at 320 px (re-walk of 26 Dec 2026, Also seen 5).
+        const fee = screen.getByTestId('ledger-row-fee');
+        expect(fee).toHaveClass('basis-full');
+        expect(fee.parentElement).toHaveClass('flex-wrap');
+        expect(fee.parentElement?.contains(screen.getByText('trust payout'))).toBe(true);
     });
 });
 

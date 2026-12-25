@@ -38,7 +38,7 @@ import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, WALLET_TRUTH_WORDS,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletFigure, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
 import { AskForMore } from '../../components/AskForMore';
@@ -636,7 +636,9 @@ export default function LedgerScreen() {
     // and part of the credit line to give, it opens on the Credit line tab.
     /** Why Beans can't go yet, in today's words: the first trade, else a positive balance. */
     const sayCantSendYet = () => {
-        if (earned <= 0) {
+        // No standing read: no reason is known, so none is given (the credit card says it is being read, or couldn't be).
+        if (sendGate === 'unread') return;
+        if (sendGate === 'needsTrade') {
             Alert.alert(
                 t('First trade required'),
                 t('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.'),
@@ -727,7 +729,11 @@ export default function LedgerScreen() {
     const qualifiedValue = balanceState.qualifiedValue_c || 0;
     const avgRating = balanceState.avgRating || 0;
     const reviewCount = balanceState.reviewCount || 0;
-    const canSend = balanceState.balance_c > 0 && earned > 0; // gate: positive balance AND at least 1 completed trade (earnedCredit > 0)
+    // Send's gate from the standing last read (core walletSendGate): Beans held AND at least 1 completed trade. With none read
+    // (the card's shape, or its read failed) it is `unread`: Send names no reason it cannot know, never "needs 1 completed
+    // trade" for a member who has one (owed web walk, 25 Dec 2026; the web's Ledger the same).
+    const sendGate = walletSendGate(creditUnread ? null : balanceState);
+    const canSend = sendGate === 'open';
     // The Credit line tab is there when the node offers it (0 in the owner's setting: never), and opens Send on its own
     // when the node says part of the line can be given now.
     // Send to an enterprise is Beans held only: no Credit line tab beside it (the node refuses a credit line to one, 409).
@@ -738,7 +744,7 @@ export default function LedgerScreen() {
     // open, so a member who has just given all they could closes it with Cancel (round 2 of #2912, as on the web).
     const sendLocked = !canSend && !giftOpen && !showSend;
     const sendLabel = showSend ? t('Cancel')
-        : sendLocked ? (earned <= 0 ? t('Send Beans (needs 1 completed trade)') : t('Send Beans (needs positive balance)'))
+        : sendLocked ? (sendGate === 'unread' ? t('Send Beans') : sendGate === 'needsTrade' ? t('Send Beans (needs 1 completed trade)') : t('Send Beans (needs positive balance)'))
         : canSend ? t('Send Beans') : t('Give part of your credit line');
     // Closes Send. An enterprise chosen as the recipient goes with it (review of #3419): left behind, it keeps the Credit line
     // away after the form is gone, so a member whose Beans held ran out read a locked Send for the rest of the session.
@@ -835,7 +841,7 @@ export default function LedgerScreen() {
                         onPress={openSend}
                     >
                         <MaterialCommunityIcons name={canSend || giftOpen ? 'send' : 'lock-outline'} size={13} color={canSend || giftOpen ? colors.brand.primary : colors.text.muted} />
-                        <Text style={[styles.perkText, { color: canSend || giftOpen ? colors.brand.primary : colors.text.muted }]}>{canSend ? t('Send Beans') : giftOpen ? t('Give part of your credit line') : earned <= 0 ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</Text>
+                        <Text style={[styles.perkText, { color: canSend || giftOpen ? colors.brand.primary : colors.text.muted }]}>{canSend || sendGate === 'unread' ? t('Send Beans') : giftOpen ? t('Give part of your credit line') : sendGate === 'needsTrade' ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</Text>
                     </Pressable>}
                     {/* Not in preview: inviting is off on a node that previews Beans (global), and its Invites screen says so. */}
                     {/* A button in a button's shape (sweep A10): it opens Invites, as the header's invite icon does. */}
@@ -1051,15 +1057,18 @@ export default function LedgerScreen() {
                     </Pressable>
 
                     <Text style={styles.tierHeroLabel}>{t('YOUR BALANCE')}</Text>
+                    {/* The balance last read, or a dash when none has been (core walletFigure): never a confident 0. */}
                     <CurrencyDisplay
                         asView
-                        style={[styles.walletBigBalance, isPositive ? styles.pos : styles.neg]}
-                        amount={signedBalance(balanceState.balance_c)}
+                        style={[styles.walletBigBalance, creditUnread ? { color: colors.text.muted } : isPositive ? styles.pos : styles.neg]}
+                        amount={creditUnread ? walletFigure(null) : signedBalance(balanceState.balance_c)}
                     />
-                    <Text style={styles.heroSub}>
-                        {/* Hours at the reference rate (40 Beans an hour, in hundredths): a count of hours, not money. */}
-                        {t('≈ {hours} hrs of value · Credit line {line}', { hours: formatNumber(Math.abs(balanceState.balance_c) / REFERENCE_RATE, 1), line: formatHundredths(creditLine) })}
-                    </Text>
+                    {!creditUnread && (
+                        <Text style={styles.heroSub}>
+                            {/* Hours at the reference rate (40 Beans an hour, in hundredths): a count of hours, not money. */}
+                            {t('≈ {hours} hrs of value · Credit line {line}', { hours: formatNumber(Math.abs(balanceState.balance_c) / REFERENCE_RATE, 1), line: formatHundredths(creditLine) })}
+                        </Text>
+                    )}
 
                     {/* Key metrics strip */}
                     <View style={styles.walletMetricRow}>
@@ -1228,9 +1237,9 @@ export default function LedgerScreen() {
                                 </Text>
                                 <TextInput style={styles.sendInput} accessibilityLabel={t('Credit line to give')} placeholder={t('Amount')} placeholderTextColor={colors.text.muted} keyboardType="number-pad" value={sendAmount} onChangeText={setSendAmount} />
                             </>
-                        ) : !canSend ? (
+                        ) : sendGate === 'unread' ? null : !canSend ? (
                             <Text style={styles.giftWords} testID="send-beans-locked">
-                                {earned <= 0
+                                {sendGate === 'needsTrade'
                                     ? t('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.')
                                     : t('You can only send beans you currently hold — direct sends require a positive balance.')}
                             </Text>
@@ -1318,6 +1327,10 @@ export default function LedgerScreen() {
 
     const renderTxn = ({ item }: { item: any }) => {
         const isCredit = item.type === 'credit';
+        // What moved on this member's own account (core walletRowAmount): received, less the fee that went to the Commons, so
+        // a "+1 trust payout" that brought 0.99 reads +0.99, as the balance and Home's month line do; the fee in small words.
+        const moved = walletRowAmount(isCredit, item.amount_c, item.fee_c);
+        const feeLine = walletRowFeeLine(moved.fee_c);
         const note = ledgerItemNote(item, blocked);
         // A hold whose deal this phone has opens that deal (the listing at that transaction, as Your deals does). The row is then
         // the one button, so the memo shows without its listing id and its own "View Offer" link: the deal opens the listing.
@@ -1334,8 +1347,13 @@ export default function LedgerScreen() {
                     <Text style={styles.txnTime}>{rowWhen(item)}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                    <Text style={[styles.txnAmount, isCredit ? styles.pos : styles.neg]}>{isCredit ? '+' : '-'}{formatHundredths(item.amount_c)}</Text>
-                    <Image source={require('../../assets/images/bean.png')} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" style={{ width: 16, height: 16, marginLeft: 2, resizeMode: 'contain', flexShrink: 0 }} />
+                    <View style={{ alignItems: 'flex-end' }}>
+                        <View style={{ flexDirection: 'row', alignItems: 'center' }}>
+                            <Text style={[styles.txnAmount, isCredit ? styles.pos : styles.neg]}>{isCredit ? '+' : '-'}{formatHundredths(moved.amount_c)}</Text>
+                            <Image source={require('../../assets/images/bean.png')} accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" style={{ width: 16, height: 16, marginLeft: 2, resizeMode: 'contain', flexShrink: 0 }} />
+                        </View>
+                        {feeLine && <Text testID="ledger-row-fee" style={styles.txnTime}>{feeLine}</Text>}
+                    </View>
                     {deal && <MaterialCommunityIcons name="chevron-right" size={18} color={colors.text.muted} />}
                 </View>
             </>
@@ -1383,8 +1401,8 @@ export default function LedgerScreen() {
                 <Pressable style={styles.balanceChunk} accessibilityRole="button" onPress={() => { setActiveTab('financials'); }}>
                     <CurrencyDisplay
                         asView
-                        style={[styles.bigBalance, balanceState.balance_c >= 0 ? styles.pos : styles.neg]}
-                        amount={signedBalance(balanceState.balance_c)}
+                        style={[styles.bigBalance, creditUnread ? { color: colors.text.muted } : balanceState.balance_c >= 0 ? styles.pos : styles.neg]}
+                        amount={creditUnread ? walletFigure(null) : signedBalance(balanceState.balance_c)}
                     />
                     <Text style={styles.balanceWord}>{t('BEANS')}</Text>
                 </Pressable>

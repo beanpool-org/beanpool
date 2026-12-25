@@ -5090,7 +5090,7 @@
   "Pick a topic.": "Επιλέξτε θέμα.",
   "A link must start with https:// or http://": "Ένας σύνδεσμος πρέπει να ξεκινά με https:// ή http://",
   "Couldn't send it. Check your connection and try again.": "Δεν ήταν δυνατή η αποστολή. Έλεγξε τη σύνδεσή σου και δοκίμασε ξανά.",
-  "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Ο διακομιστής αυτής της κοινότητας εκτελεί το BeanPool {version}. Αυτή η εφαρμογή χρειάζεται {minimum} ή νεότερη έκδοση. Ο διαχειριστής του πρέπει να τον ενημερώσει.",
+  "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Ο διακομιστής αυτής της κοινότητας εκτελεί το BeanPool {version}. Αυτή η εφαρμογή χρειάζεται {minimum} ή νεότερη έκδοση. Ο φορέας λειτουργίας του πρέπει να τον ενημερώσει.",
   "This community's server can't be reached right now, or it runs a BeanPool older than {minimum}. Try again later.": "Ο διακομιστής αυτής της κοινότητας δεν είναι προσβάσιμος αυτή τη στιγμή, ή εκτελεί έκδοση BeanPool παλαιότερη από {minimum}. Δοκίμασε ξανά αργότερα.",
   "📂 Select a category": "📂 Επίλεξε κατηγορία",
   "/Yr\u0004price per year": "/έτος",

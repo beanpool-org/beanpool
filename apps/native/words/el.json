@@ -7400,7 +7400,7 @@
   "Subject does not exist or was pruned": "Το αντικείμενο δεν υπάρχει ή έχει εκκαθαριστεί",
   "{time} your time": "{time} στη δική σου ώρα",
   "Server update needed": "Απαιτείται ενημέρωση διακομιστή",
-  "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Ο διακομιστής αυτής της κοινότητας εκτελεί το BeanPool {version}. Αυτή η εφαρμογή χρειάζεται {minimum} ή νεότερη έκδοση. Ο διαχειριστής του πρέπει να τον ενημερώσει.",
+  "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Ο διακομιστής αυτής της κοινότητας εκτελεί το BeanPool {version}. Αυτή η εφαρμογή χρειάζεται {minimum} ή νεότερη έκδοση. Ο φορέας λειτουργίας του πρέπει να τον ενημερώσει.",
   "Their credit line is now {line}.": "Το πιστωτικό όριό τους είναι τώρα {line}.",
   "Raised the known floor for @{name} to {amount} Beans.": "Αυξήθηκε το κατώτατο όριο γνωριμίας για @{name} στα {amount} φασόλια.",
   "Connect to your community to give credit.": "Συνδέσου στην κοινότητά σου για να δώσεις πίστωση.",

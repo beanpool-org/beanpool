@@ -3552,7 +3552,8 @@ export async function updateMemberProfile(pubkey: string, data: { callsign: stri
             archetype = COALESCE(excluded.archetype, members.archetype)
     `, [
         pubkey, data.callsign, data.avatar_url || null,
-        writesBio ? data.bio : null, writesContactValue ? data.contact_value : null, writesContactVisibility ? data.contact_visibility : null,
+        // `?? null`, never `|| null`: an emptied field binds '' and is written empty.
+        data.bio ?? null, data.contact_value ?? null, data.contact_visibility ?? null,
         data.archetype !== undefined ? data.archetype : null,
         writesBio ? 1 : 0, writesContactValue ? 1 : 0, writesContactVisibility ? 1 : 0,
     ]);

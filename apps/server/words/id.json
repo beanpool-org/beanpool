@@ -1313,9 +1313,16 @@
   },
   "An edit can take a photo off this page, never add one.": "Pengeditan bisa menghapus foto dari halaman ini, tetapi tidak pernah menambahkannya.",
   "This page’s photos changed. Open it again.": "Foto di halaman ini sudah berubah. Buka lagi.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{n} kacang dari {name} sedang menunggumu. Bagikan satu hal yang bisa kamu tawarkan, dan kacang itu bisa kamu pakai.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{n} kacang dari {name} dan {other} sedang menunggumu. Bagikan satu hal yang bisa kamu tawarkan, dan kacang itu bisa kamu pakai.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{n} kacang dari {name} sedang menunggumu. Bagikan satu hal yang bisa kamu tawarkan, dan kacang itu bisa kamu pakai."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{n} kacang dari {name} dan {other} sedang menunggumu. Bagikan satu hal yang bisa kamu tawarkan, dan kacang itu bisa kamu pakai."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{beans} kacang dari {name} dan {n} orang lainnya sedang menunggumu. Bagikan satu hal yang bisa kamu tawarkan, dan kacang itu bisa kamu pakai."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "{beans} kacang dari {name} dan {n} orang lainnya sedang menunggumu. Bagikan satu hal yang bisa kamu tawarkan, dan kacang itu bisa kamu pakai."
   },
   "Share one thing you could offer first. Then ask for anything.": "Bagikan dulu satu hal yang bisa kamu tawarkan. Lalu minta apa saja.",
@@ -1324,11 +1331,18 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "Jalur kredit {name} terbuka selama ada Penawarannya yang tayang. Pasang satu untuk {name}, dan {n} kacang darinya siap dipakai.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Apa satu hal yang bisa kamu tawarkan kepada komunitasmu? Bagikan satu, dan kacang itu bisa kamu pakai.",
   "They're yours to use.": "Kacang itu bisa kamu pakai.",
-  "{name} gave you {n} Beans of credit": "{name} memberimu {n} kacang kredit",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name} memberimu {n} kacang kredit"
+  },
   "{name} just shared their first offer": "{name} baru saja membagikan penawaran pertamanya",
   "“{title}”. Take a look.": "“{title}”. Lihat dulu.",
-  "{name} and {other} gave you {n} Beans of credit": "{name} dan {other} memberimu kredit {n} kacang",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name} dan {other} memberimu kredit {n} kacang"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "other": "{name} dan {n} orang lainnya memberimu kredit {beans} kacang"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "other": "{name} dan {n} orang lainnya memberimu kredit {beans} kacang"
   }
 }

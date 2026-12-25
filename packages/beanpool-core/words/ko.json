@@ -2863,22 +2863,45 @@
   "See my Offer": "내 제공 보기",
   "Add one photo: you, your garden, your tools, anything that shows it.": "사진 한 장을 추가하세요. 나, 내 정원, 내 도구 등 보여 줄 수 있는 것이면 무엇이든 좋아요.",
   "Remind them": "다시 알리기",
-  "{name} gave you {n} Beans of credit": "{name}에게서 {n} 콩 신용을 받았어요",
-  "{name} and {other} gave you {n} Beans of credit": "{name}, {other}에게서 {n} 콩 신용을 받았어요",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name}에게서 {n} 콩 신용을 받았어요"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name}, {other}에게서 {n} 콩 신용을 받았어요"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "other": "{name} 외 {n}명에게서 {beans} 콩 신용을 받았어요"
   },
-  "Your {n} Beans from {name} are waiting": "{name}에게서 받은 {n} 콩이 기다리고 있어요",
-  "Your {n} Beans from {name} and {other} are waiting": "{name}, {other}에게서 받은 {n} 콩이 기다리고 있어요",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "other": "{name} 외 {n}명에게서 {beans} 콩 신용을 받았어요"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "other": "{name}에게서 받은 {n} 콩이 기다리고 있어요"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "other": "{name}, {other}에게서 받은 {n} 콩이 기다리고 있어요"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "other": "{name} 외 {n}명에게서 받은 {beans} 콩이 기다리고 있어요"
   },
-  "Your {n} Beans from {name} are yours to use.": "{name}에게서 받은 {n} 콩은 이제 쓸 수 있어요.",
-  "Your {n} Beans from {name} and {other} are yours to use.": "{name}, {other}에게서 받은 {n} 콩은 이제 쓸 수 있어요.",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "other": "{name} 외 {n}명에게서 받은 {beans} 콩이 기다리고 있어요"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "other": "{name}에게서 받은 {n} 콩은 이제 쓸 수 있어요."
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "other": "{name}, {other}에게서 받은 {n} 콩은 이제 쓸 수 있어요."
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "other": "{name} 외 {n}명에게서 받은 {beans} 콩은 이제 쓸 수 있어요."
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "제공이 내려져서 {n} 콩이 다시 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요.",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "other": "{name} 외 {n}명에게서 받은 {beans} 콩은 이제 쓸 수 있어요."
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "other": "제공이 내려져서 {n} 콩이 다시 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
+  },
   "Thank you, {me}": "고마워요, {me}",
   "Not sure? Ask {name} ›": "잘 모르겠나요? {name}에게 물어보세요 ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -2897,9 +2920,16 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "지출 일시 중지: {line} 신용 한도 중 {open}만큼 열려 있고, {owed}만큼 빚졌어요.",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "받은 만큼 줬어요. {line} 신용 한도 중 {open}만큼 열려 있어요.",
   "You have no live Offer: {open} of your {line} is open.": "진행 중인 제공이 없어요: {line} 중 {open}만큼 열려 있어요.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name}에게서 받은 {n} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name}, {other}에게서 받은 {n} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name}에게서 받은 {n} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name}, {other}에게서 받은 {n} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name} 외 {n}명에게서 받은 {beans} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "{name} 외 {n}명에게서 받은 {beans} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
   },
   "Share one thing you could offer first. Then ask for anything.": "먼저 제공할 수 있는 것 하나를 공유하세요. 그런 다음 무엇이든 요청하세요.",

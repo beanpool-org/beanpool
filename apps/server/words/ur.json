@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "ترمیم میں اس صفحے سے تصویر ہٹائی جا سکتی ہے، کبھی شامل نہیں کی جا سکتی۔",
   "This page’s photos changed. Open it again.": "اس صفحے کی تصویریں بدل گئی ہیں۔ اسے دوبارہ کھولیں۔",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name} کی طرف سے آپ کی {n} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name} اور {other} کی طرف سے آپ کی {n} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} کی طرف سے آپ کی {n} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔",
+    "other": "{name} کی طرف سے آپ کی {n} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔"
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} اور {other} کی طرف سے آپ کی {n} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔",
+    "other": "{name} اور {other} کی طرف سے آپ کی {n} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} اور {n} دیگر کی طرف سے آپ کی {beans} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔",
+    "other": "{name} اور {n} دیگر کی طرف سے آپ کی {beans} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔"
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{name} اور {n} دیگر کی طرف سے آپ کی {beans} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔",
     "other": "{name} اور {n} دیگر کی طرف سے آپ کی {beans} پھلیاں انتظار کر رہی ہیں۔ کوئی ایک چیز شیئر کریں جو آپ پیش کر سکتے ہیں، اور یہ استعمال کے لیے آپ کی ہیں۔"
   },
@@ -1341,11 +1351,21 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "{name} کی کریڈٹ لائن تب تک کھلی رہتی ہے جب تک اس کی کوئی پیشکش پوسٹ ہو۔ {name} کے لیے ایک پوسٹ کریں، اور اس میں سے {n} پھلیاں استعمال کے لیے تیار ہیں۔",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "ایسی کون سی ایک چیز ہے جو آپ اپنی کمیونٹی کو پیش کر سکتے ہیں؟ ایک شیئر کریں، اور یہ استعمال کے لیے آپ کی ہیں۔",
   "They're yours to use.": "یہ استعمال کے لیے آپ کی ہیں۔",
-  "{name} gave you {n} Beans of credit": "{name} نے آپ کو {n} پھلیاں کریڈٹ دیں",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} نے آپ کو {n} پھلیاں کریڈٹ دیں",
+    "other": "{name} نے آپ کو {n} پھلیاں کریڈٹ دیں"
+  },
   "{name} just shared their first offer": "{name} نے ابھی اپنی پہلی پیشکش شیئر کی",
   "“{title}”. Take a look.": "“{title}”۔ ایک نظر ڈالیں۔",
-  "{name} and {other} gave you {n} Beans of credit": "{name} اور {other} نے آپ کو {n} پھلیوں کا کریڈٹ دیا",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} اور {other} نے آپ کو {n} پھلیوں کا کریڈٹ دیا",
+    "other": "{name} اور {other} نے آپ کو {n} پھلیوں کا کریڈٹ دیا"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "one": "{name} اور {n} دیگر نے آپ کو {beans} پھلیوں کا کریڈٹ دیا",
+    "other": "{name} اور {n} دیگر نے آپ کو {beans} پھلیوں کا کریڈٹ دیا"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} اور {n} دیگر نے آپ کو {beans} پھلیوں کا کریڈٹ دیا",
     "other": "{name} اور {n} دیگر نے آپ کو {beans} پھلیوں کا کریڈٹ دیا"
   }

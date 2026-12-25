@@ -2863,22 +2863,45 @@
   "See my Offer": "私の提供を見る",
   "Add one photo: you, your garden, your tools, anything that shows it.": "写真を1枚追加してください。あなた、庭、道具など、内容が伝わるものなら何でも。",
   "Remind them": "リマインドする",
-  "{name} gave you {n} Beans of credit": "{name} があなたに {n} 豆のクレジットを渡しました",
-  "{name} and {other} gave you {n} Beans of credit": "{name} と {other} があなたに {n} 豆のクレジットを渡しました",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name} があなたに {n} 豆のクレジットを渡しました"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name} と {other} があなたに {n} 豆のクレジットを渡しました"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "other": "{name} とほか {n} 人があなたに {beans} 豆のクレジットを渡しました"
   },
-  "Your {n} Beans from {name} are waiting": "{name} からの {n} 豆があなたを待っています",
-  "Your {n} Beans from {name} and {other} are waiting": "{name} と {other} からの {n} 豆があなたを待っています",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "other": "{name} とほか {n} 人があなたに {beans} 豆のクレジットを渡しました"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "other": "{name} からの {n} 豆があなたを待っています"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "other": "{name} と {other} からの {n} 豆があなたを待っています"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "other": "{name} とほか {n} 人からの {beans} 豆があなたを待っています"
   },
-  "Your {n} Beans from {name} are yours to use.": "{name} からの {n} 豆は、あなたが使えます。",
-  "Your {n} Beans from {name} and {other} are yours to use.": "{name} と {other} からの {n} 豆は、あなたが使えます。",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "other": "{name} とほか {n} 人からの {beans} 豆があなたを待っています"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "other": "{name} からの {n} 豆は、あなたが使えます。"
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "other": "{name} と {other} からの {n} 豆は、あなたが使えます。"
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "other": "{name} とほか {n} 人からの {beans} 豆は、あなたが使えます。"
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "あなたの提供が削除されたため、{n} 豆は再び待っています。あなたが提供できることを一つシェアすれば、使えるようになります。",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "other": "{name} とほか {n} 人からの {beans} 豆は、あなたが使えます。"
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "other": "あなたの提供が削除されたため、{n} 豆は再び待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
+  },
   "Thank you, {me}": "ありがとう、{me}",
   "Not sure? Ask {name} ›": "迷ったら、{name} に聞いてみましょう ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -2897,9 +2920,16 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "支払い停止中：{line}のクレジット枠のうち{open}が開いていて、{owed}を借りています。",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "受け取った分だけ渡しています。{line}のクレジット枠のうち{open}が開いています。",
   "You have no live Offer: {open} of your {line} is open.": "有効な提供はありません：{line}のうち{open}が開いています。",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name} からの {n} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name} と {other} からの {n} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name} からの {n} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name} と {other} からの {n} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name} とほか {n} 人からの {beans} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "{name} とほか {n} 人からの {beans} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
   },
   "Share one thing you could offer first. Then ask for anything.": "まず、あなたが提供できることを一つシェアしてください。それから何でも頼めます。",

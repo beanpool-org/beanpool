@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "Düzenleme bu sayfadan fotoğraf kaldırabilir, asla fotoğraf ekleyemez.",
   "This page’s photos changed. Open it again.": "Bu sayfanın fotoğrafları değişti. Yeniden açın.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name} tarafından verilen {n} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name} ve {other} tarafından verilen {n} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} tarafından verilen {n} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin.",
+    "other": "{name} tarafından verilen {n} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} ve {other} tarafından verilen {n} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin.",
+    "other": "{name} ve {other} tarafından verilen {n} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} ve {n} kişi daha tarafından verilen {beans} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin.",
+    "other": "{name} ve {n} kişi daha tarafından verilen {beans} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{name} ve {n} kişi daha tarafından verilen {beans} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin.",
     "other": "{name} ve {n} kişi daha tarafından verilen {beans} fasulyen seni bekliyor. Sunabileceğin tek bir şey paylaş, ve onları kullanabilirsin."
   },
@@ -1341,11 +1351,21 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "{name} kredi hattı, yayında bir Teklifi olduğu sürece açıktır. {name} için bir tane yayınla, ve bunun {n} fasulyesi kullanıma hazır olur.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Topluluğuna sunabileceğin tek bir şey ne? Birini paylaş, ve onları kullanabilirsin.",
   "They're yours to use.": "Artık onları kullanabilirsin.",
-  "{name} gave you {n} Beans of credit": "{name} sana {n} fasulye kredi verdi",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} sana {n} fasulye kredi verdi",
+    "other": "{name} sana {n} fasulye kredi verdi"
+  },
   "{name} just shared their first offer": "{name} ilk teklifini paylaştı",
   "“{title}”. Take a look.": "“{title}”. Bir göz at.",
-  "{name} and {other} gave you {n} Beans of credit": "{name} ve {other} sana {n} fasulye kredi verdi",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} ve {other} sana {n} fasulye kredi verdi",
+    "other": "{name} ve {other} sana {n} fasulye kredi verdi"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "one": "{name} ve {n} kişi daha sana {beans} fasulye kredi verdi",
+    "other": "{name} ve {n} kişi daha sana {beans} fasulye kredi verdi"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} ve {n} kişi daha sana {beans} fasulye kredi verdi",
     "other": "{name} ve {n} kişi daha sana {beans} fasulye kredi verdi"
   }

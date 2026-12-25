@@ -78,6 +78,7 @@ import { clearSyncCursor } from '../lib/sync';
 import { WEB_COPY_CLEARS_LINE, anotherCopyMade, copyWordsForAMinute, leftTheWordsScreen } from '../lib/words-clipboard';
 import { ContactsSignOutNote } from '../components/ContactsSignOutNote';
 import { useOpensAtTop } from '../lib/opens-at-top';
+import { friendNotRemovedWords } from '../lib/lost-answer';
 
 const PURGE_CONFIRM_WORD = 'DELETE';
 const BEANPOOL_DOMAIN = 'beanpool.org';
@@ -593,9 +594,8 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
             setBlockedFriends(prev => { const next = new Set(prev); next.delete(pubkey); return next; });
             setRemovedFriends(prev => new Set(prev).add(pubkey));
         } catch (e: any) {
-            setBlockedActionError(e instanceof TypeError
-                ? t('Couldn’t reach your community, so they are still your friend. Check your connection and try again.')
-                : (e?.message || t('That did not go through, so they are still your friend. Please try again.')));
+            // A lost answer may have removed them: said so, never "still your friend" (lib/lost-answer.ts).
+            setBlockedActionError(friendNotRemovedWords(e));
         } finally {
             setBlockedBusy(null);
         }

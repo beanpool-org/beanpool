@@ -217,6 +217,8 @@ export * from './photo-focus.js';
 export * from './pins.js';
 export * from './fresh-banner.js';
 export * from './friend-removal.js';
+// A write whose answer was lost and whose repeat is harmless: the same words on both apps.
+export * from './lost-answer-words.js';
 export * from './map-stack.js';
 export * from './map-area-ring.js';
 export * from './map-type-filter.js';

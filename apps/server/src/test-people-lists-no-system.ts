@@ -184,8 +184,7 @@ async function main(): Promise<void> {
     // ── joined this week: people only (every row above joined this week) ─────────────────────────────────────────────
     const home = await get('/api/home?cards=community', { id: alice });
     const joined7d = home.body?.cards?.community?.joined7d;
-    assert(joined7d === undefined || joined7d === null || joined7d === people.length,
-        `Home's "joined this week": the people who joined (${String(joined7d)}, want ${people.length} or none said)`);
+    assert(joined7d === people.length, `Home's "joined this week": the people who joined (${String(joined7d)}, want ${people.length})`);
 
     console.log(`\n${passed}/${run} passed`);
     process.exit(passed === run ? 0 : 1);

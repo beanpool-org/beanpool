@@ -147,3 +147,14 @@ describe('searchGuide: a page whose text changes is searched as it now reads', (
         expect(searchGuide(g, 'dates').map(r => r.page.slug)).toEqual(['b']);
     });
 });
+
+describe('searchGuide: a word that names a built-in of every object is just a word', () => {
+    it.each(['constructor', 'toString', '__proto__', 'hasOwnProperty', 'valueOf', 'how constructor works'])('"%s" searches without throwing', query => {
+        expect(() => searchGuide(guide(GIVER, MEMBER, OTHER), query)).not.toThrow();
+        expect(Array.isArray(searchGuide(guide(GIVER, MEMBER, OTHER), query))).toBe(true);
+    });
+    it('a page that says "constructor" is found by it', () => {
+        const BUILDER = page('builder', 'The constructor', 'Who builds the hall.', ['The constructor builds the hall.']);
+        expect(searchGuide(guide(GIVER, BUILDER), 'constructor').map(r => r.page.slug)).toEqual(['builder']);
+    });
+});

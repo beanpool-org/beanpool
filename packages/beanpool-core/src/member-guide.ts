@@ -587,7 +587,9 @@ export function searchGuide<P extends GuidePage<OperatorGuideBlock> = GuidePage>
     if (terms.length === 0) return [];
     const typedWords = dropped ? words(query) : [];
     const wanted = terms.map(term => {
-        const alternatives = [term, ...(GUIDE_SEARCH_SYNONYMS[term] ?? [])];
+        // Own keys only: a plain object answers "constructor", "toString" and the like from its prototype, and spreading those throws.
+        const synonyms = Object.prototype.hasOwnProperty.call(GUIDE_SEARCH_SYNONYMS, term) ? GUIDE_SEARCH_SYNONYMS[term] : [];
+        const alternatives = [term, ...synonyms];
         // A plural also finds the whole singular word (not its prefix: "beans" must not find every "BeanPool").
         const singular = term.length > 3 && term.endsWith('s') && !term.endsWith('ss') ? term.slice(0, -1) : null;
         const matches = (w: string) => alternatives.some(a => w.startsWith(a)) || w === singular;

@@ -27,7 +27,7 @@ I-tap ang **Bumalik** para bumalik sa pinanggalingan mo.
 
 Inaayos ang Alamin ayon sa paksa, hindi kailanman ayon sa petsa: 🚨 Emergency, 🚰 Mga lokal na serbisyo, 🚌 Pagbibiyahe, 🌿 Pagtatanim at mga hayop, ⛑️ Kalusugan at tulong, 🏞️ Mga lugar at kasaysayan at 💡 Magandang malaman. Hanggang tatlong pahina ang ipinapakita ng bawat paksa, una ang pinakanakatulong sa mga miyembro; i-tap ang **Tingnan lahat** para sa iba pa. Isang paksa lang ang ipinapakita ng mga chip sa itaas sa bawat pagkakataon.
 
-Mag-type sa **Maghanap sa Alamin** para hanapin ang mga pamagat, salita, lugar at tag. Kung walang tumugma, i-tap ang **Hanapin ang "…" sa Merkado ›** para doon maghanap. Sa isang pahina, i-tap ang tag para hanapin ito sa Alamin.
+Mag-type sa **Hanapin sa Alamin** para hanapin ang mga pamagat, salita, lugar at tag. Kung walang tumugma, i-tap ang **Hanapin ang "…" sa Merkado ›** para doon maghanap. Sa isang pahina, i-tap ang tag para hanapin ito sa Alamin.
 
 Sa telepono, gumagana rin ang Alamin kahit walang koneksyon: ipinapakita nito ang mga pahinang nasa telepono mo na, kasama ang "Hindi maabot ang komunidad mo; ipinapakita ang mayroon kami." Kailangan ng koneksyon ng web app.
 
@@ -64,11 +64,11 @@ I-tap ang **＋ Magmungkahi ng kaalaman** sa ibaba ng Alamin, o piliin ang **�
 
 Maaari kang magkaroon ng 3 mungkahing naghihintay nang sabay, at magpadala ng 5 sa isang araw. Para magmungkahi, kailangan ng profile mo ng pangalan at larawan, tulad ng pag-post sa Merkado.
 
-Darating sa iyo ang sagot bilang abiso: **Pumasok na ang lokal na kaalaman mo**, o **Hindi naidagdag ang lokal na kaalaman mo**, kasama ang dahilan at anumang salitang idinagdag ng may-ari o admin. Hindi kailanman sinasabi ng abiso kung sino ang sumagot.
+Darating sa iyo ang sagot bilang abiso: **Naidagdag na ang lokal na kaalaman mo**, o **Hindi naidagdag ang lokal na kaalaman mo**, kasama ang dahilan at anumang salitang idinagdag ng may-ari o admin. Hindi kailanman sinasabi ng abiso kung sino ang sumagot.
 
 ## Aking mga mungkahi
 
-Kapag may naghihintay sa iyo, nagpapakita ang Alamin ng linyang tulad ng **1 sa iyo ang naghihintay sa admin ›**. I-tap ito para makita ang **Aking mga mungkahi**: sinasabi ng bawat isa kung **Bago** o **Ayos** at mula kailan ito naghihintay. I-tap ang **Bawiin** para bawiin ang isa bago ito masagot. Nananatili sa listahan nang 30 araw ang mga nasagot na, may marka na **Naidagdag** o **Hindi naidagdag** at ang dahilan.
+Kapag may naghihintay sa iyo, nagpapakita ang Alamin ng linyang tulad ng **1 sa iyo ay naghihintay ng admin ›**. I-tap ito para makita ang **Mga mungkahi ko**: sinasabi ng bawat isa kung **Bago** o **Pagtatama** at mula kailan ito naghihintay. I-tap ang **Bawiin** para bawiin ang isa bago ito masagot. Nananatili sa listahan nang 30 araw ang mga nasagot na, may marka na **Naidagdag** o **Hindi naidagdag** at ang dahilan.
 
 ## May nagbago ba?
 
@@ -82,7 +82,7 @@ Maaari ring i-tap ng sumulat ng pahina ang **Markahang luma na** at sabihin kung
 - Nasa web app ang **Susuriin**: nagpapakita ang Alamin ng linyang tulad ng **3 ang susuriin ›**, at sinasabi ng kampana kapag may miyembrong nagmungkahi ng bagay. Magbukas ng mungkahi para makita ito tulad ng makikita ng mga miyembro. Para sa ayos, makikita mo ang nagbago sa tabi ng pahina kung ano ito ngayon. Pagkatapos, **Aprubahan**, **I-edit muna**, o **Hindi ito** na may dahilan. Ang pag-apruba sa bagong pahina ay idinadagdag ito sa Alamin at ipinapahayag sa Pulse. Maghihintay ang draft mula sa AI assistant hanggang lagyan mo ng tsek ang **Binuksan ko ang mga pinagmulan at ito ang sinasabi nila.**
 - Sa anumang pahina: binabago agad ng **I-edit**, kinukumpirma ng **Tama pa rin** ang pahina at ginagawang buwang ito ang **Nasuri**, at inilalagay o inaalis ng **Markahang luma na** o **Alisin ang marka** ang kahong amber.
 - Inililista rin ng **Susuriin** ang mga pahinang walang kumumpirma nang isang taon, sa ilalim ng **Hindi nasuri nang isang taon**.
-- Para tanggalin ang isang pahina, buksan ang Mga Setting: sa ilalim ng **People & Safety → Triage & Moderation**, piliin ang **Local knowledge** sa **Type Filter** ng listahan ng mga post at burahin ito.
+- Para tanggalin ang isang pahina, buksan ang Mga Setting: sa ilalim ng **People & Safety → Triage & Moderation**, piliin ang **Local knowledge** (**Lokal na kaalaman**) sa **Type Filter** ng listahan ng mga post at burahin ito.
 
 Sa telepono, darating ang Susuriin sa susunod na update: gamitin ang web app para rito.
 

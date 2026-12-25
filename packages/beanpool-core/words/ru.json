@@ -2526,7 +2526,6 @@
   "Make a window sign (A4)": "Создать табличку на окно (A4)",
   "Make a stall card (A6)": "Создать карточку для лотка (A6)",
   "The sign couldn’t be made. Try again.": "Не удалось создать табличку. Попробуйте ещё раз.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "Старые сообщения, отправленные до 12 ноября 2026 года. Они были отправлены до того, как BeanPool стал подписывать каждое сообщение.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Те, кто даёт здесь кредит (владельцы, администраторы и поручители), могут видеть ваш баланс и вашу кредитную линию, и каждый просмотр записывается.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "По их собственным сделкам долг составил бы {owed} — на {over} больше, чем позволяет кредитная линия. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "По их собственным сделкам долг составил бы {owed} — больше, чем {usable}, которые открывают их Предложения. {paid}",

@@ -2,7 +2,7 @@
 /**
  * A direct message's photo bubble (components/chat/DmChatImage.tsx), rendered for real, opened again when what it opens with
  * changes (from #3104's deciding review, 13 Nov: the bubble kept "🔒 Image unavailable" after its first try failed, even when
- * the line was then shown old, or the chat's key arrived, until the chat was reopened).
+ * the chat's key then arrived, until the chat was reopened).
  *
  * The phone's copy of the photo is faked at its edge (utils/db getDecryptedAttachment, one deferred answer per ask); the bubble
  * and the words are the real ones.
@@ -14,7 +14,7 @@ import { createRoot, type Root } from 'react-dom/client';
 Object.assign(globalThis, { __DEV__: false, IS_REACT_ACT_ENVIRONMENT: true });
 
 /** One ask of the photo: its arguments, and the way to answer it (a photo address, null for "can't be opened", or a throw). */
-type Ask = { args: [string, string, boolean]; resolve: (uri: string | null) => void; reject: (e: Error) => void };
+type Ask = { args: [string, string]; resolve: (uri: string | null) => void; reject: (e: Error) => void };
 const h = vi.hoisted(() => ({ asks: [] as unknown[] }));
 
 vi.mock('react-native', async () => {
@@ -37,8 +37,8 @@ vi.mock('../../app/ThemeContext', async () => {
     return { useTheme: () => ({ theme: 'light', colors: lightColors }) };
 });
 vi.mock('../db', () => ({
-    getDecryptedAttachment: vi.fn((...args: [string, string, boolean?]) => new Promise<string | null>((resolve, reject) => {
-        h.asks.push({ args: [args[0], args[1], !!args[2]], resolve, reject });
+    getDecryptedAttachment: vi.fn((...args: [string, string, string?]) => new Promise<string | null>((resolve, reject) => {
+        h.asks.push({ args: [args[0], args[1]], resolve, reject });
     })),
 }));
 
@@ -70,31 +70,18 @@ const locked = () => host.textContent?.includes('🔒 Image unavailable') ?? fal
 const loading = () => !!host.querySelector('i');
 
 describe('a DM photo bubble that first fails opens when what it opens with arrives', () => {
-    // Conversion code, log row OLDCHAT, remove after 12 Dec 2026: this test (it goes with the `oldLine` prop).
-    it('shows the photo, without a new bubble, once the line is shown old (oldLine false → true)', async () => {
-        await show({ oldLine: false });
-        expect(asks().map((a) => a.args)).toEqual([['conv-1', 'm-1', false]]);
+    it('shows the photo, without a new bubble, once the chat\'s key context arrives (keyContext changes)', async () => {
+        await show({ keyContext: '' });
+        expect(asks().map((a) => a.args)).toEqual([['conv-1', 'm-1']]);
         expect(loading()).toBe(true);
         await answer(asks()[0], null);
         expect(locked()).toBe(true);
         expect(photo()).toBeNull();
 
-        await show({ oldLine: true });
-        // The lock is lifted while it asks again, and the ask carries the line's new standing.
+        await show({ keyContext: 'peer-b||' });
+        // The lock is lifted while it asks again.
         expect(locked()).toBe(false);
         expect(loading()).toBe(true);
-        expect(asks().map((a) => a.args)).toEqual([['conv-1', 'm-1', false], ['conv-1', 'm-1', true]]);
-        await answer(asks()[1], 'file:///cache/m-1.jpg');
-        expect(photo()).toBe('file:///cache/m-1.jpg');
-        expect(locked()).toBe(false);
-    });
-
-    it('shows the photo once the chat\'s key context arrives (keyContext changes)', async () => {
-        await show({ keyContext: '' });
-        await answer(asks()[0], null);
-        expect(locked()).toBe(true);
-
-        await show({ keyContext: 'peer-b||' });
         expect(asks()).toHaveLength(2);
         await answer(asks()[1], 'file:///cache/m-1.jpg');
         expect(photo()).toBe('file:///cache/m-1.jpg');
@@ -135,10 +122,9 @@ describe('a DM photo bubble that first fails opens when what it opens with arriv
 });
 
 describe('the latest attempt wins', () => {
-    // Uses `oldLine` as the changing input: conversion code, log row OLDCHAT, remove after 12 Dec 2026 (rewrite it on `keyContext` then).
     it('an earlier attempt that answers late cannot overwrite a newer photo', async () => {
-        await show({ oldLine: false });
-        await show({ oldLine: true });
+        await show({ keyContext: '' });
+        await show({ keyContext: 'peer-b||' });
         const [early, late] = asks();
         await answer(late, 'file:///cache/new.jpg');
         expect(photo()).toBe('file:///cache/new.jpg');
@@ -158,10 +144,9 @@ describe('the latest attempt wins', () => {
         expect(locked()).toBe(false);
     });
 
-    // Uses `oldLine` as the changing input: conversion code, log row OLDCHAT, remove after 12 Dec 2026 (rewrite it on `keyContext` then).
     it('an earlier attempt that opens late cannot lift a newer failure', async () => {
-        await show({ oldLine: false });
-        await show({ oldLine: true });
+        await show({ keyContext: '' });
+        await show({ keyContext: 'peer-b||' });
         const [early, late] = asks();
         await answer(late, null);
         expect(locked()).toBe(true);
@@ -184,30 +169,29 @@ describe('the latest attempt wins', () => {
 describe('a real failure stays a failure until what it opens with changes', () => {
     it('asks once, however often the screen draws it again with the same things', async () => {
         const onOpen = () => {};
-        await show({ oldLine: false, keyContext: 'peer-a||', onOpen });
+        await show({ keyContext: 'peer-a||', onOpen });
         await answer(asks()[0], null);
         expect(locked()).toBe(true);
         // The screen redraws on every poll: same line, same key, even a new callback each time.
-        for (let i = 0; i < 5; i++) await show({ oldLine: false, keyContext: 'peer-a||', onOpen: () => {} });
+        for (let i = 0; i < 5; i++) await show({ keyContext: 'peer-a||', onOpen: () => {} });
         await settle();
         expect(asks()).toHaveLength(1);
         expect(locked()).toBe(true);
     });
 
-    // Uses `oldLine` as the changing input: conversion code, log row OLDCHAT, remove after 12 Dec 2026 (rewrite it on `keyContext` then).
     it('a failure that throws is final too, and a fail again on the new inputs is final again', async () => {
-        await show({ oldLine: false });
+        await show({ keyContext: '' });
         asks()[0].reject(new Error('boom'));
         await settle();
-        await show({ oldLine: false });
+        await show({ keyContext: '' });
         expect(asks()).toHaveLength(1);
         expect(locked()).toBe(true);
 
-        await show({ oldLine: true });
+        await show({ keyContext: 'peer-b||' });
         expect(asks()).toHaveLength(2);
         await answer(asks()[1], null);
         expect(locked()).toBe(true);
-        await show({ oldLine: true });
+        await show({ keyContext: 'peer-b||' });
         await settle();
         expect(asks()).toHaveLength(2);
     });
@@ -234,7 +218,7 @@ describe('the DM screen draws its photos with this bubble, and tells it the key 
         const screen = readFileSync(resolve(__dirname, '../../app/chat/[id].tsx'), 'utf8');
         expect(screen).toMatch(/import \{ ChatImage, dmKeyContextOf \} from '\.\.\/\.\.\/components\/chat\/DmChatImage'/);
         expect(screen).not.toMatch(/function ChatImage\(/);
-        // The line's standing and the key context, from the same state the banner is drawn from (keyChange), on every photo it draws.
-        expect(screen).toMatch(/<ChatImage [^>]*oldLine=\{!!item\.oldLine\}[^>]*keyContext=\{dmKeyContextOf\(keyChange\)\}/);
+        // The key context, from the same state the banner is drawn from (keyChange), on every photo it draws.
+        expect(screen).toMatch(/<ChatImage [^>]*keyContext=\{dmKeyContextOf\(keyChange\)\}/);
     });
 });

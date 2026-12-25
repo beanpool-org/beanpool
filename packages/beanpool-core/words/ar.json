@@ -2680,7 +2680,6 @@
   "Make a window sign (A4)": "إنشاء لافتة للنافذة (A4)",
   "Make a stall card (A6)": "إنشاء بطاقة للكشك (A6)",
   "The sign couldn’t be made. Try again.": "تعذّر إنشاء اللافتة. حاول مرة أخرى.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "رسائل أقدم من قبل 12 نوفمبر 2026. أُرسلت قبل أن يوقّع BeanPool كل رسالة.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "يمكن لمن يمنحون الائتمان هنا (المالكون والمشرفون والضامنون) رؤية رصيدك وخطك الائتماني، وتُسجَّل كل نظرة.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "بحسب تداولاتهم الخاصة سيكون عليهم {owed}، أي {over} أكثر مما يسمح به خطهم الائتماني. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "بحسب تداولاتهم الخاصة سيكون عليهم {owed}، أي أكثر من {usable} التي تتيحها عروضهم. {paid}",

@@ -4167,7 +4167,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     // The rows the list shows, and the Groups chip's unread count from them. A request of the member's own with no line in
     // it, one they cancelled or never wrote in, is no row (core isOwnEmptyRequest), as on the phone.
     const listedConversations = conversations.filter(c => ((c.unreadCount || 0) > 0 || c.createdAt)
-        && !isOwnEmptyRequest(c.request, identity.publicKey, !!c.lastMessageAt || (c.unreadCount || 0) > 0));
+        && !isOwnEmptyRequest(c.request, identity.publicKey, !!c.lastMsgType || !!c.lastMessageAt || (c.unreadCount || 0) > 0));
     // The chats holding a line that couldn't go, which may have failed after the member left them.
     const chatsNotDelivered = new Set(pendingChatLines.filter(l => l.state === 'failed' && l.owner === identity.publicKey).map(l => l.conversationId));
     const groupsUnread = groupsUnreadCount(listedConversations);

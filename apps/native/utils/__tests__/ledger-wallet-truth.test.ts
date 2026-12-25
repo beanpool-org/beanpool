@@ -135,7 +135,7 @@ vi.mock('../../components/showcase/LocalCommunityMark', () => ({
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/TrustBadge', () => ({ TrustBadge: ({ level }: { level: string }) => createElement('span', { 'data-badge': level }) }));
 
-import { setLanguage, type UiLang } from '@beanpool/core';
+import { PAY_UNANSWERED, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import LedgerScreen from '../../app/(tabs)/ledger';
 
@@ -151,8 +151,10 @@ const OLD_ROW = { id: 'old', type: 'credit', peer_pubkey: 'mia-key', peer: 'Mia'
 const NONE_YET = 'No transactions yet.';
 const FAILED_LIST = "Couldn't load your transactions.";
 
-type Answer = 'rows' | 'none' | 'fails' | 'waits';
-const node = vi.hoisted(() => ({ list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null }));
+// 'rows, node missed first|after': the phone's copy has the row, and the node then gave no answer (db.ts getTransactions'
+// onNodeMissed), told before the copy's rows land or after (walk of 25 Dec, row E).
+type Answer = 'rows' | 'none' | 'fails' | 'waits' | 'rows, node missed first' | 'rows, node missed after';
+const node = vi.hoisted(() => ({ list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null, thrown: null as unknown }));
 
 let host: HTMLDivElement;
 let root: Root;
@@ -167,6 +169,7 @@ beforeEach(() => {
     node.balanceFails = false;
     node.sends = [];
     node.refuse = null;
+    node.thrown = null;
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, showcase: false }, checkedAt: new Date().toISOString() } }));
@@ -175,6 +178,9 @@ beforeEach(() => {
         if (name === 'getTransactions') {
             if (node.list === 'fails') return Promise.reject(new Error('database is locked'));
             if (node.list === 'waits') return new Promise(() => {});
+            const told = (args as any[])[1]?.onNodeMissed as (() => void) | undefined;
+            if (node.list === 'rows, node missed first') told?.();
+            if (node.list === 'rows, node missed after') setTimeout(() => told?.(), 0);
             return Promise.resolve(node.list === 'none' ? [] : [OLD_ROW]);
         }
         if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: null });
@@ -184,6 +190,7 @@ beforeEach(() => {
         if (name === 'refreshBalanceFromServer') return Promise.resolve(null);
         if (name === 'sendTransfer') {
             node.sends.push(args);
+            if (node.thrown) return Promise.reject(node.thrown);
             return node.refuse ? Promise.reject(new Error(node.refuse)) : Promise.resolve({ success: true });
         }
         if (name === 'signedGet' && args[0] === '/api/credit/gift') return Promise.resolve(new Response('{}', { status: 404 }));
@@ -228,6 +235,8 @@ describe('the phone Wallet\'s list: every answer of its read (P33)', () => {
         ['none', { row: false, failed: false, noneYet: true, waiting: false }],
         ['fails', { row: false, failed: true, noneYet: false, waiting: false }],
         ['waits', { row: false, failed: false, noneYet: false, waiting: true }],
+        ['rows, node missed first', { row: true, failed: true, noneYet: false, waiting: false }],
+        ['rows, node missed after', { row: true, failed: true, noneYet: false, waiting: false }],
     ];
     for (const [answer, want] of cases) {
         it(`the read ${answer}`, async () => {
@@ -293,5 +302,57 @@ describe('Send on the phone: the node took it', () => {
         await sendTwenty();
         expect(byTestId('send-ok')).toBeNull();
         expect(text()).toContain('You can only send to an active member.');
+    });
+
+    // A Send carries no payment id: a second tap is a second transfer. Its lost answer may have paid, so it says core's
+    // PAY_UNANSWERED, never the plain line's "try again" (deciding review of #3465, blocking).
+    const LOST: Array<[string, unknown]> = [
+        ["React Native's no answer", new Error('Network request failed')],
+        ["db.ts's 12 s deadline", new Error('Could not reach the node.')],
+        ["a gateway's 502 page", Object.assign(new Error('Server returned 502'), { status: 502, nodeAnswered: false })],
+    ];
+    for (const [how, thrown] of LOST) {
+        it(`${how}: it may have gone through, check the Ledger; never "try again", no Sent line`, async () => {
+            node.thrown = thrown;
+            await sendTwenty();
+            expect(node.sends).toHaveLength(1);
+            expect(byTestId('send-ok')).toBeNull();
+            expect(text()).toContain(PAY_UNANSWERED);
+            expect(text()).not.toContain("Couldn't reach your community. Check your connection and try again.");
+            expect(text()).not.toContain('Network request failed');
+        });
+    }
+});
+
+describe('no balance read is never 0 Beans on the phone either (owed web walk, 25 Dec 2026, Also seen 1)', () => {
+    // [the balance read] → the figures drawn, and what Send says. The web read "+0B" and "needs 1 completed trade" offline.
+    const cases: Array<{ name: string; fails: boolean; dash: boolean; needsTrade: boolean }> = [
+        { name: 'its read failed: a dash, Send gives no reason it cannot know', fails: true, dash: true, needsTrade: false },
+        { name: 'read: the figure, and Send open', fails: false, dash: false, needsTrade: false },
+    ];
+    for (const c of cases) {
+        it(c.name, async () => {
+            node.balanceFails = c.fails;
+            await openWallet();
+            expect(text().includes('—'), 'a dash where the figure goes').toBe(c.dash);
+            expect(text().includes('+120'), 'the figure read').toBe(!c.fails);
+            if (c.fails) expect(text()).not.toMatch(/\+0(?!\.)/);
+            expect(text().includes('needs 1 completed trade'), '"needs 1 completed trade"').toBe(c.needsTrade);
+            expect(text().includes('Direct sends are unlocked'), 'the first-trade lock words').toBe(false);
+        });
+    }
+});
+
+describe('a received row reads what arrived on the phone too (owed web walk, 25 Dec 2026, Also seen 3)', () => {
+    it('a "+1 trust payout" that brought 0.99 reads +0.99 with its fee in small words; a send reads what left', async () => {
+        const PAYOUT = { id: 'payout', type: 'credit', peer_pubkey: 'escrow_deal-1', peer: 'Held in trust', amount_c: 100, fee_c: 1, memo: 'trust payout', timestamp: '2026-12-25T01:18:00.000Z' };
+        const SENT = { id: 'sent', type: 'debit', peer_pubkey: 'mia-key', peer: 'Mia', peer_callsign: 'Mia', amount_c: 50, fee_c: 0, memo: 'walk test', timestamp: '2026-12-25T01:19:00.000Z' };
+        const answer = net.answer!;
+        net.answer = (name, args) => (name === 'getTransactions' ? Promise.resolve([SENT, PAYOUT]) : answer(name, args));
+        await openWallet();
+        expect(text()).toContain('+0.99');
+        expect(text()).not.toMatch(/\+1(?![\d.,])/);
+        expect(text()).toContain('-0.50');
+        expect(Array.from(host.querySelectorAll('[data-testid="ledger-row-fee"]')).map((n) => n.textContent)).toEqual(['0.01 fee to the Commons']);
     });
 });

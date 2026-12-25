@@ -88,6 +88,8 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     // The node's own words when it holds no member for this key (a guest's own key, a key from another community, an old
     // link): said under the name, with no Try again, since asking again changes nothing.
     const [notHere, setNotHere] = useState<string | null>(null);
+    // The node's own 404 for this key: it holds nobody for it (a refusal, its 403, is someone it won't show this reader).
+    const [nobodyHere, setNobodyHere] = useState(false);
     const [tries, setTries] = useState(0);
     const anyFailed = !loading && Object.values(failed).some(Boolean);
 
@@ -198,6 +200,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         // Another member's key (or a retry): nothing of the last one's stays on screen while this one is read (U1).
         setFailed({});
         setNotHere(null);
+        setNobodyHere(false);
         setProfile(null);
         setStats(null);
         setRatings([]);
@@ -221,8 +224,9 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         const ownBalance = (key: string) => readsOwn('beans').then((reads) => (reads ? read('balance', getBalance(key)) : null)).catch(() => null);
         // The profile first, on its own: an enterprise's key goes to its page as soon as the node has said what it is.
         let missing: string | null = null;
+        let nobody = false;
         const profileRead = getMemberProfile(pubkey, identity.publicKey).catch((e) => {
-            if (nodeAnswered(e)) missing = (e as Error).message;
+            if (nodeAnswered(e)) { missing = (e as Error).message; nobody = (e as { status?: number }).status === 404; }
             else unread.profile = true;
             return null;
         });
@@ -248,6 +252,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
             if (cancelled) return;
             setFailed({ ...unread });
             setNotHere(missing);
+            setNobodyHere(nobody);
             if (prof) setProfile(prof);
             if (isSelf) {
                 setViewerProfile(prof);
@@ -429,7 +434,8 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                     
                     <div className="text-2xl font-black text-nature-900 dark:text-white flex items-center gap-2">
                         {profile?.callsign || (loading ? t('Loading...') : t('Member'))}
-                        <span className="text-emerald-500">✓</span>
+                        {/* No tick for a key the node holds nobody for (its own "Member not found"): never a believable member. */}
+                        {!nobodyHere && <span className="text-emerald-500">✓</span>}
                     </div>
                     {notHere && !loading && (
                         <p data-testid="profile-not-here" className="mt-2 mb-0 text-sm font-semibold text-nature-700 dark:text-nature-300 text-center break-words">{notHere}</p>
@@ -456,7 +462,8 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                         </div>
                     )}
 
-                    {!isSelf && (
+                    {/* Nobody to write to or befriend where the node holds nobody for this key (walk of 25 Dec, row D: the phone's twin). */}
+                    {!isSelf && !nobodyHere && (
                         isBlocked ? (
                             <div className="mt-4 px-4 py-2.5 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-xs font-bold flex flex-wrap items-center gap-2 break-words">
                                 <span>🚫</span> <span className="min-w-0 flex-1 break-words">{t('You have blocked this member. Messaging is disabled.')}</span>

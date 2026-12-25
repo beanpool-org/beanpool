@@ -7,7 +7,7 @@
 
 import type Database from 'better-sqlite3';
 import crypto from 'node:crypto';
-import { avatarRefOf, avatarUrlOf, INVITE_LIFE_MS, parseInviteTicketText, signedRequestBytes, word } from '@beanpool/core';
+import { avatarRefOf, avatarUrlOf, INVITE_LIFE_MS, parseInviteTicketText, personAccountSql, signedRequestBytes, word } from '@beanpool/core';
 import { prepared } from './statements.js';
 import { foldName } from './names.js';
 
@@ -431,8 +431,8 @@ export function getMemberDirectoryRowsByKeys(db: Db, keys: string[], updatedAfte
 
 /**
  * The members whose name starts with `prefix`, case forgiven by the one name rule (`foldName`, any alphabet), shortest
- * name first, at most `limit` (`GET /api/members?q=`). Never an account that is not a person: an escrow, a project or a
- * treasury. Answered from idx_members_callsign_fold (the server's schema.sql; SQLite's `lower()` folds A–Z
+ * name first, at most `limit` (`GET /api/members?q=`). Never an account that is not a person (core personAccountSql): the
+ * system account, an escrow, a project or a treasury. Answered from idx_members_callsign_fold (the server's schema.sql; SQLite's `lower()` folds A–Z
  * only, so the old index on it missed "Олег" for "ол"): a range of the index, the folded prefix and every name after it
  * that still starts with it, then LIKE with `%` and `_` escaped, so a typed wildcard is only a character. The range term
  * is what the index answers (SQLite never turns a LIKE into a range on an index of an expression), and the `status` term
@@ -445,7 +445,7 @@ export function searchMemberDirectoryRows(db: Db, prefix: string, limit: number)
         WHERE callsign_fold >= @p AND callsign_fold < (@p || char(1114111))
           AND callsign_fold LIKE @like ESCAPE '\\'
           AND status NOT IN ('migrated', 'pruned')
-          AND NOT coalesce(is_treasury, 0) AND substr(public_key, 1, 7) != 'escrow_' AND substr(public_key, 1, 8) != 'project_'
+          AND ${personAccountSql()}
         ORDER BY length(callsign), callsign
         LIMIT @limit`).all({ p: folded, like: escaped + '%', limit }) as DirectoryRow[];
 }

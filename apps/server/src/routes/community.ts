@@ -80,7 +80,7 @@ import { FriendRefusal } from '../engine/social.js';
 import { getAddedYou } from '../engine/friends-added-you.js';
 import { isPoint, nearestPeople, readMemberArea, setMemberArea, withAreaDistances } from '../engine/member-area.js';
 import { parsePoint, type Point } from './distance-query.js';
-import { isSyntheticAccount, CONTACT_VALUE_LIMIT, textTooLongMessage, clientFunnelReport } from '@beanpool/core';
+import { isSyntheticAccount, isPersonAccount, CONTACT_VALUE_LIMIT, textTooLongMessage, clientFunnelReport } from '@beanpool/core';
 import { HIDDEN_AUTHOR, ratingsForReader } from '@beanpool/engine';
 import { getP2PNode } from '../p2p.js';
 import { logger } from '../logger.js';
@@ -203,9 +203,10 @@ router.post('/api/admin/seed-invite', async (ctx) => {
         let genesisMember = issuedBy !== 'owner:password' ? members.find(m => m.publicKey === issuedBy) : undefined;
         if (!genesisMember) genesisMember = members.find(m => m.invitedBy === 'genesis');
         if (!genesisMember) {
-            // Restored DB fallback: find the 'Admin' or first non-system member to act as genesis
+            // Restored DB fallback: find the 'Admin' or the first person (core isPersonAccount: never the system account, an
+            // escrow, a project or a treasury) to act as genesis
             genesisMember = members.find(m => m.callsign === 'Admin')
-                || members.find(m => m.publicKey !== 'SYSTEM' && !m.publicKey.startsWith('escrow_'))
+                || members.find(m => isPersonAccount(m.publicKey, m.isTreasury))
                 || members[0];
         }
         if (genesisMember) {
@@ -2665,9 +2666,10 @@ function directoryMembers(rows: ReturnType<typeof getMemberDirectoryRows>) {
     }));
 }
 
-/** The people the directory lists: never an escrow, a project or a treasury. */
+/** The people the directory lists, by the one rule the count reads too (core isPersonAccount): never the system account, an
+ *  escrow, a project or a treasury (walk of 25 Dec 2026, row 8: the web's People list offered "System" to message). */
 function directoryPeople<T extends { public_key: string; is_treasury: unknown }>(rows: T[]): T[] {
-    return rows.filter(r => !r.public_key.startsWith('escrow_') && !r.public_key.startsWith('project_') && !r.is_treasury);
+    return rows.filter(r => isPersonAccount(r.public_key, r.is_treasury));
 }
 
 /** A whole number from the query in [1, max], the default when absent, or undefined (refused) for anything else. */
@@ -2752,7 +2754,7 @@ function answerMembersOnDemand(ctx: any, point: Point | null): void {
         }
         const nearest = nearestPeople(point!.lat, point!.lng, n);
         const km = new Map(nearest.map(p => [p.publicKey, p.distanceKm]));
-        body = directoryMembers(getMemberDirectoryRowsByKeys(nearest.map(p => p.publicKey)))
+        body = directoryMembers(directoryPeople(getMemberDirectoryRowsByKeys(nearest.map(p => p.publicKey))))
             .map(m => ({ ...m, distanceKm: km.get(m.publicKey) ?? null }));
     }
     ctx.status = 200;

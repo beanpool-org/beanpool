@@ -453,11 +453,14 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
             setNewGoal('');
             setNewDeadline('');
             setNewPhotos([]);
+            // Yours is its own read (your groups, enterprises and projects): read again with the list, so the new one is
+            // there at once, never "Nothing of yours yet" until something else reads it (owed web walk, 25 Dec 2026).
             if (newLifecycle === 'ongoing' && res?.publicKey && onOpenTreasury) {
                 onOpenTreasury(res.publicKey);
                 void fetchEnterprises();
+                void fetchYours();
             } else {
-                await fetchEnterprises();
+                await Promise.all([fetchEnterprises(), fetchYours()]);
             }
         } catch (err: any) {
             setCreateError(err.message || t('Failed to propose enterprise'));
@@ -1145,12 +1148,6 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             </button>
                         </div>
 
-                        {createError && (
-                            <div className="p-3 bg-red-950/40 border border-red-800 text-red-300 rounded-xl text-xs font-semibold">
-                                {createError}
-                            </div>
-                        )}
-
                         <form onSubmit={submitNewEnterprise} className="space-y-4">
                             {/* Lifecycle choice: Bounded Project vs Ongoing Enterprise */}
                             <div>
@@ -1272,11 +1269,14 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 {newLifecycle === 'ongoing' && (
                                     <p className="m-0 mb-1 text-xs text-nature-400">{t('You can add a banner photo next.')}</p>
                                 )}
+                                {/* With a logo chosen, no "Choose File · No file chosen" above it (owed web walk, 25 Dec 2026): Remove
+                                    photo brings the box back, and a preset below still changes it. */}
                                 <input
                                     id="propose-logo"
                                     type="file"
                                     accept="image/*"
                                     onChange={handlePhotoUpload}
+                                    hidden={newPhotos.length > 0}
                                     className="text-xs text-nature-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-nature-800 file:text-nature-200 hover:file:bg-nature-700 cursor-pointer"
                                 />
                                 {newPhotos.length > 0 && (
@@ -1304,6 +1304,15 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 />
                                 {cropper.dialog}
                             </div>
+
+                            {/* Why the tap did nothing, or the community's answer to it ("Couldn't reach your community…" when the
+                                request failed: lib/no-answer.ts), in one line right above the button, where the member is: at the
+                                form's top, at 320 px it was out of sight (owed web walk, 25 Dec 2026). */}
+                            {createError && (
+                                <div role="alert" data-testid="create-error" className="p-3 bg-red-950/40 border border-red-800 text-red-300 rounded-xl text-xs font-semibold break-words">
+                                    {createError}
+                                </div>
+                            )}
 
                             <div className="flex gap-3 pt-3">
                                 <button

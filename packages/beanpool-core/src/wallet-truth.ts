@@ -10,6 +10,12 @@
  * - **A failed balance read leaves the last figure, and says so.** With a figure on screen (read before a send, say), a
  *   re-read that fails keeps that figure as the last one read and says it couldn't be updated, beside it, with Try again
  *   ({@link walletBalanceView}).
+ * - **No balance read is never 0 Beans** (owed web walk, 25 Dec 2026: offline the Ledger read "+0B" for members holding
+ *   Beans). With none read, the big figure is a dash ({@link walletFigure}), and Send names no reason it cannot know: never
+ *   "needs 1 completed trade" for a member whose standing simply wasn't read ({@link walletSendGate}).
+ * - **A row says what moved on this member's own account** ({@link walletRowAmount}): Beans received arrive less the fee
+ *   that went to the Commons, so a "+1 trust payout" that brought 0.99 reads +0.99, the list adds up to the balance, and
+ *   it agrees with Home's month line, which nets the fee too.
  *
  * Pure: no figure is worked out here; the amount is what the member sent, in whole hundredths of a Bean.
  */
@@ -30,7 +36,66 @@ export const WALLET_TRUTH_WORDS = {
     tryAgain: word('Try again'),
     /** The list before its first read has answered. */
     txnsWaiting: word('Loading…'),
+    /** Under a received row whose fee went to the Commons, in small words: "0.01 fee to the Commons". */
+    rowFee: word('{fee} fee to the Commons'),
 } as const;
+
+/** The big figure when no balance has been read: a dash, never 0. */
+export const WALLET_NO_FIGURE = '—';
+
+/**
+ * The Wallet's big figure from the balance last read, in whole hundredths: "+9.85", "+0", "−1" (core's true minus); a dash
+ * ({@link WALLET_NO_FIGURE}) when none has been read, whether it is still being read or its read failed.
+ */
+export function walletFigure(balance_c: Hundredths | null | undefined): string {
+    if (typeof balance_c !== 'number' || !Number.isFinite(balance_c)) return WALLET_NO_FIGURE;
+    return `${balance_c >= 0 ? '+' : ''}${formatHundredths(balance_c)}`;
+}
+
+/**
+ * Whether Send can go, from the member's standing last read (`null` when none has been read):
+ * - `open`: Beans held above 0 and at least one completed trade (earned credit above 0);
+ * - `needsTrade`: no completed trade yet; `needsBalance`: a trade done, nothing held to send;
+ * - `unread`: no standing read, so no reason is known: Send waits, and says nothing about trades or balances.
+ */
+export type WalletSendGate = 'open' | 'needsTrade' | 'needsBalance' | 'unread';
+
+export function walletSendGate(standing: { balance_c?: unknown; earnedCredit_c?: unknown } | null | undefined): WalletSendGate {
+    if (!standing || typeof standing.balance_c !== 'number' || !Number.isFinite(standing.balance_c)) return 'unread';
+    const earned = typeof standing.earnedCredit_c === 'number' && Number.isFinite(standing.earnedCredit_c) ? standing.earnedCredit_c : 0;
+    if (earned <= 0) return 'needsTrade';
+    return standing.balance_c > 0 ? 'open' : 'needsBalance';
+}
+
+/**
+ * What the Wallet's small Send pill says, on the phone and the web, from Send's gate and whether part of the credit line can
+ * be given now: Send when Beans can go; the credit line when part of it can, before anything an unread standing says,
+ * because the pill's press then opens the Credit line form (review of #3467: it read "Send Beans" and opened the credit
+ * line); Send with no reason when the standing wasn't read; else the reason Send waits.
+ */
+export type WalletSendPill = 'send' | 'gift' | 'needsTrade' | 'needsBalance';
+
+export function walletSendPill(gate: WalletSendGate, giftOpen: boolean): WalletSendPill {
+    if (gate === 'open') return 'send';
+    if (giftOpen) return 'gift';
+    return gate === 'unread' ? 'send' : gate;
+}
+
+/**
+ * What a Wallet row moved on this member's own account, from the node's line (`amount_c` left the payer; `amount_c − fee_c`
+ * reached the payee, the fee to the Commons): sent, the whole amount; received, the amount less its fee, with the fee to
+ * say in small words ({@link walletRowFeeLine}). A fee that isn't a whole number of hundredths above 0 is none.
+ */
+export function walletRowAmount(incoming: boolean, amount_c: Hundredths, fee_c?: unknown): { amount_c: Hundredths; fee_c: Hundredths } {
+    if (!incoming) return { amount_c, fee_c: 0 };
+    const fee = typeof fee_c === 'number' && Number.isInteger(fee_c) && fee_c > 0 ? Math.min(fee_c, amount_c) : 0;
+    return { amount_c: amount_c - fee, fee_c: fee };
+}
+
+/** The small line under a received row whose fee went to the Commons: "0.01 fee to the Commons"; none without a fee. */
+export function walletRowFeeLine(fee_c: Hundredths): string | null {
+    return fee_c > 0 ? t(WALLET_TRUTH_WORDS.rowFee, { fee: formatHundredths(fee_c) }) : null;
+}
 
 /** What the Wallet's transactions list draws (each app keeps its own empty sentence). */
 export interface WalletListView {

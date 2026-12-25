@@ -6896,5 +6896,6 @@
   "Delete this post?": "要刪除此貼文嗎？",
   "\"{title}\" will be permanently removed from The Pulse.": "「{title}」將從動態中永久移除。",
   "Delete permanently": "永久刪除",
-  "Could not delete that item.": "無法刪除該項目。"
+  "Could not delete that item.": "無法刪除該項目。",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "你社群的伺服器沒有回應，所以這筆付款可能已經成功。再次付款之前，請先查看你的帳本。"
 }

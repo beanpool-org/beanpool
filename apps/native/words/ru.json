@@ -7655,5 +7655,6 @@
   "Delete this post?": "Удалить эту публикацию?",
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" будет навсегда удалено из Пульса.",
   "Delete permanently": "Удалить навсегда",
-  "Could not delete that item.": "Не удалось удалить элемент."
+  "Could not delete that item.": "Не удалось удалить элемент.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Сервер вашего сообщества не ответил, поэтому этот платёж мог пройти. Проверьте ваш Реестр, прежде чем платить снова."
 }

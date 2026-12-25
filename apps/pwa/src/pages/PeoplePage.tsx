@@ -504,12 +504,14 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                     ) : (
                         <div className="bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm divide-y divide-nature-100 dark:divide-nature-800 overflow-hidden">
                             {visibleFriends.map(f => (
-                                <div key={f.publicKey} data-testid="friend-row" className="p-3 px-4 flex items-center justify-between gap-2 transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
-                                    {/* The whole row but its buttons opens the person, as on the phone. */}
+                                <div key={f.publicKey} data-testid="friend-row" className="p-3 px-4 flex flex-wrap items-center justify-between gap-2 transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30">
+                                    {/* The whole row but its buttons opens the person, as on the phone. Laid out as the Community row: the
+                                        name keeps its width and 💬 and Remove wrap under it when they leave it no room (320 px at 130%
+                                        text), never "Tes / s" (owed web walk, 25 Dec 2026). */}
                                     <button
                                         type="button"
                                         aria-label={t("View {name}'s profile", { name: f.callsign })}
-                                        className="group flex-1 flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
+                                        className="group grow flex items-center gap-3 min-w-0 min-h-[44px] bg-transparent border-none p-0 cursor-pointer text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-lg"
                                         onClick={() => onOpenProfile && onOpenProfile(f.publicKey)}
                                     >
                                         <Avatar
@@ -525,7 +527,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
                                             </span>
                                         </span>
                                     </button>
-                                    <div className="shrink-0 flex items-center gap-2">
+                                    <div className="shrink-0 ml-auto flex items-center gap-2">
                                         {onNavigate && (
                                             <button
                                                 type="button"

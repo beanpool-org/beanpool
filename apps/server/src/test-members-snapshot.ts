@@ -26,6 +26,7 @@ delete process.env.NODE_PROFILE;
 delete process.env.ENFORCE_READ_AUTH;
 
 import crypto from 'node:crypto';
+import { isPersonAccount } from '@beanpool/core';
 import https from 'node:https';
 import zlib from 'node:zlib';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
@@ -111,10 +112,11 @@ async function main() {
     const admin = people[2];
     grantNodeRole(admin.pk, 'admin', owner.pk);
 
-    /** The route's answer built afresh from the same rows, as it was built for every read before this change. */
+    /** The route's answer built afresh from the same rows, as it was built for every read before this change, its people by
+     *  the one rule (core isPersonAccount, never a copy of it: no system account, escrow, project or treasury). */
     const unshared = (updatedAfter: string | undefined, point: { lat: number; lng: number } | null): string => {
         const rows = se.getMemberDirectoryRows(updatedAfter)
-            .filter(r => !r.public_key.startsWith('escrow_') && !r.public_key.startsWith('project_') && !r.is_treasury);
+            .filter(r => isPersonAccount(r.public_key, r.is_treasury));
         const rolesByPubkey = new Map(listNodeRoles().map(r => [r.member_pubkey, r.role]));
         const members = rows.map(r => ({
             publicKey: r.public_key,

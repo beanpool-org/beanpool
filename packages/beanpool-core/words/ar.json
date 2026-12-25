@@ -4619,7 +4619,7 @@
     "many": "بقي {n} س",
     "other": "بقي {n} س"
   },
-  "Check again": "تحقق مرة أخرى",
+  "Check again": "تحقق مجددًا",
   "Checking your Ledger…": "جارٍ التحقق من «السجل»…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "لا يُظهر «السجل» هذه الدفعة، لذا لم تتم. يمكنك الدفع مجددًا الآن.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "لم يرد خادم مجتمعك، لذا لم يُرسَل شيء. حاول مجددًا عندما تتوفر لديك تغطية.",

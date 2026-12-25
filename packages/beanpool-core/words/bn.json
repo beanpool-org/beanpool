@@ -3919,7 +3919,7 @@
     "one": "{n} ঘণ্টা বাকি",
     "other": "{n} ঘণ্টা বাকি"
   },
-  "Check again": "আবার যাচাই করুন",
+  "Check again": "আবার পরীক্ষা করুন",
   "Checking your Ledger…": "আপনার খতিয়ান যাচাই করা হচ্ছে…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "আপনার খতিয়ানে এই পরিশোধ দেখা যাচ্ছে না, তাই এটি হয়নি। আপনি এখন আবার পরিশোধ করতে পারেন।",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "আপনার কমিউনিটির সার্ভার সাড়া দেয়নি, তাই কিছুই পাঠানো হয়নি। নেটওয়ার্ক পেলে আবার চেষ্টা করুন।",

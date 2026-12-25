@@ -3919,7 +3919,7 @@
     "one": "resta {n} h",
     "other": "restam {n} h"
   },
-  "Check again": "Verificar de novo",
+  "Check again": "Verificar novamente",
   "Checking your Ledger…": "Verificando seu Registro…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Seu Registro não mostra este pagamento, então ele não foi feito. Você já pode pagar de novo.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "O servidor da sua comunidade não respondeu, então nada foi enviado. Tente novamente quando tiver sinal.",

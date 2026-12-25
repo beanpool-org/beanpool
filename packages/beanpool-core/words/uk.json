@@ -4269,7 +4269,7 @@
     "many": "залишилося {n} год",
     "other": "залишилося {n} год"
   },
-  "Check again": "Перевірити ще раз",
+  "Check again": "Перевірити знову",
   "Checking your Ledger…": "Перевірка вашого Реєстру…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Ваш Реєстр не показує цього платежу, тож він не пройшов. Тепер можна заплатити знову.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Сервер вашої спільноти не відповів, тож нічого не надіслано. Спробуйте знову, коли буде зв’язок.",

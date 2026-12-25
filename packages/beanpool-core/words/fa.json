@@ -3919,7 +3919,7 @@
     "one": "{n} ساعت باقی‌مانده",
     "other": "{n} ساعت باقی‌مانده"
   },
-  "Check again": "بررسی دوباره",
+  "Check again": "بررسی مجدد",
   "Checking your Ledger…": "در حال بررسی «دفتر کل» شما…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "«دفتر کل» شما این پرداخت را نشان نمی‌دهد، پس انجام نشده است. اکنون می‌توانید دوباره پرداخت کنید.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "سرور جامعهٔ شما پاسخ نداد، بنابراین چیزی ارسال نشد. وقتی سیگنال داشتید دوباره تلاش کنید.",

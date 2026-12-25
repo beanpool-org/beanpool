@@ -3919,7 +3919,7 @@
     "one": "{n} ora rimasta",
     "other": "{n} ore rimaste"
   },
-  "Check again": "Controlla di nuovo",
+  "Check again": "Verifica di nuovo",
   "Checking your Ledger…": "Controllo del tuo Mastro…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Il tuo Mastro non mostra questo pagamento, quindi non è andato a buon fine. Ora puoi pagare di nuovo.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Il server della tua comunità non ha risposto, quindi non è stato inviato nulla. Riprova quando hai segnale.",

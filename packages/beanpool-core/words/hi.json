@@ -3919,7 +3919,7 @@
     "one": "{n} घंटा बाकी",
     "other": "{n} घंटे बाकी"
   },
-  "Check again": "फिर से जाँचें",
+  "Check again": "दोबारा जांचें",
   "Checking your Ledger…": "आपका खाता जाँचा जा रहा है…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "आपके खाते में यह भुगतान नहीं दिखता, इसलिए यह नहीं हुआ। अब आप फिर से भुगतान कर सकते हैं।",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "आपके समुदाय के सर्वर ने जवाब नहीं दिया, इसलिए कुछ नहीं भेजा गया। सिग्नल मिलने पर फिर कोशिश करें।",

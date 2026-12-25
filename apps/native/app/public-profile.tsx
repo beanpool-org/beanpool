@@ -44,6 +44,8 @@ import { InvitedByCard } from '../components/InvitedByCard';
 import { ProfileVoucherButton } from '../components/ProfileVoucherButton';
 import { CreditCard } from '../components/CreditCard';
 import { useCreditGiver } from '../utils/use-credit-giver';
+import { ReadFailed } from '../components/ReadFailed';
+import { trustReadOutcome, type TrustRead } from '../utils/profile-read';
 
 
 
@@ -526,6 +528,10 @@ export default function PublicProfileScreen() {
     const [selfInvite, setSelfInvite] = useState<{ vouchedInBy: any; broughtIn?: number; badges?: unknown } | null>(null);
     /** The key whose trust profile the node has answered (or failed to): until then, what the key is isn't known. */
     const [trustFor, setTrustFor] = useState<string | null>(null);
+    // How the trust read of another member ended when it brought no profile (utils/profile-read.ts): the node's own "not
+    // found", or no answer. Null while reading and once answered. `reads` counts Try again's asks.
+    const [trustMissed, setTrustMissed] = useState<TrustRead | null>(null);
+    const [reads, setReads] = useState(0);
     const [editingReview, setEditingReview] = useState<any | null>(null);
     const [viewerProfile, setViewerProfile] = useState<any>(null);
     const [showQuizModal, setShowQuizModal] = useState(false);
@@ -764,6 +770,7 @@ export default function PublicProfileScreen() {
             .finally(() => setRatingsLoading(false));
 
         // 3. Load trust profile asynchronously in the background (if not self)
+        setTrustMissed(null);
         if (!isSelf) {
             setTrustLoading(true);
             // A late answer for a key the screen has left never lands on the next one (it would stand for it, or leave
@@ -773,7 +780,8 @@ export default function PublicProfileScreen() {
                 .then(trustProfile => {
                     if (!cancelled && trustProfile) setTrust(trustProfile);
                 })
-                .catch(() => null)
+                // No answer says so with Try again; the node's own "not found" says that (utils/profile-read.ts).
+                .catch((e) => { if (!cancelled) setTrustMissed(trustReadOutcome(e)); })
                 .finally(() => {
                     if (cancelled) return;
                     setTrustLoading(false);
@@ -804,7 +812,7 @@ export default function PublicProfileScreen() {
             setGiven([]);
         }
         return () => { cancelled = true; };
-    }, [pubKeyStr, isSelf, identity?.publicKey]);
+    }, [pubKeyStr, isSelf, identity?.publicKey, reads]);
 
     // The owner's or admin's button (I4) follows the person's state, and this screen stays under the ones the button opens (the
     // names list, the voucher's card): when it is in front again the node is asked again, so Add to the names list does not
@@ -1026,6 +1034,29 @@ export default function PublicProfileScreen() {
         );
     }
 
+    // A key the node holds nobody for: its own words ("Member not found"), plainly, never a believable member with a tick,
+    // "100% Reciprocity Health", Message and "+ Add friend" (walk of 25 Dec, row D). Not a failed read: no Try again.
+    if (!isSelf && trustMissed?.kind === 'notFound') {
+        return (
+            <SafeAreaView style={styles.container}>
+                <View style={styles.header}>
+                    <Pressable
+                        accessibilityRole="button"
+                        onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
+                        style={styles.backButton}
+                    >
+                        <Text style={styles.backText}>←</Text>
+                        <Text style={styles.backTextLabel}>{t('Back')}</Text>
+                    </Pressable>
+                </View>
+                <View style={{ margin: 24, alignItems: 'center' }} testID="profile-not-found">
+                    <Text style={{ fontSize: 16, lineHeight: 22, textAlign: 'center', color: colors.text.secondary }}>{trustMissed.words}</Text>
+                    {!!pubKeyStr && <Text style={[styles.pubkeyText, { marginTop: 12 }]}>{pubKeyStr.slice(0, 16)}...</Text>}
+                </View>
+            </SafeAreaView>
+        );
+    }
+
     // A listing seen as a visitor names nobody (utils/posts-view.ts): say so, as a state, not an error.
     if (pubKeyStr === HIDDEN_AUTHOR) {
         return (
@@ -1099,7 +1130,10 @@ export default function PublicProfileScreen() {
                     </View>
                     <View style={styles.nameRow}>
                         <Text style={styles.callsignText} numberOfLines={1}>{callsignStr}</Text>
-                        <MaterialCommunityIcons name="check-decagram" size={22} color={colors.brand.primary} style={{ marginLeft: 6, marginTop: 2, flexShrink: 0 }} />
+                        {/* The tick for a member this phone holds a card for, or the node answered for: never for a key nobody answered about. */}
+                        {(isSelf || hasCard || !!trust) && (
+                            <MaterialCommunityIcons name="check-decagram" size={22} color={colors.brand.primary} style={{ marginLeft: 6, marginTop: 2, flexShrink: 0 }} />
+                        )}
                     </View>
                     <Text style={styles.pubkeyText}>{pubKeyStr?.slice(0, 16)}...</Text>
                     {cardUnreachable && <Text style={styles.unreachableText} numberOfLines={2}>{t('Connect to see more')}</Text>}
@@ -1111,8 +1145,9 @@ export default function PublicProfileScreen() {
                         <Text style={styles.guideText} testID="profile-local-guide">{t(LOCAL_GUIDE_WORDS.line)}</Text>
                     )}
                     {/* Visual Reciprocity Health Ring / Badge (#4). The deal completion rate: Beans, gated like the trust
-                        panel below. Where nobody makes a deal (the worldwide community) it read 100% for everyone. */}
-                    {showsBeans && (
+                        panel below. Where nobody makes a deal (the worldwide community) it read 100% for everyone. Another
+                        member's only from the node's answer: never "100%" while it is read, or after a read that failed. */}
+                    {showsBeans && (isSelf || !!trust) && (
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.brand.tint, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 20, borderWidth: 1, borderColor: colors.brand.primary, marginTop: 6 }}>
                         <MaterialCommunityIcons name="circle-outline" size={15} color={colors.brand.primary} />
                         <Text style={{ fontSize: 13, fontWeight: '800', color: colors.brand.primary, flexShrink: 1 }}>
@@ -1576,6 +1611,11 @@ export default function PublicProfileScreen() {
                                 </View>
                             )}
                         </>
+                    ) : trustMissed?.kind === 'failed' ? (
+                        // No answer: said, with Try again, never a spinner that doesn't end or a blank panel (walk of 25 Dec, row D).
+                        <View style={{ marginHorizontal: 16, marginTop: 16 }}>
+                            <ReadFailed onRetry={() => setReads((n) => n + 1)} testID="profile-read-failed" />
+                        </View>
                     ) : null
                 )}
 

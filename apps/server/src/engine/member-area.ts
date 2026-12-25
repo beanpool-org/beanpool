@@ -28,6 +28,7 @@
  */
 import { db, afterTransactionCommit } from '../db/db.js';
 import { haversineKm, roundToArea } from '@beanpool/engine';
+import { personAccountSql } from '@beanpool/core';
 import { bumpMembersVersion } from './versions.js';
 
 // The 0.1° rounding lives in the engine (geo.ts), beside the SQL `area_km` that measures posts the same way for a
@@ -100,9 +101,11 @@ export function withAreaDistances<T extends { publicKey: string }>(people: T[], 
  * wanted, never every member's whole row: the person's row is read for the `n` alone (the route).
  */
 export function nearestPeople(lat: number, lng: number, n: number): Array<{ publicKey: string; distanceKm: number | null }> {
-    // The directory's people (getMemberDirectoryRows, then the route's filter): not pruned, not an escrow, a project or
-    // a treasury. In rowid order, the directory's, so a later row at the same distance never goes before an earlier one.
-    const people = "status != 'pruned' AND NOT coalesce(is_treasury, 0) AND substr(public_key, 1, 7) != 'escrow_' AND substr(public_key, 1, 8) != 'project_'";
+    // The directory's people (getMemberDirectoryRows, then the route's filter), by the one rule (core personAccountSql): not
+    // pruned, not the system account, an escrow, a project or a treasury, so `n` people come back and the route's filter cuts
+    // none after the limit (the system account has no area and the lowest rowid: it was the unplaced tail's first row). In
+    // rowid order, the directory's, so a later row at the same distance never goes before an earlier one.
+    const people = `status != 'pruned' AND ${personAccountSql()}`;
     const placed = db.prepare(`SELECT public_key, area_lat, area_lng FROM members
         WHERE area_lat IS NOT NULL AND area_lng IS NOT NULL AND ${people} ORDER BY rowid`).raw().all() as Array<[string, number, number]>;
     const nearest: Array<{ publicKey: string; distanceKm: number | null }> = [];

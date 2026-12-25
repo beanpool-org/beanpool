@@ -30,7 +30,7 @@ import { reportedAlertBody } from '../utils/reportReasons';
 import { blockUser, isUserBlocked } from '../utils/blocklist';
 import { pledgeClosedLine, pledgeReturnLine } from '../utils/enterprise-pledge';
 import { useTheme, useStyles } from './ThemeContext';
-import { signedRequestWords } from '../components/signed-request-lines';
+import { paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
 import { sampleTreasuryDetail, sampleEnterpriseLedger } from '../components/showcase/sample-screens';
 import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../components/showcase/LocalCommunityMark';
 import { useReaderFeatures } from '../utils/use-reader-features';
@@ -631,7 +631,8 @@ export default function TreasuryDetailScreen() {
         } catch (e: any) {
             const message = e?.code === 'project_closed'
                 ? t("This project's deadline has passed: it takes no more pledges.")
-                : (e.message ? signedRequestWords(e.message) : t('Could not complete pledge.'));
+                // No payment id: a lost answer may have pledged, so never "try again" (paymentFailedWords).
+                : paymentFailedWords(e, t('Could not complete pledge.'));
             Alert.alert(t('Pledge Failed'), message);
         } finally {
             setPledging(false);

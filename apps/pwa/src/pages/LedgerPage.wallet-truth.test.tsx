@@ -255,3 +255,49 @@ describe('the Credit line gift after the node took it (the same rule as Send)', 
         expect(screen.queryByText('Failed to load balance')).toBeNull();
     });
 });
+
+describe('no balance read is never 0 Beans (owed web walk, 25 Dec 2026, Also seen 1)', () => {
+    // [what the balance read answers] → the big figure, and what Send says. A member offline at open held 9.85 and had a
+    // completed trade: the page read "+0B" and "🔒 Send Beans (needs 1 completed trade)", with a pink box saying the same.
+    const NEEDS_TRADE = '🔒 Send Beans (needs 1 completed trade)';
+    const cases: Array<{ name: string; read: 'fails' | number; earned: number; figure: string; send: RegExp; unreadCard: boolean }> = [
+        { name: 'offline at open: a dash, Send waits with no reason', read: 'fails', earned: 200, figure: '—', send: /^Send Beans$/, unreadCard: true },
+        { name: 'read: 9.85 held and a trade done', read: 985, earned: 200, figure: '+9.85B', send: /Send Beans/, unreadCard: false },
+        { name: 'read: nothing held, no trade yet (the lock is true)', read: 0, earned: 0, figure: '+0B', send: /needs 1 completed trade/, unreadCard: false },
+    ];
+    for (const c of cases) {
+        it(c.name, async () => {
+            if (c.read === 'fails') vi.mocked(getBalance).mockRejectedValue(new TypeError('Failed to fetch'));
+            else vi.mocked(getBalance).mockResolvedValue({ ...balanceOf(c.read), earnedCredit_c: c.earned });
+            vi.mocked(request).mockImplementation(async () => { throw Object.assign(new Error('not found'), { status: 404 }); });
+            await openWallet();
+            await waitFor(() => expect(screen.queryByTestId('credit-card-reading')).toBeNull());
+            expect(screen.getByTestId('ledger-balance').textContent).toBe(c.figure);
+            if (c.read === 'fails') {
+                expect(screen.getByTestId('ledger-balance').textContent).not.toMatch(/\d/);
+                expect(screen.queryByText(NEEDS_TRADE)).toBeNull();
+                expect(screen.queryByText(/Direct sends unlock/)).toBeNull();
+                // One line says it, where the balance is, with Try again: never a second pink box saying the same.
+                expect(screen.queryByText('Failed to load balance')).toBeNull();
+            }
+            expect(!!screen.queryByTestId('credit-card-unread')).toBe(c.unreadCard);
+            const send = screen.getAllByRole('button').find(b => /Send Beans/.test(b.textContent ?? '') && b.tagName === 'BUTTON' && b.className.includes('w-full p-4'));
+            expect(send?.textContent?.replace(/\s+/g, ' ').trim()).toMatch(c.send);
+        });
+    }
+});
+
+describe('a received row reads what arrived (owed web walk, 25 Dec 2026, Also seen 3)', () => {
+    it('a "+1 trust payout" that brought 0.99 reads +0.99 with its fee in small words; a send reads what left', async () => {
+        const PAYOUT = { id: 'payout', from: 'escrow_deal-1', to: 'viewer-pubkey', amount_c: 100, fee_c: 1, memo: 'trust payout', timestamp: '2026-12-25T01:18:00.000Z' };
+        const SENT = { id: 'sent', from: 'viewer-pubkey', to: DANA, amount_c: 50, fee_c: 0, memo: 'walk test', timestamp: '2026-12-25T01:19:00.000Z' };
+        vi.mocked(getTransactions).mockResolvedValue([SENT, PAYOUT] as any);
+        vi.mocked(getBalance).mockResolvedValue(balanceOf(49));
+        await openWallet();
+        await screen.findByText('trust payout');
+        // Each row's figure (a <p> beside its note); the big balance above is a <span>.
+        const rows = Array.from(document.querySelectorAll('p.text-lg.font-mono')).map(n => n.textContent?.replace(/\s+/g, ''));
+        expect(rows).toEqual(['−0.50', '+0.99']);
+        expect(screen.getAllByTestId('ledger-row-fee').map(n => n.textContent)).toEqual(['0.01 fee to the Commons']);
+    });
+});

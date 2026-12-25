@@ -8705,5 +8705,6 @@
   "this member": "هذا العضو",
   "A Need is already waiting": "هناك طلب ينتظر بالفعل",
   "Post your first Offer, and the Need you started comes back to you. Then you can post this one.": "انشر عرضك الأول، وسيعود إليك الطلب الذي بدأته. عندها يمكنك نشر هذا الطلب.",
-  "The Need you started can be posted now. Continue it first, then you can post this one.": "يمكن نشر الطلب الذي بدأته الآن. أكمله أولًا، ثم يمكنك نشر هذا الطلب."
+  "The Need you started can be posted now. Continue it first, then you can post this one.": "يمكن نشر الطلب الذي بدأته الآن. أكمله أولًا، ثم يمكنك نشر هذا الطلب.",
+  "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "لم يردّ خادم مجتمعك، لذا ربما تمت هذه الدفعة. تحقق من «السجل» قبل أن تدفع مجددًا."
 }

@@ -527,23 +527,35 @@ const sameWords = (a: readonly string[], b: readonly string[]) => a.length === b
 // ─── Which pages can match, without reading them again ──────────────────────
 // Splitting a page's text into words is most of what a search costs (measured 26 Dec: about 6 ms of the 8 ms one search
 // of the whole guide took, every keystroke), and most pages lack a word of the query, so they come to nothing. So each
-// list of blocks keeps its words once, sorted: a search looks a word up there and skips a page that lacks one, and counts
-// only the pages that have every word, exactly as before. A list is kept for as long as its blocks are, and read again
-// whenever any of its texts is not the very text it was read from (a block changed in place is never missed).
+// list of blocks keeps its words, split once: every text's words, and every word once, sorted. A search looks each word
+// of the query up in the sorted words and skips a page that lacks one, and counts the pages that have every word from
+// the kept words, exactly as before. A list is kept for as long as its blocks are, and read again whenever any of its
+// texts is not the very text it was read from (a block changed in place is never missed). One copy of each word is
+// kept, however often the texts repeat it, so the kept words cost little more than the sorted list.
 
 interface BlockWords {
-    /** The texts the words were read from, in order. */
-    texts: readonly string[];
+    /** Each text of the blocks, in order, with its words, as a search counts them. */
+    texts: ReadonlyArray<{ text: string; heading: boolean; words: string[] }>;
     /** Every word of those texts once, in code-unit order. */
     sorted: readonly string[];
 }
 const blockWordsKept = new WeakMap<readonly OperatorGuideBlock[], BlockWords>();
 
 function blockWords(blocks: readonly OperatorGuideBlock[]): BlockWords {
-    const texts = blockTexts({ blocks }).map(b => b.text);
+    const texts = blockTexts({ blocks });
     const kept = blockWordsKept.get(blocks);
-    if (kept && sameWords(kept.texts, texts)) return kept;
-    const read: BlockWords = { texts, sorted: [...new Set(texts.flatMap(t => words(t)))].sort() };
+    if (kept && kept.texts.length === texts.length && kept.texts.every((k, i) => k.text === texts[i].text && k.heading === texts[i].heading)) return kept;
+    const one = new Map<string, string>();
+    const oneCopy = (w: string) => {
+        const copy = one.get(w);
+        if (copy !== undefined) return copy;
+        one.set(w, w);
+        return w;
+    };
+    const read: BlockWords = {
+        texts: texts.map(b => ({ ...b, words: words(b.text).map(oneCopy) })),
+        sorted: [...one.keys()].sort(),
+    };
     blockWordsKept.set(blocks, read);
     return read;
 }
@@ -592,8 +604,7 @@ export function searchGuide<P extends GuidePage<OperatorGuideBlock> = GuidePage>
         // A page that lacks a word of the query is no result (counting below would stop at that word): skip it unread.
         const kept = page.englishBlocks ? [blockWords(page.blocks), blockWords(page.englishBlocks)] : [blockWords(page.blocks)];
         if (!wanted.every(t => title.some(t.matches) || summary.some(t.matches) || kept.some(k => t.inSorted(k.sorted)))) continue;
-        const allBlocks = page.englishBlocks ? [...page.blocks, ...page.englishBlocks] : page.blocks;
-        const blocks = blockTexts({ blocks: allBlocks as readonly OperatorGuideBlock[] }).map(b => ({ ...b, words: words(b.text) }));
+        const blocks = kept.length === 1 ? kept[0].texts : [...kept[0].texts, ...kept[1].texts];
         let score = 0;
         /** How well the page's title and summary have the typed words: each word counts 2 if the title has it, else 1 if the summary does. */
         let named = 0;

@@ -319,7 +319,7 @@ describe('a received row reads what arrived on the phone too (owed web walk, 25 
     it('a "+1 trust payout" that brought 0.99 reads +0.99 with its fee in small words; a send reads what left', async () => {
         const PAYOUT = { id: 'payout', type: 'credit', peer_pubkey: 'escrow_deal-1', peer: 'Held in trust', amount_c: 100, fee_c: 1, memo: 'trust payout', timestamp: '2026-12-25T01:18:00.000Z' };
         const SENT = { id: 'sent', type: 'debit', peer_pubkey: 'mia-key', peer: 'Mia', peer_callsign: 'Mia', amount_c: 50, fee_c: 0, memo: 'walk test', timestamp: '2026-12-25T01:19:00.000Z' };
-        const answer = net.answer;
+        const answer = net.answer!;
         net.answer = (name, args) => (name === 'getTransactions' ? Promise.resolve([SENT, PAYOUT]) : answer(name, args));
         await openWallet();
         expect(text()).toContain('+0.99');

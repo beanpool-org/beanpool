@@ -3702,6 +3702,6 @@
   "Couldn't load your transactions.": "Tidak bisa memuat transaksimu.",
   "Couldn't update your balance.": "Tidak bisa memperbarui saldomu.",
   "Loading…": "Memuat…",
-  "✓ Sent {amount} Beans to {name}": "✓ Mengirim {amount} Kacang ke {name}",
-  "✓ Sent {amount} Beans": "✓ Mengirim {amount} Kacang"
+  "✓ Sent {amount} Beans to {name}": "✓ {amount} Kacang terkirim ke {name}",
+  "✓ Sent {amount} Beans": "✓ Terkirim {amount} Kacang"
 }

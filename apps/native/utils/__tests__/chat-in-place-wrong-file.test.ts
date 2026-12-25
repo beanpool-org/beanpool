@@ -1293,7 +1293,7 @@ describe('a chat in place reads its photos from A\'s own server (#3305 review F3
     it('a line\'s photo is asked of A\'s server, for A\'s line, and of no other (D27)', async () => {
         const line = node.lines.find((l) => l.authorPubkey === peer.publicKey)!;
         asked = [];
-        await db.getDecryptedAttachment(dm.id, line.id, false, A);
+        await db.getDecryptedAttachment(dm.id, line.id, A);
         expect(asked.filter((r) => r.url.includes('/attachment')).map((r) => r.url)).toEqual([`${A}/api/messages/${line.id}/attachment`]);
         await db.leaveChatInPlace(A);
         // Mutation: the attachment's signedGet without its anchorUrl -> asked of the community in use (B).

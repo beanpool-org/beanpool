@@ -1054,10 +1054,6 @@
   "Close Poll": "投票を締め切る",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "この投票を早期に締め切ってもよろしいですか？以降の投票は受け付けられません。",
   "Failed to close poll": "投票を締め切れませんでした",
-  "Closed\u0004poll": "終了",
-  "Active\u0004poll": "受付中",
-  "Closes in {n}h": "あと{n}時間で終了",
-  "Closes in {n}d": "あと{n}日で終了",
   "🗳️ POLL": "🗳️ 投票",
   "Closing poll...": "投票を締め切り中...",
   "Close poll": "投票を締め切る",
@@ -2548,13 +2544,6 @@
   "Executed\u0004Decision history filter": "実行済み",
   "Failed\u0004Decision history filter": "否決",
   "Void\u0004Decision history filter": "無効",
-  "Closing now": "まもなく終了",
-  "{n}m left|{n}m left": {
-    "other": "残り{n}分"
-  },
-  "{n}h left|{n}h left": {
-    "other": "残り{n}時間"
-  },
   "Touches: {what}": "対象：{what}",
   "Not Logged In": "ログインしていません",
   "You must be connected with an active account to vote.": "投票するには、有効なアカウントで接続している必要があります。",

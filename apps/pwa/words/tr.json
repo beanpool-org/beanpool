@@ -131,7 +131,6 @@
   "Action Needed: Review Partner": "İşlem Gerekli: Ortağı Değerlendir",
   "Action Required": "İşlem Gerekiyor",
   "Active": "Aktif",
-  "Active\u0004poll": "Aktif",
   "Active Deals": "Aktif Anlaşmalar",
   "Active Node:": "Etkin Sunucu:",
   "Active Posts": "Aktif Gönderiler",
@@ -479,11 +478,7 @@
   "Closed\u0004a group": "Kapandı",
   "Closed\u0004a listing": "Kapandı",
   "Closed\u0004an enterprise": "Kapatıldı",
-  "Closed\u0004poll": "Kapandı",
-  "Closes in {n}d": "{n}g içinde kapanıyor",
-  "Closes in {n}h": "{n}sa içinde kapanıyor",
   "Closes {date} — {time}.": "{date} {time} saatinde kapanıyor.",
-  "Closing now": "Şimdi kapanıyor",
   "Closing poll...": "Anket kapatılıyor...",
   "Closing...": "Kapatılıyor...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "Daha önce oluşturduğunuz kodlar, oluşturulduktan 30 gün sonra sona erene kadar çalışmaya devam eder.",
@@ -3163,17 +3158,9 @@
   "{n}/5 photos": "{n}/5 fotoğraf",
   "{n}d ago": "{n}g önce",
   "{n}h ago": "{n}sa önce",
-  "{n}h left|{n}h left": {
-    "one": "{n} sa kaldı",
-    "other": "{n} sa kaldı"
-  },
   "{n}km": "{n}km",
   "{n}m": "{n}m",
   "{n}m ago": "{n}dk önce",
-  "{n}m left|{n}m left": {
-    "one": "{n} dk kaldı",
-    "other": "{n} dk kaldı"
-  },
   "{n}mo ago": "{n}ay önce",
   "{n}w ago": "{n}h önce",
   "{n}y ago": "{n}y önce",

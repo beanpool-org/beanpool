@@ -4,8 +4,9 @@ import { Alert } from '../utils/keyboard-alert';
 import { KeyboardAwareScrollView, KeyboardController } from 'react-native-keyboard-controller';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useModalKeyboardLift } from '../components/useModalKeyboardLift';
-import { router, useLocalSearchParams, useFocusEffect, ErrorBoundary } from 'expo-router';
+import { router, useLocalSearchParams, useFocusEffect, useNavigation, ErrorBoundary } from 'expo-router';
 import { leaveScreen } from '../utils/leave-screen';
+import { stepsPastGoneEnterprise, type StackScreen } from '../utils/leave-screen';
 
 export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
@@ -67,6 +68,7 @@ const SEASON_LINES = { resume: RESUME_CONFIRM_TEXT };
  */
 export default function TreasuryManageScreen() {
     const params = useLocalSearchParams<{ publicKey?: string | string[]; id?: string | string[]; name?: string | string[] }>();
+    const navigation = useNavigation();
     const rawKey = params.publicKey || params.id;
     const treasuryKey = typeof rawKey === 'string' ? rawKey : Array.isArray(rawKey) ? rawKey[0] : undefined;
     const nameParam = typeof params.name === 'string' ? params.name : Array.isArray(params.name) ? params.name[0] : undefined;
@@ -562,8 +564,11 @@ export default function TreasuryManageScreen() {
                         try {
                             await deleteCrowdfundProjectApi(treasuryKey);
                             Alert.alert(t('Initiative Cancelled 🌱'), t('Pledges have been refunded to backers.'));
-                            // Its page and this console are both of what is gone: back past the page too.
-                            leaveScreen(router, 'treasury-manage', { steps: 2 });
+                            // Back to exactly where Manage was opened from: past its page too when that is under this
+                            // console (both are of what is gone), and only this console from Commons, Home or a deal.
+                            const stack = navigation.getState() as unknown as { routes?: StackScreen[]; index?: number } | undefined;
+                            const routes = stack?.routes ?? [];
+                            leaveScreen(router, 'treasury-manage', { steps: stepsPastGoneEnterprise(routes, stack?.index ?? routes.length - 1, treasuryKey) });
                         } catch (e: any) {
                             Alert.alert(t('Cancellation Failed'), e.message ? signedRequestWords(e.message) : t('Could not cancel initiative.'));
                         } finally {

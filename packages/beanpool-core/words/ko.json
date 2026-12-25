@@ -2295,7 +2295,6 @@
   "Make a window sign (A4)": "창문용 안내판 만들기 (A4)",
   "Make a stall card (A6)": "가판대 카드 만들기 (A6)",
   "The sign couldn’t be made. Try again.": "안내판을 만들 수 없어요. 다시 시도해 주세요.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "2026년 11월 12일 이전의 메시지입니다. BeanPool이 모든 메시지에 서명하기 전에 보낸 메시지입니다.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "이곳에서 신용을 주는 사람(소유자, 관리자, 보증인)은 내 잔액과 신용 한도를 볼 수 있으며, 볼 때마다 기록됩니다.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "본인의 거래만으로는 {owed}을(를) 빚지게 되며, 신용 한도보다 {over} 더 많아요. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "본인의 거래만으로는 {owed}을(를) 빚지게 되며, 제공 게시물로 열리는 {usable}보다 많아요. {paid}",
@@ -3703,5 +3702,16 @@
   "Couldn't update your balance.": "잔액을 업데이트하지 못했어요.",
   "Loading…": "불러오는 중…",
   "✓ Sent {amount} Beans to {name}": "✓ {name} 님에게 {amount} 콩을 보냈어요",
-  "✓ Sent {amount} Beans": "✓ {amount} 콩을 보냈어요"
+  "✓ Sent {amount} Beans": "✓ {amount} 콩을 보냈어요",
+  "Closed\u0004poll": "종료됨",
+  "Active\u0004poll": "진행 중",
+  "Closes in {n}h": "{n}시간 후 마감",
+  "Closes in {n}d": "{n}일 후 마감",
+  "Closing now": "곧 마감",
+  "{n}m left|{n}m left": {
+    "other": "{n}분 남음"
+  },
+  "{n}h left|{n}h left": {
+    "other": "{n}시간 남음"
+  }
 }

@@ -129,7 +129,6 @@
   "Action Needed: Review Partner": "조치 필요: 거래 상대 평가",
   "Action Required": "확인 필요",
   "Active": "활동 중",
-  "Active\u0004poll": "진행 중",
   "Active Deals": "진행 중인 거래",
   "Active Node:": "활성 노드:",
   "Active Posts": "활성 게시물",
@@ -470,11 +469,7 @@
   "Closed\u0004a group": "종료됨",
   "Closed\u0004a listing": "마감됨",
   "Closed\u0004an enterprise": "종료됨",
-  "Closed\u0004poll": "종료됨",
-  "Closes in {n}d": "{n}일 후 마감",
-  "Closes in {n}h": "{n}시간 후 마감",
   "Closes {date} — {time}.": "{date} {time}에 마감.",
-  "Closing now": "곧 마감",
   "Closing poll...": "설문 종료 중...",
   "Closing...": "마감 중...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "이전에 생성한 코드는 생성일로부터 30일이 지나 만료될 때까지 계속 유효해요.",
@@ -3060,15 +3055,9 @@
   "{n}/5 photos": "사진 {n}/5장",
   "{n}d ago": "{n}일 전",
   "{n}h ago": "{n}시간 전",
-  "{n}h left|{n}h left": {
-    "other": "{n}시간 남음"
-  },
   "{n}km": "{n}km",
   "{n}m": "{n}m",
   "{n}m ago": "{n}분 전",
-  "{n}m left|{n}m left": {
-    "other": "{n}분 남음"
-  },
   "{n}mo ago": "{n}개월 전",
   "{n}w ago": "{n}주 전",
   "{n}y ago": "{n}년 전",

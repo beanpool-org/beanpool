@@ -8,7 +8,6 @@ import { sortMyEvents, type MyEvent } from './event-extras';
 import {
     sealDmLine, dmLineDisclosureFor, openDmLine, checkDmThread, dmAfterReference, dmLineMarkText, dmLineShownText, dmLineIsUnattributed, dmReplyToOf,
     dmLineKind, dmQuoteLabel, dmQuoteFrom, isEncryptedNonce, V2_NONCE_PREFIX, DM_LINE_NOT_ENCRYPTED_TEXT,
-    dmLineIsOld,
     type DMKeyContext, type DmPart,
 } from './e2e-crypto';
 import { DmNotLockedError, DmKeyChangedError, isNodeReadableChatType, isKeyStoreUnread } from './dm-lock';
@@ -53,8 +52,6 @@ import { DM_FROM_ADMINS_KEY, DM_NONCE_PREFIX } from '@beanpool/core';
 import { chatLetsInKey, letInByFacts, memberTookPart, type LetInChat, type LetInDeal, type LetInFacts } from '@beanpool/core';
 import type { StandingAsk, StandingAuthorisationFields, StandingPeriodUnit, StandingPhase, StandingStartBody } from '@beanpool/core';
 import { chatAboutOfLine, metadataWithAbout, sealChatAbout, type AboutPostLike, type ChatAboutChip } from '@beanpool/core';
-// Old chat's photos and cards: conversion code, log row OLDCHAT, remove after 12 Dec 2026 (core, as the web opens them).
-import { chatAboutOfOldLine, openDmOldLineWords, openDmOldPhoto } from '@beanpool/core';
 import { standingJsonOf, standingOfRow } from './standing-row';
 import { TIER_LEVELS, isServableAvatarValue, onboardingEventKey, oncePerPersonVariant, pushedPostIsStale, verifyKeySuccession, type FormerKey, type LivePostChange, type ScopedDecisionList, type ScopedEffect, type GroupEffect, type JuryTurnout, type ServedJury } from '@beanpool/core';
 // expo-file-system 55.x defaults to the new File/Paths API; the classic cacheDirectory +
@@ -2029,7 +2026,7 @@ export async function getConversations(myPubkey: string) {
         // formerPeers): after a re-key, the member's own last line sealed to the key before reads here as it does there.
         const previewPin = previewPins ? dmPinFor(previewPins, row.id) : null;
         const lastView = row.lastId && !isNodeReadableChatType(row.convType)
-            ? checkDmThread([{ id: row.lastId, authorPubkey: row.lastAuthor, ciphertext: row.lastMessage, nonce: row.lastNonce, type: row.lastMsgType, metadata: row.lastMetadata, timestamp: row.timestamp }],
+            ? checkDmThread([{ id: row.lastId, authorPubkey: row.lastAuthor, ciphertext: row.lastMessage, nonce: row.lastNonce, type: row.lastMsgType, metadata: row.lastMetadata }],
                 previewIdentity?.privateKey && previewPins && (previewPin?.peer ?? row.otherPubkey) ? { myEdPrivHex: previewIdentity.privateKey, peerEdPubHex: previewPin?.peer ?? row.otherPubkey } : null, row.id,
                 dmShownFormer(previewPin)).get(row.lastId)
             : undefined;
@@ -2044,9 +2041,8 @@ export async function getConversations(myPubkey: string) {
                 fromApp = false;
             } else {
                 displayMsg = dmLineShownText(lastView);
-                // Only a line that opened (format 4, signed by its author, or a line from before 1.4.0 opened as it was then)
-                // holds their words; a deleted line's text is fixed. (The old line: conversion code, log row OLDCHAT, remove after 12 Dec 2026.)
-                fromApp = lastView.format === null && !dmLineIsOld(lastView);
+                // Only a line that opened (format 4, signed by its author) holds their words; a deleted line's text is fixed.
+                fromApp = lastView.format === null;
                 // A voice message's words are empty: the list says what it is (slice V3), in the member's language.
                 if (row.lastMsgType === 'voice' && lastView.format !== null) {
                     displayMsg = '🎤 Voice message';
@@ -8906,14 +8902,13 @@ async function sealForGroupConversation(conversationId: string, text: string, li
  */
 export async function judgeHomeChatDmLines(
     conversationId: string,
-    lines: ReadonlyArray<{ id: string; author: string; type: string; at?: string | null; sealed: { ciphertext: string; nonce: string; metadata: string | null } }>,
+    lines: ReadonlyArray<{ id: string; author: string; type: string; sealed: { ciphertext: string; nonce: string; metadata: string | null } }>,
 ): Promise<Map<string, ReturnType<typeof checkDmThread> extends Map<string, infer V> ? V : never> | null> {
     let ctx: PinnedDmKeyContext | null = null;
     try { ctx = await getDmKeyContext(conversationId, 'open'); } catch { ctx = null; }
     if (!ctx) return null;
     return checkDmThread(
-        // The node's time for each line: a line from before 1.4.0 opens as old, as the web's card opens it (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-        lines.map(l => ({ id: l.id, authorPubkey: l.author, ciphertext: l.sealed.ciphertext, nonce: l.sealed.nonce, type: l.type, metadata: l.sealed.metadata, timestamp: l.at ?? null })),
+        lines.map(l => ({ id: l.id, authorPubkey: l.author, ciphertext: l.sealed.ciphertext, nonce: l.sealed.nonce, type: l.type, metadata: l.sealed.metadata })),
         ctx, conversationId, ctx.formerPeers,
     );
 }
@@ -9002,9 +8997,8 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
     // that doesn't open is never shown as anyone's words; a row in a member's name that isn't an encrypted line never is
     // either, nor one its named sender didn't sign; one the node moved or reordered is marked; the admin page's message
     // is shown as the community admins'. Only the node's own notices are left to the system formatting below.
-    // The node's time for each line goes in too: a line from before 1.4.0 opens as old, read-only (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
     const lineViews = isDm
-        ? checkDmThread(rows.map(r => ({ id: r.id, authorPubkey: r.author_pubkey, ciphertext: r.ciphertext, nonce: r.nonce, type: r.type, metadata: r.metadata, timestamp: r.timestamp })), dmCtx, conversationId, dmCtx?.formerPeers)
+        ? checkDmThread(rows.map(r => ({ id: r.id, authorPubkey: r.author_pubkey, ciphertext: r.ciphertext, nonce: r.nonce, type: r.type, metadata: r.metadata })), dmCtx, conversationId, dmCtx?.formerPeers)
         : null;
     // The lines that open only under the key offered in the pinned one's place (design §3.4 amendment 2, item 3): marked
     // so the screen draws one fixed line in their slot (dm-lock dmLineSlotText), and never read out (no text from a key the
@@ -9074,12 +9068,7 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
             // The listing this line is about, opened from its own sealed part (core chat-about.ts); null for every other line.
             about: view && view.format != null && dmCtx
                 ? chatAboutOfLine({ myEdPrivHex: dmCtx.myEdPrivHex, peerEdPubHex: dmCtx.peerEdPubHex }, { conversationId, senderPubHex: row.author_pubkey, messageId: row.id, metadata: row.metadata })
-                // An old line's card, opened as part of its words (core chatAboutOfOldLine; conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-                : view && dmLineIsOld(view) && dmCtx && row.type !== 'removed'
-                    ? chatAboutOfOldLine({ myEdPrivHex: dmCtx.myEdPrivHex, peerEdPubHex: dmCtx.peerEdPubHex },
-                        { conversationId, senderPubHex: row.author_pubkey, messageId: row.id, metadata: row.metadata, timestamp: row.timestamp },
-                        { ciphertext: row.ciphertext, nonce: row.nonce }, dmCtx.formerPeers)
-                    : null,
+                : null,
             // 'sending' | 'failed' | undefined — optimistic-send delivery state
             sendState,
             outgoing,
@@ -9092,8 +9081,6 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
             integrityNote,
             // A DM row shown as nobody's: a line that didn't open, one that wasn't encrypted, or the admin page's message.
             unattributed,
-            // A DM line from before 1.4.0, opened as it was then: read-only, under the one label (conversion code, log row OLDCHAT, remove after 12 Dec 2026).
-            oldLine: dmLineIsOld(view),
             // A DM line that opens only under the key offered in the pinned one's place: its text is the not-verified line,
             // never its words; the screen draws "Sent from the new key. Shown after you continue." in its slot.
             fromOfferedKey: fromOfferedKey.has(row.id),
@@ -9108,7 +9095,7 @@ export async function getMessages(conversationId: string, opts?: { limit?: numbe
     // The notice in the same shape as a line, with nothing of anyone's in it: the screen draws DmKeyChangedNotice for it.
     const notice = (d: string): (typeof shown)[number] => ({
         id: `key-changed:${d}`, senderId: '', authorPubkey: '', text: '', type: 'key-changed', systemType: null, metadata: undefined, about: null,
-        sendState: undefined, outgoing: false, readByPeer: false, edited: false, editedAt: null, integrityNote: null, unattributed: false, oldLine: false,
+        sendState: undefined, outgoing: false, readByPeer: false, edited: false, editedAt: null, integrityNote: null, unattributed: false,
         fromOfferedKey: false, quoteFrom: 'author', rawTimestamp: d, timestamp: new Date(d).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
         keyChangedNotice: true,
     });
@@ -9480,11 +9467,8 @@ export async function sendImageMessage(conversationId: string, dataUri: string, 
  * Fetch + decrypt an image attachment for a DM message. Returns a data URI ready
  * for <Image>, or null if it can't be loaded/decrypted. The blob is fetched lazily
  * (only when an image bubble is rendered).
- *
- * `oldLine` (conversion code, log row OLDCHAT, remove after 12 Dec 2026): the line is one getMessages showed old (from
- * before 1.4.0, read-only): its photo opens as part of its words, as 1.2.36 opened it (oldLinePhoto below).
  */
-export async function getDecryptedAttachment(conversationId: string, messageId: string, oldLine = false, community?: ChatCommunity): Promise<string | null> {
+export async function getDecryptedAttachment(conversationId: string, messageId: string, community?: ChatCommunity): Promise<string | null> {
     try {
         // `community`: a chat open in place (slice S2): its copy, its pins and its server's copy of the photo.
         const here = await chatReadFor(community);
@@ -9497,14 +9481,12 @@ export async function getDecryptedAttachment(conversationId: string, messageId: 
         if (!dmCtx) return null;
         const database = here.database;
         const msgRow = await database.getFirstAsync<any>(
-            'SELECT ciphertext, nonce, author_pubkey, metadata, timestamp FROM messages WHERE id = ?', [messageId]
+            'SELECT ciphertext, nonce, author_pubkey, metadata FROM messages WHERE id = ?', [messageId]
         );
         if (!msgRow || !isEncryptedNonce(msgRow.nonce)) return null;
         // Under the pinned key, or a key pinned before it (pick 3): a photo from before "Continue with the new key" still
         // opens, under the same key and sender as its words.
         const ref = { conversationId, senderPubHex: msgRow.author_pubkey, messageId, metadata: msgRow.metadata };
-        // Old chat (conversion code, log row OLDCHAT, remove after 12 Dec 2026): a line from before 1.4.0 the thread showed old.
-        if (oldLine) return await oldLinePhoto(dmCtx, msgRow, ref, here.anchorUrl);
         const words = openDmPartWithFormer({ ciphertext: msgRow.ciphertext, nonce: msgRow.nonce }, dmCtx, { ...ref, part: 'body' });
 
         // 2. Local cache next. Lives in the filesystem (survives a DB wipe-and-fetch), so an
@@ -9699,37 +9681,6 @@ export async function getDecryptedVoice(conversationId: string, messageId: strin
 export async function getDecryptedGroupVoice(groupId: string, line: ServedGroupLine, view: GroupLineView, community?: ChatCommunity): Promise<VoiceOpenResult> {
     const { nodeUrl, identity, store } = await groupContextFor(groupId, community);
     return getDecryptedGroupVoiceLine(nodeUrl, identity, store, { groupId, line, view }, { kept: keptVoice, keep: keepVoice });
-}
-
-/**
- * Old chat's photo (conversion code, log row OLDCHAT, remove after 12 Dec 2026; Marty, 13 Nov 2026: "if they are there why
- * not view them?"): the photo of a line getMessages showed old, in getDecryptedAttachment's order. Its words first, opened as
- * an old line under the pinned key or a former one (core openDmOldLineWords), so a cached copy never shows under words that
- * don't; then the cache; then the node's copy, opened under the key, sender, conversation id and format its words opened in,
- * and only a picture (core openDmOldPhoto). Anything else, or no file on the node, is null: the bubble stays locked.
- */
-async function oldLinePhoto(
-    dmCtx: PinnedDmKeyContext,
-    msgRow: { ciphertext: string; nonce: string; timestamp: string | null },
-    ref: { conversationId: string; senderPubHex: string; messageId: string; metadata: unknown },
-    anchorUrl?: string,
-): Promise<string | null> {
-    const words = { ciphertext: msgRow.ciphertext, nonce: msgRow.nonce };
-    const keys = { myEdPrivHex: dmCtx.myEdPrivHex, peerEdPubHex: dmCtx.peerEdPubHex };
-    const line = { ...ref, timestamp: msgRow.timestamp };
-    openDmOldLineWords(words, keys, line, dmCtx.formerPeers);
-    const cachePath = `${CHAT_IMAGE_CACHE_DIR}${ref.messageId}.jpg`;
-    const cached = await FileSystem.getInfoAsync(cachePath);
-    if (cached.exists) return cachePath;
-    // `anchorUrl`: a chat open in place's own community (slice S2); left out, the community in use.
-    const res = await signedGet(`/api/messages/${ref.messageId}/attachment`, { anchorUrl, deadlineMs: ATTACHMENT_NO_DEADLINE });
-    if (!res.ok) return null;
-    const { data, nonce } = await res.json();
-    const m = openDmOldPhoto(words, { ciphertext: data, nonce }, keys, line, dmCtx.formerPeers).match(/^data:image\/\w+;base64,(.*)$/);
-    if (!m) return null;
-    try { await FileSystem.makeDirectoryAsync(CHAT_IMAGE_CACHE_DIR, { intermediates: true }); } catch {}
-    await FileSystem.writeAsStringAsync(cachePath, m[1], { encoding: FileSystem.EncodingType.Base64 });
-    return cachePath;
 }
 
 /** A group photo line's photo for GroupChatView: opened on this phone, kept in the group's folder (groupPhotoCache). */

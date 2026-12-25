@@ -2372,7 +2372,6 @@
   "Make a window sign (A4)": "کھڑکی کا نشان بنائیں (A4)",
   "Make a stall card (A6)": "اسٹال کارڈ بنائیں (A6)",
   "The sign couldn’t be made. Try again.": "نشان نہیں بن سکا۔ دوبارہ کوشش کریں۔",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "12 نومبر 2026 سے پہلے کے پرانے پیغامات۔ یہ اس وقت بھیجے گئے تھے جب BeanPool ہر پیغام پر دستخط نہیں کرتا تھا۔",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "یہاں کریڈٹ دینے والے (مالکان، ایڈمنز اور ضامن) آپ کا بیلنس اور آپ کی کریڈٹ لائن دیکھ سکتے ہیں، اور ہر بار دیکھنا درج کیا جاتا ہے۔",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "اپنے ہی لین دین کے حساب سے ان پر {owed} واجب ہوتے، جو ان کی کریڈٹ لائن کی اجازت سے {over} زیادہ ہے۔ {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "اپنے ہی لین دین کے حساب سے ان پر {owed} واجب ہوتے، جو ان کی پیشکشوں سے کھلنے والے {usable} سے زیادہ ہے۔ {paid}",
@@ -3054,5 +3053,18 @@
   "A project's deadline can be at most {n} days away.": "پروجیکٹ کی آخری تاریخ زیادہ سے زیادہ {n} دن دور ہو سکتی ہے۔",
   "Forgive a debt of {amount}": "{amount} کا قرض معاف کریں",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "چھوڑ کر جانے والے ایک رکن پر کامنز کا {owed} قرض تھا۔ اسے معاف کرنے سے کوئی پھلی منتقل نہیں ہوتی: رکن کے جانے پر کامنز نے قرض اپنے ذمے لے لیا تھا۔ ریکارڈ باقی رہتا ہے، معاف شدہ کے طور پر نشان زد۔",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "چھوڑ کر جانے والے ایک رکن پر کامنز کا {owed} قرض تھا، اور اس میں سے {repaid} واپس ادا ہو چکا تھا۔ اسے معاف کرنے سے کوئی پھلی منتقل نہیں ہوتی: رکن کے جانے پر کامنز نے قرض اپنے ذمے لے لیا تھا۔ ریکارڈ باقی رہتا ہے، معاف شدہ کے طور پر نشان زد۔"
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "چھوڑ کر جانے والے ایک رکن پر کامنز کا {owed} قرض تھا، اور اس میں سے {repaid} واپس ادا ہو چکا تھا۔ اسے معاف کرنے سے کوئی پھلی منتقل نہیں ہوتی: رکن کے جانے پر کامنز نے قرض اپنے ذمے لے لیا تھا۔ ریکارڈ باقی رہتا ہے، معاف شدہ کے طور پر نشان زد۔",
+  "Closed\u0004poll": "بند",
+  "Active\u0004poll": "فعال",
+  "Closes in {n}h": "{n} گھنٹے میں بند ہوگا",
+  "Closes in {n}d": "{n} دن میں بند ہوگا",
+  "Closing now": "ابھی ختم ہو رہا ہے",
+  "{n}m left|{n}m left": {
+    "one": "{n} منٹ باقی",
+    "other": "{n} منٹ باقی"
+  },
+  "{n}h left|{n}h left": {
+    "one": "{n} گھنٹہ باقی",
+    "other": "{n} گھنٹے باقی"
+  }
 }

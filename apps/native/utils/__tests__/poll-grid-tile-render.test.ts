@@ -60,7 +60,6 @@ import { PollGridTile } from '../../components/PollGridTile';
 import { Alert } from 'react-native';
 import { votePoll } from '../db';
 
-const DAY = 86_400_000;
 const four = [
     { id: 'a', text: 'Better matches with what people need', votes: 1, percentage: 100 },
     { id: 'b', text: 'Faster responses when I post an offer', votes: 0, percentage: 0 },
@@ -69,7 +68,7 @@ const four = [
 ];
 const poll = (extra: Record<string, unknown> = {}) => ({
     id: 'poll_grid', type: 'poll', title: 'What would make trading with beans easier for you?', author_pubkey: 'damo', author_callsign: 'Damo (The IT guy)',
-    status: 'active', poll_closes_at: new Date(Date.now() + 10 * DAY + 3_600_000).toISOString(), poll_open_vote: 0, totalVotes: 1, pollOptions: four, ...extra,
+    status: 'active', poll_closes_at: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 10, 12).toISOString(), poll_open_vote: 0, totalVotes: 1, pollOptions: four, ...extra,
 });
 
 let host: HTMLDivElement;

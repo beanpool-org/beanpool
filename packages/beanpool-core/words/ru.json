@@ -2526,7 +2526,6 @@
   "Make a window sign (A4)": "Создать табличку на окно (A4)",
   "Make a stall card (A6)": "Создать карточку для лотка (A6)",
   "The sign couldn’t be made. Try again.": "Не удалось создать табличку. Попробуйте ещё раз.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "Старые сообщения, отправленные до 12 ноября 2026 года. Они были отправлены до того, как BeanPool стал подписывать каждое сообщение.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Те, кто даёт здесь кредит (владельцы, администраторы и поручители), могут видеть ваш баланс и вашу кредитную линию, и каждый просмотр записывается.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "По их собственным сделкам долг составил бы {owed} — на {over} больше, чем позволяет кредитная линия. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "По их собственным сделкам долг составил бы {owed} — больше, чем {usable}, которые открывают их Предложения. {paid}",
@@ -3320,5 +3319,22 @@
   "A project's deadline can be at most {n} days away.": "Срок проекта может быть не более чем через {n} дней.",
   "Forgive a debt of {amount}": "Простить долг размером {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Участник, который ушёл, был должен Общим проектам {owed}. Прощение долга не перемещает бобы: Общие проекты приняли долг на себя, когда участник ушёл. Запись остаётся с пометкой «прощён».",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Участник, который ушёл, был должен Общим проектам {owed}, и {repaid} из этого было возвращено. Прощение долга не перемещает бобы: Общие проекты приняли долг на себя, когда участник ушёл. Запись остаётся с пометкой «прощён»."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Участник, который ушёл, был должен Общим проектам {owed}, и {repaid} из этого было возвращено. Прощение долга не перемещает бобы: Общие проекты приняли долг на себя, когда участник ушёл. Запись остаётся с пометкой «прощён».",
+  "Closed\u0004poll": "Закрыт",
+  "Active\u0004poll": "Активен",
+  "Closes in {n}h": "Закрывается через {n} ч",
+  "Closes in {n}d": "Закрывается через {n} дн",
+  "Closing now": "Закрывается сейчас",
+  "{n}m left|{n}m left": {
+    "one": "осталась {n} мин",
+    "few": "осталось {n} мин",
+    "many": "осталось {n} мин",
+    "other": "осталось {n} мин"
+  },
+  "{n}h left|{n}h left": {
+    "one": "остался {n} ч",
+    "few": "осталось {n} ч",
+    "many": "осталось {n} ч",
+    "other": "осталось {n} ч"
+  }
 }

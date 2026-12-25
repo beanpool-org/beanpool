@@ -2372,7 +2372,6 @@
   "Make a window sign (A4)": "Criar um cartaz para a vitrine (A4)",
   "Make a stall card (A6)": "Criar um cartão para a banca (A6)",
   "The sign couldn’t be made. Try again.": "Não foi possível criar o cartaz. Tente de novo.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "Mensagens anteriores a 12 de novembro de 2026. Foram enviadas antes de o BeanPool assinar todas as mensagens.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Quem dá crédito aqui (os proprietários, os administradores e os recomendadores) pode ver seu saldo e sua linha de crédito, e cada consulta fica registrada.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "Pelas próprias trocas, deveria {owed}, {over} a mais do que a sua linha de crédito permite. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "Pelas próprias trocas, deveria {owed}, mais do que os {usable} que as suas Ofertas liberam. {paid}",
@@ -3054,5 +3053,18 @@
   "A project's deadline can be at most {n} days away.": "O prazo de um projeto pode ser de no máximo {n} dias a partir de hoje.",
   "Forgive a debt of {amount}": "Perdoar uma dívida de {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Um membro que saiu devia {owed} aos Bens comuns. Perdoá-la não move feijões: os Bens comuns assumiram a dívida quando saiu. O registro permanece, marcado como perdoado.",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Um membro que saiu devia {owed} aos Bens comuns, e {repaid} foram devolvidos. Perdoá-la não move feijões: os Bens comuns assumiram a dívida quando saiu. O registro permanece, marcado como perdoado."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Um membro que saiu devia {owed} aos Bens comuns, e {repaid} foram devolvidos. Perdoá-la não move feijões: os Bens comuns assumiram a dívida quando saiu. O registro permanece, marcado como perdoado.",
+  "Closed\u0004poll": "Encerrada",
+  "Active\u0004poll": "Ativa",
+  "Closes in {n}h": "Encerra em {n} h",
+  "Closes in {n}d": "Encerra em {n} d",
+  "Closing now": "Encerrando agora",
+  "{n}m left|{n}m left": {
+    "one": "resta {n} min",
+    "other": "restam {n} min"
+  },
+  "{n}h left|{n}h left": {
+    "one": "resta {n} h",
+    "other": "restam {n} h"
+  }
 }

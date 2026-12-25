@@ -2526,7 +2526,6 @@
   "Make a window sign (A4)": "Створити табличку на вікно (A4)",
   "Make a stall card (A6)": "Створити картку для лотка (A6)",
   "The sign couldn’t be made. Try again.": "Не вдалося створити табличку. Спробуйте ще раз.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "Старіші повідомлення, надіслані до 12 листопада 2026 року. Їх надіслали до того, як BeanPool почав підписувати кожне повідомлення.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Ті, хто дає тут кредит (власники, адміністратори й поручителі), можуть бачити ваш баланс і вашу кредитну лінію, і кожен перегляд записується.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "За їхніми власними угодами борг становив би {owed} — на {over} більше, ніж дозволяє кредитна лінія. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "За їхніми власними угодами борг становив би {owed} — більше, ніж {usable}, які відкривають їхні Пропозиції. {paid}",
@@ -3320,5 +3319,22 @@
   "A project's deadline can be at most {n} days away.": "Строк проєкту може бути не далі ніж через {n} днів.",
   "Forgive a debt of {amount}": "Пробачити борг розміром {amount}",
   "A member who left owed the Commons {owed}. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Учасник, який пішов, був винен Спільному {owed}. Пробачення боргу не переміщує жодних бобів: Спільне взяло борг на себе, коли учасник пішов. Запис залишається з позначкою «пробачено».",
-  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Учасник, який пішов, був винен Спільному {owed}, і {repaid} з цього було повернуто. Пробачення боргу не переміщує жодних бобів: Спільне взяло борг на себе, коли учасник пішов. Запис залишається з позначкою «пробачено»."
+  "A member who left owed the Commons {owed}, and {repaid} of it was repaid. Forgiving it moves no Beans: the Commons took the debt when they left. The record stays, marked forgiven.": "Учасник, який пішов, був винен Спільному {owed}, і {repaid} з цього було повернуто. Пробачення боргу не переміщує жодних бобів: Спільне взяло борг на себе, коли учасник пішов. Запис залишається з позначкою «пробачено».",
+  "Closed\u0004poll": "Завершено",
+  "Active\u0004poll": "Активне",
+  "Closes in {n}h": "Завершується через {n} год",
+  "Closes in {n}d": "Завершується через {n} дн",
+  "Closing now": "Завершується зараз",
+  "{n}m left|{n}m left": {
+    "one": "залишилася {n} хв",
+    "few": "залишилося {n} хв",
+    "many": "залишилося {n} хв",
+    "other": "залишилося {n} хв"
+  },
+  "{n}h left|{n}h left": {
+    "one": "залишилася {n} год",
+    "few": "залишилося {n} год",
+    "many": "залишилося {n} год",
+    "other": "залишилося {n} год"
+  }
 }

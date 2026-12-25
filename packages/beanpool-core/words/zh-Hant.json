@@ -2295,7 +2295,6 @@
   "Make a window sign (A4)": "製作櫥窗標牌（A4）",
   "Make a stall card (A6)": "製作攤位卡片（A6）",
   "The sign couldn’t be made. Try again.": "無法製作標牌。請再試一次。",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "2026年11月12日之前的較早訊息。它們是在 BeanPool 為每則訊息簽名之前傳送的。",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "在這裡給予信用的人（擁有者、管理員和擔保人）可以看到你的餘額和信用額度，每次查看都會被記錄。",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "僅按其自身交易計算，其所欠為 {owed}，比信用額度允許的多出 {over}。{paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "僅按其自身交易計算，其所欠為 {owed}，超過其提供所解鎖的 {usable}。{paid}",
@@ -3703,5 +3702,16 @@
   "Couldn't update your balance.": "無法更新你的餘額。",
   "Loading…": "載入中…",
   "✓ Sent {amount} Beans to {name}": "✓ 已傳送 {amount} 顆豆子給 {name}",
-  "✓ Sent {amount} Beans": "✓ 已傳送 {amount} 顆豆子"
+  "✓ Sent {amount} Beans": "✓ 已傳送 {amount} 顆豆子",
+  "Closed\u0004poll": "已結束",
+  "Active\u0004poll": "進行中",
+  "Closes in {n}h": "{n} 小時後結束",
+  "Closes in {n}d": "{n} 天後結束",
+  "Closing now": "即將截止",
+  "{n}m left|{n}m left": {
+    "other": "剩餘 {n} 分鐘"
+  },
+  "{n}h left|{n}h left": {
+    "other": "剩餘 {n} 小時"
+  }
 }

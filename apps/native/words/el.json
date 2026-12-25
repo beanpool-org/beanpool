@@ -1109,10 +1109,6 @@
   "Close Poll": "Κλείσιμο ψηφοφορίας",
   "Are you sure you want to close this poll early? No more votes will be accepted.": "Είστε βέβαιοι ότι θέλετε να κλείσετε πρόωρα αυτή την ψηφοφορία; Δεν θα γίνουν δεκτές άλλες ψήφοι.",
   "Failed to close poll": "Αποτυχία κλεισίματος ψηφοφορίας",
-  "Closed\u0004poll": "Έκλεισε",
-  "Active\u0004poll": "Ενεργή",
-  "Closes in {n}h": "Κλείνει σε {n}ω",
-  "Closes in {n}d": "Κλείνει σε {n}ημ",
   "🗳️ POLL": "🗳️ ΨΗΦΟΦΟΡΙΑ",
   "Closing poll...": "Κλείσιμο ψηφοφορίας...",
   "Close poll": "Κλείσιμο ψηφοφορίας",
@@ -2656,15 +2652,6 @@
   "Executed\u0004Decision history filter": "Εκτελεσμένες",
   "Failed\u0004Decision history filter": "Απορριφθείσες",
   "Void\u0004Decision history filter": "Άκυρες",
-  "Closing now": "Κλείνει τώρα",
-  "{n}m left|{n}m left": {
-    "one": "Απομένει {n}λ",
-    "other": "Απομένουν {n}λ"
-  },
-  "{n}h left|{n}h left": {
-    "one": "Απομένει {n}ω",
-    "other": "Απομένουν {n}ω"
-  },
   "Touches: {what}": "Αφορά: {what}",
   "Not Logged In": "Δεν έχεις συνδεθεί",
   "You must be connected with an active account to vote.": "Πρέπει να είσαι συνδεδεμένος με ενεργό λογαριασμό για να ψηφίσεις.",

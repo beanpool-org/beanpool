@@ -2295,7 +2295,6 @@
   "Make a window sign (A4)": "Tạo biển cửa sổ (A4)",
   "Make a stall card (A6)": "Tạo thẻ quầy (A6)",
   "The sign couldn’t be made. Try again.": "Không thể tạo biển. Hãy thử lại.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "Tin nhắn cũ từ trước ngày 12 tháng 11 năm 2026. Các tin nhắn này được gửi trước khi BeanPool ký mọi tin nhắn.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Những người cấp tín dụng ở đây (chủ sở hữu, quản trị viên và người bảo lãnh) có thể xem số dư và hạn mức tín dụng của bạn, và mỗi lần xem đều được ghi lại.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "Chỉ tính giao dịch của chính họ, họ sẽ nợ {owed}, nhiều hơn {over} so với hạn mức tín dụng cho phép. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "Chỉ tính giao dịch của chính họ, họ sẽ nợ {owed}, nhiều hơn {usable} mà các Lời đề nghị của họ mở khóa. {paid}",
@@ -3703,5 +3702,16 @@
   "Couldn't update your balance.": "Không thể cập nhật số dư của bạn.",
   "Loading…": "Đang tải…",
   "✓ Sent {amount} Beans to {name}": "✓ Đã gửi {amount} đậu cho {name}",
-  "✓ Sent {amount} Beans": "✓ Đã gửi {amount} đậu"
+  "✓ Sent {amount} Beans": "✓ Đã gửi {amount} đậu",
+  "Closed\u0004poll": "Đã đóng",
+  "Active\u0004poll": "Đang mở",
+  "Closes in {n}h": "Đóng sau {n} giờ",
+  "Closes in {n}d": "Đóng sau {n} ngày",
+  "Closing now": "Sắp đóng",
+  "{n}m left|{n}m left": {
+    "other": "còn {n} phút"
+  },
+  "{n}h left|{n}h left": {
+    "other": "còn {n} giờ"
+  }
 }

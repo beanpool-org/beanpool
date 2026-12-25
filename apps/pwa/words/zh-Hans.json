@@ -129,7 +129,6 @@
   "Action Needed: Review Partner": "需要操作：评价对方",
   "Action Required": "需要处理",
   "Active": "活跃",
-  "Active\u0004poll": "进行中",
   "Active Deals": "进行中的交易",
   "Active Node:": "当前节点：",
   "Active Posts": "活跃动态",
@@ -470,11 +469,7 @@
   "Closed\u0004a group": "已关闭",
   "Closed\u0004a listing": "已关闭",
   "Closed\u0004an enterprise": "已关闭",
-  "Closed\u0004poll": "已截止",
-  "Closes in {n}d": "{n} 天后截止",
-  "Closes in {n}h": "{n} 小时后截止",
   "Closes {date} — {time}.": "将于 {date} — {time} 截止。",
-  "Closing now": "即将截止",
   "Closing poll...": "正在截止投票...",
   "Closing...": "正在关闭...",
   "Codes you made earlier still work until they lapse, 30 days after they were made.": "你之前生成的代码在 30 天有效期内依然有效。",
@@ -3060,15 +3055,9 @@
   "{n}/5 photos": "{n}/5 张照片",
   "{n}d ago": "{n} 天前",
   "{n}h ago": "{n} 小时前",
-  "{n}h left|{n}h left": {
-    "other": "剩余 {n} 小时"
-  },
   "{n}km": "{n} 公里",
   "{n}m": "{n} 米",
   "{n}m ago": "{n} 分钟前",
-  "{n}m left|{n}m left": {
-    "other": "剩余 {n} 分钟"
-  },
   "{n}mo ago": "{n} 个月前",
   "{n}w ago": "{n} 周前",
   "{n}y ago": "{n} 年前",

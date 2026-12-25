@@ -86,6 +86,7 @@ export default function TreasuryDetailScreen() {
     // has been read again: there, it says it was pledged; not there after a read that answered, Pledge comes back on.
     const pledgeHold = usePaymentHold();
     const [pledgeNotThere, setPledgeNotThere] = useState(false);
+    const { readOwnRows: readPledgerRows, rowsKnown: pledgerRowsKnown } = pledgeHold;
     // Manage in a preview (Example Valley's): what a keeper would tap, saying why it lives in a local community.
     const [previewManage, setPreviewManage] = useState(false);
     const [showReportForm, setShowReportForm] = useState(false);
@@ -525,6 +526,15 @@ export default function TreasuryDetailScreen() {
     const myPendingRequest = detail?.myPendingRequest || null;
     const keeperList: any[] = (detail?.keepers || []).map((k: any) => ({ ...k, publicKey: k.publicKey || k.pubkey || k.memberPubkey }));
     const myPubkey: string | null = identity?.publicKey ?? null;
+    // Once the pledge form can show, the member's own rows are read (core FormRows): a pledge then goes at once, and none of
+    // their rows from before it (a pledge made before a restart, or before this screen last opened) is ever taken for a
+    // later one whose answer was lost (review of #3477). A press reads them itself if this hasn't answered.
+    const pledgeFormShows = !!myPubkey && !isEffectivePreview && isHundredths(detail?.goalAmount_c) && detail.goalAmount_c > 0
+        && !pledgeClosedLine(detail?.status, detail?.lifecycle, detail?.deadlineAt);
+    useEffect(() => {
+        if (!pledgeFormShows || !myPubkey || pledgerRowsKnown()) return;
+        void readPledgerRows(() => readNodeTransactions(myPubkey));
+    }, [pledgeFormShows, myPubkey, readPledgerRows, pledgerRowsKnown]);
     /**
      * A project has a leader and collaborators; an enterprise a lead keeper and keepers (pick 8). Each sentence is written
      * whole for each kind (`project`), never with kw's words glued in, so a language can inflect them.
@@ -632,8 +642,23 @@ export default function TreasuryDetailScreen() {
         setPledgeNotThere(false);
         const from: string | null = identity?.publicKey ?? null;
         const to = treasuryKey;
-        // The rows the copy held at the press (none of them is this pledge), read beside the pledge, the rows this screen
-        // was handed before (an earlier pledge's answer, its txId: the copy never holds it), and the press's time.
+        // Every row of the member's from before the press must be known (core FormRows): the copy may lack an earlier
+        // pledge (its answer names only its txId, and the copy holds it once the Wallet reads again), so until the screen's
+        // opening read has answered, or after a lost answer, they are read now, and the pledge goes only once the node
+        // answers (review of #3477: after a restart, a project opened again knew nothing of a pledge made before it). With
+        // no key at all, nothing is read: the pledge can't be signed either, and says so.
+        if (!pledgeHold.rowsKnown()) {
+            const who = from ?? (await loadIdentity().catch(() => null))?.publicKey ?? null;
+            if (who && !(await pledgeHold.readOwnRows(() => readNodeTransactions(who)))) {
+                // Nothing was sent, so "Pledge Failed" is true (failedTitle keeps it: the line is no lost answer's).
+                const notRead = t(HOLD_WORDS.notRead);
+                Alert.alert(failedTitle(notRead, t('Pledge Failed')), notRead);
+                setPledging(false);
+                return;
+            }
+        }
+        // The rows the copy held at the press (none of them is this pledge), read beside the pledge, the rows this screen was
+        // handed (its opening read, an earlier pledge's answer, its txId), and the press's time.
         const seenBefore = from ? sentTransactionIds(from).catch(() => [] as string[]) : Promise.resolve([] as string[]);
         const readBefore = pledgeHold.seenNow();
         const pressedAt = Date.now();
@@ -646,7 +671,7 @@ export default function TreasuryDetailScreen() {
         try {
             const answer = await treasuryPledge(treasuryKey, amt, pledgeMemo.trim() || undefined);
             // Its row's id (the node answers { txId }): a later pledge of the same amount, held, never reads this one as itself.
-            pledgeHold.noteSeen(typeof answer?.txId === 'string' ? [{ id: answer.txId }] : null);
+            pledgeHold.answered(typeof answer?.txId === 'string' ? { id: answer.txId } : null);
             pledged();
         } catch (e: any) {
             if (e?.code !== 'project_closed' && paymentAnswerLost(e)) {
@@ -658,10 +683,8 @@ export default function TreasuryDetailScreen() {
                         // then it is loaded here, so the hold never waits on a key it doesn't have.
                         const who = from ?? (await loadIdentity().catch(() => null))?.publicKey ?? null;
                         if (!who) return 'unread';
-                        const rows = await readNodeTransactions(who);
-                        const said = transferInRows({ from: who, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen: new Set([...(await seenBefore), ...readBefore]) }, rows);
-                        pledgeHold.noteSeen(rows);
-                        return said;
+                        const rows = await pledgeHold.readOwnRows(() => readNodeTransactions(who));
+                        return transferInRows({ from: who, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen: new Set([...(await seenBefore), ...readBefore]) }, rows);
                     },
                     { went: pledged, notThere: () => setPledgeNotThere(true) },
                 );

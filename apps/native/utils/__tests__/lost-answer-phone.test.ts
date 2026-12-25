@@ -135,7 +135,8 @@ const TITLED: Array<[string, string, number]> = [
     ['app/(tabs)/settings.tsx', 'Redemption Failed', 1],
     ['app/find-community.tsx', "Couldn't join", 1],
     ['app/community-card.tsx', "Couldn't join", 1],
-    ['app/treasury-detail.tsx', 'Pledge Failed', 1],
+    // The pledge's refusal or lost answer, and its press whose read of the member's rows got no answer (nothing sent).
+    ['app/treasury-detail.tsx', 'Pledge Failed', 2],
     ['app/treasury-manage.tsx', 'Sweep failed', 1],
 ];
 // Alerts that show one of these lines' helpers but never a lost answer, and screens that show a lost line with no title.

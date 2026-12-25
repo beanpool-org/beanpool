@@ -44,8 +44,9 @@ describe('the preview sources', () => {
         expect(ledger).toContain('const txns = heldSample === preview ? heldTxns : NO_TXNS;');
         expect(ledger).toMatch(/const beansMode = useShowcaseModeOnceKnown\('beans'\);/);
         for (const read of ['getBalance', 'getTransactions', 'getEscrowTotal', 'getPledgeHistory']) {
-            // getTransactions also takes the node's miss (walk of 25 Dec, row E): its answer still lands through latest().
-            expect(ledger, read).toMatch(new RegExp(`${read}\\(identity\\.publicKey(, \\{ onNodeMissed: \\w+ \\})?\\)\\.then\\(latest\\(`));
+            // getTransactions also takes the node's miss (walk of 25 Dec, row E) and its rows for the Send's form (review of
+            // #3477, payHold.ownRowsReading()): its answer still lands through latest().
+            expect(ledger, read).toMatch(new RegExp(`${read}\\(identity\\.publicKey(, \\{ onNodeMissed: \\w+(, onNodeRows: payHold\\.ownRowsReading\\(\\))? \\})?\\)\\.then\\(latest\\(`));
         }
         // The member's own name and picture are the one other reader, and it is the shared hook, never a call of the Ledger's
         // own: asked only once the mode is known and not in preview, so the sample member is never drawn over, or fed by, the

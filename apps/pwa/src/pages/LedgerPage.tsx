@@ -21,7 +21,9 @@ import {
     type BalanceInfo, type TierInfo, type Transaction, type Member, type MarketplaceTransaction, type MyVouching
 } from '../lib/api';
 import { resolveAvatarUrl } from '../lib/avatar';
-import { paymentFailedWords } from '../lib/lost-answer';
+import { paymentFailedWords, writeAnswerLost } from '../lib/lost-answer';
+import { usePaymentHold } from '../lib/payment-hold';
+import { PaymentHeld } from '../components/PaymentHeld';
 import { CommonsInfoModal } from '../components/CommonsInfoModal';
 import { MyBudgetModal } from '../components/MyBudgetModal';
 import { CreditBar } from '../components/CreditBar';
@@ -37,7 +39,7 @@ import { useMembersOnDemand, useMemberSearch, getMembersWhole, membersByKeys, ME
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../lib/credit-line-card';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, type WordKey } from '@beanpool/core';
+import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, type WordKey } from '@beanpool/core';
 import { useReadsOwn, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -210,6 +212,21 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const [giftOffer, setGiftOffer] = useState<CreditGiftOffer | null>(null);
     const [sendKind, setSendKind] = useState<'beans' | 'credit'>('beans');
     const [giftNote, setGiftNote] = useState<{ ok: boolean; words: string } | null>(null);
+    // A Send or a gift whose answer was lost (lib/payment-hold.ts, as the phone's #3476): what was typed stays, and both
+    // tabs' buttons stay off until the node has been read again; `payNotThere`: a read the node answered doesn't hold it.
+    const payHold = usePaymentHold();
+    const [payNotThere, setPayNotThere] = useState(false);
+    // The Wallet's list read is a read of the member's own rows (core FormRows): once one answers, a Send pays without
+    // reading them again first. Stable for the form's life.
+    const ownRowsReading = payHold.ownRowsReading;
+    // Each read of the gift offer, and each gift that answered, counts here: an offer read asked before the latest of them
+    // never lands. It would hold the line from before a gift, and a gift held after it would read that gift's fall as its
+    // own (review of #3476, the phone's ledger.tsx:653: a false "✓ Given!").
+    const giftOfferSeq = useRef(0);
+    const readGiftOffer = () => {
+        const seq = ++giftOfferSeq.current;
+        getCreditGiftOffer().then((o) => { if (seq === giftOfferSeq.current && isMountedRef.current) setGiftOffer(o); });
+    };
     // After a gift the form closes on its own once "✓ Given!" has been read, as the phone's does (1.5 s): the tab may be
     // gone by then, all of it given (round 2 of #2912).
     useEffect(() => {
@@ -291,6 +308,10 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         if (refreshPromiseRef.current) return refreshPromiseRef.current;
         const p = (async () => {
             let balanceFailed = false;
+            // This read's gift offer lands only if no later read or gift answer came first (giftOfferSeq).
+            const giftSeq = ++giftOfferSeq.current;
+            // The list's rows, when the node answers: none of them is a payment pressed after this (lib/payment-hold.ts).
+            const ownRows = ownRowsReading();
             try {
                 const [bal, txn, mem, gift] = await Promise.all([
                     getBalance(myKey).catch(() => null),
@@ -312,6 +333,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 if (isMountedRef.current) {
                     if (txn) { setTxns(txn); setTxnsReadFailed(false); } else setTxnsReadFailed(true);
                 }
+                ownRows(txn);
                 if (!bal) {
                     balanceFailed = true;
                     throw new Error('balance unread');
@@ -319,7 +341,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 if (!isMountedRef.current) return;
                 setBalanceInfo(bal);
                 setBalanceReadFailed(false);
-                setGiftOffer(gift);
+                if (giftSeq === giftOfferSeq.current) setGiftOffer(gift);
                 getMyVouching().then(v => { if (isMountedRef.current) setMyVouching(v); }).catch(() => {});
                 if (mem) setMembers(mem.filter(m => m.publicKey !== myKey));
                 setError(null);
@@ -342,7 +364,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         })();
         refreshPromiseRef.current = p;
         return p;
-    }, [myKey, viewerIsMember, preview, readsBeans]);
+    }, [myKey, viewerIsMember, preview, readsBeans, ownRowsReading]);
 
     /**
      * The read after the member's own action: a fresh one, started after the node took it (a read already in flight may have
@@ -449,27 +471,55 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             setError(t('You can only send beans you hold — your balance is {balance}B.', { balance: formatHundredths(balance) }));
             return;
         }
+        if (payHold.held) return;
         setSending(true);
         setError(null);
         setSentNote(null);
+        setPayNotThere(false);
         // Named before the form is cleared: who the node was asked to send to.
         const sentTo = selectedMember?.callsign ?? null;
-        try {
-            await sendTransfer(myKey, sendTo, amount, sendMemo);
-        } catch (e) {
-            // A Send carries no payment id, so a second one pays twice: a lost answer may have paid (lib/lost-answer.ts).
-            setError(paymentFailedWords(e, t('Transfer failed')));
+        const to = sendTo;
+        // Every row of the member's from before the press must be known (core FormRows): until the Wallet's list has been
+        // read since the page opened and since its last lost answer, read them now, and send only once the node answers.
+        if (!payHold.rowsKnown() && !(await payHold.readOwnRows(() => getTransactions(myKey, 20)))) {
+            setError(t(HOLD_WORDS.notRead));
             setSending(false);
             return;
         }
+        // The rows the Wallet was handed before the press (its list, earlier answers and reads): none is this payment.
+        const seen = payHold.seenNow();
+        const pressedAt = Date.now();
         // The node has taken it: from here nothing can say it failed (S11).
-        setSentNote(sentLine(amount, sentTo));
-        closeSend();
-        setSendTo('');
-        setSendAmount('');
-        setSendMemo('');
+        const sent = () => {
+            setError(null);
+            setSentNote(sentLine(amount, sentTo));
+            closeSend();
+            setSendTo('');
+            setSendAmount('');
+            setSendMemo('');
+            void rereadAfterAction();
+        };
+        try {
+            const answer = await sendTransfer(myKey, to, amount, sendMemo);
+            payHold.answered(answer?.transaction ?? null);
+        } catch (e) {
+            setSending(false);
+            if (!writeAnswerLost(e)) {
+                // A refusal: the node's words (paymentFailedWords: never "try again" for a lost answer).
+                setError(paymentFailedWords(e, t('Transfer failed')));
+                return;
+            }
+            // A Send carries no payment id, so a second one pays twice: a lost answer may have paid. The form keeps what was
+            // typed, both tabs' buttons stay off, and the node's Ledger is read: there, it says it was sent; not there after a
+            // read that answered, the buttons come back on (lib/payment-hold.ts).
+            payHold.hold(
+                async () => transferInRows({ from: myKey, to: [to], amount_c: amount, pressedAt, seen }, await payHold.readOwnRows(() => getTransactions(myKey, 20))),
+                { went: sent, notThere: () => setPayNotThere(true) },
+            );
+            return;
+        }
         setSending(false);
-        void rereadAfterAction();
+        sent();
     }
 
     // The Credit line tab: the node checks every rule and answers a refusal in its own sentence, shown as it comes.
@@ -484,22 +534,49 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             setGiftNote({ ok: false, words: t('Enter a valid amount') });
             return;
         }
+        if (payHold.held) return;
         setSending(true);
         setGiftNote(null);
+        setPayNotThere(false);
+        const to = sendTo;
+        // The credit line someone gave them, as the node said at the last read or gift: a gift is taken from it.
+        const roomBefore = giftOffer?.room;
+        // Given: a balance read after it that fails never turns "✓ Given!" into a refusal (the same rule as Send, S11).
+        const given = () => {
+            setSendTo('');
+            setSendAmount('');
+            setGiftNote({ ok: true, words: t('✓ Given!') });
+            void rereadAfterAction();
+        };
         try {
-            await giveCreditLine(sendTo, amount);
+            const answer = await giveCreditLine(to, amount);
+            // The node's own room and canGive from its answer, before anything reads the offer again: the next gift's room
+            // before, and the button's figure (core offerAfterGift). A read asked before this never lands.
+            giftOfferSeq.current++;
+            setGiftOffer((offer) => offerAfterGift(offer, answer));
         } catch (e) {
-            // No gift id either: a lost answer may have given it (lib/lost-answer.ts).
-            setGiftNote({ ok: false, words: paymentFailedWords(e, t('Transfer failed')) });
             setSending(false);
+            if (!writeAnswerLost(e)) {
+                setGiftNote({ ok: false, words: paymentFailedWords(e, t('Transfer failed')) });
+                return;
+            }
+            // No gift id either: a lost answer may have given it. Held as a lost Send is; it went if the line someone gave
+            // them fell by it.
+            payHold.hold(
+                async () => {
+                    if (typeof roomBefore !== 'number') return 'unread';
+                    const seq = ++giftOfferSeq.current;
+                    const after = await getCreditGiftOffer();
+                    // The node's offer now is the next gift's room before, whatever this read says of this one.
+                    if (after && seq === giftOfferSeq.current && isMountedRef.current) setGiftOffer(after);
+                    return giftInOffer(roomBefore, amount, after);
+                },
+                { went: given, notThere: () => setPayNotThere(true) },
+            );
             return;
         }
-        // Given: a balance read after it that fails never turns "✓ Given!" into a refusal (the same rule as Send, S11).
-        setSendTo('');
-        setSendAmount('');
-        setGiftNote({ ok: true, words: t('✓ Given!') });
         setSending(false);
-        void rereadAfterAction();
+        given();
     }
 
     // Send opened by another page with a recipient and a note (K8): the Beans tab with both filled in, once the member's own
@@ -553,8 +630,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         setActiveTab('financials');
         setSendKind(canSend ? 'beans' : 'credit');
         setGiftNote(null);
+        setPayNotThere(false);
         setShowSend(true);
-        getCreditGiftOffer().then((o) => { if (isMountedRef.current) setGiftOffer(o); });
+        readGiftOffer();
     }
 
     // Whole hundredths of a Bean, every one (the node's `*_c` fields); written through formatHundredths.
@@ -1206,9 +1284,18 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     )}
                                 </div>
 
+                                {/* A payment whose answer was lost, held on both tabs (lib/payment-hold.ts): drawn from the hold, so it
+                                    stays when the form is closed and opened again, and both buttons below are off under it. */}
+                                <PaymentHeld phase={payHold.phase} onCheckAgain={payHold.checkAgain} testId="send-held" />
+                                {payNotThere && !payHold.held && (
+                                    <p data-testid="send-not-there" role="status" className="rounded-xl p-3 mb-4 text-sm font-bold text-center break-words border bg-nature-100 dark:bg-nature-900 border-nature-200 dark:border-nature-800 text-nature-800 dark:text-nature-200">
+                                        {t(HOLD_WORDS.notThere)}
+                                    </p>
+                                )}
                                 {sendKind === 'credit' ? (() => {
                                     const canGive = giftOffer?.canGive ?? 0;
-                                    const off = sending || !sendTo || !sendAmount || canGive <= 0;
+                                    // Off while a payment whose answer was lost is held (payHold), whichever tab the form is on.
+                                    const off = sending || payHold.held || !sendTo || !sendAmount || canGive <= 0;
                                     return (
                                         <>
                                             {/* What the node says can be given now, or the node's own sentence for why nothing can. */}
@@ -1236,6 +1323,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 </p>
                                             )}
                                             <button
+                                                data-testid="gift-confirm"
                                                 onClick={handleGift}
                                                 disabled={off}
                                                 className={`w-full p-3.5 rounded-xl text-[15px] font-bold border-none transition-all shadow-md ${off
@@ -1286,10 +1374,11 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     return null;
                                 })()}
                                 <button
+                                    data-testid="send-confirm"
                                     onClick={handleSend}
-                                    disabled={sending || !sendTo || !sendAmount}
+                                    disabled={sending || payHold.held || !sendTo || !sendAmount}
                                     className={`w-full p-3.5 rounded-xl text-[15px] font-bold border-none transition-all shadow-md ${
-                                        sending || !sendTo || !sendAmount
+                                        sending || payHold.held || !sendTo || !sendAmount
                                             ? 'bg-nature-300 dark:bg-nature-800 text-nature-500 cursor-not-allowed'
                                             : 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on cursor-pointer'
                                     }`}

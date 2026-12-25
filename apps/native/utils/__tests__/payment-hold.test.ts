@@ -180,6 +180,57 @@ describe('the hold: off while it reads, let go by went or not there, kept with C
         expect([...hold.seenNow()].sort()).toEqual(['r1', 'r2', 'r3']);
     });
 
+    // Review of #3477 (the web's TreasuryDetailPage.tsx:598): a press counts only rows the form knows, and it knows them all
+    // only once a read of the member's own rows has answered that began after its last lost answer (core FormRows). Until
+    // then a press reads them first. [the case, what happens in turn, whether the rows are known after it]
+    type Step = (h: PaymentHold, later: Array<(rows: unknown[] | null) => void>) => Promise<unknown> | void;
+    const readNow = (rows: unknown[] | null): Step => (h) => h.readOwnRows(() => Promise.resolve(rows));
+    // A read that begins now and answers when the case says: `answers(n, rows)`, the n-th read begun (from 0).
+    const readBegins: Step = (h, later) => { void h.readOwnRows(() => new Promise((resolve) => { later.push(resolve); })); };
+    const answers = (n: number, rows: unknown[] | null): Step => (_h, later) => { later[n](rows); };
+    const lostAnswer: Step = (h) => { h.hold(() => new Promise<HoldRead>(() => {}), { went() {}, notThere() {} }); };
+    const KNOWN: Array<[string, Step[], boolean]> = [
+        ['a form as it opens (a page loaded again, a new tab, a screen after a restart): nothing known', [], false],
+        ['its read of the member\'s rows answered', [readNow([{ id: 'r1' }])], true],
+        ['its read answered with none: the member has no rows, all known', [readNow([])], true],
+        ['its read got no answer', [readNow(null)], false],
+        ['its read threw', [(h) => h.readOwnRows(() => Promise.reject(new Error('Network request failed')))], false],
+        ['known, then a payment\'s answer naming its row', [readNow([]), (h) => h.answered({ id: 'tx-1' })], true],
+        ['known, then a payment\'s answer naming no row', [readNow([]), (h) => h.answered({ success: true })], false],
+        ['known, then a lost answer', [readNow([]), lostAnswer], false],
+        ['a lost answer, then a read that began after it answered', [readNow([]), lostAnswer, readNow([])], true],
+        ['a read began, a lost answer came, then that read answered: it may not hold the lost payment', [readBegins, lostAnswer, answers(0, [{ id: 'r1' }])], false],
+        ['the same, with a read begun after the lost answer still out', [readBegins, lostAnswer, readBegins, answers(0, [])], false],
+        ['the same, then the read begun after the lost answer answered', [readBegins, lostAnswer, readBegins, answers(0, []), answers(1, [])], true],
+        ['a read begun after the lost answer answered, then the one begun before it: still known', [readBegins, lostAnswer, readBegins, answers(1, []), answers(0, [])], true],
+    ];
+    it.each(KNOWN)('known: %s', async (_case, steps, want) => {
+        const later: Array<(rows: unknown[] | null) => void> = [];
+        for (const step of steps) {
+            await act(async () => { await step(hold, later); });
+            await flush();
+        }
+        expect(hold.rowsKnown()).toBe(want);
+    });
+
+    it('every row a read hands back is kept, known or not, and a payment\'s own row with it', async () => {
+        await act(async () => { await hold.readOwnRows(() => Promise.resolve([{ id: 'r1' }, { nope: true }])); });
+        const atPress = hold.seenNow();
+        await act(async () => { hold.answered({ id: 'tx-1' }); hold.answered(null); });
+        expect([...atPress]).toEqual(['r1']);
+        expect([...hold.seenNow()].sort()).toEqual(['r1', 'tx-1']);
+    });
+
+    it('the rows are the form\'s own: a form opened again starts knowing none of them', async () => {
+        await act(async () => { await hold.readOwnRows(() => Promise.resolve([{ id: 'r1' }])); });
+        expect(hold.rowsKnown()).toBe(true);
+        act(() => root.unmount());
+        root = createRoot(host);
+        await act(async () => { root.render(createElement(Probe) as any); });
+        expect(hold.rowsKnown()).toBe(false);
+        expect([...hold.seenNow()]).toEqual([]);
+    });
+
     it('Check again while a read is out asks nothing more', async () => {
         let reads = 0;
         await act(async () => { hold.hold(() => { reads++; return new Promise<HoldRead>(() => {}); }, { went() {}, notThere() {} }); });
@@ -231,9 +282,23 @@ describe('every screen that calls a write that moves Beans with no payment id ho
         if (fn === 'giveCreditLine') {
             expect(handler).toMatch(/setGiftOffer\(\(offer\) => offerAfterGift\(offer, answer\)\)/);
             expect(handler).toMatch(/if \(after && seq === giftOfferSeq\.current\) setGiftOffer\(after\)/);
-        } else {
+        } else if (fn === 'treasurySweep') {
             expect(handler).toContain(`${hold}.seenNow()`);
-            expect(handler).toMatch(new RegExp(`${hold}\\.noteSeen\\((rows|entries)\\)`));
+            expect(handler).toMatch(new RegExp(`${hold}\\.noteSeen\\(entries\\)`));
+        } else {
+            // A Send or a pledge (review of #3477, the web's TreasuryDetailPage.tsx:598): before its press takes the rows the
+            // form was handed, every row of the member's from before it is known, or read now (core FormRows); its answer's
+            // row is kept, and the hold's read is a read of the member's own rows.
+            const press = handler.slice(0, handler.indexOf(`await ${fn}(`));
+            const known = press.indexOf(`if (!${hold}.rowsKnown())`) >= 0 ? press.indexOf(`if (!${hold}.rowsKnown())`) : press.indexOf(`if (!${hold}.rowsKnown() &&`);
+            expect(known, 'the press checks the rows are known').toBeGreaterThan(-1);
+            expect(press.indexOf(`${hold}.readOwnRows(() => readNodeTransactions(`, known), 'and reads them if not').toBeGreaterThan(known);
+            expect(press.indexOf(`${hold}.seenNow()`), 'before it takes the rows seen').toBeGreaterThan(known);
+            expect(handler).toMatch(new RegExp(`${hold}\\.answered\\(`));
+            expect(catchBlock).toMatch(new RegExp(`${hold}\\.readOwnRows\\(\\(\\) => readNodeTransactions\\(`));
+            // And the form reads them as it opens: the Wallet through its list read, a project's page once its form shows.
+            if (fn === 'sendTransfer') expect(src).toContain('onNodeRows: payHold.ownRowsReading()');
+            else expect(src).toMatch(/if \(!pledgeFormShows \|\| !myPubkey \|\| pledgerRowsKnown\(\)\) return;\s*void readPledgerRows\(\(\) => readNodeTransactions\(myPubkey\)\);/);
         }
     });
 });

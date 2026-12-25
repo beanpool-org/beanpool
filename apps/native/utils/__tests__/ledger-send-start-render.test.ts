@@ -207,7 +207,8 @@ beforeEach(() => {
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, showcase: false }, checkedAt: new Date().toISOString() } }));
     net.answer = (name, args) => {
         if (name === 'getBalance') return Promise.resolve(node.balance);
-        if (name === 'getTransactions') return Promise.resolve([]);
+        // The node answered: db.ts getTransactions hands the rows it sent to onNodeRows (a read of the member's own rows).
+        if (name === 'getTransactions') { (args[1] as { onNodeRows?: (rows: unknown[]) => void } | undefined)?.onNodeRows?.([]); return Promise.resolve([]); }
         if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: null });
         if (name === 'getAllCommunityMembers') return Promise.resolve(cards.held.map((m) => ({ ...m })));
         if (name === 'getEscrowTotal') return Promise.resolve(0);

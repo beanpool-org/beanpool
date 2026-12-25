@@ -188,6 +188,8 @@ beforeEach(() => {
             const told = (args as any[])[1]?.onNodeMissed as (() => void) | undefined;
             if (node.list === 'rows, node missed first') told?.();
             if (node.list === 'rows, node missed after') setTimeout(() => told?.(), 0);
+            // The node answered: db.ts getTransactions hands the rows it sent to onNodeRows (a read of the member's own rows).
+            if (node.list === 'rows' || node.list === 'none') ((args as any[])[1]?.onNodeRows as ((rows: unknown[]) => void) | undefined)?.(node.list === 'none' ? [] : [OLD_ROW]);
             return Promise.resolve(node.list === 'none' ? [] : [OLD_ROW]);
         }
         if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: null });
@@ -518,6 +520,47 @@ describe('Send after "may have gone through": the form waits for the Ledger (wal
         expect(byTestId('send-ok'), 'no Sent line for a payment that never went').toBeNull();
         expect(text()).toContain(NOT_THERE);
         expect(amount()).toBe('20');
+    });
+
+    // Review of #3477 (the web's TreasuryDetailPage.tsx:598), its class on the phone's Send: every row of the member's from
+    // before a press is known before it pays. The node's answer to the Wallet's own read (db.ts getTransactions' onNodeRows)
+    // makes them known; when the node gave that read no answer (a restart with the copy behind, a dead spot), the press reads
+    // them first, and an earlier Send of the same amount (held and found before a restart, so not in the copy) is never
+    // taken for this one.
+    describe('the Wallet\'s read of the node got no answer: the press reads the member\'s rows before it pays', () => {
+        const NOT_READ = 'Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.';
+        // The clock read once per case (`now`), each row its own time: this Send's row now, the earlier one a minute before.
+        const earlier = (now: number) => sentRow({ id: 'sent-before-restart', timestamp: new Date(now - 60_000).toISOString() });
+        const mine = (now: number) => sentRow({ timestamp: new Date(now).toISOString() });
+        type Then = { sends: number; reads: number; sent: boolean; notRead: boolean; notThere: boolean };
+        // [the case, the press's read, the Send's answer lost, the hold's reads] → what the form does.
+        const CASES: Array<[string, (now: number) => unknown[] | null, boolean, (now: number) => Array<unknown[] | null>, Then]> = [
+            ['the press\'s read answers, and the Send is answered', () => [], false, () => [], { sends: 1, reads: 1, sent: true, notRead: false, notThere: false }],
+            ['the press\'s read gets no answer: nothing is sent', () => null, false, () => [], { sends: 0, reads: 1, sent: false, notRead: true, notThere: false }],
+            ['an earlier Send of the same amount is there, and this one is lost and never went', (now) => [earlier(now)], true, (now) => [[earlier(now)]], { sends: 1, reads: 2, sent: false, notRead: false, notThere: true }],
+            ['an earlier Send of the same amount is there, and this one is lost and went', (now) => [earlier(now)], true, (now) => [[mine(now), earlier(now)]], { sends: 1, reads: 2, sent: true, notRead: false, notThere: false }],
+        ];
+        for (const [name, pressRead, lost, holdReads, want] of CASES) {
+            it(name, async () => {
+                const now = Date.now();
+                node.list = 'rows, node missed first';
+                node.ledger = [pressRead(now), ...holdReads(now)];
+                node.thrown = lost ? LOST : null;
+                await openWallet();
+                await click(byLabel('Send Beans'), 'Send Beans');
+                await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Select recipient...')), 'Select recipient');
+                await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
+                await type(byLabel('Amount to send'), '20');
+                await click(confirm(), 'Confirm');
+                await settle(4);
+                expect(node.sends, 'Sends that went to the node').toHaveLength(want.sends);
+                expect(node.ledgerReads, 'reads of the node\'s Ledger').toBe(want.reads);
+                expect(byTestId('send-ok')?.textContent === '✓ Sent 20 Beans to Mia', 'the Sent line').toBe(want.sent);
+                expect(text().includes(NOT_READ), 'nothing was sent').toBe(want.notRead);
+                expect(text().includes(NOT_THERE), 'not there').toBe(want.notThere);
+                if (!want.sent) expect(amount(), 'the amount typed').toBe('20');
+            });
+        }
     });
 
     it('closed and opened again while held: the amount, the lost-answer line and the off button are all still there', async () => {

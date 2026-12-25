@@ -195,9 +195,10 @@ beforeEach(() => {
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
     rememberProfile('local', { beans: true, showcase: false });
-    net.answer = (name) => {
+    net.answer = (name, args) => {
         if (name === 'getBalance') return Promise.resolve(ledger.balance);
-        if (name === 'getTransactions') return Promise.resolve(ledger.rows);
+        // The node answered: db.ts getTransactions hands the rows it sent to onNodeRows (a read of the member's own rows).
+        if (name === 'getTransactions') { (args[1] as { onNodeRows?: (rows: unknown[]) => void } | undefined)?.onNodeRows?.(ledger.rows); return Promise.resolve(ledger.rows); }
         if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: null });
         if (name === 'getAllCommunityMembers') return Promise.resolve(MEMBERS);
         if (name === 'getEscrowTotal') return Promise.resolve(ledger.escrow);

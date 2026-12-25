@@ -86,6 +86,7 @@ afterAll(() => { (Module as any)._load = realLoad; });
 import { closeDB, getDb, updateMemberProfile } from '../db';
 import { performSync, resetSyncFingerprints } from '../../services/pillar-sync';
 import { keepPendingProfileChange, pendingProfileChange } from '../pending-profile-sync';
+import { retireParkedPickAfterPublish } from '../avatar-value';
 
 type Contact = { value: string; visibility: string } | null;
 /**
@@ -166,6 +167,7 @@ async function saveOffline(change: { callsign?: string; bio?: string; contact?: 
 }
 
 const OLD_CONTACT = { value: 'old@riverside.example', visibility: 'friends' };
+const PHOTO = 'data:image/jpeg;base64,/9j/UElDSw==';
 const WEB_CONTACT = { value: 'new@riverside.example', visibility: 'community' };
 
 type Row = { bio: string | null; contact_value: string | null; contact_visibility: string | null };
@@ -258,6 +260,20 @@ const CASES: Case[] = [
         row: { bio: 'Saved on the train', contact_value: WEB_CONTACT.value, contact_visibility: 'community' },
         held: { bio: 'Saved on the train', contact: WEB_CONTACT },
         sent: [{ bio: 'Saved on the train' }, { bio: 'Saved on the train' }],
+    },
+    {
+        name: 'a bio waiting from an offline Save outlives a photo the wizard then publishes online: the retry still sends the bio',
+        run: async () => {
+            await saveOffline({ bio: 'Saved offline' });
+            await keepPendingProfileChange(HERE, ME, { avatar: PHOTO });
+            // Re-run Setup's publish (profile-setup.tsx): the name and the photo, then the parked photo retires.
+            await fetchMock(`${HERE}/api/profile/update`, { method: 'POST', body: JSON.stringify({ publicKey: ME, callsign: 'Marty', avatar: PHOTO }) });
+            await retireParkedPickAfterPublish({ avatar: PHOTO, clearsParkedPick: true }, HERE);
+            await performSync();
+        },
+        row: { bio: 'Saved offline' },
+        held: { bio: 'Saved offline', contact: OLD_CONTACT },
+        sent: [{}, { bio: 'Saved offline' }],
     },
 ];
 

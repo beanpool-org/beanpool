@@ -301,6 +301,21 @@ export async function clearPendingProfileChange(
 }
 
 /**
+ * A publish to `community` carried the photo waiting there (avatar-value.ts retireParkedPickAfterPublish): the change goes,
+ * as clearPendingProfileChange takes it with the working style kept, except a bio or contact still waiting in it, which that
+ * publish did not carry (a wizard's carries the name and photo only). Those stay, alone, for the retry to send.
+ */
+export async function pendingPickRetired(community: string | null | undefined): Promise<void> {
+    const key = keyOf(community);
+    const entry = key ? await readEntry(key, AsyncStorage) : null;
+    const rest = entry ? bioAndContactOf(entry) : {};
+    await clearPendingProfileChange(community, undefined, AsyncStorage, true);
+    if (key && entry && (rest.bio !== undefined || rest.contact !== undefined)) {
+        await AsyncStorage.setItem(key, JSON.stringify({ publicKey: entry.publicKey, ...rest }));
+    }
+}
+
+/**
  * The member's working style waits to reach `community`, in its public form (core publicArchetype), over any that waited
  * there: the quiz was taken elsewhere, or its publish here is out or didn't land. The community's next sync sends it.
  * Nothing is kept for an address that isn't plain, nor with no account.

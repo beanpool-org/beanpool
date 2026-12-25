@@ -2372,7 +2372,6 @@
   "Make a window sign (A4)": "Δημιουργία πινακίδας βιτρίνας (A4)",
   "Make a stall card (A6)": "Δημιουργία κάρτας πάγκου (A6)",
   "The sign couldn’t be made. Try again.": "Η πινακίδα δεν μπόρεσε να δημιουργηθεί. Δοκιμάστε ξανά.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "Παλαιότερα μηνύματα από πριν τις 12 Νοεμβρίου 2026. Στάλθηκαν πριν το BeanPool υπογράφει κάθε μήνυμα.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Όσοι δίνουν πίστωση εδώ (οι ιδιοκτήτες, οι διαχειριστές και οι εγγυητές) μπορούν να δουν το υπόλοιπο και το πιστωτικό σου όριο, και κάθε προβολή καταγράφεται.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "Με βάση τις δικές τους συναλλαγές, το χρέος θα ήταν {owed}, {over} πάνω από όσο επιτρέπει το πιστωτικό όριο. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "Με βάση τις δικές τους συναλλαγές, το χρέος θα ήταν {owed}, πάνω από τα {usable} που ξεκλειδώνουν οι Προσφορές τους. {paid}",

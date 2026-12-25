@@ -2295,7 +2295,6 @@
   "Make a window sign (A4)": "창문용 안내판 만들기 (A4)",
   "Make a stall card (A6)": "가판대 카드 만들기 (A6)",
   "The sign couldn’t be made. Try again.": "안내판을 만들 수 없어요. 다시 시도해 주세요.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "2026년 11월 12일 이전의 메시지입니다. BeanPool이 모든 메시지에 서명하기 전에 보낸 메시지입니다.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "이곳에서 신용을 주는 사람(소유자, 관리자, 보증인)은 내 잔액과 신용 한도를 볼 수 있으며, 볼 때마다 기록됩니다.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "본인의 거래만으로는 {owed}을(를) 빚지게 되며, 신용 한도보다 {over} 더 많아요. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "본인의 거래만으로는 {owed}을(를) 빚지게 되며, 제공 게시물로 열리는 {usable}보다 많아요. {paid}",

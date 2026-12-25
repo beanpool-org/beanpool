@@ -2372,7 +2372,6 @@
   "Make a window sign (A4)": "Schaufensterschild erstellen (A4)",
   "Make a stall card (A6)": "Standkarte erstellen (A6)",
   "The sign couldn’t be made. Try again.": "Das Schild konnte nicht erstellt werden. Versuche es noch einmal.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "Ältere Nachrichten von vor dem 12. November 2026. Sie wurden gesendet, bevor BeanPool jede Nachricht signiert hat.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Wer hier Kredit gibt (die Eigentümer, Admins und Bürgen), kann deinen Kontostand und deinen Kreditrahmen sehen, und jeder Einblick wird protokolliert.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "Nach eigenem Handel würde die Person {owed} schulden, {over} mehr, als ihr Kreditrahmen erlaubt. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "Nach eigenem Handel würde die Person {owed} schulden, mehr als die {usable}, die ihre Angebote freischalten. {paid}",

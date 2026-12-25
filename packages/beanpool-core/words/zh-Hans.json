@@ -2295,7 +2295,6 @@
   "Make a window sign (A4)": "制作橱窗标牌（A4）",
   "Make a stall card (A6)": "制作摊位卡片（A6）",
   "The sign couldn’t be made. Try again.": "无法制作标牌。请重试。",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "2026年11月12日之前的较早消息。它们是在 BeanPool 为每条消息签名之前发送的。",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "在这里给予信用的人（所有者、管理员和担保人）可以看到你的余额和信用额度，每次查看都会被记录。",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "仅按其自身交易计算，其所欠为 {owed}，比信用额度允许的多出 {over}。{paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "仅按其自身交易计算，其所欠为 {owed}，超过其提供所解锁的 {usable}。{paid}",

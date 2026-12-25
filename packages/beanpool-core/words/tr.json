@@ -2372,7 +2372,6 @@
   "Make a window sign (A4)": "Vitrin tabelası oluştur (A4)",
   "Make a stall card (A6)": "Tezgâh kartı oluştur (A6)",
   "The sign couldn’t be made. Try again.": "Tabela oluşturulamadı. Tekrar dene.",
-  "Older messages from before 12 November 2026. They were sent before BeanPool signed every message.": "12 Kasım 2026'dan önceki eski mesajlar. BeanPool her mesajı imzalamaya başlamadan önce gönderildiler.",
   "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Burada kredi verenler (sahipler, yöneticiler ve kefiller) bakiyeni ve kredi limitini görebilir ve her bakış kaydedilir.",
   "By their own trading they would owe {owed}, {over} more than their credit line allows. {paid}": "Kendi takaslarıyla {owed} borçlu olurdu, kredi limitinin izin verdiğinden {over} fazla. {paid}",
   "By their own trading they would owe {owed}, more than the {usable} their Offers unlock. {paid}": "Kendi takaslarıyla {owed} borçlu olurdu, Tekliflerinin açtığı {usable} miktarından fazla. {paid}",

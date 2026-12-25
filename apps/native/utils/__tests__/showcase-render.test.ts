@@ -144,7 +144,7 @@ describe('the net spy\'s utils/db arm', () => {
         expect(net.calls).toEqual(['db.getMarketplaceTransactions', 'db.getPosts', 'db.getBalance', 'db.sendTransfer']);
         expect('then' in db).toBe(false);
         expect(new db.RouteMissingError('/api/x')).toBeInstanceOf(Error);
-        expect(db.REDEEM_NO_ANSWER).toMatch(/No answer/);
+        expect(db.REDEEM_NO_ANSWER).toMatch(/didn’t answer/);
     });
 });
 

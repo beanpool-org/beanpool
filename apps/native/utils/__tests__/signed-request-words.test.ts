@@ -179,7 +179,11 @@ describe('the screens that show them pass the message through the table (read fr
         expect(openDm).toContain("if (typeof said !== 'string' || !said || OFFLINE.test(said)) return t('Connect to your community to start a chat.');");
         expect(openDm).toContain('return signedRequestWords(said);');
         expect(openDm).toContain('Alert.alert(t(\'Error\'), openDmFailedWords(e));');
-        for (const src of [people, settings]) expect(src).toContain("Alert.alert(t('Redemption Failed'), welcomeLineWords(e.message));");
+        // An invite's redeem: its line worded, under "Redemption Failed", or "No answer" over a lost answer's (failedTitle).
+        for (const src of [people, settings]) {
+            expect(src).toContain('const line = welcomeLineWords(e.message);');
+            expect(src).toContain("Alert.alert(failedTitle(line, t('Redemption Failed')), line);");
+        }
         expect(settings).toContain("e?.message ? signedRequestWords(e.message) : t('Please try again.')");
         // The privacy and notification switches' "Not saved" is said in one place, the screen's on-the-spot saver (#3448).
         expect(settings).toContain("Alert.alert(t('Not saved'), typeof said === 'string' && said ? signedRequestWords(said) : t('Your community could not save that.'));");

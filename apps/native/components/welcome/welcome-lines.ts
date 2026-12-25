@@ -19,7 +19,7 @@
  * constant, literal or builder it stands for, so a sentence changed there fails a test rather than quietly showing
  * English.
  */
-import { t, tn, word, type WordKey } from '@beanpool/core';
+import { LOST_ANSWER_WORDS, t, tn, word, type WordKey } from '@beanpool/core';
 import type { DoorAnswer, NameCheck } from '../../utils/global-join';
 import type { LinkAnswer } from '../../utils/join-link';
 import { SSO_PROVIDER_NAMES } from '../../utils/sso-providers';
@@ -60,9 +60,10 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Lots of people are joining right now, so this way starts with a quick check from Cloudflare. Or sign in to join now.': word('Lots of people are joining right now, so this way starts with a quick check from Cloudflare. Or sign in to join now.'),
     // utils/door-work.ts DOOR_WORK_MESSAGES.solverUnavailable.
     "This phone can't finish setting up a 12-words account right now. Try again, or sign in.": word("This phone can't finish setting up a 12-words account right now. Try again, or sign in."),
-    // utils/db.ts redeemInvite: the invite join's redeem with no answer in time (REDEEM_NO_ANSWER), a node that is down (a
-    // page came back in place of its answer), an answer that didn't say the join was taken, and no key to redeem with.
-    'No answer from the community node in time. Check your connection and try again.': word('No answer from the community node in time. Check your connection and try again.'),
+    // utils/db.ts redeemInvite: the invite join's redeem whose answer was lost (REDEEM_NO_ANSWER: none came, none in time, a
+    // gateway's page, a 5xx, a 2xx without the node's JSON), so they may have joined (core's words, both apps'); a page that
+    // is no node's below 500; an answer that didn't say the join was taken; and no key to redeem with.
+    [LOST_ANSWER_WORDS.join]: LOST_ANSWER_WORDS.join,
     'Relay Node Offline: The selected community node is currently unreachable.': word('Relay Node Offline: The selected community node is currently unreachable.'),
     'The community node did not confirm the invite. Please try again.': word('The community node did not confirm the invite. Please try again.'),
     'No identity to register': word('No identity to register'),
@@ -213,12 +214,7 @@ const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => s
     { pattern: /^Provider (\w+) is not supported on this device\.$/, words: (m) => t('Provider {provider} is not supported on this device.', { provider: m[1] }) },
     // utils/sso-signin.ts: the provider's page gave no answer in time (the provider's key, as it writes it).
     { pattern: /^(\w+) sign-in timed out\.$/, words: (m) => t('{provider} sign-in timed out.', { provider: m[1] }) },
-    // utils/db.ts redeemInvite: the node down, by its status, and a refusal with no words of the node's own (any text it sent
-    // instead follows, as it came).
-    {
-        pattern: /^Relay Node Offline: The selected community node is currently unreachable \(HTTP (\d+)\)\.$/,
-        words: (m) => t('Relay Node Offline: The selected community node is currently unreachable (HTTP {status}).', { status: m[1] }),
-    },
+    // utils/db.ts redeemInvite: a refusal with no words of the node's own (any text it sent instead follows, as it came).
     { pattern: /^Failed to redeem invite \(HTTP (\d+)\)$/, words: (m) => t('Failed to redeem invite (HTTP {status})', { status: m[1] }) },
     { pattern: /^Failed to redeem invite \(HTTP (\d+)\): ([\s\S]*)$/, words: (m) => t('Failed to redeem invite (HTTP {status}): {reason}', { status: m[1], reason: m[2] }) },
     // utils/keeper-enrolment.ts: the account couldn't be sealed to the sign-in, with why.

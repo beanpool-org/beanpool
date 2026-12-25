@@ -141,6 +141,7 @@ vi.mock('../../components/showcase/LocalCommunityMark', async () => {
 import { LanguageProvider } from '../../components/LanguageProvider';
 import PublicProfileScreen from '../../app/public-profile';
 import { blockUser, isUserBlocked } from '../blocklist';
+import { LOST_ANSWER_WORDS } from '@beanpool/core';
 
 let host: HTMLDivElement;
 let root: Root;
@@ -251,6 +252,16 @@ describe('Phone public profile message and friend actions (S0)', () => {
         expect(alerts.said).toEqual(['Not removed', 'Couldn’t reach your community, so they are still your friend. Check your connection and try again.']);
         expect(data.friends.length).toBe(1);
         expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent?.includes('✓ Friend'))).toBe(true);
+
+        // A removal whose answer was lost (db.ts removeFriendOnNode: the community may have taken it): its line says they
+        // may have been removed, so its title claims nothing, never "Not removed" over it. This phone's list is unchanged
+        // until a second removal finds out.
+        data.removeError = new Error(LOST_ANSWER_WORDS.friendRemoval);
+        await tapFriend();
+        await press('Remove');
+        expect(alerts.said).toEqual(['No answer', LOST_ANSWER_WORDS.friendRemoval]);
+        expect(alerts.said).not.toContain('Not removed');
+        expect(data.friends.length).toBe(1);
 
         // Taken: off the list, and the button reads + Add friend again.
         data.removeError = null;

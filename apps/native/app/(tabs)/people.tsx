@@ -62,7 +62,7 @@ import { whileCommunityMoves, writeCommunityAddress } from '../../utils/communit
 import { lookUpMembers, lookUpSpentKind, nearPath, searchPath } from '../../utils/members-lookup';
 import { readNearbyAreaCopy } from '../../utils/nearby-area';
 import { communityListEmpty, communityListNote, joinedWords, type CommunityListNote } from '../../utils/community-list-note';
-import { signedRequestWords } from '../../components/signed-request-lines';
+import { failedTitle, signedRequestWords } from '../../components/signed-request-lines';
 import { welcomeLineWords } from '../../components/welcome/welcome-lines';
 import { DoorRuleLine } from '../../components/DoorRuleLine';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -1022,7 +1022,9 @@ export default function PeopleScreen() {
                     : []),
             ], { cancelable: false });
         } catch (e: any) {
-            Alert.alert(t('Redemption Failed'), welcomeLineWords(e.message));
+            // A lost answer's line says they may have joined: its title says no answer, never "Redemption Failed" (failedTitle).
+            const line = welcomeLineWords(e.message);
+            Alert.alert(failedTitle(line, t('Redemption Failed')), line);
         } finally {
             setRedeeming(false);
         }

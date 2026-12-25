@@ -173,7 +173,7 @@ describe('Settings → Manage Blocked Members: Also remove from friends', () => 
         expect(removeFrom('Cy')).not.toBeNull();
     });
 
-    it('a removal the community did not take is said, and they are still offered; Cancel removes nothing', async () => {
+    it('a removal whose answer was lost says it may have gone, and they are still offered; Cancel removes nothing', async () => {
         vi.mocked(api.getFriends).mockResolvedValue([friend(BO, 'Bo')]);
         await openBlocked();
         await screen.findByText('Bo');
@@ -185,7 +185,8 @@ describe('Settings → Manage Blocked Members: Also remove from friends', () => 
 
         vi.mocked(api.removeFriendApi).mockRejectedValueOnce(offline());
         fireEvent.click(removeFrom('Bo')!);
-        expect(await screen.findByRole('alert')).toHaveTextContent('Couldn’t reach your community, so they are still your friend. Check your connection and try again.');
+        // No answer: the community may have taken it, so never "still your friend" (lib/lost-answer.ts).
+        expect(await screen.findByRole('alert')).toHaveTextContent('Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.');
         expect(removeFrom('Bo')).not.toBeNull();
         expect(within(rowOf('Bo')).queryByText('No longer your friend. Still blocked.')).toBeNull();
     });

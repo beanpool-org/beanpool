@@ -48,6 +48,7 @@ import {
     NEXT_REQUEST_TIMEOUT_MS,
 } from '../invite-next';
 import type { BeanPoolIdentity } from '../identity';
+import { LOST_ANSWER_WORDS } from '@beanpool/core';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { boundSignatureValid } from './server-signature-check';
@@ -82,7 +83,8 @@ function communityNode() {
             if (node.usedBy) throw new Error(USED_BY_ANOTHER);
             node.members.add(publicKey);
             node.usedBy = publicKey;
-            if (answer === 'lost') throw new Error('Relay Node Offline: The selected community node is currently unreachable (HTTP 502).');
+            // What utils/db.ts redeemInvite throws for a lost answer (REDEEM_NO_ANSWER: none came, a gateway's page, a 5xx).
+            if (answer === 'lost') throw new Error(LOST_ANSWER_WORDS.join);
         },
     };
     return node;
@@ -168,7 +170,7 @@ const wordsWithNoLock = (o: Outcome) => o.went === 'profileSetup' && o.pendingNe
 describe("a first redeem that landed with its answer lost, then Next again: the member's own words, with no lock", () => {
     it('on to the photo step and Safety Backup, the new key\'s words ungated, the invite redeemed, no second redeem', async () => {
         const phone = { key: null as BeanPoolIdentity | null };
-        await expect(next(phone, 'lost')).rejects.toThrow('Relay Node Offline');
+        await expect(next(phone, 'lost')).rejects.toThrow(LOST_ANSWER_WORDS.join);
         // It landed: the node has the member, and the invite is spent.
         expect(node.members.has(MADE.publicKey)).toBe(true);
         expect(node.check()).toEqual({ valid: false, reason: 'used' });
@@ -401,7 +403,7 @@ describe('redeemRefusalMeansIn: a refused redeem that means the key is in all th
 
     it('a ticket whose first redeem landed, on a node that refuses its own member by the ticket: on, with the new words', async () => {
         const phone = { key: null as BeanPoolIdentity | null };
-        await expect(next(phone, 'lost')).rejects.toThrow('Relay Node Offline');
+        await expect(next(phone, 'lost')).rejects.toThrow(LOST_ANSWER_WORDS.join);
         const quietCheck = vi.spyOn(node, 'check').mockReturnValue(null);
         const oldNode = vi.spyOn(node, 'redeem').mockRejectedValue(new Error(TICKET_SPENT));
 
@@ -424,6 +426,8 @@ describe('redeemRefusalMeansIn: a refused redeem that means the key is in all th
 
     it('anything else is not', async () => {
         expect(await redeemRefusalMeansIn('Relay Node Offline', NODE, MADE)).toBe(false);
+        // A lost answer is never taken for a join: the next Next asks the node (afterSpentInvite).
+        expect(await redeemRefusalMeansIn(LOST_ANSWER_WORDS.join, NODE, MADE)).toBe(false);
         expect(await redeemRefusalMeansIn(undefined, NODE, MADE)).toBe(false);
         expect(fetchMock).not.toHaveBeenCalled();
     });

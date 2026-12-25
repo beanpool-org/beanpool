@@ -21,6 +21,7 @@ import {
     type BalanceInfo, type TierInfo, type Transaction, type Member, type MarketplaceTransaction, type MyVouching
 } from '../lib/api';
 import { resolveAvatarUrl } from '../lib/avatar';
+import { paymentFailedWords } from '../lib/lost-answer';
 import { CommonsInfoModal } from '../components/CommonsInfoModal';
 import { MyBudgetModal } from '../components/MyBudgetModal';
 import { CreditBar } from '../components/CreditBar';
@@ -455,8 +456,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         const sentTo = selectedMember?.callsign ?? null;
         try {
             await sendTransfer(myKey, sendTo, amount, sendMemo);
-        } catch (e: any) {
-            setError(e.message || t('Transfer failed'));
+        } catch (e) {
+            // A Send carries no payment id, so a second one pays twice: a lost answer may have paid (lib/lost-answer.ts).
+            setError(paymentFailedWords(e, t('Transfer failed')));
             setSending(false);
             return;
         }
@@ -486,8 +488,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         setGiftNote(null);
         try {
             await giveCreditLine(sendTo, amount);
-        } catch (e: any) {
-            setGiftNote({ ok: false, words: e?.message || t('Transfer failed') });
+        } catch (e) {
+            // No gift id either: a lost answer may have given it (lib/lost-answer.ts).
+            setGiftNote({ ok: false, words: paymentFailedWords(e, t('Transfer failed')) });
             setSending(false);
             return;
         }

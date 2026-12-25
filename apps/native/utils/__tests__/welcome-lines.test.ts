@@ -142,7 +142,7 @@ describe('the lower layers\' whole sentences', () => {
         ]) heldTo(english, () => welcomeLineWords(english));
     });
 
-    it("the invite join's redeem that failed on the phone's side: no answer in time, a node that is down, no word it took the join", () => {
+    it("the invite join's redeem that failed on the phone's side: a lost answer, a page that is no node's, no word it took the join", () => {
         // utils/db.ts redeemInvite, on the join wizard's Next (PR #2206 review): the node's own `error` stays as it came.
         for (const english of [
             REDEEM_NO_ANSWER,
@@ -263,9 +263,9 @@ describe('the sentences with a name, a number or a time in them', () => {
             ['{x} sign-in timed out.', 'facebook sign-in timed out.', ['facebook']],
             ['The global community does not accept {x} sign-in.', 'The global community does not accept apple sign-in.', ['apple']],
             ["Your account couldn't be locked to this sign-in ({x}). Nothing was linked.", "Your account couldn't be locked to this sign-in (no key). Nothing was linked.", ['no key']],
-            // utils/db.ts redeemInvite: the node down, and a refusal without its own words (any text it sent instead after it).
-            ['Relay Node Offline: The selected community node is currently unreachable (HTTP {x}).', 'Relay Node Offline: The selected community node is currently unreachable (HTTP 503).', []],
-            ['Failed to redeem invite (HTTP {x})', 'Failed to redeem invite (HTTP 500)', []],
+            // utils/db.ts redeemInvite: a refusal below 500 without its own words (any text it sent instead after it). A 5xx is
+            // a lost answer (REDEEM_NO_ANSWER), no longer "Relay Node Offline … (HTTP n)".
+            ['Failed to redeem invite (HTTP {x})', 'Failed to redeem invite (HTTP 404)', []],
             [': [Text] {x}', 'Failed to redeem invite (HTTP 404): [Text] Not Found', ['Not Found']],
         ];
         for (const [template, english, names] of cases) {

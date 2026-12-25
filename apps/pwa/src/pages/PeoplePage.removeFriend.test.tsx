@@ -23,7 +23,12 @@ const BOB = 'b'.repeat(64);
 const ZED = 'z'.repeat(64);
 const identity: BeanPoolIdentity = { publicKey: ME, privateKey: 'mock-private-key-hex', callsign: 'Me', createdAt: '2026-09-17T00:00:00.000Z' };
 const ago = (days: number) => new Date(Date.now() - days * 86_400_000).toISOString();
-const UNREACHABLE = 'Couldn’t reach your community, so they are still your friend. Check your connection and try again.';
+/** A removal whose answer was lost: the community may have taken it, so never "still your friend" (core LOST_ANSWER_WORDS). */
+const LOST = 'Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.';
+const NOT_REMOVED = 'That did not go through, so they are still your friend. Please try again.';
+type Answer = 'took' | 'none-there' | 'refused' | 'unreachable' | 'gateway' | 'proxy-refused';
+/** What api.ts refusalError throws for an answer that isn't the node's JSON: its status text, its status, `unsaid`. */
+const page = (status: number, words: string) => Object.assign(new Error(words), { status, unsaid: true });
 
 beforeEach(() => {
     vi.restoreAllMocks();
@@ -36,12 +41,14 @@ beforeEach(() => {
 });
 afterEach(() => cleanup());
 
-async function removeBob(answer: 'took' | 'none-there' | 'refused' | 'unreachable', confirmed = true) {
+async function removeBob(answer: Answer, confirmed = true) {
     const confirm = vi.spyOn(window, 'confirm').mockReturnValue(confirmed);
     const remove = vi.spyOn(api, 'removeFriendApi');
     if (answer === 'took') remove.mockResolvedValue({ success: true });
     else if (answer === 'none-there') remove.mockRejectedValue(new Error('Failed to remove friend — friend relationship not found'));
     else if (answer === 'refused') remove.mockRejectedValue(new Error('The community is busy. Try again soon.'));
+    else if (answer === 'gateway') remove.mockRejectedValue(page(502, 'Bad Gateway'));
+    else if (answer === 'proxy-refused') remove.mockRejectedValue(page(403, 'Forbidden'));
     else remove.mockRejectedValue(new TypeError('Failed to fetch'));
     render(<PeoplePage identity={identity} onNavigate={vi.fn()} />);
     fireEvent.click(await screen.findByRole('button', { name: 'Remove Bob from friends' }));
@@ -51,11 +58,15 @@ async function removeBob(answer: 'took' | 'none-there' | 'refused' | 'unreachabl
 
 describe('removing a friend on the web', () => {
     // [the community's answer, Bob still listed, the line shown]
-    const ROWS: Array<['took' | 'none-there' | 'refused' | 'unreachable', boolean, string | null]> = [
+    const ROWS: Array<[Answer, boolean, string | null]> = [
         ['took', false, null],
         ['none-there', false, null],
         ['refused', true, 'The community is busy. Try again soon.'],
-        ['unreachable', true, UNREACHABLE],
+        // A lost answer (the browser's "Failed to fetch", a gateway's page): it may have gone, and Remove again finds out.
+        ['unreachable', true, LOST],
+        ['gateway', true, LOST],
+        // A proxy's page below 500 turned it away: nothing was removed, never its "Forbidden".
+        ['proxy-refused', true, NOT_REMOVED],
     ];
     it.each(ROWS)('the community %s: still listed %s, says %s', async (answer, listed, line) => {
         const remove = await removeBob(answer);

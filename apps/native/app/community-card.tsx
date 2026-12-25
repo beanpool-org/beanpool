@@ -30,6 +30,7 @@ import { useKnockStatusWatch } from '../utils/use-knock-status-watch';
 import { copiesAtFor } from '../utils/copies-rule';
 import { findLineWords } from '../components/find-community-lines';
 import { welcomeLineWords } from '../components/welcome/welcome-lines';
+import { failedTitle } from '../components/signed-request-lines';
 import { useNotifyLine, useScreenShowing } from '../components/NotifyLine';
 import { DoorRuleLine } from '../components/DoorRuleLine';
 import { communityRecordNaming, linkLanding, recordAddresses } from '../utils/community-index';
@@ -323,8 +324,10 @@ export default function CommunityCardScreen() {
                     : []),
             ], { cancelable: false });
         } catch (e: any) {
-            // The redeem's own words (the community's) as given; the phone's in the member's language.
-            Alert.alert(t("Couldn't join"), e?.message ? welcomeLineWords(e.message) : t('Please try again.'));
+            // The redeem's own words (the community's) as given; the phone's in the member's language. A lost answer's line
+            // says they may have joined: its title says no answer, never "Couldn't join" (failedTitle).
+            const line = e?.message ? welcomeLineWords(e.message) : t('Please try again.');
+            Alert.alert(failedTitle(line, t("Couldn't join")), line);
         } finally {
             setJoining(false);
         }

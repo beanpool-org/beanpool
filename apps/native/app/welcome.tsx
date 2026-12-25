@@ -23,7 +23,7 @@ import { rekeySlotStore } from '../utils/rekey-slot-store';
 import { GLOBAL_NODE_URL, GLOBAL_DOOR_MESSAGES, beansOn, checkGlobalDoor, getCachedNodeProfile, wordsDoorOn } from '../utils/node-profile';
 // t comes from useWords() inside the screen (live in the member's language), not core's device-language t.
 import {
-    bundledAvatarForPubkey, combineKnockTicks, inviteForInviteBox, joinRuleLines, knockTickOf, landingPostId, listingAfterJoinHost, lowercaseRecoveryWords, NAME_BOX_WORDS, notANameIn,
+    bundledAvatarForPubkey, combineKnockTicks, inviteForInviteBox, joinRuleLines, knockTickOf, landingPostId, listingAfterJoinHost, LOST_ANSWER_WORDS, lowercaseRecoveryWords, NAME_BOX_WORDS, notANameIn,
     notifyJoinWords, postIdFromInviteLink, postRulesFor, splitBold,
     type KnockWatchTick, type KnownRule,
     shareAddress,
@@ -1706,8 +1706,10 @@ export default function WelcomeScreen() {
                 if (again && !again.valid) inviteRefused(heldCode, again.reason, nodeUrl);
                 // Nothing answers there: the address it tried is drawn, to be read and put right.
                 if (!again) setAddressAsked(true);
-                // The reason: a lower layer's sentence in the member's language, or the node's own words as they came.
-                setError(t('Failed to register identity: {reason}', { reason: welcomeLineWords(String(err?.message || err)) }));
+                // The reason: a lower layer's sentence in the member's language, or the node's own words as they came. A redeem
+                // whose answer was lost may have joined them (utils/db.ts REDEEM_NO_ANSWER): said alone, never "Failed to".
+                const reason = welcomeLineWords(String(err?.message || err));
+                setError(err?.message === LOST_ANSWER_WORDS.join ? reason : t('Failed to register identity: {reason}', { reason }));
                 console.error(err);
             }
         });

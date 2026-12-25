@@ -60,8 +60,13 @@ describe('redeemInvite only reports success the node confirmed', () => {
         await expect(redeemInvite('ABCD1234', 'Me')).rejects.toThrow('Invite already used');
     });
 
-    it('rejects a 200 whose body is not JSON (captive portal, proxy page)', async () => {
+    it('rejects a 200 whose body is not JSON (captive portal, proxy page): never a join, and a lost answer, since the node may have taken it', async () => {
         fetchMock.mockResolvedValueOnce(reply(200, '<html>Sign in to Wi-Fi</html>'));
+        await expect(redeemInvite('ABCD1234', 'Me')).rejects.toThrow(REDEEM_NO_ANSWER);
+    });
+
+    it("rejects a 200 whose JSON doesn't say the join was taken, in the phone's words", async () => {
+        fetchMock.mockResolvedValueOnce(reply(200, { success: false }));
         await expect(redeemInvite('ABCD1234', 'Me')).rejects.toThrow(/did not confirm/);
     });
 
@@ -101,9 +106,10 @@ describe('redeemInvite with timeoutMs', () => {
             .resolves.toEqual({ success: true, alreadyMember: true, nodeHasPhoto: false });
     });
 
-    it("a network failure is the network's own error, not the timeout's", async () => {
+    // Was "the network's own error": React Native's English, which said nothing of a join the node may have taken.
+    it('a network failure is a lost answer too: the node may have taken it, so they may have joined', async () => {
         fetchMock.mockRejectedValueOnce(new Error('Network request failed'));
-        await expect(redeemInvite('ABCD1234', 'Me', undefined, { timeoutMs: 30_000 })).rejects.toThrow('Network request failed');
+        await expect(redeemInvite('ABCD1234', 'Me', undefined, { timeoutMs: 30_000 })).rejects.toThrow(REDEEM_NO_ANSWER);
     });
 
     it('without it, nothing stops the request (every other caller, unchanged)', async () => {

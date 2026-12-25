@@ -49,7 +49,9 @@ import { dealAction } from './deal-rows';
 import { busyError, disputeRulingLine, isPersonAccount, personAccountSql, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
 import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
 import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
-import { friendRemovalNoneThere } from '@beanpool/core';
+import { friendRemovalNoneThere, LOST_ANSWER_WORDS } from '@beanpool/core';
+// A write's lost answer, read by one rule on the phone (a friend's removal: removeFriendOnNode).
+import { writeAnswerLost } from '../components/signed-request-lines';
 import { DM_FROM_ADMINS_KEY, DM_NONCE_PREFIX } from '@beanpool/core';
 import { chatLetsInKey, letInByFacts, memberTookPart, type LetInChat, type LetInDeal, type LetInFacts } from '@beanpool/core';
 import type { StandingAsk, StandingAuthorisationFields, StandingPeriodUnit, StandingPhase, StandingStartBody } from '@beanpool/core';
@@ -10009,8 +10011,14 @@ export async function checkInvite(code: string, nodeUrl: string): Promise<Invite
     }
 }
 
-/** What a redeem with no answer by its `timeoutMs` throws (redeemInvite). */
-export const REDEEM_NO_ANSWER = 'No answer from the community node in time. Check your connection and try again.';
+/**
+ * What a redeem whose answer was lost throws (redeemInvite): none came, none by its `timeoutMs`, a gateway's page in the
+ * node's place, the node failing part way (a 5xx), or a 2xx whose body was not the node's JSON. The node may have taken
+ * it, so never "unreachable" or "nothing happened": core's sentence says they may have joined, and that trying again finds
+ * out (the node answers this key's next redeem `alreadyMember`, and spends no second invite). Core's LOST_ANSWER_WORDS.join
+ * word for word (utils/__tests__/lost-answer-phone.test.ts holds them together).
+ */
+export const REDEEM_NO_ANSWER = 'Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.';
 
 /**
  * Redeem an invite against the active node.
@@ -10062,9 +10070,9 @@ export async function redeemInvite(
                 body: bodyString,
                 signal: stop.signal,
             });
-        } catch (e) {
-            if (stop.signal.aborted) throw new Error(REDEEM_NO_ANSWER);
-            throw e;
+        } catch {
+            // No answer (the connection dropped, maybe after the node took it), or none by the deadline.
+            throw new Error(REDEEM_NO_ANSWER);
         } finally {
             clearTimeout(timer);
         }
@@ -10079,24 +10087,25 @@ export async function redeemInvite(
                 textBody = await res.text().catch(() => '');
                 if (isBusyAnswer(res.status, textBody)) throw busyError(res.headers?.get?.('Retry-After'));
             }
-            if (res.status === 530 || res.status === 502 || res.status === 503 || res.status === 504) {
-                errorMsg = `Relay Node Offline: The selected community node is currently unreachable (HTTP ${res.status}).`;
-            } else {
+            // A gateway's page in the node's place (502, 503, 504, a tunnel's 52x) or the node failing part way: the proxy
+            // may have passed the redeem on and the node taken it. A lost answer, never "unreachable".
+            if (res.status >= 500) throw new Error(REDEEM_NO_ANSWER);
+            // Below 500 nothing was registered: the node's refusal in its words, or a page that is no node's (a web
+            // server's 404, a proxy's 403), which turned the redeem away.
+            try {
+                const bodyText: string = textBody !== null ? textBody : await res.text();
                 try {
-                    const bodyText: string = textBody !== null ? textBody : await res.text();
-                    try {
-                        const errJson = JSON.parse(bodyText);
-                        if (errJson.error) errorMsg = errJson.error;
-                    } catch {
-                        if (bodyText.toLowerCase().includes('cloudflare') || bodyText.toLowerCase().includes('<html')) {
-                            errorMsg = `Relay Node Offline: The selected community node is currently unreachable.`;
-                        } else {
-                            errorMsg += `: [Text] ${bodyText.substring(0, 100)}`;
-                        }
+                    const errJson = JSON.parse(bodyText);
+                    if (errJson.error) errorMsg = errJson.error;
+                } catch {
+                    if (bodyText.toLowerCase().includes('cloudflare') || bodyText.toLowerCase().includes('<html')) {
+                        errorMsg = `Relay Node Offline: The selected community node is currently unreachable.`;
+                    } else {
+                        errorMsg += `: [Text] ${bodyText.substring(0, 100)}`;
                     }
-                } catch (e: any) {
-                    errorMsg += ` - Parse Error: ${e.message}`;
                 }
+            } catch (e: any) {
+                errorMsg += ` - Parse Error: ${e.message}`;
             }
             throw new Error(errorMsg);
         }
@@ -10107,7 +10116,10 @@ export async function redeemInvite(
         let data: any = null;
         try {
             data = await res.json();
-        } catch {}
+        } catch {
+            // A 2xx whose body was not the node's JSON (a portal's page, a body cut off): the node may have taken it.
+            throw new Error(REDEEM_NO_ANSWER);
+        }
         if (data?.success !== true) {
             throw new Error(data?.error || 'The community node did not confirm the invite. Please try again.');
         }
@@ -12095,6 +12107,9 @@ export async function removeFriendOnNode(ownerPubkey: string, friendPubkey: stri
     } catch (e: any) {
         const noneThere = e?.nodeAnswered && friendRemovalNoneThere(e?.message);
         if (!noneThere) {
+            // A lost answer (none came, a gateway's page, the node failing part way, a 2xx without its JSON): the node may
+            // have taken it, so never "still your friend"; a second removal finds out (core LOST_ANSWER_WORDS).
+            if (writeAnswerLost(e)) throw new Error(LOST_ANSWER_WORDS.friendRemoval);
             throw new Error(e?.nodeAnswered
                 ? String(e.message)
                 : 'Couldn’t reach your community, so they are still your friend. Check your connection and try again.');

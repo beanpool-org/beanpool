@@ -18,10 +18,9 @@
  * marker (its stand-in draws the label an action hands it, and the header's words).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { act, createElement, forwardRef, Fragment, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -1004,8 +1003,7 @@ describe('the Commons at 320 dp with 1.3× text, in the pseudo-locale', () => {
 });
 
 describe('the Commons follows a language picked on the phone', () => {
-    const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-    const fr = JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, 'fr.json'), 'utf8')) as Record<string, unknown>;
+    const fr = phoneCatalog('fr') as Record<string, unknown>;
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws it in the new language, with nothing by hand; members\' words stay as written', async () => {

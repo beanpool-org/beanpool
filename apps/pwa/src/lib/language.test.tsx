@@ -7,8 +7,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
 import { LANGUAGE_HEADER, currentLanguage, formatDate, t, type Lang } from '@beanpool/core';
-import frWords from '../../words/fr.json';
-import ruWords from '../../words/ru.json';
 import {
     LANGUAGE_STORAGE_KEY, WORDS_FEEDBACK_URL, chooseAndShowLanguage, chooseLanguage, failedLanguageChoice, languageFromBrowser, languageFromQuery,
     languageHeaders, nodeDefaultLanguage, resetLanguageForTests, showLanguage, startLanguage,
@@ -20,6 +18,11 @@ import { resetCapturedAuthReturn } from './web-join';
 import { WelcomePage } from '../pages/WelcomePage';
 import { SettingsPage } from '../pages/SettingsPage';
 import { LanguageSwitch } from '../components/LanguageSwitch';
+import { webCatalog } from '../web-catalog.test-support';
+/** The fr words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const frWords = webCatalog('fr');
+/** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const ruWords = webCatalog('ru');
 
 // Kiswahili's words never arrive, as when a tab stays open across a release that renamed its chunk (#1947 review N3):
 // the loader's import rejects. No other case here uses Kiswahili.

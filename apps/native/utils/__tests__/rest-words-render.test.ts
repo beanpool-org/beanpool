@@ -17,8 +17,7 @@
  * ONE_WAY_BACK_TEXT).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
+import { phoneCatalog } from './phone-catalog';
 import React, { act, createElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -508,7 +507,7 @@ describe("a group's invite landing in the pseudo-locale", () => {
         expect(unfit(host, 320 - 40, WRITTEN)).toEqual([]);
         act(() => root.unmount());
         root = createRoot(host);
-        const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, unknown>;
+        const fr = phoneCatalog('fr') as Record<string, unknown>;
         await act(async () => {
             root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'] },
                 createElement(DrawnInLanguage, null, createElement(GroupInviteLanding)),

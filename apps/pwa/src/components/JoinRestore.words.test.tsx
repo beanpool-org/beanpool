@@ -21,7 +21,9 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { chooseAndShowLanguage } from '../lib/language';
 import { useLanguage } from '../lib/useLanguage';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-xx.test-support';
-import ruWords from '../../words/ru.json';
+import { webCatalog } from '../web-catalog.test-support';
+/** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
+const ruWords = webCatalog('ru');
 
 const RU = ruWords as Record<string, unknown>;
 const ORIGIN = 'https://global.beanpool.org';

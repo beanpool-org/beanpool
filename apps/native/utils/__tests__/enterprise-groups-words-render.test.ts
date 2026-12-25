@@ -16,9 +16,8 @@
  * a letter).
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 import Module from 'node:module';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { act, createElement, useEffect } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -834,8 +833,7 @@ describe('the enterprise page and groups at 320 dp with 1.3× text, in the pseud
 });
 
 describe('the enterprise page follows a language picked in Settings', () => {
-    const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-    const fr = JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, 'fr.json'), 'utf8')) as Record<string, string>;
+    const fr = phoneCatalog('fr') as Record<string, string>;
     // A sentence as a French member reads it: the draft once there is one, its English until then (a fallback, never a break).
     const inFr = (en: string) => fr[en] ?? en;
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
@@ -867,7 +865,7 @@ describe('the enterprise page follows a language picked in Settings', () => {
     // The keepers' parts are a line now, not a chip in capitals (S5, round 3 §3: "Damo · Lead keeper"), so the rule is held
     // on a label the project's page still draws in capitals: its balance, under "Money and backing".
     it('labels in capitals take the language\'s rule, not the phone\'s: a project\'s balance label in Turkish reads BAKİYE', async () => {
-        const tr = JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, 'tr.json'), 'utf8')) as Record<string, string>;
+        const tr = phoneCatalog('tr') as Record<string, string>;
         expect(tr['Balance']).toBe('Bakiye');
         const project = leadsView({ lifecycle: 'bounded', balance_c: 4000, keepers: [{ publicKey: KOFI, callsign: 'Kofi', role: 'lead' }, { publicKey: ME, callsign: 'Ana', role: 'keeper' }] });
         net.answer = community({ getTreasuryDetail: project });

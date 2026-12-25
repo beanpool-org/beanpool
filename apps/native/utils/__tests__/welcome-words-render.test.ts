@@ -22,8 +22,7 @@
  * longer words. And a language picked while Safety Backup is open redraws it from the real French catalog.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
+import { phoneCatalog } from './phone-catalog';
 import { act, createElement } from 'react';
 import * as ReactAll from 'react';
 import { createRoot, type Root } from 'react-dom/client';
@@ -378,8 +377,7 @@ import { DOOR_CHOICE_TEXT, WORDS_BACKUP_TEXT } from '../../components/WordsDoor'
 import { CONNECT_RULE_MESSAGES } from '../sso-sheet-connect';
 import { restoreAtDoorHref } from '../open-door';
 
-const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-const catalog = (lang: string): Record<string, unknown> => JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, `${lang}.json`), 'utf8'));
+const catalog = (lang: string): Record<string, unknown> => phoneCatalog(lang);
 
 /** Written by members or communities, or never translated: shown as written in every language. */
 const AS_WRITTEN = ['BeanPool', 'Riverside Commons', 'Sally', 'Kim', 'Ana', 'Mullum', 'mullum.beanpool.org', 'global.beanpool.org', 'Riverbend Open', 'open.riverbend.example', 'WIPE', 'Google', 'Apple', 'Facebook', ...WORDS, ...OUT_WORDS];

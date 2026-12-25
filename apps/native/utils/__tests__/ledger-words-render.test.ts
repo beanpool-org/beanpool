@@ -20,8 +20,6 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import Module from 'node:module';
-import * as fs from 'node:fs';
-import * as path from 'node:path';
 import { act, createElement, Fragment, useEffect, type ReactElement } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 
@@ -138,7 +136,8 @@ vi.mock('../../components/showcase/LocalCommunityMark', () => ({
 vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
 vi.mock('../../components/TrustBadge', () => ({ TrustBadge: ({ level }: { level: string }) => createElement('span', { 'data-badge': level }) }));
 
-import { BLOCKED_BEANS_NOTE, CIRCULATION_FREE_BEANS, CREDIT_SHEET_PARTS, SAMPLE_COMMUNITY, TIER_LEVELS, creditSheet, formatHundredths, formatNumber, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { BLOCKED_BEANS_NOTE, CIRCULATION_FREE_BEANS, CREDIT_SHEET_PARTS, SAMPLE_COMMUNITY, TIER_LEVELS, creditSheet, formatHundredths, formatNumber, pseudoLocalise, setLanguage, wordsFor, type UiLang } from '@beanpool/core';
+import { catalogsFor } from '../words-catalogs';
 import { DrawnInLanguage, LanguageProvider } from '../../components/LanguageProvider';
 import { LanguageRow } from '../../components/LanguagePicker';
 import { PricingInfoModal } from '../../components/info-content/PricingInfoModal';
@@ -686,9 +685,18 @@ describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
     });
 });
 
+/**
+ * A sentence (its catalog key; a context after \u0004) as the phone shows it in French: the catalogs the phone loads, in
+ * its order (utils/words-catalogs.ts: its own, then core's, core winning), read by core's own wordsFor. The English
+ * while neither has it. Never the phone's catalog alone: a sentence core owns shows core's French (#3469).
+ */
+const frShown = (key: string): string => {
+    const [source, context] = key.split('\u0004');
+    return wordsFor('fr', catalogsFor('fr')).t(source as never, undefined, context); // any key: t() takes only literals in app code
+};
+
 describe('the Ledger follows a language picked in Settings', () => {
-    const NATIVE_WORDS = path.resolve(__dirname, '../../words');
-    const fr = JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, 'fr.json'), 'utf8')) as Record<string, string>;
+    const fr = { 'Send Beans': frShown('Send Beans'), 'Resident\u0004trust tier': frShown('Resident\u0004trust tier'), 'Nothing goes to the Commons while you hold {free} Beans or less.': frShown('Nothing goes to the Commons while you hold {free} Beans or less.') };
     const MENU = { menuBtn: {}, menuIconWrap: {}, menuIcon: {}, menuText: {}, menuSub: {}, menuChevron: {} };
 
     it('a pick redraws it in the new language: the tier, Send Beans, the Commons line, with nothing by hand', async () => {
@@ -703,8 +711,9 @@ describe('the Ledger follows a language picked in Settings', () => {
         await click(byTestId('settings-language'), 'Settings → Language');
         await click(byTestId('language-fr'), 'Français');
         await settle();
-        expect(fr['Send Beans']).toBeTruthy();
-        expect(fr['Resident\u0004trust tier']).toBeTruthy();
+        // Both are translated (a French that fell back to the English would prove nothing here).
+        expect(fr['Send Beans']).not.toBe('Send Beans');
+        expect(fr['Resident\u0004trust tier']).not.toBe('Resident');
         expect(text()).toContain(fr['Send Beans']);
         expect(text()).toContain(fr['Resident\u0004trust tier']);
         expect(text()).not.toContain('Send Beans');
@@ -715,9 +724,8 @@ describe('the Ledger follows a language picked in Settings', () => {
 });
 
 describe('Send Beans reads the amount in the member\'s language (#2202)', () => {
-    const fr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../words/fr.json'), 'utf8')) as Record<string, string>;
-    /** A sentence as the screen draws it in `lang`: its translation, or the English while it has none (drafts come later). */
-    const said = (lang: 'en' | 'fr', english: string) => (lang === 'fr' && fr[english]) || english;
+    /** A sentence as the screen draws it in `lang`: as the phone shows it (frShown), or the English. */
+    const said = (lang: 'en' | 'fr', english: string) => (lang === 'fr' ? frShown(english) : english);
 
     /** Opens Send Beans in `lang`, picks Mia, types `amount`; returns what sendTransfer was handed. */
     async function sendIn(lang: 'en' | 'fr', amount: string, confirm = true) {
@@ -761,10 +769,9 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         expect(receives).toBeNull();
         expect(sent).toEqual([]);
         expect(text()).toContain(formatNumber(1000.5, undefined, 'fr'));
-        // The sentence is core's (parseAmount's refusal), so its French is in core's catalog: the draft once it has one, else the English.
-        const coreFr = JSON.parse(fs.readFileSync(path.resolve(__dirname, '../../../../packages/beanpool-core/words/fr.json'), 'utf8')) as Record<string, string>;
+        // The sentence is core's (parseAmount's refusal): its French as the phone shows it, else the English.
         const why = 'Type the amount without thousands separators, like {example}.';
-        expect(text()).toContain((coreFr[why] || why).replace('{example}', formatNumber(1000.5, undefined, 'fr')));
+        expect(text()).toContain(frShown(why).replace('{example}', formatNumber(1000.5, undefined, 'fr')));
     });
 
     it('en "1.234" still gets the cents guard\'s own words, and "abc" its own', async () => {

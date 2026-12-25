@@ -11,6 +11,7 @@
  * what the node said (an error's own sentence, slice S4). The market-words-render.test.ts harness.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { phoneCatalog } from './phone-catalog';
 vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) })); // the real one needs the keyboard library's native side
 import Module from 'node:module';
 import { act, createElement, Fragment, useEffect } from 'react';
@@ -625,9 +626,7 @@ describe('the review sheet after a deal, in the pseudo-locale', () => {
 // apply, and a translated word is still never put through toUpperCase.
 describe("the listing's chips in Greek: the type in the words' capitals, the category as the card writes it", () => {
     it('Greek: OFFER from the catalog, the category in its own case, never toUpperCase on a translated word', async () => {
-        const { readFileSync } = await import('node:fs');
-        const { resolve } = await import('node:path');
-        const el = JSON.parse(readFileSync(resolve(__dirname, '../../words/el.json'), 'utf8')) as Record<string, string>;
+        const el = phoneCatalog('el') as Record<string, string>;
         const transport = el['Transport'];
         expect(transport.toUpperCase()).not.toBe(transport.toLocaleUpperCase('el'));
         await open(OFFER, 'el');

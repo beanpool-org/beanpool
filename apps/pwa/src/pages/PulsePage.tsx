@@ -80,12 +80,14 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
     const activeLane = (lane === 'local' && localLaneAvailable) ? 'local' : 'neighbours';
     const visibleItems = activeLane === 'local' ? localItems : neighbourItems;
 
-    const activeCategoryRef = useRef(selectedCategory);
-    useEffect(() => {
-        activeCategoryRef.current = selectedCategory;
-    }, [selectedCategory]);
+    // Each read of the list takes the next number, and a chip tapped takes one too: an answer whose number is not the
+    // newest is dropped, and only the newest read ends the wait. A check on the chip alone let an old read through
+    // when the member went to chip B and back to A while A's earlier refresh was still reading (Sonnet on #3462).
+    const feedRead = useRef(0);
 
     const loadFeed = useCallback(async (isRefresh = false, category = selectedCategory, cover = 0) => {
+        const read = ++feedRead.current;
+        const stillNewest = () => feedRead.current === read;
         if (isRefresh) {
             setRefreshing(true);
         } else {
@@ -101,7 +103,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                 withKnowledge: true,
             });
 
-            if (activeCategoryRef.current !== category) return;
+            if (!stillNewest()) return;
 
             // `cover`: the posts the list held when the member went to Your channels or Add to Pulse. The read goes on down
             // the cursor Load more follows until it has as many, so the pages under the first are still there when it lands
@@ -111,7 +113,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
             let cursor = res.nextCursor;
             while (cursor && shown.length < cover) {
                 const page = await getPulseFeed({ category: feedCategory, cursor, limit: 50, withKnowledge: true });
-                if (activeCategoryRef.current !== category) return;
+                if (!stillNewest()) return;
                 const merged = mergePulseFeedPages(shown, page.items || []);
                 cursor = page.nextCursor;
                 if (merged.length === shown.length) break;
@@ -122,13 +124,13 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
             setNextCursor(cursor);
             setMoreFailed(false);
         } catch (e: any) {
-            if (activeCategoryRef.current === category) {
+            if (stillNewest()) {
                 setError(e?.message || t('Could not load community feed.'));
             }
         } finally {
-            // Only the chip still chosen ends the wait: an earlier chip's answer coming in late left the new chip's read
+            // Only the newest read ends the wait: an earlier chip's answer coming in late left the new chip's read
             // without its spinner, over the earlier chip's posts (sweep S14).
-            if (activeCategoryRef.current === category) {
+            if (stillNewest()) {
                 setLoading(false);
                 setRefreshing(false);
             }
@@ -165,6 +167,8 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
         if (loadingMore || !nextCursor || loading || refreshing) return;
         setLoadingMore(true);
         setMoreFailed(false);
+        // A page of the list as it is now: a chip tapped or a new read of the list since makes it another list's.
+        const read = feedRead.current;
 
         try {
             const res = await getPulseFeed({
@@ -174,7 +178,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                 withKnowledge: true,
             });
 
-            if (activeCategoryRef.current !== selectedCategory) return;
+            if (feedRead.current !== read) return;
 
             // An id the list holds is not added twice: a day's knowledge card the page carries again (it moved between the
             // reads) replaces the copy shown where it stands, so the list never holds two cards for one day and nothing jumps.
@@ -182,7 +186,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
             setNextCursor(res.nextCursor);
         } catch (e: any) {
             console.warn('[PulsePage] Failed to load more items:', e);
-            if (activeCategoryRef.current === selectedCategory) setMoreFailed(true);
+            if (feedRead.current === read) setMoreFailed(true);
         } finally {
             setLoadingMore(false);
         }
@@ -191,7 +195,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
     // A new chip shows its own posts or its spinner, never the chip before's posts under it.
     const handleSelectCategory = (cat: ChannelCategory | 'all') => {
         if (cat === selectedCategory) return;
-        activeCategoryRef.current = cat;
+        feedRead.current += 1;
         setItems([]);
         setNextCursor(null);
         setMoreFailed(false);

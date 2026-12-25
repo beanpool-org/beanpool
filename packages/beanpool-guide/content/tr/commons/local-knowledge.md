@@ -38,7 +38,7 @@ Sayfa cevabı öne koyar: konusu, başlık ve bilinmesi gerekenler, sonra bir ye
 - **Kontrol edildi** ve bir ay: bir sahibin ya da yöneticinin sayfayı en son ne zaman onayladığı. Kehribar renkli **Bir yıldan uzun süre önce kontrol edildi**, bir yıldan uzun süredir kimsenin onaylamadığı anlamına gelir.
 - **Yazan**: sayfayı yazan üye. Profilini görmek için ona dokunun. Bir sahibin ya da yöneticinin yapay zekâ yardımcısıyla derlediği bir sayfada şu yazar: **Yardımcıyla yukarıdaki kaynaklardan derlendi. Kontrol eden** ve adı.
 - **Yazıldığı dil** ve bir dil: sayfa, BeanPool'u kullandığınız dilden farklı bir dilde.
-- **Güncel olmayabilir.**, kehribar renkli bir kutuda: yazan, bir sahip ya da bir yönetici bir kısmının değişmiş olabileceğini düşünüyor. Altındaki notu okuyun ve kaynakları kontrol edin.
+- **Bu bilgi güncelliğini yitirmiş olabilir.**, kehribar renkli bir kutuda: yazan, bir sahip ya da bir yönetici bir kısmının değişmiş olabileceğini düşünüyor. Altındaki notu okuyun ve kaynakları kontrol edin.
 
 Her sayfa aynı satırla biter: "Yerel bilgiyi üyeler yazar. Güvenmeden önce kaynağı kontrol edin."
 
@@ -64,11 +64,11 @@ Başka birinin yazdığı bir sayfanın altında, onun adının geçtiği düğm
 
 Aynı anda 3 öneriniz bekleyebilir ve günde 5 gönderebilirsiniz. Öneri yapmak için profilinizde Pazar'da paylaşım yapmak için olduğu gibi bir ad ve bir fotoğraf olmalıdır.
 
-Cevap size bildirim olarak gelir: **Yerel bilginiz eklendi** ya da **Yerel bilginiz eklenmedi**, nedeniyle ve sahibin ya da yöneticinin eklediği sözlerle. Bildirim, kimin cevapladığını asla söylemez.
+Cevap size bildirim olarak gelir: **Yerel bilgin eklendi** ya da **Yerel bilgin eklenmedi**, nedeniyle ve sahibin ya da yöneticinin eklediği sözlerle. Bildirim, kimin cevapladığını asla söylemez.
 
 ## Önerilerim
 
-Bekleyen bir şeyiniz olduğunda Öğren, **1 önerinizi bir yönetici bekliyor ›** gibi bir satır gösterir. **Önerilerim**'i görmek için ona dokunun: her biri **Yeni** ya da **Düzeltme** olduğunu ve ne zamandır beklediğini söyler. Cevaplanmadan önce bir öneriyi geri çekmek için **Geri al**'a dokunun. Cevaplananlar listede 30 gün kalır, **Eklendi** ya da **Eklenmedi** işaretiyle ve nedeniyle.
+Bekleyen bir şeyiniz olduğunda Öğren, **1 önerin yönetici bekliyor ›** gibi bir satır gösterir. **Önerilerim**'i görmek için ona dokunun: her biri **Yeni** ya da **Düzeltme** olduğunu ve ne zamandır beklediğini söyler. Cevaplanmadan önce bir öneriyi geri çekmek için **Geri al**'a dokunun. Cevaplananlar listede 30 gün kalır, **Eklendi** ya da **Eklenmedi** işaretiyle ve nedeniyle.
 
 ## Bir şey mi değişti?
 
@@ -79,10 +79,10 @@ Sayfanın yazarı da **Güncel değil olarak işaretle**'ye dokunup nedenini sö
 ## Sahipler ve yöneticiler için
 
 - Kendi yazdığınız hemen Öğren'e girer: düğmede **＋ Yerel bilgi ekle** yazar, sonra **Yayınla**. Nabız bunu duyurur.
-- **Kontrol edilecekler** web uygulamasındadır: Öğren **3 kontrol edilecek ›** gibi bir satır gösterir ve bir üye bir şey önerdiğinde zil haber verir. Bir öneriyi üyelerin göreceği gibi görmek için açın. Düzeltmede, neyin değiştiğini sayfanın şimdiki hâlinin yanında görürsünüz. Sonra **Onayla**, **Önce düzenle** ya da bir nedenle **Bu değil**. Yeni bir sayfayı onaylamak onu Öğren'e ekler ve Nabız'da duyurur. Bir yapay zekâ yardımcısının taslağı, **Kaynakları açtım ve bunu söylüyorlar.** kutusunu işaretleyene kadar bekler.
+- **Kontrol edilecek** bölümü web uygulamasındadır: Öğren **3 kontrol bekliyor ›** gibi bir satır gösterir ve bir üye bir şey önerdiğinde zil haber verir. Bir öneriyi üyelerin göreceği gibi görmek için açın. Düzeltmede, neyin değiştiğini sayfanın şimdiki hâlinin yanında görürsünüz. Sonra **Onayla**, **Önce düzenle** ya da bir nedenle **Bu değil**. Yeni bir sayfayı onaylamak onu Öğren'e ekler ve Nabız'da duyurur. Bir yapay zekâ yardımcısının taslağı, **Kaynakları açtım ve bunu söylüyorlar.** kutusunu işaretleyene kadar bekler.
 - Herhangi bir sayfada: **Düzenle** hemen değiştirir, **Hâlâ doğru** olduğu gibi onaylar ve **Kontrol edildi**'yi bu aya alır, **Güncel değil olarak işaretle** ya da **İşareti kaldır** sayfaya kehribar kutuyu koyar ya da kaldırır.
-- **Kontrol edilecekler**, bir yıldır kimsenin onaylamadığı sayfaları da **Bir yıldır kontrol edilmedi** altında listeler.
-- Bir sayfayı kaldırmak için Ayarlar'ı açın: **People & Safety → Triage & Moderation** altında, gönderi listesinin **Type Filter**'ında **Local knowledge**'ı seçin ve silin.
+- **Kontrol edilecek** bölümü, bir yıldır kimsenin onaylamadığı sayfaları da **Bir yıldır kontrol edilmedi** altında listeler.
+- Bir sayfayı kaldırmak için Ayarlar'ı açın: **People & Safety → Triage & Moderation** altında, gönderi listesinin **Type Filter**'ında **Local knowledge**'ı (**Yerel bilgi**) seçin ve silin.
 
 Telefonda Kontrol edilecekler sonraki bir güncellemede gelecek: bunun için web uygulamasını kullanın.
 

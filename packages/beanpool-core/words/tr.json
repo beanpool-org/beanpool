@@ -3410,7 +3410,7 @@
   "Things worth knowing about your community.": "Topluluğun hakkında bilmeye değer şeyler.",
   "Your local knowledge is in": "Yerel bilgin eklendi",
   "\"{title}\" is now in Learn. Thank you.": "\"{title}\" artık Öğren'de. Teşekkürler.",
-  "Your local knowledge wasn't added": "Yerel bilgin eklenemedi",
+  "Your local knowledge wasn't added": "Yerel bilgin eklenmedi",
   "\"{title}\" wasn't added. Reason: {reason}.": "\"{title}\" eklenmedi. Neden: {reason}.",
   "\"{title}\" wasn't added. Reason: {reason}. {words}": "\"{title}\" eklenmedi. Neden: {reason}. {words}",
   "Local knowledge to check": "Kontrol edilecek yerel bilgi",

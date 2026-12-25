@@ -43,7 +43,17 @@ export const CATALOG_DIRS = Object.freeze(['apps/native/words', 'apps/pwa/words'
  * Deliberate exceptions: a problem's key (`<lang>/<section>/<slug>.md: **<English bold>**`, or `: "<English title>"`
  * for a page name), with why in a comment above it. Empty to start (16 Nov 2026): every label follows the app.
  */
-export const LABEL_EXCEPTIONS = Object.freeze([]);
+export const LABEL_EXCEPTIONS = Object.freeze([
+    // The web app's sign-in buttons say Google, Apple and Facebook in every language. No catalog has the button (a name
+    // is not translated); the only "Apple" in the catalogs is core's tag `Apple\u0004tag`, the fruit (リンゴ, 사과, Táo),
+    // so the check would send a member looking for a fruit. Words round 26 Dec 2026, the six languages it brought current.
+    'id/getting-started/web-app.md: **Apple**',
+    'ja/getting-started/web-app.md: **Apple**',
+    'ko/getting-started/web-app.md: **Apple**',
+    'vi/getting-started/web-app.md: **Apple**',
+    'zh-Hans/getting-started/web-app.md: **Apple**',
+    'zh-Hant/getting-started/web-app.md: **Apple**',
+]);
 
 const CONTEXT_SEPARATOR = '\u0004';
 const PLURAL_SEPARATOR = '|';

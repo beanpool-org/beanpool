@@ -794,7 +794,6 @@
   "Failed to join group": "समूह में शामिल होने में विफल",
   "Failed to leave group": "समूह छोड़ने में विफल",
   "Failed to load": "लोड करने में विफल",
-  "Failed to load balance": "बैलेंस लोड करने में विफल",
   "Failed to load channels.": "चैनल लोड करने में विफल।",
   "Failed to load image.": "इमेज लोड नहीं हो सकी।",
   "Failed to pause the enterprise": "उद्यम को रोकने में विफल",

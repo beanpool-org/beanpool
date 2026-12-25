@@ -784,7 +784,6 @@
   "Failed to join group": "グループに参加できませんでした",
   "Failed to leave group": "グループから退出できませんでした",
   "Failed to load": "読み込みに失敗しました",
-  "Failed to load balance": "残高の読み込みに失敗しました",
   "Failed to load channels.": "チャンネルの読み込みに失敗しました。",
   "Failed to load image.": "画像を読み込めませんでした。",
   "Failed to pause the enterprise": "事業体の一時停止に失敗しました",

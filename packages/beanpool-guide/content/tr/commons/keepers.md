@@ -3,7 +3,7 @@ slug: keepers
 title: Sorumlular
 summary: Bir girişimi yöneten ve arkasında duran kişiler. Nasıl katılınır, itiraz edilir ve ayrılınır.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: 7db6021826d24667
+source-hash: da08d42d0c24207b
 ---
 
 ## Bir sorumlu ne yapar
@@ -28,6 +28,8 @@ Desteklemek için ne kadar güveninizin kaldığını yalnızca siz görürsün�
 
 ## Sorumlular için
 
+Telefonda bunların hepsi girişimin sayfasının üst kısmındaki **Yönet** altındadır. Web uygulamasında sayfanın kendisindedir.
+
 - **BEKLEYEN SORUMLU İSTEKLERİ** (web uygulamasında **Sorumlu olarak katılmak isteyenler**) altındaki istekleri **Onayla** veya **Reddet** seçeneğiyle değerlendirin. Her istek taahhüdü gösterir ve kişinin itibarının bunu karşılayıp karşılamadığını belirtir. Karşılamıyorsa, karşılayana kadar onaylama reddedilir.
 - **BEKLEYEN SORUMLU DEĞİŞİKLİKLERİ** altında bekleyen değişiklikler itiraz süresini gösterir. Birini durdurmak için **İtiraz et** seçeneğine dokunun. **İtiraz et ilk dokunuşta, ikinci bir soru sormadan çalışır.** Tek bir itiraz değişikliği iptal eder.
 - Baş sorumlu, **Kaldır** ve adlarıyla bir sorumluyu çıkarabilir. Diğer sorumlular da aynı şekilde itiraz edebilir.
@@ -35,14 +37,14 @@ Desteklemek için ne kadar güveninizin kaldığını yalnızca siz görürsün�
 
 ## Görevden çekilme
 
-**Sorumluluktan çekil** seçeneğine dokunun, ardından onaylayın (telefonda **Çekil**, web uygulamasında **Tamam**).
+**Sorumluluktan çekil** seçeneğine (telefonda **Yönet** altında) dokunun, ardından onaylayın (telefonda **Çekil**, web uygulamasında **Tamam**).
 
 - Tek sorumlu görevden çekilemez. Bunun yerine girişimi tasfiye edebilirler.
 - Girişim sıfırın altındaysa ve bunu karşılamak için desteğinize ihtiyaç duyuyorsa uygulama henüz yapamayacağınızı söyler (telefonda **Henüz değil**).
 
 ## Sorumlular arasındaki oylamalar
 
-Bir girişimin iki veya daha fazla sorumlusu olduğunda herhangi bir sorumlu kendi aralarında bir oylama açabilir. Girişimi açın: oylamaları **Kararlar** altındadır ve bunları yalnızca sorumluları görür. **Bir oylama öner** seçeneğine dokunun ve ne olması gerektiğini seçin:
+Bir girişimin iki veya daha fazla sorumlusu olduğunda herhangi bir sorumlu kendi aralarında bir oylama açabilir. Girişimi açın (telefonda ardından **Yönet**'e dokunun): oylamaları **Kararlar** altındadır ve bunları yalnızca sorumluları görür. **Bir oylama öner** seçeneğine dokunun ve ne olması gerektiğini seçin:
 
 - Seçtiğiniz bir sorumluya girişimin kendi hesabından **Fasulye ödemesi yap**. Asla girişimin elinde tuttuğundan fazlasını ödeyemez ve asla kredi limitinden ödeme yapamaz. Kendinize ödeme yapılmasını öneremezsiniz. Bir sorumluya ödeme yapmak ücrettir; bu nedenle yalnızca girişimin kazandığından ödenir. Alışılmış %1,5 takas ücreti miktardan düşülür ve Ortak Alana gider; form göndermeden önce her iki rakamı da gösterir.
 - **Bir sorumluyu çıkar.** Baş sorumlu bu yolla çıkarılamaz: onun yerine yenisi getirilir.
@@ -52,10 +54,10 @@ Oylama açıldığında sorumlu olan herkes **Evet** veya **Hayır** oyu verebil
 
 Bir oylama açıkken herkes kaç kişinin oy kullandığını görür, nasıl oy kullandığını görmez. Evet ve Hayır oylama kapandığında gösterilir. Kimin nasıl oy kullandığını kimse görmez. Ancak çok küçük bir grupta sonuç ve kimlerin oy kullandığı bunu belli edebilir: üç sorumlunun tümü oy kullanır ve 3-0 biterse herkes kimin nasıl oy verdiğini bilir.
 
-Oylamayı öneren kişi dışındaki her sorumlu, girişimin sohbetini sessize almadıkça veya sohbet bildirimlerini kapatmadıkça oylama açıldığında bir bildirim alır. Bildirimde kimsenin adı geçmez: gruplarınızdan birinde bir oylama açıldığını söyler ve geri kalanını uygulama gösterir. Ana Sayfa'da henüz kullanmadığınız açık bir oylama **Sana ihtiyaç var** altında gösterilir ve girişimi açar.
+Oylamayı öneren kişi dışındaki her sorumlu, girişimin sohbetini sessize almadıkça veya sohbet bildirimlerini kapatmadıkça oylama açıldığında bir bildirim alır. Bildirimde kimsenin adı geçmez: gruplarınızdan birinde bir oylama açıldığını söyler ve geri kalanını uygulama gösterir. Ana Sayfa'da henüz kullanmadığınız açık bir oylama **Sana ihtiyaç var** altında gösterilir ve oylamaların bulunduğu, girişimin **Yönet** bölümünü açar.
 
 Oylama sırasında görevden çekilen bir sorumlu oylamadan ayrılır ve oyu da onunla birlikte gider. Oylama sırasında çıkarılan bir sorumlu kullandığı oyu korur. Girişim tasfiyeye başlarsa açık oylamaları hiçbir işlem yapmadan sona erer.
 
 ## Baş sorumlu sessiz kaldığında
 
-Baş sorumlu uzun süredir aktif değilse diğer sorumlular **Aktif Bir Sorumluyu Baş Sorumlu Olarak Öner** seçeneğini görür ve **Evet** veya **Hayır** oyu verebilir. Web uygulamasında listeden aktif bir sorumlu seçin, ardından **Lider Öner** seçeneğine dokunun (bir projede **Lider Öner** yazar). Sorumlular hakkındaki oylar değiştirilemez.
+Baş sorumlu uzun süredir aktif değilse diğer sorumlular **Aktif Bir Sorumluyu Baş Sorumlu Olarak Öner** seçeneğini (telefonda **Yönet** altında) görür ve **Evet** veya **Hayır** oyu verebilir. Web uygulamasında listeden aktif bir sorumlu seçin, ardından **Lider Öner** seçeneğine dokunun (bir projede **Lider Öner** yazar). Sorumlular hakkındaki oylar değiştirilemez.

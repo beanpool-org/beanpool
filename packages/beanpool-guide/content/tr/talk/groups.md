@@ -4,7 +4,7 @@ title: Gruplar
 summary: Gruplarınız ve sohbetleri, grup içinde konuşma, grup kurma, insanları davet etme, davetle katılma ve grubun kendi oylamaları.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Gruplarınız ve sohbetleri. Bir grup başlatın, insanları davet edin veya birlikte konuşup oylamak için açın.
-source-hash: 7669768827172c66
+source-hash: 93d0257be9c09b36
 ---
 
 ## Bir grubun ne olduğu
@@ -20,6 +20,7 @@ Bir sohbet grubunu yöneten kişiler onun **koordinatörler**idir; içlerinden b
 - Üstteki **Gruplar** üzerindeki sayı, susturduğunuz sohbetler hariç okunmamış mesajlarınızı toplar.
 - Sohbetini açmak için bir gruba dokunun. Bu, onu okundu olarak işaretler.
 - Yenilemek için listeyi aşağı çekin.
+- Telefonda, bu telefonda katıldığınız diğer topluluklarda içinde bulunduğunuz gruplar da burada listelenir; her birinde grubun adının altında topluluğunun adı yazar. Okumak ve içine yazmak için birine dokunun: telefonunuz olduğu yerde kalır ve yazdıklarınız o topluluğa gider. Fotoğrafları ve sesli mesajları orada da görülebilir ve dinlenebilir. Bir tane göndermek, kişileri davet etmek veya grubun sayfasını açmak için **⋮** simgesine, ardından **Riverside topluluğunu aç ›**'a (o topluluğun adıyla) dokunun. Gruptan ayrılmak için **⋮** simgesine, ardından **Gruptan Ayrıl**'a dokunun. Orada okuyabildiğiniz etkinlik sohbetleri de listelenir: "Etkinlik odası" bölümüne bakın. O toplulukların projeleri ve girişimleri bu listede yer almaz.
 
 Telefonda **Ortak**, **Gruplar**'ın en üstünde **Senin** bölümünü gösterir: önce yürüttüğünüz girişimler ve projeler (onları yönetmek için bir **Yönet** düğmesiyle), sonra içinde bulunduğunuz gruplar; hepsi aynı sohbetleri açar.
 

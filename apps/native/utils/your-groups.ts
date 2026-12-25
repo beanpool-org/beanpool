@@ -93,12 +93,12 @@ const isProject = (kind: YourChatKind, lifecycle?: string | null) => kind === 'e
 /** The kind word a member reads: a project is a project, never an enterprise (§3.1). */
 export function ownerKindWord(kind: YourChatKind, lifecycle?: string | null): string {
     // The node's kind: own keys only, and one this build doesn't know reads as a group's.
-    return isProject(kind, lifecycle) ? t(PROJECT_WORDS.kind) : t(own(OWNER_KIND_WORD, kind) ?? OWNER_KIND_WORD.group);
+    return isProject(kind, lifecycle) ? t(PROJECT_WORDS.kind) : (own(OWNER_KIND_WORD, kind) ? t(OWNER_KIND_WORD[kind]) : t(OWNER_KIND_WORD.group));
 }
 
 /** The kind as a name ('Group', 'Enterprise', 'Project', 'Event'), in the member's language. */
 export function ownerKindName(kind: YourChatKind, lifecycle?: string | null): string {
-    return isProject(kind, lifecycle) ? t(PROJECT_WORDS.name) : t(own(OWNER_KIND_NAME, kind) ?? OWNER_KIND_NAME.group);
+    return isProject(kind, lifecycle) ? t(PROJECT_WORDS.name) : (own(OWNER_KIND_NAME, kind) ? t(OWNER_KIND_NAME[kind]) : t(OWNER_KIND_NAME.group));
 }
 
 export function chatEmoji(kind: YourChatKind, category?: string | null, lifecycle?: string | null): string {
@@ -413,7 +413,7 @@ export function inviteLandingFacts(p: { category?: string | null; memberCount?: 
     const bits: string[] = [];
     // Separate facts, each whole in the member's language, side by side. The tables' own names only: these come from the
     // route's params too, and a "constructor" there is not one.
-    if (p.category) bits.push(t(own(GROUP_CATEGORY_WORDS, p.category) ?? OWNER_KIND_NAME.group));
+    if (p.category) bits.push(own(GROUP_CATEGORY_WORDS, p.category) ? t(GROUP_CATEGORY_WORDS[p.category as GroupCategory]) : t(OWNER_KIND_NAME.group));
     if (typeof p.memberCount === 'number' && p.memberCount >= 0) bits.push(tn(p.memberCount, '{n} member', '{n} members'));
     if (p.joinPolicy && own(JOIN_POLICY_WORDS, p.joinPolicy)) bits.push(t(JOIN_POLICY_WORDS[p.joinPolicy]));
     return bits.join(' · ');

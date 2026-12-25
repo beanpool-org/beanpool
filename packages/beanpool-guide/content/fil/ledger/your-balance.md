@@ -1,10 +1,10 @@
 ---
 slug: your-balance
 title: Iyong balanse at kasaysayan
-summary: Ilang munggo ang mayroon ka, ano ang nakareserba, at bawat kalakalan at regalo.
+summary: Ilang munggo ang mayroon ka, ano ang nakareserba, bawat kalakalan at regalo, at sino ang nakakakita ng balanse mo.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Iyong Munggo: ano ang mayroon ka, ano ang nakareserba sa deal, at bawat kalakalan at regalo. Bawat isa ay nagsisimula sa zero.
-source-hash: fa72de1f20e20c32
+source-hash: 9a2cebf4cdf0ea95
 ---
 
 ## Pagbubukas nito
@@ -17,21 +17,23 @@ May dalawang tab ang Talaan: **Mga Antas** (iyong tiwala, tingnan ang "Mga trust
 
 ## Ang tab na Wallet
 
-- **Iyong balanse**, at humigit-kumulang kung ilang oras ng tulong ang katumbas nito, sa 40 munggo bawat oras, at ang iyong credit line.
+- **Iyong balanse**, humigit-kumulang kung ilang oras ng tulong ang katumbas nito, sa 40 munggo bawat oras, at ang iyong credit line.
 - **Komun:** ang pinagsasaluhang imbakan ng iyong komunidad.
 - **Credit line:** kung gaano kababa sa zero ang maaari mong abutin, bilang isang numero: ang 500 ay nangangahulugang maaari kang bumaba hanggang −500. Tingnan ang "Iyong credit line".
-- Gaano karami sa iyong mga munggo ang hawak sa mga deal na kasalukuyang isinasagawa, kapag mayroon man.
+- Gaano karami sa iyong mga munggo ang hawak sa mga deal na kasalukuyang isinasagawa, kapag mayroon man. I-tap ito upang buksan ang **Mga kasunduan mo** sa **Kasalukuyang Ginagawa**, kung nasaan ang mga deal na iyon. Sa web, ito ang kahong **Hawak sa Tiwala**.
 - **Sirkulasyon sa Komunidad:** lumalabas kapag may hawak kang munggo. Tingnan ang "Ang circulation fee".
 - **Mga pledge sa proyekto:** mga munggo na ipinangako mo sa mga proyekto, kung mayroon man.
 - **Magpadala ng Munggo:** magpadala ng regalo. Tingnan ang "Magpadala ng regalo".
 
-Sa web app mas maikli ang tab na Wallet: **Credit line**, **Commons Pool**, **Magpadala ng Munggo** at **Sirkulasyon sa Komunidad**. Ang iyong balanse ay nasa itaas ng Talaan.
+Sa web app mas maikli ang tab na Wallet: **Credit line**, **Commons Pool**, **Hawak sa Tiwala** (kapag may hawak na munggo), **Magpadala ng Munggo** at **Sirkulasyon sa Komunidad**. Ang iyong balanse ay nasa itaas ng Talaan.
 
 ## Mga kamakailang transaksyon
 
 Bawat kalakalan, regalo at bayad, pinakabago muna, na may tala, oras, at plus o minus. Sa telepono sinasabi rin ng bawat linya kung kanino ito nakipagtransaksyon; sa web app sinasabi nito ang **Naipadala** o **Natanggap**. Kung binabanggit sa tala ang isang post, i-tap ang **Tingnan ang Alok** upang buksan ito.
 
-Ikaw lamang ang makakakita sa iyong balanse at sa mga transaksyong ito. Walang sinuman sa iyong komunidad ang makakabasa sa mga ito. Ang **I-export ang CSV** (**I-export ang akin** sa web app) ay nagse-save ng iyong sariling mga transaksyon bilang isang file.
+Ang linya para sa mga munggo na hawak sa isang deal (o ibinayad o ibinalik mula rito) ay nagbubukas ng deal na iyon kapag na-tap mo, sa telepono at sa web app. Mapupunta ka sa post, kung saan mo ire-release o kakanselahin ang deal.
+
+Nakikita ng mga nagbibigay ng credit dito (ang mga may-ari, admin at tagapagpatunay) ang iyong balanse at ang iyong credit line, hindi kailanman ang mga transaksyong ito, at itinatala ang bawat pagtingin. Walang nakikita sa dalawang ito ang mga miyembrong hindi nagbibigay ng credit, at iyo ang mga transaksyong ito. Ipinapakita ng **Ang nakikita ng mga nagbibigay ng credit**, sa screen na ito, ang nakikita nila tungkol sa iyo. Ang mga tuntunin ng iyong komunidad, kasama ang isang ito, ay nasa "Ang takbo ng komunidad na ito". Tingnan ang "Makikita ng mga admin" at "Iyong privacy" para sa iba pa. Ang **I-export ang CSV** (**I-export ang akin** sa web app) ay nagse-save ng iyong sariling mga transaksyon bilang isang file.
 
 Wala pang paghahanap o mga filter ang listahan sa ngayon.
 

@@ -3,7 +3,7 @@ slug: trust-badges
 title: Mga trust badge
 summary: Baguhan, Residente, Pangasiwa at Pinuno. Ano ang kahulugan ng mga ito, at bakit wala itong ina-unlock.
 related: credit-line, trading-partner-limit, your-profile, how-it-works
-source-hash: 9cb2cc1e373c7763
+source-hash: 02666fe9d2a39450
 ---
 
 ## Kung ano ang mga ito
@@ -15,9 +15,9 @@ Ipinapakita ng iyong trust badge kung gaano kalaking tiwala ang iyong nabuo:
 - **Pangasiwa:** 600 tiwala;
 - **Pinuno:** 1,400 tiwala.
 
-Ang isang miyembro na hindi pa nakikipagkalakalan ay nagpapakita ng **FOUNDING** sa kanilang mga post.
+Ang isang miyembro na hindi pa nakikipagkalakalan ay nagpapakita ng **TAGAPAGTATAG** sa kanilang mga post.
 
-Nagmumula ang tiwala sa mga nakumpletong palitan at sa tiwalang ipinagkaloob ng admin. Sa komunidad na kumukumpirma ng mga miyembro, ang pagiging kumpirmado ay nagbibigay ng mas mataas na limitasyon sa credit, hindi mas mataas na badge: binibilang lamang ng badge ang nagawa mo, kaya hindi nito ipinapakita na ikaw ay kumpirmado.
+Nagmumula ang tiwala sa mga nakumpletong palitan. Sa komunidad na kumukumpirma ng mga miyembro, ang pagiging kumpirmado ay nagbibigay ng mas mataas na limitasyon sa credit, hindi mas mataas na badge: binibilang lamang ng badge ang nagawa mo, kaya hindi nito kailanman ipinapakita na ikaw ay kumpirmado.
 
 ## Wala itong binubuksan
 
@@ -35,4 +35,4 @@ Sa telepono, maipapakita ng filter na **Tiwala** ng Merkado ang mga post lamang 
 
 ## Mga admin at mga badge
 
-Maaaring bigyan ng mga admin ng komunidad ang isang miyembro ng badge. Nagpapalalim iyon sa kanilang credit line, tulad ng kinita na tiwala. Hindi ito ibinibilang bilang mga kalakalan: hindi ito nagdaragdag ng mga kredito sa boses at hindi nagpapahintulot sa kanila na magpadala ng mga regalo.
+Maaaring bigyan ng mga may-ari at admin ng komunidad ang isang miyembro ng badge, ngunit hindi kailanman ang kanilang sarili. Pagkilala lamang ang badge: hindi ito nagbibigay ng credit, hindi ito ibinibilang bilang mga kalakalan, hindi ito nagdaragdag ng mga kredito sa boses at hindi nito pinapahintulutan ang miyembro na magpadala ng mga regalo. Ipinapakita ng miyembro ang alinmang mas mataas, ang badge na ibinigay sa kanila o ang ibinibigay ng kanilang mga kalakalan. Sinasabihan ang miyembro kung sino ang nagbigay nito. Ang pagpili ng Baguhan ay nagbabawi ng badge.

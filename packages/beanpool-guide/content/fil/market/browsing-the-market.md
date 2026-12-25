@@ -4,7 +4,7 @@ title: Pag-browse sa merkado
 summary: Maghanap ng Mga Alok at Mga Kahilingan gamit ang paghahanap, mga filter at distansya.
 related: home, posting, a-deal-step-by-step, near-you, trust-badges, beans-and-the-global-community
 help: Mga Alok at Kahilingan sa malapit. Maghanap, mag-filter ayon sa kategorya o distansya, o i-tap ang + MAGDAGDAG NG POST upang mag-post ng sarili.
-source-hash: 24606918c00ac034
+source-hash: de9d50b34370980b
 ---
 
 ## Ang tab ng Merkado
@@ -30,6 +30,8 @@ Sa telepono, dumadausdos palayo ang paghahanap at mga filter habang nag-i-scroll
 
 I-type sa **Maghanap sa merkado...** sa itaas. Sa isang maliit na telepono maaari lamang itong magsabing **Maghanap**. Nakakahanap din ang paghahanap ng mga kaugnay na salita: ang "prutas" ay nakakahanap ng "lemon". Nakakahanap din ito ng mga salita sa Chinese, Japanese at Thai, at iniiwan ang mga post ng mga taong na-block mo. Nang walang koneksyon, hinahanap nito kung ano ang nasa telepono mo na.
 
+Nakakahanap din ang paghahanap ng mga salita ng mga tag na tinype ng mga tao sa kanilang mga post. Ang tag sa isang post, sa ilalim ng paglalarawan nito, ay isang button: i-tap ang isa at ipapakita ng Merkado ang mga post na may tag na iyon. Ang tag na tinype ng isang tao ay lumalabas bilang **#** at ang kanilang mga salita, at hinahanap nito ang eksaktong mga salitang iyon, sa wikang ginamit sa pag-type ng mga ito. I-tap ang **✕** dito upang bumalik.
+
 Habang may mga salita sa paghahanap, lalabas ang button na **I-save ang paghahanap na ito sa Home**. Binubuksan nito ang Home na may naka-save na paghahanap na handang idagdag: ang iyong mga salita, **Mga Alok** o **Mga Kahilingan** kung isa lamang ang tinitingnan mo, ang kategorya at ang distansya. Walang button sa ilalim ng **Mga Event** o **Mga Poll**. Tingnan ang "Home".
 
 ## Mga Filter
@@ -37,7 +39,7 @@ Habang may mga salita sa paghahanap, lalabas ang button na **I-save ang paghahan
 Pinipili ng hanay ng mga button sa ilalim ng paghahanap kung ano ang iyong makikita:
 
 - **Lahat**, **Mga Alok** o **Mga Kahilingan**.
-- **Para sa Iyo:** mga post sa mga kategoryang nilagyan mo ng bituin sa ilalim ng **I-customize ang Mga Interes** (ang parehong mga bituin na itinakda mo sa Home), at ang iyong mga paparating na event, ang mga sinabi mong ikaw ay pupunta o interesado.
+- **Para sa Iyo:** mga post na tumutugma sa nilagyan mo ng bituin sa ilalim ng **I-customize ang Mga Interes** (ang parehong mga bituin na itinakda mo sa Home), at ang iyong mga paparating na event, ang mga sinabi mong ikaw ay pupunta o interesado.
 - **Mga Event** at **Mga Poll**.
 
 Pinapakipot ito ng ikalawang hanay. Sa telepono:
@@ -55,19 +57,20 @@ Sa telepono, kung walang tumugma, i-tap ang **I-clear ang Lahat ng Filter**. Sa 
 
 Sa telepono, kapag nag-scroll ka pababa at may naka-on na paghahanap o filter, isang maliit na chip sa itaas ang nagpapakita kung ano ito. I-tap ang chip upang baguhin ito. I-tap ang **✕** dito upang i-clear ang paghahanap at bawat filter.
 
-Binabago ng button sa tabi ng **Aking mga Deal** kung paano lumalabas ang listahan: isang listahan, isang grid, o compact.
+Binabago ng button sa tabi ng **Mga kasunduan mo** kung paano lumalabas ang listahan: isang listahan, isang grid, o compact.
 
 ## Kung ano ang ipinapakita ng isang post
 
-- isang larawan, o ang larawan ng kategorya;
+- isang larawan, o isang may-kulay na tile na may larawan at pangalan ng kategorya;
 - **ALOK** o **KAHILINGAN**;
 - ang presyo sa munggo, na may **/oras** kung ito ay may presyo bawat oras;
-- **UMUULIT** kung nananatili itong bukas pagkatapos ng bawat deal;
-- **MAY CASH DIN** kung kailangan din ng tao ng kaunting pera, para sa gasolina o mga materyales;
+- **PAULIT-ULIT** kung nananatili itong bukas pagkatapos ng bawat deal;
+- **MAY CASH DIN** kung may kaunting cash ding nagpapalitan ng kamay, para sa gasolina o mga materyales: sa isang Alok, kailangan din ito ng tao; sa isang Kahilingan, sila ang magbabayad nito;
+- **🤝 NASA TIWALA** kung may deal ka rito na may hawak na munggo, o **✋ HININGI** kung hiningi mo ito, o may humingi ng sa iyo. Ang dalawang tao lamang sa deal ang nakakakita nito: walang ibang sinasabihan kung sino ang nakipagkalakalan;
 - isang kandado at pangalan ng grupo kung ang grupong iyon lamang ang makakakita nito;
-- kung sino ang nag-post nito, kasama ang kanilang trust badge at mga bituin. Ang isang miyembro na hindi pa nakikipagkalakalan ay nagpapakita ng **TAGAPAGTATAG**.
+- kung sino ang nag-post nito, kasama ang kanilang trust badge at mga bituin. Ang isang miyembro na hindi pa nakikipagkalakalan ay nagpapakita ng 🔑 sa linya ng kanilang pangalan.
 
-I-tap ang isang post upang buksan ito.
+I-tap ang isang post upang buksan ito. Walang hiwalay na button na VIEW; binubuksan ito ng pag-tap saanman sa card.
 
 ## Sa isang post
 
@@ -75,9 +78,45 @@ I-tap ang isang post upang buksan ito.
 - I-tap ang kanilang pangalan upang makita ang kanilang profile, mga review at tiwala.
 - **I-report ang Post** kung ito ay panloloko, nakakasakit, mapanlinlang, o naglalagay sa bata sa panganib (**Kaligtasan ng bata**).
 - **I-block ang User** upang itago ang kanilang mga post at chat sa iyong telepono. Sinasabi rin nito sa iyong mga admin. Tingnan ang "Pag-block sa isang tao".
+- Ang iyong deal dito, kung mayroon ka: kung ano ang hawak, kaninong hakbang na, at ang mga button para dito, sa halip na **Tanggapin ang Alok** o **Kaya kong gawin ito**. Sa sarili mong post, ang bawat deal na isinasagawa rito. Tingnan ang "Ang deal, hakbang-hakbang".
+- **May ibang kumuha nito sa ngayon.** kung may ibang kumuha na nito at hindi ito isang nananatiling bukas.
 
-Sa web app ang mga button sa isang post ay **💬 Mensahe** at **🚩 I-ulat**. Mag-block ng isang tao mula sa kanilang profile.
+Sa web app ang mga button sa isang post ay **💬 Mensahe** at **🚩 I-report**. Mag-block ng isang tao mula sa kanilang profile.
 
 Sa pandaigdigang komunidad ang isang post ay walang presyo sa Munggo: sinasabi nito kung ano ang gustong matanggap ng tao bilang kapalit. Kung saan naroon sana ang presyo, sinasabi nito ang "🏘️ Sa lokal na komunidad ito ay presyo sa munggo ›". Sa halip na humiling para dito, ipinapakita ng post ang **Kahilingan · Ligtas na hawak ang mga munggo 🏘️**: i-tap ito upang makita kung paano gumagana ang deal sa isang lokal na komunidad. Ang pagpapadala ng mensahe sa tao ay gumagana tulad ng kahit saan. Tingnan ang "Munggo at pandaigdigang komunidad".
 
-Hindi mo pa mai-save o maibahagi ang isang post sa ngayon.
+Hindi mo pa mai-save ang isang post sa ngayon.
+
+## Pagbabahagi ng isang post
+
+Bago ka mag-tap, sinasabi sa iyo ng isang simpleng linya sa ilalim ng mga button kung ano ang gagawin ng link, batay sa mga patakaran ng iyong komunidad at sa iyong katayuan:
+
+- **Pinapayagan ang pagbabahagi sa labas:** Makikita mo ang **Ibahagi sa mga miyembro** at **Ibahagi sa labas ng komunidad**. Sa ilalim ng **Ibahagi sa mga miyembro**, ipinapaalala ng linya na para sa mga miyembro lamang nagbubukas ang link na ito. Sa ilalim ng **Ibahagi sa labas ng komunidad**, sinasabi nito na mababasa ng sinuman ang listing (o event) na ito sa loob ng 7 araw, at, kung bukas ang iyong komunidad sa mga kahilingang sumali, na maaari silang humiling na sumali pagkatapos. Kung naka-pause ang pagsali, hindi iyon kasama. Sinasabi ng parehong maikling paalala na walang ipinapakitang pangalan o mukha ang link, at maaari mo itong ihinto anumang oras.
+- **Naka-off ang pagbabahagi sa labas:** Makikita mo ang **Ibahagi sa mga miyembro** at ang linya na para sa mga miyembro lamang ito nagbubukas.
+- **Mga admin lamang ang nag-iimbita:** Makikita ng mga miyembro ang **Ibahagi sa mga miyembro** at ang linya na para sa mga miyembro lamang ito nagbubukas at mga admin lamang ang nag-iimbita rito. Kung tumatanggap nito ang iyong komunidad, may isa pang button sa ilalim ng linyang iyon: **Hilingin sa isang admin na mag-imbita ng isang tao**. Binubuksan nito ang parehong maikling form tulad ng **Mga Tao**, pagkatapos ay **Mga Imbitasyon**: isang unang pangalan at kung paano mo sila kilala. Binabasa ito ng isang admin at nagpapasya, at darating sa iyo ang sagot sa ilalim ng **Mga Imbitasyon**. Makikita ng mga may-ari at admin ang karaniwang linya at ang **Mag-imbita at magbahagi**.
+- **Sa isang bukas na komunidad:** Nagbubukas na ang link para sa sinuman, kaya walang ipinapakitang dagdag na linya.
+- **Sa isang pribadong preview:** Mga may-ari at admin lamang ang nag-iimbita, kaya makikita ng mga miyembro na mga admin lamang ang nag-iimbita rito.
+
+Kapag nag-tap ka ng **Ibahagi sa mga miyembro**, magbubukas ang share sheet ng iyong telepono kasama ang pamagat ng post at isang link; sa isang computer, kinokopya ang link para i-paste mo. Mabubuksan ng sinuman sa iyong komunidad na mag-tap dito ang post. Ang taong hindi miyembro ay mapupunta sa pintuan ng iyong komunidad.
+
+Kung pinapayagan ito ng iyong komunidad, maaari mo ring i-tap ang **Ibahagi sa labas ng komunidad**. Para ito sa pagpapakita ng isang listing sa isang kaibigan o kapitbahay na wala pa sa BeanPool, sa isang chat o mensahe:
+
+- Ipinapakita ng link ang iisang post na iyon sa loob ng 7 araw: ang pamagat, mga salita, mga larawan, presyo at tinatayang lokasyon nito (ang lugar, hindi kailanman ang eksaktong lokasyon).
+- Hindi ito kailanman nagpapakita ng pangalan, mukha o anumang iba pa tungkol sa taong nag-post nito, o tungkol sa iyo. Sinasabi lamang nito na ibinahagi ito ng isang miyembro ng iyong komunidad.
+- Wala itong ibang binubuksan: walang ibang post, walang miyembro, walang anuman tungkol sa iyong komunidad lampas sa sinasabi ng pampublikong card nito.
+- Ang sinumang magbukas nito ay maaaring humiling na sumali sa iyong komunidad, buksan ito sa app, o tumingin-tingin sa pandaigdigang komunidad.
+- Hindi maibabahagi sa labas ang isang post na ang iyong grupo o isang tao lamang ang makakakita.
+
+Nakalista ang bawat link na ibinahagi mo sa labas sa ilalim ng **Mga Setting**, **Ibinahagi sa labas**, hanggang sa mag-expire ito. Kapag may humiling na sumali pagkatapos itong basahin, binibilang sila ng hanay nito, tulad ng **2 tao ang humiling na sumali mula sa link na ito**, at sinasabi sa iyo ng iyong telepono: **May humiling na sumali pagkatapos ng isang listing na ibinahagi mo.** Hindi nito kailanman sinasabi kung sino. Kung mga admin lamang ang sumasagot sa mga kahilingan, ang bilang lamang ang makikita mo. Hindi sinasabihan ang taong sumulat ng listing. I-tap ang **Itigil ang pagbabahagi** at titigil agad sa paggana ang link na iyon. Titigil din ang link kung tinanggal ang post, kung umalis ka sa komunidad, o kung in-off ng mga may-ari ng iyong komunidad ang pagbabahagi sa labas.
+
+### Pag-imbita ng kaibigan mula sa post
+
+Kung maaari kang mag-imbita ng mga tao sa iyong komunidad, may isa ring button sa pag-imbita ang isang post, ang **Mag-imbita at magbahagi**, alinman sa mga linya sa itaas ang makita mo. Para ito sa isang kaibigang wala pa sa BeanPool at gusto mong makita ang mismong post na ito kapag nakapasok na sila. Walang ibang button sa pag-imbita sa isang post.
+
+- I-tap ito at makikita mo ang isang linyang nagsasabi kung ano ang ginagawa nito: isang imbitasyon, para sa isang tao. Minsan lamang gumagana ang isang imbitasyon. Kung maaari kang magpatunay para sa mga tao, naroon din ang **Magpatunay para sa kanila**, nakatakda sa **Wala** hanggang sa pumili ka.
+- I-tap ang **Gawin ang imbitasyon at ibahagi**. Magbubukas ang share sheet ng iyong telepono kasama ang pamagat ng post at isang link; sa isang computer, kinokopya ang link para i-paste mo. Nakalista rin ang imbitasyon sa ilalim ng **Mga Imbitasyon** tulad ng iba.
+- Sumasali ang iyong kaibigan tulad ng sinumang may imbitasyon, sa app o sa browser, at kapag nakasali na sila, mapupunta sila sa post na iyon. Bago iyon, ang ipinapakita lamang ng isang imbitasyon ang makikita nila: hindi sila hinahayaan ng link na tingnan ang post.
+- Kung hindi nila makita ang post na iyon, dahil tinanggal ito o isang grupo lamang ang makakakita nito, mapupunta sila sa Home tulad ng sinumang bagong miyembro. Walang nagsasabi kung bakit, at walang mali.
+- Kailangan nito ng koneksyon. Hindi makapagdadala ng sinuman sa isang post ang ticket na ginawa nang walang koneksyon, kaya sinasabi ito sa iyo at walang ginagawang imbitasyon.
+- Kung mga admin lamang ng iyong komunidad ang nag-iimbita, nakikita ng mga may-ari at admin ang button at hindi ito nakikita ng ibang miyembro: nakikita nila ang linya na mga admin lamang ang nag-iimbita rito. Hangga't hindi pa nalalaman ng BeanPool ang iyong tungkulin, walang linya at walang button.
+- Kung walang tinatanggap na imbitasyon ang iyong komunidad, o tumitingin-tingin ka lamang bilang bisita, walang button.

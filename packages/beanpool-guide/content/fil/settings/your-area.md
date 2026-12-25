@@ -4,12 +4,12 @@ title: Iyong lugar
 summary: Ang tinatayang lugar na ginagamit ng pandaigdigang komunidad upang ipakita ang mga listahang malapit sa iyo, at paano ito palitan o alisin.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: Ang tinatayang lugar na ginagamit upang ipakita ang mga listahang malapit sa iyo. Palitan o alisin ito rito; hindi ito kailanman ang eksaktong address mo.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## Ano ang iyong lugar
 
-Sa pandaigdigang komunidad, ang iyong lugar ay humigit-kumulang kung nasaan ka: mga 10 km sa paligid ng isang bayan o isang lugar, hindi kailanman ang iyong eksaktong lokasyon. Ginagamit ito ng pandaigdigang komunidad upang ipakita sa iyo kung ano ang iniaalok na malapit sa iyo: ang pinakamalapit na 500 listing sa loob ng 250 km mula rito. Inililista na ng Merkado ang mga ito na pinakabago muna, bawat isa ay may layo nito. Tingnan ang "Higit sa isang komunidad".
+Sa pandaigdigang komunidad, ang iyong lugar ay humigit-kumulang kung nasaan ka: mga 10 km sa paligid ng isang bayan o isang lugar, hindi kailanman ang iyong eksaktong lokasyon. Ginagamit ito ng pandaigdigang komunidad upang ipakita sa iyo kung ano ang iniaalok na malapit sa iyo: ang pinakamalapit na 500 listing sa loob ng 250 km mula rito. Pagkatapos ay inililista ng Merkado ang mga ito na pinakabago muna, bawat isa ay may layo nito. Tingnan ang "Mahigit sa isang komunidad".
 
 Ibinibigay mo ito kapag sumali ka, sa **Saan ka humigit-kumulang?**, na maaari mong laktawan gamit ang **Laktawan muna**. Maaari mo itong palitan o burahin anumang oras. Nabibilang ito sa iyong account sa pandaigdigang komunidad, kaya ang iyong telepono at ang web app ay gumagamit ng parehong isa.
 
@@ -19,6 +19,7 @@ Hindi ito hinihiling ng iba mo pang mga komunidad. Ang isa na ang server ay naka
 
 - Buksan ang Mga Setting: i-tap ang button na mga slider sa kanang itaas ng screen (sa malapad na screen ng computer, ang gear sa kaliwang sidebar).
 - Sa ilalim ng **Mga Setting ng App**, i-tap ang **Iyong lugar**. Sa telepono ito ay nasa ilalim lamang ng **Lokasyon**.
+- Maaari mo rin itong maabot mula sa **Mga Tao** → **Komunidad** kapag walang nakatakdang lugar, sa pag-tap sa **Itakda ang iyong lugar**.
 
 Sinasabi nito ang **Humigit-kumulang 10 km sa palibot ng** at ang bayang iyong na-type, o dalawang numero kung ginamit mo ang iyong lokasyon, o **Hindi pa naitatakda**. Ang pangalan ng bayan ay itinatago lamang sa telepono o sa browser kung saan mo ito na-type, kaya sa ibang lugar ay makikita mo ang dalawang numero. Kung hindi maabot ng app ang komunidad, sinasabi ng hilera ang **Hindi masuri ngayon**.
 
@@ -36,7 +37,7 @@ Kapag nagbago ang iyong lugar, ipinagpapalit ng iyong telepono ang mga listing n
 
 - Sa **Iyong lugar**, i-tap ang **Burahin**. Naroroon lamang ito habang mayroon kang lugar.
 
-Kung walang lugar, ginagamit mo pa rin ang pandaigdigang komunidad tulad ng dati. Nagtatago ang iyong telepono ng pinakabagong 100 listing mula sa lahat ng dako sa halip na ang mga malapit sa iyo, at may linya sa itaas ng Merkado na nagsasabing **Nakikita mo ang mga pinakabagong listahan sa buong mundo. Itakda ang iyong lugar upang makita ang malapit sa iyo.** I-tap ito upang magtakda ng isa. Sa web app, ipinapakita ng Merkado at ng Mapa ang pinakabago mula sa lahat ng dako: tingnan ang "Paghahanap ng mga bagay na malapit sa iyo".
+Kung walang lugar, ginagamit mo pa rin ang pandaigdigang komunidad tulad ng dati. Nagtatago ang iyong telepono ng pinakabagong 100 listing mula sa lahat ng dako sa halip na ang mga malapit sa iyo, at may linya sa itaas ng Merkado na nagsasabing **Nakikita mo ang mga pinakabagong listahan sa buong mundo. Itakda ang iyong lugar upang makita ang malapit sa iyo.** I-tap ito upang magtakda ng isa. Sa web app, ipinapakita ng Merkado at ng Mapa ang pinakabago mula sa lahat ng dako: tingnan ang "Paghahanap ng bagay sa malapit".
 
 ## Sino ang nakakakita ng ano
 

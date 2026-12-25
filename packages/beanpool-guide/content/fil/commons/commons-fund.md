@@ -3,7 +3,7 @@ slug: commons-fund
 title: Ang Komun
 summary: Ang pinagsasaluhang munggo ng iyong komunidad: saan nanggagaling, at paano ginagastos.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 8c87826df2ea323a
+source-hash: 416fee7816ac0759
 ---
 
 ## Ano ito
@@ -14,7 +14,7 @@ Pumapasok dito ang mga munggo mula sa:
 
 - ang 1.5% bayad sa merkado sa bawat nakumpletong kalakalan;
 - ang circulation fee sa malalaking balanse. Tingnan ang "Ang circulation fee".
-- mga miyembro na mismong nagbabayad dito, gamit ang **Magbayad sa Komun** sa **Talaan**. Ang isang miyembro na nagbabayad pabalik ng utang sa Komun ay naglalagay ng pay-back code na ibinahagi ng isang admin, at ang kabayaran ay agad na ibinabawas mula sa utang.
+- mga miyembro na mismong nagbabayad dito, gamit ang **Magbayad sa Komun** sa tab na **Wallet** ng **Talaan**. Ang isang miyembro na nagbabayad pabalik ng utang sa Komun ay naglalagay ng pay-back code na ibinahagi ng isang admin, at ang kabayaran ay agad na ibinabawas mula sa utang.
 
 ## Pagtingin dito
 

@@ -1,9 +1,9 @@
 ---
 slug: reporting
 title: Pag-ulat ng problema
-summary: Sabihin sa mga moderator ng komunidad ang tungkol sa post, event, post sa Balita, proyekto o negosyo.
-related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse
-source-hash: 95007803d7bf6c40
+summary: Sabihin sa mga moderator ng komunidad mo ang tungkol sa post, event, post sa Balita, proyekto, negosyo, mensahe sa chat o post sa forum.
+related: blocking, getting-help, when-a-deal-goes-wrong, the-pulse, how-your-community-works
+source-hash: 77e1731812e4509a
 ---
 
 ## Kung ano ang maaari mong iulat
@@ -12,25 +12,34 @@ source-hash: 95007803d7bf6c40
 - **Isang kaganapan:** buksan ito at i-tap ang **Iulat ang event**.
 - **Isang post sa Pulse:** i-tap ang watawat (flag) dito.
 - **Isang proyekto o isang negosyo:** buksan ito at i-tap ang **I-ulat ang Proyekto** o **I-ulat ang Negosyo** sa ibaba.
+- **Isang mensahe sa chat:** sa chat ng isang grupo o chat sa isang tao, sa telepono, i-tap ang mensahe, pagkatapos ang watawat (**I-report ang mensahe**). Sa web app, i-tap ang **Iulat** sa ilalim nito. Maaari mong iulat ang mensahe ng sinuman maliban sa iyong sarili.
+- **Isang post sa forum:** i-tap ang **⋯** dito, pagkatapos ay **Iulat**. Tingnan ang "Ang forum".
+- **Isang kahilingan sa mensahe:** i-tap ang **Iulat** sa kahilingan. Bina-block din nito ang taong nagpadala nito. Kung binura nila ang mensahe, o hindi ito tinatanggap ng iyong komunidad, ipapadala ang iyong ulat tungkol sa kanila nang wala ang mga salita nito. Naka-block pa rin sila.
 
 Pagkatapos:
 
-Pumili ng dahilan (**Spam o scam**, **Nakakasakit na nilalaman**, **Mapanlinlang na post**, **Kaligtasan ng bata**, o **Iba pa**), magdagdag ng ilang salita kung may kahon para sa mga ito, at i-tap ang **Isumite ang ulat** (**Ipasa ang Report** sa web app). Nag-aalok ang bawat screen ng ulat ng parehong mga dahilan, sa app sa telepono at sa web app.
+Pumili ng dahilan (**Spam o scam**, **Nakakasakit na nilalaman**, **Mapanlinlang na post**, **Kaligtasan ng bata** o **Iba pa**), magdagdag ng ilang salita kung may kahon para sa mga ito, at i-tap ang **Isumite ang ulat**. Nag-aalok ang bawat screen ng ulat ng parehong mga dahilan, sa app sa telepono at sa web app.
 
-Ang **Kaligtasan ng bata** ay para sa batang nanganganib, o sekswal na nilalaman na may kinalaman sa menor de edad. Piliin ito kailanman na iyon ang iyong nakita, kahit na may ibang dahilan na angkop din: sinasabihan agad ang mga taong nagpapatakbo ng server ng iyong komunidad at tinitingnan muna ito. Ang kanilang alerto ay nagsasabi lamang na may dumating na ulat. Sa pila ng mga Ulat, nakikita ito ng mga moderator ng iyong komunidad tulad ng pagkakita nila sa anumang ulat: ang dahilang pinili mo, anumang salitang idinagdag mo (iniiwan ng telepono ang iyong mga salita kapag alam nitong pribadong chat ang iniulat mo, o hindi mabasa kung aling mga chat dito ang pribado, at sinasabi ito ng mensaheng **Naiulat**), at na nanggaling ito sa iyo. Kung ang mga salitang idinagdag mo ay mukhang ulat tungkol sa kaligtasan ng isang bata, ang ulat ay ipapadala bilang **Kaligtasan ng bata** kahit na hindi isinama ang mga salita, at sinasabi rin iyon ng mensahe. Huwag umasa rito: piliin ang **Kaligtasan ng bata** mismo. Walang ibang sinasabihan kung sino ang nag-ulat. Kung naiulat mo na ito gamit ang ibang dahilan, iulat itong muli at piliin ang **Kaligtasan ng bata**. Kung nasa panganib ang isang bata ngayon din, tawagan muna ang iyong lokal na numerong pang-emergency.
+Ang **Kaligtasan ng bata** ay para sa batang nanganganib, o sekswal na nilalaman na may kinalaman sa menor de edad. Piliin ito kailanman na iyon ang iyong nakita, kahit na may ibang dahilan na angkop din: sinasabihan agad ang mga taong nagpapatakbo ng server ng iyong komunidad at tinitingnan muna ito. Ang kanilang alerto ay nagsasabi lamang na may dumating na ulat. Sa pila ng mga Ulat, nakikita ito ng mga moderator ng iyong komunidad tulad ng pagkakita nila sa anumang ulat: ang dahilang pinili mo, anumang salitang idinagdag mo (iniiwan ng telepono ang iyong mga salita kapag alam nitong pribadong chat ang iniulat mo, o hindi mabasa kung aling mga chat dito ang pribado, at sinasabi ito ng mensaheng **Na-report**), at na nanggaling ito sa iyo. Kung ang mga salitang idinagdag mo ay mukhang ulat tungkol sa kaligtasan ng isang bata, ang ulat ay ipapadala bilang **Kaligtasan ng bata** kahit na hindi isinama ang mga salita, at sinasabi rin iyon ng mensahe. Huwag umasa rito: piliin ang **Kaligtasan ng bata** mismo. Walang ibang sinasabihan kung sino ang nag-ulat. Kung naiulat mo na ito gamit ang ibang dahilan, iulat itong muli at piliin ang **Kaligtasan ng bata**. Kung nasa panganib ang isang bata ngayon din, tawagan muna ang iyong lokal na numerong pang-emergency.
 
 ## Isang tao o isang mensahe
 
-Wala pang hiwalay na button para mag-ulat ng tao o nag-iisang mensahe sa app sa telepono. I-block sila sa halip: ang pag-block ay nagpapadala rin ng ulat sa mga moderator ng iyong komunidad. Tingnan ang "Pag-block ng sinuman".
+End-to-end encrypted ang chat ng isang grupo, kaya hindi ito mabasa ng mga moderator ng iyong komunidad. Kapag nag-ulat ka ng mensahe roon, ipinapadala ng iyong app kasama ng ulat ang sariling susi ng isang mensaheng iyon. Gamit ito, mabubuksan ng mga moderator ang mensaheng iyon, ang larawan nito kung mayroon, at makikita kung sino ang nagpadala nito, at masusuri kung talagang sa kanila ito: ang mensaheng binago ng isang tao, o gawa-gawa lamang, ay nagpapakita sa kanila ng **Hindi ma-verify**. Wala nang ibang nabubuksan ang susi sa chat. Sinasabi sa iyo ng kahon ng ulat kung ano ang ipinapadala. Maaari mong iulat ang bawat mensahe nang isang beses. Ang tanging eksepsiyon ay ang **Kaligtasan ng bata**: kung naasikaso na ng isang moderator ang iyong ulat at pagkatapos ay pinili mo ang **Kaligtasan ng bata**, mapupunta ito sa kanila bilang bagong ulat.
+
+End-to-end encrypted din ang chat sa isang tao, pero wala itong susi para sa iisang mensahe: ang tanging susi ay nagbubukas ng buong chat, kaya hindi ito kailanman ipinapadala ng iyong app. Kapag nag-ulat ka ng mensahe roon, ipinapadala ng iyong app ang mensaheng iyon nang selyado pa rin, ang pirma ng nagpadala nito, at ang mga salita ayon sa pagkabasa mo. Masusuri ng mga moderator kung sino ang nagpadala sa iyo ng selyadong mensaheng iyon, kahit na mabura ito pagkatapos. Hindi nila masusuri ang mga salita, kaya binabasa nila ang mga ito bilang iyong salaysay. Nananatiling selyado ang larawan. Wala nang iba pa sa chat ang kasama sa ulat.
+
+Iniuulat ang mensaheng boses tulad ng anumang ibang mensahe. Hindi pa mapapatugtog ng mga moderator ng iyong komunidad ang iniulat na mensaheng boses sa Mga Setting: nakikita nila na iniulat ito, kung sino ang nagpadala nito at ang iyong dahilan. Tingnan ang "Mensaheng boses".
+
+Upang mag-ulat ng isang tao sa app sa telepono, sa halip na isang mensahe, i-block sila: ang pag-block ay nagpapadala rin ng ulat sa mga moderator ng iyong komunidad. Tingnan ang "Pag-block sa isang tao".
 
 Sa web app, ang chat sa isang tao ay may button ng ulat sa itaas: isang watawat (flag), na may salitang **Iulat** sa malapad na screen. Ang profile ng isang miyembro sa web app ay mayroon din nito: ang watawat sa itaas, o **Iulat ang Miyembro** sa ibaba. Parehong gumagamit ang dalawa ng parehong mga dahilan.
 
 ## Ano ang susunod na mangyayari
 
-Mapupunta ang iyong ulat sa mga moderator ng iyong komunidad: ang mga may-ari at admin na nagpapatakbo ng server nito, at sinumang mga miyembrong ginawa nilang mga moderator. Sila ang nagpapasya kung ano ang gagawin. Maaaring mag-alis ng post o ng post sa Pulse ang isang moderator. Ang mga may-ari at admin lamang ang maaaring magsuspinde ng isang miyembro, habang binobotohan ito ng komunidad.
+Mapupunta ang iyong ulat sa mga moderator ng iyong komunidad: ang mga may-ari at admin na nagpapatakbo ng server nito, at sinumang mga miyembrong ginawa nilang mga moderator. Sila ang nagpapasya kung ano ang gagawin. Maaaring mag-alis ng post o ng post sa Pulse ang isang moderator. Ang mga may-ari at admin lamang ang maaaring magsuspinde ng isang miyembro, at kung saan bumoboto ang komunidad, bumoboto ito pagkatapos tungkol sa pag-alis sa kanila.
 
 - **Isang post sa Merkado o isang kaganapan:** kung aalisin nila ito, makakatanggap ka ng alerto: "Inalis ang post na iniulat mo". Kung tiningnan nila ito at pinanatili, sasabihin din sa iyo iyon. Kung ibinaba ito ng may-akda nito bago nila ito natingnan, sasabihin sa iyo na wala na ito.
-- **Isang post sa Pulse, isang proyekto, isang negosyo, o isang tao:** hindi sinasabi sa iyo ang kinalabasan sa app.
+- **Isang post sa Pulse, isang proyekto, isang negosyo, isang tao o isang mensahe sa chat ng isang grupo:** hindi sinasabi sa iyo ang kinalabasan sa app.
 - Nakikita ng mga moderator kung sino ang nagpadala ng bawat ulat. Walang ibang sinasabihan kung sino ang nag-ulat: hindi ang taong iniulat mo, at hindi ang sinumang nag-ulat ng parehong bagay.
 
 Dumarating ang mga alertong ito sa ilalim ng **Aktibidad sa Marketplace** sa iyong mga setting ng notipikasyon. Sa lock screen ng iyong telepono sinasabi lamang ng bawat isa na "May abiso ang iyong komunidad para sa iyo."; buksan ang BeanPool upang basahin ito. Tingnan ang "Mga Notipikasyon". Walang mga notipikasyon ang web app: ipinapakita nito ang bawat alerto habang bukas ito, o sa susunod na buksan mo ito.
@@ -38,6 +47,10 @@ Dumarating ang mga alertong ito sa ilalim ng **Aktibidad sa Marketplace** sa iyo
 Sinasabihan ang mga may-ari at admin kapag may dumating na anumang ulat: ang uri lamang nito at kung ilan ang naghihintay, hindi kailanman kung sino ang nagpadala nito o kung tungkol saan ito. Ang mga ulat na sumusunod agad pagkatapos ay sinasabi nang magkakasama bilang isang linya.
 
 Kung ang isa sa iyong sariling mga post ay inalis ng mga moderator, makakatanggap ka ng alertong nagsasabi nito, at kung bakit kung nagbigay sila ng dahilan. Hindi nito sinasabi kung sino ang nag-ulat nito.
+
+## Isang maling paratang sa botohan tungkol sa iyo
+
+Kung bumoboto ang iyong komunidad tungkol sa pag-alis sa iyo at mali ang kaso laban sa iyo, buksan ang **Komun**, pagkatapos ay **Magpasya**, at i-tap ang **I-report ang kasong ito bilang mali** sa botohan. Mapupunta ang ulat sa mga may-ari at admin tulad ng anumang iba pa, at pinapangalanan nito ang sinumang nagdala ng kaso. Maaari mo ring sagutin ang kaso sa mismong botohan, kung saan binabasa ito ng lahat katabi ng kaso. Kung mapatunayang mali ang kaso, maaari itong itago ng isang admin, kasama ang isang dahilang mababasa ng lahat sa lugar nito. Tingnan ang "Mga tuntunin at mga desisyon".
 
 Paminsan-minsan ay nililinis ng mga admin ang mga lumang listing upang panatilihing maayos ang Merkado. Kung nalinis ang ilan sa iyo, makakatanggap ka ng isang alertong nagsasabi kung ilan. Routine na paglilinis iyon, hindi isang ulat.
 
@@ -55,6 +68,6 @@ Ang pandaigdigang komunidad sa global.beanpool.org ay bukas sa sinuman, na may 1
 - **Walang mga boto ng komunidad doon.** Kapag nagsuspinde ang isang admin ng sinuman, ang suspensyon ay tumatagal ng 7 araw at pagkatapos ay kusa itong natatanggal, maliban kung tanggalin ito ng admin nang mas maaga.
 - **Impormal ang mga botohan doon.** Sinasabi ng bawat isa "Isang impormal na botohan; wala itong ipinapasiya". Kahit sino ay maaaring sumali, gamit ang 12 salita o sign-in, kaya ang isang taong may ilang account ay maaaring magbago sa bilang.
 
-Wala sa mga ito ang nangyayari sa iyong sariling lokal na komunidad: doon, bawat ulat ay naghihintay para sa mga moderator.
+Wala sa mga ito ang nangyayari sa iyong sariling lokal na komunidad maliban kung i-on ito ng mga may-ari nito: bilang default, bawat ulat doon ay naghihintay para sa mga moderator. Tingnan ang "Ang takbo ng komunidad na ito" upang malaman kung aling mga tuntunin ang mayroon ang sa iyo.
 
 Kung may taong nasa panganib, makipag-ugnayan muna sa iyong lokal na mga serbisyong pang-emergency.

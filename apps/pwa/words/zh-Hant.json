@@ -2239,7 +2239,7 @@
   "This listing belongs to {name}, which has closed permanently.": "此刊登屬於 {name}，該事業已永久關閉。",
   "This listing belongs to {name}, which is currently paused for the season. Listings cannot be bought right now.": "此刊登屬於 {name}，該事業目前隨季節暫停營運，暫時無法購買。",
   "This listing belongs to {name}, which is winding down. Listings cannot be bought.": "此刊登屬於 {name}，該事業正在結業，無法購買。",
-  "This listing is {distance}km away, which is outside your community's {service}km service area. Are you sure you want to post it here?": "這則刊登距離你 {distance} 公里,超出你所在社群 {service} 公里的服務範圍。確定要發布在這裡嗎？",
+  "This listing is {distance}km away, which is outside your community's {service}km service area. Are you sure you want to post it here?": "這則刊登距離你 {distance} 公里，超出你所在社群 {service} 公里的服務範圍。確定要發布在這裡嗎？",
   "This listing needs {needed} 🫘 with the fee, which is more than the {allowance} available. An operator can raise the ceiling in Settings.": "此刊登含手續費需 {needed} 🫘，超出了可用的 {allowance}。管理員可在「設定」中提高上限。",
   "This means you have given as much value to your community as you have received from it.": "這代表你為社區付出的價值，與你從社區得到的價值相當。",
   "This message was deleted": "此訊息已被刪除",

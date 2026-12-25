@@ -103,9 +103,9 @@ export function usePaymentHold(): PaymentHold {
         let got: readonly unknown[] | null = null;
         try {
             const answer = await read();
-            got = Array.isArray(answer) ? answer : null;
+            if (Array.isArray(answer)) got = answer;
         } catch {
-            got = null;
+            // A throw is no answer.
         }
         done(got);
         return got;

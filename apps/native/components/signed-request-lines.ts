@@ -75,7 +75,9 @@ const PLATFORM_NO_ANSWER: readonly RegExp[] = [
 ];
 
 /** The one line for no answer: B4's (#3452), core's UNREACHABLE (names-list-flows.ts), components/ReadFailed.tsx's. */
-export const NO_ANSWER_LINE = word("Couldn't reach your community. Check your connection and try again.");
+export const NO_ANSWER_WORDS = {
+    line: word("Couldn't reach your community. Check your connection and try again."),
+} as const;
 
 /** Whether `english` is the platform's own words for a request that got no answer (PLATFORM_NO_ANSWER). */
 export function isPlatformNoAnswer(english: string): boolean {
@@ -86,7 +88,7 @@ export function isPlatformNoAnswer(english: string): boolean {
 /** One of db.ts's sentences in the member's language; a node's own words, or anything else, exactly as given. */
 export function signedRequestWords(english: string): string {
     if (Object.prototype.hasOwnProperty.call(FIXED, english)) return t(FIXED[english]);
-    if (isPlatformNoAnswer(english)) return t(NO_ANSWER_LINE);
+    if (isPlatformNoAnswer(english)) return t(NO_ANSWER_WORDS.line);
     for (const [pattern, say] of FILLED) {
         const m = pattern.exec(english);
         if (m) return say(m);

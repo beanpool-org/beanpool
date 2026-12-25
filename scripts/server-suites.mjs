@@ -522,6 +522,7 @@ export const SUITES = [
     'test-live-post-payloads',
     'test-moderation-notifications',
     'test-moderation-notices-kept',
+    'test-own-key-lookups',
     'test-member-blocks',
     'test-member-blocks-standby',
     'test-tool-store',

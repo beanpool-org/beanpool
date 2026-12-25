@@ -4,7 +4,7 @@ title: Sua região
 summary: O local aproximado que a comunidade global usa para mostrar anúncios perto de você e como alterar ou limpar.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: O local aproximado para mostrar anúncios perto de você. Altere ou limpe aqui; nunca é seu endereço exato.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## O que é sua área
@@ -19,6 +19,7 @@ Suas outras comunidades não solicitam isso. Uma comunidade cujo servidor esteja
 
 - Abra as Configurações: toque no botão de controles deslizantes no canto superior direito da tela (em telas de computador largas, na engrenagem da barra lateral esquerda).
 - Em **Configurações do app**, toque em **Sua área**. No celular, fica logo abaixo de **Localização**.
+- Você também pode chegar lá por **Pessoas** → **Comunidade** quando nenhuma área estiver definida, tocando em **Defina sua região**.
 
 A tela exibe **Cerca de 10 km ao redor de** e a cidade digitada, ou dois números se você tiver usado sua localização, ou **Não definida**. O nome da cidade é guardado apenas no celular ou no navegador onde você o digitou; por isso, em outros aparelhos você vê os dois números. Se o app não conseguir contatar a comunidade, a linha exibirá **Não foi possível verificar no momento**.
 
@@ -36,7 +37,7 @@ Quando a sua área é alterada, o celular substitui os anúncios armazenados por
 
 - Em **Sua área**, toque em **Limpar**. O botão só aparece enquanto você tiver uma área definida.
 
-Sem uma área definida, você continua usando a comunidade global normalmente. O celular guarda os 100 anúncios mais recentes de todos os lugares em vez dos anúncios próximos de você, e uma linha acima do Mercado informa: **Você está vendo os anúncios mais recentes no mundo todo. Defina sua região para ver o que está perto de você.** Toque nela para definir uma. No app web, o Mercado e o Mapa exibem os mais recentes de todos os lugares: veja "Encontrando coisas perto de você".
+Sem uma área definida, você continua usando a comunidade global normalmente. O celular guarda os 100 anúncios mais recentes de todos os lugares em vez dos anúncios próximos de você, e uma linha acima do Mercado informa: **Você está vendo os anúncios mais recentes no mundo todo. Defina sua região para ver o que está perto de você.** Toque nela para definir uma. No app web, o Mercado e o Mapa exibem os mais recentes de todos os lugares: veja "Encontrar coisas por perto".
 
 ## Quem vê o quê
 

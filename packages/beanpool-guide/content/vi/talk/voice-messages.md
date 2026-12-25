@@ -4,14 +4,14 @@ title: Tin nhắn thoại
 summary: Ghi âm một tin nhắn thay vì gõ, trong chat với một người hoặc chat nhóm được khóa. Nơi bạn gửi được, nghe, máy chủ giữ bao lâu, và điều gì vẫn riêng tư.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Giữ micro để ghi âm và thả ra để gửi. Vuốt sang trái để hủy, lên trên để khóa. Tối đa 3 phút. Máy chủ giữ 30 ngày.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Nơi bạn gửi được
 
 - **Trong chat với một người**, khi đó đã là chat bình thường: không phải khi tin nhắn đầu tiên của bạn vẫn là một yêu cầu tin nhắn.
 - **Trong chat của một nhóm**, nơi chat được khóa đầu cuối.
-- Trên điện thoại, và trên ứng dụng web ở Chrome, Edge và Safari.
+- Trên điện thoại, và trên ứng dụng web ở bất kỳ trình duyệt nào cho phép trang dùng micro (Chrome, Edge, Safari, Firefox, Brave).
 
 Không gửi được tin nhắn thoại trong chat sự kiện hoặc chat doanh nghiệp (máy chủ của cộng đồng đọc được các chat đó), trong một yêu cầu tin nhắn, trong diễn đàn, hoặc trong chat với người ở cộng đồng khác. Micro chỉ hiện ở nơi máy chủ của cộng đồng bạn nhận tin nhắn thoại: máy chủ cũ hơn thì không nhận, và khi đó không có micro. Nếu điều đó thay đổi lúc bạn đang ghi âm, bản ghi được giữ lại và khung nhập hiện "Cộng đồng này chưa nhận tin nhắn thoại. Chưa có gì được gửi đi."
 
@@ -36,7 +36,8 @@ Chuyển sang ứng dụng khác sẽ dừng bản ghi và giữ lại để b�
 
 Nhấp micro để bắt đầu, và dừng khi xong. Rồi nghe lại, xóa, hoặc gửi. Lần nhấp đầu tiên xin trình duyệt cho phép trang dùng micro. Nếu trình duyệt từ chối, ứng dụng web hiện "Micro đang tắt đối với trang này. Hãy cho phép trong cài đặt trang của trình duyệt, rồi thử lại." Ngắn hơn một giây thì không gửi gì: "Quá ngắn để gửi. Hãy ghi âm ít nhất một giây."
 
-- **Firefox** phát được tin nhắn thoại nhưng không ghi âm được. Thay vào đó ứng dụng web hiện "Trình duyệt này không ghi âm được tin nhắn thoại. Chrome, Edge, Safari và ứng dụng trên điện thoại thì được."
+- **Firefox, và Brave trên Android,** ghi âm bằng trình ghi âm riêng của ứng dụng web, tạo ra cùng loại tệp như trên điện thoại. Trình ghi âm này được tải từ máy chủ của cộng đồng bạn vào lần đầu tiên bạn nhấp micro ở đó, và không bao giờ trước đó. Nếu nó không tải được, ứng dụng web hiện "Trình ghi âm không tải được trên trình duyệt này. Chưa ghi âm gì cả. Bạn vẫn có thể nhập tin nhắn."
+- **Trình duyệt hoàn toàn không ghi âm được** hiện "Trình duyệt này không ghi âm được tin nhắn thoại. Ứng dụng trên điện thoại thì được." ở chỗ của micro.
 - **Trang của một cộng đồng mở qua http thường**, như trên mạng gia đình, cũng không ghi âm được: "Không ghi âm được tin nhắn thoại ở địa chỉ này. Ứng dụng trên điện thoại thì được."
 
 ## Nghe

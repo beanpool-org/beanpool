@@ -4,7 +4,7 @@ title: Người ở cộng đồng khác
 summary: Nhắn tin cho một người thuộc cộng đồng khác. Thẻ địa chỉ của bạn, các công tắc cho phép người khác liên lạc với bạn, tìm một người theo đúng tên của họ, và mỗi cộng đồng lưu giữ những gì.
 related: messages, contacts, blocking, privacy, communities
 help: Cho xem thẻ địa chỉ của bạn, hoặc tìm một người theo đúng tên nếu họ đã đồng ý. Tin nhắn đầu tiên của họ là một yêu cầu: bạn chọn có chấp nhận hay không.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## Đó là gì
@@ -30,7 +30,9 @@ Sau đó, một người ở cộng đồng khác gõ đúng tên của bạn, n
 
 ## Viết cho một người
 
-Trong **Chat**, mở **Tin nhắn mới** (nút hình cây bút; trong ứng dụng web là **✉️ Tin nhắn trực tiếp mới**), rồi **Một người ở cộng đồng khác**.
+Nếu họ có trong danh bạ của bạn, bạn không cần thẻ: trong **Danh bạ**, nhấn **Nhắn tin** bên cạnh tên họ. Cuộc trò chuyện bạn đang có với họ sẽ mở ra, hoặc, nếu hai bạn không chung cộng đồng nào, một cuộc trò chuyện mới giữa hai cộng đồng. Bên dưới tin nhắn đầu tiên của bạn có dòng **Họ sẽ thấy tin này nếu họ nhận tin nhắn từ các cộng đồng khác.**
+
+Nếu không, trong **Chat**, mở **Tin nhắn mới** (nút hình cây bút; trong ứng dụng web là **✉️ Tin nhắn trực tiếp mới**), rồi **Một người ở cộng đồng khác**.
 
 - **Thẻ của họ:** nhấn **Quét thẻ** và hướng camera vào mã QR trên thẻ của họ, hoặc dán liên kết họ gửi cho bạn vào ô **Dán liên kết thẻ**, rồi nhấn **Đọc thẻ**. Trong ứng dụng web, **Quét thẻ** chỉ hiện ở nơi trình duyệt đọc được mã QR.
 - **Tên của họ:** dưới **Một người ở cộng đồng khác**, nhập **Địa chỉ cộng đồng của họ**, rồi **Tên chính xác của họ**, và nhấn **Tìm**. Chỉ những người đã đồng ý mới có thể được tìm thấy.

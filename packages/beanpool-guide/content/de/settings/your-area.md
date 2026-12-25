@@ -4,12 +4,12 @@ title: Deine Gegend
 summary: Der ungefähre Ort, den die globale Community für Einträge in deiner Nähe nutzt, und wie du ihn änderst oder löschst.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: Der ungefähre Ort für Einträge in deiner Nähe. Hier ändern oder löschen; es ist nie deine genaue Adresse.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## Was deine Gegend ist
 
-In der globalen Gemeinschaft ist deine Gegend ungefähr dort, wo du dich befindest: ein Umkreis von etwa 10 km um eine Stadt oder einen Ort, niemals dein genauer Standort. Die globale Gemeinschaft nutzt dies, um dir Angebote in deiner Nähe anzuzeigen: die nächsten 500 Einträge im Umkreis von 250 km. Der Markt listet sie dann mit den neuesten zuerst, jeden mit seiner Entfernung. Siehe „Mehrere Communitys“.
+In der globalen Gemeinschaft ist deine Gegend ungefähr dort, wo du dich befindest: ein Umkreis von etwa 10 km um eine Stadt oder einen Ort, niemals dein genauer Standort. Die globale Gemeinschaft nutzt sie, um dir zu zeigen, was in deiner Nähe angeboten wird: die nächsten 500 Einträge im Umkreis von 250 km. Der Markt listet sie dann mit den neuesten zuerst, jeden mit seiner Entfernung. Siehe „Mehrere Communitys“.
 
 Du gibst sie beim Beitritt unter **Ungefähr wo bist du?** an, was du mit **Jetzt überspringen** überspringen kannst. Du kannst sie jederzeit ändern oder löschen. Sie gehört zu deinem Konto in der globalen Gemeinschaft, daher nutzen dein Telefon und die Web-App dieselbe Angabe.
 
@@ -19,6 +19,7 @@ Deine anderen Communitys fragen nicht danach. Eine Community, deren Server so ei
 
 - Öffne die Einstellungen: Tippe oben rechts auf dem Bildschirm auf die Schieberegler-Schaltfläche (auf einem breiten Computerbildschirm auf das Zahnrad in der linken Seitenleiste).
 - Tippe unter **App-Einstellungen** auf **Deine Gegend**. Auf dem Telefon befindet sich dies direkt unter **Standort**.
+- Du erreichst sie auch über **Personen** → **Community**, wenn keine Gegend festgelegt ist, indem du auf **Lege deinen Bereich fest** tippst.
 
 Dort steht **Etwa 10 km rund um** und der von dir eingegebene Ort oder zwei Zahlen, wenn du deinen Standort verwendet hast, oder **Nicht festgelegt**. Der Ortsname wird nur auf dem Telefon oder in dem Browser gespeichert, in dem du ihn eingegeben hast, sodass du andernorts die beiden Zahlen siehst. Wenn die App die Community nicht erreichen kann, steht in der Zeile **Konnte gerade nicht geprüft werden**.
 

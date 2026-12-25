@@ -4,12 +4,12 @@ title: Tu zona
 summary: La zona aproximada que usa la comunidad global para mostrarte publicaciones cercanas y cómo cambiarla o borrarla.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: La zona aproximada para mostrarte publicaciones cercanas. Cámbiala o bórrala aquí; nunca es tu dirección exacta.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## Qué es tu zona
 
-En la comunidad global, tu zona es aproximadamente dónde te encuentras: a unos 10 km alrededor de una localidad o un punto, nunca tu lugar exacto. La comunidad global la utiliza para mostrarte lo que se ofrece cerca de ti: los 500 anuncios más cercanos en un radio de 250 km de ella. El Mercado los lista después de lo más reciente a lo más antiguo, cada uno con la distancia a la que está. Consulta «Más de una comunidad».
+En la comunidad global, tu zona es aproximadamente dónde te encuentras: a unos 10 km alrededor de una localidad o un punto, nunca tu lugar exacto. La comunidad global la utiliza para mostrarte lo que se ofrece cerca de ti: los 500 anuncios más cercanos en un radio de 250 km de ella. Después, el Mercado los lista de lo más reciente a lo más antiguo, cada uno con la distancia a la que está. Consulta «Más de una comunidad».
 
 La defines al unirte, en **¿Más o menos dónde estás?**, paso que puedes omitir con **Omitir por ahora**. Puedes cambiarla o borrarla en cualquier momento. Pertenece a tu cuenta en la comunidad global, por lo que tu teléfono y la aplicación web usan la misma.
 
@@ -19,6 +19,7 @@ Tus otras comunidades no te la piden. Una cuyo servidor esté configurado para f
 
 - Abre Ajustes: toca el botón de controles deslizantes en la esquina superior derecha de la pantalla (en una pantalla de computadora ancha, el engranaje en la barra lateral izquierda).
 - En **AJUSTES DE LA APP**, toca **Tu zona**. En el teléfono está justo debajo de **Ubicación**.
+- También puedes llegar desde **Personas** → **Comunidad** cuando no hay ninguna zona definida, tocando **Define tu zona**.
 
 Dice **Unos 10 km alrededor de** y la localidad que escribiste, o dos números si usaste tu ubicación, o **Sin definir**. El nombre de la localidad solo se conserva en el teléfono o en el navegador donde lo escribiste, por lo que en otros lugares ves los dos números. Si la aplicación no puede conectarse con la comunidad, la fila dice **No se pudo comprobar en este momento**.
 

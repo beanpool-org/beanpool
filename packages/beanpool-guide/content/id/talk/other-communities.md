@@ -4,7 +4,7 @@ title: Orang dari komunitas lain
 summary: Kirim pesan ke seseorang yang menjadi anggota komunitas lain. Kartu alamatmu, sakelar yang membuat orang bisa menghubungimu, menemukan seseorang lewat nama persisnya, dan apa yang disimpan tiap komunitas.
 related: messages, contacts, blocking, privacy, communities
 help: Tunjukkan kartu alamatmu, atau cari orang lewat nama persisnya jika mereka setuju. Pesan pertamanya berupa permintaan: kamu memilih menerimanya atau tidak.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## Apa itu
@@ -30,7 +30,9 @@ Setelah itu, seseorang di komunitas lain yang mengetik nama persismu, seperti ya
 
 ## Menulis kepada seseorang
 
-Di **Obrolan**, buka **Pesan Baru** (tombol pensil; di aplikasi web **✉️ DM Baru**), lalu **Seseorang di komunitas lain**.
+Jika mereka ada di kontakmu, kamu tidak memerlukan kartu: di **Kontak**, ketuk **Pesan** di samping nama mereka. Obrolan yang sudah kamu miliki dengan mereka akan terbuka, atau, jika kalian tidak berada di komunitas yang sama, obrolan baru lintas komunitas. Di bawah pesan pertamamu tertulis **Mereka akan melihat ini jika mereka menerima pesan dari komunitas lain.**
+
+Jika tidak, di **Obrolan**, buka **Pesan Baru** (tombol pensil; di aplikasi web **✉️ DM Baru**), lalu **Seseorang di komunitas lain**.
 
 - **Kartu mereka:** ketuk **Pindai kartu** dan arahkan kamera ke kode QR di kartu mereka, atau tempel tautan yang mereka kirim di bawah **Tempel tautan kartu**, lalu ketuk **Baca kartunya**. Di aplikasi web, **Pindai kartu** hanya muncul jika browser bisa membaca kode QR.
 - **Nama mereka:** di bawah **Seseorang di komunitas lain**, isi **Alamat komunitasnya**, lalu **Nama persisnya**, dan ketuk **Cari**. Hanya orang yang sudah setuju yang bisa ditemukan.

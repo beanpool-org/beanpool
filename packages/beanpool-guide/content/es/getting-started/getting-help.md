@@ -3,7 +3,7 @@ slug: getting-help
 title: Obtener ayuda
 summary: A dónde acudir si tienes dudas y a quién preguntar.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: c2f55bbef94860d8
+source-hash: 2a475cab42cf4dfd
 ---
 
 ## Consultar en la app
@@ -20,7 +20,7 @@ source-hash: c2f55bbef94860d8
 - **Sin comunidad todavía:** únete a la comunidad global y pregunta allí: personas de todas partes y una forma de encontrar una comunidad cerca de ti. En un teléfono, beanpool.org/global abre la app BeanPool directamente en su entrada, o tu tienda de aplicaciones primero si no tienes la app. Consulta "Unirse a BeanPool".
 - **Sobre la app en sí:** visita beanpool.org. Puedes abrirla desde **Ajustes**, bajo **BeanPool**.
 - **Gestionar una comunidad tú mismo:** los propietarios y administradores que gestionan el servidor de una comunidad tienen su propio manual en los Ajustes de ese servidor: inicia sesión y presiona **Manual: running your community** en la barra lateral.
-- **Ingresar a Ajustes:** los propietarios y administradores ven **Administración de la comunidad** en los **Ajustes** de la app del teléfono. **Administrar** y el nombre de tu comunidad abre sus Ajustes en el teléfono. Un moderador ve **Moderación de la comunidad**, con **Moderar** y el nombre de la comunidad, lo cual abre los reportes. En una computadora, abre Ajustes en un navegador web y elige **Iniciar sesión con tu teléfono**, luego en la app toca **Administrar esta comunidad desde una computadora** (un moderador ve **Moderar esta comunidad desde una computadora**; apps más antiguas: **Sign in on a computer**) y escanea el código. Verifica que el código de 6 caracteres en el teléfono coincida con el de la computadora antes de tocar **Iniciar sesión**. Si el teléfono muestra luego dos dígitos, escríbelos en la computadora en menos de 30 segundos.
+- **Ingresar a Ajustes:** los propietarios y administradores ven **Administración de la comunidad** en los **Ajustes** de la app del teléfono. **Administrar** y el nombre de tu comunidad abre sus Ajustes en el teléfono. Un moderador ve **Moderación de la comunidad**, con **Moderar** y el nombre de la comunidad, lo cual abre los reportes. En una computadora, abre Ajustes en un navegador web y elige **Iniciar sesión con tu teléfono**, luego en la app toca **Administrar esta comunidad desde una computadora** (un moderador ve **Moderar esta comunidad desde una computadora**; apps más antiguas: **Sign in on a computer**) y escanea el código. Verifica que el código de 6 caracteres en el teléfono coincida con el de la computadora antes de tocar **Iniciar sesión**. Luego el teléfono muestra 6 dígitos: escríbelos en la computadora en menos de 30 segundos. Tienes un solo intento: un código incorrecto lo termina, y la computadora muestra un código nuevo para escanear. Eso es para gestionar el servidor de una comunidad. Para usar BeanPool en una computadora, abre la dirección de tu comunidad en un navegador: consulta "BeanPool en el navegador".
 
 ## Cuando algo no está bien
 

@@ -3,7 +3,7 @@ slug: keepers
 title: Verwalter
 summary: Die Personen, die einen Betrieb führen und dafür einstehen. Wie man beitritt, widerspricht und zurücktritt.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: 7db6021826d24667
+source-hash: da08d42d0c24207b
 ---
 
 ## Was ein Verwalter tut
@@ -28,6 +28,8 @@ Nur du siehst, wie viel Vertrauen dir noch zur Unterstützung zur Verfügung ste
 
 ## Für Verwalter
 
+Auf dem Smartphone findest du all das oben auf der Seite des Betriebs unter **Verwalten**. In der Web-App steht es direkt auf der Seite.
+
 - Mit **Genehmigen** oder **Ablehnen** bearbeitest du Anfragen unter **Offene Anfragen als Verwalter** (**Beitrittsanfragen als Verwalter** in der Web-App). Jede Anfrage zeigt die Zusage und gibt an, ob der Status der Person sie abdeckt. Wenn nicht, wird die Annahme verweigert, bis dies der Fall ist.
 - Unter **Wartende Änderungen bei Verwaltern** werden anstehende Änderungen mit ihrer Einspruchsfrist angezeigt. Tippe auf **Einspruch einlegen**, um eine Änderung zu stoppen. **Einspruch einlegen wirkt beim ersten Antippen, ohne zweite Rückfrage.** Ein einziger Einspruch bricht die Änderung ab.
 - Die Leitung kann einen Verwalter mit **Entfernen** und dessen Namen entfernen. Andere Verwalter können auf die gleiche Weise Einspruch einlegen.
@@ -35,14 +37,14 @@ Nur du siehst, wie viel Vertrauen dir noch zur Unterstützung zur Verfügung ste
 
 ## Zurücktreten
 
-Tippe auf **Als Verwalter zurücktreten** und bestätige dann (**Zurücktreten** auf dem Smartphone, **OK** in der Web-App).
+Tippe auf **Als Verwalter zurücktreten** (auf dem Smartphone unter **Verwalten**) und bestätige dann (**Zurücktreten** auf dem Smartphone, **OK** in der Web-App).
 
 - Der einzige Verwalter kann nicht zurücktreten. Er kann stattdessen den Betrieb abwickeln.
 - Befindet sich der Betrieb im Minus und benötigt deine Absicherung, um dies zu decken, teilt die App mit, dass du noch nicht zurücktreten kannst (auf dem Smartphone: **Noch nicht**).
 
 ## Abstimmungen unter den Verwaltern
 
-Wenn ein Betrieb zwei oder mehr Verwalter hat, kann jeder Verwalter eine Abstimmung unter ihnen eröffnen. Öffne den Betrieb: Seine Abstimmungen stehen unter **Entscheidungen**, und nur seine Verwalter können sie sehen. Tippe auf **Abstimmung vorschlagen** und wähle, was geschehen soll:
+Wenn ein Betrieb 2 oder mehr Verwalter hat, kann jeder Verwalter eine Abstimmung unter ihnen eröffnen. Öffne den Betrieb (auf dem Smartphone tippe dann auf **Verwalten**): Seine Abstimmungen stehen unter **Entscheidungen**, und nur seine Verwalter können sie sehen. Tippe auf **Abstimmung vorschlagen** und wähle, was geschehen soll:
 
 - **Bohnen auszahlen** aus dem eigenen Konto des Betriebs an einen von dir ausgewählten Verwalter. Es kann niemals mehr ausgezahlt werden, als der Betrieb hält, und niemals aus seinem Kreditrahmen. Du kannst dir selbst keine Auszahlung vorschlagen. Die Auszahlung an einen Verwalter gilt als Vergütung und darf daher nur aus erwirtschafteten Mitteln des Betriebs stammen. Die übliche Handelsgebühr von 1,5 % wird vom Betrag abgezogen und geht an das Gemeingut; das Formular zeigt beide Beträge an, bevor du es abschickst.
 - **Verwalter entfernen.** Der Hauptverwalter wird auf diesem Weg nicht entfernt: Er wird ersetzt.
@@ -52,10 +54,10 @@ Jeder, der bei Eröffnung der Abstimmung Verwalter war, kann mit **Ja** oder **N
 
 Solange eine Abstimmung offen ist, sehen alle, wie viele bereits abgestimmt haben, nicht wie. Ja und Nein werden erst nach Abschluss angezeigt. Niemand sieht, wer wie abgestimmt hat. In einer sehr kleinen Gruppe kann das Ergebnis zusammen mit der Information, wer abgestimmt hat, dies jedoch offenbaren: Wenn drei Verwalter abstimmen und das Ergebnis 3:0 lautet, weiß jeder, wie alle gestimmt haben.
 
-Jeder an der Abstimmung beteiligte Verwalter außer der vorschlagenden Person erhält bei der Eröffnung eine Benachrichtigung, es sei denn, er hat den Chat des Betriebs stummgeschaltet oder Chat-Benachrichtigungen deaktiviert. Sie nennt niemanden namentlich: Sie besagt, dass eine Abstimmung in einer deiner Gruppen eröffnet wurde, und die App zeigt den Rest. Auf der Startseite wird eine offene Abstimmung, an der du noch nicht teilgenommen hast, unter **Braucht dich** angezeigt und öffnet den Betrieb.
+Jeder an der Abstimmung beteiligte Verwalter außer der vorschlagenden Person erhält bei der Eröffnung eine Benachrichtigung, es sei denn, der Chat des Betriebs wurde stummgeschaltet oder Chat-Benachrichtigungen wurden deaktiviert. Sie nennt niemanden namentlich: Sie besagt, dass eine Abstimmung in einer deiner Gruppen eröffnet wurde, und die App zeigt den Rest. Auf der Startseite wird eine offene Abstimmung, an der du noch nicht teilgenommen hast, unter **Braucht dich** angezeigt und öffnet den Bereich **Verwalten** des Betriebs, wo seine Abstimmungen stehen.
 
 Ein Verwalter, der während einer Abstimmung zurücktritt, verlässt diese, und seine Stimme entfällt. Ein Verwalter, der während einer Abstimmung entfernt wird, behält seine abgegebene Stimme. Wenn der Betrieb mit der Abwicklung beginnt, enden seine offenen Abstimmungen ohne Wirkung.
 
 ## Wenn die Leitung inaktiv wird
 
-Ist der Hauptverwalter über längere Zeit nicht aktiv gewesen, sehen die anderen Verwalter **Aktiven Verwalter als Leitung vorschlagen** und können mit **Ja** oder **Nein** abstimmen. Wähle in der Web-App einen aktiven Verwalter aus der Liste und tippe dann auf **Leitung vorschlagen** (bei einem Projekt heißt es **Leitung vorschlagen**). Stimmen zu Verwaltern können nicht mehr geändert werden.
+Ist der Hauptverwalter über längere Zeit nicht aktiv gewesen, sehen die anderen Verwalter **Aktiven Verwalter als Leitung vorschlagen** (auf dem Smartphone unter **Verwalten**) und können mit **Ja** oder **Nein** abstimmen. Wähle in der Web-App einen aktiven Verwalter aus der Liste und tippe dann auf **Leitung vorschlagen** (bei einem Projekt heißt es ebenfalls **Leitung vorschlagen**). Stimmen zu Verwaltern können nicht mehr geändert werden.

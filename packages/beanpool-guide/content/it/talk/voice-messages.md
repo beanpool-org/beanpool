@@ -4,14 +4,14 @@ title: Messaggi vocali
 summary: Registra un messaggio invece di scriverlo, in una chat con una persona o nella chat protetta di un gruppo. Dove puoi inviarlo, come ascoltarlo, per quanto tempo lo conserva il server e che cosa resta privato.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Tieni premuto il microfono per registrare e rilascia per inviare. Scorri a sinistra per annullare, in alto per bloccare. Fino a 3 minuti. Resta 30 giorni.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Dove puoi inviarlo
 
 - **In una chat con una persona**, quando è una chat normale: non finché il tuo primo messaggio è ancora una richiesta di messaggio.
 - **Nella chat di un gruppo**, dove è protetta da un capo all'altro.
-- Sul telefono, e nell'app web con Chrome, Edge e Safari.
+- Sul telefono, e nell'app web in qualsiasi browser che consenta al sito di usare un microfono (Chrome, Edge, Safari, Firefox, Brave).
 
 Non si possono inviare messaggi vocali nelle chat degli eventi o delle imprese (il server della comunità può leggerle), in una richiesta di messaggio, nel forum, né in una chat con qualcuno di un'altra comunità. Il microfono compare solo dove il server della tua comunità accetta i messaggi vocali: un server più vecchio non li accetta, e allora non c'è il microfono. Se questo cambia mentre registri, la registrazione viene conservata e la casella dice "Questa comunità non accetta ancora messaggi vocali. Non è stato inviato nulla."
 
@@ -36,7 +36,8 @@ Passare a un'altra app interrompe una registrazione e la conserva perché tu la 
 
 Clicca il microfono per iniziare e ferma quando hai finito. Poi riascolta, elimina o invia. Il primo clic chiede al browser di lasciare usare il microfono al sito. Se il browser rifiuta, l'app web dice "Il microfono è disattivato per questo sito. Consentilo nelle impostazioni del sito del browser, poi riprova." Meno di un secondo non invia nulla: "Troppo breve per essere inviato. Registra per almeno un secondo."
 
-- **Firefox** può riprodurre i messaggi vocali ma non registrarli. Al suo posto l'app web dice "Questo browser non può registrare messaggi vocali. Chrome, Edge, Safari e l’app del telefono sì."
+- **Firefox, e Brave su Android,** registrano tramite il registratore proprio dell'app web, che crea lo stesso tipo di file del telefono. Viene scaricato dal server della tua comunità la prima volta che clicchi il microfono lì, e mai prima. Se non si carica, l'app web dice "Il registratore vocale non si è caricato in questo browser. Non è stato registrato nulla. Puoi comunque scrivere un messaggio."
+- **Un browser che non può registrare affatto** mostra "Questo browser non può registrare messaggi vocali. L’app del telefono sì." al posto del microfono.
 - **La pagina di una comunità aperta con http semplice**, come su una rete domestica, non può registrare nemmeno lei: "A questo indirizzo non si possono registrare messaggi vocali. L’app del telefono sì."
 
 ## Ascoltare

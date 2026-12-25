@@ -2221,7 +2221,7 @@
   "Offer": "提供",
   "Need": "需求",
   "A community answered your request to join.": "有社群回覆了你的加入申請。",
-  "After reading '{title}', which {sharer} shared outside.": "在閱讀了 {sharer} 分享到外部的「{title}」之後。",
+  "After reading '{title}', which {sharer} shared outside.": "閱讀了 {sharer} 分享到外部的「{title}」之後。",
   "Notifications": "通知",
   "Notifications: {n} new|Notifications: {n} new": {
     "other": "通知：{n} 則新通知"

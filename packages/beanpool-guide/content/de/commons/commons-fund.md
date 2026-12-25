@@ -3,7 +3,7 @@ slug: commons-fund
 title: Das Gemeingut
 summary: Die geteilten Bohnen deiner Community: woher sie kommen und wie sie verwendet werden.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 8c87826df2ea323a
+source-hash: 416fee7816ac0759
 ---
 
 ## Was es ist
@@ -14,7 +14,7 @@ Bohnen fließen hinein durch:
 
 - die Marktgebühr von 1,5 % auf jeden abgeschlossenen Handel;
 - die Umlaufgebühr auf hohe Guthaben. Siehe „Die Umlaufgebühr“.
-- Mitglieder, die selbst einzahlen, über **An das Gemeingut zahlen** im **Buch**. Ein Mitglied, das Schulden an das Gemeingut zurückzahlt, gibt den vom Admin mitgeteilten Rückzahlungscode ein, und die Zahlung wird sofort mit den Schulden verrechnet.
+- Mitglieder, die selbst einzahlen, über **An das Gemeingut zahlen** im Tab **Wallet** im **Buch**. Ein Mitglied, das Schulden an das Gemeingut zurückzahlt, gibt den Rückzahlungscode ein, den ein Admin mitgeteilt hat, und die Zahlung wird sofort mit den Schulden verrechnet.
 
 ## Wie du es siehst
 

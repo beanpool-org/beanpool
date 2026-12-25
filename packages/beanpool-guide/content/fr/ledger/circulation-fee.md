@@ -3,16 +3,16 @@ slug: circulation-fee
 title: Frais de circulation
 summary: Une petite contribution mensuelle sur les soldes élevés pour faire circuler les haricots. Les 200 premiers sont exemptés.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: ca0e05542371d98d
+source-hash: f4415523bd1ca68b
 ---
 
 ## Pourquoi
 
-Les haricots sont faits pour être utilisés, pas pour être accumulés. De faibles frais sur les soldes élevés permettent de les maintenir en circulation dans la communauté. Ils vont aux Communs, au bénéfice de tous.
+Les haricots sont faits pour être utilisés, pas pour être accumulés. De petits frais sur les soldes élevés les maintiennent en circulation dans la communauté. Ils vont aux Communs, au bénéfice de tous.
 
 ## Combien
 
-Seuls les haricots que vous **détenez** au-delà de 200 sont mis à contribution. Chaque tranche de votre solde applique son propre taux, par mois :
+Seuls les haricots que vous **détenez** au-delà de 200 paient. Chaque tranche de votre solde paie son propre taux, par mois :
 
 - les 200 premiers : rien ;
 - de 200 à 500 : 1 % ;
@@ -26,12 +26,12 @@ Par exemple, détenir 600 haricots pendant un mois coûte environ 4,5 haricots :
 
 ## Quand
 
-Les frais s'accumulent jour après jour et sont prélevés par petites fractions dès que votre compte est utilisé. Vous ne perdez pas une somme forfaitaire en un seul jour.
+Les frais s'accumulent jour après jour et sont prélevés par petites fractions, à la prochaine utilisation de votre compte. Vous ne perdez pas une grosse somme d'un seul coup.
 
 ## Les consulter
 
 Sur le **Registre**, la carte en haut marque **+200** sur sa barre : **début des frais mensuels**. Quand vous détenez plus de 200, la carte le dit, par exemple « 400 de vos haricots sont au-dessus de 200. De petits frais mensuels sur ceux-ci vont aux Communs : environ 4,50 ce mois-ci. » Touchez la carte pour **Vos haricots et votre ligne de crédit** : sa partie **Les deux frais** donne chaque taux.
 
-Sur le **Registre**, dans **Portefeuille**, l'encadré **Circulation communautaire** indique approximativement ce que vous paierez ce mois-ci. Il ne s'affiche que lorsque vous détenez des haricots. Au-delà de 1 000 haricots, il devient orange. Sur le téléphone, il vous suggère également d'en dépenser une partie, et vous pouvez le toucher pour ouvrir **Circulation du système**, qui explique ces frais.
+Dans **Portefeuille**, l'encadré **Circulation communautaire** indique approximativement ce que vous paierez ce mois-ci. Il ne s'affiche que lorsque vous détenez des haricots. Au-delà de 1 000 haricots, il devient orange. Sur le téléphone, il vous suggère également d'en dépenser une partie, et vous pouvez le toucher pour ouvrir **Circulation du système**, qui explique ces frais.
 
 Le Mode vacances ne suspend pas ces frais.

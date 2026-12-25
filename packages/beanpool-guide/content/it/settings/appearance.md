@@ -1,21 +1,24 @@
 ---
 slug: appearance
-title: Chiaro e scuro
-summary: L'app per telefono si avvia in tema chiaro, l'app web in tema scuro. Modifica l'aspetto o segui il dispositivo.
+title: Classico, Chiaro e Scuro
+summary: Scegli l'aspetto di BeanPool sul telefono o nel browser. Parte in Classico. Cambialo o segui il dispositivo.
 related: privacy, notifications, the-bean, web-app
-help: Imposta l'app su tema chiaro o scuro, oppure segui il tuo telefono.
-source-hash: 29148b517fb8ae87
+help: Scegli Classico, Chiaro o Scuro, oppure segui il telefono.
+source-hash: 815f06f0818326f4
 ---
 
 ## Come scegliere
 
 - Apri **Impostazioni**. Sotto **Impostazioni app**, trova **Aspetto**.
-- Scegli un'opzione:
-- **Come il telefono** (**Come il dispositivo** nell'app web): l'app è scura quando il tuo telefono o computer è impostato su scuro, e chiara quando è su chiaro.
-- **Chiaro:** sempre chiaro. È così che si avvia l'app per telefono.
-- **Scuro:** sempre scuro. È così che si avvia l'app web.
+- Toccane uno. Cambia subito; non c'è un pulsante Salva. Quello che hai scelto ha un segno di spunta e un bordo più marcato.
+- **Come il telefono** (**Come il dispositivo** nell'app web): **Chiaro** quando il tuo telefono o computer è impostato su chiaro, e **Classico** quando è impostato su scuro. Segue il dispositivo, anche mentre l'app è aperta.
+- **Classico:** scuro, con verde oliva. È così che BeanPool si avvia, sul telefono e nell'app web.
+- **Chiaro:** sempre chiaro, tenue e caldo.
+- **Scuro:** sempre scuro, antracite e blu.
 
-C'è una serie di colori per il tema chiaro e una per il tema scuro.
+La tua scelta viene conservata su quel telefono o in quel browser, ed è la stessa in ogni comunità di cui fai parte. Non viene inviata al server della tua comunità, e nessun proprietario o amministratore può cambiarla per te. Un telefono o un browser che ha già una scelta la mantiene. L'app per telefono prima si avviava in Chiaro, quindi se la tua è chiara e preferisci Classico, tocca **Classico**.
+
+Qualunque cosa tu scelga, i colori mantengono il loro significato: verde per il denaro, rosso per il pericolo, arancione per una Richiesta.
 
 Sempre sotto **Impostazioni app**, **Motivo di sfondo** inserisce dei disegni sullo sfondo dell'app. Disattivalo per avere uno sfondo a tinta unita. È attivo per impostazione iniziale ed è memorizzato su ciascun dispositivo.
 

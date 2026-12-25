@@ -3,7 +3,7 @@ slug: the-top-bar
 title: Barra superior
 summary: O feijão, os pequenos ícones que avisam quando algo precisa de você e os botões no canto superior direito.
 related: home, the-bean, communities, my-deals, decisions, messages, notifications
-source-hash: f384da792affb84e
+source-hash: 1ee73b439768b273
 ---
 
 ## O que há nela
@@ -14,14 +14,20 @@ No celular, a barra na parte superior da tela é a mesma em todas as abas. Da es
 - **Os ícones de "precisa de você":** aparecem apenas enquanto algo estiver esperando por você.
 - **O ícone ?, o ícone de convite, Configurações e sua foto.**
 
-Em um navegador web, a barra superior é mais simples. Ela tem o status da conexão à esquerda, o nome da página e seu perfil, o **?** e as Configurações à direita. Não há a aba do feijão, nem ícones de "precisa de você", nem ícone de convite: **Convites** fica em **Pessoas**. As abas ficam na parte inferior ou na lateral esquerda em uma tela ampla.
+Em um navegador web, a barra superior é mais simples. Ela tem o status da conexão à esquerda, o nome da página e seu perfil, o **?** e as Configurações à direita. Não há a aba do feijão nem ícone de convite: **Convites** fica em **Pessoas**. As abas ficam na parte inferior ou na lateral esquerda em uma tela ampla.
+
+O app web também tem os ícones de "precisa de você", onde houver espaço para eles:
+
+- **Em um celular:** na barra superior, entre o nome da página e seu perfil. O nome da página sempre vem primeiro. Onde não houver espaço para todos os ícones, os últimos se recolhem em **•••**. Onde houver espaço para menos de um ícone, um número pequeno mostra quantas coisas precisam de você. Onde não houver espaço nenhum, eles não aparecem. Toque em **•••** ou no número para ver todos.
+- **Na aba Mapa em um celular:** eles não aparecem, para nunca cobrirem o **BeanPool** no topo.
+- **Em uma tela ampla:** na parte de baixo da barra lateral, acima do status da conexão, do **?** e das Configurações.
 
 ## O feijão
 
 Toque no feijão no canto superior esquerdo para abrir a aba do **BeanPool**. Ela mostra:
 
 - **Sua comunidade:** o nome dela no topo e se ela pode ser alcançada agora.
-- **SUAS COMUNIDADES:** toque em uma para alternar para ela, ou toque em **Adicionar uma comunidade**. A **Comunidade global** é sempre uma delas: sua segunda linha diz se você pode entrar nela.
+- **Suas comunidades:** toque em uma para alternar para ela, ou toque em **Adicionar uma comunidade**. Um número pequeno ao lado de uma delas mostra quantas mensagens não lidas esperam ali, até onde seu celular sabe. A **Comunidade global** é sempre uma delas: sua segunda linha diz se você pode entrar nela.
 - **Buscar no guia**, depois **Guias** (como o BeanPool funciona, as regras, perguntas frequentes), **Como usar o app** (este guia, seção por seção) e **O projeto BeanPool**, com novidades.
 - **beanpool.org:** o site público, com **Compartilhar** para enviar a um amigo.
 
@@ -37,11 +43,12 @@ Uma única verificação lenta não torna o ponto vermelho. Ele só fica vermelh
 
 Entre o feijão e os botões à direita, pequenos ícones aparecem apenas enquanto algo precisa de você. Cada um representa um tipo de ação pendente. Toque nele para ir direto até lá.
 
-- **Um aperto de mãos:** um acordo aguarda você. Alguém espera que você aceite uma solicitação, ou um acordo do qual você participa ainda não foi concluído. Se houver apenas um, o toque abre esse acordo. Se houver mais, abre **Meus acordos**.
+- **Um aperto de mãos:** um acordo aguarda você. Alguém pediu seu anúncio e espera a sua resposta, ou seus feijões estão retidos em custódia esperando que você os libere. Ele não aparece quando é você quem está esperando a outra pessoa. Se houver apenas um, o toque abre esse acordo. Se houver mais, abre **Seus acordos**.
 - **Uma urna eleitoral:** uma votação na qual você ainda não votou. O toque abre **Bens comuns**, em **Decidir**. Se a primeira votação for em um grupo ou uma votação de custódios em um empreendimento, o toque abre esse grupo ou empreendimento. Uma votação na qual você ainda não pode votar não conta aqui, por exemplo, uma que exige concluir uma troca primeiro.
+- **Um envelope:** há um convite para você entrar em um grupo. Se houver um convite, o toque o abre: o que é o grupo, quem convidou você e **Entrar no grupo**. Se houver mais, abre **Bens comuns**, em **Grupos**, onde cada um tem a marca **CONVITE**. Ele some quando você entra, recusa, ou o coordenador retira o convite. Um convite para um grupo que os membros fecharam não conta, e nenhum conta enquanto sua conta estiver suspensa.
 - **Um balão de fala:** uma mensagem não lida de uma pessoa. Se for de uma única pessoa, o toque abre essa conversa. Se for de várias pessoas, abre **Bate-papo**, em **Mensagens**, mostrando apenas as não lidas.
 - **Um grupo de pessoas:** novas mensagens nos seus grupos, conversas de empreendimentos ou de eventos. Conversas que você silenciou permanecem discretas aqui. O toque abre a conversa, ou **Bate-papo**, em **Grupos**, se houver várias.
-- **Um escudo:** apenas para quem ajuda a administrar sua comunidade. Aparece enquanto houver trabalho administrativo pendente, como uma denúncia a revisar ou uma negociação travada que precisa de mediação. O toque solicita o bloqueio de tela do celular e abre as configurações da comunidade nessa tarefa. Se as configurações da sua comunidade exigirem um código de login, ele também será solicitado.
+- **Um escudo:** apenas para quem ajuda a administrar sua comunidade (no celular). Aparece enquanto houver trabalho administrativo pendente, como uma denúncia a revisar ou uma negociação travada que precisa de mediação. O toque solicita o bloqueio de tela do celular e abre as configurações da comunidade nessa tarefa. Se as configurações da sua comunidade exigirem um código de login, ele também será solicitado. Na web, abra as configurações da sua comunidade diretamente.
 
 Os ícones se empilham a partir da direita. O mais importante fica ao lado do ícone ? e mantém seu lugar enquanto outros aparecem e desaparecem.
 
@@ -83,6 +90,6 @@ Enquanto um desses botões estiver visível, o ícone de convite fica oculto.
 
 ## As abas
 
-Abaixo da barra superior ficam as abas: **Início**, **Mercado**, **Mapa**, **Bate-papo**, **Bens comuns** e **Registro**. O nome de cada aba fica acima do seu ícone. No celular, uma comunidade local sem Feijões não exibe **Bens comuns** nem **Registro**. A comunidade global mostra ambos, com exemplos de uma comunidade local. Consulte "Os Feijões e a comunidade global".
+Abaixo da barra superior ficam as abas: **Início**, **Mercado**, **Mapa**, **Bate-papo**, **Bens comuns** e **Registro**. O nome de cada aba fica acima do seu ícone. No celular, uma comunidade local sem feijões não exibe **Registro**, e oculta **Bens comuns** se as Decisões também estiverem desativadas (com as Decisões ativadas, **Bens comuns** continua para Decisões e grupos). A comunidade global mostra ambos, com exemplos de uma comunidade local. Consulte "Feijões e comunidade global".
 
 Em uma página longa, toque na aba em que você já está para voltar rapidamente ao topo. Isso funciona em todas as abas, exceto no **Mapa**.

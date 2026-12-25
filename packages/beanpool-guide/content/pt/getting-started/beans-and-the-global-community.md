@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Feijões e comunidade global
 summary: Para que serve a comunidade global, uma comunidade entre várias, e o que você vê lá: o marcador 🏘️ Comunidade local, a comunidade de exemplo Example Valley, a espera dos feijões e como criar ou achar uma comunidade local.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: fc6f598d1fa0bb26
+source-hash: 55de617338c84bd8
 ---
 
 ## Para que serve a comunidade global
@@ -55,7 +55,7 @@ As telas com o marcador mostram **Vale do Exemplo**: uma comunidade fictícia, p
 
 - **Registro:** um membro de exemplo com 85 Feijões, limite para gastar até −200, um emblema de confiança e algumas trocas recentes, como pão, uma hora de jardinagem e algumas mudas.
 - **Bens comuns:** a Example Valley Bakery, um empreendimento sob a custódia de seus membros, e uma Decisão: uma composteira, paga com os Feijões compartilhados dos Bens comuns.
-- **Meus acordos,** no Mercado: três acordos de exemplo: um aguardando sua resposta, um com os Feijões retidos com segurança e um concluído.
+- **Seus acordos,** no Mercado: três acordos de exemplo: um aguardando sua resposta, um com os Feijões retidos com segurança e um concluído.
 
 Ninguém em Example Valley tem nome. Você vê "um vizinho", "os Bens comuns" ou "a Example Valley Bakery". Nada disso é real e nada disso é seu.
 
@@ -88,12 +88,14 @@ Uma comunidade local roda em seu próprio pequeno servidor, administrado por alg
 - **Quanto custa:** um computador sobressalente ligado em casa ou um pequeno servidor alugado por poucos dólares por mês. O software é gratuito.
 - **Quem opera:** você mesmo, na sua própria máquina ou na que você alugar. Não precisa do beanpool.org: pode ter seu próprio endereço na web.
 - **O que você assume:** as denúncias dos seus membros chegam até você. Fazer o backup dos dados da comunidade é sua responsabilidade, com um código de recuperação. Mantenha dois proprietários e conserve o servidor ligado e atualizado.
-- **O que você nunca vê:** as conversas privadas entre dois membros. Elas são criptografadas para que o servidor não possa lê-las.
+- **O que você nunca vê:** as conversas privadas entre dois membros. Elas são criptografadas para que o servidor não possa lê-las. A única exceção: um membro que denuncia uma mensagem entrega essa mensagem a você.
 - **Quanto tempo leva:** cerca de meia hora, para quem consegue seguir uma receita.
+
+Se outras pessoas perto de você estiverem dispostas a ajudar, o cartão **Encontre sua comunidade** do Início mostra quantas são, a partir de 3, e um círculo local coloca vocês em contato: consulte "Achar uma comunidade próxima".
 
 Para começar, toque em **Começar uma comunidade** em qualquer painel **Por que isso vive em uma comunidade local**, ou, no celular, no cartão **Encontre sua comunidade** do Início. Ele mostra três formas de operar uma: um computador sobressalente em casa, um pequeno servidor alugado ou pedindo ajuda na comunidade global. **Copiar detalhes da minha comunidade** copia o nome, o local e as formas de contato da sua comunidade para colar nas configurações do seu novo servidor.
 
-As instruções estão em "First-time setup", no guia para operadores de comunidade, no beanpool.org. Quando seu servidor estiver ativo, você o reivindica com seu celular: aponte a câmera do celular para o código QR que seu servidor exibe ou, no BeanPool, toque em **Configurar um novo servidor de comunidade** (em **Encontrar uma comunidade** ou **Começar uma comunidade**) e depois em **Escanear o código**. As Configurações ajudam você a nomear sua comunidade, adicionar um segundo proprietário e criar seus primeiros convites. Defina também a localização da sua comunidade nas Configurações, para que pessoas perto de você possam encontrá-la.
+As instruções estão em "First-time setup", no guia para quem opera uma comunidade, no beanpool.org. Quando seu servidor estiver ativo, você o assume com seu celular: aponte a câmera do celular para o código QR que seu servidor exibe ou, no BeanPool, toque no feijão no topo, depois em **Configurar um novo servidor de comunidade** e em **Escanear o código**. Em um celular que ainda não tem conta, toque em **Mais formas de entrar ›** na primeira tela e depois em **Assumir um servidor que você instalou**. Em seguida, abra as Configurações: confirme as configurações essenciais da sua comunidade, crie um código de recuperação, adicione um segundo proprietário e convide seus primeiros membros. Defina também a localização da sua comunidade nas Configurações, para que pessoas perto de você possam encontrá-la.
 
 ## Entrar em uma perto de você
 
@@ -105,7 +107,7 @@ No celular:
 
 No aplicativo web, o cartão **Encontre sua comunidade** do Início vincula cada comunidade perto de você à sua própria página.
 
-Sua conta vai com você, com as mesmas 12 palavras, e você continua sendo membro da comunidade global. Consulte "Encontrar uma comunidade próxima".
+Sua conta vai com você, com as mesmas 12 palavras, e você continua sendo membro da comunidade global. Consulte "Achar uma comunidade próxima".
 
 ## Em uma comunidade local
 

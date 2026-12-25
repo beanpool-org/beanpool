@@ -3,7 +3,7 @@ slug: key-changed
 title: Si la clé d'un contact change
 summary: Ce que signifie la ligne grise sur une clé modifiée, comment vérifier un code de clé avec la personne et à quoi sert Marquer comme vérifié.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Ce que cela signifie
@@ -39,9 +39,9 @@ Le code n'est pas secret. Il peut être lu à voix haute sans danger.
 
 **Marquer comme vérifié** fait que votre téléphone vous demande avant d'envoyer vers une nouvelle clé pour cette personne. L'écran du code de clé affiche alors **Vérifié ✓**, tout comme le haut de la discussion, à côté de **🔒 Chiffrement de bout en bout** sous son nom.
 
-La marque est conservée sur ce téléphone uniquement, pour cette discussion dans cette communauté. L'application web ne l'a pas, et réinitialiser la mémoire des discussions de la communauté (voir plus bas) la supprime.
+La marque porte sur sa clé et vaut dans toutes les communautés de ce téléphone : toute discussion avec cette même clé, dans n'importe laquelle de vos communautés, affiche aussi **Vérifié ✓**, sans second geste. Elle est conservée sur ce téléphone uniquement. L'application web ne l'a pas, et réinitialiser la mémoire des discussions d'une communauté (voir plus bas) ne la supprime pas.
 
-Pour l'annuler, ouvrez à nouveau **Code de clé**, touchez **Retirer la vérification**, puis confirmez avec **Retirer la vérification**.
+Pour l'annuler, ouvrez **Code de clé** dans une discussion avec cette personne, touchez **Retirer la vérification**, puis confirmez avec **Retirer la vérification**. Cela l'annule pour cette clé dans toutes les communautés de ce téléphone.
 
 ## Si la clé d'une personne que vous avez marquée comme vérifiée change
 
@@ -56,6 +56,8 @@ Si le code ne concorde pas, ou si vous ne pouvez pas vérifier, touchez **Pas ma
 Si le code ne concorde pas, ne continuez pas. Prévenez la personne et les administrateurs de votre communauté : quelqu'un tente peut-être de lire vos messages.
 
 Sur l'écran du code de clé, **Retirer la vérification** met aussi fin à la pause : la discussion continue avec la nouvelle clé, sans la vérification.
+
+Si vous avez la même personne dans plus d'une communauté, la discussion de chaque communauté vous demande séparément, lorsque cette communauté indique sa nouvelle clé. Une communauté qui indique toujours la clé que vous avez vérifiée continue comme avant : la liste d'une communauté ne met jamais en pause une discussion dans une autre.
 
 ## Si la communauté fournit une date
 
@@ -77,13 +79,13 @@ Si votre téléphone ne parvient à associer certains d'entre eux à aucune clé
 
 ## Mémoire des discussions
 
-Votre téléphone conserve une mémoire légère pour chaque communauté : à quelle clé se rattache chacune de vos discussions, quelles personnes vous avez marquées comme vérifiées, et quelles discussions sont privées. Elle reste stockée sur le téléphone. Elle demeure sur le téléphone lorsque vous vous déconnectez, une déconnexion suivie d'une reconnexion ne l'efface donc pas. Le téléphone ne la réinitialise jamais de lui-même.
+Votre téléphone conserve une mémoire légère pour chaque communauté : à quelle clé se rattache chacune de vos discussions, et quelles discussions sont privées. Les personnes que vous avez marquées comme vérifiées sont conservées à part, une seule fois pour toutes vos communautés. Cette mémoire reste stockée sur le téléphone. Elle demeure sur le téléphone lorsque vous vous déconnectez, une déconnexion suivie d'une reconnexion ne l'efface donc pas. Le téléphone ne la réinitialise jamais de lui-même.
 
 Vous pouvez la réinitialiser pour une communauté : ouvrez **Paramètres**, touchez **Mémoire des discussions** sous **Compte et identité**, touchez **Réinitialiser** à côté de la communauté, prenez connaissance de l'avertissement, puis touchez à nouveau **Réinitialiser**. L'application ne vous oriente ici que lorsqu'elle signale n'avoir pas pu lire cette mémoire et que réessayer n'a pas suffi.
 
 Après une réinitialisation, votre téléphone revérifie chaque discussion de cette communauté depuis le début, à partir des messages qu'il conserve, comme après une restauration.
 
-L'avertissement indique ce qui peut changer avant que vous confirmiez. Une discussion suspendue en raison d'un changement de clé peut s'ouvrir avec la nouvelle clé. Une discussion privée qui avait disparu de Chat peut réapparaître sous la forme d'une discussion de groupe lisible par la communauté. Les personnes que vous avez marquées comme vérifiées dans cette communauté redeviennent non vérifiées. Vérifiez le code de clé, ou les participants d'une discussion, avant d'envoyer quoi que ce soit.
+L'avertissement indique ce qui peut changer avant que vous confirmiez. Une discussion suspendue en raison d'un changement de clé peut s'ouvrir avec la nouvelle clé. Une discussion privée qui avait disparu de Chat peut réapparaître sous la forme d'une discussion de groupe lisible par la communauté. Vérifiez le code de clé, ou les participants d'une discussion, avant d'envoyer quoi que ce soit. Les personnes que vous avez marquées comme vérifiées le restent.
 
 Cela concerne l'application mobile. L'application web ne dispose pas d'une mémoire des discussions.
 

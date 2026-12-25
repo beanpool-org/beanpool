@@ -3,7 +3,7 @@ slug: keepers
 title: Gestionnaires
 summary: Les personnes qui font vivre une entreprise et s'engagent pour elle. Comment rejoindre, s'opposer et se retirer.
 related: enterprises, rules, credit-line, commons-fund
-source-hash: 7db6021826d24667
+source-hash: da08d42d0c24207b
 ---
 
 ## Ce que fait un gestionnaire
@@ -28,6 +28,8 @@ Vous êtes la seule personne à voir le montant de confiance qu'il vous reste po
 
 ## Pour les gestionnaires
 
+Sur le téléphone, tout cela se trouve sous **Gérer** en haut de la page de l'entreprise. Dans l'application web, c'est sur la page elle-même.
+
 - **Approuver** ou **Refuser** les demandes sous **Demandes de gestionnaire en attente** (**Demandes pour rejoindre comme gestionnaires** dans l'application web). Chaque demande indique l'engagement proposé et précise si le statut de la personne le couvre. Si ce n'est pas le cas, l'approbation est impossible tant qu'il ne le couvre pas.
 - Les modifications en attente sous **Modifications de gestionnaires en attente** affichent le délai d'opposition. Touchez **S'opposer** pour en bloquer une. **S'opposer fonctionne dès le premier appui, sans demande de confirmation.** Une seule opposition annule la modification.
 - Le gestionnaire principal peut retirer un gestionnaire avec **Retirer** et son nom. Les autres gestionnaires peuvent s'y opposer de la même manière.
@@ -35,14 +37,14 @@ Vous êtes la seule personne à voir le montant de confiance qu'il vous reste po
 
 ## Quitter ses fonctions
 
-Touchez **Quitter ses fonctions de gestionnaire**, puis confirmez (**Quitter ses fonctions** sur le téléphone, **OK** dans l'application web).
+Touchez **Quitter ses fonctions de gestionnaire** (sous **Gérer** sur le téléphone), puis confirmez (**Quitter ses fonctions** sur le téléphone, **OK** dans l'application web).
 
 - L'unique gestionnaire ne peut pas quitter ses fonctions. Il peut à la place procéder à la clôture de l'entreprise.
 - Si l'entreprise est en dessous de zéro et a besoin de votre soutien pour couvrir son solde, l'application vous indique que vous ne le pouvez pas encore (sur le téléphone, **Pas encore**).
 
 ## Votes entre gestionnaires
 
-Quand une entreprise compte deux gestionnaires ou plus, tout gestionnaire peut lancer un vote entre eux. Ouvrez l'entreprise : ses votes figurent sous **Décisions**, et seuls ses gestionnaires les voient. Touchez **Proposer un vote** et choisissez l'action à mener :
+Quand une entreprise compte deux gestionnaires ou plus, tout gestionnaire peut lancer un vote entre eux. Ouvrez l'entreprise (sur le téléphone, touchez ensuite **Gérer**) : ses votes figurent sous **Décisions**, et seuls ses gestionnaires les voient. Touchez **Proposer un vote** et choisissez l'action à mener :
 
 - **Verser des haricots** depuis le propre compte de l'entreprise, à un gestionnaire que vous choisissez. Elle ne peut jamais verser plus que ce qu'elle possède, ni puiser dans sa ligne de crédit. Vous ne pouvez pas proposer de vous payer vous-même. Rémunérer un gestionnaire constitue un salaire, qui ne provient donc que de ce que l'entreprise a gagné. Les frais habituels de 1,5 % sur les échanges sont déduits du montant et reversés aux Communs ; le formulaire affiche les deux montants avant l'envoi.
 - **Retirer un gestionnaire.** Le gestionnaire principal n'est pas retiré de cette façon : il est remplacé.
@@ -52,10 +54,10 @@ Toute personne qui était gestionnaire à l'ouverture du vote peut voter **Oui**
 
 Tant qu'un vote est ouvert, chacun voit le nombre de votants, mais pas les choix exprimés. Les Oui et Non apparaissent une fois le vote clos. Personne ne voit qui a voté quoi. Dans un groupe très restreint, cependant, le résultat et les votants peuvent le révéler : si trois gestionnaires votent tous et que le résultat est 3–0, chacun sait comment les autres ont voté.
 
-Chaque gestionnaire concerné par le vote, à l'exception de celui qui l'a proposé, reçoit une notification lors de son ouverture, sauf s'il a mis en sourdine la discussion de l'entreprise ou désactivé les notifications de discussion. Elle ne nomme personne : elle indique qu'un vote s'est ouvert dans l'un de vos groupes, et l'application affiche le reste. Sur l'Accueil, un vote ouvert auquel vous n'avez pas pris part apparaît sous **A besoin de vous** et ouvre l'entreprise.
+Chaque gestionnaire concerné par le vote, à l'exception de celui qui l'a proposé, reçoit une notification lors de son ouverture, sauf s'il a mis en sourdine la discussion de l'entreprise ou désactivé les notifications de discussion. Elle ne nomme personne : elle indique qu'un vote s'est ouvert dans l'un de vos groupes, et l'application affiche le reste. Sur l'Accueil, un vote ouvert auquel vous n'avez pas pris part apparaît sous **A besoin de vous** et ouvre l'écran **Gérer** de l'entreprise, où se trouvent ses votes.
 
 Un gestionnaire qui quitte ses fonctions pendant un vote quitte également le scrutin, et son vote part avec lui. Un gestionnaire retiré pendant un vote conserve en revanche le vote qu'il a exprimé. Si l'entreprise entame sa clôture, ses votes en cours prennent fin sans rien exécuter.
 
 ## Lorsqu'un responsable ne donne plus de nouvelles
 
-Si le gestionnaire principal est resté inactif pendant une longue période, les autres gestionnaires voient **Proposer un gestionnaire actif comme principal** et peuvent voter **Oui** ou **Non**. Dans l'application web, choisissez un gestionnaire actif dans la liste, puis touchez **Proposer comme principal** (sur un projet, cela indique **Proposer un responsable**). Les votes concernant les gestionnaires ne peuvent pas être modifiés.
+Si le gestionnaire principal est resté inactif pendant une longue période, les autres gestionnaires voient **Proposer un gestionnaire actif comme principal** (sous **Gérer** sur le téléphone) et peuvent voter **Oui** ou **Non**. Dans l'application web, choisissez un gestionnaire actif dans la liste, puis touchez **Proposer comme principal** (sur un projet, cela indique **Proposer un responsable**). Les votes concernant les gestionnaires ne peuvent pas être modifiés.

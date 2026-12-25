@@ -3,7 +3,7 @@ slug: key-changed
 title: Khi đoạn chat báo khóa của người trò chuyện đã đổi
 summary: Ý nghĩa của dòng màu xám về khóa đã thay đổi, cách kiểm tra mã khóa với người đó và tác dụng của Đánh dấu đã xác minh.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Ý nghĩa của thông báo
@@ -39,9 +39,9 @@ Mã này không phải là bí mật. Bạn có thể đọc to một cách an t
 
 **Đánh dấu đã xác minh** khiến điện thoại của bạn hỏi bạn trước khi gửi đến một khóa mới của người này. Khi đó màn hình mã khóa sẽ hiện **Đã xác minh ✓**, và phần trên cùng của cuộc trò chuyện cũng vậy, bên cạnh **🔒 Mã hóa đầu cuối** dưới tên của họ.
 
-Dấu này chỉ được lưu trên điện thoại này, cho cuộc trò chuyện này trong cộng đồng này. Ứng dụng web không có dấu này, và việc đặt lại bộ nhớ đoạn chat của cộng đồng (bên dưới) sẽ xóa nó.
+Dấu này gắn với khóa của họ, và có hiệu lực trong mọi cộng đồng trên điện thoại này: bất kỳ cuộc trò chuyện nào với cùng khóa đó, trong bất kỳ cộng đồng nào của bạn, cũng hiện **Đã xác minh ✓**, mà không cần nhấn lần thứ hai. Dấu chỉ được lưu trên điện thoại này. Ứng dụng web không có dấu này, và việc đặt lại bộ nhớ đoạn chat của một cộng đồng (bên dưới) không xóa nó.
 
-Để bỏ dấu, hãy mở lại **Mã khóa**, nhấn **Bỏ xác minh**, rồi xác nhận bằng **Bỏ xác minh**.
+Để bỏ dấu, hãy mở **Mã khóa** trong một cuộc trò chuyện với họ, nhấn **Bỏ xác minh**, rồi xác nhận bằng **Bỏ xác minh**. Thao tác này bỏ dấu cho khóa đó trong mọi cộng đồng trên điện thoại này.
 
 ## Nếu khóa của người bạn đã đánh dấu là đã xác minh thay đổi
 
@@ -56,6 +56,8 @@ Nếu mã không khớp, hoặc bạn không thể kiểm tra, hãy nhấn **Kh�
 Nếu mã không khớp, đừng tiếp tục. Hãy báo cho người đó và các quản trị viên cộng đồng của bạn: ai đó có thể đang cố gắng đọc tin nhắn của bạn.
 
 Trên màn hình mã khóa, **Bỏ xác minh** cũng kết thúc việc tạm dừng: cuộc trò chuyện tiếp tục với khóa mới, mà không cần kiểm tra.
+
+Nếu bạn có cùng một người trong nhiều cộng đồng, cuộc trò chuyện ở mỗi cộng đồng sẽ hỏi bạn riêng, khi cộng đồng đó liệt kê khóa mới của họ. Một cộng đồng vẫn liệt kê khóa bạn đã kiểm tra sẽ tiếp tục như trước: danh sách của một cộng đồng không bao giờ làm tạm dừng cuộc trò chuyện ở cộng đồng khác.
 
 ## Nếu cộng đồng cung cấp ngày tháng
 
@@ -77,13 +79,13 @@ Nếu điện thoại của bạn không thể khớp một số tin nhắn vớ
 
 ## Bộ nhớ đoạn chat
 
-Điện thoại của bạn lưu giữ một bộ nhớ nhỏ cho từng cộng đồng: mỗi cuộc trò chuyện của bạn là với khóa nào, bạn đã đánh dấu ai là đã xác minh, và cuộc trò chuyện nào là riêng tư. Bộ nhớ này được lưu trên điện thoại. Nó vẫn ở lại trên điện thoại khi bạn đăng xuất, vì vậy việc đăng xuất và đăng nhập lại không xóa bộ nhớ này. Điện thoại không bao giờ tự ý đặt lại bộ nhớ.
+Điện thoại của bạn lưu giữ một bộ nhớ nhỏ cho từng cộng đồng: mỗi cuộc trò chuyện của bạn là với khóa nào, và cuộc trò chuyện nào là riêng tư. Những người bạn đã đánh dấu là đã xác minh được lưu riêng, một lần cho tất cả các cộng đồng của bạn. Bộ nhớ này được lưu trên điện thoại. Nó vẫn ở lại trên điện thoại khi bạn đăng xuất, vì vậy việc đăng xuất và đăng nhập lại không xóa bộ nhớ này. Điện thoại không bao giờ tự ý đặt lại bộ nhớ.
 
 Bạn có thể đặt lại bộ nhớ cho một cộng đồng: mở **Cài đặt**, nhấn **Bộ nhớ đoạn chat** dưới mục **TÀI KHOẢN & DANH TÍNH**, nhấn **Đặt lại** bên cạnh cộng đồng, đọc lời cảnh báo và nhấn **Đặt lại** lần nữa. Ứng dụng chỉ hướng dẫn bạn đến đây khi nó thông báo không thể đọc được bộ nhớ đó và việc thử lại không có tác dụng.
 
 Sau khi đặt lại, điện thoại của bạn sẽ kiểm tra lại mọi cuộc trò chuyện trong cộng đồng đó từ đầu, từ các tin nhắn mà nó lưu giữ, giống như sau khi khôi phục.
 
-Lời cảnh báo nêu rõ những gì có thể thay đổi trước khi bạn xác nhận. Một cuộc trò chuyện bị tạm dừng vì khóa của nó đã thay đổi có thể mở ra với khóa mới. Một cuộc trò chuyện riêng tư từng biến mất khỏi Chat có thể quay trở lại dưới dạng một cuộc trò chuyện nhóm mà cộng đồng có thể đọc được. Những người bạn đã đánh dấu là đã xác minh trong cộng đồng này sẽ trở lại trạng thái chưa xác minh. Hãy kiểm tra mã khóa, hoặc kiểm tra ai có mặt trong cuộc trò chuyện, trước khi bạn gửi tin nhắn.
+Lời cảnh báo nêu rõ những gì có thể thay đổi trước khi bạn xác nhận. Một cuộc trò chuyện bị tạm dừng vì khóa của nó đã thay đổi có thể mở ra với khóa mới. Một cuộc trò chuyện riêng tư từng biến mất khỏi Chat có thể quay trở lại dưới dạng một cuộc trò chuyện nhóm mà cộng đồng có thể đọc được. Hãy kiểm tra mã khóa, hoặc kiểm tra ai có mặt trong cuộc trò chuyện, trước khi bạn gửi tin nhắn. Những người bạn đã đánh dấu là đã xác minh vẫn giữ trạng thái đã xác minh.
 
 Điều này có trên ứng dụng điện thoại. Ứng dụng web không có bộ nhớ đoạn chat.
 

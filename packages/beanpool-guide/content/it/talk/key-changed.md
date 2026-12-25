@@ -3,7 +3,7 @@ slug: key-changed
 title: Quando cambia una chiave o un nome
 summary: Cosa significa la riga grigia su una chiave cambiata, come verificare un codice chiave con la persona e a cosa serve Segna come verificato.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Cosa significa
@@ -39,9 +39,9 @@ Il codice non è segreto. Puoi leggerlo a voce alta in tutta sicurezza.
 
 **Segna come verificato** fa sì che il tuo telefono ti chieda conferma prima di inviare a una nuova chiave di questa persona. La schermata del codice chiave mostra poi **Verificato ✓**, e così anche la parte alta della chat, accanto a **🔒 Crittografia end-to-end** sotto il suo nome.
 
-Il segno è conservato solo su questo telefono, per questa chat in questa comunità. La web app non lo ha, e reimpostare la memoria chat della comunità (vedi sotto) lo rimuove.
+Il segno riguarda la sua chiave, e vale in ogni comunità su questo telefono: qualsiasi chat con quella stessa chiave, in qualsiasi delle tue comunità, mostra anch'essa **Verificato ✓**, senza un secondo tocco. È conservato solo su questo telefono. La web app non lo ha, e reimpostare la memoria chat di una comunità (vedi sotto) non lo rimuove.
 
-Per annullarlo, apri di nuovo **Codice chiave**, tocca **Rimuovi verifica** e conferma con **Rimuovi verifica**.
+Per annullarlo, apri **Codice chiave** in una chat con quella persona, tocca **Rimuovi verifica** e conferma con **Rimuovi verifica**. In questo modo lo annulli per quella chiave in ogni comunità su questo telefono.
 
 ## Se cambia la chiave di una persona che hai segnato come verificata
 
@@ -56,6 +56,8 @@ Se il codice non corrisponde, o non puoi verificarlo, tocca **Non ora**. Non vie
 Se il codice non corrisponde, non continuare. Avvisa la persona e gli amministratori della tua comunità: qualcuno potrebbe tentare di leggere i tuoi messaggi.
 
 Nella schermata del codice chiave, anche **Rimuovi verifica** mette fine alla sospensione: la chat prosegue con la nuova chiave, senza la verifica.
+
+Se hai la stessa persona in più di una comunità, la chat di ciascuna comunità te lo chiede per conto suo, quando quella comunità indica la sua nuova chiave. Una comunità che indica ancora la chiave che hai verificato prosegue come prima: l'elenco di una comunità non sospende mai una chat in un'altra.
 
 ## Se la comunità fornisce una data
 
@@ -77,13 +79,13 @@ Se il tuo telefono non riesce ad associare alcuni di essi a nessuna chiave, la c
 
 ## Memoria chat
 
-Il tuo telefono conserva una piccola memoria per ciascuna comunità: con quale chiave si svolge ciascuna delle tue chat, chi hai segnato come verificato e quali chat sono private. È conservata sul telefono. Rimane sul telefono anche se ti disconnetti, quindi uscire e rientrare non la cancella. Il telefono non la reimposta mai di propria iniziativa.
+Il tuo telefono conserva una piccola memoria per ciascuna comunità: con quale chiave si svolge ciascuna delle tue chat e quali chat sono private. Chi hai segnato come verificato viene conservato a parte, una sola volta per tutte le tue comunità. La memoria è conservata sul telefono. Rimane sul telefono anche se ti disconnetti, quindi uscire e rientrare non la cancella. Il telefono non la reimposta mai di propria iniziativa.
 
 Puoi reimpostarla per una singola comunità: apri **Impostazioni**, tocca **Memoria chat** sotto **ACCOUNT E IDENTITÀ**, tocca **Reimposta** accanto alla comunità, leggi l'avviso e tocca nuovamente **Reimposta**. L'app ti indirizza qui solo quando segnala di non essere riuscita a leggere quella memoria e riprovare non ha risolto il problema.
 
 Dopo una reimpostazione, il telefono controlla di nuovo ogni chat di quella comunità dall'inizio, a partire dai messaggi conservati, come fa dopo un ripristino.
 
-L'avviso dice cosa può cambiare prima che tu confermi. Una chat sospesa per cambio di chiave potrebbe aprirsi con la nuova chiave. Una chat privata scomparsa da Chat potrebbe tornare come chat di gruppo leggibile dalla comunità. Le persone che hai segnato come verificate in questa comunità tornano a non essere verificate. Controlla il codice chiave, o chi partecipa alla chat, prima di inviare messaggi.
+L'avviso dice cosa può cambiare prima che tu confermi. Una chat sospesa per cambio di chiave potrebbe aprirsi con la nuova chiave. Una chat privata scomparsa da Chat potrebbe tornare come chat di gruppo leggibile dalla comunità. Controlla il codice chiave, o chi partecipa alla chat, prima di inviare messaggi. Le persone che hai segnato come verificate restano verificate.
 
 Questo avviene nell'app per telefono. La web app non ha alcuna memoria chat.
 

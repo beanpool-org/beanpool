@@ -3,32 +3,32 @@ slug: mute
 title: Silenciar conversa
 summary: Silencie uma conversa — individual, de grupo ou de empreendimento — por 8 horas, uma semana ou para sempre.
 related: notifications, blocking, groups, mentions, messages
-source-hash: df494877c0f2dd0e
+source-hash: 8eda79d5819242e8
 ---
 
 ## Silenciando uma conversa
 
-Em qualquer conversa com uma pessoa ou grupo, e na conversa de um empreendimento se você for um de seus custódios:
+Em qualquer conversa com uma pessoa ou grupo, no chat de um evento, e na conversa de um empreendimento se você for um de seus custódios:
 
 - Toque em **⋮** no canto superior direito (**⋯** em uma conversa com uma pessoa) e depois em **Silenciar notificações**.
-- Escolha **Por 8 horas**, **Por uma semana** ou **Para sempre**.
+- Escolha **Por 8 horas**, **Por uma semana** ou **Sempre**.
 
 Para desfazer, toque no mesmo botão e depois em **Reativar notificações**.
 
-O silenciamento está disponível apenas no aplicativo para celular por enquanto.
+Silenciar uma conversa com uma pessoa ou o chat de um evento está disponível apenas no aplicativo para celular por enquanto; conversas em grupo podem ser silenciadas nos dois aplicativos.
 
 ## O que silenciar faz
 
 - Interrompe os alertas dessa conversa. Na conversa de um grupo, alguém que @mencione você ainda conseguirá alertar você. Veja "Menções".
-- A conversa de um empreendimento não envia alertas, então não há alertas para interromper. Silenciá-la apenas a mantém fora dos números descritos abaixo.
+- A conversa de um empreendimento e o chat de um evento não enviam alertas, então não há alertas para interromper. Silenciá-los apenas os mantém fora dos números descritos abaixo.
 - A conversa ainda exibe as novas mensagens.
 - Em **Bate-papo**, sob **Grupos**, uma conversa silenciada exibe um sino riscado. O número de mensagens não lidas fica em cinza e não é somado ao número exibido na aba **Grupos**.
 - Na conversa de um grupo ou empreendimento, a barra superior também não mostra avisos sobre ela. Uma conversa silenciada com uma pessoa ainda conta lá.
-- O silenciamento permanece quando você sai da conversa. Ao abrir novamente a conversa de um grupo ou empreendimento, o topo exibe **silenciado**.
+- O silenciamento permanece quando você sai da conversa. Ao abrir novamente a conversa de um grupo, de um evento ou de um empreendimento, o topo exibe **silenciado**. Em uma conversa de outra comunidade, o topo mostra o nome dessa comunidade: toque em **⋮** para ver se ela está silenciada.
 
 ## Outras conversas
 
-Conversas de eventos ainda não podem ser silenciadas. Você pode:
+Você também pode:
 
 - desativar categorias inteiras de alertas nas **Configurações**, em **Preferências de notificação**. Veja "Notificações";
 - bloquear alguém que esteja incomodando você. Veja "Bloquear alguém".

@@ -4,20 +4,21 @@ title: Jemanden blockieren
 summary: Beiträge und Nachrichten einer Person ausblenden und dies später wieder aufheben.
 related: reporting, messages, privacy, getting-help
 help: Personen, die du blockiert hast. Deren Inhalte sind für dich unsichtbar; hier kannst du jemanden wieder freigeben.
-source-hash: 2fa23652f09ffb9b
+source-hash: d1dac7cc33d37214
 ---
 
 ## Blockieren
 
 - Auf dem Profil der Person: Tippe auf **Blockieren** oder weiter unten auf **Blockieren** und ihren Namen.
 - Bei einem ihrer Beiträge (Smartphone-App): Tippe auf **Benutzer blockieren**. Ein Beitrag in der Web-App hat keine Blockieren-Schaltfläche.
-- Aus einem Chat: Tippe oben auf ihren Namen, um ihr Profil zu öffnen, und dann auf **Blockieren**. In der Web-App bietet ein Einzel-Chat oben ebenfalls **Blockieren**.
+- Aus einem Chat: Tippe oben auf den Namen, um das Profil zu öffnen (bei einem Betrieb dessen Seite), auf dem Smartphone und im Web, und dann auf **Blockieren**. In der Web-App bietet ein Einzel-Chat oben ebenfalls **Blockieren**.
 
-Bestätige in der Smartphone-App mit **Benutzer blockieren**. In der Web-App bittet dein Browser um Bestätigung: Tippe auf **OK**.
+Bestätige in der Smartphone-App mit **Benutzer blockieren** (auf der Seite eines Betriebs mit **Blockieren**). In der Web-App bittet dein Browser um Bestätigung: Tippe auf **OK**.
 
 ## Was es bewirkt
 
 - Die Beiträge der Person im Markt werden für dich ausgeblendet.
+- Die Themen und Antworten der Person im Forum werden für dich ausgeblendet, in den Listen und in der Suche. Du kannst jemanden auch über einen Forumsbeitrag blockieren: Tippe darauf auf **⋯**, dann auf **Blockieren** und den Namen. Siehe „Das Forum“.
 - Sie verschwindet aus deinen Chats und aus der Mitgliederliste, und ihr könnt euch gegenseitig keine Nachrichten senden. In der Smartphone-App wird eine Person, die du hinzugefügt hattest, weiterhin auf deinem Tab **Freunde** angezeigt: Siehe unten „Was es nicht bewirkt“. Die Web-App blendet sie aus jeder Liste aus.
 - Ihre Pulse-Beiträge werden weiterhin angezeigt. Auf dem Smartphone werden auch ihre Stecknadeln auf der Karte weiterhin angezeigt. Die Karte der Web-App blendet sie aus.
 - In deinem Buch zeigen Bohnen von ihr „Bohnen von einem blockierten Mitglied“ anstelle einer von ihr gesendeten Notiz an.
@@ -25,13 +26,18 @@ Bestätige in der Smartphone-App mit **Benutzer blockieren**. In der Web-App bit
 
 ## Was deine Community dagegen unternimmt
 
-Deine Community tut dies für Blockierungen, die sie für dich speichert. Derzeit betrifft dies Blockierungen, die in der Web-App vorgenommen wurden. Eine in der Smartphone-App eingerichtete Blockierung verbleibt auf diesem Smartphone, und deine Community weiß nichts davon.
+Deine Community speichert deine Blockierungen für dich, aus der Smartphone-App und aus der Web-App. Eine in der Smartphone-App eingerichtete Blockierung erreicht deine Community, sobald das Smartphone verbunden ist. Ohne Verbindung blockiert das Smartphone die Person sofort und teilt es deiner Community mit, sobald es wieder online ist.
+
+Wenn du auf dem Smartphone mehr als einer Community angehörst, erreicht eine Blockierung, die du dort einrichtest, jede von ihnen, sobald sie jeweils verbunden ist. Eine Community, in der du dich nur als Gast umsiehst, erhält keine davon. Wenn du ihr beitrittst, erreichen sie sie dann.
+
+Wenn der Server deiner Community zu alt ist, um Blockierungen zu speichern, verbleibt eine in der Smartphone-App eingerichtete Blockierung auf diesem Smartphone. Das Smartphone versucht es jeden Tag erneut, bis der Server aktualisiert ist.
 
 - Direkte Nachrichten der Person erreichen dich niemals. Deine Community stellt sie dir auf keinem Telefon oder Computer zu, und du erhältst dafür weder eine Benachrichtigung noch einen Ungelesen-Zähler.
 - Wenn sie einen neuen Chat mit dir beginnt, erscheint dieser nicht in deinen Chats.
 - Wenn du die Blockierung aufhebst, wird nichts nachgeliefert, was während der Blockierung gesendet wurde. Nur Nachrichten, die danach gesendet werden, erreichen dich.
 - Wenn sie auf eine deiner Nachrichten reagiert oder eine ihrer alten Nachrichten ändert, siehst du dies nicht.
 - Du erhältst keine Benachrichtigung, wenn sie in einem Gruppen-Chat schreibt, selbst wenn sie dich mit @ erwähnt.
+- Wenn sie dich in eine Gruppe einlädt, erscheint die Einladung trotzdem unter **Braucht dich** und im **Gemeingut**, ohne Benachrichtigung. Du kannst sie ablehnen.
 - Wenn sie einen Deal für einen deiner Einträge anfragt, wartet die Anfrage ohne Benachrichtigung in deinen Deals. Reagierst du nicht, endet sie nach 7 Tagen, ebenfalls ohne Benachrichtigung.
 - Wenn sie eines deiner Angebote sofort annimmt, erhältst du keine Benachrichtigung, und ebenso wenig, wenn sie diesen Deal anschließend abbricht. Der Deal erscheint weiterhin in deinen Deals und seine Nachrichten im Chat mit ihr, genau wie bei allen anderen. Ihre Bohnen werden wie gewohnt verwahrt und zurückgegeben.
 - Sie kann keinen Eintrag erstellen, der ausschließlich an dich gerichtet ist.
@@ -47,17 +53,21 @@ Deine Community tut dies für Blockierungen, die sie für dich speichert. Derzei
 - Wenn du zuvor mit ihr gehandelt hast, kann sie dir weiterhin Bohnen senden. Jede Bohne kommt an, ohne Benachrichtigung.
 - Mitteilungen deiner Community kommen weiterhin an, selbst wenn diese von der blockierten Person angestoßen wurden. Du wirst zum Beispiel benachrichtigt, wenn jemand eine Abstimmung eröffnet, um dich als Hauptkoordinator einer Gruppe abzulösen, und du erhältst Nachrichten von den Betreibern deiner Community.
 - Sie kann deine Beiträge weiterhin sehen.
-- In der Smartphone-App wird die Blockierung nur auf diesem Smartphone und nur für dein Konto gespeichert. Ein anderes Konto auf diesem Smartphone übernimmt deine Blockierungen nicht.
+- Die Smartphone-App speichert deine Blockierungen außerdem auf dem Smartphone, nur für dein Konto, damit sie ohne Verbindung funktionieren. Ein anderes Konto auf diesem Smartphone übernimmt deine Blockierungen nicht.
 - Wenn du dich in der Smartphone-App abmeldest oder das Konto dieses Smartphones durch ein anderes ersetzt, verbleiben deine Blockierungen auf dem Gerät. Kehrst du mit demselben Konto zurück, sind sie immer noch da.
-- Wenn du die Smartphone-App neu installierst oder ein anderes Smartphone verwendest, musst du die Person erneut blockieren.
+- Wenn du die Smartphone-App neu installierst oder ein anderes Smartphone verwendest, speichert deine Community deine Blockierungen weiterhin, sodass dich die Nachrichten der Person auch dann nicht erreichen. Die Smartphone-App erhält deine Liste nicht zurück: Blockiere die Person dort erneut, um ihre Beiträge auszublenden.
 - In der Web-App speichert deine Community deine Blockierungen mit deinem Konto. Melde dich in einem beliebigen Browser an, und sie sind wieder da. Das Abmelden hinterlässt auf diesem Computer nichts darüber. Siehe „BeanPool im Webbrowser nutzen“.
-- Die Personen, die den Server deiner Community betreiben, können sehen, wen du in der Web-App blockiert hast, genau wie sie Meldungen einsehen können.
-- Die Smartphone-App und die Web-App führen getrennte Listen. Eine Blockierung in der einen wird in der anderen nicht angezeigt.
+- Die Personen, die den Server deiner Community betreiben, können sehen, wen du blockiert hast, in beiden Apps, genau wie sie Meldungen einsehen können.
+- Eine in der Smartphone-App eingerichtete Blockierung wird auch in der Web-App angezeigt. Eine in der Web-App eingerichtete Blockierung wird in der Smartphone-App nicht angezeigt, aber deine Community speichert sie, sodass dich die Nachrichten der Person in keiner der beiden Apps erreichen. Die Smartphone-App liest sie ebenfalls: Sie zeigt keine Nachrichtenanfrage von dieser Person an, in keiner Community auf dem Smartphone, und nimmt nie eine für dich an.
+- Eine in der Web-App eingerichtete Blockierung gilt nur in dieser Community. Um jemanden in all deinen Communitys zu blockieren, blockiere die Person in der Smartphone-App.
+- Wenn du jemanden in der Web-App freigibst, den du in der Smartphone-App blockiert hast, gib die Person auch in der Smartphone-App frei. Das Smartphone führt seine eigene Liste und blendet die Person weiterhin aus.
 
 ## Blockierung aufheben
 
 - Öffne die **Einstellungen**. Tippe unter **Rechtliches & Datenschutz** auf **Blockierte Benutzer verwalten**.
 - Tippe neben einem Namen auf **Freigeben** oder auf **Alle freigeben**.
 - In der Telefon-App kannst du jemanden auch über das Profil freigeben. Unter dem Namen steht „Du hast [Name] blockiert.“ Tippe dort auf **Freigeben**.
+
+In der Smartphone-App funktionieren Blockieren und Freigeben ohne Verbindung. Das Smartphone teilt es deiner Community mit, sobald es wieder online ist. Wenn du nach dem Blockieren vieler Personen auf **Alle freigeben** tippst, teilt das Smartphone deiner Community diese nach und nach mit, daher kann es einige Minuten dauern.
 
 In der Web-App erfordern das Blockieren und das Aufheben der Blockierung eine Verbindung zu deiner Community. Ohne Verbindung meldet die App dies, und es ändert sich nichts. Versuche es erneut, sobald du wieder online bist.

@@ -4,7 +4,7 @@ title: Persone di altre comunità
 summary: Scrivi a qualcuno che appartiene a un'altra comunità. La tua scheda indirizzo, gli interruttori che permettono di raggiungerti, trovare qualcuno con il suo nome esatto e cosa conserva ogni comunità.
 related: messages, contacts, blocking, privacy, communities
 help: Mostra la tua scheda indirizzo, oppure trova qualcuno con il suo nome esatto se ha detto sì. Il suo primo messaggio è una richiesta: scegli tu se accettarla.
-source-hash: 10e6343765465d89
+source-hash: 56dd1696cf5d1a1e
 ---
 
 ## Che cos'è
@@ -30,7 +30,9 @@ A quel punto, chi in un'altra comunità digita il tuo nome esatto, come lo usi q
 
 ## Scrivere a qualcuno
 
-In **Chat**, apri **Nuovo messaggio** (il pulsante con la matita; nell'app web **✉️ Nuovo messaggio diretto**), poi **Qualcuno di un'altra comunità**.
+Se è tra i tuoi contatti, non ti serve nessuna scheda: in **Contatti**, tocca **Messaggio** accanto al suo nome. Si apre una chat che hai già con quella persona oppure, se non avete nessuna comunità in comune, una nuova chat tra comunità. Sotto il tuo primo messaggio compare **Lo vedranno se ricevono messaggi da altre comunità.**
+
+Altrimenti, in **Chat**, apri **Nuovo messaggio** (il pulsante con la matita; nell'app web ✉️ **Nuovo messaggio diretto**), poi **Qualcuno di un'altra comunità**.
 
 - **La sua scheda:** tocca **Scansiona una scheda** e inquadra con la fotocamera il codice QR della sua scheda, oppure incolla il link che ti ha inviato sotto **Incolla il link di una scheda**, poi tocca **Leggi la scheda**. Nell'app web, **Scansiona una scheda** compare solo dove il browser sa leggere un codice QR.
 - **Il suo nome:** sotto **Qualcuno di un'altra comunità**, digita **Indirizzo della sua comunità**, poi **Il suo nome esatto**, e tocca **Cerca**. Si possono trovare solo le persone che hanno detto sì.

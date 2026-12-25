@@ -4,7 +4,7 @@ title: La tua zona
 summary: L'area approssimativa che la comunità globale usa per mostrarti annunci vicini, e come cambiarla o rimuoverla.
 related: communities, privacy, near-you, joining, browsing-the-market
 help: L'area approssimativa usata per mostrarti annunci vicini. Modificala o cancellala qui; non è mai il tuo indirizzo esatto.
-source-hash: a02c0f5de7b3d8a7
+source-hash: 76b1745894bd4e0e
 ---
 
 ## Cos'è la tua zona
@@ -19,6 +19,7 @@ Le altre comunità non la richiedono. Una il cui server è configurato per funzi
 
 - Apri le Impostazioni: tocca il pulsante con i cursori in alto a destra dello schermo (su uno schermo ampio di computer, l'ingranaggio nella barra laterale sinistra).
 - Sotto **IMPOSTAZIONI APP**, tocca **La tua zona**. Sul telefono si trova appena sotto **Posizione**.
+- Puoi raggiungerla anche da **Persone** → **Comunità** quando non è impostata nessuna zona, toccando **Imposta la tua zona**.
 
 Indica **Circa 10 km intorno a** e la città che hai inserito, oppure due numeri se hai utilizzato la tua posizione, o **Non impostata**. Il nome della città viene conservato solo sul telefono o nel browser in cui lo hai digitato, quindi altrove vedrai i due numeri. Se l'app non riesce a raggiungere la comunità, la riga dice **Impossibile verificare in questo momento**.
 
@@ -36,7 +37,7 @@ Quando la tua zona cambia, alla sincronizzazione successiva il telefono sostitui
 
 - In **La tua zona**, tocca **Cancella**. L'opzione è presente solo se hai una zona impostata.
 
-Senza una zona puoi comunque utilizzare la comunità globale come prima. Il telefono memorizza i 100 annunci più recenti da ovunque invece di quelli vicini a te, e una riga sopra il Mercato dice **You're seeing the newest listings worldwide. Set your area to see what's near you.** Toccala per impostarne una. Nella web app, il Mercato e la Mappa mostrano i più recenti da ogni luogo: vedi "Trovare cose vicine a te".
+Senza una zona puoi comunque utilizzare la comunità globale come prima. Il telefono conserva i 100 annunci più recenti da ovunque invece di quelli vicini a te, e una riga sopra il Mercato dice **Stai visualizzando gli annunci più recenti in tutto il mondo. Imposta la tua zona per vedere cosa c'è vicino a te.** Toccala per impostarne una. Nella web app, il Mercato e la Mappa mostrano i più recenti da ogni luogo: vedi "Trovare cose vicino a te".
 
 ## Chi vede cosa
 

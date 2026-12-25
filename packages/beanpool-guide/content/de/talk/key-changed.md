@@ -3,7 +3,7 @@ slug: key-changed
 title: Wenn ein Schlüssel im Chat wechselt
 summary: Was die graue Zeile über einen geänderten Schlüssel bedeutet, wie du einen Schlüsselcode mit der Person abgleichst und was „Als verifiziert markieren“ bewirkt.
 related: messages, your-12-words, people
-source-hash: d4dfaf863af532c6
+source-hash: 1d4e5fca22d88b3d
 ---
 
 ## Was es bedeutet
@@ -39,9 +39,9 @@ Der Code ist nicht geheim. Du kannst ihn bedenkenlos vorlesen.
 
 **Als verifiziert markieren** sorgt dafür, dass dein Telefon dich fragt, bevor es für diese Person an einen neuen Schlüssel sendet. Der Schlüsselcode-Bildschirm zeigt dann **Verifiziert ✓**, und ebenso der obere Rand des Chats, neben **🔒 Ende-zu-Ende-verschlüsselt** unter dem Namen der Person.
 
-Die Markierung wird nur auf diesem Telefon gespeichert, für diesen Chat in dieser Community. Die Web-App kennt sie nicht, und das Zurücksetzen des Chat-Speichers der Community (siehe unten) entfernt sie.
+Die Markierung gilt dem Schlüssel der Person und in jeder Community auf diesem Telefon: Jeder Chat mit demselben Schlüssel, in jeder deiner Communitys, zeigt ebenfalls **Verifiziert ✓**, ohne ein zweites Antippen. Sie wird nur auf diesem Telefon gespeichert. Die Web-App kennt sie nicht, und das Zurücksetzen des Chat-Speichers einer Community (siehe unten) entfernt sie nicht.
 
-Um sie zurückzunehmen, öffne erneut **Schlüsselcode**, tippe auf **Verifizierung entfernen** und bestätige mit **Verifizierung entfernen**.
+Um sie zurückzunehmen, öffne in einem Chat mit der Person **Schlüsselcode**, tippe auf **Verifizierung entfernen** und bestätige mit **Verifizierung entfernen**. Damit wird sie für diesen Schlüssel in jeder Community auf diesem Telefon zurückgenommen.
 
 ## Wenn sich der Schlüssel einer Person ändert, die du als verifiziert markiert hast
 
@@ -56,6 +56,8 @@ Stimmt der Code nicht überein oder kannst du ihn nicht prüfen, tippe auf **Nic
 Stimmt der Code nicht überein, fahre nicht fort. Informiere die Person und die Admins deiner Community: Möglicherweise versucht jemand, deine Nachrichten mitzulesen.
 
 Auf dem Schlüsselcode-Bildschirm beendet auch **Verifizierung entfernen** die Pause: Der Chat geht mit dem neuen Schlüssel weiter, ohne die Prüfung.
+
+Wenn du dieselbe Person in mehr als einer Community hast, fragt dich der Chat jeder Community einzeln, sobald diese Community den neuen Schlüssel der Person nennt. Eine Community, die noch den Schlüssel nennt, den du geprüft hast, macht weiter wie bisher: Die Liste einer Community pausiert nie einen Chat in einer anderen.
 
 ## Wenn die Community ein Datum angibt
 
@@ -77,13 +79,13 @@ Kann dein Telefon einige davon keinem Schlüssel zuordnen, geht der Chat trotzde
 
 ## Chat-Speicher
 
-Dein Telefon führt für jede Community einen kleinen Speicher: mit welchem Schlüssel jeder deiner Chats geführt wird, wen du als verifiziert markiert hast und welche Chats privat sind. Er liegt auf dem Telefon. Er bleibt auf dem Telefon, wenn du dich abmeldest, sodass Ab- und erneutes Anmelden ihn nicht löscht. Das Telefon setzt ihn nie von sich aus zurück.
+Dein Telefon führt für jede Community einen kleinen Speicher: mit welchem Schlüssel jeder deiner Chats geführt wird und welche Chats privat sind. Wen du als verifiziert markiert hast, wird getrennt davon gespeichert, einmal für alle deine Communitys. Der Speicher liegt auf dem Telefon. Er bleibt auf dem Telefon, wenn du dich abmeldest, sodass Ab- und erneutes Anmelden ihn nicht löscht. Das Telefon setzt ihn nie von sich aus zurück.
 
 Du kannst ihn für eine Community zurücksetzen: Öffne **Einstellungen**, tippe unter **Konto & Identität** auf **Chat-Speicher**, tippe neben der Community auf **Zurücksetzen**, lies die Warnung und tippe erneut auf **Zurücksetzen**. Die App verweist dich nur hierher, wenn sie meldet, dass sie diesen Speicher nicht lesen konnte und ein erneuter Versuch nicht geholfen hat.
 
 Nach einem Zurücksetzen prüft dein Telefon jeden Chat in dieser Community noch einmal von Anfang an, anhand der Nachrichten, die es gespeichert hat, wie nach einer Wiederherstellung.
 
-Die Warnung sagt dir vor dem Bestätigen, was sich ändern kann. Ein Chat, der wegen eines geänderten Schlüssels pausiert war, kann sich mit dem neuen Schlüssel öffnen. Ein privater Chat, der aus Chat verschwunden war, kann als Gruppenchat zurückkehren, den die Community lesen kann. Personen, die du in dieser Community als verifiziert markiert hast, sind wieder nicht verifiziert. Prüfe vor dem Senden den Schlüsselcode oder wer im Chat ist.
+Die Warnung sagt dir vor dem Bestätigen, was sich ändern kann. Ein Chat, der wegen eines geänderten Schlüssels pausiert war, kann sich mit dem neuen Schlüssel öffnen. Ein privater Chat, der aus Chat verschwunden war, kann als Gruppenchat zurückkehren, den die Community lesen kann. Prüfe vor dem Senden den Schlüsselcode oder wer im Chat ist. Personen, die du als verifiziert markiert hast, bleiben verifiziert.
 
 Dies gilt für die Telefon-App. Die Web-App hat keinen Chat-Speicher.
 

@@ -3,7 +3,7 @@ slug: getting-help
 title: Nhận trợ giúp
 summary: Tìm ở đâu khi bạn gặp khó khăn và nên hỏi ai.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: c2f55bbef94860d8
+source-hash: 2a475cab42cf4dfd
 ---
 
 ## Tra cứu thông tin
@@ -20,7 +20,7 @@ source-hash: c2f55bbef94860d8
 - **Chưa có cộng đồng:** hãy tham gia cộng đồng toàn cầu và hỏi tại đó: nơi có mọi người từ khắp nơi, và là cách để tìm một cộng đồng gần bạn. Trên điện thoại, liên kết beanpool.org/global sẽ mở ứng dụng BeanPool ngay tại cách tham gia, hoặc mở kho ứng dụng trước nếu bạn chưa cài đặt ứng dụng. Xem "Tham gia BeanPool".
 - **Về chính ứng dụng:** hãy truy cập beanpool.org. Bạn có thể mở trang web từ **Cài đặt**, dưới mục **BeanPool**.
 - **Tự vận hành một cộng đồng:** các chủ sở hữu và quản trị viên vận hành máy chủ cộng đồng có hướng dẫn riêng trong phần Cài đặt của máy chủ đó: đăng nhập và nhấn **Manual: running your community** ở thanh bên.
-- **Truy cập vào Cài đặt:** các chủ sở hữu và quản trị viên sẽ thấy mục **Community admin** trong **Cài đặt** của ứng dụng điện thoại. Nút **Manage** cùng tên cộng đồng sẽ mở Cài đặt của cộng đồng trên điện thoại. Người kiểm duyệt sẽ thấy mục **Community moderation**, cùng nút **Moderate** và tên cộng đồng, mở ra danh sách báo cáo. Trên máy tính, mở Cài đặt trong trình duyệt web và chọn **Đăng nhập bằng điện thoại của bạn**, sau đó trong ứng dụng nhấn **Quản lý cộng đồng này từ máy tính** (người kiểm duyệt sẽ thấy **Kiểm duyệt cộng đồng này từ máy tính**; ứng dụng cũ hơn: **Sign in on a computer**) rồi quét mã. Kiểm tra mã gồm 6 ký tự trên điện thoại khớp với mã trên máy tính trước khi bạn nhấn **Đăng nhập**. Nếu điện thoại sau đó hiển thị hai chữ số, hãy nhập hai chữ số đó trên máy tính trong vòng 30 giây.
+- **Truy cập vào Cài đặt:** các chủ sở hữu và quản trị viên sẽ thấy mục **Community admin** trong **Cài đặt** của ứng dụng điện thoại. Nút **Quản lý** cùng tên cộng đồng sẽ mở Cài đặt của cộng đồng trên điện thoại. Người kiểm duyệt sẽ thấy mục **Community moderation**, cùng nút **Moderate** và tên cộng đồng, mở ra danh sách báo cáo. Trên máy tính, mở Cài đặt trong trình duyệt web và chọn **Đăng nhập bằng điện thoại của bạn**, sau đó trong ứng dụng nhấn **Quản lý cộng đồng này từ máy tính** (người kiểm duyệt sẽ thấy **Kiểm duyệt cộng đồng này từ máy tính**; ứng dụng cũ hơn: **Sign in on a computer**) rồi quét mã. Kiểm tra mã gồm 6 ký tự trên điện thoại khớp với mã trên máy tính trước khi bạn nhấn **Đăng nhập**. Sau đó điện thoại sẽ hiển thị sáu chữ số: hãy nhập chúng trên máy tính trong vòng 30 giây. Bạn chỉ có một lần thử: nhập sai mã sẽ kết thúc lượt này, và máy tính sẽ hiển thị một mã mới để quét. Việc đó dành cho việc vận hành máy chủ của một cộng đồng. Để dùng chính BeanPool trên máy tính, hãy mở địa chỉ cộng đồng của bạn trong trình duyệt: xem "Dùng BeanPool trên trình duyệt web".
 
 ## Khi có điều gì đó không đúng
 

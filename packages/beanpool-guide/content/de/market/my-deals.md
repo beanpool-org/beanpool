@@ -1,30 +1,28 @@
 ---
 slug: my-deals
-title: Meine Deals
+title: Vereinbarungen
 summary: Ein Ort für alle deine laufenden Deals, aktiven Beiträge und vergangenen Abschlüsse.
-related: a-deal-step-by-step, posting, your-balance, when-a-deal-goes-wrong, the-top-bar
+related: a-deal-step-by-step, standing-deals, posting, your-balance, when-a-deal-goes-wrong, the-top-bar
 help: Alle laufenden Deals und aktiven Beiträge. Deals, die auf dich warten, stehen ganz oben.
-source-hash: 4e887702fb5c506c
+source-hash: 50f1320202d13ab4
 ---
 
 ## Wie du es öffnest
 
-Tippe oben auf dem Tab „Markt“ auf **Meine Deals**. Eine rote Zahl daran zählt deine laufenden Deals.
+Tippe oben auf dem Tab „Markt“ auf **Deine Vereinbarungen**. Eine rote Zahl daran zählt die Deals, die auf dich warten.
 
-In der globalen Community gibt es keine Deals, daher zeigt **Meine Deals** drei Beispiel-Deals aus einer lokalen Community, Example Valley, gekennzeichnet mit **🏘️ Lokale Gemeinschaft**: einer wartet auf dich, einer hat sicher verwahrte Bohnen und einer ist abgeschlossen. Ihre Schaltflächen erklären, warum Deals in einer lokalen Community leben, und ändern nichts. Siehe „Bohnen & globale Community“.
+In der globalen Community gibt es keine Deals, daher zeigt **Deine Vereinbarungen** drei Beispiel-Deals aus einer lokalen Community, Example Valley, gekennzeichnet mit **🏘️ Lokale Community**: einer wartet auf dich, bei einem sind die Bohnen sicher verwahrt und einer ist abgeschlossen. Ihre Schaltflächen erklären, warum Deals in einer lokalen Community leben, und ändern nichts. Siehe „Bohnen & globale Community“.
 
 ## Drei Tabs
 
-- **In Bearbeitung:** Laufende Deals und Anfragen, die auf eine Antwort warten. Jeder zeigt seinen Status: **In Treuhand** (die Bohnen sind verwahrt), **Aktion erforderlich** (jemand hat angefragt und du musst antworten) oder **Wartet auf Genehmigung** (du hast angefragt und wartest auf die andere Person).
+- **In Bearbeitung:** Laufende Deals und Anfragen, die auf eine Antwort warten. Jede Karte zeigt, wer als Nächstes dran ist, zum Beispiel **Wartet auf dich: antworten** (jemand hat angefragt), **Wartet auf dich: freigeben** (die Bohnen sind verwahrt und der Deal ist erledigt) oder **Du hast angefragt · Warten auf** das andere Mitglied. Ein Deal mit sicher verwahrten Bohnen ist mit **In Treuhand** gekennzeichnet. Eine Dauervereinbarung verwahrt nichts, daher ist sie mit **🔁 DAUER** gekennzeichnet und zeigt dieselbe Zeile wie ihr Beitrag, etwa **Die 50 dieses Monats gingen am 9. Nov. an Rob · die nächsten 50 gehen am 9. Dez.**; solange sie gut läuft, wartet sie nicht auf dich und erhöht die rote Zahl nicht. Konnte ein Zeitraum nicht bezahlt werden, zeigt die Karte der zahlenden Person **⚠️ Die 50 Bohnen dieses Monats konnten nicht gezahlt werden · 50 bis 24. Nov. nötig, sonst endet sie**, und das zählt mit. Die Karte der Person, die bezahlt wird, zeigt **Dieser Monat ist noch nicht bezahlt · wir versuchen es weiter bis 24. Nov.** und zählt nicht mit. Die Zahl auf dem Tab zählt die darunter aufgeführten Karten.
 - **Meine Beiträge:** Deine aktiven Angebote und Gesuche oder **PAUSIERT**. Ein Beitrag, für den jemand angefragt hat, zeigt **Aktion erforderlich**.
-- **Verlauf:** Abgeschlossene, abgebrochene und abgelehnte Deals. Wähle **Alle**, **Empfangen** oder **Gegeben**. Jeder Eintrag zeigt das Datum, den Betrag und die andere Person.
+- **Verlauf:** Abgeschlossene, abgebrochene und abgelehnte Deals. Wähle **Alle**, **Erhalten** oder **Gegeben**. Jeder Eintrag zeigt das Datum, den Betrag und die andere Person. Eine mit **Stopp jetzt** beendete Dauervereinbarung zeigt das an: **Von dir am 12. Dez. beendet · dieser Monat unbezahlt · nichts geschuldet** oder **Von** (Name) **am 12. Dez. beendet · …**. Eine, die endete, weil ein Zeitraum nie bezahlt wurde, zeigt das ebenfalls an. Eine Dauervereinbarung, die auf andere Weise endete, also mit **Stopp…** beendet, nach ihrer Anzahl von Zeiträumen ausgelaufen oder beendet, weil ihr Beitrag entfernt wurde, erhält keine zusätzliche Zeile.
 
-In der Web-App listet **In Bearbeitung** nur Deals mit verwahrten Bohnen auf; eine Anfrage, die auf eine Antwort wartet, steht dort nicht. **Meine Beiträge** zeigt nur deine aktiven Einträge, jeweils mit **Aktiv** markiert: Pausierte Beiträge werden nicht aufgelistet.
-
-Tippe auf einen Deal unter **In Bearbeitung** oder **Meine Beiträge**, um den Beitrag zu öffnen. Dort nimmst du einen Deal an, schließt ihn ab oder brichst ihn ab. Eine Anfrage, die niemand beantwortet, endet nach 7 Tagen automatisch.
+Tippe auf einen Deal unter **In Bearbeitung** oder **Meine Beiträge**, um den Beitrag zu öffnen. Dort nimmst du einen Deal an, schließt ihn ab oder brichst ihn ab, oder du beendest eine Dauervereinbarung mit **Stopp…**. Eine Anfrage, die niemand beantwortet, endet nach 7 Tagen automatisch. Siehe „Dauervereinbarungen“.
 
 ## Bewertungen
 
-Ein abgeschlossener Handel im **Verlauf** hat eine **Bewerten**-Schaltfläche. Nachdem du eine Bewertung abgegeben hast, steht dort **Bearbeiten**, und du kannst deine Sterne ändern.
+Ein abgeschlossener Handel im **Verlauf** hat eine Schaltfläche **Bewerten**. Nachdem du eine Bewertung abgegeben hast, steht dort **Bearbeiten**, und du kannst deine Sterne ändern. Eine Dauervereinbarung bittet um eine einzige Bewertung, nicht um eine für jeden Monat.
 
 In der Web-App heißt die Schaltfläche **Bewertung abgeben**, und sie ist nur sichtbar, bis du diesen Handel bewertet hast. Um eine Bewertung dort zu ändern, öffne den Beitrag.

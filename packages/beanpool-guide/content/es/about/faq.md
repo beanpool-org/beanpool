@@ -2,8 +2,8 @@
 slug: faq
 title: Preguntas
 summary: Respuestas breves a las preguntas más frecuentes de los miembros.
-related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help
-source-hash: 7f3d3c20a35ef66a
+related: your-12-words, recovery, communities, beans-and-the-global-community, holiday-mode, leaving-or-deleting, getting-help, web-app
+source-hash: 6a368d5a9317d6a0
 ---
 
 ## ¿Quién administra mi comunidad?
@@ -24,11 +24,11 @@ Un regalo necesita dos cosas. Debes haber completado un trato en el mercado, por
 
 ## ¿Por qué no puedo tener saldo negativo?
 
-Dos cosas determinan qué tan negativo puede ser tu saldo. Tu confianza obtenida al comerciar define lo máximo a lo que podrías llegar. Tus Ofertas activas definen cuánto de eso puedes usar en este momento. Sin Ofertas activas, no puedes tener saldo negativo en absoluto. La mayoría de la gente empieza vendiendo: publica una Oferta, y cuando alguien la acepte, ganas frijoles y tu primera confianza.
+Dos cosas determinan qué tan negativo puede ser tu saldo. Tu línea de crédito define lo máximo a lo que podrías llegar: la confianza que ganaste al intercambiar y cualquier crédito que alguien te haya dado. Tus Ofertas definen cuánto de eso puedes usar en este momento: tu primera Oferta abre, para siempre, el crédito que alguien te dio, y tus Ofertas activas abren lo que ganaste. Hasta que compartas tu primera Oferta, no puedes tener saldo negativo en absoluto. La mayoría de la gente empieza vendiendo: publica una Oferta, y cuando alguien la acepte, ganas frijoles y tu primera confianza.
 
 ## Mi insignia dice Cuidador. ¿Por qué puedo gastar tan poco?
 
-Tu insignia muestra tu confianza. Lo que puedes gastar en este momento también depende de cuántas Ofertas activas tengas. Las insignias nunca habilitan nada por sí solas.
+Tu insignia muestra tu confianza. Lo que puedes gastar en este momento también depende de cuántas Ofertas activas tengas. Las insignias nunca habilitan nada.
 
 ## ¿Puedo cambiar mi voto?
 
@@ -38,9 +38,9 @@ En una Decisión o en una Encuesta, sí, hasta que la votación se cierre. En un
 
 En una Decisión, la app muestra únicamente los totales, y a ti tu propio voto. Tu voto se almacena en el servidor de tu comunidad. Los propietarios y administradores que gestionan el servidor pueden hacer una copia de sus archivos y podrían consultarlo allí. Una Encuesta es anónima de la misma manera, a menos que la persona que la inició haya elegido una **votación abierta**: en ese caso, los miembros pueden ver quién eligió qué. La encuesta indica de qué tipo es antes de votar.
 
-## ¿Otros miembros pueden ver mi saldo?
+## ¿Quién puede ver mi saldo?
 
-No. Los demás miembros nunca ven tu saldo. En el teléfono, en una comunidad con Frijoles, ven tu insignia de confianza y cuántos tratos has realizado. Un trato solo se muestra a sus dos participantes. Si la comunidad vota para removerte, los miembros que pueden votar ven tu saldo y cualquier deuda, únicamente en esa votación. Los administradores pueden ver más en algunos casos, y esas consultas quedan registradas: consulta "Qué ven los administradores".
+Tú, y quienes dan crédito en una comunidad con frijoles: sus propietarios, administradores y avalistas. Ven tu saldo y tu línea de crédito para poder decidir si te dan más, y cada consulta queda registrada. Los miembros que no dan crédito no ven tu saldo. En el teléfono, en una comunidad con frijoles, ven tu insignia de confianza y cuántos tratos has realizado. Un trato solo se muestra a sus dos participantes. Si la comunidad vota para removerte, los miembros que pueden votar ven tu saldo y cualquier deuda, únicamente en esa votación. Los administradores pueden ver más en algunos casos, y esas consultas quedan registradas: consulta "Qué ven los administradores".
 
 ## Perdí mi teléfono. ¿Perdí mi cuenta?
 
@@ -64,6 +64,10 @@ Toca **Crear una comunidad** en la app. Una comunidad funciona en su propio serv
 
 Sí. En el teléfono puedes guardar varias comunidades y alternar entre ellas, usando la misma identidad en cada una. En la app web, cada comunidad se abre en su propia dirección. Cada comunidad tiene sus propios frijoles, reglas y miembros.
 
+## ¿Hay una app de escritorio? ¿Puedo usar BeanPool en una computadora?
+
+No hay app de escritorio. BeanPool en una computadora: abre la dirección de tu comunidad en un navegador; es la misma cuenta. En la app del teléfono, **Ajustes** muestra la dirección en **Usa BeanPool en una computadora**, con **Copiar** y **Compartir**. Para llevar tu cuenta a la computadora, toca **Vincular un dispositivo** en los **Ajustes** del teléfono. Consulta "BeanPool en el navegador".
+
 ## ¿Puedo unirme a otra comunidad a la que cualquiera puede unirse?
 
 Sí, con la cuenta que ya tienes. Algunas comunidades permiten que cualquiera se una, como lo hace la comunidad global, y su propia gente las administra en sus propias direcciones. Cuando tu teléfono se conecta a una en la que aún no eres miembro, muestra **Aún no eres miembro aquí** y ofrece **Unirte a ‹su nombre› con esta cuenta**. Te unes de la misma forma que a la comunidad global: con las 12 palabras que ya están en tu teléfono, o con un inicio de sesión si te lo solicita. Se encuentra bajo el propio nombre de esa comunidad y se muestra su dirección, para que puedas ver a dónde te estás uniendo. Tu clave y tus 12 palabras siguen siendo las mismas, y nada cambia en tus otras comunidades. Un enlace solo abre esa pantalla y nadie se une hasta que toques la opción. Para mostrarla, tu teléfono le pide a esa comunidad su nombre y si permite que la gente se una, por lo que quien administre esa dirección puede ver que alguien abrió el enlace (no se envía nada sobre tu cuenta).
@@ -78,4 +82,4 @@ Puedes eliminar tu cuenta en Ajustes. Primero completa o cancela cualquier trato
 
 ## Algo anda mal o podría ser mejor. ¿A quién le aviso?
 
-Para problemas con una persona o un trato, habla con los administradores de tu comunidad. Para reportar una publicación, un evento o una publicación del Pulso, toca su bandera **🚩 Reportar** (en el teléfono, el botón de una publicación dice **Reportar publicación**). En la app web, un chat individual también tiene un botón **Reportar**. Se avisa a los administradores de tu comunidad. Elige **Seguridad infantil** si un menor pudiera estar en riesgo. Consulta "Reportar un problema". Para sugerencias sobre la app en sí, visita beanpool.org.
+Para problemas con una persona o un trato, habla con los administradores de tu comunidad. Para reportar una publicación, un evento o una publicación del Pulso, toca su bandera **🚩 Reportar** (en el teléfono, el botón de una publicación dice **Reportar publicación**). En el chat de un grupo, toca un mensaje y luego la bandera para reportarlo (en la app web, **Reportar** debajo de él). En la app web, un chat individual también tiene un botón **Reportar**. Se avisa a los administradores de tu comunidad. Elige **Seguridad infantil** si un menor pudiera estar en riesgo. Consulta "Reportar un problema". Para sugerencias sobre la app en sí, visita beanpool.org.

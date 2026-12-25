@@ -4,7 +4,7 @@ title: Nhóm
 summary: Các nhóm và đoạn chat nhóm, trò chuyện, tạo nhóm, mời người khác, tham gia qua lời mời và các cuộc bỏ phiếu riêng của nhóm.
 related: messages, mute, mentions, enterprises, event-chat, posting, decisions, keepers
 help: Các nhóm và đoạn chat của bạn. Tạo nhóm, mời người khác, hoặc mở nhóm để trò chuyện và bỏ phiếu cùng nhau.
-source-hash: 7669768827172c66
+source-hash: 93d0257be9c09b36
 ---
 
 ## Nhóm là gì
@@ -20,6 +20,7 @@ Nhấn **Chat**, sau đó chọn **Nhóm**. Mọi nhóm bạn tham gia đều đ
 - Con số trên mục **Nhóm** ở trên cùng cộng dồn các tin nhắn chưa đọc của bạn, ngoại trừ các cuộc trò chuyện bạn đã tắt thông báo.
 - Nhấn vào một nhóm để mở cuộc trò chuyện của nhóm đó. Thao tác này sẽ đánh dấu nhóm là đã đọc.
 - Kéo danh sách xuống để làm mới.
+- Trên điện thoại, các nhóm bạn tham gia ở các cộng đồng khác mà bạn đã tham gia trên điện thoại cũng được liệt kê ở đây, mỗi nhóm có tên cộng đồng bên dưới tên nhóm. Nhấn vào một nhóm để đọc và viết trong đó: điện thoại của bạn vẫn ở nguyên chỗ, và những gì bạn viết sẽ được gửi đến cộng đồng đó. Bạn cũng có thể xem ảnh và nghe tin nhắn thoại của nhóm tại đó. Để gửi ảnh hoặc tin nhắn thoại, mời mọi người hoặc mở trang của nhóm, nhấn **⋮**, sau đó chọn **Mở Riverside ›** (với tên của cộng đồng đó). Để rời nhóm, nhấn **⋮**, sau đó chọn **Rời nhóm**. Các chat sự kiện bạn có thể đọc ở đó cũng được liệt kê: xem "Chat sự kiện". Các dự án và doanh nghiệp của những cộng đồng đó không có trong danh sách này.
 
 Trên điện thoại, **Commons** hiển thị **Của bạn** ở đầu mục **Nhóm**: các doanh nghiệp và dự án bạn quản lý được xếp trước (kèm nút **Quản lý** để điều hành chúng), sau đó là các nhóm bạn tham gia, mở ra cùng các cuộc trò chuyện đó.
 
@@ -78,7 +79,7 @@ Cuộc trò chuyện của nhóm hoạt động giống hệt như cuộc trò c
 - **Bày tỏ cảm xúc** mở bảy biểu tượng cảm xúc. Mỗi người một biểu cảm; nhấn lại vào biểu cảm để rút lại. Các phản hồi hiển thị dưới dạng huy hiệu bên dưới tin nhắn.
 - **Chỉnh sửa**, trên các tin nhắn của chính bạn, trong vòng 15 phút. Tin nhắn sau đó sẽ hiển thị **đã sửa**. Không thể chỉnh sửa ảnh.
 - **Xóa**, trên các tin nhắn của chính bạn, bất cứ lúc nào. Ứng dụng sẽ hỏi **Xóa cho mọi người?** một lần, và tin nhắn sau đó sẽ hiển thị **Tin nhắn này đã bị xóa** đối với mọi người trong nhóm.
-- **Xóa** (dành cho điều hành viên), trên tin nhắn của bất kỳ ai khác. Ứng dụng sẽ hỏi một lần, và tin nhắn sau đó sẽ hiển thị **Đã bị người điều hành gỡ**. Với tin nhắn của chính bạn, **Xóa** là thao tác xóa thông thường, không phải thao tác của điều hành viên.
+- **Xóa** (dành cho điều hành viên), trên tin nhắn của bất kỳ ai khác. Ứng dụng sẽ hỏi một lần, và tin nhắn sau đó sẽ hiển thị **Đã bị người điều hành gỡ**. Với tin nhắn của chính bạn, nút là **Xóa** (xóa tin của bạn), không phải **Xóa** (gỡ tin, dành cho điều hành viên).
 - **Báo cáo** (một lá cờ), trên tin nhắn của bất kỳ ai khác. Chọn một lý do, thêm vài lời nếu muốn, rồi nhấn **Gửi báo cáo**. Người kiểm duyệt của cộng đồng bạn chỉ nhận được đúng tin nhắn đó, kèm ảnh nếu có, và người đã gửi nó, ngoài ra không có gì khác trong cuộc trò chuyện. Xem "Báo cáo vấn đề".
 
 Hai hoặc nhiều tin nhắn liên tiếp bị tác giả xóa sẽ hiển thị thành một dòng, chẳng hạn như **3 tin nhắn đã bị xóa**. Hai hoặc nhiều tin nhắn bị điều hành viên gỡ sẽ hiển thị thành **3 tin nhắn đã bị điều hành viên xóa**.

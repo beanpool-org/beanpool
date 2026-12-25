@@ -3,7 +3,7 @@ slug: your-profile
 title: Tu perfil
 summary: Tu nombre, foto, unas palabras sobre ti y quién puede ver tus datos de contacto.
 related: privacy, trust-badges, joining, people
-source-hash: 7adea0e9b76c043c
+source-hash: 6b9c624f3bd6e64f
 ---
 
 ## Cambiar tu nombre, foto o biografía
@@ -13,10 +13,12 @@ source-hash: 7adea0e9b76c043c
 - Cambia lo que gustes:
 - **Apodo** es el nombre que ven las personas.
 - **Biografía** son unas pocas palabras sobre ti, de hasta 200 caracteres.
-- Toca la foto para cambiarla.
+- Toca la foto para cambiarla: elige una foto o una de las imágenes predefinidas. Con una foto, arrástrala y pellízcala (o toca **−** y **+**) hasta que la parte que quieres quede dentro del círculo, y luego toca **Listo**: esa parte es tu imagen. **Cancelar** conserva la que tenías.
 - Toca **Guardar perfil**.
 
-En la app web, toca **Editar perfil**, cambia la foto con **Cámara** o **Galería**, y toca **Guardar cambios del perfil**.
+En la app web, toca **Editar perfil**, cambia la foto con **Cámara**, **Galería** o una de las imágenes predefinidas, y toca **Guardar cambios del perfil**. Con una foto, arrástrala y haz zoom (con el control deslizante, **−** y **+**, o con dos dedos) hasta que la parte que quieres quede dentro del círculo, y luego toca **Listo**. Con un teclado, las flechas la mueven y + y − hacen zoom.
+
+En el teléfono, tu tarjeta muestra tu nombre en la comunidad activa, como "Tu nombre en Sydney". Desliza hacia abajo para actualizar tu perfil desde la comunidad si tu nombre se cambió en otro dispositivo.
 
 También puedes tocar **Repetir configuración** en Ajustes. Te guía a través de tu nombre y foto nuevamente, aproximadamente dónde estás (en la comunidad global, en la app para teléfono), y el breve recorrido sobre cómo funciona BeanPool. En un navegador web, configura tu zona en **Configuración**, bajo **Tu zona**.
 
@@ -31,7 +33,7 @@ Bajo **Datos de contacto** puedes añadir un número de teléfono, un correo ele
 Una vez que agregues uno, elige **¿Quién puede ver esto?**:
 
 - **Oculto:** nadie.
-- **Compañeros de intercambio:** miembros con quienes tienes un trato. Cuenta desde el momento en que uno de ustedes toca **Aceptar Oferta** u **Ofrecerse a cumplir** en la publicación del otro, incluso si el trato se cancela o se rechaza más adelante. Enviar frijoles por sí solos no es un trato.
+- **Compañeros de intercambio:** miembros con quienes tienes un trato. Cuenta desde el momento en que uno de ustedes toca **Aceptar Oferta** o **Puedo hacerlo** en la publicación de la otra persona, incluso si el trato se cancela o se rechaza más adelante. Enviar frijoles por sí solo no es un trato.
 - **Amigos:** personas que has agregado como amistades.
 - **Comunidad:** cada miembro de tu comunidad.
 

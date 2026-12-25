@@ -2,9 +2,9 @@
 slug: the-pulse
 title: Le Pouls
 summary: Ce que vos voisins créent et partagent ailleurs, réuni dans un seul flux.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Liens partagés ou créés par vos voisins sur le web, dans un seul flux. Touchez un lien pour l'ouvrir.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## Ce que c'est
@@ -16,7 +16,7 @@ Il est aussi sur l'**Accueil**, sous forme de carte **Le Pouls**, quand un voisi
 Le Pouls rassemble ce que les membres de votre communauté publient sur d'autres sites : vidéos, musique, blogs, photos. C'est un moyen de découvrir ce que vos voisins créent et réalisent.
 
 - **Voisins :** publications issues des canaux des membres. Les boutons situés en haut permettent de choisir un sujet, comme Alimentation et potager ou Réparation et réemploi. **Tout** affiche l'ensemble.
-- **Découvrir** (application mobile) : vidéos sur le fonctionnement de BeanPool et courte réflexion quotidienne. Voir « L'espace Découvrir ». Dans l'application web, elles figurent dans le flux, et **Comment ça marche** en haut n'affiche qu'elles.
+- **Comment ça marche :** des vidéos sur le fonctionnement de BeanPool. Voir « Vidéos Comment ça marche ». Sur le téléphone, elles ont leur propre espace ; dans l'application web, elles figurent aussi dans le flux, et **Comment ça marche** en haut n'affiche qu'elles.
 
 Tirez vers le bas pour actualiser. Dans l'application web, touchez plutôt 🔄 en haut.
 
@@ -36,7 +36,7 @@ Vous pouvez toujours ouvrir une vidéo sur YouTube à la place : touchez le titr
 
 ## Un problème avec une publication
 
-- **La publication de quelqu'un d'autre :** touchez le drapeau, choisissez le motif (**Spam ou arnaque**, **Contenu offensant**, **Publication trompeuse**, **Protection de l'enfance** ou **Autre**) et touchez **Envoyer le signalement**. Les personnes qui gèrent le serveur de votre communauté l'examineront.
+- **La publication de quelqu'un d'autre :** touchez le drapeau, choisissez le motif (**Spam ou escroquerie**, **Contenu offensant**, **Annonce trompeuse**, **Protection de l'enfance** ou **Autre**) et touchez **Envoyer le signalement**. Les personnes qui gèrent le serveur de votre communauté l'examinent.
 - **Votre propre publication :** touchez **Masquer**, puis **Masquer du fil**. Elle disparaît du Pouls pour tout le monde. Une publication masquée ne peut pas être rétablie. Dans l'application web, vous pouvez également toucher **Supprimer**, puis **Supprimer définitivement**, pour retirer votre publication pour de bon.
 
 Vous ne pouvez pas masquer la publication de quelqu'un d'autre uniquement pour vous-même.

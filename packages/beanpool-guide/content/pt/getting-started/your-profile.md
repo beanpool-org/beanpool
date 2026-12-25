@@ -3,7 +3,7 @@ slug: your-profile
 title: Seu perfil
 summary: Seu nome, foto, algumas palavras sobre você e quem pode ver seus dados de contato.
 related: privacy, trust-badges, joining, people
-source-hash: 7adea0e9b76c043c
+source-hash: 6b9c624f3bd6e64f
 ---
 
 ## Alterar seu nome, foto ou biografia
@@ -13,10 +13,12 @@ source-hash: 7adea0e9b76c043c
 - Altere o que desejar:
 - **Apelido** é o nome que as pessoas veem.
 - **Biografia** são algumas palavras sobre você, com até 200 caracteres.
-- Toque na foto para alterá-la.
+- Toque na foto para alterá-la: escolha uma foto ou uma das imagens prontas. Com uma foto, arraste-a e use o gesto de pinça (ou toque em **−** e **+**) até a parte que você quer ficar dentro do círculo, depois toque em **Concluído**: essa parte passa a ser a sua imagem. **Cancelar** mantém a que você tinha.
 - Toque em **Salvar perfil**.
 
-No aplicativo web, toque em **Editar perfil**, altere a foto com a **Câmera** ou **Galeria**, e toque em **Salvar alterações do perfil**.
+No aplicativo web, toque em **Editar perfil**, altere a foto com a **Câmera**, a **Galeria** ou uma das imagens prontas, e toque em **Salvar alterações do perfil**. Com uma foto, arraste-a e aplique zoom (com o controle deslizante, **−** e **+**, ou dois dedos) até a parte que você quer ficar dentro do círculo, depois toque em **Concluído**. Com um teclado, as setas movem a foto e + e − aplicam zoom.
+
+No celular, seu cartão mostra seu nome na comunidade ativa, como "Seu nome em Sydney". Puxe para baixo para atualizar seu perfil a partir da comunidade, se seu nome tiver sido alterado em outro aparelho.
 
 Você também pode tocar em **Repetir configuração** nas Configurações. Ele orienta você pelo seu nome e foto novamente, sua localização aproximada (na comunidade global, no aplicativo de celular) e o breve tour sobre o funcionamento do BeanPool. Em um navegador web, defina sua região nas **Configurações**, sob **Sua área**.
 
@@ -31,7 +33,7 @@ Sob **Informações de contato**, você pode adicionar um número de telefone, u
 Assim que adicionar um contato, escolha **Quem pode ver isso?**:
 
 - **Oculto:** ninguém.
-- **Parceiros de troca:** membros com quem você tem um acordo. Isso passa a valer a partir do momento em que um de vocês toca em **Aceitar Oferta** ou em **Oferecer-se para atender** na publicação do outro, mesmo se a negociação for cancelada ou recusada mais tarde. Enviar feijões por conta própria não constitui um acordo.
+- **Parceiros de troca:** membros com quem você tem um acordo. Isso passa a valer a partir do momento em que um de vocês toca em **Aceitar Oferta** ou em **Eu posso fazer isso** na publicação do outro, mesmo se a negociação for cancelada ou recusada mais tarde. Enviar feijões por conta própria não constitui um acordo.
 - **Amigos:** pessoas que você adicionou como amigos.
 - **Comunidade:** todos os membros da sua comunidade.
 

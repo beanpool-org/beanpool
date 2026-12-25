@@ -4,14 +4,14 @@ title: Mensajes de voz
 summary: Graba un mensaje en vez de escribirlo, en un chat con una persona o en el chat cifrado de un grupo. Dónde puedes enviarlo, escucharlo, cuánto tiempo lo guarda el servidor y qué sigue siendo privado.
 related: messages, groups, reporting, notifications, privacy, forum
 help: Mantén pulsado el micrófono para grabar y suelta para enviar. Desliza a la izquierda para cancelar, arriba para bloquear. Hasta 3 minutos. Se guarda 30 días.
-source-hash: 2d16565dd0af8fbe
+source-hash: 139aa9fa42c86463
 ---
 
 ## Dónde puedes enviarlo
 
 - **En un chat con una persona**, una vez que es un chat normal: no mientras tu primer mensaje sigue siendo una solicitud de mensaje.
 - **En el chat de un grupo**, donde está cifrado de extremo a extremo.
-- En el teléfono, y en la aplicación web en Chrome, Edge y Safari.
+- En el teléfono, y en la aplicación web en cualquier navegador que permita al sitio usar un micrófono (Chrome, Edge, Safari, Firefox, Brave).
 
 No se pueden enviar mensajes de voz en chats de eventos ni de emprendimientos (el servidor de la comunidad puede leerlos), en una solicitud de mensaje, en el foro, ni en un chat con alguien de otra comunidad. El micrófono solo aparece donde el servidor de tu comunidad admite mensajes de voz: un servidor más antiguo no los admite, y entonces no hay micrófono. Si eso cambia mientras grabas, la grabación se conserva y el cuadro dice «Esta comunidad todavía no admite mensajes de voz. No se envió nada.»
 
@@ -36,7 +36,8 @@ Cambiar a otra aplicación detiene una grabación y la conserva para que la env�
 
 Haz clic en el micrófono para empezar y detén la grabación cuando termines. Luego escúchala, bórrala o envíala. El primer clic le pide a tu navegador que deje al sitio usar el micrófono. Si el navegador lo rechaza, la aplicación web dice «El micrófono está desactivado para este sitio. Permítelo en los ajustes del sitio en el navegador e inténtalo de nuevo.» Si dura menos de un segundo, no se envía nada: «Demasiado corto para enviar. Graba al menos un segundo.»
 
-- **Firefox** puede reproducir mensajes de voz pero no grabarlos. En su lugar, la aplicación web dice «Este navegador no puede grabar mensajes de voz. Chrome, Edge, Safari y la app del teléfono sí.»
+- **Firefox, y Brave en Android,** graban con la grabadora propia de la aplicación web, que crea el mismo tipo de archivo que el teléfono. Se descarga del servidor de tu comunidad la primera vez que haces clic en el micrófono allí, y nunca antes. Si no se carga, la aplicación web dice «La grabadora de voz no se cargó en este navegador. No se grabó nada. Aún puedes escribir un mensaje.»
+- **Un navegador que no puede grabar en absoluto** muestra «Este navegador no puede grabar mensajes de voz. La app del teléfono sí.» en lugar del micrófono.
 - **La página de una comunidad abierta por http simple**, como en una red doméstica, tampoco puede grabar: «No se pueden grabar mensajes de voz en esta dirección. La app del teléfono sí.»
 
 ## Escuchar

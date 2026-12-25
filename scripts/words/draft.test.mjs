@@ -586,7 +586,15 @@ test('apps/server/words is scanned as fourth catalog, counting in --report and a
     try {
         const briefsDir = path.join(tmp, 'briefs');
         await writeBriefs({ dir: briefsDir, langs: ['es'] });
-        const briefContent = fs.readFileSync(path.join(briefsDir, 'brief-es.md'), 'utf8');
+        // A language with nothing left to draft gets no brief (see 'leaves no brief for a completed language'): the
+        // brief is there exactly when the report has work for es, and with no work nothing is missing in the server's.
+        const briefPath = path.join(briefsDir, 'brief-es.md');
+        assert.equal(fs.existsSync(briefPath), es.hasWork, 'a brief for es exactly when the report has work for it');
+        if (!es.hasWork) {
+            assert.equal(n, 0);
+            return;
+        }
+        const briefContent = fs.readFileSync(briefPath, 'utf8');
         if (n > 0) {
             assert.ok(briefContent.includes(`server (${n})`), 'the brief counts the server catalog');
             assert.ok(briefContent.includes(`#### Catalog: apps/server/words/es.json (${n} missing)`), 'the brief lists its keys');
@@ -892,7 +900,13 @@ test('(a) on this tree no list asks the phone or the web app for "Your deals", o
     const tmp = makeTempDir();
     try {
         await writeBriefs({ root: ROOT, dir: path.join(tmp, 'briefs'), langs: ['es'], extracted });
-        const brief = fs.readFileSync(path.join(tmp, 'briefs', 'brief-es.md'), 'utf8');
+        const briefPath = path.join(tmp, 'briefs', 'brief-es.md');
+        if (!fs.existsSync(briefPath)) {
+            // es has nothing left to draft, so it gets no brief: then neither app's list asks es for anything at all.
+            for (const catalog of ['native', 'pwa']) assert.deepEqual(scan.es.byCatalog[catalog].missingKeys, [], `es ${catalog}: no brief, so nothing missing`);
+            return;
+        }
+        const brief = fs.readFileSync(briefPath, 'utf8');
         for (const folder of ['apps/native/words', 'apps/pwa/words']) {
             assert.ok(!catalogSection(brief, folder, 'es').includes(keyLine('Your deals')), `${folder}/es.json is not asked for "Your deals"`);
         }

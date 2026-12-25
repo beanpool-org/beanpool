@@ -3,7 +3,7 @@ slug: circulation-fee
 title: Biaya peredaran
 summary: Biaya bulanan kecil untuk saldo besar agar kacang tetap berputar. 200 kacang pertama bebas biaya.
 related: your-balance, commons-fund, credit-line, how-it-works
-source-hash: ca0e05542371d98d
+source-hash: f4415523bd1ca68b
 ---
 
 ## Mengapa ada biaya ini

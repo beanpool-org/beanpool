@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Haricots et communauté globale
 summary: Le rôle de la communauté globale, une communauté parmi d'autres, et ce que vous y voyez : le repère 🏘️ Communauté locale, la communauté exemple Example Valley, l'attente des haricots et comment lancer ou trouver une communauté locale.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: fc6f598d1fa0bb26
+source-hash: 55de617338c84bd8
 ---
 
 ## À quoi sert la communauté globale
@@ -44,7 +44,7 @@ Vous le rencontrez sous plusieurs formes :
 
 - une petite étiquette sur un écran ou une carte ;
 - un bandeau en haut d'un écran d'exemple ;
-- un bouton qui garde sa place, comme **Demande · Haricots conservés en sécurité 🏘️** sur une annonce ;
+- un bouton qui garde sa place, comme **Demande · Haricots retenus en sécurité 🏘️** sur une annonce ;
 - une ligne là où une communauté locale est différente, comme « 🏘️ Dans une communauté locale, c'est un prix en haricots › ».
 
 Touchez l'un d'eux pour ouvrir **Pourquoi cela vit dans une communauté locale**. Il en explique la raison en une phrase ou deux, puis propose **Créer une communauté** et, si possible, **Communautés près de chez vous** et **Comment ça marche**.
@@ -55,7 +55,7 @@ Les écrans comportant le repère affichent **Vallée d'Exemple** : une communau
 
 - **Registre :** un membre d'exemple avec 85 haricots, une marge de dépense jusqu'à −200, un badge de confiance, et quelques échanges récents, comme du pain, une heure de jardinage et quelques semis.
 - **Communs :** l'Example Valley Bakery, une entreprise dont les membres sont gestionnaires, et une Décision : un bac à compost, financé par les haricots partagés des Communs.
-- **Mes accords**, dans le Marché : trois exemples d'accords : un qui attend votre action, un avec les haricots conservés en sécurité, et un terminé.
+- **Vos accords,** dans le Marché : trois exemples d'accords : un qui attend votre action, un avec les haricots retenus en sécurité, et un terminé.
 
 Personne dans Example Valley n'a de nom. Vous voyez « un voisin », « les Communs » ou « l'Example Valley Bakery ». Rien de tout cela n'est réel, et rien n'est à vous.
 
@@ -88,12 +88,14 @@ Une communauté locale fonctionne sur son propre petit serveur, pris en charge p
 - **Ce que cela coûte :** un ordinateur disponible qui reste allumé à la maison, ou un petit serveur loué pour quelques dollars par mois. Le logiciel est gratuit.
 - **Qui le gère :** c'est vous, sur votre propre machine ou celle que vous louez. Il n'a pas besoin de beanpool.org : il peut avoir sa propre adresse web.
 - **Ce que vous prenez en charge :** les signalements de vos membres vous parviennent. Les données de la communauté sont sous votre responsabilité pour les sauvegardes, avec un code de récupération. Gardez deux propriétaires, et maintenez le serveur allumé et à jour.
-- **Ce que vous ne voyez jamais :** les discussions de vos membres en tête-à-tête. Elles sont verrouillées de façon à ce que le serveur ne puisse pas les lire.
+- **Ce que vous ne voyez jamais :** les discussions de vos membres en tête-à-tête. Elles sont verrouillées de façon à ce que le serveur ne puisse pas les lire. La seule exception : un membre qui signale un message vous remet ce message.
 - **Combien de temps :** environ une demi-heure, pour quelqu'un sachant suivre des instructions.
+
+Si d'autres personnes près de chez vous sont prêtes à aider, la carte **Trouvez votre communauté** de l'Accueil indique combien, dès qu'elles sont 3 ou plus, et un cercle local vous met en contact : voir « Trouver une communauté proche ».
 
 Pour commencer, touchez **Créer une communauté** dans n'importe quel volet **Pourquoi cela vit dans une communauté locale**, ou, sur le téléphone, sur la carte **Trouvez votre communauté** de l'Accueil. Elle présente trois façons d'en héberger une : un ordinateur disponible à la maison, un petit serveur loué, ou demander de l'aide sur la communauté globale. **Copier les détails de ma communauté** copie le nom, le lieu de votre communauté et la façon de vous joindre, pour les coller dans les réglages de votre nouveau serveur.
 
-Les étapes se trouvent dans « Première installation », dans le manuel pour les personnes qui gèrent une communauté, sur beanpool.org. Lorsque votre serveur est en route, vous en prenez possession avec votre téléphone : pointez l'appareil photo du téléphone vers le QR code affiché par votre serveur, ou dans BeanPool, touchez **Configurer un nouveau serveur de communauté** (dans **Trouver une communauté** ou **Créer une communauté**), puis **Scanner le code**. Les Paramètres vous aident ensuite à nommer votre communauté, ajouter un second propriétaire et créer vos premières invitations. Définissez également l'emplacement de votre communauté dans les Paramètres, afin que les personnes proches de chez vous puissent la trouver.
+Les étapes se trouvent dans « Première installation », dans le manuel pour les personnes qui gèrent une communauté, sur beanpool.org. Lorsque votre serveur est en route, vous en prenez possession avec votre téléphone : pointez l'appareil photo du téléphone vers le QR code affiché par votre serveur, ou dans BeanPool, touchez le haricot en haut, puis **Configurer un nouveau serveur de communauté**, puis **Scanner le code**. Sur un téléphone qui n'a pas encore de compte, touchez **Autres façons d'entrer ›** sur le premier écran, puis **Réclamer un serveur que vous avez installé**. Ouvrez ensuite les Paramètres : confirmez les réglages fondamentaux de votre communauté, créez un code de récupération, ajoutez un second propriétaire et invitez vos premiers membres. Définissez également l'emplacement de votre communauté dans les Paramètres, afin que les personnes proches de chez vous puissent la trouver.
 
 ## En rejoindre une près de chez vous
 
@@ -105,7 +107,7 @@ Sur le téléphone :
 
 Dans l'application web, la carte **Trouvez votre communauté** de l'Accueil relie chaque communauté près de chez vous à sa propre page.
 
-Votre compte vous suit, avec les mêmes 12 mots, et vous restez membre de la communauté globale. Voir « Trouver une communauté près de chez vous ».
+Votre compte vous suit, avec les mêmes 12 mots, et vous restez membre de la communauté globale. Voir « Trouver une communauté proche ».
 
 ## Dans une communauté locale
 

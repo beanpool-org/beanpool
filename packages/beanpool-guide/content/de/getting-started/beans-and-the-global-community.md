@@ -3,7 +3,7 @@ slug: beans-and-the-global-community
 title: Bohnen & globale Community
 summary: Wozu die globale Community dient, eine unter vielen, und was du dort siehst: 🏘️ Lokale Community, Beispieltal, warum Bohnen warten, und wie du lokale Gruppen findest.
 related: finding-a-community, how-it-works, joining, communities, your-balance, decisions
-source-hash: fc6f598d1fa0bb26
+source-hash: 55de617338c84bd8
 ---
 
 ## Wozu die globale Community da ist
@@ -36,7 +36,7 @@ Einige Teile von BeanPool leben in einer lokalen Community:
 - Entscheidungen, die Abstimmungen, die eine Community binden;
 - Einladungen.
 
-In der globalen Community sind diese nicht verborgen. Sie werden mit einer Markierung angezeigt: **🏘️ Lokale Gemeinschaft**. Das bedeutet: „Dies funktioniert heute in einer lokalen Community, und so sieht es aus.“
+In der globalen Community sind diese nicht verborgen. Sie werden mit einer Markierung angezeigt: **🏘️ Lokale Community**. Das bedeutet: „Dies funktioniert heute in einer lokalen Community, und so sieht es aus.“
 
 Die Markierung ist niemals eine Sperre. Mit deinem Konto ist alles in Ordnung, und es gibt nichts zu verdienen oder zu bezahlen, um sie zu nutzen.
 
@@ -47,7 +47,7 @@ Du begegnest ihr in verschiedenen Formen:
 - Eine Schaltfläche, die ihren Platz behält, wie etwa **Anfrage · Bohnen sicher verwahrt 🏘️** bei einem Eintrag;
 - Eine Zeile, in der sich eine lokale Community unterscheidet, wie etwa „🏘️ In einer lokalen Community ist dies ein Preis in Bohnen ›“.
 
-Tippe auf ein beliebiges davon, um **Warum dies in einer lokalen Community lebt** zu öffnen. Es erklärt in ein oder zwei Sätzen den Grund und bietet dann **Eine Gemeinschaft gründen** und, wo möglich, **Communitys in deiner Nähe** sowie **So funktioniert's** an.
+Tippe auf ein beliebiges davon, um **Warum dies in einer lokalen Community lebt** zu öffnen. Es erklärt in ein oder zwei Sätzen den Grund und bietet dann **Eine Community gründen** und, wo möglich, **Communitys in deiner Nähe** sowie **So funktioniert es** an.
 
 ## Example Valley
 
@@ -55,7 +55,7 @@ Die Bildschirme mit der Markierung zeigen **Beispieltal**: Eine fiktive Communit
 
 - **Buch:** Ein Beispiel-Mitglied mit 85 Bohnen, einem Verfügungsrahmen bis zu −200, einem Vertrauensabzeichen und ein paar aktuellen Handelsgeschäften wie Brot, einer Stunde Gartenarbeit und einigen Setzlingen.
 - **Gemeingut:** Die Example Valley Bakery, ein Betrieb, den ihre Mitglieder verwalten, und eine Entscheidung: Ein Kompostplatz, bezahlt aus den gemeinsamen Bohnen des Gemeinguts.
-- **Meine Deals,** im Markt: Drei Beispiel-Deals: Einer, der auf deine Reaktion wartet, einer, bei dem die Bohnen sicher verwahrt werden, und einer, der abgeschlossen ist.
+- **Deine Vereinbarungen**, im Markt: drei Beispiel-Deals: einer, der auf dich wartet, einer, bei dem die Bohnen sicher verwahrt werden, und einer, der abgeschlossen ist.
 
 Niemand in Example Valley hat einen Namen. Du siehst „ein Nachbar“, „das Gemeingut“ oder „die Example Valley Bakery“. Nichts davon ist echt und nichts davon gehört dir.
 
@@ -88,12 +88,14 @@ Eine lokale Community läuft auf ihrem eigenen kleinen Server, der von jemandem 
 - **Was es kostet:** Ein ausgedienter Computer, der zu Hause eingeschaltet bleibt, oder ein kleiner gemieteter Server für wenige Dollar im Monat. Die Software ist kostenlos.
 - **Wer ihn betreibt:** Du selbst, auf deinem eigenen Computer oder auf dem gemieteten. Er benötigt nicht beanpool.org: Er kann eine eigene Webadresse haben.
 - **Was du übernimmst:** Meldungen deiner Mitglieder gehen an dich. Die Daten der Community sicherst du selbst mit einem Wiederherstellungscode. Bestimme zwei Eigentümer und halte den Server eingeschaltet und auf dem neuesten Stand.
-- **Was du niemals siehst:** Die privaten Chats deiner Mitglieder mit einer einzelnen Person. Sie sind verschlüsselt, sodass der Server sie nicht lesen kann.
+- **Was du niemals siehst:** Die Chats deiner Mitglieder mit einer einzelnen Person. Sie sind verschlüsselt, sodass der Server sie nicht lesen kann. Die einzige Ausnahme: Ein Mitglied, das eine Nachricht meldet, übergibt dir diese Nachricht.
 - **Wie lange es dauert:** Etwa eine halbe Stunde für jemanden, der einer Anleitung folgen kann.
+
+Wenn andere Leute in deiner Nähe mithelfen würden, zeigt die Karte **Finde deine Community** auf der Startseite, wie viele es sind, sobald es 3 oder mehr sind, und ein Ortskreis bringt euch in Kontakt: Siehe „Community in der Nähe finden“.
 
 Tippe zu Beginn in einem beliebigen **Warum dies in einer lokalen Community lebt**-Hinweisblatt oder auf dem Smartphone auf der Karte **Finde deine Community** der Startseite auf **Eine Gemeinschaft gründen**. Es werden drei Möglichkeiten für den Betrieb vorgestellt: Ein ausgedienter Computer zu Hause, ein kleiner gemieteter Server oder die Bitte um Hilfe in der globalen Community. **Details meiner Community kopieren** kopiert den Namen deiner Community, den Ort und die Angaben, wie man dich erreichen kann, um sie in die Einstellungen deines neuen Servers einzufügen.
 
-Die Schritte dazu stehen in „Erstinstallation“ im Leitfaden für Personen, die eine Community betreiben, auf beanpool.org. Sobald dein Server läuft, beanspruchst du ihn mit deinem Smartphone: Richte die Kamera deines Telefons auf den QR-Code, den dein Server anzeigt, oder tippe in BeanPool auf **Neuen Community-Server einrichten** (in **Eine Community finden** oder **Eine Gemeinschaft gründen**), dann auf **Code scannen**. Die Einstellungen helfen dir anschließend, deine Community zu benennen, einen zweiten Eigentümer hinzuzufügen und deine ersten Einladungen zu erstellen. Lege den Standort deiner Community ebenfalls in den Einstellungen fest, damit Menschen in deiner Nähe sie finden können.
+Die Schritte dazu stehen in „Erstinstallation“ im Leitfaden für Personen, die eine Community betreiben, auf beanpool.org. Sobald dein Server läuft, übernimmst du ihn mit deinem Smartphone: Richte die Kamera deines Smartphones auf den QR-Code, den dein Server anzeigt, oder tippe in BeanPool oben auf die Bohne, dann auf **Neuen Community-Server einrichten** und dann auf **Code scannen**. Auf einem Smartphone, das noch kein Konto hat, tippe auf dem ersten Bildschirm auf **Weitere Wege hinein ›** und dann auf **Einen installierten Server übernehmen**. Öffne danach die Einstellungen: Bestätige die Grundeinstellungen deiner Community, erstelle einen Wiederherstellungscode, füge einen zweiten Eigentümer hinzu und lade deine ersten Mitglieder ein. Lege den Standort deiner Community ebenfalls in den Einstellungen fest, damit Menschen in deiner Nähe sie finden können.
 
 ## Einer Community in deiner Nähe beitreten
 

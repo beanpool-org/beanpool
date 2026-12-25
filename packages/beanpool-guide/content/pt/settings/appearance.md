@@ -1,21 +1,24 @@
 ---
 slug: appearance
-title: Claro e escuro
-summary: O aplicativo no celular inicia claro e na web inicia escuro. Altere ou siga as configurações do dispositivo.
+title: Clássico, Claro e Escuro
+summary: Escolha como o BeanPool aparece no seu celular ou no navegador. Ele começa no Clássico. Mude ou siga seu dispositivo.
 related: privacy, notifications, the-bean, web-app
-help: Deixe o aplicativo claro ou escuro, ou acompanhe o tema do seu celular.
-source-hash: 29148b517fb8ae87
+help: Escolha Clássico, Claro ou Escuro, ou siga seu celular.
+source-hash: 815f06f0818326f4
 ---
 
 ## Como escolher
 
 - Abra **Configurações**. Em **Configurações do app**, localize **Aparência**.
-- Escolha uma opção:
-- **Igual ao celular** (**Igual ao dispositivo** no aplicativo web): o aplicativo fica escuro quando seu celular ou computador estiver no modo escuro, e claro quando estiver no modo claro.
-- **Claro:** sempre claro. É assim que o aplicativo para celular começa.
-- **Escuro:** sempre escuro. É assim que o aplicativo web começa.
+- Toque em uma. A mudança é imediata; não há botão Salvar. A opção escolhida tem um sinal de visto e uma borda mais forte.
+- **Igual ao celular** (**Igual ao dispositivo** no aplicativo web): **Claro** quando seu celular ou computador estiver no modo claro, e **Clássico** quando estiver no modo escuro. Acompanha o dispositivo, mesmo com o aplicativo aberto.
+- **Clássico:** escuro, com verde-oliva. É assim que o BeanPool começa, no celular e no aplicativo web.
+- **Claro:** sempre claro, suave e acolhedor.
+- **Escuro:** sempre escuro, em grafite e azul.
 
-Há um conjunto de cores para o modo claro e um para o escuro.
+Sua escolha fica guardada naquele celular ou naquele navegador, e é a mesma em todas as comunidades de que você faz parte. Ela não é enviada ao servidor da sua comunidade, e nenhum proprietário ou administrador pode alterá-la por você. Um celular ou navegador que já tem uma escolha a mantém. O aplicativo para celular começava no modo claro, então, se o seu está claro e você prefere o Clássico, toque em **Clássico**.
+
+Seja qual for a sua escolha, as cores mantêm o significado: verde para dinheiro, vermelho para perigo, laranja para um Pedido.
 
 Também em **Configurações do app**, **Padrão de fundo** exibe ilustrações no fundo do aplicativo. Desative para ter um fundo liso. Ele vem ativado por padrão e a escolha é mantida em cada dispositivo.
 

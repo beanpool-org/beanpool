@@ -2,9 +2,9 @@
 slug: the-pulse
 title: The Pulse
 summary: Apa yang dibuat dan dibagikan tetangga di platform lain, dalam satu umpan kabar.
-related: home, learn, your-channels, reporting, the-bean
+related: home, learn, local-knowledge, your-channels, reporting, the-bean
 help: Tautan yang dibuat atau dibagikan tetangga di platform lain. Ketuk tautan untuk membukanya.
-source-hash: 48edba7a67cbc8e2
+source-hash: cc47452d4994c32f
 ---
 
 ## Apa itu The Pulse
@@ -16,7 +16,7 @@ Kabar juga ada di **Beranda**, sebagai kartu **Kabar**, saat ada tetangga yang m
 The Pulse mengumpulkan apa yang diposting anggota komunitasmu di situs lain: video, musik, blog, foto. Ini adalah cara untuk mengetahui apa yang dibuat dan dilakukan tetanggamu.
 
 - **Tetangga:** postingan dari saluran anggota. Tombol-tombol di sepanjang bagian atas memilih topik, seperti Makanan & bercocok tanam atau Perbaikan & penggunaan kembali. **Semua** menampilkan semuanya.
-- **Belajar** (aplikasi ponsel): video tentang cara kerja BeanPool, dan renungan harian singkat. Lihat "Ruang Belajar". Di web app video berada di feed, dan **Cara kerja** di sepanjang bagian atas hanya menampilkan video tersebut.
+- **Cara kerja:** video tentang cara kerja BeanPool. Lihat "Video cara kerja". Di ponsel, video-video itu memiliki jalurnya sendiri; di web app, video-video itu juga ada di feed, dan **Cara kerja** di sepanjang bagian atas hanya menampilkan video tersebut.
 
 Tarik ke bawah untuk menyegarkan. Di web app, ketuk 🔄 di bagian atas sebagai gantinya.
 
@@ -36,7 +36,7 @@ Kamu selalu dapat membuka video di YouTube sebagai gantinya: ketuk judulnya, ata
 
 ## Jika ada masalah dengan postingan
 
-- **Postingan orang lain:** ketuk ikon bendera, pilih alasannya (**Spam atau penipuan**, **Konten menyinggung**, **Postingan menyesatkan**, **Keselamatan anak**, atau **Lainnya**) lalu ketuk **Kirim Laporan** (**Kirim Laporan** di web app). Orang yang mengelola server komunitasmu akan meninjaunya.
+- **Postingan orang lain:** ketuk ikon bendera, pilih alasannya (**Spam atau penipuan**, **Konten menyinggung**, **Postingan menyesatkan**, **Keselamatan anak**, atau **Lainnya**) lalu ketuk **Kirim laporan**. Orang yang mengelola server komunitasmu akan meninjaunya.
 - **Postinganmu sendiri:** ketuk **Sembunyikan**, lalu **Sembunyikan dari feed**. Postingan akan hilang dari Pulse untuk semua orang. Postingan yang disembunyikan tidak dapat dikembalikan. Di web app kamu juga dapat mengetuk **Hapus**, lalu **Hapus permanen**, untuk menghapus postinganmu selamanya.
 
 Kamu tidak dapat menyembunyikan postingan orang lain hanya untuk dirimu sendiri.

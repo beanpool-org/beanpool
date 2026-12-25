@@ -3,7 +3,7 @@ slug: getting-help
 title: Obter ajuda
 summary: Onde procurar quando tiver dúvidas e a quem perguntar.
 related: the-bean, reporting, faq, blocking, the-top-bar
-source-hash: c2f55bbef94860d8
+source-hash: 2a475cab42cf4dfd
 ---
 
 ## Consulte no aplicativo
@@ -20,11 +20,11 @@ source-hash: c2f55bbef94860d8
 - **Sem comunidade ainda:** entre na comunidade global e pergunte por lá: pessoas de todos os lugares e uma forma de encontrar uma comunidade perto de você. Em um celular, beanpool.org/global abre o aplicativo BeanPool diretamente nessa opção de entrada, ou a loja de aplicativos primeiro se você ainda não tiver o app. Consulte "Entrar no BeanPool".
 - **Sobre o aplicativo em si:** acesse beanpool.org. Você pode abri-lo a partir das **Configurações**, sob **BeanPool**.
 - **Administrar uma comunidade por conta própria:** os proprietários e administradores que operam o servidor de uma comunidade têm seu próprio manual nas Configurações desse servidor: faça login e clique em **Manual: running your community** na barra lateral.
-- **Acessar as Configurações:** proprietários e administradores veem **ADMINISTRAÇÃO DA COMUNIDADE** nas **Configurações** do aplicativo para celular. A opção **Gerenciar** com o nome da sua comunidade abre as Configurações no celular. Um moderador vê **MODERAÇÃO DA COMUNIDADE**, com **Moderar** e o nome da comunidade, que abre as denúncias. Em um computador, abra as Configurações em um navegador web e escolha **Sign in with your phone**, depois no aplicativo toque em **Gerenciar esta comunidade pelo computador** (um moderador vê **Moderar esta comunidade pelo computador**; em versões antigas: **Sign in on a computer**) e escaneie o código. Confira se o código de 6 caracteres no celular corresponde ao código no computador antes de tocar em **Entrar**. Se o celular mostrar dois dígitos em seguida, digite-os no computador em até 30 segundos.
+- **Acessar as Configurações:** proprietários e administradores veem **ADMINISTRAÇÃO DA COMUNIDADE** nas **Configurações** do aplicativo para celular. A opção **Gerenciar** com o nome da sua comunidade abre as Configurações no celular. Um moderador vê **MODERAÇÃO DA COMUNIDADE**, com **Moderar** e o nome da comunidade, que abre as denúncias. Em um computador, abra as Configurações em um navegador web e escolha **Sign in with your phone**, depois no aplicativo toque em **Gerenciar esta comunidade pelo computador** (um moderador vê **Moderar esta comunidade pelo computador**; em versões antigas: **Sign in on a computer**) e escaneie o código. Confira se o código de 6 caracteres no celular corresponde ao código no computador antes de tocar em **Entrar**. O celular então mostra seis dígitos: digite-os no computador em até 30 segundos. Você tem uma única tentativa: um código errado encerra o processo, e o computador mostra um novo código para escanear. Isso serve para administrar o servidor de uma comunidade. Para usar o próprio BeanPool em um computador, abra o endereço da sua comunidade em um navegador: consulte "BeanPool no navegador".
 
 ## Quando algo não estiver certo
 
-- Se uma publicação for um golpe, ofensiva ou enganosa, denuncie-a. Consulte "Denunciar um problema".
+- Se uma publicação for um golpe, ofensiva ou enganosa, denuncie-a. Consulte "Denunciar problema".
 - Se alguém estiver incomodando você, bloqueie essa pessoa. Consulte "Bloquear alguém".
 - Se você não tiver entrado na comunidade global e ela não puder ser alcançada, a linha **Comunidade global** na aba do **BeanPool** (toque no feijão no canto superior esquerdo) dirá **Não é possível alcançar agora**. Enquanto você estiver conectado a outra comunidade da qual é membro, uma linha abaixo avisa: **Sua própria comunidade não é afetada.** A comunidade global é uma comunidade entre várias. Sua própria comunidade roda em seu próprio servidor e nunca depende dela; portanto, tudo o mais continua funcionando normalmente.
 

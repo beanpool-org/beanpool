@@ -6897,7 +6897,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\"이(가) 펄스에서 완전히 삭제돼요.",
   "Delete permanently": "영구 삭제",
   "Could not delete that item.": "해당 항목을 삭제할 수 없었어요.",
-  "Kept on this phone only. Your community keeps no copy.": "이 휴대폰에만 보관돼요. 내 커뮤니티는 사본을 보관하지 않아요.",
   "Import contacts": "연락처 가져오기",
   "Bring your contacts with you.": "내 연락처를 함께 가져오세요.",
   "A private list only you can open, on any phone.": "어떤 휴대폰에서든 나만 열 수 있는 비공개 목록이에요.",
@@ -6912,7 +6911,6 @@
   "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
     "other": "등급 {level}/{levels} · 신용 한도 {n} 콩"
   },
-  "Your credit line": "내 신용 한도",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "등급은 활동 배지일 뿐이며, 어떤 활동도 제한하지 않고 신용도 부여하지 않아요. 직접 송금하려면 플러스 잔액과 완료된 거래 1건이 필요해요. 신용 한도는 나의 거래와 커뮤니티가 만들어 줘요.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "등급은 활동 배지일 뿐이며, 어떤 활동도 제한하지 않고 신용도 부여하지 않아요. 누구나 초대할 수 있어요. 직접 송금하려면 플러스 잔액과 완료된 거래 1건이 필요해요. 신용 한도는 나의 거래와 커뮤니티가 만들어 줘요.",
   "{n} person|{n} people": {
@@ -6921,16 +6919,10 @@
   "{n} invite|{n} invites": {
     "other": "초대 {n}개"
   },
-  "Budget history": "예산 내역",
-  "No budget history yet.": "아직 예산 내역이 없어요.",
-  "Ask for more": "추가 요청",
-  "To get a bigger vouching budget, ask an owner of this community.": "더 큰 보증 예산을 받으려면 이 커뮤니티의 소유자에게 문의하세요.",
   "/Yr\u0004price per year": "/년",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "청구서를 추가할 수 없었어요",
   "Show credit": "신용 보기",
   "Give credit to people already here ›": "이미 여기 있는 사람에게 신용 주기 ›",
-  "How it works": "이용 방법",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "other": "이용 방법 피드, {n}개 항목"
   },
@@ -6941,10 +6933,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "알림 설정을 불러오지 못했어요. 연결을 확인하고 다시 시도하세요.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "이 휴대폰에서 개인 키와 로컬 데이터베이스를 지워요. 계정과 게시물은 커뮤니티 서버에 그대로 활성 상태로 남아요.",
   "Couldn’t load your blocked members from your community. Try again.": "커뮤니티에서 차단한 멤버 목록을 불러오지 못했어요. 다시 시도하세요.",
-  "That isn't an address card, or it was changed after it was made.": "주소 카드가 아니거나, 만들어진 뒤에 바뀌었어요.",
-  "This community doesn't take messages from other communities.": "이 커뮤니티는 다른 커뮤니티에서 오는 메시지를 받지 않아요.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "카드 읽기",
   "{n} new notification|{n} new notifications": {
     "other": "새 알림 {n}개"
   },
@@ -6952,21 +6940,6 @@
   "Sending the voice message is taking too long — please try again.": "음성 메시지를 보내는 데 너무 오래 걸려요. 다시 시도해 주세요.",
   "Could not send the voice message.": "음성 메시지를 보내지 못했어요.",
   "Voice message: shown when you accept": "음성 메시지: 수락하면 표시돼요",
-  "{n} Bean a day|{n} Beans a day": {
-    "other": "하루 {n} 콩"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "other": "일주일 {n} 콩"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "other": "한 달 {n} 콩"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "other": "연 {n} 콩"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "other": "kg당 {n} 콩"
-  },
   "The contacts list on this phone can't be opened.": "이 휴대폰의 연락처 목록을 열 수 없어요.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "이 연락처 목록은 더 최신 버전의 BeanPool에서 저장되었어요. 열려면 BeanPool을 업데이트하세요.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "기존 목록을 치워 두면 BeanPool이 커뮤니티에 보관된 사본을 가져와요. 보관된 사본이 없다면 새 목록으로 시작해요.",
@@ -7000,12 +6973,8 @@
   "Type a name, a number or an email.": "이름, 전화번호 또는 이메일을 입력하세요.",
   "You can keep up to {max} contacts.": "최대 {max}명까지 연락처를 저장할 수 있어요.",
   "/yr\u0004price per year": "/년",
-  "Example Valley": "예시 골짜기",
   "Couldn't load Learn. Check your connection and try again.": "배움을 불러오지 못했어요. 연결을 확인하고 다시 시도하세요.",
   "See all {n} in {topic}": "{topic}의 {n}개 모두 보기",
-  "{amount} Beans": "{amount} 콩",
-  "Vouchers": "보증인",
-  "No limit": "한도 없음",
   "Choose what the card shows": "카드에 보일 영역 선택",
   "Tap a photo to choose what its card shows.": "사진을 눌러 카드에 보일 영역을 선택하세요.",
   "/ Yr\u0004price per year": "/년",
@@ -7027,7 +6996,6 @@
   "yearly\u0004price type": "연간",
   "per kilo\u0004price type": "kg당",
   "Your invite is ready. Tap the same button again to send it.": "초대가 준비되었어요. 보내려면 같은 버튼을 한 번 더 누르세요.",
-  "The invite was not made.": "초대를 만들지 못했어요.",
   "Couldn't read your phone's contacts. Try again.": "휴대폰의 연락처를 읽지 못했어요. 다시 시도하세요.",
   "Couldn't read that file. Try again.": "그 파일을 읽지 못했어요. 다시 시도하세요.",
   "Android phone": "Android 휴대폰",
@@ -7085,11 +7053,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "선택 사항이에요. 여기서 직접 선택하지 않으면 휴대폰에서 아무것도 가져가지 않아요.",
   "Your private contacts": "내 비공개 연락처",
   "Credit": "신용",
-  "{n} live Offer|{n} live Offers": {
-    "other": "진행 중인 제공 {n}개"
-  },
   "You vouched {amount}": "내가 보증한 금액: {amount}",
-  "No credit yet": "아직 신용 없음",
   "Has Offers": "제공 있음",
   "My people": "내 지인",
   "Connect to your community to see credit lines.": "신용 한도를 보려면 커뮤니티에 연결하세요.",
@@ -7108,7 +7072,6 @@
   "Their card ›": "상대방 카드 ›",
   "Executed successfully": "성공적으로 실행됨",
   "Subject does not exist or was pruned": "대상이 존재하지 않거나 정리되었어요",
-  "{time} your time": "{time} 내 현지 시간",
   "Server update needed": "서버 업데이트 필요",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "이 커뮤니티의 서버가 BeanPool {version}을(를) 실행 중이에요. 이 앱에는 {minimum} 이상이 필요해요. 운영자가 업데이트해야 해요.",
   "Their credit line is now {line}.": "상대방의 신용 한도가 이제 {line}이(가) 되었어요.",
@@ -7130,7 +7093,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "이 게시물에는 진행 중인 거래가 있어서 그 거래가 끝날 때까지 가격을 바꿀 수 없어요. 가격을 바꾸려면 먼저 거래를 취소하거나 거절하세요.",
   "Lendable offers stay active for repeat loans.": "대여 가능한 제공은 반복 대여를 위해 활성 상태로 유지돼요.",
   "Who can see it stays as it is.": "공개 대상은 그대로 유지돼요.",
-  "Notifications": "알림",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "사진에서 남길 부분을 드래그하거나 탭하세요. 누군가 게시물을 열면 전체 사진이 그대로 보여요.",
   "Photo with the card frame over it": "카드 프레임이 덮인 사진",
   "Drag or tap to move the frame": "드래그하거나 탭하여 프레임 이동",
@@ -7142,27 +7104,18 @@
   "Used on {n} listing|Used on {n} listings": {
     "other": "게시물 {n}개에 사용됨"
   },
-  "Copy": "복사",
-  "Their budget": "상대방의 예산",
-  "Set budget to": "예산 설정",
-  "Set budget to: {level}": "예산 설정: {level}",
-  "no trades yet": "아직 거래 없음",
-  "+ Make someone a voucher": "+ 보증인으로 지정",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "other": "자신에 대해 조금 더 적어 주세요: 최소 {n}자."
   },
-  "From the forum": "포럼에서",
   "{name} wasn’t added as your friend: you have blocked them.": "{name} 님이 친구로 추가되지 않았어요: 내가 차단한 사람이에요.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "오프라인 중에 추가한 사람이 친구로 추가되지 않았어요: 내가 차단한 사람이에요.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name} 님이 친구로 추가되지 않았어요: 이 커뮤니티의 멤버가 아니에요.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "오프라인 중에 추가한 사람이 친구로 추가되지 않았어요: 이 커뮤니티의 멤버가 아니에요.",
-  "A chat": "채팅",
   "A code to link a device": "기기를 연결하는 코드",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "이 코드는 내 계정을 브라우저로 복사해요. 설정 → 기기 연결을 열고 거기서 스캔하세요.",
   "{label}, opens in your browser": "{label}, 브라우저에서 열려요",
   "Report this page": "이 페이지 신고하기",
   "Local knowledge: {title}, checked {date}": "동네 정보: {title}, {date} 확인됨",
-  "Local knowledge: {title}": "동네 정보: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "배움에 “{words}” 관련 {n}건 있음. 배움을 엽니다.",
   "To check": "확인할 항목",
   "Waiting ({n})": "대기 중 ({n})",
@@ -7240,7 +7193,6 @@
   "Voice messages can't be sent in this chat.": "이 대화에서는 음성 메시지를 보낼 수 없어요.",
   "This voice message can't be sent. Record it again.": "이 음성 메시지를 보낼 수 없어요. 다시 녹음해 주세요.",
   "Failed to send the voice message.": "음성 메시지를 보내지 못했어요.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} 님의 잔액이 0 아래예요. 신용 한도 선물이나 의사결정이 도움이 될 수 있어요.",
   "@{name} can’t be given part of a credit line right now.": "지금은 @{name} 님에게 신용 한도 일부를 선물할 수 없어요.",
   "known floor {amount}": "확인된 기본 한도 {amount}",
   "vouched {amount}": "보증 {amount}",

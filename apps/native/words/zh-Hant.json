@@ -6897,7 +6897,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "「{title}」將從動態中永久移除。",
   "Delete permanently": "永久刪除",
   "Could not delete that item.": "無法刪除該項目。",
-  "Kept on this phone only. Your community keeps no copy.": "僅保存在這支手機上。你的社群不保留副本。",
   "Import contacts": "匯入聯絡人",
   "Bring your contacts with you.": "帶著你的聯絡人一起走。",
   "A private list only you can open, on any phone.": "只有你能在任何手機上開啟的私密名單。",
@@ -6912,7 +6911,6 @@
   "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
     "other": "第 {level} 級（共 {levels} 級）· 信用額度 {n} 顆豆子"
   },
-  "Your credit line": "你的信用額度",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "等級只是榮譽徽章 — 不會限制任何操作，也不會給予信用額度。直接轉帳需要正數餘額與一筆已完成的交易。你的信用額度是由你的交易與社群給你的。",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "等級只是榮譽徽章 — 不會限制任何操作，也不會給予信用額度。任何人都能邀請他人。直接轉帳需要正數餘額與一筆已完成的交易。你的信用額度是由你的交易與社群給你的。",
   "{n} person|{n} people": {
@@ -6921,16 +6919,10 @@
   "{n} invite|{n} invites": {
     "other": "{n} 份邀請"
   },
-  "Budget history": "預算紀錄",
-  "No budget history yet.": "暫無預算紀錄。",
-  "Ask for more": "請求增加",
-  "To get a bigger vouching budget, ask an owner of this community.": "如需更大的擔保預算，請向本社群的擁有者申請。",
   "/Yr\u0004price per year": "/年",
   "/kg\u0004price per kilo": "/公斤",
-  "Could not add the bill": "無法加上帳單",
   "Show credit": "顯示信用",
   "Give credit to people already here ›": "授予信用額度給已在此的成員 ›",
-  "How it works": "運作方式",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "other": "運作方式動態，共 {n} 項"
   },
@@ -6941,10 +6933,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "無法載入你的通知設定。請檢查網路連線並再試一次。",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "會從這支手機清除你的私鑰與本機資料庫。你的帳號與刊登仍會保留在社群節點上且保持有效。",
   "Couldn’t load your blocked members from your community. Try again.": "無法從社群載入你已封鎖的成員名單。請重試。",
-  "That isn't an address card, or it was changed after it was made.": "這不是地址名片，或者它在產生後被改動過。",
-  "This community doesn't take messages from other communities.": "本社群不接收來自其他社群的訊息。",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "讀取名片",
   "{n} new notification|{n} new notifications": {
     "other": "{n} 則新通知"
   },
@@ -6952,21 +6940,6 @@
   "Sending the voice message is taking too long — please try again.": "傳送語音訊息花太久時間，請再試一次。",
   "Could not send the voice message.": "無法傳送語音訊息。",
   "Voice message: shown when you accept": "語音訊息：你接受後顯示",
-  "{n} Bean a day|{n} Beans a day": {
-    "other": "每天 {n} 顆豆子"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "other": "每週 {n} 顆豆子"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "other": "每月 {n} 顆豆子"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "other": "每年 {n} 顆豆子"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "other": "每公斤 {n} 顆豆子"
-  },
   "The contacts list on this phone can't be opened.": "無法開啟這支手機上的聯絡人名單。",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "這份聯絡人名單是由較新版本的 BeanPool 所儲存的。請更新 BeanPool 以開啟它。",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "先將它擱置，BeanPool 會找回你所在社群保存的副本。如果沒有任何社群保存副本，則會建立一份新名單。",
@@ -7000,12 +6973,8 @@
   "Type a name, a number or an email.": "請輸入姓名、電話號碼或電子郵件。",
   "You can keep up to {max} contacts.": "最多可保存 {max} 位聯絡人。",
   "/yr\u0004price per year": "/年",
-  "Example Valley": "範例山谷",
   "Couldn't load Learn. Check your connection and try again.": "無法載入「學習」。請檢查網路連線並再試一次。",
   "See all {n} in {topic}": "查看「{topic}」中的全部 {n} 則",
-  "{amount} Beans": "{amount} 豆子",
-  "Vouchers": "擔保人",
-  "No limit": "無上限",
   "Choose what the card shows": "選擇卡片顯示的畫面",
   "Tap a photo to choose what its card shows.": "點按照片以選擇它在卡片上顯示的範圍。",
   "/ Yr\u0004price per year": "/年",
@@ -7027,7 +6996,6 @@
   "yearly\u0004price type": "每年",
   "per kilo\u0004price type": "每公斤",
   "Your invite is ready. Tap the same button again to send it.": "你的邀請已準備就緒。再點按一次同一個按鈕即可傳送。",
-  "The invite was not made.": "邀請沒有建立。",
   "Couldn't read your phone's contacts. Try again.": "無法讀取這支手機的聯絡人。請再試一次。",
   "Couldn't read that file. Try again.": "無法讀取該檔案。請再試一次。",
   "Android phone": "Android 手機",
@@ -7085,11 +7053,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "這是選用的。除非你在這裡選擇匯入，否則不會從你的手機取用任何資料。",
   "Your private contacts": "你的私密聯絡人",
   "Credit": "信用額度",
-  "{n} live Offer|{n} live Offers": {
-    "other": "{n} 則進行中的提供"
-  },
   "You vouched {amount}": "你已擔保 {amount}",
-  "No credit yet": "尚無信用額度",
   "Has Offers": "有發布提供",
   "My people": "我認識的人",
   "Connect to your community to see credit lines.": "請連線到你的社群以查看信用額度。",
@@ -7108,7 +7072,6 @@
   "Their card ›": "對方的名片 ›",
   "Executed successfully": "已成功執行",
   "Subject does not exist or was pruned": "對象不存在或已被清除",
-  "{time} your time": "{time} 你的時間",
   "Server update needed": "需要更新伺服器",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "本社群的伺服器正在執行 BeanPool {version}。此應用程式需要 {minimum} 或更新版本。必須由營運者更新。",
   "Their credit line is now {line}.": "對方的信用額度現在為 {line}。",
@@ -7130,7 +7093,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "這則貼文有一筆交易正在進行，所以在交易結束之前不能更改價格。要更改價格，請先取消或婉拒這筆交易。",
   "Lendable offers stay active for repeat loans.": "可出借的提供會持續保持有效，以便重複出借。",
   "Who can see it stays as it is.": "誰能看到此貼文的設定維持不變。",
-  "Notifications": "通知",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "拖曳或點按要保留的照片區域。當別人點開貼文時，仍會顯示完整照片。",
   "Photo with the card frame over it": "疊加卡片裁切框的照片",
   "Drag or tap to move the frame": "拖曳或點按以移動裁切框",
@@ -7142,27 +7104,18 @@
   "Used on {n} listing|Used on {n} listings": {
     "other": "已用於 {n} 則刊登"
   },
-  "Copy": "複製",
-  "Their budget": "他們的預算",
-  "Set budget to": "設定預算為",
-  "Set budget to: {level}": "設定預算為：{level}",
-  "no trades yet": "暫無交易",
-  "+ Make someone a voucher": "+ 指派某人為擔保人",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "other": "請多介紹一下你自己：至少 {n} 個字元。"
   },
-  "From the forum": "來自論壇",
   "{name} wasn’t added as your friend: you have blocked them.": "未將 {name} 加為好友：你已經封鎖了對方。",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "你在離線時新增的某人未能成為好友：你已經封鎖了對方。",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "未將 {name} 加為好友：對方不是本社群的成員。",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "你在離線時新增的某人未能成為好友：對方不是本社群的成員。",
-  "A chat": "一個聊天",
   "A code to link a device": "用於連結裝置的代碼",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "該代碼會將你自己的帳號複製到瀏覽器。請開啟「設定 → 連結裝置」並在那裡掃描它。",
   "{label}, opens in your browser": "{label}，將在瀏覽器中開啟",
   "Report this page": "檢舉此頁面",
   "Local knowledge: {title}, checked {date}": "在地知識：{title}，於 {date} 審核",
-  "Local knowledge: {title}": "在地知識：{title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "在「學習」中：關於「{words}」有 {n} 則。開啟「學習」。",
   "To check": "待審核",
   "Waiting ({n})": "等待中（{n}）",
@@ -7240,7 +7193,6 @@
   "Voice messages can't be sent in this chat.": "這個聊天無法傳送語音訊息。",
   "This voice message can't be sent. Record it again.": "無法傳送這則語音訊息。請重新錄製。",
   "Failed to send the voice message.": "傳送語音訊息失敗。",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} 目前餘額為負：贈予信用額度或發起決策會有所幫助。",
   "@{name} can’t be given part of a credit line right now.": "目前無法向 @{name} 贈予部分信用額度。",
   "known floor {amount}": "已知下限 {amount}",
   "vouched {amount}": "擔保 {amount}",

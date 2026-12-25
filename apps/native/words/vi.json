@@ -6897,7 +6897,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" sẽ bị xóa vĩnh viễn khỏi Nhịp sống.",
   "Delete permanently": "Xóa vĩnh viễn",
   "Could not delete that item.": "Không thể xóa mục đó.",
-  "Kept on this phone only. Your community keeps no copy.": "Chỉ lưu trên điện thoại này. Cộng đồng của bạn không giữ bản sao.",
   "Import contacts": "Nhập danh bạ",
   "Bring your contacts with you.": "Mang danh bạ theo cùng bạn.",
   "A private list only you can open, on any phone.": "Danh sách riêng tư chỉ mình bạn mở được, trên bất kỳ điện thoại nào.",
@@ -6912,7 +6911,6 @@
   "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
     "other": "Cấp {level} trên {levels} · hạn mức tín dụng {n} đậu"
   },
-  "Your credit line": "Hạn mức tín dụng của bạn",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Các cấp bậc là huy hiệu ghi nhận — chúng không giới hạn bất kỳ thao tác nào và không cấp tín dụng. Gửi trực tiếp cần số dư dương và một giao dịch hoàn tất. Hạn mức tín dụng là điều mà các giao dịch và cộng đồng của bạn trao cho bạn.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Các cấp bậc là huy hiệu ghi nhận — chúng không giới hạn bất kỳ thao tác nào và không cấp tín dụng. Ai cũng có thể mời. Gửi trực tiếp cần số dư dương và một giao dịch hoàn tất. Hạn mức tín dụng là điều mà các giao dịch và cộng đồng của bạn trao cho bạn.",
   "{n} person|{n} people": {
@@ -6921,16 +6919,10 @@
   "{n} invite|{n} invites": {
     "other": "{n} lời mời"
   },
-  "Budget history": "Lịch sử ngân sách",
-  "No budget history yet.": "Chưa có lịch sử ngân sách.",
-  "Ask for more": "Yêu cầu thêm",
-  "To get a bigger vouching budget, ask an owner of this community.": "Để có ngân sách bảo lãnh lớn hơn, hãy hỏi chủ sở hữu cộng đồng này.",
   "/Yr\u0004price per year": "/năm",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "Không thêm được hóa đơn",
   "Show credit": "Hiện tín dụng",
   "Give credit to people already here ›": "Cấp tín dụng cho những người đã ở đây ›",
-  "How it works": "Cách thức hoạt động",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "other": "Bảng tin cách hoạt động, {n} mục"
   },
@@ -6941,10 +6933,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "Không tải được cài đặt thông báo của bạn. Hãy kiểm tra kết nối và thử lại.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "Xóa khóa riêng và cơ sở dữ liệu cục bộ khỏi điện thoại này. Tài khoản và tin đăng của bạn vẫn hoạt động trên máy chủ cộng đồng.",
   "Couldn’t load your blocked members from your community. Try again.": "Không thể tải danh sách thành viên bị chặn từ cộng đồng. Hãy thử lại.",
-  "That isn't an address card, or it was changed after it was made.": "Đây không phải thẻ địa chỉ, hoặc thẻ đã bị thay đổi sau khi được tạo.",
-  "This community doesn't take messages from other communities.": "Cộng đồng này không nhận tin nhắn từ các cộng đồng khác.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "Đọc thẻ",
   "{n} new notification|{n} new notifications": {
     "other": "{n} thông báo mới"
   },
@@ -6952,21 +6940,6 @@
   "Sending the voice message is taking too long — please try again.": "Gửi tin nhắn thoại mất quá nhiều thời gian — hãy thử lại.",
   "Could not send the voice message.": "Không gửi được tin nhắn thoại.",
   "Voice message: shown when you accept": "Tin nhắn thoại: hiện ra khi bạn chấp nhận",
-  "{n} Bean a day|{n} Beans a day": {
-    "other": "{n} Đậu một ngày"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "other": "{n} Đậu một tuần"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "other": "{n} Đậu một tháng"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "other": "{n} đậu mỗi năm"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "other": "{n} đậu mỗi ký"
-  },
   "The contacts list on this phone can't be opened.": "Không thể mở danh bạ trên điện thoại này.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "Danh bạ này được lưu bởi phiên bản BeanPool mới hơn. Hãy cập nhật BeanPool để mở.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "Hãy gác danh sách này sang một bên, và BeanPool sẽ khôi phục bản sao mà các cộng đồng của bạn lưu giữ. Nếu không nơi nào lưu, bạn sẽ bắt đầu một danh sách mới.",
@@ -7000,12 +6973,8 @@
   "Type a name, a number or an email.": "Nhập tên, số điện thoại hoặc email.",
   "You can keep up to {max} contacts.": "Bạn có thể lưu tối đa {max} liên hệ.",
   "/yr\u0004price per year": "/năm",
-  "Example Valley": "Thung lũng Mẫu",
   "Couldn't load Learn. Check your connection and try again.": "Không thể tải Tìm hiểu. Hãy kiểm tra kết nối và thử lại.",
   "See all {n} in {topic}": "Xem tất cả {n} mục trong {topic}",
-  "{amount} Beans": "{amount} đậu",
-  "Vouchers": "Người bảo lãnh",
-  "No limit": "Không giới hạn",
   "Choose what the card shows": "Chọn phần hiển thị trên thẻ",
   "Tap a photo to choose what its card shows.": "Chạm vào ảnh để chọn phần sẽ hiển thị trên thẻ.",
   "/ Yr\u0004price per year": "/năm",
@@ -7027,7 +6996,6 @@
   "yearly\u0004price type": "theo năm",
   "per kilo\u0004price type": "theo ký",
   "Your invite is ready. Tap the same button again to send it.": "Lời mời của bạn đã sẵn sàng. Nhấn lại cùng nút đó để gửi.",
-  "The invite was not made.": "Chưa tạo được lời mời.",
   "Couldn't read your phone's contacts. Try again.": "Không đọc được danh bạ trên điện thoại của bạn. Hãy thử lại.",
   "Couldn't read that file. Try again.": "Không đọc được tệp đó. Hãy thử lại.",
   "Android phone": "Điện thoại Android",
@@ -7085,11 +7053,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "Mục này không bắt buộc. Không có gì được lấy từ điện thoại của bạn trừ khi bạn chọn tại đây.",
   "Your private contacts": "Danh bạ riêng tư của bạn",
   "Credit": "Tín dụng",
-  "{n} live Offer|{n} live Offers": {
-    "other": "{n} Chia sẻ đang mở"
-  },
   "You vouched {amount}": "Bạn đã bảo lãnh {amount}",
-  "No credit yet": "Chưa có tín dụng",
   "Has Offers": "Có Chia sẻ",
   "My people": "Người của tôi",
   "Connect to your community to see credit lines.": "Hãy kết nối với cộng đồng của bạn để xem các hạn mức tín dụng.",
@@ -7108,7 +7072,6 @@
   "Their card ›": "Thẻ của họ ›",
   "Executed successfully": "Đã thực thi thành công",
   "Subject does not exist or was pruned": "Đối tượng không tồn tại hoặc đã bị loại bỏ",
-  "{time} your time": "{time} theo giờ của bạn",
   "Server update needed": "Cần cập nhật máy chủ",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Máy chủ của cộng đồng này đang chạy BeanPool {version}. Ứng dụng này cần phiên bản {minimum} trở lên. Người vận hành máy chủ cần cập nhật.",
   "Their credit line is now {line}.": "Hạn mức tín dụng của họ hiện là {line}.",
@@ -7130,7 +7093,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "Bài đăng này đang có giao dịch tiến hành, nên giá không thể đổi cho đến khi giao dịch kết thúc. Để đổi giá, hãy hủy hoặc từ chối giao dịch trước.",
   "Lendable offers stay active for repeat loans.": "Các chia sẻ cho mượn vẫn hoạt động cho nhiều lần mượn lặp lại.",
   "Who can see it stays as it is.": "Đối tượng có thể xem vẫn giữ nguyên như cũ.",
-  "Notifications": "Thông báo",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "Kéo hoặc chạm vào phần ảnh muốn giữ. Toàn bộ ảnh vẫn hiển thị khi có người mở bài đăng.",
   "Photo with the card frame over it": "Ảnh có khung thẻ đặt phía trên",
   "Drag or tap to move the frame": "Kéo hoặc chạm để di chuyển khung",
@@ -7142,27 +7104,18 @@
   "Used on {n} listing|Used on {n} listings": {
     "other": "Đã dùng trên {n} tin đăng"
   },
-  "Copy": "Sao chép",
-  "Their budget": "Ngân sách của họ",
-  "Set budget to": "Đặt ngân sách thành",
-  "Set budget to: {level}": "Đặt ngân sách thành: {level}",
-  "no trades yet": "chưa có giao dịch",
-  "+ Make someone a voucher": "+ Chỉ định một người làm người bảo lãnh",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "other": "Vui lòng viết thêm đôi chút về bản thân: ít nhất {n} ký tự."
   },
-  "From the forum": "Từ diễn đàn",
   "{name} wasn’t added as your friend: you have blocked them.": "Chưa thêm {name} làm bạn: bạn đã chặn họ.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "Người bạn thêm khi ngoại tuyến chưa được kết bạn: bạn đã chặn họ.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "Chưa thêm {name} làm bạn: họ không phải thành viên của cộng đồng này.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "Người bạn thêm khi ngoại tuyến chưa được kết bạn: họ không phải thành viên của cộng đồng này.",
-  "A chat": "Một cuộc chat",
   "A code to link a device": "Mã để liên kết thiết bị",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "Mã đó sao chép tài khoản của chính bạn sang trình duyệt. Hãy mở Cài đặt → Liên kết thiết bị và quét mã tại đó.",
   "{label}, opens in your browser": "{label}, mở trong trình duyệt của bạn",
   "Report this page": "Báo cáo trang này",
   "Local knowledge: {title}, checked {date}": "Kiến thức địa phương: {title}, đã kiểm tra {date}",
-  "Local knowledge: {title}": "Kiến thức địa phương: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "Trong Tìm hiểu: {n} kết quả cho \"{words}\". Mở Tìm hiểu.",
   "To check": "Cần duyệt",
   "Waiting ({n})": "Đang chờ ({n})",
@@ -7240,7 +7193,6 @@
   "Voice messages can't be sent in this chat.": "Không gửi được tin nhắn thoại trong cuộc trò chuyện này.",
   "This voice message can't be sent. Record it again.": "Không gửi được tin nhắn thoại này. Hãy ghi âm lại.",
   "Failed to send the voice message.": "Gửi tin nhắn thoại thất bại.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} đang dưới 0: một phần quà hạn mức tín dụng hoặc Quyết định có thể hỗ trợ.",
   "@{name} can’t be given part of a credit line right now.": "Hiện không thể tặng @{name} một phần hạn mức tín dụng.",
   "known floor {amount}": "mức sàn đã biết {amount}",
   "vouched {amount}": "đã bảo lãnh {amount}",

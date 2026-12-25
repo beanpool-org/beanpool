@@ -6897,7 +6897,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" akan dihapus secara permanen dari The Pulse.",
   "Delete permanently": "Hapus permanen",
   "Could not delete that item.": "Tidak dapat menghapus item tersebut.",
-  "Kept on this phone only. Your community keeps no copy.": "Hanya disimpan di ponsel ini. Komunitasmu tidak menyimpan salinan.",
   "Import contacts": "Impor kontak",
   "Bring your contacts with you.": "Bawa kontakmu bersamamu.",
   "A private list only you can open, on any phone.": "Daftar pribadi yang hanya bisa kamu buka, di ponsel mana pun.",
@@ -6912,7 +6911,6 @@
   "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
     "other": "Level {level} dari {levels} · batas kredit {n} Kacang"
   },
-  "Your credit line": "Batas kredit Anda",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Level adalah lencana penghargaan — tidak membatasi tindakan apa pun dan tidak memberi kredit. Pengiriman langsung memerlukan saldo positif dan satu transaksi selesai. Batas kreditmu adalah apa yang diberikan oleh transaksimu dan komunitasmu.",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "Level adalah lencana penghargaan — tidak membatasi tindakan apa pun dan tidak memberi kredit. Siapa saja bisa mengundang. Pengiriman langsung memerlukan saldo positif dan satu transaksi selesai. Batas kreditmu adalah apa yang diberikan oleh transaksimu dan komunitasmu.",
   "{n} person|{n} people": {
@@ -6921,16 +6919,10 @@
   "{n} invite|{n} invites": {
     "other": "{n} undangan"
   },
-  "Budget history": "Riwayat anggaran",
-  "No budget history yet.": "Belum ada riwayat anggaran.",
-  "Ask for more": "Minta lebih banyak",
-  "To get a bigger vouching budget, ask an owner of this community.": "Untuk mendapatkan anggaran jaminan yang lebih besar, tanyakan kepada pemilik komunitas ini.",
   "/Yr\u0004price per year": "/Thn",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "Tidak bisa menambahkan tagihan",
   "Show credit": "Tampilkan kredit",
   "Give credit to people already here ›": "Beri kredit ke orang yang sudah ada di sini ›",
-  "How it works": "Cara kerja",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "other": "Feed cara kerja, {n} item"
   },
@@ -6941,10 +6933,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "Tidak bisa memuat pengaturan notifikasimu. Periksa koneksimu dan coba lagi.",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "Menghapus kunci privat dan basis data lokal dari ponsel ini. Akun dan postinganmu tetap aktif di node komunitas.",
   "Couldn’t load your blocked members from your community. Try again.": "Tidak dapat memuat anggota yang diblokir dari komunitasmu. Coba lagi.",
-  "That isn't an address card, or it was changed after it was made.": "Itu bukan kartu alamat, atau kartunya diubah setelah dibuat.",
-  "This community doesn't take messages from other communities.": "Komunitas ini tidak menerima pesan dari komunitas lain.",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "Baca kartunya",
   "{n} new notification|{n} new notifications": {
     "other": "{n} notifikasi baru"
   },
@@ -6952,21 +6940,6 @@
   "Sending the voice message is taking too long — please try again.": "Pengiriman pesan suara terlalu lama — coba lagi.",
   "Could not send the voice message.": "Tidak bisa mengirim pesan suara.",
   "Voice message: shown when you accept": "Pesan suara: tampil setelah kamu menerima",
-  "{n} Bean a day|{n} Beans a day": {
-    "other": "{n} Kacang per hari"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "other": "{n} Kacang per minggu"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "other": "{n} Kacang per bulan"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "other": "{n} Kacang per tahun"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "other": "{n} Kacang per kilo"
-  },
   "The contacts list on this phone can't be opened.": "Daftar kontak di ponsel ini tidak bisa dibuka.",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "Daftar kontak ini disimpan oleh BeanPool versi lebih baru. Perbarui BeanPool untuk membukanya.",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "Kesampingkan saja, dan BeanPool akan memulihkan salinan yang disimpan komunitasmu. Jika tidak ada yang menyimpannya, kamu memulai daftar baru.",
@@ -7000,12 +6973,8 @@
   "Type a name, a number or an email.": "Ketik nama, nomor, atau email.",
   "You can keep up to {max} contacts.": "Kamu bisa menyimpan hingga {max} kontak.",
   "/yr\u0004price per year": "/thn",
-  "Example Valley": "Lembah Contoh",
   "Couldn't load Learn. Check your connection and try again.": "Tidak bisa memuat Belajar. Periksa koneksimu dan coba lagi.",
   "See all {n} in {topic}": "Lihat semua {n} di {topic}",
-  "{amount} Beans": "{amount} kacang",
-  "Vouchers": "Penjamin",
-  "No limit": "Tanpa batas",
   "Choose what the card shows": "Pilih tampilan kartu",
   "Tap a photo to choose what its card shows.": "Ketuk foto untuk memilih tampilan kartunya.",
   "/ Yr\u0004price per year": "/ Thn",
@@ -7027,7 +6996,6 @@
   "yearly\u0004price type": "tahunan",
   "per kilo\u0004price type": "per kilo",
   "Your invite is ready. Tap the same button again to send it.": "Undanganmu sudah siap. Ketuk tombol yang sama lagi untuk mengirimnya.",
-  "The invite was not made.": "Undangan tidak dibuat.",
   "Couldn't read your phone's contacts. Try again.": "Tidak bisa membaca kontak ponselmu. Coba lagi.",
   "Couldn't read that file. Try again.": "Tidak bisa membaca file itu. Coba lagi.",
   "Android phone": "Ponsel Android",
@@ -7085,11 +7053,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "Ini opsional. Tidak ada yang diambil dari ponselmu kecuali kamu memilihnya di sini.",
   "Your private contacts": "Kontak pribadimu",
   "Credit": "Kredit",
-  "{n} live Offer|{n} live Offers": {
-    "other": "{n} Penawaran aktif"
-  },
   "You vouched {amount}": "Kamu menjamin {amount}",
-  "No credit yet": "Belum ada kredit",
   "Has Offers": "Punya Penawaran",
   "My people": "Orang-orangku",
   "Connect to your community to see credit lines.": "Hubungkan ke komunitasmu untuk melihat batas kredit.",
@@ -7108,7 +7072,6 @@
   "Their card ›": "Kartunya ›",
   "Executed successfully": "Berhasil dijalankan",
   "Subject does not exist or was pruned": "Subjek tidak ada atau sudah dibersihkan",
-  "{time} your time": "{time} waktu setempatmu",
   "Server update needed": "Pembaruan server diperlukan",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "Server komunitas ini menjalankan BeanPool {version}. Aplikasi ini memerlukan {minimum} atau yang lebih baru. Operatornya harus memperbaruinya.",
   "Their credit line is now {line}.": "Batas kredit mereka sekarang {line}.",
@@ -7130,7 +7093,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "Postingan ini punya kesepakatan yang sedang berjalan, jadi harganya tidak dapat diubah sampai kesepakatan itu selesai. Untuk mengubah harga, batalkan atau tolak kesepakatan itu terlebih dahulu.",
   "Lendable offers stay active for repeat loans.": "Penawaran yang dapat dipinjamkan tetap aktif untuk peminjaman berulang.",
   "Who can see it stays as it is.": "Siapa yang bisa melihatnya tetap sama.",
-  "Notifications": "Notifikasi",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "Seret atau ketuk bagian foto yang ingin dipertahankan. Foto utuh tetap tampil saat seseorang membuka postingan.",
   "Photo with the card frame over it": "Foto dengan bingkai kartu di atasnya",
   "Drag or tap to move the frame": "Seret atau ketuk untuk memindahkan bingkai",
@@ -7142,27 +7104,18 @@
   "Used on {n} listing|Used on {n} listings": {
     "other": "Dipakai pada {n} postingan"
   },
-  "Copy": "Salin",
-  "Their budget": "Anggaran mereka",
-  "Set budget to": "Setel anggaran ke",
-  "Set budget to: {level}": "Setel anggaran ke: {level}",
-  "no trades yet": "belum ada transaksi",
-  "+ Make someone a voucher": "+ Jadikan seseorang penjamin",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "other": "Ceritakan sedikit lebih banyak tentang dirimu: minimal {n} karakter."
   },
-  "From the forum": "Dari forum",
   "{name} wasn’t added as your friend: you have blocked them.": "{name} tidak ditambahkan sebagai temanmu: kamu telah memblokirnya.",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "Seseorang yang kamu tambahkan saat offline tidak ditambahkan sebagai temanmu: kamu telah memblokirnya.",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name} tidak ditambahkan sebagai temanmu: ia bukan anggota komunitas ini.",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "Seseorang yang kamu tambahkan saat offline tidak ditambahkan sebagai temanmu: ia bukan anggota komunitas ini.",
-  "A chat": "Sebuah obrolan",
   "A code to link a device": "Kode untuk menautkan perangkat",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "Kode itu menyalin akunmu sendiri ke browser. Buka Pengaturan → Tautkan perangkat lalu pindai di sana.",
   "{label}, opens in your browser": "{label}, dibuka di browsermu",
   "Report this page": "Laporkan halaman ini",
   "Local knowledge: {title}, checked {date}": "Pengetahuan lokal: {title}, diperiksa {date}",
-  "Local knowledge: {title}": "Pengetahuan lokal: {title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "Di Belajar: {n} untuk \"{words}\". Membuka Belajar.",
   "To check": "Untuk diperiksa",
   "Waiting ({n})": "Menunggu ({n})",
@@ -7240,7 +7193,6 @@
   "Voice messages can't be sent in this chat.": "Pesan suara tidak bisa dikirim di obrolan ini.",
   "This voice message can't be sent. Record it again.": "Pesan suara ini tidak bisa dikirim. Rekam lagi.",
   "Failed to send the voice message.": "Gagal mengirim pesan suara.",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} berada di bawah nol: hadiah batas kredit atau Keputusan dapat membantu.",
   "@{name} can’t be given part of a credit line right now.": "@{name} tidak dapat diberi bagian dari batas kredit saat ini.",
   "known floor {amount}": "batas bawah dikenal {amount}",
   "vouched {amount}": "dijamin {amount}",

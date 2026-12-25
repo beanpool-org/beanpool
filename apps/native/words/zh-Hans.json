@@ -6897,7 +6897,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "\"{title}\" 将从动态中永久移除。",
   "Delete permanently": "永久删除",
   "Could not delete that item.": "无法删除该项目。",
-  "Kept on this phone only. Your community keeps no copy.": "仅保存在这部手机上。你的社区不保留副本。",
   "Import contacts": "导入联系人",
   "Bring your contacts with you.": "随身带走你的联系人。",
   "A private list only you can open, on any phone.": "一份仅你能打开的私密列表，可在任何手机上使用。",
@@ -6912,7 +6911,6 @@
   "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
     "other": "第 {level}/{levels} 级 · 信用额度 {n} 豆子"
   },
-  "Your credit line": "你的信用额度",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "等级是荣誉徽章 — 它们不限制任何操作，也不提供信用额度。直接转账需要正余额和至少一笔已完成的交易。你的信用额度来自你的交易记录与社区授予。",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "等级是荣誉徽章 — 它们不限制任何操作，也不提供信用额度。任何人都可以邀请。直接转账需要正余额和至少一笔已完成的交易。你的信用额度来自你的交易记录与社区授予。",
   "{n} person|{n} people": {
@@ -6921,16 +6919,10 @@
   "{n} invite|{n} invites": {
     "other": "{n} 份邀请"
   },
-  "Budget history": "预算记录",
-  "No budget history yet.": "暂无预算记录。",
-  "Ask for more": "请求增加",
-  "To get a bigger vouching budget, ask an owner of this community.": "如需更大的担保预算，请向该社区的所有者申请。",
   "/Yr\u0004price per year": "/年",
   "/kg\u0004price per kilo": "/公斤",
-  "Could not add the bill": "无法添加账单",
   "Show credit": "显示信用",
   "Give credit to people already here ›": "向已在此处的成员给予信用 ›",
-  "How it works": "运作方式",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "other": "运作方式动态，{n} 项"
   },
@@ -6941,10 +6933,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "无法加载你的通知设置。请检查网络连接后重试。",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "从此手机清除你的私钥和本地数据库。你的账户和帖子在社区节点上仍保持活跃。",
   "Couldn’t load your blocked members from your community. Try again.": "无法从社区加载你已屏蔽的成员列表。请重试。",
-  "That isn't an address card, or it was changed after it was made.": "这不是地址名片，或者它在生成后被改动过。",
-  "This community doesn't take messages from other communities.": "本社区不接收来自其他社区的消息。",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "读取名片",
   "{n} new notification|{n} new notifications": {
     "other": "{n} 条新通知"
   },
@@ -6952,21 +6940,6 @@
   "Sending the voice message is taking too long — please try again.": "发送语音消息用时太长，请重试。",
   "Could not send the voice message.": "无法发送语音消息。",
   "Voice message: shown when you accept": "语音消息：你接受后显示",
-  "{n} Bean a day|{n} Beans a day": {
-    "other": "每天 {n} 颗豆子"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "other": "每周 {n} 颗豆子"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "other": "每月 {n} 颗豆子"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "other": "每年 {n} 豆子"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "other": "每公斤 {n} 豆子"
-  },
   "The contacts list on this phone can't be opened.": "无法打开这部手机上的联系人列表。",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "此联系人列表是由更新版本的 BeanPool 保存的。请更新 BeanPool 以打开它。",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "将其搁置，BeanPool 会恢复你所在社区保留的副本。如果都没有保留副本，你将创建一个新列表。",
@@ -7000,12 +6973,8 @@
   "Type a name, a number or an email.": "请输入姓名、电话号码或电子邮箱。",
   "You can keep up to {max} contacts.": "你最多可以保留 {max} 位联系人。",
   "/yr\u0004price per year": "/年",
-  "Example Valley": "示例山谷",
   "Couldn't load Learn. Check your connection and try again.": "无法加载“学习”。请检查网络连接后重试。",
   "See all {n} in {topic}": "查看 {topic} 中的全部 {n} 项",
-  "{amount} Beans": "{amount} 豆子",
-  "Vouchers": "担保人",
-  "No limit": "无上限",
   "Choose what the card shows": "选择卡片展示区域",
   "Tap a photo to choose what its card shows.": "点按照片以选择卡片上展示的部分。",
   "/ Yr\u0004price per year": "/年",
@@ -7027,7 +6996,6 @@
   "yearly\u0004price type": "按年",
   "per kilo\u0004price type": "按公斤",
   "Your invite is ready. Tap the same button again to send it.": "你的邀请已准备就绪。再次点击同一按钮即可发送。",
-  "The invite was not made.": "邀请没有生成。",
   "Couldn't read your phone's contacts. Try again.": "无法读取这部手机的联系人。请重试。",
   "Couldn't read that file. Try again.": "无法读取该文件。请重试。",
   "Android phone": "Android 手机",
@@ -7085,11 +7053,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "此功能完全可选。除非你在此主动选择，否则不会从你的手机读取任何内容。",
   "Your private contacts": "你的私密联系人",
   "Credit": "信用",
-  "{n} live Offer|{n} live Offers": {
-    "other": "{n} 个进行中的提供"
-  },
   "You vouched {amount}": "你已担保 {amount}",
-  "No credit yet": "尚无信用额度",
   "Has Offers": "有提供",
   "My people": "我关注的人",
   "Connect to your community to see credit lines.": "请连接到你的社区以查看信用额度。",
@@ -7108,7 +7072,6 @@
   "Their card ›": "对方的名片 ›",
   "Executed successfully": "执行成功",
   "Subject does not exist or was pruned": "对象不存在或已被清除",
-  "{time} your time": "你的当地时间 {time}",
   "Server update needed": "需要更新服务器",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "本社区的服务器正在运行 BeanPool {version}。此应用需要 {minimum} 或更高版本。其运营者必须进行更新。",
   "Their credit line is now {line}.": "对方的信用额度现为 {line}。",
@@ -7130,7 +7093,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "这条帖子有一笔交易正在进行，所以在交易结束之前不能更改价格。要更改价格，请先取消或谢绝这笔交易。",
   "Lendable offers stay active for repeat loans.": "可出借的提供会保持活跃，以便重复借出。",
   "Who can see it stays as it is.": "可见范围保持不变。",
-  "Notifications": "通知",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "拖动或点按要保留的照片部分。别人点开帖子时仍会看到完整照片。",
   "Photo with the card frame over it": "带有卡片裁剪框的照片",
   "Drag or tap to move the frame": "拖动或点按以移动裁剪框",
@@ -7142,27 +7104,18 @@
   "Used on {n} listing|Used on {n} listings": {
     "other": "已用于 {n} 条帖子"
   },
-  "Copy": "复制",
-  "Their budget": "他们的预算",
-  "Set budget to": "设置预算为",
-  "Set budget to: {level}": "设置预算为：{level}",
-  "no trades yet": "暂无交易",
-  "+ Make someone a voucher": "+ 设某人为担保人",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "other": "请多介绍一下你自己：至少 {n} 个字符。"
   },
-  "From the forum": "来自论坛",
   "{name} wasn’t added as your friend: you have blocked them.": "未能将 {name} 添加为好友：你已屏蔽对方。",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "你在离线时添加的某位成员未能成为好友：你已屏蔽对方。",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "未能将 {name} 添加为好友：对方不是本社区成员。",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "你在离线时添加的某位成员未能成为好友：对方不是本社区成员。",
-  "A chat": "一个聊天",
   "A code to link a device": "用于关联设备的二维码",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "该二维码会将你自己的账户复制到浏览器。打开“设置 → 关联设备”并在那里扫描。",
   "{label}, opens in your browser": "{label}，将在浏览器中打开",
   "Report this page": "举报此页面",
   "Local knowledge: {title}, checked {date}": "本地知识：{title}，审核于 {date}",
-  "Local knowledge: {title}": "本地知识：{title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "在“学习”中找到 {n} 条关于“{words}”的内容。打开“学习”。",
   "To check": "待审核",
   "Waiting ({n})": "等待中 ({n})",
@@ -7240,7 +7193,6 @@
   "Voice messages can't be sent in this chat.": "这个聊天无法发送语音消息。",
   "This voice message can't be sent. Record it again.": "无法发送这条语音消息。请重新录制。",
   "Failed to send the voice message.": "发送语音消息失败。",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name} 当前余额为负：赠予信用额度或发起决策会有所帮助。",
   "@{name} can’t be given part of a credit line right now.": "目前无法向 @{name} 赠予部分信用额度。",
   "known floor {amount}": "熟人基础额度 {amount}",
   "vouched {amount}": "担保 {amount}",

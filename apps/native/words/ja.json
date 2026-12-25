@@ -6897,7 +6897,6 @@
   "\"{title}\" will be permanently removed from The Pulse.": "「{title}」はパルスから完全に削除されます。",
   "Delete permanently": "完全に削除",
   "Could not delete that item.": "項目を削除できませんでした。",
-  "Kept on this phone only. Your community keeps no copy.": "このスマートフォンにのみ保存されます。コミュニティはコピーを保管しません。",
   "Import contacts": "連絡先を取り込む",
   "Bring your contacts with you.": "連絡先を持ち歩けます。",
   "A private list only you can open, on any phone.": "どのスマートフォンからでも、あなただけが開ける非公開のリストです。",
@@ -6912,7 +6911,6 @@
   "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
     "other": "レベル {level} / {levels} · クレジット枠 {n}豆"
   },
-  "Your credit line": "あなたのクレジット枠",
   "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "レベルは実績を示すバッジであり、機能を制限したりクレジットを与えたりするものではありません。直接送金にはプラスの残高と1件の取引完了が必要です。クレジット枠は、あなたの取引とコミュニティから与えられます。",
   "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "レベルは実績を示すバッジであり、機能を制限したりクレジットを与えたりするものではありません。誰でも招待できます。直接送金にはプラスの残高と1件の取引完了が必要です。クレジット枠は、あなたの取引とコミュニティから与えられます。",
   "{n} person|{n} people": {
@@ -6921,16 +6919,10 @@
   "{n} invite|{n} invites": {
     "other": "招待 {n}件"
   },
-  "Budget history": "予算の履歴",
-  "No budget history yet.": "予算の履歴はまだありません。",
-  "Ask for more": "増額をリクエスト",
-  "To get a bigger vouching budget, ask an owner of this community.": "保証予算を増やすには、このコミュニティのオーナーにお問い合わせください。",
   "/Yr\u0004price per year": "/年",
   "/kg\u0004price per kilo": "/kg",
-  "Could not add the bill": "請求を付けられませんでした",
   "Show credit": "クレジットを表示",
   "Give credit to people already here ›": "すでにここにいる人にクレジットを与える ›",
-  "How it works": "仕組み",
   "How it works feed, {n} item|How it works feed, {n} items": {
     "other": "仕組みフィード、{n}件"
   },
@@ -6941,10 +6933,6 @@
   "Couldn't load your notification settings. Check your connection and try again.": "通知設定を読み込めませんでした。接続を確認して、もう一度お試しください。",
   "Clears your private key and local database from this phone. Your account and listings remain active on the community node.": "この端末から秘密鍵とローカルデータベースを消去します。アカウントと投稿はコミュニティノード上に残ります。",
   "Couldn’t load your blocked members from your community. Try again.": "コミュニティからブロックしたメンバーを読み込めませんでした。もう一度お試しください。",
-  "That isn't an address card, or it was changed after it was made.": "これはアドレスカードではないか、作成後に変更されています。",
-  "This community doesn't take messages from other communities.": "このコミュニティは、他のコミュニティからのメッセージを受け付けていません。",
-  "{name} · {community}": "{name} · {community}",
-  "Read the card": "カードを読み込む",
   "{n} new notification|{n} new notifications": {
     "other": "新しい通知 {n}件"
   },
@@ -6952,21 +6940,6 @@
   "Sending the voice message is taking too long — please try again.": "ボイスメッセージの送信に時間がかかっています。もう一度お試しください。",
   "Could not send the voice message.": "ボイスメッセージを送信できませんでした。",
   "Voice message: shown when you accept": "ボイスメッセージ：承認すると表示されます",
-  "{n} Bean a day|{n} Beans a day": {
-    "other": "1日{n}豆"
-  },
-  "{n} Bean a week|{n} Beans a week": {
-    "other": "1週間{n}豆"
-  },
-  "{n} Bean a month|{n} Beans a month": {
-    "other": "1か月{n}豆"
-  },
-  "{n} Bean a year|{n} Beans a year": {
-    "other": "年{n}豆"
-  },
-  "{n} Bean a kilo|{n} Beans a kilo": {
-    "other": "1キロ{n}豆"
-  },
   "The contacts list on this phone can't be opened.": "この端末の連絡先リストを開けません。",
   "This contacts list was saved by a newer BeanPool. Update BeanPool to open it.": "この連絡先リストは新しいバージョンのBeanPoolで保存されたものです。開くにはBeanPoolを更新してください。",
   "Set it aside, and BeanPool brings back the copy your communities keep. If none of them keeps one, you start a new list.": "脇に置いておくと、BeanPoolはコミュニティが保管しているコピーを戻します。保管しているコミュニティがない場合は、新しいリストから始めます。",
@@ -7000,12 +6973,8 @@
   "Type a name, a number or an email.": "名前、電話番号、またはメールアドレスを入力してください。",
   "You can keep up to {max} contacts.": "連絡先は最大{max}件まで保存できます。",
   "/yr\u0004price per year": "/年",
-  "Example Valley": "サンプルバレー",
   "Couldn't load Learn. Check your connection and try again.": "学びを読み込めませんでした。接続を確認して、もう一度お試しください。",
   "See all {n} in {topic}": "{topic}の{n}件をすべて見る",
-  "{amount} Beans": "{amount} 豆",
-  "Vouchers": "保証人",
-  "No limit": "上限なし",
   "Choose what the card shows": "カードに表示する範囲を選ぶ",
   "Tap a photo to choose what its card shows.": "写真をタップして、カードに表示する部分を選んでください。",
   "/ Yr\u0004price per year": "/ 年",
@@ -7027,7 +6996,6 @@
   "yearly\u0004price type": "年額",
   "per kilo\u0004price type": "キロ単価",
   "Your invite is ready. Tap the same button again to send it.": "招待の準備ができました。同じボタンをもう一度タップして送ってください。",
-  "The invite was not made.": "招待を作れませんでした。",
   "Couldn't read your phone's contacts. Try again.": "端末の連絡先を読み取れませんでした。もう一度お試しください。",
   "Couldn't read that file. Try again.": "そのファイルを読み取れませんでした。もう一度お試しください。",
   "Android phone": "Androidスマートフォン",
@@ -7085,11 +7053,7 @@
   "It's optional. Nothing is taken from your phone unless you choose it here.": "任意です。ここであなたが選ばない限り、端末から情報が取り込まれることはありません。",
   "Your private contacts": "あなたの非公開の連絡先",
   "Credit": "クレジット",
-  "{n} live Offer|{n} live Offers": {
-    "other": "有効な提供 {n}件"
-  },
   "You vouched {amount}": "あなたが保証：{amount}",
-  "No credit yet": "まだクレジットはありません",
   "Has Offers": "提供あり",
   "My people": "知り合い",
   "Connect to your community to see credit lines.": "クレジット枠を見るにはコミュニティに接続してください。",
@@ -7108,7 +7072,6 @@
   "Their card ›": "相手のカード ›",
   "Executed successfully": "実行されました",
   "Subject does not exist or was pruned": "対象が存在しないか削除されました",
-  "{time} your time": "あなたの時間：{time}",
   "Server update needed": "サーバーの更新が必要です",
   "This community's server runs BeanPool {version}. This app needs {minimum} or newer. Its operator must update.": "このコミュニティのサーバーはBeanPool {version}で稼働しています。このアプリには{minimum}以降が必要です。運営者が更新する必要があります。",
   "Their credit line is now {line}.": "相手のクレジット枠は{line}になりました。",
@@ -7130,7 +7093,6 @@
   "This post has a deal in progress, so its price can’t change until that deal is finished. To change the price, cancel or decline the deal first.": "この投稿には進行中の取引があるため、その取引が終わるまで価格は変更できません。価格を変更するには、先に取引を取り消すか辞退してください。",
   "Lendable offers stay active for repeat loans.": "貸し出し可能な提供は、繰り返し貸し出せるよう公開のままになります。",
   "Who can see it stays as it is.": "公開範囲はそのまま変わりません。",
-  "Notifications": "通知",
   "Drag or tap the part of the photo to keep. The whole photo still shows when someone opens the post.": "残したい写真の部分をドラッグまたはタップしてください。投稿を開いたときは写真全体が表示されます。",
   "Photo with the card frame over it": "カードの枠が重なった写真",
   "Drag or tap to move the frame": "ドラッグまたはタップして枠を移動",
@@ -7142,27 +7104,18 @@
   "Used on {n} listing|Used on {n} listings": {
     "other": "{n}件の投稿で使用"
   },
-  "Copy": "コピー",
-  "Their budget": "相手の予算",
-  "Set budget to": "予算を設定",
-  "Set budget to: {level}": "予算を設定: {level}",
-  "no trades yet": "まだ取引なし",
-  "+ Make someone a voucher": "+ 保証人を指名",
   "Please say a little more about yourself: at least {n} character.|Please say a little more about yourself: at least {n} characters.": {
     "other": "あなた自身についてもう少し詳しく書いてください：最低{n}文字必要です。"
   },
-  "From the forum": "フォーラムから",
   "{name} wasn’t added as your friend: you have blocked them.": "ブロックしているため、{name}はフレンドに追加されませんでした。",
   "Someone you added while offline wasn’t added as your friend: you have blocked them.": "オフライン中に追加した相手は、ブロックしているためフレンドに追加されませんでした。",
   "{name} wasn’t added as your friend: they aren’t a member of this community.": "{name}はこのコミュニティのメンバーではないため、フレンドに追加されませんでした。",
   "Someone you added while offline wasn’t added as your friend: they aren’t a member of this community.": "オフライン中に追加した相手は、このコミュニティのメンバーではないためフレンドに追加されませんでした。",
-  "A chat": "チャット",
   "A code to link a device": "端末をリンクするコード",
   "That code copies your own account to a browser. Open Settings → Link a device and scan it there.": "そのコードは自分のアカウントをブラウザにコピーするものです。「設定」→「端末をリンク」を開いてスキャンしてください。",
   "{label}, opens in your browser": "{label}（ブラウザで開きます）",
   "Report this page": "このページを通報",
   "Local knowledge: {title}, checked {date}": "地元の知識：{title}（{date}確認）",
-  "Local knowledge: {title}": "地元の知識：{title}",
   "In Learn: {n} for \"{words}\". Opens Learn.": "学びで「{words}」が{n}件見つかりました。学びを開きます。",
   "To check": "確認待ち",
   "Waiting ({n})": "待機中（{n}）",
@@ -7240,7 +7193,6 @@
   "Voice messages can't be sent in this chat.": "このチャットではボイスメッセージを送信できません。",
   "This voice message can't be sent. Record it again.": "このボイスメッセージは送信できません。もう一度録音してください。",
   "Failed to send the voice message.": "ボイスメッセージの送信に失敗しました。",
-  "@{name} is below zero: a credit-line gift or a Decision can help.": "@{name}は残高がマイナスです：クレジット枠の譲渡または決定が役立ちます。",
   "@{name} can’t be given part of a credit line right now.": "現在 @{name} にクレジット枠の一部を譲渡することはできません。",
   "known floor {amount}": "既知の下限 {amount}",
   "vouched {amount}": "保証 {amount}",

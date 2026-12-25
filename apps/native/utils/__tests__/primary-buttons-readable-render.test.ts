@@ -144,6 +144,7 @@ vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElem
 vi.mock('../../components/useManageNode', () => ({ useManageNode: () => ({ busy: false, start() {}, dialog: null }) }));
 
 vi.mock('../db', () => ({
+    refreshOwnProfileFromNode: async () => false,
     getMemberProfile: async () => ({ callsign: 'Ana', bio: 'Grows beans by the river', contact_value: '0400 000 000', contact_visibility: 'friends' }),
     updateMemberProfile: async () => {},
     signedRequest: async (route: string) => (route === '/api/recovery/collect/mine' ? { collections: [], count: 0 } : {}),

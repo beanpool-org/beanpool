@@ -29,7 +29,7 @@ import {
     clearWaitingArchetype, keepPendingProfileChange, nameRefusedForGood, pendingFieldsAccepted, pendingNameAccepted, pendingNameRefused, pendingProfileChange, takeNameRefusal,
     type ContactChange,
 } from '../../utils/pending-profile-sync';
-import { bioAndContactToSend, contactColumns } from '../../utils/own-profile-fields';
+import { bioAndContactToSend } from '../../utils/own-profile-fields';
 import { MemberAvatar } from '../../components/MemberAvatar';
 import { getBlockedPeople, unblockUser, clearBlocklist } from '../../utils/blocklist';
 import { getSavedNodes, SavedNode, removeSavedNode, getDatabaseFilenameForNode } from '../../utils/nodes';
@@ -1389,10 +1389,14 @@ export default function SettingsScreen() {
             if (!url) {
                 offline = true;
             } else {
-                // What the member changed now, else what an earlier offline Save here keeps waiting: never the row's own
-                // copy of an untouched field, which may be older than the community's.
+                const payloadObj: any = { publicKey: identity.publicKey };
+                if (touched.bio) payloadObj.bio = bio.trim();
+                if (touched.contact) payloadObj.contact = contact.trim() ? { value: contact.trim(), visibility: contactVisibility } : null;
+                // An untouched field goes only when an earlier offline Save here keeps it waiting (its own words, emptied
+                // ones too): never the row's copy, which may be older than the community's (utils/own-profile-fields.ts).
                 const waiting = bioAndContactToSend(pending);
-                const payloadObj: any = { publicKey: identity.publicKey, ...waiting, ...bioChange, ...contactChange };
+                if (!touched.bio && waiting.bio !== undefined) payloadObj.bio = waiting.bio;
+                if (!touched.contact && waiting.contact !== undefined) payloadObj.contact = waiting.contact;
                 waitingCarried = {
                     ...(payloadObj.bio !== undefined && waiting.bio !== undefined ? { bio: waiting.bio } : {}),
                     ...(payloadObj.contact !== undefined && waiting.contact !== undefined ? { contact: waiting.contact } : {}),
@@ -1485,7 +1489,12 @@ export default function SettingsScreen() {
             // The same fields as the node was sent: an untouched one keeps what the row holds (the members sync brings the
             // community's).
             // An emptied field is written empty (updateMemberProfile keeps only a field left out).
-            const localUpdate: any = { callsign: savedCallsign, ...bioChange, ...contactColumns(contactChange.contact) };
+            const localUpdate: any = { callsign: savedCallsign };
+            if (touched.bio) localUpdate.bio = bio.trim();
+            if (touched.contact) {
+                localUpdate.contact_value = contact.trim();
+                localUpdate.contact_visibility = contact.trim() ? contactVisibility : 'hidden';
+            }
             // Same rule locally: only a pick from this session is written back to the members
             // row. Writing `avatar` would put the node's own URL (or a stale canonical copy)
             // into the row as if the member had chosen it.

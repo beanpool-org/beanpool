@@ -649,9 +649,13 @@ export default function TreasuryDetailScreen() {
                 // No payment id: it may have pledged. Held until the node's Ledger is read: the pledge's row goes from the
                 // member to the project's escrow (the node's pledgeToProject).
                 pledgeHold.hold(
-                    async () => (from
-                        ? transferInRows({ from, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen: new Set(await seenBefore) }, await readNodeTransactions(from))
-                        : 'unread'),
+                    async () => {
+                        // The screen's key may not be loaded yet at the press (treasuryPledge signs with loadIdentity itself):
+                        // then it is loaded here, so the hold never waits on a key it doesn't have.
+                        const who = from ?? (await loadIdentity().catch(() => null))?.publicKey ?? null;
+                        if (!who) return 'unread';
+                        return transferInRows({ from: who, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen: new Set(await seenBefore) }, await readNodeTransactions(who));
+                    },
                     { went: pledged, notThere: () => setPledgeNotThere(true) },
                 );
                 return;

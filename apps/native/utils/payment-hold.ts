@@ -72,10 +72,11 @@ function stampMs(at: unknown): number | null {
  * sender, to one of the keys it may name, of the amount pressed, not among the rows the copy held at the press, and not
  * stamped before the press by more than the clock's slack (a row with no stamp counts: never a payment missed for a field).
  */
-export function transferInRows(held: HeldTransfer, rows: readonly NodeTransactionLike[] | null): HoldRead {
+export function transferInRows(held: HeldTransfer, rows: readonly unknown[] | null): HoldRead {
     if (!Array.isArray(rows)) return 'unread';
-    const found = rows.some((r) => {
-        if (!r || typeof r !== 'object') return false;
+    const found = rows.some((row) => {
+        if (!row || typeof row !== 'object') return false;
+        const r = row as NodeTransactionLike;
         const from = r.from_pubkey ?? r.from;
         const to = r.to_pubkey ?? r.to;
         if (from !== held.from || typeof to !== 'string' || !held.to.includes(to) || r.amount_c !== held.amount_c) return false;

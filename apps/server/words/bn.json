@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "সম্পাদনায় এই পাতা থেকে ছবি সরানো যায়, কখনও যোগ করা যায় না।",
   "This page’s photos changed. Open it again.": "এই পাতার ছবি বদলে গেছে। আবার খুলুন।",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+    "other": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+    "other": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+    "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
     "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
   },
@@ -1341,10 +1351,16 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "{name}-এর ক্রেডিট লাইন খোলে যতক্ষণ এর একটি প্রস্তাব পোস্ট করা থাকে। {name}-এর জন্য একটি পোস্ট করুন, তাহলে এর {n} শিম ব্যবহারের জন্য তৈরি।",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "আপনার কমিউনিটিকে আপনি কোন একটি জিনিস দিতে পারেন? একটি শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
   "They're yours to use.": "সেগুলো এখন আপনার ব্যবহারের জন্য।",
-  "{name} gave you {n} Beans of credit": "{name} আপনাকে {n} শিম ক্রেডিট দিয়েছেন",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} আপনাকে {n} শিম ক্রেডিট দিয়েছেন",
+    "other": "{name} আপনাকে {n} শিম ক্রেডিট দিয়েছেন"
+  },
   "{name} just shared their first offer": "{name} এইমাত্র তাঁর প্রথম প্রস্তাব শেয়ার করেছেন",
   "“{title}”. Take a look.": "“{title}”। একবার দেখে নিন।",
-  "{name} and {other} gave you {n} Beans of credit": "{name} ও {other} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} ও {other} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন",
+    "other": "{name} ও {other} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "{name} ও আরও {n} জন আপনাকে {beans} শিমের ক্রেডিট দিয়েছেন",
     "other": "{name} ও আরও {n} জন আপনাকে {beans} শিমের ক্রেডিট দিয়েছেন"
@@ -1562,5 +1578,9 @@
   "Directory push is only allowed on primary nodes": "ডিরেক্টরি পুশ কেবল প্রাইমারি নোডেই অনুমোদিত",
   "P2P node not ready": "P2P নোড প্রস্তুত নয়",
   "Inviter is not a formally recognized member of this decentralized mesh": "আমন্ত্রণকারী এই বিকেন্দ্রীভূত মেশের আনুষ্ঠানিকভাবে স্বীকৃত সদস্য নন",
-  "Invalid cryptographic signature structure": "অবৈধ ক্রিপ্টোগ্রাফিক স্বাক্ষর কাঠামো"
+  "Invalid cryptographic signature structure": "অবৈধ ক্রিপ্টোগ্রাফিক স্বাক্ষর কাঠামো",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "{name} ও আরও {n} জন আপনাকে {beans} শিমের ক্রেডিট দিয়েছেন",
+    "other": "{name} ও আরও {n} জন আপনাকে {beans} শিমের ক্রেডিট দিয়েছেন"
+  }
 }

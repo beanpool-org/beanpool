@@ -221,6 +221,7 @@ const node = vi.hoisted(() => ({
 }));
 const vault = vi.hoisted(() => ({ on: false, holds: [] as any[], offer: null as any, note: null as null | string }));
 vi.mock('../db', () => ({
+    refreshOwnProfileFromNode: async () => false,
     getMemberProfile: async (pk: string) => (pk === 'mia-key' ? { callsign: 'Mia' } : { callsign: 'Ana', bio: 'Grows beans by the river', contact_value: '0400 000 000', contact_visibility: 'friends' }),
     updateMemberProfile: async () => {},
     signedRequest: async (route: string, body?: { preferences?: Record<string, unknown> }) => {

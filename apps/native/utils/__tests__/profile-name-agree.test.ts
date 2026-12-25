@@ -242,6 +242,8 @@ vi.mock('../db', () => ({
     fetchNodeCallsign: vi.fn(async (url: string, pk: string, privKey?: string) => {
         return mockDb.remoteCallsign;
     }),
+    // The community's own bio and contact (db.ts refreshOwnProfileFromNode): this mock's node holds none to bring.
+    refreshOwnProfileFromNode: vi.fn(async () => false),
     getSavedNodes: vi.fn(async () => mockDb.savedNodes),
     getInvitablePeople: vi.fn(async () => mockDb.invitablePeople),
     inviteGroupMemberApi: vi.fn(async () => ({ success: true })),
@@ -661,7 +663,8 @@ describe('profile-name-agree: My Profile and Invite picker', () => {
         await type('Bio', 'Grows tomatoes');
         await press('Save Profile');
         expect(alerts.said.filter((s) => s === 'Offline Mode')).toHaveLength(2);
-        expect(waitingIn(NODE)).toEqual({ publicKey: KEY, callsign: 'Marty Renamed' });
+        // The bio waits beside the name: the retry sends what the member saved, never the row's copy (walk 25 Dec, row F).
+        expect(waitingIn(NODE)).toEqual({ publicKey: KEY, callsign: 'Marty Renamed', bio: 'Grows tomatoes' });
         // The row is what the retry falls back on: it holds the waiting name, not the one the sync wrote.
         expect(mockDb.localProfile.callsign).toBe('Marty Renamed');
         expect(mockDb.localProfile.bio).toBe('Grows tomatoes');
@@ -884,6 +887,33 @@ describe('profile-name-agree: My Profile and Invite picker', () => {
         expect(field('Callsign')).toBe('Marty Typed');
         expect(field('Bio')).toBe('New bio typed');
         expect(field('Contact details')).toBe('new@x');
+    });
+
+    // Walk 25 Dec 2026, "Also seen" 9: a bio typed and left with Back came back in the next edit, and typing again doubled it
+    // ("walk test biowalk test bio"). Leaving the editor takes the draft with it.
+    it('leaving the editor takes what was typed with it: the next visit shows what was read, and a Save then sends none of it', async () => {
+        mockDb.localProfile = { public_key: KEY, callsign: 'Marty party', bio: 'Read bio', contact_value: 'read@x', contact_visibility: 'community' };
+        mockDb.remoteCallsign = 'Marty party';
+        const { updates } = mockNode();
+
+        await renderSettings();
+        await press('✏️ Edit');
+        await type('Bio', 'walk test bio');
+        await type('Contact details', 'typed@x');
+        await type('Callsign', 'Marty Typed');
+        await press('Cancel');
+
+        await press('✏️ Edit');
+        expect(field('Bio')).toBe('Read bio');
+        expect(field('Contact details')).toBe('read@x');
+        expect(field('Callsign')).toBe('Marty party');
+
+        await press('Save Profile');
+        const sent = updates.at(-1);
+        expect(sent, 'the Save reached the community').toBeDefined();
+        expect('bio' in sent).toBe(false);
+        expect('contact' in sent).toBe(false);
+        expect('callsign' in sent).toBe(false);
     });
 
     describe('a Save and the working style (the device\'s one result, S1)', () => {

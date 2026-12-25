@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "തിരുത്തലിൽ ഈ പേജിൽ നിന്ന് ഫോട്ടോ നീക്കാം, ഒരിക്കലും ചേർക്കാനാവില്ല.",
   "This page’s photos changed. Open it again.": "ഈ പേജിലെ ഫോട്ടോകൾ മാറി. വീണ്ടും തുറക്കുക.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+    "other": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+    "other": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+    "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
     "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
   },
@@ -1341,10 +1351,16 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "{name}-ന്റെ ക്രെഡിറ്റ് ലൈൻ, ഒരു ഓഫർ പോസ്റ്റ് ചെയ്തിരിക്കുന്നിടത്തോളം തുറന്നിരിക്കും. {name}-നായി ഒന്ന് പോസ്റ്റ് ചെയ്യൂ, അതിൽ നിന്ന് {n} പയർ ഉപയോഗിക്കാൻ തയ്യാറാകും.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം എന്താണ്? ഒന്ന് പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
   "They're yours to use.": "അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്.",
-  "{name} gave you {n} Beans of credit": "{name} നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി",
+    "other": "{name} നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി"
+  },
   "{name} just shared their first offer": "{name} ഇപ്പോൾ അവരുടെ ആദ്യ ഓഫർ പങ്കിട്ടു",
   "“{title}”. Take a look.": "“{title}”. ഒന്നു നോക്കൂ.",
-  "{name} and {other} gave you {n} Beans of credit": "{name}, {other} എന്നിവർ നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name}, {other} എന്നിവർ നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി",
+    "other": "{name}, {other} എന്നിവർ നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി",
     "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി"
@@ -1562,5 +1578,9 @@
   "Directory push is only allowed on primary nodes": "പ്രാഥമിക സെർവറുകളിൽ മാത്രമേ ഡയറക്ടറി പുഷ് അനുവദിക്കൂ",
   "P2P node not ready": "P2P സെർവർ തയ്യാറല്ല",
   "Inviter is not a formally recognized member of this decentralized mesh": "ക്ഷണിച്ചയാൾ ഈ വികേന്ദ്രീകൃത മെഷിലെ ഔദ്യോഗികമായി അംഗീകരിക്കപ്പെട്ട അംഗമല്ല",
-  "Invalid cryptographic signature structure": "അസാധുവായ ക്രിപ്റ്റോഗ്രാഫിക് സിഗ്നേച്ചർ ഘടന"
+  "Invalid cryptographic signature structure": "അസാധുവായ ക്രിപ്റ്റോഗ്രാഫിക് സിഗ്നേച്ചർ ഘടന",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി",
+    "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി"
+  }
 }

@@ -2986,25 +2986,58 @@
   "See my Offer": "আমার প্রস্তাব দেখুন",
   "Add one photo: you, your garden, your tools, anything that shows it.": "একটি ছবি যোগ করুন: আপনি, আপনার বাগান, আপনার সরঞ্জাম, যা কিছু এটি দেখায়।",
   "Remind them": "তাদের মনে করিয়ে দিন",
-  "{name} gave you {n} Beans of credit": "{name} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন",
-  "{name} and {other} gave you {n} Beans of credit": "{name} ও {other} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন",
+    "other": "{name} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} ও {other} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন",
+    "other": "{name} ও {other} আপনাকে {n} শিমের ক্রেডিট দিয়েছেন"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "{name} ও আরও {n} জন আপনাকে {beans} শিমের ক্রেডিট দিয়েছেন",
     "other": "{name} ও আরও {n} জন আপনাকে {beans} শিমের ক্রেডিট দিয়েছেন"
   },
-  "Your {n} Beans from {name} are waiting": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে",
-  "Your {n} Beans from {name} and {other} are waiting": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "{name} ও আরও {n} জন আপনাকে {beans} শিমের ক্রেডিট দিয়েছেন",
+    "other": "{name} ও আরও {n} জন আপনাকে {beans} শিমের ক্রেডিট দিয়েছেন"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "one": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে",
+    "other": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "one": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে",
+    "other": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "one": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে",
     "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে"
   },
-  "Your {n} Beans from {name} are yours to use.": "{name}-এর দেওয়া আপনার {n} শিম এখন আপনার ব্যবহারের জন্য।",
-  "Your {n} Beans from {name} and {other} are yours to use.": "{name} ও {other}-এর দেওয়া আপনার {n} শিম এখন আপনার ব্যবহারের জন্য।",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "one": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে",
+    "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "one": "{name}-এর দেওয়া আপনার {n} শিম এখন আপনার ব্যবহারের জন্য।",
+    "other": "{name}-এর দেওয়া আপনার {n} শিম এখন আপনার ব্যবহারের জন্য।"
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "one": "{name} ও {other}-এর দেওয়া আপনার {n} শিম এখন আপনার ব্যবহারের জন্য।",
+    "other": "{name} ও {other}-এর দেওয়া আপনার {n} শিম এখন আপনার ব্যবহারের জন্য।"
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "one": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম এখন আপনার ব্যবহারের জন্য।",
     "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম এখন আপনার ব্যবহারের জন্য।"
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "আপনার প্রস্তাব সরিয়ে নেওয়া হয়েছে, তাই আপনার {n} শিম আবার অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "one": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম এখন আপনার ব্যবহারের জন্য।",
+    "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম এখন আপনার ব্যবহারের জন্য।"
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "one": "আপনার প্রস্তাব সরিয়ে নেওয়া হয়েছে, তাই আপনার {n} শিম আবার অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+    "other": "আপনার প্রস্তাব সরিয়ে নেওয়া হয়েছে, তাই আপনার {n} শিম আবার অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
+  },
   "Thank you, {me}": "ধন্যবাদ, {me}",
   "Not sure? Ask {name} ›": "নিশ্চিত নন? {name}-কে জিজ্ঞাসা করুন ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -3025,9 +3058,19 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "খরচ থেমে আছে: আপনার {line} ক্রেডিট লাইনের {open} খোলা আছে, এবং আপনি {owed} ঋণী।",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "আপনি যতটা পেয়েছেন ততটাই দিয়েছেন। আপনার {line} ক্রেডিট লাইনের {open} খোলা আছে।",
   "You have no live Offer: {open} of your {line} is open.": "আপনার কোনো সক্রিয় প্রস্তাব নেই: আপনার {line} ক্রেডিট লাইনের {open} খোলা আছে।",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+    "other": "{name}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+    "other": "{name} ও {other}-এর দেওয়া আপনার {n} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
+    "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।",
     "other": "{name} ও আরও {n} জনের দেওয়া আপনার {beans} শিম অপেক্ষা করছে। আপনি দিতে পারেন এমন একটি জিনিস শেয়ার করুন, তাহলেই সেগুলো আপনার ব্যবহারের জন্য।"
   },

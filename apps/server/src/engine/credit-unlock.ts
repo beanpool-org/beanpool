@@ -81,8 +81,18 @@ export function giftWaitingLine(g: Gift): string {
     const withCommunity = g.community || g.people === 0;
     if (withCommunity) names.push(directoryName());
     const givers = g.people + (withCommunity ? 1 : 0);
-    if (givers === 1) return tr("Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.", { n, name: names[0] });
-    if (givers === 2) return tr("Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.", { n, name: names[0], other: names[1] });
+    // "1 Bean", "1.5 Beans": the Beans counted as core's gift-words counts them (English here: one is exactly 1).
+    const beans = g.held_c / 100;
+    if (givers === 1) return trn(beans,
+        "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.",
+        "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.", { n, name: names[0] });
+    if (givers === 2) return trn(beans,
+        "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.",
+        "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.", { n, name: names[0], other: names[1] });
+    if (g.held_c === 100) return trn(givers - 1,
+        "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.",
+        "Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.",
+        { beans: n, name: names[0] });
     return trn(givers - 1,
         "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.",
         "Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.",

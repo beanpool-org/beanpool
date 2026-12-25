@@ -7,7 +7,8 @@
  *   the community ("Marty and Riverside gave you 1,100 Beans of credit"); a giver who has left is not named (the node
  *   leaves them out of `from`), and with nobody to name, the community is.
  * - **Invite, never lecture.** Never "free", "unlock", "locked", "required", "must" or "contribution". "{n}" is always
- *   followed by "Beans". Short for 320 dp at 1.3×.
+ *   followed by "Bean" or "Beans", as the figure counts in the member's language: "1 Bean", "1.5 Beans", "100 Beans" (walk
+ *   of 25 Dec 2026: "Pip gave you 1 Beans of credit"). Short for 320 dp at 1.3×.
  * - **The same names as the node.** {@link giftNames} is the node's own rule (apps/server/src/engine/credit-unlock.ts
  *   giftWaitingLine): the people, biggest first, then the community when it gave part or when nobody else is named. So the
  *   sentence an app draws before the tap is the sentence the node sends on a refusal.
@@ -16,7 +17,7 @@
  * here; every amount is the node's, in whole hundredths of a Bean.
  */
 import { formatHundredths, isHundredths, type Hundredths } from './hundredths.js';
-import { t, tn, word } from './words.js';
+import { currentLanguage, pluralCategory, t, tn, word } from './words.js';
 
 /** The words with no figure and no name in them (DESIGN §2.4). Shown through t(). */
 export const GIFT_WORDS = {
@@ -112,34 +113,47 @@ export function giftNames(g: Pick<GiftFacts, 'from' | 'community'>, community: s
     return names;
 }
 
-/** The sentence for one, two, or three and more names: one copy of the choice, so every sentence below counts the same way. */
+/** How many Beans a figure in hundredths is, the number a sentence's plural reads: 100 is one Bean, 150 is 1.5. */
+export const beansOfHundredths = (c: Hundredths): number => c / 100;
+
+/**
+ * The sentence for one, two, or three and more names: one copy of the choice, so every sentence below counts the same way.
+ * Each names its Beans by their own count (`one` and `two` are plurals of the Beans); three and more count the people too,
+ * so the Beans' form picks between two sentences: `manyOne` when the figure reads as one Bean in the member's language.
+ */
 function byNames(
     names: string[],
-    n: string,
-    one: (v: { n: string; name: string }) => string,
-    two: (v: { n: string; name: string; other: string }) => string,
+    c: Hundredths,
+    one: (beans: number, v: { n: string; name: string }) => string,
+    two: (beans: number, v: { n: string; name: string; other: string }) => string,
     many: (count: number, v: { beans: string; name: string }) => string,
+    manyOne: (count: number, v: { beans: string; name: string }) => string,
 ): string | null {
+    const n = formatHundredths(c);
+    const beans = beansOfHundredths(c);
     if (names.length === 0) return null;
-    if (names.length === 1) return one({ n, name: names[0]! });
-    if (names.length === 2) return two({ n, name: names[0]!, other: names[1]! });
-    return many(names.length - 1, { beans: n, name: names[0]! });
+    if (names.length === 1) return one(beans, { n, name: names[0]! });
+    if (names.length === 2) return two(beans, { n, name: names[0]!, other: names[1]! });
+    const v = { beans: n, name: names[0]! };
+    return pluralCategory(currentLanguage(), beans) === 'one' ? manyOne(names.length - 1, v) : many(names.length - 1, v);
 }
 
 /** "Marty gave you 100 Beans of credit": the card's headline (and the "gave you" notice's title, N). Null with nobody to name. */
 export function giftHeadline(g: GiftFacts, community: string | null | undefined): string | null {
-    return byNames(giftNames(g, community), formatHundredths(g.amount_c),
-        (v) => t('{name} gave you {n} Beans of credit', v),
-        (v) => t('{name} and {other} gave you {n} Beans of credit', v),
-        (c, v) => tn(c, '{name} and {n} other gave you {beans} Beans of credit', '{name} and {n} others gave you {beans} Beans of credit', v));
+    return byNames(giftNames(g, community), g.amount_c,
+        (b, v) => tn(b, '{name} gave you {n} Bean of credit', '{name} gave you {n} Beans of credit', v),
+        (b, v) => tn(b, '{name} and {other} gave you {n} Bean of credit', '{name} and {other} gave you {n} Beans of credit', v),
+        (c, v) => tn(c, '{name} and {n} other gave you {beans} Beans of credit', '{name} and {n} others gave you {beans} Beans of credit', v),
+        (c, v) => tn(c, '{name} and {n} other gave you {beans} Bean of credit', '{name} and {n} others gave you {beans} Bean of credit', v));
 }
 
 /** "Your 100 Beans from Marty are waiting": the one-line band (the app draws its ›) and the spending sheet's title. */
 export function giftWaitingTitle(g: GiftFacts, community: string | null | undefined): string | null {
-    return byNames(giftNames(g, community), formatHundredths(g.amount_c),
-        (v) => t('Your {n} Beans from {name} are waiting', v),
-        (v) => t('Your {n} Beans from {name} and {other} are waiting', v),
-        (c, v) => tn(c, 'Your {beans} Beans from {name} and {n} other are waiting', 'Your {beans} Beans from {name} and {n} others are waiting', v));
+    return byNames(giftNames(g, community), g.amount_c,
+        (b, v) => tn(b, 'Your {n} Bean from {name} is waiting', 'Your {n} Beans from {name} are waiting', v),
+        (b, v) => tn(b, 'Your {n} Bean from {name} and {other} is waiting', 'Your {n} Beans from {name} and {other} are waiting', v),
+        (c, v) => tn(c, 'Your {beans} Beans from {name} and {n} other are waiting', 'Your {beans} Beans from {name} and {n} others are waiting', v),
+        (c, v) => tn(c, 'Your {beans} Bean from {name} and {n} other is waiting', 'Your {beans} Bean from {name} and {n} others is waiting', v));
 }
 
 /**
@@ -147,25 +161,36 @@ export function giftWaitingTitle(g: GiftFacts, community: string | null | undefi
  * Ledger's note while the gift waits, and a bill's line.
  */
 export function giftWaitingLine(g: GiftFacts, community: string | null | undefined): string | null {
-    return byNames(giftNames(g, community), formatHundredths(g.amount_c),
-        (v) => t("Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.", v),
-        (v) => t("Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.", v),
+    return byNames(giftNames(g, community), g.amount_c,
+        (b, v) => tn(b,
+            "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.",
+            "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.", v),
+        (b, v) => tn(b,
+            "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.",
+            "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.", v),
         (c, v) => tn(c,
             "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.",
-            "Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.", v));
+            "Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.", v),
+        (c, v) => tn(c,
+            "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.",
+            "Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.", v));
 }
 
 /** "Your 100 Beans from Marty are yours to use.": the thank-you's second line. */
 export function giftYoursLine(g: GiftFacts, community: string | null | undefined): string | null {
-    return byNames(giftNames(g, community), formatHundredths(g.amount_c),
-        (v) => t('Your {n} Beans from {name} are yours to use.', v),
-        (v) => t('Your {n} Beans from {name} and {other} are yours to use.', v),
-        (c, v) => tn(c, 'Your {beans} Beans from {name} and {n} other are yours to use.', 'Your {beans} Beans from {name} and {n} others are yours to use.', v));
+    return byNames(giftNames(g, community), g.amount_c,
+        (b, v) => tn(b, 'Your {n} Bean from {name} is yours to use.', 'Your {n} Beans from {name} are yours to use.', v),
+        (b, v) => tn(b, 'Your {n} Bean from {name} and {other} is yours to use.', 'Your {n} Beans from {name} and {other} are yours to use.', v),
+        (c, v) => tn(c, 'Your {beans} Beans from {name} and {n} other are yours to use.', 'Your {beans} Beans from {name} and {n} others are yours to use.', v),
+        (c, v) => tn(c, 'Your {beans} Bean from {name} and {n} other is yours to use.', 'Your {beans} Bean from {name} and {n} others is yours to use.', v));
 }
 
 /** After a person removed their only Offer (D6): the card's line under the headline. */
 export function giftTakenDownLine(g: Pick<GiftFacts, 'amount_c'>): string {
-    return t("Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.", { n: formatHundredths(g.amount_c) });
+    return tn(beansOfHundredths(g.amount_c),
+        "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.",
+        "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.",
+        { n: formatHundredths(g.amount_c) });
 }
 
 /** "Thank you, Sam": the thank-you's title. */

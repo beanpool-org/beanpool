@@ -22,7 +22,7 @@ import { useNotifyLine, type NotifyLineOffer } from '../components/NotifyLine';
 import { OutsideChatRow, OutsideChatThread, OutsideRequestCard, outsideRoundNow } from '../components/OutsideChats';
 import { GuestChatRow, GuestChatThread, GuestInvitationCard, guestChatAsListed, useGuestChats } from '../components/GuestChats';
 import { guestRowsKnown } from '../lib/guest-chat-live';
-import { guestChatListed, requestsRowCount, requestsPillText } from '@beanpool/core';
+import { guestChatListed, isOwnEmptyRequest, requestsRowCount, requestsPillText } from '@beanpool/core';
 import { notSeenInThread, notSeenWords } from '@beanpool/core';
 import { useRequestsUnseen } from '../lib/requests-seen';
 import { AddressCardPanel } from '../components/AddressCardPanel';
@@ -4164,8 +4164,10 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         );
     }
 
-    // The rows the list shows (empty conversations are left out by the node), and the Groups chip's unread count from them.
-    const listedConversations = conversations.filter(c => (c.unreadCount || 0) > 0 || c.createdAt);
+    // The rows the list shows, and the Groups chip's unread count from them. A request of the member's own with no line in
+    // it, one they cancelled or never wrote in, is no row (core isOwnEmptyRequest), as on the phone.
+    const listedConversations = conversations.filter(c => ((c.unreadCount || 0) > 0 || c.createdAt)
+        && !isOwnEmptyRequest(c.request, identity.publicKey, !!c.lastMessageAt || (c.unreadCount || 0) > 0));
     // The chats holding a line that couldn't go, which may have failed after the member left them.
     const chatsNotDelivered = new Set(pendingChatLines.filter(l => l.state === 'failed' && l.owner === identity.publicKey).map(l => l.conversationId));
     const groupsUnread = groupsUnreadCount(listedConversations);

@@ -1431,7 +1431,7 @@
   "Only an owner of this node can pause a whole invite branch": "Лише власник цього вузла може призупинити всю гілку запрошень",
   "Only a node admin can hide a case": "Приховати довід може лише адміністратор вузла",
   "A public reason (at least 10 characters) is required to hide a case": "Щоб приховати довід, потрібна публічна причина (щонайменше 10 символів)",
-  "Only a vote on removing a member has a case to hide": "Довід, який можна приховати, є лише в голосуванні про вилучення учасника",
+  "Only a vote on removing a member has a case to hide": "Справа, яку можна приховати, є лише в голосуванні про вилучення учасника",
   "This case is already hidden": "Цей довід уже приховано",
   "Only a node admin can take down a reply": "Зняти відповідь може лише адміністратор вузла",
   "A public reason (at least 10 characters) is required to take down a reply": "Щоб зняти відповідь, потрібна публічна причина (щонайменше 10 символів)",

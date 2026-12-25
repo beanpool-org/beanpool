@@ -8085,7 +8085,7 @@
   "Local knowledge is written by the people who know a place, and an owner or admin checks each page. Here anyone may join with 12 words, so nobody can yet check who is who.": "Місцеві знання пишуть люди, які знають місцевість, а власник чи адміністратор перевіряє кожну сторінку. Тут кожен може приєднатися за 12 словами, тож поки що ніхто не може перевіряти, хто є хто.",
   "Why Learn lives in a local community": "Чому Навчання працює в місцевій спільноті",
   "📖 In Learn: {n} for \"{words}\" ›": "📖 У Навчанні: {n} за запитом «{words}» ›",
-  "Identity required to delete items.": "Щоб видаляти дописи, потрібен обліковий запис.",
+  "Identity required to delete items.": "Щоб видаляти елементи, потрібна ідентифікація.",
   "Failed to delete item ({status})": "Не вдалося видалити елемент ({status})",
   "Voice messages can't be sent in this chat.": "У цьому чаті не можна надсилати голосові повідомлення.",
   "This voice message can't be sent. Record it again.": "Це голосове повідомлення не можна надіслати. Запишіть його знову.",

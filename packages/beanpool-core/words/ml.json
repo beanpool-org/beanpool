@@ -2986,25 +2986,58 @@
   "See my Offer": "എന്റെ ഓഫർ കാണുക",
   "Add one photo: you, your garden, your tools, anything that shows it.": "ഒരു ഫോട്ടോ ചേർക്കൂ: നിങ്ങൾ, നിങ്ങളുടെ തോട്ടം, ഉപകരണങ്ങൾ, ഇത് കാണിക്കുന്ന എന്തും.",
   "Remind them": "അവരെ ഓർമ്മിപ്പിക്കുക",
-  "{name} gave you {n} Beans of credit": "{name} നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി",
-  "{name} and {other} gave you {n} Beans of credit": "{name}, {other} എന്നിവർ നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി",
+    "other": "{name} നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name}, {other} എന്നിവർ നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി",
+    "other": "{name}, {other} എന്നിവർ നിങ്ങൾക്ക് {n} പയർ ക്രെഡിറ്റ് നൽകി"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി",
     "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി"
   },
-  "Your {n} Beans from {name} are waiting": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു",
-  "Your {n} Beans from {name} and {other} are waiting": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി",
+    "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "one": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു",
+    "other": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "one": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു",
+    "other": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു",
     "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു"
   },
-  "Your {n} Beans from {name} are yours to use.": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്.",
-  "Your {n} Beans from {name} and {other} are yours to use.": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്.",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു",
+    "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "one": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്.",
+    "other": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്."
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "one": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്.",
+    "other": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്."
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്.",
     "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്."
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "നിങ്ങളുടെ ഓഫർ നീക്കം ചെയ്തു, അതിനാൽ നിങ്ങളുടെ {n} പയർ വീണ്ടും കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്.",
+    "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ ഇപ്പോൾ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാണ്."
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "one": "നിങ്ങളുടെ ഓഫർ നീക്കം ചെയ്തു, അതിനാൽ നിങ്ങളുടെ {n} പയർ വീണ്ടും കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+    "other": "നിങ്ങളുടെ ഓഫർ നീക്കം ചെയ്തു, അതിനാൽ നിങ്ങളുടെ {n} പയർ വീണ്ടും കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
+  },
   "Thank you, {me}": "നന്ദി, {me}",
   "Not sure? Ask {name} ›": "ഉറപ്പില്ലേ? {name}-നോട് ചോദിക്കൂ ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -3025,9 +3058,19 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "ചെലവഴിക്കൽ നിർത്തി: നിങ്ങളുടെ {line} ക്രെഡിറ്റ് ലൈനിൽ {open} തുറന്നിരിക്കുന്നു, നിങ്ങൾ {owed} കടപ്പെട്ടിരിക്കുന്നു.",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "നിങ്ങൾക്ക് ലഭിച്ചത്ര നിങ്ങൾ നൽകി. നിങ്ങളുടെ {line} ക്രെഡിറ്റ് ലൈനിൽ {open} തുറന്നിരിക്കുന്നു.",
   "You have no live Offer: {open} of your {line} is open.": "നിങ്ങൾക്ക് സജീവ ഓഫർ ഇല്ല: നിങ്ങളുടെ {line} ക്രെഡിറ്റ് ലൈനിൽ {open} തുറന്നിരിക്കുന്നു.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+    "other": "{name} നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+    "other": "{name}, {other} എന്നിവർ നൽകിയ നിങ്ങളുടെ {n} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
+    "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും.",
     "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നൽകിയ നിങ്ങളുടെ {beans} പയർ കാത്തിരിക്കുന്നു. നിങ്ങൾക്ക് നൽകാൻ കഴിയുന്ന ഒരു കാര്യം പങ്കിടൂ, അവ ഉപയോഗിക്കാൻ നിങ്ങളുടേതാകും."
   },

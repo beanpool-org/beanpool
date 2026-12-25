@@ -1313,9 +1313,16 @@
   },
   "An edit can take a photo off this page, never add one.": "편집으로 이 페이지의 사진을 뺄 수는 있지만 추가할 수는 없습니다.",
   "This page’s photos changed. Open it again.": "이 페이지의 사진이 바뀌었습니다. 다시 열어 주세요.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name}에게서 받은 {n} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name}, {other}에게서 받은 {n} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name}에게서 받은 {n} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name}, {other}에게서 받은 {n} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name} 외 {n}명에게서 받은 {beans} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "{name} 외 {n}명에게서 받은 {beans} 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요."
   },
   "Share one thing you could offer first. Then ask for anything.": "먼저 제공할 수 있는 것 하나를 공유하세요. 그런 다음 무엇이든 요청하세요.",
@@ -1324,10 +1331,14 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "{name}의 신용 한도는 제공을 올려 두는 동안 열려 있어요. {name}의 제공을 하나 올리면 그중 {n} 콩을 바로 쓸 수 있어요.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "커뮤니티에 제공할 수 있는 것 하나는 무엇인가요? 하나를 공유하면 쓸 수 있어요.",
   "They're yours to use.": "이제 쓸 수 있어요.",
-  "{name} gave you {n} Beans of credit": "{name} 님이 {n} 콩의 신용을 줬어요",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name} 님이 {n} 콩의 신용을 줬어요"
+  },
   "{name} just shared their first offer": "{name} 님이 첫 제공을 공유했어요",
   "“{title}”. Take a look.": "“{title}”. 확인해 보세요.",
-  "{name} and {other} gave you {n} Beans of credit": "{name}, {other}에게서 {n} 콩 신용을 받았어요",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name}, {other}에게서 {n} 콩 신용을 받았어요"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "other": "{name} 외 {n}명에게서 {beans} 콩 신용을 받았어요"
   },
@@ -1544,5 +1555,8 @@
   "Directory push is only allowed on primary nodes": "디렉토리 푸시는 기본 서버에서만 허용돼요",
   "P2P node not ready": "P2P 서버가 아직 준비되지 않았어요",
   "Inviter is not a formally recognized member of this decentralized mesh": "초대자가 이 탈중앙화 메시의 공식 인정 멤버가 아니에요",
-  "Invalid cryptographic signature structure": "잘못된 암호화 서명 구조예요"
+  "Invalid cryptographic signature structure": "잘못된 암호화 서명 구조예요",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "other": "{name} 외 {n}명에게서 {beans} 콩 신용을 받았어요"
+  }
 }

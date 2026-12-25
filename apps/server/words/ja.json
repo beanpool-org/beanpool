@@ -1313,9 +1313,16 @@
   },
   "An edit can take a photo off this page, never add one.": "編集では、このページから写真を外すことはできますが、追加はできません。",
   "This page’s photos changed. Open it again.": "このページの写真が変わりました。もう一度開いてください。",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{name} からの {n} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{name} と {other} からの {n} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name} からの {n} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name} と {other} からの {n} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{name} とほか {n} 人からの {beans} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "{name} とほか {n} 人からの {beans} 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。"
   },
   "Share one thing you could offer first. Then ask for anything.": "まず、あなたが提供できることを一つシェアしてください。それから何でも頼めます。",
@@ -1324,10 +1331,14 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "{name} のクレジットラインは、提供を掲載している間は開いています。{name} の提供を一つ投稿すれば、そのうち {n} 豆をすぐに使えます。",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "あなたがコミュニティに提供できることは何ですか？一つシェアすれば、使えるようになります。",
   "They're yours to use.": "使えるようになりました。",
-  "{name} gave you {n} Beans of credit": "{name} からあなたに {n} 豆のクレジットが贈られました",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name} からあなたに {n} 豆のクレジットが贈られました"
+  },
   "{name} just shared their first offer": "{name} が初めての「ゆずれる」をシェアしました",
   "“{title}”. Take a look.": "「{title}」。見てみましょう。",
-  "{name} and {other} gave you {n} Beans of credit": "{name} と {other} があなたに {n} 豆のクレジットを渡しました",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name} と {other} があなたに {n} 豆のクレジットを渡しました"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "other": "{name} とほか {n} 人があなたに {beans} 豆のクレジットを渡しました"
   },
@@ -1544,5 +1555,8 @@
   "Directory push is only allowed on primary nodes": "ディレクトリへの送信はプライマリノードでのみ許可されています",
   "P2P node not ready": "P2Pノードの準備ができていません",
   "Inviter is not a formally recognized member of this decentralized mesh": "招待者はこの分散メッシュの正式なメンバーとして認識されていません",
-  "Invalid cryptographic signature structure": "暗号署名の構造が無効です"
+  "Invalid cryptographic signature structure": "暗号署名の構造が無効です",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "other": "{name} とほか {n} 人があなたに {beans} 豆のクレジットを渡しました"
+  }
 }

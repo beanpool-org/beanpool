@@ -15,7 +15,9 @@ import {
     ActivityIndicator,
     Platform,
     Image,
+    useWindowDimensions,
 } from 'react-native';
+import { wordsThatFit } from '../utils/words-that-fit';
 // react-native's own SafeAreaView is a no-op on Android, so the header sat under the status
 // bar and the close button collided with the battery. This one applies real insets.
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -60,6 +62,9 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
     const reportScroll = useScrollFieldIntoView();
 
     const [searchQuery, setSearchQuery] = useState('');
+    // The search box's room for its placeholder (utils/words-that-fit.ts): at 320 dp with 1.3× text the long one was cut.
+    const [searchRoom, setSearchRoom] = useState(0);
+    const { fontScale } = useWindowDimensions();
     const [selectedCategory, setSelectedCategory] = useState<PricingCategory | 'all'>('all');
     const [items, setItems] = useState<PricingGuideItem[]>(DEFAULT_PRICING_CATALOG);
     const [config, setConfig] = useState<PricingConfig>(DEFAULT_PRICING_CONFIG);
@@ -596,7 +601,8 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                         <Text style={styles.searchIcon}>🔍</Text>
                         <TextInput
                             style={styles.searchInput}
-                            placeholder={t('Search produce, services, trades...')}
+                            onLayout={(e) => { const w = Math.floor(e.nativeEvent.layout.width); setSearchRoom((prev) => (prev === w ? prev : w)); }}
+                            placeholder={wordsThatFit([t('Search produce, services, trades...'), t('Search')], searchRoom, 15, fontScale)}
                             placeholderTextColor={colors.text.muted}
                             value={searchQuery}
                             onChangeText={setSearchQuery}

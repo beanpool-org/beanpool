@@ -2862,22 +2862,45 @@
   "See my Offer": "查看我的提供",
   "Add one photo: you, your garden, your tools, anything that shows it.": "添加一张照片：你自己、你的花园、你的工具，任何能展示它的东西。",
   "Remind them": "提醒他们",
-  "{name} gave you {n} Beans of credit": "{name} 给了你 {n} 豆子的信用额度",
-  "{name} and {other} gave you {n} Beans of credit": "{name} 和 {other} 给了你 {n} 豆子的信用额度",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name} 给了你 {n} 豆子的信用额度"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name} 和 {other} 给了你 {n} 豆子的信用额度"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "other": "{name} 和另外 {n} 人给了你 {beans} 豆子的信用额度"
   },
-  "Your {n} Beans from {name} are waiting": "来自 {name} 的 {n} 豆子正在等你",
-  "Your {n} Beans from {name} and {other} are waiting": "来自 {name} 和 {other} 的 {n} 豆子正在等你",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "other": "{name} 和另外 {n} 人给了你 {beans} 豆子的信用额度"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "other": "来自 {name} 的 {n} 豆子正在等你"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "other": "来自 {name} 和 {other} 的 {n} 豆子正在等你"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子正在等你"
   },
-  "Your {n} Beans from {name} are yours to use.": "来自 {name} 的 {n} 豆子归你使用了。",
-  "Your {n} Beans from {name} and {other} are yours to use.": "来自 {name} 和 {other} 的 {n} 豆子归你使用了。",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子正在等你"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "other": "来自 {name} 的 {n} 豆子归你使用了。"
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "other": "来自 {name} 和 {other} 的 {n} 豆子归你使用了。"
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子归你使用了。"
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "你的提供已被下架，所以你的 {n} 豆子又在等你了。分享一件你可以提供的事，它们就归你使用。",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子归你使用了。"
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "other": "你的提供已被下架，所以你的 {n} 豆子又在等你了。分享一件你可以提供的事，它们就归你使用。"
+  },
   "Thank you, {me}": "谢谢你，{me}",
   "Not sure? Ask {name} ›": "不确定？问问 {name} ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -2896,9 +2919,16 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "支出已暂停：你 {line} 的信用额度中有 {open} 已开启，而你欠 {owed}。",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "你给出的和收到的一样多。你 {line} 的信用额度中有 {open} 已开启。",
   "You have no live Offer: {open} of your {line} is open.": "你没有有效的提供：你 {line} 中有 {open} 已开启。",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "来自 {name} 的 {n} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "来自 {name} 和 {other} 的 {n} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "来自 {name} 的 {n} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "来自 {name} 和 {other} 的 {n} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
   },
   "Share one thing you could offer first. Then ask for anything.": "先分享一件你可以提供的事。然后想要什么都可以请求。",

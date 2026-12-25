@@ -285,9 +285,27 @@ export function marketFeedQuery(type: MarketTypeFilter, groupId: string, memberP
  * Clear All Filters rather than the first-run loader). The search box is added by the screen.
  */
 export function marketFiltersActive(state: MarketFilterState): boolean {
+    return state.type !== 'all' || marketNarrowedPastType(state);
+}
+
+/**
+ * Whether the member set a filter that an empty list's "Try adjusting your filters" and Clear All Filters answer to: the
+ * web's rule (MarketplacePage `marketFiltersOn`). The type pill counts (Offers, Needs, Polls), but not Events or For You,
+ * which have their own line and next step ("No events coming up yet." and Start one), nor All. Any chip past the type pills
+ * does (marketNarrowedPastType). Walk of 25 Dec 2026: Events said "Try adjusting your filters" with its filter on All. The
+ * search box and a tag are added by the screen.
+ */
+export function marketFilterSet(state: MarketFilterState): boolean {
+    return (state.type !== 'all' && state.type !== 'events' && state.type !== 'for-you') || marketNarrowedPastType(state);
+}
+
+/**
+ * Whether a chip past the type pills narrows the list: a group, a category, the event window, a distance, a trust level or
+ * Beans only, each where it shows.
+ */
+export function marketNarrowedPastType(state: MarketFilterState): boolean {
     const show = onScreen(state);
-    return state.type !== 'all'
-        || state.groupId !== 'all'
+    return state.groupId !== 'all'
         || (show.category && state.category !== 'all')
         || (show.eventWindow && state.eventWindow !== 'all')
         || (show.distance && state.radiusKm !== null)

@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "Kuhariri kunaweza kuondoa picha kwenye ukurasa huu, kamwe si kuongeza.",
   "This page’s photos changed. Open it again.": "Picha za ukurasa huu zimebadilika. Ufungue tena.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "Maharagwe yako {n} kutoka kwa {name} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "Maharagwe yako {n} kutoka kwa {name} na {other} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Maharagwe yako {n} kutoka kwa {name} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia.",
+    "other": "Maharagwe yako {n} kutoka kwa {name} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Maharagwe yako {n} kutoka kwa {name} na {other} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia.",
+    "other": "Maharagwe yako {n} kutoka kwa {name} na {other} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "Maharagwe yako {beans} kutoka kwa {name} na mtu mwingine {n} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia.",
+    "other": "Maharagwe yako {beans} kutoka kwa {name} na watu wengine {n} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "Maharagwe yako {beans} kutoka kwa {name} na mtu mwingine {n} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia.",
     "other": "Maharagwe yako {beans} kutoka kwa {name} na watu wengine {n} yanakusubiri. Shiriki kitu kimoja unachoweza kutoa, na yatakuwa yako kutumia."
   },
@@ -1341,11 +1351,21 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "Mstari wa mkopo wa {name} uko wazi maadamu una Ofa iliyochapishwa. Chapisha moja kwa ajili ya {name}, na maharagwe {n} yake yatakuwa tayari kutumika.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Ni kitu gani kimoja unachoweza kuipa jumuiya yako? Shiriki kimoja, na yatakuwa yako kutumia.",
   "They're yours to use.": "Ni yako kutumia.",
-  "{name} gave you {n} Beans of credit": "{name} amekupa maharagwe {n} ya mkopo",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} amekupa maharagwe {n} ya mkopo",
+    "other": "{name} amekupa maharagwe {n} ya mkopo"
+  },
   "{name} just shared their first offer": "{name} ameshiriki ofa yake ya kwanza sasa hivi",
   "“{title}”. Take a look.": "“{title}”. Angalia.",
-  "{name} and {other} gave you {n} Beans of credit": "{name} na {other} wamekupa mkopo wa maharagwe {n}",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} na {other} wamekupa mkopo wa maharagwe {n}",
+    "other": "{name} na {other} wamekupa mkopo wa maharagwe {n}"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "one": "{name} na mtu mwingine {n} wamekupa mkopo wa maharagwe {beans}",
+    "other": "{name} na watu wengine {n} wamekupa mkopo wa maharagwe {beans}"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} na mtu mwingine {n} wamekupa mkopo wa maharagwe {beans}",
     "other": "{name} na watu wengine {n} wamekupa mkopo wa maharagwe {beans}"
   }

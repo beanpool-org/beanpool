@@ -1313,9 +1313,16 @@
   },
   "An edit can take a photo off this page, never add one.": "Khi chỉnh sửa, có thể gỡ ảnh khỏi trang này, không bao giờ thêm ảnh.",
   "This page’s photos changed. Open it again.": "Ảnh của trang này đã thay đổi. Hãy mở lại.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{n} đậu của bạn từ {name} đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{n} đậu của bạn từ {name} và {other} đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{n} đậu của bạn từ {name} đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{n} đậu của bạn từ {name} và {other} đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{beans} đậu của bạn từ {name} và {n} người khác đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "{beans} đậu của bạn từ {name} và {n} người khác đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
   },
   "Share one thing you could offer first. Then ask for anything.": "Hãy chia sẻ trước một điều bạn có thể đề nghị. Sau đó hãy xin bất cứ thứ gì.",
@@ -1324,10 +1331,14 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "Hạn mức tín dụng của {name} sẽ mở khi có một lời đề nghị đang đăng. Hãy đăng một lời đề nghị cho {name}, và {n} đậu trong đó sẵn sàng để dùng.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "Bạn có thể đề nghị điều gì cho cộng đồng của mình? Hãy chia sẻ một điều, và bạn sẽ được dùng số đậu đó.",
   "They're yours to use.": "Bạn đã có thể dùng số đậu đó.",
-  "{name} gave you {n} Beans of credit": "{name} đã tặng bạn {n} đậu tín dụng",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name} đã tặng bạn {n} đậu tín dụng"
+  },
   "{name} just shared their first offer": "{name} vừa đăng món Chia sẻ đầu tiên",
   "“{title}”. Take a look.": "“{title}”. Xem thử nhé.",
-  "{name} and {other} gave you {n} Beans of credit": "{name} và {other} đã cấp cho bạn {n} đậu tín dụng",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name} và {other} đã cấp cho bạn {n} đậu tín dụng"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "other": "{name} và {n} người khác đã cấp cho bạn {beans} đậu tín dụng"
   },
@@ -1544,5 +1555,8 @@
   "Directory push is only allowed on primary nodes": "Chỉ được phép đẩy danh bạ lên máy chủ chính",
   "P2P node not ready": "Nút P2P chưa sẵn sàng",
   "Inviter is not a formally recognized member of this decentralized mesh": "Người mời chưa phải là thành viên được công nhận chính thức của mạng lưới phi tập trung này",
-  "Invalid cryptographic signature structure": "Cấu trúc chữ ký mật mã không hợp lệ"
+  "Invalid cryptographic signature structure": "Cấu trúc chữ ký mật mã không hợp lệ",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "other": "{name} và {n} người khác đã cấp cho bạn {beans} đậu tín dụng"
+  }
 }

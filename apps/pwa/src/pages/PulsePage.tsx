@@ -85,7 +85,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
         activeCategoryRef.current = selectedCategory;
     }, [selectedCategory]);
 
-    const loadFeed = useCallback(async (isRefresh = false, category = selectedCategory) => {
+    const loadFeed = useCallback(async (isRefresh = false, category = selectedCategory, cover = 0) => {
         if (isRefresh) {
             setRefreshing(true);
         } else {
@@ -94,16 +94,32 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
         setError(null);
 
         try {
+            const feedCategory = category === 'all' ? undefined : category;
             const res = await getPulseFeed({
-                category: category === 'all' ? undefined : category,
+                category: feedCategory,
                 limit: 20,
                 withKnowledge: true,
             });
 
             if (activeCategoryRef.current !== category) return;
 
-            setItems(res.items || []);
-            setNextCursor(res.nextCursor);
+            // `cover`: the posts the list held when the member went to Your channels or Add to Pulse. The read goes on down
+            // the cursor Load more follows until it has as many, so the pages under the first are still there when it lands
+            // and the place Back put them at isn't cut to the first page's end (review of #3462). A page that doesn't come
+            // back fails the whole read, as a refresh that fails: the list stays as it was, and the box above says so.
+            let shown = res.items || [];
+            let cursor = res.nextCursor;
+            while (cursor && shown.length < cover) {
+                const page = await getPulseFeed({ category: feedCategory, cursor, limit: 50, withKnowledge: true });
+                if (activeCategoryRef.current !== category) return;
+                const merged = mergePulseFeedPages(shown, page.items || []);
+                cursor = page.nextCursor;
+                if (merged.length === shown.length) break;
+                shown = merged;
+            }
+
+            setItems(shown);
+            setNextCursor(cursor);
             setMoreFailed(false);
         } catch (e: any) {
             if (activeCategoryRef.current === category) {
@@ -128,13 +144,14 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
     }, [identity]);
 
     // Back on the feed from Your channels or Add to Pulse, the posts it had stay on screen while it reads again (the
-    // refresh's spinner, not the page's): the page keeps its length, so the scroll it comes back to is still there.
+    // refresh's spinner, not the page's): the page keeps its length, so the scroll it comes back to is still there. The
+    // read covers every page the list had loaded (loadFeed's `cover`), so its answer keeps that length too.
     // A new chip has none (handleSelectCategory empties them) and waits on the page's spinner.
-    const feedShown = useRef(false);
-    feedShown.current = items.length > 0;
+    const shownCount = useRef(0);
+    shownCount.current = items.length;
     useEffect(() => {
         if (view === 'feed') {
-            void loadFeed(feedShown.current, selectedCategory);
+            void loadFeed(shownCount.current > 0, selectedCategory, shownCount.current);
             void loadChannels();
         }
     }, [view, loadFeed, loadChannels, selectedCategory]);

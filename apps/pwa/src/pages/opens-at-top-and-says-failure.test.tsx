@@ -204,6 +204,56 @@ describe('Back on the Pulse feed keeps its posts on screen while it reads again'
         expect(screen.getByText('A new one')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Refresh feed' })).toBeEnabled();
     });
+
+    // Review of #3462: the read that lands must not drop the pages Load more had added, or the page shrinks to its first
+    // page and the place Back put the member at is cut to that page's end. jsdom lays nothing out, so the test holds what
+    // keeps the place: every post still on the page once the read lands, and Load more going on from the last of them.
+    /** The feed with two pages loaded (Load more tapped once) and the member gone to Your channels. */
+    async function twoPagesThenChannels() {
+        vi.mocked(api.getPulseFeed)
+            .mockResolvedValueOnce({ items: [feedItem('p1', 'Seed saving at the hall'), feedItem('p2', 'Bread swap')], nextCursor: 'c1' } as any)
+            .mockResolvedValueOnce({ items: [feedItem('p3', 'Mending night')], nextCursor: 'c2' } as any);
+        inBox(<PulsePage identity={me} onOpenProfile={() => {}} />);
+        const more = await screen.findByRole('button', { name: 'Load more posts' });
+        await act(async () => { fireEvent.click(more); });
+        await screen.findByText('Mending night');
+        const box = scrollBox();
+        box.scrollTo(900);
+        fireEvent.click(screen.getByRole('button', { name: 'Manage your channels' }));
+        await screen.findByRole('heading', { name: 'Channels & Showcase' });
+        vi.mocked(api.getPulseFeed).mockClear();
+        return box;
+    }
+
+    it('with two pages loaded, the read goes on down the cursor until it has as many posts: none is dropped', async () => {
+        const box = await twoPagesThenChannels();
+        // A post came in meanwhile: the first page now ends one post sooner, and the read goes on from there.
+        vi.mocked(api.getPulseFeed)
+            .mockResolvedValueOnce({ items: [feedItem('p0', 'A new one'), feedItem('p1', 'Seed saving at the hall')], nextCursor: 'c1b' } as any)
+            .mockResolvedValueOnce({ items: [feedItem('p2', 'Bread swap'), feedItem('p3', 'Mending night')], nextCursor: 'c2b' } as any);
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Go back' })); });
+        await waitFor(() => expect(screen.getByText('A new one')).toBeInTheDocument());
+        for (const title of ['Seed saving at the hall', 'Bread swap', 'Mending night']) expect(screen.getByText(title)).toBeInTheDocument();
+        expect(box.top).toBe(900);
+        const reads = vi.mocked(api.getPulseFeed).mock.calls.map(([o]) => ({ cursor: o?.cursor ?? null, limit: o?.limit }));
+        expect(reads).toEqual([{ cursor: null, limit: 20 }, { cursor: 'c1b', limit: 50 }]);
+        vi.mocked(api.getPulseFeed).mockResolvedValueOnce({ items: [], nextCursor: null } as any);
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Load more posts' })); });
+        expect(vi.mocked(api.getPulseFeed).mock.calls[2]?.[0]?.cursor, 'Load more goes on from the last post on the page').toBe('c2b');
+    });
+
+    it('a later page of that read that does not come back leaves the list as it was, and says so', async () => {
+        const box = await twoPagesThenChannels();
+        vi.mocked(api.getPulseFeed)
+            .mockResolvedValueOnce({ items: [feedItem('p0', 'A new one'), feedItem('p1', 'Seed saving at the hall')], nextCursor: 'c1b' } as any)
+            .mockRejectedValueOnce(new Error('Network request failed'));
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Go back' })); });
+        await screen.findByText('Network request failed');
+        for (const title of ['Seed saving at the hall', 'Bread swap', 'Mending night']) expect(screen.getByText(title)).toBeInTheDocument();
+        expect(screen.queryByText('A new one')).toBeNull();
+        expect(box.top).toBe(900);
+        expect(screen.getByRole('button', { name: 'Refresh feed' })).toBeEnabled();
+    });
 });
 
 // ── 2. Each action shows it is busy, then says a failure ────────────────────────────────────────────────────────────

@@ -6,6 +6,7 @@
  * and multiplier calculations.
  */
 
+import { own } from './own-key.js';
 import { t, word, type WordKey } from './words.js';
 
 export type PricingCategory =
@@ -76,9 +77,9 @@ export const LEGACY_CATEGORY_ALIASES: Record<string, PricingCategory> = {
 export function normalizeCategory(category: string | undefined | null): PricingCategory {
     if (!category) return 'general';
     const trimmed = category.trim().toLowerCase();
-    if (trimmed in LEGACY_CATEGORY_ALIASES) {
-        return LEGACY_CATEGORY_ALIASES[trimmed];
-    }
+    // Own keys only: "constructor" or "__proto__" (any member's category) is not an alias (Object.prototype's names).
+    const alias = own(LEGACY_CATEGORY_ALIASES, trimmed);
+    if (alias) return alias;
     const valid = PRICING_CATEGORIES.some(c => c.id === trimmed);
     if (valid) return trimmed as PricingCategory;
     return 'general';

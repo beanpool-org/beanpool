@@ -20,7 +20,7 @@
  * Nothing here names who reported or who acted: a writer hears "the community's moderators". No socket doorbell yet: the
  * forum's doorbells, to the people with a topic open or followed, are slice F5's; an app reads the topic again on open.
  */
-import { word, wordsFor } from '@beanpool/core';
+import { own, word, wordsFor } from '@beanpool/core';
 import { db } from '../db/db.js';
 import { getProfileSwitches } from '../config/node-profile.js';
 import { nodeRoleOf } from './node-roles.js';
@@ -180,7 +180,7 @@ function backBody(title: string): string {
 
 /** The writer's notice of a moderator's removal: the reason one of the five people already read for a listing's. */
 export function forumRemovedBody(title: string, reasonCategory: string | null): string {
-    const label = reasonCategory ? REMOVAL_REASON_LABELS[reasonCategory] : undefined;
+    const label = reasonCategory ? own(REMOVAL_REASON_LABELS, reasonCategory) : undefined;
     if (title.trim()) {
         return label
             ? tr('Your post in the forum topic “{title}” was removed by the community’s moderators. Reason: {reason}.', { title: quoted(title), reason: label })

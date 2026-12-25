@@ -9,7 +9,7 @@
 // None of them names the admin or moderator who acted, or anyone who reported: the author hears "the community's
 // moderators", and each reporter hears only about their own report.
 
-import { word, wordsFor, type PushNoticeKind } from '@beanpool/core';
+import { own, word, wordsFor, type PushNoticeKind } from '@beanpool/core';
 import { db } from '../db/db.js';
 import { reportKind } from '../services/report-kind.js';
 import { keepNotice, keptNoticeDetails, type KeptNoticePushOptions } from './kept-notices.js';
@@ -51,7 +51,8 @@ function quoted(title: string | null | undefined): string {
 }
 
 export function postRemovedBody(title: string | null | undefined, reasonCategory?: string | null): string {
-    const label = reasonCategory ? REMOVAL_REASON_LABELS[reasonCategory] : undefined;
+    // Own keys only (normaliseRemovalReason's check): a caller's "constructor" is no reason, never a function as words.
+    const label = reasonCategory ? own(REMOVAL_REASON_LABELS, reasonCategory) : undefined;
     const what = title && title.trim() ? `Your post ${quoted(title)}` : 'Your post';
     return `${what} was removed by the community's moderators.${label ? ` Reason: ${label}.` : ''}`;
 }
@@ -319,7 +320,7 @@ export const POSTS_TAKEN_DOWN_TITLE = word('🛡️ Your posts were taken down')
  * a moderator's removal never names the moderator. `count` above 1 is a batch's one notice.
  */
 export function postTakenDownBody(title: string | null | undefined, reasonCategory: string, count = 1): string {
-    const reason = REMOVAL_REASON_LABELS[reasonCategory] ?? REMOVAL_REASON_LABELS.rules;
+    const reason = own(REMOVAL_REASON_LABELS, reasonCategory) ?? REMOVAL_REASON_LABELS.rules;
     if (count > 1) return tr("{n} of your posts were taken down by the community's moderators. Reason: {reason}. They are hidden from everyone else; if they are not put back within 7 days they are removed.", { n: count, reason });
     return title && title.trim()
         ? tr("Your post {title} was taken down by the community's moderators. Reason: {reason}. It is hidden from everyone else; if it is not put back within 7 days it is removed.", { title: quoted(title), reason })

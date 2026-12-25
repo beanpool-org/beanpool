@@ -17,6 +17,7 @@
  *
  * Every figure is whole hundredths of a Bean (`*_c`), as the ledger holds it; nothing here rounds a hundredth away.
  */
+import { own } from './own-key.js';
 import { formatCount, t, tn, word } from './words.js';
 import { formatHundredths, beans } from './hundredths.js';
 import { VOUCH_MAX, VOUCH_PRESETS, VOUCHER_BUDGET_MAX, isBudgetLevel } from './vouch-presets.js';
@@ -352,6 +353,13 @@ export function riskLevelSentence(level: RiskLevel): string {
     }
 }
 export const RISK_SHAPES: Readonly<Record<RiskLevel, string>> = { not_known: '○', low: '✓', medium: '!', high: '✕' };
+/**
+ * The node's risk level as one this build draws: a level it has no shape for (a newer node's, or "constructor", which a
+ * plain table answers from Object.prototype) reads as not known. Every surface reads a node's level through here.
+ */
+export function riskLevelOf(level: unknown): RiskLevel {
+    return typeof level === 'string' && own(RISK_SHAPES, level) !== undefined ? level as RiskLevel : 'not_known';
+}
 
 /**
  * A reason's one sentence, with its figures. A code this build doesn't know draws nothing (null). Where a gift of Beans
@@ -456,7 +464,7 @@ export function creditMeCard(me: CreditMeAnswer): CreditMeCard {
     const p = position(me.balance_c, me.line_c, me.usable_c);
     const reasons = (me.risk?.reasons ?? []).map((r) => riskReasonSentence(r)).filter((s): s is string => !!s);
     if (me.risk?.more) reasons.push(t(CREDIT_SIGHT_WORDS.adminsSayMore));
-    const level = me.risk?.level ?? 'not_known';
+    const level = riskLevelOf(me.risk?.level);
     return {
         title: t(CREDIT_SIGHT_WORDS.meTitle),
         credit: creditLineSentence({ line_c: me.line_c, usable_c: me.usable_c, liveOffers: me.liveOffers, cantGive: !me.canGive && me.status === 'active' }),

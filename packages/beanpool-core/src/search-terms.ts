@@ -3,6 +3,7 @@
  * when a member asks for "fruit". One function for the phone's Market search and the node's saved-search card
  * (Home's `search` type), so the card finds what the Market finds for the same words.
  */
+import { own } from './own-key.js';
 import { SYNONYM_MAP } from './synonyms.js';
 
 // Build reverse synonym index: given a category/synonym, find all words that map to it
@@ -14,10 +15,6 @@ for (const [word, syns] of Object.entries(SYNONYM_MAP)) {
         if (!reverseSynonyms[syn]) reverseSynonyms[syn] = [];
         reverseSynonyms[syn].push(word);
     }
-}
-
-function own(map: Record<string, string[]>, w: string): string[] | undefined {
-    return Object.prototype.hasOwnProperty.call(map, w) ? map[w] : undefined;
 }
 
 // Punctuation and symbols only (ASCII, Latin-1, general punctuation, the CJK block's punctuation, full-width and half-width

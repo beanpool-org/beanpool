@@ -74,7 +74,7 @@ import { APP_PLATFORMS, appStoreCheckDisabled, getMinAppVersion, getMinAppVersio
 import { issueCsrfToken, issueWsTicket, requireAdminRole, requirePhoneStepUp, requireFreshProof, TOKEN_REFUSED_CODE, lookTokenOf } from '../admin-auth.js';
 import { isMemberKeySpelling, provenKeySpelling, BAD_KEY_CODE, BAD_KEY_ERROR } from '../engine/member-key.js';
 import { NonceStore, verifyMemberSignature } from '../engine/member-signature.js';
-import { SIGNED_FOR_HEADER, avatarUrlOf, hundredthsAsDecimalText, wordsFor } from '@beanpool/core';
+import { SIGNED_FOR_HEADER, avatarUrlOf, hundredthsAsDecimalText, own, wordsFor } from '@beanpool/core';
 import { listStrandedEscrows, writeOffStrandedEscrow } from '../engine/escrow-write-off.js';
 import { describeRefundShortfall } from '../engine/posts.js';
 import { setMemberBadge, BadgeError } from '../engine/badges.js';
@@ -2276,7 +2276,8 @@ router.get('/api/local/admin/reports', async (ctx) => {
     if (!(await checkAdminAuth(ctx as any))) return;
     try {
         const rawStatus = String(ctx.query.status || 'all').toLowerCase();
-        const statusFilter = REPORT_STATUS_FILTERS[rawStatus] ?? 'all';
+        // Own keys only: ?status=constructor is 'all', not Object.prototype's function handed to the query.
+        const statusFilter = own(REPORT_STATUS_FILTERS, rawStatus) ?? 'all';
         const parsedLimit = parseInt(String(ctx.query.limit), 10);
         const limit = Math.max(1, Math.min(isNaN(parsedLimit) ? 50 : parsedLimit, 500));
         const parsedOffset = parseInt(String(ctx.query.offset), 10);

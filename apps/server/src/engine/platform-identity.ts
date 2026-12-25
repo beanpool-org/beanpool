@@ -20,7 +20,7 @@
 // forbids requesting. Its chip stays a plain claim, so `channelIdentityFromRow` has no Facebook case.
 
 import https from 'node:https';
-import { word } from '@beanpool/core';
+import { own, word } from '@beanpool/core';
 
 export type IdentityPlatform = 'tiktok' | 'instagram' | 'youtube' | 'soundcloud';
 
@@ -69,11 +69,13 @@ const IDENTITY_HOSTS: Record<IdentityPlatform, string[]> = {
  * names, and every Facebook form have no identity here.
  */
 export function channelIdentityFromRow(platform: string, url: string | null, handle: string | null): ChannelIdentity | null {
-    if (!url || !(platform in IDENTITY_HOSTS)) return null;
+    // Own keys only: a stored row's platform "constructor" has no hosts (`in` would say yes, then `.includes` throws).
+    const hosts = own(IDENTITY_HOSTS, platform);
+    if (!url || !hosts) return null;
     let parsed: URL;
     try { parsed = new URL(url); } catch { return null; }
     const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
-    if (!IDENTITY_HOSTS[platform as IdentityPlatform].includes(host)) return null;
+    if (!hosts.includes(host)) return null;
     const segments = parsed.pathname.split('/').filter(Boolean);
     const seg0 = segments[0] || '';
     const storedHandle = handle ? handle.toLowerCase().replace(/^@/, '') : null;

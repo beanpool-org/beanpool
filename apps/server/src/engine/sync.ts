@@ -7,7 +7,7 @@ import { db, afterTransactionCommit, visitorsMarked, noteVisitorsMarkedByMainSer
 import { truncateWalAfterDelete } from '../db/wal-truncate.js';
 import { getNodeRole } from '../config/node-role.js';
 import crypto from 'node:crypto';
-import { bodyOfSignedText, bytesOfSignedText, copiedFreeTags, copiedPostTags, isHundredths, photoFocusList, replaceLoneSurrogates, storedFreeTags, storedPhotoFocus, storedPostTags } from '@beanpool/core';
+import { bodyOfSignedText, bytesOfSignedText, copiedFreeTags, copiedPostTags, isHundredths, own, photoFocusList, replaceLoneSurrogates, storedFreeTags, storedPhotoFocus, storedPostTags } from '@beanpool/core';
 import { attachmentKey, getImageStore, headObject, readObject, postPhotoKey, MAX_OBJECT_BYTES, type ObjectInfo } from '../storage/image-store.js';
 import { deleteStoredObjects, photoDataOfAsync, storePhotoColumnsAsync, type PhotoColumns } from '../storage/image-columns.js';
 import { readProfileRecord } from '../config/node-profile.js';
@@ -1081,7 +1081,8 @@ const MEMBER_KEY_PARTS: Record<string, number[]> = {
 };
 
 function tombstoneNamesKey(ts: { tableName: string; rowKey: string }, key: string): boolean {
-    const parts = MEMBER_KEY_PARTS[ts.tableName];
+    // The table a tombstone names is the main server's word: own keys only ("constructor" names no table here).
+    const parts = own(MEMBER_KEY_PARTS, ts.tableName);
     if (!parts) return false;
     const fields = ts.rowKey.split('|');
     return parts.some((i) => fields[i] === key);

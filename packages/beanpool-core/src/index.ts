@@ -39,6 +39,8 @@ export * from './interests.js';
 export * from './archetypes.js';
 export * from './synonyms.js';
 export * from './search-terms.js';
+// A table's own entry only, never Object.prototype's ("constructor", "__proto__"): for a key from outside the code.
+export * from './own-key.js';
 export * from './tags/index.js';
 export * from './tags/suggest.js';
 export * from './tags/post-tags.js';

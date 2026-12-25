@@ -6,7 +6,7 @@
  */
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { t, type RiskLevel } from '@beanpool/core';
+import { riskLevelOf, t, type RiskLevel } from '@beanpool/core';
 import { useStyles } from '../app/ThemeContext';
 import { marked, riskReasonLines, type CreditRiskAnswer } from '../utils/credit-view';
 
@@ -41,7 +41,7 @@ export function RiskLine({ risk, word, shape, testID }: { risk: CreditRiskAnswer
                 style={styles.head}
                 disabled={lines.length === 0}
             >
-                <Text style={[styles.word, { color: ink[risk.level] }]} maxFontSizeMultiplier={1.3}>{marked(shape, word) + (lines.length ? (open ? ' ⌃' : ' ›') : '')}</Text>
+                <Text style={[styles.word, { color: ink[riskLevelOf(risk.level)] }]} maxFontSizeMultiplier={1.3}>{marked(shape, word) + (lines.length ? (open ? ' ⌃' : ' ›') : '')}</Text>
             </Pressable>
             {open && (
                 <View style={styles.reasons}>

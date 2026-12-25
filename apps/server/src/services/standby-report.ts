@@ -11,6 +11,7 @@
  * It never carries free text.
  */
 
+import { own } from '@beanpool/core';
 import { TABLES } from '../engine/replication-manifest.js';
 
 export const STANDBY_REPORT_HEADER = 'X-Standby-Report';
@@ -218,7 +219,8 @@ export function pronounOf(tables: readonly string[]): 'it' | 'them' {
 
 /** "members' balances, listings and chat messages". */
 export function differsInWords(differs: string[]): string {
-    const words = differs.map((d) => TABLE_WORDS[d] ?? d.replace(/_/g, ' '));
+    // A table the main server named: own keys only, so a name this build has no words for reads as written.
+    const words = differs.map((d) => own(TABLE_WORDS, d) ?? d.replace(/_/g, ' '));
     if (words.length <= 1) return words[0] ?? 'nothing';
     return `${words.slice(0, -1).join(', ')} and ${words[words.length - 1]}`;
 }

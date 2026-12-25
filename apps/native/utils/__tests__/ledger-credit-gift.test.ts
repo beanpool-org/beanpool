@@ -161,6 +161,15 @@ const node = vi.hoisted(() => ({
     gifts: [] as unknown[][],
     refuse: null as string | null,
     offerReads: 0,
+    // A gift whose answer is lost (thrown), and the offer reads after it, in turn (null: no answer; none left: the node's offer).
+    thrown: null as unknown,
+    after: [] as Array<any | 'waits'>,
+    // A slow network for the offer: reads that never answer (waits), or that wait until the test answers them (park).
+    offerWaits: false,
+    park: false,
+    parked: [] as Array<(offer: any) => void>,
+    // The node's answer to a gift that answered (default: the room and canGive it leaves, as engine/credit-gift.ts says).
+    giftAnswer: null as any,
 }));
 
 let host: HTMLDivElement;
@@ -178,6 +187,12 @@ beforeEach(() => {
     node.gifts = [];
     node.refuse = null;
     node.offerReads = 0;
+    node.thrown = null;
+    node.after = [];
+    node.offerWaits = false;
+    node.park = false;
+    node.parked = [];
+    node.giftAnswer = null;
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, showcase: false }, checkedAt: new Date().toISOString() } }));
@@ -191,11 +206,19 @@ beforeEach(() => {
         if (name === 'refreshBalanceFromServer') return Promise.resolve(null);
         if (name === 'signedGet' && args[0] === '/api/credit/gift') {
             node.offerReads++;
+            if (node.thrown === 'done' && node.after.length) {
+                const next = node.after.shift();
+                if (next === 'waits') return new Promise(() => {});
+                return Promise.resolve(next ? new Response(JSON.stringify(next), { status: 200 }) : new Response('{}', { status: 404 }));
+            }
+            if (node.park) return new Promise((resolve) => { node.parked.push((offer) => resolve(new Response(JSON.stringify(offer), { status: 200 }))); });
+            if (node.offerWaits) return new Promise(() => {});
             return Promise.resolve(node.offer ? new Response(JSON.stringify(node.offer), { status: 200 }) : new Response('{}', { status: 404 }));
         }
         if (name === 'signedRequest' && args[0] === '/api/credit/gift') {
             node.gifts.push(args);
-            return node.refuse ? Promise.reject(new Error(node.refuse)) : Promise.resolve({ amount: (args[1] as any).amount_c, room: 5000, canGive: 5000 });
+            if (node.thrown && node.thrown !== 'done') { const e = node.thrown; node.thrown = 'done'; return Promise.reject(e); }
+            return node.refuse ? Promise.reject(new Error(node.refuse)) : Promise.resolve(node.giftAnswer ?? { amount: (args[1] as any).amount_c, room: 5000, canGive: 5000 });
         }
         return undefined;
     };
@@ -356,5 +379,123 @@ describe('the Credit line tab beside Beans on Send (G1)', () => {
         }
         await click(byTestId('send-kind-credit'), 'Credit line');
         expect(byTestId('credit-gift-words')?.getAttribute('data-lines')).toBeNull();
+    });
+});
+
+describe('a gift after "may have gone through": the form waits for the node (walk of 26 Dec 2026, "Also seen" 2)', () => {
+    const NOT_THERE = 'Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.';
+    const LOST_LINE = 'Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.';
+    const amount = () => (byLabel('Credit line to give') as HTMLInputElement | null)?.value;
+    async function giveFiftyLost() {
+        node.thrown = new Error('Network request failed');
+        await openSend();
+        await click(byTestId('send-kind-credit'), 'Credit line');
+        await pickMia();
+        await type(byLabel('Credit line to give'), '50');
+        await click(buttonSaying('Give credit line'), 'Give credit line');
+        expect(node.gifts).toHaveLength(1);
+    }
+    async function tapGive(): Promise<boolean> {
+        const before = node.gifts.length;
+        await act(async () => { (byTestId('send-confirm') as HTMLElement).click(); });
+        await settle(4);
+        return node.gifts.length > before;
+    }
+    // The room was 100 Beans (10000) at the press; a gift of 50 (5000).
+    const ROWS: Array<[string, Array<any | 'waits'>, { given: boolean; notThere: boolean; held: boolean; checkAgain: boolean; secondTapGives: boolean }]> = [
+        ['the line someone gave them fell by the gift: it went', [{ offered: true, max: 10000, room: 5000, canGive: 5000, why: null }], { given: true, notThere: false, held: false, checkAgain: false, secondTapGives: false }],
+        ["a read that answered shows it as it was: it didn't go", [{ offered: true, max: 10000, room: 10000, canGive: 10000, why: null }], { given: false, notThere: true, held: false, checkAgain: false, secondTapGives: true }],
+        ['no answer', [null], { given: false, notThere: false, held: true, checkAgain: true, secondTapGives: false }],
+        ['still reading', ['waits'], { given: false, notThere: false, held: true, checkAgain: false, secondTapGives: false }],
+    ];
+    for (const [name, after, want] of ROWS) {
+        it(name, async () => {
+            node.after = [...after];
+            await giveFiftyLost();
+            expect(text().includes('✓ Given!'), '✓ Given!').toBe(want.given);
+            expect(text().includes(NOT_THERE), 'not there').toBe(want.notThere);
+            expect(!!byTestId('send-held'), 'held').toBe(want.held);
+            if (want.held) expect(byTestId('send-held')?.textContent).toContain(LOST_LINE);
+            expect(!!byTestId('send-held-check-again'), 'Check again').toBe(want.checkAgain);
+            expect(amount() === '50', 'the amount typed').toBe(!want.given);
+            if (!want.given) expect(await tapGive(), 'a second tap gives').toBe(want.secondTapGives);
+        });
+    }
+});
+
+// Review of #3476 (ledger.tsx:653, NON-BLOCKING): a gift held after another gift read the first one's fall in the line as
+// its own and said "✓ Given!" when it hadn't gone. The room before each gift is now the node's figure after the last: the
+// first gift's answer, or the read that found it, and an offer read asked before a gift never lands after it. Each test:
+// gift 1 goes, the offer isn't read again yet (a slow network), and gift 2's answer is lost and gift 2 did NOT go.
+describe('a gift held after another gift: the first gift never reads as the second (review of #3476)', () => {
+    const NOT_THERE = 'Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.';
+    // The room was 100 Beans (10000); gift 1 is 50 (5000), gift 2 is 20 (2000).
+    const AFTER_FIRST = { offered: true, max: 10000, room: 5000, canGive: 5000, why: null };
+    async function give(amount: string) {
+        await pickMia();
+        await type(byLabel('Credit line to give'), amount);
+        await act(async () => { (byTestId('send-confirm') as HTMLElement).click(); });
+        await settle(6);
+    }
+    async function secondGiftLostNotGone() {
+        node.thrown = new Error('Network request failed');
+        node.after = [AFTER_FIRST];
+        await give('20');
+        expect(node.gifts).toHaveLength(2);
+    }
+
+    it('gift 1 answered, gift 2 held: its read shows only gift 1, so it says it didn\'t go, never "✓ Given!"', async () => {
+        await openSend();
+        await click(byTestId('send-kind-credit'), 'Credit line');
+        node.offerWaits = true;
+        await give('50');
+        expect(text()).toContain('✓ Given!');
+        await secondGiftLostNotGone();
+        expect(text()).not.toContain('✓ Given!');
+        expect(text()).toContain(NOT_THERE);
+        expect(byTestId('send-held')).toBeNull();
+    });
+
+    it('gift 1 held and then found, gift 2 held: its read shows only gift 1, so it says it didn\'t go', async () => {
+        await openSend();
+        await click(byTestId('send-kind-credit'), 'Credit line');
+        node.offerWaits = true;
+        node.thrown = new Error('Network request failed');
+        node.after = [AFTER_FIRST];
+        await give('50');
+        expect(text()).toContain('✓ Given!');
+        await secondGiftLostNotGone();
+        expect(text()).not.toContain('✓ Given!');
+        expect(text()).toContain(NOT_THERE);
+    });
+
+    it('an offer read asked before gift 1 that lands after it, with the room from before: it never lands', async () => {
+        await openSend();
+        // The form opened again on a slow network: its offer read is out when gift 1 is given.
+        await click(byLabel('Cancel'), 'Cancel');
+        node.park = true;
+        await click(byLabel('Send Beans'), 'Send Beans');
+        await click(byTestId('send-kind-credit'), 'Credit line');
+        expect(node.parked.length).toBeGreaterThan(0);
+        const askedBefore = [...node.parked];
+        await give('50');
+        expect(text()).toContain('✓ Given!');
+        // The reads asked before gift 1 answer now, with the room from before it.
+        await act(async () => { for (const answer of askedBefore) answer({ offered: true, max: 10000, room: 10000, canGive: 10000, why: null }); });
+        await settle(4);
+        await secondGiftLostNotGone();
+        expect(text()).not.toContain('✓ Given!');
+        expect(text()).toContain(NOT_THERE);
+    });
+
+    it('all of the line given: Give is off at once, before the offer is read again', async () => {
+        await openSend();
+        await click(byTestId('send-kind-credit'), 'Credit line');
+        node.offerWaits = true;
+        node.giftAnswer = { amount: 10000, room: 0, canGive: 0 };
+        await give('100');
+        expect(text()).toContain('✓ Given!');
+        await give('10');
+        expect(node.gifts, 'no second gift pressed against the room from before').toHaveLength(1);
     });
 });

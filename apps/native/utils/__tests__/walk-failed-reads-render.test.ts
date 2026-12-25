@@ -65,10 +65,12 @@ vi.mock('../../app/ThemeContext', async () => {
 
 /** How the trust read ends this time: a function giving the promise getTrustProfile returns. */
 const trustRead = vi.hoisted(() => ({ next: (): Promise<unknown> => Promise.resolve(null) }));
+/** How the ratings read ends this time (getMemberRatings): answered at once unless a test holds it. */
+const ratingsRead = vi.hoisted(() => ({ next: (): Promise<unknown> => Promise.resolve(null) }));
 const profiles = vi.hoisted(() => ({ map: {} as Record<string, Record<string, unknown>> }));
 vi.mock('../db', () => ({
     getMemberProfile: vi.fn(async (k: string) => profiles.map[k] ?? null),
-    getMemberRatings: vi.fn(async () => null),
+    getMemberRatings: vi.fn(() => ratingsRead.next()),
     getMemberPosts: vi.fn(async () => []),
     getBalance: vi.fn(async () => null),
     getRatingsGiven: vi.fn(async () => []),
@@ -91,8 +93,10 @@ vi.mock('../blocklist', () => ({
 vi.mock('../canonical-profile', () => ({ getCanonicalProfile: vi.fn(async () => null) }));
 vi.mock('../channels', () => ({ fetchPublicChannels: vi.fn(async () => []) }));
 vi.mock('../crypto', () => ({ buildSignedHeaders: vi.fn(async () => ({})) }));
+// The community's switches: enterprises on unless a test turns them off (then a key with no card is drawn as a member while read).
+const nodeFeatures = vi.hoisted(() => ({ value: { beans: true } as Record<string, boolean> }));
 vi.mock('../use-node-profile', () => ({
-    useNodeProfile: () => ({ profile: 'local', checkedAt: '2026-12-25T00:00:00.000Z', features: { beans: true } }),
+    useNodeProfile: () => ({ profile: 'local', checkedAt: '2026-12-25T00:00:00.000Z', features: nodeFeatures.value }),
 }));
 vi.mock('../use-reader-features', () => ({ useShowcaseMode: () => 'off' }));
 vi.mock('../reads-own', () => ({ readsOwn: vi.fn(async () => true) }));
@@ -132,6 +136,8 @@ beforeEach(() => {
         [OWN]: { public_key: OWN, callsign: 'Wren', avatar_url: null, bio: null, joined_at: '2026-01-05T00:00:00.000Z', archetype: null },
     };
     trustRead.next = () => Promise.resolve(TRUST);
+    ratingsRead.next = () => Promise.resolve(null);
+    nodeFeatures.value = { beans: true };
 });
 afterEach(() => { act(() => root.unmount()); host.remove(); });
 
@@ -159,7 +165,11 @@ describe("another member's profile: each way its trust read ends (row D)", () =>
         ['the read gave up at its deadline', () => Promise.reject(new Error('Could not reach the node.')), KOFI, { failed: true, notFound: false, spinner: false, tick: true, pct: false, actions: true }],
         ['a node error (500)', () => Promise.reject(Object.assign(new Error('boom'), { status: 500, nodeAnswered: true })), KOFI, { failed: true, notFound: false, spinner: false, tick: true, pct: false, actions: true }],
         ['a 404 with no words (an older node, no such route)', () => Promise.reject(Object.assign(new Error('Server returned 404'), { status: 404, nodeAnswered: false })), KOFI, { failed: true, notFound: false, spinner: false, tick: true, pct: false, actions: true }],
-        ['no network, a key with no card on this phone', () => Promise.reject(new TypeError('Network request failed')), STRANGER, { failed: true, notFound: false, spinner: false, tick: false, pct: false, actions: true }],
+        // Until someone is known to be behind a key, only Try again (walk of 26 Dec, "Also seen" 3: this row pinned Message and
+        // "+ Add friend" under the couldn't-reach line, which the brief of walk3-phone-slips changes).
+        ['no network, a key with no card on this phone', () => Promise.reject(new TypeError('Network request failed')), STRANGER, { failed: true, notFound: false, spinner: false, tick: false, pct: false, actions: false }],
+        // Enterprises on: what the key is (a member, or an enterprise) is waited for under a plain spinner, as before.
+        ['still reading, a key with no card on this phone', () => new Promise(() => {}), STRANGER, { failed: false, notFound: false, spinner: false, tick: false, pct: false, actions: false }],
         ["the node's own 404: a key nobody has", () => Promise.reject(nodeSaid(404, 'Member not found')), STRANGER, { failed: false, notFound: true, spinner: false, tick: false, pct: false, actions: false }],
         ["the node's own 404 for a key this phone has a card for", () => Promise.reject(nodeSaid(404, 'Member not found')), KOFI, { failed: false, notFound: true, spinner: false, tick: false, pct: false, actions: false }],
         ['still reading', () => new Promise(() => {}), KOFI, { failed: false, notFound: false, spinner: true, tick: true, pct: false, actions: true }],
@@ -186,6 +196,90 @@ describe("another member's profile: each way its trust read ends (row D)", () =>
             expect(text()).not.toContain('Network request failed');
         });
     }
+
+    it('a key with no card whose read got no answer shows only Try again and the key: no name line, no Block', async () => {
+        trustRead.next = () => Promise.reject(new TypeError('Network request failed'));
+        await open(STRANGER);
+        expect(byTestId('profile-key-unread')).toBeTruthy();
+        expect(byTestId('profile-key-unread')?.textContent).toContain(STRANGER.slice(0, 16));
+        const buttons = Array.from(host.querySelectorAll('button')).map((b) => (b.textContent ?? '').trim());
+        // Back and Try again, nothing else.
+        expect(buttons.filter((b) => !b.includes('Back'))).toEqual(['Try again']);
+        expect(text()).not.toContain('Trust Profile');
+        // Try again with an answer: the member, with their actions.
+        trustRead.next = () => Promise.resolve({ ...TRUST, publicKey: STRANGER, callsign: 'Sam' });
+        await act(async () => { button('Try again')!.click(); });
+        await settle();
+        expect(byTestId('profile-key-unread')).toBeNull();
+        expect(button('+ Add friend'), 'the actions, once the node has answered').toBeTruthy();
+        expect(button('Block'), 'Block, once the node has answered').toBeTruthy();
+    });
+
+    // What names a key with no card on this phone, when its read got no answer (or is still out). Only a key nothing names
+    // gets the Try-again-only screen; a key the door opened with a name (it came from a list that holds them), or one on a
+    // community that reads its members by key (no card is the design there: DESIGN-global-members-by-area §2.4), is drawn
+    // as before, with its name or the key's first 8 characters, and its actions. The tick stays the node's or a card's.
+    describe('a key with no card: what names it (keyKnown)', () => {
+        type Row = [string, Record<string, boolean>, string | undefined, () => Promise<unknown>, { unread: boolean; name: string | null }];
+        const offline = () => Promise.reject(new TypeError('Network request failed'));
+        const KEY8 = STRANGER.slice(0, 8);
+        const TABLE: Row[] = [
+            ['nothing names it: Try again and the key, nothing else', { beans: true }, undefined, offline, { unread: true, name: null }],
+            ['the door passed a name: the profile on that name, as before', { beans: true }, 'Sam from the list', offline, { unread: false, name: 'Sam from the list' }],
+            ['members read by key (membersOnDemand): the key\'s first 8 characters, as before', { beans: true, membersOnDemand: true }, undefined, offline, { unread: false, name: KEY8 }],
+            ['members read by key (anyone can join: openMembership): the key\'s first 8 characters', { beans: true, openMembership: true }, undefined, offline, { unread: false, name: KEY8 }],
+            ['members read by key and a name passed: that name', { beans: true, membersOnDemand: true }, 'Sam from the list', offline, { unread: false, name: 'Sam from the list' }],
+            ['enterprises off, still reading, a name passed: drawn with its actions, as before', { beans: true, enterprises: false }, 'Sam from the list', () => new Promise(() => {}), { unread: false, name: 'Sam from the list' }],
+        ];
+        for (const [w, features, callsign, read, want] of TABLE) {
+            it(w, async () => {
+                nodeFeatures.value = features;
+                trustRead.next = read;
+                await open(STRANGER, callsign);
+                expect(!!byTestId('profile-key-unread'), 'the Try-again-only screen').toBe(want.unread);
+                expect(!!button('+ Add friend'), '+ Add friend').toBe(!want.unread);
+                expect(!!button('Message'), 'Message').toBe(!want.unread);
+                expect(!!button('Block'), 'Block').toBe(!want.unread);
+                if (want.name) expect(text()).toContain(want.name);
+                expect(!!tick(), 'no tick: neither a card nor the node vouches for the key').toBe(false);
+                expect(text()).not.toContain('Network request failed');
+            });
+        }
+    });
+
+    it('enterprises off: while a key with no card is read it is drawn as a member, with no Message, + Add friend or Block', async () => {
+        nodeFeatures.value = { beans: true, enterprises: false };
+        trustRead.next = () => new Promise(() => {});
+        await open(STRANGER);
+        expect(text()).toContain(SPINNER);
+        expect(button('+ Add friend')).toBeFalsy();
+        expect(button('Message')).toBeFalsy();
+        expect(button('Block')).toBeFalsy();
+    });
+
+    it('enterprises off: a key with a card keeps its actions while the node is read', async () => {
+        nodeFeatures.value = { beans: true, enterprises: false };
+        trustRead.next = () => new Promise(() => {});
+        await open(KOFI);
+        expect(button('+ Add friend')).toBeTruthy();
+        expect(button('Block')).toBeTruthy();
+    });
+
+    it('a ratings read still out when the profile read got no answer draws no blank card with a spinner ("Also seen" 1)', async () => {
+        ratingsRead.next = () => new Promise(() => {});
+        trustRead.next = () => Promise.reject(new Error('Could not reach the node.'));
+        await open(KOFI);
+        expect(byTestId('profile-read-failed')?.textContent).toContain(UNREACHED);
+        expect(host.querySelectorAll('[data-spinner]').length, 'no spinner left on the page').toBe(0);
+    });
+
+    it('while both reads are out, the ratings card waits with its spinner as before', async () => {
+        ratingsRead.next = () => new Promise(() => {});
+        trustRead.next = () => new Promise(() => {});
+        await open(KOFI);
+        expect(text()).toContain(SPINNER);
+        expect(host.querySelectorAll('[data-spinner]').length).toBeGreaterThan(0);
+    });
 
     it('Try again asks again, and the answer replaces the failed line', async () => {
         trustRead.next = () => Promise.reject(new TypeError('Network request failed'));

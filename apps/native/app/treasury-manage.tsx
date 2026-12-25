@@ -16,7 +16,7 @@ import {
     deleteCrowdfundProjectApi, approveKeeperRequest, declineKeeperRequest, proposeEnterpriseSuccession,
     voteEnterpriseSuccession, removeEnterpriseKeeper, objectToKeeperChange, stepDownAsKeeper,
     getEnterpriseThread, removeEnterpriseThreadMessage,
-    pauseEnterprise, resumeEnterprise, initiateWindUp, cancelWindUp, finaliseWindUp,
+    pauseEnterprise, resumeEnterprise, initiateWindUp, cancelWindUp, finaliseWindUp, getEnterpriseLedger,
 } from '../utils/db';
 import {
     seasonControls, anySeasonControl, pauseConfirmText, RESUME_CONFIRM_TEXT, windUpConfirmText,
@@ -36,7 +36,9 @@ import { ManageFace, ManageFeatured } from '../components/shopfront/Manage';
 import { BeansSignButtons } from '../components/BeansSignButtons';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
 import { useTheme, useStyles } from './ThemeContext';
-import { failedTitle, paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
+import { failedTitle, paymentAnswerLost, paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
+import { PaymentHeld } from '../components/PaymentHeld';
+import { HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, usePaymentHold } from '../utils/payment-hold';
 import { useReaderFeatures } from '../utils/use-reader-features';
 import { showcaseMode } from '../utils/node-profile';
 import { readEnterpriseOffers, type ShopListing } from '../utils/shop';
@@ -90,6 +92,10 @@ export default function TreasuryManageScreen() {
     const [decisionsRefresh, setDecisionsRefresh] = useState(0);
     const [sweepAmount, setSweepAmount] = useState('');
     const [sweeping, setSweeping] = useState(false);
+    // A sweep whose answer was lost (utils/payment-hold.ts): the amount stays, and To Commons stays off until the
+    // enterprise's ledger has been read again: there, it says it was swept; not there after a read that answered, it comes back on.
+    const sweepHold = usePaymentHold();
+    const [sweepNotThere, setSweepNotThere] = useState(false);
     const [actionState, setActionState] = useState<{ id: string; type: 'approve' | 'reject' | 'complete' } | null>(null);
     const [hourlyDealPrompt, setHourlyDealPrompt] = useState<any | null>(null);
     // The hours card is centred in a Modal and its box takes focus at once: the card is lifted by the keyboard's height
@@ -398,13 +404,37 @@ export default function TreasuryManageScreen() {
                 : t('This enterprise only holds {amount} 🫘.', { amount: formatHundredths(balance) }));
             return;
         }
+        if (sweepHold.held) return;
         setSweeping(true);
-        try {
-            await treasurySweep(treasuryKey, amt);
+        setSweepNotThere(false);
+        const treasury = treasuryKey;
+        // The entries this screen's earlier reads were handed (a sweep held and then found): none of them is this sweep.
+        const readBefore = sweepHold.seenNow();
+        const pressedAt = Date.now();
+        const swept = () => {
             Alert.alert(t('Swept to the Commons 🌱'), t('{amount} 🫘 moved from {name} into the shared Commons pool.', { amount: formatHundredths(amt), name }));
             setSweepAmount('');
             load();
+        };
+        try {
+            await treasurySweep(treasuryKey, amt);
+            swept();
         } catch (e: any) {
+            if (paymentAnswerLost(e)) {
+                // No payment id: it may have swept. Held until the enterprise's ledger is read: a spend of the amount to the
+                // Commons since the press.
+                sweepHold.hold(
+                    async () => {
+                        const ledger = await getEnterpriseLedger(treasury, { since: new Date(pressedAt - HOLD_CLOCK_SLACK_MS).toISOString() }).catch(() => null);
+                        const entries = ledger && Array.isArray(ledger.entries) ? ledger.entries : null;
+                        const said = sweepInLedger({ amount_c: amt, pressedAt, seen: readBefore }, entries);
+                        sweepHold.noteSeen(entries);
+                        return said;
+                    },
+                    { went: swept, notThere: () => setSweepNotThere(true) },
+                );
+                return;
+            }
             // No payment id: a lost answer may have swept, so never "try again" (paymentFailedWords), and its title says no
             // answer, never "Sweep failed" (failedTitle).
             const line = paymentFailedWords(e, t('Could not sweep to the Commons.'));
@@ -966,12 +996,13 @@ export default function TreasuryManageScreen() {
                                     accessibilityLabel={t('Amount to sweep to the Commons')}
                                 />
                                 <Pressable
-                                    style={[styles.sweepBtn, (sweeping || balance <= 0) && styles.sweepBtnDisabled]}
-                                    disabled={sweeping || balance <= 0}
+                                    style={[styles.sweepBtn, (sweeping || sweepHold.held || balance <= 0) && styles.sweepBtnDisabled]}
+                                    disabled={sweeping || sweepHold.held || balance <= 0}
                                     onPress={handleSweep}
                                     accessibilityRole="button"
                                     accessibilityLabel={t('Sweep to the Commons')}
-                                    accessibilityState={{ disabled: sweeping || balance <= 0, busy: sweeping }}
+                                    accessibilityState={{ disabled: sweeping || sweepHold.held || balance <= 0, busy: sweeping }}
+                                    testID="sweep-confirm"
                                 >
                                     {sweeping ? <ActivityIndicator color={colors.brand.primary} /> : (
                                         <>
@@ -981,6 +1012,8 @@ export default function TreasuryManageScreen() {
                                     )}
                                 </Pressable>
                             </View>
+                            <PaymentHeld phase={sweepHold.phase} onCheckAgain={sweepHold.checkAgain} testID="sweep-held" />
+                            {sweepNotThere && !sweepHold.held && <Text style={styles.opNotice} testID="sweep-not-there">{t(HOLD_WORDS.notThere)}</Text>}
 
                             {pendingBids.length > 0 && (
                                 <View style={{ marginTop: 14, borderTopWidth: 1, borderTopColor: colors.brand.primary, paddingTop: 12 }}>

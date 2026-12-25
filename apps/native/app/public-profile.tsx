@@ -1005,6 +1005,13 @@ export default function PublicProfileScreen() {
     // nothing of a member's profile is drawn for it until the node has said (or couldn't: offline, it is drawn as before).
     // A card still held from the last key (the screen handed a new one in place) is not this key's.
     const hasCard = !!profile && profile.public_key === pubKeyStr;
+    // Someone is known to be behind this key: yourself, a card this phone holds, the node's answer for it (the tick's rule),
+    // the name the door that opened it passed (it came from a list that holds them), or a community that reads its members
+    // by key, where a phone holding no card is the design, not a sign nobody is there (DESIGN-global-members-by-area §2.4:
+    // the name, the key's first 8 characters, and "Connect to see more"). Until then nothing person-shaped is offered (walk
+    // of 26 Dec, "Also seen" 3: a random key opened offline, with no name, offered Message and "+ Add friend" under
+    // "Couldn't reach your community"). The tick keeps its own, stricter rule below.
+    const keyKnown = isSelf || hasCard || !!trust || !!passedName || membersOnDemand;
     const isEnterprise = !isSelf && !!pubKeyStr && !!trust?.isTreasury && trust?.publicKey === pubKeyStr;
     const kindUnknown = !isSelf && !!pubKeyStr && !hasCard && trustFor !== pubKeyStr && enterprisesOn(nodeProfile?.features);
     const enterpriseName = (isEnterprise && trust?.callsign) || (Array.isArray(callsign) ? callsign[0] : callsign);
@@ -1057,6 +1064,30 @@ export default function PublicProfileScreen() {
         );
     }
 
+    // A key nothing names (keyKnown), whose read got no answer: only Try again, and the key. No avatar ("?'s avatar"), no
+    // Message, "+ Add friend" or Block: the phone can't know yet whether anyone is there. A key opened with a name, or on a
+    // community that reads its members by key, is drawn as before.
+    if (!keyKnown && !!pubKeyStr && pubKeyStr !== HIDDEN_AUTHOR && trustMissed?.kind === 'failed') {
+        return (
+            <SafeAreaView style={styles.container}>
+                <View style={styles.header}>
+                    <Pressable
+                        accessibilityRole="button"
+                        onPress={() => (router.canGoBack() ? router.back() : router.replace('/(tabs)'))}
+                        style={styles.backButton}
+                    >
+                        <Text style={styles.backText}>←</Text>
+                        <Text style={styles.backTextLabel}>{t('Back')}</Text>
+                    </Pressable>
+                </View>
+                <View style={{ margin: 16 }} testID="profile-key-unread">
+                    <ReadFailed onRetry={() => setReads((n) => n + 1)} testID="profile-read-failed" />
+                    <Text style={[styles.pubkeyText, { marginTop: 4, alignSelf: 'center' }]}>{pubKeyStr.slice(0, 16)}...</Text>
+                </View>
+            </SafeAreaView>
+        );
+    }
+
     // A listing seen as a visitor names nobody (utils/posts-view.ts): say so, as a state, not an error.
     if (pubKeyStr === HIDDEN_AUTHOR) {
         return (
@@ -1102,6 +1133,9 @@ export default function PublicProfileScreen() {
                         <MaterialCommunityIcons name="pencil" size={15} color={colors.brand.primary} />
                         <Text style={styles.editBtnText}>{t('Edit')}</Text>
                     </Pressable>
+                ) : !keyKnown ? (
+                    // Block waits, as Message and "+ Add friend" do, until someone is known to be behind the key.
+                    <View style={{ minWidth: 44 }} />
                 ) : (
                     <Pressable
                         accessibilityRole="button"
@@ -1162,7 +1196,7 @@ export default function PublicProfileScreen() {
                     <ChannelChips channels={channels} />
                 </View>
 
-                {!isSelf && (
+                {!isSelf && keyKnown && (
                     // Keyed so Unblock mounts a fresh row: reusing the blocked row's views kept "Unblock" as the toggle's label and squeezed both buttons onto one line (320 dp × 1.3).
                     isBlocked ? (
                         <View key="blocked" style={styles.blockedRow}>
@@ -1782,8 +1816,9 @@ export default function PublicProfileScreen() {
                     <ActivityIndicator size="large" color={colors.brand.primary} style={{ marginTop: 40 }} />
                 ) : (
                     <>
-                        {/* Stats grid */}
-                        {ratingsLoading ? (
+                        {/* Stats grid. While its read is out after the profile's own read got no answer, no blank card with a
+                            spinner: the couldn't-reach line above says it (walk of 26 Dec, "Also seen" 1). */}
+                        {ratingsLoading && !isSelf && trustMissed?.kind === 'failed' ? null : ratingsLoading ? (
                             <View style={{ marginHorizontal: 16, marginTop: 12, padding: 14, backgroundColor: colors.surface.card, borderRadius: 14, borderWidth: 1, borderColor: colors.border.default, alignItems: 'center', justifyContent: 'center' }}>
                                 <ActivityIndicator size="small" color={colors.brand.primary} />
                             </View>
@@ -1996,8 +2031,9 @@ export default function PublicProfileScreen() {
                                 )}
                             </View>
                         )}
-                        {/* Not for someone already blocked: their row offers Unblock, and this would promise a block and a report that never happen. */}
-                        {!isSelf && !isBlocked && (
+                        {/* Not for someone already blocked: their row offers Unblock, and this would promise a block and a report that never happen.
+                            Nor for a key nobody has answered for yet (keyKnown), as with the header's Block. */}
+                        {!isSelf && !isBlocked && keyKnown && (
                             <View style={{ marginHorizontal: 16, marginTop: 24, marginBottom: 32 }}>
                                 <Pressable
                                     accessibilityRole="button"

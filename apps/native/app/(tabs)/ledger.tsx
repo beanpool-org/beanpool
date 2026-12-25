@@ -19,7 +19,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import * as FileSystem from 'expo-file-system/legacy';
 import * as Sharing from 'expo-sharing';
 import { useIdentity } from '../IdentityContext';
-import { getBalance, getTransactions, getAllCommunityMembers, sendTransfer, getPledgeHistory, getEscrowTotal, signedRequest, refreshBalanceFromServer, getTreasuryDetail } from '../../utils/db';
+import { getBalance, getTransactions, getAllCommunityMembers, sendTransfer, getPledgeHistory, getEscrowTotal, signedRequest, refreshBalanceFromServer, getTreasuryDetail, readNodeTransactions, sentTransactionIds } from '../../utils/db';
 import { useOwnProfile } from '../../utils/use-own-profile';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { hapticSuccess, hapticWarning } from '../../utils/haptics';
@@ -54,7 +54,9 @@ import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, LocalCommunitySheet, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
 import { sampleBalance, sampleEscrowTotal, sampleTransactions, SAMPLE_MEMBER } from '../../components/showcase/sample-screens';
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../../utils/credit-line-card';
-import { paymentFailedWords } from '../../components/signed-request-lines';
+import { paymentAnswerLost, paymentFailedWords } from '../../components/signed-request-lines';
+import { PaymentHeld } from '../../components/PaymentHeld';
+import { HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, usePaymentHold } from '../../utils/payment-hold';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../../utils/credit-gift';
 import { CreditSeenByGivers } from '../../components/CreditSeenByGivers';
 import { fetchCardByKey } from '../../utils/members-lookup';
@@ -271,6 +273,17 @@ export default function LedgerScreen() {
     // openSend and handleGift return first there), and never drawn there (giftTab).
     const [giftOffer, setGiftOffer] = useState<CreditGiftOffer | null>(null);
     const [sendKind, setSendKind] = useState<'beans' | 'credit'>('beans');
+    // A Send or a gift whose answer was lost (utils/payment-hold.ts): what was typed stays, and Confirm stays off until the
+    // node has been read again (walk of 26 Dec, "Also seen" 2: "Give credit line" stayed live, one tap from a second gift).
+    const payHold = usePaymentHold();
+    // Each read of the gift offer, and each gift that answered, counts here: an offer read asked before the latest of them
+    // never lands. It would hold the line from before a gift, and a gift held after it would read that gift's fall as its
+    // own (review of #3476, ledger.tsx:653: a false "✓ Given!").
+    const giftOfferSeq = useRef(0);
+    const readGiftOffer = (still: () => boolean = () => true) => {
+        const seq = ++giftOfferSeq.current;
+        getCreditGiftOffer().then((offer) => { if (seq === giftOfferSeq.current && still()) setGiftOffer(offer); }).catch(() => {});
+    };
 
     // Labels drawn in capitals are written in capitals in the words themselves (never textTransform, which upper-cases a
     // translation by the phone's rules, not its language's).
@@ -500,7 +513,7 @@ export default function LedgerScreen() {
         if (heldSample) { setBalanceState(NO_BALANCE); setTxns(NO_TXNS); setEscrowTotal(0); setHeldSample(false); }
         const latest = <T,>(set: (v: T) => void) => (v: T) => { if (gen === loadGen.current) set(v); };
         if (identity?.publicKey) {
-            getCreditGiftOffer().then(latest(setGiftOffer)).catch(() => {});
+            readGiftOffer(() => gen === loadGen.current);
             const key = identity.publicKey;
             // With none of the node's figures on this phone yet, the node is asked: its answer reloads the screen
             // (sync_data_updated), and no answer at all means the line couldn't be read.
@@ -604,19 +617,46 @@ export default function LedgerScreen() {
             setSendError(t('You can only send beans you hold — your balance is {balance}B.', { balance: formatHundredths(balanceState.balance_c) }));
             return;
         }
+        if (payHold.held) return;
         setSending(true); setSendError(null); setSendSuccess(false);
         // Named before the form is cleared: who the node was asked to send to.
         const sentTo = recipientName ?? null;
-        try {
-            await sendTransfer(identity.publicKey, sendTo, amount_c, sendMemo || '');
-            hapticSuccess();
+        const from = identity.publicKey;
+        const to = sendTo;
+        // The rows the copy held at the press (none of them is this payment), read beside the send, the rows this screen's
+        // earlier reads were handed (a Send held and then found isn't in the copy yet), and the press's time.
+        const seenBefore = sentTransactionIds(from).catch(() => [] as string[]);
+        const readBefore = payHold.seenNow();
+        const pressedAt = Date.now();
+        const sent = () => {
+            setSendError(null);
             setOkWords(sentLine(amount_c, sentTo));
             setSendSuccess(true);
             setSendTo(''); setSendEnterprise(null); setSendAmount(''); setSendMemo(''); setMemberSearch('');
             loadData();
+        };
+        try {
+            const answer = await sendTransfer(from, to, amount_c, sendMemo || '');
+            payHold.noteSeen(answer?.transaction ? [answer.transaction] : null);
+            hapticSuccess();
+            sent();
         } catch (e: any) {
             hapticWarning();
-            // No payment id: a lost answer may have paid, so never "try again" (paymentFailedWords).
+            if (paymentAnswerLost(e)) {
+                // No payment id: it may have paid. The form keeps what was typed, Confirm stays off, and the node's Ledger
+                // is read: there, it says it was sent; not there after a read that answered, Confirm comes back on.
+                payHold.hold(
+                    async () => {
+                        const rows = await readNodeTransactions(from);
+                        const said = transferInRows({ from, to: [to], amount_c, pressedAt, seen: new Set([...(await seenBefore), ...readBefore]) }, rows);
+                        payHold.noteSeen(rows);
+                        return said;
+                    },
+                    { went: sent, notThere: () => setSendError(t(HOLD_WORDS.notThere)) },
+                );
+                return;
+            }
+            // A refusal: the node's words (paymentFailedWords: never "try again" for a lost answer).
             setSendError(paymentFailedWords(e, t('Transfer failed')));
         } finally { setSending(false); }
     };
@@ -627,17 +667,44 @@ export default function LedgerScreen() {
         if (!sendTo || !sendAmount || !identity?.publicKey) return;
         if (!sendRead.ok && isAmbiguousAmount(sendRead.refusal)) { setSendError(amountRefusalWords(sendRead.refusal)); return; }
         if (!sendRead.ok) { setSendError(t('Enter a valid amount')); return; }
+        if (payHold.held) return;
         setSending(true); setSendError(null); setSendSuccess(false);
-        try {
-            // Whole hundredths (a gift is whole Beans: the node refuses any other figure in its own words).
-            await giveCreditLine(identity.publicKey, sendTo, sendRead.value);
-            hapticSuccess();
+        const amount_c = sendRead.value;
+        // The credit line someone gave them, as the node said at the last read: a gift is taken from it (utils/payment-hold.ts).
+        const roomBefore = giftOffer?.room;
+        const given = () => {
+            setSendError(null);
             setOkWords(t('✓ Given!'));
             setSendSuccess(true);
             setSendTo(''); setSendAmount(''); setMemberSearch('');
             loadData();
+        };
+        try {
+            // Whole hundredths (a gift is whole Beans: the node refuses any other figure in its own words).
+            const answer = await giveCreditLine(identity.publicKey, sendTo, amount_c);
+            // The node's own room and canGive from its answer, before anything reads the offer again: the next gift's room
+            // before, and the button's figure (utils/payment-hold.ts offerAfterGift). A read asked before this never lands.
+            giftOfferSeq.current++;
+            setGiftOffer((offer) => offerAfterGift(offer, answer));
+            hapticSuccess();
+            given();
         } catch (e: any) {
             hapticWarning();
+            if (paymentAnswerLost(e)) {
+                // As a lost Send: held until the node is read; the gift went if the line someone gave them fell by it.
+                payHold.hold(
+                    async () => {
+                        if (typeof roomBefore !== 'number') return 'unread';
+                        const seq = ++giftOfferSeq.current;
+                        const after = await getCreditGiftOffer();
+                        // The node's offer now is the next gift's room before, whatever this read says of this one.
+                        if (after && seq === giftOfferSeq.current) setGiftOffer(after);
+                        return giftInOffer(roomBefore, amount_c, after);
+                    },
+                    { went: given, notThere: () => setSendError(t(HOLD_WORDS.notThere)) },
+                );
+                return;
+            }
             setSendError(paymentFailedWords(e, t('Transfer failed')));
         } finally { setSending(false); }
     };
@@ -678,7 +745,7 @@ export default function LedgerScreen() {
         setSendError(null); setSendSuccess(false);
         setSendKind(canSend ? 'beans' : 'credit');
         setShowSend(true);
-        getCreditGiftOffer().then(setGiftOffer).catch(() => {});
+        readGiftOffer();
     };
 
     /**
@@ -699,7 +766,7 @@ export default function LedgerScreen() {
         setSendError(null); setSendSuccess(false);
         setSendKind('beans');
         setShowSend(true);
-        getCreditGiftOffer().then(setGiftOffer).catch(() => {});
+        readGiftOffer();
     };
     /** The request as the member list names its recipient (and that list, for the form's name); null when it holds no such member. */
     const fromMemberList = async (ask: SendRequest): Promise<SendPrefill | null> => {
@@ -1278,13 +1345,15 @@ export default function LedgerScreen() {
                                 })()}
                             </>
                         )}
-                        {sendError && <View style={styles.errBox}><Text style={styles.errText}>{sendError}</Text></View>}
+                        <PaymentHeld phase={payHold.phase} onCheckAgain={payHold.checkAgain} testID="send-held" />
+                        {sendError && <View style={styles.errBox} testID="send-error"><Text style={styles.errText}>{sendError}</Text></View>}
                         {sendSuccess && okWords && <View style={styles.okBox} testID="send-ok" accessibilityLiveRegion="polite"><Text style={styles.okText}>{okWords}</Text></View>}
                         {(sendKind === 'credit' || canSend) && (() => {
                             const credit = sendKind === 'credit';
-                            const off = sending || !sendTo || !sendAmount || (credit && (giftOffer?.canGive ?? 0) <= 0);
+                            // Off while a payment whose answer was lost is held (payHold), whichever tab the form is on.
+                            const off = sending || payHold.held || !sendTo || !sendAmount || (credit && (giftOffer?.canGive ?? 0) <= 0);
                             return (
-                                <Pressable testID="send-confirm" style={[styles.confirmBtn, off && styles.confirmBtnOff]} accessibilityRole="button" onPress={credit ? handleGift : handleSend} disabled={off}>
+                                <Pressable testID="send-confirm" style={[styles.confirmBtn, off && styles.confirmBtnOff]} accessibilityRole="button" accessibilityState={{ disabled: off, busy: sending }} onPress={credit ? handleGift : handleSend} disabled={off}>
                                     <Text style={[styles.confirmBtnText, off && styles.confirmBtnTextOff]}>{sending ? (credit ? t('Giving…') : t('Sending...')) : credit ? t('Give credit line') : t('Confirm Transfer')}</Text>
                                 </Pressable>
                             );

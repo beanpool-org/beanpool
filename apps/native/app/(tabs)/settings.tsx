@@ -8,6 +8,7 @@ import { useIdentity } from '../IdentityContext';
 import * as SecureStore from 'expo-secure-store';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { AvatarPickerSheet } from '../../components/AvatarPickerSheet';
+import { ContactDetailsInput } from '../../components/ContactDetailsInput';
 import { DOT } from '../../components/DotMark';
 import { updateCallsign, hasMnemonic } from '../../utils/identity';
 import { useNameAvailability } from '../../utils/use-name-availability';
@@ -2766,13 +2767,13 @@ export default function SettingsScreen() {
                     />
 
                     <Text style={styles.label}>{t("CONTACT DETAILS")}</Text>
-                    <TextInput
+                    {/* Its placeholder in words that fit the box's one line (ContactDetailsInput: walk of 26 Dec, "Also seen" 4). */}
+                    <ContactDetailsInput
                         style={styles.input}
                         value={contact}
                         onChangeText={(v) => { editedRef.current.contact = true; setContact(v); }}
                         // The node refuses a longer one (#1493), and a refused save would keep the background profile sync retrying.
                         maxLength={CONTACT_VALUE_LIMIT.chars}
-                        placeholder={t("Phone, email, or WhatsApp")}
                         placeholderTextColor={colors.text.secondary}
                         accessibilityLabel={t("Contact details")}
                     />

@@ -1329,9 +1329,19 @@
   },
   "An edit can take a photo off this page, never add one.": "ویرایش می‌تواند عکسی را از این صفحه بردارد، اما هرگز عکسی اضافه نمی‌کند.",
   "This page’s photos changed. Open it again.": "عکس‌های این صفحه تغییر کرده است. دوباره بازش کنید.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{n} لوبیای شما از طرف {name} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{n} لوبیای شما از طرف {name} و {other} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{n} لوبیای شما از طرف {name} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+    "other": "{n} لوبیای شما از طرف {name} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{n} لوبیای شما از طرف {name} و {other} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+    "other": "{n} لوبیای شما از طرف {name} و {other} منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "one": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
+    "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "one": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
     "other": "{beans} لوبیای شما از طرف {name} و {n} نفر دیگر منتظر است. یک چیزی را که می‌توانید پیشنهاد بدهید به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید."
   },
@@ -1341,11 +1351,21 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "خط اعتبار {name} تا وقتی یک پیشنهاد گذاشته باز است. یکی برای {name} بگذارید، و {n} لوبیا از آن آماده‌ی استفاده است.",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "چه چیزی هست که بتوانید به اجتماع‌تان پیشنهاد بدهید؟ یکی را به اشتراک بگذارید، و می‌توانید از آن‌ها استفاده کنید.",
   "They're yours to use.": "می‌توانید از آن‌ها استفاده کنید.",
-  "{name} gave you {n} Beans of credit": "{name} به شما {n} لوبیا اعتبار داد",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "one": "{name} به شما {n} لوبیا اعتبار داد",
+    "other": "{name} به شما {n} لوبیا اعتبار داد"
+  },
   "{name} just shared their first offer": "{name} همین حالا اولین پیشنهادش را به اشتراک گذاشت",
   "“{title}”. Take a look.": "«{title}». نگاهی بیندازید.",
-  "{name} and {other} gave you {n} Beans of credit": "{name} و {other} اعتبار {n} لوبیا به شما دادند",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "one": "{name} و {other} اعتبار {n} لوبیا به شما دادند",
+    "other": "{name} و {other} اعتبار {n} لوبیا به شما دادند"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "one": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند",
+    "other": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند",
     "other": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند"
   }

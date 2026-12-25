@@ -677,13 +677,24 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const showNewPostRef = useRef(showNewPost);
     showNewPostRef.current = showNewPost;
     function composerFromDoor() {
-        if (!showNewPostRef.current) newPostFromDoor.current = true;
+        if (!showNewPostRef.current) { newPostFromDoor.current = true; newPostFromCalendar.current = false; }
     }
     // The page takes the composer for its own: no door's way back is left behind it, here or in App.
     function composerForMap() {
         newPostFromDoor.current = false;
+        newPostFromCalendar.current = false;
         onNewPostLetGo?.();
     }
+    // The calendar's "Start one ›" opened the composer: its ✕ (or the photo gate's close in its place) comes back to the
+    // calendar open, as an item opened from the calendar does (#3454: you go back where you came from; owed web walk, 25 Dec
+    // 2026). Let go once the composer closes any other way (a post that landed), and whenever another door or the + takes it.
+    const newPostFromCalendar = useRef(false);
+    function backToCalendarIfFromIt() {
+        if (!newPostFromCalendar.current) return;
+        newPostFromCalendar.current = false;
+        setCalendarOpen(true);
+    }
+    useEffect(() => { if (!showNewPost && !profileGateMsg) newPostFromCalendar.current = false; }, [showNewPost, profileGateMsg]);
     // An event's Edit saved: back on that event, the composer's way back used up (App openSavedEvent).
     function showSavedEvent(id: string) {
         if (onEventSaved) onEventSaved(id);
@@ -3070,7 +3081,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 <ProfileGateModal
                     message={profileGateMsg}
                     onSetup={() => { setProfileGateMsg(null); onNavigate?.('profile-setup'); }}
-                    onClose={() => { setProfileGateMsg(null); closedBackIfDoor(); }}
+                    onClose={() => { setProfileGateMsg(null); closedBackIfDoor(); backToCalendarIfFromIt(); }}
                 />
             )}
         </div>
@@ -3096,6 +3107,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 onStartEvent={visitor ? undefined : () => {
                     calendarFromDoor.current = false;
                     composerForMap();
+                    newPostFromCalendar.current = true;
                     setCalendarOpen(false);
                     doorMeetsKeptPost('event');
                     setNewPostType('event');
@@ -3234,6 +3246,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         }
                         // Opened by a door on another tab: back there, as Back from the phone's new-listing (lib/door-return.ts).
                         closedBackIfDoor();
+                        // Opened by the calendar's Start one: back on the calendar, open.
+                        backToCalendarIfFromIt();
                     }} aria-label={t('Close new post')} className="bg-transparent border-none text-nature-400 hover:text-nature-600 text-2xl cursor-pointer transition-colors leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-nature-50 dark:hover:bg-nature-800 dark:hover:text-nature-200">
                         ✕
                     </button>

@@ -46,7 +46,7 @@ import { debtRecord, forgiveDebt } from './engine/names-debts.js';
 import crypto from 'node:crypto';
 import * as engine from '@beanpool/engine';
 import type { Member } from '@beanpool/engine';
-import { DECISION_DESCRIPTION_LIMIT, DECISION_TITLE_LIMIT, GROUP_KIND_CIRCLE, fitsTextLimit, formatHundredths, isHundredths, isSyntheticAccount, replaceLoneSurrogates, textTooLongMessage, word, wordsFor } from '@beanpool/core';
+import { DECISION_DESCRIPTION_LIMIT, DECISION_TITLE_LIMIT, GROUP_KIND_CIRCLE, fitsTextLimit, formatHundredths, isHundredths, isSyntheticAccount, personAccountSql, replaceLoneSurrogates, textTooLongMessage, word, wordsFor } from '@beanpool/core';
 import { isNameableAccount } from './engine/member-key.js';
 import { standingParts } from './engine/auto-moderation.js';
 import { BURST } from './engine/burst-cleanup.js';
@@ -113,6 +113,11 @@ import {
     closeGroupByVote,
     afterGroupVote,
 } from './state-engine.js';
+
+/** A members row `m` that is a person, by the one rule (core personAccountSql): never the system account, an escrow, a project
+ *  or a treasury. The removal votes' voters, jurors and the active count read it (walk of 25 Dec 2026, row 8). */
+const PEOPLE_M = personAccountSql('m.public_key', 'm.is_treasury');
+
 // A refusal with values in it, in English as a template literal wrote it, its sentence marked for the way out to find
 // again in the member's language (member-words.ts).
 const { t: tr, tn: trn } = wordsFor('en');
@@ -880,10 +885,9 @@ export function removalJuryPool(snapshotDate: string, exclude: ReadonlyArray<str
     const rows = db.prepare(`
         SELECT m.public_key FROM members m
         WHERE (m.status = 'active' OR ${pausedOnlyByOpenVoteSql('m')})
-          AND COALESCE(m.is_treasury, 0) = 0
+          AND ${PEOPLE_M}
           AND m.is_visitor = 0
-          AND m.public_key NOT IN ('SYSTEM', 'COMMONS_POOL')
-          AND m.public_key NOT LIKE 'escrow_%'
+          AND m.public_key != 'COMMONS_POOL'
           AND m.joined_at IS NOT NULL AND julianday(m.joined_at) <= julianday(@cutoff)
     `).all({ cutoff }) as Array<{ public_key: string }>;
     return rows.map(r => r.public_key).filter(k => !out.has(k)).sort((a, b) => (a < b ? -1 : a > b ? 1 : 0));
@@ -960,10 +964,9 @@ export function getActiveMembersCount30d(asOfTime?: number, joinedBefore?: strin
         SELECT COUNT(*) AS count FROM members m
         WHERE (m.status = 'active' OR ${pausedOnlyByOpenVoteSql('m')})
           AND m.public_key NOT IN (SELECT value FROM json_each(@notCounting))
-          AND COALESCE(m.is_treasury, 0) = 0
+          AND ${PEOPLE_M}
           AND m.is_visitor = 0
-          AND m.public_key NOT IN ('SYSTEM', 'COMMONS_POOL')
-          AND m.public_key NOT LIKE 'escrow_%'
+          AND m.public_key != 'COMMONS_POOL'
           AND (@joinedBefore IS NULL OR (m.joined_at IS NOT NULL AND julianday(m.joined_at) < julianday(@joinedBefore)))
           AND (
                 julianday(m.last_active_at) >= julianday(@cutoff)
@@ -3841,10 +3844,9 @@ function removalVoters(decision: Decision): string[] {
         SELECT m.public_key FROM members m
         WHERE (m.status = 'active' OR ${pausedOnlyByOpenVoteSql('m')})
           AND m.public_key NOT IN (SELECT value FROM json_each(@subjects))
-          AND COALESCE(m.is_treasury, 0) = 0
+          AND ${PEOPLE_M}
           AND m.is_visitor = 0
-          AND m.public_key NOT IN ('SYSTEM', 'COMMONS_POOL')
-          AND m.public_key NOT LIKE 'escrow_%'
+          AND m.public_key != 'COMMONS_POOL'
           AND m.joined_at IS NOT NULL AND julianday(m.joined_at) < julianday(@opensAt)
     `).all({ subjects: JSON.stringify(removalSubjects(decision)), opensAt: new Date(parseDbTime(decision.opensAt)).toISOString() }) as Array<{ public_key: string }>;
     return rows.map(r => r.public_key);

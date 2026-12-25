@@ -36,15 +36,17 @@ import { TOOL_DOCS_TABLE } from '../tools/schema';
 import { getCanonicalProfile, saveCanonicalProfile } from './canonical-profile';
 import { isPortableAvatarValue, resolveProfilePublishAvatar } from './avatar-value';
 import { clearPendingProfileChange, clearWaitingArchetype, clearWaitingRemoval, nameRefusedForGood, pendingNameRefused, pendingProfileChange, waitingArchetype, waitingRemoval } from './pending-profile-sync';
+import { bioAndContactToSend, columnsFromNode, contactColumns } from './own-profile-fields';
 import { adoptNewerRowIntoDevice, archetypeToSend, carryRowToNode, finishRemoval, healGuestMark, removalToSend } from './working-style';
 import { emitAppEvent, CONVERSATION_READ_LOCALLY_EVENT } from './app-events';
 import { HIDDEN_AUTHOR, postsViewRefusal, viewOf } from './posts-view';
 import { postsTheNodeNoLongerHas, type HeldListing } from './posts-replace';
 import { nearbyPrune, nearbyReconcile, type NearbyHeld } from './posts-nearby';
 import { readGroupInvitations, type BillView, type GroupInvitations } from '@beanpool/core';
+import { isOwnEmptyRequest } from '@beanpool/core';
 import { archetypeIsAfter, archetypeIsNewer, eventCopyColumn, mayChooseLongPolls, POLL_BALLOT_SEALED, POLL_NEXT_START_PATH, pollNextStartMs, reportKind, t, requestAfterOwnLine, requestAfterRead, freeTagsOf, listingFreeTags, postTagsOf, storedFreeTags, COUNTS_AS_UNREAD_SQL, countsAsUnreadSql, NOTIFY_WAITING_DAYS, type PinDays } from '@beanpool/core';
 import { dealAction } from './deal-rows';
-import { busyError, disputeRulingLine, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
+import { busyError, disputeRulingLine, isPersonAccount, personAccountSql, isBusyAnswer, isBusyStatus, refusalTextOf, retryAfterMs, waitBeforeRetry } from '@beanpool/core';
 import { hundredthsAsDecimalText, isHundredths, perItemOf, type TakeUpBody, type TakeUpEnterprise } from '@beanpool/core';
 import { photoFocusList, storedPhotoFocus } from '@beanpool/core';
 import { friendRemovalNoneThere } from '@beanpool/core';
@@ -2010,8 +2012,10 @@ export async function getConversations(myPubkey: string) {
     const verified = await dmVerified.read(previewIdentity?.publicKey ?? myPubkey);
 
     // A request for this member they haven't accepted is no chat of theirs: the node lists it under Requests, or nowhere
-    // once ignored or lapsed (sortRequestsOut). Its row is here for its card's preview and its own screen only.
-    return rows.filter(row => !isRequestFor(row.request, myPubkey)).map(row => {
+    // once ignored or lapsed (sortRequestsOut). Its row is here for its card's preview and its own screen only. Nor is a
+    // request of their own with no line in it, one they cancelled or never wrote in (core isOwnEmptyRequest).
+    return rows.filter(row => !isRequestFor(row.request, myPubkey)
+        && !isOwnEmptyRequest(row.request, myPubkey, row.lastId != null || row.timestamp != null)).map(row => {
         let displayMsg = row.lastMessage ? '[Message]' : 'Started conversation';
         // Whether BeanPool wrote the preview: a stand-in for a line it can't show, a deleted line's fixed text, a system
         // line (a trade's, the node's own: nonce 00000, type system or author SYSTEM). Only then is it translated where
@@ -2169,7 +2173,7 @@ export interface HeldConversation {
  * participant row and the request.
  */
 const HELD_CONVERSATIONS_SQL = `
-    SELECT c.id, c.name, c.post_id, c.type as convType, c.created_at as createdAt,
+    SELECT c.id, c.name, c.post_id, c.type as convType, c.created_at as createdAt, c.request as request,
            COALESCE(p.title, c.post_title) as postTitle, COALESCE(p.photos, c.post_photo) as postPhotos,
            (SELECT MAX(msg.timestamp) FROM messages msg WHERE msg.conversation_id = c.id) as timestamp,
            ${otherParticipantSql('callsign')} as otherCallsign,
@@ -2391,7 +2395,7 @@ export async function getLetInHere(myPubkey: string): Promise<LetInRead | null> 
 const HELD_MEMBERS_SQL = `
     SELECT public_key, callsign, avatar_url, joined_at FROM members
     WHERE public_key != ? AND (status IS NULL OR status != 'pruned')
-      AND public_key NOT LIKE 'escrow_%' AND public_key NOT LIKE 'project_%' AND public_key != 'SYSTEM'
+      AND ${personAccountSql('public_key', null)}
       AND instr(lower(IFNULL(callsign, '')), lower(?)) > 0
     ORDER BY callsign COLLATE NOCASE ASC LIMIT 20
 `;
@@ -2511,7 +2515,8 @@ export async function getHeldConversations(myPubkey: string, community: string):
     // unreadable: the rows' keys, as getConversations has them when its pins can't be read.
     const pins = await dmPins.peek(myPubkey, file);
     const verified = await dmVerified.read(myPubkey);
-    return rows.map((row) => {
+    // A request of the member's own with no line in it is no row, as in Talk's own list (getConversations).
+    return rows.filter((row) => !isOwnEmptyRequest(row.request, myPubkey, row.timestamp != null)).map((row) => {
         let postPhoto: string | null = null;
         if (row.postPhotos) {
             try {
@@ -3419,6 +3424,45 @@ export async function fetchNodeCallsign(anchorUrl: string, pubkey: string, priva
 }
 
 /**
+ * The member's own bio and contact, as the community open now holds them, into its row (utils/own-profile-fields.ts). The
+ * member directory the members sync reads carries neither (a contact is shown by its owner's choice, so it can't be in
+ * the one answer every member shares), so the row kept whatever this phone last wrote: a bio changed or emptied on the
+ * web stayed on the phone, and the editor showed it (walk 25 Dec, row F). Read signed by the member's own key, which the
+ * node shows their own contact. A field still waiting to be sent there stands (the member's own change, not yet taken).
+ * Nothing is written when the read fails, when the phone moved to another community meanwhile, when a local Save wrote
+ * either field while the read was out (its answer is older than that Save), or when the row already says the same.
+ * `community`: only while the phone is on it. Answers whether the row changed.
+ */
+export async function refreshOwnProfileFromNode(opts?: { community?: string }): Promise<boolean> {
+    try {
+        const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
+        const identity = await loadIdentity();
+        if (!anchorUrl || !identity?.publicKey) return false;
+        if (opts?.community !== undefined && plainOriginOf(opts.community) !== plainOriginOf(anchorUrl)) return false;
+        const writesBefore = ownBioContactWrites;
+        const res = await signedGet(`/api/profile/${identity.publicKey}`, { anchorUrl, deadlineMs: OWN_PROFILE_READ_MS });
+        if (!res.ok) return false;
+        const answer = await res.json().catch(() => null);
+        const waiting = await pendingProfileChange(anchorUrl, identity.publicKey);
+        const columns = columnsFromNode(answer, identity.publicKey, waiting);
+        if (!columns) return false;
+        if (!(await stillOnCommunity(anchorUrl))) return false;
+        const row = await getMemberProfile(identity.publicKey);
+        // No row for this key here yet: the members sync makes it, and the next read fills it.
+        if (!row?.callsign) return false;
+        const changed = (Object.keys(columns) as (keyof typeof columns)[]).some(k => (row[k] ?? '') !== columns[k]);
+        if (!changed || writesBefore !== ownBioContactWrites) return false;
+        await updateMemberProfile(identity.publicKey, { callsign: row.callsign, ...columns }, { fromNode: true });
+        return true;
+    } catch {
+        return false;
+    }
+}
+
+/** How long the read of the member's own profile may take: a sync's or a screen's, never holding either. */
+const OWN_PROFILE_READ_MS = 10_000;
+
+/**
  * Viewer-aware Trust Profile for another member: tier, track record, completion
  * rate, mutual connections, "invited by", and a safety recommendation band.
  * Signed (the server uses the verified signer as the viewer for mutuals).
@@ -3474,21 +3518,45 @@ export async function sendTransfer(from: string, to: string, amount_c: number, m
     return res;
 }
 
-export async function updateMemberProfile(pubkey: string, data: { callsign: string, avatar_url?: string | null, bio?: string, contact_value?: string, contact_visibility?: string, archetype?: string | null }) {
+/**
+ * Bumped by every local write of the member's own bio or contact (a Save, a publish's mirror): a read of the community's
+ * copy that began before one is older than it, and is not written (refreshOwnProfileFromNode).
+ */
+let ownBioContactWrites = 0;
+
+/**
+ * Writes a member's row on this community's copy. The bio and contact follow the one rule (utils/own-profile-fields.ts):
+ * a field left out (undefined) keeps what the row holds, and any value given is written, '' included, so a field the
+ * member emptied is empty here too. The old `COALESCE(excluded.bio, members.bio)` with `data.bio || null` turned an
+ * emptied bio into null and kept the old one, so a bio cleared and saved came back on the phone (walk 25 Dec, row F).
+ * `fromNode`: the values are the community's own (refreshOwnProfileFromNode), not a local write.
+ */
+export async function updateMemberProfile(pubkey: string, data: { callsign: string, avatar_url?: string | null, bio?: string, contact_value?: string, contact_visibility?: string, archetype?: string | null }, opts?: { fromNode?: true }) {
     const database = await getDb();
-    
+    const writesBio = data.bio !== undefined;
+    const writesContactValue = data.contact_value !== undefined;
+    const writesContactVisibility = data.contact_visibility !== undefined;
+    if (!opts?.fromNode && (writesBio || writesContactValue || writesContactVisibility)) ownBioContactWrites++;
+
     // UPSERT basically because they might not exist locally yet if they haven't synced their own genesis block
+    // The three CASE flags are the 8th, 9th and 10th `?` in the statement text, so they bind after the seven VALUES.
     await database.runAsync(`
         INSERT INTO members (public_key, callsign, avatar_url, bio, contact_value, contact_visibility, archetype)
         VALUES (?, ?, ?, ?, ?, ?, ?)
         ON CONFLICT(public_key) DO UPDATE SET
             callsign = excluded.callsign,
             avatar_url = COALESCE(excluded.avatar_url, members.avatar_url),
-            bio = COALESCE(excluded.bio, members.bio),
-            contact_value = COALESCE(excluded.contact_value, members.contact_value),
-            contact_visibility = COALESCE(excluded.contact_visibility, members.contact_visibility),
+            bio = CASE WHEN ? THEN excluded.bio ELSE members.bio END,
+            contact_value = CASE WHEN ? THEN excluded.contact_value ELSE members.contact_value END,
+            contact_visibility = CASE WHEN ? THEN excluded.contact_visibility ELSE members.contact_visibility END,
             archetype = COALESCE(excluded.archetype, members.archetype)
-    `, [pubkey, data.callsign, data.avatar_url || null, data.bio || null, data.contact_value || null, data.contact_visibility || null, data.archetype !== undefined ? data.archetype : null]);
+    `, [
+        pubkey, data.callsign, data.avatar_url || null,
+        // `?? null`, never `|| null`: an emptied field binds '' and is written empty.
+        data.bio ?? null, data.contact_value ?? null, data.contact_visibility ?? null,
+        data.archetype !== undefined ? data.archetype : null,
+        writesBio ? 1 : 0, writesContactValue ? 1 : 0, writesContactVisibility ? 1 : 0,
+    ]);
 
     // Mirror the user's OWN profile into the canonical (node-independent) store
     // so it can be re-published to any other node they join. Guarded to the
@@ -6029,6 +6097,9 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
     let ownSyncedArchetype: string | null = null;
     let ownRowAheadOfNode: string | null = null;
     let selfMemberFound = false;
+    // The community names the member's own profile as changed since this copy last read it: its bio and contact, which
+    // the directory doesn't carry, are read after the commit (refreshOwnProfileFromNode).
+    let ownProfileStampMoved = false;
     // Friends this phone added off-grid that the community's list still lacks: sent again after the commit.
     let friendAddsToResend: string[] = [];
 
@@ -6118,10 +6189,11 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
             const archetypeNullClears = m.archetype === null && pk !== selfPubkey;
             if (pk === selfPubkey) {
                 selfMemberFound = true;
-                const localRow = await txn.getFirstAsync<{ archetype?: string | null }>(
-                    'SELECT archetype FROM members WHERE public_key = ?',
+                const localRow = await txn.getFirstAsync<{ archetype?: string | null; profile_updated_at?: string | null }>(
+                    'SELECT archetype, profile_updated_at FROM members WHERE public_key = ?',
                     [pk]
                 );
+                if (profileUpdatedAt && profileUpdatedAt !== (localRow?.profile_updated_at ?? null)) ownProfileStampMoved = true;
                 // Remove my working style: while this community is still to be told, the result it holds, and any the phone's
                 // row still holds, are ones the member took off. Neither comes back through this sync (not into the row, the
                 // device copy, the other communities, nor the node). One taken after the removal is a retake: it stands.
@@ -6353,6 +6425,9 @@ export async function applyDelta(delta: any, expectedDbName?: string, generation
     }
     if (selfMemberFound && anchorUrl && selfPubkey) {
         await healGuestMark(anchorUrl, selfPubkey).catch(e => console.warn('[DB] Failed to heal a guest mark:', e));
+    }
+    if (ownProfileStampMoved && anchorUrl) {
+        await refreshOwnProfileFromNode({ community: anchorUrl });
     }
     if (ownRowAheadOfNode && anchorUrl && selfPubkey) {
         await carryRowToNode(selfPubkey, ownRowAheadOfNode, anchorUrl).catch(e => console.warn('[DB] Failed to keep a row the node is behind:', e));
@@ -10104,9 +10179,10 @@ export async function pushProfileToServer(opts?: { community?: string }): Promis
         ? pending?.callsign
         : pending?.callsign || (pending?.refusedCallsign !== undefined ? undefined : profile?.callsign || identity.callsign);
     // Profile S2-W: bio and contact belong to this community alone; no fallback to phone-wide canonical across communities.
-    const bio = copyOnly ? '' : profile?.bio ?? '';
-    const contactValue = copyOnly ? null : profile?.contact_value ?? null;
-    const contactVisibility = copyOnly ? undefined : profile?.contact_visibility ?? undefined;
+    // Only what the member saved here and the community has not taken yet (utils/own-profile-fields.ts): never the row's,
+    // which may be older than the community's own (a bio changed on the web), and which sent the old words back over the
+    // new after any offline Save (walk 25 Dec, row F). An emptied one goes as emptied: '' and null clear it there.
+    const { bio, contact } = bioAndContactToSend(pending);
     // What waits for this community, or a device copy newer than its row: never its own row sent back, and never to a
     // community that doesn't say this key is a member (utils/working-style.ts). A copy sends none.
     const publicArchetype = copyOnly ? null : await archetypeToSend(anchorUrl, identity, profile?.archetype);
@@ -10116,7 +10192,7 @@ export async function pushProfileToServer(opts?: { community?: string }): Promis
     // dropped a quiz result on the floor for anyone who hadn't uploaded a photo — and cleared
     // the pending flag on the way out, so it never retried. Only give up when there is
     // genuinely nothing anywhere to publish. A new name waiting here is something to publish.
-    if (!avatar && !bio && !contactValue && !publicArchetype && !pending?.callsign) {
+    if (!avatar && bio === undefined && contact === undefined && !publicArchetype && !pending?.callsign) {
         // Safe to drop this community's change here, parked value and all, and the only place it
         // is dropped unsent: `avatar` being null means the rule found nothing publishable, so
         // anything still parked is a value that is not portable and can never be published — a
@@ -10136,8 +10212,9 @@ export async function pushProfileToServer(opts?: { community?: string }): Promis
     };
     if (callsign !== undefined) payloadObj.callsign = callsign;
     if (avatar) payloadObj.avatar = avatar;
-    if (bio) payloadObj.bio = bio;
-    if (contactValue) payloadObj.contact = { value: contactValue, visibility: contactVisibility ?? 'community' };
+    // A bio or contact the member emptied is the one exception to ADDITIVE ONLY: emptying it is what they saved.
+    if (bio !== undefined) payloadObj.bio = bio;
+    if (contact !== undefined) payloadObj.contact = contact;
     if (publicArchetype) payloadObj.archetype = publicArchetype;
     const bodyString = JSON.stringify(payloadObj);
     const headers = await buildSignedHeaders('POST', `${anchorUrl}/api/profile/update`, bodyString, identity.privateKey, identity.publicKey);
@@ -10186,6 +10263,8 @@ export async function pushProfileToServer(opts?: { community?: string }): Promis
         // The local mirror writes the copy open now (getDb): after a switch while the update was out, that is another
         // community's, and this one's profile stays out of it. This community's next members sync brings it home.
         if (!(await stillOnCommunity(anchorUrl))) return true;
+        // The bio and contact just published, emptied ones too, and nothing of either that was not sent.
+        const sentColumns = { ...(bio !== undefined ? { bio } : {}), ...contactColumns(contact) };
         // Mirror what was just published into THIS node's local DB when it was
         // missing, so local reads and the marketplace pre-check see it at once. A copied photo goes in over the one the row
         // holds (a node's own URL for the photo that was here): it is the member's new photo here.
@@ -10194,18 +10273,16 @@ export async function pushProfileToServer(opts?: { community?: string }): Promis
                 await updateMemberProfile(identity.publicKey, {
                     callsign: rowCallsign ?? profile?.callsign ?? identity.callsign,
                     avatar_url: avatar || undefined,
-                    bio: bio || undefined,
-                    contact_value: contactValue || undefined,
-                    contact_visibility: contactVisibility,
+                    ...sentColumns,
                     archetype: publicArchetype || undefined,
                 });
             } catch { /* local mirror is best-effort */ }
-        } else if (rowCallsign !== undefined && rowCallsign !== profile?.callsign) {
-            // A name it has just taken (the one waiting here) goes into the row as well, and only the name: until the
-            // next members sync the row still holds the old one, which the screens show and a later retry here falls
-            // back on (#2461 review). With none sent, the name it holds replaces a refused one there.
+        } else if ((rowCallsign !== undefined && rowCallsign !== profile?.callsign) || Object.keys(sentColumns).length > 0) {
+            // A name it has just taken (the one waiting here) goes into the row as well, and the bio and contact it took:
+            // until the next members sync the row still holds the old name, which the screens show and a later retry
+            // here falls back on (#2461 review). With none sent, the name it holds replaces a refused one there.
             try {
-                await updateMemberProfile(identity.publicKey, { callsign: rowCallsign });
+                await updateMemberProfile(identity.publicKey, { callsign: rowCallsign ?? profile?.callsign ?? identity.callsign, ...sentColumns });
             } catch { /* local mirror is best-effort */ }
         }
         return true;
@@ -12138,7 +12215,7 @@ export async function getDatabaseStats() {
     try {
         // The people the node counts (its memberCount, sweep A8): never the system account, an escrow or a project wallet.
         const membersRow = await database.getFirstAsync<{ count: number }>(
-            "SELECT COUNT(*) as count FROM members WHERE public_key != 'SYSTEM' AND public_key NOT LIKE 'escrow_%' AND public_key NOT LIKE 'project_%'"
+            `SELECT COUNT(*) as count FROM members WHERE ${personAccountSql('public_key', null)}`
         );
         membersCount = membersRow?.count || 0;
     } catch (e) {}
@@ -13016,7 +13093,7 @@ export async function postEnterpriseChatMessage(treasury: string, text: string, 
  * treasury accounts), without the system account. Falls back to the phone's copy when offline.
  */
 export async function getInvitablePeople(options?: { membersOnDemand?: boolean }): Promise<{ publicKey: string; callsign: string; avatarUrl: string | null }[]> {
-    const notPeople = (pk: string) => pk === 'SYSTEM' || pk.startsWith('escrow_');
+    const notPeople = (pk: string) => !isPersonAccount(pk);
     // On a community that says `membersOnDemand` the whole list is never read (15 MB at 30k members): the cards held,
     // and the sheet's search asks the node (DESIGN-global-members-by-area §2.3).
     if (options?.membersOnDemand) {

@@ -3,7 +3,8 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { ProjectsPage } from './ProjectsPage';
 import type { BeanPoolIdentity } from '../lib/identity';
-import { getTreasuries, getDecisions, getCommonsBalance, getGroups, createEnterprise, getMaxProjectExpiryDays } from '../lib/api';
+import { getTreasuries, getDecisions, getCommonsBalance, getGroups, createEnterprise, getMaxProjectExpiryDays, getYourGroups } from '../lib/api';
+import { noAnswerError } from '../lib/no-answer';
 
 vi.mock('../lib/avatar', () => ({
     resolveAvatarUrl: vi.fn((url) => url),
@@ -584,5 +585,57 @@ describe("the project form's goal and deadline: the phone's rule, a day on the m
         const { deadline } = await openProjectForm();
         await act(async () => { await Promise.resolve(); });
         expect(deadline.max).toBe('2027-12-23');
+    });
+});
+
+// Owed web walk, 25 Dec 2026 (Also seen 9, 10, 11): right after "Start the project 🌱" Yours said "Nothing of yours yet" for
+// as long as the walker waited (Yours is its own read, and only the list was read again); a create whose request failed
+// showed its line at the form's top, out of sight at 320 px; and the browser's "Choose File · No file chosen" stood above a
+// logo already chosen.
+describe('starting a project: Yours at once, a failure said where the button is, no file box over a chosen logo', () => {
+    const openAndFill = async () => {
+        render(<ProjectsPage identity={mockIdentity} />);
+        await waitFor(() => expect(getTreasuries).toHaveBeenCalled());
+        fireEvent.click(screen.getByRole('button', { name: /Start something/i }));
+        fireEvent.click(within(screen.getByRole('dialog', { name: /Start something/i })).getByRole('button', { name: /^Project/i }));
+        const modal = screen.getByRole('dialog', { name: /Start a project/i });
+        fireEvent.change(within(modal).getByPlaceholderText(/e\.g\. Community Tool Shed/i), { target: { value: 'Local Garden' } });
+        fireEvent.change(within(modal).getByPlaceholderText(/State clearly what this enterprise exists to do/i), { target: { value: 'Grow food together' } });
+        fireEvent.change(within(modal).getByPlaceholderText(/e\.g\. 500/i), { target: { value: '100' } });
+        return modal;
+    };
+
+    it('the logo box: shown with none chosen, gone once one is, back after Remove photo', async () => {
+        const modal = await openAndFill();
+        const box = modal.querySelector('#propose-logo') as HTMLInputElement;
+        expect(box.hidden).toBe(false);
+        fireEvent.click(within(modal).getByRole('button', { name: /Select Green Bean avatar/i }));
+        expect(box.hidden).toBe(true);
+        fireEvent.click(within(modal).getByRole('button', { name: 'Remove photo' }));
+        expect(box.hidden).toBe(false);
+    });
+
+    it('a create the community took: Yours is read again with the list', async () => {
+        const modal = await openAndFill();
+        fireEvent.click(within(modal).getByRole('button', { name: /Select Green Bean avatar/i }));
+        const yoursBefore = vi.mocked(getYourGroups).mock.calls.length;
+        const listBefore = vi.mocked(getTreasuries).mock.calls.length;
+        await act(async () => { fireEvent.click(within(modal).getByRole('button', { name: /Start the project 🌱/i })); });
+        await waitFor(() => expect(vi.mocked(getTreasuries).mock.calls.length).toBeGreaterThan(listBefore));
+        expect(vi.mocked(getYourGroups).mock.calls.length).toBeGreaterThan(yoursBefore);
+    });
+
+    it('a create whose request failed: one plain line, right above the button, and the form stays', async () => {
+        vi.mocked(createEnterprise).mockRejectedValueOnce(noAnswerError());
+        const modal = await openAndFill();
+        fireEvent.click(within(modal).getByRole('button', { name: /Select Green Bean avatar/i }));
+        const start = within(modal).getByRole('button', { name: /Start the project 🌱/i });
+        await act(async () => { fireEvent.click(start); });
+        const line = await within(modal).findByRole('alert');
+        expect(line).toHaveTextContent("Couldn't reach your community. Check your connection and try again.");
+        expect(line.textContent).not.toMatch(/Failed to fetch/);
+        // Right above the button row, not at the form's top.
+        expect(line.nextElementSibling?.contains(start)).toBe(true);
+        expect(screen.getByRole('dialog', { name: /Start a project/i })).toBeInTheDocument();
     });
 });

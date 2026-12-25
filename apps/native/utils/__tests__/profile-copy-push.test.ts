@@ -5,7 +5,8 @@
  * time the phone is on that community: pillar-sync's retry, which is db.ts pushProfileToServer. The real publisher is driven here
  * with a mocked SQLite and a recorded fetch. What the member ticked is all that goes: not the bio, not the contact, not the
  * working style the community's own row happens to hold, and no name when only the photo was ticked. An ordinary change waiting
- * for a community (an offline Save) still carries the row's bio and contact, as it always did.
+ * for a community (an offline Save) carries the bio and contact the member saved, kept in that change, and never the row's own
+ * copy of them (walk 25 Dec 2026, row F: the row may be older than the community's, and sending it put the old words back).
  */
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 
@@ -131,8 +132,9 @@ describe('what a waiting copy publishes', () => {
         expect(await pendingProfileChange(HERE, SELF_PK)).toBeNull();
         const upsert = h.runAsync.mock.calls.find(([sql]) => /INSERT INTO members/.test(String(sql)));
         expect(upsert).toBeTruthy();
-        // callsign, avatar_url, bio, contact_value, contact_visibility, archetype: the row's own bio, contact and style are left as they are.
-        expect(upsert![1]).toEqual([SELF_PK, 'Rosa', PHOTO, null, null, null, null]);
+        // callsign, avatar_url, bio, contact_value, contact_visibility, archetype, then the three "write it" flags for the bio and
+        // contact columns: all 0, so the row's own bio, contact and style are left as they are.
+        expect(upsert![1]).toEqual([SELF_PK, 'Rosa', PHOTO, null, null, null, null, 0, 0, 0]);
     });
 
     it('keeps the copy waiting when the community did not take it, and still sends nothing more on the next try', async () => {
@@ -173,33 +175,45 @@ describe('what a waiting copy publishes', () => {
     });
 });
 
-describe('a change that is more than a copy still publishes the row', () => {
-    it('an offline Save waiting for the community carries the row\'s bio, contact and working style, as before', async () => {
-        await keepPendingProfileChange(HERE, SELF_PK, { callsign: 'Rosa Second' });
+// Before walk 25 Dec 2026 (row F) these three said an ordinary change "carries the row's bio, contact and working style": that
+// was the bug. The row's bio and contact may be older than the community's (changed on the web), and any offline Save sent them
+// back over the new. Now a change carries the bio and contact the member saved, kept in the change, and the row's never.
+describe('a change that is more than a copy publishes what the member changed', () => {
+    it('an offline Save waiting for the community carries its own bio and contact and the working style, never the row\'s copy', async () => {
+        await keepPendingProfileChange(HERE, SELF_PK, { callsign: 'Rosa Second', bio: 'Saved offline', contact: { value: 'new@example.test', visibility: 'community' } });
 
         await pushProfileToServer({ community: HERE });
 
-        expect(sent[0].body).toMatchObject({
-            publicKey: SELF_PK, callsign: 'Rosa Second', bio: 'Grows beans on the corner',
-            contact: { value: 'rosa@example.test', visibility: 'friends' }, archetype: 'quiz-result',
+        expect(sent[0].body).toEqual({
+            publicKey: SELF_PK, callsign: 'Rosa Second', bio: 'Saved offline',
+            contact: { value: 'new@example.test', visibility: 'community' }, archetype: 'quiz-result',
         });
     });
 
-    it('a copy asked for on top of a change already waiting does not strip that change of its bio and contact', async () => {
+    it('an offline rename alone sends the name, and none of the row\'s bio or contact', async () => {
         await keepPendingProfileChange(HERE, SELF_PK, { callsign: 'Rosa Second' });
-        await copyArrived({ avatar: PHOTO });
 
         await pushProfileToServer({ community: HERE });
 
-        expect(sent[0].body).toMatchObject({ callsign: 'Rosa Second', avatar: PHOTO, bio: 'Grows beans on the corner' });
+        expect(sent[0].body).toEqual({ publicKey: SELF_PK, callsign: 'Rosa Second', archetype: 'quiz-result' });
     });
 
-    it('an ordinary change kept after a copy takes the whole row with it, as an ordinary change does', async () => {
+    it('a copy asked for on top of a change already waiting does not strip that change of its bio and contact', async () => {
+        await keepPendingProfileChange(HERE, SELF_PK, { callsign: 'Rosa Second', bio: 'Saved offline', contact: null });
         await copyArrived({ avatar: PHOTO });
-        await keepPendingProfileChange(HERE, SELF_PK, { callsign: 'Rosa Second' });
 
         await pushProfileToServer({ community: HERE });
 
-        expect(sent[0].body).toMatchObject({ callsign: 'Rosa Second', avatar: PHOTO, bio: 'Grows beans on the corner' });
+        expect(sent[0].body).toMatchObject({ callsign: 'Rosa Second', avatar: PHOTO, bio: 'Saved offline', contact: null });
+    });
+
+    it('an ordinary change kept after a copy takes its own bio with it, and never the row\'s', async () => {
+        await copyArrived({ avatar: PHOTO });
+        await keepPendingProfileChange(HERE, SELF_PK, { callsign: 'Rosa Second', bio: '' });
+
+        await pushProfileToServer({ community: HERE });
+
+        expect(sent[0].body).toMatchObject({ callsign: 'Rosa Second', avatar: PHOTO, bio: '' });
+        expect('contact' in sent[0].body).toBe(false);
     });
 });

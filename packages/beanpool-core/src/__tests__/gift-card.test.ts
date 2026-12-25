@@ -151,13 +151,21 @@ describe('the words name people first, then the community (the node\'s own rule)
     it('every sentence has its machine draft in each of the 24 languages (labelled, unreviewed)', () => {
         const keys = [
             ...Object.values(GIFT_WORDS),
-            '{name} gave you {n} Beans of credit', '{name} and {other} gave you {n} Beans of credit',
+            // Each counts its Beans ("1 Bean", walk of 25 Dec 2026): one plural key per sentence, and for three names or more a
+            // second sentence for one Bean beside the one for Beans.
+            '{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit',
+            '{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit',
             '{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit',
-            'Your {n} Beans from {name} are waiting', 'Your {n} Beans from {name} and {other} are waiting',
+            '{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit',
+            'Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting',
+            'Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting',
             'Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting',
-            'Your {n} Beans from {name} are yours to use.', 'Your {n} Beans from {name} and {other} are yours to use.',
+            'Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting',
+            'Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.',
+            'Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.',
             'Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.',
-            "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.",
+            'Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.',
+            "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.",
             'Thank you, {me}', 'Not sure? Ask {name} ›',
             '{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.',
             'Reminded {n} person on {date}. You can remind again from {next}.|Reminded {n} people on {date}. You can remind again from {next}.',

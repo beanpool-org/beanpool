@@ -2862,22 +2862,45 @@
   "See my Offer": "Xem lời đề nghị của tôi",
   "Add one photo: you, your garden, your tools, anything that shows it.": "Thêm một ảnh: bạn, khu vườn, dụng cụ của bạn, bất cứ thứ gì cho thấy điều đó.",
   "Remind them": "Nhắc họ",
-  "{name} gave you {n} Beans of credit": "{name} đã cấp cho bạn {n} đậu tín dụng",
-  "{name} and {other} gave you {n} Beans of credit": "{name} và {other} đã cấp cho bạn {n} đậu tín dụng",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name} đã cấp cho bạn {n} đậu tín dụng"
+  },
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name} và {other} đã cấp cho bạn {n} đậu tín dụng"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
     "other": "{name} và {n} người khác đã cấp cho bạn {beans} đậu tín dụng"
   },
-  "Your {n} Beans from {name} are waiting": "{n} đậu của bạn từ {name} đang chờ",
-  "Your {n} Beans from {name} and {other} are waiting": "{n} đậu của bạn từ {name} và {other} đang chờ",
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
+    "other": "{name} và {n} người khác đã cấp cho bạn {beans} đậu tín dụng"
+  },
+  "Your {n} Bean from {name} is waiting|Your {n} Beans from {name} are waiting": {
+    "other": "{n} đậu của bạn từ {name} đang chờ"
+  },
+  "Your {n} Bean from {name} and {other} is waiting|Your {n} Beans from {name} and {other} are waiting": {
+    "other": "{n} đậu của bạn từ {name} và {other} đang chờ"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting|Your {beans} Beans from {name} and {n} others are waiting": {
     "other": "{beans} đậu của bạn từ {name} và {n} người khác đang chờ"
   },
-  "Your {n} Beans from {name} are yours to use.": "{n} đậu của bạn từ {name} giờ bạn dùng được rồi.",
-  "Your {n} Beans from {name} and {other} are yours to use.": "{n} đậu của bạn từ {name} và {other} giờ bạn dùng được rồi.",
+  "Your {beans} Bean from {name} and {n} other is waiting|Your {beans} Bean from {name} and {n} others is waiting": {
+    "other": "{beans} đậu của bạn từ {name} và {n} người khác đang chờ"
+  },
+  "Your {n} Bean from {name} is yours to use.|Your {n} Beans from {name} are yours to use.": {
+    "other": "{n} đậu của bạn từ {name} giờ bạn dùng được rồi."
+  },
+  "Your {n} Bean from {name} and {other} is yours to use.|Your {n} Beans from {name} and {other} are yours to use.": {
+    "other": "{n} đậu của bạn từ {name} và {other} giờ bạn dùng được rồi."
+  },
   "Your {beans} Beans from {name} and {n} other are yours to use.|Your {beans} Beans from {name} and {n} others are yours to use.": {
     "other": "{beans} đậu của bạn từ {name} và {n} người khác giờ bạn dùng được rồi."
   },
-  "Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": "Lời đề nghị của bạn đã bị gỡ, nên {n} đậu của bạn lại đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó.",
+  "Your {beans} Bean from {name} and {n} other is yours to use.|Your {beans} Bean from {name} and {n} others is yours to use.": {
+    "other": "{beans} đậu của bạn từ {name} và {n} người khác giờ bạn dùng được rồi."
+  },
+  "Your offer was taken down, so your {n} Bean is waiting again. Share one thing you could offer, and it's yours to use.|Your offer was taken down, so your {n} Beans are waiting again. Share one thing you could offer, and they're yours to use.": {
+    "other": "Lời đề nghị của bạn đã bị gỡ, nên {n} đậu của bạn lại đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
+  },
   "Thank you, {me}": "Cảm ơn bạn, {me}",
   "Not sure? Ask {name} ›": "Chưa chắc? Hỏi {name} ›",
   "{n} person has Beans waiting on a first Offer.|{n} people have Beans waiting on a first Offer.": {
@@ -2896,9 +2919,16 @@
   "Spending paused: {open} of your {line} credit line is open, and you owe {owed}.": "Tạm dừng chi tiêu: {open} trong hạn mức tín dụng {line} của bạn đang mở, và bạn nợ {owed}.",
   "You have given as much as you have received. {open} of your {line} credit line is open.": "Bạn đã cho đi bằng số bạn đã nhận. {open} trong hạn mức tín dụng {line} của bạn đang mở.",
   "You have no live Offer: {open} of your {line} is open.": "Bạn chưa có lời đề nghị nào đang đăng: {open} trong {line} của bạn đang mở.",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "{n} đậu của bạn từ {name} đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó.",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "{n} đậu của bạn từ {name} và {other} đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó.",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{n} đậu của bạn từ {name} đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{n} đậu của bạn từ {name} và {other} đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "{beans} đậu của bạn từ {name} và {n} người khác đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "{beans} đậu của bạn từ {name} và {n} người khác đang chờ. Hãy chia sẻ một điều bạn có thể đề nghị, và bạn sẽ được dùng số đậu đó."
   },
   "Share one thing you could offer first. Then ask for anything.": "Hãy chia sẻ trước một điều bạn có thể đề nghị. Sau đó hãy xin bất cứ thứ gì.",

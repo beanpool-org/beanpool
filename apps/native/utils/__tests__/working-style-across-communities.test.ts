@@ -157,6 +157,12 @@ async function openCommunity(url: string) {
     await getDb();
 }
 
+/**
+ * A bio an offline Save keeps waiting for `community`, so a publish there has something to carry beside the working style:
+ * the row's own bio is never sent (walk 25 Dec 2026, row F), only one kept in the change.
+ */
+const bioWaitsAt = (community: string, bio: string) => keepPendingProfileChange(community, ME, { bio });
+
 /** A member of both, each community's copy holding their row as the node gave it. */
 async function memberOfBoth() {
     await addSavedNode(A);
@@ -249,7 +255,8 @@ describe('a quiz taken in one community reaches the others at their own next syn
         await memberOfBoth();
         await openCommunity(B);
         await updateMemberProfile(ME, { callsign: 'Marty', bio: 'Written offline in B' });
-        await keepPendingProfileChange(B, ME, {});
+        // The bio waits in B's change, as an offline Save keeps it: the row's copy is never sent (walk 25 Dec, row F).
+        await keepPendingProfileChange(B, ME, { bio: 'Written offline in B' });
         await openCommunity(A);
         const taken = quiz('2026-11-03');
         await keepQuizResult(taken, ME, A);
@@ -327,10 +334,13 @@ describe('a Save or a catch-up carries only a newer device copy', () => {
         await updateMemberProfile(ME, { callsign: 'Marty', bio: 'x', archetype: publicOf(quiz('2026-11-02', 'guardian')) });
 
         await saveCanonicalProfile({ archetype: JSON.stringify(quiz('2026-11-01', 'spark')) });
+        await bioWaitsAt(A, 'x');
         await pushProfileToServer();
         await saveCanonicalProfile({ archetype: JSON.stringify(quiz('2026-11-02', 'spark')) });
+        await bioWaitsAt(A, 'x');
         await pushProfileToServer();
         await saveCanonicalProfile({ archetype: null });
+        await bioWaitsAt(A, 'x');
         await pushProfileToServer();
 
         expect(sentTo(A)).toHaveLength(3);
@@ -341,6 +351,7 @@ describe('a Save or a catch-up carries only a newer device copy', () => {
     it('a row still stamped to the millisecond is not sent back: that stamp is never published again', async () => {
         await memberOfBoth();
         await updateMemberProfile(ME, { callsign: 'Marty', bio: 'x', archetype: JSON.stringify({ primary: 'sage', secondary: 'weaver', mode: 'quick', updatedAt: '2026-10-01T01:02:03.456Z' }) });
+        await bioWaitsAt(A, 'x');
         await pushProfileToServer();
         expect(sentTo(A)[0]).not.toHaveProperty('archetype');
     });
@@ -348,6 +359,7 @@ describe('a Save or a catch-up carries only a newer device copy', () => {
     it('a member who never took the quiz publishes nothing of it, and no community is asked', async () => {
         await memberOfBoth();
         await updateMemberProfile(ME, { callsign: 'Marty', bio: 'x' });
+        await bioWaitsAt(A, 'x');
         await pushProfileToServer();
         expect(sentTo(A)[0]).not.toHaveProperty('archetype');
         expect(nodeAt(A).probes).toBe(0);
@@ -453,6 +465,7 @@ describe('nothing goes to a community the member isn\'t in', () => {
         await memberOfBoth();
         await saveCanonicalProfile({ archetype: JSON.stringify(quiz('2026-11-03')) });
         await updateMemberProfile(ME, { callsign: 'Marty', bio: 'x' });
+        await bioWaitsAt(A, 'x');
         nodeAt(A).member = 'no';
         await pushProfileToServer();
         expect(sentTo(A)[0]).not.toHaveProperty('archetype');
@@ -603,6 +616,7 @@ describe('a result carried from another community\'s row is no retake: on a tie 
         await adoptedFromA(sameDayThere);
         await openCommunity(B);
         await updateMemberProfile(ME, { callsign: 'Marty', bio: 'Saved at B' });
+        await bioWaitsAt(B, 'Saved at B');
         await pushProfileToServer();
         expect(sentTo(B)).toHaveLength(1);
         expect(sentTo(B)[0]).not.toHaveProperty('archetype');
@@ -697,6 +711,7 @@ describe('never over a newer result the community already holds', () => {
         await updateMemberProfile(ME, { callsign: 'Marty', bio: 'x', archetype: publicOf(quiz('2026-11-01', 'guardian')) });
         await saveCanonicalProfile({ archetype: JSON.stringify(quiz('2026-11-02', 'sage')) });
         nodeAt(A).held.archetype = publicOf(quiz('2026-11-03', 'spark'));
+        await bioWaitsAt(A, 'x');
         await pushProfileToServer();
         expect(sentTo(A)[0]).not.toHaveProperty('archetype');
         expect(nodeAt(A).held.archetype).toBe(publicOf(quiz('2026-11-03', 'spark')));

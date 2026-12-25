@@ -1313,9 +1313,16 @@
   },
   "An edit can take a photo off this page, never add one.": "编辑只能从此页面撤下照片，不能添加。",
   "This page’s photos changed. Open it again.": "此页面的照片已更改。请重新打开。",
-  "Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": "来自 {name} 的 {n} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。",
-  "Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": "来自 {name} 和 {other} 的 {n} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。",
+  "Your {n} Bean from {name} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "来自 {name} 的 {n} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
+  },
+  "Your {n} Bean from {name} and {other} is waiting. Share one thing you could offer, and it's yours to use.|Your {n} Beans from {name} and {other} are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "来自 {name} 和 {other} 的 {n} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
+  },
   "Your {beans} Beans from {name} and {n} other are waiting. Share one thing you could offer, and they're yours to use.|Your {beans} Beans from {name} and {n} others are waiting. Share one thing you could offer, and they're yours to use.": {
+    "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
+  },
+  "Your {beans} Bean from {name} and {n} other is waiting. Share one thing you could offer, and it's yours to use.|Your {beans} Bean from {name} and {n} others is waiting. Share one thing you could offer, and it's yours to use.": {
     "other": "来自 {name} 和另外 {n} 人的 {beans} 豆子正在等你。分享一件你可以提供的事，它们就归你使用。"
   },
   "Share one thing you could offer first. Then ask for anything.": "先分享一件你可以提供的事。然后想要什么都可以请求。",
@@ -1324,11 +1331,18 @@
   "{name}'s credit line opens while it has an Offer up. Post one for {name}, and {n} Beans of it are ready to use.": "{name} 的信用额度在它有一项提供在发布时是开启的。为 {name} 发布一项，其中 {n} 豆子就可以使用。",
   "What's one thing you could offer your community? Share one, and they're yours to use.": "你可以为社区提供哪一件事？分享一件，它们就归你使用。",
   "They're yours to use.": "它们归你使用了。",
-  "{name} gave you {n} Beans of credit": "{name} 给了你 {n} 豆子的信用",
+  "{name} gave you {n} Bean of credit|{name} gave you {n} Beans of credit": {
+    "other": "{name} 给了你 {n} 豆子的信用"
+  },
   "{name} just shared their first offer": "{name} 刚刚分享了第一个提供",
   "“{title}”. Take a look.": "“{title}”。去看看吧。",
-  "{name} and {other} gave you {n} Beans of credit": "{name} 和 {other} 给了你 {n} 豆子的信用额度",
+  "{name} and {other} gave you {n} Bean of credit|{name} and {other} gave you {n} Beans of credit": {
+    "other": "{name} 和 {other} 给了你 {n} 豆子的信用额度"
+  },
   "{name} and {n} other gave you {beans} Beans of credit|{name} and {n} others gave you {beans} Beans of credit": {
+    "other": "{name} 和另外 {n} 人给了你 {beans} 豆子的信用额度"
+  },
+  "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "other": "{name} 和另外 {n} 人给了你 {beans} 豆子的信用额度"
   }
 }

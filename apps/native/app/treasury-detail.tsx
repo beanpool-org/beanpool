@@ -632,8 +632,10 @@ export default function TreasuryDetailScreen() {
         setPledgeNotThere(false);
         const from: string | null = identity?.publicKey ?? null;
         const to = treasuryKey;
-        // The rows the copy held at the press (none of them is this pledge), read beside the pledge, the rows this screen
-        // was handed before (an earlier pledge's answer, its txId: the copy never holds it), and the press's time.
+        // The rows the copy held at the press (none of them is this pledge), read beside the pledge, the rows the app was
+        // handed before (an earlier pledge's answer, its txId, which the copy holds only once the Wallet reads again: kept
+        // for the app, not this screen, so a project opened again still knows it; review of #3476, treasury-detail.tsx:649),
+        // and the press's time.
         const seenBefore = from ? sentTransactionIds(from).catch(() => [] as string[]) : Promise.resolve([] as string[]);
         const readBefore = pledgeHold.seenNow();
         const pressedAt = Date.now();

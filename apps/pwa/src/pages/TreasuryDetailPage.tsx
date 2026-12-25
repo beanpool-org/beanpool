@@ -5,7 +5,7 @@ import {
     treasuryPostOffer, treasuryPostNeed, treasuryPledge,
     deleteCrowdfundProject,
     pauseEnterprise, resumeEnterprise, initiateWindUp, cancelWindUp, finaliseWindUp,
-    getEnterpriseLedger, type EnterpriseLedgerResponse,
+    getEnterpriseLedger, type EnterpriseLedgerResponse, getTransactions,
     requestToJoinEnterprise, approveKeeperRequest, declineKeeperRequest,
     proposeEnterpriseSuccession, voteEnterpriseSuccession,
     removeEnterpriseKeeper, objectToKeeperChange, stepDownAsKeeper,
@@ -25,13 +25,16 @@ import { type BeanPoolIdentity } from '../lib/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { blankedWithAccount } from '../lib/chat-tombstone';
 import { chatLineWords } from '../lib/chat-line-words';
-import { paymentFailedWords } from '../lib/lost-answer';
+import { paymentFailedWords, writeAnswerLost } from '../lib/lost-answer';
+import { usePaymentHold } from '../lib/payment-hold';
+import { PaymentHeld } from '../components/PaymentHeld';
 import { MARKETPLACE_CATEGORIES } from '../lib/marketplace';
 import { pledgeClosedLine, pledgeReturnLine } from '../lib/enterprise-pledge';
 import {
     deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, isSampleId, keeperWords, parseHundredths, t, tn, word, amountRefusalWords, ANY_DECIMALS,
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
+    HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { ReportModal } from '../components/ReportModal';
@@ -275,6 +278,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     // Operator Action States
     const [sweepAmount, setSweepAmount] = useState('');
     const [sweeping, setSweeping] = useState(false);
+    // A sweep whose answer was lost (lib/payment-hold.ts, as the phone's #3476): the amount stays, and To Commons stays off
+    // until the enterprise's ledger has been read again: there, it says it was swept; not there, it comes back on.
+    const sweepHold = usePaymentHold();
+    const [sweepNotThere, setSweepNotThere] = useState(false);
     const [actionState, setActionState] = useState<{ id: string; type: 'approve' | 'reject' | 'complete' } | null>(null);
     // Where its words show: by the pledge, by the join card, or (unsaid) in Manage, where every other action now is.
     const [actionFeedback, setActionFeedback] = useState<{ type: 'success' | 'error'; message: string; at?: 'pledge' | 'join' } | null>(null);
@@ -298,6 +305,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const [pledgeAmount, setPledgeAmount] = useState('');
     const [pledgeMemo, setPledgeMemo] = useState('');
     const [pledging, setPledging] = useState(false);
+    // A pledge whose answer was lost (lib/payment-hold.ts): the amount stays, and Pledge stays off until the member's
+    // Ledger has been read again: there, it says it was pledged; not there after a read that answered, Pledge comes back on.
+    const pledgeHold = usePaymentHold();
+    const [pledgeNotThere, setPledgeNotThere] = useState(false);
     const [cancelling, setCancelling] = useState(false);
     const [showReportModal, setShowReportModal] = useState(false);
     // The "…" menu at the foot, with Block (DESIGN-shops-round3-enterprise-shopfront §0 row 11, §3): a member may hide an
@@ -579,13 +590,17 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setActionFeedback({ at: 'pledge', type: 'error', message: t('Please enter a positive amount of Beans to pledge.') });
             return;
         }
-        try {
-            setPledging(true);
-            setActionFeedback(null);
-            await treasuryPledge(pubkey, amt, pledgeMemo.trim() || undefined);
+        if (pledgeHold.held) return;
+        const me = identity?.publicKey ?? null;
+        const to = pubkey;
+        // The rows the app was handed before the press (an earlier pledge's answer, its txId; the Wallet's list; earlier
+        // reads): none of them is this pledge. Kept for the app, so this page opened again still knows them.
+        const seen = pledgeHold.seenNow();
+        const pressedAt = Date.now();
+        const amount = formatHundredths(amt);
+        const pledged = () => {
             setPledgeAmount('');
             setPledgeMemo('');
-            const amount = formatHundredths(amt);
             setActionFeedback({
                 at: 'pledge',
                 type: 'success',
@@ -593,9 +608,32 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                     ? t('Successfully pledged {amount} 🫘 to {name}!', { amount, name: detail.name })
                     : project ? t('Successfully pledged {amount} 🫘 to the project!', { amount }) : t('Successfully pledged {amount} 🫘 to the enterprise!', { amount }),
             });
-            await load();
+            void load().catch(() => {});
+        };
+        try {
+            setPledging(true);
+            setActionFeedback(null);
+            setPledgeNotThere(false);
+            const answer = await treasuryPledge(pubkey, amt, pledgeMemo.trim() || undefined);
+            // Its row's id (the node answers { txId }): a later pledge of the same amount, held, never reads this one as itself.
+            pledgeHold.noteSeen(typeof answer?.txId === 'string' ? [{ id: answer.txId }] : null);
+            pledged();
         } catch (err: any) {
-            // A pledge carries no payment id, so a second one pays twice: a lost answer may have paid (lib/lost-answer.ts).
+            if (err?.code !== 'project_closed' && writeAnswerLost(err) && me) {
+                // A pledge carries no payment id, so a second one pays twice: a lost answer may have pledged. Held until the
+                // member's Ledger is read: the pledge's row goes from the member to the project's escrow (pledgeToProject).
+                pledgeHold.hold(
+                    async () => {
+                        const rows = await getTransactions(me, 20);
+                        const said = transferInRows({ from: me, to: [`escrow_${to}`, to], amount_c: amt, pressedAt, seen }, rows);
+                        pledgeHold.noteSeen(rows);
+                        return said;
+                    },
+                    { went: pledged, notThere: () => setPledgeNotThere(true) },
+                );
+                return;
+            }
+            // A refusal: the node's words (paymentFailedWords: never "try again" for a lost answer).
             const message = err?.code === 'project_closed'
                 ? t("This project's deadline has passed: it takes no more pledges.")
                 : paymentFailedWords(err, t('Failed to complete pledge.'));
@@ -904,15 +942,39 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             return;
         }
 
+        if (sweepHold.held) return;
+        const treasury = pubkey;
+        // The entries the app was handed before the press (a sweep held and then found): none of them is this sweep.
+        const seen = sweepHold.seenNow();
+        const pressedAt = Date.now();
+        const swept = () => {
+            setSweepAmount('');
+            setActionFeedback({ type: 'success', message: t('Successfully swept {amount} 🫘 to the shared Commons pool.', { amount: formatHundredths(amt) }) });
+            void load(true).catch(() => {});
+        };
         try {
             setSweeping(true);
             setActionFeedback(null);
+            setSweepNotThere(false);
             await treasurySweep(pubkey, amt);
-            setSweepAmount('');
-            setActionFeedback({ type: 'success', message: t('Successfully swept {amount} 🫘 to the shared Commons pool.', { amount: formatHundredths(amt) }) });
-            await load(true);
+            swept();
         } catch (e) {
-            // A sweep carries no id either: a lost answer may have moved the Beans (lib/lost-answer.ts).
+            if (writeAnswerLost(e)) {
+                // A sweep carries no id either: a lost answer may have moved the Beans. Held until the enterprise's ledger is
+                // read: a spend of the amount to the Commons since the press, less the clock's slack (core sweepInLedger).
+                sweepHold.hold(
+                    async () => {
+                        const ledger = await getEnterpriseLedger(treasury, { since: new Date(pressedAt - HOLD_CLOCK_SLACK_MS).toISOString() });
+                        const entries = ledger && Array.isArray(ledger.entries) ? ledger.entries : null;
+                        const said = sweepInLedger({ amount_c: amt, pressedAt, seen }, entries);
+                        sweepHold.noteSeen(entries);
+                        return said;
+                    },
+                    { went: swept, notThere: () => setSweepNotThere(true) },
+                );
+                return;
+            }
+            // A refusal: the node's words (paymentFailedWords: never "try again" for a lost answer).
             setActionFeedback({ type: 'error', message: paymentFailedWords(e, t('Failed to sweep surplus to the Commons.')) });
         } finally {
             setSweeping(false);
@@ -1522,12 +1584,17 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 />
                                                 <button
                                                     type="submit"
-                                                    disabled={sweeping || balance <= 0 || !sweepAmount}
+                                                    data-testid="sweep-confirm"
+                                                    disabled={sweeping || sweepHold.held || balance <= 0 || !sweepAmount}
                                                     className="py-2.5 px-4 rounded-xl border border-emerald-600 dark:border-emerald-500 bg-white dark:bg-nature-900 text-emerald-700 dark:text-emerald-400 font-extrabold text-sm disabled:opacity-40 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 transition-colors shrink-0"
                                                 >
                                                     {sweeping ? t('Sweeping…') : t('To Commons 🌱')}
                                                 </button>
                                             </form>
+                                        )}
+                                        {!isEffectivePreview && <PaymentHeld phase={sweepHold.phase} onCheckAgain={sweepHold.checkAgain} testId="sweep-held" />}
+                                        {!isEffectivePreview && sweepNotThere && !sweepHold.held && (
+                                            <p data-testid="sweep-not-there" role="status" className="text-sm font-semibold text-nature-700 dark:text-nature-300 break-words">{t(HOLD_WORDS.notThere)}</p>
                                         )}
 
                                         {/* Map Pin (docs/the-commons.md §2.2) — public, so the picker leads with the warning */}
@@ -2367,12 +2434,17 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             />
                                                             <button
                                                                 type="submit"
-                                                                disabled={pledging || !pledgeAmount}
+                                                                data-testid="pledge-confirm"
+                                                                disabled={pledging || pledgeHold.held || !pledgeAmount}
                                                                 className="py-2 px-4 rounded-xl bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold text-sm shadow-sm transition-all disabled:opacity-40 whitespace-nowrap"
                                                             >
                                                                 {pledging ? t('Pledging…') : t('Pledge Beans 🌱')}
                                                             </button>
                                                         </div>
+                                                        <PaymentHeld phase={pledgeHold.phase} onCheckAgain={pledgeHold.checkAgain} testId="pledge-held" />
+                                                        {pledgeNotThere && !pledgeHold.held && (
+                                                            <p data-testid="pledge-not-there" role="status" className="text-sm font-semibold text-nature-700 dark:text-nature-300 break-words">{t(HOLD_WORDS.notThere)}</p>
+                                                        )}
                                                     </form>
                                                     )}
                                                 </>

@@ -219,6 +219,8 @@ export * from './fresh-banner.js';
 export * from './friend-removal.js';
 // A write whose answer was lost and whose repeat is harmless: the same words on both apps.
 export * from './lost-answer-words.js';
+// A payment with no id whose answer was lost: held until a read of the node says it went or not (both apps' hooks).
+export * from './payment-hold.js';
 export * from './map-stack.js';
 export * from './map-area-ring.js';
 export * from './map-type-filter.js';

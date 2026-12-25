@@ -1005,10 +1005,13 @@ export default function PublicProfileScreen() {
     // nothing of a member's profile is drawn for it until the node has said (or couldn't: offline, it is drawn as before).
     // A card still held from the last key (the screen handed a new one in place) is not this key's.
     const hasCard = !!profile && profile.public_key === pubKeyStr;
-    // Someone is known to be behind this key: yourself, a card this phone holds, or the node's answer for it (the tick's
-    // rule). Until then nothing person-shaped is offered (walk of 26 Dec, "Also seen" 3: a random key opened offline
-    // offered Message and "+ Add friend" under "Couldn't reach your community").
-    const keyKnown = isSelf || hasCard || !!trust;
+    // Someone is known to be behind this key: yourself, a card this phone holds, the node's answer for it (the tick's rule),
+    // the name the door that opened it passed (it came from a list that holds them), or a community that reads its members
+    // by key, where a phone holding no card is the design, not a sign nobody is there (DESIGN-global-members-by-area §2.4:
+    // the name, the key's first 8 characters, and "Connect to see more"). Until then nothing person-shaped is offered (walk
+    // of 26 Dec, "Also seen" 3: a random key opened offline, with no name, offered Message and "+ Add friend" under
+    // "Couldn't reach your community"). The tick keeps its own, stricter rule below.
+    const keyKnown = isSelf || hasCard || !!trust || !!passedName || membersOnDemand;
     const isEnterprise = !isSelf && !!pubKeyStr && !!trust?.isTreasury && trust?.publicKey === pubKeyStr;
     const kindUnknown = !isSelf && !!pubKeyStr && !hasCard && trustFor !== pubKeyStr && enterprisesOn(nodeProfile?.features);
     const enterpriseName = (isEnterprise && trust?.callsign) || (Array.isArray(callsign) ? callsign[0] : callsign);
@@ -1061,9 +1064,9 @@ export default function PublicProfileScreen() {
         );
     }
 
-    // A key nobody has answered for, whose read got no answer: only Try again, and the key (and the name the door that opened
-    // it passed, as before). No avatar ("?'s avatar"), no Message, "+ Add friend" or Block: the phone can't know yet whether
-    // anyone is there.
+    // A key nothing names (keyKnown), whose read got no answer: only Try again, and the key. No avatar ("?'s avatar"), no
+    // Message, "+ Add friend" or Block: the phone can't know yet whether anyone is there. A key opened with a name, or on a
+    // community that reads its members by key, is drawn as before.
     if (!keyKnown && !!pubKeyStr && pubKeyStr !== HIDDEN_AUTHOR && trustMissed?.kind === 'failed') {
         return (
             <SafeAreaView style={styles.container}>
@@ -1078,7 +1081,6 @@ export default function PublicProfileScreen() {
                     </Pressable>
                 </View>
                 <View style={{ margin: 16 }} testID="profile-key-unread">
-                    {!!passedName && <Text style={[styles.callsignText, { textAlign: 'center', marginBottom: 12 }]} numberOfLines={1}>{passedName}</Text>}
                     <ReadFailed onRetry={() => setReads((n) => n + 1)} testID="profile-read-failed" />
                     <Text style={[styles.pubkeyText, { marginTop: 4, alignSelf: 'center' }]}>{pubKeyStr.slice(0, 16)}...</Text>
                 </View>

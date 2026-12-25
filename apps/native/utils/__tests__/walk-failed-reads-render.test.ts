@@ -215,6 +215,38 @@ describe("another member's profile: each way its trust read ends (row D)", () =>
         expect(button('Block'), 'Block, once the node has answered').toBeTruthy();
     });
 
+    // What names a key with no card on this phone, when its read got no answer (or is still out). Only a key nothing names
+    // gets the Try-again-only screen; a key the door opened with a name (it came from a list that holds them), or one on a
+    // community that reads its members by key (no card is the design there: DESIGN-global-members-by-area §2.4), is drawn
+    // as before, with its name or the key's first 8 characters, and its actions. The tick stays the node's or a card's.
+    describe('a key with no card: what names it (keyKnown)', () => {
+        type Row = [string, Record<string, boolean>, string | undefined, () => Promise<unknown>, { unread: boolean; name: string | null }];
+        const offline = () => Promise.reject(new TypeError('Network request failed'));
+        const KEY8 = STRANGER.slice(0, 8);
+        const TABLE: Row[] = [
+            ['nothing names it: Try again and the key, nothing else', { beans: true }, undefined, offline, { unread: true, name: null }],
+            ['the door passed a name: the profile on that name, as before', { beans: true }, 'Sam from the list', offline, { unread: false, name: 'Sam from the list' }],
+            ['members read by key (membersOnDemand): the key\'s first 8 characters, as before', { beans: true, membersOnDemand: true }, undefined, offline, { unread: false, name: KEY8 }],
+            ['members read by key (anyone can join: openMembership): the key\'s first 8 characters', { beans: true, openMembership: true }, undefined, offline, { unread: false, name: KEY8 }],
+            ['members read by key and a name passed: that name', { beans: true, membersOnDemand: true }, 'Sam from the list', offline, { unread: false, name: 'Sam from the list' }],
+            ['enterprises off, still reading, a name passed: drawn with its actions, as before', { beans: true, enterprises: false }, 'Sam from the list', () => new Promise(() => {}), { unread: false, name: 'Sam from the list' }],
+        ];
+        for (const [w, features, callsign, read, want] of TABLE) {
+            it(w, async () => {
+                nodeFeatures.value = features;
+                trustRead.next = read;
+                await open(STRANGER, callsign);
+                expect(!!byTestId('profile-key-unread'), 'the Try-again-only screen').toBe(want.unread);
+                expect(!!button('+ Add friend'), '+ Add friend').toBe(!want.unread);
+                expect(!!button('Message'), 'Message').toBe(!want.unread);
+                expect(!!button('Block'), 'Block').toBe(!want.unread);
+                if (want.name) expect(text()).toContain(want.name);
+                expect(!!tick(), 'no tick: neither a card nor the node vouches for the key').toBe(false);
+                expect(text()).not.toContain('Network request failed');
+            });
+        }
+    });
+
     it('enterprises off: while a key with no card is read it is drawn as a member, with no Message, + Add friend or Block', async () => {
         nodeFeatures.value = { beans: true, enterprises: false };
         trustRead.next = () => new Promise(() => {});

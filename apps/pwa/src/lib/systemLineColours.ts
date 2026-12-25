@@ -8,6 +8,8 @@
  * The tint is the library's plain rgba variable (--bp-deal-<name>-wash), never a CSS colour mix: old Android WebViews drop one.
  * Every other system line keeps the page's hover grey and its secondary words.
  */
+import { own } from '@beanpool/core';
+
 const DEAL_LINES = { ESCROW_FUNDED: 'held', ESCROW_RELEASED: 'released', ESCROW_CANCELLED: 'cancelled' } as const;
 
 export interface SystemLineColours {
@@ -17,7 +19,8 @@ export interface SystemLineColours {
 }
 
 export function systemLineColours(systemType: string | null | undefined): SystemLineColours {
-    const deal = systemType && systemType in DEAL_LINES ? DEAL_LINES[systemType as keyof typeof DEAL_LINES] : null;
+    // A message's system type is the node's word: own keys only (`in` says yes to "constructor").
+    const deal = systemType ? own(DEAL_LINES, systemType) ?? null : null;
     if (!deal) return { background: 'var(--bg-hover)', color: 'var(--text-secondary)', border: 'transparent' };
     return {
         // The tint at 40 %, a plain rgba from the library: in light exactly the old rgba(…, 0.4).

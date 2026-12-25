@@ -8,7 +8,7 @@
  * The helpers below are pure so the row wording and the one-header-for-every-chat label are unit tested.
  */
 
-import { bundledGroupEmblem, formatDate, groupNameShown, t, tn, word, type WordKey } from '@beanpool/core';
+import { bundledGroupEmblem, formatDate, groupNameShown, own, t, tn, word, type WordKey } from '@beanpool/core';
 import type { GroupCategory, GroupItem } from './db';
 
 export type YourChatKind = 'group' | 'enterprise' | 'event';
@@ -92,19 +92,21 @@ const isProject = (kind: YourChatKind, lifecycle?: string | null) => kind === 'e
 
 /** The kind word a member reads: a project is a project, never an enterprise (§3.1). */
 export function ownerKindWord(kind: YourChatKind, lifecycle?: string | null): string {
-    return isProject(kind, lifecycle) ? t(PROJECT_WORDS.kind) : t(OWNER_KIND_WORD[kind]);
+    // The node's kind: own keys only, and one this build doesn't know reads as a group's.
+    return isProject(kind, lifecycle) ? t(PROJECT_WORDS.kind) : (own(OWNER_KIND_WORD, kind) ? t(OWNER_KIND_WORD[kind]) : t(OWNER_KIND_WORD.group));
 }
 
 /** The kind as a name ('Group', 'Enterprise', 'Project', 'Event'), in the member's language. */
 export function ownerKindName(kind: YourChatKind, lifecycle?: string | null): string {
-    return isProject(kind, lifecycle) ? t(PROJECT_WORDS.name) : t(OWNER_KIND_NAME[kind]);
+    return isProject(kind, lifecycle) ? t(PROJECT_WORDS.name) : (own(OWNER_KIND_NAME, kind) ? t(OWNER_KIND_NAME[kind]) : t(OWNER_KIND_NAME.group));
 }
 
 export function chatEmoji(kind: YourChatKind, category?: string | null, lifecycle?: string | null): string {
     if (isProject(kind, lifecycle)) return '🎯';
     if (kind === 'enterprise') return '🥖';
     if (kind === 'event') return '📅';
-    return GROUP_CATEGORY_EMOJI[(category as GroupCategory)] ?? '👥';
+    // A link's or the node's category: own keys only ("__proto__" would be an object drawn as text and crash the row).
+    return (category ? own(GROUP_CATEGORY_EMOJI, category) : undefined) ?? '👥';
 }
 
 /**
@@ -411,7 +413,6 @@ export function inviteLandingFacts(p: { category?: string | null; memberCount?: 
     const bits: string[] = [];
     // Separate facts, each whole in the member's language, side by side. The tables' own names only: these come from the
     // route's params too, and a "constructor" there is not one.
-    const own = (table: object, name: string) => Object.prototype.hasOwnProperty.call(table, name);
     if (p.category) bits.push(own(GROUP_CATEGORY_WORDS, p.category) ? t(GROUP_CATEGORY_WORDS[p.category as GroupCategory]) : t(OWNER_KIND_NAME.group));
     if (typeof p.memberCount === 'number' && p.memberCount >= 0) bits.push(tn(p.memberCount, '{n} member', '{n} members'));
     if (p.joinPolicy && own(JOIN_POLICY_WORDS, p.joinPolicy)) bits.push(t(JOIN_POLICY_WORDS[p.joinPolicy]));

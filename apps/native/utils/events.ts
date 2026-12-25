@@ -8,7 +8,7 @@
  */
 
 import {
-    eventWhenParts, eventTileWhen, deviceLocalClock, zoneLabelFor, zonePlaceFor, utcOffsetName, offsetMinutesOf, localClockMs, CURRENT_ZONE_IDS,
+    eventWhenParts, eventTileWhen, deviceLocalClock, zoneLabelFor, zonePlaceFor, utcOffsetName, offsetMinutesOf, localClockMs, CURRENT_ZONE_IDS, own,
     LOCAL_CLOCK_RE, formatDate, formatNumber, t, tn, word, type EventWhenParts, type EventTileWhen, type WordKey,
     repeatCaption, repeatChoiceKeyOf, repeatChoicesFor, repeatLengthProblem, repeatPatternFor, repeatUntilProblem, type RepeatChoiceKey, type RepeatPattern,
     listingFreeTags, postTagsOf, storedFreeTags, copyFromLine, eventCopyOf, eventRepeatOf, isOnlineEvent, isLocalDate,
@@ -1169,9 +1169,12 @@ export function eventHomeWhen(item: { startsAt: string; startLocal?: string | nu
     return t('{day}, {time} {zone}', { day: clockDay(item.startLocal), time: clockTime(item.startLocal), zone });
 }
 
-/** A zone id spelled the current way (Europe/Kiev → Europe/Kyiv), as the node stores it. */
+/**
+ * A zone id spelled the current way (Europe/Kiev → Europe/Kyiv), as the node stores it. An event's zone comes from the
+ * node, so the table is read for its own keys only: "constructor" stays "constructor", never Object.prototype's function.
+ */
 export function currentZoneId(tz: string): string {
-    return CURRENT_ZONE_IDS[tz] ?? tz;
+    return own(CURRENT_ZONE_IDS, tz) ?? tz;
 }
 
 /** Whether two zone ids are the same zone, however each is spelled. */

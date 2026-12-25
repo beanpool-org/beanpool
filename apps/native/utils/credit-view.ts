@@ -14,7 +14,7 @@
  */
 import {
     CREDIT_SIGHT_WORDS, RISK_SHAPES, balanceSentence, balanceSpoken, creditLineSentence, formatHundredths, position,
-    formatCount, riskLevelSentence, riskReasonSentence, t, tn,
+    formatCount, riskLevelOf, riskLevelSentence, riskReasonSentence, t, tn,
     type CreditPosition, type RiskLevel, type RiskReason,
 } from '@beanpool/core';
 import type { BeanPoolIdentity } from './identity';
@@ -197,16 +197,18 @@ export function creditRowText(p: CreditPerson, sight: CreditSightKind): CreditRo
     // A voucher is not told the cause of a freeze: the node marks the person `canGive: false`, and the row says so. Not for
     // the viewer's own row (it has no button by design) nor for a paused account (listed greyed).
     const cantGive = sight === 'voucher' && !p.canGive && !p.own && p.status === 'active';
+    // The node's level, read as one this build draws ("constructor" or a newer node's level: not known).
+    const level = riskLevelOf(p.risk?.level);
     const pos = creditPositionOf(p);
     return {
         credit: creditLineSentence({ line_c: p.line_c, usable_c: p.usable_c, liveOffers: p.liveOffers, frozen, cantGive }),
         balance: balanceSentence(pos),
         balanceSpoken: balanceSpoken(pos),
         pausedMark: p.paused ? t(CREDIT_SIGHT_WORDS.spendingPaused) : null,
-        risk: riskLevelSentence(p.risk.level),
-        riskShape: RISK_SHAPES[p.risk.level],
-        riskLine: marked(RISK_SHAPES[p.risk.level], riskLevelSentence(p.risk.level)),
-        level: p.risk.level,
+        risk: riskLevelSentence(level),
+        riskShape: RISK_SHAPES[level],
+        riskLine: marked(RISK_SHAPES[level], riskLevelSentence(level)),
+        level,
     };
 }
 

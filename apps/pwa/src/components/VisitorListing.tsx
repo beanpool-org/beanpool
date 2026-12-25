@@ -12,7 +12,7 @@ import { formatEventWhen } from '../lib/events';
 import { VISITOR_WORDS, visitorDistanceText, visitorKmText, visitorPriceText } from '../lib/visitor-lobby';
 import { PollCard } from './PollCard';
 import { CategoryTile } from './CategoryTile';
-import { copyCardLine, copyFromLine, copyPriceLine, eventCopyOf, t } from '@beanpool/core';
+import { copyCardLine, copyFromLine, copyPriceLine, eventCopyOf, own, t } from '@beanpool/core';
 import { ListPhoto } from './ListPhoto';
 import { cardObjectPosition } from '../lib/photo-focus';
 import { EventCopyDoor } from './EventCopyDoor';
@@ -59,7 +59,8 @@ export function visitorCardName(post: MarketplacePost, beans: boolean, distanceK
 export function VisitorCard({ post, beans, distanceKm, onOpen }: CardProps) {
     const cat = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
     const photo = post.photos && post.photos.length > 0 ? post.photos[0] : null;
-    const typeColor = POST_TYPE_COLORS[post.type] || '#888';
+    // The node's type: own keys only, so "constructor" takes the grey, never Object.prototype's function as a colour.
+    const typeColor = own(POST_TYPE_COLORS, post.type) || '#888';
     const copy = eventCopyOf(post);
     // A member's copy of an Offer or a Need says its price at home, and where (@beanpool/core copyPriceLine): never "Free, a swap, or ask".
     const listingCopy = post.type !== 'event' ? copy : null;
@@ -126,7 +127,7 @@ interface DetailProps {
  */
 export function VisitorPostDetail({ post, beans, distanceKm, onBack, backLabel, onJoin, pollsInformal = false, footer, header }: DetailProps) {
     const cat = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
-    const typeColor = POST_TYPE_COLORS[post.type] || '#888';
+    const typeColor = own(POST_TYPE_COLORS, post.type) || '#888';
     const photos = post.photos ?? [];
     // Opened from a card far down the list, the sheet starts at its own top, not at the list's scroll.
     const top = useRef<HTMLDivElement>(null);

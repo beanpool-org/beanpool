@@ -25,6 +25,7 @@
  * refusal changes nothing anywhere.
  */
 
+import { own } from '@beanpool/core';
 import { readNonceResponse, signInWithProvider, SsoSignInError } from './sso-signin';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from './sso-providers';
 import { signedPost } from './node-post';
@@ -104,7 +105,8 @@ const CODES: Partial<Record<string, LinkRefusal>> = {
 export function readLinkAnswer(status: number, body: unknown, provider: SsoProvider, retryAfter: number | null = null): LinkAnswer {
     if (status >= 200 && status < 300) return { kind: 'linked', provider, enrolment: null };
     const code = (body as { code?: unknown } | null)?.code;
-    const known = typeof code === 'string' ? CODES[code] : undefined;
+    // Own keys only: the node's "constructor" is no code of ours (Object.prototype's function would reach sentence() and throw).
+    const known = typeof code === 'string' ? own(CODES, code) : undefined;
     if (known) return refused(known, provider);
     if (status === 429) return refused('rate_limited', provider, retryAfter);
     if (status === 401) return refused('sign_in_again', provider);

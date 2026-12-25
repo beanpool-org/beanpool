@@ -8,7 +8,7 @@
  * When url is absent and a pubkey is provided (Marty's addition, Pictures S4),
  * resolves deterministically to the pubkey's ready-made preset avatar.
  */
-import { avatarPresetForPubkey } from '@beanpool/core';
+import { avatarPresetForPubkey, own } from '@beanpool/core';
 
 const BUNDLED_MAP: Record<string, string> = {
     'bean-green':  '/avatars/avatar_bean_green.webp',
@@ -47,7 +47,8 @@ export function resolveAvatarUrl(url: string | null | undefined, pubkey?: string
     }
     if (url.startsWith('bundled://')) {
         const id = url.replace('bundled://', '').split('?')[0];
-        return BUNDLED_MAP[id] || null;
+        // The id is whatever a stored avatar said: own keys only ("bundled://constructor" is no picture), as the phone's.
+        return own(BUNDLED_MAP, id) || null;
     }
     // SECURITY (PWA-2): the result feeds both <img src> and a CSS url(), and the
     // value is server-controlled. Only allow inert, trusted sources — same-origin

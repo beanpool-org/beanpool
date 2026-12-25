@@ -21,7 +21,7 @@
  *
  * Every word here is MCP tool text an assistant reads, outside the members' word index.
  */
-import { KNOWLEDGE_LIMITS, type KnowledgePhotoCredit } from '@beanpool/core';
+import { KNOWLEDGE_LIMITS, own, type KnowledgePhotoCredit } from '@beanpool/core';
 import { licenceAsksCredit } from '../engine/knowledge.js';
 import {
     PayloadTooLargeError, ProhibitedContentTypeError, RequestTimeoutError, type SsrfSafeResponse,
@@ -158,7 +158,8 @@ export function commonsPlainText(html: string, max = MAKER_MAX): string {
         .replace(/&(#x[0-9a-f]{1,6}|#[0-9]{1,7}|[a-z]+|#39);/gi, (m, e: string) => {
             if (/^#x/i.test(e)) { const n = parseInt(e.slice(2), 16); return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : ' '; }
             if (/^#/.test(e)) { const n = parseInt(e.slice(1), 10); return n > 0 && n <= 0x10ffff ? String.fromCodePoint(n) : ' '; }
-            return ENTITIES[e.toLowerCase()] ?? m;
+            // Own keys only: Commons' "&constructor;" stays as written, never Object.prototype's function as text.
+            return own(ENTITIES, e.toLowerCase()) ?? m;
         });
     return Array.from(cleanMemberText(text, max * 8).replace(/\s+/g, ' ').trim()).slice(0, max).join('').trim();
 }

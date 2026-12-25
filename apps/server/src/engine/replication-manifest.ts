@@ -1005,7 +1005,9 @@ export const NODE_CONFIG_BLOB_FIELDS: Record<string, SettingEntry> = {
 
 /** The entry for a node_config key, exact match first, then the longest prefix. */
 export function nodeConfigKeyEntry(key: string): SettingEntry | undefined {
-    if (NODE_CONFIG_KEYS[key]) return NODE_CONFIG_KEYS[key];
+    // Own keys only: a staged copy's node_config key "constructor" is unclassified, not Object.prototype's function. Inline,
+    // as this module imports nothing (core's own() is the same check).
+    if (Object.prototype.hasOwnProperty.call(NODE_CONFIG_KEYS, key)) return NODE_CONFIG_KEYS[key];
     let best: { len: number; entry: SettingEntry } | undefined;
     for (const [k, entry] of Object.entries(NODE_CONFIG_KEYS)) {
         if (!k.endsWith('*')) continue;

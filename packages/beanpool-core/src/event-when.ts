@@ -11,6 +11,7 @@
  * and formatDate); English reads as it always has. A node renders in English (it never sets a language).
  */
 
+import { own } from './own-key.js';
 import { formatDate, t } from './words.js';
 
 /** A wall clock as the node stores it: "2026-10-16T20:50". */
@@ -114,7 +115,8 @@ export function zonePlaceFor(tz: string | null | undefined, offsetMinutes: numbe
     const head = slash > 0 ? id.slice(0, id.indexOf('/')) : '';
     const last = slash > 0 ? id.slice(slash + 1) : '';
     if (!last || head === 'Etc' || NOT_PLACES.has(last) || !/^[A-Za-z_\-]+$/.test(last)) return utcOffsetName(offsetMinutes);
-    return PLACE_NAME_ALIASES[last] ?? last.replace(/_/g, ' ');
+    // Own keys only: a zone stored on an event ("X/constructor") never reads as one of Object.prototype's names.
+    return own(PLACE_NAME_ALIASES, last) ?? last.replace(/_/g, ' ');
 }
 
 function dayOf(local: string): string {

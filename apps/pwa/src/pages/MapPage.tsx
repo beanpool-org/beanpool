@@ -11,7 +11,7 @@
 
 import { offerNeedSubmit } from '../lib/offer-need-submit';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
-import { POST_TYPE_LINES, upperCase, feeOf, formatHundredths, parseHundredths } from '@beanpool/core';
+import { POST_TYPE_LINES, own, upperCase, feeOf, formatHundredths, parseHundredths } from '@beanpool/core';
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { cardObjectPosition, usePhotoFocusByPhoto } from '../lib/photo-focus';
@@ -2158,7 +2158,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             .forEach((post) => {
             const cat = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
             const emoji = cat?.emoji || '📌';
-            const typeColor = POST_TYPE_COLORS[post.type] || '#888';
+            const typeColor = own(POST_TYPE_COLORS, post.type) || '#888';
             const isRemote = !!(post as any)._remoteNode;
             const remoteCallsign = (post as any)._remoteCallsign || '';
             // Remote pins get indigo border; local pins get type color

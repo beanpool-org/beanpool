@@ -9,7 +9,7 @@
  * a dash read as nothing, and the visible text is hidden from a screen reader so it is not read twice.
  */
 import {
-    CREDIT_SIGHT_WORDS, RISK_SHAPES, balanceSentence, balanceSpoken, creditLineSentence, position, riskLevelSentence,
+    CREDIT_SIGHT_WORDS, RISK_SHAPES, balanceSentence, balanceSpoken, creditLineSentence, position, riskLevelOf, riskLevelSentence,
     riskReasonSentence, t, type RiskLevel,
 } from '@beanpool/core';
 import type { CreditPerson } from '../lib/credit-sight';
@@ -32,7 +32,9 @@ export function creditSentenceOf(p: CreditPerson): string {
 }
 
 /** "✓ Credit risk: low": the word with its shape. */
-export function RiskWord({ level }: { level: RiskLevel }) {
+export function RiskWord({ level: asked }: { level: RiskLevel }) {
+    // The node's level, read as one this build draws ("constructor" or a newer node's level: not known), as the phone's.
+    const level = riskLevelOf(asked);
     return (
         <span className={`inline-flex items-center gap-1.5 rounded-lg px-2 py-0.5 text-[12px] font-bold ${LEVEL_CHIP[level]}`} data-testid="credit-risk-word" data-level={level}>
             <span aria-hidden="true">{RISK_SHAPES[level]}</span>

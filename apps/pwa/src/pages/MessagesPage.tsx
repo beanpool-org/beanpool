@@ -3074,10 +3074,11 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         const reactions: { emoji: string; author: string }[] = Array.isArray(metaObj?.reactions)
                             ? metaObj.reactions.filter((r: any) => r && typeof r === 'object' && typeof r.emoji === 'string')
                             : [];
-                        const reactionCounts = reactions.reduce((acc: Record<string, number>, r: any) => {
-                            acc[r.emoji] = (acc[r.emoji] || 0) + 1;
-                            return acc;
-                        }, {});
+                        // Counted in a Map: a reaction is any text a member sent, and a plain object answers "constructor" or
+                        // "__proto__" from Object.prototype. fromEntries makes each its own key (as the phone's reactionSummary).
+                        const reactionTally = new Map<string, number>();
+                        for (const r of reactions) reactionTally.set(r.emoji, (reactionTally.get(r.emoji) ?? 0) + 1);
+                        const reactionCounts: Record<string, number> = Object.fromEntries(reactionTally);
                         const uniqueEmojis = Object.keys(reactionCounts);
                         const totalReactionsCount = reactions.length;
                         const myReaction = reactions.find((r: any) => r && r.author === identity.publicKey);

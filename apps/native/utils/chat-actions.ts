@@ -476,17 +476,19 @@ export interface ReactionSummary {
 /** Reaction badges under a bubble. `metadata.reactions` is `[{emoji, author}]` in every kind of chat. */
 export function reactionSummary(metadata: any, myPubkey?: string | null): ReactionSummary {
     const raw = Array.isArray(metadata?.reactions) ? metadata.reactions : [];
-    const counts: Record<string, number> = {};
+    // Counted in a Map: a member's reaction is any text, and a plain object answers "constructor" or "__proto__" from
+    // Object.prototype (`in` says yes, so the badge was never drawn). fromEntries makes each its own key.
+    const counts = new Map<string, number>();
     const emojis: string[] = [];
     let mine: string | null = null;
     for (const r of raw) {
         const emoji = typeof r?.emoji === 'string' ? r.emoji : null;
         if (!emoji) continue;
-        if (!(emoji in counts)) { counts[emoji] = 0; emojis.push(emoji); }
-        counts[emoji] += 1;
+        if (!counts.has(emoji)) emojis.push(emoji);
+        counts.set(emoji, (counts.get(emoji) ?? 0) + 1);
         if (myPubkey && r.author === myPubkey) mine = emoji;
     }
-    return { emojis, counts, total: emojis.reduce((n, e) => n + counts[e], 0), mine };
+    return { emojis, counts: Object.fromEntries(counts), total: emojis.reduce((n, e) => n + (counts.get(e) ?? 0), 0), mine };
 }
 
 /**

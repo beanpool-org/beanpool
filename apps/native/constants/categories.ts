@@ -4,7 +4,7 @@
  * screen and the market feed kept divergent lists (e.g. transport was 🚲 in one
  * place and 🚗 in the other, and 'garden'/'tech' were missing from the detail).
  */
-import { normalizeCategory, t, word, type WordKey } from '@beanpool/core';
+import { normalizeCategory, own, t, word, type WordKey } from '@beanpool/core';
 export { normalizeCategory };
 
 /** Each category's emoji, and its name: shown through t() (categoryLabel). */
@@ -36,17 +36,15 @@ export const POST_CATEGORIES = Object.entries(CATEGORY_META)
 
 export function categoryEmoji(id: string | undefined | null): string {
     if (!id) return '📦';
-    if (CATEGORY_META[id]?.emoji) return CATEGORY_META[id].emoji;
-    const normalized = normalizeCategory(id);
-    return CATEGORY_META[normalized]?.emoji || '📦';
+    // A post's category is whatever its member or node sent: own keys only, never Object.prototype's ("constructor").
+    return own(CATEGORY_META, id)?.emoji || own(CATEGORY_META, normalizeCategory(id))?.emoji || '📦';
 }
 
 /** A category's name in the member's language; an id this build doesn't know, as it is written. */
 export function categoryLabel(id: string | undefined | null): string {
     if (!id) return t(CATEGORY_META.general.label);
-    if (CATEGORY_META[id]?.label) return t(CATEGORY_META[id].label);
-    const normalized = normalizeCategory(id);
-    if (CATEGORY_META[normalized]?.label) return t(CATEGORY_META[normalized].label);
+    const meta = own(CATEGORY_META, id) ?? own(CATEGORY_META, normalizeCategory(id));
+    if (meta?.label) return t(meta.label);
     const str = String(id).trim();
     return str.charAt(0).toUpperCase() + str.slice(1);
 }

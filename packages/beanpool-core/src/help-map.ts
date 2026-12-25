@@ -8,6 +8,7 @@
  * Pure: no I/O and no Node built-ins (the barrel is bundled for the phone).
  */
 import { findGuidePage, findGuideSection, type Guide, type GuidePage } from './member-guide.js';
+import { own } from './own-key.js';
 
 /** Where a screen's help is: a guide page by slug, or a section by id (a tab with no overview page). */
 export type HelpTarget = { slug: string } | { section: string };
@@ -50,13 +51,14 @@ export const HELP_LINE_MAX_CHARS = 160;
 /**
  * The screen key for a phone path (`usePathname()`), with an optional sub-view a tab screen set (`setHelpContext`):
  * `/market` → `market`, `/` → `home`, `/chats` + `groups` → `talk/groups`. A path with no "?" of its own is Home's.
+ * The path is whatever a link opened, so the map is read for its own keys only: `/constructor` is Home's, not a screen.
  */
 export function phoneHelpKey(pathname: string, view?: string | null): string {
     const first = pathname.replace(/^\/+/, '').replace(/^\(tabs\)\/?/, '').split('/')[0] ?? '';
     const tab = first === '' || first === 'index' ? 'home' : first === 'chats' ? 'talk' : first === 'projects' ? 'commons' : first;
     const key = view ? `${tab}/${view}` : tab;
-    if (HELP_MAP[key]) return key;
-    return HELP_MAP[tab] ? tab : 'home';
+    if (own(HELP_MAP, key)) return key;
+    return own(HELP_MAP, tab) ? tab : 'home';
 }
 
 /**
@@ -66,14 +68,14 @@ export function phoneHelpKey(pathname: string, view?: string | null): string {
 export function webHelpKey(state: { tab: string; settings?: boolean; settingsView?: string | null; lobby?: boolean }): string {
     if (state.settings) {
         const sub = state.settingsView ? `settings/${state.settingsView}` : 'settings';
-        return HELP_MAP[sub] ? sub : 'settings';
+        return own(HELP_MAP, sub) ? sub : 'settings';
     }
     const tab = state.tab === 'marketplace' ? 'market' : state.tab === 'messages' ? 'talk' : state.tab === 'projects' ? 'commons' : state.tab;
     if (state.lobby) {
         const key = `lobby/${tab}`;
-        return HELP_MAP[key] ? key : 'lobby/home';
+        return own(HELP_MAP, key) ? key : 'lobby/home';
     }
-    return HELP_MAP[tab] ? tab : 'home';
+    return own(HELP_MAP, tab) ? tab : 'home';
 }
 
 /** What the sheet shows for a screen. `slug` for Read the guide page, `section` for a section's front; both absent: Search and the tour only. */
@@ -91,7 +93,7 @@ export interface HelpSheet {
  */
 export function helpSheetFor(guide: Guide<GuidePage> | null | undefined, key: string): HelpSheet {
     const none: HelpSheet = { title: null, text: null, slug: null, section: null };
-    const target = HELP_MAP[key];
+    const target = own(HELP_MAP, key);
     if (!target || !guide) return none;
     if ('slug' in target) {
         const page = findGuidePage(guide, target.slug);

@@ -21,7 +21,7 @@
  * modal: Tab stays inside it, and when the last one is put away focus goes back to where the member was.
  */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
-import { inviteAskNoticeHere, requestsClearedNotice, t } from '@beanpool/core';
+import { inviteAskNoticeHere, own, requestsClearedNotice, t } from '@beanpool/core';
 import { onSystemAnnouncement, onSocketOpen } from '../lib/sync';
 import { getUnseenNotices, markNoticesSeen, type KeptNotice } from '../lib/api';
 
@@ -51,11 +51,11 @@ function fromLive(a: any): ShownAlert | null {
     if (!a || (!text(a.title) && !text(a.body))) return null;
     const noticeId = text(a.noticeId) || undefined;
     // "Message requests cleared" is worded here, in the member's language, from its kind and date (core requests-cleared-words).
-    const own = requestsClearedNotice(a);
+    const cleared = requestsClearedNotice(a);
     return {
         key: noticeId ?? `live-${++liveSeq}`,
-        title: own?.title ?? text(a.title),
-        body: own?.body ?? text(a.body),
+        title: cleared?.title ?? text(a.title),
+        body: cleared?.body ?? text(a.body),
         severity: text(a.severity) || 'info',
         noticeId,
         kind: text(a.kind) || undefined,
@@ -64,11 +64,11 @@ function fromLive(a: any): ShownAlert | null {
 
 function fromKept(n: KeptNotice): ShownAlert | null {
     if (!n || !text(n.id) || (!text(n.title) && !text(n.body))) return null;
-    const own = requestsClearedNotice(n.data);
+    const cleared = requestsClearedNotice(n.data);
     return {
         key: n.id,
-        title: own?.title ?? inviteAskNoticeHere(text(n.title)),
-        body: own?.body ?? inviteAskNoticeHere(text(n.body)),
+        title: cleared?.title ?? inviteAskNoticeHere(text(n.title)),
+        body: cleared?.body ?? inviteAskNoticeHere(text(n.body)),
         severity: text(n.severity) || 'info',
         noticeId: n.id,
         kind: text(n.data?.kind) || undefined,
@@ -103,10 +103,12 @@ const LEADING_EMOJI = /^\s*(\p{Extended_Pictographic}[\p{Extended_Pictographic}\
  * "ℹ️ 🛡️ ..."). The icons are shown but hidden from a screen reader, which would read out each emoji's name.
  */
 function titleParts(title: string, severity: string): { icon: string; words: string } {
-    const own = LEADING_EMOJI.exec(title);
-    const words = own ? title.slice(own[0].length) : '';
-    if (!own || !words) return { icon: ICONS[severity] ?? 'ℹ️ ', words: title };
-    return { icon: `${ICONS[severity] ?? ''}${own[1]} `, words };
+    const lead = LEADING_EMOJI.exec(title);
+    const words = lead ? title.slice(lead[0].length) : '';
+    // The severity is the node's word: own keys only, so "constructor" is no icon (never Object.prototype's function as text).
+    const icon = own(ICONS, severity);
+    if (!lead || !words) return { icon: icon ?? 'ℹ️ ', words: title };
+    return { icon: `${icon ?? ''}${lead[1]} `, words };
 }
 
 export interface SystemAlertsProps {

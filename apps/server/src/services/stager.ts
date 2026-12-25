@@ -52,7 +52,7 @@ import Database from 'better-sqlite3';
 import type { PhotoReference } from '../engine/sync.js';
 import type { HashComparison } from '../engine/replica-hashes.js';
 import type { NotCompared } from './standby-copy-record.js';
-import { formatHundredths, isHundredths } from '@beanpool/core';
+import { formatHundredths, isHundredths, own } from '@beanpool/core';
 
 const DATA_DIR = process.env.BEANPOOL_DATA_DIR || path.join(process.cwd(), 'data');
 /** The staging directory, inside the data directory; the swap at boot knows it by this name too (db/swap-at-boot.ts). */
@@ -772,7 +772,8 @@ async function stagerChild(): Promise<void> {
             const liveTables = new Map(tablesOf(live).map((t) => [t.name, t.type]));
             for (const [name, type] of new Map([...tablesOf(db).map((t) => [t.name, t.type] as const), ...liveTables])) {
                 if (isInternalTable(name, type) || type === 'virtual') continue;
-                const entry = TABLES[name];
+                // A table of the copy being staged: own keys only, so one named "constructor" is unclassified, not passed.
+                const entry = own(TABLES, name);
                 if (!entry) { unclassified.push(`table ${name}`); continue; }
                 if ((entry.kind === 'local' || entry.kind === 'takeover-bundle') && name !== 'node_config') keep.push(name);
             }

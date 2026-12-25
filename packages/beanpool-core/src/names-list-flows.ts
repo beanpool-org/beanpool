@@ -50,6 +50,7 @@ import {
 } from './names-list-trust.js';
 import type { HealthExceptionsBody, HealthLogLine } from './names-list-health.js';
 import { namesInviteBody, type BoundInvite, type NamesInviteBody } from './names-list-invite.js';
+import { own } from './own-key.js';
 import type { WaitingVoucherRow } from './vouchers-block.js';
 
 // ── What a device supplies ───────────────────────────────────────────────────────────────────
@@ -754,7 +755,8 @@ export function logLineText(line: NamesLogLine, nameOf: (pubkey: string) => stri
     const subject = line.subject ? `@${line.subjectCallsign ?? nameOf(line.subject)}` : '';
     if (line.action === 'holder_dropped') return `${subject} no longer holds the key (not an admin now) · ${shortDate(line.at)}`;
     const actor = line.actorCallsign ? `@${line.actorCallsign}` : nameOf(line.actor);
-    return `${actor} ${ACTION_WORDS[line.action] ?? line.action}${subject ? ` ${subject}` : ''} · ${shortDate(line.at)}`;
+    // The node's word for the action: one this build has no words for shows as sent, never as Object.prototype's ("constructor").
+    return `${actor} ${own(ACTION_WORDS, line.action) ?? line.action}${subject ? ` ${subject}` : ''} · ${shortDate(line.at)}`;
 }
 
 export function shortDate(iso: string): string {

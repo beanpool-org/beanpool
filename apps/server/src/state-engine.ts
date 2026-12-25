@@ -2443,7 +2443,7 @@ export function getAdminMembersPage(after: [string, string] | null, limit: numbe
  * core's rule (notifyReachCount: the community's own accounts, visitors and retired duplicates are not members there).
  * A count only: it names nobody.
  */
-export function getAdminMemberCounts(): { members: number; treasuries: number; doorMembers: number; owners: number; platforms: Record<string, number>; notify: NotifyReach } {
+export function getAdminMemberCounts(): { members: number; treasuries: number; people: number; doorMembers: number; owners: number; platforms: Record<string, number>; notify: NotifyReach } {
     const r = db.prepare(`SELECT COUNT(*) AS members,
             COALESCE(SUM(CASE WHEN is_treasury = 1 THEN 1 ELSE 0 END), 0) AS treasuries,
             COALESCE(SUM(CASE WHEN invited_by LIKE 'open:%' THEN 1 ELSE 0 END), 0) AS doorMembers
@@ -2478,7 +2478,8 @@ export function getAdminMemberCounts(): { members: number; treasuries: number; d
         const bucket = p === 'ios' || p === 'android' ? p : p === 'web' || p === 'pwa' ? 'web' : 'unknown';
         platforms[bucket]++;
     }
-    return { ...r, owners, platforms, notify };
+    // `people`: the one member count (countPeople), never the system account, a wallet or a treasury: the console's Home says it.
+    return { ...r, people: countPeople(), owners, platforms, notify };
 }
 
 // Who may see a member's contact details: THE rule, shared by the profile page and every list that sends member

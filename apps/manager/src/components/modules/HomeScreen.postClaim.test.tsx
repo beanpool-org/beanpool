@@ -35,7 +35,7 @@ const LOCKED_SHAPE = {
     core: { lock: { at: '2026-11-03T10:00:00.000Z' } },
 } as any;
 const diag: any = { activeWsConnections: 1, dbSizeBytes: 1, walSizeBytes: 0, serverAlerts: { count: 0, items: [] } };
-const counts = (owners: number) => ({ members: 3, treasuries: 1, doorMembers: 0, owners, platforms: { ios: 0, android: 1, web: 0, unknown: 2 } });
+const counts = (owners: number) => ({ members: 3, treasuries: 1, people: 1, doorMembers: 0, owners, platforms: { ios: 0, android: 1, web: 0, unknown: 2 } });
 const data = (owners: number) => ({
     members: [], counts: counts(owners), reportCount: 0, escrowDisputesCount: 0,
     tradeTotals: { deals: 0, volume: 0, cancelled: 0 }, commonsBalance: 0,

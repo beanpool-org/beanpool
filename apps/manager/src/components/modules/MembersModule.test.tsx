@@ -253,7 +253,7 @@ describe("MembersModule: the owner's count", () => {
         reports: [],
     };
     const counts = (notify?: unknown) => ({
-        members: 84, treasuries: 1, doorMembers: 0, owners: 1, platforms: { ios: 30, android: 31, web: 0, unknown: 23 },
+        members: 84, treasuries: 1, people: 82, doorMembers: 0, owners: 1, platforms: { ios: 30, android: 31, web: 0, unknown: 23 },
         ...(notify === undefined ? {} : { notify }),
     });
     const show = (notify?: unknown) => render(

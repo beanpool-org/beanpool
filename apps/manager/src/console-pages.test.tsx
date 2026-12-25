@@ -20,7 +20,7 @@ const member = (i: number) => ({ publicKey: key(i), callsign: `Member ${i}`, inv
 const SUMMARY = {
     health: { flags: [] }, reports: [], reportCount: 0, escrowDisputesCount: 0, knockCount: 0,
     tradeTotals: { deals: 3, volume: 1200, cancelled: 0 }, commonsBalance: 500,
-    counts: { members: 3_500, treasuries: 1, doorMembers: 40, owners: 2, platforms: { ios: 10, android: 20, web: 0, unknown: 3_470 } },
+    counts: { members: 3_500, treasuries: 1, people: 3_499, doorMembers: 40, owners: 2, platforms: { ios: 10, android: 20, web: 0, unknown: 3_470 } },
 };
 
 function bodyOf(init: unknown): Record<string, unknown> {

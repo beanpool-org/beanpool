@@ -1395,7 +1395,7 @@
   "Only an owner of this node can pause a whole invite branch": "فقط مالک این سرور می‌تواند کل یک شاخهٔ دعوت را متوقف کند",
   "Only a node admin can hide a case": "فقط یک مدیر سرور می‌تواند استدلالی را پنهان کند",
   "A public reason (at least 10 characters) is required to hide a case": "برای پنهان کردن استدلال، دلیل عمومی (دست‌کم ۱۰ نویسه) لازم است",
-  "Only a vote on removing a member has a case to hide": "فقط رأی‌گیری حذف یک عضو استدلالی برای پنهان کردن دارد",
+  "Only a vote on removing a member has a case to hide": "فقط رأی‌گیری برای حذف یک عضو پرونده‌ای برای پنهان کردن دارد",
   "This case is already hidden": "این استدلال از قبل پنهان است",
   "Only a node admin can take down a reply": "فقط یک مدیر سرور می‌تواند پاسخی را بردارد",
   "A public reason (at least 10 characters) is required to take down a reply": "برای برداشتن یک پاسخ، دلیل عمومی (دست‌کم ۱۰ نویسه) لازم است",

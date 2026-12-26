@@ -14,7 +14,7 @@
  * way together may cross before they reach the node, so a block either answer holds stays shown until a read asked after
  * both has answered, unless the member unblocked them here (takeNodeAnswer).
  *
- * A report a block sends that can't reach the node waits in memory for the next try (retryPendingReports). Once the
+ * A report that goes with a block and can't reach the node waits in memory for the next try (retryPendingReports). Once the
  * account is known, only its own reports are sent.
  */
 import { reportKind, t, word } from '@beanpool/core';
@@ -272,14 +272,15 @@ export function startBlocklist(ownerPubkey: string): () => void {
 // ── changes, each shown only once the node has taken it ────────────────────────────────────────
 
 /**
- * Blocks a member: the node keeps it for this account, then a report goes to the community's moderators (queued in
- * memory if it can't go now), and the screens are told. Resolves true once the block is in place; throws a
- * BlocklistError, with nothing changed here, when the node didn't take it.
+ * Blocks a member: the node keeps it for this account, and the screens are told. A block is private: a report goes to the
+ * community's moderators with it only where the member picked a `reason` for one (lib/dm-line-report.ts: Report on a message
+ * request), never with a sentence of the app's own, and waits in memory if it can't go now. Resolves true once the block is
+ * in place; throws a BlocklistError, with nothing changed here, when the node didn't take it.
  */
 export async function blockUser(
     targetPubkey: string,
     reporterPubkey?: string,
-    reason: string = 'User Blocked by Member',
+    reason?: string,
     postId?: string
 ): Promise<boolean> {
     if (!targetPubkey) return false;
@@ -292,7 +293,7 @@ export async function blockUser(
     }
     takeNodeAnswer(res, asked);
     emit();
-    if (reporterPubkey && Array.isArray(res.added) && res.added.includes(targetPubkey)) {
+    if (reporterPubkey && reason && Array.isArray(res.added) && res.added.includes(targetPubkey)) {
         try {
             await reportAbuse(reporterPubkey, targetPubkey, reason, postId);
         } catch (err) {

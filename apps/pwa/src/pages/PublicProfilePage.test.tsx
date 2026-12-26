@@ -1,12 +1,13 @@
-import { render, screen, waitFor, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi, beforeEach } from 'vitest';
+import { render, screen, waitFor, fireEvent, within } from '@testing-library/react';
+import { describe, it, expect, vi, beforeEach, afterEach, type Mock } from 'vitest';
 import React from 'react';
 import { PublicProfilePage } from './PublicProfilePage';
 import { TreasuryDetailPage } from './TreasuryDetailPage';
 import type { BeanPoolIdentity } from '../lib/identity';
-import { getMemberProfile, getFriends, addFriendApi, type MemberProfile, type BalanceInfo } from '../lib/api';
+import { getMemberProfile, getFriends, addFriendApi, reportAbuse, type MemberProfile, type BalanceInfo } from '../lib/api';
 import { ARCHETYPES } from '@beanpool/core';
 import { blockUser, unblockUser, isUserBlocked } from '../lib/blocklist';
+import { childSafetyGoesAtOnce } from '../member-sheet.test-support';
 
 vi.mock('../lib/avatar', () => ({
     resolveAvatarUrl: vi.fn((url) => url),
@@ -28,6 +29,7 @@ vi.mock('../components/ChannelChips', () => ({
     ChannelChips: () => null,
 }));
 
+vi.mock('../lib/blocked-here', () => ({ afterBlockWords: vi.fn(async (said: string) => said) }));
 vi.mock('../lib/blocklist', () => ({
     isUserBlocked: vi.fn(() => false),
     blockUser: vi.fn(),
@@ -90,6 +92,7 @@ vi.mock('../lib/api', () => ({
     addFriendApi: vi.fn(async () => ({ success: true })),
     removeFriendApi: vi.fn(async () => ({ success: true })),
     submitRating: vi.fn(),
+    reportAbuse: vi.fn(async () => ({ success: true })),
     getPublicChannels: vi.fn(async () => []),
     getTreasury: vi.fn(async () => mockTreasuryDetail),
     getTreasuryDetail: vi.fn(async () => mockTreasuryDetail),
@@ -269,37 +272,86 @@ describe('PublicProfilePage: a block or an unblock the community did not take is
         <PublicProfilePage identity={mockIdentity} pubkey="peer-pubkey-123" onBack={vi.fn()} onMessage={vi.fn()} onNavigatePost={vi.fn()} />
     );
 
+    /** The ⋯ menu's row, then the sheet it opens. */
+    const openSheet = async (row: string, kind: 'report' | 'block' | 'unblock') => {
+        fireEvent.click(await screen.findByRole('button', { name: 'More options' }));
+        fireEvent.click(screen.getByRole('button', { name: row }));
+        return screen.getByTestId(`member-sheet-${kind}`);
+    };
+
     beforeEach(() => {
         vi.clearAllMocks();
         vi.spyOn(window, 'confirm').mockReturnValue(true);
+        vi.spyOn(window, 'alert').mockImplementation(() => {});
+    });
+    afterEach(() => {
+        // Neither the browser's question nor its message box, at any door of the profile.
+        expect(window.confirm).not.toHaveBeenCalled();
+        expect(window.alert).not.toHaveBeenCalled();
+        vi.mocked(isUserBlocked).mockReturnValue(false);
+    });
+
+    it('Report and Block are once on the page: in the ⋯ menu, never beside the title or at the foot', async () => {
+        renderProfile();
+        const more = await screen.findByRole('button', { name: 'More options' });
+        expect(more).toHaveAttribute('aria-haspopup', 'dialog');
+        expect(more.className).toContain('min-h-[48px]');
+        expect(screen.queryByRole('button', { name: /Report|Block/ })).toBeNull();
+        expect(document.body.textContent).not.toMatch(/instantly hide|Report Member/);
+        fireEvent.click(more);
+        expect(screen.getAllByRole('button', { name: /Report|Block/ }).map((b) => b.textContent)).toEqual(['Report Bob', 'Block Bob']);
+    });
+
+    it.each([['Report Bob', 'report'], ['Block Bob', 'block']] as const)('Child safety from %s reaches the owners at once', async (row, kind) => {
+        renderProfile();
+        await openSheet(row, kind);
+        await childSafetyGoesAtOnce(kind, 'peer-pubkey-123', vi.mocked(reportAbuse) as unknown as Mock, vi.mocked(blockUser) as unknown as Mock);
+    });
+
+    it('Block alone tells the moderators nothing, and Escape closes the sheet before it leaves the profile', async () => {
+        const onBack = vi.fn();
+        render(<PublicProfilePage identity={mockIdentity} pubkey="peer-pubkey-123" onBack={onBack} onMessage={vi.fn()} onNavigatePost={vi.fn()} />);
+        await openSheet('Block Bob', 'block');
+        fireEvent.keyDown(window, { key: 'Escape' });
+        expect(screen.queryByTestId('member-sheet-block')).toBeNull();
+        expect(onBack).not.toHaveBeenCalled();
+        expect(blockUser).not.toHaveBeenCalled();
+        const sheet = await openSheet('Block Bob', 'block');
+        fireEvent.click(within(sheet).getByTestId('member-sheet-go'));
+        await screen.findByTestId('member-sheet-done');
+        expect(blockUser).toHaveBeenCalledWith('peer-pubkey-123');
+        expect(reportAbuse).not.toHaveBeenCalled();
     });
 
     it('a block that failed says so in the community\'s words, and the button still offers Block', async () => {
-        const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
         vi.mocked(blockUser).mockRejectedValueOnce(new Error('Couldn’t reach your community, so they are not blocked. Check your connection and try again.'));
         renderProfile();
-        fireEvent.click(await screen.findByRole('button', { name: 'Block user Bob' }));
-        await waitFor(() => expect(alert).toHaveBeenCalledWith('Couldn’t reach your community, so they are not blocked. Check your connection and try again.'));
-        expect(alert).not.toHaveBeenCalledWith(expect.stringContaining('has been blocked'));
-        expect(screen.getByRole('button', { name: 'Block user Bob' })).toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: 'Unblock user Bob' })).toBeNull();
+        const sheet = await openSheet('Block Bob', 'block');
+        fireEvent.click(within(sheet).getByTestId('member-sheet-go'));
+        await waitFor(() => expect(screen.getByRole('alert')).toHaveTextContent('Couldn’t reach your community, so they are not blocked. Check your connection and try again.'));
+        expect(screen.queryByTestId('member-sheet-done')).toBeNull();
+        fireEvent.click(within(sheet).getByRole('button', { name: 'Cancel' }));
+        fireEvent.click(screen.getByRole('button', { name: 'More options' }));
+        expect(screen.getByRole('button', { name: 'Block Bob' })).toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'Unblock Bob' })).toBeNull();
     });
 
     it('an unblock that failed says so, and they stay blocked', async () => {
         vi.mocked(isUserBlocked).mockReturnValue(true);
-        const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
         vi.mocked(unblockUser).mockRejectedValueOnce(new Error('Couldn’t reach your community, so they are still blocked. Check your connection and try again.'));
         renderProfile();
-        fireEvent.click(await screen.findByRole('button', { name: 'Unblock user Bob' }));
-        await waitFor(() => expect(alert).toHaveBeenCalledWith('Couldn’t reach your community, so they are still blocked. Check your connection and try again.'));
-        expect(alert).not.toHaveBeenCalledWith(expect.stringContaining('has been unblocked'));
-        expect(screen.getByRole('button', { name: 'Unblock user Bob' })).toBeInTheDocument();
-        vi.mocked(isUserBlocked).mockReturnValue(false);
+        const sheet = await openSheet('Unblock Bob', 'unblock');
+        fireEvent.click(within(sheet).getByTestId('member-sheet-go'));
+        await waitFor(() => expect(within(sheet).getByRole('alert')).toHaveTextContent('Couldn’t reach your community, so they are still blocked. Check your connection and try again.'));
+        expect(screen.queryByTestId('member-sheet-done')).toBeNull();
+        fireEvent.click(within(sheet).getByRole('button', { name: 'Cancel' }));
+        fireEvent.click(screen.getByRole('button', { name: 'More options' }));
+        expect(screen.getByRole('button', { name: 'Unblock Bob' })).toBeInTheDocument();
     });
 
     it('says nothing about a block list that is full: the community keeps the whole list', async () => {
         renderProfile();
-        await screen.findByRole('button', { name: 'Block user Bob' });
+        await openSheet('Block Bob', 'block');
         expect(screen.queryByText(/Your block list is full/)).toBeNull();
     });
 });

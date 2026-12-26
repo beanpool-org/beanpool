@@ -1,7 +1,7 @@
 /**
  * "＋ Add to my contacts" on a member's profile (scratch/fable-design/DESIGN-private-contacts-fable.md §3.7, slice C4): a
- * text link under Message / Add friend that opens a small sheet. The member names the person (only they see the name),
- * is told the other isn't told and how this differs from Friends, and the contact is linked to the member's key as met at
+ * row in the profile's ⋯ menu (MemberMoreMenu.tsx) that opens a small sheet. The member names the person (only they see
+ * the name), is told the other isn't told and how this differs from Friends, and the contact is linked to the member's key as met at
  * this community. A typed name already in the list asks whether it is the same person. Nothing is sent: the change is
  * kept by lib/contacts-store.ts and saved, locked, after its wait.
  */
@@ -12,24 +12,29 @@ import { nodeAddress } from '../lib/api';
 import { changeContacts, openContacts, useContacts } from '../lib/contacts-store';
 import { useDialogFocus } from './dialog-focus';
 
-export function AddToContacts({ identity, pubkey, callsign }: { identity: BeanPoolIdentity; pubkey: string; callsign: string }): ReactNode {
+/** This member's own contacts, once open here (asked only while `on`), and the one linked to `key`; null while they can't be read or changed. */
+function useContactFor(identity: BeanPoolIdentity, key: string, on = true): { contacts: Contact[]; held: Contact | undefined } | null {
     const snap = useContacts();
-    const [open, setOpen] = useState(false);
-    useEffect(() => { void openContacts(identity); }, [identity]);
+    useEffect(() => { if (on) void openContacts(identity); }, [identity, on]);
     const list = snap.key === identity.publicKey.toLowerCase() ? snap.list : null;
     if (!list || snap.newer) return null;
+    return { contacts: list.contacts, held: list.contacts.find((c) => c.links.some((l) => l.key === key)) };
+}
+
+/** Whether the ⋯ menu offers "＋ Add to my contacts" for them: the list is open here and holds nobody with their key. */
+export function useCanAddToContacts(identity: BeanPoolIdentity, pubkey: string, on: boolean): boolean {
+    const here = useContactFor(identity, pubkey.toLowerCase(), on);
+    return on && !!here && !here.held;
+}
+
+/** The line that says they are a contact, else the sheet that adds them while `open`. */
+export function AddToContacts({ identity, pubkey, callsign, open, onClose }: { identity: BeanPoolIdentity; pubkey: string; callsign: string; open: boolean; onClose: () => void }): ReactNode {
     const key = pubkey.toLowerCase();
-    const held = list.contacts.find((c) => c.links.some((l) => l.key === key));
+    const here = useContactFor(identity, key);
+    if (!here) return null;
+    const { contacts, held } = here;
     if (held) return <p data-testid="in-your-contacts" className="mt-3 text-xs text-nature-600 dark:text-nature-300 m-0">{t('In your contacts as {name}', { name: held.name })}</p>;
-    return (
-        <>
-            <button type="button" data-testid="add-to-contacts" onClick={() => setOpen(true)}
-                className="mt-2 min-h-[44px] bg-transparent border-none text-xs font-bold text-nature-700 dark:text-nature-200 underline cursor-pointer">
-                {t('＋ Add to my contacts')}
-            </button>
-            {open && <AddSheet identity={identity} pubkey={key} callsign={callsign} contacts={list.contacts} onClose={() => setOpen(false)} />}
-        </>
-    );
+    return open ? <AddSheet identity={identity} pubkey={key} callsign={callsign} contacts={contacts} onClose={onClose} /> : null;
 }
 
 function AddSheet({ identity, pubkey, callsign, contacts, onClose }: { identity: BeanPoolIdentity; pubkey: string; callsign: string; contacts: Contact[]; onClose: () => void }) {

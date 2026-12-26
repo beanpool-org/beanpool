@@ -127,7 +127,7 @@ describe('what a tap sends, from each sheet and tick', () => {
                 if (words) await write(words);
                 await tap('member-sheet-submit');
                 const goes = words ? `${reason}: ${words.trim()}` : reason;
-                expect(phone.sent).toEqual([['report', ME, SAM, goes], ...(also || view === 'block' ? [['block', SAM]] : [])]);
+                expect(phone.sent).toEqual([['report', ME, SAM, goes], ...(also ? [['block', SAM]] : [])]);
                 // The node raises its urgent alert on what core's own rule reads (routes/community.ts noteNewReport).
                 if (reason === 'Child safety') expect(reportKind(goes)).toBe('child safety');
                 await act(async () => { root.render(null); });

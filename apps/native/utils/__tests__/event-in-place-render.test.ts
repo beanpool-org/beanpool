@@ -119,6 +119,8 @@ import { YourGroupsRows } from '../../components/YourGroupsPane';
 import { groupsListed, heldGroups, HELD_GROUP, type HeldGroup } from '../held-groups';
 import { groupsUnreadTotal, type YourChat } from '../your-groups';
 import { lightColors, darkColors } from '../../constants/colors';
+import { ACTION_ROLES } from '@beanpool/core/message-actions-vectors';
+import { cellsOf, offersBeside, removalOf } from './message-action-cells';
 
 const A = 'https://riverside.example';
 const EV = 'b78da72e-773f-4425-914a-8bfbd4e4130a';
@@ -395,5 +397,24 @@ describe('contrast: an event\'s chat in the community in use is as it was, with 
         calls.refuse.set('getEventChat', 'Event not found');
         await open(null);
         expect(host.querySelector('[data-testid="event-open-there"]')).toBeNull();
+    });
+});
+
+describe("what a line of an event's chat offers is core's answer, in every cell (slice CH6: core message-actions-vectors)", () => {
+    it.each((['eventMember', 'eventHost', 'eventOverMember', 'eventOverHost'] as const).map((r) => [ACTION_ROLES[r].name, r] as const))('%s', async (_name, role) => {
+        const { viewer } = ACTION_ROLES[role];
+        // An event's chat keeps no line of its own still going: it is sent, or the box keeps the words.
+        const lines = cellsOf(role, (c) => !c.message.sendState);
+        calls.answer.set('getEventChat', {
+            ...CHAT, canPost: viewer.canPost, readOnly: !viewer.canPost, readOnlyReason: viewer.canPost ? null : 'This event has ended.', isHost: !!viewer.isModerator,
+            messages: lines.map(({ cell, id }) => {
+                const author = cell.author === 'me' ? ME : DANA;
+                return { ...line(id, author, cell.message.text ?? ''), type: cell.message.type, systemType: cell.message.systemType, metadata: removalOf(cell, author), timestamp: cell.message.rawTimestamp };
+            }),
+        });
+        await open(null);
+        const { got, want } = offersBeside(lines, (id) => bits.rows.find((p) => p.item.id === id)?.actions);
+        expect(Object.keys(want)).toHaveLength(20);
+        expect(got).toEqual(want);
     });
 });

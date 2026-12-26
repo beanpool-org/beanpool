@@ -11,6 +11,7 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { indexedDbGroupLockStore, resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
 import { forgetGroupKeys, resetAnsweredLockedForTest } from '../lib/group-chat-keys';
 import { GROUP_HOLD_EVENT_TEXT, GROUP_HOLD_UNREAD_TEXT } from '../lib/group-hold';
+import { messageActionCells } from '@beanpool/core/message-actions-vectors';
 
 // Mock dependencies
 vi.mock('../lib/avatar', () => ({
@@ -277,6 +278,26 @@ describe('Enterprise Discussion Thread (PWA)', () => {
         confirmSpy.mockReturnValueOnce(true);
         fireEvent.click(removeButton);
         expect(removeSpy).toHaveBeenCalledWith('enterprise-bakery-pubkey', 'msg-to-remove');
+    });
+
+    it("the messages a keeper may remove are core's answer, in every cell (slice CH6: core message-actions-vectors)", async () => {
+        const cells = messageActionCells(Date.now()).filter((c) => c.role === 'enterpriseKeeper' && c.state !== 'nobodys' && !c.message.sendState);
+        vi.spyOn(api, 'getEnterpriseThread').mockResolvedValue({
+            conversation: { id: 'enterprise-bakery-pubkey', type: 'enterprise_thread' },
+            messages: cells.map((c, i) => ({
+                id: `m${i}`, conversationId: 'enterprise-bakery-pubkey', authorPubkey: c.author === 'me' ? 'keeper-alice-pubkey' : 'citizen-dan-pubkey', authorCallsign: `By ${i}`,
+                ciphertext: btoa(c.message.text ?? ''), nonce: 'plaintext-v1', type: c.message.type ?? 'text', systemType: c.message.systemType,
+                metadata: c.message.metadata ? JSON.stringify(c.message.metadata) : undefined, timestamp: c.message.rawTimestamp ?? '',
+            })),
+            readOnly: false,
+        });
+        render(<TreasuryDetailPage identity={mockKeeperIdentity} pubkey="enterprise-bakery-pubkey" onBack={() => {}} />);
+        await waitFor(() => { expect(screen.getAllByText('Bring the ladder').length).toBeGreaterThan(0); });
+        fireEvent.click(screen.getByRole('tab', { name: 'Manage' }));
+        await screen.findByTestId('manage-thread');
+        const got = Object.fromEntries(cells.map((c, i) => [c.name, !!screen.queryByRole('button', { name: `Remove message from By ${i}` })]));
+        expect(got).toEqual(Object.fromEntries(cells.map((c) => [c.name, c.offers.includes('remove')])));
+        expect(Object.values(got).filter(Boolean)).toHaveLength(12);
     });
 
     it('does NOT show Remove button to non-keepers', async () => {

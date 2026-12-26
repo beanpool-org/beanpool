@@ -83,8 +83,8 @@ describe('the web wizard offers the last photo as a tickbox that starts off', ()
         // The preview is this community's: the ready-made picture the key picks, not the offered photo.
         expect(preview(container)).toContain(resolveAvatarUrl(null, saved.publicKey)!);
         expect(preview(container)).not.toContain('base64');
-        // Choosing a photo stays optional, as the wizard always was (§4.5): the offer did not block Next.
-        expect(screen.getByRole('button', { name: 'Next →' })).not.toBeDisabled();
+        // Choosing a photo stays optional, as the wizard always was (§4.5): the offer did not block Done.
+        expect(screen.getByRole('button', { name: 'Done ✓' })).not.toBeDisabled();
     });
 
     it('says so plainly when it does not know where the photo came from', async () => {

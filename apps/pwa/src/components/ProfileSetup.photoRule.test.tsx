@@ -170,14 +170,14 @@ describe('the waiting line at 320 px wide with the text at 130 %, in light and i
     };
     const ratio = (a: string, b: string) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05); };
 
-    it('the line wraps in the column, has a dark partner for its ink, reads at 4.5:1 on the page in each look, and sits right above Next', async () => {
+    it('the line wraps in the column, has a dark partner for its ink, reads at 4.5:1 on the page in each look, and sits right above Done', async () => {
         await openPhotoStep();
         const line = await screen.findByTestId('photo-step-wait');
         const classes = (line.getAttribute('class') ?? '').split(/\s+/);
         // No fixed width and no nowrap: a <p> in the 480 px column wraps at 320 px with the text at 130 %.
         expect(classes).toEqual(expect.arrayContaining(['text-sm', 'text-center', 'leading-relaxed', 'text-nature-700', 'dark:text-nature-200']));
         expect(classes.some(c => /^(w-|whitespace-nowrap|truncate)/.test(c))).toBe(false);
-        expect(line.nextElementSibling).toBe(next());
+        expect(line.nextElementSibling).toBe(done());
         // The page is bg-white / dark:bg-nature-900 (ProfileSetup's own root).
         const light = await natureShades('light');
         expect(ratio(light['700'], '#ffffff')).toBeGreaterThanOrEqual(4.5);

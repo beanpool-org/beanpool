@@ -115,16 +115,14 @@ export function WelcomeTile({ shape, place, lines, tourLabel, onTour, onGotIt, o
                         </>
                     );
                     return (
-                        <li key={i} data-testid={`home-welcome-fact-${l.icon}`} className="flex min-w-0">
+                        <li key={i} data-testid={`home-welcome-fact-${l.icon}`} className="flex items-start gap-3 min-w-0">
                             {l.opensHowBeans && onHowBeans ? (
                                 // The whole line is the door (DESIGN-money-words §2.5): no line added, so the tile is no taller.
                                 <button type="button" data-testid="home-welcome-how-beans" onClick={onHowBeans}
-                                    className={`flex flex-1 min-w-0 min-h-[44px] items-start gap-3 p-0 text-left bg-transparent border-0 rounded-lg cursor-pointer hover:bg-bp-commit-hover ${FOCUS}`}>
+                                    className={`flex flex-1 min-w-0 min-h-[44px] items-start gap-3 p-0 text-left break-words bg-transparent border-0 rounded-lg cursor-pointer hover:bg-bp-commit-hover ${FOCUS}`}>
                                     {fact}
                                 </button>
-                            ) : (
-                                <span className="flex flex-1 min-w-0 items-start gap-3">{fact}</span>
-                            )}
+                            ) : fact}
                         </li>
                     );
                 })}

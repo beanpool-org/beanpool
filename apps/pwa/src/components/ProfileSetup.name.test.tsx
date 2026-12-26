@@ -84,15 +84,15 @@ describe("ProfileSetup's name is the one the node keeps", () => {
         expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Sam' });
     });
 
-    it('Next is NOT disabled on the avatar step when no picture is picked (§4.5 non-blocking)', async () => {
+    it('Done is NOT disabled on the avatar step when no picture is picked (§4.5 non-blocking)', async () => {
         vi.mocked(api.getMemberProfile).mockResolvedValue({ avatar: null, bio: '', contact: null } as any);
         render(<ProfileSetup identity={saved} onDone={vi.fn()} onIdentityUpdated={vi.fn()} />);
 
         // Directly opens at avatar step because callsign is already set in saved identity
         expect(await screen.findByText('📸 Choose your look')).toBeInTheDocument();
-        const nextBtn = screen.getByRole('button', { name: 'Next →' });
-        // Standing rule: sign-up photo is non-blocking, Next must not be disabled
-        expect(nextBtn).not.toBeDisabled();
+        const doneBtn = screen.getByRole('button', { name: 'Done ✓' });
+        // Standing rule: sign-up photo is non-blocking, Done must not be disabled
+        expect(doneBtn).not.toBeDisabled();
     });
 
     it('with no picture picked, the preview is the ready-made picture the key picks, never the first letter (Pictures S4)', async () => {

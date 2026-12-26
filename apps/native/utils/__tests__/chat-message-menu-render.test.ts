@@ -171,7 +171,7 @@ describe('a line removed while its menu is open', () => {
     it('loses the sheet and the outline at once', () => {
         const draw = (item: ChatMessage) => act(() => {
             root.render(createElement(ChatMessageRow, {
-                item, isMe: false, styles, kind: 'dm', actions: messageActions(item, { kind: 'dm', me: 'me-key', canPost: true }),
+                item, isMe: false, styles, kind: 'dm', actions: messageActions(item, { kind: 'dm', myPubkey: 'me-key', canPost: true }),
                 menuOpen: true, onPressBubble: () => {}, onCloseMenu: () => {}, ...done,
             }) as unknown as Parameters<Root['render']>[0]);
         });

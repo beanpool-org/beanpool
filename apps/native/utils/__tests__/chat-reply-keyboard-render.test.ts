@@ -234,16 +234,25 @@ function setKeyboard(up: boolean) {
     keyboard.up = up;
     act(() => { if (up) box().focus(); else box().blur(); });
 }
+/** The line's bubble, once the screen has read and drawn it (a busy machine takes longer than a fixed number of turns). */
+async function bubbleOf(words: string): Promise<HTMLElement> {
+    const find = () => Array.from(host.querySelectorAll<HTMLElement>('button:not([aria-label])')).find((b) => b.textContent?.includes(words));
+    for (let i = 0; i < 100 && !find(); i++) await wait(20);
+    expect(find(), `a bubble reading "${words}"`).toBeTruthy();
+    return find()!;
+}
+/** When the sheet's row was last pressed. */
+let pressedAt = 0;
 /** Taps a line's bubble (twice: a second tap can land before the sheet does), then a row of its sheet or the backdrop. */
 async function pick(words: string, row: 'reply' | 'edit' | 'close'): Promise<void> {
-    const bubble = Array.from(host.querySelectorAll<HTMLElement>('button:not([aria-label])')).find((b) => b.textContent?.includes(words));
-    expect(bubble, `a bubble reading "${words}"`).toBeTruthy();
-    await act(async () => { bubble!.click(); bubble!.click(); });
+    const bubble = await bubbleOf(words);
+    await act(async () => { bubble.click(); bubble.click(); });
     await settle(2);
     expect(sheet(), 'the sheet').not.toBeNull();
     // The sheet is up and the keyboard has gone from under it.
     expect(document.activeElement).not.toBe(box());
     const to = row === 'close' ? 'button[aria-label="Close menu"]' : `[data-testid="message-menu-${row}"]`;
+    pressedAt = performance.now();
     await act(async () => { host.querySelector<HTMLElement>(to)!.click(); });
     await settle(2);
 }
@@ -253,11 +262,16 @@ describe.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as co
         await openChat();
 
         setKeyboard(true);
+        // Each time the box takes the cursor: how long after the press, and whether the sheet was still on the screen.
+        const took: Array<{ after: number; sheetUp: boolean }> = [];
+        box().addEventListener('focus', () => { took.push({ after: performance.now() - pressedAt, sheetUp: !!sheet() }); });
         await pick(words, row);
         expect(sheet()).toBeNull();
-        expect(document.activeElement, 'not while the sheet\'s window may still be there').not.toBe(box());
         await wait(SHEET_GONE_MS + 50);
         expect(document.activeElement, 'the cursor back in the box').toBe(box());
+        expect(took).toHaveLength(1);
+        expect(took[0].sheetUp).toBe(false);
+        expect(took[0].after, 'not while the sheet\'s window may still be there').toBeGreaterThanOrEqual(SHEET_GONE_MS - 5);
         if (row === 'edit') expect(box().value).toBe(words);
 
         setKeyboard(false);

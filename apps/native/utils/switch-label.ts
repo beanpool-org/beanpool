@@ -3,8 +3,10 @@
  * DESIGN-looks-colour-roles §5.2: they follow the member's text size. A name too long for one line drops its leading
  * emoji on a narrow screen, then wraps to two lines, and only then shrinks, by 15 % at most.
  *
- * A switch of three or more sizes each tab by its name (no equal thirds) and lets its row wrap: a one-word name has no
- * space to wrap at, and in a third of a 320 dp screen several languages' words would be cut even at 15 % smaller.
+ * Pulse's, Chat's Messages · Groups · People, People's and a profile's switches size each tab by its name (no equal
+ * thirds) and let the row take a second line, before a name is wrapped or shrunk: a one-word name has no space to wrap
+ * at, and in a third of a 320 dp screen several languages' words would be cut even at 15 % smaller. Chats · Forum and
+ * the Commons' two keep equal halves, where every language fits.
  */
 export const SWITCH_LABEL_MIN_SCALE = 0.85;
 

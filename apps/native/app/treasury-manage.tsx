@@ -27,7 +27,7 @@ import {
     stepDownConfirmText, removeKeeperConfirmText, applicantBackingText, successionTallyText,
     successionDeadlineText, myChoice, successionHeading, successionExplainer, type KeeperChangeLite,
 } from '../utils/keeper-governance';
-import { formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours } from '@beanpool/core';
+import { canRemoveMessage, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours } from '@beanpool/core';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { EnterpriseDecisions } from '../components/EnterpriseDecisions';
@@ -1259,6 +1259,8 @@ export default function TreasuryManageScreen() {
                             <Text style={styles.threadSubtitle}>{t('Remove a message that breaks the community\'s rules. It shows as "{removed}".', { removed: removedLine(project) })}</Text>
                             {threadMessages.map((m: any, idx: number) => {
                                 const isRemoved = m.type === 'removed';
+                                // Core's rule on what a message offers, as the web's Manage asks it.
+                                const mayRemove = canRemoveMessage({ senderId: m.authorPubkey, type: m.type, systemType: m.systemType, metadata: m.metadata }, { kind: 'enterprise', myPubkey, canPost: true, isModerator: isKeeperOfThis });
                                 // A member's name as written, or the start of their key; the word only when there is neither.
                                 const authorName = m.authorCallsign || (m.authorPubkey ? m.authorPubkey.slice(0, 8) : t('Member'));
                                 return (
@@ -1269,7 +1271,7 @@ export default function TreasuryManageScreen() {
                                                 <Text style={styles.threadMsgAuthor} numberOfLines={1}>{authorName}</Text>
                                                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 2, flexShrink: 0 }}>
                                                     <Text style={styles.threadMsgTime} numberOfLines={1}>{formatTime(m.timestamp)}</Text>
-                                                    {!isRemoved && (
+                                                    {mayRemove && (
                                                         <Pressable
                                                             style={styles.threadRemoveBtn}
                                                             onPress={() => handleRemoveThreadMessage(m.id)}

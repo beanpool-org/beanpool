@@ -2,18 +2,25 @@
  * One chat experience, decided here.
  *
  * DMs, group chats, an enterprise's discussion thread and an event's chat are four data sources behind one
- * screen shape (chat parity, 2026-09-23). Everything that decides what a bubble SAYS or what tapping it
- * OFFERS lives in this file, pure, so both the shared components and vitest read the same rules — the two
- * screens drifted apart precisely because each carried its own copy of them.
+ * screen shape (chat parity, 2026-09-23). Everything that decides what a bubble SAYS lives in this file, pure, so both
+ * the shared components and vitest read the same rules — the two screens drifted apart precisely because each carried
+ * its own copy of them. What tapping it OFFERS is core's message-actions.ts, the one rule the web asks too (slice CH6);
+ * its names are handed on below so the phone's chat files keep one import.
  *
  * No React and no device modules here on purpose: utils/__tests__ runs in plain node.
  */
-import { decisionFailureWords, formatDate, isCollapsedRun, isLockedAwayLine, lockedAwayLineText, removedLineRuns, removedRunText, t, word, type ChatAbout, type RemovedLineKind, type WordKey } from '@beanpool/core';
+import {
+    decisionFailureWords, formatDate, isCollapsedRun, isLockedAwayLine, isSystemLine, isTombstone, lockedAwayLineText, removedLineRuns, removedRunText, t, word,
+    type ActionMessage, type ChatAbout, type ChatKind, type ChatViewer, type RemovedLineKind, type WordKey,
+} from '@beanpool/core';
 import { dmQuoteLabel, type DmQuoteFrom } from './e2e-crypto';
 import { chatLineWords } from './chat-line-words';
 
-/** Authors may edit a text message for this long after sending (mirrors the node's window). */
-export const MESSAGE_EDIT_WINDOW_MS = 15 * 60 * 1000;
+export {
+    MESSAGE_EDIT_WINDOW_MS, canCopyMessage, canDeleteMessage, canEditMessage, canReactToMessage, canRemoveMessage, canReplyToMessage,
+    canReportMessage, hasAnyAction, isSystemLine, isTombstone, messageActions,
+    type ChatKind, type ChatViewer, type MessageActions,
+} from '@beanpool/core';
 
 /** The one reaction row, in every kind of chat that has reactions. */
 export const CHAT_REACTION_EMOJIS = ['👍', '❤️', '😂', '😮', '😢', '🙏', '😁'] as const;
@@ -67,10 +74,8 @@ export const OLD_NODE_GROUP_CHAT_REFUSALS: readonly string[] = [
     'Reactions are not part of a group chat yet',
 ];
 
-export type ChatKind = 'dm' | 'group' | 'enterprise' | 'event';
-
 /** The one message shape the shared list, bubble and actions work in, whatever fetched it. */
-export interface ChatMessage {
+export interface ChatMessage extends ActionMessage {
     id: string;
     /** Author's pubkey. `senderId` because that is what the DM screen's rows have always called it. */
     senderId: string;
@@ -129,53 +134,6 @@ export function dmQuoteFor(parent: ChatMessage | null | undefined, myPubkey: str
     return { author: parent.senderId === myPubkey ? t('You') : (peerName || t('Someone')), text, note: chatLineWords(parent.integrityNote ?? null) ?? null };
 }
 
-/** Who the viewer is in this chat, for the action rules below. */
-export interface ChatViewer {
-    kind: ChatKind;
-    myPubkey?: string | null;
-    /** False in a read-only chat, for an observer, or once someone has left. */
-    canPost: boolean;
-    /** A group's convenor or an event's host: may remove other people's messages. */
-    isModerator?: boolean;
-    /**
-     * A locked group chat or a DM: someone else's line can be reported to the community's moderators, with its key (group
-     * chat photos S6) or its sender's signature (R0). Nowhere else: an event chat and an enterprise thread are node-readable
-     * and keep their own report.
-     */
-    reportsLines?: boolean;
-    now?: number;
-}
-
-export interface MessageActions {
-    reply: boolean;
-    react: boolean;
-    edit: boolean;
-    /** The author's own "delete for everyone". */
-    delete: boolean;
-    /** A convenor's or host's removal of somebody else's message. */
-    remove: boolean;
-    /** Reported when the author's own message is past the edit window (and would otherwise be editable). */
-    editClosed?: boolean;
-    /** "Report message": someone else's line in a locked group chat or a DM (set only when on offer). */
-    report?: boolean;
-    /** "Copy message": the line's words, as the bubble shows them, onto the clipboard. In every kind of chat, for anyone who can read it. */
-    copy?: boolean;
-}
-
-const NO_ACTIONS: MessageActions = { reply: false, react: false, edit: false, delete: false, remove: false };
-
-/** A system line (a join, a leave, an escrow event) is never a bubble anyone can act on. */
-export function isSystemLine(m: { type?: string; senderId?: string; systemType?: string | null } | null | undefined): boolean {
-    if (!m) return false;
-    return m.type === 'system' || m.senderId === 'SYSTEM' || !!m.systemType;
-}
-
-/** A deleted or removed message: the node replaced its text and dropped its reactions. */
-export function isTombstone(m: { type?: string; metadata?: any } | null | undefined): boolean {
-    if (!m) return false;
-    return m.type === 'removed' || m.metadata?.removed === true;
-}
-
 /**
  * The words a tombstone shows. The node stores one marker text per thread kind; the app ignores it and reads
  * the chat's kind and `metadata.removedBy` instead, because those are what tell an author's own delete from
@@ -215,133 +173,6 @@ export function tombstoneText(
 /** A tombstone's words as the member reads them: tombstoneText, in their language. */
 export function tombstoneWords(m: { senderId?: string; metadata?: any } | null | undefined, kind?: ChatKind): string {
     return chatWords(tombstoneText(m, kind));
-}
-
-/** Still on its way to the node (or stuck): its id is a local one, so nothing server-side can be asked about it. */
-function inFlight(m: ChatMessage): boolean {
-    return m.sendState === 'sending' || m.sendState === 'failed';
-}
-
-function isMine(m: ChatMessage, viewer: ChatViewer): boolean {
-    return !!viewer.myPubkey && m.senderId === viewer.myPubkey;
-}
-
-/** Only a DM and a group chat carry the author's own verbs this round; enterprise and event threads refuse them. */
-function authorVerbsAllowed(kind: ChatKind): boolean {
-    return kind === 'dm' || kind === 'group';
-}
-
-/**
- * Edit: the author's own text, within the window, never an image, a system line, a tombstone or a message
- * still in flight (its id is a temp id the node does not know yet).
- */
-export function canEditMessage(m: ChatMessage, viewer: ChatViewer): boolean {
-    if (!authorVerbsAllowed(viewer.kind)) return false;
-    if (!isMine(m, viewer) || !viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
-    // A photo, or a voice message (its words are empty and sealed beside the sound: nothing to edit).
-    if (m.type === 'image' || m.type === 'voice') return false;
-    if (inFlight(m)) return false;
-    if (!m.rawTimestamp) return false;
-    const sentAt = new Date(m.rawTimestamp).getTime();
-    if (isNaN(sentAt)) return false;
-    return (viewer.now ?? Date.now()) - sentAt <= MESSAGE_EDIT_WINDOW_MS;
-}
-
-/**
- * Closed edit reason: the author's own message that would otherwise be editable,
- * but the edit window has elapsed.
- */
-export function isEditClosed(m: ChatMessage, viewer: ChatViewer): boolean {
-    if (!authorVerbsAllowed(viewer.kind)) return false;
-    if (!isMine(m, viewer) || !viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
-    // A photo, or a voice message (its words are empty and sealed beside the sound: nothing to edit).
-    if (m.type === 'image' || m.type === 'voice') return false;
-    if (inFlight(m)) return false;
-    if (!m.rawTimestamp) return false;
-    const sentAt = new Date(m.rawTimestamp).getTime();
-    if (isNaN(sentAt)) return false;
-    return (viewer.now ?? Date.now()) - sentAt > MESSAGE_EDIT_WINDOW_MS;
-}
-
-/** Delete for everyone: the author, any time, no window — but not a system line, a tombstone or an in-flight send. */
-export function canDeleteMessage(m: ChatMessage, viewer: ChatViewer): boolean {
-    if (!authorVerbsAllowed(viewer.kind)) return false;
-    if (!isMine(m, viewer) || !viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
-    return !inFlight(m);
-}
-
-/** A convenor's (or an event host's) removal of a message. */
-export function canRemoveMessage(m: ChatMessage, viewer: ChatViewer): boolean {
-    if (viewer.kind === 'dm') return false;
-    if (!viewer.isModerator) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
-    if (inFlight(m)) return false;
-    // A convenor's own message is a Delete, not a Remove. Where the author has no delete of their own —
-    // an event chat, this round — the host keeps the power over every message that they already had.
-    if (isMine(m, viewer)) return !authorVerbsAllowed(viewer.kind);
-    return true;
-}
-
-/** React: whoever may post in the chat, on anything that is still a message. Not enterprise or event threads. */
-export function canReactToMessage(m: ChatMessage, viewer: ChatViewer): boolean {
-    if (!authorVerbsAllowed(viewer.kind)) return false;
-    if (!viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
-    return !inFlight(m);
-}
-
-/** Reply: quoting needs a message id the node will recognise, so a failed send cannot be quoted. */
-export function canReplyToMessage(m: ChatMessage, viewer: ChatViewer): boolean {
-    if (!authorVerbsAllowed(viewer.kind)) return false;
-    if (!viewer.canPost) return false;
-    if (isSystemLine(m) || isTombstone(m)) return false;
-    return m.sendState !== 'failed';
-}
-
-/**
- * Report a message (group chat photos S6, R0): someone else's line in a locked group chat or a DM, one this phone opened and
- * named, so it holds what to hand over. Never a system line, a tombstone, a line still in flight or one shown as nobody's.
- * Observers may report: they read the chat.
- */
-export function canReportMessage(m: ChatMessage, viewer: ChatViewer): boolean {
-    if ((viewer.kind !== 'group' && viewer.kind !== 'dm') || !viewer.reportsLines) return false;
-    if (!viewer.myPubkey || isMine(m, viewer)) return false;
-    if (isSystemLine(m) || isTombstone(m) || m.unattributed) return false;
-    return !inFlight(m);
-}
-
-/**
- * Copy (Marty, 9 Nov: "I can't select and copy text from previous messages"): the words of any line the member can read,
- * in a DM, a group chat, an enterprise thread or an event chat, a chat that is still a request, or a read-only one: copying
- * sends nothing to anyone. Never a system line, a deleted or removed line, a line that did not open (those are drawn as
- * nobody's, without a bubble, and never reach here: `unattributed`), or a line with no words (a photo with no caption).
- */
-export function canCopyMessage(m: ChatMessage): boolean {
-    if (isSystemLine(m) || isTombstone(m) || m.unattributed) return false;
-    return typeof m.text === 'string' && m.text.trim() !== '';
-}
-
-/** Everything tapping this bubble offers. One call so a screen can decide whether to open the bar at all. */
-export function messageActions(m: ChatMessage | null | undefined, viewer: ChatViewer): MessageActions {
-    if (!m) return NO_ACTIONS;
-    const closed = isEditClosed(m, viewer);
-    return {
-        reply: canReplyToMessage(m, viewer),
-        react: canReactToMessage(m, viewer),
-        edit: canEditMessage(m, viewer),
-        delete: canDeleteMessage(m, viewer),
-        remove: canRemoveMessage(m, viewer),
-        ...(closed ? { editClosed: true } : {}),
-        ...(canReportMessage(m, viewer) ? { report: true } : {}),
-        ...(canCopyMessage(m) ? { copy: true } : {}),
-    };
-}
-
-export function hasAnyAction(a: MessageActions): boolean {
-    return a.reply || a.react || a.edit || a.delete || a.remove || !!a.report || !!a.copy;
 }
 
 /** WhatsApp-style day label: Today / Yesterday / "Mon 12 May" (core's date, in the member's language). */

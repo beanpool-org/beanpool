@@ -2,9 +2,7 @@
  * What the web map's filter chips say and show, the phone's (apps/native/utils/map-filters.ts), in the web's own terms. Which
  * pins a filter leaves is @beanpool/core's map-type-filter.ts, read by both apps; this file holds the words and the tiles.
  *
- * The category tiles carry the phone's names ('Food', 'Care', …: the phone's constants/categories.ts keys, so the one
- * sentence is translated once) and the emoji the web's own pins wear (lib/marketplace.ts: a post filed under Transport
- * draws 🚗 here, 🚲 on the phone), so a tile matches the pins it keeps.
+ * The category tiles are core's one list (through lib/marketplace.ts), so a tile matches the pins it keeps.
  */
 import { t, word, type MapTypeFilter, type WordKey } from '@beanpool/core';
 import { MARKETPLACE_CATEGORIES } from './marketplace';
@@ -16,30 +14,10 @@ export interface MapCategoryChip {
     label: WordKey;
 }
 
-const PHONE_NAMES: Record<string, WordKey> = {
-    food: word('Food'),
-    services: word('Services'),
-    labour: word('Labour'),
-    tools: word('Tools'),
-    goods: word('Goods'),
-    garden: word('Garden'),
-    housing: word('Housing'),
-    transport: word('Transport'),
-    education: word('Education'),
-    arts: word('Arts'),
-    health: word('Health'),
-    care: word('Care'),
-    animals: word('Animals'),
-    tech: word('Tech'),
-    energy: word('Energy'),
-    mindset: word('Mindset'),
-    general: word('General'),
-};
-
 /** 🏷️ All Categories first, then the 17 post categories in the order the post form lists them. */
 export const MAP_CATEGORY_CHIPS: readonly MapCategoryChip[] = [
     { id: 'all', emoji: '🏷️', label: word('All Categories') },
-    ...MARKETPLACE_CATEGORIES.map(c => ({ id: c.id as string, emoji: c.emoji as string, label: PHONE_NAMES[c.id] })),
+    ...MARKETPLACE_CATEGORIES.map(c => ({ id: c.id as string, emoji: c.emoji, label: c.label })),
 ];
 
 /** The collapsed chip's text: the current category, and whether tapping it opens or closes the panel. */

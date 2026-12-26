@@ -75,7 +75,7 @@ describe('a Market card in the pseudo-locale', () => {
         // The grid tile's row-4 chip is the one chip now (G2), as the list card's is: both read their own words.
         expect(screen.getAllByText(xx('🔒 Only {group} can see this').replace('{group}', 'Garden club'), { selector: '.rounded-md' }).length).toBeGreaterThan(1);
         expect(screen.getByText(xx('{distance} km').replace('{distance}', '2.4'))).toBeInTheDocument();
-        expect(screen.getByText(xx('Food & Produce'))).toBeInTheDocument();
+        expect(screen.getByText(xx('Food'))).toBeInTheDocument();
         expect(screen.getAllByText(xx('/hr')).length).toBeGreaterThan(0);
         expect(screen.getByText(xx('👤 (You)')).parentElement!.textContent).toContain(xx('by {name} ⛰️ {you}').replace('{name}', 'Kofi').split('{you}')[0]);
         expect(bypassing(document.body, { others })).toEqual([]);

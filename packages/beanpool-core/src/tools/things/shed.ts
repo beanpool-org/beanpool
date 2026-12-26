@@ -10,7 +10,8 @@
  * it again puts the same Offer back) → gone when it is deleted (taken out of the document: nothing of it is kept).
  */
 import { formatDate, t, tn, wordn } from '../../words.js';
-import { PRICING_CATEGORIES, normalizeCategory } from '../../pricing-catalog.js';
+import { MARKET_CATEGORIES, marketCategoryById } from '../../categories.js';
+import { normalizeCategory } from '../../pricing-catalog.js';
 import { toolDocBytes } from '../check.js';
 import type { ToolDealSummary, ToolOfferDraft } from '../host.js';
 import type { ToolLine } from '../manifest.js';
@@ -168,15 +169,15 @@ export const THING_DEFAULT_CATEGORY = 'tools';
 
 /** The Market's categories (core's, the node's ids), Tools first: what the edit screen offers. */
 export function thingCategories(): Array<{ id: string; emoji: string; name: string }> {
-    const all = PRICING_CATEGORIES.map((c) => ({ id: c.id as string, emoji: c.emoji, name: t(c.label) }));
+    const all = MARKET_CATEGORIES.map((c) => ({ id: c.id as string, emoji: c.emoji, name: t(c.short) }));
     return [...all.filter((c) => c.id === THING_DEFAULT_CATEGORY), ...all.filter((c) => c.id !== THING_DEFAULT_CATEGORY)];
 }
 
 /** A category's emoji and name; an id this build doesn't know reads as General's. */
 export function thingCategory(id: string | null | undefined): { id: string; emoji: string; name: string } {
     const norm = normalizeCategory(id ?? THING_DEFAULT_CATEGORY);
-    const c = PRICING_CATEGORIES.find((x) => x.id === norm) ?? PRICING_CATEGORIES[PRICING_CATEGORIES.length - 1];
-    return { id: c.id, emoji: c.emoji, name: t(c.label) };
+    const c = marketCategoryById(norm)!; // normalizeCategory answers only the list's ids
+    return { id: c.id, emoji: c.emoji, name: t(c.short) };
 }
 
 export const THING_CONDITIONS: readonly ThingCondition[] = ['good', 'fair', 'needs_care'];

@@ -55,6 +55,11 @@
       "import": "./dist/photo-focus-vectors.js",
       "default": "./dist/photo-focus-vectors.js"
     },
+    "./message-actions-vectors": {
+      "types": "./dist/message-actions-vectors.d.ts",
+      "import": "./dist/message-actions-vectors.js",
+      "default": "./dist/message-actions-vectors.js"
+    },
     "./door-work": {
       "types": "./dist/door-work.d.ts",
       "import": "./dist/door-work.js",

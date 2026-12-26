@@ -307,7 +307,7 @@ describe('a visitor with no key on the global node', () => {
             expect(card).not.toHaveTextContent(/hidden|Anonymous|Elder|Steward|Resident|Newcomer|⛰️|Beans|\bB\b/);
             for (const img of Array.from(card.querySelectorAll('img'))) expect(img.getAttribute('src')).not.toMatch(/\/api\/avatar\//);
         }
-        expect(within(cards[0]).getByTestId('visitor-card-category')).toHaveTextContent('Food & Produce');
+        expect(within(cards[0]).getByTestId('visitor-card-category')).toHaveTextContent(/Food(?! & Produce)/);
         // No point shared: no distance at all.
         expect(within(list).queryAllByTestId('visitor-card-distance')).toHaveLength(0);
 
@@ -318,7 +318,7 @@ describe('a visitor with no key on the global node', () => {
         const order = Array.from(list.querySelectorAll('[data-testid="visitor-card"], [data-testid="visitor-list-note"], [data-testid="event-card"]'));
         expect(order[1]).toBe(notes[0]);
         // No point shared: a card's name is its title, type, terms and category, and no distance.
-        expect(cards[0]).toHaveAccessibleName('Sourdough loaves. Offer. Free, a swap, or ask. Food & Produce.');
+        expect(cards[0]).toHaveAccessibleName('Sourdough loaves. Offer. Free, a swap, or ask. Food.');
 
         // The poll: its answers and counts, no author row and nothing to vote with.
         expect(within(list).getAllByTestId('poll-option-readonly')).toHaveLength(2);
@@ -395,7 +395,7 @@ describe('a visitor with no key on the global node', () => {
         const sheet = await screen.findByTestId('visitor-detail');
         expect(within(sheet).getAllByRole('img')).toHaveLength(2);
         expect(sheet).toHaveTextContent('Fresh on Saturdays. Happy to swap for eggs.');
-        expect(sheet).toHaveTextContent('Food & Produce');
+        expect(sheet).toHaveTextContent(/Food(?! & Produce)/);
         expect(within(sheet).getByTestId('visitor-detail-terms')).toHaveTextContent('In return: Free, a swap, or ask');
         expect(sheet).not.toHaveTextContent(/Posted by|hidden|Anonymous|No ratings/);
         // Back, and Join: nothing else to press.

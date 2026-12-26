@@ -359,14 +359,14 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                                         aria-expanded={canPick ? picked === l.id : undefined} onClick={toggle}
                                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }} style={{
                                             padding: '0.5rem 0.75rem', borderRadius: '14px', cursor: canPick ? 'pointer' : undefined,
-                                            background: mine ? 'var(--bp-sage-fill)' : 'var(--bg-card)', color: mine ? 'var(--bp-sage-on)' : 'var(--text-primary)',
+                                            background: mine ? 'var(--bp-bubble-tint)' : 'var(--bg-card)', color: mine ? 'var(--bp-bubble-ink)' : 'var(--text-primary)',
                                             border: mine ? 'none' : '1px solid var(--border-primary)',
                                         }}>
                                         {shown.deleted
                                             ? <span data-testid="outside-line-deleted" style={{ fontStyle: 'italic', opacity: 0.85 }}>{t('This message was deleted')}</span>
                                             : <span dir="auto" style={{ whiteSpace: 'pre-wrap', ...wrap }}>{shown.text}</span>}
-                                        {shown.edited && <span data-testid="outside-line-edited" style={{ display: 'block', fontSize: '0.75rem', textAlign: 'right', opacity: 0.9 }}>{t('edited')}</span>}
-                                        {tick && <span data-testid="outside-line-state" style={{ display: 'block', fontSize: '0.75rem', textAlign: 'right', opacity: 0.9 }}>{tick}</span>}
+                                        {shown.edited && <span data-testid="outside-line-edited" style={{ display: 'block', fontSize: '0.75rem', textAlign: 'right', color: mine ? 'var(--bp-bubble-meta)' : 'var(--text-muted)' }}>{t('edited')}</span>}
+                                        {tick && <span data-testid="outside-line-state" style={{ display: 'block', fontSize: '0.75rem', textAlign: 'right', color: 'var(--bp-bubble-meta)' }}>{tick}</span>}
                                         {why && <span data-testid="outside-line-why" style={{ display: 'block', fontSize: '0.75rem', opacity: 0.9, ...wrap }}>{why}</span>}
                                     </div>
                                     {noteHere && <span data-testid="outside-first-line-note" style={{ fontSize: '0.8rem', color: 'var(--text-secondary)', textAlign: 'right', ...wrap }}>{t(LINES.firstLineNote)}</span>}

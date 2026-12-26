@@ -303,9 +303,9 @@ What each is for, and its ratios (the same in both themes for fills; lowest page
 | `ink.info` | the link blue as words, outlines, rings, progress, on both apps; light was `#2563eb` until 27 Dec 2026, 4.498 on the phone's sunken row and 4.16 on a hover row | 5.83, hover row 5.40 | 5.95, hover row 4.83 |
 | `ink.poll` | the poll plum as words and outlines (the `chip.poll` ink) | 7.17, hover row 6.64 | 6.09, hover row 4.95 |
 | `map.ring` | a community's area on a map, a thin dashed line and never words: judged at 3:1 on the map's own grounds (`MAP_GROUNDS`), and read with the map's theme, not the app's (`areaRingColour`); the web and the manager only have OSM's light map, so they draw the light one in both themes | 4.18 | 3.65 |
-| `bubble` | your own chat bubble on the phone, words on its ground. Phone only (`PHONE_ONLY_ROLES`): no CSS variable or Tailwind name; the web's own bubble is the `sage` button until chat slice CH1 gives it this one | 12.73 | 13.24 |
-| `bubble.meta` | on that bubble: the time, "edited", the clock and the sent tick (`DESIGN-chat-whatsapp-2612-fable.md` §6); no screen draws it before CH1 | 5.61 | 6.50 (Dark 9.11) |
-| `bubble.read` | on that bubble: the read ticks, blue in every look; no screen draws it before CH1 | 5.65 | 8.34 (Dark 7.54) |
+| `bubble` | your own chat bubble on both apps, words on its ground (the web took it from the `sage` button in chat slice CH1) | 12.73 | 13.24 |
+| `bubble.meta` | on that bubble: the time, "edited", the clock and the sent tick (`DESIGN-chat-whatsapp-2612-fable.md` §6) | 5.61 | 6.50 (Dark 9.11) |
+| `bubble.read` | on that bubble: the read ticks, blue in every look | 5.65 | 8.34 (Dark 7.54) |
 
 ### Dark (`night`): the lowest pair of each themed role, and the ones that keep Classic's colour
 
@@ -321,7 +321,7 @@ Computed by the library's own formula; "lowest" is across every ground of the se
 | `chip.accent` ink on tint | 4.5 | 6.45 | 5.39 |
 | `chip.quiet` ink on tint | 4.5 | 5.25 | 5.26 |
 | `tile.general`, `card.sage` ink on tint | 4.5 | 6.45 | 6.46 |
-| `bubble` ink on tint (phone) | 4.5 | 13.24 | 13.55 |
+| `bubble` ink on tint | 4.5 | 13.24 | 13.55 |
 | the web's muted words (ramp 400) on page / card / sunken | 4.5 | 6.93 / 5.72 / 4.64 | 6.98 / 5.74 / 4.66 |
 | `ink.brand` / `ink.danger` / `ink.warning` / `ink.terra` / `ink.event`, lowest | 4.5 | 5.58 / 5.65 / 6.42 / 4.60 / 5.81 | 5.58 / 5.65 / 6.43 / 4.60 / 5.81 |
 | the phone card off the doodle's ground / off the page | 1.15 / 1.25 | 1.17 / 1.31 | 1.16 / 1.31 |

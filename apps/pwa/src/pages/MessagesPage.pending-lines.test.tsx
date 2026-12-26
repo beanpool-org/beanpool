@@ -401,9 +401,9 @@ describe('a line on its way', () => {
         expect(screen.queryByText('No messages yet. Say hello! 👋')).toBeNull();
     });
 
-    // Opus review of #2990, finding 2: this bubble is the accent colour with white words, as a sent one is, but had no
-    // bp-bubble-mine, so a link in it kept the page's accent focus ring (accent on accent) and the darker selection.
-    it('with a link in it: the link is drawn, and the bubble is the member\'s own (index.css draws that link\'s ring white there)', async () => {
+    // Opus review of #2990, finding 2: this bubble is drawn as a sent one is, but had no bp-bubble-mine, so it missed what
+    // the own bubble's class gives (index.css: its selection).
+    it('with a link in it: the link is drawn, and the bubble is the member\'s own', async () => {
         const { composer } = await openDm();
         await typedNoAnswer(composer, 'The roster is at https://byron.beanpool.org/roster');
         const bubble = (await screen.findByTestId('chat-line-pending')).querySelector('.bp-bubble-mine');

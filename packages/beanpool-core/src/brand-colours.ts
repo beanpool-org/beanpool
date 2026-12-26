@@ -369,13 +369,12 @@ export const BRAND_COLOURS = {
         ring: themed(AMBER_800, '#d4a24e'),
     },
     /**
-     * Your own chat bubble on the phone: `ink` words on the `tint` ground (DESIGN-themes-fable.md §3.2). Classic's values are
-     * the phone's own until now (constants/colors.ts `chat.messageMeBg` / `messageTextMe`), moved here unchanged; slice T2
-     * points colors.ts at them. Phone only (PHONE_ONLY_ROLES): the web's own bubble is the `sage` button, white words.
+     * Your own chat bubble, on both apps: `ink` words on the `tint` ground (DESIGN-themes-fable.md §3.2). The web took it from
+     * its `sage` button and white words in chat slice CH1 (DESIGN-chat-whatsapp §6, Marty 27 Dec 2026), so read ticks can be
+     * blue on both.
      *
-     * `meta` and `read` are the small marks on that ground (DESIGN-chat-whatsapp §6, Marty 27 Dec 2026): `meta` the time,
-     * "edited", the clock and the sent tick; `read` the two read ticks, blue in every look. Both apps draw them from slice CH1,
-     * which gives the web this bubble; until then no screen does.
+     * `meta` and `read` are the small marks on that ground: `meta` the time, "edited", the clock and the sent tick; `read` the
+     * two read ticks, blue in every look.
      */
     bubble: {
         tint: themed('#d8f2e1', '#1e2923', { night: '#0f283c' }),
@@ -554,9 +553,9 @@ export const WEB_INK_GROUNDS: { readonly [T in BrandTheme]: readonly string[] } 
 
 /**
  * Roles only the phone draws: not written as CSS variables or Tailwind names, so the web and the manager never get one.
- * `bubble`: the web's own chat bubble is the `sage` button (white words), not a tint.
+ * None today: the own chat bubble (`bubble`) was the last, until the web took it (chat slice CH1).
  */
-export const PHONE_ONLY_ROLES: readonly string[] = ['bubble'];
+export const PHONE_ONLY_ROLES: readonly string[] = [];
 
 /**
  * The inks that read on the web's hover row (`web.hover`) in every set, judged there too. The rest do not: `brand` and

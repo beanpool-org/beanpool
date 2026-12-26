@@ -71,8 +71,8 @@ const message = (id: string, text: string, extra: Partial<ChatMessage> = {}): Ch
 
 function row(item: ChatMessage, kind: ChatKind, extra: Record<string, unknown> = {}) {
     return createElement(ChatMessageRow, {
-        key: item.id, item, kind, isMe: false, styles: {} as any, actions: noActions, showActions: false, showEmojiPicker: false, pickerPosition: 'top',
-        onPressBubble: () => { }, onReply: () => { }, onToggleEmojiPicker: () => { }, onEdit: () => { }, onDelete: () => { }, onRemove: () => { },
+        key: item.id, item, kind, isMe: false, styles: {} as any, actions: noActions, menuOpen: false, onCloseMenu: () => {},
+        onPressBubble: () => { }, onReply: () => { }, onEdit: () => { }, onDelete: () => { }, onRemove: () => { },
         onPickEmoji: () => { }, onPressUrl: () => { },
         authorLabel: kind === 'dm' ? null : 'Sam',
         ...extra,

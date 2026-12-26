@@ -26,6 +26,7 @@
  *           its base hold, and the trade is still pending.
  *   Part 6: the same removal through the REPORT flow (`actionReport`, what a moderator actually clicks)
  *           reports its shortfall to the caller too, rather than leaving it in the log.
+ *   Part 7: every refused move of a deal's Beans says so in the money words ("held in trust", "sent back"), and moves nothing.
  *   Part 5: the legitimate paths still close an escrow to exactly zero — release with the 1.5% fee, a
  *           cancel refund, and a dispute split on an amount that is not a round number of cents (the old
  *           split rounded both halves independently and could pay out more than the hold).
@@ -40,7 +41,12 @@ import crypto from 'node:crypto';
 import { ESCROW_FLOOR, feeOf } from '@beanpool/core';
 import { db } from './db/db.js';
 import { ledger } from './engine/ledger.js';
-import { completePostTransaction as completePostTransactionEngine } from './engine/escrow.js';
+import {
+    acceptPost as acceptPostEngine,
+    approvePostRequest as approvePostRequestEngine,
+    cancelPostTransaction as cancelPostTransactionEngine,
+    completePostTransaction as completePostTransactionEngine,
+} from './engine/escrow.js';
 import { assertCanSpend } from './engine/credit-unlock.js';
 import { runLedgerAudit } from './engine/audit.js';
 import { setMemberPhoto } from '@beanpool/engine';
@@ -48,6 +54,7 @@ import {
     initStateEngine,
     createPost as rawCreatePost,
     acceptPost,
+    requestPost,
     cancelPostTransaction,
     completePostTransaction,
     resolveEscrowDispute,
@@ -273,7 +280,7 @@ async function main() {
             completePostTransactionEngine(cb, deal.id, buyer, 3);
         } catch (e: any) {
             threw = true;
-            assert(/top up escrow/i.test(e.message), `the release throws on the failed top-up (${e.message})`);
+            assert(e.message === "The extra Beans for this deal couldn't be held in trust.", `the release throws on the failed top-up (${e.message})`);
         }
         assert(threw, 'the release did not complete');
         assert(topUpAttempts === 1, 'the top-up was attempted exactly once');
@@ -415,6 +422,72 @@ async function main() {
 
         assertNoNegativeEscrows('part6');
         assertConservation('part6');
+    }
+
+    // ─────────────────────────────────────────────────────────────────────────────
+    // Part 7: the words of a refused move (DESIGN-money-words-2612-fable.md §2.1, slice MW3)
+    // ─────────────────────────────────────────────────────────────────────────────
+    console.log('\n── Part 7: a refused move says what did not happen, in the money words ──');
+    {
+        const into = (_from: string, to: string) => to.startsWith('escrow_');
+        const outTo = (pk: string) => (from: string, to: string) => from.startsWith('escrow_') && to === pk;
+        const offerOf = (seller: string, title: string, price: number, type: 'fixed' | 'hourly' = 'fixed') =>
+            createPost('offer', 'goods', title, 'One of a kind', price, type, seller, undefined, undefined, undefined, false)!;
+        /** Each door, the one leg of it that is refused, and the sentence its member reads. */
+        const doors: { door: string; says: string; refuse: (buyer: string, seller: string) => (from: string, to: string) => boolean; set: (buyer: string, seller: string) => (cb: any) => unknown }[] = [
+            {
+                door: 'accepting an Offer', says: "The Beans couldn't be held in trust: the balance is too low, or something went wrong on the server.",
+                refuse: () => into,
+                set: (buyer, seller) => { const o = offerOf(seller, 'A stool', 1000); return cb => acceptPostEngine(cb, o.id, buyer); },
+            },
+            {
+                door: 'saying yes to a request', says: "The Beans couldn't be held in trust.",
+                refuse: () => into,
+                set: (buyer, seller) => { const rq = requestPost(offerOf(seller, 'A bench', 1000).id, buyer); return cb => approvePostRequestEngine(cb, rq.id, seller); },
+            },
+            {
+                door: "a Need's author saying yes to more than they can pay", says: "The buyer's balance and credit line don't cover this deal.",
+                refuse: () => () => false,
+                set: (buyer, seller) => {
+                    const need = createPost('need', 'goods', 'A shed painted', 'Two coats', 4000, 'fixed', buyer, undefined, undefined, undefined, false)!;
+                    const rq = requestPost(need.id, seller);
+                    acceptPost(offerOf(seller, 'A cart', 4000).id, buyer); // 10 of their 50 Beans are left
+                    return cb => approvePostRequestEngine(cb, rq.id, buyer);
+                },
+            },
+            {
+                door: 'releasing', says: "The Beans held in trust couldn't be released.",
+                refuse: (_buyer, seller) => outTo(seller),
+                set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'A table', 1000).id, buyer); return cb => completePostTransactionEngine(cb, d.id, buyer); },
+            },
+            {
+                door: 'releasing fewer hours than booked', says: "The unused Beans from this deal couldn't be sent back to the buyer.",
+                refuse: buyer => outTo(buyer),
+                set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'Gardening', 1000, 'hourly').id, buyer, 3); return cb => completePostTransactionEngine(cb, d.id, buyer, 2); },
+            },
+            {
+                door: 'cancelling', says: "The Beans held in trust couldn't be sent back to the buyer.",
+                refuse: buyer => outTo(buyer),
+                set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'A lamp', 1000).id, buyer); return cb => cancelPostTransactionEngine(cb, d.id, seller); },
+            },
+        ];
+        const rows = () => JSON.stringify([
+            db.prepare('SELECT public_key, balance_c FROM accounts ORDER BY public_key').all(),
+            db.prepare('SELECT id, status, amount_c, hours FROM marketplace_transactions ORDER BY id').all(),
+        ]);
+        for (const [i, { door, says, refuse, set }] of doors.entries()) {
+            const seller = makeMember(`WordsSeller${i}`, 5000);
+            const buyer = makeMember(`WordsBuyer${i}`, 5000);
+            const step = set(buyer, seller);
+            const refused = refuse(buyer, seller);
+            const before = rows();
+            let said = 'nothing: it went through';
+            try { step(escrowCallbacks((from, to) => (refused(from, to) ? null : undefined))); } catch (e: any) { said = e.message; }
+            assert(said === says, `${door}: "${says}" (${said})`);
+            assert(rows() === before, `${door}: no Beans moved, and the deal is as it was`);
+        }
+        assertNoNegativeEscrows('part7');
+        assertConservation('part7');
     }
 
     // A last global sweep: nothing anywhere on the node ended below the floor.

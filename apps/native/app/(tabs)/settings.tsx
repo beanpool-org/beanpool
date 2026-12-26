@@ -215,7 +215,7 @@ export default function SettingsScreen() {
         reminderNote: { fontSize: 12, color: colors.text.secondary, paddingHorizontal: 14, paddingVertical: 10 },
         menuIconWrap: {
             width: 36, height: 36, borderRadius: 12,
-            backgroundColor: theme === 'dark' ? 'rgba(34, 197, 94, 0.15)' : palette.green50,
+            backgroundColor: colors.feedback.success.bg,
             justifyContent: 'center', alignItems: 'center', marginRight: 12,
         },
         menuIcon: { fontSize: 18 },

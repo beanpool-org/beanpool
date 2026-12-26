@@ -779,7 +779,7 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
             height: '100%',
         },
         placeholderThumbnail: {
-            backgroundColor: theme === 'dark' ? '#1f2937' : '#f3f4f6',
+            backgroundColor: colors.surface.subtle,
         },
         // YouTube requires at least 200x200 CSS pixels for its player. `aspectRatio` sets the
         // height from the width first and these clamp it, so a 16:9 card that would be ~162px tall
@@ -792,7 +792,7 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
         playerErrorWrap: {
             paddingHorizontal: 16,
             gap: 12,
-            backgroundColor: theme === 'dark' ? '#1f2937' : '#f3f4f6',
+            backgroundColor: colors.surface.subtle,
         },
         playerErrorText: {
             fontSize: 14,

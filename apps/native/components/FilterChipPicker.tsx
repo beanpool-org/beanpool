@@ -37,10 +37,10 @@ interface FilterChipButtonProps {
 export function FilterChipButton({
     label, active, activeColor, activeTextColor, onPress, variant = 'floating', expanded, selected, accessibilityLabel, style, onLayout, hitSlop,
 }: FilterChipButtonProps) {
-    const styles = useStyles(({ theme, colors }) => StyleSheet.create({
+    const styles = useStyles(({ colors }) => StyleSheet.create({
         floating: {
             paddingVertical: 8, paddingHorizontal: 16, borderRadius: 24, justifyContent: 'center', alignItems: 'center',
-            backgroundColor: theme === 'dark' ? 'rgba(26,26,26,0.95)' : 'rgba(255,255,255,0.95)',
+            backgroundColor: colors.surface.bar,
             shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.12, shadowRadius: 6, elevation: 6,
         },
         flat: { paddingVertical: 8, paddingHorizontal: 12, borderRadius: 24, flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
@@ -83,11 +83,11 @@ interface FilterChipPanelProps<Id extends string> {
 export function FilterChipPanel<Id extends string>({ chips, selected, onSelect, activeColor, panelMaxHeight, style }: FilterChipPanelProps<Id>) {
     const { fontScale } = useWindowDimensions();
     const [innerWidth, setInnerWidth] = useState(0);
-    const styles = useStyles(({ theme, colors }) => StyleSheet.create({
+    const styles = useStyles(({ colors }) => StyleSheet.create({
         panel: {
             marginTop: 6, alignSelf: 'stretch', borderRadius: 20, overflow: 'hidden',
             // Opaque: at 0.97 the map's labels and pins still showed through behind the tiles.
-            backgroundColor: theme === 'dark' ? '#1a1a1a' : '#ffffff',
+            backgroundColor: colors.surface.card,
             shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.15, shadowRadius: 8, elevation: 8,
         },
         grid: { flexDirection: 'row', flexWrap: 'wrap', padding: TILE_PANEL_PADDING, gap: TILE_GAP },
@@ -95,7 +95,7 @@ export function FilterChipPanel<Id extends string>({ chips, selected, onSelect, 
         tile: {
             minHeight: 48, paddingVertical: 3, paddingHorizontal: 2, borderRadius: 14,
             alignItems: 'center', justifyContent: 'center',
-            backgroundColor: theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)',
+            backgroundColor: colors.surface.subtle,
         },
         tileEmoji: { fontSize: 18, lineHeight: 22 },
         tileText: { fontSize: 11, fontWeight: '600', color: colors.text.secondary, textAlign: 'center' },

@@ -590,6 +590,16 @@ describe('the listing screen (app/new-listing.tsx): the form out of the map, ope
         expect(Array.from(host.querySelectorAll('span')).some((x) => x.textContent === 'PHOTOS * (min 1)')).toBe(true);
     });
 
+    // 1.01 less the node's 1.5% is exactly one Bean: the one price the fee line can write "1 Beans" at.
+    it.each([['offer', '1.5% fee: You will receive 1 Bean.'], ['need', '1.5% fee: Fulfiller receives 1 Bean.']] as const)('newPost=%s at 1.01: the fee line says one Bean', async (kind, line) => {
+        net.answer = community({ getBalance: { isBlockedFromTrading: false } });
+        params.now = { newPost: kind };
+        await renderIn('en', listing());
+        await type(byLabel('Price'), '1.01');
+        expect(host.textContent).toContain(line);
+        expect(host.textContent).not.toContain('1 Beans');
+    });
+
     it('a tool door\'s fresh draft opens prefilled, nothing asked', async () => {
         store.map.set('beanpool_offer_draft', JSON.stringify({
             anchorUrl: NODE, postType: 'offer', postTitle: 'Lawnmower for loan', postDescription: 'Sharp blade.', postCategory: 'tools',

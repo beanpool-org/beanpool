@@ -1811,7 +1811,7 @@ router.post('/api/marketplace/transactions/complete', async (ctx) => {
         ctx.body = { success: true, transaction: tx, alreadyCompleted: !!(tx as any).alreadyCompleted };
     } catch (e: any) {
         // A per-item deal released for another number than its own (engine/escrow.ts, design D5): 400 with its code.
-        if (respondItemTakeUpRefusal(ctx, e, word('Escrow release failed'))) return;
+        if (respondItemTakeUpRefusal(ctx, e, word("This deal couldn't be completed."))) return;
         const rawCode = e?.status ?? e?.statusCode;
         const statusCode = typeof rawCode === 'number' && Number.isInteger(rawCode) && rawCode >= 400 && rawCode <= 599
             ? rawCode
@@ -1819,7 +1819,7 @@ router.post('/api/marketplace/transactions/complete', async (ctx) => {
         ctx.status = statusCode;
         // The top-up at the end of an hourly deal is a spending door: the credit rule's code beside its sentence, and the gift
         // with GIFT_WAITING, which only the payer is ever thrown (federation-settlement.ts creditRefusalFields).
-        ctx.body = { error: memberErrorText(e, word('Escrow release failed')), ...creditRefusalFields(e) };
+        ctx.body = { error: memberErrorText(e, word("This deal couldn't be completed.")), ...creditRefusalFields(e) };
     }
 });
 

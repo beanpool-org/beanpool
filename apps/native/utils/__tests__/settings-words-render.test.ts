@@ -733,7 +733,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
             await act(async () => pass(true));
             await settle();
             expect(leaving.left).toBe(1);
-            expect(alerts.said).toEqual(['Signed out. Your account is still in your community.']);
+            expect(alerts.said).toEqual(['Signed out', 'Your account is still in your community.']);
         });
 
         it('a pass that lands after the member closed the sheet signs nobody out', async () => {

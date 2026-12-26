@@ -7540,5 +7540,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "O servidor da sua comunidade não respondeu, então este pagamento pode ter sido feito. Confira seu Registro antes de pagar de novo.",
   "Couldn't load more posts.": "Não foi possível carregar mais publicações.",
   "Phone or email": "Telefone ou e-mail",
-  "🔍 Search": "🔍 Buscar"
+  "🔍 Search": "🔍 Buscar",
+  "To take BeanPool off this phone altogether, use {signOut}.": "Para retirar o BeanPool totalmente deste celular, use {signOut}.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Para remover o BeanPool deste celular completamente, mude de comunidade e use Configurações → {signOut}.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Sua conta em {here} foi excluída, mas este celular não pôde ser limpo ({reason}). Use {signOut} para concluir."
 }

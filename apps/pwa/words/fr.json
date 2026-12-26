@@ -5191,5 +5191,6 @@
   "Monthly (/mo)": "Par mois (/mois)",
   "Yearly (/yr)": "Par an (/an)",
   "Per kilo (/kg)": "Au kilo (/kg)",
-  "Couldn't load more posts.": "Impossible de charger plus de publications."
+  "Couldn't load more posts.": "Impossible de charger plus de publications.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Votre compte a été supprimé, mais ce navigateur n'a pas pu être effacé ({reason}). Utilisez {signOut} pour terminer."
 }

@@ -1302,7 +1302,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             onRemoveHere={() => {
                                 setDeletionMode('sign_out');
                                 setPurgeError(null);
-                                setTimeout(() => document.querySelector('[data-testid="sign-out-sheet"]')?.scrollIntoView({ block: 'center' }), 0);
+                                setTimeout(() => document.querySelector('[data-testid="sign-out-sheet"]')?.scrollIntoView?.({ block: 'center' }), 0);
                             }}
                         />
 
@@ -1447,9 +1447,10 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             )}
 
                             {deletionMode === 'signed_out' && (
-                                <p role="status" className="rounded-2xl p-4 m-0 text-center text-sm font-bold bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800">
-                                    {t(SIGN_OUT_WORDS.done)}
-                                </p>
+                                <div role="status" className="rounded-2xl p-4 text-center text-sm bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-800">
+                                    <p className="font-bold m-0">{t(SIGN_OUT_WORDS.doneTitle)}</p>
+                                    <p className="m-0 mt-1">{t(SIGN_OUT_WORDS.done)}</p>
+                                </div>
                             )}
 
                             {deletionMode === 'confirm_purge' && (() => {

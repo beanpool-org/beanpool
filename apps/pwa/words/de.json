@@ -5189,5 +5189,6 @@
   "＋ Add": "＋ Hinzufügen",
   "＋ Add a link": "＋ Link hinzufügen",
   "＋ Add to my contacts": "＋ Zu Kontakten hinzufügen",
-  "Couldn't load more posts.": "Weitere Beiträge konnten nicht geladen werden."
+  "Couldn't load more posts.": "Weitere Beiträge konnten nicht geladen werden.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Dein Konto wurde gelöscht, aber dieser Browser konnte nicht bereinigt werden ({reason}). Nutze „{signOut}“, um abzuschließen."
 }

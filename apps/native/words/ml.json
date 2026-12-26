@@ -7537,5 +7537,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവർ മറുപടി നൽകിയില്ല, അതിനാൽ ഈ പേയ്മെന്റ് നടന്നിരിക്കാം. വീണ്ടും അടയ്ക്കുന്നതിന് മുമ്പ് നിങ്ങളുടെ ലെഡ്ജർ പരിശോധിക്കുക.",
   "Couldn't load more posts.": "കൂടുതൽ പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല.",
   "Phone or email": "ഫോൺ അല്ലെങ്കിൽ ഇമെയിൽ",
-  "🔍 Search": "🔍 തിരയുക"
+  "🔍 Search": "🔍 തിരയുക",
+  "To take BeanPool off this phone altogether, use {signOut}.": "BeanPool പൂർണ്ണമായി ഒഴിവാക്കാൻ, {signOut} ഉപയോഗിക്കുക.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "ഈ ഫോണിൽ നിന്ന് BeanPool പൂർണ്ണമായും ഒഴിവാക്കാൻ, മാറുക, തുടർന്ന് ക്രമീകരണങ്ങൾ → {signOut} ഉപയോഗിക്കുക.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "{here} ലെ അക്കൗണ്ട് ഇല്ലാതാക്കി, എന്നാൽ ഫോൺ മായ്‌ക്കാൻ കഴിഞ്ഞില്ല ({reason}). പൂർത്തിയാക്കാൻ {signOut} ഉപയോഗിക്കുക."
 }

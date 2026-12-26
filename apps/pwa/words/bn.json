@@ -5197,5 +5197,6 @@
   "Monthly (/mo)": "মাসিক (/মাস)",
   "Yearly (/yr)": "বার্ষিক (/বছর)",
   "Per kilo (/kg)": "প্রতি কেজি (/কেজি)",
-  "Couldn't load more posts.": "আরও পোস্ট লোড করা যায়নি।"
+  "Couldn't load more posts.": "আরও পোস্ট লোড করা যায়নি।",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে, কিন্তু এই ব্রাউজারটি সাফ করা যায়নি ({reason})। সম্পূর্ণ করতে {signOut} ব্যবহার করুন।"
 }

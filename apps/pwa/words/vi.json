@@ -4998,5 +4998,6 @@
   "Monthly (/mo)": "Hàng tháng (/tháng)",
   "Yearly (/yr)": "Hàng năm (/năm)",
   "Per kilo (/kg)": "Theo ký (/kg)",
-  "Couldn't load more posts.": "Không thể tải thêm bài đăng."
+  "Couldn't load more posts.": "Không thể tải thêm bài đăng.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Tài khoản của bạn đã bị xóa, nhưng trình duyệt này không thể dọn sạch dữ liệu ({reason}). Hãy dùng {signOut} để hoàn tất."
 }

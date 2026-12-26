@@ -5189,5 +5189,6 @@
   "Monthly (/mo)": "മാസംതോറും (/മാസം)",
   "Yearly (/yr)": "വർഷംതോറും (/വർഷം)",
   "Per kilo (/kg)": "കിലോയ്ക്ക് (/കി.ഗ്രാം)",
-  "Couldn't load more posts.": "കൂടുതൽ പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല."
+  "Couldn't load more posts.": "കൂടുതൽ പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "നിങ്ങളുടെ അക്കൗണ്ട് ഇല്ലാതാക്കി, എന്നാൽ ഈ ബ്രൗസർ മായ്‌ക്കാൻ കഴിഞ്ഞില്ല ({reason}). പൂർത്തിയാക്കാൻ '{signOut}' ഉപയോഗിക്കുക."
 }

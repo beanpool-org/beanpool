@@ -4998,5 +4998,6 @@
   "Monthly (/mo)": "計月 (/月)",
   "Yearly (/yr)": "計年 (/年)",
   "Per kilo (/kg)": "按公斤 (/公斤)",
-  "Couldn't load more posts.": "無法載入更多貼文。"
+  "Couldn't load more posts.": "無法載入更多貼文。",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "你的帳號已刪除，但無法清除此瀏覽器 ({reason})。請使用「{signOut}」完成。"
 }

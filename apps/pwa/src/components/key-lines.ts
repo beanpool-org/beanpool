@@ -17,7 +17,7 @@
  * Anything else (a community's own words, a sign-in provider's own error, a member's name) is shown exactly as given.
  * The 12 words, codes and keys are never looked up: a name or a number is only put into a sentence.
  */
-import { formatDate, SIGN_IN_REFRESH_WORDS, t, tn, word, type WordKey } from '@beanpool/core';
+import { formatDate, SIGN_IN_REFRESH_WORDS, SIGN_OUT_WORDS, t, tn, word, type WordKey } from '@beanpool/core';
 
 /** Whole sentences, by their English. */
 const FIXED: Readonly<Record<string, WordKey>> = {
@@ -259,8 +259,8 @@ const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => s
     },
     // lib/delete-here.ts webDeletedButLine: the browser's own error, shown as it came (the phone's says it of a phone).
     {
-        pattern: /^Your account was deleted, but this browser couldn't be cleared \(([\s\S]*)\)\. Use Settings → Sign out of this browser to finish\.$/,
-        words: (m) => t("Your account was deleted, but this browser couldn't be cleared ({reason}). Use Settings → Sign out of this browser to finish.", { reason: m[1] }),
+        pattern: /^Your account was deleted, but this browser couldn't be cleared \(([\s\S]*)\)\. Use Sign out of this browser to finish\.$/,
+        words: (m) => t("Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.", { reason: m[1], signOut: t(SIGN_OUT_WORDS.row.browser) }),
     },
     // lib/delete-here.ts webDeleteFailedLine: purgeHere's reason (one of the sentences above, or the community's own
     // words, shown as they came), then that nothing here changed.

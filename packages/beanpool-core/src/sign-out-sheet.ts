@@ -104,7 +104,9 @@ export const SIGN_OUT_WORDS = {
     goBack: word('Go back'),
     cancel: word('Cancel'),
 
-    done: word('Signed out. Your account is still in your community.'),
+    /** Said once it is done: a title and its line (an Android dialog cuts a long title). */
+    doneTitle: word('Signed out'),
+    done: word('Your account is still in your community.'),
 } as const;
 const W = SIGN_OUT_WORDS;
 

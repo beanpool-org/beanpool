@@ -5961,5 +5961,6 @@
   "Monthly (/mo)": "شهريًا (/شهر)",
   "Yearly (/yr)": "سنويًا (/سنة)",
   "Per kilo (/kg)": "بالكيلو (/كجم)",
-  "Couldn't load more posts.": "تعذر تحميل المزيد من المنشورات."
+  "Couldn't load more posts.": "تعذر تحميل المزيد من المنشورات.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "تم حذف حسابك، ولكن تعذر مسح هذا المتصفح ({reason}). استخدم {signOut} للإنهاء."
 }

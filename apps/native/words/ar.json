@@ -8665,5 +8665,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "لم يردّ خادم مجتمعك، لذا ربما تمت هذه الدفعة. تحقق من «السجل» قبل أن تدفع مجددًا.",
   "Couldn't load more posts.": "تعذر تحميل المزيد من المنشورات.",
   "Phone or email": "الهاتف أو البريد الإلكتروني",
-  "🔍 Search": "🔍 بحث"
+  "🔍 Search": "🔍 بحث",
+  "To take BeanPool off this phone altogether, use {signOut}.": "لإزالة BeanPool تمامًا من هذا الهاتف، استخدم {signOut}.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "لإزالة BeanPool من هذا الهاتف تمامًا، بدّل المجتمع، ثم استخدم الإعدادات ← {signOut}.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "تم حذف حسابك في {here}، ولكن تعذر مسح هذا الهاتف ({reason}). استخدم {signOut} للإنهاء."
 }

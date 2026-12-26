@@ -4998,5 +4998,6 @@
   "Monthly (/mo)": "매월 (/월)",
   "Yearly (/yr)": "매년 (/년)",
   "Per kilo (/kg)": "kg당 (/kg)",
-  "Couldn't load more posts.": "게시물을 더 불러오지 못했어요."
+  "Couldn't load more posts.": "게시물을 더 불러오지 못했어요.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "계정이 삭제되었지만 이 브라우저에서 정리하지 못했어요 ({reason}). '{signOut}'을 사용하여 완료하세요."
 }

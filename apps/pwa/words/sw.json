@@ -5197,5 +5197,6 @@
   "Monthly (/mo)": "Kwa Mwezi (/mwezi)",
   "Yearly (/yr)": "Kwa Mwaka (/mwaka)",
   "Per kilo (/kg)": "Kwa Kilo (/kg)",
-  "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi."
+  "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Akaunti yako ilifutwa, lakini kivinjari hiki hakikuweza kusafishwa ({reason}). Tumia {signOut} ili kumalizia."
 }

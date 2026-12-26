@@ -5197,5 +5197,6 @@
   "Monthly (/mo)": "ماہانہ (/ماہ)",
   "Yearly (/yr)": "سالانہ (/سال)",
   "Per kilo (/kg)": "فی کلو (/کلو)",
-  "Couldn't load more posts.": "مزید پوسٹس لوڈ نہیں ہو سکیں۔"
+  "Couldn't load more posts.": "مزید پوسٹس لوڈ نہیں ہو سکیں۔",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "آپ کا اکاؤنٹ حذف کر دیا گیا تھا، لیکن اس براؤزر کو صاف نہیں کیا جا سکا ({reason})۔ مکمل کرنے کے لیے '{signOut}' استعمال کریں۔"
 }

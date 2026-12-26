@@ -168,6 +168,6 @@ describe('the words', () => {
         const all = [...EVERY.map(({ facts: f }) => signOutSheet(f)), signOutQuestion()];
         for (const s of all) for (const said of [s.title, ...s.lines, ...s.buttons.map((b) => b.label)]) expect(said).toMatch(/^\[[\s\S]*\]$/);
         expect(deleteRowLine('Riverside')).toMatch(/^\[/);
-        expect(SIGN_OUT_WORDS.done).toBe('Signed out. Your account is still in your community.');
+        expect([SIGN_OUT_WORDS.doneTitle, SIGN_OUT_WORDS.done]).toEqual(['Signed out', 'Your account is still in your community.']);
     });
 });

@@ -5189,5 +5189,6 @@
   "Monthly (/mo)": "Aylık (/ay)",
   "Yearly (/yr)": "Yıllık (/yıl)",
   "Per kilo (/kg)": "Kilo başına (/kg)",
-  "Couldn't load more posts.": "Daha fazla gönderi yüklenemedi."
+  "Couldn't load more posts.": "Daha fazla gönderi yüklenemedi.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Hesabınız silindi ancak bu tarayıcı temizlenemedi ({reason}). Tamamlamak için {signOut} seçeneğini kullanın."
 }

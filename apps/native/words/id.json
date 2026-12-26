@@ -7256,5 +7256,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Server komunitasmu tidak menjawab, jadi pembayaran ini mungkin sudah berhasil. Periksa Buku kasmu sebelum membayar lagi.",
   "Couldn't load more posts.": "Tidak bisa memuat postingan lainnya.",
   "Phone or email": "Telepon atau email",
-  "🔍 Search": "🔍 Cari"
+  "🔍 Search": "🔍 Cari",
+  "To take BeanPool off this phone altogether, use {signOut}.": "Untuk menghapus BeanPool sepenuhnya dari ponsel ini, gunakan {signOut}.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Untuk menghapus BeanPool sepenuhnya dari ponsel ini, beralihlah, lalu gunakan Pengaturan → {signOut}.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Akunmu di {here} telah dihapus, tetapi ponsel ini tidak dapat dibersihkan ({reason}). Gunakan {signOut} untuk menyelesaikannya."
 }

@@ -5189,5 +5189,6 @@
   "Monthly (/mo)": "Μηνιαίως (/μήνα)",
   "Yearly (/yr)": "Ετησίως (/έτος)",
   "Per kilo (/kg)": "Ανά κιλό (/kg)",
-  "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων."
+  "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Ο λογαριασμός σου διαγράφηκε, αλλά αυτό το πρόγραμμα περιήγησης δεν μπόρεσε να εκκαθαριστεί ({reason}). Χρησιμοποίησε το {signOut} για να ολοκληρώσεις."
 }

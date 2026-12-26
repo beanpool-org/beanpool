@@ -5189,5 +5189,6 @@
   "Monthly (/mo)": "Buwanan (/buwan)",
   "Yearly (/yr)": "Taunan (/taon)",
   "Per kilo (/kg)": "Bawat kilo (/kg)",
-  "Couldn't load more posts.": "Hindi ma-load ang iba pang mga post."
+  "Couldn't load more posts.": "Hindi ma-load ang iba pang mga post.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Nabura ang iyong account, ngunit hindi malinis ang browser na ito ({reason}). Gamitin ang {signOut} para matapos."
 }

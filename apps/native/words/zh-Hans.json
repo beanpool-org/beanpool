@@ -7256,5 +7256,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "你社区的服务器没有应答，所以这笔付款可能已经成功。再次付款之前，请先查看你的账本。",
   "Couldn't load more posts.": "无法加载更多帖子。",
   "Phone or email": "电话或电子邮件",
-  "🔍 Search": "🔍 搜索"
+  "🔍 Search": "🔍 搜索",
+  "To take BeanPool off this phone altogether, use {signOut}.": "如需从本机彻底移除 BeanPool，请使用“{signOut}”。",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "若要从此手机上彻底移除 BeanPool，请先切换社区，然后前往“设置”→“{signOut}”。",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "你在 {here} 的账户已被删除，但本机数据未能清除（{reason}）。请使用“{signOut}”来完成。"
 }

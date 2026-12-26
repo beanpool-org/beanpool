@@ -7537,5 +7537,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "உங்கள் சமூகத்தின் சர்வர் பதிலளிக்கவில்லை, எனவே இந்தச் செலுத்துதல் நடந்திருக்கலாம். மீண்டும் செலுத்தும் முன் உங்கள் பேரேட்டைச் சரிபார்க்கவும்.",
   "Couldn't load more posts.": "மேலும் இடுகைகளை ஏற்ற முடியவில்லை.",
   "Phone or email": "தொலைபேசி அல்லது மின்னஞ்சல்",
-  "🔍 Search": "🔍 தேடுக"
+  "🔍 Search": "🔍 தேடுக",
+  "To take BeanPool off this phone altogether, use {signOut}.": "BeanPool-ஐ முழுமையாக அகற்ற, {signOut} என்பதைப் பயன்படுத்தவும்.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "இந்தத் தொலைபேசியிலிருந்து BeanPool-ஐ முழுமையாக அகற்ற, சமூகத்தை மாற்றி, பின்னர் அமைப்புகள் → {signOut} என்பதைப் பயன்படுத்தவும்.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "{here} இல் கணக்கு நீக்கப்பட்டது, ஆனால் தொலைபேசியை அழிக்க முடியவில்லை ({reason}). முடிக்க {signOut} என்பதைப் பயன்படுத்தவும்."
 }

@@ -7256,5 +7256,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "커뮤니티의 서버가 응답하지 않아서 이 결제가 처리되었을 수 있어요. 다시 결제하기 전에 장부를 확인하세요.",
   "Couldn't load more posts.": "게시물을 더 불러오지 못했어요.",
   "Phone or email": "전화번호 또는 이메일",
-  "🔍 Search": "🔍 검색"
+  "🔍 Search": "🔍 검색",
+  "To take BeanPool off this phone altogether, use {signOut}.": "이 휴대폰에서 BeanPool을 완전히 삭제하려면 {signOut}을 사용하세요.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "이 휴대폰에서 BeanPool을 완전히 삭제하려면 커뮤니티를 전환한 후 설정 → {signOut}을 사용하세요.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "{here}의 계정이 삭제되었지만 이 휴대폰의 데이터를 지우지 못했습니다({reason}). {signOut}을 사용하여 완료하세요."
 }

@@ -7541,5 +7541,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Seva ya jumuiya yako haikujibu, kwa hivyo malipo haya huenda yalikamilika. Angalia Leja yako kabla ya kulipa tena.",
   "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi.",
   "Phone or email": "Simu au barua pepe",
-  "🔍 Search": "🔍 Tafuta"
+  "🔍 Search": "🔍 Tafuta",
+  "To take BeanPool off this phone altogether, use {signOut}.": "Ili kuondoa kabisa BeanPool kwenye simu hii, tumia {signOut}.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Ili kuondoa BeanPool kabisa kwenye simu hii, badilisha, kisha utumie Mipangilio → {signOut}.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Akaunti yako katika {here} ilifutwa, lakini simu hii haikuweza kufutwa ({reason}). Tumia {signOut} ili ukamilishe."
 }

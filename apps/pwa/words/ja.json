@@ -4998,5 +4998,6 @@
   "Monthly (/mo)": "月額（/月）",
   "Yearly (/yr)": "年額（/年）",
   "Per kilo (/kg)": "キロ単価（/kg）",
-  "Couldn't load more posts.": "続きの投稿を読み込めませんでした。"
+  "Couldn't load more posts.": "続きの投稿を読み込めませんでした。",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "アカウントは削除されましたが、このブラウザのデータを消去できませんでした（{reason}）。「{signOut}」を使って完了してください。"
 }

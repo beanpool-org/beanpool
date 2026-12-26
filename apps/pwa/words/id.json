@@ -4998,5 +4998,6 @@
   "Monthly (/mo)": "Bulanan (/bulan)",
   "Yearly (/yr)": "Tahunan (/thn)",
   "Per kilo (/kg)": "Per kilo (/kg)",
-  "Couldn't load more posts.": "Tidak bisa memuat postingan lainnya."
+  "Couldn't load more posts.": "Tidak bisa memuat postingan lainnya.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Akunmu telah dihapus, tetapi browser ini tidak dapat dibersihkan ({reason}). Gunakan {signOut} untuk menyelesaikan."
 }

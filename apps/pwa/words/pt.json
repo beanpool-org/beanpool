@@ -5191,5 +5191,6 @@
   "Monthly (/mo)": "Mensal (/mês)",
   "Yearly (/yr)": "Anual (/ano)",
   "Per kilo (/kg)": "Por quilo (/kg)",
-  "Couldn't load more posts.": "Não foi possível carregar mais publicações."
+  "Couldn't load more posts.": "Não foi possível carregar mais publicações.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Sua conta foi excluída, mas este navegador não pôde ser limpo ({reason}). Use {signOut} para concluir."
 }

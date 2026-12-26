@@ -7537,5 +7537,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Hindi sumagot ang server ng komunidad mo, kaya maaaring natuloy ang bayad na ito. Tingnan ang Talaan mo bago magbayad muli.",
   "Couldn't load more posts.": "Hindi ma-load ang iba pang mga post.",
   "Phone or email": "Telepono o email",
-  "🔍 Search": "🔍 Maghanap"
+  "🔍 Search": "🔍 Maghanap",
+  "To take BeanPool off this phone altogether, use {signOut}.": "Upang ganap na alisin ang BeanPool sa teleponong ito, gamitin ang {signOut}.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Para ganap na alisin ang BeanPool sa teleponong ito, lumipat, pagkatapos ay gamitin ang Mga Setting → {signOut}.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Tinanggal ang iyong account sa {here}, ngunit hindi ma-clear ang teleponong ito ({reason}). Gamitin ang {signOut} upang matapos."
 }

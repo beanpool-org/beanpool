@@ -1847,7 +1847,7 @@ export default function SettingsScreen() {
             // their cached copies go, then the key and the rest of its app storage.
             await signOutOfThisPhone(identity, { namesCopiesSaved: true });
             setIdentity(null);
-            Alert.alert(t(SIGN_OUT_WORDS.done));
+            Alert.alert(t(SIGN_OUT_WORDS.doneTitle), t(SIGN_OUT_WORDS.done));
         } catch (e: any) {
             Alert.alert(t("Sign Out Failed"), e.message || t("Failed to sign out."));
         } finally {

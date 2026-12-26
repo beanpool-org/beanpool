@@ -5571,5 +5571,6 @@
   "Monthly (/mo)": "За месяц (/мес)",
   "Yearly (/yr)": "За год (/год)",
   "Per kilo (/kg)": "За килограмм (/кг)",
-  "Couldn't load more posts.": "Не удалось загрузить больше публикаций."
+  "Couldn't load more posts.": "Не удалось загрузить больше публикаций.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Ваш аккаунт удалён, но браузер не удалось очистить ({reason}). Используйте «{signOut}» для завершения."
 }

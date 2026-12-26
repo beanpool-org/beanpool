@@ -7256,5 +7256,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "コミュニティのサーバーが応答しなかったため、この支払いは通っている可能性があります。もう一度支払う前に、台帳を確認してください。",
   "Couldn't load more posts.": "続きの投稿を読み込めませんでした。",
   "Phone or email": "電話番号またはメール",
-  "🔍 Search": "🔍 検索"
+  "🔍 Search": "🔍 検索",
+  "To take BeanPool off this phone altogether, use {signOut}.": "BeanPoolをこの端末から完全に削除するには、「{signOut}」を使用してください。",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "この端末からBeanPoolを完全に削除するには、切り替えてから「設定 → {signOut}」を使用してください。",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "{here}のアカウントは削除されましたが、この端末のデータを初期化できませんでした（{reason}）。「{signOut}」を使用して完了してください。"
 }

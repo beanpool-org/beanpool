@@ -112,13 +112,13 @@ describe('the sheet', () => {
     it('nothing kept: the words first, and signing out only after the question', async () => {
         answers({ wayBack: 'words', wordsKept: false }, []);
         show();
-        expect(await screen.findByRole('heading', { name: 'Keep your 12 words first' })).toHaveFocus();
+        await waitFor(() => expect(screen.getByRole('heading', { name: 'Keep your 12 words first' })).toHaveFocus());
         expect(buttons()).toEqual(['Show my 12 words', 'I still have my 12 words', 'Sign out without them', 'Cancel']);
         press('Show my 12 words');
         expect(did.words).toHaveBeenCalledTimes(1);
         press('Sign out without them');
         expect(did.out).not.toHaveBeenCalled();
-        expect(screen.getByRole('heading', { name: 'Sign out with no way back?' })).toHaveFocus();
+        await waitFor(() => expect(screen.getByRole('heading', { name: 'Sign out with no way back?' })).toHaveFocus());
         press('Go back');
         expect(screen.getByRole('heading', { name: 'Keep your 12 words first' })).toBeInTheDocument();
         press('Sign out without them');

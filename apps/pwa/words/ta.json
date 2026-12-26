@@ -5189,5 +5189,6 @@
   "Monthly (/mo)": "மாதாந்திர (/மாதம்)",
   "Yearly (/yr)": "வருடாந்திர (/ஆண்டு)",
   "Per kilo (/kg)": "கிலோவுக்கு (/கிலோ)",
-  "Couldn't load more posts.": "மேலும் இடுகைகளை ஏற்ற முடியவில்லை."
+  "Couldn't load more posts.": "மேலும் இடுகைகளை ஏற்ற முடியவில்லை.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "உங்கள் கணக்கு நீக்கப்பட்டது, ஆனால் இந்த உலாவியை அழிக்க முடியவில்லை ({reason}). முடிக்க {signOut} என்பதைப் பயன்படுத்தவும்."
 }

@@ -193,7 +193,7 @@ export const DELETE_CARD_LINE =
 export const DELETE_CHECKING_LINE = 'Checking your other communities on this phone…';
 
 /** The way to take the key off the phone without deleting anything, which stays where it was. */
-export const SIGN_OUT_INSTEAD_LINE = 'To take BeanPool off this phone altogether, use Settings → Sign out of this phone.';
+export const SIGN_OUT_INSTEAD_LINE = 'To take BeanPool off this phone altogether, use Sign out of this phone.';
 
 /** The asking failed (Settings, and the not-recognised screen): nothing has been deleted. */
 export function deletePlanFailedLine(reason: string): string {
@@ -323,8 +323,8 @@ export function deletedButLine(hereName: string, reason: string, keyStays: boole
     return keyStays
         ? `Your account at ${hereName} was deleted, but this phone couldn't finish moving on (${reason}). ` +
           `${keyAnd(hasWords)} ${hasWords ? 'are' : 'is'} still on it.`
-        : `Your account at ${hereName} was deleted, but this phone couldn't be cleared (${reason}). Use Settings → ` +
-          'Sign out of this phone to finish.';
+        : `Your account at ${hereName} was deleted, but this phone couldn't be cleared (${reason}). Use Sign ` +
+          'out of this phone to finish.';
 }
 
 /** The node did not delete the account: nothing on the phone changed. */

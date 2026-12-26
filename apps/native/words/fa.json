@@ -7541,5 +7541,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "سرور جامعه‌تان پاسخ نداد، پس ممکن است این پرداخت انجام شده باشد. پیش از اینکه دوباره پرداخت کنید «دفتر کل» خود را بررسی کنید.",
   "Couldn't load more posts.": "بارگیری پست‌های بیشتر ممکن نشد.",
   "Phone or email": "تلفن یا ایمیل",
-  "🔍 Search": "🔍 جستجو"
+  "🔍 Search": "🔍 جستجو",
+  "To take BeanPool off this phone altogether, use {signOut}.": "برای حذف کامل BeanPool از این تلفن، از {signOut} استفاده کنید.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "برای حذف کامل BeanPool از این تلفن، جابه‌جا شوید، سپس از تنظیمات ← {signOut} استفاده کنید.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "حساب شما در {here} حذف شد، اما این تلفن پاک‌سازی نشد ({reason}). برای پایان از {signOut} استفاده کنید."
 }

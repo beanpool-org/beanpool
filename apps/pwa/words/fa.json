@@ -5197,5 +5197,6 @@
   "Monthly (/mo)": "ماهانه (/ماه)",
   "Yearly (/yr)": "سالانه (/سال)",
   "Per kilo (/kg)": "به ازای هر کیلو (/کیلو)",
-  "Couldn't load more posts.": "بارگیری پست‌های بیشتر ممکن نشد."
+  "Couldn't load more posts.": "بارگیری پست‌های بیشتر ممکن نشد.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "حساب شما حذف شد، اما این مرورگر پاک نشد ({reason}). برای پایان کار از «{signOut}» استفاده کنید."
 }

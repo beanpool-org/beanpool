@@ -7541,5 +7541,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "আপনার কমিউনিটির সার্ভার সাড়া দেয়নি, তাই এই পরিশোধ হয়ে গিয়ে থাকতে পারে। আবার পরিশোধ করার আগে আপনার খতিয়ান দেখে নিন।",
   "Couldn't load more posts.": "আরও পোস্ট লোড করা যায়নি।",
   "Phone or email": "ফোন বা ইমেইল",
-  "🔍 Search": "🔍 অনুসন্ধান"
+  "🔍 Search": "🔍 অনুসন্ধান",
+  "To take BeanPool off this phone altogether, use {signOut}.": "এই ফোন থেকে BeanPool সম্পূর্ণরূপে সরাতে, {signOut} ব্যবহার করুন।",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "এই ফোন থেকে BeanPool সম্পূর্ণরূপে সরাতে, কমিউনিটি পরিবর্তন করুন, তারপর সেটিংস → {signOut} ব্যবহার করুন।",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "{here}-এ আপনার অ্যাকাউন্ট মুছে ফেলা হয়েছে, কিন্তু এই ফোনটি সাফ করা যায়নি ({reason})। সম্পূর্ণ করতে '{signOut}' ব্যবহার করুন।"
 }

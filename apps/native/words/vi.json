@@ -7256,5 +7256,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Máy chủ của cộng đồng bạn không phản hồi, nên khoản thanh toán này có thể đã được thực hiện. Hãy kiểm tra Sổ cái của bạn trước khi trả lại.",
   "Couldn't load more posts.": "Không thể tải thêm bài đăng.",
   "Phone or email": "Điện thoại hoặc email",
-  "🔍 Search": "🔍 Tìm kiếm"
+  "🔍 Search": "🔍 Tìm kiếm",
+  "To take BeanPool off this phone altogether, use {signOut}.": "Để gỡ bỏ hoàn toàn BeanPool khỏi điện thoại này, hãy dùng {signOut}.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Để gỡ bỏ BeanPool hoàn toàn khỏi điện thoại này, hãy chuyển đổi, sau đó dùng Cài đặt → {signOut}.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Tài khoản của bạn tại {here} đã bị xóa, nhưng điện thoại này không thể xóa sạch ({reason}). Sử dụng {signOut} để hoàn tất."
 }

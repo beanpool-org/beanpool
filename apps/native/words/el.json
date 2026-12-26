@@ -7537,5 +7537,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Ο διακομιστής της κοινότητάς σου δεν απάντησε, οπότε αυτή η πληρωμή μπορεί να έχει προχωρήσει. Έλεγξε το Καθολικό σου πριν πληρώσεις ξανά.",
   "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων.",
   "Phone or email": "Τηλέφωνο ή email",
-  "🔍 Search": "🔍 Αναζήτηση"
+  "🔍 Search": "🔍 Αναζήτηση",
+  "To take BeanPool off this phone altogether, use {signOut}.": "Για να καταργήσεις εντελώς το BeanPool από αυτό το τηλέφωνο, χρησιμοποίησε την {signOut}.",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Για να καταργήσεις εντελώς το BeanPool από αυτό το τηλέφωνο, άλλαξε κοινότητα και μετά χρησιμοποίησε τις Ρυθμίσεις → {signOut}.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Ο λογαριασμός σου στην κοινότητα {here} διαγράφηκε, αλλά δεν ήταν δυνατή η εκκαθάριση αυτού του τηλεφώνου ({reason}). Χρησιμοποίησε την {signOut} για να ολοκληρώσεις."
 }

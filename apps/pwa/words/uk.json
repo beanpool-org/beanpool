@@ -5571,5 +5571,6 @@
   "Monthly (/mo)": "Щомісяця (/міс)",
   "Yearly (/yr)": "Щороку (/рік)",
   "Per kilo (/kg)": "За кілограм (/кг)",
-  "Couldn't load more posts.": "Не вдалося завантажити більше публікацій."
+  "Couldn't load more posts.": "Не вдалося завантажити більше публікацій.",
+  "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Ваш акаунт видалено, але цей браузер не вдалося очистити ({reason}). Скористайтеся пунктом «{signOut}» для завершення."
 }

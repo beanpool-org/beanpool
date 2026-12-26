@@ -8099,5 +8099,8 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Сервер вашего сообщества не ответил, поэтому этот платёж мог пройти. Проверьте ваш Реестр, прежде чем платить снова.",
   "Couldn't load more posts.": "Не удалось загрузить больше публикаций.",
   "Phone or email": "Телефон или эл. почта",
-  "🔍 Search": "🔍 Поиск"
+  "🔍 Search": "🔍 Поиск",
+  "To take BeanPool off this phone altogether, use {signOut}.": "Чтобы полностью удалить BeanPool с этого телефона, используйте «{signOut}».",
+  "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Чтобы полностью удалить BeanPool с этого телефона, переключитесь, затем выберите Настройки → {signOut}.",
+  "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Ваш аккаунт в {here} был удалён, но этот телефон не удалось очистить ({reason}). Используйте «{signOut}», чтобы завершить."
 }

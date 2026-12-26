@@ -2,10 +2,9 @@ import { useEffect, useLayoutEffect, useState } from 'react';
 import { MARKET_CATEGORIES, t, word } from '@beanpool/core';
 
 /**
- * CategoryPickerModal — Grid-based category picker for PWA
- *
- * Web equivalent of Native CategoryPickerSheet.
- * Bottom-sheet on mobile, centered modal on desktop.
+ * The Market's category panel: "All" and core's 17, in place under the filter row, as the phone's (#895). No sheet over the page:
+ * it stops above the bottom bar and scrolls inside (DESIGN-market-small-screens-2612-fable.md §3.1).
+ * `CategoryTiles` is the tiles alone, for a screen that frames them another way.
  * Emoji + label per category: three across on a phone, four from 640 px (design §11: "if one is cut, three across").
  */
 
@@ -38,12 +37,62 @@ function fitTileLabels(grid: HTMLElement): void {
     }
 }
 
+/** The tiles. `all` adds the "All" tile (a filter has one, a post's own category does not). */
+export function CategoryTiles({ selected, onSelect, all = true }: { selected: string; onSelect: (categoryId: string) => void; all?: boolean }) {
+    const tiles = all ? TILES : TILES.slice(1);
+    // The names as drawn: another language while the tiles are on screen is another set of widths, so they are fitted again.
+    const names = tiles.map((c) => t(c.label)).join('\n');
+    const [grid, setGrid] = useState<HTMLElement | null>(null);
+    useLayoutEffect(() => {
+        if (!grid) return;
+        fitTileLabels(grid);
+        let live = true;
+        const again = () => { if (live) fitTileLabels(grid); };
+        window.addEventListener('resize', again);
+        document.fonts?.ready.then(again);
+        return () => { live = false; window.removeEventListener('resize', again); };
+    }, [grid, names]);
+    return (
+        <div ref={setGrid} className="grid grid-cols-3 sm:grid-cols-4 gap-1.5">
+            {tiles.map(cat => {
+                const isActive = selected === cat.id;
+                return (
+                    <button
+                        key={cat.id}
+                        type="button"
+                        data-category={cat.id}
+                        aria-pressed={isActive}
+                        onClick={() => onSelect(cat.id)}
+                        className={`flex flex-col items-center justify-center min-w-0 min-h-[56px] px-0.5 py-2 rounded-2xl border-[1.5px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
+                            isActive
+                                ? 'bg-indigo-50 dark:bg-indigo-900/30 border-indigo-400 dark:border-indigo-600'
+                                : 'bg-nature-50 dark:bg-nature-900 border-nature-200 dark:border-nature-800 hover:bg-nature-100 dark:hover:bg-nature-800'
+                        }`}
+                    >
+                        <span className="text-2xl mb-1" aria-hidden="true">{cat.emoji}</span>
+                        <span data-tile-label style={{ fontSize: 'calc(0.6875rem * var(--tile-label-scale, 1))' }} className={`w-full text-center font-bold ${
+                            isActive
+                                ? 'text-indigo-700 dark:text-indigo-300'
+                                : 'text-nature-500 dark:text-nature-400'
+                        }`}>
+                            {t(cat.label)}
+                        </span>
+                    </button>
+                );
+            })}
+        </div>
+    );
+}
+
 interface CategoryPickerModalProps {
     visible: boolean;
     selected: string;
     onSelect: (categoryId: string) => void;
     onClose: () => void;
 }
+
+/** The least the panel keeps when the window is very short (a phone on its side): the page scrolls there. */
+const PANEL_MIN_PX = 168;
 
 export function CategoryPickerModal({ visible, selected, onSelect, onClose }: CategoryPickerModalProps) {
     useEffect(() => {
@@ -57,75 +106,30 @@ export function CategoryPickerModal({ visible, selected, onSelect, onClose }: Ca
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [visible, onClose]);
 
-    // The grid mounts when the sheet opens; fitted again when it changes width and when the font arrives.
-    const [grid, setGrid] = useState<HTMLElement | null>(null);
+    // From the panel's top to the bottom bar's: the room it has, and no more.
+    const [panel, setPanel] = useState<HTMLElement | null>(null);
+    const [room, setRoom] = useState<number | null>(null);
     useLayoutEffect(() => {
-        if (!grid) return;
-        fitTileLabels(grid);
-        let live = true;
-        const again = () => { if (live) fitTileLabels(grid); };
-        window.addEventListener('resize', again);
-        document.fonts?.ready.then(again);
-        return () => { live = false; window.removeEventListener('resize', again); };
-    }, [grid]);
+        if (!panel) return;
+        const measure = () => setRoom(window.innerHeight - panel.getBoundingClientRect().top);
+        measure();
+        window.addEventListener('resize', measure);
+        return () => window.removeEventListener('resize', measure);
+    }, [panel]);
 
     if (!visible) return null;
 
     return (
         <div
-            className="fixed inset-0 z-[100] flex items-end sm:items-center justify-center bg-black/40 backdrop-blur-sm animate-in fade-in duration-200"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="category-picker-title"
-            onClick={onClose}
+            ref={setPanel}
+            id="market-category-panel"
+            role="group"
+            aria-label={t('Category')}
+            data-testid="market-category-panel"
+            className="mt-1.5 p-1.5 w-full sm:max-w-md rounded-2xl border border-solid border-border-primary bg-bg-card shadow-soft overflow-y-auto overscroll-contain"
+            style={{ maxHeight: room === null ? undefined : `max(${PANEL_MIN_PX}px, calc(${Math.round(room)}px - var(--bottom-nav-offset, 0px) - 8px))` }}
         >
-            <div
-                className="bg-white dark:bg-nature-950 w-full sm:w-[90vw] sm:max-w-md rounded-t-3xl sm:rounded-3xl shadow-2xl p-6 pb-10 sm:pb-6 max-h-[60vh] overflow-y-auto animate-in slide-in-from-bottom-full sm:slide-in-from-bottom-10 duration-300"
-                onClick={e => e.stopPropagation()}
-            >
-                {/* Handle bar (mobile) */}
-                <div className="w-10 h-1 rounded-full bg-nature-300 dark:bg-nature-700 mx-auto mb-4 sm:hidden" />
-
-                <div className="flex justify-between items-center mb-5">
-                    <h3 id="category-picker-title" className="text-lg font-black text-nature-900 dark:text-white text-center flex-1">{t('Category')}</h3>
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        aria-label={t('Close category picker')}
-                        className="w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-nature-100 dark:bg-nature-800 flex items-center justify-center text-nature-500 dark:text-nature-200 hover:bg-nature-200 dark:hover:bg-nature-700 transition-colors font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500"
-                    >
-                        ✕
-                    </button>
-                </div>
-
-                <div ref={setGrid} className="grid grid-cols-3 sm:grid-cols-4 gap-3">
-                    {TILES.map(cat => {
-                        const isActive = selected === cat.id;
-                        return (
-                            <button
-                                key={cat.id}
-                                type="button"
-                                aria-pressed={isActive}
-                                onClick={() => { onSelect(cat.id); onClose(); }}
-                                className={`flex flex-col items-center justify-center min-w-0 px-0.5 py-3 rounded-2xl border-[1.5px] transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 ${
-                                    isActive
-                                        ? 'bg-indigo-50 dark:bg-indigo-900/30 border-indigo-400 dark:border-indigo-600'
-                                        : 'bg-nature-50 dark:bg-nature-900 border-nature-200 dark:border-nature-800 hover:bg-nature-100 dark:hover:bg-nature-800'
-                                }`}
-                            >
-                                <span className="text-2xl mb-1" aria-hidden="true">{cat.emoji}</span>
-                                <span data-tile-label style={{ fontSize: 'calc(0.6875rem * var(--tile-label-scale, 1))' }} className={`w-full text-center font-bold ${
-                                    isActive
-                                        ? 'text-indigo-700 dark:text-indigo-300'
-                                        : 'text-nature-500 dark:text-nature-400'
-                                }`}>
-                                    {t(cat.label)}
-                                </span>
-                            </button>
-                        );
-                    })}
-                </div>
-            </div>
+            <CategoryTiles selected={selected} onSelect={(id) => { onSelect(id); onClose(); }} />
         </div>
     );
 }

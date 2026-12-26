@@ -63,7 +63,6 @@ import {
 import { effectiveEventAudience } from '../utils/event-extras';
 import { EVENT_ACCENT } from './EventCard';
 import { TagPicker } from './TagPicker';
-import { palette } from '../constants/colors';
 import { AddressSearch } from './AddressSearch';
 import { placeNameAfterPick } from '../utils/address-search';
 import { deviceLocalClock, formatDate, looksLikeStreetAddress, PLACE_WORDS, t, tn, zoneLabelFor, type AddressResult, repeatRefusalText, type RepeatChoiceKey } from '@beanpool/core';
@@ -1037,7 +1036,7 @@ function nextWholeHour(): Date {
 
 const makeStyles = ({ colors, theme }: ThemeContextType) => {
     // The violet on its own is too dark to read as text on the dark card (about 2.8:1); buttons filled with it keep it.
-    const accentText = theme === 'dark' ? palette.violet300 : EVENT_ACCENT;
+    const accentText = colors.event.ink;
     return StyleSheet.create({
         // surface.app, not surface.page: page goes transparent when the doodle pattern is on, and nothing draws the
         // pattern inside a Modal, so the bare white window showed through and the light header text vanished in dark.
@@ -1045,7 +1044,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) => {
         header: {
             flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center',
             paddingHorizontal: 12, paddingTop: HEADER_PAD_TOP, paddingBottom: 10, borderBottomWidth: 1,
-            borderBottomColor: theme === 'dark' ? '#374151' : '#e5e7eb', gap: 8,
+            borderBottomColor: colors.border.default, gap: 8,
         },
         headerBtn: { minHeight: 48, minWidth: 48, justifyContent: 'center', paddingHorizontal: 6, flexShrink: 0 },
         headerTitle: { flex: 1, textAlign: 'center', fontSize: 16, fontWeight: '800', color: colors.text.body },
@@ -1060,7 +1059,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) => {
         label: { fontSize: 11, fontWeight: '800', color: colors.text.secondary, letterSpacing: 0.5, marginBottom: 6 },
         input: {
             backgroundColor: colors.surface.card, borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db', borderRadius: 12,
+            borderColor: colors.border.field, borderRadius: 12,
             paddingHorizontal: 14, paddingVertical: 10, fontSize: 15, color: colors.text.body, minHeight: 48,
         },
         textArea: { minHeight: 80, textAlignVertical: 'top' },
@@ -1073,7 +1072,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) => {
         doneText: { fontSize: 15, fontWeight: '800', color: accentText },
         mapBox: {
             height: 180, borderRadius: 12, overflow: 'hidden', borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db', backgroundColor: colors.surface.subtle,
+            borderColor: colors.border.strong, backgroundColor: colors.surface.subtle,
         },
         mapFallback: { justifyContent: 'center', alignItems: 'center', padding: 16 },
         helper: { fontSize: 12, color: colors.text.secondary, marginTop: 6, lineHeight: 16 },
@@ -1089,7 +1088,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) => {
         pinActions: { flexDirection: 'row', marginTop: 8 },
         secondaryBtn: {
             minHeight: 48, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db', backgroundColor: colors.surface.card,
+            borderColor: colors.border.field, backgroundColor: colors.surface.card,
             justifyContent: 'center', alignItems: 'center', flexShrink: 1,
         },
         secondaryText: { fontSize: 14, fontWeight: '700', color: colors.text.body },
@@ -1111,10 +1110,10 @@ const makeStyles = ({ colors, theme }: ThemeContextType) => {
         chipWrap: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
         chip: {
             minHeight: 44, maxWidth: '100%', paddingHorizontal: 14, borderRadius: 22, borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db', backgroundColor: colors.surface.card,
+            borderColor: colors.border.field, backgroundColor: colors.surface.card,
             justifyContent: 'center',
         },
-        chipSelected: { borderColor: EVENT_ACCENT, backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.2)' : '#f5f3ff' },
+        chipSelected: { borderColor: EVENT_ACCENT, backgroundColor: colors.tile.event.tint },
         chipText: { fontSize: 14, fontWeight: '600', color: colors.text.secondary },
         chipTextSelected: { fontWeight: '800', color: accentText },
         zoneLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, marginTop: -8, marginBottom: 12 },

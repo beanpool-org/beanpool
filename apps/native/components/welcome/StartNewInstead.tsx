@@ -11,9 +11,9 @@ import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { palette, type AppColors } from '../../constants/colors';
 import { useWords } from '../LanguageProvider';
 
-export function StartNewInstead({ colors, dark, onStartNew }: { colors: AppColors; dark: boolean; onStartNew(): void }) {
+export function StartNewInstead({ colors, onStartNew }: { colors: AppColors; onStartNew(): void }) {
     const { t } = useWords();
-    const styles = useMemo(() => makeStyles(colors, dark), [colors, dark]);
+    const styles = useMemo(() => makeStyles(colors), [colors]);
     return (
         <View style={styles.restorePromptBox} testID="start-new-instead">
             <Text style={styles.restorePromptLabel}>
@@ -26,11 +26,11 @@ export function StartNewInstead({ colors, dark, onStartNew }: { colors: AppColor
     );
 }
 
-function makeStyles(colors: AppColors, dark: boolean) {
+function makeStyles(colors: AppColors) {
     return StyleSheet.create({
         restorePromptBox: { marginTop: 16, padding: 14, borderRadius: 14, backgroundColor: 'rgba(59, 130, 246, 0.08)', borderWidth: 1, borderColor: 'rgba(59, 130, 246, 0.25)', alignItems: 'center', width: '100%' },
         restorePromptLabel: { color: colors.text.body, fontSize: 13, marginBottom: 8, fontWeight: '500', textAlign: 'center' },
         restorePromptBtn: { width: '100%', paddingVertical: 12, paddingHorizontal: 16, borderRadius: 10, borderWidth: 1, borderColor: palette.blue600, backgroundColor: 'transparent', alignItems: 'center', justifyContent: 'center', minHeight: 44 },
-        restorePromptBtnText: { color: dark ? palette.blue400 : palette.blue700, fontSize: 14, fontWeight: '700', textAlign: 'center' },
+        restorePromptBtnText: { color: colors.text.link, fontSize: 14, fontWeight: '700', textAlign: 'center' },
     });
 }

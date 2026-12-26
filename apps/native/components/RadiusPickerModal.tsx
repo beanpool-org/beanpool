@@ -190,12 +190,12 @@ export function RadiusPickerModal({ visible, initialRadius, initialLat, initialL
                         step={1}
                         value={sliderIdx}
                         onValueChange={(val) => setSliderIdx(Math.round(val))}
-                        // Dark: the handle (surface.subtle) was 1.15:1 and the unfilled track (gray600) 2.30:1 on the
-                        // card; amber400 is 10.43:1 and text.muted 3.60:1. The filled part moves to amber400 too, or it
-                        // would sit at 1.52:1 against the lighter unfilled track (2.90:1 now). Light keeps its values.
-                        minimumTrackTintColor={theme === 'dark' ? palette.amber400 : palette.amber600}
-                        maximumTrackTintColor={theme === 'dark' ? colors.text.muted : palette.gray600}
-                        thumbTintColor={theme === 'dark' ? palette.amber400 : colors.surface.subtle}
+                        // The handle and the filled part are one ink, the warning's; the rest is a field's edge. Each is
+                        // 3:1 or more on the card in every look, and the two halves differ enough to show where it is set
+                        // (dark-mode-sources.test.ts measures all three looks).
+                        minimumTrackTintColor={colors.feedback.warning.fg}
+                        maximumTrackTintColor={colors.border.field}
+                        thumbTintColor={colors.feedback.warning.fg}
                         accessibilityLabel={t('Search radius')}
                         accessibilityHint={t('Adjusts search distance radius')}
                     />
@@ -301,7 +301,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) => StyleSheet.create({
         fontWeight: '600',
     },
     radiusValue: {
-        color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg,
+        color: colors.feedback.warning.fg,
         fontSize: 20,
         fontWeight: '900',
     },

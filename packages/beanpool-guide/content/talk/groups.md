@@ -72,14 +72,15 @@ In the web app your group chats are in **Chat**, marked 👥. You can read and w
 
 ## Talking in a group's chat
 
-A group's chat works exactly like a chat with one person. Tap a message and small round buttons appear beside it:
+A group's chat works exactly like a chat with one person. On the phone, tap a message, or press and hold it, and a menu opens from the bottom (in the web app the words are under each message):
 
 - **Reply** quotes it above what you write next. Tap the quote to jump back to what it answers.
-- **React** opens seven emojis. One each; tap it again to take it back. The reactions show as a badge under the message.
+- **React**: on the phone, the seven emojis at the top of the menu. One each; tap it again to take it back. The reactions show as a badge under the message.
+- **Copy** puts the message's words on your clipboard.
 - **Edit**, on your own messages, for 15 minutes. The message then shows **edited**. Photos cannot be edited.
 - **Delete**, on your own messages, at any time. It asks **Delete for everyone?** once, and the message then reads **This message was deleted** to everyone in the group.
 - **Remove**, for convenors, on anybody else's message. It asks once, and the message then reads **Removed by a convenor**. Your own message is a **Delete**, not a **Remove**.
-- **Report** (a flag), on anybody else's message. Choose a reason, add a few words if you like, and tap **Submit report**. Your community's moderators get that one message, with its photo if it has one, and who sent it, and nothing else in the chat. See "Reporting a problem".
+- **Report**, on anybody else's message. Choose a reason, add a few words if you like, and tap **Submit report**. Your community's moderators get that one message, with its photo if it has one, and who sent it, and nothing else in the chat. See "Reporting a problem".
 
 Two or more messages in a row that their authors deleted show as one line, such as **3 messages were deleted**. Two or more that a convenor removed show as **3 messages removed by a convenor**.
 

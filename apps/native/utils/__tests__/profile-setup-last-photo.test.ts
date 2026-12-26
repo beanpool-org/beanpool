@@ -360,8 +360,8 @@ describe('the tickbox at 320 dp with the system font at 130 %, in light and in d
             await tick();
             const ticked = Array.from(offerBox()!.querySelectorAll('div')).find(d => styleOf(d).width === 24)!;
             expect(styleOf(ticked).backgroundColor).toBe(palette.blue600);
-            // The fill alone reads 2.9:1 on the dark row, so dark outlines it in the lighter blue; light's fill already reads.
-            const outline = theme === 'dark' ? palette.blue400 : palette.blue600;
+            // The fill alone reads 2.9:1 on the dark row, so the box is outlined in the link blue: lighter in dark, deeper in light.
+            const outline = colors.text.link;
             expect(styleOf(ticked).borderColor).toBe(outline);
             const tickMark = Array.from(ticked.querySelectorAll('span')).find(s => s.textContent === '✓')!;
             expect(styleOf(tickMark).color).toBe(colors.text.inverse);

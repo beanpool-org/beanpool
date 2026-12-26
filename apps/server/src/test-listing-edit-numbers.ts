@@ -273,7 +273,8 @@ async function main() {
         && !dDone.ok && rowMsg.test(dDone.error) && txStatus(dq.id) === 'pending',
         `a deal in escrow holding "abc" can't be cancelled by either side or completed, and says a moderator clears it (${JSON.stringify([dCancelBuyer, dCancelSeller, dDone].map((r) => r.ok ? 'ok' : r.error))})`);
     const dRemove = attempt(() => removePost(dealListing.id, seller));
-    check(!dRemove.ok && /deal in escrow/.test(dRemove.error), `the seller can't remove a listing with that deal in escrow (${dRemove.ok ? 'removed' : dRemove.error})`);
+    check(!dRemove.ok && dRemove.error === 'This post has a deal under way. Finish or cancel the deal before you delete the post.',
+        `the seller can't remove a listing with that deal under way (${dRemove.ok ? 'removed' : dRemove.error})`);
     const dAdmin = attempt(() => adminDeletePost(dealListing.id));
     check(dAdmin.ok && dAdmin.value === true && txStatus(dq.id) === 'cancelled',
         `a moderator removing the listing closes the deal (${dAdmin.ok ? `${dAdmin.value}, ${txStatus(dq.id)}` : dAdmin.error})`);

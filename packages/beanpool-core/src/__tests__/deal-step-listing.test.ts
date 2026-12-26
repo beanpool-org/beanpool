@@ -247,7 +247,7 @@ describe("releaseAmount and releaseLine: what a payer's Release moves, as the no
         expect(releaseAmount(thirds, 2, daily)).toBe(6666);
         expect(releaseLine(thirds, daily, parseAmount('2', 'en', ANY_DECIMALS), 'Mo')).toBe('Releasing 66.66 Beans to Mo');
         setLanguage('fr', [fr]);
-        expect(releaseLine(thirds, daily, parseAmount('2', 'fr', ANY_DECIMALS), 'Mo')).toBe('Transfert de 66,66 B à Mo');
+        expect(releaseLine(thirds, daily, parseAmount('2', 'fr', ANY_DECIMALS), 'Mo')).toBe('Déblocage de 66,66 haricots pour Mo');
     });
 });
 

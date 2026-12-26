@@ -34,7 +34,7 @@ vi.mock('react-native', () => {
     };
     return {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
-        View: el('div'), Text: el('span'), Pressable: el('button'), SafeAreaView: el('div'),
+        View: el('div'), Text: el('span'), Pressable: el('button'), SafeAreaView: el('div'), ScrollView: el('div'),
         Modal: ({ visible, children }: { visible: boolean; children?: ReactNode }) => (visible ? createElement('div', null, children) : null),
         StyleSheet: { create: (s: unknown) => s },
         Alert: { alert: vi.fn() },
@@ -241,7 +241,7 @@ describe.each(['light', 'dark'] as const)('at 320 dp and 1.3x, %s', (theme) => {
         expect(linesNeeded(title.textContent!, smallest, left)).toBeLessThanOrEqual(allowed);
     });
 
-    it('3. the closed-edit note sits on the action bar\'s own backing, readable at >= 4.5:1, not on the doodle', async () => {
+    it('3. the closed-edit note sits on the message menu\'s own backing, readable at >= 4.5:1, not on the doodle', async () => {
         const item: ChatMessage = {
             id: 'm1', senderId: 'me', text: 'HH',
             rawTimestamp: new Date(Date.now() - 16 * 60 * 1000).toISOString(), timestamp: '20:48',
@@ -255,8 +255,8 @@ describe.each(['light', 'dark'] as const)('at 320 dp and 1.3x, %s', (theme) => {
             // The chat's doodle is drawn on this ground; with the pattern on, chrome takes the same colour (ThemeContext).
             ground = useTheme().colors.surface.chrome;
             return createElement(ChatMessageRow, {
-                item, isMe: true, styles, kind: 'group', actions, showActions: true, showEmojiPicker: false,
-                pickerPosition: 'top', onPressBubble: vi.fn(), onReply: vi.fn(), onToggleEmojiPicker: vi.fn(), onEdit: vi.fn(),
+                item, isMe: true, styles, kind: 'group', actions, menuOpen: true, onCloseMenu: vi.fn(),
+                onPressBubble: vi.fn(), onReply: vi.fn(), onEdit: vi.fn(),
                 onDelete: vi.fn(), onRemove: vi.fn(), onPickEmoji: vi.fn(), onPressUrl: vi.fn(),
             });
         }
@@ -271,10 +271,9 @@ describe.each(['light', 'dark'] as const)('at 320 dp and 1.3x, %s', (theme) => {
         expect(bg).toMatch(/^#[0-9a-f]{6}$/i);
         expect(contrastRatio(style(note).color, bg)).toBeGreaterThanOrEqual(4.5);
 
-        // The same fill as the action bar's buttons beside the bubble.
-        const reply = host.querySelector('[aria-label="Reply"]')!;
-        expect(reply).not.toBeNull();
-        expect(behind).toBe(style(reply).backgroundColor);
+        // The sheet's own fill, the same as the row Reply sits on.
+        const sheet = host.querySelector('[aria-label="Reply"]')!.parentElement!.parentElement!;
+        expect(behind).toBe(style(sheet).backgroundColor);
     });
 });
 

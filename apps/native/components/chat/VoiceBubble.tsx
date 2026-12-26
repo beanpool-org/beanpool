@@ -10,6 +10,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { t, word, VOICE_BARS } from '@beanpool/core';
 import { useTheme } from '../../app/ThemeContext';
 import { useVoicePlayback } from './VoicePlayback';
+import { useBubbleHold } from './bubbleHold';
 import { voiceClock } from '../../utils/voice-recorder';
 import { voiceSeekShare, voiceSpeedLabel } from '../../utils/voice-playback';
 
@@ -36,6 +37,7 @@ interface Props {
 export function VoiceBubble({ messageId, load, isMe }: Props) {
     const { colors } = useTheme();
     const playback = useVoicePlayback();
+    const hold = useBubbleHold();
     const [state, setState] = useState<'loading' | 'ok' | 'gone' | 'refused' | 'unavailable'>('loading');
     const [voice, setVoice] = useState<{ uri: string; durationMs: number; bars: number[] } | null>(null);
     const [waveWidth, setWaveWidth] = useState(0);
@@ -77,7 +79,7 @@ export function VoiceBubble({ messageId, load, isMe }: Props) {
             </View>
         );
         return state === 'unavailable'
-            ? <Pressable testID="voice-retry" accessibilityRole="button" accessibilityLabel={words} onPress={open} style={{ minHeight: 48, justifyContent: 'center' }}>{body}</Pressable>
+            ? <Pressable testID="voice-retry" accessibilityRole="button" accessibilityLabel={words} onPress={open} onLongPress={hold} style={{ minHeight: 48, justifyContent: 'center' }}>{body}</Pressable>
             : <View testID={`voice-${state}`}>{body}</View>;
     }
 
@@ -98,6 +100,7 @@ export function VoiceBubble({ messageId, load, isMe }: Props) {
                 accessibilityState={{ disabled: state !== 'ok', busy: state === 'loading' }}
                 disabled={state !== 'ok' || !playback}
                 onPress={() => voice && playback?.toggle(messageId, voice.uri)}
+                onLongPress={hold}
                 style={{ width: 48, height: 48, justifyContent: 'center', alignItems: 'center', marginLeft: -8 }}
             >
                 {state === 'loading'
@@ -133,6 +136,7 @@ export function VoiceBubble({ messageId, load, isMe }: Props) {
                     accessibilityRole="button"
                     accessibilityLabel={t('Playback speed {speed}', { speed: voiceSpeedLabel(playback.speed) })}
                     onPress={playback.cycleSpeed}
+                    onLongPress={hold}
                     style={{ width: 48, height: 48, marginRight: -6, justifyContent: 'center', alignItems: 'center' }}
                 >
                     <View style={{ minWidth: 38, paddingHorizontal: 4, paddingVertical: 2, borderRadius: 10, borderWidth: 1, borderColor: ink, alignItems: 'center' }}>

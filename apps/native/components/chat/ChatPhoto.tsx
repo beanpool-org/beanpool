@@ -13,6 +13,7 @@ import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { t } from '@beanpool/core';
 import { useTheme } from '../../app/ThemeContext';
 import type { ChatStyles } from './styles';
+import { useBubbleHold } from './bubbleHold';
 
 const PHOTO_SIDE = 220;
 
@@ -22,6 +23,7 @@ const PHOTO_SIDE = 220;
  */
 export function ChatPhoto({ photoKey, load, onOpen }: { photoKey: string; load: () => Promise<string | null>; onOpen?: (uri: string) => void }) {
     const { colors } = useTheme();
+    const hold = useBubbleHold();
     const [uri, setUri] = useState<string | null>(null);
     const [failed, setFailed] = useState(false);
     const loadRef = useRef(load);
@@ -44,7 +46,7 @@ export function ChatPhoto({ photoKey, load, onOpen }: { photoKey: string; load: 
         );
     }
     return (
-        <Pressable accessibilityRole="button" accessibilityLabel={t('View photo full screen')} onPress={() => onOpen?.(uri)}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('View photo full screen')} onPress={() => onOpen?.(uri)} onLongPress={hold}>
             <Image accessibilityLabel={t('Photo message')} source={{ uri }} style={{ width: PHOTO_SIDE, maxWidth: '100%', aspectRatio: 1, borderRadius: 12 }} resizeMode="cover" />
         </Pressable>
     );

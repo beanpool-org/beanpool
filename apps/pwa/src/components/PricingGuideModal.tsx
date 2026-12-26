@@ -11,45 +11,18 @@ import {
     pricingItemWords,
     t,
     tn,
-    word,
     type PricingGuideItem,
     type PricingCategory,
-    type PricingCategoryMeta,
     type PricingConfig,
-    type WordKey,
 } from '@beanpool/core';
 import { getPricingGuideApi, submitPricingReportApi } from '../lib/api';
 import { Sentence } from './Sentence';
 
-/**
- * The category pills' names, as core's PRICING_CATEGORIES writes them (pricing-catalog.ts), marked here and shown
- * through t() in the member's language; a category this build doesn't know, as the catalog wrote it. The items (names,
- * descriptions, units, season hints) come from the node's table: each field the node sends as core's catalog wrote it is
- * shown through t() (core pricingItemWords), and a community's own words as written.
+/*
+ * The category pills are core's PRICING_CATEGORIES (the one list, full names), shown through t() in the member's language.
+ * The items (names, descriptions, units, season hints) come from the node's table: each field the node sends as core's
+ * catalog wrote it is shown through t() (core pricingItemWords), and a community's own words as written.
  */
-const PRICING_CATEGORY_WORDS: Readonly<Record<PricingCategory, WordKey>> = {
-    food: word('Food & Produce'),
-    services: word('Services & Trade'),
-    labour: word('Labour & Help'),
-    tools: word('Tools & Hardware'),
-    goods: word('Goods & Materials'),
-    garden: word('Plants & Garden'),
-    housing: word('Housing & Space'),
-    transport: word('Transport & Rides'),
-    education: word('Education & Lessons'),
-    arts: word('Arts & Crafts'),
-    health: word('Health & Wellness'),
-    care: word('Care & Family'),
-    animals: word('Animals & Pets'),
-    tech: word('Tech & Digital'),
-    energy: word('Energy & Firewood'),
-    mindset: word('Mindset & Wisdom'),
-    general: word('General & Community'),
-};
-
-function categoryWords(cat: PricingCategoryMeta): string {
-    return Object.prototype.hasOwnProperty.call(PRICING_CATEGORY_WORDS, cat.id) ? t(PRICING_CATEGORY_WORDS[cat.id]) : cat.label;
-}
 
 /** A price in Beans for a screen reader (the bean is hidden): "12 Beans", as the row always read. */
 function beansWords(n: number): string {
@@ -307,7 +280,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                                         : 'bg-zinc-100 dark:bg-zinc-800 text-zinc-700 dark:text-zinc-300 hover:bg-zinc-200 dark:hover:bg-zinc-700'
                                 }`}
                             >
-                                <span aria-hidden="true">{cat.emoji}</span> {categoryWords(cat)}
+                                <span aria-hidden="true">{cat.emoji}</span> {t(cat.label)}
                             </button>
                         );
                     })}

@@ -6,7 +6,8 @@
  * listing belong to this interest?" for Home order, "a neighbour asked" notices, and Market For You.
  */
 
-import { PRICING_CATEGORIES, normalizeCategory, type PricingCategory } from './pricing-catalog.js';
+import { MARKET_CATEGORIES } from './categories.js';
+import { normalizeCategory, type PricingCategory } from './pricing-catalog.js';
 import { postTagsOf } from './tags/post-tags.js';
 import { word, type WordKey } from './words.js';
 
@@ -24,32 +25,12 @@ export interface Interest {
     readonly tags?: readonly string[];
 }
 
-const CATEGORY_SHORT: Readonly<Record<PricingCategory, WordKey>> = Object.freeze({
-    food: word('Food'),
-    services: word('Services'),
-    labour: word('Labour'),
-    tools: word('Tools'),
-    goods: word('Goods'),
-    garden: word('Garden'),
-    housing: word('Housing'),
-    transport: word('Transport'),
-    education: word('Education'),
-    arts: word('Arts'),
-    health: word('Health'),
-    care: word('Care'),
-    animals: word('Animals'),
-    tech: word('Tech'),
-    energy: word('Energy'),
-    mindset: word('Mindset'),
-    general: word('General'),
-});
-
 const CATEGORY_INTERESTS: readonly Interest[] = Object.freeze(
-    PRICING_CATEGORIES.map((c) => Object.freeze({
+    MARKET_CATEGORIES.map((c) => Object.freeze({
         id: c.id,
         emoji: c.emoji,
-        short: CATEGORY_SHORT[c.id],
-        label: c.label,
+        short: c.short,
+        label: c.full,
         category: c.id,
     })),
 );

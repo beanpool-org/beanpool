@@ -891,7 +891,7 @@ describe('6. "I\'ve used BeanPool before": every way back opens from the front d
 
     it('opens Restore your account: the five rows, Start a new account instead, Back; nothing is made or sent', async () => {
         await toWaysBack();
-        for (const label of ['🌐 Recover with Social', '🔑 Recover with 12 Words', '🤝 My community can bring me back', '🪪 An admin gave me a re-key code', '💻 Scan from a browser']) row(label);
+        for (const label of ['🌐 Recover with Social', '🔑 Recover with 12 Words', '🤝 My community can bring me back', '🎫 An admin gave me a re-key code', '💻 Scan from a browser']) row(label);
         button('Start a new account instead');
         button('Back to Home');
         expect(work.keysDrafted).toBe(0);
@@ -920,7 +920,7 @@ describe('6. "I\'ve used BeanPool before": every way back opens from the front d
 
     it.each([
         ['🤝 My community can bring me back', { pathname: '/rekey-code', params: { bringBack: '1' } }],
-        ['🪪 An admin gave me a re-key code', '/rekey-code'],
+        ['🎫 An admin gave me a re-key code', '/rekey-code'],
         ['💻 Scan from a browser', '/pair-in'],
     ] as const)('%s opens its own screen, and only that one', async (label, to) => {
         await toWaysBack();

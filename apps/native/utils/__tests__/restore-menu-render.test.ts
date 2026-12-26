@@ -56,7 +56,7 @@ import { onboardingColors } from '../onboarding-colors';
 
 const welcome = fs.readFileSync(path.resolve(__dirname, '../../app/welcome.tsx'), 'utf-8');
 const restoreMenu = fs.readFileSync(path.resolve(__dirname, '../../components/welcome/RestoreMenu.tsx'), 'utf-8');
-const LABELS = ['🌐 Recover with Social', '🔑 Recover with 12 Words', '🤝 My community can bring me back', '🪪 An admin gave me a re-key code', '💻 Scan from a browser'];
+const LABELS = ['🌐 Recover with Social', '🔑 Recover with 12 Words', '🤝 My community can bring me back', '🎫 An admin gave me a re-key code', '💻 Scan from a browser'];
 const HINT_LINE = 'For members of a local community.';
 const BROWSER_HINT = 'For an account you use in a web browser.';
 

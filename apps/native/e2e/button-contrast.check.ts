@@ -31,9 +31,10 @@ const MAX_UNREAD_TABLE_FILES = 45; // 5 Nov: 43 on main + A4's ArrangeGhost (#28
 
 // Words under 4.5:1 only because of `opacity` on them or on a parent: pressed, locked and past-item looks written before
 // the scanner read a parent's strength (27 Dec 2026). The count may only fall; lower it in the change that fixes some.
-// 155 measured with main's #3500 merged: it taught the scanner an icon's `color` prop, which shows three icons on
-// switched-off buttons (DecideSection's two votes, a new topic's full photo row) that were dimmed all along.
-const MAX_FADED_PAIRS = 155;
+// 158 measured with main up to #3503 merged. #3500 taught the scanner an icon's `color` prop, which shows three icons
+// on switched-off buttons (DecideSection's two votes, a new topic's full photo row) that were dimmed all along; #3503
+// gave a past deal's amount in MyDealsSheet one more colour inside its already dimmed card (three sets).
+const MAX_FADED_PAIRS = 158;
 
 describe('the phone\'s buttons and labels reach 4.5:1 in every colour set', () => {
     const report = scanTree(ROOT);

@@ -214,9 +214,9 @@ function returnOne(hooks: UnfundedPledgeHooks, s: UnfundedProjectDue & { ok: tru
     const data = { kind: 'pledges_returned', enterprise: s.projectId };
     // The leader hears it once, in their own words, whether or not they backed it too.
     const backers = s.returns.map((o) => o.backer).filter((pk) => pk !== s.leader);
-    const backerTitle = tr('🫘 Your pledge came back');
+    const backerTitle = tr('Your pledge came back');
     const backerBody = tr('"{project}" didn\'t reach its goal by its end date, so the Beans you pledged to it went back to you.', { project });
-    const leaderTitle = tr('🫘 Pledges went back to their backers');
+    const leaderTitle = tr('Pledges went back to their backers');
     const leaderBody = trn(s.returns.length,
         '"{project}" didn\'t reach its goal by its end date, so the pledge of its {n} backer went back to them: {amount} Beans.',
         '"{project}" didn\'t reach its goal by its end date, so the pledges of its {n} backers went back to them: {amount} Beans in all.',
@@ -328,7 +328,7 @@ export function noticeEndDateMoved(
         }
         const project = named(p.title ?? '');
         const endDate = p.deadline ? 'moved' : 'off';
-        const title = tr('🫘 A project you backed changed its end date');
+        const title = tr('A project you backed changed its end date');
         const body = p.deadline
             ? tr('"{project}" didn\'t reach its goal by its end date, and its leader has moved the date. Your pledge stays with it: if the goal isn\'t reached by the new date, your Beans go back to you a week after it.', { project })
             : tr('"{project}" didn\'t reach its goal by its end date, and its leader has taken the end date off. Your pledge stays with it until the goal is reached or the project is cancelled.', { project });

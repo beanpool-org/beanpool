@@ -10,8 +10,9 @@
 import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import * as core from '@beanpool/core';
 import {
-    CHILD_SAFETY_REASON, REPORT_REASONS, reportReasonWithWords, reportedAlertBody, pickedChildSafety, REPORT_SENT_TEXT,
+    CHILD_SAFETY_HINT, CHILD_SAFETY_REASON, REPORT_REASONS, reportReasonWithWords, reportedAlertBody, pickedChildSafety, REPORT_SENT_TEXT,
     REPORT_WORDS_LEFT_OUT_PRIVATE_TEXT, REPORT_WORDS_LEFT_OUT_UNREAD_TEXT, REPORT_CHILD_SAFETY_ALERTED_TEXT, CHILD_IN_DANGER_TEXT,
     REPORT_CHILD_SAFETY_CLASSIFIED_TEXT, REPORT_CHILD_SAFETY_CLASSIFIED_ALERTED_TEXT,
 } from '../reportReasons';
@@ -42,6 +43,17 @@ describe('the phone\'s report lists', () => {
     it('share one list, with "Child safety" in it', () => {
         expect(REPORT_REASONS).toContain(CHILD_SAFETY_REASON);
         expect(CHILD_SAFETY_REASON).toBe('Child safety');
+    });
+
+    // The Report and Block sheets read core's member-report.ts (parity design slice R0): a report from them and one from
+    // these lists reach the moderators under the same reasons, and thank the member in the same words.
+    it('are core\'s list, to the letter and in its order', () => {
+        expect([...REPORT_REASONS]).toEqual([...core.REPORT_REASONS]);
+        expect(CHILD_SAFETY_HINT).toBe(core.CHILD_SAFETY_HINT);
+        expect(REPORT_SENT_TEXT).toBe(core.reportSheet({ name: 'Sam' }).done);
+        for (const reason of REPORT_REASONS) for (const words of ['', '  ', ' twice this week ']) {
+            expect(core.planReportOrBlock({ report: true, block: false, reason, words }).sends).toEqual([{ kind: 'report', reason: reportReasonWithWords(reason, words) }]);
+        }
     });
 
     it('the post screen (app/post/[id].tsx) lists the shared reasons and says what Child safety is for', () => {

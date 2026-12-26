@@ -692,8 +692,8 @@ export function openHold(cb: EscrowCallbacks, h: HoldOpening): void {
     const escrowResult = cb.transfer(h.parties.payer, `escrow_${h.txId}`, h.amount_c, h.memo, 'escrow', true, h.auth);
     if (!escrowResult) {
         throw short(new Error(h.row === 'approve'
-            ? word('Failed to lock funds in escrow')
-            : word('Failed to lock funds in escrow — insufficient balance or ledger error')));
+            ? word("The Beans couldn't be held in trust.")
+            : word("The Beans couldn't be held in trust: the balance is too low, or something went wrong on the server.")));
     }
 
     if (h.parties.isPayeeKeeper) {
@@ -896,7 +896,7 @@ export function requestHoldChecks(
     if (!(opts.scheduled && row.amount_c === 0)) {
         assertHoldFunded(cb, parties, row.amount_c, {
             payerName: buyerMember?.callsign || 'This enterprise',
-            insufficient: word('Buyer has insufficient balance to cover escrow'),
+            insufficient: word("The buyer's balance and credit line don't cover this deal."),
             claim: opts.scheduled ? null : { postId: row.post_id, transactionId: row.id },
             // The post's author says yes: on an Offer that is the seller, who never reads the buyer's reason; on a Need it
             // is the payer. A scheduled period's refusal goes to the payer.
@@ -1424,7 +1424,7 @@ export function releaseHeld(cb: EscrowCallbacks, row: any, post: any, opts: {
     // settles to a real member's account. Cross-node settlement handles its own fee separately
     // (federation-settlement-exchange.ts § commitOutboundSettlement → moveToCommons).
     const releaseResult = cb.transfer(`escrow_${row.id}`, row.seller_pubkey, releaseCredits, `Escrow payout for completed post ${row.post_id}`, 'escrow', false, opts.authSigner ? { signer: opts.authSigner } : undefined);
-    if (!releaseResult) throw new Error(word('Failed to release escrow funds'));
+    if (!releaseResult) throw new Error(word("The Beans held in trust couldn't be released."));
 
     if (isItemDeal(row)) {
         // A per-item deal: sold, nothing goes back; the listing closes once none are left and nothing else is held on it.
@@ -1694,7 +1694,7 @@ export function completePostTransaction(
                             // and the node stops summing to zero. We are inside the enclosing conservingTransaction,
                             // so a throw unwinds the status update, the earned_surplus debit and the ledger together.
                             const toppedUp = cb.transfer(row.buyer_pubkey, `escrow_${row.id}`, diff, `Adjust escrow for ${finalHours} hours`, 'escrow', true, opts?.authSigner ? { signer: opts.authSigner } : undefined);
-                            if (!toppedUp) throw new Error(word('Failed to top up escrow for the extra hours'));
+                            if (!toppedUp) throw new Error(word("The extra Beans for this deal couldn't be held in trust."));
                         }
                     } else {
                         cb.assertCanSpend(row.buyer_pubkey, diff, confirmerPublicKey === row.seller_pubkey ? row.seller_pubkey : row.buyer_pubkey,
@@ -1703,7 +1703,7 @@ export function completePostTransaction(
                         // of an escrow that never received the top-up. The floor checks on the two lines above
                         // are a pre-flight, not the authority — `transfer()` re-checks and can still refuse.
                         const toppedUp = cb.transfer(row.buyer_pubkey, `escrow_${row.id}`, diff, `Adjust escrow for ${finalHours} hours`, 'escrow', true, opts?.authSigner ? { signer: opts.authSigner } : undefined);
-                        if (!toppedUp) throw new Error(word('Failed to top up escrow for the extra hours'));
+                        if (!toppedUp) throw new Error(word("The extra Beans for this deal couldn't be held in trust."));
                     }
                 } else if (diff < 0) {
                     const buyerMember = db.prepare('SELECT is_treasury FROM members WHERE public_key=?').get(row.buyer_pubkey) as any;
@@ -1720,7 +1720,7 @@ export function completePostTransaction(
                     // to the buyer before the rest is released. A silent failure here strands `|diff|` in an escrow
                     // that the release then closes, and the buyer never sees their change.
                     const refunded = cb.transfer(`escrow_${row.id}`, row.buyer_pubkey, Math.abs(diff), `Refund unearned escrow for ${finalHours} hours`, 'escrow', true, opts?.authSigner ? { signer: opts.authSigner } : undefined);
-                    if (!refunded) throw new Error(word('Failed to refund the unearned escrow hours'));
+                    if (!refunded) throw new Error(word("The unused Beans from this deal couldn't be sent back to the buyer."));
                 }
                 db.prepare(`UPDATE marketplace_transactions SET amount_c=?, hours=? WHERE id=?`).run(releaseCredits, finalHours, transactionId);
                 return releaseCredits;
@@ -1751,7 +1751,7 @@ export function cancelPostTransaction(
         if (updateRes.changes === 0) throw new Error(word('Deal was already completed or cancelled'));
 
         const refundResult = cb.transfer(`escrow_${row.id}`, row.buyer_pubkey, row.amount_c, `Escrow refund for cancelled post ${row.post_id}`, 'escrow', true);
-        if (!refundResult) throw new Error(word('Failed to refund escrow funds'));
+        if (!refundResult) throw new Error(word("The Beans held in trust couldn't be sent back to the buyer."));
 
         const buyerMember = db.prepare('SELECT is_treasury FROM members WHERE public_key=?').get(row.buyer_pubkey) as any;
         if (buyerMember?.is_treasury === 1) {

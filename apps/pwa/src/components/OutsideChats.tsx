@@ -360,7 +360,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }} style={{
                                             padding: '0.5rem 0.75rem', borderRadius: '14px', cursor: canPick ? 'pointer' : undefined,
                                             background: mine ? 'var(--bp-bubble-tint)' : 'var(--bg-card)', color: mine ? 'var(--bp-bubble-ink)' : 'var(--text-primary)',
-                                            border: mine ? 'none' : '1px solid var(--border-primary)',
+                                            border: '1px solid var(--border-primary)',
                                         }}>
                                         {shown.deleted
                                             ? <span data-testid="outside-line-deleted" style={{ fontStyle: 'italic', opacity: 0.85 }}>{t('This message was deleted')}</span>

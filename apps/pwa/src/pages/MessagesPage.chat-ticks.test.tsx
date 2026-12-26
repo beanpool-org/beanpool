@@ -74,11 +74,11 @@ const chat = { id: CONV, type: 'dm', participants: [ana.publicKey, ben.publicKey
 let minute = 0;
 const uuid = () => crypto.randomUUID();
 
-function sent(from: typeof ana, text: string, after: string | null = null): ApiMessage {
+function sent(from: typeof ana, text: string, replyToId?: string): ApiMessage {
     const id = uuid();
-    const sealed = lockForDm(text, chat, from, { messageId: id, after });
+    const sealed = lockForDm(text, chat, from, { messageId: id, after: null, replyToId });
     return {
-        id, conversationId: CONV, authorPubkey: from.publicKey, ...sealed, timestamp: new Date(Date.UTC(2026, 9, 1, 9, minute++)).toISOString(),
+        id, conversationId: CONV, authorPubkey: from.publicKey, ...sealed, ...(replyToId ? { metadata: JSON.stringify({ replyToId }) } : {}), timestamp: new Date(Date.UTC(2026, 9, 1, 9, minute++)).toISOString(),
     } as ApiMessage;
 }
 
@@ -141,5 +141,23 @@ describe("Web chats: your own bubble, its time and its ticks", () => {
         const tick = within(await bubbleOf('Meet at the library at 3pm')).getByRole('img', { name: 'Read by recipient' });
         expect(tick.getAttribute('data-state')).toBe('read');
         expect(tick.style.color).toBe('var(--bp-bubble-read)');
+    });
+
+    it('edges your bubble as the other person\'s is, and draws no reply quote faded', async () => {
+        const asked = sent(ben, 'Bringing the ladder');
+        thread.messages = [asked, sent(ana, 'Meet at the library at 3pm', asked.id), sent(ben, 'Good', asked.id)];
+        await openChat();
+        const mine = await bubbleOf('Meet at the library at 3pm');
+        const theirs = await bubbleOf('Good');
+        expect(theirs.style.border).toBe('1px solid var(--border-primary)');
+        expect(mine.style.border).toBe(theirs.style.border);
+        for (const bubble of [mine, theirs]) expect(within(bubble).getByTestId('dm-quote').style.opacity).toBe('');
+    });
+
+    it('draws a tick in ems, so it grows with the time beside it', async () => {
+        thread.messages = [sent(ana, 'Meet at the library at 3pm')];
+        await openChat();
+        const tick = within(await bubbleOf('Meet at the library at 3pm')).getByTestId('chat-tick');
+        expect([tick.style.width, tick.style.height]).toEqual(['1.3333em', '1.0833em']);
     });
 });

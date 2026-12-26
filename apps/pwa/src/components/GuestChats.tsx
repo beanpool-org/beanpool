@@ -259,7 +259,7 @@ export function GuestChatThread({ chatId, onBack }: { chatId: string; onBack: ()
                                             <div data-testid={mine ? 'guest-line-mine' : 'guest-line-theirs'} style={{
                                                 padding: '0.5rem 0.75rem', borderRadius: '14px',
                                                 background: mine ? 'var(--bp-bubble-tint)' : 'var(--bg-card)', color: mine ? 'var(--bp-bubble-ink)' : 'var(--text-primary)',
-                                                border: mine ? 'none' : '1px solid var(--border-primary)',
+                                                border: '1px solid var(--border-primary)',
                                             }}>
                                                 <span dir="auto" style={{ whiteSpace: 'pre-wrap', ...wrap }}>{l.text}</span>
                                                 {tick && <span data-testid="guest-line-state" style={{ display: 'block', fontSize: '0.75rem', textAlign: 'right', color: 'var(--bp-bubble-meta)' }}>{tick}</span>}

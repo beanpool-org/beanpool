@@ -2132,7 +2132,6 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     borderRadius: '4px',
                     marginBottom: '6px',
                     fontSize: '0.8rem',
-                    opacity: ink === 'var(--bp-chip-danger-ink)' ? 1 : 0.85,
                     cursor: 'pointer',
                 }}
                 onClick={() => {
@@ -3104,7 +3103,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                 {!isMe && activeConv.type === 'group_thread' && (
                                     <div data-testid="group-line-author" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.15rem' }}>
                                         {groupLine
-                                            ? <>{chatAuthorWords(groupLine.name)}{groupLine.nameHint && <span style={{ opacity: 0.75 }}> · {chatLineWords(groupLine.nameHint)}</span>}</>
+                                            ? <>{chatAuthorWords(groupLine.name)}{groupLine.nameHint && <span> · {chatLineWords(groupLine.nameHint)}</span>}</>
                                             : (membersByPublicKey.get(msg.authorPubkey)?.callsign || msg.authorPubkey.substring(0, 8))}
                                     </div>
                                 )}
@@ -3169,7 +3168,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     padding: '0.35rem 0.6rem',
                                     fontSize: '0.95rem',
                                     lineHeight: 1.3,
-                                    border: isMe ? 'none' : '1px solid var(--border-primary)',
+                                    border: '1px solid var(--border-primary)',
                                     wordBreak: 'break-word',
                                     userSelect: 'text',
                                     WebkitUserSelect: 'text',
@@ -3599,7 +3598,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     // A line that hasn't gone is never drawn as one that has: on a failed one, the danger chip's own pair.
                                     background: failed ? 'var(--bp-chip-danger-tint)' : 'var(--bp-bubble-tint)',
                                     color: failed ? 'var(--bp-chip-danger-ink)' : 'var(--bp-bubble-ink)',
-                                    border: failed ? '1px solid var(--bp-ink-danger)' : 'none',
+                                    border: failed ? '1px solid var(--bp-ink-danger)' : '1px solid var(--border-primary)',
                                     borderRadius: '12px 12px 4px 12px',
                                     padding: '0.35rem 0.6rem',
                                     fontSize: '0.95rem',

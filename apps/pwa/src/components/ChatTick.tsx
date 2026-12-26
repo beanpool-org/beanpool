@@ -21,8 +21,6 @@ export function ChatTick({ state, label, ink }: { state: ChatTickState; label?: 
             role={label ? 'img' : undefined}
             aria-label={label}
             aria-hidden={label ? undefined : true}
-            width="16"
-            height="13"
             viewBox="0 0 16 13"
             fill="none"
             stroke="currentColor"
@@ -30,6 +28,9 @@ export function ChatTick({ state, label, ink }: { state: ChatTickState; label?: 
             strokeLinecap="round"
             strokeLinejoin="round"
             style={{
+                // In ems, so a mark grows with the words it sits beside: 16 x 13 px beside the 12 px time.
+                width: '1.3333em',
+                height: '1.0833em',
                 color: ink ?? (state === 'read' ? 'var(--bp-bubble-read)' : 'var(--bp-bubble-meta)'),
                 display: 'inline-block',
                 flexShrink: 0,

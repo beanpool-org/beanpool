@@ -8,7 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { BRAND_SETS, brandGrounds, contrastRatio, type RampStep } from '@beanpool/core/brand-colours';
+import { BRAND_SETS, brandColours, brandGrounds, contrastRatio, type RampStep } from '@beanpool/core/brand-colours';
 
 const read = (file: string) => readFileSync(resolve(__dirname, file), 'utf8');
 
@@ -69,5 +69,49 @@ describe('no raw colour in a chat bubble, its time or its ticks', () => {
         expect(rawIn("color: isMe ? '#fff' : 'white'")).toEqual(['#fff', "'white'"]);
         expect(rawIn('className="text-cyan-200"')).toEqual(['text-cyan-200']);
         expect(rawIn('// review of #3285\n/* #2990 */ const a = 1; &#9719;')).toEqual([]);
+    });
+});
+
+/** From one line of MessagesPage.tsx to another. */
+function ofPage(from: string, to: string): string {
+    const page = read('pages/MessagesPage.tsx');
+    const a = page.indexOf(from);
+    expect(a, from).toBeGreaterThan(0);
+    return page.slice(a, page.indexOf(to, a));
+}
+
+describe("a reply's quote reads at 4.5:1 or more, the name and the words, in both bubbles", () => {
+    const quote = ofPage('function replyQuote(', 'function getConversationTitle(');
+
+    // An opacity on the quote took the name to 3.49 in Light and 4.36 in Dark (deciding review of #3500).
+    it('is drawn at full ink, on the card in my bubble and the sunken ground in theirs', () => {
+        expect(code(quote)).not.toMatch(/opacity/);
+        for (const role of ["'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)'", "'var(--bg-card)' : 'var(--bg-secondary)'"]) expect(quote).toContain(role);
+    });
+
+    it.each(BRAND_SETS.map((set) => [set]))('in %s', (set) => {
+        const { bubble, accent } = brandColours(set);
+        const { web } = brandGrounds(set);
+        // --text-primary (index.css): the deepest grey in Light, the oat heading ink in the dark looks.
+        const body = set === 'light' ? web.ramp['950'] : '#f6f4f0';
+        const pairs: [string, string, string][] = [
+            ['my quote', bubble.ink, web.card],
+            ['their quote, the name', accent.fill, web.sunken],
+            ['their quote, the words', body, web.sunken],
+        ];
+        for (const [what, ink, ground] of pairs) expect(contrastRatio(ink, ground), what).toBeGreaterThanOrEqual(4.5);
+    });
+});
+
+describe("my bubble is edged as the other person's is", () => {
+    // The tint is the picked one; alone it is 1.06 to 1.19:1 on the page (deciding review of #3500). Every file that
+    // draws my bubble: a sent line and one still going, a guest chat, a chat with another community.
+    it('every ground of the bubble\'s tint has a border in the page\'s border colour', () => {
+        const drawn = ['pages/MessagesPage.tsx', 'components/GuestChats.tsx', 'components/OutsideChats.tsx'].flatMap((file) => {
+            const lines = read(file).split('\n');
+            return lines.flatMap((l, i) => (/background: .*'var\(--bp-bubble-tint\)'/.test(l) ? [`${file}: ${lines.slice(i, i + 9).find((b) => /^\s*border: /.test(b))?.trim()}`] : []));
+        });
+        expect(drawn).toHaveLength(4);
+        for (const one of drawn) expect(one).toMatch(/border: (failed \? '1px solid var\(--bp-ink-danger\)' : )?'1px solid var\(--border-primary\)',$/);
     });
 });

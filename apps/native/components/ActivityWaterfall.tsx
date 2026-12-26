@@ -55,8 +55,7 @@ interface Props {
 }
 
 export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile, viewerPubkey }: Props) {
-    const { theme, colors } = useTheme();
-    const isDark = theme === 'dark';
+    const { colors } = useTheme();
     const [feed, setFeed] = useState<ActivityFeedItem[]>([]);
     const [loading, setLoading] = useState(true);
     // The node serves this feed to its members only (it names who traded with whom, and for how
@@ -138,7 +137,7 @@ export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile
 
     if (membersOnly) {
         return (
-            <View style={[styles.emptyCard, { backgroundColor: isDark ? '#18181b' : '#f4f4f5', borderColor: colors.border.default }]}>
+            <View style={[styles.emptyCard, { backgroundColor: colors.surface.subtle, borderColor: colors.border.default }]}>
                 <Text style={styles.bigEmoji}>🌱</Text>
                 <Text style={[styles.emptyTitle, { color: colors.text.body }]}>{t('Community activity is for members')}</Text>
                 <Text style={[styles.emptySubtitle, { color: colors.text.secondary }]}>
@@ -161,7 +160,7 @@ export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile
 
     if (feed.length === 0) {
         return (
-            <View style={[styles.emptyCard, { backgroundColor: isDark ? '#18181b' : '#f4f4f5', borderColor: colors.border.default }]}>
+            <View style={[styles.emptyCard, { backgroundColor: colors.surface.subtle, borderColor: colors.border.default }]}>
                 <Text style={styles.bigEmoji}>🌱</Text>
                 <Text style={[styles.emptyTitle, { color: colors.text.body }]}>{t('Welcome to the Community')}</Text>
                 <Text style={[styles.emptySubtitle, { color: colors.text.secondary }]}>
@@ -185,7 +184,7 @@ export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile
     return (
         <View style={styles.container}>
             <View style={styles.headerRow}>
-                <View style={[styles.pulseBadge, { backgroundColor: isDark ? 'rgba(16, 185, 129, 0.15)' : '#ecfdf5', borderColor: isDark ? '#065f46' : '#a7f3d0' }]}>
+                <View style={[styles.pulseBadge, { backgroundColor: colors.feedback.success.bg, borderColor: colors.feedback.success.border }]}>
                     <View style={[styles.pulseDot, { backgroundColor: colors.brand.fill }]} />
                     <Text style={[styles.pulseBadgeText, { color: colors.feedback.success.fg }]}>
                         {t('Community Pulse')}
@@ -274,13 +273,13 @@ export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile
                     const cardStyle = [
                         styles.card,
                         {
-                            backgroundColor: isDark ? '#18181b' : '#ffffff',
+                            backgroundColor: colors.surface.card,
                             borderColor: colors.border.default,
                         },
                     ];
                     const cardBody = (
                         <>
-                            <View style={[styles.emojiBox, { backgroundColor: isDark ? '#27272a' : '#f4f4f5' }]}>
+                            <View style={[styles.emojiBox, { backgroundColor: colors.surface.subtle }]}>
                                 <Text style={styles.cardEmoji}>{emoji}</Text>
                             </View>
                             <View style={styles.textContainer}>

@@ -324,18 +324,17 @@ describe('a request waiting for this member, on the phone', () => {
         expect(host.textContent).toContain('Kofi wants to message you');
 
         await tapLine('hello Ana');
-        expect(button('React')).toBeNull();
+        expect(host.querySelector('button[aria-label^="React with"]')).toBeNull();
         expect(button('Reply')).toBeNull();
         expect(host.querySelector('button[aria-label^="React with"]')).toBeNull();
         expect(callsOf('toggleMessageReactionApi')).toBe(0);
         // Copy (9 Nov) is the one thing a tap on the stranger's line now offers: it sends nothing to anyone.
-        expect(button('Copy message')).not.toBeNull();
+        expect(button('Copy')).not.toBeNull();
 
         await tap('Accept');
         expect(host.textContent).not.toContain('Kofi wants to message you');
-        // The line's bar stayed open, so there is no second tap (it would close it): it now has Reply and React as well.
+        // The line's menu stayed open: it now has Reply and the reactions as well.
         expect(button('Reply')).not.toBeNull();
-        await tap('React');
         await tap('React with 👍');
         expect(callsOf('toggleMessageReactionApi')).toBe(1);
     });
@@ -369,7 +368,9 @@ describe('a request waiting for this member, on the phone', () => {
         await open();
         for (const name of ['Accept', 'Decline', 'Report']) expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent === name)).toBe(true);
         await tapLine('Buy my crypto');
-        expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent?.includes('Report message'))).toBe(false);
+        // The line's menu did open (Copy is on it), and holds no Report row.
+        expect(host.querySelector('[data-testid="message-menu-copy"]')).not.toBeNull();
+        expect(host.querySelector('[data-testid="message-menu-report"]')).toBeNull();
     });
 
     // The deciding review of #2705: with the tombstone left out, a bar that needs a line would be dead for good.
@@ -616,9 +617,9 @@ describe("the opener's first line, on the phone", () => {
             expect(box()).toBeNull();
 
             await tapLine('hello Kofi');
-            expect(button('React')).toBeNull();
+            expect(host.querySelector('button[aria-label^="React with"]')).toBeNull();
             expect(button('Reply')).toBeNull();
-            await tap('Edit message');
+            await tap('Edit');
             expect(host.querySelector('[data-testid="request-waiting"]')).toBeNull();
             expect(box()).not.toBeNull();
             // Untouched, the box sends what it was filled with: the line's own words.
@@ -635,7 +636,7 @@ describe("the opener's first line, on the phone", () => {
         it('a changed line is sent as the edit, never as a new line', async () => {
             await open();
             await tapLine('hello Kofi');
-            await tap('Edit message');
+            await tap('Edit');
             await typeAndSend('hello Kofi, it is Ana');
 
             expect(edits).toEqual([['dm1', 'line-1', 'hello Kofi, it is Ana', undefined]]);

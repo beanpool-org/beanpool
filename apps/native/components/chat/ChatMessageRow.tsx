@@ -1,42 +1,34 @@
 /**
- * One row of the thread: the bubble, the action buttons beside it (or under it, when the two don't fit) and the emoji
- * picker above it.
- *
- * The layout is the DM screen's — buttons on the inside of the bubble (left of my own, right of someone
- * else's; on a line of their own under a line too wide for them, #3307), the picker overflowing the row by
- * 45dp — and it is here so a group chat gets exactly the same gestures rather than an approximation of them.
+ * One row of the thread, in every kind of chat: the bubble, and the menu a tap or a press and hold on it opens (one sheet,
+ * ChatMessageMenu.tsx). Nothing to press sits beside or under a line until then (DESIGN-chat-whatsapp-2612-fable.md §5.3).
  */
 
 import React from 'react';
-import { View, Text, Pressable } from 'react-native';
-import { MaterialCommunityIcons } from '@expo/vector-icons';
+import { View } from 'react-native';
 import { t } from '@beanpool/core';
-import { useTheme } from '../../app/ThemeContext';
-import type { ChatMessage, MessageActions, ChatKind } from '../../utils/chat-actions';
-import { ChatBubble, type ChatQuote } from './ChatBubble';
-import { ChatEmojiPicker, ChatMessageActions } from './ChatMessageActions';
+import { hasAnyAction, type ChatMessage, type MessageActions, type ChatKind } from '../../utils/chat-actions';
+import { ChatBubble, type ChatQuote, type BubbleAction } from './ChatBubble';
+import { ChatMessageMenu, type ChatMenuHandlers } from './ChatMessageMenu';
 import { useCopyMessage } from './useCopyMessage';
 import type { ChatStyles } from './styles';
 
-interface Props {
+interface Props extends ChatMenuHandlers {
     item: ChatMessage;
     isMe: boolean;
     styles: ChatStyles;
     /** Which chat this is, for the bubble's tombstone wording. */
     kind: ChatKind;
     actions: MessageActions;
-    showActions: boolean;
-    showEmojiPicker: boolean;
-    pickerPosition: 'top' | 'bottom';
-    onPressBubble: (event: any) => void;
-    onReply: () => void;
-    onToggleEmojiPicker: () => void;
-    onEdit: () => void;
-    onDelete: () => void;
-    onRemove: () => void;
-    /** Report this message (a locked group chat's line): only where actions.report offers it. */
-    onReport?: () => void;
-    onPickEmoji: (emoji: string) => void;
+    /** This line's menu is open. */
+    menuOpen: boolean;
+    /** A tap or a hold on the bubble: the screen opens the menu (or a failed send's Resend or Discard). */
+    onPressBubble: (event?: any) => void;
+    onCloseMenu: () => void;
+    /** Who the menu's quoting line says wrote it, when the bubble itself names nobody. */
+    menuAuthor?: string | null;
+    /** A sentence about the line, shown in its menu. */
+    menuNote?: string | null;
+    bottomInset?: number;
     /** Left out in a chat that is still a message request: its links don't open (ChatBubble). */
     onPressUrl?: (url: string) => void;
     authorLabel?: string | null;
@@ -51,40 +43,25 @@ interface Props {
 }
 
 export function ChatMessageRow({
-    item, isMe, styles, kind, actions, showActions, showEmojiPicker, pickerPosition,
-    onPressBubble, onReply, onToggleEmojiPicker, onEdit, onDelete, onRemove, onReport, onPickEmoji, onPressUrl,
+    item, isMe, styles, kind, actions, menuOpen, onPressBubble, onCloseMenu, menuAuthor, menuNote, bottomInset = 0,
+    onReply, onEdit, onDelete, onRemove, onReport, onPickEmoji, onPressUrl,
     authorLabel, quote, about, attachment, status, footer, editing,
 }: Props) {
-    // Report and Copy sit under the line, so a line that offers only those draws no round-button bar beside it.
-    const hasRoundButtons = actions.reply || actions.react || actions.edit || actions.delete || actions.remove;
-    const actionBar = showActions && hasRoundButtons ? (
-        <ChatMessageActions
-            actions={actions}
-            isMe={isMe}
-            styles={styles}
-            emojiPickerOpen={showEmojiPicker}
-            onReply={onReply}
-            onToggleEmojiPicker={onToggleEmojiPicker}
-            onEdit={onEdit}
-            onDelete={onDelete}
-            onRemove={onRemove}
-        />
-    ) : null;
-    const { colors } = useTheme();
-    // Copy: one hold or tap away from the bubble, in every kind of chat (utils/chat-actions canCopyMessage).
-    const { answer: copyAnswer, copy } = useCopyMessage(actions.copy ? item.text : undefined);
-    const copyShown = copyAnswer === 'copied' ? t('Copied') : copyAnswer === 'failed' ? t('Could not copy') : t('Copy message');
+    const { copy } = useCopyMessage(actions.copy ? item.text : undefined);
+    // The same actions on the bubble itself, for a screen reader (design §5.3 point 7): the rows the menu would show.
+    const readerActions: Array<BubbleAction & { run: () => void }> = [];
+    const offer = (on: boolean | undefined, name: string, label: string, run: () => void) => { if (on) readerActions.push({ name, label, run }); };
+    offer(actions.reply, 'reply', t('Reply'), onReply);
+    offer(actions.react, 'react', t('React'), () => onPressBubble());
+    offer(actions.copy, 'copyMessage', t('Copy message'), () => { void copy(); });
+    offer(actions.edit, 'edit', t('Edit message'), onEdit);
+    offer(actions.delete, 'delete', t('Delete message'), onDelete);
+    offer(actions.remove, 'remove', t('Remove this message'), onRemove);
+    offer(actions.report && !!onReport, 'report', t('Report message'), () => onReport?.());
 
     return (
         <View style={[styles.messageRowContainer, isMe ? styles.messageRowMe : styles.messageRowOther]}>
-            {showEmojiPicker && (
-                <ChatEmojiPicker isMe={isMe} styles={styles} position={pickerPosition} onPick={onPickEmoji} />
-            )}
-            {/* The round buttons beside the line, or, when the two don't fit (a wide line at 320 dp), on their own line under
-                it, mine and theirs alike, over Copy: the line keeps its width and stays whole (emulator walk 147, 20 Nov 2026:
-                Reply, React, Edit and Delete pushed my line past the screen's edge, its words cut). Mine stay at the right. */}
             <View style={[styles.lineRow, isMe && styles.lineRowMe]}>
-                {isMe && actionBar}
                 <ChatBubble
                     item={item}
                     isMe={isMe}
@@ -94,42 +71,33 @@ export function ChatMessageRow({
                     quote={quote}
                     about={about}
                     onPress={onPressBubble}
-                    // Press and hold opens what a tap opens, never closes it: a second hold must not hide the Copy button.
-                    onLongPress={(event: any) => { if (!showActions) onPressBubble(event); }}
-                    onCopy={actions.copy ? () => { void copy(); } : undefined}
+                    onLongPress={onPressBubble}
+                    highlighted={menuOpen}
+                    actions={readerActions.map(({ name, label }) => ({ name, label }))}
+                    onAction={(name) => readerActions.find(a => a.name === name)?.run()}
                     onPressUrl={onPressUrl}
                     attachment={attachment}
                     status={status}
                     footer={footer}
                     editing={editing}
                 />
-                {!isMe && actionBar}
             </View>
-            {showActions && actions.editClosed && (
-                <View style={[styles.editClosedBacking, isMe && { alignSelf: 'flex-end' }]}>
-                    <Text style={styles.editClosedText}>
-                        {t('You can edit a message for 15 minutes after sending it.')}
-                    </Text>
-                </View>
-            )}
-            {/* Under the line, not another round button: beside a wide bubble at 320dp those already reach the edge. */}
-            {showActions && actions.copy && (
-                <Pressable
-                    accessibilityRole="button"
-                    // The name is the words the button shows (WCAG 2.5.3), "Copied" included.
-                    accessibilityLabel={copyShown}
-                    onPress={() => { void copy(); }}
-                    style={[styles.copyLineButton, isMe && { alignSelf: 'flex-end' }]}
-                >
-                    <MaterialCommunityIcons name={copyAnswer === 'copied' ? 'check' : 'content-copy'} size={18} color={colors.text.body} />
-                    <Text style={styles.copyLineText}>{copyShown}</Text>
-                </Pressable>
-            )}
-            {showActions && actions.report && onReport && (
-                <Pressable accessibilityRole="button" accessibilityLabel={t('Report message')} onPress={onReport} style={[styles.reportLineButton, isMe && { alignSelf: 'flex-end' }]}>
-                    <MaterialCommunityIcons name="flag-outline" size={18} color={colors.text.body} />
-                    <Text style={styles.reportLineText}>{t('Report message')}</Text>
-                </Pressable>
+            {menuOpen && hasAnyAction(actions) && (
+                <ChatMessageMenu
+                    item={item}
+                    author={isMe ? t('You') : (menuAuthor ?? authorLabel)}
+                    note={menuNote}
+                    actions={actions}
+                    styles={styles}
+                    bottomInset={bottomInset}
+                    onClose={onCloseMenu}
+                    onReply={onReply}
+                    onEdit={onEdit}
+                    onDelete={onDelete}
+                    onRemove={onRemove}
+                    onReport={onReport}
+                    onPickEmoji={onPickEmoji}
+                />
             )}
         </View>
     );

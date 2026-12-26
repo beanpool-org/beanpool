@@ -76,8 +76,7 @@ async function open(theme) {
         return route.continue();
     });
     const page = await context.newPage();
-    // The text size is raised to 130% only after the sheet is open (below): at 320 px and 130% the header gives the tab's name and
-    // the sync chip's words the room first and draws no bell at all (HeaderTitle), which is the header's rule, not this change's.
+    // The text size is raised to 130% only after the sheet is open (below).
     await page.addInitScript(([th]) => {
         try { localStorage.setItem('beanpool-theme-mode', th); } catch { /* private mode */ }
         document.addEventListener('DOMContentLoaded', () => {

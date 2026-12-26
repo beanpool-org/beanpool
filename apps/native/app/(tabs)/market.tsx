@@ -275,7 +275,7 @@ export default function MarketScreen() {
             marginHorizontal: 16,
             marginTop: 8,
             marginBottom: 8,
-            shadowColor: theme === 'dark' ? '#000' : palette.orange500,
+            shadowColor: '#000',
             shadowOffset: { width: 0, height: 2 },
             shadowOpacity: theme === 'dark' ? 0.2 : 0.05,
             shadowRadius: 4,
@@ -989,7 +989,7 @@ export default function MarketScreen() {
     // Fill for the selected type pill, each carrying white text (docs/brand-colours.md: deep fills, 4.5:1 or more),
     // except For You's sage accent, which carries text.onAccent (charcoal on the light sage in dark).
     const typeColors: Record<MarketTypeFilter, string> = {
-        all: theme === 'dark' ? palette.gray600 : palette.gray800,
+        all: colors.action.neutral,
         'for-you': colors.accent.fill,
         offers: colors.brand.fill,
         needs: colors.action.fab,

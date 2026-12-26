@@ -35,14 +35,14 @@ export function FilterChipBar({ children, style, fill, wrap, moreHint, accessibi
     const [barW, setBarW] = useState(0);
     const [contentW, setContentW] = useState(0);
     const [scrollX, setScrollX] = useState(0);
-    const { theme, colors } = useTheme();
-    const backing = theme === 'dark' ? 'rgba(26,26,26,0.95)' : 'rgba(255,255,255,0.95)';
-    const styles = useStyles(({ theme }) => StyleSheet.create({
+    const { colors } = useTheme();
+    const backing = colors.surface.bar;
+    const styles = useStyles(() => StyleSheet.create({
         // The backing sits on the scroll view, not the content, so it stays a rounded pill while the chips
         // scroll inside it instead of ending in a square edge at the screen side.
         row: {
             flexGrow: 0, borderRadius: 26, overflow: 'hidden',
-            backgroundColor: theme === 'dark' ? 'rgba(26,26,26,0.95)' : 'rgba(255,255,255,0.95)',
+            backgroundColor: colors.surface.bar,
         },
         content: { alignItems: 'center', padding: 2, gap: 2 },
         contentFill: { flexGrow: 1 },

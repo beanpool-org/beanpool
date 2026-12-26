@@ -3982,14 +3982,14 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             <div className="flex gap-2 min-w-0 max-w-full">
                             {/* Text, not type="number": a number box reads "12,5" by the browser's language, not the member's (#2202). */}
                             <input
-                                placeholder={t('B', undefined, 'the Beans sign')}
+                                placeholder={t('Beans')}
                                 type="text"
                                 inputMode="decimal"
                                 ref={newPostPriceRef}
                                 aria-label={eachChosen ? perItemLines.priceForOne() : undefined}
                                 value={newPostCredits}
                                 onChange={e => { setNewPostCredits(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('credits'); return n; }); }}
-                                className={`w-20 min-w-0 py-3 px-2 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm text-center font-bold tracking-tight transition-all ${
+                                className={`w-24 min-w-0 py-3 px-1.5 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm text-center font-bold tracking-tight transition-all ${
                                     validationErrors.has('credits') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />

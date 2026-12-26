@@ -821,7 +821,7 @@ async function main(): Promise<void> {
     // The one-finished-trade lock, as for a member: red if a send to an enterprise skips transfer()'s send gate.
     const nia = makeMember('Nia', 40);
     await sendRefused('Nia, with 40 Beans and no finished trade, sends Send stall 10', nia, sendStall, 10,
-        { status: 400, error: 'Send failed — you can only send beans you currently hold, and only after your first completed trade.' });
+        { status: 400, error: 'Send failed — you can only send Beans you currently hold, and only after your first completed trade.' });
     // Beans held only, never the credit line: Hal has a finished trade (so credit to trade with) and holds 10.
     const hal = makeMember('Hal', 10);
     finishedTrade(hal.pk, alice.pk, 50);
@@ -831,7 +831,7 @@ async function main(): Promise<void> {
         `Hal has finished a trade and has credit to trade with below 0 (earned ${getMemberTrustProfile(hal.pk).earnedCredit}, usable floor ${halRoom})`);
     // Red if a send to an enterprise is read as a marketplace spend (usableFloor) instead of a gift at floor 0.
     await sendRefused('Hal sends Send stall 15 with 10 held and credit to spare', hal, sendStall, 15,
-        { status: 400, error: 'Send failed — you can only send beans you currently hold, and only after your first completed trade.' });
+        { status: 400, error: 'Send failed — you can only send Beans you currently hold, and only after your first completed trade.' });
     assert(bal(hal.pk) === hc(10), `and Hal still holds 10, never below 0 (${bal(hal.pk)})`);
     const commonsBeforeHal = commons();
     const halSends = await sendOf(hal, sendStall, 10, 'zq-note-hal-7');

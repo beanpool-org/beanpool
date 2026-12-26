@@ -3951,6 +3951,11 @@
     "one": "{n} palitan",
     "other": "{n} palitan"
   },
+  "This one is free. No Beans move.": "Libre ito. Walang Munggong lilipat.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Magbabayad ka ng {n} Munggo. Hawak ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun.",
+    "other": "Magbabayad ka ng {n} Munggo. Hawak ang mga ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Hahawakan sa tiwala ang munggo kapag kinumpirma mo.",
   "The Beans are held in trust when {name} says yes.": "Hahawakan sa tiwala ang munggo kapag pumayag si {name}.",
@@ -3970,14 +3975,9 @@
   "the buyer": "ang bumibili",
   "the seller": "ang nagbebenta",
   "🤝 Held in trust": "🤝 Hawak sa tiwala",
-  "This one is free. No Beans move.": "Libre ito. Walang munggong lilipat.",
   "When Beans are held in trust, released or sent back": "Kapag ang munggo ay hinawakan sa tiwala, ni-release, o ibinalik",
   "Beans held in trust, released or in dispute": "Munggong hawak sa tiwala, ni-release, o pinagtatalunan",
   "The {rate} market fee goes to the Commons.": "Ang {rate} bayad sa pamilihan ay napupunta sa Komun.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Magbabayad ka ng {n} munggo. Hawak ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun.",
-    "other": "Magbabayad ka ng {n} munggo. Hawak ang mga ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Kapag pumayag si {name}, {n} munggo mo ang hahawakan sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun.",
     "other": "Kapag pumayag si {name}, {n} munggo mo ang hahawakan sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun."

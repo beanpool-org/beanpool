@@ -3772,6 +3772,10 @@
   "{n} trade|{n} trades": {
     "other": "{n} transaksi"
   },
+  "This one is free. No Beans move.": "Ini gratis. Tidak ada Kacang yang berpindah.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Kacang disimpan dalam jaminan saat Anda mengonfirmasi.",
   "The Beans are held in trust when {name} says yes.": "Kacang disimpan dalam jaminan saat {name} setuju.",
@@ -3790,13 +3794,9 @@
   "the buyer": "pembeli",
   "the seller": "penjual",
   "🤝 Held in trust": "🤝 Disimpan dalam jaminan",
-  "This one is free. No Beans move.": "Ini gratis. Tidak ada kacang yang berpindah.",
   "When Beans are held in trust, released or sent back": "Saat kacang disimpan dalam jaminan, dilepaskan, atau dikembalikan",
   "Beans held in trust, released or in dispute": "Kacang dalam jaminan, dilepaskan, atau disengketakan",
   "The {rate} market fee goes to the Commons.": "Biaya pasar {rate} masuk ke Sarana Bersama.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "other": "Anda membayar {n} kacang. Kacang itu disimpan dalam jaminan sampai Anda bilang pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke Sarana Bersama."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Saat {name} setuju, {n} kacang Anda disimpan dalam jaminan sampai Anda bilang pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke Sarana Bersama."
   },

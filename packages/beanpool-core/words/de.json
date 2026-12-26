@@ -3951,6 +3951,11 @@
     "one": "{n} Tausch",
     "other": "{n} Tausche"
   },
+  "This one is free. No Beans move.": "Das ist kostenlos. Es werden keine Bohnen übertragen.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
+    "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Die Bohnen werden treuhänderisch verwahrt, wenn du bestätigst.",
   "The Beans are held in trust when {name} says yes.": "Die Bohnen werden treuhänderisch verwahrt, wenn {name} Ja sagt.",
@@ -3970,14 +3975,9 @@
   "the buyer": "die kaufende Person",
   "the seller": "die verkaufende Person",
   "🤝 Held in trust": "🤝 Treuhänderisch verwahrt",
-  "This one is free. No Beans move.": "Das ist kostenlos. Es bewegen sich keine Bohnen.",
   "When Beans are held in trust, released or sent back": "Wenn Bohnen verwahrt, freigegeben oder zurückgegeben werden",
   "Beans held in trust, released or in dispute": "Verwahrte Bohnen, freigegeben oder strittig",
   "The {rate} market fee goes to the Commons.": "Die Marktgebühr von {rate} geht an das Gemeingut.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
-    "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Wenn {name} Ja sagt, wird {n} Bohne von dir verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
     "other": "Wenn {name} Ja sagt, werden {n} Bohnen von dir verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."

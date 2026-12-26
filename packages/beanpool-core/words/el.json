@@ -3951,6 +3951,11 @@
     "one": "{n} συναλλαγή",
     "other": "{n} συναλλαγές"
   },
+  "This one is free. No Beans move.": "Αυτό είναι δωρεάν. Δεν μετακινούνται φασόλια.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+    "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Τα φασόλια μπαίνουν σε καταπίστευμα όταν επιβεβαιώσετε.",
   "The Beans are held in trust when {name} says yes.": "Τα φασόλια μπαίνουν σε καταπίστευμα όταν πει ναι: {name}.",
@@ -3970,14 +3975,9 @@
   "the buyer": "ο αγοραστής",
   "the seller": "ο πωλητής",
   "🤝 Held in trust": "🤝 Σε καταπίστευμα",
-  "This one is free. No Beans move.": "Αυτό είναι δωρεάν. Δεν μετακινούνται φασόλια.",
   "When Beans are held in trust, released or sent back": "Όταν φασόλια μπαίνουν σε καταπίστευμα, αποδεσμεύονται ή επιστρέφονται",
   "Beans held in trust, released or in dispute": "Φασόλια σε καταπίστευμα, αποδεσμευμένα ή σε διαφωνία",
   "The {rate} market fee goes to the Commons.": "Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Μετά παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
-    "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Μετά παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Όταν πει ναι: {name}, {n} δικό σας φασόλι μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Μετά παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
     "other": "Όταν πει ναι: {name}, {n} δικά σας φασόλια μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Μετά παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."

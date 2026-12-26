@@ -3772,6 +3772,10 @@
   "{n} trade|{n} trades": {
     "other": "{n} giao dịch"
   },
+  "This one is free. No Beans move.": "Cái này miễn phí. Không có Đậu nào được chuyển.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Bạn trả {n} Đậu. Số này được giữ uỷ thác cho đến khi bạn nói công việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} chuyển vào Commons."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Đậu được giữ uỷ thác khi bạn xác nhận.",
   "The Beans are held in trust when {name} says yes.": "Đậu được giữ uỷ thác khi {name} đồng ý.",
@@ -3790,13 +3794,9 @@
   "the buyer": "người mua",
   "the seller": "người bán",
   "🤝 Held in trust": "🤝 Đang giữ uỷ thác",
-  "This one is free. No Beans move.": "Món này miễn phí. Không có đậu nào được chuyển.",
   "When Beans are held in trust, released or sent back": "Khi đậu được giữ uỷ thác, giải phóng hoặc trả lại",
   "Beans held in trust, released or in dispute": "Đậu đang giữ uỷ thác, đã giải phóng hoặc đang tranh chấp",
   "The {rate} market fee goes to the Commons.": "Phí chợ {rate} vào Commons.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "other": "Bạn trả {n} đậu. Số đậu được giữ uỷ thác cho đến khi bạn nói việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} vào Commons."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Khi {name} đồng ý, {n} đậu của bạn được giữ uỷ thác cho đến khi bạn nói việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} vào Commons."
   },

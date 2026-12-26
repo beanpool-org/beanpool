@@ -3951,6 +3951,11 @@
     "one": "{n} scambio",
     "other": "{n} scambi"
   },
+  "This one is free. No Beans move.": "Questo è gratuito. Non si sposta nessun fagiolo.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Paghi {n} fagiolo. Resta trattenuto in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni.",
+    "other": "Paghi {n} fagioli. Restano trattenuti in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "I fagioli restano in garanzia quando confermi.",
   "The Beans are held in trust when {name} says yes.": "I fagioli restano in garanzia quando {name} dice di sì.",
@@ -3970,14 +3975,9 @@
   "the buyer": "chi compra",
   "the seller": "chi vende",
   "🤝 Held in trust": "🤝 In garanzia",
-  "This one is free. No Beans move.": "Questo è gratuito. Nessun fagiolo si sposta.",
   "When Beans are held in trust, released or sent back": "Quando i fagioli vanno in garanzia, vengono sbloccati o restituiti",
   "Beans held in trust, released or in dispute": "Fagioli in garanzia, sbloccati o contestati",
   "The {rate} market fee goes to the Commons.": "La tariffa di mercato del {rate} va ai Beni comuni.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Paghi {n} fagiolo. Resta in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni.",
-    "other": "Paghi {n} fagioli. Restano in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Quando {name} dice di sì, {n} tuo fagiolo resta in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni.",
     "other": "Quando {name} dice di sì, {n} tuoi fagioli restano in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni."

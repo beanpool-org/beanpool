@@ -3772,6 +3772,10 @@
   "{n} trade|{n} trades": {
     "other": "거래 {n}건"
   },
+  "This one is free. No Beans move.": "이건 무료예요. 콩은 오가지 않아요.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "콩 {n}개를 내요. 일이 끝났다고 말할 때까지 안전 보관돼요. 그다음 {name}님이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "확인하면 콩이 신뢰 보관돼요.",
   "The Beans are held in trust when {name} says yes.": "{name}님이 수락하면 콩이 신뢰 보관돼요.",
@@ -3790,13 +3794,9 @@
   "the buyer": "구매자",
   "the seller": "판매자",
   "🤝 Held in trust": "🤝 신뢰 보관 중",
-  "This one is free. No Beans move.": "무료예요. 콩은 움직이지 않아요.",
   "When Beans are held in trust, released or sent back": "콩이 신뢰 보관되거나, 지급되거나, 돌려받을 때",
   "Beans held in trust, released or in dispute": "신뢰 보관, 지급 또는 분쟁 중인 콩",
   "The {rate} market fee goes to the Commons.": "{rate} 마켓 수수료는 공유 공간으로 가요.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "other": "콩 {n}개를 내요. 일이 끝났다고 알려 줄 때까지 신뢰 보관돼요. 그 뒤 {name}님이 {net}를 받아요. {rate} 마켓 수수료는 공유 공간으로 가요."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{name}님이 수락하면, 일이 끝났다고 알려 줄 때까지 내 콩 {n}개가 신뢰 보관돼요. 그 뒤 {name}님이 {net}를 받아요. {rate} 마켓 수수료는 공유 공간으로 가요."
   },

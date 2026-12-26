@@ -3951,6 +3951,11 @@
     "one": "{n} معامله",
     "other": "{n} معامله"
   },
+  "This one is free. No Beans move.": "این یکی رایگان است. هیچ لوبیایی جابه‌جا نمی‌شود.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
+    "other": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "وقتی تأیید کنید، لوبیا در امانت نگهداری می‌شود.",
   "The Beans are held in trust when {name} says yes.": "وقتی {name} موافقت کند، لوبیا در امانت نگهداری می‌شود.",
@@ -3970,14 +3975,9 @@
   "the buyer": "خریدار",
   "the seller": "فروشنده",
   "🤝 Held in trust": "🤝 نگهداری در امانت",
-  "This one is free. No Beans move.": "این رایگان است. هیچ لوبیایی جابه‌جا نمی‌شود.",
   "When Beans are held in trust, released or sent back": "وقتی لوبیا در امانت گذاشته، آزاد یا برگردانده می‌شود",
   "Beans held in trust, released or in dispute": "لوبیای در امانت، آزادشده یا مورد اختلاف",
   "The {rate} market fee goes to the Commons.": "کارمزد بازار {rate} به مشاع می‌رود.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "شما {n} لوبیا می‌پردازید. تا وقتی بگویید کار انجام شده، در امانت می‌ماند. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
-    "other": "شما {n} لوبیا می‌پردازید. تا وقتی بگویید کار انجام شده، در امانت می‌مانند. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "وقتی {name} موافقت کند، {n} لوبیای شما تا وقتی بگویید کار انجام شده در امانت می‌ماند. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
     "other": "وقتی {name} موافقت کند، {n} لوبیای شما تا وقتی بگویید کار انجام شده در امانت می‌ماند. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."

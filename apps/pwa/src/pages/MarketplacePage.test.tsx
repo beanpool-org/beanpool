@@ -1488,8 +1488,21 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             await open(listing({ title: 'Lawn mower', price_c: 4500 }), []);
             fireEvent.click(await screen.findByRole('button', { name: /Accept Offer/ }));
             expect(await screen.findByText('Accept this Offer?')).toBeInTheDocument();
-            expect(screen.getByText(/You pay 45 Beans\. They are held in trust until you say the job is done\./)).toBeInTheDocument();
+            expect(screen.getByText('You pay 45 Beans. They are held in trust until you say the job is done. Then Damo gets 44.33 Beans. The 1.5% market fee goes to the Commons.')).toBeInTheDocument();
             expect(screen.queryByText(/I can do this|You'd do it for/)).not.toBeInTheDocument();
+        });
+
+        it('a free Offer says it is free and that no Beans move', async () => {
+            await open(listing({ title: 'Spare seedlings', price_c: 0 }), []);
+            fireEvent.click(await screen.findByRole('button', { name: /Accept Offer/ }));
+            expect(await screen.findByText('This one is free. No Beans move.')).toBeInTheDocument();
+            expect(screen.queryByText(/0 Beans|0 B\b|credits/)).not.toBeInTheDocument();
+        });
+
+        it('a loan with a fee says what is held when the lender says yes, "1 Bean" for one', async () => {
+            await open(listing({ title: 'Ladder', price_c: 100, lendable: true }), []);
+            fireEvent.click(await screen.findByRole('button', { name: /Ask to borrow/ }));
+            expect(await screen.findByText(/^Nothing is held until .+ says yes\. Then 1 Bean is held in trust\. Once it is back, you release it and .+ gets 0\.99 Beans\. The 1\.5% market fee goes to the Commons\.$/)).toBeInTheDocument();
         });
 
         it('the helper whose request is waiting reads the fee on the deal: the Beans, the 1.5% and what is theirs net', async () => {

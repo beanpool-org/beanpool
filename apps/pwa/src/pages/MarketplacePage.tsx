@@ -2362,7 +2362,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     {freePriceWords(selectedPost.price_c, selectedPost.type, 'box') ?? (perItemCard(selectedPost) ? <BeansText text={perItemCard(selectedPost)!.price!} px={20} /> : (<>
                                         <span>{formatHundredths(selectedPost.price_c)}</span>
                                         <span className={`inline-flex items-center shrink-0 ${PAGE_TYPE.priceUnit} ${PAGE_INK.secondary}`}>
-                                            <img src="/assets/bean.png" style={{ width: '20px', height: '20px', marginRight: '2px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
+                                            <img src="/assets/bean.png" style={{ width: '20px', height: '20px', marginRight: '2px', flexShrink: 0 }} alt={t('Beans')} />
                                             {priceUnitSuffix(selectedPost.priceType)}
                                         </span>
                                     </>))}

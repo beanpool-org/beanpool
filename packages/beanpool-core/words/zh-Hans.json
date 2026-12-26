@@ -3772,6 +3772,10 @@
   "{n} trade|{n} trades": {
     "other": "{n} 笔交易"
   },
+  "This one is free. No Beans move.": "这个是免费的。不会转移任何豆子。",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "你支付 {n} 颗豆子。这些豆子会暂管着，直到你说事情做完了。然后 {name} 收到 {net}。{rate} 的市场费归入公共资金池。"
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "你确认后，豆子将被托管。",
   "The Beans are held in trust when {name} says yes.": "{name} 同意后，豆子将被托管。",
@@ -3790,13 +3794,9 @@
   "the buyer": "买方",
   "the seller": "卖方",
   "🤝 Held in trust": "🤝 托管中",
-  "This one is free. No Beans move.": "这是免费的。不会转移豆子。",
   "When Beans are held in trust, released or sent back": "豆子被托管、放款或退回时",
   "Beans held in trust, released or in dispute": "豆子托管中、已放款或有争议",
   "The {rate} market fee goes to the Commons.": "{rate} 市场手续费归公共资金池。",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "other": "你支付 {n} 颗豆子。在你确认工作完成之前会一直托管。之后 {name} 得到 {net}。{rate} 市场手续费归公共资金池。"
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{name} 同意后，你的 {n} 颗豆子会托管，直到你确认工作完成。之后 {name} 得到 {net}。{rate} 市场手续费归公共资金池。"
   },

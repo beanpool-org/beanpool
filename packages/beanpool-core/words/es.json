@@ -3951,6 +3951,11 @@
     "one": "{n} intercambio",
     "other": "{n} intercambios"
   },
+  "This one is free. No Beans move.": "Esto es gratis. No se mueven frijoles.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Pagas {n} frijol. Queda retenido en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes.",
+    "other": "Pagas {n} frijoles. Quedan retenidos en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Los frijoles quedan en custodia cuando confirmas.",
   "The Beans are held in trust when {name} says yes.": "Los frijoles quedan en custodia cuando {name} diga que sí.",
@@ -3970,14 +3975,9 @@
   "the buyer": "quien compra",
   "the seller": "quien vende",
   "🤝 Held in trust": "🤝 En custodia",
-  "This one is free. No Beans move.": "Esto es gratis. No se mueven frijoles.",
   "When Beans are held in trust, released or sent back": "Cuando los frijoles quedan en custodia, se liberan o se devuelven",
   "Beans held in trust, released or in dispute": "Frijoles en custodia, liberados o en disputa",
   "The {rate} market fee goes to the Commons.": "La cuota de mercado del {rate} va a los Bienes comunes.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Pagas {n} frijol. Queda en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes.",
-    "other": "Pagas {n} frijoles. Quedan en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Cuando {name} diga que sí, {n} frijol tuyo queda en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes.",
     "other": "Cuando {name} diga que sí, {n} frijoles tuyos quedan en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes."

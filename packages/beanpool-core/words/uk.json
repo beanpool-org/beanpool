@@ -4309,6 +4309,13 @@
     "many": "{n} угод",
     "other": "{n} угоди"
   },
+  "This one is free. No Beans move.": "Це безкоштовно. Боби не переказуються.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Ви платите {n} біб. Він перебуває під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "few": "Ви платите {n} боби. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "many": "Ви платите {n} бобів. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "other": "Ви платите {n} боба. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Боби буде утримано, коли ви підтвердите.",
   "The Beans are held in trust when {name} says yes.": "Боби буде утримано, коли {name} погодиться.",
@@ -4330,16 +4337,9 @@
   "the buyer": "покупець",
   "the seller": "продавець",
   "🤝 Held in trust": "🤝 У трасті",
-  "This one is free. No Beans move.": "Це безкоштовно. Боби не переходять.",
   "When Beans are held in trust, released or sent back": "Коли боби утримуються, виплачуються або повертаються",
   "Beans held in trust, released or in dispute": "Боби в трасті, виплачені або в спорі",
   "The {rate} market fee goes to the Commons.": "Ринковий збір {rate} іде до «Спільного».",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Ви платите {n} біб. Він утримується, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного».",
-    "few": "Ви платите {n} боби. Вони утримуються, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного».",
-    "many": "Ви платите {n} бобів. Вони утримуються, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного».",
-    "other": "Ви платите {n} боба. Вони утримуються, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного»."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Коли {name} погодиться, буде утримано {n} ваш біб, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного».",
     "few": "Коли {name} погодиться, буде утримано {n} ваші боби, доки ви не скажете, що роботу зроблено. Тоді {name} отримає {net}. Ринковий збір {rate} іде до «Спільного».",

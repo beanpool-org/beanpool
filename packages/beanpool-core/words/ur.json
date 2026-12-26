@@ -3951,6 +3951,11 @@
     "one": "{n} تبادلہ",
     "other": "{n} تبادلے"
   },
+  "This one is free. No Beans move.": "یہ مفت ہے۔ کوئی پھلی منتقل نہیں ہوتی۔",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "آپ {n} پھلی دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہے جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔",
+    "other": "آپ {n} پھلیاں دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہیں جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔"
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "آپ کی تصدیق پر پھلیاں امانت میں رکھی جائیں گی۔",
   "The Beans are held in trust when {name} says yes.": "{name} کے ہاں کہنے پر پھلیاں امانت میں رکھی جائیں گی۔",
@@ -3970,14 +3975,9 @@
   "the buyer": "خریدار",
   "the seller": "فروخت کنندہ",
   "🤝 Held in trust": "🤝 امانت میں محفوظ",
-  "This one is free. No Beans move.": "یہ مفت ہے۔ کوئی پھلی منتقل نہیں ہوتی۔",
   "When Beans are held in trust, released or sent back": "جب پھلیاں امانت میں رکھی، جاری یا واپس بھیجی جائیں",
   "Beans held in trust, released or in dispute": "امانت میں، جاری شدہ یا متنازعہ پھلیاں",
   "The {rate} market fee goes to the Commons.": "{rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "آپ {n} پھلی ادا کرتے ہیں۔ جب تک آپ نہ کہیں کہ کام ہو گیا، وہ امانت میں رہتی ہے۔ پھر {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔",
-    "other": "آپ {n} پھلیاں ادا کرتے ہیں۔ جب تک آپ نہ کہیں کہ کام ہو گیا، وہ امانت میں رہتی ہیں۔ پھر {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔"
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "{name} کے ہاں کہنے پر آپ کی {n} پھلی اس وقت تک امانت میں رہتی ہے جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔",
     "other": "{name} کے ہاں کہنے پر آپ کی {n} پھلیاں اس وقت تک امانت میں رہتی ہیں جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔"

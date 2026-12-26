@@ -3950,6 +3950,11 @@
     "one": "{n} échange",
     "other": "{n} échanges"
   },
+  "This one is free. No Beans move.": "Celui-ci est gratuit. Aucun haricot n'est transféré.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Vous payez {n} haricot. Il est retenu en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
+    "other": "Vous payez {n} haricots. Ils sont retenus en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
+  },
   "{rate}%": "{rate} %",
   "The Beans are held in trust when you confirm.": "Les haricots sont gardés en fiducie quand vous confirmez.",
   "The Beans are held in trust when {name} says yes.": "Les haricots sont gardés en fiducie quand {name} dit oui.",
@@ -3969,14 +3974,9 @@
   "the buyer": "la personne qui achète",
   "the seller": "la personne qui vend",
   "🤝 Held in trust": "🤝 En fiducie",
-  "This one is free. No Beans move.": "C’est gratuit. Aucun haricot ne bouge.",
   "When Beans are held in trust, released or sent back": "Quand des haricots sont gardés en fiducie, débloqués ou rendus",
   "Beans held in trust, released or in dispute": "Haricots en fiducie, débloqués ou contestés",
   "The {rate} market fee goes to the Commons.": "Les frais de marché de {rate} vont aux Communs.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Vous payez {n} haricot. Il est gardé en fiducie jusqu’à ce que vous disiez que le travail est fait. Ensuite {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
-    "other": "Vous payez {n} haricots. Ils sont gardés en fiducie jusqu’à ce que vous disiez que le travail est fait. Ensuite {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Quand {name} dit oui, {n} haricot à vous est gardé en fiducie jusqu’à ce que vous disiez que le travail est fait. Ensuite {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
     "other": "Quand {name} dit oui, {n} haricots à vous sont gardés en fiducie jusqu’à ce que vous disiez que le travail est fait. Ensuite {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."

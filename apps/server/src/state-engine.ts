@@ -1536,7 +1536,7 @@ export function runMarketplaceHygiene(): void {
             'SYSTEM',
             loan ? '⏳ Is it back?' : '⏳ Deal Awaiting Completion',
             loan ? loanNudgeBody(row.seller_callsign, row.post_title, Number(row.amount_c) > 0)
-                : `"${row.post_title || 'A deal'}" has been in escrow for over ${ESCROW_NUDGE_DAYS} days — release the Beans to the seller or cancel the deal.`,
+                : `"${row.post_title || 'A deal'}" has been under way for over ${ESCROW_NUDGE_DAYS} days. Release the Beans to the seller, or cancel the deal.`,
             // The deal itself, so a recurring listing's tap lands on this one (DESIGN-deals-fable §2.2, slice S4).
             { screen: 'post', postId: row.post_id, txId: row.id },
             'marketplace',
@@ -9796,7 +9796,7 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
     if (activeEscrows && activeEscrows.c > 0) {
         // A closed account can't complete or cancel the deal itself (the middleware refuses its key): say who can.
         throw new Error(closed ? CLOSED_ACCOUNT_DEAL_UNDER_WAY
-            : 'Cannot delete account while you have active deals in escrow. Please complete or cancel pending trades first.');
+            : word("You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first."));
     }
 
     // 2. Guard against in-flight cross-node settlements
@@ -11623,23 +11623,23 @@ export function sendPushNotification(postId: string, type: SystemMessageType, me
 
     const notificationMap: Partial<Record<SystemMessageType, { title: string; body: string; data: any }>> = {
         [SystemMessageType.ESCROW_CREATED]: {
-            title: '🔒 Escrow Initialized',
-            body: `An escrow has been created for "${postTitle}"`,
+            title: '🤝 Deal Under Way',
+            body: `A deal is under way for "${postTitle}"`,
             data: { screen: 'post', postId }
         },
         [SystemMessageType.ESCROW_FUNDED]: {
-            title: '🔒 Credits Locked in Escrow',
-            body: `${formatHundredths(meta.amount_c, 'en')} Beans placed in escrow for "${postTitle}"`,
+            title: '🤝 Beans Held in Trust',
+            body: `${formatHundredths(meta.amount_c, 'en')} Beans are held in trust for "${postTitle}"`,
             data: { screen: 'post', postId }
         },
         [SystemMessageType.ESCROW_RELEASED]: {
-            title: '✅ Credits Released!',
+            title: '✅ Beans Released!',
             body: `Payment of ${formatHundredths(meta.amount_c, 'en')} Beans released for "${postTitle}"`,
             data: { screen: 'post', postId }
         },
         [SystemMessageType.ESCROW_CANCELLED]: {
-            title: '❌ Escrow Cancelled',
-            body: `Escrow cancelled for "${postTitle}". Funds refunded.`,
+            title: '❌ Deal Cancelled',
+            body: `Deal for "${postTitle}" was cancelled. Any Beans held in trust went back to the buyer.`,
             data: { screen: 'post', postId }
         },
         [SystemMessageType.DISPUTE_OPENED]: {

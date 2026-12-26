@@ -3947,6 +3947,11 @@
     "one": "{n} வர்த்தகம்",
     "other": "{n} வர்த்தகங்கள்"
   },
+  "This one is free. No Beans move.": "இது இலவசம். பயறு எதுவும் நகராது.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "நீங்கள் {n} பயறு செலுத்துகிறீர்கள். அது நம்பிக்கைப் பொறுப்பில் வைக்கப்படும், வேலை முடிந்தது என்று நீங்கள் சொல்லும் வரை. பின்னர் {name} {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்.",
+    "other": "நீங்கள் {n} பயறுகள் செலுத்துகிறீர்கள். அவை நம்பிக்கைப் பொறுப்பில் வைக்கப்படும், வேலை முடிந்தது என்று நீங்கள் சொல்லும் வரை. பின்னர் {name} {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "நீங்கள் உறுதிப்படுத்தும்போது பயறுகள் பொறுப்பில் வைக்கப்படும்.",
   "The Beans are held in trust when {name} says yes.": "{name} ஒப்புக்கொள்ளும்போது பயறுகள் பொறுப்பில் வைக்கப்படும்.",
@@ -3966,14 +3971,9 @@
   "the buyer": "வாங்குபவர்",
   "the seller": "விற்பவர்",
   "🤝 Held in trust": "🤝 பொறுப்பில் வைக்கப்பட்டுள்ளது",
-  "This one is free. No Beans move.": "இது இலவசம். பயறுகள் எதுவும் நகராது.",
   "When Beans are held in trust, released or sent back": "பயறுகள் பொறுப்பில் வைக்கப்படும்போது, விடுவிக்கப்படும்போது அல்லது திருப்பி அனுப்பப்படும்போது",
   "Beans held in trust, released or in dispute": "பொறுப்பில் உள்ள, விடுவிக்கப்பட்ட அல்லது தகராறிலுள்ள பயறுகள்",
   "The {rate} market fee goes to the Commons.": "{rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "நீங்கள் {n} பயறு செலுத்துகிறீர்கள். வேலை முடிந்தது என்று சொல்லும் வரை அது பொறுப்பில் இருக்கும். பின்னர் {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது.",
-    "other": "நீங்கள் {n} பயறுகள் செலுத்துகிறீர்கள். வேலை முடிந்தது என்று சொல்லும் வரை அவை பொறுப்பில் இருக்கும். பின்னர் {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "{name} ஒப்புக்கொண்டதும், வேலை முடிந்தது என்று சொல்லும் வரை உங்கள் {n} பயறு பொறுப்பில் இருக்கும். பின்னர் {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது.",
     "other": "{name} ஒப்புக்கொண்டதும், வேலை முடிந்தது என்று சொல்லும் வரை உங்கள் {n} பயறுகள் பொறுப்பில் இருக்கும். பின்னர் {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது."

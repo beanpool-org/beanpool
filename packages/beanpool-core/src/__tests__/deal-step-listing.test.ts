@@ -246,6 +246,7 @@ describe("releaseAmount and releaseLine: what a payer's Release moves, as the no
         const thirds = { amount_c: 10000, hours: 3 };
         expect(releaseAmount(thirds, 2, daily)).toBe(6666);
         expect(releaseLine(thirds, daily, parseAmount('2', 'en', ANY_DECIMALS), 'Mo')).toBe('Releasing 66.66 Beans to Mo');
+        expect(releaseLine({ amount_c: 100, hours: null }, { priceType: 'fixed' }, null, 'Mo')).toBe('Releasing 1 Bean to Mo');
         setLanguage('fr', [fr]);
         expect(releaseLine(thirds, daily, parseAmount('2', 'fr', ANY_DECIMALS), 'Mo')).toBe('Déblocage de 66,66 haricots pour Mo');
     });

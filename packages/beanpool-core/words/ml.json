@@ -3947,6 +3947,11 @@
     "one": "{n} വ്യാപാരം",
     "other": "{n} വ്യാപാരങ്ങൾ"
   },
+  "This one is free. No Beans move.": "ഇത് സൗജന്യമാണ്. പയർ ഒന്നും കൈമാറുന്നില്ല.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
+    "other": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അവ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "നിങ്ങൾ സ്ഥിരീകരിക്കുമ്പോൾ പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും.",
   "The Beans are held in trust when {name} says yes.": "{name} സമ്മതിക്കുമ്പോൾ പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും.",
@@ -3966,14 +3971,9 @@
   "the buyer": "വാങ്ങുന്നയാൾ",
   "the seller": "വിൽക്കുന്നയാൾ",
   "🤝 Held in trust": "🤝 ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
-  "This one is free. No Beans move.": "ഇത് സൗജന്യമാണ്. പയർ കൈമാറില്ല.",
   "When Beans are held in trust, released or sent back": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുമ്പോൾ, വിട്ടുകൊടുക്കുമ്പോൾ അല്ലെങ്കിൽ തിരികെ അയക്കുമ്പോൾ",
   "Beans held in trust, released or in dispute": "ട്രസ്റ്റിലുള്ളതോ വിട്ടുകൊടുത്തതോ തർക്കത്തിലുള്ളതോ ആയ പയർ",
   "The {rate} market fee goes to the Commons.": "{rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "നിങ്ങൾ {n} പയർ നൽകുന്നു. ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തുടർന്ന് {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
-    "other": "നിങ്ങൾ {n} പയർ നൽകുന്നു. ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തുടർന്ന് {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "{name} സമ്മതിക്കുമ്പോൾ, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ നിങ്ങളുടെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തുടർന്ന് {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
     "other": "{name} സമ്മതിക്കുമ്പോൾ, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ നിങ്ങളുടെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തുടർന്ന് {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."

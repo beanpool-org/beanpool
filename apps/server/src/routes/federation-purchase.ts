@@ -96,7 +96,7 @@ export function createFederationPurchaseRoutes(_deps: RouteDeps): Router {
         }
         if (body.buyerPublicKey && body.buyerPublicKey !== buyerPublicKey) {
             ctx.status = 403;
-            ctx.body = { error: word('You can only spend your own beans') };
+            ctx.body = { error: word('You can only spend your own Beans') };
             return;
         }
 

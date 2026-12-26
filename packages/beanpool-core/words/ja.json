@@ -3772,6 +3772,10 @@
   "{n} trade|{n} trades": {
     "other": "取引{n}件"
   },
+  "This one is free. No Beans move.": "これは無料です。豆は動きません。",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "確定すると豆が預かりになります。",
   "The Beans are held in trust when {name} says yes.": "{name}さんが承諾すると豆が預かりになります。",
@@ -3790,13 +3794,9 @@
   "the buyer": "買い手",
   "the seller": "売り手",
   "🤝 Held in trust": "🤝 預かり中",
-  "This one is free. No Beans move.": "これは無料です。豆は動きません。",
   "When Beans are held in trust, released or sent back": "豆が預かりになったとき、支払われたとき、戻されたとき",
   "Beans held in trust, released or in dispute": "預かり中、支払い済み、または異議申し立て中の豆",
   "The {rate} market fee goes to the Commons.": "{rate}の市場手数料はコモンズに入ります。",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "other": "あなたは{n}豆を支払います。仕事が終わったと伝えるまで預かりになります。その後、{name}さんが{net}を受け取ります。{rate}の市場手数料はコモンズに入ります。"
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{name}さんが承諾すると、仕事が終わったと伝えるまであなたの{n}豆が預かりになります。その後、{name}さんが{net}を受け取ります。{rate}の市場手数料はコモンズに入ります。"
   },

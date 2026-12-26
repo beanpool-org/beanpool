@@ -3951,6 +3951,11 @@
     "one": "Biashara {n}",
     "other": "Biashara {n}"
   },
+  "This one is free. No Beans move.": "Hiki ni bure. Hakuna maharagwe yanayohamishwa.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
+    "other": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
+  },
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "Maharagwe yanashikiliwa kwa amana unapothibitisha.",
   "The Beans are held in trust when {name} says yes.": "Maharagwe yanashikiliwa kwa amana {name} anapokubali.",
@@ -3970,14 +3975,9 @@
   "the buyer": "mnunuzi",
   "the seller": "muuzaji",
   "🤝 Held in trust": "🤝 Imeshikiliwa kwa amana",
-  "This one is free. No Beans move.": "Hii ni bure. Hakuna maharagwe yanayohamishwa.",
   "When Beans are held in trust, released or sent back": "Maharagwe yanaposhikiliwa kwa amana, yanapoachiliwa au kurudishwa",
   "Beans held in trust, released or in dispute": "Maharagwe yaliyoshikiliwa kwa amana, yaliyoachiliwa au yenye mzozo",
   "The {rate} market fee goes to the Commons.": "Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Unalipa Maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
-    "other": "Unalipa Maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja."
-  },
   "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "{name} akikubali, Maharagwe {n} yako yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
     "other": "{name} akikubali, Maharagwe {n} yako yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja."

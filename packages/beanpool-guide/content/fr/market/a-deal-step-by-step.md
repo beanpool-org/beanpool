@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Un accord pas à pas
 summary: De la demande au règlement, pour une Offre et une Demande, et laisser une évaluation.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## Le principe
@@ -42,7 +42,7 @@ Un accord récurrent ne retient rien, donc rien de ceci ne s'y applique : il n'a
 Vous voyez tous les deux un bouton **Message** pour discuter, et **Annuler la retenue en fiducie** pour y mettre fin. Dans l'application web, le bouton pour y mettre fin est **Annuler la fiducie**.
 
 - Effectuez le travail ou remettez l'objet.
-- La personne qui paie touche **Débloquer les haricots**, puis à nouveau **Débloquer les haricots** pour confirmer. Pour un travail à l'heure, elle renseigne d'abord le nombre d'heures réellement effectuées. S'il y en a eu moins, le reste lui est restitué. S'il y en a eu plus, le complément lui est débité. Chaque heure est payée au tarif convenu lors de l'accord. Avant qu'elle confirme, l'application indique combien de haricots partiront et à qui, par exemple **Transfert de 100 B à Kofi**.
+- La personne qui paie touche **Débloquer les haricots**, puis à nouveau **Débloquer les haricots** pour confirmer. Pour un travail à l'heure, elle renseigne d'abord le nombre d'heures réellement effectuées. S'il y en a eu moins, le reste lui est restitué. S'il y en a eu plus, le complément lui est débité. Chaque heure est payée au tarif convenu lors de l'accord. Avant qu'elle confirme, l'application indique combien de haricots partiront et à qui, par exemple **Transfert de 100 haricots à Kofi**.
 - Le vendeur est payé aussitôt, déduction faite des frais de marché de 1,5 %, reversés aux Communs de votre communauté.
 
 Seule la personne qui paie peut débloquer les haricots. Il n'y a pas de limite de temps : les haricots restent retenus jusqu'à leur déblocage ou l'annulation de l'accord. Au bout d'une semaine, puis chaque semaine suivante, la personne qui paie reçoit un rappel.

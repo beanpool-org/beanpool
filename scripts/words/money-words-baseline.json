@@ -10,7 +10,6 @@
         "Credits in BeanPool are backed by real community trust and exchange, not fiat currency.",
         "Credits transacted through community exchange",
         "HOW CREDITS ARE EARNED",
-        "In active economies, members spend earned credits quickly (staying in the fee-free green zone under 200B). Holding fees alone are insufficient to cover defaults.",
         "Please provide a title, category, and price/credits.",
         "Receive credits",
         "Send credits after first trade (needs positive balance)",
@@ -53,18 +52,9 @@
       ]
     },
     "B as the unit": {
-      "phone": [
-        "-{amount} B",
-        "In active economies, members spend earned credits quickly (staying in the fee-free green zone under 200B). Holding fees alone are insufficient to cover defaults.",
-        "You can only send beans you hold — your balance is {balance}B."
-      ],
-      "web": [
-        "Amount (B)",
-        "B",
-        "You can only send beans you hold — your balance is {balance}B.",
-        "{amount} B",
-        "{amount}B"
-      ]
+      "phone": [],
+      "web": [],
+      "core": []
     },
     "bean emoji": {
       "phone": [
@@ -246,8 +236,7 @@
         "Neighbours pool Beans for shared enterprises, and vote on what the pool funds."
       ],
       "node": [
-        "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first.",
-        "This enterprise has been closed, so its funds can no longer be moved."
+        "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first."
       ]
     },
     "beans in lower case": {
@@ -277,7 +266,6 @@
         "Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.",
         "Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.",
         "You can only send beans you currently hold — direct sends require a positive balance.",
-        "You can only send beans you hold — your balance is {balance}B.",
         "beans of value to trade",
         "e.g. Grant 200 beans to the Tool Library",
         "{flow}, {amount}, {what}, with {with}, {when}. Running balance {n} beans.",
@@ -309,7 +297,6 @@
         "We owe them {n} beans of work",
         "Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.",
         "Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.",
-        "You can only send beans you hold — your balance is {balance}B.",
         "beans of value to trade",
         "e.g. Grant 200 beans to the Tool Library",
         "{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.",
@@ -324,10 +311,7 @@
       ],
       "node": [
         "Cannot release backing: enterprise is in deficit ({deficit} beans) and remaining allowance ({allowance} beans) would not cover it",
-        "Send failed — you can only send beans you currently hold, and only after your first completed trade.",
-        "The beans stay with the link and will be spent by the next commission.",
         "This enterprise is {debt} beans in debt and your pledge is part of what covers it.",
-        "You can only spend your own beans",
         "You can step down once the debt is down to {covered} beans, or once the other keepers pledge {gap} beans more.",
         "Your own balance ({balance} beans) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor} beans); pay down first or pledge less."
       ]

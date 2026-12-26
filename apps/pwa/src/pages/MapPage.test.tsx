@@ -515,7 +515,7 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         const head = within(previewWrapper).getByTestId('listing-list-head');
         // The figure as every figure is written (formatHundredths: 1200 hundredths read "12"), never the hundredths count.
         expect(within(head).getByTestId('listing-list-price')).toHaveTextContent(new RegExp(`^${formatHundredths(post.price_c)}(?!\\d)`));
-        expect(within(head).getByRole('img', { name: 'B' })).toBeInTheDocument();
+        expect(within(head).getByRole('img', { name: 'Beans' })).toBeInTheDocument();
         // That row stops short of the ✕ (the box's room, pe-8), and the ✕ is positioned separately, labelled, and outside the
         // card's tap target
         expect(head.className.split(/\s+/)).toContain('pe-8');
@@ -549,7 +549,7 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost initialPostType={kind} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '1.01' } }); });
+        await act(async () => { fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '1.01' } }); });
         expect(panel.textContent).toContain(line);
         expect(panel.textContent).not.toContain('1 Beans');
     });
@@ -2253,7 +2253,7 @@ describe('the global lobby on the map (G9b)', () => {
         const card = await view!.findByTestId('map-preview-card');
         expect(within(card).getByTestId('map-preview-title')).toHaveTextContent('Sourdough loaves');
         expect(within(card).getByTestId('map-preview-near')).toHaveTextContent('near here');
-        expect(card).not.toHaveTextContent(/0B|Elder|hidden/);
+        expect(card).not.toHaveTextContent(/\b0 Beans|Elder|hidden/);
         // No View button (M1): the card is the one door, named by the listing.
         expect(within(card).queryByRole('button', { name: /View/ })).toBeNull();
         fireEvent.click(within(card).getByRole('button', { name: 'Open listing: Sourdough loaves' }));
@@ -3163,7 +3163,7 @@ describe('Community Pricing Guide in the new-listing form', () => {
         expect(panel).toBeVisible();
 
         // Price is filled with the item's price (8)
-        const priceInput = within(panel).getByPlaceholderText('B');
+        const priceInput = within(panel).getByPlaceholderText('Beans');
         expect(priceInput).toHaveValue('8');
 
         // Title that member typed is kept!
@@ -3221,7 +3221,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         pickCategory(panel);
         fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
         fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
-        if (beans) fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
+        if (beans) fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '5' } });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
         const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
         const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
@@ -3233,7 +3233,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
 
     it('Beans off (global, no price box): a Need with no photo asks for a photo, and with one goes up free', async () => {
         const { panel, create } = await fillNeed(false, true);
-        expect(within(panel).queryByPlaceholderText('B')).toBeNull();
+        expect(within(panel).queryByPlaceholderText('Beans')).toBeNull();
         const send = within(panel).getByRole('button', { name: '📷 Add a photo' });
         expect(send).toBeDisabled();
         await act(async () => { fireEvent.click(send); });
@@ -3484,7 +3484,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: '🟠 Need' })); });
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Help moving a couch' } });
             fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Saturday morning' } });
-            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '5' } });
             await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
             const map = vi.mocked(L.map).mock.results.at(-1)!.value as any;
             const clicks = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
@@ -3504,7 +3504,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
         async function backOnTheNeed(panel: HTMLElement, create: { mock: { calls: any[][] }; mockResolvedValueOnce: (v: any) => unknown }, needAt: any) {
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
             expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('Saturday morning');
-            expect(within(panel).getByPlaceholderText('B')).toHaveValue('5');
+            expect(within(panel).getByPlaceholderText('Beans')).toHaveValue('5');
             expect(within(panel).getByAltText(/photo 1/i)).toBeInTheDocument();
             create.mockResolvedValueOnce({ success: true, post: { id: 'n1' } });
             pickCategoryIfNone(panel);
@@ -3591,7 +3591,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             const panel = await screen.findByTestId('map-new-post-panel');
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Help moving a couch');
-            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '5' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '5' } });
             await dropAPin(panel);
             await pickPhoto(panel);
             create.mockRejectedValueOnce(Object.assign(new Error('GIFT_WAITING: Your 50 Beans from Riverside are waiting.'), { code: 'GIFT_WAITING', gift: COMMUNITY_GIFT }));
@@ -3674,7 +3674,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(within(panel).queryByAltText(/photo 1/i)).toBeNull();
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Mending' } });
             fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'Hems and buttons' } });
-            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '10' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '10' } });
             await pickPhoto(panel);
             create.mockResolvedValueOnce({ success: true, post: { id: 'o2' } } as any);
             pickCategoryIfNone(panel);
@@ -3729,7 +3729,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             pickCategory(panel);
             fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'Spare jars' } });
             fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'A box of them' } });
-            fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '3' } });
+            fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '3' } });
             await pickPhoto(panel);
             expect(within(panel).queryByTestId('composer-resumed'), 'a post begun now is not an unfinished one').toBeNull();
             return { view, create };
@@ -3751,7 +3751,7 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
             expect(within(panel).getByTestId('composer-resumed')).toHaveTextContent('Unfinished post');
             expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Spare jars');
             expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('A box of them');
-            expect(within(panel).getByPlaceholderText('B')).toHaveValue('3');
+            expect(within(panel).getByPlaceholderText('Beans')).toHaveValue('3');
             expect(within(panel).getByAltText(/photo 1/i)).toBeInTheDocument();
             expect(within(panel).getByRole('button', { name: /Post Offer|Drop a pin/ })).toBeInTheDocument();
         });
@@ -4397,7 +4397,7 @@ describe('MapPage: a new pin starts Approximate where anyone can join', () => {
         fireEvent.change(within(panel).getByPlaceholderText('What do you need/offer?'), { target: { value: 'A ladder for a day' } });
         fireEvent.change(within(panel).getByPlaceholderText('Describe what you need/offer...'), { target: { value: 'To clear the gutters' } });
         // The price field, where this render shows one (the node's Beans switch arrives with its info).
-        const price = within(panel).queryByPlaceholderText('B');
+        const price = within(panel).queryByPlaceholderText('Beans');
         if (price) fireEvent.change(price, { target: { value: '5' } });
         await pickPhoto(panel);
     };
@@ -4747,7 +4747,7 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         expect(within(panel).getByRole('button', { name: '🟢 Offer' })).toHaveAttribute('aria-pressed', 'true');
         expect(within(panel).getByPlaceholderText('What do you need/offer?')).toHaveValue('Ladder to lend');
         expect(within(panel).getByPlaceholderText('Describe what you need/offer...')).toHaveValue('Three metres, aluminium.');
-        expect(within(panel).getByPlaceholderText('B')).toHaveValue('5');
+        expect(within(panel).getByPlaceholderText('Beans')).toHaveValue('5');
         expect(within(panel).getByDisplayValue('/ Dy')).toBeInTheDocument();
         expect((within(panel).getAllByRole('combobox')[0] as HTMLSelectElement).value).toBe('tools');
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
@@ -5490,10 +5490,10 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
 
     it("Damo's way in: 5500 typed as the Total moves to the price for all, the price for one is empty and focused (red if it stays in the price box)", async () => {
         const panel = await open(WITH_EACH);
-        typeInto(within(panel).getByPlaceholderText('B'), '5500');
+        typeInto(within(panel).getByPlaceholderText('Beans'), '5500');
         await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
         await act(async () => { await new Promise(r => setTimeout(r, 10)); });
-        const price = within(panel).getByPlaceholderText('B') as HTMLInputElement;
+        const price = within(panel).getByPlaceholderText('Beans') as HTMLInputElement;
         expect(price.value).toBe('');
         expect(within(panel).getByTestId('per-item-lot')).toHaveValue('5500');
         expect(document.activeElement).toBe(price);
@@ -5502,7 +5502,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
     it('the live line and the fee line follow the boxes: good, the same as one by one (good), then more (red if the compare or the sums drift)', async () => {
         const panel = await open(WITH_EACH);
         await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
-        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        typeInto(within(panel).getByPlaceholderText('Beans'), '300');
         typeInto(within(panel).getByTestId('per-item-count'), '20');
         typeInto(within(panel).getByTestId('per-item-lot'), '5500');
         expect(within(panel).getByTestId('per-item-hint')).toHaveTextContent('All 20 for 5,500 Beans. One by one they come to 6,000.');
@@ -5520,7 +5520,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         const panel = await open(WITH_EACH);
         await fillOffer(panel);
         await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
-        typeInto(within(panel).getByPlaceholderText('B'), '10');
+        typeInto(within(panel).getByPlaceholderText('Beans'), '10');
         typeInto(within(panel).getByTestId('per-item-count'), '10');
         typeInto(within(panel).getByTestId('per-item-lot'), '100');
         await post(panel);
@@ -5532,7 +5532,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
     it('Free: no price-for-all box at all (red if the box stays for a free listing)', async () => {
         const panel = await open(WITH_EACH);
         await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
-        typeInto(within(panel).getByPlaceholderText('B'), '0');
+        typeInto(within(panel).getByPlaceholderText('Beans'), '0');
         expect(within(panel).queryByTestId('per-item-lot')).toBeNull();
         expect(within(panel).getByTestId('per-item-count')).toBeInTheDocument();
     });
@@ -5543,7 +5543,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         await fillOffer(panel);
         await act(async () => { fireEvent.click(within(panel).getByLabelText(/Repeatable/)); });
         await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
-        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        typeInto(within(panel).getByPlaceholderText('Beans'), '300');
         typeInto(within(panel).getByTestId('per-item-count'), '20');
         typeInto(within(panel).getByTestId('per-item-lot'), '5500');
         await post(panel);
@@ -5556,7 +5556,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         const panel = await open(WITH_EACH);
         await fillOffer(panel);
         await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
-        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        typeInto(within(panel).getByPlaceholderText('Beans'), '300');
         typeInto(within(panel).getByTestId('per-item-count'), '20');
         await post(panel);
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
@@ -5569,7 +5569,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         const panel = await open(WITH_EACH);
         await fillOffer(panel);
         await act(async () => { fireEvent.change(unit(panel), { target: { value: 'each' } }); });
-        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        typeInto(within(panel).getByPlaceholderText('Beans'), '300');
         await post(panel);
         expect(await within(panel).findByTestId('per-item-refusal')).toHaveTextContent('Say how many you have: a whole number from 1 to 9,999.');
         typeInto(within(panel).getByTestId('per-item-count'), '1');
@@ -5589,7 +5589,7 @@ describe('MapPage: the seller\'s fields for a price for each one (P4)', () => {
         const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'offer-new' } } as any);
         const panel = await open(WITH_EACH);
         await fillOffer(panel);
-        typeInto(within(panel).getByPlaceholderText('B'), '300');
+        typeInto(within(panel).getByPlaceholderText('Beans'), '300');
         await post(panel);
         await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
         expect(create.mock.calls[0][0]).toMatchObject({ priceType: 'fixed', price_c: 30000 });

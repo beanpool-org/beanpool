@@ -52,6 +52,9 @@ function dealDate(iso: string | null | undefined): string {
 }
 
 /** A Beans amount on a card, the language's way (English as before: String(n)); anything else as it came. */
+/** A deal that ended with no Beans going anywhere: what it held, if anything, went back to the payer. */
+const movedNothing = (status: string) => status === 'cancelled' || status === 'rejected';
+
 /** A deal's amount (whole hundredths) as every figure is written; anything else as it came. */
 function beans(n: unknown): string {
     return typeof n === 'number' ? formatHundredths(n) : n === null || n === undefined ? '' : String(n);
@@ -531,10 +534,11 @@ export function MyDealsModal({
                                                                 </span>
                                                             </div>
                                                             <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
-                                                                <span className={`font-black text-sm ${isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                    {isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
+                                                                {/* A cancelled or turned-down deal moved nothing: its figure has no sign and no loss colour (W19). */}
+                                                                <span data-testid={`deal-amount-${item.id}`} className={`font-black text-sm ${movedNothing(item.status) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                                    {movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
                                                                 </span>
-                                                                <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1" alt={t('B', undefined, 'the Beans sign')} />
+                                                                <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1" alt={t('Beans')} />
                                                             </div>
                                                         </div>
                                                         <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] truncate">
@@ -641,10 +645,10 @@ export function MyDealsModal({
                                                             </span>
                                                         </div>
                                                         <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
-                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                {isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
+                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movedNothing(item.status) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                                {movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
                                                             </span>
-                                                            <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('B', undefined, 'the Beans sign')} />
+                                                            <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('Beans')} />
                                                         </div>
                                                     </div>
                                                     <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] line-clamp-2 leading-snug">
@@ -769,7 +773,7 @@ export function MyDealsModal({
                                                             <span className="font-black text-sm text-indigo-500 dark:text-indigo-300">
                                                                 {beans(item.price_c ?? '?')}
                                                             </span>
-                                                            <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1" alt={t('B', undefined, 'the Beans sign')} />
+                                                            <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1" alt={t('Beans')} />
                                                         </div>
                                                     </div>
                                                     <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] truncate mb-1">
@@ -838,7 +842,7 @@ export function MyDealsModal({
                                                         <span className="font-black text-sm text-indigo-500 dark:text-indigo-300 whitespace-nowrap shrink-0">
                                                             {beans(item.price_c ?? '?')}
                                                         </span>
-                                                        <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('B', undefined, 'the Beans sign')} />
+                                                        <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('Beans')} />
                                                     </div>
                                                 </div>
                                                 <h4 dir="auto" className="font-bold text-nature-950 dark:text-white text-[15px] line-clamp-2 leading-snug mb-1">

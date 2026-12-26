@@ -546,11 +546,11 @@ describe('the Market in English', () => {
         expect(screen.getByText('/Hr')).toBeInTheDocument();
         expect(screen.getByText('≈ 0.5 hrs')).toBeInTheDocument();
         expect(screen.getByText('4.5 (2)')).toBeInTheDocument();
-        expect(screen.getByAltText('B')).toBeInTheDocument();
+        expect(screen.getByAltText('Beans')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'View enlarged photo 1 of 1: Bicycle Repair' })).toBeInTheDocument();
         fireEvent.click(screen.getByText('🤝 Accept Offer'));
         const commit = await screen.findByText(/^You pay/);
-        expect(commit.textContent).toMatch(/^You pay 20 Beans\. They are held in trust until you say the job is done\. Then .+ gets 19\.70 Beans\. The 1\.5% market fee goes to the Commons\.$/);
+        expect(commit.textContent).toBe('You pay 20 Beans. They are held in trust until you say the job is done. Then David gets 19.70 Beans. The 1.5% market fee goes to the Commons.');
         expect(screen.getByText('ESTIMATED HOURS')).toBeInTheDocument();
         fireEvent.click(screen.getByText('🚩 Report'));
         expect(screen.getByText('Child safety', { selector: 'span' }).closest('p')!.textContent).toBe('Child safety: A child at risk, or sexual content involving a minor.');

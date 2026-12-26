@@ -78,9 +78,12 @@ vi.mock('../../components/chat/ChatMessageList', () => ({
     ChatMessageList: (p: any) => createElement('div', null, ...(p.items || []).map((it: any, i: number) => createElement('div', { key: i }, p.renderMessage(it)))),
     scrollChatToBottom: () => { },
 }));
-vi.mock('../../components/chat/ChatMessageRow', () => ({
-    ChatMessageRow: (p: any) => createElement('div', { 'data-row': '1', onClick: () => p.onPressBubble?.({}) }, p.item?.text ?? '', p.status ?? null),
-}));
+vi.mock('../../components/chat/ChatMessageRow', async () => {
+    const { ChatMark } = await import('../../components/chat/ChatTick');
+    return {
+        ChatMessageRow: (p: any) => createElement('div', { 'data-row': '1', onClick: () => p.onPressBubble?.({}) }, p.item?.text ?? '', p.mark ? createElement(ChatMark, { state: p.mark }) : null),
+    };
+});
 vi.mock('../../components/chat/ChatComposer', async () => {
     const R = await import('react');
     return { ChatComposer: R.forwardRef((p: any, _r: any) => R.createElement('button', { 'aria-label': 'Send', onClick: () => p.onSend('The code is 4821') }, 'Send')) };

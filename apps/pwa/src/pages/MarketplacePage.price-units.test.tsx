@@ -12,7 +12,7 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
-import { PRICE_UNITS, dealAmountFor, formatHundredths, needAnswerLine, releaseAmount, type PriceUnit } from '@beanpool/core';
+import { PRICE_UNITS, dealAmountFor, formatHundredths, needAnswerLine, releaseAmount, type PriceUnit, feeOf } from '@beanpool/core';
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
@@ -144,7 +144,7 @@ describe('every price unit × Offer and Need, taken up on the web: what is shown
                     expect(held).toBe(1875);
                     if (kind === 'offer') {
                         expect(screen.getByText(/^You pay/).textContent).toBe(
-                            'You pay 18.75 Beans. They are held in trust until you say the job is done. Then David gets 18.47 Beans. The 1.5% market fee goes to the Commons.');
+                            `You pay ${formatHundredths(held)} Beans. They are held in trust until you say the job is done. Then David gets ${formatHundredths(held - feeOf(held))} Beans. The 1.5% market fee goes to the Commons.`);
                     } else {
                         expect(screen.getByText(needAnswerLine(held, 'David'))).toBeInTheDocument();
                     }
@@ -174,7 +174,7 @@ describe('every price unit × Offer and Need, taken up on the web: what is shown
                     // A total: nothing asked, the posted price held and sent with no quantity.
                     expect(screen.queryByText(/ESTIMATED|WEIGHT/)).toBeNull();
                     if (kind === 'offer') {
-                        expect(screen.getByText(/^You pay/).textContent).toContain(`You pay ${formatHundredths(PRICE)} Beans.`);
+                        expect(screen.getByText(/^You pay/).textContent).toContain(`You pay ${formatHundredths(PRICE)} Beans. They are held in trust`);
                     } else {
                         expect(screen.getByText(needAnswerLine(PRICE, 'David'))).toBeInTheDocument();
                     }

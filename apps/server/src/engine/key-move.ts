@@ -1,8 +1,8 @@
 // A member's key replaced by a re-key (engine/member-wizards.ts completeRekey): every row that names the old key names the
 // new one, on the main server when the re-key completes, and on its standby when the copy that carries it arrives.
 //
-// A leaf module (the database, the listing pushes' area map and the table of preferences, nothing else), so the standby's import (engine/sync.ts)
-// and the re-key share one list.
+// A leaf module (the database, the listing pushes' area map and the table of preferences, nothing else), so the standby's
+// import (engine/sync.ts) and the re-key share one list.
 
 import { UNNAMED_COPY_SQL } from '@beanpool/engine';
 import { db, deletePlainRows } from '../db/db.js';

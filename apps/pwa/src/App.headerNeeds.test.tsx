@@ -89,12 +89,12 @@ const GROUP: NeedsItem = { kind: 'group', count: 3, accent: false, label: '3 new
 
 /**
  * A 390 px header row as Chromium lays it out at 100% text: the row's middle (between the chip and the pill) is 206 px,
- * the pill 100 px at the right, and the Map tab's logo reaches past the pill's left edge (at 320–430 px it always does).
- * The title's words: Home 60 px, Commons 100 px, and its 12 px of padding.
+ * the pill 100 px at the right, and the Map tab's logo (the bean 40 px, the word 125) reaches past the pill's left edge
+ * where it usually sits. The title's words: Home 60 px, Commons 100 px, and its 12 px of padding.
  */
 const MIDDLE = { left: 72, right: 278 };
 const PILL = { left: 278, right: 378 };
-const LOGO = { left: 110, right: 290 };
+const LOGO = { bean: 40, word: 125 };
 const WORDS: Record<string, number> = { Home: 60, Commons: 100, Market: 75 };
 const rect = (left: number, right: number) => ({ width: right - left, height: 38, top: 0, left, right, bottom: 38, x: left, y: 0, toJSON() {} }) as DOMRect;
 
@@ -110,15 +110,26 @@ function layoutStub() {
         if (el.tagName === 'HEADER') return rect(0, 390);
         if (!header) return rect(0, 0);
         if (el.dataset.testid === 'header-pill') return rect(PILL.left, PILL.right);
-        if (el.dataset.testid === 'header-logo') return rect(LOGO.left, LOGO.right);
+        if (el.dataset.testid === 'header-logo') return rect(0, 0);
+        if (el.dataset.logoWord !== undefined) return rect(0, LOGO.word);
+        if (el.tagName === 'IMG' && el.closest('[data-testid="header-logo"]')) return rect(0, LOGO.bean);
+        // The logo's mark: centred on the header, then moved by its own transform.
+        if (el.parentElement?.dataset.testid === 'header-logo' && el.querySelector('img')) {
+            const hidden = el.querySelector<HTMLElement>('[data-logo-word]')?.style.visibility === 'hidden';
+            const width = LOGO.bean + (hidden ? 0 : LOGO.word);
+            const centre = 195 + parseFloat(/translateX\((-?[\d.]+)px\)/.exec(el.style.transform)?.[1] ?? '0');
+            return rect(centre - width / 2, centre + width / 2);
+        }
         if (el.dataset.headerMiddle !== undefined) return rect(MIDDLE.left, MIDDLE.right);
         if (el.dataset.needsSlot !== undefined) {
-            // The CSS rule: the title's words first, then up to the slot's basis, and no wider than its max-width.
+            // The CSS rule: what the title leaves, up to the slot's basis, never under its min-width, and no wider than
+            // its max-width.
             const title = header.querySelector<HTMLElement>('[data-testid="header-title"]');
             const room = (MIDDLE.right - MIDDLE.left) - (title ? (WORDS[title.textContent ?? ''] ?? 80) + 12 : 0);
             const basis = parseFloat(el.style.flexBasis) || 0;
             const cap = el.style.maxWidth ? parseFloat(el.style.maxWidth) : Infinity;
-            const width = Math.max(0, Math.min(basis, cap, room));
+            const floor = parseFloat(el.style.minWidth) || 0;
+            const width = Math.max(floor, Math.min(basis, cap, room));
             return rect(MIDDLE.right - width, MIDDLE.right);
         }
         return rect(0, 0);
@@ -204,8 +215,9 @@ describe("App's header row: one mounted header, the tab and the needs changing i
         await goTo(/Map/);
         await screen.findByTestId('map-page');
         expect(titleWords()).toBeNull();
-        // The logo reaches past the pill's left edge: no room beside it, so nothing is drawn under it.
-        expect(drawn()).toBeNull();
+        // Where it usually sits the logo reaches the pill: it moves aside, and the small bell is drawn beside it.
+        expect(drawn()).toBe('small');
+        expect(header().querySelector<HTMLElement>('[data-testid="header-logo"] > div')!.style.transform).toBe('translateX(-32px) translateY(-2px)');
 
         await goTo(/Home/);
         expect(titleWords()).toBe('Home');
@@ -227,7 +239,7 @@ describe("App's header row: one mounted header, the tab and the needs changing i
         expect(header().querySelector('[data-needs-slot]')).toBe(slot);
     });
 
-    it("the rule is the row's own CSS: the title's words first, then the bell's 44 px, and none past the logo", async () => {
+    it("the rule is the row's own CSS: the bell never under 28 px, the title giving way to it, and none past the logo", async () => {
         window.innerWidth = 390;
         render(<App />);
         await screen.findByTestId('home-page');
@@ -238,25 +250,25 @@ describe("App's header row: one mounted header, the tab and the needs changing i
         const middle = titleBox.parentElement!;
         const slot = middle.querySelector<HTMLElement>('[data-needs-slot]')!;
         expect(middle.dataset.headerMiddle).toBeDefined();
-        expect(titleBox.style.flex).toBe('1 0 auto');
+        expect(titleBox.style.flex).toBe('1 1 auto');
         expect(titleBox.style.maxWidth).toBe('100%');
         expect(slot.parentElement).toBe(middle);
-        expect(slot.style.flex).toBe('0 1 44px');
-        expect(slot.style.minWidth).toBe('0px');
+        expect(slot.style.flex).toBe('0 1000000 44px');
+        expect(slot.style.minWidth).toBe('28px');
         expect(slot.style.overflow).toBe('hidden');
         // From 768 px the side bar has it: the header row (which still shows there) draws none.
         expect(slot.className).toContain('md:hidden');
 
         // One control whatever needs the member: the slot's basis never changes, nor the title's.
         await needs([DEAL, VOTE, INVITE, MESSAGE, GROUP]);
-        expect(slot.style.flex).toBe('0 1 44px');
+        expect(slot.style.flex).toBe('0 1000000 44px');
         await needs([]);
-        expect(slot.style.flex).toBe('0 1 44px');
+        expect(slot.style.flex).toBe('0 1000000 44px');
 
         // On the map the slot ends where the logo does (the middle's right edge less the logo's, and its 4 px).
         await goTo(/Map/);
         await screen.findByTestId('map-page');
-        expect(slot.style.maxWidth).toBe('0px');
+        expect(slot.style.maxWidth).toBe('28px');
         await goTo(/Home/);
         expect(slot.style.maxWidth).toBe('');
     });

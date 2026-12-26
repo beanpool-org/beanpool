@@ -60,6 +60,84 @@ describe('useDotOnlyChip', () => {
     });
 });
 
+describe('useDotOnlyChip beside the bell', () => {
+    function WithBell() {
+        const [ref, dotOnly] = useDotOnlyChip('Commons', { bell: true });
+        return (
+            <header ref={ref}>
+                <SyncChip mode="online" ago={null} pulsing={false} stacked dotOnly={dotOnly} />
+                <HeaderTitle title="Commons" />
+            </header>
+        );
+    }
+
+    it('keeps the smallest bell its 28 px: a title that fits beside the words but not beside them and the bell, the dot', () => {
+        wordsOfTitle = 70; // 82 <= 100 on its own, 110 > 100 with the bell
+        render(<WithBell />);
+        expect(screen.getByTestId('sync-chip').dataset.dotOnly).toBe('true');
+    });
+});
+
+describe("the map's logo makes room for the bell", () => {
+    /** The chip's words 50 px; the bean 40, the word 160. The middle starts after the chip and ends at the pill. */
+    function layout(row: number, left: number, right: number) {
+        vi.mocked(Element.prototype.getBoundingClientRect).mockImplementation(function (this: Element) {
+            const el = this as HTMLElement;
+            const [from, to] = el.tagName === 'HEADER' ? [0, row]
+                : el.dataset.headerMiddle !== undefined ? [left, right]
+                : el.dataset.chipWords !== undefined ? [0, 50]
+                : el.dataset.logoWord !== undefined ? [0, 160]
+                : el.tagName === 'IMG' ? [0, 40]
+                : [0, 0];
+            return { width: to - from, height: 20, top: 0, left: from, right: to, bottom: 20, x: from, y: 0, toJSON() {} } as DOMRect;
+        });
+    }
+
+    function MapRow() {
+        const [ref, dotOnly, logo] = useDotOnlyChip(null, { bell: true });
+        return (
+            <header ref={ref}>
+                <SyncChip mode="online" ago={null} pulsing={false} stacked dotOnly={dotOnly} />
+                <HeaderTitle title={null} />
+                <div data-testid="header-logo">
+                    <div>
+                        <img alt="" />
+                        <span data-logo-word>BeanPool</span>
+                    </div>
+                </div>
+                <output>{`${logo.shift} ${logo.wordHidden ? 'bean' : 'word'} ${dotOnly ? 'dot' : 'words'}`}</output>
+            </header>
+        );
+    }
+    const fit = () => document.querySelector('output')!.textContent;
+
+    it('stays where it is drawn where it is clear of the chip and leaves the bell its room', () => {
+        layout(700, 110, 584);
+        render(<MapRow />);
+        expect(fit()).toBe('0 word words');
+    });
+
+    it('moves aside before it gives anything up', () => {
+        // Usually 500/2 - 12 - 100 = 138 to 338; the bell needs it to end at 348 - 32 = 316, clear of 90 + 4.
+        layout(500, 90, 348);
+        render(<MapRow />);
+        expect(fit()).toBe('-22 word words');
+    });
+
+    it('then the chip goes to its dot', () => {
+        // Beside the words 94 to 268 is too little for 200; beside the dot, 44 to 268 holds it.
+        layout(420, 90, 300);
+        render(<MapRow />);
+        expect(fit()).toBe('-30 word dot');
+    });
+
+    it('and on a phone the bean alone', () => {
+        layout(320, 106, 204);
+        render(<MapRow />);
+        expect(fit()).toBe('0 bean words');
+    });
+});
+
 describe('HeaderTitle', () => {
     it('renders with button role, tabIndex 0, and triggers onClick on Enter/Space keys when onClick is provided', () => {
         const handleClick = vi.fn();

@@ -8,17 +8,19 @@
  * a route of tab changes (Home → Map → Home → Commons, and the deciding review's People, Market, Commons, The Pulse, Chat,
  * Home, Commons).
  *
- * Fails (exit 1) on, at any step: a tab's title cut or met by the bell; the bell's slot not the width the row's rule
- * gives it (the title's words first, then the bell's 44 px; on the map, to 4 px short of the logo; from 768 px none, where
- * the side bar has it and the header row still shows beside it); what is drawn not what fits in the slot as it is now (the
- * bell at 44 px, the small one from 28 px, none under that); the bell or its red count outside its slot; the bell under
- * 44 px tall; the pill off the screen or sideways scroll; in the side bar, the bell's row, the "?" or Settings past its
- * edge, or the bell sharing Settings' row. The node's list is answered here with three notices, so the red count is drawn
- * at every step. Then the sheet, at 320 px and 130% text in both themes: inside the screen, every row at least 44 px tall,
+ * Fails (exit 1) on, at any step: no bell under 768 px (28 px wide at least, 44 tall, and what a tap at its middle hits);
+ * any two of the chip, the title or the map's logo, the bell and the pill overlapping; a title cut while there was room
+ * for it beside the small bell; the bell's slot not the width the row's rule gives it (what the name leaves, up to the
+ * bell's 44 px and never under 28; on the map, to 4 px short of the logo; from 768 px none, where the side bar has it and
+ * the header row still shows beside it); what is drawn not what fits in that slot; the bell or its red count outside its
+ * slot; a version number in the header; a second "Online" beside the side bar; the pill off the screen or sideways scroll;
+ * in the side bar, the bell's row, the "?" or Settings past its edge, or the bell sharing Settings' row. The node's list is
+ * answered here with three notices, so the red count is drawn at every step. Then the sheet, at 320 px and 130% text in both themes: inside the screen, every row at least 44 px tall,
  * no sideways scroll (crops sheet-*.png).
  *
  * Run from apps/pwa: node e2e/header-alerts-shots.mjs   (HEADER_ALERTS_SHOTS_DIR=<dir>: where the crops and results.json
- * go; default e2e/screenshots/header-alerts, gitignored). Nothing here talks to a node: every request off this machine
+ * go; default e2e/screenshots/header-alerts, gitignored; HEADER_ALERTS_WIDTHS=320,360: only those widths, 690 px tall at
+ * the narrowest as the small phones are). Nothing here talks to a node: every request off this machine
  * is aborted, and so is every /api request.
  */
 import { createServer } from 'vite';
@@ -41,6 +43,7 @@ const ROUTE = [
     ['people', 1], ['marketplace', 1], ['projects', 1], ['pulse', 1], ['messages', 1], ['home', 1], ['projects', 1],
     ['people', 3], ['marketplace', 3], ['projects', 3], ['pulse', 3], ['messages', 3], ['home', 3], ['projects', 3],
     ['map', 5], ['projects', 5], ['ledger', 5], ['home', 5], ['map', 1], ['map', 3, true], ['map', 0], ['projects', 0],
+    ['learn', 1],
 ];
 
 /** What the node's list answers here: three notices, so the red count is drawn (GET /api/notices/push?unseen=1). */
@@ -79,6 +82,35 @@ const measure = () => {
         const drawn = buttons.map(b => (b.style.width === `${CHIP}px` ? 'small' : 'bell'));
         const h = { basis, drawn, slot: Math.round(s.width * 10) / 10, middle: Math.round(m.width * 10) / 10, dotOnly: chipEl?.dataset.dotOnly === 'true', pillRight: pill ? Math.round(pill.right) : null };
         if (basis !== SLOT) out.problems.push(`slot basis ${basis} px, not the bell's ${SLOT}`);
+        const narrow = !matchMedia('(min-width: 768px)').matches;
+        // What the row draws, each as the box its words or target take: no two may meet, and the bell must be what a tap
+        // on its middle hits.
+        const drawnBoxes = [];
+        if (chipEl && getComputedStyle(chipEl).visibility !== 'hidden') drawnBoxes.push(['the chip', r(chipEl)]);
+        if (span) {
+            const cs = getComputedStyle(span), b = r(span);
+            drawnBoxes.push(['the title', { left: b.left + parseFloat(cs.paddingLeft), right: b.right - parseFloat(cs.paddingRight), top: b.top, bottom: b.bottom }]);
+        } else if (logo) drawnBoxes.push(['the logo', r(logo.firstElementChild)]);
+        for (const b of buttons) drawnBoxes.push(['the bell', r(b)]);
+        if (pill) drawnBoxes.push(['the pill', pill]);
+        for (let i = 0; i < drawnBoxes.length; i++) {
+            for (let j = i + 1; j < drawnBoxes.length; j++) {
+                const [an, x] = drawnBoxes[i], [bn, y] = drawnBoxes[j];
+                const w = Math.min(x.right, y.right) - Math.max(x.left, y.left), ht = Math.min(x.bottom, y.bottom) - Math.max(x.top, y.top);
+                if (w > 0.5 && ht > 0.5) out.problems.push(`${an} and ${bn} overlap by ${Math.round(w)} px`);
+            }
+        }
+        if (narrow) {
+            const b = buttons[0];
+            if (!b) out.problems.push('no bell');
+            else {
+                const br = r(b);
+                if (br.width < CHIP - 0.5) out.problems.push(`the bell ${br.width} px wide`);
+                const hit = document.elementFromPoint(br.left + br.width / 2, br.top + br.height / 2);
+                if (!b.contains(hit)) out.problems.push('a tap on the bell hits something else');
+            }
+        } else if (chipEl && getComputedStyle(chipEl).visibility !== 'hidden') out.problems.push('a second sync chip beside the side bar');
+        if (/\bv\d+\.\d+/.test(header.textContent)) out.problems.push('a version number in the header');
         let expectSlot;
         if (span) {
             const cs = getComputedStyle(span), pl = parseFloat(cs.paddingLeft), pr = parseFloat(cs.paddingRight);
@@ -89,14 +121,17 @@ const measure = () => {
             h.title = span.textContent;
             h.cut = words > content + 0.01;
             h.need = Math.round((words + pl + pr) * 10) / 10;
-            expectSlot = Math.max(0, Math.min(SLOT, m.width - (words + pl + pr)));
-            if (h.cut && words + pl + pr <= m.width) out.problems.push(`"${h.title}" cut with room for it`);
-            else if (h.cut) out.problems.push(`"${h.title}" cut (no room even alone: ${h.need} > ${h.middle})`);
+            expectSlot = Math.max(CHIP, Math.min(SLOT, m.width - (words + pl + pr)));
+            if (h.cut && words + pl + pr <= m.width - CHIP) out.problems.push(`"${h.title}" cut with room for it`);
             if (buttons.length && Math.min(...buttons.map(b => r(b).left)) < box.right - 0.5) out.problems.push(`the bell meets "${h.title}"`);
         } else {
-            // The logo's right edge: its box, and the bean, the word and the version under its end (which hangs past it).
-            const lr = Math.max(r(logo).right, ...[...(logo.firstElementChild?.children ?? [])].map(c => r(c).right));
+            // The logo's right edge: its mark (the bean and the word, or the bean alone).
+            const mark = r(logo.firstElementChild);
+            const lr = mark.right;
             h.logoRight = Math.round(lr);
+            h.logoLeft = Math.round(mark.left);
+            const word = logo.querySelector('[data-logo-word]');
+            h.wordHidden = !!word && getComputedStyle(word).visibility === 'hidden';
             expectSlot = Math.min(SLOT, Math.max(0, Math.floor(m.right - lr - CLEAR)));
             if (buttons.length && Math.min(...buttons.map(b => r(b).left)) < lr + CLEAR - 0.5) out.problems.push('the bell under the logo');
         }
@@ -169,7 +204,7 @@ for (const width of WIDTHS) {
         for (const theme of THEMES) {
             for (const chip of chips) {
                 for (const lang of langs) {
-                    const ctx = await browser.newContext({ viewport: { width, height: 560 }, colorScheme: theme, reducedMotion: 'reduce' });
+                    const ctx = await browser.newContext({ viewport: { width, height: width <= 360 ? 690 : 560 }, colorScheme: theme, reducedMotion: 'reduce' });
                     await ctx.route('**/*', (route) => {
                         const u = new URL(route.request().url());
                         if (u.hostname === 'localhost' && u.pathname === '/api/notices/push') return route.fulfill({ json: BELL_LIST });
@@ -221,11 +256,10 @@ for (const theme of THEMES) {
     await page.waitForFunction(() => !!window.harness);
     await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; animation: none !important; }' });
     await page.evaluate(() => window.harness.set({ tab: 'home', needs: 3 }));
-    // Opened at 100% (at 130% the row beside "Home" has no room for the bell at 320 px), then the text grows to 130%.
+    await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
     await page.waitForSelector('[data-testid="header-bell"] [data-testid="bell-count"]');
     await page.evaluate(() => document.querySelector('[data-testid="header-bell"]').click());
     await page.waitForSelector('[data-testid="needs-sheet"]');
-    await page.addStyleTag({ content: 'html { font-size: 130% !important; }' });
     await page.evaluate(() => new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(res, 50)))));
     const m = await page.evaluate(() => {
         const problems = [];

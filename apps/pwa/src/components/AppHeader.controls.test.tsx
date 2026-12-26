@@ -44,7 +44,7 @@ function Both({ isGuest = false }: { isGuest?: boolean }) {
                 <SidebarStatus isGuest={isGuest} identityPubkey="me" activeTab="home" onNavigate={() => {}} settingsSeen={false} setShowSettings={() => {}} />
             </aside>
             <MobileHeader
-                activeTab="home" showSettings={false} title="Home" isGuest={isGuest} identityPubkey="me" displayVersion="1.0.0"
+                activeTab="home" showSettings={false} title="Home" isGuest={isGuest} identityPubkey="me"
                 communityStatus={null} onTitleClick={() => {}} settingsSeen={false} setShowSettings={() => {}}
                 onOpenProfile={() => {}} onNavigate={() => {}}
             />
@@ -109,6 +109,29 @@ describe('the top-right pill and the side bar\'s controls: exactly one set at ev
         expect(pill()).toBeInTheDocument();
     });
 
+    it('one sync status on the screen: beside the side bar the header\'s keeps its place, unseen', () => {
+        const win = windowOf(1280);
+        render(<Both />);
+        const headerStatus = () => within(document.querySelector('header') as HTMLElement).getByTestId('sync-status').parentElement!;
+        expect(headerStatus().style.visibility).toBe('hidden');
+        expect(side().getByTestId('sync-status').closest<HTMLElement>('[style*="visibility"]')).toBeNull();
+
+        win.resize(375);
+        expect(headerStatus().style.visibility).toBe('');
+    });
+
+    it('the map\'s header draws the logo with no version number beside it (it is in Settings)', () => {
+        windowOf(375);
+        render(
+            <MobileHeader
+                activeTab="map" showSettings={false} title={null} isGuest={false} identityPubkey="me"
+                communityStatus={null} onTitleClick={() => {}} settingsSeen={false} setShowSettings={() => {}}
+                onOpenProfile={() => {}} onNavigate={() => {}}
+            />,
+        );
+        expect(screen.getByTestId('header-logo').textContent).toBe('BeanPool');
+    });
+
     it('where the browser has no media query to ask, the header draws its pill (never none)', () => {
         (window as { matchMedia?: unknown }).matchMedia = undefined;
         render(<Both />);
@@ -120,7 +143,7 @@ describe('the top-right pill and the side bar\'s controls: exactly one set at ev
         const opened = vi.fn();
         render(
             <MobileHeader
-                activeTab="home" showSettings={false} title="Home" isGuest={false} identityPubkey="me" displayVersion="1.0.0"
+                activeTab="home" showSettings={false} title="Home" isGuest={false} identityPubkey="me"
                 communityStatus={null} onTitleClick={() => {}} settingsSeen={false} setShowSettings={() => {}}
                 onOpenProfile={opened} onNavigate={() => {}}
             />,

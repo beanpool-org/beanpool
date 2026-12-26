@@ -1,6 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import * as core from '@beanpool/core';
 import { CHILD_SAFETY_HINT, CHILD_SAFETY_REASON, REPORT_REASONS, REPORT_WORDS } from '../lib/reportReasons';
 
 /**
@@ -40,6 +41,13 @@ describe('the Market\'s report form (MarketplacePage.tsx)', () => {
         // The value is the shared reason as written (what the node reads); the label is that same entry through t().
         expect(reportForm()).toContain('{REPORT_REASONS.map((r, i) => <option key={r} value={r}>{t(REPORT_REASONS[i])}</option>)}');
         expect(REPORT_REASONS).toContain('Child safety');
+    });
+
+    // The Report and Block sheets read core's member-report.ts (parity design slice R0): a report from them and one from
+    // this list reach the moderators under the same reasons.
+    it('is core\'s list, to the letter and in its order', () => {
+        expect([...REPORT_REASONS]).toEqual([...core.REPORT_REASONS]);
+        expect(CHILD_SAFETY_HINT).toBe(core.CHILD_SAFETY_HINT);
     });
 
     it('has no option of its own: only the empty "Select a reason..." beside the shared list', () => {

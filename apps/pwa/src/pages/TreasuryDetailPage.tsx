@@ -42,8 +42,8 @@ import { PostPhotoPicker, MAX_POST_PHOTOS } from '../components/PostPhotoPicker'
 import { PerItemFields } from '../components/PerItemFields';
 import { useCommunityInfo } from '../lib/features';
 import { TagPicker } from '../components/TagPicker';
-import { isUserBlocked, blockUser, unblockUser, onBlocklistUpdated } from '../lib/blocklist';
-import { afterBlockWords } from '../lib/blocked-here';
+import { isUserBlocked, onBlocklistUpdated } from '../lib/blocklist';
+import { MemberSheet, type MemberSheetKind } from '../components/MemberSheet';
 import { EnterpriseDecisions } from '../components/EnterpriseDecisions';
 const EnterpriseLocationPicker = lazy(() => import('../components/EnterpriseLocationPicker').then(m => ({ default: m.EnterpriseLocationPicker })));
 import { Sentence } from '../components/Sentence';
@@ -327,7 +327,9 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     // open; none for its keepers on their own enterprise's page.
     const [showMoreMenu, setShowMoreMenu] = useState(false);
     const [isBlocked, setIsBlocked] = useState(() => isUserBlocked(pubkey));
-    const [isBlocking, setIsBlocking] = useState(false);
+    // Block or Unblock on this page: the one sheet (components/MemberSheet.tsx).
+    const [blockSheetOpen, setBlockSheetOpen] = useState<Exclude<MemberSheetKind, 'report'> | null>(null);
+    const moreButton = useRef<HTMLButtonElement>(null);
 
     // Discussion Thread State
     const [threadMessages, setThreadMessages] = useState<EnterpriseThreadMessage[]>([]);
@@ -925,7 +927,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     useEffect(() => {
         const handleKeyDown = (e: KeyboardEvent) => {
             if (e.key === 'Escape') {
-                if (document.querySelector(MARKER_SHEET)) return;
+                // The Block sheet has Escape first, and has closed by now if it was asked first.
+                if (e.defaultPrevented || document.querySelector(`${MARKER_SHEET}, [data-testid^="member-sheet-"]`)) return;
                 if (postModalMode) {
                     setPostModalMode(null);
                 } else {
@@ -1185,38 +1188,6 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const name = detail?.name || t('Community Enterprise');
 
     const mayBlock = !isEffectivePreview && viewerIsMember && !isKeeperOfThis;
-    const handleBlock = async () => {
-        if (isBlocking || !identity) return;
-        if (!window.confirm(t('Block {name}?\n\nThis will instantly hide all posts, offers, and messages from {name}, and notify moderation.', { name }))) return;
-        try {
-            setIsBlocking(true);
-            // The reason goes to the node as written (moderators read it), not in the member's language.
-            await blockUser(pubkey, identity.publicKey, 'Blocked from the enterprise page');
-            setIsBlocked(true);
-            setShowMoreMenu(false);
-            // Where this block holds, and how to hold it everywhere (slice S7b, lib/blocked-here.ts).
-            alert(await afterBlockWords(t('{name} has been blocked and removed from your feed.', { name })));
-        } catch (e: any) {
-            alert(e?.message || t('Failed to block user. Please try again.'));
-        } finally {
-            setIsBlocking(false);
-        }
-    };
-    const handleUnblock = async () => {
-        if (isBlocking) return;
-        if (!window.confirm(t('Unblock {name}?', { name }))) return;
-        try {
-            setIsBlocking(true);
-            await unblockUser(pubkey);
-            setIsBlocked(false);
-            setShowMoreMenu(false);
-            alert(t('{name} has been unblocked.', { name }));
-        } catch (e: any) {
-            alert(e?.message || t('Failed to unblock. Please try again.'));
-        } finally {
-            setIsBlocking(false);
-        }
-    };
     // What the node's P&L summary counts as "came in" is gross; net change is net of the community fee.
     // Every figure in the summary is whole hundredths of a Bean (state-engine.ts getEnterpriseLedger), so the fees are exact.
     const ledgerFees = ledgerData?.summary
@@ -3025,6 +2996,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             </button>
                                             {mayBlock && (
                                                 <button
+                                                    ref={moreButton}
                                                     type="button"
                                                     onClick={() => setShowMoreMenu((open) => !open)}
                                                     aria-label={t('More options')}
@@ -3041,9 +3013,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 <button
                                                     type="button"
                                                     role="menuitem"
-                                                    onClick={isBlocked ? handleUnblock : handleBlock}
-                                                    disabled={isBlocking}
-                                                    className={`w-full min-h-[48px] px-4 py-2 text-left text-sm font-bold flex items-center gap-2 cursor-pointer border-none transition-colors disabled:opacity-60 ${
+                                                    onClick={() => { setShowMoreMenu(false); setBlockSheetOpen(isBlocked ? 'unblock' : 'block'); }}
+                                                    className={`w-full min-h-[48px] px-4 py-2 text-left text-sm font-bold flex items-center gap-2 cursor-pointer border-none transition-colors ${
                                                         isBlocked
                                                             ? 'bg-transparent text-nature-700 dark:text-nature-300 hover:bg-nature-100 dark:hover:bg-nature-800'
                                                             : 'bg-bp-chip-danger-tint text-bp-chip-danger-ink hover:brightness-95'
@@ -3051,7 +3022,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 >
                                                     <span aria-hidden="true">{isBlocked ? '🛡️' : '🚫'}</span>
                                                     <span className="min-w-0 break-words">
-                                                        {isBlocking ? (isBlocked ? t('Unblocking…') : t('Blocking…')) : isBlocked ? t('Unblock {name}', { name }) : t('Block {name}', { name })}
+                                                        {isBlocked ? t('Unblock {name}', { name }) : t('Block {name}', { name })}
                                                     </span>
                                                 </button>
                                             </div>
@@ -3261,6 +3232,16 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                     reporterPubkey={identity.publicKey}
                     targetPubkey={pubkey}
                     targetName={name}
+                />
+            )}
+            {blockSheetOpen && identity && (
+                <MemberSheet
+                    kind={blockSheetOpen}
+                    me={identity.publicKey}
+                    targetPubkey={pubkey}
+                    name={name}
+                    onClose={() => setBlockSheetOpen(null)}
+                    focusBack={() => moreButton.current}
                 />
             )}
             {bannerCropper.dialog}

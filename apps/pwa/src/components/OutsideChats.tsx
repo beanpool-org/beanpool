@@ -127,6 +127,8 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
     const [picked, setPicked] = useState<string | null>(null);
     const [editing, setEditing] = useState<string | null>(null);
     const [deleting, setDeleting] = useState<OutsideLine | null>(null);
+    // Block asked for, not yet answered: the app's own dialog, never the browser's.
+    const [blocking, setBlocking] = useState(false);
     // A line of theirs being reported (X5): the card asks why; my server blocks them and tells their community.
     const [reporting, setReporting] = useState<OutsideLine | null>(null);
     // What was typed in the box when an edit began: set aside, and back in the box after Save or Cancel, never lost.
@@ -267,8 +269,6 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
 
     const block = async () => {
         if (!chat) return;
-        const name = outsideName(chat);
-        if (!window.confirm(t("Block {name}?\n\nThey won't be told. Nothing more from them will reach you.", { name }))) return;
         try {
             await blockUser(chat.peerKey);
         } catch (e) {
@@ -300,6 +300,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
 
     if (chat === undefined) return <div className="p-4 max-w-3xl mx-auto w-full" />;
     const name = chat ? outsideName(chat) : '';
+    const blockAsk = t("Block {name}?\n\nThey won't be told. Nothing more from them will reach you.", { name }).split('\n\n');
 
     return (
         <div data-testid="outside-chat" className="p-4 max-w-3xl mx-auto w-full" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
@@ -313,7 +314,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                     </button>
                 )}
                 {chat && chat.state !== 'request' && (
-                    <button type="button" data-testid="outside-chat-block" onClick={() => void block()} style={{ ...danger, flex: '0 0 auto', marginLeft: chat.state === 'open' ? undefined : 'auto' }}>
+                    <button type="button" data-testid="outside-chat-block" onClick={() => setBlocking(true)} style={{ ...danger, flex: '0 0 auto', marginLeft: chat.state === 'open' ? undefined : 'auto' }}>
                         {t('Block')}
                     </button>
                 )}
@@ -408,6 +409,16 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                         })}
                     </div>
                     <ChatConfirmDialog
+                        isOpen={blocking}
+                        title={blockAsk[0]}
+                        message={blockAsk.slice(1).join('\n\n')}
+                        cancelLabel={t('Cancel')}
+                        confirmLabel={t('Block')}
+                        destructive
+                        onCancel={() => setBlocking(false)}
+                        onConfirm={() => { setBlocking(false); void block(); }}
+                    />
+                    <ChatConfirmDialog
                         isOpen={!!deleting}
                         title={t('Delete for everyone?')}
                         message={t('It will read "This message was deleted" for both of you.')}
@@ -443,7 +454,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                                 <button type="button" data-testid="outside-request-decline" style={button} onClick={() => void decide('declined')}>
                                     {t('Decline', undefined, 'button: decline a message request')}
                                 </button>
-                                <button type="button" data-testid="outside-request-block" style={danger} onClick={() => void block()}>{t('Block')}</button>
+                                <button type="button" data-testid="outside-request-block" style={danger} onClick={() => setBlocking(true)}>{t('Block')}</button>
                             </div>
                         </div>
                     ) : chat.state === 'open' ? (

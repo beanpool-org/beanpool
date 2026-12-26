@@ -65,7 +65,8 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { onSyncActivity, socketIsAlive } from '../lib/sync';
 import { registerLivePostTie, conversationTie } from '../lib/live-posts';
 import { consumeChatPrefill } from '../lib/archetypes';
-import { isUserBlocked, blockUser, unblockUser, getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
+import { isUserBlocked, getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
+import { MemberSheet, type MemberSheetKind } from '../components/MemberSheet';
 import { withJitter } from '../lib/jitter';
 import { imageFromTransfer, dragCarriesFile, chatImageRefusal, NODE_READABLE_NO_PHOTOS_TEXT } from '../lib/chat-image-transfer';
 import { nodeRefusal } from '../lib/node-refusal';
@@ -487,7 +488,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const [activeEditNoticeId, setActiveEditNoticeId] = useState<string | null>(null);
     // Set by the expired Edit button, read once by the notice: focus moves to it on that press only, never on a later render
     const focusEditNoticeRef = useRef(false);
-    const [reportTarget, setReportTarget] = useState<{ pubkey: string; name: string } | null>(null);
+    // Report, Block or Unblock on the person a direct message is with: the one sheet (components/MemberSheet.tsx).
+    const [memberSheet, setMemberSheet] = useState<{ kind: MemberSheetKind; pubkey: string; name: string } | null>(null);
     // One line of a locked group chat being reported with its key (group chat photos S6): its report card is open while set.
     const [reportingLine, setReportingLine] = useState<ApiMessage | null>(null);
     // The request whose Report is open: the report card reports its line and blocks its sender (lib/dm-line-report.ts).
@@ -1424,6 +1426,21 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         } catch {
             return conv;
         }
+    }
+
+    /** Report, Block or Unblock on the person a direct message is with, from its header; the list is read again after a change. */
+    function personSheet() {
+        if (!memberSheet) return null;
+        return (
+            <MemberSheet
+                kind={memberSheet.kind}
+                me={identity.publicKey}
+                targetPubkey={memberSheet.pubkey}
+                name={memberSheet.name}
+                onClose={() => setMemberSheet(null)}
+                onBlockChanged={() => void loadConversations()}
+            />
+        );
     }
 
     /** Report on a request, from its card or its chat: back to the requests once it is done, whichever it was from. */
@@ -2680,7 +2697,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         <div className="flex items-center gap-1.5 ml-auto">
                             <button
                                 type="button"
-                                onClick={() => setReportTarget({ pubkey: peerPubkey, name: getConversationTitle(activeConv) })}
+                                onClick={() => setMemberSheet({ kind: 'report', pubkey: peerPubkey, name: getConversationTitle(activeConv) })}
                                 title={t('Report user')}
                                 aria-label={t('Report user')}
                                 className="px-2.5 py-1 rounded-lg border border-nature-300 dark:border-nature-700 bg-white/80 dark:bg-nature-800 text-nature-600 dark:text-nature-300 font-bold text-xs cursor-pointer hover:bg-nature-100 dark:hover:bg-nature-700 dark:hover:text-nature-200 transition-colors flex items-center gap-1"
@@ -2689,25 +2706,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             </button>
                             <button
                                 type="button"
-                                onClick={async () => {
-                                    // The community keeps the list (lib/blocklist): a change it didn't take is said, never shown as done.
-                                    try {
-                                        if (isPeerBlocked) {
-                                            if (window.confirm(t('Unblock {name}?', { name: getConversationTitle(activeConv) }))) {
-                                                await unblockUser(peerPubkey);
-                                                await loadConversations();
-                                            }
-                                        } else {
-                                            const name = getConversationTitle(activeConv);
-                                            if (window.confirm(t('Block {name}?\n\nThis will hide their messages and posts, and notify moderation.', { name }))) {
-                                                await blockUser(peerPubkey, identity.publicKey, 'Abusive user reported via Chat');
-                                                await loadConversations();
-                                            }
-                                        }
-                                    } catch (e: any) {
-                                        alert(e?.message || t('That did not go through. Please try again.'));
-                                    }
-                                }}
+                                onClick={() => setMemberSheet({ kind: isPeerBlocked ? 'unblock' : 'block', pubkey: peerPubkey, name: getConversationTitle(activeConv) })}
                                 aria-label={isPeerBlocked ? t('Unblock user') : t('Block user')}
                                 className={`px-2.5 py-1 rounded-lg border font-bold text-xs cursor-pointer transition-colors flex items-center gap-1 ${
                                     isPeerBlocked
@@ -3823,16 +3822,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         <span className="min-w-0 flex-1 break-words"><span aria-hidden="true">🚫 </span>{t('You have blocked this user. Messaging is disabled.')}</span>
                         <button
                             type="button"
-                            onClick={async () => {
-                                if (window.confirm(t('Unblock {name}?', { name: getConversationTitle(activeConv) }))) {
-                                    try {
-                                        await unblockUser(peerPubkey);
-                                        await loadConversations();
-                                    } catch (e: any) {
-                                        alert(e?.message || t('That did not go through. Please try again.'));
-                                    }
-                                }
-                            }}
+                            onClick={() => setMemberSheet({ kind: 'unblock', pubkey: peerPubkey, name: getConversationTitle(activeConv) })}
                             className="px-3 py-1 bg-white dark:bg-nature-900 border border-red-300 dark:border-red-700 text-red-600 dark:text-red-300 font-bold rounded-lg text-xs cursor-pointer hover:bg-red-50 dark:hover:bg-red-950/30 shrink-0"
                         >
                             {t('Unblock')}
@@ -4014,15 +4004,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     </>
                 )}
 
-                {reportTarget && (
-                    <ReportModal
-                        isOpen={!!reportTarget}
-                        onClose={() => setReportTarget(null)}
-                        reporterPubkey={identity.publicKey}
-                        targetPubkey={reportTarget.pubkey}
-                        targetName={reportTarget.name}
-                    />
-                )}
+                {personSheet()}
                 {requestReportCard()}
                 {reportingLine && !openGroup && activeConv && (
                     // The report card's reasons and words, sending this one line: as sealed, signed, and as it reads here.
@@ -4510,15 +4492,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
 
             {/* A request card's 🚩 Report (the chat has its own, in its header). */}
             {requestReportCard()}
-            {reportTarget && (
-                <ReportModal
-                    isOpen={!!reportTarget}
-                    onClose={() => setReportTarget(null)}
-                    reporterPubkey={identity.publicKey}
-                    targetPubkey={reportTarget.pubkey}
-                    targetName={reportTarget.name}
-                />
-            )}
+            {personSheet()}
         </div>
     );
 }

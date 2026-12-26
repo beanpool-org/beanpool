@@ -4,7 +4,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-    blockCountLine, blockSheet, CHILD_SAFETY_HINT, MODERATORS_SEE_BLOCK_COUNT, planReportOrBlock, REPORT_REASONS, reportSheet,
+    blockCountLine, blockSheet, CHILD_SAFETY_HINT, MODERATORS_SEE_BLOCK_COUNT, planReportOrBlock, REPORT_REASONS, reportSheet, seesReports,
     type ReportOrBlockSend,
 } from '../member-report.js';
 import { CHILD_SAFETY_REASON, pickedChildSafety, reportKind, type ReportKind } from '../report-kind.js';
@@ -46,6 +46,9 @@ const TABLE: Array<{ report: boolean; block: boolean; picked: boolean; goes: Arr
     { report: true, block: true, picked: false, goes: [], needsReason: true },
     { report: true, block: true, picked: true, goes: ['R', 'B'], needsReason: false },
 ];
+
+/** What every report's note starts with, and all it says of someone whose role is not known. */
+const READ_BY = "Your community's moderators read this and see it came from you.";
 
 /** Every ask there is: each row of the table, by each reason of its kind, by each way of writing. */
 const ROWS = TABLE.flatMap((row) => (row.picked ? Object.keys(FIVE) : NOT_PICKED).flatMap((reason) =>
@@ -117,16 +120,34 @@ describe('the Block sheet', () => {
     it('says what a block does and that they are not told, and the button follows the tick', () => {
         expect(blockSheet({ name: 'Sam', alsoReport: false })).toEqual({
             title: 'Block Sam?',
-            body: "You won't see Sam's posts or messages, and Sam can't message you. Sam is not told.",
+            body: "You won't see Sam's posts in the Market or the forum, and Sam's direct messages won't reach you. In group chats you still see each other's messages. Sam is not told.",
             countLine: null,
             alsoReport: 'Also report Sam to the moderators',
+            reportNote: null,
             why: 'Why?',
             fewWords: 'A few words (optional)',
             cancel: 'Cancel',
             submit: 'Block',
             done: 'Sam is blocked. You can unblock them in Settings, under Blocked members.',
         });
-        expect(blockSheet({ name: 'Sam', alsoReport: true })).toEqual({ ...blockSheet({ name: 'Sam', alsoReport: false }), submit: 'Block and report' });
+        expect(blockSheet({ name: 'Sam', alsoReport: true })).toEqual({ ...blockSheet({ name: 'Sam', alsoReport: false }), submit: 'Block and report', reportNote: READ_BY });
+    });
+
+    it('claims only what a block hides on both apps: never every post, every message, the Pulse or the Map (review of #3490)', () => {
+        for (const name of ['Sam', null]) {
+            const { body } = blockSheet({ name, alsoReport: false });
+            expect(body).toMatch(/in the Market or the forum/);
+            expect(body).toMatch(/direct messages won't reach you/);
+            expect(body).toMatch(/In group chats you still see each other's messages/);
+            expect(body).not.toMatch(/posts or messages|can't message you|Pulse|Map|instantly|notify/);
+        }
+    });
+
+    it('with the tick on, says of the report what the Report sheet says, for each thing that can be known of them', () => {
+        for (const name of ['Sam', null]) for (const sees of [true, false, null, undefined]) {
+            expect(blockSheet({ name, alsoReport: true, sees }).reportNote).toBe(reportSheet({ name, sees }).note);
+            expect(blockSheet({ name, alsoReport: false, sees }).reportNote).toBeNull();
+        }
     });
 
     it('says nothing of a count the moderators cannot see yet (slice R3 turns it on)', () => {
@@ -142,9 +163,9 @@ describe('the Block sheet', () => {
 
 describe('the Report sheet', () => {
     it('says who reads it and what the member it names is told', () => {
-        expect(reportSheet({ name: 'Sam' })).toEqual({
+        expect(reportSheet({ name: 'Sam', sees: false })).toEqual({
             title: 'Report Sam',
-            note: "Your community's moderators read this and see it came from you. Sam is not told who sent it.",
+            note: `${READ_BY} Sam is not told who sent it.`,
             why: 'Why?',
             fewWords: 'A few words (optional)',
             alsoBlock: 'Also block Sam',
@@ -153,6 +174,19 @@ describe('the Report sheet', () => {
             done: "Thanks. This community's moderators will take a look.",
         });
     });
+
+    it('about an owner, an admin or a moderator: says they may see it and who sent it, never that they are not told (review of #3490)', () => {
+        for (const role of ['owner', 'admin', 'moderator']) expect(seesReports(role), role).toBe(true);
+        expect(reportSheet({ name: 'Sam', sees: true }).note)
+            .toBe(`${READ_BY} Sam helps run this community, so they may see this report and who sent it.`);
+        for (const name of ['Sam', null]) expect(reportSheet({ name, sees: true }).note).not.toMatch(/not told/);
+    });
+
+    it('about someone whose role is not known: says who reads it, and promises nothing', () => {
+        expect(seesReports(null)).toBe(false);
+        expect(seesReports(undefined)).toBeNull();
+        for (const name of ['Sam', null]) for (const sees of [null, undefined]) expect(reportSheet({ name, sees }).note).toBe(READ_BY);
+    });
 });
 
 describe('both sheets', () => {
@@ -160,8 +194,10 @@ describe('both sheets', () => {
 
     /** Every sentence either sheet can show for `name`, R3's line among them. */
     const all = (name: string | null | undefined) => [
-        ...Object.values(blockSheet({ name, alsoReport: false })), ...Object.values(blockSheet({ name, alsoReport: true })),
-        ...Object.values(reportSheet({ name })), blockCountLine(name, true),
+        ...[true, false, null].flatMap((sees) => [
+            ...Object.values(blockSheet({ name, alsoReport: false, sees })), ...Object.values(blockSheet({ name, alsoReport: true, sees })),
+            ...Object.values(reportSheet({ name, sees })),
+        ]), blockCountLine(name, true),
     ].filter((s): s is string => s !== null);
 
     it('with no name to show, every sentence is whole without one', () => {

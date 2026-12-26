@@ -16,9 +16,9 @@ import { ListPhoto } from '../components/ListPhoto';
 import { buildSynergyCollabMessage, buildSynergyNudgeMessage, setChatPrefill } from '../lib/archetypes';
 import { keepQuizResult, publishQuizResult, shownWorkingStyle } from '../lib/working-style';
 import { RemoveWorkingStyleButton } from '../components/RemoveWorkingStyleButton';
-import { isUserBlocked, blockUser, unblockUser, onBlocklistUpdated } from '../lib/blocklist';
-import { afterBlockWords } from '../lib/blocked-here';
-import { ReportModal } from '../components/ReportModal';
+import { isUserBlocked, onBlocklistUpdated } from '../lib/blocklist';
+import { MemberMoreMenu } from '../components/MemberMoreMenu';
+import { MemberSheet, type MemberSheetKind } from '../components/MemberSheet';
 import { ImageLightbox } from '../components/ImageLightbox';
 import { marked, readsOwn, useFeatureMode } from '../lib/features';
 import { LocalCommunityLine } from '../components/LocalCommunityMark';
@@ -28,7 +28,7 @@ import { Sentence } from '../components/Sentence';
 import { InvitedByCard } from '../components/InvitedByCard';
 import { ProfileVoucherButton } from '../components/ProfileVoucherButton';
 import { CreditCard } from '../components/CreditCard';
-import { AddToContacts } from '../components/AddToContacts';
+import { AddToContacts, useCanAddToContacts } from '../components/AddToContacts';
 import { ReadFailed } from '../components/ReadFailed';
 
 /**
@@ -112,7 +112,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
 
     const isSelf = pubkey === identity.publicKey;
     // Someone is known to be behind this key: yourself, or the node's answer for it. Until then nothing person-shaped is
-    // offered, no tick, no Message, "+ Add friend", Report or Block (the phone's twin, walk of 26 Dec "Also seen" 3: a
+    // offered, no tick, no Message, "+ Add friend" or ⋯ menu (the phone's twin, walk of 26 Dec "Also seen" 3: a
     // random key read offline offered Message and "+ Add friend" under "Couldn't reach your community").
     const keyKnown = isSelf || !!profile;
     // The key whose profile has answered and is no enterprise's (or couldn't be read): until then nothing of a member's
@@ -121,14 +121,20 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
     const openTreasury = useRef(onOpenTreasury);
     openTreasury.current = onOpenTreasury;
     const [isBlocked, setIsBlocked] = useState(() => isUserBlocked(pubkey));
-    const [isBlocking, setIsBlocking] = useState(false);
-    const [showReportModal, setShowReportModal] = useState(false);
+    // The ⋯ menu, and the sheet one of its rows opened.
+    const [moreOpen, setMoreOpen] = useState(false);
+    const [sheet, setSheet] = useState<MemberSheetKind | null>(null);
+    const [addingContact, setAddingContact] = useState(false);
+    const moreButton = useRef<HTMLButtonElement>(null);
+    const canAddContact = useCanAddToContacts(identity, pubkey, !isSelf && !isBlocked && !!profile?.callsign);
+    // Another member's key: nothing opened for the last one stays open over this one's name.
+    useEffect(() => { setMoreOpen(false); setSheet(null); setAddingContact(false); }, [pubkey]);
 
     // Keyboard accessibility: Escape closes profile sheet (defers to lightbox/modals if open)
     useEffect(() => {
         const handleKeyDown = (e: globalThis.KeyboardEvent) => {
             if (e.key === 'Escape') {
-                if (lightboxState?.isOpen || showQuizModal || showReportModal) return;
+                if (lightboxState?.isOpen || showQuizModal || moreOpen || sheet || addingContact) return;
                 e.preventDefault();
                 e.stopPropagation();
                 onBack();
@@ -136,7 +142,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [lightboxState?.isOpen, showQuizModal, showReportModal, onBack]);
+    }, [lightboxState?.isOpen, showQuizModal, moreOpen, sheet, addingContact, onBack]);
 
     useEffect(() => {
         setIsBlocked(isUserBlocked(pubkey));
@@ -145,43 +151,6 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
         });
         return unsub;
     }, [pubkey]);
-
-    const handleBlock = async () => {
-        if (isBlocking) return;
-        const targetName = profile?.callsign || t('this user');
-        const confirmed = window.confirm(
-            t('Block {name}?\n\nThis will instantly hide all posts, offers, and messages from {name}, and notify moderation.', { name: targetName })
-        );
-        if (!confirmed) return;
-
-        try {
-            setIsBlocking(true);
-            await blockUser(pubkey, identity.publicKey, 'Abusive user reported via Trust Profile');
-            setIsBlocked(true);
-            // Where this block holds, and how to hold it everywhere (slice S7b, lib/blocked-here.ts).
-            alert(await afterBlockWords(t('{name} has been blocked and removed from your feed.', { name: targetName })));
-        } catch (e: any) {
-            alert(e?.message || t('Failed to block user. Please try again.'));
-        } finally {
-            setIsBlocking(false);
-        }
-    };
-
-    const handleUnblock = async () => {
-        if (isBlocking) return;
-        const targetName = profile?.callsign || t('this user');
-        if (!window.confirm(t('Unblock {name}?', { name: targetName }))) return;
-        try {
-            setIsBlocking(true);
-            await unblockUser(pubkey);
-            setIsBlocked(false);
-            alert(t('{name} has been unblocked.', { name: targetName }));
-        } catch (e: any) {
-            alert(e?.message || t('Failed to unblock. Please try again.'));
-        } finally {
-            setIsBlocking(false);
-        }
-    };
 
     const handleQuizComplete = async (quizResult: QuizResult) => {
         keepQuizResult(identity.publicKey, quizResult);
@@ -360,8 +329,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                 opaque ground so the tab content behind it does not show through. */}
             {/* Header */}
             {/* One row at 320px with 1.3x text: Back and the action buttons keep their size (48px targets), the
-                title takes what is left and truncates. Below sm the title is the short "Profile" and Report /
-                Block are icon-only, which is what leaves the title room to read. */}
+                title takes what is left and truncates. Below sm the title is the short "Profile". */}
             <div className="sticky top-0 bg-nature-100/90 dark:bg-black/90 backdrop-blur-md border-b border-nature-200 dark:border-nature-800 px-4 py-2 sm:p-4 flex items-center justify-between gap-2 z-10">
                 <button onClick={onBack} className="shrink-0 min-h-[48px] text-nature-500 dark:text-nature-400 font-bold hover:text-nature-900 dark:hover:text-white transition-colors bg-transparent border-none cursor-pointer flex items-center gap-1">
                     <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -382,32 +350,18 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                 ) : !keyKnown ? (
                     <div className="shrink-0 min-w-[48px]" />
                 ) : (
-                    <div className="shrink-0 flex items-center gap-1.5">
-                        <button
-                            type="button"
-                            onClick={() => setShowReportModal(true)}
-                            title={t('Report member')}
-                            aria-label={t('Report user {name}', { name: profile?.callsign || '' })}
-                            className="min-h-[48px] min-w-[48px] px-2.5 py-1 rounded-lg border border-nature-300 dark:border-nature-700 bg-white/80 dark:bg-nature-800 text-nature-600 dark:text-nature-300 font-bold text-xs cursor-pointer hover:bg-nature-100 dark:hover:bg-nature-700 dark:hover:text-nature-200 transition-colors flex items-center justify-center gap-1"
-                        >
-                            <span aria-hidden="true">🚩</span><span className="hidden sm:inline">{t('Report')}</span>
-                        </button>
-                        <button
-                            type="button"
-                            onClick={isBlocked ? handleUnblock : handleBlock}
-                            disabled={isBlocking}
-                            title={isBlocked ? t('Unblock member') : t('Block member')}
-                            aria-label={isBlocked ? t('Unblock user {name}', { name: profile?.callsign || '' }) : t('Block user {name}', { name: profile?.callsign || '' })}
-                            className={`min-h-[48px] min-w-[48px] px-2.5 py-1 rounded-lg border font-bold text-xs cursor-pointer transition-colors flex items-center justify-center gap-1 ${
-                                isBlocked
-                                    ? 'border-nature-300 dark:border-nature-700 bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200'
-                                    : 'border-bp-chip-danger-ink bg-bp-chip-danger-tint text-bp-chip-danger-ink hover:brightness-95'
-                            }`}
-                        >
-                            <span aria-hidden="true">{isBlocked ? '🛡️' : '🚫'}</span>
-                            <span className="hidden sm:inline">{isBlocking ? (isBlocked ? t('Unblocking…') : t('Blocking…')) : isBlocked ? t('Unblock') : t('Block')}</span>
-                        </button>
-                    </div>
+                    // Report and Block, once on the page (DESIGN-web-phone-parity-2612-fable.md §2.3): the menu, then their sheets.
+                    <button
+                        ref={moreButton}
+                        type="button"
+                        data-testid="profile-more"
+                        onClick={() => setMoreOpen(true)}
+                        aria-label={t('More options')}
+                        aria-haspopup="dialog"
+                        className="shrink-0 min-h-[48px] min-w-[48px] rounded-full flex items-center justify-center text-xl font-bold text-nature-700 dark:text-nature-200 hover:bg-nature-200/60 dark:hover:bg-nature-800 bg-transparent border-none cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500"
+                    >
+                        <span aria-hidden="true">⋯</span>
+                    </button>
                 )}
             </div>
 
@@ -503,8 +457,10 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                             </div>
                         )
                     )}
-                    {/* The member's private contacts (DESIGN-private-contacts-fable.md §3.7): a text link under Message / Add friend. */}
-                    {!isSelf && !isBlocked && profile?.callsign && <AddToContacts identity={identity} pubkey={pubkey} callsign={profile.callsign} />}
+                    {/* The member's private contacts (DESIGN-private-contacts-fable.md §3.7): added from the ⋯ menu; one already there is said here. */}
+                    {!isSelf && !isBlocked && profile?.callsign && (
+                        <AddToContacts identity={identity} pubkey={pubkey} callsign={profile.callsign} open={addingContact} onClose={() => setAddingContact(false)} />
+                    )}
 
                     {profile?.bio && (
                         <div className="mt-4 text-sm text-nature-600 dark:text-nature-300 italic text-center max-w-sm">
@@ -1172,36 +1128,6 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                         </div>
                     </>
                 )}
-
-                {!isSelf && (
-                    <div className="mx-4 mt-8 mb-6 flex flex-col items-center gap-2">
-                        <div className="flex flex-col sm:flex-row gap-3 w-full max-w-sm">
-                            <button
-                                type="button"
-                                onClick={() => setShowReportModal(true)}
-                                className="flex-1 py-3 px-4 rounded-xl border border-nature-300 dark:border-nature-700 bg-white dark:bg-nature-900 text-nature-700 dark:text-nature-300 font-bold text-sm cursor-pointer hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors flex items-center justify-center gap-2 shadow-sm"
-                            >
-                                <span>🚩</span> {t('Report Member')}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={isBlocked ? handleUnblock : handleBlock}
-                                disabled={isBlocking}
-                                className={`flex-1 py-3 px-4 rounded-xl border font-bold text-sm cursor-pointer transition-colors flex items-center justify-center gap-2 shadow-sm disabled:opacity-60 ${
-                                    isBlocked
-                                        ? 'border-nature-300 dark:border-nature-700 bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-nature-200'
-                                        : 'border-red-300 dark:border-red-900/60 bg-red-50 dark:bg-red-950/20 text-red-600 dark:text-red-400 hover:bg-red-100 dark:hover:bg-red-900/30'
-                                }`}
-                            >
-                                <span>{isBlocked ? '🛡️' : '🚫'}</span>
-                                <span>{isBlocking ? (isBlocked ? t('Unblocking…') : t('Blocking…')) : isBlocked ? t('Unblock Member') : t('Block {name}', { name: profile?.callsign || t('Member') })}</span>
-                            </button>
-                        </div>
-                        <p className="text-center text-xs text-nature-500 dark:text-nature-400 max-w-xs mt-1 leading-relaxed">
-                            {t('Blocking will instantly hide their content from your feed and notify moderation.')}
-                        </p>
-                    </div>
-                )}
             </div>
 
             {/* Edit Review Modal */}
@@ -1291,14 +1217,23 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                 onComplete={handleQuizComplete}
             />
 
-            {/* Report Modal */}
-            {showReportModal && (
-                <ReportModal
-                    isOpen={showReportModal}
-                    onClose={() => setShowReportModal(false)}
-                    reporterPubkey={identity.publicKey}
+            {moreOpen && (
+                <MemberMoreMenu
+                    name={profile?.callsign}
+                    blocked={isBlocked}
+                    onAddToContacts={canAddContact ? () => setAddingContact(true) : undefined}
+                    onPick={setSheet}
+                    onClose={() => setMoreOpen(false)}
+                />
+            )}
+            {sheet && (
+                <MemberSheet
+                    kind={sheet}
+                    me={identity.publicKey}
                     targetPubkey={pubkey}
-                    targetName={profile?.callsign || t('Member')}
+                    name={profile?.callsign}
+                    onClose={() => setSheet(null)}
+                    focusBack={() => moreButton.current}
                 />
             )}
 

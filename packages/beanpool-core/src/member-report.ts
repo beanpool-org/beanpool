@@ -85,6 +85,37 @@ export function blockCountLine(name: string | null | undefined, shown: boolean =
         : t('Your moderators see how many members have blocked them, not who.');
 }
 
+/**
+ * Whether the person a report is about can open it themselves. The Reports queue shows every report, with its reporter's
+ * name, to the community's owners, admins and moderators, and leaves out none about its reader (the review of #3490).
+ * `role` is the member directory's `nodeRole` for them (`GET /api/members`): null is a member with no role. Undefined, or no
+ * row at all (an enterprise, a read that failed), is not known: null here, and the sheet then promises nothing.
+ */
+export function seesReports(role: string | null | undefined): boolean | null {
+    return role === undefined ? null : role === 'owner' || role === 'admin' || role === 'moderator';
+}
+
+/** Who reads the report, and what the person it is about can see of it: only what is known to be so ({@link seesReports}). */
+function whoReadsIt(who: string, sees: boolean | null | undefined): string {
+    if (sees) {
+        return who
+            ? t("Your community's moderators read this and see it came from you. {name} helps run this community, so they may see this report and who sent it.", { name: who })
+            : t("Your community's moderators read this and see it came from you. This member helps run this community, so they may see this report and who sent it.");
+    }
+    if (sees === false) {
+        return who
+            ? t("Your community's moderators read this and see it came from you. {name} is not told who sent it.", { name: who })
+            : t("Your community's moderators read this and see it came from you. The member is not told who sent it.");
+    }
+    return t("Your community's moderators read this and see it came from you.");
+}
+
+/**
+ * How a member asks for a vote on removing someone, in Propose a Decision: with the one Report both apps' profiles have
+ * (design §2.4: the apps' two sentences become one).
+ */
+export const REMOVAL_ASK = word('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.');
+
 /** What both sheets show once a report is being written: under the tick on the Block sheet, at once on the Report sheet. */
 export interface ReportFieldWords {
     /** Over the reasons. */
@@ -102,6 +133,8 @@ export interface BlockSheetWords extends ReportFieldWords {
     countLine: string | null;
     /** The tick, off when the sheet opens. */
     alsoReport: string;
+    /** Over the reasons once the tick is on, the Report sheet's own note; null while it is off, since nothing is reported. */
+    reportNote: string | null;
     cancel: string;
     /** The main button, as the tick stands. */
     submit: string;
@@ -111,21 +144,27 @@ export interface BlockSheetWords extends ReportFieldWords {
 
 /**
  * The Block sheet's words, in the member's language. `name` as the screen has it; with none (a profile not read yet) each
- * sentence is a whole one without it, never a stand-in glued in. `alsoReport`: the tick as it stands.
+ * sentence is a whole one without it, never a stand-in glued in. `alsoReport`: the tick as it stands. `sees`: whether they
+ * can open the reports ({@link seesReports}).
+ *
+ * The body says what a block does today on both apps, and no more (measured 27 Dec 2026): the Market's lists, Home's and the
+ * forum leave their posts out, and the community delivers none of their direct messages. A chat with more people in it shows
+ * everyone the same lines, so it says that too. Their Pulse posts, and on the phone their Map pins, still show: the sheet
+ * claims neither (the guide's "Blocking someone" lists them).
  */
-export function blockSheet({ name, alsoReport }: { name: string | null | undefined; alsoReport: boolean }): BlockSheetWords {
+export function blockSheet({ name, alsoReport, sees }: { name: string | null | undefined; alsoReport: boolean; sees?: boolean | null }): BlockSheetWords {
     const who = cleanName(name);
-    const same = { ...reportFields(), countLine: blockCountLine(name), cancel: t('Cancel'), submit: alsoReport ? t('Block and report') : t('Block') };
+    const same = { ...reportFields(), countLine: blockCountLine(name), reportNote: alsoReport ? whoReadsIt(who, sees) : null, cancel: t('Cancel'), submit: alsoReport ? t('Block and report') : t('Block') };
     return who ? {
         ...same,
         title: t('Block {name}?', { name: who }),
-        body: t("You won't see {name}'s posts or messages, and {name} can't message you. {name} is not told.", { name: who }),
+        body: t("You won't see {name}'s posts in the Market or the forum, and {name}'s direct messages won't reach you. In group chats you still see each other's messages. {name} is not told.", { name: who }),
         alsoReport: t('Also report {name} to the moderators', { name: who }),
         done: t('{name} is blocked. You can unblock them in Settings, under Blocked members.', { name: who }),
     } : {
         ...same,
         title: t('Block this member?'),
-        body: t("You won't see their posts or messages, and they can't message you. They are not told."),
+        body: t("You won't see their posts in the Market or the forum, and their direct messages won't reach you. In group chats you still see each other's messages. They are not told."),
         alsoReport: t('Also report them to the moderators'),
         done: t('This member is blocked. You can unblock them in Settings, under Blocked members.'),
     };
@@ -133,7 +172,7 @@ export function blockSheet({ name, alsoReport }: { name: string | null | undefin
 
 export interface ReportSheetWords extends ReportFieldWords {
     title: string;
-    /** Under the title: who reads it, and what the reported member is told. */
+    /** Under the title: who reads it, and what the reported member can see of it. */
     note: string;
     /** The tick, off when the sheet opens. */
     alsoBlock: string;
@@ -144,22 +183,20 @@ export interface ReportSheetWords extends ReportFieldWords {
     done: string;
 }
 
-/** The Report sheet's words, in the member's language; `name` as in {@link blockSheet}. */
-export function reportSheet({ name }: { name: string | null | undefined }): ReportSheetWords {
+/** The Report sheet's words, in the member's language; `name` and `sees` as in {@link blockSheet}. */
+export function reportSheet({ name, sees }: { name: string | null | undefined; sees?: boolean | null }): ReportSheetWords {
     const who = cleanName(name);
     const same = {
-        ...reportFields(), cancel: t('Cancel'), submit: t('Submit report'),
+        ...reportFields(), note: whoReadsIt(who, sees), cancel: t('Cancel'), submit: t('Submit report'),
         done: t("Thanks. This community's moderators will take a look."),
     };
     return who ? {
         ...same,
         title: t('Report {name}', { name: who }),
-        note: t("Your community's moderators read this and see it came from you. {name} is not told who sent it.", { name: who }),
         alsoBlock: t('Also block {name}', { name: who }),
     } : {
         ...same,
         title: t('Report this member'),
-        note: t("Your community's moderators read this and see it came from you. The member is not told who sent it."),
         alsoBlock: t('Also block this member'),
     };
 }

@@ -544,6 +544,16 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
     });
 
 
+    // 1.01 less the node's 1.5% is exactly one Bean: the one price the fee line can write "1 Beans" at.
+    it.each([['offer', '1.5% fee: You will receive 1 Bean.'], ['need', '1.5% fee: Fulfiller receives 1 Bean.']] as const)('the New Post %s form priced 1.01 says one Bean on its fee line', async (kind, line) => {
+        let view: ReturnType<typeof render> | undefined;
+        await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost initialPostType={kind} />); });
+        const panel = await view!.findByTestId('map-new-post-panel');
+        await act(async () => { fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '1.01' } }); });
+        expect(panel.textContent).toContain(line);
+        expect(panel.textContent).not.toContain('1 Beans');
+    });
+
     // Commons' Start something → Poll / Event (#2471, deciding review 2): the composer opens on the kind picked, not on Need.
     it.each([['poll', '🗳️ Poll', '🗳️ Create Poll'], ['event', 'Event', null]] as const)('opened for a %s, the composer has that kind pressed', async (kind, button, submit) => {
         let view: ReturnType<typeof render> | undefined;

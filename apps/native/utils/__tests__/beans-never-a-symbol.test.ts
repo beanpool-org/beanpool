@@ -36,11 +36,23 @@ function wordsKeys(source: string): string[] {
     return keys;
 }
 
+/** Each tn() call's English pair, as the catalogs key it: `<one>|<other>`. wordsKeys reads a first argument, and tn's is the count. */
+function pluralKeys(source: string): string[] {
+    const call = /\btn\([^'\n]*?,\s*'((?:[^'\\]|\\.)*)',\s*'((?:[^'\\]|\\.)*)'/g;
+    return [...source.matchAll(call)].map((m) => `${m[1]}|${m[2]}`.replace(/\\(.)/g, '$1'));
+}
+
+/** The fee line's plural key: a price of 1.01 leaves one Bean, so it has a singular. */
+const feeLine = (who: string) => `1.5% fee: ${who} {amount} Bean.|1.5% fee: ${who} {amount} Beans.`;
+const FEE_LINES = [feeLine('You will receive'), feeLine('Fulfiller receives')];
+
 function keysWritingB(): string[] {
     const found = new Set<string>();
     for (const dir of SOURCES) {
         for (const file of sourceFiles(path.join(ROOT, dir))) {
-            for (const key of wordsKeys(fs.readFileSync(file, 'utf8'))) if (AMOUNT_THEN_B.test(key)) found.add(key);
+            const source = fs.readFileSync(file, 'utf8');
+            const keys = [...wordsKeys(source), ...pluralKeys(source).flatMap((pair) => pair.split('|'))];
+            for (const key of keys) if (AMOUNT_THEN_B.test(key)) found.add(key);
         }
     }
     return [...found].sort();
@@ -56,8 +68,7 @@ describe('Beans are never a symbol', () => {
         const phone = fs.readFileSync(path.join(ROOT, 'apps/native/app/new-listing.tsx'), 'utf8');
         const web = fs.readFileSync(path.join(ROOT, 'apps/pwa/src/pages/MapPage.tsx'), 'utf8');
         for (const source of [phone, web]) {
-            expect(wordsKeys(source)).toContain('1.5% fee: You will receive {amount} Beans.');
-            expect(wordsKeys(source)).toContain('1.5% fee: Fulfiller receives {amount} Beans.');
+            for (const key of FEE_LINES) expect(pluralKeys(source)).toContain(key);
         }
     });
 
@@ -68,12 +79,14 @@ describe('Beans are never a symbol', () => {
     it("each language's fee line carries the language's own word for Beans, never a B", () => {
         for (const dir of ['apps/native/words', 'apps/pwa/words']) {
             for (const file of fs.readdirSync(path.join(ROOT, dir)).filter((f) => /^[A-Za-z-]+\.json$/.test(f))) {
-                const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, dir, file), 'utf8')) as Record<string, string>;
-                for (const key of ['1.5% fee: You will receive {amount} Beans.', '1.5% fee: Fulfiller receives {amount} Beans.']) {
-                    const value = catalog[key];
-                    expect(value, `${dir}/${file}: ${key}`).toBeTypeOf('string');
-                    expect(AMOUNT_THEN_B.test(value), `${dir}/${file}: ${value}`).toBe(false);
-                    expect(value, `${dir}/${file}`).toContain('{amount}');
+                const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, dir, file), 'utf8')) as Record<string, unknown>;
+                for (const key of FEE_LINES) {
+                    const forms = Object.values((catalog[key] ?? {}) as Record<string, string>);
+                    expect(forms.length, `${dir}/${file}: ${key}`).toBeGreaterThan(0);
+                    for (const value of forms) {
+                        expect(AMOUNT_THEN_B.test(value), `${dir}/${file}: ${value}`).toBe(false);
+                        expect(value, `${dir}/${file}`).toContain('{amount}');
+                    }
                 }
                 expect(catalog['1.5% fee: You will receive {amount} B.'], `${dir}/${file}: old key`).toBeUndefined();
             }

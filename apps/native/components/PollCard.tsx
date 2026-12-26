@@ -674,21 +674,21 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
     );
 }
 
-const makeStyles = ({ colors, theme }: ThemeContextType) =>
+const makeStyles = ({ colors }: ThemeContextType) =>
     StyleSheet.create({
         otherBox: {
             marginBottom: 10,
             padding: 10,
             borderRadius: 10,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? palette.violet500 : palette.violet200,
+            borderColor: colors.pollCard.border,
             backgroundColor: colors.surface.card,
         },
         otherInput: {
             minHeight: 44,
             borderWidth: 1,
             borderRadius: 8,
-            borderColor: theme === 'dark' ? palette.gray700 : palette.gray300,
+            borderColor: colors.border.field,
             backgroundColor: colors.surface.app,
             color: colors.text.body,
             paddingHorizontal: 10,
@@ -702,7 +702,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         otherCancel: { minHeight: 44, paddingHorizontal: 10, justifyContent: 'center' },
         otherCancelText: { fontSize: 13, fontWeight: '700', color: colors.text.secondary },
         otherCount: { marginLeft: 'auto', fontSize: 11, color: colors.text.muted },
-        answeredNote: { marginBottom: 6, fontSize: 12, fontWeight: '700', color: theme === 'dark' ? palette.violet300 : palette.violet700 },
+        answeredNote: { marginBottom: 6, fontSize: 12, fontWeight: '700', color: colors.pollCard.ink },
         // The card's shell is the box's (shell.card: corners 14, the 1 dp border, the card ground, the one shadow, 8 under it);
         // the poll's words sit 12 in, as every card's do.
         card: { padding: MARKET_CARD_SHELL.textPadding },
@@ -738,8 +738,8 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             alignItems: 'center',
             borderRadius: 6,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? '#7f1d1d' : '#fecaca',
-            backgroundColor: theme === 'dark' ? 'rgba(239, 68, 68, 0.1)' : '#fff1f2',
+            borderColor: colors.feedback.danger.border,
+            backgroundColor: colors.feedback.danger.bg,
         },
         closeBtnText: {
             fontSize: 11,
@@ -770,8 +770,8 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         optionRow: {
             borderRadius: 12,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db',
-            backgroundColor: theme === 'dark' ? '#1f2937' : '#f9fafb',
+            borderColor: colors.border.strong,
+            backgroundColor: colors.surface.subtle,
             overflow: 'hidden',
             position: 'relative',
             minHeight: 44,
@@ -792,10 +792,10 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             borderRadius: 10,
         },
         progressBarFillNormal: {
-            backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.25)' : '#ede9fe',
+            backgroundColor: colors.pollCard.tint,
         },
         progressBarFillVoted: {
-            backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.45)' : '#ddd6fe',
+            backgroundColor: colors.pollCard.chosenTint,
         },
         optionContent: {
             flexDirection: 'row',
@@ -832,7 +832,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         },
         optionTextVoted: {
             fontWeight: '800',
-            color: theme === 'dark' ? '#c4b5fd' : '#5b21b6',
+            color: colors.pollCard.ink,
         },
         optionRight: {
             alignItems: 'flex-end',
@@ -843,7 +843,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             color: colors.text.body,
         },
         optionPctVoted: {
-            color: theme === 'dark' ? palette.violet300 : '#7c3aed', // violet600 is 2.9:1 on the dark card; violet300 9.43:1
+            color: colors.pollCard.ink,
         },
         optionVotes: {
             fontSize: 11,
@@ -885,7 +885,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             marginTop: 10,
             paddingTop: 8,
             borderTopWidth: 1,
-            borderTopColor: theme === 'dark' ? '#374151' : '#f3f4f6',
+            borderTopColor: colors.border.default,
         },
         turnoutText: {
             fontSize: 12,
@@ -901,15 +901,15 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         votersToggleText: {
             fontSize: 12,
             fontWeight: '700',
-            color: theme === 'dark' ? palette.violet300 : '#7c3aed', // violet600 is 2.9:1 on the dark card; violet300 9.43:1
+            color: colors.pollCard.ink,
         },
         votersSection: {
             marginTop: 10,
             padding: 10,
             borderRadius: 10,
-            backgroundColor: theme === 'dark' ? '#111827' : '#f8fafc',
+            backgroundColor: colors.surface.subtle,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? '#1f2937' : '#e2e8f0',
+            borderColor: colors.border.default,
         },
         votersNotice: {
             fontSize: 11,
@@ -922,7 +922,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             alignItems: 'center',
             paddingVertical: 4,
             borderBottomWidth: 1,
-            borderBottomColor: theme === 'dark' ? '#1f2937' : '#f1f5f9',
+            borderBottomColor: colors.border.default,
         },
         voterName: {
             fontSize: 12,
@@ -937,7 +937,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         },
         voterChoice: {
             fontSize: 12,
-            color: theme === 'dark' ? '#c4b5fd' : '#7c3aed',
+            color: colors.pollCard.ink,
             fontWeight: '600',
             flex: 1,
         },

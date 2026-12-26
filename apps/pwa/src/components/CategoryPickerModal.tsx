@@ -77,15 +77,23 @@ export function CategoryPickerModal({ visible, selected, onSelect, onClose }: Ca
         return () => window.removeEventListener('keydown', handleKeyDown);
     }, [visible, onClose]);
 
-    // From the panel's top to the bottom bar's: the room it has, and no more.
+    // From the panel's top to the bottom bar's: the room it has, and no more. Its top with the page scrolled back up, where it sits
+    // lowest: opened part-way down and measured there, the last row went under the bar on the way up.
     const [panel, setPanel] = useState<HTMLElement | null>(null);
     const [room, setRoom] = useState<number | null>(null);
     useLayoutEffect(() => {
         if (!panel) return;
-        const measure = () => setRoom(window.innerHeight - panel.getBoundingClientRect().top);
+        const measure = () => {
+            let top = panel.getBoundingClientRect().top;
+            for (let at = panel.parentElement; at; at = at.parentElement) top += at.scrollTop;
+            setRoom(window.innerHeight - top);
+        };
         measure();
         window.addEventListener('resize', measure);
-        return () => window.removeEventListener('resize', measure);
+        // A row that comes or goes above it ("Save this search to Home" as words are typed) moves it with no resize of the window.
+        const watcher = typeof ResizeObserver === 'function' ? new ResizeObserver(measure) : null;
+        if (panel.parentElement) watcher?.observe(panel.parentElement);
+        return () => { window.removeEventListener('resize', measure); watcher?.disconnect(); };
     }, [panel]);
 
     if (!visible) return null;

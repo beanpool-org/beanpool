@@ -1,4 +1,4 @@
-import { cleanup, render, screen, fireEvent } from '@testing-library/react';
+import { act, cleanup, render, screen, fireEvent } from '@testing-library/react';
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import React from 'react';
 import { MARKET_CATEGORIES } from '@beanpool/core';
@@ -19,6 +19,37 @@ describe('CategoryPickerModal Component', () => {
         expect(panel.style.maxHeight).toContain('var(--bottom-nav-offset');
         fireEvent.keyDown(window, { key: 'Escape' });
         expect(handleClose).toHaveBeenCalledTimes(1);
+    });
+
+    describe('its last row is above the bottom bar (N5, and the deciding review of #3504)', () => {
+        const roomOf = (panel: HTMLElement) => Number(/calc\((-?\d+)px/.exec(panel.style.maxHeight)?.[1]);
+        /** The panel in a page that scrolls (the app's <main>), its top 300 px down the window when the page is at the top. */
+        function openAt(scrolled: number, top = { px: 300 }) {
+            const main = document.createElement('main');
+            document.body.appendChild(main);
+            let at = scrolled;
+            Object.defineProperty(main, 'scrollTop', { get: () => at, set: (v: number) => { at = v; }, configurable: true });
+            const box = vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) { return { top: top.px - at } as DOMRect; });
+            const view = render(<CategoryPickerModal visible selected="all" onSelect={() => {}} onClose={() => {}} />, { container: main });
+            return { panel: view.getByTestId('market-category-panel'), done: () => { view.unmount(); main.remove(); box.mockRestore(); } };
+        }
+
+        it.each([0, 40, 90, 200])('opened with the page scrolled %i px, it has the room it has at the top', (scrolled) => {
+            const { panel, done } = openAt(scrolled);
+            try { expect(roomOf(panel)).toBe(window.innerHeight - 300); } finally { done(); }
+        });
+
+        it('a row that appears above it takes its height from the panel', async () => {
+            const watchers: (() => void)[] = [];
+            vi.stubGlobal('ResizeObserver', class { constructor(cb: () => void) { watchers.push(cb); } observe() {} disconnect() {} });
+            const top = { px: 300 };
+            const { panel, done } = openAt(0, top);
+            try {
+                top.px = 350;
+                act(() => { watchers.forEach((look) => look()); });
+                expect(roomOf(panel)).toBe(window.innerHeight - 350);
+            } finally { done(); vi.unstubAllGlobals(); }
+        });
     });
 
     it('renders category buttons with correct aria-pressed states and hidden emojis', () => {

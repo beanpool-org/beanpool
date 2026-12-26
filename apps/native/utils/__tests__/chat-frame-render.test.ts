@@ -10,6 +10,7 @@
  * - **No height added** (the design's own claim, "T0's render test at 320 x 569 x 1.3 is the proof"): the switch's row is no
  *   taller than the title's row it replaces, read from the styles the screen really draws with.
  * - Both names fit their half of the row in every language, shrinking no further than the switch allows.
+ * - The pull on the chat list and on Groups (slice P1, S10): each reads what its pane shows, its spinner turning until then.
  *
  * React Native's host components are plain tags carrying their accessibility props and the few layout props the checks read
  * (copied from talk-words-render.test.ts, with the tab roles and each row's height parts added).
@@ -72,7 +73,8 @@ vi.mock('react-native', () => {
         return createElement(tag, attrs, children);
     };
     const listener = () => ({ remove() {} });
-    const FlatList = ({ data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent }: Record<string, any>) => createElement('div', null,
+    const FlatList = ({ data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent, refreshControl }: Record<string, any>) => createElement('div', null,
+        refreshControl,
         ListHeaderComponent,
         (data ?? []).length
             ? data.map((item: any, index: number) => createElement(Fragment, { key: keyExtractor ? keyExtractor(item, index) : index }, renderItem({ item, index })))
@@ -86,12 +88,15 @@ vi.mock('react-native', () => {
         Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
         FlatList,
         Animated: {
-            FlatList, View: el('div'), ScrollView: el('div'), Value, event: () => () => {}, timing: animation, spring: animation, decay: animation,
+            FlatList, View: el('div'), ScrollView: ({ refreshControl, children, ...rest }: Record<string, any>) => createElement(el('div'), rest, refreshControl, children), Value, event: () => () => {}, timing: animation, spring: animation, decay: animation,
             loop: () => ({ start() {}, stop() {} }), sequence: () => ({ start() {}, stop() {} }),
             diffClamp: () => new Value(), add: () => new Value(), multiply: () => new Value(), subtract: () => new Value(), modulo: () => new Value(),
         },
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
-        TouchableOpacity: el('button'), SafeAreaView: el('div'), RefreshControl: () => null, ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
+        TouchableOpacity: el('button'), SafeAreaView: el('div'), 
+        // The pull: pressed as the member's finger would, whether its spinner turns, and how far down it is drawn.
+        RefreshControl: ({ refreshing, onRefresh, progressViewOffset }: Record<string, any>) => createElement('i', { 'data-testid': 'pull', 'data-refreshing': String(refreshing), 'data-offset': String(progressViewOffset ?? 0), onClick: () => onRefresh() }),
+         ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, absoluteFillObject: {}, flatten: (s: unknown) => flat(s) },
         Alert: { alert: (title: string, body?: string, buttons?: Array<{ text?: string }>) => { alerts.said.push(title); if (body) alerts.said.push(body); for (const b of buttons ?? []) if (b.text) alerts.said.push(b.text); } },
@@ -393,6 +398,91 @@ const chatTitle = () => Array.from(host.querySelectorAll('[role="heading"]')).fi
 const forumPane = () => host.querySelector('[data-testid="forum-pane"]');
 /** The search box, by its label: its placeholder is the one that fits its width (walk-s6: "Search" at 320 dp × 1.3). */
 const search = () => host.querySelector('input[aria-label="Search chats, posts, partners"]');
+
+describe('the pull on Chat (slice P1, S10): its spinner turns until what the pane shows has been read', () => {
+    const spinner = () => host.querySelector('[data-testid="pull"]');
+    const spins = () => spinner()?.getAttribute('data-refreshing') === 'true';
+    const pull = async () => { await act(async () => { (spinner() as HTMLElement).click(); }); await settle(4); };
+    const called = (name: string) => net.calls.filter((c) => c === `db.${name}`).length;
+    /** The node client as `community` answers, but `name` waits for the test to end it. */
+    const holding = (name: string) => {
+        let end!: (v: unknown) => void;
+        const wait = new Promise<unknown>((r) => { end = r; });
+        const base = net.answer!;
+        net.answer = (call, args) => (call === name ? wait : base(call, args));
+        return async (v: unknown) => { await act(async () => { end(v); }); await settle(4); };
+    };
+
+    beforeEach(() => { rememberProfile(LOCAL); });
+
+    it('the chat list: asks the node for the chats again, and turns until they are read and drawn', async () => {
+        await renderIn('en');
+        expect(host.textContent).toContain('Kofi');
+        expect(spins(), 'no spinner before a pull').toBe(false);
+        const before = called('syncMessages');
+        const end = holding('syncMessages');
+        await pull();
+        expect(called('syncMessages')).toBe(before + 1);
+        expect(spins()).toBe(true);
+        // A second pull while it runs asks nothing more.
+        await pull();
+        expect(called('syncMessages')).toBe(before + 1);
+        const base = net.answer!;
+        net.answer = (name, args) => (name === 'getConversations' ? Promise.resolve([{ ...CONVERSATIONS[0], id: 'c-mia', peer: 'Mia', peerPubkey: 'mia-key' }]) : base(name, args));
+        await end(true);
+        expect(spins()).toBe(false);
+        expect(host.textContent, 'the new chat is drawn').toContain('Mia');
+    });
+
+    it('the chat list: a read that never got through ends the spinner and keeps the chats there were', async () => {
+        await renderIn('en');
+        const end = holding('syncMessages');
+        await pull();
+        await end(false);
+        expect(spins()).toBe(false);
+        expect(host.textContent).toContain('Kofi');
+    });
+
+    it('the chat list with no chats yet pulls too', async () => {
+        net.answer = community({ getConversations: [] });
+        await renderIn('en');
+        expect(host.textContent).toContain('No conversations yet.');
+        const before = called('syncMessages');
+        await pull();
+        expect(called('syncMessages')).toBe(before + 1);
+        expect(spins()).toBe(false);
+    });
+
+    // It was fixed to off: a pull that read the list showed nothing (S10).
+    for (const [how, ended] of [['answers', { items: [], totalUnread: 0 }], ['fails', Promise.reject(new Error('Could not reach the node.'))]] as Array<[string, unknown]>) {
+        if (ended instanceof Promise) ended.catch(() => {});
+        it(`Groups: turns until the groups' read ${how}`, async () => {
+            await renderIn('en');
+            await click(radio('Groups'), 'Groups');
+            expect(spins()).toBe(false);
+            const before = called('fetchYourGroups');
+            const end = holding('fetchYourGroups');
+            await pull();
+            expect(called('fetchYourGroups')).toBe(before + 1);
+            expect(spins()).toBe(true);
+            await end(ended);
+            expect(spins()).toBe(false);
+        });
+    }
+
+    it('Groups: Try again after a list that couldn\'t be read is the same pull', async () => {
+        net.answer = community({ fetchYourGroups: new Error('Could not reach the node.') });
+        await renderIn('en');
+        await click(radio('Groups'), 'Groups');
+        const again = Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Try again') ?? null;
+        const end = holding('fetchYourGroups');
+        await click(again, 'Try again');
+        expect(spins()).toBe(true);
+        await end({ items: [], totalUnread: 0 });
+        expect(spins()).toBe(false);
+        expect(host.textContent).not.toContain('Could not reach the node.');
+    });
+});
 
 describe('the Chat tab where the forum is on: Chats · Forum in the title\'s place', () => {
     it('opens on Chats: the switch, then Messages · Groups · People, the search row and the conversations, and no title', async () => {

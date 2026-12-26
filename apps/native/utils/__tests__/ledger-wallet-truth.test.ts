@@ -6,6 +6,8 @@
  * - P33: a transactions read that failed is never "No transactions yet": it keeps the last list and says so, with Try again.
  * - S11 on the phone: a send the node took says "✓ Sent {n} Beans to {name}", the web's words, and a read after it that
  *   fails never shows as the send's error.
+ * - The figure says when it couldn't be updated, and the pull reads the Wallet again (27 Dec 2026, "phone stale balance" and
+ *   slice P1): the web's line and words under the last figure, gone at the next good read, never clearing a held payment.
  * The stand-ins are ledger-credit-gift.test.ts's, copied.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -47,13 +49,16 @@ vi.mock('react-native', () => {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
         Image: el('img'),
         Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
-        FlatList: ({ data, renderItem, keyExtractor, ListHeaderComponent, ListEmptyComponent }: Record<string, any>) => createElement('div', null,
+        FlatList: ({ data, renderItem, keyExtractor, ListHeaderComponent, ListEmptyComponent, refreshControl }: Record<string, any>) => createElement('div', null,
+            refreshControl,
             ListHeaderComponent,
             data.length
                 ? data.map((item: unknown, index: number) => createElement(Fragment, { key: keyExtractor(item) }, renderItem({ item, index })))
                 : ListEmptyComponent),
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
         TouchableOpacity: el('button'), TouchableWithoutFeedback: el('button'), SafeAreaView: el('div'),
+        // The pull: pressed as the member's finger would, and whether its spinner turns.
+        RefreshControl: ({ refreshing, onRefresh }: { refreshing: boolean; onRefresh: () => void }) => createElement('i', { 'data-testid': 'pull', 'data-refreshing': String(refreshing), onClick: () => onRefresh() }),
         ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, absoluteFillObject: {}, flatten: (s: unknown) => flat(s) },
@@ -123,6 +128,10 @@ vi.mock('../node-post', () => ({
     anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
 }));
 
+// The sync a pull asks for: ended at once unless a test holds it.
+const sync = vi.hoisted(() => ({ asked: 0, next: null as null | Promise<void> }));
+vi.mock('../../services/pillar-sync', () => ({ requestSync: () => { sync.asked += 1; return sync.next ?? Promise.resolve(); } }));
+
 // Shared with other screens, or with words that live elsewhere: drawn as stand-ins (see the note above).
 vi.mock('../../components/CreditBar', () => ({ CreditBar: () => createElement('span', { 'data-later-sweep': 'CreditBar' }) }));
 vi.mock('../../components/RepaymentCard', () => ({ RepaymentCard: () => createElement('span', { 'data-later-sweep': 'RepaymentCard' }) }));
@@ -155,7 +164,7 @@ const FAILED_LIST = "Couldn't load your transactions.";
 // onNodeMissed), told before the copy's rows land or after (walk of 25 Dec, row E).
 type Answer = 'rows' | 'none' | 'fails' | 'waits' | 'rows, node missed first' | 'rows, node missed after';
 const node = vi.hoisted(() => ({
-    list: 'rows' as string, balanceFails: false, sends: [] as unknown[][], refuse: null as string | null, thrown: null as unknown,
+    list: 'rows' as string, balanceFails: false, balance: null as null | (() => Promise<unknown>), sends: [] as unknown[][], refuse: null as string | null, thrown: null as unknown,
     // After a lost answer: each read of the node's Ledger in turn (rows, or null for no answer); none left = still reading.
     ledger: [] as Array<unknown[] | null>, ledgerReads: 0, copyIds: [] as string[],
 }));
@@ -171,6 +180,9 @@ beforeEach(() => {
     blocked.keys = [];
     node.list = 'rows';
     node.balanceFails = false;
+    node.balance = null;
+    sync.asked = 0;
+    sync.next = null;
     node.sends = [];
     node.refuse = null;
     node.thrown = null;
@@ -196,7 +208,8 @@ beforeEach(() => {
         if (name === 'getAllCommunityMembers') return Promise.resolve(MEMBERS);
         if (name === 'getEscrowTotal') return Promise.resolve(0);
         if (name === 'getPledgeHistory') return Promise.resolve([]);
-        if (name === 'refreshBalanceFromServer') return Promise.resolve(null);
+        // The node's own answer to the balance (db.ts refreshBalanceFromServer): its figures unless a test says; null is no answer.
+        if (name === 'refreshBalanceFromServer') return node.balance ? node.balance() : Promise.resolve(HOLDER);
         if (name === 'sendTransfer') {
             node.sends.push(args);
             if (node.thrown) return Promise.reject(node.thrown);
@@ -306,6 +319,8 @@ describe('Send on the phone: the node took it', () => {
             await sendTwenty();
             expect(node.sends).toHaveLength(1);
             expect(byTestId('send-ok')?.textContent).toBe('✓ Sent 20 Beans to Mia');
+            // The figure from before the Send is never left as if it were current (review of #3456, on the web).
+            expect(!!byTestId('ledger-balance-stale'), "Couldn't update your balance.").toBe(after === 'the reads after it fail');
             expect(text()).not.toContain('Transfer failed');
             expect(text()).not.toContain('database is locked');
         });
@@ -572,4 +587,187 @@ describe('Send after "may have gone through": the form waits for the Ledger (wal
         expect(amount()).toBe('20');
         expect(await tapConfirm()).toBe(false);
     });
+});
+
+const STALE = "Couldn't update your balance.";
+const UNREAD = 'Your credit line couldn’t be read just now.';
+const NODE_ANSWERS = () => Promise.resolve(HOLDER as unknown);
+const NO_ANSWER = () => Promise.resolve(null as unknown);
+const reload = async () => { await act(async () => { for (const fn of [...(emitter.subs.get('sync_data_updated') ?? [])]) fn(); }); await settle(); };
+/** A promise a test ends when it says. */
+const held = <T,>() => { let end!: (v: T) => void; const wait = new Promise<T>((r) => { end = r; }); return { wait, end }; };
+
+describe('a balance that couldn\'t be updated says so under the last figure ("phone stale balance", 27 Dec 2026; core walletBalanceView, the web\'s words)', () => {
+    // [the phone's copy, the node's answer] → the figure, the line under it, the credit card's own "couldn't be read".
+    type Copy = 'a figure' | 'none of the node\'s figures (first open)' | 'cleared, the line kept';
+    const COPY: Record<Copy, unknown> = {
+        'a figure': HOLDER,
+        'none of the node\'s figures (first open)': { ...HOLDER, balance_c: 0, lineKnown: false, balanceKnown: false },
+        // The copy was made again (an update, another community's file): the line's figures are kept apart from it, the balance isn't.
+        'cleared, the line kept': { ...HOLDER, balance_c: 0, lineKnown: true, balanceKnown: false },
+    };
+    const CASES: Array<[Copy, string, () => Promise<unknown>, { figure: string; stale: boolean; unread: boolean }]> = [
+        ['a figure', 'answers', NODE_ANSWERS, { figure: '+120', stale: false, unread: false }],
+        ['a figure', 'gives no answer', NO_ANSWER, { figure: '+120', stale: true, unread: false }],
+        ['a figure', 'throws', () => Promise.reject(new Error('Network request failed')), { figure: '+120', stale: true, unread: false }],
+        ['a figure', 'answers with no balance in it', () => Promise.resolve({ callsign: 'Ana' }), { figure: '+120', stale: true, unread: false }],
+        ['a figure', 'has not answered yet', () => new Promise(() => {}), { figure: '+120', stale: false, unread: false }],
+        ['none of the node\'s figures (first open)', 'gives no answer', NO_ANSWER, { figure: '—', stale: false, unread: true }],
+        ['none of the node\'s figures (first open)', 'has not answered yet', () => new Promise(() => {}), { figure: '—', stale: false, unread: false }],
+        ['cleared, the line kept', 'gives no answer', NO_ANSWER, { figure: '—', stale: false, unread: true }],
+        ['cleared, the line kept', 'has not answered yet', () => new Promise(() => {}), { figure: '—', stale: false, unread: false }],
+    ];
+    for (const [copy, how, balance, want] of CASES) {
+        it(`the copy: ${copy}; the node ${how}`, async () => {
+            node.balance = balance;
+            const answer = net.answer!;
+            net.answer = (name, args) => (name === 'getBalance' ? Promise.resolve(COPY[copy]) : answer(name, args));
+            await render();
+            expect(text(), 'the figure').toContain(want.figure);
+            if (want.figure === '—') expect(text(), 'never a 0 nobody read').not.toMatch(/\+0(?!\.)/);
+            expect(byTestId('ledger-balance-stale')?.textContent ?? null, 'the line under it').toBe(want.stale ? `${STALE}Try again` : null);
+            expect(text().includes(UNREAD), 'the credit card\'s own line').toBe(want.unread);
+            // Quiet: no pop-up, whichever way it ended.
+            expect(alerts.said).toEqual([]);
+        });
+    }
+
+    it('the copy is asked for alone, so the node is asked for the balance once a load, not twice', async () => {
+        const asked: unknown[][] = [];
+        const answer = net.answer!;
+        net.answer = (name, args) => { if (name === 'getBalance') asked.push(args); return answer(name, args); };
+        await render();
+        expect(asked).toEqual([[me.identity.publicKey, { copyOnly: true }]]);
+        expect(net.calls.filter((c) => c === 'db.refreshBalanceFromServer')).toHaveLength(1);
+    });
+
+    it('stays through another read that fails, and goes at the next that answers', async () => {
+        await render();
+        expect(byTestId('ledger-balance-stale')).toBeNull();
+        node.balance = NO_ANSWER;
+        await reload();
+        expect(byTestId('ledger-balance-stale')).toBeTruthy();
+        // Still being read again: the old figure isn't fresh yet, so the line stays.
+        node.balance = () => new Promise(() => {});
+        await reload();
+        expect(byTestId('ledger-balance-stale')).toBeTruthy();
+        node.balance = NODE_ANSWERS;
+        await reload();
+        expect(byTestId('ledger-balance-stale')).toBeNull();
+        expect(text()).toContain('+120');
+    });
+
+    // Two reads out at once (a Send's reload while an older one is still out): the later one asked has the say.
+    for (const [older, newer, stale] of [['answers', 'fails', true], ['fails', 'answers', false]] as const) {
+        it(`an older read that ${older} late, after a newer one ${newer}: ${stale ? 'the line stays' : 'no line'}`, async () => {
+            const slow = held<unknown>();
+            node.balance = () => slow.wait;
+            await render();
+            node.balance = newer === 'fails' ? NO_ANSWER : NODE_ANSWERS;
+            await reload();
+            await act(async () => { slow.end(older === 'fails' ? null : HOLDER); });
+            await settle();
+            expect(!!byTestId('ledger-balance-stale')).toBe(stale);
+        });
+    }
+
+    it('Try again is the pull: its spinner turns while it reads, and the answer takes the line away', async () => {
+        node.balance = NO_ANSWER;
+        await render();
+        const slow = held<unknown>();
+        node.balance = () => slow.wait;
+        await click(byTestId('ledger-balance-retry'), 'Try again');
+        expect(byTestId('pull')?.getAttribute('data-refreshing')).toBe('true');
+        expect(byTestId('ledger-balance-stale'), 'the figure isn\'t fresh yet').toBeTruthy();
+        await act(async () => { slow.end(HOLDER); });
+        await settle();
+        expect(byTestId('pull')?.getAttribute('data-refreshing')).toBe('false');
+        expect(byTestId('ledger-balance-stale')).toBeNull();
+    });
+});
+
+describe('the pull on the Wallet (slice P1, S10): its spinner turns until every read has ended', () => {
+    const spins = () => byTestId('pull')?.getAttribute('data-refreshing') === 'true';
+    const pull = async () => { await act(async () => { (byTestId('pull') as HTMLElement).click(); }); await settle(4); };
+
+    // The one read still out when the others have ended, and how it ends. A read that fails ends it too.
+    const WAITS: Array<[string, (wait: Promise<unknown>) => void, unknown]> = [
+        ['the balance', (wait) => { node.balance = () => wait; }, HOLDER],
+        ['the balance, which fails', (wait) => { node.balance = () => wait; }, null],
+        ['the node\'s list behind the phone\'s copy', (wait) => {
+            const answer = net.answer!;
+            net.answer = (name, args) => {
+                if (name === 'getTransactions') (args as any[])[1]?.onNodeBehind?.(wait);
+                return answer(name, args);
+            };
+        }, undefined],
+        ['the sync', (wait) => { sync.next = wait as Promise<void>; }, undefined],
+    ];
+    for (const [what, hold, answer] of WAITS) {
+        it(`waits for ${what}`, async () => {
+            await openWallet();
+            expect(spins(), 'no spinner before a pull').toBe(false);
+            const slow = held<unknown>();
+            hold(slow.wait);
+            await pull();
+            expect(spins()).toBe(true);
+            await act(async () => { slow.end(answer); });
+            await settle();
+            expect(spins()).toBe(false);
+        });
+    }
+
+    it('reads the balance, the list and the sync, once each; a second pull while it runs starts nothing', async () => {
+        await openWallet();
+        net.calls.length = 0;
+        const slow = held<void>();
+        sync.next = slow.wait;
+        await pull();
+        await pull();
+        for (const read of ['db.refreshBalanceFromServer', 'db.getTransactions']) expect(net.calls.filter((c) => c === read), read).toHaveLength(1);
+        expect(sync.asked).toBe(1);
+        await act(async () => { slow.end(); });
+        await settle();
+        await pull();
+        expect(sync.asked).toBe(2);
+    });
+
+    // #3476: only a read of the Ledger for that payment lets its form go. A pull whose list already shows the payment, one
+    // that answers without it, and one that gets no answer all leave it held, and what the pull was handed never hides the
+    // payment from Check again.
+    const row = () => ({ id: 'sent-1', from_pubkey: me.identity.publicKey, to_pubkey: 'mia-key', amount_c: 2000, timestamp: new Date().toISOString() });
+    for (const [name, handed] of [['shows the payment', () => [row()]], ['doesn\'t show it', () => []], ['gets no answer', () => null]] as Array<[string, () => unknown[] | null]>) {
+        it(`a payment that "may have gone through" stays held after a pull whose list ${name}`, async () => {
+            node.ledger = [null];
+            node.thrown = new Error('Network request failed');
+            await openWallet();
+            await click(byLabel('Send Beans'), 'Send Beans');
+            await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Select recipient...')), 'Select recipient');
+            await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').startsWith('Mia')), 'Mia');
+            await type(byLabel('Amount to send'), '20');
+            await click(byTestId('send-confirm'), 'Confirm');
+            node.thrown = null;
+            const answer = net.answer!;
+            net.answer = (call, args) => {
+                if (call !== 'getTransactions') return answer(call, args);
+                const rows = handed();
+                if (rows) (args as any[])[1].onNodeRows(rows); else (args as any[])[1].onNodeMissed();
+                return Promise.resolve([OLD_ROW]);
+            };
+            node.balance = handed() ? NODE_ANSWERS : NO_ANSWER;
+            await pull();
+            expect(spins()).toBe(false);
+            expect(byTestId('send-held')?.textContent, 'still held').toContain(PAY_UNANSWERED);
+            expect(byTestId('send-ok')).toBeNull();
+            expect((byLabel('Amount to send') as HTMLInputElement).value).toBe('20');
+            await act(async () => { (byTestId('send-confirm') as HTMLElement).click(); });
+            await settle(4);
+            expect(node.sends, 'no second payment').toHaveLength(1);
+            // Its own read of the Ledger still finds it.
+            node.ledger = [[row()]];
+            await click(byTestId('send-held-check-again'), 'Check again');
+            expect(byTestId('send-ok')?.textContent).toBe('✓ Sent 20 Beans to Mia');
+            expect(node.sends).toHaveLength(1);
+        });
+    }
 });

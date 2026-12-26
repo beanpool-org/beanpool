@@ -44,7 +44,7 @@ describe('the starter sheet: the rows for a member with nothing starred (design 
     it('the rows follow the stars: a member who starred Animals and Transport sees dog walking and a lift, not firewood', () => {
         const rows = starterRows(['animals', 'transport'], { beans: true, guide: DEFAULT_PRICING_CATALOG });
         expect(rows.map((r) => r.title)).toEqual(['Dog walking', 'A lift into town', 'Pet sitting']);
-        expect(rows.map((r) => r.emoji)).toEqual(['🐾', '🚗', '🐾']);
+        expect(rows.map((r) => r.emoji)).toEqual(['🐾', '🚲', '🐾']);
         expect(rows.map((r) => r.id)).toEqual(starterOffersFor(['animals', 'transport']).map((d) => d.id));
     });
 });

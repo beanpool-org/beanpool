@@ -147,11 +147,11 @@ describe('the lines', () => {
         expect(shopCategoryOf({ kind: 'repairs' })).toBeNull();
         expect(shopCategoryOf(null)).toBeNull();
         expect(shopCategoryLabel('tech')).toBe(`${categoryEmoji('tech')} ${categoryLabel('tech')}`);
-        expect(shopCategoryLabel('tech')).toBe('💻 Tech & Digital');
+        expect(shopCategoryLabel('tech')).toBe('💻 Tech');
         expect(sinceLine('2026-09-03T10:00:00.000Z')).toBe('since Sep 2026');
         expect(sinceLine(null)).toBeNull();
         expect(sinceLine('not a date')).toBeNull();
-        expect(categorySinceLine('tech', 'since Sep 2026')).toBe('💻 Tech & Digital · since Sep 2026');
+        expect(categorySinceLine('tech', 'since Sep 2026')).toBe('💻 Tech · since Sep 2026');
         expect(categorySinceLine(null, null)).toBeNull();
         expect(moneyLine(1200, 5000)).toBe('12 🫘 · credit line 50 🫘');
     });

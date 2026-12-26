@@ -17,7 +17,7 @@
 
 import {
     t, visibleMarketPins as coreVisibleMarketPins, visibleEventPins as coreVisibleEventPins, mapFiltersActive as coreMapFiltersActive,
-    type MapTypeFilter, type MapFilterState as CoreMapFilterState,
+    type MapTypeFilter, type MapFilterState as CoreMapFilterState, own,
 } from '@beanpool/core';
 import { CATEGORY_META } from '../constants/categories';
 import { EVENT_WINDOWS, eventInWindow, type EventWindow } from './events';
@@ -60,7 +60,7 @@ export function visibleEventPins<T = any>(posts: T[], state: MapFilterState, now
 
 /** The collapsed chip's text: the current category, and whether tapping it opens or closes the panel. */
 export function categoryChipLabel(category: string, open: boolean): string {
-    const m = CATEGORY_META[category] ?? CATEGORY_META.all;
+    const m = own(CATEGORY_META, category) ?? CATEGORY_META.all;
     const values = { emoji: m.emoji, label: t(m.label) };
     return open ? t('{emoji} {label} ▴', values) : t('{emoji} {label} ▾', values);
 }

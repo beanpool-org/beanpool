@@ -3079,7 +3079,7 @@ export async function refreshBalanceFromServer(pubkey: string): Promise<NodeBala
     const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     if (!anchorUrl) return null;
     try {
-        const res = await fetch(`${anchorUrl}/api/ledger/balance/${pubkey}`);
+        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/balance/${pubkey}`, { signal }), { deadlineMs: WALLET_READ_DEADLINE_MS });
         if (!res.ok) return null;
         const balData = await res.json();
         const database = await getDb();
@@ -3090,7 +3090,8 @@ export async function refreshBalanceFromServer(pubkey: string): Promise<NodeBala
         await acquireSyncLock();
         try {
             if (isHundredths(balData.balance_c)) {
-                if (balData.balance_c !== (row?.balance_c ?? 0)) changed = true;
+                // A first figure is a change even at 0: the screen waiting for it (getBalance's `balanceKnown`) draws it.
+                if (balData.balance_c !== hundredthsOrNull(row?.balance_c)) changed = true;
                 await database.runAsync(
                     'INSERT OR REPLACE INTO accounts (public_key, balance_c, last_demurrage_epoch) VALUES (?, ?, ?)',
                     [pubkey, balData.balance_c, balData.last_demurrage_epoch || 0]
@@ -3156,9 +3157,11 @@ export async function refreshBalanceFromServer(pubkey: string): Promise<NodeBala
 /**
  * The member's balance as this phone holds it, with what the node last said of their line (kept by
  * refreshBalanceFromServer). Every money figure is whole hundredths of a Bean (`*_c`); a cache from before them (its fields
- * named without `_c`) reads as nothing known, never as hundredths.
+ * named without `_c`) reads as nothing known, never as hundredths. The node is asked behind it, and nobody is told whether
+ * it answered; with `copyOnly` it isn't asked here: a screen that says when the figure couldn't be updated (the Wallet)
+ * asks refreshBalanceFromServer itself, whose answer says so.
  */
-export async function getBalance(pubkey: string) {
+export async function getBalance(pubkey: string, opts?: { copyOnly?: boolean }) {
     const database = await getDb();
     const row = await database.getFirstAsync<any>('SELECT balance_c, last_demurrage_epoch FROM accounts WHERE public_key = ?', [pubkey]);
     const commons = await database.getFirstAsync<any>("SELECT balance_c FROM accounts WHERE public_key = 'COMMONS' OR public_key = 'commons'");
@@ -3191,7 +3194,7 @@ export async function getBalance(pubkey: string) {
     let lineKnown = false;
 
     // Background fetch to ensure parity
-    refreshBalanceFromServer(pubkey).catch(() => null);
+    if (!opts?.copyOnly) refreshBalanceFromServer(pubkey).catch(() => null);
 
     // Try to load cached tier data
     let trustStats: any = null;
@@ -3252,6 +3255,9 @@ export async function getBalance(pubkey: string) {
         creditFrozen,
         vouchedBy,
         lineKnown,
+        // Whether `balance_c` is a figure the node gave this community's copy. False in a copy just cleared or just made,
+        // where the 0 above is a stand-in: the Wallet draws no figure then, never "+0" (core walletFigure).
+        balanceKnown: hundredthsOrNull(row?.balance_c) !== null,
     };
 }
 
@@ -3262,8 +3268,10 @@ export async function getBalance(pubkey: string) {
  * rows in the copy they come at once, and `onNodeMissed` is told if the node then gives no answer: the Wallet keeps the
  * rows and says it couldn't update them. An answer the node gave, even a refusal, is an answer (only no answer, or a
  * gateway's 5xx or busy 429 page in its place, is missed). With no community set there is nobody to ask: the copy is the answer.
+ * `onNodeBehind` is handed the node's read when it goes on behind rows already given back, settled once that read has ended
+ * whichever way: a pull's spinner turns until then.
  */
-export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: () => void; onNodeRows?: (rows: unknown[]) => void }) {
+export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: () => void; onNodeRows?: (rows: unknown[]) => void; onNodeBehind?: (read: Promise<void>) => void }) {
     const database = await getDb();
     const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     const held = await readTransactionsCopy(database, pubkey);
@@ -3273,15 +3281,17 @@ export async function getTransactions(pubkey: string, opts?: { onNodeMissed?: ()
         if (!(await askNodeForTransactions(database, anchorUrl, pubkey, opts?.onNodeRows))) throw new Error(READ_GAVE_UP_TEXT);
         return readTransactionsCopy(database, pubkey);
     }
-    void askNodeForTransactions(database, anchorUrl, pubkey, opts?.onNodeRows).then((answered) => { if (!answered) opts?.onNodeMissed?.(); });
+    const behind = askNodeForTransactions(database, anchorUrl, pubkey, opts?.onNodeRows).then((answered) => { if (!answered) opts?.onNodeMissed?.(); });
+    opts?.onNodeBehind?.(behind);
     return held;
 }
 
 /**
- * How long the Wallet waits for the node's transactions (the web's READ_TIMEOUT_MS): with an empty copy the list waits on
- * it, so never the 60 s backstop before "Couldn't load your transactions." (self-check of the 25 Dec walk's fix).
+ * How long the Wallet waits for the node's transactions and balance (the web's READ_TIMEOUT_MS): with an empty copy the list
+ * waits on it, so never the 60 s backstop before "Couldn't load your transactions." (self-check of the 25 Dec walk's fix),
+ * and a figure the node never answered for says so as soon.
  */
-const TRANSACTIONS_READ_DEADLINE_MS = 20_000;
+const WALLET_READ_DEADLINE_MS = 20_000;
 
 /**
  * Asks the node for the member's latest 20 transactions and keeps the new ones in the copy. Whether the node answered:
@@ -3292,7 +3302,7 @@ const TRANSACTIONS_READ_DEADLINE_MS = 20_000;
 async function askNodeForTransactions(database: SQLite.SQLiteDatabase, anchorUrl: string, pubkey: string, onRows?: (rows: unknown[]) => void): Promise<boolean> {
     const { DeviceEventEmitter } = require('react-native');
     try {
-        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: TRANSACTIONS_READ_DEADLINE_MS });
+        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: WALLET_READ_DEADLINE_MS });
         // A gateway answering in the node's place is no answer: its 5xx, or a busy network's 429 page (core isBusyAnswer).
         if (res.status >= 500 || (isBusyStatus(res.status) && await answerIsBusy(res))) return false;
         if (res.ok) {
@@ -3338,7 +3348,7 @@ export async function readNodeTransactions(pubkey: string): Promise<unknown[] | 
     const anchorUrl = await AsyncStorage.getItem('beanpool_anchor_url');
     if (!anchorUrl) return null;
     try {
-        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: TRANSACTIONS_READ_DEADLINE_MS });
+        const res = await readWithDeadline((signal) => fetch(`${anchorUrl}/api/ledger/transactions?publicKey=${pubkey}&limit=20`, { signal }), { deadlineMs: WALLET_READ_DEADLINE_MS });
         if (!res.ok) return null;
         const rows = await res.json();
         return Array.isArray(rows) ? rows : null;

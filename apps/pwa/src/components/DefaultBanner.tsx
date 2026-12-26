@@ -10,7 +10,7 @@
  */
 
 import React from 'react';
-import { normalizeCategory, isBundledAvatar, type ShopCategory } from '@beanpool/core';
+import { MARKET_CATEGORY_IDS, normalizeCategory, isBundledAvatar, type ShopCategory } from '@beanpool/core';
 import { resolveAvatarUrl } from '../lib/avatar';
 
 export interface DefaultBannerProps {
@@ -23,11 +23,7 @@ export interface DefaultBannerProps {
     'data-testid'?: string;
 }
 
-const KNOWN_TILES = new Set([
-    'food', 'services', 'labour', 'tools', 'goods', 'garden', 'housing', 'transport',
-    'education', 'arts', 'health', 'care', 'animals', 'tech', 'energy', 'mindset',
-    'general', 'event', 'pulse',
-]);
+const KNOWN_TILES = new Set<string>([...MARKET_CATEGORY_IDS, 'event', 'pulse']);
 
 const GROUP_CATEGORY_MAP: Record<string, string> = {
     social: 'arts',

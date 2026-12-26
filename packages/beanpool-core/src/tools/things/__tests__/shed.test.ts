@@ -121,10 +121,10 @@ describe('a thing\'s state, its line and the filters', () => {
 describe('categories and conditions', () => {
     it('Tools first, every Market category after it, each named through t(); an unknown id reads as General', () => {
         const cats = thingCategories();
-        expect(cats[0]).toMatchObject({ id: 'tools', emoji: '🛠️', name: 'Tools & Hardware' });
+        expect(cats[0]).toMatchObject({ id: 'tools', emoji: '🛠️', name: 'Tools' });
         expect(cats).toHaveLength(17);
         expect(new Set(cats.map((c) => c.id)).size).toBe(17);
-        expect(thingCategory('garden').name).toBe('Plants & Garden');
+        expect(thingCategory('garden').name).toBe('Garden');
         expect(thingCategory('plants_garden').id).toBe('garden');
         expect(thingCategory('something new').id).toBe('general');
         expect(thingCategory(undefined).id).toBe('tools');

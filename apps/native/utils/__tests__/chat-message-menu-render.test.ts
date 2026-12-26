@@ -57,7 +57,7 @@ function Row({ item, actions }: { item: ChatMessage; actions: MessageActions }) 
         onPressBubble: () => { if (hasAnyAction(actions)) setOpen(true); }, onCloseMenu: () => setOpen(false), ...done,
     });
 }
-const show = (item: ChatMessage, actions: MessageActions) => act(() => { root.render(createElement(Row, { item, actions, key: Math.random() })); });
+const show = (item: ChatMessage, actions: MessageActions) => act(() => { root.render(createElement(Row, { item, actions, key: Math.random() }) as unknown as Parameters<Root['render']>[0]); });
 const bubble = () => host.querySelector('button') as HTMLButtonElement;
 const tap = (el: Element) => act(async () => { (el as HTMLElement).click(); });
 const hold = (el: Element) => act(async () => { el.dispatchEvent(new MouseEvent('contextmenu', { bubbles: true, cancelable: true })); });

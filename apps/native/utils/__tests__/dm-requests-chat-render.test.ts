@@ -368,7 +368,9 @@ describe('a request waiting for this member, on the phone', () => {
         await open();
         for (const name of ['Accept', 'Decline', 'Report']) expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent === name)).toBe(true);
         await tapLine('Buy my crypto');
-        expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent?.includes('Report message'))).toBe(false);
+        // The line's menu did open (Copy is on it), and holds no Report row.
+        expect(host.querySelector('[data-testid="message-menu-copy"]')).not.toBeNull();
+        expect(host.querySelector('[data-testid="message-menu-report"]')).toBeNull();
     });
 
     // The deciding review of #2705: with the tombstone left out, a bar that needs a line would be dead for good.

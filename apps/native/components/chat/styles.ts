@@ -38,7 +38,8 @@ export const makeChatStyles = ({ theme, colors }: ThemeContextType) => StyleShee
     messageRowMe: { alignItems: 'flex-end' },
     messageRowOther: { alignItems: 'flex-start' },
     messageBubble: { maxWidth: '80%', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12 },
-    messageMe: { backgroundColor: colors.chat.messageMeBg, alignSelf: 'flex-end', borderBottomRightRadius: 4 },
+    // Edged as the other person's is: the tint alone barely stands off the wallpaper or the plain card (1.00 to 1.19:1).
+    messageMe: { backgroundColor: colors.chat.messageMeBg, alignSelf: 'flex-end', borderBottomRightRadius: 4, borderWidth: 1, borderColor: colors.border.default },
     messageOther: { backgroundColor: colors.chat.messageOtherBg, alignSelf: 'flex-start', borderBottomLeftRadius: 4, borderWidth: 1, borderColor: colors.border.default },
     messageText: { fontSize: 16, lineHeight: 22 },
     messageTextMe: { color: colors.chat.messageTextMe },

@@ -14,6 +14,7 @@ import { t } from '@beanpool/core';
 import { useTheme } from '../../app/ThemeContext';
 import type { ChatMessage, MessageActions, ChatKind } from '../../utils/chat-actions';
 import { ChatBubble, type ChatQuote } from './ChatBubble';
+import type { ChatMarkState } from './ChatTick';
 import { ChatEmojiPicker, ChatMessageActions } from './ChatMessageActions';
 import { useCopyMessage } from './useCopyMessage';
 import type { ChatStyles } from './styles';
@@ -44,7 +45,11 @@ interface Props {
     /** The listing this message is about (ChatAbout.tsx). */
     about?: React.ReactNode;
     attachment?: React.ReactNode;
-    status?: React.ReactNode;
+    /** A line of mine: its state (ChatBubble draws it and says it). */
+    mark?: ChatMarkState | null;
+    /** What `about` and `footer` say, for the bubble's label (ChatBubble). */
+    aboutSaid?: string | null;
+    noteSaid?: string | null;
     footer?: React.ReactNode;
     /** The member is editing this message: its bubble shows it whole. */
     editing?: boolean;
@@ -53,7 +58,7 @@ interface Props {
 export function ChatMessageRow({
     item, isMe, styles, kind, actions, showActions, showEmojiPicker, pickerPosition,
     onPressBubble, onReply, onToggleEmojiPicker, onEdit, onDelete, onRemove, onReport, onPickEmoji, onPressUrl,
-    authorLabel, quote, about, attachment, status, footer, editing,
+    authorLabel, quote, about, attachment, mark, aboutSaid, noteSaid, footer, editing,
 }: Props) {
     // Report and Copy sit under the line, so a line that offers only those draws no round-button bar beside it.
     const hasRoundButtons = actions.reply || actions.react || actions.edit || actions.delete || actions.remove;
@@ -99,7 +104,9 @@ export function ChatMessageRow({
                     onCopy={actions.copy ? () => { void copy(); } : undefined}
                     onPressUrl={onPressUrl}
                     attachment={attachment}
-                    status={status}
+                    mark={mark}
+                    aboutSaid={aboutSaid}
+                    noteSaid={noteSaid}
                     footer={footer}
                     editing={editing}
                 />

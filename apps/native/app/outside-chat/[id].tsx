@@ -236,7 +236,7 @@ export default function OutsideChatScreen() {
         bannerStrong: { fontSize: 13, lineHeight: 18, color: colors.text.body, fontWeight: '600' },
         list: { paddingHorizontal: 12, paddingBottom: 12 },
         bubble: { maxWidth: '85%', borderRadius: 14, paddingHorizontal: 12, paddingVertical: 8, marginVertical: 4 },
-        mine: { alignSelf: 'flex-end', backgroundColor: colors.chat.messageMeBg },
+        mine: { alignSelf: 'flex-end', backgroundColor: colors.chat.messageMeBg, borderWidth: 1, borderColor: colors.border.default },
         theirs: { alignSelf: 'flex-start', backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default },
         mineText: { fontSize: 15, lineHeight: 21, color: colors.chat.messageTextMe },
         theirsText: { fontSize: 15, lineHeight: 21, color: colors.text.body },

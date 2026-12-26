@@ -49,7 +49,7 @@ import { makeChatStyles } from '../../components/chat/styles';
 import { ChatMessageList, scrollChatToBottom } from '../../components/chat/ChatMessageList';
 import { ChatMessageRow } from '../../components/chat/ChatMessageRow';
 import { ChatEditBanner, ChatMenuSheet, ChatReplyBanner, type ChatMenuItem } from '../../components/chat/ChatBanners';
-import { ChatAboutBanner, ChatAboutCard } from '../../components/chat/ChatAbout';
+import { ChatAboutBanner, ChatAboutCard, chatAboutSaid } from '../../components/chat/ChatAbout';
 import { useAboutListings } from '../../utils/about-listings';
 import { releaseLineTradeId, type PhoneTradeRow } from '../../utils/release-line-trade';
 import { ChatComposer, type ChatComposerHandle } from '../../components/chat/ChatComposer';
@@ -68,8 +68,7 @@ import { isMuted, muteMenuLabel, type YourChatMute } from '../../utils/your-grou
 // db.ts and the DM line checks never reach the words layer: the sentences they write are translated where shown.
 import { chatLineWords } from '../../utils/chat-line-words';
 import { listingHeaderStatusWords } from '../../utils/listing-status-words';
-import { NotDeliveredMark } from '../../components/chat/NotDeliveredMark';
-import { ChatTick } from '../../components/chat/ChatTick';
+import { ChatMark, type ChatMarkState } from '../../components/chat/ChatTick';
 import { NotSeenLine } from '../../components/chat/NotSeenLine';
 import { chatMoment, takeNotifyMoment, useNotifyLine, useScreenShowing, type NotifyLineOffer } from '../../components/NotifyLine';
 import { notSeenInThread, notSeenWords, notifyWaitedDays } from '@beanpool/core';
@@ -1864,15 +1863,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
             };
         })() : null;
 
-        const status = isMe && item.outgoing ? (
-            item.sendState === 'sending' ? (
-                <ChatTick state="sending" />
-            ) : item.sendState === 'failed' ? (
-                <NotDeliveredMark color={colors.feedback.danger.fg} />
-            ) : (
-                <ChatTick state={item.readByPeer ? 'read' : 'sent'} />
-            )
-        ) : null;
+        const mark: ChatMarkState | null = isMe && item.outgoing ? (item.sendState ?? (item.readByPeer ? 'read' : 'sent')) : null;
 
         const row = (
             <ChatMessageRow
@@ -1917,7 +1908,9 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                 ) : (
                     <VoiceBubble messageId={item.id} isMe={isMe} load={() => getDecryptedVoice(id as string, item.id, at)} />
                 )) : null}
-                status={status}
+                mark={mark}
+                aboutSaid={item.about ? chatAboutSaid(item.about, aboutListings.get(item.about.postId)) : null}
+                noteSaid={item.integrityNote ? chatLineWords(item.integrityNote) : null}
                 footer={((item.type === 'image' || item.type === 'voice') && !item.text) || item.integrityNote ? (
                     <>
                         {(item.type === 'image' || item.type === 'voice') && !item.text ? (
@@ -1925,7 +1918,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                                 <Text style={[chat.messageTime, isMe ? chat.messageTimeMe : chat.messageTimeOther]}>
                                     {messageTime(item)}
                                 </Text>
-                                {isMe && item.outgoing && <ChatTick state={item.readByPeer ? 'read' : 'sent'} />}
+                                {mark ? <ChatMark state={mark} /> : null}
                             </View>
                         ) : null}
                         {/* A line the node moved or reordered (e2e-crypto checkDmThread). */}

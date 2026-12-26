@@ -2,9 +2,8 @@
  * One message bubble, for every kind of chat.
  *
  * Lifted out of app/chat/[id].tsx unchanged in behaviour: the quoted reply, tappable links, the reaction
- * badge, "edited · 12:14", and whatever the screen hands it as a status (the DM's ticks, a clock (ChatTick.tsx), or
- * "! not delivered"). A DM adds a photo through `attachment`; a group chat adds the author's name through
- * `authorLabel`. A deleted or removed message renders as a tombstone with nothing to tap.
+ * badge, "edited · 12:14", and, on a line of mine, its mark (ChatTick.tsx: a clock, ticks, or "! not delivered"). A DM
+ * adds a photo through `attachment`; a group chat adds the author's name through `authorLabel`. A deleted or removed message renders as a tombstone with nothing to tap.
  *
  * Words that run past twelve lines fold with a "…more" button (ChatFold.tsx; the rule is core's chat-fold.ts). A folded
  * message moves its time and status out of the words, to the line with the button, or the clamp would cut them off.
@@ -17,6 +16,7 @@ import { isTombstone, messageTime, tombstoneWords, reactionSummary, removedRunLi
 import { chatLineWords } from '../../utils/chat-line-words';
 import { CHAT_FOLD_LINES, splitTextWithLinks, t, tn } from '@beanpool/core';
 import { useChatFold } from './ChatFold';
+import { ChatMark, chatMarkWords, type ChatMarkState } from './ChatTick';
 import type { ChatStyles } from './styles';
 
 export interface ChatQuote {
@@ -47,8 +47,12 @@ interface Props {
     onPressUrl?: (url: string) => void;
     /** A DM photo, drawn above the words. */
     attachment?: React.ReactNode;
-    /** Trailing the time, inline: ticks, a clock, or "! not delivered". */
-    status?: React.ReactNode;
+    /** A line of mine: its state, drawn trailing the time and said in the bubble's label. */
+    mark?: ChatMarkState | null;
+    /** What `about` says, for that label: a card handed in as a node has no words the bubble can read. */
+    aboutSaid?: string | null;
+    /** What `footer` says besides the time and the mark, for that label. */
+    noteSaid?: string | null;
     /** Under the bubble when there are no words to trail (a photo on its own). */
     footer?: React.ReactNode;
     /** The member is editing this message: it shows whole, never folded. */
@@ -68,16 +72,34 @@ function renderTextWithLinks(text: string, linkStyle: any, onPressUrl?: (url: st
 
 const COPY_ACTION = 'copyMessage';
 
-export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about, onPress, onLongPress, onCopy, onPressUrl, attachment, status, footer, editing }: Props) {
+export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about, onPress, onLongPress, onCopy, onPressUrl, attachment, mark, aboutSaid, noteSaid, footer, editing }: Props) {
     const removed = isTombstone(item);
     const fold = useChatFold(item.id, item.text ?? '', !removed && !editing);
     const { emojis, total } = removed ? { emojis: [] as string[], total: 0 } : reactionSummary(item.metadata);
     const textStyle = isMe ? styles.messageTextMe : styles.messageTextOther;
     const timeStyle = isMe ? styles.messageTimeMe : styles.messageTimeOther;
+    const timeWords = item.edited ? t('edited · {time}', { time: messageTime(item) }) : messageTime(item);
+    const reactionWords = total > 0 ? tn(total, '{n} reaction: {emojis}', '{n} reactions: {emojis}', { emojis: emojis.join(' ') }) : null;
+    // A screen reader hears the bubble as one thing, and React Native drops a label on an icon inside its words. So a line
+    // with a mark gives the bubble a label of its own: everything it holds, and the mark. Without one, the platform reads
+    // the bubble's words as they are.
+    const spoken = mark && !removed ? [
+        authorLabel,
+        authorLabel && item.authorHint ? chatLineWords(item.authorHint) : null,
+        aboutSaid,
+        quote ? t('Replying to {name}. Show the message.', { name: quote.author }) : null,
+        attachment ? (item.type === 'voice' ? t('🎤 Voice message') : t('Photo message')) : null,
+        item.text,
+        timeWords,
+        chatMarkWords(mark),
+        noteSaid,
+        reactionWords,
+    ].filter(Boolean).join('. ') : undefined;
 
     return (
         <Pressable
             accessibilityRole={removed ? 'text' : 'button'}
+            accessibilityLabel={spoken}
             onPress={removed ? undefined : onPress}
             onLongPress={removed ? undefined : onLongPress}
             // A screen reader's own menu for the bubble: Copy without opening the bar first.
@@ -143,8 +165,8 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                                 </Text>
                             </Pressable>
                             <Text style={[styles.messageTime, timeStyle, styles.foldTime]}>
-                                {item.edited ? t('edited · {time}', { time: messageTime(item) }) : messageTime(item)}
-                                {status}
+                                {timeWords}
+                                {mark ? <ChatMark state={mark} /> : null}
                             </Text>
                         </View>
                     </>
@@ -153,9 +175,9 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                         {renderTextWithLinks(item.text, isMe ? styles.linkMe : styles.linkOther, onPressUrl, onLongPress)}
                         {'  '}
                         <Text style={[styles.messageTime, timeStyle]}>
-                            {item.edited ? t('edited · {time}', { time: messageTime(item) }) : messageTime(item)}
+                            {timeWords}
                         </Text>
-                        {status}
+                        {mark ? <ChatMark state={mark} /> : null}
                     </Text>
                 )
             ) : null}
@@ -169,7 +191,7 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                     total === 1 ? { width: 28, paddingHorizontal: 0, justifyContent: 'center' } : {},
                 ]}>
                     <Text
-                        accessibilityLabel={tn(total, '{n} reaction: {emojis}', '{n} reactions: {emojis}', { emojis: emojis.join(' ') })}
+                        accessibilityLabel={reactionWords!}
                         style={[
                             styles.reactionBadgeText,
                             total === 1 ? { fontSize: 14, lineHeight: 14, marginTop: 1.5, marginLeft: 3.5 } : { marginTop: -1 },

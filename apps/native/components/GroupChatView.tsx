@@ -92,8 +92,7 @@ import {
 // The key and line code above never reaches the words layer: what it writes is translated where it is shown.
 import { chatAuthorWords, chatLineWords } from '../utils/chat-line-words';
 import { signedRequestWords } from './signed-request-lines';
-import { NotDeliveredMark } from './chat/NotDeliveredMark';
-import { ChatTick } from './chat/ChatTick';
+import { ChatMark, type ChatMarkState } from './chat/ChatTick';
 import { groupNameShown, normaliseTappedUrl, t, tn, type GuestNameRows } from '@beanpool/core';
 import { makeChatStyles } from './chat/styles';
 import { ChatMessageList, scrollChatToBottom } from './chat/ChatMessageList';
@@ -1041,16 +1040,8 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
             };
         })() : null;
 
-        const status = isMe ? (
-            item.sendState === 'sending' ? (
-                <ChatTick state="sending" />
-            ) : item.sendState === 'failed' ? (
-                <NotDeliveredMark color={colors.feedback.danger.fg} />
-            ) : (
-                // One tick: the node has it. A group has no single reader, so there is no second tick to earn.
-                <ChatTick state="sent" />
-            )
-        ) : null;
+        // One tick: the node has it. A group has no single reader, so there is no second tick to earn.
+        const mark: ChatMarkState | null = isMe ? (item.sendState ?? 'sent') : null;
 
         // A photo line of a locked chat (design §2.3): its photo above its caption, opened only because its words did (the
         // line is attributed); with no caption, the time and tick go under the photo, as a DM photo's do.
@@ -1068,7 +1059,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
         const photoFooter = (photoSlot || voiceSlot) && !item.text ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: isMe ? 'flex-end' : 'flex-start', marginTop: 4 }}>
                 <Text style={[chat.messageTime, isMe ? chat.messageTimeMe : chat.messageTimeOther]}>{messageTime(item)}</Text>
-                {status}
+                {mark ? <ChatMark state={mark} /> : null}
             </View>
         ) : null;
 
@@ -1116,7 +1107,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 authorLabel={showAuthorById.get(item.id) ? (chatAuthorWords(item.authorName) || (item.senderId || '').slice(0, 8)) : null}
                 quote={quote}
                 editing={editingMessage?.id === item.id}
-                status={status}
+                mark={mark}
                 attachment={photoSlot ?? voiceSlot}
                 footer={photoFooter}
             />

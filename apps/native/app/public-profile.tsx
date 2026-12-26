@@ -83,7 +83,7 @@ const tierWords = (name?: string | null): string => (name && Object.prototype.ha
 export default function PublicProfileScreen() {
     const { publicKey, callsign } = useLocalSearchParams<{ publicKey?: string | string[]; callsign?: string | string[] }>();
     const { identity } = useIdentity();
-    const { theme, colors } = useTheme();
+    const { colors } = useTheme();
     // The band's mark is a dot in its own colour (components/DotMark.tsx): 🟢 and 🟡 are an empty box on Android 8.
     const RISK_BAND = React.useMemo<Record<string, { bg: string; border: string; text: string; emoji: string }>>(() => ({
         green: { bg: colors.feedback.success.bg, border: colors.feedback.success.border, text: colors.feedback.success.fg, emoji: DOT },

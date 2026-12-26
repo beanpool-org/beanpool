@@ -54,7 +54,7 @@ interface Props {
 }
 
 export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props) {
-    const { theme, colors } = useTheme();
+    const { colors } = useTheme();
     // The report box is lifted by the keyboard's height (useModalKeyboardLift), never React Native's KeyboardAvoidingView
     // (iOS-only: on Android the box stayed under the keyboard) and never a nested KeyboardProvider.
     const insets = useSafeAreaInsets();

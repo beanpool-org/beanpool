@@ -55,8 +55,7 @@ interface Props {
 }
 
 export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile, viewerPubkey }: Props) {
-    const { theme, colors } = useTheme();
-    const isDark = theme === 'dark';
+    const { colors } = useTheme();
     const [feed, setFeed] = useState<ActivityFeedItem[]>([]);
     const [loading, setLoading] = useState(true);
     // The node serves this feed to its members only (it names who traded with whom, and for how

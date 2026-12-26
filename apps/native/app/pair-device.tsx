@@ -61,7 +61,7 @@ const PAIR_DIGITS_FONT = 40;
 const PAIR_DIGITS_SPACING = 8;
 
 export default function PairDeviceScreen() {
-    const { theme, colors } = useTheme();
+    const { colors } = useTheme();
     const { identity } = useIdentity();
     const [permission, requestPermission] = useCameraPermissions();
 

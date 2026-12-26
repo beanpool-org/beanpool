@@ -1,5 +1,5 @@
 import React, { useState, useCallback, useMemo, useEffect, useRef } from 'react';
-import { View, Text, StyleSheet, FlatList, Pressable, Alert, DeviceEventEmitter, RefreshControl, ScrollView, Platform } from 'react-native';
+import { View, Text, StyleSheet, FlatList, Pressable, Alert, DeviceEventEmitter, RefreshControl, ScrollView, Platform, useWindowDimensions } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { router, useFocusEffect, useLocalSearchParams } from 'expo-router';
 import { getBalance, getTreasuries, getDecisions, getAllCommunityMembers, fetchGroups, type DecisionWithTally, type MyPoolVoting, type TreasurySummary, type GroupItem } from '../../utils/db';
@@ -25,6 +25,9 @@ import { EnterpriseCard, commonsCardStyles } from '../../components/EnterpriseCa
 import { YoursEnterpriseRow } from '../../components/YoursEnterpriseRow';
 import { YourGroupRow } from '../../components/YourGroupRow';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FloatingAddButton } from '../../components/FloatingAddButton';
+import { fabClearanceDp } from '../../utils/fab-band';
 import { sampleDecisions, samplePoolVoting } from '../../components/showcase/sample-screens';
 import { LocalCommunitySheet } from '../../components/showcase/LocalCommunityMark';
 import { StartSomethingSheet } from '../../components/StartSomethingSheet';
@@ -54,6 +57,8 @@ const afterModal = (fn: () => void) => (Platform.OS === 'ios' ? void setTimeout(
 export default function ProjectsScreen() {
     const { theme, colors } = useTheme();
     const listRef = useRef<FlatList>(null);
+    const { fontScale } = useWindowDimensions();
+    const insets = useSafeAreaInsets();
     useTabRetapScrollTop(listRef);
     const [enterprises, setEnterprises] = useState<TreasurySummary[]>([]);
     const [loading, setLoading] = useState(true);
@@ -199,7 +204,7 @@ export default function ProjectsScreen() {
         filterBtnText: { fontSize: 12, color: colors.text.secondary, fontWeight: '600' },
         filterBtnTextActive: { color: colors.text.inverse },
 
-        listContainer: { paddingHorizontal: 16, paddingTop: 0, paddingBottom: 100 },
+        listContainer: { paddingHorizontal: 16, paddingTop: 0 },
         // The Commons cards (components/EnterpriseCard.tsx): one style block for the enterprise card and the group card.
         ...commonsCardStyles({ theme, colors }),
 
@@ -213,24 +218,7 @@ export default function ProjectsScreen() {
         skeletonCard: { backgroundColor: colors.surface.card, borderRadius: 16, marginBottom: 16, borderWidth: 1, borderColor: colors.border.default, padding: 16, gap: 12 },
         skeletonLineTitle: { height: 18, width: '60%', borderRadius: 6, backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100 },
         skeletonLineDesc: { height: 14, width: '90%', borderRadius: 4, backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100 },
-        skeletonLineProgress: { height: 8, width: '100%', borderRadius: 4, backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100, marginTop: 4 },
-
-        fab: {
-            position: 'absolute',
-            bottom: 24,
-            right: 24,
-            width: 60,
-            height: 60,
-            borderRadius: 30,
-            backgroundColor: colors.brand.fill,
-            justifyContent: 'center',
-            alignItems: 'center',
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 4 },
-            shadowOpacity: 0.3,
-            shadowRadius: 5,
-            elevation: 6
-        }
+        skeletonLineProgress: { height: 8, width: '100%', borderRadius: 4, backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100, marginTop: 4 }
     }));
 
     const loadData = useCallback(async () => {
@@ -503,7 +491,7 @@ export default function ProjectsScreen() {
                 renderItem={({ item: row }: { item: CommonsGroupRow<TreasurySummary> }) => (
                     row.kind === 'group' ? renderGroupItem({ item: row.item }) : renderEnterpriseItem({ item: row.item })
                 )}
-                contentContainerStyle={styles.listContainer}
+                contentContainerStyle={[styles.listContainer, { paddingBottom: fabClearanceDp(fontScale, insets.bottom) }]}
                 refreshControl={
                     <RefreshControl
                         refreshing={refreshing}
@@ -758,14 +746,12 @@ export default function ProjectsScreen() {
                     )
                 }
             />
-            <Pressable
-                accessibilityRole="button"
-                accessibilityLabel={t('Start something')}
-                style={styles.fab}
+            <FloatingAddButton
+                label={t('Start something')}
+                color={colors.brand.fill}
                 onPress={() => setShowStartSomething(true)}
-            >
-                <MaterialCommunityIcons name="plus" size={30} color={colors.text.inverse} />
-            </Pressable>
+                testID="commons-add"
+            />
 
             <CommonsInfoModal
                 isOpen={showCommonsInfo}

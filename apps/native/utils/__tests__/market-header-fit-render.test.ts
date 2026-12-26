@@ -329,11 +329,10 @@ describe('Market Header at 320 dp × 1.3 font scale (DEALS-PILL-FIT)', () => {
             expect(target).toBeGreaterThanOrEqual(40);
         }
 
-        // Group filter chips
-        const groupChip = buttons.find(b => b.textContent?.includes('All Groups & Public'));
-        expect(groupChip).toBeDefined();
-        const groupTarget = effectiveTouchHeight(groupChip!, 36);
-        expect(groupTarget).toBeGreaterThanOrEqual(44);
+        // More, which holds the group choice now: a filter chip like Category and Distance.
+        const more = buttons.find(b => b.getAttribute('aria-label') === 'More filters');
+        expect(more).toBeDefined();
+        expect(effectiveTouchHeight(more!, 36)).toBeGreaterThanOrEqual(40);
     });
 
     it('3. author chips (24 dp in full mode, 18 dp in compact) reach ≥ 44 dp touch target via hitSlop without changing look at 1.0', async () => {

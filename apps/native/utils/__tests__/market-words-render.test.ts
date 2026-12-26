@@ -2,7 +2,7 @@
 /**
  * The Market in the member's language (words slice S3, sweep B1): app/(tabs)/market.tsx rendered for real inside the real
  * LanguageProvider, with the components only the Market uses drawn for real too (the cards, the filter rows and their
- * tiles, the trust and distance pickers, Your deals, the poll and event cards, the activity feed, the example cards, the
+ * tiles, the More and the distance picker, Your deals, the poll and event cards, the activity feed, the example cards, the
  * new-post chooser). React Native's host components are plain tags carrying their accessibility props, placeholders and
  * the few layout props the 320 dp checks read; the node is the net-spy stand-in for utils/db, answering a small community.
  *
@@ -343,7 +343,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
         await renderIn('en');
         expect(host.textContent).not.toContain('One step to unlock trading');
         expect(buttonHolding('Post your first Offer')).toBeNull();
-        await opensTheChooser('ADD POST', () => buttonHolding('ADD POST'));
+        await opensTheChooser('the +', () => byLabel('Add a post'));
         // A pick hands its own type to the listing screen, as the + does: Need is a Need, not an Offer.
         await click(host.querySelector('[data-modal] [aria-label^="Need:"]'), 'Need in the chooser');
         expect(nav.pushed).toEqual([{ pathname: '/new-listing', params: { newPost: 'need' } }]);
@@ -378,7 +378,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
 
     it('Poll and Event in that chooser open the Market\'s own forms, as the + does: no listing screen at all', async () => {
         await renderIn('en');
-        await click(buttonHolding('ADD POST'), 'ADD POST');
+        await click(byLabel('Add a post'), 'the +');
         await click(host.querySelector('[data-modal] [aria-label^="Community Poll:"]'), 'Poll in the chooser');
         expect(nav.pushed).toEqual([]);
         expect(chooser()).toBeNull();
@@ -394,7 +394,7 @@ describe('the Market\'s post buttons open its own chooser: no listing screen is 
     describe('iOS: a Poll or Event pick opens its form once the chooser has finished closing, and can be opened again', () => {
         const form = (type: 'poll' | 'event') => host.querySelector(`[data-testid="${type}-form"]`);
         const dismissalEnds = async () => { await act(async () => { modalControl.finishClosing(); }); await settle(); };
-        const chooserOpenedBy = async () => { await click(buttonHolding('ADD POST'), 'ADD POST'); };
+        const chooserOpenedBy = async () => { await click(byLabel('Add a post'), 'the +'); };
         const pick = (label: string) => click(host.querySelector(`[data-modal] [aria-label^="${label}:"]`), `${label} in the chooser`);
 
         for (const [type, label] of [['poll', 'Community Poll'], ['event', 'Event']] as const) {
@@ -516,7 +516,7 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         expect(bypassing()).toEqual([]);
     });
 
-    it('the Events and Polls pills: the date chips, the Distance and Trust chips', async () => {
+    it('the Events and Polls pills: the date chips, Distance and More', async () => {
         await renderIn('xx');
         for (const pill of ['Events', 'Polls']) {
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === pseudoLocalise(pill)) ?? null, pill);
@@ -524,17 +524,18 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         }
     });
 
-    it('the category tiles, the trust picker, the distance picker, Your deals (every tab) and the new-post chooser', async () => {
+    it('the category tiles, More, the distance picker, Your deals (every tab) and the new-post chooser', async () => {
         await renderIn('xx');
         await click(byLabel(pseudoLocalise('Filter by category')), 'the category chip');
         expect(host.textContent).toContain(pseudoLocalise('Education'));
         expect(bypassing(), 'tiles').toEqual([]);
         await click(byLabel(pseudoLocalise('Close categories')), 'a tap on the feed');
 
-        await click(byLabel(pseudoLocalise('Filter by trust level')), 'the Trust chip');
-        expect(host.textContent).toContain(pseudoLocalise('Filter by Trust Level'));
-        expect(bypassing(), 'trust').toEqual([]);
-        await click(host.querySelector('[data-modal] [aria-label]'), 'the sheet\'s backdrop');
+        await click(byLabel(pseudoLocalise('More filters')), 'the More chip');
+        expect(host.textContent).toContain(pseudoLocalise('New members'));
+        expect(host.textContent).toContain(pseudoLocalise('Everyone and my groups'));
+        expect(bypassing(), 'more').toEqual([]);
+        await click(host.querySelector('[data-testid="market-more-done"]'), 'Done');
 
         await click(byLabel(pseudoLocalise('Filter by distance')), 'the Distance chip');
         expect(host.textContent).toContain(pseudoLocalise('Search radius'));
@@ -552,7 +553,7 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         expect(byTestId('deal-card-tx-done')).not.toBeNull();
         await click(host.querySelector(`[data-modal] [aria-label="${pseudoLocalise('Close')}"]`), 'close Your deals');
 
-        await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes(pseudoLocalise('ADD POST'))) ?? null, 'ADD POST');
+        await click(byLabel(pseudoLocalise('Add a post')), 'the +');
         expect(host.textContent).toContain(pseudoLocalise('Create New Post'));
         expect(bypassing(), 'the chooser').toEqual([]);
     });
@@ -642,20 +643,6 @@ describe('the Market at 320 dp with 1.3× text, in the pseudo-locale', () => {
         for (const tile of xx.tiles) expect(tile.querySelector('span[data-lines]')!.getAttribute('data-lines')).toBe('2');
     });
 
-    it('the trust picker\'s labels shrink to one line in their third of the sheet, and the longest fits at the smallest', async () => {
-        await renderIn('xx');
-        await click(byLabel(pseudoLocalise('Filter by trust level')), 'the Trust chip');
-        const items = Array.from(host.querySelectorAll('[data-modal] button')).filter((b) => b.querySelector(':scope > span[data-shrinks]'));
-        expect(items.length).toBe(6);
-        const itemWidth = (FLOOR - 48 - 24) / 3;
-        for (const item of items) {
-            const label = item.querySelector('span[data-shrinks]')!;
-            expect(label.getAttribute('data-lines')).toBe('1');
-            const min = Number(label.getAttribute('data-min-scale'));
-            expect(widthOf(label.textContent!, 11 * SCALE) * min, label.textContent!).toBeLessThanOrEqual(itemWidth);
-        }
-    });
-
     it('Your deals in the search row is capped and shrinks its words, so the search keeps room; its words fit at the smallest', async () => {
         await renderIn('xx');
         const pill = host.querySelector(`[aria-label^="${pseudoLocalise('Your deals, {n} pending').slice(0, 6)}"]`)!;
@@ -672,7 +659,7 @@ describe('the Market at 320 dp with 1.3× text, in the pseudo-locale', () => {
     it('the rows that hold words side by side wrap instead of running past the edge; the chip rows scroll sideways', async () => {
         await renderIn('xx');
         // The type pills and the filter chips: one line each that scrolls (FilterChipBar), never clipped.
-        expect(host.querySelectorAll('[data-horizontal="true"]').length).toBeGreaterThanOrEqual(3);
+        expect(host.querySelectorAll('[data-horizontal="true"]').length).toBeGreaterThanOrEqual(2);
         // A list card's badges (type, category, RECURRING, CASH TOO, the group's) and the author's tier and FOUNDING.
         const eggs = Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes('Fresh duck eggs'))!;
         expect(eggs.querySelectorAll('[data-wrap="wrap"]').length).toBeGreaterThanOrEqual(2);

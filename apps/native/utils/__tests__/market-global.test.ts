@@ -325,8 +325,9 @@ describe('the screens draw Beans only behind that rule (source check)', () => {
             // The condition that draws it sits on one of the few lines above the tag.
             expect(lines.slice(Math.max(0, i - 3), i).join('\n')).toContain('showsBeans');
         }
-        expect(src).toContain("{rowExtras.includes('beans') && (");
-        expect(src).not.toContain("secondRow.extras.includes('beans')");
+        // The switch is offered only through marketMoreRows, and a remembered one does nothing where Beans are off.
+        expect(src).toContain('const beansOnly = beansPicked && showsBeans;');
+        expect(src).toContain('marketMoreRows(filter, { showsBeans,');
         // "One step to unlock trading" went with D1 (DESIGN-credit-unlock-offer-fable.md §2.5): Home's gift card asks instead.
         expect(src).not.toContain('showFirstOfferQuest');
         expect(src).not.toContain('One step to unlock trading');

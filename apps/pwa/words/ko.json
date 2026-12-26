@@ -199,7 +199,7 @@
   "Also a way back if you lose this device.": "기기를 분실했을 때 복구하는 방법이기도 해요.",
   "Also remove from friends": "친구에서도 삭제",
   "Always\u0004mute for": "항상",
-  "Amount (B)": "금액 (콩)",
+  "Amount in Beans": "콩 단위 금액",
   "Amount (🫘)": "금액 (🫘)",
   "An account was saved in this browser from another tab or window while this page was open. A browser holds one account, so it stays as it is.": "이 페이지가 열려 있는 동안 다른 탭이나 창에서 계정이 이 브라우저에 저장되었어요. 브라우저는 하나의 계정만 보유하므로 현재 상태를 유지해요.",
   "An account was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.": "다른 탭이나 창에서 이 브라우저에 계정이 저장돼서 여기서는 바꾸지 않았어요. 브라우저에는 계정을 하나만 저장할 수 있어요.",
@@ -276,7 +276,6 @@
   "Avatar Preview": "아바타 미리보기",
   "Waiting for the buyer to release the Beans.": "구매자의 콩 지급을 기다리는 중이에요.",
   "Away — offers hidden": "자리 비움 — 제공 숨김",
-  "B\u0004the Beans sign": "콩",
   "BEANPOOL": "BEANPOOL",
   "BEANS": "콩",
   "Back": "뒤로",
@@ -333,8 +332,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "브라우저는 예고 없이 사이트 데이터를 지울 수 있어요 — Safari는 7일 동안 사용하지 않으면 데이터를 삭제해요.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "하지만 **너무 오래 미루지 마세요**. 브라우저가 묻지 않고 이 데이터를 지울 수 있어요.",
   "By continuing, you agree to our {terms} and {privacy}.": "계속하면 {terms} 및 {privacy}에 동의하는 것으로 간주돼요.",
-  "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "계속 진행하면 신뢰 지갑에 {total} 콩({duration})을 예치하게 돼요. 완료되면 제공자는 커먼즈 풀을 지원하기 위한 거래 수수료 1.5%{owned}를 제외한 {net} 콩을 받게 됩니다.",
-  "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "계속 진행하면 신뢰 지갑에 {total} 콩을 예치하게 돼요. 완료되면 제공자는 커먼즈 풀을 지원하기 위한 거래 수수료 1.5%{owned}를 제외한 {net} 콩을 받게 됩니다.",
   "CANCELLED\u0004deal status": "취소됨",
   "CANCELLED\u0004event": "취소됨",
   "COMMUNITY ADMIN": "커뮤니티 관리자",
@@ -1305,7 +1302,6 @@
   "Nothing here yet. Be the first:": "아직 아무것도 없어요. 첫 번째가 되어보세요:",
   "Nothing is held until the lender says yes.": "빌려주는 사람이 수락할 때까지는 아무것도 예치되지 않아요.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "빌려주는 사람이 수락할 때까지는 아무것도 예치되지 않아요. 수락하면 대여료가 임시 신뢰 지갑에 들어가며, 물건이 반납되면 빌려준 사람은 커먼즈 풀을 지원하기 위한 거래 수수료 1.5%{owned}를 제외한 금액을 받게 돼요.",
-  "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "빌려주는 사람이 수락할 때까지는 아무것도 예치되지 않아요. 수락하면 {total} B가 신뢰 지갑에 들어가며, 반납되면 빌려준 사람은 {net} B(커먼즈 풀을 지원하기 위한 거래 수수료 1.5%{owned} 제외)를 받게 돼요.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "현재 양쪽 모두 빚진 것이 없으므로, 이 링크에 설정된 상한 내에서 콩의 새 신용 거래가 열리게 돼요.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "현재 양쪽 모두 빚진 것이 없으므로, 이 링크에 설정된 상한 내에서 최대 {n} 콩의 새 신용 거래가 열리게 돼요."
@@ -2205,7 +2201,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "이 초대는 이미 사용됐어요. 초대는 딱 한 번만 쓸 수 있어요. 초대한 사람에게 새 코드를 받아 보세요.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "이 초대는 만료됐어요. 초대는 30일 동안 유효해요. 초대한 사람에게 새 코드를 받아 보세요.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "이 초대는 일반 멤버가 만든 것이지만, 현재 이 커뮤니티에서는 관리자만 초대할 수 있어요. 관리자에게 새 초대를 요청하세요.",
-  "This is a free listing (0 B). No credits transferred.": "무료 항목(0 콩)이에요. 이전되는 크레딧이 없어요.",
   "This is how neighbours will know you. You can change it any time.": "이웃들이 나를 부를 이름이에요. 언제든 바꿀 수 있어요.",
   "This is the **only** way to recover your identity if you lose this device.": "이 기기를 잃어버렸을 때 계정을 복구할 수 있는 **유일한** 방법이에요.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "여기는 글로벌 커뮤니티이며 {name}이(가) 아닙니다. 먼저 여기에 가입한 다음 '내 커뮤니티 찾기'에서 {name}을(를) 찾아보세요.",
@@ -2544,7 +2539,7 @@
   "You can add more {when}.": "{when} 더 추가할 수 있어요.",
   "You can edit a message for 15 minutes after sending it.": "메시지는 보낸 후 15분 동안 수정할 수 있어요.",
   "You can message someone new again {when}.": "{when} 새로운 상대에게 다시 메시지를 보낼 수 있어요.",
-  "You can only send beans you hold — your balance is {balance}B.": "보유 중인 콩만 보낼 수 있어요 — 현재 잔액은 {balance}B입니다.",
+  "You can only send Beans you hold — your balance is {balance}.": "보유 중인 콩만 보낼 수 있어요 — 현재 잔액은 {balance}입니다.",
   "You can post again {when}.": "{when} 다시 게시할 수 있어요.",
   "You can propose a Decision once you have completed a trade.": "거래를 1회 이상 완료하면 결정을 제안할 수 있어요.",
   "You can propose once you have completed a trade.": "거래를 1건 이상 완료하면 제안할 수 있어요.",
@@ -2815,13 +2810,11 @@
   "{actor} traded": "{actor}님이 거래함",
   "{actor} traded with {target}": "{actor}님이 {target}님과 거래했어요",
   "{actor} traded with {target}: {title}": "{actor}님이 {target}님과 거래함: {title}",
-  "{amount} B": "{amount} 콩",
   "{amount} Beans from the pool: {what}.": "기금에서 지원된 콩 {amount}개: {what}.",
   "{amount} raised of {goal} 🫘": "{goal} 🫘 중 {amount} 모금됨",
   "{amount} · held in trust": "{amount} · 보관 중",
   "{amount} 🫘 held in trust": "에스크로 예치 {amount} 🫘",
   "{amount} 🫘 {raised}": "{amount} 🫘 {raised}",
-  "{amount}B": "{amount} 콩",
   "{average} ({n})": "{average} ({n})",
   "{card} added to Home": "{card} 카드가 홈에 추가되었어요",
   "{card} is already on Home": "{card} 카드가 이미 홈에 있어요",
@@ -5028,5 +5021,8 @@
   "No messages yet": "아직 메시지가 없어요",
   "Browse Market": "장터 둘러보기",
   "New\u0004conversation": "새 대화",
-  "Search chats, posts, partners": "대화, 게시물, 파트너 검색"
+  "Search chats, posts, partners": "대화, 게시물, 파트너 검색",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "빌려주는 사람이 수락할 때까지는 아무것도 보관되지 않아요. 수락하면 콩 {n}개가 안전 보관되고, 물건이 반납되면 빌려준 사람이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
+  }
 }

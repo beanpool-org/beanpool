@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: سودا، قدم بہ قدم
 summary: پیشکش اور ضرورت کے لیے پوچھنے سے لے کر ادائیگی وصول کرنے اور ریویو چھوڑنے تک۔
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## بنیادی خیال

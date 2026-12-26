@@ -394,9 +394,9 @@ for (const theme of ['light', 'dark'] as const) {
             const r = row('tx-d')!;
             await press(r, '✅ Release Beans');
             const line = () => r.querySelector('[data-testid="release-line-tx-d"]')?.textContent;
-            expect(line()).toBe('Transferring 60 B to Helper');
+            expect(line()).toBe('Transferring 60 Beans to Helper');
             await typeInto(r.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '5');
-            expect(line()).toBe('Transferring 100 B to Helper');
+            expect(line()).toBe('Transferring 100 Beans to Helper');
             // A time that could mean two numbers says why, as the panel says it.
             await typeInto(r.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '1,000');
             expect(line()).toBe('Type the amount without thousands separators, like 1000.5.');
@@ -407,9 +407,9 @@ for (const theme of ['light', 'dark'] as const) {
             await open(listing({ title: 'Garden help', repeatable: 0, status: 'pending', accepted_by: ME.publicKey, price_c: 1500, price_type: 'hourly' }));
             await press(host, '✅ Release Beans');
             const line = () => host.querySelector('[data-testid="release-line-panel"]')?.textContent;
-            expect(line()).toBe('Transferring 30 B to Damo');
+            expect(line()).toBe('Transferring 30 Beans to Damo');
             await typeInto(host.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '3');
-            expect(line()).toBe('Transferring 45 B to Damo');
+            expect(line()).toBe('Transferring 45 Beans to Damo');
         });
 
         it("a keeper denies a request on the enterprise's Need at its door: it leaves the page at once", async () => {

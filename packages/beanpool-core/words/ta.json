@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "இப்போது வேறொருவர் இதை எடுத்துள்ளார்.",
   "You've had this before · done {date}": "இதை முன்பே பெற்றுள்ளீர்கள் · {date} அன்று முடிந்தது",
   "⭐ Review": "⭐ மதிப்புரை",
-  "Transferring {n} B to {name}": "{name}-க்கு {n} பயறு மாற்றப்படுகிறது",
+  "Transferring {amount} to {name}": "{name}-க்கு {amount} மாற்றப்படுகிறது",
   "That deal is done.": "அந்தப் பரிவர்த்தனை முடிந்தது.",
   "That request was declined.": "அந்தக் கோரிக்கை நிராகரிக்கப்பட்டது.",
   "That deal was cancelled.": "அந்தப் பரிவர்த்தனை ரத்துசெய்யப்பட்டது.",
@@ -3962,5 +3962,10 @@
   "{n} trade|{n} trades": {
     "one": "{n} வர்த்தகம்",
     "other": "{n} வர்த்தகங்கள்"
+  },
+  "This one is free. No Beans move.": "இது இலவசம். பயறு எதுவும் நகராது.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "நீங்கள் {n} பயறு செலுத்துகிறீர்கள். அது நம்பிக்கைப் பொறுப்பில் வைக்கப்படும், வேலை முடிந்தது என்று நீங்கள் சொல்லும் வரை. பின்னர் {name} {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்.",
+    "other": "நீங்கள் {n} பயறுகள் செலுத்துகிறீர்கள். அவை நம்பிக்கைப் பொறுப்பில் வைக்கப்படும், வேலை முடிந்தது என்று நீங்கள் சொல்லும் வரை. பின்னர் {name} {net} பெறுவார். {rate} சந்தைக் கட்டணம் பொதுவுக்குச் செல்லும்."
   }
 }

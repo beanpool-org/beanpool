@@ -789,7 +789,7 @@
   "Taken up by someone else for now.": "Το έχει αναλάβει κάποιος άλλος προς το παρόν.",
   "You've had this before · done {date}": "Το είχες ξανά · ολοκληρώθηκε {date}",
   "⭐ Review": "⭐ Αξιολόγηση",
-  "Transferring {n} B to {name}": "Μεταφορά {n} B σε {name}",
+  "Transferring {amount} to {name}": "Μεταφορά {amount} σε {name}",
   "That deal is done.": "Αυτή η συναλλαγή ολοκληρώθηκε.",
   "That request was declined.": "Αυτό το αίτημα απορρίφθηκε.",
   "That deal was cancelled.": "Αυτή η συναλλαγή ακυρώθηκε.",
@@ -3978,5 +3978,10 @@
     "one": "**Τα επιβεβαιωμένα μέλη** έχουν πιστωτικό όριο {amount} φασόλι.",
     "other": "**Τα επιβεβαιωμένα μέλη** έχουν πιστωτικό όριο {amount} φασόλια."
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Οι συναλλαγές σας είναι ιδιωτικές. Όσοι δίνουν πίστωση εδώ (οι ιδιοκτήτες, οι διαχειριστές και οι εγγυητές) μπορούν να δουν το υπόλοιπο και το πιστωτικό σου όριο, και κάθε προβολή καταγράφεται."
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Οι συναλλαγές σας είναι ιδιωτικές. Όσοι δίνουν πίστωση εδώ (οι ιδιοκτήτες, οι διαχειριστές και οι εγγυητές) μπορούν να δουν το υπόλοιπο και το πιστωτικό σου όριο, και κάθε προβολή καταγράφεται.",
+  "This one is free. No Beans move.": "Αυτό είναι δωρεάν. Δεν μετακινούνται φασόλια.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+    "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
+  }
 }

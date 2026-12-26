@@ -139,7 +139,7 @@ async function openSend(kind: 'beans' | 'credit') {
         fireEvent.click(await screen.findByText('Dana'));
     }
 }
-const amountBox = (kind: 'beans' | 'credit') => (kind === 'credit' ? screen.getByLabelText('Credit line to give') : screen.getByPlaceholderText('Amount (B)')) as HTMLInputElement;
+const amountBox = (kind: 'beans' | 'credit') => (kind === 'credit' ? screen.getByLabelText('Credit line to give') : screen.getByPlaceholderText('Amount in Beans')) as HTMLInputElement;
 const payButton = (kind: 'beans' | 'credit') => screen.getByTestId(kind === 'credit' ? 'gift-confirm' : 'send-confirm') as HTMLButtonElement;
 async function pay(kind: 'beans' | 'credit', amount = '20') {
     await openSend(kind);

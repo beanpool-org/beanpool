@@ -443,6 +443,7 @@ export const SUITES = [
     'test-unread-count',
     'test-push-tokens-at-rest',
     'test-push-repeat-folds',
+    'test-deal-notice-words',
     'test-settings',
     'test-srv20-ledger-reset',
     'test-harvester',

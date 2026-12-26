@@ -789,7 +789,7 @@
   "Taken up by someone else for now.": "Mtu mwingine amechukua kwa sasa.",
   "You've had this before · done {date}": "Umewahi kupata hiki · kilikamilika {date}",
   "⭐ Review": "⭐ Maoni",
-  "Transferring {n} B to {name}": "Inahamisha maharagwe {n} kwenda kwa {name}",
+  "Transferring {amount} to {name}": "Inahamisha {amount} kwenda kwa {name}",
   "That deal is done.": "Mkataba huo umekamilika.",
   "That request was declined.": "Ombi hilo limekataliwa.",
   "That deal was cancelled.": "Mkataba huo umeghairiwa.",
@@ -3978,5 +3978,10 @@
     "one": "**Wanachama waliothibitishwa** wanapata kikomo cha mkopo cha Haragwe {amount}.",
     "other": "**Wanachama waliothibitishwa** wanapata kikomo cha mkopo cha Maharagwe {amount}."
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Biashara zako ni za faragha. Wanaotoa mkopo hapa (wamiliki, wasimamizi na wadhamini) wanaweza kuona salio lako na kikomo chako cha mkopo, na kila kutazama kunarekodiwa."
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Biashara zako ni za faragha. Wanaotoa mkopo hapa (wamiliki, wasimamizi na wadhamini) wanaweza kuona salio lako na kikomo chako cha mkopo, na kila kutazama kunarekodiwa.",
+  "This one is free. No Beans move.": "Hiki ni bure. Hakuna maharagwe yanayohamishwa.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
+    "other": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
+  }
 }

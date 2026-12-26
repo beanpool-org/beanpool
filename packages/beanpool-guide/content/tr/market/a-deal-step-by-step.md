@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Adım adım bir takas
 summary: Teklif ve İhtiyaç için sormaktan ödeme almaya kadar tüm aşamalar ve değerlendirme bırakma.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## Fikir
@@ -42,7 +42,7 @@ Düzenli bir takas hiçbir şeyi emanete almaz, bu yüzden bunların hiçbiri on
 Her ikiniz de konuşmak için bir **Mesaj** düğmesi ve işlemi iptal etmek için **Emanet Tutmayı İptal Et** seçeneğini görürsünüz. Web uygulamasında iptal etme düğmesi **Emaneti İptal Et** şeklindedir.
 
 - İşi yapın veya eşyayı teslim edin.
-- Ödeme yapan kişi **Fasulyeleri serbest bırak** seçeneğine, ardından onaylamak için tekrar **Fasulyeleri serbest bırak** seçeneğine dokunur. Saatlik çalışma için önce fiilen çalışılan saatleri girer. Daha az ise kalanı ödeyene geri döner. Daha fazla ise fazlası ödeyenden alınır. Her saat, takasın yapıldığı fiyattan ödenir. Onaylamadan önce uygulama kaç fasulyenin kime gideceğini söyler, örneğin **Kofi'ye 100 B aktarılıyor**.
+- Ödeme yapan kişi **Fasulyeleri serbest bırak** seçeneğine, ardından onaylamak için tekrar **Fasulyeleri serbest bırak** seçeneğine dokunur. Saatlik çalışma için önce fiilen çalışılan saatleri girer. Daha az ise kalanı ödeyene geri döner. Daha fazla ise fazlası ödeyenden alınır. Her saat, takasın yapıldığı fiyattan ödenir. Onaylamadan önce uygulama kaç fasulyenin kime gideceğini söyler, örneğin **Kofi kullanıcısına 100 fasulye aktarılıyor**.
 - Satıcıya, topluluğunuzun Ortak Alanına giden %1,5 pazar ücreti düşülerek hemen ödeme yapılır.
 
 Fasulyeleri yalnızca ödeme yapan kişi serbest bırakabilir. Zaman sınırı yoktur: fasulyeler serbest bırakılana veya takas iptal edilene kadar emanette kalır. Bir hafta sonra ve ondan sonraki her hafta ödeme yapan kişi bir hatırlatıcı alır.

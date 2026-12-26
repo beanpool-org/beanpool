@@ -752,7 +752,7 @@
   "Taken up by someone else for now.": "Hiện người khác đã nhận.",
   "You've had this before · done {date}": "Bạn từng dùng cái này · xong ngày {date}",
   "⭐ Review": "⭐ Đánh giá",
-  "Transferring {n} B to {name}": "Đang chuyển {n} B cho {name}",
+  "Transferring {amount} to {name}": "Đang chuyển {amount} cho {name}",
   "That deal is done.": "Giao dịch đó đã xong.",
   "That request was declined.": "Yêu cầu đó đã bị từ chối.",
   "That deal was cancelled.": "Giao dịch đó đã bị hủy.",
@@ -3793,5 +3793,9 @@
   "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
     "other": "**Thành viên đã xác nhận** được hạn mức tín dụng {amount} đậu."
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Giao dịch của bạn là riêng tư. Những người cấp tín dụng ở đây (chủ sở hữu, quản trị viên và người bảo lãnh) có thể xem số dư và hạn mức tín dụng của bạn, và mỗi lần xem đều được ghi lại."
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Giao dịch của bạn là riêng tư. Những người cấp tín dụng ở đây (chủ sở hữu, quản trị viên và người bảo lãnh) có thể xem số dư và hạn mức tín dụng của bạn, và mỗi lần xem đều được ghi lại.",
+  "This one is free. No Beans move.": "Cái này miễn phí. Không có Đậu nào được chuyển.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Bạn trả {n} Đậu. Số này được giữ uỷ thác cho đến khi bạn nói công việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} chuyển vào Commons."
+  }
 }

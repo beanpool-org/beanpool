@@ -789,7 +789,7 @@
   "Taken up by someone else for now.": "ابھی کسی اور نے اسے لیا ہے۔",
   "You've had this before · done {date}": "یہ آپ کے پاس پہلے بھی تھا · {date} کو مکمل ہوا",
   "⭐ Review": "⭐ جائزہ",
-  "Transferring {n} B to {name}": "{name} کو {n} پھلیاں منتقل کی جا رہی ہیں",
+  "Transferring {amount} to {name}": "{name} کو {amount} منتقل کی جا رہی ہیں",
   "That deal is done.": "وہ سودا مکمل ہو گیا۔",
   "That request was declined.": "وہ درخواست مسترد کر دی گئی۔",
   "That deal was cancelled.": "وہ سودا منسوخ کر دیا گیا۔",
@@ -3978,5 +3978,10 @@
     "one": "**تصدیق شدہ اراکین** کو {amount} پھلیوں کی کریڈٹ لائن ملتی ہے۔",
     "other": "**تصدیق شدہ اراکین** کو {amount} پھلیوں کی کریڈٹ لائن ملتی ہے۔"
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "آپ کے تبادلے نجی ہیں۔ یہاں کریڈٹ دینے والے (مالکان، ایڈمنز اور ضامن) آپ کا بیلنس اور آپ کی کریڈٹ لائن دیکھ سکتے ہیں، اور ہر بار دیکھنا درج کیا جاتا ہے۔"
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "آپ کے تبادلے نجی ہیں۔ یہاں کریڈٹ دینے والے (مالکان، ایڈمنز اور ضامن) آپ کا بیلنس اور آپ کی کریڈٹ لائن دیکھ سکتے ہیں، اور ہر بار دیکھنا درج کیا جاتا ہے۔",
+  "This one is free. No Beans move.": "یہ مفت ہے۔ کوئی پھلی منتقل نہیں ہوتی۔",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "آپ {n} پھلی دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہے جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔",
+    "other": "آپ {n} پھلیاں دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہیں جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔"
+  }
 }

@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Um acordo passo a passo
 summary: Do contato inicial ao pagamento, para uma Oferta e um Pedido, e avaliação.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## A ideia
@@ -42,7 +42,7 @@ Um acordo recorrente não retém nada, então nada disto se aplica a ele: ele n�
 Vocês dois veem um botão **Mensagem** para conversar e **Cancelar retenção em custódia** para desfazer o acordo. No aplicativo web, o botão para desfazer é **Cancelar retenção**.
 
 - Realize o trabalho ou entregue o combinado.
-- Quem paga toca em **Liberar feijões** e depois em **Liberar feijões** de novo para confirmar. No caso de trabalho por hora, primeiro digita as horas realmente trabalhadas. Se foram menos, o restante volta para quem paga. Se foram mais, a diferença é descontada de quem paga. Cada hora é paga pelo valor combinado quando o acordo foi feito. Antes de confirmar, o aplicativo diz quantos feijões vão e para quem, como **Transferindo 100 B para Kofi**.
+- Quem paga toca em **Liberar feijões** e depois em **Liberar feijões** de novo para confirmar. No caso de trabalho por hora, primeiro digita as horas realmente trabalhadas. Se foram menos, o restante volta para quem paga. Se foram mais, a diferença é descontada de quem paga. Cada hora é paga pelo valor combinado quando o acordo foi feito. Antes de confirmar, o aplicativo diz quantos feijões vão e para quem, como **Transferindo 100 feijões para Kofi**.
 - O vendedor recebe imediatamente, com o desconto da taxa de mercado de 1,5%, que vai para os Bens comuns da sua comunidade.
 
 Apenas a pessoa que vai pagar pode liberar os feijões. Não há prazo limite: os feijões permanecem retidos até serem liberados ou até o acordo ser cancelado. Após uma semana, e a cada semana seguinte, a pessoa que vai pagar recebe um lembrete.

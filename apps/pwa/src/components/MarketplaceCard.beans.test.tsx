@@ -33,7 +33,7 @@ describe('MarketplaceCard where Beans are marked (the global node)', () => {
         render(<MarketplaceCard post={post} viewMode={viewMode} beansMarked />);
         expect(screen.getByText('Sourdough loaf')).toBeInTheDocument();
         expect(price()).toBeNull();
-        expect(screen.queryByAltText('B')).toBeNull();
+        expect(screen.queryByAltText('Beans')).toBeNull();
         expect(founding()).toBeNull();
         expect(tier()).toBeNull();
         expect(screen.queryByText('Newcomer')).toBeNull();

@@ -394,9 +394,9 @@ for (const theme of ['light', 'dark'] as const) {
             const r = row('tx-d')!;
             await press(r, '✅ Release Beans');
             const line = () => r.querySelector('[data-testid="release-line-tx-d"]')?.textContent;
-            expect(line()).toBe('Transferring 60 B to Helper');
+            expect(line()).toBe('Transferring 60 Beans to Helper');
             await typeInto(r.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '5');
-            expect(line()).toBe('Transferring 100 B to Helper');
+            expect(line()).toBe('Transferring 100 Beans to Helper');
             // A time that could mean two numbers says why, as the panel says it.
             await typeInto(r.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '1,000');
             expect(line()).toBe('Type the amount without thousands separators, like 1000.5.');
@@ -407,9 +407,9 @@ for (const theme of ['light', 'dark'] as const) {
             await open(listing({ title: 'Garden help', repeatable: 0, status: 'pending', accepted_by: ME.publicKey, price_c: 1500, price_type: 'hourly' }));
             await press(host, '✅ Release Beans');
             const line = () => host.querySelector('[data-testid="release-line-panel"]')?.textContent;
-            expect(line()).toBe('Transferring 30 B to Damo');
+            expect(line()).toBe('Transferring 30 Beans to Damo');
             await typeInto(host.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '3');
-            expect(line()).toBe('Transferring 45 B to Damo');
+            expect(line()).toBe('Transferring 45 Beans to Damo');
         });
 
         it("a keeper denies a request on the enterprise's Need at its door: it leaves the page at once", async () => {
@@ -597,7 +597,7 @@ for (const theme of ['light', 'dark'] as const) {
 
 /**
  * A deal's alert opens its listing with the deal's id (push-notice-check.ts noticeRoute). The pushes for a deal that is over
- * (engine/escrow.ts: ❌ Request Declined, 🚫 Deal Cancelled, 🎉 Deal Completed!, ⚖️ Escrow Dispute Resolved as a refund or
+ * (engine/escrow.ts: ❌ Request Declined, 🚫 Deal Cancelled, 🎉 Deal Completed!, ⚖️ Dispute Resolved as a refund or
  * a release) land on the listing as it stands for the member now, with what they may do on it, and one line on what
  * became of that deal; never a page with the deal over and no way to take the listing up again (review on #2588).
  */
@@ -624,13 +624,13 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
             takeUp: '🤝 Accept Offer', said: 'That deal is done.',
         },
         {
-            push: '⚖️ Escrow Dispute Resolved, refunded: a borrower on a lendable Offer',
+            push: '⚖️ Dispute Resolved, refunded: a borrower on a lendable Offer',
             post: { title: 'Ladder', lendable: 1, repeatable: 0, price_c: 500 },
             tx: { id: 'tx-x', status: 'cancelled', amount_c: 500 },
             takeUp: '📦 Ask to borrow', said: 'That deal was cancelled.',
         },
         {
-            push: '⚖️ Escrow Dispute Resolved, released: a helper on a repeatable Need',
+            push: '⚖️ Dispute Resolved, released: a helper on a repeatable Need',
             post: { type: 'need', title: 'Weekly weeding', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 2000, repeatable: 1 },
             tx: { id: 'tx-y', status: 'completed', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, amount_c: 2000, completedAt: '2026-10-27T10:00:00.000Z' },
             takeUp: '✋ I can do this', said: 'That deal is done.',

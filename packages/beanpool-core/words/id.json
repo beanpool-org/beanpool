@@ -752,7 +752,7 @@
   "Taken up by someone else for now.": "Sedang diambil orang lain.",
   "You've had this before · done {date}": "Anda pernah mendapatkannya · selesai {date}",
   "⭐ Review": "⭐ Ulasan",
-  "Transferring {n} B to {name}": "Mentransfer {n} B ke {name}",
+  "Transferring {amount} to {name}": "Mentransfer {amount} ke {name}",
   "That deal is done.": "Kesepakatan itu sudah selesai.",
   "That request was declined.": "Permintaan itu ditolak.",
   "That deal was cancelled.": "Kesepakatan itu dibatalkan.",
@@ -3793,5 +3793,9 @@
   "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
     "other": "**Anggota terkonfirmasi** mendapat batas kredit {amount} Kacang."
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Transaksi Anda bersifat pribadi. Orang yang memberi kredit di sini (pemilik, admin, dan penjamin) dapat melihat saldo dan batas kredit Anda, dan setiap kali dilihat akan dicatat."
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Transaksi Anda bersifat pribadi. Orang yang memberi kredit di sini (pemilik, admin, dan penjamin) dapat melihat saldo dan batas kredit Anda, dan setiap kali dilihat akan dicatat.",
+  "This one is free. No Beans move.": "Ini gratis. Tidak ada Kacang yang berpindah.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
+  }
 }

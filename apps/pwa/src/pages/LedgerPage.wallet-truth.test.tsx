@@ -80,7 +80,7 @@ async function fillSend() {
     fireEvent.click(await screen.findByRole('button', { name: /Send Beans/ }));
     fireEvent.click(screen.getByRole('button', { name: /Select recipient/ }));
     fireEvent.click(await screen.findByText('Dana'));
-    fireEvent.change(screen.getByPlaceholderText('Amount (B)'), { target: { value: '20' } });
+    fireEvent.change(screen.getByPlaceholderText('Amount in Beans'), { target: { value: '20' } });
 }
 const confirm = async () => { await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); }); };
 /** Lets the reads after an action land. */
@@ -91,11 +91,11 @@ describe('the Wallet after Send: every case of the send\'s answer and the reads 
     // [the send, the balance read after it, the transactions read after it] → what the member reads.
     // `figure`: the balance on screen; `stale`: "Couldn't update your balance." beside it (the figure is the one from before).
     const cases: Array<{ send: 'taken' | 'refused'; balance: Outcome; list: Outcome; want: { sent: boolean; error: string | null; listFailed: boolean; newRow: boolean; figure: string; stale: boolean } }> = [
-        { send: 'taken', balance: 'ok', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true, figure: '+80B', stale: false } },
-        { send: 'taken', balance: 'fails', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true, figure: '+100B', stale: true } },
-        { send: 'taken', balance: 'ok', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false, figure: '+80B', stale: false } },
-        { send: 'taken', balance: 'fails', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false, figure: '+100B', stale: true } },
-        { send: 'refused', balance: 'ok', list: 'ok', want: { sent: false, error: REFUSAL, listFailed: false, newRow: false, figure: '+100B', stale: false } },
+        { send: 'taken', balance: 'ok', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true, figure: '+80', stale: false } },
+        { send: 'taken', balance: 'fails', list: 'ok', want: { sent: true, error: null, listFailed: false, newRow: true, figure: '+100', stale: true } },
+        { send: 'taken', balance: 'ok', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false, figure: '+80', stale: false } },
+        { send: 'taken', balance: 'fails', list: 'fails', want: { sent: true, error: null, listFailed: true, newRow: false, figure: '+100', stale: true } },
+        { send: 'refused', balance: 'ok', list: 'ok', want: { sent: false, error: REFUSAL, listFailed: false, newRow: false, figure: '+100', stale: false } },
     ];
     for (const c of cases) {
         it(`send ${c.send}, balance re-read ${c.balance}, transactions re-read ${c.list}`, async () => {
@@ -148,11 +148,11 @@ describe('the Wallet after Send: every case of the send\'s answer and the reads 
         await confirm();
         await settle();
         const stale = await screen.findByTestId('ledger-balance-stale');
-        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+100B');
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+100');
         vi.mocked(getBalance).mockResolvedValue(balanceOf(8000));
         await act(async () => { fireEvent.click(within(stale).getByRole('button', { name: 'Try again' })); });
         await settle();
-        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+80B');
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+80');
         expect(screen.queryByTestId('ledger-balance-stale')).toBeNull();
     });
 
@@ -263,8 +263,8 @@ describe('no balance read is never 0 Beans (owed web walk, 25 Dec 2026, Also see
     const NEEDS_TRADE = '🔒 Send Beans (needs 1 completed trade)';
     const cases: Array<{ name: string; read: 'fails' | number; earned: number; figure: string; send: RegExp; unreadCard: boolean }> = [
         { name: 'offline at open: a dash, Send waits with no reason', read: 'fails', earned: 200, figure: '—', send: /^Send Beans$/, unreadCard: true },
-        { name: 'read: 9.85 held and a trade done', read: 985, earned: 200, figure: '+9.85B', send: /Send Beans/, unreadCard: false },
-        { name: 'read: nothing held, no trade yet (the lock is true)', read: 0, earned: 0, figure: '+0B', send: /needs 1 completed trade/, unreadCard: false },
+        { name: 'read: 9.85 held and a trade done', read: 985, earned: 200, figure: '+9.85', send: /Send Beans/, unreadCard: false },
+        { name: 'read: nothing held, no trade yet (the lock is true)', read: 0, earned: 0, figure: '+0', send: /needs 1 completed trade/, unreadCard: false },
     ];
     for (const c of cases) {
         it(c.name, async () => {
@@ -327,7 +327,7 @@ describe('an unread standing is never 0 and never a level (re-walk of 26 Dec 202
     ];
     const TILES: Array<[string, string, string, string]> = [
         ['the Credit line tile', 'ledger-tile-credit-line', '—', '3.83'],
-        ['its hours', 'ledger-tile-hours', '≈ — hrs capacity', '≈ 0.2 hrs capacity'],
+        ['its hours', 'ledger-tile-hours', '≈ — hrs capacity', '≈ 0.1 hrs capacity'],
         ['the Commons Pool tile', 'ledger-tile-commons', '—', '0.16'],
     ];
     // The whole page, less the two places that list every level by name as a catalogue (the shelf and the level it inspects),
@@ -402,4 +402,22 @@ describe('How Beans work at the Wallet\'s foot (DESIGN-money-words §2.5)', () =
         expect(screen.queryByTestId('how-beans-held')).toBeNull();
         expect(screen.getByTestId('how-beans-offer')).toBeInTheDocument();
     });
+});
+
+describe('the hours under the credit line are worked from the credit line, never the balance (sweep W17, 23 Dec 2026)', () => {
+    // At 40 Beans an hour. [the balance, the floor the node sends] → the line under the Credit line tile.
+    const cases: Array<[number, number, string]> = [
+        [0, -2500, '≈ 0.6 hrs capacity'],
+        [-2000, -2500, '≈ 0.6 hrs capacity'],
+        [99900, -2500, '≈ 0.6 hrs capacity'],
+        [99900, 0, '≈ 0.0 hrs capacity'],
+        [0, -50000, '≈ 12.5 hrs capacity'],
+    ];
+    for (const [balance_c, floor_c, want] of cases) {
+        it(`balance ${balance_c}, floor ${floor_c}: ${want}`, async () => {
+            vi.mocked(getBalance).mockResolvedValue({ ...balanceOf(balance_c), floor_c });
+            await openWallet();
+            await waitFor(() => expect(screen.getByTestId('ledger-tile-hours')).toHaveTextContent(want));
+        });
+    }
 });

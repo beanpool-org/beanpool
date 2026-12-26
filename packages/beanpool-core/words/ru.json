@@ -863,7 +863,7 @@
   "Taken up by someone else for now.": "Сейчас это взял кто-то другой.",
   "You've had this before · done {date}": "У вас это уже было · завершено {date}",
   "⭐ Review": "⭐ Отзыв",
-  "Transferring {n} B to {name}": "Перевод {n} B для {name}",
+  "Transferring {amount} to {name}": "Перевод {amount} для {name}",
   "That deal is done.": "Эта сделка завершена.",
   "That request was declined.": "Этот запрос отклонён.",
   "That deal was cancelled.": "Эта сделка отменена.",
@@ -4348,5 +4348,12 @@
     "many": "**Подтверждённые участники** получают кредитную линию {amount} бобов.",
     "other": "**Подтверждённые участники** получают кредитную линию {amount} бобов."
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Ваши сделки не видны другим. Те, кто даёт здесь кредит (владельцы, администраторы и поручители), могут видеть ваш баланс и вашу кредитную линию, и каждый просмотр записывается."
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Ваши сделки не видны другим. Те, кто даёт здесь кредит (владельцы, администраторы и поручители), могут видеть ваш баланс и вашу кредитную линию, и каждый просмотр записывается.",
+  "This one is free. No Beans move.": "Это бесплатно. Бобы не переводятся.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Вы платите {n} боб. Он будет удержан в сделке, пока вы не скажете, что работа сделана. Затем {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "few": "Вы платите {n} боба. Они будут удержаны в сделке, пока вы не скажете, что работа сделана. Затем {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "many": "Вы платите {n} бобов. Они будут удержаны в сделке, пока вы не скажете, что работа сделана. Затем {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "other": "Вы платите {n} боба. Они будут удержаны в сделке, пока вы не скажете, что работа сделана. Затем {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты."
+  }
 }

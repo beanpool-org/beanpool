@@ -46,6 +46,7 @@ import {
     approvePostRequest as approvePostRequestEngine,
     cancelPostTransaction as cancelPostTransactionEngine,
     completePostTransaction as completePostTransactionEngine,
+    resolveEscrowDispute as resolveEscrowDisputeEngine,
 } from './engine/escrow.js';
 import { assertCanSpend } from './engine/credit-unlock.js';
 import { runLedgerAudit } from './engine/audit.js';
@@ -425,7 +426,7 @@ async function main() {
     }
 
     // ─────────────────────────────────────────────────────────────────────────────
-    // Part 7: the words of a refused move (DESIGN-money-words-2612-fable.md §2.1, slice MW3)
+    // Part 7: the words of a refused move (DESIGN-money-words-2612-fable.md §2.1, slices MW3 and MW3b)
     // ─────────────────────────────────────────────────────────────────────────────
     console.log('\n── Part 7: a refused move says what did not happen, in the money words ──');
     {
@@ -469,6 +470,42 @@ async function main() {
                 door: 'cancelling', says: "The Beans held in trust couldn't be sent back to the buyer.",
                 refuse: buyer => outTo(buyer),
                 set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'A lamp', 1000).id, buyer); return cb => cancelPostTransactionEngine(cb, d.id, seller); },
+            },
+            // A dispute's rulings (slice MW3b): what the admin who settles it reads when the ledger refuses one.
+            {
+                door: 'settling a dispute for the seller', says: "The Beans held in trust couldn't be released to the seller.",
+                refuse: (_buyer, seller) => outTo(seller),
+                set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'A gate', 1000).id, buyer); return cb => resolveEscrowDisputeEngine(cb, d.id, 'release_to_seller', 'owner:password'); },
+            },
+            {
+                door: 'settling a dispute for the buyer', says: "The Beans held in trust couldn't be sent back to the buyer.",
+                refuse: buyer => outTo(buyer),
+                set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'A fence', 1000).id, buyer); return cb => resolveEscrowDisputeEngine(cb, d.id, 'refund_to_buyer', 'owner:password'); },
+            },
+            {
+                door: "splitting a dispute, the buyer's half refused", says: "The buyer's half of the Beans couldn't be sent back.",
+                refuse: buyer => outTo(buyer),
+                set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'A shed', 1000).id, buyer); return cb => resolveEscrowDisputeEngine(cb, d.id, 'split', 'owner:password'); },
+            },
+            {
+                door: "splitting a dispute, the seller's half refused after the buyer's went", says: "The seller's half of the Beans couldn't be released.",
+                refuse: (_buyer, seller) => outTo(seller),
+                set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'A path', 1000).id, buyer); return cb => resolveEscrowDisputeEngine(cb, d.id, 'split', 'owner:password'); },
+            },
+            {
+                // The route answers 404 for it by the words "not found" (routes/admin.ts).
+                door: 'settling a dispute on a deal that is over', says: 'Deal not found, or it is no longer under way',
+                refuse: () => () => false,
+                set: (buyer, seller) => {
+                    const d = acceptPost(offerOf(seller, 'A pond', 1000).id, buyer);
+                    cancelPostTransaction(d.id, buyer);
+                    return cb => resolveEscrowDisputeEngine(cb, d.id, 'split', 'owner:password');
+                },
+            },
+            {
+                door: 'a ruling with nobody behind it', says: 'Missing admin authSigner for the dispute',
+                refuse: () => () => false,
+                set: (buyer, seller) => { const d = acceptPost(offerOf(seller, 'A wall', 1000).id, buyer); return cb => resolveEscrowDisputeEngine(cb, d.id, 'split', ''); },
             },
         ];
         const rows = () => JSON.stringify([

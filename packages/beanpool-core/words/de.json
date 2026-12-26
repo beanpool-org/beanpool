@@ -789,7 +789,7 @@
   "Taken up by someone else for now.": "Gerade von jemand anderem übernommen.",
   "You've had this before · done {date}": "Das hattest du schon einmal · abgeschlossen am {date}",
   "⭐ Review": "⭐ Bewerten",
-  "Transferring {n} B to {name}": "Übertrage {n} B an {name}",
+  "Transferring {amount} to {name}": "Übertrage {amount} an {name}",
   "That deal is done.": "Dieses Geschäft ist abgeschlossen.",
   "That request was declined.": "Diese Anfrage wurde abgelehnt.",
   "That deal was cancelled.": "Dieses Geschäft wurde abgesagt.",
@@ -3978,5 +3978,10 @@
     "one": "**Bestätigte Mitglieder** bekommen einen Kreditrahmen von {amount} Bohne.",
     "other": "**Bestätigte Mitglieder** bekommen einen Kreditrahmen von {amount} Bohnen."
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Deine Handel sind privat. Wer hier Kredit gibt (die Eigentümer, Admins und Bürgen), kann deinen Kontostand und deinen Kreditrahmen sehen, und jeder Einblick wird protokolliert."
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Deine Handel sind privat. Wer hier Kredit gibt (die Eigentümer, Admins und Bürgen), kann deinen Kontostand und deinen Kreditrahmen sehen, und jeder Einblick wird protokolliert.",
+  "This one is free. No Beans move.": "Das ist kostenlos. Es werden keine Bohnen übertragen.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
+    "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
+  }
 }

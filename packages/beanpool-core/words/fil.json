@@ -789,7 +789,7 @@
   "Taken up by someone else for now.": "May ibang kumuha nito sa ngayon.",
   "You've had this before · done {date}": "Nakuha mo na ito dati · natapos noong {date}",
   "⭐ Review": "⭐ Review",
-  "Transferring {n} B to {name}": "Inililipat ang {n} B kay {name}",
+  "Transferring {amount} to {name}": "Inililipat ang {amount} kay {name}",
   "That deal is done.": "Tapos na ang kasunduang iyon.",
   "That request was declined.": "Tinanggihan ang kahilingang iyon.",
   "That deal was cancelled.": "Kinansela ang kasunduang iyon.",
@@ -3978,5 +3978,10 @@
     "one": "**Ang mga kumpirmadong miyembro** ay may credit line na {amount} Munggo.",
     "other": "**Ang mga kumpirmadong miyembro** ay may credit line na {amount} Munggo."
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Pribado ang iyong mga palitan. Makikita ng mga nagbibigay ng credit dito (ang mga owner, admin at voucher) ang iyong balanse at credit line, at itinatala ang bawat pagtingin."
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Pribado ang iyong mga palitan. Makikita ng mga nagbibigay ng credit dito (ang mga owner, admin at voucher) ang iyong balanse at credit line, at itinatala ang bawat pagtingin.",
+  "This one is free. No Beans move.": "Libre ito. Walang Munggong lilipat.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Magbabayad ka ng {n} Munggo. Hawak ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun.",
+    "other": "Magbabayad ka ng {n} Munggo. Hawak ang mga ito sa tiwala hanggang sabihin mong tapos na ang trabaho. Pagkatapos, matatanggap ni {name} ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun."
+  }
 }

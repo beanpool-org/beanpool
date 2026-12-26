@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: ഒരു ഇടപാട്, ഘട്ടം ഘട്ടമായി
 summary: ചോദിക്കുന്നത് മുതൽ പണം ലഭിക്കുന്നത് വരെ, ഓഫറുകൾക്കും ആവശ്യങ്ങൾക്കും, അവലോകനം നൽകുന്നതും.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## ആശയം

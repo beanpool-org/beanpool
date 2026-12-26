@@ -105,7 +105,7 @@ describe('Send opened by Learn\'s Thank (K8)', () => {
     };
     const settle = async () => { for (let i = 0; i < 4; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
     const memo = () => screen.queryByPlaceholderText('Memo (optional)') as HTMLInputElement | null;
-    const amount = () => screen.queryByPlaceholderText('Amount (B)') as HTMLInputElement | null;
+    const amount = () => screen.queryByPlaceholderText('Amount in Beans') as HTMLInputElement | null;
     const locked = () => screen.queryByTestId('send-beans-locked');
     const formOpen = () => screen.queryByRole('button', { name: '✕ Cancel' }) !== null;
 

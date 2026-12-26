@@ -752,7 +752,7 @@
   "Taken up by someone else for now.": "今は他の人が受けています。",
   "You've had this before · done {date}": "以前にも利用しました · {date}に完了",
   "⭐ Review": "⭐ 評価",
-  "Transferring {n} B to {name}": "{name}へ{n} Bを送金中",
+  "Transferring {amount} to {name}": "{name}へ{amount}を送金中",
   "That deal is done.": "その取引は完了しました。",
   "That request was declined.": "その申請は断られました。",
   "That deal was cancelled.": "その取引は中止されました。",
@@ -3793,5 +3793,9 @@
   "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
     "other": "**確認済みメンバー**には{amount}豆の信用枠があります。"
   },
-  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "あなたの取引は非公開です。ここでクレジットを与える人（オーナー、管理者、保証人）は、あなたの残高とクレジット枠を見ることができ、閲覧のたびに記録されます。"
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "あなたの取引は非公開です。ここでクレジットを与える人（オーナー、管理者、保証人）は、あなたの残高とクレジット枠を見ることができ、閲覧のたびに記録されます。",
+  "This one is free. No Beans move.": "これは無料です。豆は動きません。",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
+  }
 }

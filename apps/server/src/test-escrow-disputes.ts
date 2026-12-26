@@ -173,7 +173,7 @@ async function main() {
     const disputeWithChat = getEscrowDispute(tx1.id);
     assert(Boolean(disputeWithChat), 'getEscrowDispute returns dispute by ID');
     assert(disputeWithChat?.chatContext?.length === 3, 'Dispute chatContext contains 3 messages (system + 2 member)');
-    assert(disputeWithChat?.chatContext[0].content === '100 Beans placed in escrow.', 'First message is ESCROW_FUNDED system message');
+    assert(disputeWithChat?.chatContext[0].content === '100 Beans held in trust.', 'First message is ESCROW_FUNDED system message');
     assert(disputeWithChat?.chatContext[1].content === 'Where is the firewood?', 'Second chat message matches');
     assert(disputeWithChat?.chatContext[2].content === 'Left it by the fence yesterday', 'Third chat message matches');
 
@@ -354,14 +354,14 @@ async function main() {
     // Cannot re-resolve already completed dispute
     throws(
         () => resolveEscrowDispute(tx1.id, 'refund_to_buyer', 'admin_pubkey_operator_1'),
-        /not in pending/i,
+        /^Deal not found, or it is no longer under way$/,
         'Cannot re-resolve completed dispute'
     );
 
     // Cannot re-resolve already cancelled dispute
     throws(
         () => resolveEscrowDispute(tx2.id, 'release_to_seller', 'admin_pubkey_operator_1'),
-        /not in pending/i,
+        /^Deal not found, or it is no longer under way$/,
         'Cannot re-resolve cancelled dispute'
     );
 
@@ -546,6 +546,14 @@ async function main() {
         assert(pwResolveData.authSigner === 'owner:password', 'Resolution attributed to owner:password under password auth');
         const dbRow5 = db.prepare('SELECT * FROM marketplace_transactions WHERE id = ?').get(tx5.id) as any;
         assert(dbRow5.dispute_resolved_by === 'owner:password', 'DB dispute_resolved_by recorded owner:password');
+        // Settled already: 404, which the route reads out of the sentence's "not found" (routes/admin.ts).
+        const again = await fetch(`${baseUrl}/api/local/admin/disputes/${tx5.id}/resolve`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json', 'x-admin-password': 'test-admin-secret-password' },
+            body: JSON.stringify({ action: 'refund_to_buyer' }),
+        });
+        const againData = await again.json();
+        assert(again.status === 404 && againData.error === 'Deal not found, or it is no longer under way', `a deal settled already is a 404 in plain words (${again.status} ${againData.error})`);
 
         // G. Tab counts come from the server and agree whichever tab is asked for.
         //    One held deal and one ordinary finished deal (never disputed) are added first.

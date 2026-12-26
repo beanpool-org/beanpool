@@ -31,6 +31,9 @@ function dealStatusWords(status: string): string {
     return DEAL_STATUS_WORDS[status] ? t(DEAL_STATUS_WORDS[status]) : String(status ?? '').toUpperCase();
 }
 
+/** A deal that ended with no Beans going anywhere: what it held, if anything, went back to the payer. */
+const movedNothing = (status: string) => status === 'cancelled' || status === 'rejected';
+
 /** The day a deal began, as core writes dates ("3 Oct 2026"), in the member's language; nothing for a date it can't read. */
 function dealDate(iso: string | null | undefined): string {
     const d = iso ? new Date(iso) : null;
@@ -615,11 +618,12 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                             <Text style={styles.dateText}>
                                 {dealDate(item.createdAt)}
                             </Text>
-                            {/* What the deal holds, whole hundredths, as formatHundredths writes it ("—" for no figure). */}
+                            {/* What the deal holds, whole hundredths, as formatHundredths writes it ("—" for no figure). A cancelled or
+                                turned-down deal moved nothing: no sign and no loss colour (W19). */}
                             {showsBeans && (
                             <View testID={`deal-amount-${item.id}`} style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', flexShrink: 0 }}>
-                                <Text style={[styles.creditAmount, { color: isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} numberOfLines={1}>
-                                    {isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}
+                                <Text style={[styles.creditAmount, { color: movedNothing(item.status) ? colors.text.muted : isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} numberOfLines={1}>
+                                    {movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}
                                 </Text>
                                 <Image source={require('../assets/images/bean.png')} style={styles.beanIcon} />
                             </View>

@@ -65,7 +65,7 @@ describe('preview mode asks the node for its info and nothing else, and writes n
             const onNearYou = vi.fn();
             const onGuide = vi.fn();
             render(<LedgerPage identity={identity} isMember={identity !== null} preview onNearYou={onNearYou} onGuide={onGuide} />);
-            expect(screen.getByTestId('ledger-balance')).toHaveTextContent(`+${formatHundredths(S.balance * 100)}B`);
+            expect(screen.getByTestId('ledger-balance')).toHaveTextContent(`+${formatHundredths(S.balance * 100)}`);
             expect(screen.getByText(LOCAL_COMMUNITY_STRIP.header)).toBeInTheDocument();
             expect(screen.queryByText('RealMember')).toBeNull();
 
@@ -99,7 +99,7 @@ describe('preview mode asks the node for its info and nothing else, and writes n
             fireEvent.click(await screen.findByTestId('local-community-near-you'));
             expect(onNearYou).toHaveBeenCalled();
             // No send form, no member picker: the member's own Send never opens here.
-            expect(screen.queryByPlaceholderText('Amount (B)')).toBeNull();
+            expect(screen.queryByPlaceholderText('Amount in Beans')).toBeNull();
             expect(screen.queryByText('Select recipient...')).toBeNull();
             // The explainers stay live: the Commons pool opens its modal with the sample's pool.
             fireEvent.click(screen.getByRole('button', { name: /Commons Pool/ }));
@@ -295,7 +295,7 @@ describe('the Ledger in preview is the member\'s real screen, drawn from Example
         expect(screen.getByTestId('sample-header')).toHaveTextContent(`${S.name} · ${S.member}`);
         expect(screen.getByRole('heading', { name: S.member })).toBeInTheDocument();
         expect(screen.getAllByText(tier.name).length).toBeGreaterThanOrEqual(2);
-        expect(screen.getByTestId('ledger-balance')).toHaveTextContent(`+${formatHundredths(S.balance * 100)}B`);
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent(`+${formatHundredths(S.balance * 100)}`);
         // The credit card, as a member's (slice R1): 0 balanced, the monthly fee's start at +200, one button.
         expect(screen.getByText('balanced')).toBeInTheDocument();
         expect(screen.getByText('monthly fee starts')).toBeInTheDocument();

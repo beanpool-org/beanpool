@@ -19,7 +19,7 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).__DEV__ = false;
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
-// What each alert said, and the last one's buttons (a test presses one: "Yes, Cancel").
+// What each alert said, and the last one's buttons (a test presses one: "Cancel deal").
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
 const events = vi.hoisted(() => ({ listeners: new Map<string, Set<(...args: unknown[]) => void>>() }));
 vi.mock('react-native', () => {
@@ -301,7 +301,7 @@ for (const theme of ['light', 'dark'] as const) {
                 : base(name, args));
             const asked = sync.asked;
             await press(row('tx-a')!, 'Cancel deal');
-            const yes = alerts.buttons.find(b => b.text === 'Yes, Cancel');
+            const yes = alerts.buttons.find(b => b.text === 'Cancel deal');
             expect(yes).toBeTruthy();
             await act(async () => { await yes!.onPress?.(); });
             await settle(4);

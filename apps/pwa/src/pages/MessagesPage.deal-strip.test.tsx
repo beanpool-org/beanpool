@@ -144,7 +144,7 @@ describe('Chat deal strip: the payer', () => {
         await openChat();
         const card = within(await strip()).getByRole('group', { name: 'Bread tx-old' });
         fireEvent.click(within(card).getByRole('button', { name: 'Cancel deal' }));
-        expect(said[0]).toBe('Cancel this hold and refund the credits?');
+        expect(said[0]).toBe('Cancel this deal? The Beans held in trust go back to you.');
         await waitFor(() => expect(cancelMarketplaceTransaction).toHaveBeenCalledTimes(1));
         expect(cancelMarketplaceTransaction).toHaveBeenCalledWith('tx-old', 'my-pubkey');
         expect(completeMarketplaceTransaction).not.toHaveBeenCalled();

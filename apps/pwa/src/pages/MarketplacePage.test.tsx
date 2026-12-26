@@ -1488,7 +1488,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             await open(listing({ title: 'Lawn mower', price_c: 4500 }), []);
             fireEvent.click(await screen.findByRole('button', { name: /Accept Offer/ }));
             expect(await screen.findByText('Accept this Offer?')).toBeInTheDocument();
-            expect(screen.getByText(/By proceeding, you commit 45 B/)).toBeInTheDocument();
+            expect(screen.getByText(/You pay 45 Beans\. They are held in trust until you say the job is done\./)).toBeInTheDocument();
             expect(screen.queryByText(/I can do this|You'd do it for/)).not.toBeInTheDocument();
         });
 

@@ -488,7 +488,7 @@ describe("a listing's page in the pseudo-locale: every word on it came through t
 
     it('a deal held in trust: the one paid', async () => {
         await open(MINE_HELD, 'xx', { first: (sql) => (sql.includes('marketplace_transactions') ? MINE_HELD_TX : null) }, 'tx-mine');
-        expect(host.textContent).toContain(pseudoLocalise('Note: If this post is still visible here, you have not yet received your credits.'));
+        expect(host.textContent).toContain(pseudoLocalise('If this post still shows here, you have not had your Beans yet.'));
         expect(bypassing()).toEqual([]);
     });
 

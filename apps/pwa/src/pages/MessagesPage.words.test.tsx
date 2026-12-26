@@ -186,7 +186,7 @@ describe('Talk on the web in the pseudo-locale', () => {
         fireEvent.click(screen.getByRole('button', { name: xx('Block user') }));
         expect(said).toEqual([
             xx('Release {n} Beans to the provider? This action is final.').replace('{n}', '3'),
-            xx('Cancel this hold and refund the credits?'),
+            xx('Cancel this deal? The Beans held in trust go back to you.'),
             xx('Block {name}?\n\nThis will hide their messages and posts, and notify moderation.').replace('{name}', 'Bob'),
         ]);
 

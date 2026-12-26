@@ -101,3 +101,23 @@ Before translating, check your language's existing catalog `_meta.glossary` in:
     - Standard 2-space indented JSON.
     - UTF-8 encoding.
     - Do not escape non-ASCII Unicode characters (write `á`, `ñ`, `д`, `中` directly, not `\uXXXX`).
+
+---
+
+## 5. Money words (English and every language)
+
+Marty, 27 Dec 2026 (DESIGN-money-words-2612-fable.md §2.2). `money-words.test.mjs` holds the English to it; core's
+`money-words.ts` has the sentences.
+
+1. In a sentence, button, label or notice an amount is a number and the word: "15 Beans", "1 Bean", "14.78 Beans", "1,500 Beans".
+2. A balance carries its sign: "+120 Beans", "−50 Beans", "0 Beans". Zero never has a sign. The minus is the true minus.
+3. A row of Beans moving: "+10 Beans" in, "−10 Beans" out.
+4. When a word says the direction there is no sign: "120 in", "Ollie gets 14.78 Beans", "You pay 15 Beans".
+5. On a small card or tile the word follows the number in small type.
+6. A bare number only inside a card whose title or first line already says Beans; never on a Market card or in a notice.
+7. A rate: "20 Beans an hour". Never "/hr" or "B/h".
+8. A price of nothing: "Free". Never "0 Beans".
+9. A field: the label says "Price in Beans" or "Amount in Beans"; the empty field shows "0".
+10. A fee's rate is never typed into a sentence: "{rate}" comes from the number the node uses.
+11. The bean picture is decoration: never the unit on its own, and a screen reader skips it.
+12. Never in any sentence: B, Ʀ, the bean emoji, "credits".

@@ -256,9 +256,9 @@ const sent = () => net.calls.filter((c) => c === 'db.insertMessage').length;
 const callsOf = (name: string) => net.calls.filter((c) => c === `db.${name}`).length;
 // By the label's own value: jsdom's selectors miss a label holding an emoji ("React with 👍").
 const button = (label: string) => Array.from(host.querySelectorAll<HTMLElement>('button[aria-label]')).find((b) => b.getAttribute('aria-label') === label) ?? null;
-/** Taps a line's bubble (the unlabelled button holding its words), as a member would to see what it offers. */
+/** Taps a line's bubble (the button that reads as its words: my own carries a label with them), as a member would to see what it offers. */
 async function tapLine(words: string): Promise<void> {
-    const bubble = Array.from(host.querySelectorAll<HTMLElement>('button:not([aria-label])')).find((b) => b.textContent?.includes(words));
+    const bubble = Array.from(host.querySelectorAll<HTMLElement>('button')).find((b) => (b.getAttribute('aria-label') ?? b.textContent ?? '').includes(words));
     expect(bubble, `a bubble reading "${words}"`).toBeTruthy();
     await act(async () => { bubble!.click(); });
     await settle(2);

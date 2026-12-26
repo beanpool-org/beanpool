@@ -348,10 +348,16 @@ describe('CSS for the web app and the manager', () => {
         const { bp } = brandTailwindColours();
         expect(bp['cta-fill']).toBe('var(--bp-cta-fill)');
         expect(bp['chip-warn-tint']).toBe('var(--bp-chip-warn-tint)');
-        const phoneOnly = brandColourLeaves().filter(({ path }) => PHONE_ONLY_ROLES.includes(path.split('.')[0]));
-        expect(phoneOnly.map((l) => l.path)).toEqual(['bubble.tint', 'bubble.ink', 'bubble.meta', 'bubble.read']);
-        expect(Object.keys(bp).length).toBe(brandColourLeaves().length - phoneOnly.length);
-        expect(Object.keys(bp).filter((n) => n.startsWith('bubble'))).toEqual([]);
+        expect(PHONE_ONLY_ROLES).toEqual([]);
+        expect(Object.keys(bp).length).toBe(brandColourLeaves().length);
+        // The web's own bubble is the phone's since chat slice CH1: all four of its roles have a name and a variable.
+        expect(Object.keys(bp).filter((n) => n.startsWith('bubble'))).toEqual(['bubble-tint', 'bubble-ink', 'bubble-meta', 'bubble-read']);
+        for (const set of BRAND_SETS) {
+            const bubble = brandColours(set).bubble;
+            const vars = brandCssVariableMap(set);
+            expect([vars['--bp-bubble-tint'], vars['--bp-bubble-ink'], vars['--bp-bubble-meta'], vars['--bp-bubble-read']], set)
+                .toEqual([bubble.tint, bubble.ink, bubble.meta, bubble.read]);
+        }
     });
 
     it('the web app and the manager never name a phone-only role (no variable is written, so the class would draw nothing)', () => {
@@ -368,10 +374,9 @@ describe('CSS for the web app and the manager', () => {
         // bubble is the plain class `bp-bubble-mine`, which is not a colour role.
         const naming = (path: string) => sources.filter((text) => text.includes(`bp-${path.split('.').join('-')}`)).length;
         const phoneOnly = brandColourLeaves().filter(({ path }) => PHONE_ONLY_ROLES.includes(path.split('.')[0]));
-        expect(phoneOnly.length).toBeGreaterThan(0);
         for (const { path } of phoneOnly) expect(naming(path), path).toBe(0);
-        // Can fail: the web does name cta.fill.
-        expect(naming('cta.fill')).toBeGreaterThan(0);
+        // The web names what it draws: cta.fill, and each of the bubble's four since chat slice CH1.
+        for (const path of ['cta.fill', 'bubble.tint', 'bubble.ink', 'bubble.meta', 'bubble.read']) expect(naming(path), path).toBeGreaterThan(0);
     });
 
     it("brandCssVariableMap('night') is Dark's: the accent family in blue and grey, every other role Classic dark's", () => {
@@ -379,9 +384,10 @@ describe('CSS for the web app and the manager', () => {
         const night = brandCssVariableMap('night');
         expect(Object.keys(night)).toEqual(Object.keys(dark));
         const differ = Object.keys(night).filter((name) => night[name] !== dark[name]).sort();
-        // The 19 themed leaves less the four phone-only bubble ones.
+        // The 19 themed leaves.
         expect(differ).toEqual([
-            '--bp-accent-fill', '--bp-accent-hover', '--bp-accent-on', '--bp-card-sage-ink', '--bp-card-sage-tint',
+            '--bp-accent-fill', '--bp-accent-hover', '--bp-accent-on', '--bp-bubble-ink', '--bp-bubble-meta', '--bp-bubble-read',
+            '--bp-bubble-tint', '--bp-card-sage-ink', '--bp-card-sage-tint',
             '--bp-chip-accent-border', '--bp-chip-accent-ink', '--bp-chip-accent-tint', '--bp-chip-quiet-ink', '--bp-chip-quiet-tint',
             '--bp-ink-accent', '--bp-sage-fill', '--bp-sage-hover', '--bp-tile-general-ink', '--bp-tile-general-tint',
         ]);
@@ -550,14 +556,15 @@ describe('the roles the looks and chat designs add (DESIGN-looks-colour-roles §
         expect(blue('#a5f3fc')).toBe(false);
     });
 
-    it('the web and the manager get names for the poll, the trust levels and ink.poll; the greys and the bubble wait for their slices', () => {
+    it('the web and the manager get names for the poll, the trust levels, ink.poll and the bubble; the greys wait for their slice', () => {
         const names = Object.keys(brandTailwindColours().bp);
         expect(names.filter((n) => n.startsWith('poll-') || n.startsWith('tier-') || n === 'ink-poll')).toEqual([
             'poll-fill', 'poll-hover', 'poll-on',
             'tier-resident-tint', 'tier-resident-ink', 'tier-resident-border', 'tier-steward-tint', 'tier-steward-ink', 'tier-steward-border',
             'tier-elder-tint', 'tier-elder-ink', 'tier-elder-border', 'ink-poll',
         ]);
-        expect(names.filter((n) => n.startsWith('text-') || n.startsWith('edge-') || n.startsWith('bubble-'))).toEqual([]);
+        expect(names.filter((n) => n.startsWith('text-') || n.startsWith('edge-'))).toEqual([]);
+        expect(names.filter((n) => n.startsWith('bubble-'))).toEqual(['bubble-tint', 'bubble-ink', 'bubble-meta', 'bubble-read']);
         expect(brandCssVariableMap('dark')['--bp-tier-elder-ink']).toBe('#fde68a');
     });
 });
@@ -954,7 +961,8 @@ describe("every colour is main's, but for the ones listed (snapshots of main 651
     });
 
     it("the CSS variables and Tailwind names the web and the manager build from: main's, the same way", () => {
-        const added = ADDED_IN_S0.filter((path) => !PHONE_ONLY_ROLES.includes(path.split('.')[0]));
+        // Neither snapshot holds a variable for the bubble: the web first got one in chat slice CH1.
+        const added = [...ADDED_IN_T0, ...ADDED_IN_S0];
         const variable = (path: string) => `--bp-${path.split('.').join('-')}`;
         const was = { light: MAIN.brandCssVariableMap.light, dark: MAIN.brandCssVariableMap.dark, night: MAIN_S0.brandCssVariableMap.night };
         for (const set of BRAND_SETS) expect(changesSince(Object.entries(brandCssVariableMap(set)), Object.entries(was[set]), set, added, variable), set).toEqual([]);

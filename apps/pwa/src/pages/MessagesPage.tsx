@@ -84,6 +84,7 @@ import { isMuted, groupHeaderDetail, chatMuteFromAnswer } from '../lib/chat-mute
 import { EventChat } from '../components/EventChat';
 import { notifyConversationRead } from '../lib/conversation-read';
 import { FoldedChatText } from '../components/FoldedChatText';
+import { ChatTick } from '../components/ChatTick';
 import { CopyMessageButton } from '../components/CopyMessageButton';
 import { copyableChatText } from '../lib/copy-chat-text';
 import { CreateGroupModal } from '../components/CreateGroupModal';
@@ -2119,19 +2120,18 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
      * The answered message drawn at the top of a reply's bubble, as the thread judged it (quoteOf), never its row's raw
      * words and name: on a row, and on a line still going. `ink`: its words on this bubble's own colour.
      */
-    function replyQuote(replyToId: string, isMe: boolean, ink = isMe ? '#fff' : 'var(--bp-accent-fill)') {
+    function replyQuote(replyToId: string, isMe: boolean, ink = isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)') {
         const quoted = quoteOf(messagesById.get(replyToId));
         return (
             <div
                 data-testid="dm-quote"
                 style={{
-                    background: isMe ? 'rgba(0,0,0,0.12)' : 'rgba(0,0,0,0.04)',
+                    background: ink === 'var(--bp-chip-danger-ink)' ? 'transparent' : isMe ? 'var(--bg-card)' : 'var(--bg-secondary)',
                     borderLeft: `3px solid ${ink}`,
                     padding: '4px 8px',
                     borderRadius: '4px',
                     marginBottom: '6px',
                     fontSize: '0.8rem',
-                    opacity: ink === 'var(--bp-chip-danger-ink)' ? 1 : 0.85,
                     cursor: 'pointer',
                 }}
                 onClick={() => {
@@ -3103,7 +3103,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                 {!isMe && activeConv.type === 'group_thread' && (
                                     <div data-testid="group-line-author" style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginBottom: '0.15rem' }}>
                                         {groupLine
-                                            ? <>{chatAuthorWords(groupLine.name)}{groupLine.nameHint && <span style={{ opacity: 0.75 }}> · {chatLineWords(groupLine.nameHint)}</span>}</>
+                                            ? <>{chatAuthorWords(groupLine.name)}{groupLine.nameHint && <span> · {chatLineWords(groupLine.nameHint)}</span>}</>
                                             : (membersByPublicKey.get(msg.authorPubkey)?.callsign || msg.authorPubkey.substring(0, 8))}
                                     </div>
                                 )}
@@ -3157,18 +3157,18 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     </div>
                                 )}
                                 {/* The words are selectable with the mouse and copyable by hand; only the time and the chips are not
-                                    (userSelect below). A member's own bubble is the sage fill (bp-sage), so its selection is drawn in a darker
-                                    shade of it (index.css .bp-bubble-mine): the global accent one vanished on it. */}
+                                    (userSelect below). A member's own bubble is the library's `bubble` tint, as on the phone, with its own
+                                    selection (index.css .bp-bubble-mine). */}
                                 <div className={isMe ? 'bp-bubble-mine' : undefined} data-testid="chat-bubble" style={{
-                                    background: isMe ? 'var(--bp-sage-fill)' : 'var(--bg-card)',
-                                    color: isMe ? '#fff' : 'var(--text-primary)',
+                                    background: isMe ? 'var(--bp-bubble-tint)' : 'var(--bg-card)',
+                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--text-primary)',
                                     borderRadius: isMe
                                         ? '12px 12px 4px 12px'
                                         : '12px 12px 12px 4px',
                                     padding: '0.35rem 0.6rem',
                                     fontSize: '0.95rem',
                                     lineHeight: 1.3,
-                                    border: isMe ? 'none' : '1px solid var(--border-primary)',
+                                    border: '1px solid var(--border-primary)',
                                     wordBreak: 'break-word',
                                     userSelect: 'text',
                                     WebkitUserSelect: 'text',
@@ -3289,10 +3289,10 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             </div>
                                         ) : null;
                                     })()}
-                                    <span style={{
+                                    <span data-testid="chat-time" style={{
                                         float: 'right',
                                         fontSize: '0.75rem',
-                                        color: isMe ? 'rgba(255, 255, 255, 0.85)' : 'var(--text-faint)',
+                                        color: isMe ? 'var(--bp-bubble-meta)' : 'var(--text-muted)',
                                         marginLeft: '8px',
                                         marginTop: '4px',
                                         display: 'inline-flex',
@@ -3305,8 +3305,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     }}>
                                         {isEdited ? t('edited · {time}', { time: messageTime(msg.timestamp) }) : messageTime(msg.timestamp)}
                                         {isMe && (
-                                            <span style={{ marginLeft: '2px', color: readByPeer ? '#38bdf8' : 'rgba(255, 255, 255, 0.6)' }} aria-label={readByPeer ? t('Read by recipient') : t('Sent', undefined, 'message status')}>
-                                                {readByPeer ? '✓✓' : '✓'}
+                                            <span style={{ marginLeft: '2px', display: 'inline-flex' }}>
+                                                <ChatTick state={readByPeer ? 'read' : 'sent'} label={readByPeer ? t('Read by recipient') : t('Sent', undefined, 'message status')} />
                                             </span>
                                         )}
                                         {actions.reply && <button
@@ -3321,7 +3321,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 padding: '4px 6px',
                                                 minHeight: '24px',
                                                 cursor: 'pointer',
-                                                color: isMe ? '#ffffff' : 'var(--bp-accent-fill)',
+                                                color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
                                                 fontWeight: 600,
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
@@ -3347,7 +3347,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 padding: '4px 6px',
                                                 minHeight: '24px',
                                                 cursor: 'pointer',
-                                                color: isMe ? '#ffffff' : 'var(--bp-accent-fill)',
+                                                color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
                                                 fontWeight: 600,
                                                 display: 'inline-flex',
                                                 alignItems: 'center',
@@ -3398,7 +3398,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                     padding: '4px 6px',
                                                     minHeight: '24px',
                                                     cursor: 'pointer',
-                                                    color: isMe ? '#ffffff' : 'var(--bp-accent-fill)',
+                                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
                                                     fontWeight: 600,
                                                     display: 'inline-flex',
                                                     alignItems: 'center',
@@ -3420,7 +3420,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                     padding: '4px 6px',
                                                     minHeight: '24px',
                                                     cursor: 'pointer',
-                                                    color: isMe ? '#ffffff' : 'var(--bp-accent-fill)',
+                                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
                                                     fontWeight: 600,
                                                     display: 'inline-flex',
                                                     alignItems: 'center',
@@ -3445,7 +3445,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                     padding: '4px 6px',
                                                     minHeight: '24px',
                                                     cursor: 'pointer',
-                                                    color: 'var(--bp-accent-fill)',
+                                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
                                                     fontWeight: 600,
                                                     display: 'inline-flex',
                                                     alignItems: 'center',
@@ -3470,7 +3470,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                     padding: '4px 6px',
                                                     minHeight: '24px',
                                                     cursor: 'pointer',
-                                                    color: isMe ? '#ffffff' : 'var(--bp-accent-fill)',
+                                                    color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
                                                     fontWeight: 600,
                                                     display: 'inline-flex',
                                                     alignItems: 'center',
@@ -3497,7 +3497,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                         fontSize: '0.75rem',
                                                         lineHeight: 1.3,
                                                         padding: '4px 6px',
-                                                        color: isMe ? 'var(--bp-sage-on)' : 'var(--text-muted)',
+                                                        color: isMe ? 'var(--bp-bubble-meta)' : 'var(--text-muted)',
                                                         whiteSpace: 'normal',
                                                         outline: 'none',
                                                     }}
@@ -3521,7 +3521,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                         padding: '4px 6px',
                                                         minHeight: '24px',
                                                         cursor: 'pointer',
-                                                        color: isMe ? '#ffffff' : 'var(--bp-accent-fill)',
+                                                        color: isMe ? 'var(--bp-bubble-ink)' : 'var(--bp-accent-fill)',
                                                         fontWeight: 600,
                                                         display: 'inline-flex',
                                                         alignItems: 'center',
@@ -3592,13 +3592,13 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                 className="max-w-[85%] md:max-w-[70%]"
                                 style={{ alignSelf: 'flex-end', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}
                             >
-                                {/* A line still going is the sage-fill bubble with white words, as a sent one is, so it takes the same class: the
-                                    selection and a link's focus ring are drawn for it (index.css .bp-bubble-mine). A failed one is the danger chip. */}
+                                {/* A line still going is drawn as a sent one is, the `bubble` tint and ink, so it takes the same class: its
+                                    selection is drawn for it (index.css .bp-bubble-mine). A failed one is the danger chip. */}
                                 <div className={failed ? undefined : 'bp-bubble-mine'} style={{
                                     // A line that hasn't gone is never drawn as one that has: on a failed one, the danger chip's own pair.
-                                    background: failed ? 'var(--bp-chip-danger-tint)' : 'var(--bp-sage-fill)',
-                                    color: failed ? 'var(--bp-chip-danger-ink)' : '#fff',
-                                    border: failed ? '1px solid var(--bp-ink-danger)' : 'none',
+                                    background: failed ? 'var(--bp-chip-danger-tint)' : 'var(--bp-bubble-tint)',
+                                    color: failed ? 'var(--bp-chip-danger-ink)' : 'var(--bp-bubble-ink)',
+                                    border: failed ? '1px solid var(--bp-ink-danger)' : '1px solid var(--border-primary)',
                                     borderRadius: '12px 12px 4px 12px',
                                     padding: '0.35rem 0.6rem',
                                     fontSize: '0.95rem',
@@ -3640,7 +3640,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                 </div>
                                 {!failed && (
                                     <div data-testid="chat-line-sending" role="status" style={{ fontSize: '0.75rem', fontWeight: 600, color: 'var(--text-secondary)' }}>
-                                        <span aria-hidden="true">◷ </span>{t('Sending…')}
+                                        <ChatTick state="sending" ink="inherit" /> {t('Sending…')}
                                     </div>
                                 )}
                                 {/* Taken while still drawn here (its row not yet read back): the named line under it. */}

@@ -268,7 +268,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                                 )}
                             </>) : (<>
                                 {priceAmount(post.price_c)}
-                                <img src="/assets/bean.png" className="mx-0.5" style={{ width: '12px', height: '12px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
+                                <img src="/assets/bean.png" className="mx-0.5" style={{ width: '12px', height: '12px', flexShrink: 0 }} alt={t('Beans')} />
                                 <span className="text-[9px] text-nature-500 font-normal">
                                     {priceUnit(post.priceType)}
                                 </span>
@@ -316,7 +316,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                             <span data-testid="listing-list-price" className={`float-right rtl:float-left ms-2 mb-1 flex flex-row items-center flex-nowrap ${LIST_TYPE.price} ${CARD_INK.title}`}>
                                 {freePrice ?? (each ? <BeansText text={each.price!} px={LIST_BEAN_PX} /> : (<>
                                     {priceAmount(post.price_c)}
-                                    <img src="/assets/bean.png" className="mx-0.5" style={{ width: `${LIST_BEAN_PX}px`, height: `${LIST_BEAN_PX}px`, flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
+                                    <img src="/assets/bean.png" className="mx-0.5" style={{ width: `${LIST_BEAN_PX}px`, height: `${LIST_BEAN_PX}px`, flexShrink: 0 }} alt={t('Beans')} />
                                     <span className={`${LIST_TYPE.priceUnit} ${CARD_INK.secondary}`}>
                                         {priceUnit(post.priceType)}
                                     </span>
@@ -467,7 +467,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                                 {freePrice ? <span>{freePrice}</span> : (<>
                                     <span>{priceAmount(post.price_c)}</span>
                                     <span className="text-[10px] font-normal opacity-80 pl-0.5 flex items-center" style={{ flexShrink: 0 }}>
-                                        <img src="/assets/bean.png" style={{ width: '12px', height: '12px', marginLeft: '2px', marginRight: '2px', flexShrink: 0 }} alt={t('B', undefined, 'the Beans sign')} />
+                                        <img src="/assets/bean.png" style={{ width: '12px', height: '12px', marginLeft: '2px', marginRight: '2px', flexShrink: 0 }} alt={t('Beans')} />
                                         {priceUnit(post.priceType)}
                                     </span>
                                 </>)}

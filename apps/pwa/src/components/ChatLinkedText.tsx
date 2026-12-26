@@ -19,7 +19,7 @@ interface Props {
     text: string;
     /**
      * The link's colour. The central `--link` on a bubble of the page's own colour; `inherit` on the member's own
-     * bubble (the accent colour, white words: the phone's `linkMe`, the same ink bolder), where a blue would not read.
+     * bubble (the `bubble` tint and its ink: the phone's `linkMe`, the same ink bolder).
      */
     ink?: string;
     /**
@@ -55,7 +55,7 @@ export function ChatLinkedText({ text, ink = 'var(--link)', tabbable = true }: P
                             textDecoration: 'underline',
                             textUnderlineOffset: '2px',
                             overflowWrap: 'anywhere',
-                            // On the accent bubble the link is the bubble's own white, so weight is what sets it apart.
+                            // On my own bubble the link is the bubble's own ink, so weight is what sets it apart.
                             fontWeight: ink === 'inherit' ? 600 : undefined,
                         }}
                     >

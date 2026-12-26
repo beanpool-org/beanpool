@@ -5,8 +5,12 @@
  * (`beanpool-theme-mode`: dark = Classic, light, night = Dark), read by useTheme. For each look it checks that
  *   1. <html> carries what the look needs: the scheme classes, and data-bp-theme="night" for Dark and nowhere else;
  *   2. the own bubble's words read on its fill at 4.5:1 or more (Classic's was 3.28:1 before slice T1);
- *   3. the other person's bubble and the page behind the thread are not the own bubble's colour (the thread has two voices);
- *   4. nothing scrolls sideways.
+ *   3. the two bubbles are told apart (the thread has two voices): yours sits at the right and theirs at the left, and the
+ *      two fills are not the same colour. Yours is the library's pale tint since chat slice CH1, so the fills alone are only
+ *      1.1 to 1.2:1 apart;
+ *   4. your bubble stands off the page: it has the edge theirs has, and that edge is seen against the plain page and against
+ *      the doodle's ground;
+ *   5. nothing scrolls sideways.
  * It photographs the thread (both bubbles) to the folder given. Nothing here touches a BeanPool node: every /api request is
  * answered by the page route below, and any other /api or /ws request is aborted.
  *
@@ -80,9 +84,17 @@ const READ = () => {
     const mineFill = mine ? rgb(getComputedStyle(mine).backgroundColor) : null;
     const mineInk = words ? rgb(getComputedStyle(words).color) : null;
     // The other person's bubble: the first element in their row with an opaque fill.
-    let otherFill = null;
-    if (row) for (const e of row.querySelectorAll('*')) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.a > 0.99) { otherFill = c; break; } }
+    let otherFill = null, other = null;
+    if (row) for (const e of row.querySelectorAll('*')) { const c = rgb(getComputedStyle(e).backgroundColor); if (c.a > 0.99) { otherFill = c; other = e; break; } }
     const root = document.documentElement;
+    // The list of lines, and where each bubble sits in it: how far in from its left and from its right.
+    const list = mine?.closest('[id^="msg-"]')?.parentElement?.getBoundingClientRect();
+    const gaps = (e) => { if (!e || !list) return null; const b = e.getBoundingClientRect(); return { left: b.left - list.left, right: list.right - b.right }; };
+    const edge = (e) => { if (!e) return null; const s = getComputedStyle(e); return { width: parseFloat(s.borderTopWidth), style: s.borderTopStyle, color: s.borderTopColor }; };
+    // The two grounds the thread can sit on, as the look's own variables give them.
+    const ground = (name) => { const d = document.createElement('div'); d.style.backgroundColor = `var(${name})`; document.body.appendChild(d); const c = rgb(getComputedStyle(d).backgroundColor); d.remove(); return c; };
+    const mineEdge = edge(mine);
+    const edgeSeen = mineEdge ? ['--bg-primary', '--pattern-bg'].map((name) => ratio(rgb(mineEdge.color), ground(name))) : null;
     return {
         classes: [...root.classList].sort().join(' '),
         look: root.getAttribute('data-bp-theme'),
@@ -90,6 +102,7 @@ const READ = () => {
         mineFill, mineInk, otherFill,
         mineRatio: mineFill && mineInk ? ratio(mineFill, mineInk) : null,
         apart: mineFill && otherFill ? ratio(mineFill, otherFill) : null,
+        mineAt: gaps(mine), otherAt: gaps(other), mineEdge, otherEdge: edge(other), edgeSeen,
         sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,
     };
 };
@@ -140,7 +153,10 @@ try {
         check(r.classes.includes('dark-theme') === dark && r.scheme === (dark ? 'dark' : 'light'), `<html> carries the ${dark ? 'dark' : 'light'} scheme (${r.classes})`);
         check(r.look === (stored === 'night' ? 'night' : null), `data-bp-theme is ${stored === 'night' ? '"night"' : 'not set'} (${r.look})`);
         check(r.mineRatio !== null && r.mineRatio >= 4.5, `the own bubble's words read on its fill: ${r.mineRatio?.toFixed(2)}:1 (fill ${JSON.stringify(r.mineFill)})`);
-        check(r.apart !== null && r.apart > 1.2, `the two bubbles are apart: ${r.apart?.toFixed(2)}:1`);
+        check(!!r.mineAt && !!r.otherAt && r.mineAt.right < r.mineAt.left && r.otherAt.left < r.otherAt.right, `yours sits at the right, theirs at the left (${JSON.stringify([r.mineAt, r.otherAt])})`);
+        check(r.apart !== null && r.apart > 1.1, `the two fills are not the same colour: ${r.apart?.toFixed(2)}:1`);
+        check(!!r.mineEdge && r.mineEdge.width >= 0.5 && r.mineEdge.style === 'solid' && JSON.stringify(r.mineEdge) === JSON.stringify(r.otherEdge), `yours has the edge theirs has (${JSON.stringify(r.mineEdge)})`);
+        check(!!r.edgeSeen && r.edgeSeen.every((x) => x > 1.1), `your bubble's edge is seen on the page and the doodle: ${r.edgeSeen?.map((x) => `${x.toFixed(2)}:1`).join(', ')}`);
         check(!r.sideways, 'nothing scrolls sideways');
         check(pageErrors.length === 0, `no page error${pageErrors.length ? `: ${pageErrors[0]}` : ''}`);
         await page.screenshot({ path: path.join(OUT_DIR, `chat-${name.toLowerCase()}.png`) });

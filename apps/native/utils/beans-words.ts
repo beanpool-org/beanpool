@@ -9,7 +9,7 @@
  * No `react-native` in this file: plain utils (utils/enterprise-season.ts) import it. The phone's version is handed in once
  * by components/LanguageProvider.tsx; until then, and in a test that hands in none, the sign is left as it is.
  */
-import { BEANS_SIGN, PER_ITEM_WORDS, setSentenceAdapter, t } from '@beanpool/core';
+import { BEANS_SIGN, PER_ITEM_WORDS, beansAmount, formatHundredths, setSentenceAdapter, type Hundredths } from '@beanpool/core';
 
 /** The first Android that draws 🫘. */
 export const BEANS_EMOJI_API = 33;
@@ -54,17 +54,20 @@ export function sentenceThisPhoneDraws(
     return written.includes(BEANS_SIGN) ? withoutBeansSign(written) : written;
 }
 
-/** The unit beside an amount written outside a sentence: the sign, or the word for Beans where the sign would be a box. */
-export function beansSign(phone: PhoneFont = phoneFont): string {
-    return lacksBeans(phone) ? t('Beans') : BEANS_SIGN;
+/**
+ * An amount written outside a sentence, the sign after the figure ("40 🫘"). Where the sign would be a box it is core's
+ * words for an amount: "40 Beans", "1 Bean", in the reader's language.
+ */
+export function beansAfterFigure(c: Hundredths | null | undefined, phone: PhoneFont = phoneFont): string {
+    return lacksBeans(phone) ? beansAmount(c as Hundredths) : `${formatHundredths(c as Hundredths)} ${BEANS_SIGN}`;
 }
 
-/** A figure with the sign ahead of it ("🫘 40"); where the sign is a box, the word follows the figure ("40 Beans"). */
-export function beansBeforeFigure(figure: string, phone: PhoneFont = phoneFont): string {
-    return lacksBeans(phone) ? t('{n} Beans', { n: figure }) : `${BEANS_SIGN} ${figure}`;
+/** The same with the sign ahead of the figure ("🫘 40"); written as words the number comes first ("40 Beans"). */
+export function beansBeforeFigure(c: Hundredths, phone: PhoneFont = phoneFont): string {
+    return lacksBeans(phone) ? beansAmount(c) : `${BEANS_SIGN} ${formatHundredths(c)}`;
 }
 
-/** Take this phone's font into account from now on, in `beansSign` and in every sentence the words layer writes. */
+/** Take this phone's font into account from now on, in the amounts above and in every sentence the words layer writes. */
 export function drawWordsThisPhoneCan(phone: PhoneFont): void {
     phoneFont = phone;
     setSentenceAdapter((sentence, english, word) => sentenceThisPhoneDraws(sentence, english, word));

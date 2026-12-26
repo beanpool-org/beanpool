@@ -230,7 +230,7 @@ export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile
                                 <Text style={[styles.itemText, { color: colors.text.body }]}>
                                     <Sentence text={t('{actor} traded with {target}')} parts={{ actor, target }} />
                                     {amount_c !== null ? (
-                                        <Text style={{ fontWeight: 'bold', color: colors.brand.primary }}> ({beansBeforeFigure(formatHundredths(amount_c))})</Text>
+                                        <Text style={{ fontWeight: 'bold', color: colors.brand.primary }}> ({beansBeforeFigure(amount_c)})</Text>
                                     ) : null}
                                 </Text>
                             );

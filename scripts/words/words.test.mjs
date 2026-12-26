@@ -18,6 +18,7 @@ import './constants.test.mjs';
 import './pseudo.test.mjs';
 import './plural-forms.test.mjs';
 import './counted-beans.test.mjs';
+import './money-words.test.mjs';
 import './b18-extraction.test.mjs';
 import './button-words.test.mjs';
 import './core-copies.test.mjs';

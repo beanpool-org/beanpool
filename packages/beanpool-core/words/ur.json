@@ -3929,5 +3929,31 @@
   "{n} day left|{n} days left": {
     "one": "{n} دن باقی",
     "other": "{n} دن باقی"
+  },
+  "Approve and hold in trust": "منظور کریں اور امانت میں رکھیں",
+  "Cancel deal": "سودا منسوخ کریں",
+  "{n} hour|{n} hours": {
+    "one": "{n} گھنٹہ",
+    "other": "{n} گھنٹے"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} ہفتہ",
+    "other": "{n} ہفتے"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} مہینہ",
+    "other": "{n} مہینے"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} سال",
+    "other": "{n} سال"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} کلو",
+    "other": "{n} کلو"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} تبادلہ",
+    "other": "{n} تبادلے"
   }
 }

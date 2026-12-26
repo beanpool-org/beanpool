@@ -3929,5 +3929,31 @@
   "{n} day left|{n} days left": {
     "one": "siku {n} imebaki",
     "other": "siku {n} zimebaki"
+  },
+  "Approve and hold in trust": "Idhinisha na ushikilie kwa amana",
+  "Cancel deal": "Ghairi makubaliano",
+  "{n} hour|{n} hours": {
+    "one": "saa {n}",
+    "other": "saa {n}"
+  },
+  "{n} week|{n} weeks": {
+    "one": "wiki {n}",
+    "other": "wiki {n}"
+  },
+  "{n} month|{n} months": {
+    "one": "mwezi {n}",
+    "other": "miezi {n}"
+  },
+  "{n} year|{n} years": {
+    "one": "mwaka {n}",
+    "other": "miaka {n}"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "kilo {n}",
+    "other": "kilo {n}"
+  },
+  "{n} trade|{n} trades": {
+    "one": "Biashara {n}",
+    "other": "Biashara {n}"
   }
 }

@@ -3929,5 +3929,31 @@
   "{n} day left|{n} days left": {
     "one": "απομένει {n} ημέρα",
     "other": "απομένουν {n} ημέρες"
+  },
+  "Approve and hold in trust": "Έγκριση και κράτηση σε καταπίστευμα",
+  "Cancel deal": "Ακύρωση συμφωνίας",
+  "{n} hour|{n} hours": {
+    "one": "{n} ώρα",
+    "other": "{n} ώρες"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} εβδομάδα",
+    "other": "{n} εβδομάδες"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} μήνας",
+    "other": "{n} μήνες"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} έτος",
+    "other": "{n} έτη"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} κιλό",
+    "other": "{n} κιλά"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} συναλλαγή",
+    "other": "{n} συναλλαγές"
   }
 }

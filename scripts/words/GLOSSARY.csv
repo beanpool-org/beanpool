@@ -17,7 +17,10 @@ listing,"any Market post: an Offer, a Need or a shop item",,Publicación | Anunc
 deal,"an Offer or Need taken up between two members, with steps",terminology,Trato,Acordo,Accord,Сделка | сделк~ | сделок
 held in trust,"Beans the community holds until a deal ends (what other apps call escrow)",terminology,Retenido en custodia | En custodia,Retido em custódia | Em custódia,Retenu en fiducie | fiducie,Удержано в сделке | На удержании | удержан~
 credit line,"how far below zero a member may go",money,Línea de crédito,Linha de crédito,Ligne de crédit,Кредитная линия | кредитной линии | кредитную линию
-circulation fee,"the small fee on a trade that goes to the Commons (1.5 %)",money,Comisión de circulación | Comisiones de circulación,Taxa de circulação | Taxas de circulação,Frais de circulation,Комиссия за обращение | обращени~
+circulation fee,"the monthly fee on Beans held above 200, which goes to the Commons; never the fee on a sale (the app calls it the monthly fee)",money,Comisión de circulación | Comisiones de circulación,Taxa de circulação | Taxas de circulação,Frais de circulation,Комиссия за обращение | обращени~
+market fee,"the 1.5% fee on a sale: it comes out of what the seller receives and goes to the Commons",money,Cuota de mercado | Comisión de mercado,Taxa de mercado,Frais de marché,Плата за рынок | плат~ за рынок
+monthly fee,"the monthly fee on Beans held above 200, which goes to the Commons",money,Cuota mensual | cuotas mensuales | comisiones mensuales,Taxa mensal,Frais mensuels | frais mensuel,Ежемесячная плата | Месячн~ | ежемесячн~
+trust points,"the number behind a level, built by trading in the Market",terminology,puntos de confianza | punto de confianza,pontos de confiança | ponto de confiança,points de confiance | point de confiance,доверия
 12 words,"the member's recovery phrase; the twelve words themselves stay English",safety,12 palabras,12 palavras,12 mots,12 слов
 recovery kit,"the printed or saved page that carries the 12 words",safety,Kit de recuperación,Kit de recuperação,Kit de récupération,Набор для восстановления | набор~
 key vault,"BeanPool's vault that can bring a key back through a sign-in",safety,,,,
@@ -28,7 +31,7 @@ vouch,"a member standing for another's join request or ticket",,,,,
 enterprise,"a project or business that lives inside the Commons",terminology,Emprendimiento,Empreendimento,Entreprise,Предприятие | предприяти~
 steward,"the member who runs an enterprise",terminology,,,,
 standby,"a second copy of a node that takes over if the first stops",operator,,,,
-level,"a merit badge; it gates nothing, ever",,,,,
+level,"a merit badge (Newcomer, Resident, Steward, Elder); it gates nothing, ever",,,,,
 tier,"a merit badge; it gates nothing, ever",,,,,
 Home,"the main screen; also the tab word",name;terminology,Inicio,Início,Accueil,Главная | главн~
 Market,"where Offers, Needs and shops are listed; also the tab word",name;terminology,Mercado,Mercado,Marché,Рынок | рын~

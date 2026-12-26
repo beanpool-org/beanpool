@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Tahapan kesepakatan
 summary: Dari permintaan hingga pembayaran, untuk Penawaran maupun Permintaan, serta memberikan ulasan.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## Konsep dasarnya
@@ -42,7 +42,7 @@ Kesepakatan tetap tidak menahan apa pun, jadi semua ini tidak berlaku untuknya: 
 Kalian berdua melihat tombol **Pesan** untuk berbicara, dan **Batalkan Penahanan Jaminan** untuk membatalkannya. Di web app, tombol untuk membatalkannya adalah **Batalkan Hold**.
 
 - Lakukan pekerjaan, atau serahkan barangnya.
-- Orang yang membayar mengetuk **Lepaskan kacang**, lalu **Lepaskan kacang** lagi untuk mengonfirmasi. Untuk pekerjaan per jam, mereka terlebih dahulu memasukkan jam kerja aktual. Jika jam kerjanya lebih sedikit, sisanya dikembalikan kepada mereka. Jika lebih banyak, tambahannya diambil dari mereka. Setiap jam dibayar sesuai tarif saat kesepakatan dibuat. Sebelum mereka mengonfirmasi, aplikasi menyebutkan berapa kacang yang akan dikirim dan kepada siapa, misalnya **Mentransfer 100 B ke Kofi**.
+- Orang yang membayar mengetuk **Lepaskan kacang**, lalu **Lepaskan kacang** lagi untuk mengonfirmasi. Untuk pekerjaan per jam, mereka terlebih dahulu memasukkan jam kerja aktual. Jika jam kerjanya lebih sedikit, sisanya dikembalikan kepada mereka. Jika lebih banyak, tambahannya diambil dari mereka. Setiap jam dibayar sesuai tarif saat kesepakatan dibuat. Sebelum mereka mengonfirmasi, aplikasi menyebutkan berapa kacang yang akan dikirim dan kepada siapa, misalnya **Mentransfer 100 Kacang ke Kofi**.
 - Penjual langsung dibayar seketika, dipotong biaya pasar 1,5%, yang disalurkan ke Sarana Bersama komunitasmu.
 
 Hanya orang yang membayar yang dapat melepaskan kacang. Tidak ada batas waktu: kacang tetap ditahan sampai dilepaskan atau kesepakatan dibatalkan. Setelah satu minggu, dan setiap minggu setelahnya, orang yang membayar akan mendapatkan pengingat.

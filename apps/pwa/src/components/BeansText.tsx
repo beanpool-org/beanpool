@@ -17,7 +17,7 @@ export function BeansText({ text, px = 12, className }: { text: string; px?: num
                     {i > 0 && (
                         <img
                             src="/assets/bean.png"
-                            alt={t('B', undefined, 'the Beans sign')}
+                            alt={t('Beans')}
                             style={{ display: 'inline-block', width: `${px}px`, height: `${px}px`, verticalAlign: 'text-bottom', flexShrink: 0 }}
                         />
                     )}

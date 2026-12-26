@@ -1367,7 +1367,7 @@ export function acceptPost(
         // held in trust.' The node writes the English, as it does for every push.
         taken
             ? perItemLines.pushTook(taken.option, tx.buyerCallsign || 'A member', taken.n, post.title, finalCredits)
-            : `${tx.buyerCallsign || 'A member'} accepted "${post.title}" — ${formatHundredths(finalCredits, 'en')} Beans are now in escrow.`,
+            : `${tx.buyerCallsign || 'A member'} accepted "${post.title}". ${formatHundredths(finalCredits, 'en')} Beans are held in trust.`,
         { screen: 'post', postId: post.id, txId: tx.id },
         'marketplace',
         'market.request'
@@ -1643,7 +1643,7 @@ export function completePostTransaction(
                 + 'Cancel the deal, and the Beans held for it go back.');
         }
         // A product past what a number holds exactly (a hand-edited row near the largest amount) is no amount at all: NaN,
-        // so the refusal below says what happened, never shareOf's RangeError surfacing as "Escrow release failed".
+        // so the refusal below says what happened, never shareOf's RangeError surfacing as "This deal couldn't be completed."
         const confirmed = quantityHundredths(finalHours);
         releaseCredits = Number.isSafeInteger(row.amount_c * confirmed) ? shareOf(row.amount_c, confirmed, quantityHundredths(bookedHours)) : NaN;
     }
@@ -1806,7 +1806,7 @@ export function cancelPostTransaction(
         silenced ? [] : [otherParty],
         cancellerPublicKey,
         '🚫 Deal Cancelled',
-        `Deal for "${post?.title || 'the post'}" was cancelled — escrow funds refunded.`,
+        `Deal for "${post?.title || 'the post'}" was cancelled. Any Beans held in trust went back to the buyer.`,
         { screen: 'post', postId: row.post_id, txId: row.id },
         'escrow',
         'trade.update'
@@ -1855,12 +1855,12 @@ export function resolveEscrowDispute(
     }
 
     if (!adminSigner || typeof adminSigner !== 'string' || !adminSigner.trim()) {
-        throw new Error('Missing admin authSigner for escrow dispute resolution');
+        throw new Error('Missing admin authSigner for the dispute');
     }
 
     const row = db.prepare("SELECT * FROM marketplace_transactions WHERE id=? AND status='pending'").get(transactionId) as any;
     if (!row) {
-        throw new Error('Transaction not found or not in pending escrow');
+        throw new Error('Deal not found, or it is no longer under way');
     }
     assertDealRowAmount(row.amount_c, 'pending');
 
@@ -1913,7 +1913,7 @@ export function resolveEscrowDispute(
                 false,
                 { signer: authSigner }
             );
-            if (!releaseResult) throw new Error('Failed to release escrow funds to seller');
+            if (!releaseResult) throw new Error("The Beans held in trust couldn't be released to the seller.");
 
             if (sellerMember?.is_treasury === 1) {
                 const isBuyerKeeper = Boolean(
@@ -1946,7 +1946,7 @@ export function resolveEscrowDispute(
                 true,
                 { signer: authSigner }
             );
-            if (!refundResult) throw new Error('Failed to refund escrow funds to buyer');
+            if (!refundResult) throw new Error("The Beans held in trust couldn't be sent back to the buyer.");
 
             if (buyerMember?.is_treasury === 1) {
                 db.prepare("UPDATE deferred_wage_claims SET status = 'cancelled' WHERE transaction_id = ? AND status = 'pending'")
@@ -1981,7 +1981,7 @@ export function resolveEscrowDispute(
                     true,
                     { signer: authSigner }
                 );
-                if (!refundRes) throw new Error('Failed to execute buyer refund half of split');
+                if (!refundRes) throw new Error("The buyer's half of the Beans couldn't be sent back.");
             }
 
             // Seller payout half (standard fee)
@@ -1995,7 +1995,7 @@ export function resolveEscrowDispute(
                     false,
                     { signer: authSigner }
                 );
-                if (!payoutRes) throw new Error('Failed to execute seller payout half of split');
+                if (!payoutRes) throw new Error("The seller's half of the Beans couldn't be released.");
 
                 if (sellerMember?.is_treasury === 1) {
                     const isBuyerKeeper = Boolean(
@@ -2099,15 +2099,15 @@ export function resolveEscrowDispute(
 
     // Push notification to both parties
     const actionLabel = action === 'release_to_seller'
-        ? 'released to seller'
+        ? 'Beans released to the seller'
         : action === 'refund_to_buyer'
-        ? 'refunded to buyer'
-        : 'split 50/50';
+        ? 'Beans sent back to the buyer'
+        : 'Beans split 50/50';
 
     cb.dispatchPushNotification(
         [row.buyer_pubkey, row.seller_pubkey],
         authSigner,
-        '⚖️ Escrow Dispute Resolved',
+        '⚖️ Dispute Resolved',
         `Dispute arbitrated by ${resolverName}: ${actionLabel} for "${post?.title || 'deal'}"`,
         { screen: 'post', postId: row.post_id, txId: row.id },
         'escrow',

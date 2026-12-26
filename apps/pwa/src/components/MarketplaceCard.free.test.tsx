@@ -24,7 +24,7 @@ describe('MarketplaceCard: a listing at 0 reads Free', () => {
             it(`${type}, ${viewMode}: Free, no Beans sign, no figure`, () => {
                 const { container } = render(<MarketplaceCard post={post({ type })} viewMode={viewMode} />);
                 expect(screen.getByText('Free')).toBeInTheDocument();
-                expect(screen.queryByAltText('B')).toBeNull();
+                expect(screen.queryByAltText('Beans')).toBeNull();
                 // The only text that is not the title, the chips or the author is the price: no "0" anywhere in it.
                 const priceNode = screen.getByText('Free');
                 expect(priceNode.textContent).toBe('Free');
@@ -53,7 +53,7 @@ describe('MarketplaceCard: a listing with a price, or with none sent, is unchang
     it.each(LAYOUTS)('%s: 12 with its Beans sign', (viewMode) => {
         render(<MarketplaceCard post={post({ price_c: 1200 })} viewMode={viewMode} />);
         expect(screen.getByText('12')).toBeInTheDocument();
-        expect(screen.getByAltText('B')).toBeInTheDocument();
+        expect(screen.getByAltText('Beans')).toBeInTheDocument();
         expect(screen.queryByText('Free')).toBeNull();
     });
 
@@ -72,6 +72,6 @@ describe('MarketplaceCard: a listing with a price, or with none sent, is unchang
     it.each(LAYOUTS)('%s, Beans marked (the global node): no price at all, not even Free', (viewMode) => {
         render(<MarketplaceCard post={post()} viewMode={viewMode} beansMarked />);
         expect(screen.queryByText('Free')).toBeNull();
-        expect(screen.queryByAltText('B')).toBeNull();
+        expect(screen.queryByAltText('Beans')).toBeNull();
     });
 });

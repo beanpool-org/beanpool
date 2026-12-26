@@ -333,7 +333,7 @@ export function createFederationCommissionRoutes(_deps: RouteDeps): Router {
             // drop by 5 deserves to know where the 5 went.
             // A words key of its own, written beside the sentence before it: the way out translates the two one at a time, and
             // only when both are the catalog's (member-words.ts), so the keeper never reads half of it translated.
-            const parked = word('The beans stay with the link and will be spent by the next commission.');
+            const parked = word('The Beans stay with the link and will be spent by the next commission.');
             // No settlement, no payment: neither the enterprise's count (its settlements) nor the keeper's has it.
             if (counted && !settlementStartedBy(key, link.treasuryPubkey)) counted.release();
             // The Commons pot is unknown: every Bean move is paused, said in its plain words (503).

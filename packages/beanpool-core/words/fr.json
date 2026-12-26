@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "Pris par quelqu'un d'autre pour le moment.",
   "You've had this before · done {date}": "Vous l'avez déjà eu · terminé le {date}",
   "⭐ Review": "⭐ Avis",
-  "Transferring {n} B to {name}": "Transfert de {n} B à {name}",
+  "Transferring {amount} to {name}": "Transfert de {amount} à {name}",
   "That deal is done.": "Cet échange est terminé.",
   "That request was declined.": "Cette demande a été refusée.",
   "That deal was cancelled.": "Cet échange a été annulé.",
@@ -3963,5 +3963,10 @@
   "{n} trade|{n} trades": {
     "one": "{n} échange",
     "other": "{n} échanges"
+  },
+  "This one is free. No Beans move.": "Celui-ci est gratuit. Aucun haricot n'est transféré.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Vous payez {n} haricot. Il est retenu en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
+    "other": "Vous payez {n} haricots. Ils sont retenus en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
   }
 }

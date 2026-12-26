@@ -17,24 +17,36 @@ A **set** is one complete column of colours. There are three, on both apps:
 | `dark` | Classic | BeanPool Classic in dark: olive pages, the green doodle. **The default on both apps** (`DEFAULT_BRAND_SET`) | dark |
 | `night` | Dark | charcoal and bright blue (`#4cc2ff`), always dark | dark |
 
+**Three looks: Classic, Light and Dark. Each one is measured on both apps before a change merges. No fourth look without
+Marty's word** (Marty, 27 Dec 2026, on `DESIGN-looks-colour-roles-2612-fable.md`). "Same as phone" is a choice, not a look: it
+picks Light or Classic. What measures them:
+
+| app | Light | Classic | Dark | check |
+|---|---|---|---|---|
+| phone | gated | gated | gated | `native_dark_contrast` |
+| web | from slice S1 | gated | from slice S1 | `pwa_dark_classes` |
+| the library itself | gated | gated | gated | `brand-colours.test.ts` |
+
 So `dark` in code is Classic's dark column, exactly as before; the look a member calls **Dark** is `night`.
 `brandColours('light')`, `brandColours('dark')`, `brandCssVariableMap('light')`, `brandCssVariableMap('dark')` and
-`INK_GROUNDS` are what they were before sets (the test holds them to a snapshot of main, 6513fb9e; the one addition is
-the phone's own chat bubble, `bubble`, moved in with its values unchanged). Dusk and Ember were dropped (12 Nov). The picker
+`INK_GROUNDS` are what they were before sets: the test holds every value, and Dark's and the grounds, to snapshots of main
+(6513fb9e and 3ba2ee0c), but for the roles it lists as added since and one colour that moved, `ink.info` in Light.
+Dusk and Ember were dropped (12 Nov). The picker
 (slice T3, Settings → Appearance on both apps) lists Same as phone (Light when the phone is light, Classic when it is dark),
 Classic, Light and Dark, and both apps open in Classic. One core function, `resolveLook` (`look.ts`), turns the stored
 choice (`system`, `dark` = Classic, `light`, `night` = Dark) into a set; a value it does not know is Classic.
 
-**What a set may change.** Only 17 leaves carry a Dark value of their own: the sage accent family (`accent.*`,
+**What a set may change.** Only 19 roles carry a Dark value of their own: the sage accent family (`accent.*`,
 `sage.fill`, `sage.hover`, `chip.accent.*`, `ink.accent`), the grey chip, tile and card band (`chip.quiet.*`,
-`tile.general.*`, `card.sage.*`, which take Dark's own grey, never the blue), and the phone's own chat bubble (`bubble.*`).
-Every other role, green, red, gold, orange, violet and the rest, is the same in every set; the test fails on an 18th.
+`tile.general.*`, `card.sage.*`, which take Dark's own grey, never the blue), and your own chat bubble (`bubble.*`: its time and
+read ticks, 27 Dec 2026, made 17 into 19). Every other role, green, red, gold, orange, violet and the rest, is the same in
+every set; the test fails on a 20th. The grounds and the greys (below) may differ too, in hue only.
 The names `sage` and `nature` stay: in Dark they name the accent family and the grey ramp by their Classic colour.
 
 **The rule that makes a set cheap to check: it changes hue, never lightness.** Each of Dark's greys, grounds, tints and
 borders is within 2 % of Classic dark's contrast against itself (the largest is 0.83 %, `chip.accent.tint`), and
 one-sided: the dark half (ramp 600 to 950, every page, card, tint, border and the bubble) is never lighter than
-Classic's, the light half (ramp 50 to 500, the grey words, the doodle's line) never darker. A pair of words and
+Classic's, the light half (ramp 50 to 500, the grey words, a field's edge, the doodle's line) never darker. A pair of words and
 ground that passes 4.5 is always a light colour on a dark one, so every pair that reads in Classic dark reads as well or
 better in Dark, on every screen, without opening it. The blue accent is the one free colour and is judged directly:
 its words, its ink on every ground of Dark, its fill as a dot or bar at 3:1. A test also keeps every set's accent at
@@ -71,10 +83,15 @@ On the phone, words and icons on `accent.fill` use `text.onAccent`, never `text.
 
 Every pair is at least **4.5:1** (WCAG 2.x AA for normal text), in every set. Members read at 320 dp with text at
 130 %, in the sun, where a button label is still "small" text; 3.0 is allowed only for a role listed in
-`LARGE_TEXT_ROLES` (none today). `packages/beanpool-core/src/__tests__/brand-colours.test.ts` computes every pair and
+`LARGE_TEXT_ROLES` (none today). One role is not words: the edge of a text field, `edge.field`, is held to **3:1** (`EDGE_BAR`;
+WCAG 2.x 1.4.11, the edge of a control that nothing else marks).
+`packages/beanpool-core/src/__tests__/brand-colours.test.ts` computes every pair and
 fails below the bar: words on each fill and its hover, each chip's ink on its tint, and each ink on every page and
 card of both apps (`INK_GROUNDS`; the test reads the web's three grounds per theme from `apps/pwa/src/index.css`, so
 a new or changed web ground is judged too). In dark the web's `--bg-secondary` (`#384038`) is the hardest ground.
+The web's hover row (`web.hover`) is harder still, a mid grey in the dark looks, so it is not in `INK_GROUNDS`: only the inks
+in `HOVER_ROW_INKS` (`danger`, `warning`, `event`, `learn`, `info`, `poll`), the trust levels and the web's own words are judged
+there. `ink.brand`, `ink.success`, `ink.accent` and `ink.terra` do not read on it in every look.
 
 That test judges the library's own pairs. A screen can still set them wrong: the Save Profile button was `text.heading`
 under `text.inverse`, the same `#ffffff` in dark, for two weeks. Two checks read the screens: `pwa_dark_classes` draws the
@@ -103,6 +120,9 @@ matches the file, in all three columns. A Dark value that equals Classic's is th
 | `event.fill` | `#6d28d9` | `#6d28d9` | `#6d28d9` |
 | `event.hover` | `#5b21b6` | `#5b21b6` | `#5b21b6` |
 | `event.on` | `#ffffff` | `#ffffff` | `#ffffff` |
+| `poll.fill` | `#86198f` | `#86198f` | `#86198f` |
+| `poll.hover` | `#701a75` | `#701a75` | `#701a75` |
+| `poll.on` | `#ffffff` | `#ffffff` | `#ffffff` |
 | `action.fill` | `#c2410c` | `#c2410c` | `#c2410c` |
 | `action.hover` | `#9a3412` | `#9a3412` | `#9a3412` |
 | `action.on` | `#ffffff` | `#ffffff` | `#ffffff` |
@@ -143,6 +163,15 @@ matches the file, in all three columns. A Dark value that equals Classic's is th
 | `chip.info.ink` | `#1e40af` | `#93c5fd` | `#93c5fd` |
 | `chip.learn.tint` | `#ccfbf1` | `#042f2e` | `#042f2e` |
 | `chip.learn.ink` | `#115e59` | `#5eead4` | `#5eead4` |
+| `tier.resident.tint` | `#fffbeb` | `#451a03` | `#451a03` |
+| `tier.resident.ink` | `#92400e` | `#fbbf24` | `#fbbf24` |
+| `tier.resident.border` | `#fde68a` | `#78350f` | `#78350f` |
+| `tier.steward.tint` | `#fef3c7` | `#451a03` | `#451a03` |
+| `tier.steward.ink` | `#92400e` | `#fcd34d` | `#fcd34d` |
+| `tier.steward.border` | `#fcd34d` | `#92400e` | `#92400e` |
+| `tier.elder.tint` | `#fde68a` | `#78350f` | `#78350f` |
+| `tier.elder.ink` | `#92400e` | `#fde68a` | `#fde68a` |
+| `tier.elder.border` | `#f59e0b` | `#d97706` | `#d97706` |
 | `deal.held.tint` | `#d1fae5` | `#022c22` | `#022c22` |
 | `deal.held.ink` | `#065f46` | `#6ee7b7` | `#6ee7b7` |
 | `deal.held.border` | `#10b981` | `#34d399` | `#34d399` |
@@ -230,10 +259,13 @@ matches the file, in all three columns. A Dark value that equals Classic's is th
 | `ink.terra` | `#a3472e` | `#e5967f` | `#e5967f` |
 | `ink.event` | `#5b21b6` | `#c4b5fd` | `#c4b5fd` |
 | `ink.learn` | `#115e59` | `#5eead4` | `#5eead4` |
-| `ink.info` | `#2563eb` | `#93c5fd` | `#93c5fd` |
+| `ink.info` | `#1d4ed8` | `#93c5fd` | `#93c5fd` |
+| `ink.poll` | `#86198f` | `#f0abfc` | `#f0abfc` |
 | `map.ring` | `#92400e` | `#d4a24e` | `#d4a24e` |
 | `bubble.tint` | `#d8f2e1` | `#1e2923` | `#0f283c` |
 | `bubble.ink` | `#1e291e` | `#e6f4ea` | `#e8f4ff` |
+| `bubble.meta` | `#526052` | `#9eaf9e` | `#c5c9d1` |
+| `bubble.read` | `#1d4ed8` | `#93c5fd` | `#4cc2ff` |
 
 What each is for, and its ratios (the same in both themes for fills; lowest page or card for inks):
 
@@ -242,6 +274,7 @@ What each is for, and its ratios (the same in both themes for fills; lowest page
 | `cta` | Start a community, + ADD POST, Save | 4.89 / hover 6.00 | same |
 | `commit` | Accept, Send Beans, Message, Join; the phone's `brand.fill` | 5.48 / 7.68 | same |
 | `event` | an event's answer: the chosen Going / Interested, Edit event, Let in ✓ (white words; `ink.event` is the same violet as words) | 7.10 / hover 8.98 | same |
+| `poll` | a poll's button and chosen answer (white words; `ink.poll` is the same plum as words). The poll cards draw violet until slice S7 | 8.24 / hover 10.03 | same |
 | `action` | the phone's floating + button, the Need toggle | 5.18 / 7.31 | same |
 | `danger` | Submit report, Remove, Delete, alert badges | 6.47 / 8.31 | same |
 | `info` | the web's onboarding blue: Next, Join, Open, Install, Save my area | 5.17 / hover 6.70 | same |
@@ -255,6 +288,7 @@ What each is for, and its ratios (the same in both themes for fills; lowest page
 | `chip.quiet` | the grey chip that carries no news: RECURRING, a category, a group's lock, "Closes in {n}d", Closed (amber keeps meaning money or caution) | 5.85 | 5.25 |
 | `chip.info` | the blue 👤 YOU chip: the `tile.services` pair | 7.15 | 8.15 |
 | `chip.learn` | Learn and Local knowledge: the topic chip, "LOCAL KNOWLEDGE", the 📖 tile: the `card.teal` pair (DESIGN-local-knowledge-fable.md §3.1) | 6.73 | 9.78 |
+| `tier.resident` / `steward` / `elder` | trust levels: one gold that deepens (Marty, 27 Dec 2026: the phone's gold on both apps). Ink on its tint; as plain words it reads on every page, card and hover row too (5.71 or more in light, 5.22 in dark). `border` is decoration. **Newcomer has no role of its own: it is `chip.quiet`** | 6.84 / 6.37 / 5.69 | 8.97 / 10.39 / 7.28 |
 | `deal.held` / `released` / `cancelled` | a trade's lines in a DM (held in trust, released, cancelled): the web lays the tint at 40 % over the chat (`DEAL_TINT_ALPHA`, drawn from the plain rgba variable `--bp-deal-<name>-wash`: no color-mix, which old Android WebViews drop), the phone at 70 %; light is the web as it was | 6.88 / 6.55 / 7.25 | 8.23 / 6.85 / 7.10 |
 | `tile.<cat>` | category tiles: listings, events, Pulse; sticker outline and word in ink on tint | 6.31 – 12.08 | 6.31 – 11.19 |
 | `card.<hue>` | card caption bands: caption words, "Tune" and "…" in ink on tint | 5.0 – 8.1 | 6.3 – 11.2 |
@@ -266,9 +300,12 @@ What each is for, and its ratios (the same in both themes for fills; lowest page
 | `ink.terra` | terracotta as words: the manager's links, labels, hovered titles | 5.22 | 4.60 |
 | `ink.event` | the event violet as words and outlines: when, the answer's outline and words, "You're hosting" (the `tile.event` inks) | 7.82 | 5.81 |
 | `ink.learn` | Learn's teal as words and icons: "See all ›", "In Learn: …" (the `chip.learn` ink) | 6.60 | 7.25 |
-| `ink.info` | the onboarding blue as words, outlines, rings, progress (web only, judged on the web's grounds: `WEB_ONLY_INKS`) | 4.71 | 5.95 |
+| `ink.info` | the link blue as words, outlines, rings, progress, on both apps; light was `#2563eb` until 27 Dec 2026, 4.498 on the phone's sunken row and 4.16 on a hover row | 5.83, hover row 5.40 | 5.95, hover row 4.83 |
+| `ink.poll` | the poll plum as words and outlines (the `chip.poll` ink) | 7.17, hover row 6.64 | 6.09, hover row 4.95 |
 | `map.ring` | a community's area on a map, a thin dashed line and never words: judged at 3:1 on the map's own grounds (`MAP_GROUNDS`), and read with the map's theme, not the app's (`areaRingColour`); the web and the manager only have OSM's light map, so they draw the light one in both themes | 4.18 | 3.65 |
-| `bubble` | your own chat bubble on the phone, words on its ground. Phone only (`PHONE_ONLY_ROLES`): no CSS variable or Tailwind name; the web's own bubble is the `sage` button | 12.73 | 13.24 |
+| `bubble` | your own chat bubble on the phone, words on its ground. Phone only (`PHONE_ONLY_ROLES`): no CSS variable or Tailwind name; the web's own bubble is the `sage` button until chat slice CH1 gives it this one | 12.73 | 13.24 |
+| `bubble.meta` | on that bubble: the time, "edited", the clock and the sent tick (`DESIGN-chat-whatsapp-2612-fable.md` §6); no screen draws it before CH1 | 5.61 | 6.50 (Dark 9.11) |
+| `bubble.read` | on that bubble: the read ticks, blue in every look; no screen draws it before CH1 | 5.65 | 8.34 (Dark 7.54) |
 
 ### Dark (`night`): the lowest pair of each themed role, and the ones that keep Classic's colour
 
@@ -290,6 +327,31 @@ Computed by the library's own formula; "lowest" is across every ground of the se
 | the phone card off the doodle's ground / off the page | 1.15 / 1.25 | 1.17 / 1.31 | 1.16 / 1.31 |
 | the web card off the page; the sunken row off the card | none | 1.21 / 1.23 | 1.21 / 1.23 |
 
+## The greys
+
+The words a page is mostly made of, and the edge of a text field: `BRAND_GREYS`, one set's with `brandGreys(set)`. They may
+differ in Dark by hue, as the grounds may, so they are not among the roles above. The two apps keep their own word greys
+(the phone's neutral, the web's sage). **No app reads them yet**: the web's `index.css` does from slice S1, the phone's
+`constants/colors.ts` from S5; neither gets a CSS variable or a Tailwind name before that. The test checks every row.
+
+| grey | Light (`light`) | Classic (`dark`) | Dark (`night`) |
+|---|---|---|---|
+| `text.phone.heading` | `#1c1d1a` | `#ffffff` | `#ffffff` |
+| `text.phone.body` | `#2d2f2a` | `#f3f4f6` | `#f3f4f6` |
+| `text.phone.secondary` | `#55574f` | `#9ca3af` | `#9ca3af` |
+| `text.phone.muted` | `#686a63` | `#898f99` | `#898f99` |
+| `text.web.primary` | `#1d231d` | `#f6f4f0` | `#f6f4f0` |
+| `text.web.secondary` | `#384038` | `#dce3dc` | `#e0e2e6` |
+| `text.web.muted` | `#5b6b5b` | `#9eaf9e` | `#a5abb8` |
+| `edge.field` | `#748874` | `#809380` | `#878ea0` |
+
+| grey | used for | bar | Light | Classic | Dark |
+|---|---|---|---|---|---|
+| `text.phone.*` | the phone's `text.heading`, `body`, `secondary` and `muted`, unchanged; the lowest is `muted` | 4.5 | 4.77 | 4.63 | 4.65 |
+| `text.web.primary`, `secondary` | headings and body; the lowest is on a hover row | 4.5 | 12.91, 8.64 | 7.93, 6.67 | 7.95, 6.73 |
+| `text.web.muted` | captions, hints, times. Light is a half step deeper than the `--text-muted` it replaces (`#647664`, 4.43 on the page). On a hover row in the dark looks quiet words are `chip.quiet`'s ink, not this (3.77) | 4.5 | 4.57 | 4.64 | 4.66 |
+| `edge.field` | the edge of a text field, or of any control whose edge is all that marks it, on both apps (the web's `--border-input` is 1.66 on Light's card). Never on a hover row in the dark looks (2.66) | 3.0 | 3.07 | 3.27 | 3.27 |
+
 ## The grounds
 
 The pages, cards and rows words sit on, per set, in `BRAND_GROUNDS` (`brandGrounds(set)`). Classic's are the values the
@@ -308,6 +370,7 @@ derived from them (`brandInkGrounds(set)`, `brandWebInkGrounds(set)`), and the m
 | `web.page` | `#f6f4f0` | `#1d231d` | `#202126` |
 | `web.card` | `#ffffff` | `#2a322a` | `#2d3036` |
 | `web.sunken` | `#fbfaf8` | `#384038` | `#3a3e46` |
+| `web.hover` | `#ebe6df` | `#434e43` | `#474b55` |
 | `web.banner` | `#fbfaf8` | `#1d231d` | `#202126` |
 | `web.ramp.50` | `#f6f7f6` | `#f6f7f6` | `#f6f7f8` |
 | `web.ramp.100` | `#eef1ee` | `#eef1ee` | `#f0f1f3` |
@@ -339,6 +402,8 @@ derived from them (`brandInkGrounds(set)`, `brandWebInkGrounds(set)`), and the m
   `pattern-night-2x.webp`, each no bigger than Classic dark's (163,606 and 428,476 bytes against 166,654 and 444,336).
   The phone picks a tile by colour set (`PatternBackground`); the web's `:root.dark-theme[data-bp-theme="night"]` swaps
   `--pattern-image`, so a browser in Classic or Light never fetches them.
+- **`web.hover`** is a row under the pointer, or a pill: `--bg-hover`'s values, which `index.css` still declares itself until
+  slice S1 points it here. It is not one of `INK_GROUNDS`; see "The bar".
 - **`web.banner`** is the ground of the leafy header banner (`--header-bg`) and the browser bar's colour that runs on
   from it. Classic dark's is the olive charcoal `#1d231d`; Dark's is its own charcoal page `#202126` (0.26 % darker).
   The banner picture itself (`neon-vines-banner`) has a near-black ground of its own, `#01080e`, under a black scrim.
@@ -364,9 +429,8 @@ five colour lines of `map.tsx` at the roles on 14 Oct: the Reach chooser and cat
 
 ## How each app uses it
 
-Each function takes a set: `brandColours(set)`, `brandGrounds(set)`, `brandCssVariableMap(set)`. Today every app asks
-for `'light'` and `'dark'` only, so nothing a member sees has changed; slices T1 (web), T2 (phone) and T3 (the picker)
-bring `'night'` in.
+Each function takes a set: `brandColours(set)`, `brandGrounds(set)`, `brandGreys(set)`, `brandCssVariableMap(set)`. Both apps
+ask for all three; the manager is dark only and draws Classic's.
 
 - **Phone** (`apps/native`): `constants/colors.ts` imports `brandColours('light')` and `brandColours('dark')` from
   `@beanpool/core` and builds its tokens from them. A fill under words uses `brand.fill` / `text.onBrand`,

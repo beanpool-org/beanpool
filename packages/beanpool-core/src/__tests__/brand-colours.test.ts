@@ -10,9 +10,12 @@ import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import {
     BRAND_COLOURS,
+    BRAND_GREYS,
     BRAND_GROUNDS,
     BRAND_SETS,
     DEFAULT_BRAND_SET,
+    EDGE_BAR,
+    HOVER_ROW_INKS,
     INK_GROUNDS,
     MANAGER_GROUNDS,
     PHONE_ONLY_ROLES,
@@ -20,13 +23,13 @@ import {
     DEAL_TINT_ALPHA,
     blendOver,
     rgbaOf,
-    WEB_ONLY_INKS,
     LARGE_TEXT_ROLES,
     brandColourLeaves,
     brandColours,
     brandContrastPairs,
     brandCssVariableMap,
     brandCssVariables,
+    brandGreys,
     brandGrounds,
     brandInkGrounds,
     brandScheme,
@@ -46,6 +49,8 @@ const DOC = resolve(ROOT, 'docs/brand-colours.md');
 const WEB_CSS = resolve(ROOT, 'apps/pwa/src/index.css');
 const MANAGER_TAILWIND = resolve(ROOT, 'apps/manager/tailwind.config.js');
 const MANAGER_HTML = resolve(ROOT, 'apps/manager/index.html');
+/** The phone's own trees as main 5ab8b7dc drew them (apps/native/utils/__tests__/colour-sets.test.ts holds the phone to it). */
+const PHONE_MAIN = resolve(ROOT, 'apps/native/utils/__tests__/fixtures/phone-colours-main-5ab8b7dc.json');
 
 describe('contrastRatio', () => {
     it('matches WCAG reference values', () => {
@@ -69,22 +74,28 @@ describe('brand colours are readable in every set', () => {
 
     it('covers every role, in every set', () => {
         const roles = new Set(pairs.map((p) => p.role));
-        for (const role of ['cta', 'commit', 'event', 'action', 'danger', 'gold', 'accent', 'sage', 'chip.ok', 'chip.need', 'chip.warn', 'chip.danger', 'chip.accent', 'chip.poll', 'chip.quiet', 'chip.info', 'ink.brand', 'ink.success', 'ink.danger', 'ink.warning', 'ink.accent', 'ink.terra', 'ink.event', 'info', 'neutral', 'ink.info', 'deal.held', 'deal.released', 'deal.cancelled', 'bubble']) {
+        for (const role of ['cta', 'commit', 'event', 'action', 'danger', 'gold', 'accent', 'sage', 'chip.ok', 'chip.need', 'chip.warn', 'chip.danger', 'chip.accent', 'chip.poll', 'chip.quiet', 'chip.info', 'ink.brand', 'ink.success', 'ink.danger', 'ink.warning', 'ink.accent', 'ink.terra', 'ink.event', 'info', 'neutral', 'ink.info', 'deal.held', 'deal.released', 'deal.cancelled', 'bubble', 'poll', 'ink.poll', 'tier.resident', 'tier.steward', 'tier.elder', 'text.phone.heading', 'text.phone.body', 'text.phone.secondary', 'text.phone.muted', 'text.web.primary', 'text.web.secondary', 'text.web.muted', 'edge.field']) {
             expect(roles, role).toContain(role);
         }
-        // fills: on/fill + on/hover; chips, tiles, cards and the bubble: ink/tint; inks: one per ground of that set (a web-only
-        // ink, the web's grounds). The seven roles that are not fills: chip, deal, tile, card, ink, map, bubble.
-        const inkNames = Object.keys(BRAND_COLOURS.ink);
+        // fills: on/fill + on/hover; chips, tiles and cards: ink/tint; the bubble: its words, meta and read on its tint; inks: one
+        // per ground of that set, and the web's hover row for HOVER_ROW_INKS; a trust level: its tint, every ground, the hover
+        // row. The eight roles that are not fills: chip, deal, tile, card, ink, map, bubble, tier.
+        const inks = Object.keys(BRAND_COLOURS.ink).length;
+        const tiers = Object.keys(BRAND_COLOURS.tier).length;
         const chips = Object.keys(BRAND_COLOURS.chip).length;
         const tiles = Object.keys(BRAND_COLOURS.tile).length;
         const cards = Object.keys(BRAND_COLOURS.card).length;
-        const fills = Object.keys(BRAND_COLOURS).length - 7;
+        const fills = Object.keys(BRAND_COLOURS).length - 8;
         const deals = Object.keys(BRAND_COLOURS.deal).length;
         expect(new Set(pairs.map((p) => p.theme))).toEqual(new Set(BRAND_SETS));
         for (const set of BRAND_SETS) {
             const web = brandWebInkGrounds(set).length;
             const all = brandInkGrounds(set).length;
-            expect(pairs.filter((p) => p.theme === set).length, set).toBe(fills * 2 + chips + tiles + cards + 1 + deals * web + inkNames.reduce((n, name) => n + (WEB_ONLY_INKS.includes(name) ? web : all), 0));
+            const roles = fills * 2 + chips + tiles + cards + 3 + deals * web + inks * all + HOVER_ROW_INKS.length + tiers * (1 + all + 1);
+            // The greys: the phone's four words on its page, card, sunken row and doodle; the web's three on its three grounds and
+            // the doodle; a field's edge on every ground. On the hover row: primary and secondary always, muted and the edge in Light.
+            const greys = 4 * 4 + 3 * (web + 1) + all + 2 + (set === 'light' ? 2 : 0);
+            expect(pairs.filter((p) => p.theme === set).length, set).toBe(roles + greys);
         }
     });
 
@@ -92,8 +103,9 @@ describe('brand colours are readable in every set', () => {
         for (const set of BRAND_SETS) {
             const mine = pairs.filter((p) => p.theme === set && p.role === 'ink.brand').map((p) => p.ground);
             expect(mine, set).toEqual(brandInkGrounds(set));
-            const web = pairs.filter((p) => p.theme === set && p.role === 'ink.info').map((p) => p.ground);
-            expect(web, set).toEqual(brandWebInkGrounds(set));
+            // No ink is the web's alone any more: the link blue is judged on both apps' grounds, and on the web's hover row.
+            const info = pairs.filter((p) => p.theme === set && p.role === 'ink.info').map((p) => p.ground);
+            expect(info, set).toEqual([...brandInkGrounds(set), brandGrounds(set).web.hover]);
         }
         expect(brandInkGrounds('night')).toEqual(['#0a0a0a', '#24262c', '#262626', '#17191c', '#202126', '#2d3036', '#3a3e46']);
     });
@@ -133,21 +145,17 @@ describe('brand colours are readable in every set', () => {
             expect(webDeclared(name), `--bg-${name} declarations in index.css`).toEqual([`var(${variable})`, `var(${variable})`]);
             for (const set of BRAND_SETS) expect(brandInkGrounds(set), `${set} --bg-${name}`).toContain(brandGrounds(set).web[ground]);
         }
-        // Can fail: --bg-hover is a ground index.css still declares itself (oat-200 in light), not a library one.
+        // Can fail: --bg-hover is a ground index.css still declares itself (oat-200 in light); the library's web.hover is the same
+        // two values, for slice S1 to point it at.
         expect(webDeclared('hover')).not.toEqual(['var(--bp-web-hover)', 'var(--bp-web-hover)']);
     });
 
-    it("judges a web-only ink on exactly the web app's page, card and sunken grounds, and the phone never reads one", () => {
+    it("WEB_INK_GROUNDS is exactly the web app's page, card and sunken grounds, each one of INK_GROUNDS", () => {
         const declared = (set: BrandSet) => Object.values(WEB_GROUND_VARIABLE).map(([ground]) => brandGrounds(set).web[ground]).sort();
         for (const [name, [, variable]] of Object.entries(WEB_GROUND_VARIABLE)) expect(webDeclared(name)).toEqual([`var(${variable})`, `var(${variable})`]);
         expect([...WEB_INK_GROUNDS.light].sort()).toEqual(declared('light'));
         expect([...WEB_INK_GROUNDS.dark].sort()).toEqual(declared('dark'));
         for (const theme of ['light', 'dark'] as const) for (const g of WEB_INK_GROUNDS[theme]) expect(INK_GROUNDS[theme]).toContain(g);
-        const phone = readFileSync(resolve(ROOT, 'apps/native/constants/colors.ts'), 'utf8');
-        for (const name of WEB_ONLY_INKS) {
-            expect(Object.keys(BRAND_COLOURS.ink), name).toContain(name);
-            expect(phone, `the phone reads ink.${name}`).not.toMatch(new RegExp(`\\bink\\.${name}\\b`));
-        }
     });
 
     it("judges inks on the manager's page, card and raised grounds (its tailwind.config.js), in dark, the manager's only theme", () => {
@@ -164,15 +172,18 @@ describe('brand colours are readable in every set', () => {
         expect(p.ratio, `${p.ink} on ${p.ground} is ${p.ratio.toFixed(2)}:1, under ${p.min}`).toBeGreaterThanOrEqual(p.min);
     });
 
-    it('declares no role large-text (4.5 everywhere)', () => {
+    it("declares no role large-text: 4.5 for every pair of words, and 3.0 for a field's edge alone", () => {
         expect(LARGE_TEXT_ROLES).toEqual([]);
-        expect(pairs.every((p) => p.min === 4.5)).toBe(true);
+        expect(EDGE_BAR).toBe(3);
+        const lower = pairs.filter((p) => p.min !== 4.5);
+        expect([...new Set(lower.map((p) => p.role))]).toEqual(['edge.field']);
+        expect(lower.every((p) => p.min === EDGE_BAR && p.pair.startsWith('edge / '))).toBe(true);
     });
 
     it('presses darker, never lighter, on white-word fills', () => {
         // Option C: hover/pressed deepens a white-word fill. Gold (charcoal words) is the one that lightens.
         for (const [role, node] of Object.entries(BRAND_COLOURS)) {
-            if (role === 'chip' || role === 'tile' || role === 'card' || role === 'ink' || role === 'deal' || role === 'map' || role === 'bubble' || role === 'gold') continue;
+            if (role === 'chip' || role === 'tile' || role === 'card' || role === 'ink' || role === 'deal' || role === 'map' || role === 'bubble' || role === 'tier' || role === 'gold') continue;
             const fill = node as { fill: { light: string }; hover: { light: string } };
             expect(contrastRatio('#ffffff', fill.hover.light), role).toBeGreaterThan(contrastRatio('#ffffff', fill.fill.light));
         }
@@ -338,7 +349,7 @@ describe('CSS for the web app and the manager', () => {
         expect(bp['cta-fill']).toBe('var(--bp-cta-fill)');
         expect(bp['chip-warn-tint']).toBe('var(--bp-chip-warn-tint)');
         const phoneOnly = brandColourLeaves().filter(({ path }) => PHONE_ONLY_ROLES.includes(path.split('.')[0]));
-        expect(phoneOnly.map((l) => l.path)).toEqual(['bubble.tint', 'bubble.ink']);
+        expect(phoneOnly.map((l) => l.path)).toEqual(['bubble.tint', 'bubble.ink', 'bubble.meta', 'bubble.read']);
         expect(Object.keys(bp).length).toBe(brandColourLeaves().length - phoneOnly.length);
         expect(Object.keys(bp).filter((n) => n.startsWith('bubble'))).toEqual([]);
     });
@@ -368,7 +379,7 @@ describe('CSS for the web app and the manager', () => {
         const night = brandCssVariableMap('night');
         expect(Object.keys(night)).toEqual(Object.keys(dark));
         const differ = Object.keys(night).filter((name) => night[name] !== dark[name]).sort();
-        // The 17 themed leaves less the two phone-only bubble ones.
+        // The 19 themed leaves less the four phone-only bubble ones.
         expect(differ).toEqual([
             '--bp-accent-fill', '--bp-accent-hover', '--bp-accent-on', '--bp-card-sage-ink', '--bp-card-sage-tint',
             '--bp-chip-accent-border', '--bp-chip-accent-ink', '--bp-chip-accent-tint', '--bp-chip-quiet-ink', '--bp-chip-quiet-tint',
@@ -393,10 +404,10 @@ describe('the event violet (detail pages D0, DESIGN-detail-pages-fable.md §2.7)
         expect(BRAND_COLOURS.ink.event).toEqual(BRAND_COLOURS.tile.event.ink);
     });
 
-    it('ink.event reads 4.5:1 or more on every ground both apps draw a page or card on, in both themes', () => {
+    it("ink.event reads 4.5:1 or more on every ground both apps draw a page or card on, and on the web's hover row, in both themes", () => {
         const mine = brandContrastPairs().filter((p) => p.role === 'ink.event');
         for (const theme of ['light', 'dark'] as const) {
-            expect(mine.filter((p) => p.theme === theme).map((p) => p.ground), theme).toEqual([...INK_GROUNDS[theme]]);
+            expect(mine.filter((p) => p.theme === theme).map((p) => p.ground), theme).toEqual([...INK_GROUNDS[theme], brandGrounds(theme).web.hover]);
         }
         for (const p of mine) expect(p.ratio, `${p.theme} ${p.ink} on ${p.ground}`).toBeGreaterThanOrEqual(4.5);
     });
@@ -417,6 +428,140 @@ describe('the event violet (detail pages D0, DESIGN-detail-pages-fable.md §2.7)
     });
 });
 
+describe('the roles the looks and chat designs add (DESIGN-looks-colour-roles §3.1, DESIGN-chat-whatsapp §6; Marty, 27 Dec 2026)', () => {
+    const pairs = brandContrastPairs();
+    const lowest = (set: BrandSet, role: string) => Math.min(...pairs.filter((p) => p.theme === set && p.role === role).map((p) => p.ratio)).toFixed(2);
+    const perSet = (role: string) => BRAND_SETS.map((set) => lowest(set, role));
+    const phoneMain = JSON.parse(readFileSync(PHONE_MAIN, 'utf8')) as Record<'lightColors' | 'darkColors', { text: Record<string, string>; trust: Record<string, { fg: string; bg: string; border: string }> }>;
+    const phoneOf = (set: BrandSet) => phoneMain[brandScheme(set) === 'light' ? 'lightColors' : 'darkColors'];
+    const under = (ink: string, grounds: readonly string[], bar = 4.5) => grounds.filter((g) => contrastRatio(ink, g) < bar);
+    const hover = (set: BrandSet) => brandGrounds(set).web.hover;
+
+    it("the web's hover row is index.css's --bg-hover: oat in Light, the ramp's 800 in the dark looks", () => {
+        expect(BRAND_GROUNDS.web.hover).toEqual({ light: '#ebe6df', dark: '#434e43', night: '#474b55' });
+        for (const set of ['dark', 'night'] as const) expect(hover(set), set).toBe(brandGrounds(set).web.ramp['800']);
+        // It is not one of the pages and cards every ink is judged on (INK_GROUNDS stays main's list).
+        for (const set of BRAND_SETS) expect(brandInkGrounds(set), set).not.toContain(hover(set));
+    });
+
+    it("the web's words: today's values, but Light's muted a half step deeper, so it reads on every ground and on a hover row", () => {
+        expect(BRAND_GREYS.text.web.primary).toEqual({ light: '#1d231d', dark: '#f6f4f0' });
+        for (const set of BRAND_SETS) {
+            const { text } = brandGreys(set);
+            const { ramp } = brandGrounds(set).web;
+            expect(text.web.secondary, set).toBe(ramp[set === 'light' ? '900' : '200']);
+            expect(text.web.muted, set).toBe(set === 'light' ? '#5b6b5b' : ramp['400']);
+        }
+        expect([perSet('text.web.primary'), perSet('text.web.secondary'), perSet('text.web.muted')]).toEqual([['12.91', '7.93', '7.95'], ['8.64', '6.67', '6.73'], ['4.57', '4.64', '4.66']]);
+        // Can fail: Light's muted words today, under the bar on the page, the doodle and a hover row.
+        const g = brandGrounds('light');
+        expect(under('#647664', [g.web.page, g.web.card, g.web.sunken, g.doodle.ground, g.web.hover])).toEqual([g.web.page, g.doodle.ground, g.web.hover]);
+    });
+
+    it("quiet words on a hover row in the dark looks are the quiet chip's ink, not muted (so muted is not judged there)", () => {
+        for (const set of ['dark', 'night'] as const) {
+            expect(under(brandGreys(set).text.web.muted, [hover(set)]), set).toEqual([hover(set)]);
+            expect(under(brandColours(set).chip.quiet.ink, [hover(set)]), set).toEqual([]);
+            expect(pairs.some((p) => p.theme === set && p.role === 'text.web.muted' && p.ground === hover(set)), set).toBe(false);
+        }
+        expect(pairs.some((p) => p.theme === 'light' && p.role === 'text.web.muted' && p.ground === hover('light'))).toBe(true);
+    });
+
+    it("the phone's four words are the phone's own, unchanged, and read on its page, card, sunken row and doodle", () => {
+        for (const set of BRAND_SETS) {
+            const { heading, body, secondary, muted } = phoneOf(set).text;
+            expect(brandGreys(set).text.phone, set).toEqual({ heading, body, secondary, muted });
+        }
+        expect(perSet('text.phone.muted')).toEqual(['4.77', '4.63', '4.65']);
+        // Can fail: gray-500, the muted words the dark phone had once.
+        expect(under('#6b7280', [brandGrounds('dark').phone.card, brandGrounds('dark').phone.sunken])).toHaveLength(2);
+    });
+
+    it("a text field's edge shows at 3:1 on every page, card and sunken row of both apps", () => {
+        expect(BRAND_GREYS.edge.field).toEqual({ light: '#748874', dark: '#809380', night: '#878ea0' });
+        for (const set of ['dark', 'night'] as const) expect(brandGreys(set).edge.field, set).toBe(brandGrounds(set).web.ramp['500']);
+        expect(perSet('edge.field')).toEqual(['3.07', '3.27', '3.27']);
+        // Can fail: Light's field edge today, on any ground at all.
+        expect(underThree('#c0ccc0', brandInkGrounds('light'))).toHaveLength(brandInkGrounds('light').length);
+        // Not for a hover row in the dark looks: it would be under the bar there.
+        for (const set of ['dark', 'night'] as const) expect(underThree(brandGreys(set).edge.field, [hover(set)]), set).toHaveLength(1);
+    });
+
+    it("trust levels are the phone's gold; Light's Resident and Steward words a step deeper; Newcomer has none of its own", () => {
+        expect(Object.keys(BRAND_COLOURS.tier)).toEqual(['resident', 'steward', 'elder']);
+        for (const set of BRAND_SETS) {
+            for (const [name, level] of Object.entries(brandColours(set).tier)) {
+                const phone = phoneOf(set).trust[name];
+                expect([level.tint, level.border], `${set} ${name}`).toEqual([phone.bg, phone.border]);
+                expect(level.ink, `${set} ${name}`).toBe(set === 'light' ? '#92400e' : phone.fg);
+            }
+        }
+        const onTint = (set: BrandSet) => pairs.filter((p) => p.theme === set && p.role.startsWith('tier.') && p.pair === 'ink / tint').map((p) => p.ratio.toFixed(2));
+        expect(BRAND_SETS.map(onTint)).toEqual([['6.84', '6.37', '5.69'], ['8.97', '10.39', '7.28'], ['8.97', '10.39', '7.28']]);
+        // As plain words the hardest ground is the hover row.
+        expect(['tier.resident', 'tier.steward', 'tier.elder'].map((role) => BRAND_SETS.map((set) => contrastRatio(pairs.find((p) => p.theme === set && p.role === role)!.ink, hover(set)).toFixed(2)))).toEqual([['5.71', '5.22', '5.23'], ['5.71', '6.04', '6.05'], ['5.71', '7.00', '7.01']]);
+        // Can fail: the phone's amber-700 in Light, on its own sunken row.
+        expect(phoneMain.lightColors.trust.resident.fg).toBe('#b45309');
+        expect(under('#b45309', [brandGrounds('light').phone.sunken])).toHaveLength(1);
+    });
+
+    it('a poll is plum all through: the POLL chip, its words, and one deep fill under white words', () => {
+        expect(BRAND_COLOURS.ink.poll).toEqual(BRAND_COLOURS.chip.poll.ink);
+        expect(BRAND_COLOURS.poll).toEqual({ fill: { light: '#86198f', dark: '#86198f' }, hover: { light: '#701a75', dark: '#701a75' }, on: { light: '#ffffff', dark: '#ffffff' } });
+        expect(perSet('ink.poll')).toEqual(['6.64', '4.95', '4.96']);
+        expect(pairs.filter((p) => p.role === 'poll').map((p) => p.ratio.toFixed(2))).toEqual(['8.24', '10.03', '8.24', '10.03', '8.24', '10.03']);
+        // A poll and an event are two hues, as fills and as words.
+        for (const set of BRAND_SETS) {
+            const c = brandColours(set);
+            expect(hueApart(c.poll.fill, c.event.fill), set).toBeGreaterThan(30);
+            expect(hueApart(c.ink.poll, c.ink.event), set).toBeGreaterThan(30);
+        }
+        // Can fail: fuchsia-500, as words in Light and under white words; and the event's violet as the poll's.
+        expect(under('#d946ef', brandInkGrounds('light')).length).toBeGreaterThan(0);
+        expect(under('#ffffff', ['#d946ef'])).toHaveLength(1);
+        expect(hueApart(BRAND_COLOURS.event.fill.light, BRAND_COLOURS.event.fill.light)).toBeLessThan(30);
+    });
+
+    it("the link blue is one colour on both apps: every page, card and row of the phone too, and the web's hover row", () => {
+        expect(BRAND_COLOURS.ink.info).toEqual({ light: '#1d4ed8', dark: '#93c5fd' });
+        expect(perSet('ink.info')).toEqual(['5.40', '4.83', '4.84']);
+        // Can fail: the blue it was in Light, on the phone's sunken row (4.498) and on the web's hover row.
+        const g = brandGrounds('light');
+        expect(under('#2563eb', [...brandInkGrounds('light'), g.web.hover])).toEqual([g.phone.sunken, g.web.hover]);
+    });
+
+    it('HOVER_ROW_INKS is exactly the inks that read on the hover row in every set', () => {
+        const reads = Object.entries(BRAND_COLOURS.ink).filter(([, ink]) => BRAND_SETS.every((set) => under(colourIn(ink, set), [hover(set)]).length === 0)).map(([name]) => name);
+        expect([...HOVER_ROW_INKS]).toEqual(reads);
+        // Can fail: the brand green, 4.42 there in Light.
+        expect(reads).not.toContain('brand');
+    });
+
+    it('your own bubble: the time and the sent tick, and blue read ticks, each at 4.5 on its tint in every look', () => {
+        expect(BRAND_COLOURS.bubble.meta).toEqual({ light: '#526052', dark: '#9eaf9e', night: '#c5c9d1' });
+        expect(BRAND_COLOURS.bubble.read).toEqual({ light: '#1d4ed8', dark: '#93c5fd', night: '#4cc2ff' });
+        const of = (mark: string) => BRAND_SETS.map((set) => pairs.find((p) => p.theme === set && p.role === 'bubble' && p.pair === `${mark} / tint`)!.ratio.toFixed(2));
+        expect([of('meta'), of('read')]).toEqual([['5.61', '6.50', '9.11'], ['5.65', '8.34', '7.54']]);
+        // Read is told from sent by its blue: a clear hue, where the sent tick is a grey.
+        const blue = (hex: string) => hueOf(hex) >= 195 && hueOf(hex) <= 235 && saturationOf(hex) > 0.5;
+        for (const set of BRAND_SETS) expect([blue(brandColours(set).bubble.read), blue(brandColours(set).bubble.meta)], set).toEqual([true, false]);
+        // Can fail: the phone's cyan read tick on Light's tint (1.05), which is no blue either.
+        expect(under('#a5f3fc', [BRAND_COLOURS.bubble.tint.light])).toHaveLength(1);
+        expect(blue('#a5f3fc')).toBe(false);
+    });
+
+    it('the web and the manager get names for the poll, the trust levels and ink.poll; the greys and the bubble wait for their slices', () => {
+        const names = Object.keys(brandTailwindColours().bp);
+        expect(names.filter((n) => n.startsWith('poll-') || n.startsWith('tier-') || n === 'ink-poll')).toEqual([
+            'poll-fill', 'poll-hover', 'poll-on',
+            'tier-resident-tint', 'tier-resident-ink', 'tier-resident-border', 'tier-steward-tint', 'tier-steward-ink', 'tier-steward-border',
+            'tier-elder-tint', 'tier-elder-ink', 'tier-elder-border', 'ink-poll',
+        ]);
+        expect(names.filter((n) => n.startsWith('text-') || n.startsWith('edge-') || n.startsWith('bubble-'))).toEqual([]);
+        expect(brandCssVariableMap('dark')['--bp-tier-elder-ink']).toBe('#fde68a');
+    });
+});
+
 describe('docs/brand-colours.md', () => {
     const doc = readFileSync(DOC, 'utf8');
 
@@ -428,6 +573,18 @@ describe('docs/brand-colours.md', () => {
 
     it('lists every ground with the values in brand-colours.ts, in the same three columns', () => {
         expect(docRowsMissing(doc, groundLeaves())).toEqual([]);
+    });
+
+    it("lists every grey (each app's words, a field's edge) with the values in brand-colours.ts, in the same three columns", () => {
+        expect(docRowsMissing(doc, greyLeaves())).toEqual([]);
+        // Can fail: the web's muted words as Light draws them today.
+        expect(docRowsMissing(doc, [{ path: 'text.web.muted', colour: { light: '#647664', dark: '#9eaf9e', night: '#a5abb8' } }])).toHaveLength(1);
+    });
+
+    it('states the rule: three looks, each measured on both apps, no fourth without Marty', () => {
+        expect(doc).toContain('**Three looks: Classic, Light and Dark. Each one is measured on both apps before a change merges. No fourth look without');
+        // Can fail: the rule it replaces.
+        expect(doc).not.toMatch(/two sets only|light and dark only/i);
     });
 });
 
@@ -441,6 +598,7 @@ function leavesOf(tree: unknown, path: string[] = []): Array<{ path: string; col
 }
 
 const groundLeaves = () => leavesOf(BRAND_GROUNDS);
+const greyLeaves = () => leavesOf(BRAND_GREYS);
 
 /** The doc rows a list of leaves needs and the doc lacks: `| path | light | Classic dark | Dark |`. */
 function docRowsMissing(doc: string, leaves: Array<{ path: string; colour: Themed }>): string[] {
@@ -470,10 +628,11 @@ function pressingFailures(roles: Array<{ role: string; fill: Themed; hover: Them
 }
 
 /**
- * The 17 leaves a set beyond Classic may give its own value (DESIGN-themes-fable.md §3.2): the sage accent family and the
- * own chat bubble. `accent`: the one free colour, judged directly (its words, its ink on every ground, its fill as a dot).
- * `ground`: a tint, border or bubble, held to Classic dark's lightness and never lighter. `grey`: words in the set's own
- * grey, held to Classic's lightness and never darker. Adding an 18th, or a Dark colour for danger, fails here.
+ * The 19 leaves a set beyond Classic may give its own value (DESIGN-themes-fable.md §3.2): the sage accent family and the
+ * own chat bubble, whose time and read ticks (DESIGN-chat-whatsapp §6, Marty 27 Dec 2026) made 17 into 19. `accent`: the one
+ * free colour, judged directly (its words, its ink on every ground, its fill as a dot; the bubble's words and marks on its
+ * tint). `ground`: a tint, border or bubble, held to Classic dark's lightness and never lighter. `grey`: words in the set's
+ * own grey, held to Classic's lightness and never darker. Adding a 20th, or a Dark colour for danger, fails here.
  */
 const THEMED_LEAVES: Readonly<Record<string, 'accent' | 'ground' | 'grey'>> = {
     'accent.fill': 'accent',
@@ -493,6 +652,8 @@ const THEMED_LEAVES: Readonly<Record<string, 'accent' | 'ground' | 'grey'>> = {
     'ink.accent': 'accent',
     'bubble.tint': 'ground',
     'bubble.ink': 'accent',
+    'bubble.meta': 'accent',
+    'bubble.read': 'accent',
 };
 
 /** Leaves with a value of their own in a set beyond Classic's, and leaves with a key that is not a set. */
@@ -523,7 +684,7 @@ function lightnessFailures(values: Array<{ name: string; classic: string; dark: 
     return out;
 }
 
-/** Every Dark value the lightness rule holds: the ramp, the grounds, and the themed tints, borders and greys. */
+/** Every Dark value the lightness rule holds: the ramp, the grounds, the greys, and the themed tints, borders and greys. */
 function lightnessValues(): Array<{ name: string; classic: string; dark: string; side: 'dark' | 'light' }> {
     const out: Array<{ name: string; classic: string; dark: string; side: 'dark' | 'light' }> = [];
     for (const { path, colour } of groundLeaves()) {
@@ -532,6 +693,10 @@ function lightnessValues(): Array<{ name: string; classic: string; dark: string;
         // The ramp's light half (50 to 500) and the doodle's line sit above their grounds: never darker.
         const side = (step !== undefined && step <= 500) || path === 'doodle.line' ? 'light' : 'dark';
         out.push({ name: path, classic: colour.dark, dark: colour.night, side });
+    }
+    // Words and a field's edge sit above their grounds in a dark look: never darker.
+    for (const { path, colour } of greyLeaves()) {
+        if (colour.night !== undefined) out.push({ name: path, classic: colour.dark, dark: colour.night, side: 'light' });
     }
     for (const { path, colour } of brandColourLeaves()) {
         const kind = THEMED_LEAVES[path];
@@ -603,23 +768,25 @@ describe('sets: Light and Classic (light, dark) as before, Dark (night) new', ()
         expect(src).not.toMatch(/\bember\b/i);
     });
 
-    it('only the 17 listed leaves carry a Dark value; danger, money, gold, Need and events have none', () => {
-        expect(Object.keys(THEMED_LEAVES)).toHaveLength(17);
+    it('only the 19 listed leaves carry a Dark value; danger, money, gold, Need and events have none', () => {
+        expect(Object.keys(THEMED_LEAVES)).toHaveLength(19);
         expect(structureFailures(brandColourLeaves(), Object.keys(THEMED_LEAVES))).toEqual([]);
         // Can fail: danger given a Dark colour, and a leaf with a key that is not a set.
         const wrong = [...brandColourLeaves(), { path: 'danger.fill', colour: { light: '#b91c1c', dark: '#b91c1c', night: '#ff0000' } }];
         expect(structureFailures(wrong, Object.keys(THEMED_LEAVES))).toEqual(['danger.fill has a Dark (night) value of its own']);
         const dusk = [{ path: 'accent.fill', colour: { light: '#647664', dark: '#c0ccc0', dusk: '#fb86cf' } as unknown as Themed }];
         expect(structureFailures(dusk, ['accent.fill'])).toContain('accent.fill has a "dusk" value, which is not a set');
-        // The grounds may only carry a set's value too.
+        // The grounds and the greys may only carry a set's value too; of the greys, the web's two sage ones and a field's edge do.
         expect(structureFailures(groundLeaves(), groundLeaves().filter((l) => l.colour.night !== undefined).map((l) => l.path))).toEqual([]);
+        expect(structureFailures(greyLeaves(), ['text.web.secondary', 'text.web.muted', 'edge.field'])).toEqual([]);
     });
 
     it("holds Dark to Classic dark's lightness: within 2 %, grounds never lighter, the light greys never darker", () => {
         const values = lightnessValues();
-        // The ramp's 11 steps, the 7 themed grounds (doodle ground and line, phone card, web page, card, sunken, banner)
-        // and the 9 themed tints, borders and greys.
-        expect(values).toHaveLength(11 + 7 + 9);
+        // The ramp's 11 steps, the 8 themed grounds (doodle ground and line, phone card, web page, card, sunken, hover, banner),
+        // the 3 greys with a Dark value (the web's secondary and muted words, a field's edge) and the 9 themed tints, borders
+        // and greys among the roles.
+        expect(values).toHaveLength(11 + 8 + 3 + 9);
         expect(lightnessFailures(values)).toEqual([]);
         const worst = Math.max(...values.map((v) => contrastRatio(v.classic, v.dark)));
         expect(worst).toBeLessThan(1.011);
@@ -713,27 +880,93 @@ describe('brandSwatch: the dots a look shows in the picker', () => {
     });
 });
 
-describe("Classic is exactly main's (snapshot of main 6513fb9e, taken before T0)", () => {
-    const MAIN = JSON.parse(readFileSync(resolve(HERE, 'fixtures/brand-colours-main-6513fb9e.json'), 'utf8'));
+/**
+ * What Light and Classic have gained since main 6513fb9e, and Dark since main 3ba2ee0c, by path: a colour of the snapshot that
+ * changes, or goes, fails below unless MOVED names it. A path listed here must be absent from the snapshot, so a changed colour
+ * cannot be passed off as a new one.
+ */
+const ADDED_IN_T0 = ['bubble.tint', 'bubble.ink'];
+const ADDED_IN_S0 = [
+    'poll.fill', 'poll.hover', 'poll.on',
+    'tier.resident.tint', 'tier.resident.ink', 'tier.resident.border',
+    'tier.steward.tint', 'tier.steward.ink', 'tier.steward.border',
+    'tier.elder.tint', 'tier.elder.ink', 'tier.elder.border',
+    'ink.poll', 'bubble.meta', 'bubble.read',
+];
+/** The one colour that changed, and only in Light (DESIGN-looks-colour-roles §3.1, Marty 27 Dec 2026). */
+const MOVED: Readonly<Record<string, Partial<Record<BrandSet, readonly [from: string, to: string]>>>> = { 'ink.info': { light: ['#2563eb', '#1d4ed8'] } };
 
-    it("brandColours('light') and ('dark') deep-equal main, plus only the new phone bubble role", () => {
+/** `[path, value]` for every string leaf, in source order. */
+function flatEntries(tree: unknown, path: string[] = []): Array<[string, string]> {
+    return Object.entries(tree as Record<string, unknown>).flatMap(([key, child]) =>
+        typeof child === 'string' ? [[[...path, key].join('.'), child] as [string, string]] : flatEntries(child, [...path, key]));
+}
+
+/** `now` with the added paths taken out, against `main` with the moved colours moved: every other value and the order. */
+function changesSince(now: Array<[string, string]>, main: Array<[string, string]>, set: BrandSet, added: readonly string[], name = (path: string) => path): string[] {
+    const out: string[] = [];
+    const isNew = new Set(added.map(name));
+    for (const [path] of main) if (isNew.has(path)) out.push(`${path} is listed as new and main has it`);
+    for (const path of isNew) if (!now.some(([p]) => p === path)) out.push(`${path} is listed as new and is not there`);
+    const want = main.map(([path, value]): [string, string] => {
+        const move = Object.entries(MOVED).find(([p]) => name(p) === path)?.[1][set];
+        if (move && move[0] !== value) out.push(`${path} moved from ${move[0]}, but main has ${value}`);
+        return [path, move ? move[1] : value];
+    });
+    const kept = now.filter(([path]) => !isNew.has(path));
+    for (const [path, value] of want) {
+        const got = kept.find(([p]) => p === path)?.[1];
+        if (got !== value) out.push(`${set} ${path}: ${value} on main, ${got} now`);
+    }
+    for (const [path] of kept) if (!want.some(([p]) => p === path)) out.push(`${set} ${path} is new and not listed`);
+    if (out.length === 0 && JSON.stringify(kept) !== JSON.stringify(want)) out.push(`${set}: the order changed`);
+    return out;
+}
+
+describe("every colour is main's, but for the ones listed (snapshots of main 6513fb9e and 3ba2ee0c)", () => {
+    const MAIN = JSON.parse(readFileSync(resolve(HERE, 'fixtures/brand-colours-main-6513fb9e.json'), 'utf8'));
+    /** What the first snapshot does not hold: Dark's colours and variables, and every set's grounds, before slice S0. */
+    const MAIN_S0 = JSON.parse(readFileSync(resolve(HERE, 'fixtures/brand-colours-main-3ba2ee0c.json'), 'utf8'));
+    const ADDED = [...ADDED_IN_T0, ...ADDED_IN_S0];
+
+    it('Light, Classic and Dark: every value and the order, but the roles added and ink.info in Light', () => {
         for (const set of ['light', 'dark'] as const) {
-            const { bubble, ...rest } = brandColours(set);
-            expect(rest, set).toEqual(MAIN.brandColours[set]);
-            expect(JSON.stringify(rest), `${set} key order`).toBe(JSON.stringify(MAIN.brandColours[set]));
-            // The phone's own bubble today (apps/native/constants/colors.ts chat.messageMeBg / messageTextMe), unchanged.
-            expect(bubble, set).toEqual(set === 'light' ? { tint: '#d8f2e1', ink: '#1e291e' } : { tint: '#1e2923', ink: '#e6f4ea' });
+            expect(changesSince(flatEntries(brandColours(set)), flatEntries(MAIN.brandColours[set]), set, ADDED), set).toEqual([]);
         }
+        expect(changesSince(flatEntries(brandColours('night')), flatEntries(MAIN_S0.brandColours.night), 'night', ADDED_IN_S0)).toEqual([]);
+        // The phone's own bubble as T0 moved it (apps/native/constants/colors.ts chat.messageMeBg / messageTextMe), unchanged.
+        expect(['light', 'dark'].map((set) => [brandColours(set as BrandSet).bubble.tint, brandColours(set as BrandSet).bubble.ink])).toEqual([['#d8f2e1', '#1e291e'], ['#1e2923', '#e6f4ea']]);
+        // Can fail: a changed colour, a dropped one, a new one not listed, a changed one listed as new, and an order swapped.
+        const main = flatEntries(MAIN.brandColours.dark);
+        const now = flatEntries(brandColours('dark'));
+        const but = (path: string, value: string) => now.map(([p, v]): [string, string] => [p, p === path ? value : v]);
+        expect(changesSince(but('cta.fill', '#b85237'), main, 'dark', ADDED)).toEqual(['dark cta.fill: #b85236 on main, #b85237 now']);
+        expect(changesSince(now.filter(([p]) => p !== 'gold.on'), main, 'dark', ADDED)).toHaveLength(1);
+        expect(changesSince([...now, ['cta.edge', '#000000']], main, 'dark', ADDED)).toEqual(['dark cta.edge is new and not listed']);
+        expect(changesSince(but('cta.fill', '#b85237'), main, 'dark', [...ADDED, 'cta.fill'])).toContain('cta.fill is listed as new and main has it');
+        expect(changesSince([now[1], now[0], ...now.slice(2)], main, 'dark', ADDED)).toEqual(['dark: the order changed']);
     });
 
-    it("brandCssVariableMap('light') and ('dark') deep-equal main, key order too", () => {
-        for (const set of ['light', 'dark'] as const) {
-            expect(brandCssVariableMap(set), set).toEqual(MAIN.brandCssVariableMap[set]);
-            expect(JSON.stringify(brandCssVariableMap(set)), set).toBe(JSON.stringify(MAIN.brandCssVariableMap[set]));
-        }
-        expect(brandCssVariables()).toBe(MAIN.brandCssVariables);
+    it('the grounds: every value and the order in every set, but the hover row added', () => {
+        for (const set of BRAND_SETS) expect(changesSince(flatEntries(brandGrounds(set)), flatEntries(MAIN_S0.brandGrounds[set]), set, ['web.hover']), set).toEqual([]);
+        // Can fail: the hover row not listed.
+        expect(changesSince(flatEntries(brandGrounds('dark')), flatEntries(MAIN_S0.brandGrounds.dark), 'dark', [])).toEqual(['dark web.hover is new and not listed']);
+    });
+
+    it("the CSS variables and Tailwind names the web and the manager build from: main's, the same way", () => {
+        const added = ADDED_IN_S0.filter((path) => !PHONE_ONLY_ROLES.includes(path.split('.')[0]));
+        const variable = (path: string) => `--bp-${path.split('.').join('-')}`;
+        const was = { light: MAIN.brandCssVariableMap.light, dark: MAIN.brandCssVariableMap.dark, night: MAIN_S0.brandCssVariableMap.night };
+        for (const set of BRAND_SETS) expect(changesSince(Object.entries(brandCssVariableMap(set)), Object.entries(was[set]), set, added, variable), set).toEqual([]);
+        // The stylesheet text too, line for line: main's with the link blue moved, once the new lines are taken out.
+        const isNew = new Set(added.map(variable));
+        const text = brandCssVariables().split('\n').filter((line) => !isNew.has(line.trim().split(':')[0])).join('\n');
+        const [light, dark] = MAIN.brandCssVariables.split(':root.dark {');
+        expect(light).toContain('--bp-ink-info: #2563eb;');
+        expect(text).toBe([light.replace('--bp-ink-info: #2563eb;', '--bp-ink-info: #1d4ed8;'), dark].join(':root.dark {'));
         const mainNames = Object.keys(MAIN.brandCssVariableMap.dark).filter((n) => !n.endsWith('-wash')).map((n) => n.slice('--bp-'.length));
-        expect(Object.keys(brandTailwindColours().bp)).toEqual(mainNames);
+        const newNames = new Set(added.map((path) => path.split('.').join('-')));
+        expect(Object.keys(brandTailwindColours().bp).filter((n) => !newNames.has(n))).toEqual(mainNames);
     });
 
     it('INK_GROUNDS and WEB_INK_GROUNDS, now derived from the grounds, deep-equal main, order too', () => {
@@ -742,7 +975,7 @@ describe("Classic is exactly main's (snapshot of main 6513fb9e, taken before T0)
         expect(MANAGER_GROUNDS).toEqual({ page: '#0b110b', card: '#151e16', raised: '#2b422c' });
     });
 
-    it("Dark's contrast pairs all reach 4.5 (the lowest named, as in the design's §3.4)", () => {
+    it("Dark's contrast pairs all reach their bar (the lowest named, as in the design's §3.4)", () => {
         const night = brandContrastPairs().filter((p) => p.theme === 'night');
         const lowest = (role: string) => Math.min(...night.filter((p) => p.role === role).map((p) => p.ratio));
         expect(lowest('accent').toFixed(2)).toBe('9.07');
@@ -750,7 +983,8 @@ describe("Classic is exactly main's (snapshot of main 6513fb9e, taken before T0)
         expect(lowest('ink.accent').toFixed(2)).toBe('5.35');
         expect(lowest('chip.accent').toFixed(2)).toBe('5.39');
         expect(lowest('chip.quiet').toFixed(2)).toBe('5.26');
-        expect(lowest('bubble').toFixed(2)).toBe('13.55');
+        const bubble = night.filter((p) => p.role === 'bubble').map((p) => `${p.pair} ${p.ratio.toFixed(2)}`);
+        expect(bubble).toEqual(['ink / tint 13.55', 'meta / tint 9.11', 'read / tint 7.54']);
         expect(lowest('ink.terra').toFixed(2)).toBe('4.60');
         for (const p of night) expect(p.ratio, `${p.role} ${p.pair}`).toBeGreaterThanOrEqual(p.min);
     });

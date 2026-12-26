@@ -867,9 +867,20 @@ describe('a report the member was told is waiting is never lost', () => {
 
     it('reports queued side by side are all kept', async () => {
         const app = await anasApp();
-        net.up = false;
         const people = Array.from({ length: 12 }, (_, i) => (0x10 + i).toString(16).repeat(32));
-        expect(await Promise.all(people.map((who) => app.report(who, 'Other')))).toEqual(people.map(() => 'waiting'));
+        // The connection drops with all of them out: every one fails, and is queued, at the same moment.
+        let drop!: () => void;
+        const dropped = new Promise<void>((resolve) => { drop = resolve; });
+        let out = 0;
+        vi.stubGlobal('fetch', vi.fn(async (url: RequestInfo | URL) => {
+            if (String(url).endsWith('/api/reports')) out += 1;
+            await dropped;
+            throw new TypeError('Network request failed');
+        }));
+        const told = Promise.all(people.map((who) => app.report(who, 'Other')));
+        await vi.waitFor(() => expect(out).toBe(people.length));
+        drop();
+        expect(await told).toEqual(people.map(() => 'waiting'));
         expect(queued().map((r) => r.targetPubkey).sort()).toEqual([...people].sort());
     });
 

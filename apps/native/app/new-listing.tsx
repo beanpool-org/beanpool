@@ -85,7 +85,7 @@ const PIN_MAP_START = { latitude: -28.5398, longitude: 153.4996, latitudeDelta: 
 export default function NewListingScreen() {
     const { theme, colors } = useTheme();
 
-    const styles = useStyles(({ theme, colors }) => StyleSheet.create({
+    const styles = useStyles(({ colors }) => StyleSheet.create({
         // Clear, like the map's own ground under the sheet: the screen that opened this one shows above the sheet.
         container: { flex: 1 },
         map: { width: '100%', height: '100%' },
@@ -145,7 +145,7 @@ export default function NewListingScreen() {
         categorySheetHeader: { padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border.default },
         categorySheetTitle: { color: colors.text.heading, fontSize: 16, fontWeight: '700', textAlign: 'center' },
         categoryRow: { flexDirection: 'row', alignItems: 'center', padding: 14, borderBottomWidth: 1, borderBottomColor: colors.border.default, backgroundColor: 'transparent' },
-        categoryRowActive: { backgroundColor: theme === 'dark' ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.08)' },
+        categoryRowActive: { backgroundColor: colors.feedback.success.bg },
         categoryRowEmoji: { fontSize: 20, marginRight: 12 },
         categoryRowLabel: { color: colors.text.heading, fontSize: 15, fontWeight: '600' },
         categoryRowCheck: { marginLeft: 'auto', color: colors.brand.primary, fontWeight: '800' },
@@ -165,9 +165,9 @@ export default function NewListingScreen() {
             paddingHorizontal: 12,
             paddingVertical: 10,
             borderRadius: 12,
-            backgroundColor: theme === 'dark' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.06)',
+            backgroundColor: colors.feedback.success.bg,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(16, 185, 129, 0.18)',
+            borderColor: colors.feedback.success.border,
             marginTop: 4,
             marginBottom: 12,
         },
@@ -193,7 +193,7 @@ export default function NewListingScreen() {
 
         priceTypeBtn: { minWidth: 72, backgroundColor: colors.surface.app, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 10, paddingVertical: 8, justifyContent: 'center', alignItems: 'center' },
         priceTypeBtnText: { color: colors.text.secondary, fontSize: 13, fontWeight: '700' },
-        freeChip: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 12, borderWidth: 2, borderColor: theme === 'dark' ? 'rgba(16,185,129,0.6)' : 'rgba(16,185,129,0.4)', backgroundColor: theme === 'dark' ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.08)' },
+        freeChip: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 12, borderWidth: 2, borderColor: colors.feedback.success.border, backgroundColor: colors.feedback.success.bg },
         freeChipActive: { backgroundColor: colors.brand.fill, borderColor: colors.brand.fill },
         freeChipText: { color: colors.brand.primary, fontSize: 13, fontWeight: '800' },
         freeChipTextActive: { color: '#fff' },
@@ -203,7 +203,7 @@ export default function NewListingScreen() {
         // Location (compact chips)
         locationRow: { flexDirection: 'row', gap: 8, marginBottom: 6, alignItems: 'center' },
         locationChip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.app },
-        locationChipActive: { borderColor: colors.brand.primary, backgroundColor: theme === 'dark' ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.1)' },
+        locationChipActive: { borderColor: colors.brand.primary, backgroundColor: colors.feedback.success.bg },
         locationChipIcon: { fontSize: 15 },
         locationChipLabel: { fontSize: 13, fontWeight: '700', color: colors.text.secondary },
         locationConfirmInline: { color: colors.brand.primary, fontSize: 13, fontWeight: '800' },
@@ -974,7 +974,7 @@ export default function NewListingScreen() {
                         </Pressable>
                         <Pressable
                             accessibilityRole="button"
-                            style={{ flex: 1, padding: 14, backgroundColor: postLat != null ? colors.brand.fill : (theme === 'dark' ? 'rgba(16,185,129,0.2)' : 'rgba(16,185,129,0.15)'), borderRadius: 12, marginLeft: 8, alignItems: 'center' }}
+                            style={{ flex: 1, padding: 14, backgroundColor: postLat != null ? colors.brand.fill : colors.feedback.success.bg, borderRadius: 12, marginLeft: 8, alignItems: 'center' }}
                             disabled={postLat == null}
                             onPress={() => setPinDropMode(false)}
                         >

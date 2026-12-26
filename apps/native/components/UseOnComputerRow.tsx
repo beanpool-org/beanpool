@@ -31,7 +31,6 @@ import { View, Text, Pressable, Share, StyleSheet } from 'react-native';
 import { useFocusEffect } from 'expo-router';
 import { t, USE_ON_COMPUTER_WORDS, addressBreakPoints, addressToShow } from '@beanpool/core';
 import { useStyles } from '../app/ThemeContext';
-import { palette } from '../constants/colors';
 import { anchorUrl as getAnchorUrl } from '../utils/node-post';
 import { getCachedNodeProfile, onNodeProfileStored } from '../utils/node-profile';
 import { getSavedNodes } from '../utils/nodes';
@@ -43,11 +42,11 @@ export function UseOnComputerRow() {
     // The row's own table, with Settings' menu-row values (app/(tabs)/settings.tsx: menuBtn, menuIconWrap, menuIcon, menuText), so it
     // looks like every other row. It is not handed Settings' `styles`: the contrast check (e2e/button-contrast.check.ts) cannot read a
     // table passed in as a prop, and a row whose colours it cannot read is a row it cannot check in Light, Classic and Dark.
-    const styles = useStyles(({ theme, colors }) => StyleSheet.create({
+    const styles = useStyles(({ colors }) => StyleSheet.create({
         row: { flexDirection: 'row', alignItems: 'flex-start', padding: 14, paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: colors.surface.subtle },
         iconWrap: {
             width: 36, height: 36, borderRadius: 12,
-            backgroundColor: theme === 'dark' ? 'rgba(34, 197, 94, 0.15)' : palette.green50,
+            backgroundColor: colors.feedback.success.bg,
             justifyContent: 'center', alignItems: 'center', marginRight: 12,
         },
         icon: { fontSize: 18 },

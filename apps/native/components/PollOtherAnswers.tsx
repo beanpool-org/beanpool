@@ -8,7 +8,6 @@ import React, { useState } from 'react';
 import { Alert, Pressable, StyleSheet, Text, View } from 'react-native';
 import { pollOtherLines, t } from '@beanpool/core';
 import { useStyles, type ThemeContextType } from '../app/ThemeContext';
-import { palette } from '../constants/colors';
 import { getPollOtherAnswers, removePollOtherAnswer, reportPollOtherAnswer, type PollOtherRead } from '../utils/db';
 import { signedRequestWords } from './signed-request-lines';
 
@@ -80,12 +79,12 @@ export function PollOtherAnswers({ postId }: { postId: string }) {
     );
 }
 
-const makeStyles = ({ colors, theme }: ThemeContextType) =>
+const makeStyles = ({ colors }: ThemeContextType) =>
     StyleSheet.create({
         wrap: { marginTop: 8 },
         toggle: { minHeight: 44, justifyContent: 'center', alignSelf: 'flex-start' },
-        toggleText: { fontSize: 13, fontWeight: '700', color: theme === 'dark' ? palette.violet300 : palette.violet600 },
-        panel: { borderTopWidth: 1, borderTopColor: theme === 'dark' ? palette.gray700 : palette.gray300, paddingTop: 8, gap: 6 },
+        toggleText: { fontSize: 13, fontWeight: '700', color: colors.pollCard.ink },
+        panel: { borderTopWidth: 1, borderTopColor: colors.border.strong, paddingTop: 8, gap: 6 },
         who: { fontSize: 12, color: colors.text.muted },
         note: { fontSize: 13, fontWeight: '600', color: colors.text.secondary },
         error: { fontSize: 13, color: colors.feedback.danger.fg },

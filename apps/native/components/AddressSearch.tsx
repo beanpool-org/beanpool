@@ -125,22 +125,22 @@ export function AddressSearch({ onPick, onResultsShown, accent, words = eventWor
     );
 }
 
-const makeStyles = ({ colors, theme }: ThemeContextType) =>
+const makeStyles = ({ colors }: ThemeContextType) =>
     StyleSheet.create({
         inputRow: { flexDirection: 'row', alignItems: 'center' },
         input: {
             flex: 1, backgroundColor: colors.surface.card, borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db', borderRadius: 12,
+            borderColor: colors.border.field, borderRadius: 12,
             paddingHorizontal: 14, paddingRight: 40, paddingVertical: 10, fontSize: 15, color: colors.text.body, minHeight: 48,
         },
         spinner: { position: 'absolute', right: 12 },
         // Room for about three rows at 1.3x text; the other two scroll inside, so the map stays near.
         list: {
             maxHeight: 200, marginTop: 6, borderRadius: 12, borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db', backgroundColor: colors.surface.card,
+            borderColor: colors.border.strong, backgroundColor: colors.surface.card,
         },
         row: { minHeight: 48, paddingHorizontal: 12, paddingVertical: 8, justifyContent: 'center' },
-        rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: theme === 'dark' ? '#4b5563' : '#d1d5db' },
+        rowDivider: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: colors.border.strong },
         rowPressed: { backgroundColor: colors.surface.subtle },
         rowTitle: { fontSize: 14, fontWeight: '700', color: colors.text.body },
         rowSub: { fontSize: 12, color: colors.text.secondary, marginTop: 2 },

@@ -742,7 +742,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
             throw e;
         }
     };
-    const [showPrivateKey, setShowPrivateKey] = useState(false);
     const [deletionMode, setDeletionMode] = useState<'none' | 'options' | 'confirm_local' | 'confirm_purge' | 'purged'>('none');
     // A lib/delete-here sentence as it came, or this screen's own (Said: held as a function, set with () => …).
     const [purgeError, setPurgeError] = useState<Said | null>(null);
@@ -2157,25 +2156,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             </>)}
                         </div>
                         )}
-
-                        {/* Private Key Reveal */}
-                        <div className="mb-6 border-b border-nature-100 dark:border-nature-800 pb-6">
-                            <h4 className="text-xs font-bold uppercase tracking-wider text-nature-800 dark:text-nature-200 mb-2">{t('🔑 Raw Private Key')}</h4>
-                            <div className="flex items-center justify-between mb-2">
-                                <span className="text-xs text-nature-500 dark:text-nature-400">{t('View underlying Ed25519 secret seed')}</span>
-                                <button
-                                    onClick={() => setShowPrivateKey(!showPrivateKey)}
-                                    className="text-xs font-bold text-terra-600 dark:text-terra-400 bg-terra-50 dark:bg-terra-900/30 px-3 py-1 rounded-lg border border-terra-200 cursor-pointer"
-                                >
-                                    {showPrivateKey ? t('Hide') : t('Reveal')}
-                                </button>
-                            </div>
-                            {showPrivateKey && (
-                                <div className="text-[11px] font-mono text-red-600 dark:text-red-400 bg-red-50 dark:bg-red-950/30 p-3 rounded-xl border border-red-200 dark:border-red-800 break-all select-all">
-                                    {identity.privateKey}
-                                </div>
-                            )}
-                        </div>
 
                         {/* Redeem Invite */}
                         <div className="mb-6 border-b border-nature-100 dark:border-nature-800 pb-6">

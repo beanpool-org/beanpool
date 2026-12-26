@@ -1011,7 +1011,8 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
             // A pair under the bar at full strength is that fault; one that fails only once dimmed is counted apart.
             const full = groundRatios(chain.paints, words.rgba, theme);
             const min0 = content === 'glyph' ? 3 : needed(props.size, props.bold);
-            const faded = chain.fade !== undefined && Number(full.ratio.toFixed(2)) >= min0;
+            // Half a hundredth of slack, as the two-decimal reading below gives.
+            const faded = chain.fade !== undefined && full.ratio >= min0 - 0.005;
             const { ratio, ground, inkHex } = faded ? groundRatios(chain.paints, words.rgba, theme, chain.fade) : full;
             // A symbol on its own (a star, a tick, a cross) is a graphical object, held to WCAG 1.4.11's 3:1, not to the text bar.
             const min = content === 'glyph' ? 3 : needed(props.size, props.bold);

@@ -3964,5 +3964,6 @@
   "{n} trade|{n} trades": {
     "one": "{n} Tausch",
     "other": "{n} Tausche"
-  }
+  },
+  "{rate}%": "{rate}%"
 }

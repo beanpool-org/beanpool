@@ -3782,5 +3782,6 @@
   },
   "{n} trade|{n} trades": {
     "other": "{n} giao dịch"
-  }
+  },
+  "{rate}%": "{rate}%"
 }

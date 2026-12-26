@@ -3964,5 +3964,6 @@
   "{n} trade|{n} trades": {
     "one": "{n} takas",
     "other": "{n} takas"
-  }
+  },
+  "{rate}%": "%{rate}"
 }

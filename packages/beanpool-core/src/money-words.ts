@@ -34,10 +34,13 @@ export function signedBeans(c: Hundredths): string {
     return tn(counted(c), '{n} Bean', '{n} Beans', { n: `+${formatHundredths(c)}` });
 }
 
-/** The market fee as it is written, "1.5%", from the rate the node charges (hundredths.ts FEE_NUM / FEE_DEN). */
+/**
+ * The market fee as it is written, "1.5%", from the rate the node charges (hundredths.ts FEE_NUM / FEE_DEN). The percent
+ * sign sits where the language puts it (Turkish "%1,5", French "1,5 %").
+ */
 export function marketFeeRate(): string {
     const percent = (FEE_NUM * 100) / FEE_DEN;
-    return `${formatNumber(percent, percent % 1 === 0 ? 0 : 1)}%`;
+    return t('{rate}%', { rate: formatNumber(percent, percent % 1 === 0 ? 0 : 1) });
 }
 
 /** The hour's rough rate in whole Beans (protocol REFERENCE_RATE): 40. */
@@ -247,6 +250,10 @@ export const DEAL_WORDS = {
     free: word('This one is free. No Beans move.'),
     approve: word('Approve and hold in trust'),
     cancel: word('Cancel deal'),
+    /** After a yes that took the hold. */
+    approved: word('The Beans are now held in trust.'),
+    /** The helper's warning: a listing still shown has paid nothing yet. */
+    notPaidYet: word('If this post still shows here, you have not had your Beans yet.'),
     /** The phone's notification channel, and the Settings row. */
     channelAlerts: word('When Beans are held in trust, released or sent back'),
     settingsAlerts: word('Beans held in trust, released or in dispute'),
@@ -278,15 +285,49 @@ export function heldWhenYesLine(name?: string | null): string {
     return t('The Beans are held in trust when {name} says yes.', { name: nameOr(name, 'seller') });
 }
 
-/** Asked before a cancel. `buyerName` null or left out as `you`: the Beans go back to whoever paid (cancelPostTransaction). */
-export function cancelDealQuestion(buyer: { you: true } | { you?: false; name?: string | null }): string {
+/** The same, where the reader's own Confirm takes the hold (an Offer is accepted at once: engine/escrow.ts acceptPost). */
+export function heldWhenConfirmLine(): string {
+    return t('The Beans are held in trust when you confirm.');
+}
+
+/**
+ * Asking to borrow: nothing is held until the lender says yes (approvePostRequest), and only the borrower releases
+ * (completePostTransaction). `amount_c` null: the days are not typed yet. A free loan has its own words on each app.
+ */
+export function loanAskLine(amount_c: Hundredths | null, lenderName?: string | null): string {
+    const name = nameOr(lenderName, 'seller');
+    if (amount_c === null) {
+        return t('Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.',
+            { name, rate: marketFeeRate() });
+    }
+    if (amount_c === 0) return t(DEAL_WORDS.free);
+    return tn(counted(amount_c),
+        'Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.',
+        'Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.',
+        { n: formatHundredths(amount_c), name, net: beansAmount(netOf(amount_c)), rate: marketFeeRate() });
+}
+
+/** The one who does the job, while the Beans are held: what to do, and what reaches them when the payer releases. */
+export function helperWaitingLine(amount_c: Hundredths, buyerName?: string | null): string {
+    if (amount_c === 0) return t(DEAL_WORDS.free);
+    return t('Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.',
+        { name: nameOr(buyerName, 'buyer'), rate: marketFeeRate(), net: beansAmount(netOf(amount_c)) });
+}
+
+/**
+ * Asked before a cancel. `held_c`: what the deal holds (0 on a free one, where nothing goes back; not read: not free).
+ * `buyer`: whoever paid, the one the Beans go back to (cancelPostTransaction).
+ */
+export function cancelDealQuestion(held_c: Hundredths | null | undefined, buyer: { you: true } | { you?: false; name?: string | null }): string {
+    if (held_c === 0) return t('Cancel this deal? It is free, so no Beans move.');
     return buyer.you
         ? t('Cancel this deal? The Beans held in trust go back to you.')
         : t('Cancel this deal? The Beans held in trust go back to {name}.', { name: nameOr(buyer.name, 'buyer') });
 }
 
-/** The line after a cancel. */
-export function dealCancelledLine(buyer: { you: true } | { you?: false; name?: string | null }): string {
+/** The line after a cancel; `held_c` as cancelDealQuestion reads it. */
+export function dealCancelledLine(held_c: Hundredths | null | undefined, buyer: { you: true } | { you?: false; name?: string | null }): string {
+    if (held_c === 0) return t('Deal cancelled. It was free, so no Beans moved.');
     return buyer.you
         ? t('Deal cancelled. The Beans went back to you.')
         : t('Deal cancelled. The Beans went back to {name}.', { name: nameOr(buyer.name, 'buyer') });
@@ -331,8 +372,12 @@ export function askedToEarnLine(amount_c: Hundredths): string {
         { n: formatHundredths(amount_c), net: beansAmount(netOf(amount_c)), rate: marketFeeRate() });
 }
 
-/** The payer's Release confirm: what moves, and to whom (the figure from deal-step's releaseAmount). */
-export function releasingLine(amount_c: Hundredths, name?: string | null): string {
+/**
+ * The payer's Release confirm: what moves, and to whom (the figure from deal-step's releaseAmount). `held_c`: what the deal
+ * holds, which alone says a deal is free: the figure released is also 0 for a paid deal whose time box is empty.
+ */
+export function releasingLine(amount_c: Hundredths, held_c: Hundredths | null | undefined, name?: string | null): string {
+    if (held_c === 0) return t(DEAL_WORDS.free);
     return tn(counted(amount_c), 'Releasing {n} Bean to {name}', 'Releasing {n} Beans to {name}',
         { n: formatHundredths(amount_c), name: nameOr(name, 'seller') });
 }

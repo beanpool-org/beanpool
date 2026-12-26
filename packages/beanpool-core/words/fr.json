@@ -3963,5 +3963,6 @@
   "{n} trade|{n} trades": {
     "one": "{n} échange",
     "other": "{n} échanges"
-  }
+  },
+  "{rate}%": "{rate} %"
 }

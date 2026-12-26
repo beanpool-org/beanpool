@@ -3782,5 +3782,6 @@
   },
   "{n} trade|{n} trades": {
     "other": "{n} 笔交易"
-  }
+  },
+  "{rate}%": "{rate}%"
 }

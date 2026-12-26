@@ -3782,5 +3782,6 @@
   },
   "{n} trade|{n} trades": {
     "other": "거래 {n}건"
-  }
+  },
+  "{rate}%": "{rate}%"
 }

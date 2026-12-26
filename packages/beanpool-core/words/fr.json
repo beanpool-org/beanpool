@@ -3938,5 +3938,7 @@
   "{n} day left|{n} days left": {
     "one": "reste {n} jour",
     "other": "restent {n} jours"
-  }
+  },
+  "Block {name}": "Bloquer {name}",
+  "Unblock {name}": "Débloquer {name}"
 }

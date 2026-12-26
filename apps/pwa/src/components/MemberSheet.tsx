@@ -37,12 +37,11 @@ export interface MemberSheetProps {
     focusBack?: () => HTMLElement | null | undefined;
 }
 
-/** Whether they can open the reports themselves (core seesReports), as the member directory lists them; null while not known. */
+/** Whether they can open the reports themselves (core seesReports), by their card in the member directory; null while not known. */
 async function askSeesReports(pubkey: string): Promise<boolean | null> {
     const [batch] = memberKeysBatches([pubkey]);
     if (!batch) return null;
-    const card = (await membersByKeys(batch)).find((c) => c.publicKey === pubkey);
-    return seesReports(card?.nodeRole);
+    return seesReports((await membersByKeys(batch)).find((c) => c.publicKey === pubkey));
 }
 
 const FOOT_BUTTON = 'flex-1 min-w-0 min-h-[44px] py-2.5 px-3 rounded-xl font-bold text-xs break-words border-none transition-colors motion-reduce:transition-none focus-visible:outline-none focus-visible:ring-2';
@@ -55,7 +54,7 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
     const [alsoBlock, setAlsoBlock] = useState(false);
     const [reason, setReason] = useState('');
     const [words, setWords] = useState('');
-    const [sees, setSees] = useState<boolean | null>(null);
+    const [inQueue, setInQueue] = useState<boolean | null>(null);
     const [sending, setSending] = useState(false);
     const [error, setError] = useState<string | null>(null);
     // The report the node has taken, as it was sent.
@@ -70,7 +69,7 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
     useEffect(() => {
         if (kind === 'unblock') return;
         let live = true;
-        askSeesReports(targetPubkey).then((answer) => { if (live) setSees(answer); }).catch(() => { /* not known: nothing is promised */ });
+        askSeesReports(targetPubkey).then((answer) => { if (live) setInQueue(answer); }).catch(() => { /* not known: nothing is promised */ });
         return () => { live = false; };
     }, [kind, targetPubkey]);
 
@@ -87,8 +86,8 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
     const why = useRef<HTMLParagraphElement>(null);
     useEffect(() => { if (alsoReport) why.current?.scrollIntoView?.({ block: 'start' }); }, [alsoReport]);
 
-    const block = blockSheet({ name, alsoReport, sees });
-    const report = reportSheet({ name, sees });
+    const block = blockSheet({ name, alsoReport, inQueue });
+    const report = reportSheet({ name, inQueue });
     const reporting = kind === 'report' || (kind === 'block' && alsoReport);
     const plan = planReportOrBlock({ report: reporting, block: kind === 'block' || (kind === 'report' && alsoBlock), reason, words });
     const ready = kind === 'unblock' || plan.sends.length > 0;

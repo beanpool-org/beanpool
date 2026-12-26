@@ -4,7 +4,7 @@
  */
 import { useRef, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
-import { cleanName, t } from '@beanpool/core';
+import { memberMenu, t } from '@beanpool/core';
 import { useDialogFocus } from './dialog-focus';
 import type { MemberSheetKind } from './MemberSheet';
 
@@ -21,15 +21,13 @@ const ITEM = 'w-full text-left min-h-[48px] py-2.5 px-3 rounded-xl text-sm font-
 
 /** What Block (or Unblock) someone reads on a button: with their name, or a whole phrase without it. */
 export function blockLabel(name: string | null | undefined, blocked: boolean): string {
-    const who = cleanName(name);
-    if (blocked) return who ? t('Unblock {name}', { name: who }) : t('Unblock member');
-    return who ? t('Block {name}', { name: who }) : t('Block member');
+    const words = memberMenu({ name });
+    return blocked ? words.unblock : words.block;
 }
 
 export function MemberMoreMenu({ name, blocked, onAddToContacts, onPick, onClose }: Props): ReactNode {
     const dialogRef = useRef<HTMLDivElement>(null);
     useDialogFocus(dialogRef, onClose);
-    const who = cleanName(name);
     const row = (label: string, onClick: () => void, testId: string, ink: string) => (
         <button type="button" data-testid={testId} onClick={() => { onClose(); onClick(); }} className={`${ITEM} ${ink}`}>{label}</button>
     );
@@ -53,7 +51,7 @@ export function MemberMoreMenu({ name, blocked, onAddToContacts, onPick, onClose
                     </button>
                 </div>
                 {onAddToContacts && row(t('＋ Add to my contacts'), onAddToContacts, 'add-to-contacts', plain)}
-                {row(who ? t('Report {name}', { name: who }) : t('Report member'), () => onPick('report'), 'member-more-report', 'text-bp-ink-danger')}
+                {row(memberMenu({ name }).report, () => onPick('report'), 'member-more-report', 'text-bp-ink-danger')}
                 {row(blockLabel(name, blocked), () => onPick(blocked ? 'unblock' : 'block'), 'member-more-block', blocked ? plain : 'text-bp-ink-danger')}
             </div>
         </div>,

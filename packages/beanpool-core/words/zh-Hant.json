@@ -3762,5 +3762,7 @@
   "{fee} fee to the Commons": "交給公共板塊的費用 {fee}",
   "{n} day left|{n} days left": {
     "other": "剩餘 {n} 天"
-  }
+  },
+  "Block {name}": "封鎖 {name}",
+  "Unblock {name}": "解除封鎖 {name}"
 }

@@ -135,7 +135,7 @@ describe('Report', () => {
         else vi.mocked(membersByKeys).mockRejectedValue(new Error('offline'));
         await open('report');
         const note = screen.getByTestId('member-sheet-note').textContent ?? '';
-        expect(note).toMatch(/moderators read this/);
+        expect(note).toMatch(/That includes Bob, if they help run this community/);
         expect(note).not.toMatch(/is not told|helps run/);
     });
 });

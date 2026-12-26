@@ -3938,5 +3938,7 @@
   "{n} day left|{n} days left": {
     "one": "απομένει {n} ημέρα",
     "other": "απομένουν {n} ημέρες"
-  }
+  },
+  "Block {name}": "Αποκλεισμός: {name}",
+  "Unblock {name}": "Ξεμπλοκάρισμα {name}"
 }

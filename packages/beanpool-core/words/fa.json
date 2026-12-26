@@ -3938,5 +3938,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} روز باقی‌مانده",
     "other": "{n} روز باقی‌مانده"
-  }
+  },
+  "Block {name}": "مسدود کردن {name}",
+  "Unblock {name}": "رفع مسدودیت {name}"
 }

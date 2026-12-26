@@ -3762,5 +3762,7 @@
   "{fee} fee to the Commons": "Phí {fee} cho Commons",
   "{n} day left|{n} days left": {
     "other": "còn {n} ngày"
-  }
+  },
+  "Block {name}": "Chặn {name}",
+  "Unblock {name}": "Bỏ chặn {name}"
 }

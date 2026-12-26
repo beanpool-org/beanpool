@@ -3938,5 +3938,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} நாள் மீதமுள்ளது",
     "other": "{n} நாட்கள் மீதமுள்ளன"
-  }
+  },
+  "Block {name}": "{name}-ஐத் தடு",
+  "Unblock {name}": "{name}-இன் தடையை நீக்கு"
 }

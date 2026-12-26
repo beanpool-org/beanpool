@@ -85,36 +85,38 @@ export function blockCountLine(name: string | null | undefined, shown: boolean =
         : t('Your moderators see how many members have blocked them, not who.');
 }
 
+/** The node roles whose holders open the Reports queue (the node's admin-auth.ts MODERATOR_ROUTES): every report in it, with who sent it. */
+const READS_REPORTS: ReadonlySet<unknown> = new Set(['owner', 'admin', 'moderator']);
+
 /**
- * Whether the person a report is about can open it themselves. The Reports queue shows every report, with its reporter's
- * name, to the community's owners, admins and moderators, and leaves out none about its reader (the review of #3490).
- * `role` is the member directory's `nodeRole` for them (`GET /api/members`): null is a member with no role. Undefined, or no
- * row at all (an enterprise, a read that failed), is not known: null here, and the sheet then promises nothing.
+ * Whether a member can open their community's Reports queue, so would see a report about themself and who sent it. Read from
+ * their card as `GET /api/members?keys=` gives it (`nodeRole`). Null when there is no card, or it names no role either way:
+ * not known, and a sheet then promises nothing ({@link reportSheet}).
  */
-export function seesReports(role: string | null | undefined): boolean | null {
-    return role === undefined ? null : role === 'owner' || role === 'admin' || role === 'moderator';
+export function seesReports(card: unknown): boolean | null {
+    if (!card || typeof card !== 'object' || !('nodeRole' in card)) return null;
+    return READS_REPORTS.has((card as { nodeRole: unknown }).nodeRole);
 }
 
-/** Who reads the report, and what the person it is about can see of it: only what is known to be so ({@link seesReports}). */
-function whoReadsIt(who: string, sees: boolean | null | undefined): string {
-    if (sees) {
+/**
+ * Who reads a report and what the member it names can see of it. "Is not told who sent it" only of a member known to hold no
+ * role: an owner, admin or moderator sees every report and its sender in the queue, one about themself too ({@link seesReports}).
+ */
+function reportNote(who: string, inQueue: boolean | null | undefined): string {
+    if (inQueue === true) {
         return who
-            ? t("Your community's moderators read this and see it came from you. {name} helps run this community, so they may see this report and who sent it.", { name: who })
-            : t("Your community's moderators read this and see it came from you. This member helps run this community, so they may see this report and who sent it.");
+            ? t("Your community's moderators read this and see it came from you. {name} helps run this community, so they may see this report.", { name: who })
+            : t("Your community's moderators read this and see it came from you. This member helps run this community, so they may see this report.");
     }
-    if (sees === false) {
+    if (inQueue === false) {
         return who
             ? t("Your community's moderators read this and see it came from you. {name} is not told who sent it.", { name: who })
             : t("Your community's moderators read this and see it came from you. The member is not told who sent it.");
     }
-    return t("Your community's moderators read this and see it came from you.");
+    return who
+        ? t("Your community's moderators read this and see it came from you. That includes {name}, if they help run this community.", { name: who })
+        : t("Your community's moderators read this and see it came from you. That includes the member you report, if they help run this community.");
 }
-
-/**
- * How a member asks for a vote on removing someone, in Propose a Decision: with the one Report both apps' profiles have
- * (design §2.4: the apps' two sentences become one).
- */
-export const REMOVAL_WORDS = { ask: word('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.') } as const;
 
 /** What both sheets show once a report is being written: under the tick on the Block sheet, at once on the Report sheet. */
 export interface ReportFieldWords {
@@ -133,7 +135,7 @@ export interface BlockSheetWords extends ReportFieldWords {
     countLine: string | null;
     /** The tick, off when the sheet opens. */
     alsoReport: string;
-    /** Over the reasons once the tick is on, the Report sheet's own note; null while it is off, since nothing is reported. */
+    /** Under the tick once it is on: who reads the report, as on the Report sheet. Null while it is off. */
     reportNote: string | null;
     cancel: string;
     /** The main button, as the tick stands. */
@@ -144,27 +146,26 @@ export interface BlockSheetWords extends ReportFieldWords {
 
 /**
  * The Block sheet's words, in the member's language. `name` as the screen has it; with none (a profile not read yet) each
- * sentence is a whole one without it, never a stand-in glued in. `alsoReport`: the tick as it stands. `sees`: whether they
- * can open the reports ({@link seesReports}).
+ * sentence is a whole one without it, never a stand-in glued in. `alsoReport`: the tick as it stands. `inQueue`:
+ * {@link seesReports} of the member, left out or null while not known.
  *
- * The body says what a block does today on both apps, and no more (measured 27 Dec 2026): the Market's lists, Home's and the
- * forum leave their posts out, and the community delivers none of their direct messages. A chat with more people in it shows
- * everyone the same lines, so it says that too. Their Pulse posts, and on the phone their Map pins, still show: the sheet
- * claims neither (the guide's "Blocking someone" lists them).
+ * The body names only what a block hides on both apps today: their posts in the Market, and their direct messages, which the
+ * node keeps from the member too. Shared chats and Pulse still show them on both apps, and the phone's Map their pins (the
+ * guide's "Blocking someone"), so the next sentence says they can still turn up.
  */
-export function blockSheet({ name, alsoReport, sees }: { name: string | null | undefined; alsoReport: boolean; sees?: boolean | null }): BlockSheetWords {
+export function blockSheet({ name, alsoReport, inQueue }: { name: string | null | undefined; alsoReport: boolean; inQueue?: boolean | null }): BlockSheetWords {
     const who = cleanName(name);
-    const same = { ...reportFields(), countLine: blockCountLine(name), reportNote: alsoReport ? whoReadsIt(who, sees) : null, cancel: t('Cancel'), submit: alsoReport ? t('Block and report') : t('Block') };
+    const same = { ...reportFields(), countLine: blockCountLine(name), reportNote: alsoReport ? reportNote(who, inQueue) : null, cancel: t('Cancel'), submit: alsoReport ? t('Block and report') : t('Block') };
     return who ? {
         ...same,
         title: t('Block {name}?', { name: who }),
-        body: t("You won't see {name}'s posts in the Market or the forum, and {name}'s direct messages won't reach you. In group chats you still see each other's messages. {name} is not told.", { name: who }),
+        body: t("You won't see {name}'s posts in the Market or get direct messages from them. You may still see {name} in group chats and some other places. {name} is not told.", { name: who }),
         alsoReport: t('Also report {name} to the moderators', { name: who }),
         done: t('{name} is blocked. You can unblock them in Settings, under Blocked members.', { name: who }),
     } : {
         ...same,
         title: t('Block this member?'),
-        body: t("You won't see their posts in the Market or the forum, and their direct messages won't reach you. In group chats you still see each other's messages. They are not told."),
+        body: t("You won't see their posts in the Market or get direct messages from them. You may still see them in group chats and some other places. They are not told."),
         alsoReport: t('Also report them to the moderators'),
         done: t('This member is blocked. You can unblock them in Settings, under Blocked members.'),
     };
@@ -183,11 +184,11 @@ export interface ReportSheetWords extends ReportFieldWords {
     done: string;
 }
 
-/** The Report sheet's words, in the member's language; `name` and `sees` as in {@link blockSheet}. */
-export function reportSheet({ name, sees }: { name: string | null | undefined; sees?: boolean | null }): ReportSheetWords {
+/** The Report sheet's words, in the member's language; `name` and `inQueue` as in {@link blockSheet}. */
+export function reportSheet({ name, inQueue }: { name: string | null | undefined; inQueue?: boolean | null }): ReportSheetWords {
     const who = cleanName(name);
     const same = {
-        ...reportFields(), note: whoReadsIt(who, sees), cancel: t('Cancel'), submit: t('Submit report'),
+        ...reportFields(), note: reportNote(who, inQueue), cancel: t('Cancel'), submit: t('Submit report'),
         done: t("Thanks. This community's moderators will take a look."),
     };
     return who ? {
@@ -199,4 +200,24 @@ export function reportSheet({ name, sees }: { name: string | null | undefined; s
         title: t('Report this member'),
         alsoBlock: t('Also block this member'),
     };
+}
+
+/** The rows of the More (⋯) menu on a member's profile, and the labels of any other door onto the two sheets. */
+export interface MemberMenuWords {
+    report: string;
+    block: string;
+    /** In Block's place for someone the member has blocked. */
+    unblock: string;
+}
+
+export function memberMenu({ name }: { name: string | null | undefined }): MemberMenuWords {
+    const who = cleanName(name);
+    return who
+        ? { report: t('Report {name}', { name: who }), block: t('Block {name}', { name: who }), unblock: t('Unblock {name}', { name: who }) }
+        : { report: t('Report this member'), block: t('Block this member'), unblock: t('Unblock this member') };
+}
+
+/** Propose a Decision, about a member: how to ask for a vote on removing one. The one sentence for both apps. */
+export function removalVoteNote(): string {
+    return t('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.');
 }

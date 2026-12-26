@@ -4,7 +4,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import {
-    blockCountLine, blockSheet, CHILD_SAFETY_HINT, MODERATORS_SEE_BLOCK_COUNT, planReportOrBlock, REPORT_REASONS, reportSheet, seesReports,
+    blockCountLine, blockSheet, CHILD_SAFETY_HINT, memberMenu, MODERATORS_SEE_BLOCK_COUNT, planReportOrBlock, removalVoteNote, REPORT_REASONS, reportSheet, seesReports,
     type ReportOrBlockSend,
 } from '../member-report.js';
 import { CHILD_SAFETY_REASON, pickedChildSafety, reportKind, type ReportKind } from '../report-kind.js';
@@ -46,9 +46,6 @@ const TABLE: Array<{ report: boolean; block: boolean; picked: boolean; goes: Arr
     { report: true, block: true, picked: false, goes: [], needsReason: true },
     { report: true, block: true, picked: true, goes: ['R', 'B'], needsReason: false },
 ];
-
-/** What every report's note starts with, and all it says of someone whose role is not known. */
-const READ_BY = "Your community's moderators read this and see it came from you.";
 
 /** Every ask there is: each row of the table, by each reason of its kind, by each way of writing. */
 const ROWS = TABLE.flatMap((row) => (row.picked ? Object.keys(FIVE) : NOT_PICKED).flatMap((reason) =>
@@ -120,7 +117,7 @@ describe('the Block sheet', () => {
     it('says what a block does and that they are not told, and the button follows the tick', () => {
         expect(blockSheet({ name: 'Sam', alsoReport: false })).toEqual({
             title: 'Block Sam?',
-            body: "You won't see Sam's posts in the Market or the forum, and Sam's direct messages won't reach you. In group chats you still see each other's messages. Sam is not told.",
+            body: "You won't see Sam's posts in the Market or get direct messages from them. You may still see Sam in group chats and some other places. Sam is not told.",
             countLine: null,
             alsoReport: 'Also report Sam to the moderators',
             reportNote: null,
@@ -130,23 +127,18 @@ describe('the Block sheet', () => {
             submit: 'Block',
             done: 'Sam is blocked. You can unblock them in Settings, under Blocked members.',
         });
-        expect(blockSheet({ name: 'Sam', alsoReport: true })).toEqual({ ...blockSheet({ name: 'Sam', alsoReport: false }), submit: 'Block and report', reportNote: READ_BY });
+        expect(blockSheet({ name: 'Sam', alsoReport: true })).toEqual({
+            ...blockSheet({ name: 'Sam', alsoReport: false }), submit: 'Block and report', reportNote: reportSheet({ name: 'Sam' }).note,
+        });
     });
 
-    it('claims only what a block hides on both apps: never every post, every message, the Pulse or the Map (review of #3490)', () => {
+    // The review of #3490, note 2: shared chats and Pulse still show someone blocked (the guide's "Blocking someone").
+    it('promises only what a block hides on both apps: Market posts and direct messages, never "posts or messages" whole', () => {
         for (const name of ['Sam', null]) {
             const { body } = blockSheet({ name, alsoReport: false });
-            expect(body).toMatch(/in the Market or the forum/);
-            expect(body).toMatch(/direct messages won't reach you/);
-            expect(body).toMatch(/In group chats you still see each other's messages/);
-            expect(body).not.toMatch(/posts or messages|can't message you|Pulse|Map|instantly|notify/);
-        }
-    });
-
-    it('with the tick on, says of the report what the Report sheet says, for each thing that can be known of them', () => {
-        for (const name of ['Sam', null]) for (const sees of [true, false, null, undefined]) {
-            expect(blockSheet({ name, alsoReport: true, sees }).reportNote).toBe(reportSheet({ name, sees }).note);
-            expect(blockSheet({ name, alsoReport: false, sees }).reportNote).toBeNull();
+            expect(body).toMatch(/posts in the Market or get direct messages from them\./);
+            expect(body).toMatch(/You may still see (Sam|them) in group chats and some other places\./);
+            expect(body).not.toMatch(/posts or messages|can't message you/);
         }
     });
 
@@ -163,9 +155,9 @@ describe('the Block sheet', () => {
 
 describe('the Report sheet', () => {
     it('says who reads it and what the member it names is told', () => {
-        expect(reportSheet({ name: 'Sam', sees: false })).toEqual({
+        expect(reportSheet({ name: 'Sam', inQueue: false })).toEqual({
             title: 'Report Sam',
-            note: `${READ_BY} Sam is not told who sent it.`,
+            note: "Your community's moderators read this and see it came from you. Sam is not told who sent it.",
             why: 'Why?',
             fewWords: 'A few words (optional)',
             alsoBlock: 'Also block Sam',
@@ -175,17 +167,39 @@ describe('the Report sheet', () => {
         });
     });
 
-    it('about an owner, an admin or a moderator: says they may see it and who sent it, never that they are not told (review of #3490)', () => {
-        for (const role of ['owner', 'admin', 'moderator']) expect(seesReports(role), role).toBe(true);
-        expect(reportSheet({ name: 'Sam', sees: true }).note)
-            .toBe(`${READ_BY} Sam helps run this community, so they may see this report and who sent it.`);
-        for (const name of ['Sam', null]) expect(reportSheet({ name, sees: true }).note).not.toMatch(/not told/);
+    // The review of #3490, note 1: the Reports queue shows everyone who opens it every report with its reporter's name, a
+    // report about themself too, so "is not told who sent it" is true only of a member with no role.
+    it('promises the member is not told only when they are known to hold no role, on both sheets', () => {
+        const readBy = "Your community's moderators read this and see it came from you.";
+        for (const [inQueue, sam, them] of [
+            [true, 'Sam helps run this community, so they may see this report.', 'This member helps run this community, so they may see this report.'],
+            [false, 'Sam is not told who sent it.', 'The member is not told who sent it.'],
+            [null, 'That includes Sam, if they help run this community.', 'That includes the member you report, if they help run this community.'],
+            [undefined, 'That includes Sam, if they help run this community.', 'That includes the member you report, if they help run this community.'],
+        ] as const) {
+            for (const [name, line] of [['Sam', sam], [null, them]] as const) {
+                expect(reportSheet({ name, inQueue }).note).toBe(`${readBy} ${line}`);
+                expect(blockSheet({ name, inQueue, alsoReport: true }).reportNote).toBe(`${readBy} ${line}`);
+                expect(blockSheet({ name, inQueue, alsoReport: false }).reportNote).toBeNull();
+            }
+        }
     });
 
-    it('about someone whose role is not known: says who reads it, and promises nothing', () => {
-        expect(seesReports(null)).toBe(false);
-        expect(seesReports(undefined)).toBeNull();
-        for (const name of ['Sam', null]) for (const sees of [null, undefined]) expect(reportSheet({ name, sees }).note).toBe(READ_BY);
+    it('reads the role from a member\'s card, and says "not known" for a card that names none either way', () => {
+        for (const nodeRole of ['owner', 'admin', 'moderator']) expect(seesReports({ publicKey: 'a', nodeRole })).toBe(true);
+        expect(seesReports({ publicKey: 'a', nodeRole: null })).toBe(false);
+        for (const card of [undefined, null, 'owner', {}, { publicKey: 'a' }]) expect(seesReports(card)).toBeNull();
+    });
+});
+
+describe('the More menu, and asking for a removal vote', () => {
+    it('names the member, or says "this member" with no name', () => {
+        expect(memberMenu({ name: 'Sam' })).toEqual({ report: 'Report Sam', block: 'Block Sam', unblock: 'Unblock Sam' });
+        for (const name of ['', null, undefined]) expect(memberMenu({ name })).toEqual({ report: 'Report this member', block: 'Block this member', unblock: 'Unblock this member' });
+    });
+
+    it('one sentence for both apps, naming the Report on a profile, never a block as the way to report', () => {
+        expect(removalVoteNote()).toBe('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.');
     });
 });
 
@@ -194,10 +208,9 @@ describe('both sheets', () => {
 
     /** Every sentence either sheet can show for `name`, R3's line among them. */
     const all = (name: string | null | undefined) => [
-        ...[true, false, null].flatMap((sees) => [
-            ...Object.values(blockSheet({ name, alsoReport: false, sees })), ...Object.values(blockSheet({ name, alsoReport: true, sees })),
-            ...Object.values(reportSheet({ name, sees })),
-        ]), blockCountLine(name, true),
+        ...Object.values(blockSheet({ name, alsoReport: false })), ...Object.values(blockSheet({ name, alsoReport: true })),
+        ...([true, false, null] as const).flatMap((inQueue) => [...Object.values(reportSheet({ name, inQueue })), blockSheet({ name, alsoReport: true, inQueue }).reportNote]),
+        ...Object.values(memberMenu({ name })), blockCountLine(name, true),
     ].filter((s): s is string => s !== null);
 
     it('with no name to show, every sentence is whole without one', () => {

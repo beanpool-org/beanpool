@@ -3762,5 +3762,7 @@
   "{fee} fee to the Commons": "交给公共资金池的费用 {fee}",
   "{n} day left|{n} days left": {
     "other": "剩余 {n} 天"
-  }
+  },
+  "Block {name}": "屏蔽 {name}",
+  "Unblock {name}": "取消屏蔽 {name}"
 }

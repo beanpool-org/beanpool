@@ -3762,5 +3762,7 @@
   "{fee} fee to the Commons": "コモンズへの手数料 {fee}",
   "{n} day left|{n} days left": {
     "other": "残り{n}日"
-  }
+  },
+  "Block {name}": "{name}をブロック",
+  "Unblock {name}": "{name}のブロックを解除"
 }

@@ -3806,6 +3806,7 @@ export interface EnterpriseThreadMessage {
     metadata?: string;
     timestamp: string;
     editedAt?: string | null;
+    systemType?: string;
 }
 
 export async function getEnterpriseThread(treasury: string, limit = 50, offset = 0): Promise<{ conversation: any; messages: EnterpriseThreadMessage[]; readOnly: boolean }> {

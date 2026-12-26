@@ -6,27 +6,11 @@
  * and multiplier calculations.
  */
 
+import { MARKET_CATEGORIES, marketCategoryById, type MarketCategoryId } from './categories.js';
 import { own } from './own-key.js';
 import { t, word, type WordKey } from './words.js';
 
-export type PricingCategory =
-    | 'food'
-    | 'services'
-    | 'labour'
-    | 'tools'
-    | 'goods'
-    | 'garden'
-    | 'housing'
-    | 'transport'
-    | 'education'
-    | 'arts'
-    | 'health'
-    | 'care'
-    | 'animals'
-    | 'tech'
-    | 'energy'
-    | 'mindset'
-    | 'general';
+export type PricingCategory = MarketCategoryId;
 
 export interface PricingCategoryMeta {
     id: PricingCategory;
@@ -36,25 +20,10 @@ export interface PricingCategoryMeta {
     description: string;
 }
 
-export const PRICING_CATEGORIES: PricingCategoryMeta[] = [
-    { id: 'food', label: word('Food & Produce'), emoji: '🥕', description: 'Fresh farm produce, eggs, honey, bread, pantry staples, and prepared meals' },
-    { id: 'services', label: word('Services & Trade'), emoji: '🤝', description: 'Plumbing, electrical, carpentry, repairs, fabrication, and professional services' },
-    { id: 'labour', label: word('Labour & Help'), emoji: '👷', description: 'Gardening help, property sitting, firewood splitting, and heavy lifting' },
-    { id: 'tools', label: word('Tools & Hardware'), emoji: '🛠️', description: 'Tool hire, power equipment, garden machinery, and workshop gear' },
-    { id: 'goods', label: word('Goods & Materials'), emoji: '📦', description: 'Homewares, kitchenware, furniture, building supplies, and clothing' },
-    { id: 'garden', label: word('Plants & Garden'), emoji: '🌻', description: 'Seedlings, fruit trees, compost, mulch, seeds, and cuttings' },
-    { id: 'housing', label: word('Housing & Space'), emoji: '🏠', description: 'Guest rooms, shed storage, campsite, and workshop bench access' },
-    { id: 'transport', label: word('Transport & Rides'), emoji: '🚗', description: 'Rides, trailer hire, deliveries, and vehicle/cargo bike share' },
-    { id: 'education', label: word('Education & Lessons'), emoji: '📚', description: 'Music lessons, tutoring, design consults, and classes' },
-    { id: 'arts', label: word('Arts & Crafts'), emoji: '🎨', description: 'Handmade crafts, pottery, sewing, painting, and creative work' },
-    { id: 'health', label: word('Health & Wellness'), emoji: '🌿', description: 'Herbal remedies, natural care, wellness consults, and bodywork' },
-    { id: 'care', label: word('Care & Family'), emoji: '❤️', description: 'Babysitting, child care, prams, baby gear, and elder support' },
-    { id: 'animals', label: word('Animals & Pets'), emoji: '🐾', description: 'Poultry, hay, pet sitting, dog walking, and animal care' },
-    { id: 'tech', label: word('Tech & Digital'), emoji: '💻', description: 'Phone repair, computing, home WiFi, 3D printing, and digital support' },
-    { id: 'energy', label: word('Energy & Firewood'), emoji: '☀️', description: 'Firewood, kindling, solar consults, and off-grid power solutions' },
-    { id: 'mindset', label: word('Mindset & Wisdom'), emoji: '📜', description: 'Philosophy, mutual aid, community mindset' },
-    { id: 'general', label: word('General & Community'), emoji: '🌱', description: 'Event gear, venue space, marquee, sound hire, and community items' },
-];
+/** The one list (categories.ts) with the full names: the Pricing Guide's headings. */
+export const PRICING_CATEGORIES: PricingCategoryMeta[] = MARKET_CATEGORIES.map((c) => ({
+    id: c.id, label: c.full, emoji: c.emoji, description: c.description,
+}));
 
 export const LEGACY_CATEGORY_ALIASES: Record<string, PricingCategory> = {
     food_produce: 'food',
@@ -80,9 +49,7 @@ export function normalizeCategory(category: string | undefined | null): PricingC
     // Own keys only: "constructor" or "__proto__" (any member's category) is not an alias (Object.prototype's names).
     const alias = own(LEGACY_CATEGORY_ALIASES, trimmed);
     if (alias) return alias;
-    const valid = PRICING_CATEGORIES.some(c => c.id === trimmed);
-    if (valid) return trimmed as PricingCategory;
-    return 'general';
+    return marketCategoryById(trimmed)?.id ?? 'general';
 }
 
 export type PricingTrend = 'up' | 'down' | 'stable';

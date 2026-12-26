@@ -3944,5 +3944,31 @@
   "Add a sign-in": "Oturum açma yöntemi ekle",
   "Connect a sign-in": "Bir giriş bağlayın",
   "Sign out anyway": "Yine de çıkış yap",
-  "Go back": "Geri dön"
+  "Go back": "Geri dön",
+  "Approve and hold in trust": "Onayla ve güvencede tut",
+  "Cancel deal": "Takası iptal et",
+  "{n} hour|{n} hours": {
+    "one": "{n} saat",
+    "other": "{n} saat"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} hafta",
+    "other": "{n} hafta"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} ay",
+    "other": "{n} ay"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} yıl",
+    "other": "{n} yıl"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} kilo",
+    "other": "{n} kilo"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} takas",
+    "other": "{n} takas"
+  }
 }

@@ -3944,5 +3944,31 @@
   "Add a sign-in": "افزودن یک ورود",
   "Connect a sign-in": "اتصال یک ورود",
   "Sign out anyway": "در هر صورت خارج شو",
-  "Go back": "بازگشت"
+  "Go back": "بازگشت",
+  "Approve and hold in trust": "تأیید و نگهداری در امانت",
+  "Cancel deal": "لغو معامله",
+  "{n} hour|{n} hours": {
+    "one": "{n} ساعت",
+    "other": "{n} ساعت"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} هفته",
+    "other": "{n} هفته"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} ماه",
+    "other": "{n} ماه"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} سال",
+    "other": "{n} سال"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} کیلو",
+    "other": "{n} کیلو"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} معامله",
+    "other": "{n} معامله"
+  }
 }

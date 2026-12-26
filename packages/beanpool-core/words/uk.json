@@ -4296,5 +4296,43 @@
   "Add a sign-in": "Додати спосіб входу",
   "Connect a sign-in": "Підключити вхід",
   "Sign out anyway": "Усе одно вийти",
-  "Go back": "Назад"
+  "Go back": "Назад",
+  "Approve and hold in trust": "Схвалити та передати на довірче утримання",
+  "Cancel deal": "Скасувати обмін",
+  "{n} hour|{n} hours": {
+    "one": "{n} година",
+    "few": "{n} години",
+    "many": "{n} годин",
+    "other": "{n} години"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} тиждень",
+    "few": "{n} тижні",
+    "many": "{n} тижнів",
+    "other": "{n} тижня"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} місяць",
+    "few": "{n} місяці",
+    "many": "{n} місяців",
+    "other": "{n} місяця"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} рік",
+    "few": "{n} роки",
+    "many": "{n} років",
+    "other": "{n} року"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} кілограм",
+    "few": "{n} кілограми",
+    "many": "{n} кілограмів",
+    "other": "{n} кілограма"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} угода",
+    "few": "{n} угоди",
+    "many": "{n} угод",
+    "other": "{n} угоди"
+  }
 }

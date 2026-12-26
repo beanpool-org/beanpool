@@ -3944,5 +3944,31 @@
   "Add a sign-in": "साइन-इन जोड़ें",
   "Connect a sign-in": "एक साइन-इन कनेक्ट करें",
   "Sign out anyway": "वैसे भी साइन आउट करें",
-  "Go back": "वापस जाएँ"
+  "Go back": "वापस जाएँ",
+  "Approve and hold in trust": "स्वीकृत करें और सुरक्षित रखें",
+  "Cancel deal": "सौदा रद्द करें",
+  "{n} hour|{n} hours": {
+    "one": "{n} घंटा",
+    "other": "{n} घंटे"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} सप्ताह",
+    "other": "{n} सप्ताह"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} महीना",
+    "other": "{n} महीने"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} वर्ष",
+    "other": "{n} वर्ष"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} किलो",
+    "other": "{n} किलो"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} लेनदेन",
+    "other": "{n} लेनदेन"
+  }
 }

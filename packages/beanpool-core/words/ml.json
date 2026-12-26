@@ -3944,5 +3944,27 @@
   "Add a sign-in": "സൈൻ-ഇൻ ചേർക്കുക",
   "Connect a sign-in": "ഒരു സൈൻ-ഇൻ ബന്ധിപ്പിക്കുക",
   "Sign out anyway": "എന്തായാലും സൈൻ ഔട്ട് ചെയ്യുക",
-  "Go back": "പിന്നോട്ട് പോകുക"
+  "Go back": "പിന്നോട്ട് പോകുക",
+  "Approve and hold in trust": "അംഗീകരിച്ച് സുരക്ഷിതമായി സൂക്ഷിക്കുക",
+  "Cancel deal": "ഇടപാട് റദ്ദാക്കുക",
+  "{n} week|{n} weeks": {
+    "one": "{n} ആഴ്ച",
+    "other": "{n} ആഴ്ച"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} മാസം",
+    "other": "{n} മാസം"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} വർഷം",
+    "other": "{n} വർഷം"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} കിലോ",
+    "other": "{n} കിലോ"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} വ്യാപാരം",
+    "other": "{n} വ്യാപാരങ്ങൾ"
+  }
 }

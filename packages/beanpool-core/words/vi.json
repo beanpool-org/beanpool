@@ -3768,5 +3768,25 @@
   "Add a sign-in": "Thêm đăng nhập",
   "Connect a sign-in": "Kết nối một đăng nhập",
   "Sign out anyway": "Vẫn đăng xuất",
-  "Go back": "Quay lại"
+  "Go back": "Quay lại",
+  "Approve and hold in trust": "Duyệt và giữ an toàn",
+  "Cancel deal": "Hủy giao dịch",
+  "{n} hour|{n} hours": {
+    "other": "{n} giờ"
+  },
+  "{n} week|{n} weeks": {
+    "other": "{n} tuần"
+  },
+  "{n} month|{n} months": {
+    "other": "{n} tháng"
+  },
+  "{n} year|{n} years": {
+    "other": "{n} năm"
+  },
+  "{n} kilo|{n} kilos": {
+    "other": "{n} ký"
+  },
+  "{n} trade|{n} trades": {
+    "other": "{n} giao dịch"
+  }
 }

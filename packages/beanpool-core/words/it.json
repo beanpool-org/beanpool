@@ -3944,5 +3944,31 @@
   "Add a sign-in": "Aggiungi un accesso",
   "Connect a sign-in": "Collega un account di accesso",
   "Sign out anyway": "Esci comunque",
-  "Go back": "Torna indietro"
+  "Go back": "Torna indietro",
+  "Approve and hold in trust": "Approva e trattiene in garanzia",
+  "Cancel deal": "Annulla accordo",
+  "{n} hour|{n} hours": {
+    "one": "{n} ora",
+    "other": "{n} ore"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} settimana",
+    "other": "{n} settimane"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} mese",
+    "other": "{n} mesi"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} anno",
+    "other": "{n} anni"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} chilo",
+    "other": "{n} chili"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} scambio",
+    "other": "{n} scambi"
+  }
 }

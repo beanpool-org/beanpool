@@ -3768,5 +3768,25 @@
   "Add a sign-in": "サインイン方法を追加",
   "Connect a sign-in": "サインインを連携",
   "Sign out anyway": "それでもサインアウト",
-  "Go back": "戻る"
+  "Go back": "戻る",
+  "Approve and hold in trust": "承認して預かり保管する",
+  "Cancel deal": "取引をキャンセル",
+  "{n} hour|{n} hours": {
+    "other": "{n}時間"
+  },
+  "{n} week|{n} weeks": {
+    "other": "{n}週間"
+  },
+  "{n} month|{n} months": {
+    "other": "{n}か月"
+  },
+  "{n} year|{n} years": {
+    "other": "{n}年"
+  },
+  "{n} kilo|{n} kilos": {
+    "other": "{n}キロ"
+  },
+  "{n} trade|{n} trades": {
+    "other": "取引{n}件"
+  }
 }

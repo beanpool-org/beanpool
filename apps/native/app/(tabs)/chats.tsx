@@ -27,6 +27,7 @@ import { talkSort } from '../../utils/beans-off';
 import { orderTalkRows } from '../../utils/talk-list-order';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
 import { useQuickReturn, QuickReturnBlock } from '../../components/QuickReturn';
+import { usePullRefresh } from '../../utils/use-pull-refresh';
 import { initialTalkView, type TalkView } from '../../utils/talk-views';
 import { unreadLabel, groupsUnreadTotal, yourGroupsPaneState, rowTime } from '../../utils/your-groups';
 import { chatPreviewWords } from '../../utils/chat-line-words';
@@ -123,11 +124,15 @@ export default function ChatsScreen() {
     // with its community's name and own count, in the same total.
     const groupsHeld = useHeldGroups(identity?.publicKey);
     const groupsShown = React.useMemo(() => groupsListed(yourGroups ?? [], groupsHeld, yourGroupsLive.movedAt), [yourGroups, groupsHeld, yourGroupsLive.movedAt]);
-    /** The pull (and Try again): every list drawn here, the held communities' too. */
-    const refreshGroups = () => {
-        void yourGroupsLive.refresh();
-        if (identity?.publicKey) void heldGroups.refresh(identity.publicKey).catch(() => {});
-    };
+    /** Groups' pull (and Try again): every list drawn there, the held communities' too, its spinner turning until each has ended. */
+    const groupsPull = usePullRefresh(() => Promise.all([
+        yourGroupsLive.refresh(),
+        identity?.publicKey ? heldGroups.refresh(identity.publicKey).catch(() => {}) : undefined,
+    ]));
+    // The chat list's pull: what Chat reads as it opens, read again. Each part is set by the focus effect that reads it below.
+    const readHere = useRef<() => Promise<unknown>>(async () => {});
+    const readHeld = useRef<() => Promise<unknown>>(async () => {});
+    const chatsPull = usePullRefresh(() => Promise.all([readHere.current(), readHeld.current()]));
     const groupsUnread = React.useMemo(() => groupsUnreadTotal(groupsShown), [groupsShown]);
     const [deals, setDeals] = useState<any[]>([]);
     const [searchQuery, setSearchQuery] = useState('');
@@ -327,12 +332,19 @@ export default function ChatsScreen() {
         };
         // The held communities' groups (slice S6): asked as Chat opens and at each change of the counts, no poll.
         const loadGroups = () => { if (identity?.publicKey) void heldGroups.refresh(identity.publicKey).catch(() => {}); };
-        void loadHeld().then(freshen);
-        void loadAcross();
+        // The rows of the other communities this phone holds, in the same list: read as Chat opens, and at its pull.
+        const readRows = () => Promise.all([loadHeld().then(freshen), loadAcross()]);
+        void readRows();
         loadGroups();
         // Their across mail fetched into their own files (slice S4): every held community, whatever its server last said, side
         // by side; the list read again after a round that changed anything.
         if (identity?.publicKey) void syncHeldMailNow().catch(() => 0);
+        // The pull asks for that mail too, and its spinner doesn't wait for it: a round to a community whose server is gone
+        // takes 45 s to give up, and nothing is wrong here. What it brings lands by itself, as at opening.
+        readHeld.current = () => {
+            if (identity?.publicKey) void syncHeldMailNow().catch(() => 0);
+            return readRows();
+        };
         const blockSub = DeviceEventEmitter.addListener(BLOCKLIST_UPDATED_EVENT, () => { void loadHeld(); void loadAcross(); });
         const acrossSub = DeviceEventEmitter.addListener(OUTSIDE_CHATS_UPDATED, () => { void loadAcross(); });
         const countsSub = onNoticeCounts(() => { void freshen(); loadGroups(); });
@@ -645,7 +657,7 @@ export default function ChatsScreen() {
             const loadData = async () => {
                 if (identity?.publicKey && active) {
                     const blocked = await getBlockedUsers();
-                    getConversations(identity.publicKey)
+                    const chatsRead = getConversations(identity.publicKey)
                         .then(res => {
                             // Group, enterprise and event chats live under Groups now (decision 6); a DM with someone the
                             // member blocked, under any key they are known by here, is not listed (utils/dm-blocked.ts).
@@ -653,7 +665,7 @@ export default function ChatsScreen() {
                             if (active) setConversations(prev => keepIfSame(prev, filtered));
                         })
                         .catch(console.error);
-                    getActionableDeals(identity.publicKey)
+                    const dealsRead = getActionableDeals(identity.publicKey)
                         .then(res => {
                             const filtered = (res || []).filter((d: any) => {
                                 const pk = getPeerKey(d);
@@ -692,19 +704,24 @@ export default function ChatsScreen() {
                     loadGuestChats()
                         .then((all) => { if (active) setGuestChats(prev => keepIfSame(prev, Object.values(all))); })
                         .catch(() => {});
+                    // The rows themselves: what a pull's spinner waits to see drawn.
+                    await Promise.all([chatsRead, dealsRead]);
                 }
             };
 
             loadData();
 
-            // Background sync messages
-            if (identity?.publicKey) {
-                syncMessages(identity.publicKey).then(() => {
-                    loadData();
-                });
-                void syncOutsideMailNow().then(() => { if (active) loadData(); });
-                void syncGuestMailNow().then(() => { if (active) loadData(); });
-            }
+            // Background sync messages: as Chat opens, and at its pull.
+            const readNode = () => {
+                if (!identity?.publicKey) return Promise.resolve();
+                return Promise.all([
+                    syncMessages(identity.publicKey).then(loadData),
+                    syncOutsideMailNow().then(loadData),
+                    syncGuestMailNow().then(loadData),
+                ]);
+            };
+            readHere.current = readNode;
+            void readNode().catch((e) => console.warn('[Chat] Could not read the chats again:', e));
 
             const sub = DeviceEventEmitter.addListener('sync_data_updated', loadData);
             const outsideSub = DeviceEventEmitter.addListener(OUTSIDE_CHATS_UPDATED, loadData);
@@ -1144,7 +1161,7 @@ export default function ChatsScreen() {
                 <Animated.ScrollView
                     key={hasAny ? 'list' : 'empty'}
                     contentContainerStyle={{ paddingBottom: 100 }}
-                    refreshControl={<RefreshControl refreshing={false} onRefresh={refreshGroups} tintColor={colors.brand.primary} colors={[colors.brand.primary]} />}
+                    refreshControl={<RefreshControl refreshing={groupsPull.refreshing} onRefresh={groupsPull.onRefresh} tintColor={colors.brand.primary} colors={[colors.brand.primary]} />}
                 >
                     {tabTop()}
                     {talkSwitch}
@@ -1156,7 +1173,7 @@ export default function ChatsScreen() {
                         </View>
                     )}
                     {paneState === 'loading' && <YourGroupsLoading />}
-                    {paneState === 'error' && <YourGroupsError message={yourGroupsLive.error || t('Could not load your groups.')} onRetry={refreshGroups} />}
+                    {paneState === 'error' && <YourGroupsError message={yourGroupsLive.error || t('Could not load your groups.')} onRetry={groupsPull.onRefresh} />}
                     {hasAny && <YourGroupsRows items={groupsShown} myPubkey={identity?.publicKey} showUnread />}
                     {paneState === 'empty' && !hasAny && <YourGroupsEmpty onNew={createGroup.open} onFindGroups={() => router.push(FIND_GROUPS_HREF)} />}
                 </Animated.ScrollView>
@@ -1318,6 +1335,16 @@ export default function ChatsScreen() {
                     ListHeaderComponent={listHeader}
                     contentContainerStyle={[styles.list, { paddingTop: styles.list.paddingTop + qr.listInset }]}
                     showsVerticalScrollIndicator={false}
+                    refreshControl={
+                        <RefreshControl
+                            refreshing={chatsPull.refreshing}
+                            onRefresh={chatsPull.onRefresh}
+                            tintColor={colors.brand.primary}
+                            colors={[colors.brand.primary]}
+                            // Below the controls, not behind them (as the Market's).
+                            progressViewOffset={qr.listInset}
+                        />
+                    }
                     ListEmptyComponent={listEmpty}
                 />
             )}

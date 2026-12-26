@@ -157,6 +157,7 @@ import { darkColors, lightColors } from '../../constants/colors';
 import TreasuryDetailScreen from '../../app/treasury-detail';
 import TreasuryManageScreen from '../../app/treasury-manage';
 import { enterpriseWorkedCopy } from '../price-unit-words';
+import { cellsOf, removalOf } from './message-action-cells';
 
 const NODE = 'https://mullum.example';
 const NAME = 'Hill Bakery';
@@ -841,3 +842,23 @@ for (const dark of [false, true]) {
         });
     });
 }
+
+describe("the messages a keeper may remove are core's answer, in every cell (slice CH6: core message-actions-vectors)", () => {
+    it('Manage draws Remove beside each line core offers it on, and no other', async () => {
+        const lines = cellsOf('enterpriseKeeper', (c) => !c.message.sendState);
+        net.answer = community({
+            getEnterpriseThread: {
+                conversation: null, readOnly: false,
+                messages: lines.map(({ cell, id }) => {
+                    const author = cell.author === 'me' ? ME : KOFI;
+                    return { id, type: cell.message.type, systemType: cell.message.systemType, metadata: removalOf(cell, author), ciphertext: b64(cell.message.text ?? ''), authorCallsign: `By ${id}`, authorPubkey: author, timestamp: cell.message.rawTimestamp };
+                }),
+            },
+        });
+        await render('console');
+        expect(byId('manage-discussion')?.textContent).toContain('Bring the ladder');
+        const got = Object.fromEntries(lines.map(({ cell, id }) => [cell.name, !!byLabel(`Remove message from By ${id}`)]));
+        expect(got).toEqual(Object.fromEntries(lines.map(({ cell }) => [cell.name, cell.offers.includes('remove')])));
+        expect(Object.values(got).filter(Boolean)).toHaveLength(12);
+    });
+});

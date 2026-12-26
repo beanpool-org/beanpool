@@ -27,7 +27,7 @@ import { OfferPhotoPicker } from '../common/OfferPhotoPicker';
 import { nodeCredential } from '../../lib/profiles';
 import { useInPageConfirm } from '../common/InPageConfirm';
 import type { RolesViewer } from './NodeRolesPanel';
-import { isHundredths } from '@beanpool/core';
+import { MARKET_CATEGORIES, isHundredths } from '@beanpool/core';
 import { beansFigure, beansText, parseBeans, beansRefusalText } from '../../lib/beans';
 
 interface EconomySectionProps {
@@ -1166,10 +1166,7 @@ export function EconomySection({
                                         onChange={(e) => setOfferCategory(e.target.value)}
                                         className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3 py-2 text-xs text-white"
                                     >
-                                        <option value="food">Food &amp; Produce</option>
-                                        <option value="tools">Tools &amp; Gear</option>
-                                        <option value="services">Services &amp; Labour</option>
-                                        <option value="skills">Skills &amp; Learning</option>
+                                        {MARKET_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.short}</option>)}
                                     </select>
                                 </div>
                                 <div>

@@ -1,6 +1,8 @@
-import { render, screen, fireEvent } from '@testing-library/react';
-import { describe, it, expect, vi } from 'vitest';
+import { cleanup, render, screen, fireEvent } from '@testing-library/react';
+import { afterEach, describe, it, expect, vi } from 'vitest';
 import React from 'react';
+import { MARKET_CATEGORIES } from '@beanpool/core';
+import { backToEnglish, showIn, xx } from '../words-xx.test-support';
 import { CategoryPickerModal } from './CategoryPickerModal';
 
 describe('CategoryPickerModal Component', () => {
@@ -72,5 +74,22 @@ describe('CategoryPickerModal Component', () => {
 
         expect(handleSelect).toHaveBeenCalledWith('tools');
         expect(handleClose).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('CategoryPickerModal reads the one category list', () => {
+    afterEach(async () => { cleanup(); await backToEnglish(); });
+
+    it('shows All and all 17 categories, Mindset among them', () => {
+        render(<CategoryPickerModal visible selected="all" onSelect={() => {}} onClose={() => {}} />);
+        expect(screen.getByRole('button', { name: /Mindset/ })).toBeInTheDocument();
+        expect(screen.getAllByRole('button', { pressed: false })).toHaveLength(MARKET_CATEGORIES.length);
+    });
+
+    it('names each tile in the member\'s language', async () => {
+        await showIn('xx');
+        render(<CategoryPickerModal visible selected="all" onSelect={() => {}} onClose={() => {}} />);
+        expect(screen.queryByText('Food')).toBeNull();
+        expect(screen.getByText(xx('Food'))).toBeInTheDocument();
     });
 });

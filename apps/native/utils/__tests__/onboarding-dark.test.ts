@@ -73,7 +73,7 @@ describe('onboarding screens follow dark mode', () => {
             heading: colors.text.heading,
             body: colors.text.body,
             secondary: colors.text.secondary,
-            accent: palette.blue400,
+            accent: colors.text.link,
             ok: palette.emerald400,
             warn: palette.amber400,
             danger: colors.feedback.danger.fg,
@@ -88,11 +88,11 @@ describe('onboarding screens follow dark mode', () => {
             }
         }
         it('the info box text (accent ink on the info tint) reads', () => {
-            expect(contrast(palette.blue400, colors.feedback.info.bg)).toBeGreaterThanOrEqual(4.5);
+            expect(contrast(colors.text.link, colors.feedback.info.bg)).toBeGreaterThanOrEqual(4.5);
         });
         it('the Apple logo on the dark Recover-with-Social button reads at 3:1 (graphic)', () => {
-            expect(read('app/welcome.tsx')).toContain("<AppleLogo size={16} color={dark ? palette.blue400 : '#1D4ED8'} />");
-            expect(contrast(palette.blue400, colors.feedback.info.bg)).toBeGreaterThanOrEqual(3);
+            expect(read('app/welcome.tsx')).toContain('<AppleLogo size={16} color={colors.text.link} />');
+            expect(contrast(colors.text.link, colors.feedback.info.bg)).toBeGreaterThanOrEqual(3);
         });
         it('no onboarding screen hands a literal hex colour to a JSX prop without a dark branch', () => {
             for (const rel of ONBOARDING_FILES) {

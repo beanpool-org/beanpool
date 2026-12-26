@@ -31,28 +31,18 @@
         "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.",
         "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).",
         "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.",
         "You have committed {credits} credits to a Trust Wallet for this offer.",
         "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "{n} credits"
       ],
@@ -85,15 +75,10 @@
         "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
         "The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet).",
         "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.",
-        "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.",
         "You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.",
         "You have committed {credits} credits to a Trust Wallet for this offer.",
         "🔒 Trust Wallet Protocol"
@@ -113,7 +98,6 @@
         "❌ Cancel Trust Hold"
       ],
       "web": [
-        "🔒 Trust Hold: {n} Bean",
         "🔒 Trust Hold: {n} Beans"
       ],
       "core": [
@@ -267,7 +251,6 @@
         "About the Commons Pool",
         "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.",
         "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.",
-        "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.",
         "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.",
         "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.",
@@ -290,11 +273,9 @@
         "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.",
         "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.",
         "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.",
-        "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.",
         "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}."
       ],
       "web": [
-        "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.",
         "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.",
         "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).",
         "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).",
@@ -312,7 +293,6 @@
         "{label} If an inactive account is pruned with a negative balance, the Commons Pool pays off their outstanding debt to maintain zero-sum equilibrium.",
         "{label} If an inactive account is pruned with a positive balance, the community reclaims the surplus, transferring it into the Commons Pool to recycle the dormant value.",
         "{name} has no debt. Removing them charges nothing to the Commons pool, which currently holds {pool}.",
-        "{name}'s balance is −{n} bean. Removing them charges that {n} to the Commons pool, which currently holds {pool}.",
         "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}."
       ]
     },
@@ -327,15 +307,10 @@
         "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).",
         "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "🔒 Transaction Fee"
       ],
@@ -411,9 +386,7 @@
         "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.",
         "Warning: Operator eats last. This enterprise is currently in deficit with {amount} beans. Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.",
         "Warning: Operator eats last. This project is currently in deficit with {amount} beans. Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.",
-        "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.",
         "Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.",
-        "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.",
         "Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.",
         "You can only send beans you currently hold — direct sends require a positive balance.",
         "You can only send beans you hold — your balance is {balance}B.",
@@ -446,14 +419,11 @@
         "They owe us {n} beans of work",
         "Voice credits come from your {trades} — the beans you have traded with other members, counted up to a cap per trading partner. You get the full amount again on every Decision about community money; they are never used up. Voting on community money opens after your first completed trade.",
         "We owe them {n} beans of work",
-        "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.",
         "Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.",
-        "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.",
         "Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.",
         "You can only send beans you hold — your balance is {balance}B.",
         "beans of value to trade",
         "e.g. Grant 200 beans to the Tool Library",
-        "{community} owes this community {n} bean of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.",
         "{community} owes this community {n} beans of work. Commissioning this listing calls some of that in — the beans come from the Commons pot, and the tab comes down.",
         "{name}'s balance is −{n} beans. Removing them charges that {n} to the Commons pool, which currently holds {pool}.",
         "🔒 You can only send beans you currently hold — direct sends require a positive balance."
@@ -503,15 +473,10 @@
         "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).",
         "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
-        "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.",
         "You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need."
       ],
       "web": [
@@ -528,23 +493,16 @@
         "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need."
       ],
       "core": [
-        "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.",
-        "1.5% goes to the community. You receive {n} Bean for each one.",
         "1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.",
         "1.5% goes to the community. You receive {n} Beans for each one.",
         "You receive {net} of {n} Beans: 1.5% goes to the community.",
         "{name} paid your bill: {whatFor} · {n} Beans ({net} after the community's 1.5%).",
-        "{name} receives {n} Bean. The 1.5% trade fee ({fee} Beans) goes to the Commons.",
         "{name} receives {n} Beans. The 1.5% trade fee ({fee} Beans) goes to the Commons.",
-        "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).",
         "{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community)."
       ]
     },
     "no form for one Bean": {
       "phone": [
-        "1.5% fee: Fulfiller receives {amount} Beans.",
-        "1.5% fee: Helper receives {amount} Beans.",
-        "1.5% fee: You will receive {amount} Beans.",
         "Adds the known floor: {amount} Beans",
         "Budget set to {level} Beans.",
         "Made @{callsign} a voucher with a budget of {amount} Beans.",
@@ -561,9 +519,6 @@
         "✅ You took this up on {date} · {n} Beans held in trust"
       ],
       "web": [
-        "1.5% fee: Fulfiller receives {amount} Beans.",
-        "1.5% fee: Helper receives {amount} Beans.",
-        "1.5% fee: You will receive {amount} Beans.",
         "Adds the known floor: {floor} Beans ›",
         "Nothing goes to the Commons while you hold {free} Beans or less.",
         "Raised the known floor for @{name} to {amount} Beans.",

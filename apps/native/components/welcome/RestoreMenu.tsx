@@ -7,7 +7,7 @@
  */
 import { useMemo, type ReactNode } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
-import { palette, type AppColors } from '../../constants/colors';
+import { type AppColors } from '../../constants/colors';
 import { useWords } from '../LanguageProvider';
 
 export function RestoreMenu({ colors, dark, logos, onSocial, onWords, onCommunity, onRekey, onBrowser }: {
@@ -60,10 +60,10 @@ function makeStyles(colors: AppColors, dark: boolean) {
         // The label shrinks and wraps; the logos keep their size. A label that could not shrink made the row wider than
         // the button at 320dp or with enlarged text, and the centred row spilled past both edges.
         ssoRecoverRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, maxWidth: '100%' },
-        ssoRecoverBtnText: { color: dark ? palette.blue400 : '#1D4ED8', fontSize: 16, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
+        ssoRecoverBtnText: { color: colors.text.link, fontSize: 16, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
         ssoRecoverLogos: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 0 },
         recoverBtn: { width: '100%', padding: 16, borderRadius: 14, borderWidth: 1, borderColor: colors.onboarding.recoverBorder, backgroundColor: colors.onboarding.recoverBg, alignItems: 'center', marginBottom: 10 },
-        recoverBtnText: { color: dark ? palette.amber400 : palette.amber800, fontSize: 16, fontWeight: '700', textAlign: 'center' },
+        recoverBtnText: { color: colors.feedback.warning.fg, fontSize: 16, fontWeight: '700', textAlign: 'center' },
         restoreRowHint: { color: colors.text.secondary, fontSize: 13, marginTop: 4, textAlign: 'center' },
     });
 }

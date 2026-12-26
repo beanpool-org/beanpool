@@ -181,7 +181,7 @@ describe('Report message in a locked group chat (S6)', () => {
     it("someone else's line offers it; the sheet says what is shared; Submit reports that line with its view and says Reported", async () => {
         await open();
         await tapBubble(BENS);
-        await click(byLabel('Report message'));
+        await click(byLabel('Report'));
         const sheet = host.querySelector('[data-modal]')!;
         expect(sheet.textContent).toContain('Report this message');
         expect(sheet.textContent).toContain("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them.");
@@ -202,21 +202,21 @@ describe('Report message in a locked group chat (S6)', () => {
     it("a photo line's sheet says its photo goes too", async () => {
         await open();
         await tapBubble(BENS_PHOTO);
-        await click(byLabel('Report message'));
+        await click(byLabel('Report'));
         expect(host.querySelector('[data-modal]')!.textContent).toContain("This community's moderators will see this one message, its photo and who sent it.");
     });
 
     it('my own line offers no report', async () => {
         await open();
         await tapBubble(MINE);
-        expect(byLabel('Delete message')).toBeTruthy();
-        expect(byLabel('Report message')).toBeNull();
+        expect(byLabel('Delete')).toBeTruthy();
+        expect(byLabel('Report')).toBeNull();
     });
 
     it("a refusal says the node's words and keeps the box open with the member's choice", async () => {
         await open();
         await tapBubble(BENS);
-        await click(byLabel('Report message'));
+        await click(byLabel('Report'));
         vi.mocked(reportGroupChatLine).mockRejectedValue(new GroupKeysRequestError('Message not found', 404, { error: 'Message not found', code: 'not_found' }));
         await click(button('Offensive content'));
         await click(byLabel('Submit report'));

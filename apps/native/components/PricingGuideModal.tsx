@@ -56,7 +56,7 @@ interface Props {
 }
 
 export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props) {
-    const { theme, colors } = useTheme();
+    const { colors } = useTheme();
     // The report box is lifted by the keyboard's height (useModalKeyboardLift), never React Native's KeyboardAvoidingView
     // (iOS-only: on Android the box stayed under the keyboard) and never a nested KeyboardProvider.
     const insets = useSafeAreaInsets();
@@ -274,9 +274,9 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
             tipBanner: {
                 flexDirection: 'row',
                 alignItems: 'center',
-                backgroundColor: theme === 'dark' ? 'rgba(5, 150, 105, 0.15)' : '#ecfdf5',
+                backgroundColor: colors.feedback.success.bg,
                 borderWidth: 1,
-                borderColor: theme === 'dark' ? 'rgba(5, 150, 105, 0.3)' : '#a7f3d0',
+                borderColor: colors.feedback.success.border,
                 borderRadius: 12,
                 paddingHorizontal: 12,
                 paddingVertical: 9,
@@ -372,7 +372,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 paddingVertical: 5,
                 borderRadius: 10,
                 borderWidth: 1,
-                borderColor: theme === 'dark' ? '#059669' : '#a7f3d0',
+                borderColor: colors.feedback.success.border,
                 marginBottom: 6,
             },
             priceText: {
@@ -431,7 +431,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 justifyContent: 'flex-end',
             },
             sheetCard: {
-                backgroundColor: theme === 'dark' ? '#18181b' : '#ffffff',
+                backgroundColor: colors.surface.card,
                 borderTopLeftRadius: 24,
                 borderTopRightRadius: 24,
                 padding: 24,
@@ -466,7 +466,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
             },
             reportOptionBtnActive: {
                 borderColor: palette.emerald600,
-                backgroundColor: theme === 'dark' ? '#064e3b' : '#ecfdf5',
+                backgroundColor: colors.feedback.success.bg,
             },
             reportOptionText: {
                 fontSize: 13,

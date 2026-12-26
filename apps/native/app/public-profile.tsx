@@ -83,7 +83,7 @@ const tierWords = (name?: string | null): string => (name && Object.prototype.ha
 export default function PublicProfileScreen() {
     const { publicKey, callsign } = useLocalSearchParams<{ publicKey?: string | string[]; callsign?: string | string[] }>();
     const { identity } = useIdentity();
-    const { theme, colors } = useTheme();
+    const { colors } = useTheme();
     // The band's mark is a dot in its own colour (components/DotMark.tsx): 🟢 and 🟡 are an empty box on Android 8.
     const RISK_BAND = React.useMemo<Record<string, { bg: string; border: string; text: string; emoji: string }>>(() => ({
         green: { bg: colors.feedback.success.bg, border: colors.feedback.success.border, text: colors.feedback.success.fg, emoji: DOT },
@@ -380,7 +380,7 @@ export default function PublicProfileScreen() {
         statLabelOverall: { fontSize: 9, fontWeight: '700', color: colors.text.muted, letterSpacing: 0.5 },
         statValueProvider: { fontSize: 18, fontWeight: '800', color: colors.brand.primary, marginBottom: 2, marginTop: 4 },
         statLabelProvider: { fontSize: 9, fontWeight: '700', color: colors.brand.primary, letterSpacing: 0.5 },
-        // indigo-600 in light, as the RECEIVED SERVICE badge: indigo-500 was 3.99:1 on the indigo-50 box.
+        // indigo-600 in light: indigo-500 was 3.99:1 on the indigo-50 box.
         statValueReceiver: { fontSize: 18, fontWeight: '800', color: theme === 'dark' ? colors.text.heading : palette.indigo600, marginBottom: 2, marginTop: 4 },
         statLabelReceiver: { fontSize: 9, fontWeight: '700', color: theme === 'dark' ? colors.text.secondary : palette.indigo600, letterSpacing: 0.5 },
 
@@ -433,7 +433,7 @@ export default function PublicProfileScreen() {
         roleBadgeReceiver: { backgroundColor: colors.profile.roleReceiverBg },
         roleText: { fontSize: 9, fontWeight: '800', letterSpacing: 0.3 },
         roleTextProvider: { color: colors.brand.primary },
-        roleTextReceiver: { color: theme === 'dark' ? palette.indigo300 : palette.indigo600 },
+        roleTextReceiver: { color: colors.card.indigo.ink },
         dateText: { fontSize: 10, fontWeight: '700', color: colors.text.muted, letterSpacing: 0.3, flexShrink: 0, marginLeft: 8 },
         commentText: {
             fontSize: 14, color: colors.text.body, fontStyle: 'italic', lineHeight: 20,

@@ -82,7 +82,7 @@ export function MarketMoreSheet({ filters, onClose }: { filters: MarketMoreFilte
                 style={{ paddingBottom: 'calc(env(safe-area-inset-bottom, 0px) + 16px)' }}
             >
                 <div className="flex items-center gap-2">
-                    <h2 id="market-more-title" tabIndex={-1} className="flex-1 min-w-0 m-0 text-lg font-extrabold text-text-primary break-words focus:outline-none">{t(WORDS.title)}</h2>
+                    <h2 id="market-more-title" tabIndex={-1} className="flex-1 min-w-0 m-0 text-lg font-extrabold text-text-primary break-words outline-none focus:outline-none focus-visible:outline-none">{t(WORDS.title)}</h2>
                     <button type="button" onClick={onClose} aria-label={t('Close')}
                         className="shrink-0 w-[44px] h-[44px] rounded-full border-0 bg-transparent text-text-secondary text-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill">
                         ✕

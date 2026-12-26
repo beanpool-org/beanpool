@@ -44,7 +44,7 @@ export function ChipBar({ children, label, testId, selected, className = '' }: {
                 aria-label={label}
                 data-testid={testId}
                 onScroll={measure}
-                className="flex flex-nowrap items-center gap-0.5 px-0.5 py-px overflow-x-auto overscroll-x-contain"
+                className="flex flex-nowrap items-center gap-0.5 px-0.5 overflow-x-auto overscroll-x-contain"
                 style={{ scrollbarWidth: 'none' }}
             >
                 {children}
@@ -60,7 +60,10 @@ export function ChipBar({ children, label, testId, selected, className = '' }: {
 }
 
 /** A chip in the bar: 44 px high or more, one line, at every text size. `grow` fills the row where they all fit. */
-export const BAR_CHIP = 'shrink-0 min-h-[44px] min-w-[44px] px-3 rounded-full border-0 text-xs font-extrabold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bp-accent-fill';
+const CHIP = 'shrink-0 min-w-[44px] px-3 rounded-full border-0 text-xs font-extrabold whitespace-nowrap flex items-center justify-center gap-1.5 cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-bp-accent-fill';
+export const BAR_CHIP = `min-h-[44px] ${CHIP}`;
+/** Under Events: the map's date chips, at the map's height. */
+export const BAR_CHIP_TALL = `min-h-[48px] ${CHIP}`;
 export const BAR_CHIP_OFF = 'bg-transparent text-text-secondary hover:text-text-primary';
 /** A chip whose filter is on. */
 export const BAR_CHIP_SET = 'bg-bp-chip-ok-tint text-bp-chip-ok-ink';

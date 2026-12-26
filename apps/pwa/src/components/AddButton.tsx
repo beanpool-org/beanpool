@@ -80,7 +80,7 @@ export function AddButton({ words, name, onAdd, testId }: {
             data-aside={aside ? 'true' : undefined}
             aria-label={round ? name : undefined}
             onClick={onAdd}
-            className={`fixed end-4 z-40 flex items-center justify-center gap-1.5 rounded-full bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on font-bold shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill ${
+            className={`fixed right-4 z-40 flex items-center justify-center gap-1.5 rounded-full bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on font-bold shadow-lg cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill ${
                 round ? 'w-[56px] h-[56px] text-[30px] leading-none' : 'min-h-[48px] max-w-[calc(100%-2rem)] px-4 py-3 text-sm'
             }`}
             // Hidden, not gone: its place on the screen is still what is looked under.

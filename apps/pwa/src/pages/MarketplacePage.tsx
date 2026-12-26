@@ -25,9 +25,9 @@ import { YourEvents } from '../components/YourEvents';
 import { CLIENT_POST_TYPES, EVENT_WINDOWS, eventsFeedFilter, formatDistance, hostLetsInDefault, isEventOpen, type EventWindow, movedCopyContext } from '../lib/events';
 import { CategoryPickerModal } from '../components/CategoryPickerModal';
 import { AddButton } from '../components/AddButton';
-import { BAR_CHIP, BAR_CHIP_OFF, BAR_CHIP_SET, ChipBar } from '../components/ChipBar';
+import { BAR_CHIP, BAR_CHIP_OFF, BAR_CHIP_SET, BAR_CHIP_TALL, ChipBar } from '../components/ChipBar';
 import { MarketMoreSheet, hasMoreFilters, moreFiltersOn, type MarketMoreFilters } from '../components/MarketMoreSheet';
-import { useSmallScreen } from '../lib/useSmallScreen';
+import { MarketDealsPill, MarketSearchBox } from '../components/MarketSearchBox';
 import { useWideScreen } from '../lib/useWideScreen';
 import { MyDealsModal, type DealsTab } from '../components/MyDealsModal';
 import { BILL_DOOR } from '../lib/bill-door';
@@ -584,7 +584,6 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
     });
     const wideScreen = useWideScreen();
     const viewMode = chosenView ?? (wideScreen ? 'grid' : 'list');
-    const smallScreen = useSmallScreen();
     // The view whose column the page draws in. A visitor's feed is always the grid (1, 2 or 3 columns), whatever view this browser
     // stored, so a stored `list` must not squeeze it into the phone-width column (review note on #2866). `narrowColumn`: the
     // column is 672 px at most, so what lays out by the WINDOW (the example cards' four columns) is told to follow the column.
@@ -4177,7 +4176,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
     // =================== LIST VIEW ===================
     return (
-        <div data-testid="market-view-column" className={`px-3 md:px-6 pt-2 pb-24 ${VIEW_COLUMN[columnMode]} mx-auto w-full`}>
+        <div data-testid="market-view-column" className={`px-[12px] md:px-6 pt-[8px] pb-24 ${VIEW_COLUMN[columnMode]} mx-auto w-full`}>
             {/* Radius Picker Full Screen */}
             {showRadiusPicker && (
                 <Suspense fallback={<div className="flex-1 flex items-center justify-center">{t('Loading Location Services...')}</div>}>
@@ -4204,36 +4203,11 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 </Suspense>
             )}
             <div className="mb-0.5">
-                <div className="flex gap-2 items-center">
-                    {/* Search bar */}
-                    <div className="flex-1 min-w-[120px] relative">
-                        <span className="absolute start-3 top-1/2 -translate-y-1/2 text-[14px] opacity-40 pointer-events-none text-nature-500 dark:text-nature-400">🔍</span>
-                        <input
-                            value={searchQuery}
-                            onChange={(e) => setSearchQuery(e.target.value)}
-                            // One word on a small screen, as the phone's (market.tsx searchPlaceholder): the longer line is cut there.
-                            placeholder={smallScreen ? t('Search') : t('Search marketplace...')}
-                            aria-label={t('Search marketplace')}
-                            className="w-full h-[44px] ps-9 pe-2 rounded-full border border-nature-200 dark:border-nature-600 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all hover:shadow-md"
-                        />
-                    </div>
+                <div className="flex gap-[8px] items-center">
+                    <MarketSearchBox value={searchQuery} onChange={setSearchQuery} />
 
-                    {/* Your deals: the picture over the words, as the phone's pill, so the search keeps its room. */}
                     {!isVisitor && (<>
-                    <button
-                        data-testid="market-deals-pill"
-                        onClick={() => setShowDealsModal(true)}
-                        className="relative min-h-[44px] min-w-[44px] px-3 py-0.5 rounded-full border border-amber-300 dark:border-amber-700 bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-400 text-[11px] font-black leading-tight shadow-sm transition-all flex flex-col items-center justify-center hover:bg-amber-200 dark:hover:bg-amber-900/60 hover:shadow-md cursor-pointer"
-                    >
-                        <span aria-hidden="true" className="text-[16px] leading-none">🤝</span>
-                        {/* A longer language wraps inside the pill rather than pushing the view button off a 320 px screen. */}
-                        <span className="min-w-0 max-w-full break-words text-center">{t('Your deals')}</span>
-                        {pendingDealsCount > 0 && (
-                            <span className="absolute -top-1 -end-1 bg-bp-danger-fill text-bp-danger-on text-[9px] font-black px-1.5 py-0.5 rounded-full shadow-sm">
-                                {pendingDealsCount}
-                            </span>
-                        )}
-                    </button>
+                    <MarketDealsPill waiting={pendingDealsCount} onOpen={() => setShowDealsModal(true)} />
 
                     {/* The view: list, grid, compact, and round again; kept once the member has chosen. */}
                     <button
@@ -4283,7 +4257,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                 )}
 
                 {/* Row B: the kinds on one line, in the phone's words. The lit one tapped again changes nothing: All is the way back. */}
-                <ChipBar testId="feed-type-filter" label={t('Show')} selected={typeFilter} className="mt-1.5">
+                <ChipBar testId="feed-type-filter" label={t('Show')} selected={typeFilter} className="mt-[6px]">
                     {(['all', 'for-you', 'offer', 'need', 'event', 'poll'] as const).map((kind) => {
                         const isSelected = typeFilter === kind;
                         let activeStyles = 'bg-nature-800 dark:bg-white text-white dark:text-nature-900';
@@ -4309,7 +4283,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                 {/* Row C: the Pulse's door, then Category, Distance and More on one line; under Events the map's date chips and the
                     calendar in their place (#895); under Polls no Category (the phone's rule). */}
-                <div data-testid="market-filter-row" className="flex items-center gap-1.5 mt-1.5 mb-2">
+                <div data-testid="market-filter-row" className="flex items-center gap-[6px] mt-[6px] mb-[4px]">
                     {/* The door stays first under every kind (DESIGN-pulse-home-fable.md §3.1, P3; Marty's pick 1 of 14 Nov 2026):
                         the phone's is in its title row, which the web's Market has none of. Blue, the Pulse card's band on Home; it
                         asks the node for nothing until tapped. Members only, as reading is. */}
@@ -4319,31 +4293,33 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             data-testid="market-pulse-door"
                             aria-label={t('Open the Pulse')}
                             onClick={() => onNavigate?.('pulse')}
-                            className="shrink-0 min-h-[48px] px-3.5 rounded-full text-xs font-black whitespace-nowrap cursor-pointer border-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
+                            className="shrink-0 min-h-[44px] px-3 rounded-full text-xs font-black whitespace-nowrap cursor-pointer border-0 shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-accent-fill"
                             style={{ backgroundColor: 'var(--bp-card-blue-tint)', color: 'var(--bp-card-blue-ink)' }}
                         >
                             {t('📡 Pulse ›')}
                         </button>
                     )}
                     {typeFilter === 'event' ? (
-                        <ChipBar testId="feed-event-window-chips" label={t('Filter events by date')} selected={feedEventWindow} className="flex-1">
+                        <ChipBar testId="market-event-row" label={t('Filter events by date')} selected={feedEventWindow} className="flex-1">
+                            <div data-testid="feed-event-window-chips" className="contents">
                             {EVENT_WINDOWS.map(w => (
                                 <button
                                     key={w.id}
                                     type="button"
                                     aria-pressed={feedEventWindow === w.id}
                                     onClick={() => setFeedEventWindow(w.id)}
-                                    className={`${BAR_CHIP} ${feedEventWindow === w.id ? 'bg-violet-700 text-white' : BAR_CHIP_OFF}`}
+                                    className={`${BAR_CHIP_TALL} ${feedEventWindow === w.id ? 'bg-violet-700 text-white' : BAR_CHIP_OFF}`}
                                 >
                                     {t(EVENT_WINDOW_WORDS[w.id])}
                                 </button>
                             ))}
+                            </div>
                             <button
                                 type="button"
                                 data-testid="market-calendar-button"
                                 aria-label={t('Calendar')}
                                 onClick={() => onNavigate?.('map-calendar')}
-                                className={`${BAR_CHIP} ${BAR_CHIP_OFF}`}
+                                className={`${BAR_CHIP_TALL} ${BAR_CHIP_OFF}`}
                             >
                                 <svg data-calendar-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                                     <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />

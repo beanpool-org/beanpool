@@ -31,6 +31,13 @@ html { font-size: ${scale * 100}% !important; }
 ${[8, 9, 10, 11, 12, 13, 14, 15, 16].map(px => `.text-\\[${px}px\\] { font-size: ${px * scale}px !important; }`).join('\n')}
 `;
 
+/** For addInitScript: the text size (TEXT_SCALE_CSS) before the page draws anything, so nothing measured waits for a resize. */
+export function textSizeFromTheStart(css) {
+    const add = () => { const s = document.createElement('style'); s.textContent = css; document.documentElement.appendChild(s); };
+    if (document.documentElement) add();
+    else new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); add(); } }).observe(document, { childList: true });
+}
+
 /** A production build of the harness page, in a temp folder, served by Vite's preview server. */
 export async function startServer() {
     const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-market-grid-'));

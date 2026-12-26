@@ -19,12 +19,7 @@ const LEFT = [
     '{amount} B',
     '{amount}B',
     'You can only send beans you hold — your balance is {balance}B.',
-    'This is a free listing (0 B). No credits transferred.',
     'In active economies, members spend earned credits quickly (staying in the fee-free green zone under 200B). Holding fees alone are insufficient to cover defaults.',
-    'Transferring {n} B to {name}',
-    'Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).',
-    'By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).',
-    'By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).',
 ].sort();
 
 /** An amount written as a placeholder or a number, then a bare B: "{amount} B", "{n}B.", "4.93 B". */
@@ -56,9 +51,11 @@ function pluralKeys(source: string): string[] {
     return [...source.matchAll(call)].map((m) => `${m[1]}|${m[2]}`.replace(/\\(.)/g, '$1'));
 }
 
-/** The fee line's plural key: a price of 1.01 leaves one Bean, so it has a singular. */
-const feeLine = (who: string) => `1.5% fee: ${who} {amount} Bean.|1.5% fee: ${who} {amount} Beans.`;
-const FEE_LINES = [feeLine('You will receive'), feeLine('Fulfiller receives')];
+/** The fee line's plural key: a price of 1.01 leaves one Bean, so it has a singular. Both live in core's money-words. */
+const FEE_LINES = [
+    'After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.',
+    'After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.',
+];
 
 function keysWritingB(): string[] {
     const found = new Set<string>();
@@ -82,8 +79,10 @@ describe('Beans are never a symbol', () => {
         const phone = fs.readFileSync(path.join(ROOT, 'apps/native/app/new-listing.tsx'), 'utf8');
         const web = fs.readFileSync(path.join(ROOT, 'apps/pwa/src/pages/MapPage.tsx'), 'utf8');
         for (const source of [phone, web]) {
-            for (const key of FEE_LINES) expect(pluralKeys(source)).toContain(key);
+            for (const call of ['youGetLine(', 'helperGetsLine(']) expect(source).toContain(call);
         }
+        const core = fs.readFileSync(path.join(ROOT, 'packages/beanpool-core/src/money-words.ts'), 'utf8');
+        for (const key of FEE_LINES) expect(pluralKeys(core)).toContain(key);
     });
 
     it('no words key in the phone, the web app or core writes B after an amount, but the older lines named here', () => {
@@ -91,7 +90,7 @@ describe('Beans are never a symbol', () => {
     });
 
     it("each language's fee line carries the language's own word for Beans, never a B", () => {
-        for (const dir of ['apps/native/words', 'apps/pwa/words']) {
+        for (const dir of ['packages/beanpool-core/words']) {
             for (const file of fs.readdirSync(path.join(ROOT, dir)).filter((f) => /^[A-Za-z-]+\.json$/.test(f))) {
                 const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, dir, file), 'utf8')) as Record<string, unknown>;
                 for (const key of FEE_LINES) {
@@ -99,9 +98,17 @@ describe('Beans are never a symbol', () => {
                     expect(forms.length, `${dir}/${file}: ${key}`).toBeGreaterThan(0);
                     for (const value of forms) {
                         expect(AMOUNT_THEN_B.test(value), `${dir}/${file}: ${value}`).toBe(false);
-                        expect(value, `${dir}/${file}`).toContain('{amount}');
+                        expect(value, `${dir}/${file}`).toContain('{n}');
                     }
                 }
+            }
+        }
+    });
+
+    it('no app catalog keeps the old fee line that wrote B', () => {
+        for (const dir of ['apps/native/words', 'apps/pwa/words']) {
+            for (const file of fs.readdirSync(path.join(ROOT, dir)).filter((f) => /^[A-Za-z-]+\.json$/.test(f))) {
+                const catalog = JSON.parse(fs.readFileSync(path.join(ROOT, dir, file), 'utf8')) as Record<string, unknown>;
                 expect(catalog['1.5% fee: You will receive {amount} B.'], `${dir}/${file}: old key`).toBeUndefined();
             }
         }

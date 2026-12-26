@@ -1601,7 +1601,7 @@ function PostDetailModal() {
             hapticSuccess();
             // A keeper's requests are the enterprise's, in their own list.
             const held = [...requests, ...keptRequests].find(r => r.id === transactionId);
-            Alert.alert(t('Approved'), held ? heldForLine(held.amount_c, dealQuantityUnit(post.price_type), held.hours) : undefined);
+            Alert.alert(t('Approved'), held ? heldForLine(held.amount_c, dealQuantityUnit(post.price_type), held.hours) : t('Beans held in trust.'));
             const req = requests.find(r => r.id === transactionId);
             
             // Route to chat with requester

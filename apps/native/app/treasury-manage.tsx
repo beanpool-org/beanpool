@@ -619,7 +619,7 @@ export default function TreasuryManageScreen() {
         try {
             const bid = pendingBids.find(b => b.id === txId);
             await treasuryApprove(treasuryKey, txId);
-            Alert.alert(t('Bid Approved ✅'), bid ? heldForLine(bid.amount_c) : undefined);
+            Alert.alert(t('Bid Approved ✅'), bid ? heldForLine(bid.amount_c) : t('Beans held in trust.'));
             load();
         } catch (e: any) {
             Alert.alert(t('Approve Failed'), e.message ? signedRequestWords(e.message) : t('Could not approve bid.'));

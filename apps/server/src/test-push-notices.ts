@@ -397,7 +397,7 @@ async function main() {
         const otherKinds = [
             ['group.lead', '👥 Wren Calloway\'s group', 'Wren Calloway asked to lead', { by: 'Wren Calloway' }],
             ['market.request', '🙋 Request', 'Wren Calloway requested "Jam"', { from: wren.pk, nested: { name: 'Wren Calloway', n: 3 } }],
-            ['trade.update', 'Trade', 'Wren Calloway accepted "Jam" - 7 Beans are now in escrow.', { peer: wrenOldKey.slice(0, 12) }],
+            ['trade.update', 'Trade', 'Wren Calloway accepted "Jam". 7 Beans are held in trust.', { peer: wrenOldKey.slice(0, 12) }],
             ['review.new', '⭐ Review from Wren Calloway', 'wren calloway left a review', {}],
         ] as const;
         const insertNotice = db.prepare("INSERT INTO push_notices (id, recipient, kind, title, body, data, sent_at) VALUES (?, ?, ?, ?, ?, ?, ?)");

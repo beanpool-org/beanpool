@@ -16,7 +16,7 @@ import { PRICE_UNITS, dealAmountFor, feeOf, formatHundredths, needAnswerLine, re
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
-import { estimatedLabel, estimateLength, actualWorkedLabel } from '../lib/price-unit-words';
+import { estimatedLabel, actualWorkedLabel } from '../lib/price-unit-words';
 
 vi.mock('../lib/avatar', () => ({ resolveAvatarUrl: vi.fn((url) => url) }));
 vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
@@ -143,8 +143,8 @@ describe('every price unit × Offer and Need, taken up on the web: what is shown
                     const held = dealAmountFor(PRICE, 2.5);
                     expect(held).toBe(1875);
                     if (kind === 'offer') {
-                        expect(screen.getByText(/^By proceeding, you commit/).textContent).toBe(
-                            `By proceeding, you commit ${formatHundredths(held)} B (${estimateLength(unit, 2.5)}) to a Trust Wallet. When finalized, the provider will receive ${formatHundredths(held - feeOf(held))} B (net of 1.5% transaction fee (100% community owned) to fund the Commons Pool).`);
+                        expect(screen.getByText(/^You pay/).textContent).toBe(
+                            `You pay ${formatHundredths(held)} Beans. They are held in trust until you say the job is done. Then David gets ${formatHundredths(held - feeOf(held))} Beans. The 1.5% market fee goes to the Commons.`);
                     } else {
                         expect(screen.getByText(needAnswerLine(held, 'David'))).toBeInTheDocument();
                     }
@@ -174,7 +174,7 @@ describe('every price unit × Offer and Need, taken up on the web: what is shown
                     // A total: nothing asked, the posted price held and sent with no quantity.
                     expect(screen.queryByText(/ESTIMATED|WEIGHT/)).toBeNull();
                     if (kind === 'offer') {
-                        expect(screen.getByText(/^By proceeding, you commit/).textContent).toContain(`commit ${formatHundredths(PRICE)} B to a Trust Wallet`);
+                        expect(screen.getByText(/^You pay/).textContent).toContain(`You pay ${formatHundredths(PRICE)} Beans. They are held in trust`);
                     } else {
                         expect(screen.getByText(needAnswerLine(PRICE, 'David'))).toBeInTheDocument();
                     }
@@ -236,11 +236,11 @@ describe('a per-kilo deal released on the web: the weight confirmed, the figure 
         expect(actualWorkedLabel('per_kg')).toBe('ACTUAL WEIGHT (KILOS)');
         const box = screen.getByText('ACTUAL WEIGHT (KILOS)').parentElement!.querySelector('input') as HTMLInputElement;
         expect(box.value).toBe('2.5');
-        expect(screen.getByText(`Transferring ${formatHundredths(held)} B to David`)).toBeInTheDocument();
+        expect(screen.getByText(`Transferring ${formatHundredths(held)} Beans to David`)).toBeInTheDocument();
         fireEvent.change(box, { target: { value: '3' } });
         const paid = releaseAmount({ amount_c: held, hours: 2.5 }, 3, { priceType: 'per_kg' });
         expect(paid).toBe(2250);
-        expect(screen.getByText(`Transferring ${formatHundredths(paid)} B to David`)).toBeInTheDocument();
+        expect(screen.getByText(`Transferring ${formatHundredths(paid)} Beans to David`)).toBeInTheDocument();
         fireEvent.change(box, { target: { value: '0' } });
         expect((screen.getByRole('button', { name: 'Release Beans' }) as HTMLButtonElement).disabled).toBe(true);
         fireEvent.change(box, { target: { value: '3' } });

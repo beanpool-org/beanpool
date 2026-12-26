@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Ang deal, hakbang-hakbang
 summary: Mula paghingi hanggang sa mabayaran, para sa Alok at para sa Kahilingan, at pag-iwan ng review.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## Ang ideya
@@ -42,7 +42,7 @@ Walang itinatabi ang kasunduang regular, kaya wala rito ang nalalapat dito: wala
 Pareho ninyong makikita ang button na **Mensahe** upang mag-usap, at **Kanselahin ang Trust Hold** upang kanselahin ito. Sa web app, ang button upang kanselahin ito ay **Kanselahin ang Hold**.
 
 - Gawin ang trabaho, o ibigay ang bagay.
-- I-tap ng nagbabayad ang **I-release ang munggo**, pagkatapos ay **I-release ang munggo** muli upang kumpirmahin. Para sa trabahong bawat oras ay inilalagay muna nila ang mga oras na aktwal na nagtrabaho. Kung mas kaunti, ang natitira ay babalik sa kanila. Kung mas marami, ang dagdag ay kukunin sa kanila. Bawat oras ay binabayaran sa rate kung kailan ginawa ang deal. Bago sila magkumpirma, sinasabi ng app kung ilang munggo ang mapupunta at kanino, tulad ng **Inililipat ang 100 B kay Kofi**.
+- I-tap ng nagbabayad ang **I-release ang munggo**, pagkatapos ay **I-release ang munggo** muli upang kumpirmahin. Para sa trabahong bawat oras ay inilalagay muna nila ang mga oras na aktwal na nagtrabaho. Kung mas kaunti, ang natitira ay babalik sa kanila. Kung mas marami, ang dagdag ay kukunin sa kanila. Bawat oras ay binabayaran sa rate kung kailan ginawa ang deal. Bago sila magkumpirma, sinasabi ng app kung ilang munggo ang mapupunta at kanino, tulad ng **Inililipat ang 100 Munggo kay Kofi**.
 - Agad na binabayaran ang nagbebenta, bawas ang 1.5% bayad sa merkado, na napupunta sa Komun ng iyong komunidad.
 
 Ang taong nagbabayad lamang ang maaaring mag-release ng mga munggo. Walang limitasyon sa oras: ang mga munggo ay nananatiling hawak hanggang sa ma-release ang mga ito o makansela ang deal. Pagkalipas ng isang linggo, at bawat linggo pagkatapos noon, makakatanggap ng paalala ang taong nagbabayad.

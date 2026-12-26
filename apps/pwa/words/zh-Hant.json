@@ -199,7 +199,7 @@
   "Also a way back if you lose this device.": "若遺失此裝置，亦可作為找回途徑。",
   "Also remove from friends": "同時從好友名單中移除",
   "Always\u0004mute for": "永遠",
-  "Amount (B)": "金額 (B)",
+  "Amount in Beans": "豆子數量",
   "Amount (🫘)": "金額（🫘）",
   "An account was saved in this browser from another tab or window while this page was open. A browser holds one account, so it stays as it is.": "在此頁面開啟期間，另一個分頁或視窗已在此瀏覽器中儲存了一個帳號。一個瀏覽器僅能保留一個帳號，因此維持原樣。",
   "An account was saved in this browser from another tab or window, so nothing here replaced it. A browser holds one account.": "另一個分頁或視窗已在這個瀏覽器中儲存了一個帳號，所以這裡沒有取代它。一個瀏覽器只能儲存一個帳號。",
@@ -276,7 +276,6 @@
   "Avatar Preview": "頭像預覽",
   "Waiting for the buyer to release the Beans.": "等待買家撥付豆子。",
   "Away — offers hidden": "暫離 — 提供已隱藏",
-  "B\u0004the Beans sign": "豆子",
   "BEANPOOL": "BEANPOOL",
   "BEANS": "豆子",
   "Back": "返回",
@@ -333,8 +332,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "瀏覽器可能會在沒有警告的情況下清除網站資料 — Safari 在 7 天未使用後就會清除。",
   "But **don't leave it too long** — your browser could clear this data without asking.": "但**不要拖太久**——你的瀏覽器可能會在不詢問的情況下清除這些資料。",
   "By continuing, you agree to our {terms} and {privacy}.": "繼續即表示你同意我們的{terms}與{privacy}。",
-  "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "繼續操作即表示你將 {total} B ({duration}) 存入託管錢包。交易完成時，提供方將收到 {net} B（已扣除 1.5% 交易手續費 {owned}，用於資助公共池）。",
-  "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "繼續操作即表示你將 {total} B 存入託管錢包。交易完成時，提供方將收到 {net} B（已扣除 1.5% 交易手續費 {owned}，用於資助公共池）。",
   "CANCELLED\u0004deal status": "已取消",
   "CANCELLED\u0004event": "已取消",
   "COMMUNITY ADMIN": "社群管理員",
@@ -1306,7 +1303,6 @@
   "Nothing here yet. Be the first:": "這裡還沒有任何內容。成為第一個發布者：",
   "Nothing is held until the lender says yes.": "在出借人同意之前，不會扣留任何款項。",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "在出借人同意之前，不會扣留任何款項。同意後，費用會存入臨時信任錢包中，物品歸還後出借人將收到扣除 1.5% 交易手續費{owned}後的款項，費用用於資助公共資金池。",
-  "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "在出借人同意之前，不會扣留任何款項。同意後，{total} B 會存入信任錢包中，物品歸還後出借人將收到 {net} B（扣除用於資助公共資金池的 1.5% 交易手續費{owned}）。",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "目前雙方互不相欠，因此這將新開豆子信用記帳 — 在此連結設定的上限之內。",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "目前雙方互不相欠，因此這將新開最高 {n} 顆豆子的信用記帳 — 在此連結設定的上限之內。"
@@ -2207,7 +2203,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "這個邀請已被使用——每個邀請只能用一次。請邀請你的人給你一組新的。",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "這個邀請已過期——邀請的有效期限是 30 天。請邀請你的人給你一組新的。",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "此邀請由成員建立，而目前在此社群中只有管理員能邀請新人加入。請向管理員索取新邀請。",
-  "This is a free listing (0 B). No credits transferred.": "這是免費項目 (0 B)。無需轉移額度。",
   "This is how neighbours will know you. You can change it any time.": "鄰居將以此名稱認識你。你隨時都可以修改。",
   "This is the **only** way to recover your identity if you lose this device.": "如果你弄丟了這台裝置，這是復原身分的**唯一**辦法。",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "這裡是全球社群，不是 {name}。請先在這裡加入，再到「尋找你的社群」中尋找 {name}。",
@@ -2547,7 +2542,7 @@
   "You can add more {when}.": "你可以在 {when} 新增更多相片。",
   "You can edit a message for 15 minutes after sending it.": "你可以在傳送訊息後的 15 分鐘內編輯訊息。",
   "You can message someone new again {when}.": "你可以在 {when} 重新傳送訊息給新成員。",
-  "You can only send beans you hold — your balance is {balance}B.": "你只能轉帳持有的豆子 — 你的餘額為 {balance}B。",
+  "You can only send Beans you hold — your balance is {balance}.": "你只能轉帳持有的豆子 — 你的餘額為 {balance}。",
   "You can post again {when}.": "你可以在 {when} 重新發文。",
   "You can propose a Decision once you have completed a trade.": "完成一筆交易後，你就可以發起決策提案。",
   "You can propose once you have completed a trade.": "完成一筆交易後即可發起提議。",
@@ -2818,13 +2813,11 @@
   "{actor} traded": "{actor} 完成了交易",
   "{actor} traded with {target}": "{actor} 與 {target} 進行了交易",
   "{actor} traded with {target}: {title}": "{actor} 與 {target} 進行了交易：{title}",
-  "{amount} B": "{amount} B",
   "{amount} Beans from the pool: {what}.": "從公共資金池支出的 {amount} 顆豆子：{what}。",
   "{amount} raised of {goal} 🫘": "已籌集 {amount} 🫘（目標：{goal} 🫘）",
   "{amount} · held in trust": "{amount} · 託管中",
   "{amount} 🫘 held in trust": "{amount} 🫘 處於託管中",
   "{amount} 🫘 {raised}": "{amount} 🫘 {raised}",
-  "{amount}B": "{amount}B",
   "{average} ({n})": "{average} ({n})",
   "{card} added to Home": "已將 {card} 新增至首頁",
   "{card} is already on Home": "{card} 已在首頁上",
@@ -5018,5 +5011,8 @@
   "Monthly (/mo)": "計月 (/月)",
   "Yearly (/yr)": "計年 (/年)",
   "Per kilo (/kg)": "按公斤 (/公斤)",
-  "Couldn't load more posts.": "無法載入更多貼文。"
+  "Couldn't load more posts.": "無法載入更多貼文。",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "在出借人同意之前，不會扣留任何豆子。同意後 {n} 顆豆子會先託管著，物品歸還後出借人收到 {net}。{rate} 的市場費歸入公共板塊。"
+  }
 }

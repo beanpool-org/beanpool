@@ -8,6 +8,7 @@ import { render, screen, act, waitFor, fireEvent, cleanup } from '@testing-libra
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { MessagesPage } from './MessagesPage';
+import { onSyncActivity } from '../lib/sync';
 import { encodePlaintext } from '../lib/e2e-crypto';
 import { memoryIndexedDB, type MemoryIndexedDB } from '../lib/memory-indexeddb';
 import { indexedDbGroupLockStore as store, resetGroupChatLockStoreForTest } from '../lib/group-chat-lock-store';
@@ -141,6 +142,23 @@ async function openIt(type: string) {
     return (type === 'event_thread' ? screen.getByLabelText('Message everyone going') : screen.getByPlaceholderText('Message...')) as HTMLTextAreaElement;
 }
 
+/**
+ * The chat open as `kind`, with Edit open on my line. An enterprise's chat offers no Edit of its own (core
+ * message-actions.ts, as on the phone: the node refuses one), so there Edit is opened in the group's chat and the node then
+ * calls that chat an enterprise's: the box stays open, and the words leave by the same door as they always did.
+ */
+async function openEdit(kind: string) {
+    const box = await openIt(kind === 'enterprise_thread' ? 'group_thread' : kind);
+    fireEvent.click(screen.getAllByLabelText('Edit message')[0]);
+    if (kind === 'enterprise_thread') {
+        nodeType = kind;
+        await act(async () => { for (const [ring] of vi.mocked(onSyncActivity).mock.calls) await (ring as () => unknown)(); });
+        await waitFor(() => expect(screen.queryAllByLabelText('Edit message')).toHaveLength(0));
+    }
+    expect(box.value).toBe('my first words');
+    return box;
+}
+
 /** The words written and Enter: a new line, or, with Edit open, the edit saved. */
 async function write(box: HTMLTextAreaElement) {
     fireEvent.change(box, { target: { value: WORDS } });
@@ -168,8 +186,7 @@ describe('a chat open on screen, then something of a lock, then the words', () =
             for (const h of HAPPENED) {
                 rows += 1;
                 it(`${kind} | ${action} | ${h.name} | ${h.sent ? 'sent readable, as ever' : 'never readable'}`, async () => {
-                    const box = await openIt(kind);
-                    if (action === 'edit') fireEvent.click(screen.getAllByLabelText('Edit message')[0]);
+                    const box = await (action === 'edit' ? openEdit(kind) : openIt(kind));
                     await act(async () => { await h.then(); });
                     await write(box);
                     if (h.sent) {
@@ -195,8 +212,7 @@ describe('what the member is told', () => {
     for (const kind of ['group_thread', 'enterprise_thread']) {
         for (const action of ACTIONS) {
             it(`${kind} | ${action}: stopped as it left: the sentence in place, the words kept, no alert; a Retry asks again`, async () => {
-                const box = await openIt(kind);
-                if (action === 'edit') fireEvent.click(screen.getAllByLabelText('Edit message')[0]);
+                const box = await (action === 'edit' ? openEdit(kind) : openIt(kind));
                 let n = 0;
                 onIdentity = () => { n += 1; if (n >= 2) noteAnsweredLocked(G); };
                 await write(box);

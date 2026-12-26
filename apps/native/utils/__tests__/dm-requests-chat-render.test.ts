@@ -154,9 +154,9 @@ vi.mock('../node-post', () => ({
     signedGet: () => new Promise(() => {}), signedPost: () => new Promise(() => {}),
     anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
 }));
-const blocks = vi.hoisted(() => ({ made: [] as string[], reports: [] as unknown[][] }));
+const blocks = vi.hoisted(() => ({ made: [] as string[], reports: [] as unknown[][], list: [] as string[] }));
 vi.mock('../blocklist', () => ({
-    isUserBlocked: async () => false, getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated',
+    isUserBlocked: async () => false, getBlockedUsers: async () => blocks.list, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated',
     blockUser: async (key: string, ...report: unknown[]) => { blocks.made.push(key); blocks.reports.push(report); return true; },
 }));
 // Which screen /chat/:id draws is utils/chat-route's call (tested there); here the test names it.
@@ -170,8 +170,12 @@ vi.mock('../group-chat-keys', async (importOriginal) => ({ ...(await importOrigi
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
 
+// The real row, with the actions the screen hands it kept (message-action-cells.ts).
+vi.mock('../../components/chat/ChatMessageRow', async (orig) => (await import('./message-action-cells')).recordingRow(await orig<Record<string, any>>()));
 
 import { setLanguage } from '@beanpool/core';
+import { ACTION_ROLES, CELL_ME } from '@beanpool/core/message-actions-vectors';
+import { cellsOf, handed, offersBeside, removalOf } from './message-action-cells';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import ChatRoute from '../../app/chat/[id]';
 import { router } from 'expo-router';
@@ -212,6 +216,8 @@ beforeEach(() => {
     alerts.said.length = 0;
     blocks.made.length = 0;
     blocks.reports.length = 0;
+    blocks.list = [];
+    handed.clear();
     composer.type = null;
     composer.send = null;
     events.on = {};
@@ -1189,5 +1195,26 @@ describe('a chat named with another community: only a DM its copy holds opens in
         expect(host.textContent).not.toContain('Loading...');
         // Mutation: no catch around getConversation in loadConversationData -> the name stays "Loading..." (an unhandled
         // rejection on a phone).
+    });
+});
+
+describe("what a line of a direct message offers is core's answer, in every cell (slice CH6: core message-actions-vectors)", () => {
+    it.each((['dm', 'dmBlocked', 'dmRequest'] as const).map((r) => [ACTION_ROLES[r].name, r] as const))('%s', async (_name, role) => {
+        const lines = cellsOf(role);
+        if (role === 'dmBlocked') blocks.list = ['kofi-key'];
+        standIn({
+            getConversation: { name: 'Kofi', otherPubkey: 'kofi-key', type: 'dm', ...(role === 'dmRequest' ? { request: KOFI_REQUEST } : {}) },
+            getMessages: lines.map(({ cell, id }) => {
+                const { senderId, metadata: _m, ...line } = cell.message;
+                const author = senderId === CELL_ME ? ME.publicKey : 'kofi-key';
+                return { ...line, id, senderId: author, authorPubkey: author, metadata: removalOf(cell, author) ?? undefined, outgoing: cell.author === 'me', timestamp: '' };
+            }),
+            syncSingleConversation: true,
+        });
+        await open();
+        expect(host.textContent).toContain('Bring the ladder');
+        const { got, want } = offersBeside(lines);
+        expect(Object.keys(want)).toHaveLength(24);
+        expect(got).toEqual(want);
     });
 });

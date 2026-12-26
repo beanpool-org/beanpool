@@ -37,7 +37,7 @@ describe('Settings → Advanced → the node address', () => {
     it('a member with no stored address sees no node address setting in a production build', async () => {
         vi.stubEnv('DEV', false);
         openAdvanced();
-        expect(await screen.findByText('🔑 Raw Private Key')).toBeInTheDocument();
+        expect(await screen.findByText('🎟️ Redeem Invite Code')).toBeInTheDocument();
         expect(editor()).toBeNull();
         expect(screen.queryByText(/Sovereign Node Connection/)).toBeNull();
         expect(screen.queryByText('Community address')).toBeNull();

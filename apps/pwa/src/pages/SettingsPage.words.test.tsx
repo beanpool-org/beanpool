@@ -61,7 +61,7 @@ const ARCHETYPE = JSON.stringify({ primary: 'weaver', secondary: 'connector', mo
 /** What others wrote, and what is shown as written (see the note above). */
 const OTHERS = [
     'Kim', 'K', 'me-pk…', 'Grows beans by the river', 'Blocked Bea', window.location.host, window.location.origin, 'blocked-pk-0000000000000000'.slice(0, 16),
-    ...WORDS, 'DELETE', 'CALLSIGN', ...LANGUAGE_LIST, ...AS_WRITTEN, 'Ed25519',
+    ...WORDS, 'DELETE', 'CALLSIGN', ...LANGUAGE_LIST, ...AS_WRITTEN,
     NO_WORDS_HERE, KIT_WEB_LABEL,
 ];
 
@@ -156,9 +156,8 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(unwrapped()).toEqual([]);
         await tap('← Back to Settings');
         await tap('Advanced / Subsystem');
-        await tap('Reveal');
-        expect(await screen.findByText('priv-key-hex')).toBeInTheDocument();
-        expect(unwrapped(['priv-key-hex'])).toEqual([]);
+        expect(await screen.findByText(xx('Redeem Code'))).toBeInTheDocument();
+        expect(unwrapped()).toEqual([]);
     });
 
     it('Blocked Members: a blocked member who is still a friend, and the confirm before removing them', async () => {

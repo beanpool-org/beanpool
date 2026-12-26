@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { KNOWLEDGE_TYPE, tierForCredit, isNotifyReach, notifyReachLines } from '@beanpool/core';
+import { MARKET_CATEGORIES, KNOWLEDGE_TYPE, tierForCredit, isNotifyReach, notifyReachLines } from '@beanpool/core';
 import { ThreatReviewModal, type ThreatItem } from './ThreatReviewModal';
 import { t, tn } from '../../lib/fresh-proof';
 import { FLAG_WORDS as FW, flagHeading } from '../../lib/flag-words';
@@ -1199,12 +1199,7 @@ export function MembersModule({
                                     onChange={(e) => setOfferCategory(e.target.value)}
                                     className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3 py-2 text-white font-bold"
                                 >
-                                    <option value="food">🥕 Food</option>
-                                    <option value="services">🤝 Services</option>
-                                    <option value="labour">👷 Labour</option>
-                                    <option value="tools">🛠️ Tools</option>
-                                    <option value="goods">📦 Goods</option>
-                                    <option value="garden">🌻 Garden</option>
+                                    {MARKET_CATEGORIES.map((c) => <option key={c.id} value={c.id}>{c.emoji} {c.short}</option>)}
                                 </select>
                             </div>
                             <div>

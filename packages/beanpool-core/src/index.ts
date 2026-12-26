@@ -33,6 +33,8 @@ export * from './recovery-self-check.js';
 export * from './protocol.js';
 export * from './vouch-presets.js';
 export * from './pairing-crypto.js';
+// The one list of Market categories: names and pictures (slice SM0).
+export * from './categories.js';
 export * from './pricing-catalog.js';
 // Star-able interests (17 Market categories + 5 tag-matched themes) and the one matching rule (#3408, slice I1).
 export * from './interests.js';
@@ -176,6 +178,8 @@ export * from './chat-fold.js';
 export * from './chat-list-order.js';
 export * from './chat-list-view.js';
 export * from './chat-links.js';
+// What a chat message offers (Reply, Copy, Edit, Delete, Remove, Report…): the one rule both apps ask (slice CH6).
+export * from './message-actions.js';
 export * from './tour.js';
 export * from './first-steps.js';
 // When notifications may be raised, and what a phone keeps of the answers (DESIGN-notify-and-backup-asks-fable-amend2.md, slice N1).

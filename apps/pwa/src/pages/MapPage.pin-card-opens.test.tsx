@@ -280,7 +280,7 @@ describe("MapPage: the pin card is the Market's list card with a ✕ (M1)", () =
         slotIsTheListSlot(slot);
         const chips = within(listCard).getByTestId('listing-list-chips');
         expect(chips).toHaveTextContent('OFFER');
-        expect(chips).toHaveTextContent('🥕 Food & Produce');
+        expect(chips).toHaveTextContent(/🥕 Food(?! & Produce)/);
         expect(chips).toHaveTextContent('↻ RECURRING');
         expect(within(listCard).getByTestId('listing-list-title')).toHaveTextContent('A dozen eggs');
         expect(within(listCard).getByTestId('listing-list-price')).toHaveTextContent('12');
@@ -343,7 +343,7 @@ describe("MapPage: the pin card is the Market's list card with a ✕ (M1)", () =
         expect(listCard.className.split(/\s+/)).toEqual(expect.arrayContaining(['rounded-[14px]', 'bg-[var(--bg-card)]']));
         slotIsTheListSlot(listCard.firstElementChild as HTMLElement);
         expect(card).toHaveTextContent('OFFER');
-        expect(card).toHaveTextContent('🥕 Food & Produce');
+        expect(card).toHaveTextContent(/🥕 Food(?! & Produce)/);
         expect(within(card).getByTestId('map-preview-title')).toHaveTextContent('A dozen eggs');
         expect(within(card).getByTestId('map-preview-near')).toHaveTextContent('near here');
         expect(card).not.toHaveTextContent(/Bob|12|View/);

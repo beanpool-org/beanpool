@@ -12,7 +12,7 @@
 
 import React from 'react';
 import { View, Text, StyleSheet, type ViewStyle, type StyleProp } from 'react-native';
-import { normalizeCategory, rgbaOf, t, upperCase } from '@beanpool/core';
+import { MARKET_CATEGORY_IDS, normalizeCategory, rgbaOf, t, upperCase } from '@beanpool/core';
 import { categoryEmoji, categoryLabel } from '../constants/categories';
 import type { AppColors } from '../constants/colors';
 import { useTheme } from '../app/ThemeContext';
@@ -29,11 +29,7 @@ export interface CategoryTileProps {
     testID?: string;
 }
 
-const KNOWN_TILES = new Set([
-    'food', 'services', 'labour', 'tools', 'goods', 'garden', 'housing', 'transport',
-    'education', 'arts', 'health', 'care', 'animals', 'tech', 'energy', 'mindset',
-    'general', 'event', 'pulse',
-]);
+const KNOWN_TILES = new Set<string>([...MARKET_CATEGORY_IDS, 'event', 'pulse']);
 
 type TileKey = keyof AppColors['tile'];
 

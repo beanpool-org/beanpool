@@ -269,7 +269,7 @@ describe("a per-item deal in the phone's copy (slice P3)", () => {
      * member read that they were offline. Only a send that never reached the node says so.
      */
     describe('deletePost', () => {
-        const NODE_SAYS = 'This post has a deal in escrow — complete or cancel the deal before deleting it';
+        const NODE_SAYS = 'This post has a deal under way. Finish or cancel the deal before you delete the post.';
         const answer = (status: number, body: unknown) => {
             globalThis.fetch = vi.fn(async () => ({ ok: status < 400, status, headers: { get: () => null }, json: async () => body }) as any) as any;
         };

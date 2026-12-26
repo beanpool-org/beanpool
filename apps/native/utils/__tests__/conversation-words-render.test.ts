@@ -302,13 +302,13 @@ describe('a direct message in the pseudo-locale: every word came through t() (wo
     it('a bubble\'s actions, a reply, the delete, failed-send, photo and release questions', async () => {
         await renderIn('xx');
         await click(bubbleWith('Yes, come by at five'), 'my message');
-        expect(byLabel(pseudoLocalise('Delete message'))).not.toBeNull();
+        expect(byLabel(pseudoLocalise('Delete'))).not.toBeNull();
         expect(bypassing(), 'the actions').toEqual([]);
         await click(byLabel(pseudoLocalise('Reply')), 'Reply');
         expect(host.textContent).toContain(pseudoLocalise('Replying to {name}').replace('{name}', pseudoLocalise('You')));
         expect(bypassing(), 'the reply banner').toEqual([]);
         await click(bubbleWith('Yes, come by at five'), 'my message, again');
-        await click(byLabel(pseudoLocalise('Delete message')), 'Delete message');
+        await click(byLabel(pseudoLocalise('Delete')), 'Delete message');
         await click(bubbleWith('running late'), 'the failed send');
         await click(byLabel(pseudoLocalise('Attach image')), 'Attach image');
         await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent?.includes(pseudoLocalise('Release {amount}').slice(0, 6))) ?? null, 'Release');
@@ -445,7 +445,7 @@ describe('a group\'s chat and an event\'s chat in the pseudo-locale', () => {
         expect(host.textContent).toContain(pseudoLocalise('📌 NOTE FOR PEOPLE WHO ARE GOING'));
         expect(bypassing(), 'the chat').toEqual([]);
         await click(bubbleWith('I can fix lamps'), 'Mia\'s message');
-        await click(byLabel(pseudoLocalise('Remove this message')), 'Remove');
+        await click(byLabel(pseudoLocalise('Remove')), 'Remove');
         expect(alerts.said).toContain(pseudoLocalise('Remove this message?'));
         expect(bypassing(), 'the question').toEqual([]);
     });

@@ -94,9 +94,9 @@ export function CurrencyDisplay({ amount, amount_c, per, small = false, style, h
         const after = words.slice(at + figure.length);
         content = (
             <>
-                {!!before && <Text style={word}>{before}</Text>}
+                {!!before && <Text style={word} testID="amount-word">{before}</Text>}
                 {figure}
-                {!!after && <Text style={word}>{after}</Text>}
+                {!!after && <Text style={word} testID="amount-word">{after}</Text>}
             </>
         );
     }

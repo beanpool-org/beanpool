@@ -140,7 +140,7 @@ describe('Your deals History at 320 dp with the text at 1.3x, light and dark', (
                 const card = host.querySelector(`[data-testid="deal-card-${id}"]`)!;
                 expect(card, id).not.toBeNull();
                 const room = roomOf(card);
-                expect(room, 'the room is the card less its photo and padding').toBe(158);
+                expect(room, 'the room is the card less its photo and padding').toBe(174);
                 const amount = host.querySelector(`[data-testid="deal-amount-${id}"]`)!;
                 expect(amount.textContent).toBe(words);
                 // It keeps the right edge and never gives up width to the date.
@@ -165,8 +165,8 @@ describe('Your deals History: only a finished deal wears a sign and a colour (sw
             for (const [id, words, ink] of [
                 ['t-bought', '−12 Beans', colors.feedback.danger.fg],
                 ['t-sold', '+480 Beans', colors.brand.primary],
-                ['t-called-off', '2', colors.text.muted],
-                ['t-turned-down', '3', colors.text.muted],
+                ['t-called-off', '2 Beans', colors.text.muted],
+                ['t-turned-down', '3 Beans', colors.text.muted],
             ] as const) {
                 expect(figure(id).textContent, id).toBe(words);
                 expect(styleOf(figure(id)).color, id).toBe(ink);

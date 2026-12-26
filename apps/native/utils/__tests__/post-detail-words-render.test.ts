@@ -131,7 +131,7 @@ vi.mock('../profile-status', async (importOriginal) => ({ ...(await importOrigin
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
 
-import { PRICE_UNITS, dealAmountFor, formatHundredths, needAnswerLine, pseudoLocalise, releaseAmount, setLanguage, type PriceUnit, type UiLang } from '@beanpool/core';
+import { beansPriceWords, PRICE_UNITS, dealAmountFor, formatHundredths, needAnswerLine, pseudoLocalise, releaseAmount, setLanguage, type PriceUnit, type UiLang } from '@beanpool/core';
 import { confirmWorkedLabel, priceUnitWords, trustCommitmentCopy } from '../price-unit-words';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import { ReviewModal } from '../../components/ReviewModal';
@@ -711,7 +711,8 @@ describe('every price unit, taken up on the phone: the box, the total, and what 
                 const spy = sentBy();
                 await openEn(post, spy.answer(post));
                 expect(host.textContent).toContain(post.title);
-                if (priceUnitWords(unit)) expect(host.textContent).toContain(priceUnitWords(unit));
+                // The price box says the rate in words, never "/ Hr" (money words §2.2).
+                if (priceUnitWords(unit)) expect(host.textContent).toContain(beansPriceWords({ price_c: UNIT_PRICE, per: unit }));
                 await pressEn(kind === 'offer' ? '🤝 Accept Offer' : '✋ I can do this');
                 const copy = trustCommitmentCopy(unit);
                 const box = host.querySelector(`input[aria-label="${copy.accessibilityLabel}"]`) as HTMLInputElement | null;

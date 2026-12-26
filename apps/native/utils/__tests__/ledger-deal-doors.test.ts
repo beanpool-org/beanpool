@@ -217,7 +217,7 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         // The name is the row's own words: who it was with, what it was for, the day, the Beans.
         expect(held.textContent).toContain('Held in Trust: Fix the gate (to Mia)');
         expect(held.textContent).toContain('3 Oct 2026');
-        expect(held.textContent).toContain('-30');
+        expect(held.textContent).toContain('−30 Beans');
         expect(styleOf(held).minHeight).toBeGreaterThanOrEqual(44);
 
         await click(held);

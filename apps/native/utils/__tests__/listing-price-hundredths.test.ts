@@ -59,7 +59,7 @@ describe('the card\'s figure (ListingPrice) reads whole hundredths', () => {
 
     it('in the member\'s language: the decimal mark is theirs', () => {
         setLanguage('fr');
-        expect(figure(4925)).toBe('49,25 haricots');
+        expect(figure(4925)).toBe('49,25 Beans');
     });
 });
 

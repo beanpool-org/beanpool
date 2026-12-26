@@ -442,7 +442,7 @@ describe('a received row reads what arrived on the phone too (owed web walk, 25 
         await openWallet();
         expect(text()).toContain('+0.99');
         expect(text()).not.toMatch(/\+1(?![\d.,])/);
-        expect(text()).toContain('-0.50');
+        expect(text()).toContain('−0.50 Beans');
         expect(Array.from(host.querySelectorAll('[data-testid="ledger-row-fee"]')).map((n) => n.textContent)).toEqual(['0.01 fee to the Commons']);
     });
 });

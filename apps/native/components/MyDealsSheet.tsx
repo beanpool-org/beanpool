@@ -239,7 +239,8 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
             overflow: 'hidden',
         },
         dealThumb: {
-            width: 96,
+            // 80: the badge and "12 Beans" share a line at 320 dp with the text at 1.3x.
+            width: 80,
             height: '100%',
             backgroundColor: colors.border.default,
         },
@@ -616,9 +617,6 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                                     <Text style={[styles.statusText, styles.statusTextCompleted]}>{standingLines.chip()}</Text>
                                 </View>
                             )}
-                            <Text style={styles.dateText}>
-                                {dealDate(item.createdAt)}
-                            </Text>
                             {/* What the deal holds, whole hundredths, as formatHundredths writes it ("—" for no figure). A cancelled or
                                 turned-down deal moved nothing: no sign and no loss colour (W19). */}
                             {showsBeans && (
@@ -626,6 +624,9 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                                 <CurrencyDisplay amount={`${movedNothing(item.status) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`} amount_c={item.amount_c} small style={[styles.creditAmount, { color: movedNothing(item.status) ? colors.text.muted : isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} />
                             </View>
                             )}
+                            <Text style={styles.dateText}>
+                                {dealDate(item.createdAt)}
+                            </Text>
                         </View>
                         {/* A per-item deal says how many (DESIGN-per-item-price-fable.md §2.3): "3 × Solar Panels". */}
                         <Text style={styles.dealTitle} numberOfLines={1}>{item.postTitle ? itemDealTitle(item, item.postTitle) : item.postTitle}</Text>

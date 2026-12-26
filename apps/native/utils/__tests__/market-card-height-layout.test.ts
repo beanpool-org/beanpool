@@ -641,7 +641,8 @@ describe('the grid is rows on a lattice: a pair is one height, the text block fo
         // Nothing in the tile ends past its right edge, the long lock chip least of all (it is cut inside row 4).
         const l = lay(569);
         const right = at(l, full).left + l.width(full);
-        for (const el of Array.from(full.querySelectorAll('*'))) expect(at(l, el).left + l.width(el), el.textContent ?? el.tagName).toBeLessThanOrEqual(right + 0.5);
+        // (The word beside a price's figure is inline in the price's own Text: it has no box of its own.)
+        for (const el of Array.from(full.querySelectorAll('*:not([data-testid="amount-word"])'))) expect(at(l, el).left + l.width(el), el.textContent ?? el.tagName).toBeLessThanOrEqual(right + 0.5);
         const chip = full.querySelector('[data-testid="card-group-chip"]')!;
         expect(at(l, chip).left + l.width(chip)).toBeLessThanOrEqual(at(l, last).left + l.width(last) + 0.5);
         // Without the lock, RECURRING; with neither (and no distance off the worldwide community), a blank last row.

@@ -172,7 +172,8 @@ describe.each([['light', false], ['dark', true]] as const)("the map's pin card a
             expect(l.height(card)).toBeCloseTo(Math.max(80, needs) + 2, 1);
             console.log(`${post.id} pin card ${l.height(card)} dp at 320 x 1.3 (${_name})`);
             const right = at(l, card).left + l.width(card);
-            for (const el of Array.from(card.querySelectorAll('*'))) {
+            // (The word beside a price's figure is inline in the price's own Text: it has no box of its own.)
+            for (const el of Array.from(card.querySelectorAll('*:not([data-testid="amount-word"])'))) {
                 expect(at(l, el).left + l.width(el), el.textContent || el.tagName).toBeLessThanOrEqual(right + 0.5);
             }
         });
@@ -312,17 +313,17 @@ describe.each([['light', false], ['dark', true]] as const)("the map's pin card a
     it('an Offer priced for each one: "300 each" at the first row\'s end, "20 left · or all for 5,500" under the title, nothing past the card or over the ✕', async () => {
         await show(PANELS);
         const card = q('map-preview-open');
-        expect(flatWords(q('listing-price-each'))).toBe('300 each');
-        expect(flatWords(q('listing-each-line'))).toBe('20 left · or all for 5,500');
+        expect(flatWords(q('listing-price-each'))).toBe('300 Beans each');
+        expect(flatWords(q('listing-each-line'))).toBe('20 left · or all for 5,500 Beans');
         expect(card.textContent).not.toContain('🫘');
-        expect(q('listing-price-each').querySelectorAll('img'), 'the Beans picture, not the emoji').toHaveLength(1);
+        expect(q('listing-price-each').querySelectorAll('img'), 'the word, no picture and no emoji').toHaveLength(0);
         const l = lay();
         const title = Array.from(card.querySelectorAll('span')).find((x) => x.textContent === 'Solar panels')!;
         // The count line is under the title, and the who-line under that.
         expect(at(l, q('listing-each-line')).top).toBeGreaterThanOrEqual(at(l, title).top + l.height(title) - 0.5);
         expect(at(l, q('map-preview-author')).top).toBeGreaterThanOrEqual(at(l, q('listing-each-line')).top + l.height(q('listing-each-line')) - 0.5);
         const right = at(l, card).left + l.width(card);
-        // Every box Yoga laid out (the Beans picture sits inside its text, which Yoga draws as one box).
+        // Every box Yoga laid out (what sits inside a text, Yoga draws as part of that one box).
         const laidOut = (el: Element) => { try { l.box(el); return true; } catch { return false; } };
         for (const el of Array.from(card.querySelectorAll('*')).filter(laidOut)) {
             expect(at(l, el).left + l.width(el), el.textContent || el.tagName).toBeLessThanOrEqual(right + 0.5);

@@ -383,11 +383,11 @@ for (const scheme of ['light', 'dark'] as const) {
             await press(card);
             expect(sheetText()).toContain(LOCAL_COMMUNITY_SHEET.features.escrow);
             expect(routes.pushed).toEqual([]);
-            // History: the one done, which the member SOLD, so + 30 as on the Ledger's row; Review opens the sheet, never the review form.
+            // History: the one done, which the member SOLD, so +30 Beans as on the Ledger's row; Review opens the sheet, never the review form.
             await press(Array.from(host.querySelectorAll('button')).find(b => b.textContent === 'History')!);
             expect(text()).toContain(done.what);
-            expect(text()).toContain(`+ ${done.amount}`);
-            expect(text()).not.toContain(`- ${done.amount}`);
+            expect(text()).toContain(`+${done.amount} Beans`);
+            expect(text()).not.toContain(`−${done.amount}`);
             expect(SAMPLE_COMMUNITY.transactions.find(t => t.what === done.what)?.amount).toBe(done.amount);
             await press(Array.from(host.querySelectorAll('button')).find(b => b.textContent === 'Review')!);
             expect(sheetText()).toContain(LOCAL_COMMUNITY_SHEET.features.escrow);

@@ -16,7 +16,7 @@
  * screen: a filter the member cannot see never hides a post.
  */
 
-import { foldApostrophes, HOME_SEARCH_MAX_CHARS, INTERESTS, interestsOf, listingFreeTags, readSearchSettings, searchFromMarket, searchTermsFor, postTagsOf, searchTagsFor, t, tierIndexForCredit, word, type HomeSearchSettings, type WordKey } from '@beanpool/core';
+import { foldApostrophes, HOME_SEARCH_MAX_CHARS, INTERESTS, interestsOf, listingFreeTags, readSearchSettings, searchFromMarket, searchTermsFor, postTagsOf, searchTagsFor, t, tierIndexForCredit, word, type HomeSearchSettings, type WordKey, own } from '@beanpool/core';
 import { CATEGORY_META, normalizeCategory } from '../constants/categories';
 import { EVENT_WINDOWS, eventInWindow, isEventInFeed, type EventWindow } from './events';
 import type { FilterChip } from './filter-chips';
@@ -358,7 +358,7 @@ export function marketFilterSummary(state: MarketFilterState, search: string, la
         if (pill) parts.push(t(pill.label));
     }
     if (show.category && state.category !== 'all') {
-        const meta = CATEGORY_META[state.category];
+        const meta = own(CATEGORY_META, state.category);
         parts.push(meta ? t(meta.label) : state.category);
     }
     if (show.eventWindow && state.eventWindow !== 'all') {

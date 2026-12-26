@@ -36,7 +36,8 @@ describe('CategoryTile (PWA)', () => {
         expect(tile).toBeInTheDocument();
         expect(tile.style.backgroundColor).toContain('var(--bp-tile-food-tint)');
         expect(tile.textContent).toContain('🥕');
-        expect(tile.textContent).toContain('FOOD & PRODUCE');
+        expect(tile.textContent).toContain('FOOD');
+        expect(tile.textContent).not.toContain('PRODUCE');
     });
 
     it('renders event tile with calendar emoji 📅 and EVENT label', () => {

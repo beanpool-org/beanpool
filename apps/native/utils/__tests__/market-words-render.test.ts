@@ -312,6 +312,33 @@ function bypassing(): string[] {
 /** How many drawn texts came through t() (bracketed), so a check on an empty screen can't pass by itself. */
 const bracketed = () => Array.from(host.querySelectorAll('span')).filter((s) => /^\[.*\]$/su.test(s.textContent ?? '')).length;
 
+/** SM2 (DESIGN-market-small-screens-2612 §3.1, §3.4), on the screen itself: at this file's 320 × 569 dp with 1.3× text. */
+describe('the Market as this member left it', () => {
+    const KEY = 'beanpool_market_remembered';
+
+    it('opens in the remembered view with Beans only on and says so; Clear turns it off and remembers that', async () => {
+        store.map.set(KEY, JSON.stringify({ view: 'grid', beansOnly: true }));
+        await renderIn('en');
+        expect(byLabel('Compact view'), 'the grid is open, so the button offers the next view').not.toBeNull();
+        expect(byTestId('market-filters-on')).not.toBeNull();
+        await click(byTestId('market-filters-clear'), 'Clear');
+        expect(byTestId('market-filters-on')).toBeNull();
+        expect(JSON.parse(store.map.get(KEY)!)).toMatchObject({ view: 'grid', beansOnly: false });
+    });
+
+    it('a view picked is remembered', async () => {
+        await renderIn('en');
+        expect(byTestId('market-filters-on'), 'a new phone has no filter on').toBeNull();
+        await click(byLabel('Grid view'), 'the view button');
+        expect(JSON.parse(store.map.get(KEY)!)).toEqual({ view: 'grid' });
+    });
+
+    it('the add button is a round + with no words, read out with them', async () => {
+        await renderIn('en');
+        expect(byLabel('Add a post')!.textContent).toBe('+');
+    });
+});
+
 /** More's Pricing Guide is a window of its own, opened from a window: as the chooser's Poll and Event are. */
 describe('More › Pricing Guide opens its window once More has gone', () => {
     const openMore = async () => { await click(byLabel('More filters'), 'the More chip'); };

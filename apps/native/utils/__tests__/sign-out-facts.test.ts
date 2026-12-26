@@ -148,6 +148,17 @@ it('keepers that never answer: the sheet waits its bound, then says it can not c
     }
 });
 
+it('an ask that breaks outright is "could not check": the sheet still comes', async () => {
+    const real = Object.getOwnPropertyDescriptor(says, 'there')!;
+    Object.defineProperty(says, 'there', { configurable: true, get() { throw new Error('broken'); } });
+    try {
+        Object.assign(says, { home: 'not an answer', vault: [] });
+        expect(await readSignOutFacts(ME)).toMatchObject({ wordsHere: true, saidKept: null, signIns: null });
+    } finally {
+        Object.defineProperty(says, 'there', real);
+    }
+});
+
 it('a sign-in is offered only where the community takes one', async () => {
     for (const [rule, offered] of [['vault', true], ['community', true], ['none', false]] as const) {
         says.rule = rule;

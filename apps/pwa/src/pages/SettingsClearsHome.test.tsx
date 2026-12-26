@@ -1,6 +1,6 @@
 /**
  * Home's last answer (lib/home-cache.ts) is the member's own: their Beans, who wrote to them, their groups, their
- * layout. It goes wherever this browser's account storage goes (PR #1479's review, BLOCKING 1): Sign Out (Device Only),
+ * layout. It goes wherever this browser's account storage goes (PR #1479's review, BLOCKING 1): Sign out of this browser,
  * a delete at the last community, a delete at a community the web app was pointed at, and Force Clear & Re-Sync. Each
  * path is driven through Settings as a member uses it; IndexedDB is the in-memory stand-in, and nothing contacts a node.
  *
@@ -94,8 +94,7 @@ function openSettings() {
 
 async function openDelete() {
     openSettings();
-    fireEvent.click(await screen.findByText('⚠️ Account Deletion & Sign Out'));
-    fireEvent.click(screen.getByRole('button', { name: 'Permanently Delete Account' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
     fireEvent.change(screen.getByLabelText(/Type callsign Kim or DELETE/), { target: { value: 'DELETE' } });
 }
 
@@ -118,12 +117,13 @@ afterEach(() => {
 });
 
 describe("every path that clears this browser's account storage takes the cached Home with it", () => {
-    it('Sign Out (Device Only)', async () => {
+    it('Sign out of this browser', async () => {
         const key = await keepKimsHome();
         openSettings();
-        fireEvent.click(await screen.findByText('⚠️ Account Deletion & Sign Out'));
-        fireEvent.click(screen.getByRole('button', { name: 'Sign Out (Device Only)' }));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Sign Out' })); });
+        // Nothing kept that this test's community says: the sheet warns, and the quiet link still lets go.
+        fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });
         await expectNoHomeLeft(key);
     });
 
@@ -207,13 +207,14 @@ describe('a Home still open when each path runs (another tab of this browser) dr
         expect(homeReads()[1][1]).toBeNull();
     }
 
-    it('Sign Out (Device Only)', async () => {
+    it('Sign out of this browser', async () => {
         const key = homeCacheKey(identity.publicKey);
         await homeOpen(key);
         openSettings();
-        fireEvent.click(await screen.findByText('⚠️ Account Deletion & Sign Out'));
-        fireEvent.click(screen.getByRole('button', { name: 'Sign Out (Device Only)' }));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Sign Out' })); });
+        // Nothing kept that this test's community says: the sheet warns, and the quiet link still lets go.
+        fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });
         await expectHomeSignedOut();
         await expectNoHomeLeft(key);
     });

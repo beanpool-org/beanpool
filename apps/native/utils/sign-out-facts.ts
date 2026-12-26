@@ -26,11 +26,11 @@ import { sameCommunity } from './ways-back-state';
 /** How long the sheet waits for the community and the key vault before it says it can't check. */
 export const SIGN_OUT_CHECK_MS = 8_000;
 
-/** The answer, or null when it failed or took too long. */
-function inTime<T>(answer: Promise<T>): Promise<T | null> {
+/** The answer, or null when it failed in any way or took too long: the sheet never waits on more than this. */
+function inTime<T>(ask: () => Promise<T>): Promise<T | null> {
     return new Promise((resolve) => {
         const timer = setTimeout(() => resolve(null), SIGN_OUT_CHECK_MS);
-        answer.then(resolve, () => resolve(null)).finally(() => clearTimeout(timer));
+        Promise.resolve().then(ask).then(resolve, () => resolve(null)).finally(() => clearTimeout(timer));
     });
 }
 
@@ -52,15 +52,15 @@ async function copiesAt(url: string, identity: BeanPoolIdentity): Promise<SsoPro
 
 export async function readSignOutFacts(identity: BeanPoolIdentity): Promise<SignOutFacts> {
     const key = identity.publicKey;
-    const url = await anchorUrl().catch(() => null);
+    const url = await inTime(anchorUrl);
     const [here, takenBack, there, vault, community, at, saved] = await Promise.all([
-        wordsWrittenDown(key).catch(() => false),
-        wordsTakenBack(key),
-        url ? inTime(saidAt(url, identity)) : null,
-        hasVault() ? inTime(vaultStatus(identity, SIGN_OUT_CHECK_MS).then((s) => s.providers)) : [],
-        url ? inTime(copiesAt(url, identity)) : null,
-        url ? inTime(copiesAtFor(url)) : null,
-        getSavedNodes().catch(() => []),
+        inTime(() => wordsWrittenDown(key)),
+        inTime(() => wordsTakenBack(key)),
+        url ? inTime(() => saidAt(url, identity)) : null,
+        hasVault() ? inTime(() => vaultStatus(identity, SIGN_OUT_CHECK_MS).then((s) => s.providers)) : [],
+        url ? inTime(() => copiesAt(url, identity)) : null,
+        url ? inTime(() => copiesAtFor(url)) : null,
+        inTime(getSavedNodes),
     ]);
     const found = [...new Set(offeredProviders([...(vault ?? []), ...(community ?? [])]))].map((p) => SSO_PROVIDER_NAMES[p]);
     return {
@@ -69,7 +69,7 @@ export async function readSignOutFacts(identity: BeanPoolIdentity): Promise<Sign
         saidKept: takenBack ? false : here || there,
         // None found is "none" only when every keeper answered.
         signIns: found.length > 0 || (vault && community) ? found : null,
-        manyCommunities: saved.length > 1,
+        manyCommunities: (saved?.length ?? 0) > 1,
         canAddSignIn: at === 'vault' || at === 'community',
     };
 }

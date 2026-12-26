@@ -755,7 +755,6 @@
   "Taken up by someone else for now.": "暂时已被别人接下。",
   "You've had this before · done {date}": "你以前用过 · {date} 完成",
   "⭐ Review": "⭐ 评价",
-  "Transferring {n} B to {name}": "正在向 {name} 转账 {n} B",
   "That deal is done.": "那笔交易已完成。",
   "That request was declined.": "那个申请已被拒绝。",
   "That deal was cancelled.": "那笔交易已取消。",
@@ -2351,9 +2350,6 @@
   "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n} 豆子"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "other": "{n} 豆子现在进入托管。你释放后，{name} 将收到 {net}（1.5% 归社区）。"
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "other": "现在只剩 {n} 个。请选择 {n} 个或更少。"
   },
@@ -2402,12 +2398,6 @@
   },
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "逐个买，{count} 个合计 {n} 豆子。全部一起的价格不能更高。"
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "other": "1.5% 归社区。每个你将收到 {n} 豆子。"
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "other": "1.5% 归社区。每个你将收到 {n} 豆子，或全部一起收到 {all} 豆子。"
   },
   "Say how many you have: a whole number from 1 to {max}.": "请填写你有多少个：1 到 {max} 之间的整数。",
   "A price for all of them needs 2 or more.": "设置全部一起的价格，至少需要 2 个。",
@@ -2945,7 +2935,6 @@
   "Beans held in trust.": "豆子已托管。",
   "Payment of Beans released to the provider.": "豆子款项已发放给提供方。",
   "Payment of Beans released to you.": "豆子款项已发放给你。",
-  "Trust hold cancelled and funds refunded.": "托管已取消，资金已退还。",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "{n} 个豆子已托管。"
   },
@@ -3783,5 +3772,62 @@
   "{n} trade|{n} trades": {
     "other": "{n} 笔交易"
   },
-  "{rate}%": "{rate}%"
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "你确认后，豆子将被托管。",
+  "The Beans are held in trust when {name} says yes.": "{name} 同意后，豆子将被托管。",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "在 {name} 同意之前不会扣留任何款项。之后费用会托管，直到物品归还后你放款。{rate} 市场手续费归公共资金池。",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "在 {name} 同意之前不会扣留任何款项。之后 {n} 颗豆子将被托管。物品归还后你放款，{name} 得到 {net}。{rate} 市场手续费归公共资金池。"
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "按约定完成后，请 {name} 放款。扣除 {rate} 市场手续费后，你得到 {net}。",
+  "If this post still shows here, you have not had your Beans yet.": "如果这条帖子仍在这里，说明你还没有收到豆子。",
+  "Cancel this deal? It is free, so no Beans move.": "取消这笔交易吗？它是免费的，不会转移任何豆子。",
+  "Deal cancelled. It was free, so no Beans moved.": "交易已取消。它是免费的，没有豆子转移。",
+  "Cancel this deal? The Beans held in trust go back to you.": "取消这笔交易吗？托管中的豆子会退还给你。",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "取消这笔交易吗？托管中的豆子会退还给 {name}。",
+  "Deal cancelled. The Beans went back to you.": "交易已取消。豆子已退还给你。",
+  "Deal cancelled. The Beans went back to {name}.": "交易已取消。豆子已退还给 {name}。",
+  "the buyer": "买方",
+  "the seller": "卖方",
+  "🤝 Held in trust": "🤝 托管中",
+  "This one is free. No Beans move.": "这是免费的。不会转移豆子。",
+  "When Beans are held in trust, released or sent back": "豆子被托管、放款或退回时",
+  "Beans held in trust, released or in dispute": "豆子托管中、已放款或有争议",
+  "The {rate} market fee goes to the Commons.": "{rate} 市场手续费归公共资金池。",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "你支付 {n} 颗豆子。在你确认工作完成之前会一直托管。之后 {name} 得到 {net}。{rate} 市场手续费归公共资金池。"
+  },
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "{name} 同意后，你的 {n} 颗豆子会托管，直到你确认工作完成。之后 {name} 得到 {net}。{rate} 市场手续费归公共资金池。"
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "other": "🤝 {n} 颗豆子托管中"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "other": "{n} 颗豆子已托管，对应 {units}。"
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "other": "{n} 颗豆子已托管。"
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "other": "你请求了 {n} 颗豆子。扣除 {rate} 市场手续费后，你得到 {net}。"
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "other": "正在向 {name} 放款 {n} 颗豆子"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "other": "扣除 {rate} 市场手续费后，你得到 {n} 颗豆子。"
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "other": "扣除 {rate} 市场手续费后，帮你的人得到 {n} 颗豆子。"
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "other": "现在托管 {n} 颗豆子。你放款后 {name} 得到 {net}。{rate} 市场手续费归公共资金池。"
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "other": "扣除 {rate} 市场手续费后，每件你得到 {n} 颗豆子。"
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "other": "扣除 {rate} 市场手续费后，每件你得到 {n} 颗豆子，全部则得到 {all} 颗豆子。"
+  }
 }

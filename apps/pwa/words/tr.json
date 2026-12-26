@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 üye. İlk üye sizsiniz. Birini davet edin.",
   "1 of {waiting}": "{waiting} içinden 1",
   "1 week before": "1 hafta önce",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "%1,5 ücret: Yerine getiren {amount} fasulye alır.",
-    "other": "%1,5 ücret: Yerine getiren {amount} fasulye alır."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "%1,5 ücret: {amount} fasulye alacaksın.",
-    "other": "%1,5 ücret: {amount} fasulye alacaksın."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "%1,5 işlem ücreti topluluk projelerini ve ödeme gücünü finanse eder.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "%100 Topluluğa Ait: Toplanan tüm ücretler yerel hibeler ve ödeme gücü için havuzda kalır — asla özel kâr amacıyla alınmaz.",
   "12 words checked {date}": "12 kelime kontrol edildi: {date}",
   "1y": "1y",
@@ -97,7 +88,6 @@
   "A leader, a goal, an end date": "Bir lider, bir hedef, bir bitiş tarihi",
   "A look around the app": "Uygulamaya genel bir bakış",
   "A member": "Bir üye",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "Bir komşu bunu yapmayı teklif etti. Fasulyeleri güvende tutmak için onayla.",
   "A new post": "Yeni bir gönderi",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "0 taahhüt de geçerlidir: güvence taahhüt etmeden yürütülmesine yardımcı olan biri de iş birlikçi olabilir.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "0 taahhüt de geçerlidir: güvence taahhüt etmeden yürütülmesine yardımcı olan biri de sorumlu olabilir.",
@@ -237,7 +227,6 @@
   "Appearance": "Görünüm",
   "Apply — {distance} radius": "Uygula — {distance} yarıçap",
   "Approve": "Onayla",
-  "Approve & Hold in Trust": "Onayla ve Güvencede Tut",
   "Approve Bid ({amount} 🫘)": "Teklifi Onayla ({amount} 🫘)",
   "Approve and hold in trust": "Onayla ve güvencede tut",
   "Approve and release": "Onayla ve serbest bırak",
@@ -343,8 +332,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Tarayıcılar site verilerini uyarmadan silebilir — Safari bunu 7 günlük hareketsizlikten sonra yapar.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Ama **çok uzun beklemeyin** — tarayıcınız bu verileri sormadan temizleyebilir.",
   "By continuing, you agree to our {terms} and {privacy}.": "Devam ederek {terms} ve {privacy} metinlerini kabul etmiş olursun.",
-  "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Devam ederek, Güvence Cüzdanı'na {total} fasulye ({duration}) taahhüt edersiniz. Tamamlandığında, sağlayıcı Ortak Havuz için kesilen %1,5 işlem ücreti {owned} sonrası net {net} fasulye alacaktır.",
-  "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Devam ederek, Güvence Cüzdanı'na {total} fasulye taahhüt edersiniz. Tamamlandığında, sağlayıcı Ortak Havuz için kesilen %1,5 işlem ücreti {owned} sonrası net {net} fasulye alacaktır.",
   "CANCELLED\u0004deal status": "İPTAL EDİLDİ",
   "CANCELLED\u0004event": "İPTAL EDİLDİ",
   "COMMUNITY ADMIN": "TOPLULUK YÖNETİCİSİ",
@@ -379,8 +366,6 @@
   "Cancel this date": "Bu tarihi iptal et",
   "Cancel this date: {date}": "Bu tarihi iptal et: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "Bu etkinlik iptal edilsin mi? Herkes iptal edildiğini görecek.",
-  "Cancel this hold and refund the credits?": "Bu bekletme iptal edilip krediler iade edilsin mi?",
-  "Cancel this transaction and return the post to the market?": "Bu işlem iptal edilip ilan pazara geri döndürülsün mü?",
   "Cancel {date} and make a one-off on another date?": "{date} iptal edilip başka bir tarihte tek seferlik etkinlik yapılsın mı?",
   "Cancel {date}? Everyone going that day is told.": "{date} iptal edilsin mi? O gün katılacak herkese haber verilir.",
   "Cancel, and keep near {town}": "İptal edin, {town} yakınında kalsın",
@@ -612,7 +597,6 @@
   "Credit Line": "Kredi Limiti",
   "Credits (🫘 Beans)": "Krediler (🫘 Fasulye)",
   "Credits transacted through community exchange": "Topluluk takası yoluyla işlem gören krediler",
-  "Credits will be reserved based on this estimate.": "Krediler bu tahmine göre ayrılacaktır.",
   "Crystal": "Kristal",
   "Current Commons Balance": "Mevcut Ortak Alan Bakiyesi",
   "Customer: {name}": "Müşteri: {name}",
@@ -757,7 +741,6 @@
   "Failed to approve member": "Üye onaylanamadı",
   "Failed to approve offer. Check your balance.": "Teklif onaylanamadı. Bakiyenizi kontrol edin.",
   "Failed to block user. Please try again.": "Kullanıcı engellenemedi. Lütfen tekrar dene.",
-  "Failed to cancel hold.": "Bekletme iptal edilemedi.",
   "Failed to cancel request": "İstek iptal edilemedi",
   "Failed to cancel transaction": "İşlem iptal edilemedi",
   "Failed to cancel wind-up": "Tasfiye iptal edilemedi",
@@ -925,7 +908,6 @@
   "Hide this post from feed?": "Bu gönderi akıştan gizlensin mi?",
   "Hide {name}'s 12 words": "«{name}» hesabının 12 kelimesini gizle",
   "History": "Geçmiş",
-  "Hold cancelled and credits refunded.": "Bekletme iptal edildi ve krediler iade edildi.",
   "Holiday Mode": "Tatil Modu",
   "Home\u0004tab": "Ana Sayfa",
   "Home is full: remove a card to add one.": "Ana Sayfa dolu: bir tane eklemek için bir kartı kaldır.",
@@ -1325,8 +1307,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "Telefonunuzdan henüz bir şey gelmedi. Bu kod {host} sunucusundan. Telefonunuz kodun kullanmadığı bir sunucudan geldiğini söylüyorsa BeanPool'u kendi topluluğunuzun adresinde açın veya önce telefonunuzda {host} topluluğuna katılın, sonra yeniden tarayın. Telefonunuz hiç rakam göstermiyorsa üzerindeki BeanPool uygulamasını güncelleyin, sonra yeniden tarayın.",
   "Nothing here yet. Be the first:": "Henüz bir şey yok. İlk sen ol:",
   "Nothing is held until the lender says yes.": "Ödünç veren evet diyene kadar hiçbir şey tutulmaz.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Ödünç veren evet diyene kadar hiçbir şey tutulmaz. Ardından ücret geçici bir Emanet Cüzdanına aktarılır ve geri verildiğinde ödünç veren kişi, Ortak Alan Havuzunu finanse etmek için %1.5 işlem ücreti {owned} düşülmüş olarak bunu alır.",
-  "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Ödünç veren evet diyene kadar hiçbir şey tutulmaz. Ardından {total} B bir Emanet Cüzdanına aktarılır ve geri verildiğinde ödünç veren kişi {net} B (Ortak Alan Havuzunu finanse etmek için %1.5 işlem ücreti {owned} düşülmüş olarak) alır.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Şu anda iki tarafın da borcu yok, bu nedenle bu işlem bu bağlantı için belirlenen tavan dahilinde yeni bir fasulye hesabı açar.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Şu anda iki tarafın da borcu yok, bu nedenle bu işlem bu bağlantı için belirlenen tavan dahilinde {n} fasulyeye kadar yeni bir hesap açar.",
@@ -2249,7 +2229,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Bu davet zaten kullanılmış — her biri yalnızca bir kez işe yarar. Sizi davet eden kişiden yenisini isteyin.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Bu davetin süresi doldu — davetler 30 gün geçerlidir. Sizi davet eden kişiden yenisini isteyin.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Bu davet bir üye tarafından oluşturulmuş ve bu topluluğa artık yalnızca yöneticiler yeni kişi kabul ediyor. Bir yöneticiden yeni bir davet isteyin.",
-  "This is a free listing (0 B). No credits transferred.": "Bu ücretsiz bir ilandır (0 fasulye). Kredi aktarımı olmaz.",
   "This is how neighbours will know you. You can change it any time.": "Komşuların seni böyle tanıyacak. İstediğin zaman değiştirebilirsin.",
   "This is the **only** way to recover your identity if you lose this device.": "Bu cihazı kaybederseniz kimliğinizi kurtarmanın **tek** yolu budur.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Burası küresel topluluk, {name} değil. Önce burada katılın, sonra «Topluluğunu bul» bölümünden {name} topluluğunu bulun.",
@@ -2585,7 +2564,6 @@
   "You already have an open decision (limit 1 open decision per author).": "Zaten açık bir kararın var (yazar başına 1 açık karar sınırı).",
   "You already have an open decision (limit 1 open per author).": "Zaten açık bir kararınız var (yazar başına 1 açık karar sınırı).",
   "You are already a member of this community.": "Zaten bu topluluğun bir üyesisiniz.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Ödeme alan sizsiniz. Şartları tam olarak anlaşıldığı gibi yerine getirin, Ödeyen kredilerinizi serbest bırakacaktır (Ortak Havuz için %1,5 işlem ücreti {owned} düşülmüş net tutarı alırsınız).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "{group} grubunun baş koordinatörüsünüz. Önce liderliği başka birine devredin, ardından ayrılabilirsiniz.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "{group} grubunun baş koordinatörüsün. Önce gözlemcilerden birini üye yap, ardından liderliği ona devret.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -3009,7 +2987,6 @@
     "one": "{n} kredi",
     "other": "{n} kredi"
   },
-  "{n} d\u0004a number of days": "{n} gün",
   "{n} day ago|{n} days ago": {
     "one": "{n} gün önce",
     "other": "{n} gün önce"
@@ -3038,7 +3015,6 @@
     "one": "{n} saat",
     "other": "{n} saat"
   },
-  "{n} hr\u0004a number of hours": "{n} sa",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} ürün ve hizmet karşılaştırıldı",
     "other": "{n} ürün ve hizmet karşılaştırıldı"
@@ -3051,7 +3027,6 @@
     "one": "{n} aktif teklif",
     "other": "{n} aktif teklif"
   },
-  "{n} m\u0004a number of months": "{n} ay",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} üye bulundu (ilk {limit}: daraltmak için ismin daha fazlasını yazın)",
     "other": "{n} üye bulundu (ilk {limit}: daraltmak için ismin daha fazlasını yazın)"
@@ -3118,7 +3093,6 @@
     "one": "{n} oy",
     "other": "{n} oy"
   },
-  "{n} w\u0004a number of weeks": "{n} hf",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} kişi içeri alınmayı bekliyor",
     "other": "{n} kişi içeri alınmayı bekliyor"
@@ -3264,7 +3238,6 @@
   "✨ Generate New Invite": "✨ Yeni Davetiye Oluştur",
   "✨ Highest level reached": "✨ En yüksek seviyeye ulaşıldı",
   "✨ Your Working Style": "✨ Çalışma Tarzınız",
-  "❌ Cancel Hold": "❌ Bekletmeyi İptal Et",
   "⬇️ Export mine": "⬇️ Benimkileri dışa aktar",
   "⭐ Edit rating for {name} (as {role})": "⭐ {name} için değerlendirmeyi düzenle ({role} olarak)",
   "⭐ Rate {name} as {role}": "⭐ {name} kullanıcısını {role} olarak değerlendir",
@@ -3356,10 +3329,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Fasulye Gönder (1 tamamlanmış takas gerekir)",
   "🔒 Send Beans (needs positive balance)": "🔒 Fasulye Gönder (pozitif bakiye gerekir)",
   "🔒 This community's listings are for its members": "🔒 Bu topluluğun ilanları üyeleri içindir",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 Emanet Tutma: {n} fasulye",
-    "other": "🔒 Emanet Tutma: {n} fasulye"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 Yalnızca şu anda sahip olduğunuz fasulyeleri gönderebilirsiniz — doğrudan gönderimler pozitif bakiye gerektirir.",
   "🔔 Notification Preferences": "🔔 Bildirim Tercihleri",
   "🔥 Purge Account": "🔥 Hesabı Kalıcı Olarak Sil",
@@ -4412,7 +4381,6 @@
   "Find a chat": "Sohbet bul",
   "No chats yet.": "Henüz sohbet yok.",
   "Couldn't load your chats. Try again.": "Sohbetlerin yüklenemedi. Tekrar dene.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Bu ihtiyacı karşılamak için {credits} kredi kazanmayı talep ettin (%1.5 işlem ücreti düşüldükten sonra net {net}) {owned}.",
   "Copied": "Kopyalandı",
   "Copy\u0004button: copy a message": "Kopyala",
   "Copy message": "Mesajı kopyala",
@@ -4526,7 +4494,6 @@
   "Requests, approvals & rejections": "İstekler, onaylar ve retler",
   "Marketplace activity notifications": "Pazaryeri etkinliği bildirimleri",
   "Held in Trust & System": "Emanette Tutulanlar ve Sistem",
-  "Credits held in trust, released, or disputed": "Emanette tutulan, serbest bırakılan veya itiraz edilen krediler",
   "Held in trust and system notifications": "Emanet ve sistem bildirimleri",
   "When someone asks to join your community": "Biri topluluğuna katılmak istediğinde",
   "Control which push notifications wake up your device. Changes are saved automatically.": "Hangi anlık bildirimlerin cihazınızı uyandıracağını kontrol edin. Değişiklikler otomatik olarak kaydedilir.",
@@ -5008,8 +4975,6 @@
   "ACTUAL WEIGHT (KILOS)": "GERÇEK AĞIRLIK (KİLO)",
   "ESTIMATED YEARS": "TAHMİNİ YIL",
   "WEIGHT (KILOS)": "AĞIRLIK (KİLO)",
-  "{n} yr\u0004a number of years": "{n} yıl",
-  "{n} kg\u0004a weight in kilos": "{n} kg",
   "{n} year|{n} years": {
     "one": "{n} yıl",
     "other": "{n} yıl"
@@ -5190,10 +5155,6 @@
   "/ kg\u0004price per kilo": "/kg",
   "For {group} only. Who can see it stays as it is.": "Yalnızca {group} için. Kimlerin görebileceği olduğu gibi kalır.",
   "Price unit": "Fiyat birimi",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "%1,5 ücret: Yardım eden {amount} fasulye alır.",
-    "other": "%1,5 ücret: Yardım eden {amount} fasulye alır."
-  },
   "👥 Your contacts": "👥 Kişilerin",
   "👥 Import contacts": "👥 Kişileri içe aktar",
   "👥 Contacts": "👥 Kişiler",
@@ -5212,5 +5173,7 @@
   "Monthly (/mo)": "Aylık (/ay)",
   "Yearly (/yr)": "Yıllık (/yıl)",
   "Per kilo (/kg)": "Kilo başına (/kg)",
-  "Couldn't load more posts.": "Daha fazla gönderi yüklenemedi."
+  "Couldn't load more posts.": "Daha fazla gönderi yüklenemedi.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "Bir komşu bunu yapmayı teklif etti. Fasulyeleri güvenceye almak için onaylayın.",
+  "Could not cancel.": "İptal edilemedi."
 }

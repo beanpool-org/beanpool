@@ -1396,7 +1396,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
     it('one-off Offer, payer, held: Release and Cancel, no Accept', async () => {
         await open(listing({ title: 'Lawn mower', status: 'pending', pendingTransactionId: 'tx' }), [deal({})]);
         expect(await screen.findByRole('button', { name: /Release Beans/ })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Cancel deal/ })).toBeInTheDocument();
         expect(screen.queryByTestId('taken-by-other')).not.toBeInTheDocument();
         noTakeUp();
     });
@@ -1406,7 +1406,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             [deal({ amount_c: 2000, buyerPublicKey: 'kofi-pk', buyerCallsign: 'Kofi', sellerPublicKey: ME, sellerCallsign: 'Guest' })]);
         expect(await screen.findByText("You're helping with this · 20 Beans held for you")).toBeInTheDocument();
         expect(screen.getByText('⏳ Pending Release by Kofi')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Cancel deal/ })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
         noTakeUp();
     });
@@ -1496,7 +1496,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             await open(listing({ title: 'Dig a bed', type: 'need', repeatable: true, price_c: 2000, ...SAM }),
                 [deal({ status: 'requested', amount_c: 2000, buyerPublicKey: 'sam-pk', buyerCallsign: 'Sam', sellerPublicKey: ME })]);
             const card = (await screen.findByText('Offer Pending Approval')).parentElement!;
-            expect(card).toHaveTextContent('You have requested to earn 20 credits (19.70 net after 1.5% transaction fee) (100% community owned) for fulfilling this need.');
+            expect(card).toHaveTextContent('You asked for 20 Beans. After the 1.5% market fee you get 19.70 Beans.');
         });
 
         it('a free request has no fee line to read', async () => {
@@ -1534,7 +1534,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         await open(listing({ title: 'Lawn mower', status: 'pending', pendingTransactionId: 'tx-kofi' }), []);
         expect(await screen.findByText('Taken up by someone else for now.')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
-        expect(screen.queryByRole('button', { name: /Cancel Hold/ })).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: /Cancel deal/ })).not.toBeInTheDocument();
         noTakeUp();
     });
 
@@ -1557,7 +1557,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         expect(within(screen.getByTestId('deal-row-tx-a')).getByText('Marty · 45 Beans held · since 24 Oct')).toBeInTheDocument();
         expect(within(screen.getByTestId('deal-row-tx-a')).getByText('⏳ Pending Release by Marty')).toBeInTheDocument();
         expect(within(screen.getByTestId('deal-row-tx-b')).getByText('Kofi · 30 Beans held · since 26 Oct')).toBeInTheDocument();
-        expect(within(rows).getAllByRole('button', { name: /Cancel Hold/ })).toHaveLength(2);
+        expect(within(rows).getAllByRole('button', { name: /Cancel deal/ })).toHaveLength(2);
         expect(screen.queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
         noTakeUp();
     });
@@ -1641,7 +1641,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         await open(listing({ title: 'Fix the fence', type: 'need', repeatable: true, authorPublicKey: ME, authorCallsign: 'Guest' }),
             [deal({ id: 'tx-h', amount_c: 2000, buyerPublicKey: ME, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper' })]);
         const row = await screen.findByTestId('deal-row-tx-h');
-        expect(within(row).getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
+        expect(within(row).getByRole('button', { name: /Cancel deal/ })).toBeInTheDocument();
         fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
         fireEvent.click(within(row).getByRole('button', { name: 'Release Beans' }));
         await waitFor(() => expect(done).toHaveBeenCalledWith('tx-h', ME, undefined));
@@ -1654,9 +1654,9 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         const row = await screen.findByTestId('deal-row-tx-d');
         fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
         const line = within(row).getByTestId('release-line-tx-d');
-        expect(line).toHaveTextContent('Transferring 60 B to Helper');
+        expect(line).toHaveTextContent('Releasing 60 Beans to Helper');
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '5' } });
-        expect(line).toHaveTextContent('Transferring 100 B to Helper');
+        expect(line).toHaveTextContent('Releasing 100 Beans to Helper');
         // A time that could mean two numbers says why, as the panel says it, and Release waits for one that can't.
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '1,000' } });
         expect(line).toHaveTextContent('Type the amount without thousands separators, like 1000.5.');
@@ -1671,9 +1671,9 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         fireEvent.click(await screen.findByRole('button', { name: /Release Beans/ }));
         // Opened at the 2 hours the deal was struck for, as each row and the phone open it (it opened at 1: 15 B).
         expect(screen.getByRole('textbox')).toHaveValue('2');
-        expect(await screen.findByText('Transferring 30 B to Damo')).toBeInTheDocument();
+        expect(await screen.findByText('Releasing 30 Beans to Damo')).toBeInTheDocument();
         fireEvent.change(screen.getByRole('textbox'), { target: { value: '3' } });
-        expect(screen.getByText('Transferring 45 B to Damo')).toBeInTheDocument();
+        expect(screen.getByText('Releasing 45 Beans to Damo')).toBeInTheDocument();
     });
 
     it('a door that named a deal over by now: the listing as it is, Accept again, and what became of that deal', async () => {
@@ -1690,7 +1690,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             deal({ id: 'tx-n', status: 'pending', createdAt: '2026-10-27T10:00:00.000Z' }),
         ], { openTxId: 'tx-c' });
         expect(await screen.findByRole('button', { name: /Release Beans/ })).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: /Cancel deal/ })).toBeInTheDocument();
         expect(screen.queryByTestId('pinned-deal-over')).not.toBeInTheDocument();
         noTakeUp();
     });
@@ -1758,14 +1758,14 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
                 fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
                 fireEvent.click(within(row).getByRole('button', { name: 'Release Beans' }));
             } else {
-                fireEvent.click(within(row).getByRole('button', { name: /Cancel Hold/ }));
+                fireEvent.click(within(row).getByRole('button', { name: /Cancel deal/ }));
             }
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             view.rerender(<MarketplacePage identity={identity} isMember={true} transactions={[{ ...held, status: step === 'Release' ? 'completed' : 'cancelled' }]} />);
             await act(async () => { await new Promise(r => setTimeout(r, 30)); });
             expect(screen.queryByTestId('deals-under-way')).not.toBeInTheDocument();
             expect(screen.queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
-            expect(screen.queryByRole('button', { name: /Cancel Hold/ })).not.toBeInTheDocument();
+            expect(screen.queryByRole('button', { name: /Cancel deal/ })).not.toBeInTheDocument();
         });
     }
 
@@ -1773,7 +1773,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         await open(listing({ title: 'Fix the fence', type: 'need', authorPublicKey: ME, authorCallsign: 'Guest' }),
             [deal({ id: 'tx-r', status: 'requested', buyerPublicKey: ME, sellerPublicKey: 'helper-pk', sellerCallsign: 'Helper' })]);
         expect(await screen.findByText('✋ Fulfillment Requests (1)')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: 'Approve & Hold in Trust' })).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: 'Approve and hold in trust' })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Deny' })).toBeInTheDocument();
     });
 
@@ -1801,7 +1801,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         expect(screen.getByText('You act for Farm Co-op here.')).toBeInTheDocument();
         expect(within(row).getByText('Mo · 20 Beans held · since 24 Oct')).toBeInTheDocument();
         // The node has no door for a keeper to cancel the enterprise's hold: none shown (Mo cancels as himself).
-        expect(within(row).queryByRole('button', { name: /Cancel Hold/ })).not.toBeInTheDocument();
+        expect(within(row).queryByRole('button', { name: /Cancel deal/ })).not.toBeInTheDocument();
         // The keeper messages Mo as themselves.
         expect(within(row).getByRole('button', { name: 'Message Mo' })).toBeInTheDocument();
         noTakeUp();
@@ -1828,7 +1828,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         const row = await screen.findByTestId('deal-row-tx-k');
         expect(within(row).getByText('⏳ Pending Release by Farm Co-op')).toBeInTheDocument();
         expect(within(row).queryByRole('button', { name: /Release Beans/ })).not.toBeInTheDocument();
-        expect(within(row).getByRole('button', { name: /Cancel Hold/ })).toBeInTheDocument();
+        expect(within(row).getByRole('button', { name: /Cancel deal/ })).toBeInTheDocument();
     });
 
     it("a keeper on the enterprise's recurring Offer: each buyer's row, waiting on them to release; no Release, no Cancel, no Accept", async () => {
@@ -1842,7 +1842,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         expect(within(rows).getByText('Deals under way: 2')).toBeInTheDocument();
         expect(within(rows).getByText('⏳ Pending Release by Mo')).toBeInTheDocument();
         expect(within(rows).getByText('⏳ Pending Release by Ana')).toBeInTheDocument();
-        expect(within(rows).queryByRole('button', { name: /Release Beans|Cancel Hold/ })).not.toBeInTheDocument();
+        expect(within(rows).queryByRole('button', { name: /Release Beans|Cancel deal/ })).not.toBeInTheDocument();
         noTakeUp();
     });
 
@@ -1852,7 +1852,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         const yes = vi.spyOn(api, 'treasuryApprove').mockResolvedValue({ success: true });
         const ownYes = vi.spyOn(api, 'approveMarketplaceRequest');
         await open(farmNeed, []);
-        fireEvent.click(await screen.findByRole('button', { name: 'Approve & Hold in Trust' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Approve and hold in trust' }));
         await waitFor(() => expect(yes).toHaveBeenCalledWith(ENT, 'tx-q'));
         expect(ownYes).not.toHaveBeenCalled();
     });
@@ -1866,7 +1866,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         await open(farmNeed, [mine]);
         // Mo's offer is the farm's to answer; the keeper's own is not.
         expect(await screen.findByText('✋ Fulfillment Requests (1)')).toBeInTheDocument();
-        expect(screen.getAllByRole('button', { name: 'Approve & Hold in Trust' })).toHaveLength(1);
+        expect(screen.getAllByRole('button', { name: 'Approve and hold in trust' })).toHaveLength(1);
         expect(screen.getAllByRole('button', { name: 'Deny' })).toHaveLength(1);
         expect(screen.getByText('You offered to help · waiting on Farm Co-op')).toBeInTheDocument();
         fireEvent.click(screen.getByRole('button', { name: 'Cancel Offer' }));

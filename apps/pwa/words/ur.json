@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 رکن۔ آپ پہلے ہیں۔ کسی کو مدعو کریں۔",
   "1 of {waiting}": "{waiting} میں سے 1",
   "1 week before": "1 ہفتہ پہلے",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% فیس: پورا کرنے والے کو {amount} پھلی ملتی ہے۔",
-    "other": "1.5% فیس: پورا کرنے والے کو {amount} پھلیاں ملتی ہیں۔"
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% فیس: آپ کو {amount} پھلی ملے گی۔",
-    "other": "1.5% فیس: آپ کو {amount} پھلیاں ملیں گی۔"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% لین دین کی فیس کمیونٹی کے منصوبوں اور مالی استحکام کے لیے استعمال ہوتی ہے۔",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% کمیونٹی کی ملکیت: جمع شدہ تمام فیس مقامی گرانٹس اور مالی استحکام کے لیے پول کے اندر رہتی ہے — کبھی نجی منافع کے لیے نہیں لی جاتی۔",
   "12 words checked {date}": "12 الفاظ کی جانچ ہو گئی {date}",
   "1y": "1 سال",
@@ -97,7 +88,6 @@
   "A leader, a goal, an end date": "ایک لیڈر، ایک ہدف، آخری تاریخ",
   "A look around the app": "ایپ کا ایک جائزہ",
   "A member": "ایک رکن",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "ایک پڑوسی نے یہ کرنے کی پیشکش کی ہے۔ پھلیوں کو محفوظ رکھنے کے لیے منظوری دیں۔",
   "A new post": "ایک نئی پوسٹ",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "0 کا وعدہ بھی درست ہے: جو شخص ساکھ کا وعدہ کیے بغیر اسے چلانے میں مدد کرتا ہے وہ بھی معاون بن سکتا ہے۔",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "0 کا وعدہ بھی درست ہے: جو شخص ساکھ کا وعدہ کیے بغیر اسے چلانے میں مدد کرتا ہے وہ بھی نگران بن سکتا ہے۔",
@@ -237,7 +227,6 @@
   "Appearance": "ظاہری شکل",
   "Apply — {distance} radius": "لاگو کریں — {distance} کا دائرہ",
   "Approve": "منظور کریں",
-  "Approve & Hold in Trust": "منظور کریں اور امانت میں رکھیں",
   "Approve Bid ({amount} 🫘)": "پیشکش منظور کریں ({amount} 🫘)",
   "Approve and hold in trust": "منظور کریں اور امانت میں رکھیں",
   "Approve and release": "منظور کریں اور پھلیاں جاری کریں",
@@ -343,8 +332,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "براؤزر بغیر کسی وارننگ کے سائٹ کا ڈیٹا صاف کر سکتے ہیں — سفاری 7 دن کی غیر فعالیت کے بعد ایسا کرتا ہے۔",
   "But **don't leave it too long** — your browser could clear this data without asking.": "لیکن **زیادہ دیر نہ کریں** — آپ کا براؤزر بغیر پوچھے یہ ڈیٹا صاف کر سکتا ہے۔",
   "By continuing, you agree to our {terms} and {privacy}.": "جاری رکھنے سے، آپ ہماری {terms} اور {privacy} سے اتفاق کرتے ہیں۔",
-  "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "آگے بڑھ کر، آپ ٹرسٹ والیٹ میں {total} پھلیاں ({duration}) جمع کراتے ہیں۔ حتمی ہونے پر، فراہم کنندہ کو {net} پھلیاں موصول ہوں گی (کامنز پول کی فنڈنگ کے لیے 1.5% فیس {owned} منہا کر کے)۔",
-  "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "آگے بڑھ کر، آپ ٹرسٹ والیٹ میں {total} پھلیاں جمع کراتے ہیں۔ حتمی ہونے پر، فراہم کنندہ کو {net} پھلیاں موصول ہوں گی (کامنز پول کی فنڈنگ کے لیے 1.5% فیس {owned} منہا کر کے)۔",
   "CANCELLED\u0004deal status": "منسوخ",
   "CANCELLED\u0004event": "منسوخ شدہ",
   "COMMUNITY ADMIN": "کمیونٹی ایڈمن",
@@ -379,8 +366,6 @@
   "Cancel this date": "یہ تاریخ منسوخ کریں",
   "Cancel this date: {date}": "یہ تاریخ منسوخ کریں: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "یہ تقریب منسوخ کریں؟ سبھی اسے منسوخ شدہ دیکھیں گے۔",
-  "Cancel this hold and refund the credits?": "کیا اس ہولڈ کو منسوخ کر کے کریڈٹ واپس کر دیے جائیں؟",
-  "Cancel this transaction and return the post to the market?": "اس لین دین کو منسوخ کر کے پوسٹ کو مارکیٹ میں واپس لائیں؟",
   "Cancel {date} and make a one-off on another date?": "{date} منسوخ کریں اور کسی دوسری تاریخ پر یک وقتی ایونٹ بنائیں؟",
   "Cancel {date}? Everyone going that day is told.": "{date} منسوخ کریں؟ اس دن شریک ہونے والے ہر فرد کو مطلع کیا جائے گا۔",
   "Cancel, and keep near {town}": "منسوخ کریں، اور {town} کے قریب ہی رکھیں",
@@ -612,7 +597,6 @@
   "Credit Line": "کریڈٹ لائن",
   "Credits (🫘 Beans)": "کریڈٹس (🫘 پھلیاں)",
   "Credits transacted through community exchange": "کمیونٹی تبادلے کے ذریعے لین دین کیے گئے کریڈٹس",
-  "Credits will be reserved based on this estimate.": "اس تخمینے کی بنیاد پر کریڈٹ محفوظ کیے جائیں گے۔",
   "Crystal": "کرسٹل",
   "Current Commons Balance": "مشترکہ فنڈ کا موجودہ بیلنس",
   "Customer: {name}": "گاہک: {name}",
@@ -757,7 +741,6 @@
   "Failed to approve member": "رکن کی منظوری میں ناکامی",
   "Failed to approve offer. Check your balance.": "پیشکش منظور کرنے میں ناکام۔ اپنا بیلنس چیک کریں۔",
   "Failed to block user. Please try again.": "صارف کو بلاک کرنے میں ناکامی۔ دوبارہ کوشش کریں۔",
-  "Failed to cancel hold.": "ہولڈ منسوخ کرنے میں ناکام۔",
   "Failed to cancel request": "درخواست منسوخ کرنے میں ناکام",
   "Failed to cancel transaction": "لین دین منسوخ کرنے میں ناکام",
   "Failed to cancel wind-up": "ختم کرنے کا عمل منسوخ کرنے میں ناکامی",
@@ -925,7 +908,6 @@
   "Hide this post from feed?": "یہ پوسٹ فیڈ سے چھپائیں؟",
   "Hide {name}'s 12 words": "{name} کے 12 الفاظ چھپائیں",
   "History": "تاریخچہ",
-  "Hold cancelled and credits refunded.": "ہولڈ منسوخ کر دیا گیا اور کریڈٹ واپس کر دیے گئے۔",
   "Holiday Mode": "تعطیلاتی موڈ",
   "Home\u0004tab": "ہوم",
   "Home is full: remove a card to add one.": "ہوم بھر چکا ہے: نیا کارڈ شامل کرنے کے لیے کوئی کارڈ ہٹائیں۔",
@@ -1325,8 +1307,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "آپ کے فون سے ابھی تک کچھ نہیں آیا۔ یہ کوڈ {host} سے ہے۔ اگر آپ کا فون کہے کہ یہ ایسے سرور سے ہے جو وہ استعمال نہیں کرتا، تو اپنی کمیونٹی کے پتے پر BeanPool کھولیں، یا پہلے اپنے فون پر {host} میں شامل ہوں، پھر دوبارہ اسکین کریں۔ اگر آپ کا فون کوئی ہندسے نہیں دکھاتا، تو اس پر BeanPool ایپ اپ ڈیٹ کریں، پھر دوبارہ اسکین کریں۔",
   "Nothing here yet. Be the first:": "یہاں ابھی کچھ نہیں ہے۔ پہلے بنیں:",
   "Nothing is held until the lender says yes.": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔ پھر فیس ایک عارضی ٹرسٹ والیٹ میں چلی جاتی ہے، اور واپسی پر ادھار دینے والے کو کامنز پول کی فنڈنگ کے لیے 1.5% ٹرانزیکشن فیس {owned} منہا کر کے مل جاتی ہے۔",
-  "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔ پھر {total} B ٹرسٹ والیٹ میں چلے جاتے ہیں، اور واپسی پر ادھار دینے والے کو {net} B (کامنز پول کی فنڈنگ کے لیے 1.5% ٹرانزیکشن فیس {owned} منہا کر کے) موصول ہوتے ہیں۔",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "ابھی کسی طرف سے کچھ واجب الادا نہیں ہے، لہذا یہ اس لنک کے لیے مقرر کردہ حد کے اندر پھلیوں کا نیا ادھار کھولے گا۔",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "ابھی کسی طرف سے کچھ واجب الادا نہیں ہے، لہذا یہ اس لنک کے لیے مقرر کردہ حد کے اندر {n} پھلی تک کا نیا ادھار کھولے گا۔",
@@ -2249,7 +2229,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "یہ دعوت پہلے ہی استعمال ہو چکی ہے — ہر دعوت صرف ایک بار کام کرتی ہے۔ جس نے دعوت دی ہو اس سے نئی مانگیں۔",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "اس دعوت کی میعاد ختم ہو گئی ہے — دعوتیں 30 دن چلتی ہیں۔ جس نے دعوت دی ہو اس سے نئی مانگیں۔",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "یہ دعوت نامہ ایک رکن کی طرف سے بنایا گیا تھا، اور اس کمیونٹی میں اب صرف ایڈمنز ہی لوگوں کو شامل کرتے ہیں۔ کسی ایڈمن سے نیا دعوت نامہ مانگیں۔",
-  "This is a free listing (0 B). No credits transferred.": "یہ ایک مفت لسٹنگ ہے (0 پھلیاں)۔ کوئی کریڈٹ منتقل نہیں ہوا۔",
   "This is how neighbours will know you. You can change it any time.": "پڑوسی آپ کو اسی نام سے جانیں گے۔ آپ اسے کسی بھی وقت بدل سکتے ہیں۔",
   "This is the **only** way to recover your identity if you lose this device.": "ڈیوائس کھو جانے پر اپنی شناخت واپس پانے کا یہی **واحد** طریقہ ہے۔",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "یہ عالمی کمیونٹی ہے، {name} نہیں۔ پہلے یہاں شامل ہوں، پھر «اپنی کمیونٹی تلاش کریں» میں {name} تلاش کریں۔",
@@ -2585,7 +2564,6 @@
   "You already have an open decision (limit 1 open decision per author).": "آپ کا ایک فیصلہ پہلے ہی کھلا ہے (ہر مصنف کے لیے صرف 1 کھلے فیصلے کی حد ہے)۔",
   "You already have an open decision (limit 1 open per author).": "آپ کا ایک فیصلہ پہلے ہی کھلا ہے (فی مصنف 1 کی حد)۔",
   "You are already a member of this community.": "آپ پہلے ہی اس کمیونٹی کے رکن ہیں۔",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "آپ وصول کنندہ ہیں۔ شرائط کو بالکل اسی طرح پورا کریں جیسا کہ اتفاق ہوا تھا، اور ادائیگی کنندہ آپ کے کریڈٹ جاری کر دے گا (آپ 1.5% فیس {owned} منہا کر کے خالص رقم وصول کریں گے)۔",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "آپ {group} کے سربراہ کنوینر ہیں۔ پہلے قیادت کسی اور کو سونپیں، پھر آپ گروپ چھوڑ سکتے ہیں۔",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "آپ {group} کے سربراہ کنوینر ہیں۔ پہلے مبصرین میں سے کسی کو رکن بنائیں، پھر سربراہی ان کے سپرد کریں۔",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -3009,7 +2987,6 @@
     "one": "{n} کریڈٹ",
     "other": "{n} کریڈٹس"
   },
-  "{n} d\u0004a number of days": "{n} دن",
   "{n} day ago|{n} days ago": {
     "one": "{n} دن پہلے",
     "other": "{n} دن پہلے"
@@ -3038,7 +3015,6 @@
     "one": "{n} گھنٹہ",
     "other": "{n} گھنٹے"
   },
-  "{n} hr\u0004a number of hours": "{n} گھنٹے",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} آئٹم اور سروس کا معیار مقرر کیا گیا",
     "other": "{n} اشیاء اور خدمات کا معیار مقرر کیا گیا"
@@ -3051,7 +3027,6 @@
     "one": "{n} فعال پیشکش",
     "other": "{n} فعال پیشکشیں"
   },
-  "{n} m\u0004a number of months": "{n} مہینے",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} رکن ملا (پہلے {limit}: تلاش محدود کرنے کے لیے مزید نام لکھیں)",
     "other": "{n} اراکین ملے (پہلے {limit}: تلاش محدود کرنے کے لیے مزید نام لکھیں)"
@@ -3118,7 +3093,6 @@
     "one": "{n} ووٹ",
     "other": "{n} ووٹ"
   },
-  "{n} w\u0004a number of weeks": "{n} ہفتے",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} اندر آنے کا منتظر ہے",
     "other": "{n} اندر آنے کے منتظر ہیں"
@@ -3264,7 +3238,6 @@
   "✨ Generate New Invite": "✨ نیا دعوت نامہ بنائیں",
   "✨ Highest level reached": "✨ اعلیٰ ترین لیول پر پہنچ گئے",
   "✨ Your Working Style": "✨ آپ کا کام کا انداز",
-  "❌ Cancel Hold": "❌ ہولڈ منسوخ کریں",
   "⬇️ Export mine": "⬇️ میرا ڈیٹا برآمد کریں",
   "⭐ Edit rating for {name} (as {role})": "⭐ {name} کی درجہ بندی میں ترمیم کریں (بطور {role})",
   "⭐ Rate {name} as {role}": "⭐ {name} کو بطور {role} درجہ دیں",
@@ -3356,10 +3329,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 پھلیاں بھیجیں (1 مکمل سودا درکار ہے)",
   "🔒 Send Beans (needs positive balance)": "🔒 پھلیاں بھیجیں (مثبت بیلنس درکار ہے)",
   "🔒 This community's listings are for its members": "🔒 اس کمیونٹی کی لسٹنگز اس کے اراکین کے لیے ہیں",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 ٹرسٹ ہولڈ: {n} پھلی",
-    "other": "🔒 ٹرسٹ ہولڈ: {n} پھلیاں"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 آپ صرف وہی پھلیاں بھیج سکتے ہیں جو اس وقت آپ کے پاس ہیں — براہ راست ارسال کے لیے مثبت بیلنس درکار ہے۔",
   "🔔 Notification Preferences": "🔔 اطلاعات کی ترجیحات",
   "🔥 Purge Account": "🔥 اکاؤنٹ مستقل حذف کریں",
@@ -4420,7 +4389,6 @@
   "Find a chat": "چیٹ تلاش کریں",
   "No chats yet.": "ابھی کوئی چیٹ نہیں۔",
   "Couldn't load your chats. Try again.": "آپ کی چیٹس لوڈ نہیں ہو سکیں۔ دوبارہ کوشش کریں۔",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "آپ نے اس ضرورت کو پورا کرنے کے لیے {credits} کریڈٹس (1.5% ٹرانزیکشن فیس منہا کر کے خالص {net}) {owned} کمانے کی درخواست کی ہے۔",
   "Copied": "کاپی ہو گیا",
   "Copy\u0004button: copy a message": "کاپی کریں",
   "Copy message": "پیغام کاپی کریں",
@@ -4534,7 +4502,6 @@
   "Requests, approvals & rejections": "درخواستیں، منظوریاں اور مستردیاں",
   "Marketplace activity notifications": "مارکیٹ پلیس سرگرمی کی اطلاعات",
   "Held in Trust & System": "امانت اور سسٹم",
-  "Credits held in trust, released, or disputed": "امانت میں رکھے گئے کریڈٹس، جاری کیے گئے، یا متنازعہ",
   "Held in trust and system notifications": "امانت میں رکھی گئی اور سسٹم کی اطلاعات",
   "When someone asks to join your community": "جب کوئی آپ کی کمیونٹی میں شامل ہونے کی درخواست کرے",
   "Control which push notifications wake up your device. Changes are saved automatically.": "کنٹرول کریں کہ کون سی پش اطلاعات آپ کے آلے کو فعال کریں۔ تبدیلیاں خودکار طور پر محفوظ ہو جاتی ہیں۔",
@@ -5016,8 +4983,6 @@
   "ACTUAL WEIGHT (KILOS)": "اصل وزن (کلو)",
   "ESTIMATED YEARS": "تخمینی سال",
   "WEIGHT (KILOS)": "وزن (کلو)",
-  "{n} yr\u0004a number of years": "{n} سال",
-  "{n} kg\u0004a weight in kilos": "{n} کلو",
   "{n} year|{n} years": {
     "one": "{n} سال",
     "other": "{n} سال"
@@ -5198,10 +5163,6 @@
   "/ kg\u0004price per kilo": "/ کلو",
   "For {group} only. Who can see it stays as it is.": "صرف {group} کے لیے۔ اسے کون دیکھ سکتا ہے وہ ویسا ہی رہتا ہے۔",
   "Price unit": "قیمت کی اکائی",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% فیس: مدد کرنے والے کو {amount} پھلی ملتی ہے۔",
-    "other": "1.5% فیس: مدد کرنے والے کو {amount} پھلیاں ملتی ہیں۔"
-  },
   "👥 Your contacts": "👥 آپ کے رابطے",
   "👥 Import contacts": "👥 رابطے درآمد کریں",
   "👥 Contacts": "👥 رابطے",
@@ -5220,5 +5181,7 @@
   "Monthly (/mo)": "ماہانہ (/ماہ)",
   "Yearly (/yr)": "سالانہ (/سال)",
   "Per kilo (/kg)": "فی کلو (/کلو)",
-  "Couldn't load more posts.": "مزید پوسٹس لوڈ نہیں ہو سکیں۔"
+  "Couldn't load more posts.": "مزید پوسٹس لوڈ نہیں ہو سکیں۔",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "ایک پڑوسی نے یہ کرنے کی پیشکش کی ہے۔ پھلیاں امانت میں رکھنے کے لیے منظوری دیں۔",
+  "Could not cancel.": "منسوخ نہیں کیا جا سکا۔"
 }

@@ -284,7 +284,7 @@ for (const theme of ['light', 'dark'] as const) {
             expect(row('tx-b')?.textContent).toContain('Kofi · 30 Beans held · since 24 Oct');
             expect(row('tx-a')?.textContent).toContain('⏳ Pending Release by Marty');
             expect(host.textContent).not.toContain('✅ Release Beans');
-            expect(host.textContent?.match(/❌ Cancel Trust Hold/g)).toHaveLength(2);
+            expect(host.textContent?.match(/Cancel deal/g)).toHaveLength(2);
             expect(host.textContent).not.toContain('🤝 Accept Offer');
         });
 
@@ -300,7 +300,7 @@ for (const theme of ['light', 'dark'] as const) {
                 ? Promise.reject(Object.assign(new Error('That deal is no longer open.'), { code: 'transaction_gone' }))
                 : base(name, args));
             const asked = sync.asked;
-            await press(row('tx-a')!, '❌ Cancel Trust Hold');
+            await press(row('tx-a')!, 'Cancel deal');
             const yes = alerts.buttons.find(b => b.text === 'Yes, Cancel');
             expect(yes).toBeTruthy();
             await act(async () => { await yes!.onPress?.(); });
@@ -356,7 +356,7 @@ for (const theme of ['light', 'dark'] as const) {
             expect(host.textContent).toContain('You act for Farm Co-op here.');
             const r = row('tx-f')!;
             expect(r.textContent).toContain('Mo · 20 Beans held · since 24 Oct');
-            expect(r.textContent).not.toContain('❌ Cancel Trust Hold');
+            expect(r.textContent).not.toContain('Cancel deal');
             // The keeper messages Mo as themselves (the panel this replaced did too).
             expect(r.textContent).toContain('💬 Message Mo');
             await press(r, '✅ Release Beans');
@@ -394,9 +394,9 @@ for (const theme of ['light', 'dark'] as const) {
             const r = row('tx-d')!;
             await press(r, '✅ Release Beans');
             const line = () => r.querySelector('[data-testid="release-line-tx-d"]')?.textContent;
-            expect(line()).toBe('Transferring 60 B to Helper');
+            expect(line()).toBe('Releasing 60 Beans to Helper');
             await typeInto(r.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '5');
-            expect(line()).toBe('Transferring 100 B to Helper');
+            expect(line()).toBe('Releasing 100 Beans to Helper');
             // A time that could mean two numbers says why, as the panel says it.
             await typeInto(r.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '1,000');
             expect(line()).toBe('Type the amount without thousands separators, like 1000.5.');
@@ -407,9 +407,9 @@ for (const theme of ['light', 'dark'] as const) {
             await open(listing({ title: 'Garden help', repeatable: 0, status: 'pending', accepted_by: ME.publicKey, price_c: 1500, price_type: 'hourly' }));
             await press(host, '✅ Release Beans');
             const line = () => host.querySelector('[data-testid="release-line-panel"]')?.textContent;
-            expect(line()).toBe('Transferring 30 B to Damo');
+            expect(line()).toBe('Releasing 30 Beans to Damo');
             await typeInto(host.querySelector('input[aria-label="Actual time worked"]') as HTMLInputElement, '3');
-            expect(line()).toBe('Transferring 45 B to Damo');
+            expect(line()).toBe('Releasing 45 Beans to Damo');
         });
 
         it("a keeper denies a request on the enterprise's Need at its door: it leaves the page at once", async () => {
@@ -426,7 +426,7 @@ for (const theme of ['light', 'dark'] as const) {
             expect(net.calls).toContain('db.treasuryReject');
             expect(net.calls).not.toContain('db.rejectMarketplaceRequest');
             expect(host.textContent).not.toContain('✋ Fulfillment Requests');
-            expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent === 'Approve & Commit')).toBe(false);
+            expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent === 'Approve and hold in trust')).toBe(false);
         });
 
         it("a keeper's own offer to help on the enterprise's Need: theirs to withdraw, never on the farm's list to approve or deny", async () => {
@@ -437,7 +437,7 @@ for (const theme of ['light', 'dark'] as const) {
             await open(listing({ type: 'need', title: 'Mend the polytunnel', author_pubkey: ENT, author_callsign: 'Farm Co-op', price_c: 2000 }));
             // Mo's offer is the farm's to answer; the keeper's own is not.
             expect(host.textContent).toContain('✋ Fulfillment Requests (1)');
-            expect(Array.from(host.querySelectorAll('button')).filter(b => b.textContent === 'Approve & Commit')).toHaveLength(1);
+            expect(Array.from(host.querySelectorAll('button')).filter(b => b.textContent === 'Approve and hold in trust')).toHaveLength(1);
             expect(Array.from(host.querySelectorAll('button')).filter(b => b.textContent === 'Deny')).toHaveLength(1);
             expect(host.textContent).toContain('You offered to help · waiting on Farm Co-op');
             await press(host, 'Withdraw Request');
@@ -461,7 +461,7 @@ for (const theme of ['light', 'dark'] as const) {
             expect(buttons()).toEqual(expect.arrayContaining(['Stop…', 'Message Damo']));
             expect(buttons()).not.toContain('Hold back this month');
             expect(host.textContent).not.toContain('✅ Release Beans');
-            expect(host.textContent).not.toContain('❌ Cancel Trust Hold');
+            expect(host.textContent).not.toContain('Cancel deal');
         });
         // Month 2 (9 Nov – 9 Dec, 30 days) unpaid: its grace is 15 days, to 24 Nov (the same day in every time zone at 08:00 UTC).
         const SHORT = { status: 'completed', standingPhase: 'short', standingShortSince: '2026-11-09T08:00:00.000Z', standingNextDueAt: '2026-11-09T09:00:00.000Z' };
@@ -515,7 +515,7 @@ for (const theme of ['light', 'dark'] as const) {
             await open(listing({ type: 'need', title: 'Dog minding', price_type: 'weekly', price_c: 0, author_pubkey: ME.publicKey, author_callsign: ME.callsign }));
             const base = net.answer!;
             net.answer = (name, args) => (name === 'approveMarketplaceRequest' ? Promise.resolve({ success: true }) : base(name, args));
-            await press(host, 'Approve & Commit');
+            await press(host, 'Approve and hold in trust');
             expect(host.querySelector('[data-testid="standing-take-up"]')).toBeNull();
             expect(net.calls).toContain('db.approveMarketplaceRequest');
         });
@@ -569,7 +569,7 @@ for (const theme of ['light', 'dark'] as const) {
             await open(listing({ type: 'need', title: 'Stall help', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 2000 }));
             expect(host.textContent).toContain("You're helping with this · 20 Beans held for you");
             expect(host.textContent).toContain('⏳ Pending Release by Kofi');
-            expect(host.textContent).toContain('❌ Cancel Trust Hold');
+            expect(host.textContent).toContain('Cancel deal');
             expect(host.textContent).not.toContain('✅ Release Beans');
         });
 
@@ -590,7 +590,7 @@ for (const theme of ['light', 'dark'] as const) {
             await open(listing({ title: 'Lawn mower', repeatable: 0, status: 'pending', accepted_by: 'kofi-key' }));
             expect(host.querySelector('[data-testid="taken-by-other"]')?.textContent).toBe('Taken up by someone else for now.');
             expect(host.textContent).not.toContain('✅ Release Beans');
-            expect(host.textContent).not.toContain('❌ Cancel Trust Hold');
+            expect(host.textContent).not.toContain('Cancel deal');
         });
     });
 }
@@ -652,7 +652,7 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
             expect(buttons()).toEqual(fromFeed);
             expect(over()).toBe(k.said);
             expect(host.textContent).not.toContain('✅ Release Beans');
-            expect(host.textContent).not.toContain('❌ Cancel Trust Hold');
+            expect(host.textContent).not.toContain('Cancel deal');
         });
     }
 
@@ -664,7 +664,7 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
             deal({ id: 'tx-n', status: 'pending', createdAt: '2026-10-27T10:00:00.000Z' }),
         ];
         await open(listing({ title: 'Lawn mower', repeatable: 0, status: 'pending', accepted_by: ME.publicKey }), { txId: 'tx-c' });
-        expect(host.textContent).toContain('❌ Cancel Trust Hold');
+        expect(host.textContent).toContain('Cancel deal');
         expect(buttons().some((b) => b.includes('🤝 Accept Offer'))).toBe(false);
         expect(over()).toBeNull();
     });
@@ -703,7 +703,7 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
         node.mine = [deal({ id: 'tx-a', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, amount_c: 2000 })];
         await open(listing({ type: 'need', title: 'Stall help', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 2000, status: 'pending', accepted_by: ME.publicKey }), { txId: 'tx-a' });
         expect(host.textContent).toContain("You're helping with this · 20 Beans held for you");
-        expect(host.textContent).toContain('❌ Cancel Trust Hold');
+        expect(host.textContent).toContain('Cancel deal');
         expect(buttons().some((b) => b.includes('✋ I can do this'))).toBe(false);
         expect(over()).toBeNull();
     });

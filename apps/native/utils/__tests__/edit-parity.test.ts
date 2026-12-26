@@ -283,7 +283,7 @@ async function openEdit(postOver: Record<string, unknown> = {}, extra: { peers?:
 
 describe('phone Edit Post form behaviour', () => {
     // 101 hundredths less the node's 1.5% is exactly one Bean.
-    it.each([['offer', '1.5% fee: You will receive 1 Bean.'], ['need', '1.5% fee: Helper receives 1 Bean.']] as const)('the %s form priced 1.01: the fee line says one Bean', async (type, line) => {
+    it.each([['offer', 'After the 1.5% market fee you get 1 Bean.'], ['need', 'After the 1.5% market fee, the person who helps you gets 1 Bean.']] as const)('the %s form priced 1.01: the fee line says one Bean', async (type, line) => {
         await openEdit({ type, price_c: 101, cash_also_needed: 0 });
         expect(host.textContent).toContain(line);
         expect(host.textContent).not.toContain('1 Beans');

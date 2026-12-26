@@ -224,28 +224,28 @@ describe("releaseAmount and releaseLine: what a payer's Release moves, as the no
         expect(releaseAmount(held3, 5, daily)).toBe(10000);
         expect(releaseAmount(held3, 3, daily)).toBe(6000);
         expect(releaseAmount(held3, 1.5, daily)).toBe(3000);
-        expect(releaseLine(held3, daily, parseAmount('5', 'en', ANY_DECIMALS), 'Helper')).toBe('Transferring 100 B to Helper');
-        expect(releaseLine(held3, daily, parseAmount('2', 'en', ANY_DECIMALS), 'Helper')).toBe('Transferring 40 B to Helper');
+        expect(releaseLine(held3, daily, parseAmount('5', 'en', ANY_DECIMALS), 'Helper')).toBe('Releasing 100 Beans to Helper');
+        expect(releaseLine(held3, daily, parseAmount('2', 'en', ANY_DECIMALS), 'Helper')).toBe('Releasing 40 Beans to Helper');
     });
     it('its own rate, never the listing price: a deal struck at 15 a day pays 15 a day', () => {
         expect(releaseAmount({ amount_c: 4500, hours: 3 }, 4, daily)).toBe(6000);
     });
     it('a fixed price, a loan for one fee, or a deal with no time on it pays what it holds, whatever is typed', () => {
         expect(releaseAmount({ amount_c: 4500, hours: null }, undefined, { priceType: 'fixed' })).toBe(4500);
-        expect(releaseLine({ amount_c: 4500, hours: null }, { priceType: 'fixed' }, null, 'Damo')).toBe('Transferring 45 B to Damo');
+        expect(releaseLine({ amount_c: 4500, hours: null }, { priceType: 'fixed' }, null, 'Damo')).toBe('Releasing 45 Beans to Damo');
         expect(releaseAmount({ amount_c: 1000, hours: 7 }, 9, { priceType: 'fixed', lendable: 1 })).toBe(1000);
         expect(releaseAmount({ amount_c: 3000, hours: null }, 4, daily)).toBe(3000);
     });
     it('a time that is not above 0 releases nothing (Release is off for it); one that could mean two numbers says why', () => {
-        expect(releaseLine(held3, daily, parseAmount('', 'en', ANY_DECIMALS), 'Helper')).toBe('Transferring 0 B to Helper');
-        expect(releaseLine(held3, daily, parseAmount('0', 'en', ANY_DECIMALS), 'Helper')).toBe('Transferring 0 B to Helper');
+        expect(releaseLine(held3, daily, parseAmount('', 'en', ANY_DECIMALS), 'Helper')).toBe('Releasing 0 Beans to Helper');
+        expect(releaseLine(held3, daily, parseAmount('0', 'en', ANY_DECIMALS), 'Helper')).toBe('Releasing 0 Beans to Helper');
         expect(releaseLine(held3, daily, parseAmount('1,000', 'en', ANY_DECIMALS), 'Helper')).toBe('Type the amount without thousands separators, like 1000.5.');
     });
     it("to the cent, in the language's way", () => {
         // Two of three days of 100 Beans: 6666.66… hundredths, truncated once as the node pays it (shareOf), never rounded up.
         const thirds = { amount_c: 10000, hours: 3 };
         expect(releaseAmount(thirds, 2, daily)).toBe(6666);
-        expect(releaseLine(thirds, daily, parseAmount('2', 'en', ANY_DECIMALS), 'Mo')).toBe('Transferring 66.66 B to Mo');
+        expect(releaseLine(thirds, daily, parseAmount('2', 'en', ANY_DECIMALS), 'Mo')).toBe('Releasing 66.66 Beans to Mo');
         setLanguage('fr', [fr]);
         expect(releaseLine(thirds, daily, parseAmount('2', 'fr', ANY_DECIMALS), 'Mo')).toBe('Transfert de 66,66 B à Mo');
     });

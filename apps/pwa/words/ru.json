@@ -59,19 +59,6 @@
   "1 member. You're first. Invite someone.": "1 участник. Вы здесь первые. Пригласите кого-нибудь.",
   "1 of {waiting}": "1 из {waiting}",
   "1 week before": "за 1 неделю до",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Комиссия 1.5%: исполнитель получит {amount} боб.",
-    "few": "Комиссия 1.5%: исполнитель получит {amount} боба.",
-    "many": "Комиссия 1.5%: исполнитель получит {amount} бобов.",
-    "other": "Комиссия 1.5%: исполнитель получит {amount} боба."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Комиссия 1.5%: вы получите {amount} боб.",
-    "few": "Комиссия 1.5%: вы получите {amount} боба.",
-    "many": "Комиссия 1.5%: вы получите {amount} бобов.",
-    "other": "Комиссия 1.5%: вы получите {amount} боба."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Комиссия 1.5% идёт на проекты сообщества и обеспечение баланса.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% в собственности сообщества: все сборы остаются в фонде на гранты и платёжеспособность, а не ради частной выгоды.",
   "12 words checked {date}": "12 слов проверены {date}",
   "1y": "1 год",
@@ -105,7 +92,6 @@
   "A leader, a goal, an end date": "Лидер, цель, срок окончания",
   "A look around the app": "Знакомство с приложением",
   "A member": "Участник",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "Сосед предложил помощь. Подтвердите, чтобы надёжно удержать бобы.",
   "A new post": "Новая публикация",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "Поддержка в 0 бобов допустима: тот, кто помогает в управлении без рейтинга, всё равно может быть сотрудником.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "Поддержка в 0 бобов допустима: тот, кто помогает в управлении без рейтинга, всё равно может быть хранителем.",
@@ -253,7 +239,6 @@
   "Appearance": "Оформление",
   "Apply — {distance} radius": "Применить — радиус {distance}",
   "Approve": "Одобрить",
-  "Approve & Hold in Trust": "Принять и удержать на счёте",
   "Approve Bid ({amount} 🫘)": "Одобрить заявку ({amount} 🫘)",
   "Approve and hold in trust": "Подтвердить и удержать",
   "Approve and release": "Подтвердить и перевести",
@@ -363,8 +348,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Браузеры могут очистить данные сайта без предупреждения — Safari делает это после 7 дней неактивности.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Но **не откладывайте надолго** — браузер может удалить эти данные, не спрашивая.",
   "By continuing, you agree to our {terms} and {privacy}.": "Продолжая, вы соглашаетесь с документами: {terms} и {privacy}.",
-  "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Продолжая, вы резервируете {total} B ({duration}) на доверительном счёте. При завершении исполнитель получит {net} B (за вычетом комиссии 1,5% {owned} в фонд Общих проектов).",
-  "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Продолжая, вы резервируете {total} B на доверительном счёте. При завершении исполнитель получит {net} B (за вычетом комиссии 1,5% {owned} в фонд Общих проектов).",
   "CANCELLED\u0004deal status": "ОТМЕНЕНО",
   "CANCELLED\u0004event": "ОТМЕНЕНО",
   "COMMUNITY ADMIN": "АДМИНИСТРИРОВАНИЕ СООБЩЕСТВА",
@@ -399,8 +382,6 @@
   "Cancel this date": "Отменить эту дату",
   "Cancel this date: {date}": "Отменить эту дату: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "Отменить это событие? Все увидят его как отменённое.",
-  "Cancel this hold and refund the credits?": "Отменить удержание и вернуть кредиты?",
-  "Cancel this transaction and return the post to the market?": "Отменить сделку и вернуть объявление на рынок?",
   "Cancel {date} and make a one-off on another date?": "Отменить {date} и создать разовое событие на другую дату?",
   "Cancel {date}? Everyone going that day is told.": "Отменить {date}? Все участники на этот день получат уведомление.",
   "Cancel, and keep near {town}": "Отменить и оставить «Рядом: {town}»",
@@ -636,7 +617,6 @@
   "Credit Line": "Кредитная линия",
   "Credits (🫘 Beans)": "Кредиты (🫘 Бобы)",
   "Credits transacted through community exchange": "Кредиты, проведённые через обмен в сообществе",
-  "Credits will be reserved based on this estimate.": "Кредиты будут зарезервированы на основе этой оценки.",
   "Crystal": "Кристалл",
   "Current Commons Balance": "Текущий баланс Фонда общих проектов",
   "Customer: {name}": "Заказчик: {name}",
@@ -781,7 +761,6 @@
   "Failed to approve member": "Не удалось одобрить участника",
   "Failed to approve offer. Check your balance.": "Не удалось принять предложение. Проверьте баланс.",
   "Failed to block user. Please try again.": "Не удалось заблокировать пользователя. Попробуйте снова.",
-  "Failed to cancel hold.": "Не удалось отменить удержание.",
   "Failed to cancel request": "Не удалось отменить запрос",
   "Failed to cancel transaction": "Не удалось отменить сделку",
   "Failed to cancel wind-up": "Не удалось отменить закрытие",
@@ -949,7 +928,6 @@
   "Hide this post from feed?": "Скрыть эту запись из ленты?",
   "Hide {name}'s 12 words": "Скрыть 12 слов {name}",
   "History": "История",
-  "Hold cancelled and credits refunded.": "Удержание отменено, кредиты возвращены.",
   "Holiday Mode": "Режим отпуска",
   "Home\u0004tab": "Главная",
   "Home is full: remove a card to add one.": "Главная заполнена: удалите карточку, чтобы добавить новую.",
@@ -1365,8 +1343,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "С вашего телефона пока ничего не пришло. Этот код от {host}. Если телефон пишет, что код от сервера, который он не использует, откройте BeanPool по адресу вашего сообщества или сначала вступите в {host} на телефоне, а затем отсканируйте снова. Если телефон не показывает цифры, обновите на нём приложение BeanPool, а затем отсканируйте снова.",
   "Nothing here yet. Be the first:": "Здесь пока ничего нет. Будьте первыми:",
   "Nothing is held until the lender says yes.": "Ничего не удерживается, пока владелец не согласится.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Ничего не удерживается, пока владелец не согласится. Затем плата поступает во временный Доверительный кошелёк, а после возврата владелец получает её за вычетом комиссии 1,5% {owned} в Фонд общих проектов.",
-  "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Ничего не удерживается, пока владелец не согласится. Затем {total} B поступают в Доверительный кошелёк, а после возврата владелец получает {net} B (за вычетом комиссии 1,5% {owned} в Фонд общих проектов).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Сейчас никто никому ничего не должен, поэтому это откроет взаимный счёт в бобах — в пределах установленного лимита.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Сейчас никто никому ничего не должен, поэтому это откроет взаимный счёт на сумму до {n} боба — в пределах лимита этой связи.",
@@ -2333,7 +2309,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Это приглашение уже использовано — каждое работает ровно один раз. Попросите новое у того, кто вас пригласил.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Срок этого приглашения истёк — приглашения действуют 30 дней. Попросите новое у того, кто вас пригласил.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Это приглашение было создано участником, но в этом сообществе теперь только администраторы приглашают людей. Попросите у администратора новое приглашение.",
-  "This is a free listing (0 B). No credits transferred.": "Это бесплатное объявление (0 B). Кредиты не переводятся.",
   "This is how neighbours will know you. You can change it any time.": "Так вас будут знать соседи. Вы сможете изменить его в любой момент.",
   "This is the **only** way to recover your identity if you lose this device.": "Это **единственный** способ восстановить вашу личность, если вы потеряете это устройство.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Это глобальное сообщество, а не {name}. Сначала вступите здесь, затем найдите {name} в разделе «Найти своё сообщество».",
@@ -2691,7 +2666,6 @@
   "You already have an open decision (limit 1 open decision per author).": "У вас уже есть открытое решение (лимит: 1 открытое решение на автора).",
   "You already have an open decision (limit 1 open per author).": "У вас уже есть открытое решение (не более 1 открытого на автора).",
   "You are already a member of this community.": "Вы уже состоите в этом сообществе.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Вы получатель. Выполните условия точно по договорённости, и плательщик переведёт кредиты (вы получите сумму за вычетом комиссии 1,5% {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Вы являетесь старшим координатором группы {group}. Сначала передайте руководство другому участнику, затем вы сможете выйти.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Вы старший координатор {group}. Сначала сделайте одного из наблюдателей участником, затем передайте ему руководство.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -3163,7 +3137,6 @@
     "many": "{n} кредитов",
     "other": "{n} кредитов"
   },
-  "{n} d\u0004a number of days": "{n} дн.",
   "{n} day ago|{n} days ago": {
     "one": "{n} день назад",
     "few": "{n} дня назад",
@@ -3206,7 +3179,6 @@
     "many": "{n} часов",
     "other": "{n} часа"
   },
-  "{n} hr\u0004a number of hours": "{n} ч",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "Ориентир для {n} товара и услуги",
     "few": "Ориентир для {n} товаров и услуг",
@@ -3225,7 +3197,6 @@
     "many": "{n} активных предложений",
     "other": "{n} активных предложений"
   },
-  "{n} m\u0004a number of months": "{n} мес.",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "Найден {n} участник (показаны первые {limit}: введите больше букв имени, чтобы сузить поиск)",
     "few": "Найдено {n} участника (показаны первые {limit}: введите больше букв имени, чтобы сузить поиск)",
@@ -3324,7 +3295,6 @@
     "many": "{n} голосов",
     "other": "{n} голосов"
   },
-  "{n} w\u0004a number of weeks": "{n} нед.",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} ожидает подтверждения",
     "few": "{n} ожидают подтверждения",
@@ -3488,7 +3458,6 @@
   "✨ Generate New Invite": "✨ Создать новое приглашение",
   "✨ Highest level reached": "✨ Достигнут высший уровень",
   "✨ Your Working Style": "✨ Ваш рабочий стиль",
-  "❌ Cancel Hold": "❌ Отменить удержание",
   "⬇️ Export mine": "⬇️ Экспорт моих данных",
   "⭐ Edit rating for {name} (as {role})": "⭐ Изменить оценку для {name} (как {role})",
   "⭐ Rate {name} as {role}": "⭐ Оценить {name} как {role}",
@@ -3582,12 +3551,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Отправить бобы (требуется 1 совершённая сделка)",
   "🔒 Send Beans (needs positive balance)": "🔒 Отправить бобы (требуется положительный баланс)",
   "🔒 This community's listings are for its members": "🔒 Объявления этого сообщества — для его участников",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 Удержание в сделке: {n} боб",
-    "few": "🔒 Удержание в сделке: {n} боба",
-    "many": "🔒 Удержание в сделке: {n} бобов",
-    "other": "🔒 Удержание в сделке: {n} боба"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 Вы можете переводить только имеющиеся бобы — прямые переводы требуют положительного баланса.",
   "🔔 Notification Preferences": "🔔 Настройки уведомлений",
   "🔥 Purge Account": "🔥 Удалить аккаунт навсегда",
@@ -4736,7 +4699,6 @@
   "Find a chat": "Найти чат",
   "No chats yet.": "Чатов пока нет.",
   "Couldn't load your chats. Try again.": "Не удалось загрузить ваши чаты. Попробуйте ещё раз.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Вы запросили {credits} кредитов ({net} за вычетом комиссии 1,5% {owned}) за выполнение этого запроса.",
   "Copied": "Скопировано",
   "Copy\u0004button: copy a message": "Копировать",
   "Copy message": "Копировать сообщение",
@@ -4860,7 +4822,6 @@
   "Requests, approvals & rejections": "Запросы, подтверждения и отклонения",
   "Marketplace activity notifications": "Уведомления о событиях маркета",
   "Held in Trust & System": "Удержание и система",
-  "Credits held in trust, released, or disputed": "Кредиты на удержании, выплаченные или оспоренные",
   "Held in trust and system notifications": "Уведомления об удержаниях и системе",
   "When someone asks to join your community": "Когда кто-то запрашивает вступление в ваше сообщество",
   "Control which push notifications wake up your device. Changes are saved automatically.": "Настройте, какие push-уведомления будут приходить на устройство. Изменения сохраняются автоматически.",
@@ -5424,12 +5385,6 @@
   "Tap a photo to choose what its card shows.": "Нажмите на фото, чтобы выбрать фрагмент для карточки.",
   "/ Yr\u0004price per year": "/ год",
   "/ kg\u0004price per kilo": "/ кг",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Комиссия 1.5%: помощник получит {amount} боб.",
-    "few": "Комиссия 1.5%: помощник получит {amount} боба.",
-    "many": "Комиссия 1.5%: помощник получит {amount} бобов.",
-    "other": "Комиссия 1.5%: помощник получит {amount} боба."
-  },
   "👥 Your contacts": "👥 Ваши контакты",
   "👥 Import contacts": "👥 Импорт контактов",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -5515,8 +5470,6 @@
   "ACTUAL YEARS WORKED": "ФАКТИЧЕСКИ ОТРАБОТАННЫЕ ГОДЫ",
   "ACTUAL WEIGHT (KILOS)": "ФАКТИЧЕСКИЙ ВЕС (КГ)",
   "ESTIMATED YEARS": "ОЦЕНОЧНЫЕ ГОДЫ",
-  "{n} yr\u0004a number of years": "{n} г.",
-  "{n} kg\u0004a weight in kilos": "{n} кг",
   "Enter units worked for \"{title}\":": "Введите количество единиц по «{title}»:",
   "Enter units worked for \"deal\":": "Введите количество единиц по сделке:",
   "Enter days worked for \"{title}\":": "Введите отработанные дни по «{title}»:",
@@ -5600,5 +5553,7 @@
   "Monthly (/mo)": "За месяц (/мес)",
   "Yearly (/yr)": "За год (/год)",
   "Per kilo (/kg)": "За килограмм (/кг)",
-  "Couldn't load more posts.": "Не удалось загрузить больше публикаций."
+  "Couldn't load more posts.": "Не удалось загрузить больше публикаций.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "Сосед предложил это сделать. Одобрите, чтобы удержать бобы.",
+  "Could not cancel.": "Не удалось отменить."
 }

@@ -246,7 +246,6 @@ describe('deals (§2.4)', () => {
             free: 'This one is free. No Beans move.',
             approve: 'Approve and hold in trust',
             cancel: 'Cancel deal',
-            approved: 'The Beans are now held in trust.',
             notPaidYet: 'If this post still shows here, you have not had your Beans yet.',
             channelAlerts: 'When Beans are held in trust, released or sent back',
             settingsAlerts: 'Beans held in trust, released or in dispute',

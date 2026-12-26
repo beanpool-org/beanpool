@@ -17,6 +17,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
+import { cancelDealQuestion } from '@beanpool/core';
 import * as api from '../lib/api';
 import { getProfileStatus, describeMissing } from '../lib/profile-status';
 import { EVENT_WINDOWS } from '../lib/events';
@@ -266,7 +267,7 @@ describe('the Market in the pseudo-locale', () => {
         await settle();
         fireEvent.click(screen.getByText(xx('📦 Ask to borrow')));
         await screen.findByText(xx('Ask to borrow this?'));
-        expect(document.body.textContent).toContain(xx('Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).').split('{total}')[0]);
+        expect(document.body.textContent).toContain(xx('Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.').split('{name}')[0]);
         allThroughT(10);
         fireEvent.click(screen.getByText(xx('Confirm')));
         await waitFor(() => expect(ask).toHaveBeenCalledWith('offer-lend-fee', ME, undefined));
@@ -298,7 +299,7 @@ describe('the Market in the pseudo-locale', () => {
             fireEvent.change(days, { target: { value } });
             expect(screen.queryByText(xx('Free to borrow. Nothing is held: the lender says yes first.'))).toBeNull();
             // The fee is not known yet, so it is not named (as the phone's post/[id].tsx).
-            expect(document.body.textContent).toContain(xx('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.').split('{owned}')[0]);
+            expect(document.body.textContent).toContain(xx('Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.').split('{name}')[0]);
             allThroughT(10);
         }
     });
@@ -330,8 +331,8 @@ describe('the Market in the pseudo-locale', () => {
         await settle();
         fireEvent.click(screen.getByText(xx('✅ Release Beans')));
         expect(screen.getByText(xx('ACTUAL HOURS WORKED'))).toBeInTheDocument();
-        fireEvent.click(screen.getByText(xx('❌ Cancel Hold')));
-        expect(said).toEqual([xx('Cancel this transaction and return the post to the market?')]);
+        fireEvent.click(screen.getByText(xx('Cancel deal')));
+        expect(said).toEqual([cancelDealQuestion(2000, { you: true })]);
         allThroughT(15);
         view.unmount();
 
@@ -548,8 +549,8 @@ describe('the Market in English', () => {
         expect(screen.getByAltText('B')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'View enlarged photo 1 of 1: Bicycle Repair' })).toBeInTheDocument();
         fireEvent.click(screen.getByText('🤝 Accept Offer'));
-        const commit = await screen.findByText(/^By proceeding, you commit/);
-        expect(commit.textContent).toBe('By proceeding, you commit 20 B (1 hr) to a Trust Wallet. When finalized, the provider will receive 19.70 B (net of 1.5% transaction fee (100% community owned) to fund the Commons Pool).');
+        const commit = await screen.findByText(/^You pay/);
+        expect(commit.textContent).toMatch(/^You pay 20 Beans\. They are held in trust until you say the job is done\. Then .+ gets 19\.70 Beans\. The 1\.5% market fee goes to the Commons\.$/);
         expect(screen.getByText('ESTIMATED HOURS')).toBeInTheDocument();
         fireEvent.click(screen.getByText('🚩 Report'));
         expect(screen.getByText('Child safety', { selector: 'span' }).closest('p')!.textContent).toBe('Child safety: A child at risk, or sexual content involving a minor.');

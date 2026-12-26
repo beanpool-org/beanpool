@@ -1034,7 +1034,7 @@ describe('a chat in place opens nothing of the community in use: no listing, pro
         expect(tapped.length).toBeGreaterThan(8);
         expect(went).toEqual([['push', { pathname: '/chat/key-code', params: { id: 'dm1', community: RIVER } }]]);
         expect(moves, 'no tap alone moves the phone').toEqual([]);
-        expect(alerts.said).toEqual(expect.arrayContaining(['Open Riverside ›', 'Release Beans', 'Cancel Hold']));
+        expect(alerts.said).toEqual(expect.arrayContaining(['Open Riverside ›', 'Release Beans', 'Cancel deal']));
         expect(net.calls.filter((c) => ['db.getDb', 'db.lookupAboutListing', 'db.completeMarketplaceTransaction', 'db.cancelMarketplaceTransaction', 'db.reportDmLine', 'db.submitRating'].includes(c))).toEqual([]);
         expect(dealReads.length).toBeGreaterThan(0);
         expect(dealReads.every(([, , place]) => place === RIVER)).toBe(true);

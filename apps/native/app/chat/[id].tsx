@@ -5,7 +5,7 @@ import { LightBarModal } from '../../components/LightBarModal';
 import { Alert } from '../../utils/keyboard-alert';
 import { KeyboardAvoidingView, KeyboardController, useKeyboardState } from 'react-native-keyboard-controller';
 import { withJitter } from '../../utils/jitter';
-import { dealStateWords, dealStep, formatHundredths, freePriceWords, isLiveStanding, isPriceUnit, itemDealTitle, itemTrustLine, normaliseTappedUrl, t, tn, requestModeOf, requestTakesPhoto, requestAfterOwnLine, requestReportNotSentWords, chatAboutDrafts, type RequestReportOutcome } from '@beanpool/core';
+import { dealStateWords, dealStep, formatHundredths, freePriceWords, isLiveStanding, isPriceUnit, itemDealTitle, itemTrustLine, normaliseTappedUrl, t, tn, requestModeOf, requestTakesPhoto, requestAfterOwnLine, requestReportNotSentWords, chatAboutDrafts, type RequestReportOutcome, DEAL_WORDS, cancelDealQuestion, dealCancelledLine, dealChatLine } from '@beanpool/core';
 import { localDealRow, localDealMoves, isChatStripDeal } from '../../utils/deal-rows';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router, useFocusEffect, Stack, ErrorBoundary } from 'expo-router';
@@ -1314,20 +1314,21 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         // In place (slice S6c), in the deal's own community, as the release above.
         if (!pendingTx || !identity?.publicKey) return;
         await KeyboardController.dismiss();
+        const buyer = pendingTx.isPayer ? { you: true as const } : { name: peerPubkey ? peerName : null };
         Alert.alert(
-            t('Cancel Hold'),
-            t('Are you sure you want to cancel this hold? The Beans held in trust will be refunded.'),
+            t(DEAL_WORDS.cancel),
+            cancelDealQuestion(pendingTx.amount_c, buyer),
             [
                 { text: t('Keep'), style: 'cancel' },
                 {
-                    text: t('Cancel Hold'),
+                    text: t(DEAL_WORDS.cancel),
                     style: 'destructive',
                     onPress: async () => {
                         setActionLoading(true);
                         try {
                             await whileChatInPlace(at, () => cancelMarketplaceTransaction(pendingTx.id, identity.publicKey, at));
                             hapticWarning();
-                            Alert.alert(t('Cancelled'), t('The hold has been cancelled and the Beans refunded.'));
+                            Alert.alert(t('Cancelled'), dealCancelledLine(pendingTx.amount_c, buyer));
                             syncSingleConversation(id as string, at).then(() => {
                                 loadConversationData();
                                 loadDeals();
@@ -1336,7 +1337,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                             void askDeals();
                         } catch (e: any) {
                             hapticWarning();
-                            Alert.alert(t('Failed'), e.message ? signedRequestWords(e.message) : t('Could not cancel the hold.'));
+                            Alert.alert(t('Failed'), e.message ? signedRequestWords(e.message) : t('Could not cancel.'));
                             void askDeals();
                         } finally {
                             setActionLoading(false);
@@ -1453,9 +1454,11 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
     const handleCancelDeal = async (txId: string) => {
         if (!identity?.publicKey) return;
         await KeyboardController.dismiss();
-        Alert.alert(t('Cancel Deal'), t('Cancel this deal? The Beans held in trust will be refunded.'), [
+        const deal = shownDeals.find(d => d.txId === txId);
+        const buyer = deal?.iAmBuyer ? { you: true as const } : { name: peerPubkey ? peerName : null };
+        Alert.alert(t(DEAL_WORDS.cancel), cancelDealQuestion(deal?.amount_c, buyer), [
             { text: t('Keep'), style: 'cancel' },
-            { text: t('Cancel Deal'), style: 'destructive', onPress: async () => {
+            { text: t(DEAL_WORDS.cancel), style: 'destructive', onPress: async () => {
                 setActionLoading(true);
                 try {
                     await whileChatInPlace(at, () => cancelMarketplaceTransaction(txId, identity.publicKey, at));
@@ -1679,7 +1682,9 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                             // 'Dana took 3 of "Solar Panels". 900 Beans are held in trust.', from the line's own metadata.
                             const buyerKey = item.metadata?.buyerPubkey;
                             const buyer = buyerKey && buyerKey === identity?.publicKey ? identity?.callsign : buyerKey && buyerKey === peerPubkey ? peerName : null;
-                            const counted = item.systemType === 'ESCROW_FUNDED' ? itemTrustLine(item.metadata, buyer, title) : null;
+                            const counted = item.systemType === 'ESCROW_FUNDED' ? itemTrustLine(item.metadata, buyer, title)
+                                // A cancelled deal's line names who the Beans went back to, where the chat holds the name.
+                                : item.systemType === 'ESCROW_CANCELLED' ? dealChatLine('ESCROW_CANCELLED', item.metadata, identity?.publicKey, null, buyer) : null;
                             return counted ?? (title ? t('{title}: {text}', { title, text: chatLineWords(item.text) }) : chatLineWords(item.text));
                         })()}
                     </Text>

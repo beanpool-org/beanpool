@@ -99,7 +99,7 @@ try {
                     const card = page.locator('text=Offer Pending Approval').first();
                     check(await card.count() === 1, `${label}: the waiting request's card is there`);
                     const text = await action.innerText();
-                    check(/You have requested to earn 20 credits \(19\.70 net after 1\.5% transaction fee\)/.test(text), `${label}: the request card carries the fee ("${text.replace(/\s+/g, ' ').slice(0, 160)}")`);
+                    check(/You asked for 20 Beans\. After the 1\.5% market fee you get 19\.70 Beans\./.test(text), `${label}: the request card carries the fee ("${text.replace(/\s+/g, ' ').slice(0, 160)}")`);
                 } else {
                     const button = page.getByRole('button', { name: '✋ I can do this' });
                     check(await button.count() === 1, `${label}: the button reads "✋ I can do this"`);

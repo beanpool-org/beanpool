@@ -12,6 +12,7 @@
  * admin"), and carries the admin's reason as they typed it: their words, shown as written.
  */
 import { formatHundredths, isHundredths } from './hundredths.js';
+import { dealCancelledLine } from './money-words.js';
 import { t, tn, word, type WordKey } from './words.js';
 
 /** The deal line types this file draws; any other type is the caller's to show. */
@@ -78,9 +79,11 @@ export function disputeRulingLine(metadata: unknown): string {
 /**
  * A deal line in the reader's language, from its type and data, or null for a type this file doesn't draw (the caller
  * shows that one as it always has). `me`: the reader's key, so a release reads "to you" for the provider. `seller`: the
- * provider's key when the line's data doesn't carry it (a caller that knows the deal).
+ * provider's key when the line's data doesn't carry it (a caller that knows the deal). `buyerName`: who paid, for a
+ * cancelled deal's line to someone else (without it, "the buyer"). A cancel's data is short, so a reader that trims a long
+ * line's data (DEAL_LINE_FIELDS) never trims its `buyerPubkey`.
  */
-export function dealChatLine(systemType: string | null | undefined, metadata: unknown, me?: string | null, seller?: string | null): string | null {
+export function dealChatLine(systemType: string | null | undefined, metadata: unknown, me?: string | null, seller?: string | null, buyerName?: string | null): string | null {
     if (!(DEAL_LINE_TYPES as readonly string[]).includes(systemType ?? '')) return null;
     const meta = metaOf(metadata);
     const c = meta.amount_c;
@@ -95,8 +98,11 @@ export function dealChatLine(systemType: string | null | undefined, metadata: un
             }
             return sum ? tn(sum.n, 'Payment of {n} Bean released to the provider.', 'Payment of {n} Beans released to the provider.', sum.values) : t('Payment of Beans released to the provider.');
         }
-        case 'ESCROW_CANCELLED':
-            return t('Trust hold cancelled and funds refunded.');
+        case 'ESCROW_CANCELLED': {
+            // A free deal's cancel carries amount_c 0: nothing went back. A figure that isn't there is not a free deal.
+            const held = isHundredths(c) ? c : undefined;
+            return dealCancelledLine(held, !!me && meta.buyerPubkey === me ? { you: true } : { name: buyerName });
+        }
         case 'ESCROW_DISPUTE_RESOLVED':
             return disputeRulingLine(meta);
     }

@@ -845,7 +845,6 @@
   "Delete": "Burahin",
   "Failed to delete post": "Nabigong burahin ang post",
   "Approved": "Naaprubahan",
-  "Funds locked in trust successfully.": "Matagumpay na na-lock ang pondo sa trust.",
   "The chat could not be opened.": "Hindi mabuksan ang chat.",
   "Offer declined": "Tinanggihan ang alok",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Hindi naipadala ang iyong mensahe. Nasa chat ito, handang ipadala muli.",
@@ -879,25 +878,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "KUMPIRMAHIN ANG MGA AKTUAL NA YUNIT NG TRABAHO",
   "Actual time worked": "Aktual na oras ng trabaho",
   "e.g. {amount}": "hal. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Isaayos ang huling oras kung nagbago ang saklaw. Awtomatikong kakalkulahin ang huling kredito.",
   "Loading": "Kinakarga",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Kinakarga pa ang mga detalye ng trust transaction. Maghintay sandali at subukan muli.",
   "Processing...": "Pinoproseso...",
   "Release Beans": "I-release ang munggo",
   "✅ Release Beans": "✅ I-release ang munggo",
   "⏳ Pending Release by {name}": "⏳ Nakabinbing Pag-release ni {name}",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Ikaw ang Tumatanggap. Tuparin ang mga kondisyon ayon sa napagkasunduan, pagkatapos ay hilingin sa Nagbabayad na i-release ang kredito. Matatanggap mo ang netong halaga bawas ang 1.5% bayad sa transaksyon {owned} (inilalaan para sa pondo ng komunidad).",
   "(100% community owned)": "(100% pag-aari ng komunidad)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Paalala: Kung nakikita pa ang post na ito rito, hindi mo pa natatanggap ang iyong kredito.",
   "💬 Message {name}": "💬 I-message si {name}",
   "Cancels the transaction and returns the post to the market": "Kinakansela ang transaksyon at ibinabalik ang post sa merkado",
-  "Cancel Transaction": "Kanselahin ang Transaksyon",
-  "Return post to the market?": "Ibalik ang post sa merkado?",
   "No": "Hindi",
-  "Yes, Cancel": "Oo, Kanselahin",
   "Already Updated": "Na-update Na",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Ang transaksyong ito ay nakansela o nakumpleto na sa ibang device. Awtomatikong magre-refresh ang iyong feed.",
-  "❌ Cancel Trust Hold": "❌ Kanselahin ang Trust Hold",
   "✅ Deal Completed": "✅ Nakumpleto ang Deal",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Matagumpay na natapos ang deal na ito at naproseso na ang kredito sa Ledger.",
   "✏️ Edit Post": "✏️ I-edit ang Post",
@@ -922,20 +914,12 @@
   "Activating…": "Ina-activate…",
   "▶️ Activate Offer": "▶️ I-activate ang Alok",
   "Deal Established": "Naitatag ang Deal",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Naglaan ka ng {credits} kredito ({hours} oras) sa Trust Wallet para sa alok na ito.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Naglaan ka ng {credits} kredito sa Trust Wallet para sa alok na ito.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Humiling kang kumita ng {credits} kredito ({hours} oras) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Humiling kang kumita ng {credits} kredito ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito.",
   "Withdrawing...": "Binabawi...",
   "Withdraw Request": "Bawiin ang Kahilingan",
   "Accept this Offer?": "Tatanggapin ang Alok na ito?",
-  "🔒 Trust Wallet Protocol": "🔒 Protokol ng Trust Wallet",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Sa pagpapatuloy, naglalaan ka ng {credits} kredito sa pansamantalang Trust Wallet. Sa pagtatapos, matatanggap ng nagbigay ang kredito bawas ang 1.5% fee {owned} para pondohan ang Commons Pool.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Sa pagpapatuloy, naglalaan ka ng awtorisadong kredito sa pansamantalang Trust Wallet. Sa pagtatapos, matatanggap ng nagbigay ang kredito bawas ang 1.5% fee {owned} para sa Commons Pool.",
   "TRUST COMMITMENT (HOURS)": "KOMITMENT SA TIWALA (MGA ORAS)",
   "Trust commitment in hours": "Komitment sa tiwala ayon sa oras",
   "Hours": "Mga Oras",
-  "Credits will be required upon approval.": "Kakailanganin ang kredito sa pag-apruba.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Ang post na ito ay tinanggap o binago na sa ibang lugar. Ina-update ang screen...",
   "Confirm": "Kumpirmahin",
   "Finish your profile first": "Tapusin muna ang iyong profile",
@@ -954,7 +938,6 @@
   "Offered to fulfill": "Nag-alok na tuparin",
   "💬 Message": "💬 Mensahe",
   "Deny": "Tanggihan",
-  "Approve & Commit": "Aprubahan at Mag-commit",
   "★ Edit rating for {name}": "★ I-edit ang rating para kay {name}",
   "★ Rate {name}": "★ I-rate si {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1387,7 +1370,6 @@
     "one": "I-release ang {n} munggo sa provider? Pinal na ang aksyong ito.",
     "other": "I-release ang {n} munggo sa provider? Pinal na ang aksyong ito."
   },
-  "Cancel Deal": "Kanselahin ang Deal",
   "Could not cancel.": "Hindi makansela.",
   "{title}: {text}": "{title}: {text}",
   "View Post": "Tingnan ang Post",
@@ -1619,7 +1601,6 @@
   "Beans held in trust.": "Mga munggo na hawak sa tiwala.",
   "Payment of Beans released to you.": "Pagbabayad ng munggo na na-release sa iyo.",
   "Payment of Beans released to the provider.": "Pagbabayad ng munggo na na-release sa nagbigay.",
-  "Trust hold cancelled and funds refunded.": "Kinansela ang paghawak sa tiwala at naibalik ang pondo.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Hindi ma-verify ang mensaheng ito, kaya hindi ito ipinapakita.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Hindi naka-encrypt ang mensaheng ito, kaya hindi makumpirma ng BeanPool kung sino ang sumulat nito. Hindi ito ipinapakita.",
   "Shown out of the order it was written in.": "Ipinapakita nang wala sa pagkakasunud-sunod kung kailan ito isinulat.",
@@ -1968,7 +1949,6 @@
   "Requests, approvals & rejections": "Mga kahilingan, pag-apruba at pagtanggi",
   "Marketplace activity notifications": "Mga notification ng aktibidad sa marketplace",
   "Held in Trust & System": "Hawak sa Tiwala at Sistema",
-  "Credits held in trust, released, or disputed": "Mga credit na hawak sa tiwala, inilabas, o pinagtatalunan",
   "Held in trust and system notifications": "Mga notification ng hawak sa tiwala at sistema",
   "Event reminders": "Mga paalala sa kaganapan",
   "Before an event you are going to, or interested in, starts": "Bago magsimula ang isang kaganapang pupuntahan mo, o interesado ka",
@@ -4799,15 +4779,6 @@
   "Price": "Presyo",
   "FREE": "LIBRE",
   "Not sure what to charge? View the Community Pricing Guide": "Hindi sigurado kung magkano ang sisingilin? Tingnan ang Gabay sa Presyo ng Komunidad",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% na bayad: Makakatanggap ka ng {amount} munggo.",
-    "other": "1.5% na bayad: Makakatanggap ka ng {amount} munggo."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% na bayad: Makakatanggap ang tagatupad ng {amount} munggo.",
-    "other": "1.5% na bayad: Makakatanggap ang tagatupad ng {amount} munggo."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Ang 1.5% na bayad sa transaksyon ay nagpopondo sa mga proyekto at solvency ng komunidad.",
   "Learn more ⓘ": "Matuto pa ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Nauulit — panatilihing aktibo ang listing para sa mga tuloy-tuloy na booking",
   "💸 Cash also needed — for fuel or materials": "💸 Kailangan din ng cash — para sa gasolina o materyales",
@@ -5427,7 +5398,6 @@
   "No thanks": "Hindi na muna",
   "No tools here yet. They come with updates of the app.": "Wala pang mga tool dito. Darating ang mga ito kasama ng mga update ng app.",
   "Nothing is held until the lender says yes.": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram. Pagkatapos, mapupunta ang bayad sa pansamantalang Trust Wallet, at kapag naibalik na ito, matatanggap ito ng nagpapahiram bawas ang 1.5% bayad sa transaksyon {owned} para pondohan ang Commons Pool.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "Naka-off ang mga notification para sa BeanPool sa teleponong ito, kaya hindi maipapakita ang mga paalala.",
   "Open {tool}": "Buksan ang {tool}",
   "Options for {tool}": "Mga opsyon para sa {tool}",
@@ -5453,30 +5423,6 @@
   "Update": "I-update",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "I-update ang BeanPool para magamit ito. Ipinapakita ang iyong bersyon sa ibaba ng Mga Setting.",
   "You have an unfinished post on the map. Going on replaces it.": "Mayroon kang hindi natapos na post sa mapa. Ang pagpapatuloy ay magpapalit dito.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "Naglaan ka ng {credits} kredito ({n} araw) sa Trust Wallet para sa alok na ito.",
-    "other": "Naglaan ka ng {credits} kredito ({n} araw) sa Trust Wallet para sa alok na ito."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "Naglaan ka ng {credits} kredito ({n} buwan) sa Trust Wallet para sa alok na ito.",
-    "other": "Naglaan ka ng {credits} kredito ({n} buwan) sa Trust Wallet para sa alok na ito."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "Naglaan ka ng {credits} kredito ({n} linggo) sa Trust Wallet para sa alok na ito.",
-    "other": "Naglaan ka ng {credits} kredito ({n} linggo) sa Trust Wallet para sa alok na ito."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Humiling kang kumita ng {credits} kredito ({n} araw) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito.",
-    "other": "Humiling kang kumita ng {credits} kredito ({n} araw) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Humiling kang kumita ng {credits} kredito ({n} buwan) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito.",
-    "other": "Humiling kang kumita ng {credits} kredito ({n} buwan) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Humiling kang kumita ng {credits} kredito ({n} linggo) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito.",
-    "other": "Humiling kang kumita ng {credits} kredito ({n} linggo) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito."
-  },
   "Your community asks for a profile photo before you post.": "Humihiling ang iyong komunidad ng larawan sa profile bago ka mag-post.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "Hindi pa makapagtago ng kopya ang server ng iyong komunidad, kaya sa ngayon ay nananatili lang ito sa teleponong ito.",
   "for {n} day|for {n} days": {
@@ -5707,11 +5653,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "Ang pahayag ng layunin ang batayan ng komunidad para suriin ang proyekto o negosyo.",
   "Newest from elsewhere": "Pinakabago mula sa ibang lugar",
   "{amount} · held in trust": "{amount} · nasa escrow",
-  "Cancel Hold": "Kanselahin ang Escrow",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Sigurado ka bang gusto mong kanselahin ang escrow na ito? Ibabalik ang mga kredito.",
-  "The hold has been cancelled and the Beans refunded.": "Nakansela na ang escrow at naibalik ang mga kredito.",
-  "Could not cancel the hold.": "Hindi makansela ang escrow.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Kanselahin ang deal na ito? Ibabalik ang escrow.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "Bigo sa pag-purge ng account mula sa server. Maaaring kailanganing kumpletuhin o kanselahin muna ang mga aktibong escrow trade.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "Kapag hindi mapagkasunduan ang isang kalakalan, nagbibigay ang mga tagapangasiwa ng komunidad ng malinaw na arbitrasyon sa pagtatalo para sa mga escrow na nakatengga nang mahigit 7 araw.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**I-release sa Nagbebenta:** Ibinibigay ang naka-escrow na kredito sa nagbebenta (kasama ang karaniwang singil ng komunidad).",
@@ -5866,7 +5807,6 @@
   "Add {tool} to Your tools": "Idagdag ang {tool} sa Iyong mga tool",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Pagkatapos nito, wala nang kopyang alam ng teleponong ito na makapagbabalik ng iyong account. Ang iyong 12 salita lamang ang makakagawa nito, kaya isulat muna ang mga ito.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Pagkatapos nito, wala nang kopyang alam ng teleponong ito na makapagbabalik ng iyong account. Kung wala kang nakasulat na 12 salita, mawawala ang iyong account kapag nawala ang teleponong ito: ang magagawa lang ng isang admin ay ilipat ang iyong Munggo at pangalan sa bagong key.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Mga alerto para sa mga kaganapan sa tiwala (na-lock, na-release, o nakansela ang mga credit)",
   "All crops": "Lahat ng pananim",
   "All deals": "Lahat ng deal",
   "All deals, in the Market": "Lahat ng deal, sa Merkado",
@@ -7234,10 +7174,6 @@
   "A code to sign a computer in": "Isang code para i-sign in ang computer",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Ang code na iyon ay nagsa-sign in ng computer sa Mga Setting ng komunidad mo. Para sa mga may-ari, admin, at moderator: buksan ang Mga Setting → Pamahalaan ang komunidad na ito mula sa isang computer (I-moderate, para sa moderator) at i-scan ito roon.",
   "Open Manage from a computer": "Buksan ang Pamahalaan mula sa computer",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% bayad: Tatanggap ang tumulong ng {amount} munggo.",
-    "other": "1.5% bayad: Tatanggap ang tumulong ng {amount} munggo."
-  },
   "{n} partner|{n} partners": {
     "one": "{n} kasama",
     "other": "{n} kasama"
@@ -7499,22 +7435,6 @@
     "one": "{n} kilo",
     "other": "{n} kilo"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "Naglaan ka ng {credits} kredito ({n} taon) sa Trust Wallet para sa alok na ito.",
-    "other": "Naglaan ka ng {credits} kredito ({n} taon) sa Trust Wallet para sa alok na ito."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "Naglaan ka ng {credits} kredito ({n} kilo) sa Trust Wallet para sa alok na ito.",
-    "other": "Naglaan ka ng {credits} kredito ({n} kilo) sa Trust Wallet para sa alok na ito."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Humiling kang kumita ng {credits} kredito ({n} taon) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito.",
-    "other": "Humiling kang kumita ng {credits} kredito ({n} taon) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Humiling kang kumita ng {credits} kredito ({n} kilo) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito.",
-    "other": "Humiling kang kumita ng {credits} kredito ({n} kilo) ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "KUMPIRMAHIN ANG MGA AKTUAL NA TAON NG TRABAHO",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "KUMPIRMAHIN ANG AKTUAL NA TIMBANG (KILO)",
   "TRUST COMMITMENT (UNITS)": "KOMITMENT SA TIWALA (MGA YUNIT)",
@@ -7573,5 +7493,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Hindi sumagot ang server ng komunidad mo, kaya maaaring natuloy ang bayad na ito. Tingnan ang Talaan mo bago magbayad muli.",
   "Couldn't load more posts.": "Hindi ma-load ang iba pang mga post.",
   "Phone or email": "Telepono o email",
-  "🔍 Search": "🔍 Maghanap"
+  "🔍 Search": "🔍 Maghanap",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Itaas o ibaba ang huling oras kung nagbago ang saklaw. Doon kinukuwenta ang munggong ire-release."
 }

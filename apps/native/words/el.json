@@ -845,7 +845,6 @@
   "Delete": "Διαγραφή",
   "Failed to delete post": "Αποτυχία διαγραφής ανάρτησης",
   "Approved": "Εγκρίθηκε",
-  "Funds locked in trust successfully.": "Τα κεφάλαια κλειδώθηκαν με ασφάλεια στο καταπίστευμα.",
   "The chat could not be opened.": "Δεν ήταν δυνατό το άνοιγμα της συνομιλίας.",
   "Offer declined": "Η προσφορά απορρίφθηκε",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Το μήνυμά σας δεν στάλθηκε. Βρίσκεται στη συνομιλία, έτοιμο για εκ νέου αποστολή.",
@@ -879,25 +878,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "ΕΠΙΒΕΒΑΙΩΣΗ ΠΡΑΓΜΑΤΙΚΩΝ ΜΟΝΑΔΩΝ ΕΡΓΑΣΙΑΣ",
   "Actual time worked": "Πραγματικός χρόνος εργασίας",
   "e.g. {amount}": "π.χ. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Προσαρμόστε τον τελικό χρόνο αν άλλαξε το αντικείμενο. Οι τελικές πιστώσεις που θα αποδεσμευτούν θα υπολογιστούν αυτόματα.",
   "Loading": "Φόρτωση",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Οι λεπτομέρειες της συναλλαγής καταπιστεύματος φορτώνονται ακόμα. Περιμένετε λίγο και δοκιμάστε ξανά.",
   "Processing...": "Επεξεργασία...",
   "Release Beans": "Αποδέσμευση φασολιών",
   "✅ Release Beans": "✅ Αποδέσμευση φασολιών",
   "⏳ Pending Release by {name}": "⏳ Εκκρεμεί αποδέσμευση από {name}",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Είστε ο Δικαιούχος. Εκπληρώστε τους όρους ακριβώς όπως συμφωνήθηκαν και ζητήστε από τον Πληρωτή να αποδεσμεύσει τις πιστώσεις σας. Θα λάβετε το καθαρό ποσό μείον τέλος συναλλαγής 1.5% {owned} (παρακρατείται για την εξισορρόπηση του κοινού ταμείου).",
   "(100% community owned)": "(100% ιδιοκτησία της κοινότητας)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Σημείωση: Εάν αυτή η ανάρτηση παραμένει ορατή εδώ, δεν έχετε λάβει ακόμη τις πιστώσεις σας.",
   "💬 Message {name}": "💬 Μήνυμα σε {name}",
   "Cancels the transaction and returns the post to the market": "Ακυρώνει τη συναλλαγή και επιστρέφει την ανάρτηση στην αγορά",
-  "Cancel Transaction": "Ακύρωση συναλλαγής",
-  "Return post to the market?": "Επιστροφή ανάρτησης στην αγορά;",
   "No": "Όχι",
-  "Yes, Cancel": "Ναι, ακύρωση",
   "Already Updated": "Έχει ήδη ενημερωθεί",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Αυτή η συναλλαγή έχει ήδη ακυρωθεί ή ολοκληρωθεί σε άλλη συσκευή. Η ροή σας θα ανανεωθεί αυτόματα.",
-  "❌ Cancel Trust Hold": "❌ Ακύρωση δέσμευσης καταπιστεύματος",
   "✅ Deal Completed": "✅ Η συμφωνία ολοκληρώθηκε",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Αυτή η συμφωνία ολοκληρώθηκε επιτυχώς και οι πιστώσεις καταχωρήθηκαν στο Καθολικό.",
   "✏️ Edit Post": "✏️ Επεξεργασία ανάρτησης",
@@ -922,20 +914,12 @@
   "Activating…": "Ενεργοποίηση…",
   "▶️ Activate Offer": "▶️ Ενεργοποίηση Προσφοράς",
   "Deal Established": "Η συμφωνία καθορίστηκε",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Δεσμεύσατε {credits} πιστώσεις ({hours} ώρες) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Δεσμεύσατε {credits} πιστώσεις σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Ζητήσατε να λάβετε {credits} πιστώσεις ({hours} ώρες) (καθαρά {net} μετά από τέλος 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Ζητήσατε να λάβετε {credits} πιστώσεις (καθαρά {net} μετά από τέλος 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης.",
   "Withdrawing...": "Απόσυρση...",
   "Withdraw Request": "Απόσυρση αιτήματος",
   "Accept this Offer?": "Αποδοχή αυτής της Προσφοράς;",
-  "🔒 Trust Wallet Protocol": "🔒 Πρωτόκολλο πορτοφολιού καταπιστεύματος",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Συνεχίζοντας, δεσμεύετε {credits} πιστώσεις σε προσωρινό πορτοφόλι καταπιστεύματος. Με την ολοκλήρωση, ο πάροχος λαμβάνει τις πιστώσεις καθαρές μείον 1.5% {owned} για το κοινό ταμείο.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Συνεχίζοντας, δεσμεύετε τις εξουσιοδοτημένες πιστώσεις σας σε προσωρινό πορτοφόλι καταπιστεύματος. Με την ολοκλήρωση, ο πάροχος λαμβάνει τις πιστώσεις καθαρές μείον 1.5% {owned} για το κοινό ταμείο.",
   "TRUST COMMITMENT (HOURS)": "ΔΕΣΜΕΥΣΗ ΚΑΤΑΠΙΣΤΕΥΜΑΤΟΣ (ΩΡΕΣ)",
   "Trust commitment in hours": "Δέσμευση καταπιστεύματος σε ώρες",
   "Hours": "Ώρες",
-  "Credits will be required upon approval.": "Θα απαιτηθούν πιστώσεις κατά την έγκριση.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Αυτή η ανάρτηση έγινε ήδη αποδεκτή ή τροποποιήθηκε αλλού. Ανανέωση οθόνης...",
   "Confirm": "Επιβεβαίωση",
   "Finish your profile first": "Ολοκληρώστε πρώτα το προφίλ σας",
@@ -954,7 +938,6 @@
   "Offered to fulfill": "Προσφέρθηκε να εκπληρώσει",
   "💬 Message": "💬 Μήνυμα",
   "Deny": "Άρνηση",
-  "Approve & Commit": "Έγκριση & Δέσμευση",
   "★ Edit rating for {name}": "★ Επεξεργασία αξιολόγησης για {name}",
   "★ Rate {name}": "★ Αξιολόγηση {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1387,7 +1370,6 @@
     "one": "Αποδέσμευση {n} φασολιού στον πάροχο; Αυτή η ενέργεια είναι οριστική.",
     "other": "Αποδέσμευση {n} φασολιών στον πάροχο; Αυτή η ενέργεια είναι οριστική."
   },
-  "Cancel Deal": "Ακύρωση συμφωνίας",
   "Could not cancel.": "Δεν ήταν δυνατή η ακύρωση.",
   "{title}: {text}": "{title}: {text}",
   "View Post": "Προβολή ανάρτησης",
@@ -1615,7 +1597,6 @@
   "Beans held in trust.": "Φασόλια σε καταπίστευμα.",
   "Payment of Beans released to you.": "Η πληρωμή φασολιών αποδεσμεύτηκε σε εσάς.",
   "Payment of Beans released to the provider.": "Η πληρωμή φασολιών αποδεσμεύτηκε στον πάροχο.",
-  "Trust hold cancelled and funds refunded.": "Η δέσμευση καταπιστεύματος ακυρώθηκε και τα κεφάλαια επιστράφηκαν.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Αυτό το μήνυμα δεν ήταν δυνατό να επαληθευτεί, επομένως δεν εμφανίζεται.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Αυτό το μήνυμα δεν ήταν κρυπτογραφημένο, οπότε το BeanPool δεν μπορεί να επιβεβαιώσει ποιος το έγραψε. Δεν εμφανίζεται.",
   "Shown out of the order it was written in.": "Εμφανίζεται εκτός της σειράς με την οποία γράφτηκε.",
@@ -1968,7 +1949,6 @@
   "Requests, approvals & rejections": "Αιτήματα, εγκρίσεις & απορρίψεις",
   "Marketplace activity notifications": "Ειδοποιήσεις δραστηριότητας αγοράς",
   "Held in Trust & System": "Υπό μεσεγγύηση & Σύστημα",
-  "Credits held in trust, released, or disputed": "Πιστώσεις υπό μεσεγγύηση, αποδεσμευμένες ή υπό αμφισβήτηση",
   "Held in trust and system notifications": "Ειδοποιήσεις μεσεγγύησης και συστήματος",
   "Event reminders": "Υπενθυμίσεις εκδηλώσεων",
   "Before an event you are going to, or interested in, starts": "Πριν ξεκινήσει μια εκδήλωση στην οποία συμμετέχεις ή ενδιαφέρεσαι",
@@ -4799,15 +4779,6 @@
   "Price": "Τιμή",
   "FREE": "ΔΩΡΕΑΝ",
   "Not sure what to charge? View the Community Pricing Guide": "Δεν είσαι σίγουρος για την τιμή; Δες τον Οδηγό τιμών κοινότητας",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Τέλος 1,5%: Θα λάβεις {amount} φασόλι.",
-    "other": "Τέλος 1,5%: Θα λάβεις {amount} φασόλια."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Τέλος 1,5%: Ο ανάδοχος λαμβάνει {amount} φασόλι.",
-    "other": "Τέλος 1,5%: Ο ανάδοχος λαμβάνει {amount} φασόλια."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Το τέλος συναλλαγής 1,5% χρηματοδοτεί κοινοτικά έργα και φερεγγυότητα.",
   "Learn more ⓘ": "Μάθετε περισσότερα ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Επαναλαμβανόμενη — διατήρηση αγγελίας ενεργής για συνεχείς κρατήσεις",
   "💸 Cash also needed — for fuel or materials": "💸 Απαιτούνται και μετρητά — για καύσιμα ή υλικά",
@@ -5427,7 +5398,6 @@
   "No thanks": "Όχι, ευχαριστώ",
   "No tools here yet. They come with updates of the app.": "Δεν υπάρχουν εργαλεία εδώ ακόμα. Έρχονται με ενημερώσεις της εφαρμογής.",
   "Nothing is held until the lender says yes.": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Στη συνέχεια, η χρέωση μπαίνει σε ένα προσωρινό πορτοφόλι καταπιστεύματος και μόλις επιστραφεί, ο δανειστής τη λαμβάνει καθαρή μετά από τέλος συναλλαγής 1.5% {owned} για τη χρηματοδότηση του Κοινού Ταμείου.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "Οι ειδοποιήσεις είναι απενεργοποιημένες για το BeanPool σε αυτό το τηλέφωνο, επομένως οι υπενθυμίσεις δεν μπορούν να εμφανιστούν.",
   "Open {tool}": "Άνοιγμα {tool}",
   "Options for {tool}": "Επιλογές για: {tool}",
@@ -5453,30 +5423,6 @@
   "Update": "Ενημέρωση",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "Ενημέρωσε το BeanPool για να το χρησιμοποιήσεις. Η έκδοσή σου εμφανίζεται στο κάτω μέρος των Ρυθμίσεων.",
   "You have an unfinished post on the map. Going on replaces it.": "Έχεις μια ημιτελή δημοσίευση στον χάρτη. Αν συνεχίσεις, θα αντικατασταθεί.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "Δεσμεύσατε {credits} πιστώσεις ({n} ημέρα) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά.",
-    "other": "Δεσμεύσατε {credits} πιστώσεις ({n} ημέρες) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "Δεσμεύσατε {credits} πιστώσεις ({n} μήνα) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά.",
-    "other": "Δεσμεύσατε {credits} πιστώσεις ({n} μήνες) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "Δεσμεύσατε {credits} πιστώσεις ({n} εβδομάδα) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά.",
-    "other": "Δεσμεύσατε {credits} πιστώσεις ({n} εβδομάδες) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} ημέρα) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης.",
-    "other": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} ημέρες) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} μήνα) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης.",
-    "other": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} μήνες) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} εβδομάδα) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης.",
-    "other": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} εβδομάδες) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης."
-  },
   "Your community asks for a profile photo before you post.": "Η κοινότητά σου ζητά φωτογραφία προφίλ πριν δημοσιεύσεις.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "Ο διακομιστής της κοινότητάς σου δεν μπορεί να κρατήσει αντίγραφο ακόμα, οπότε προς το παρόν μένει μόνο σε αυτό το τηλέφωνο.",
   "for {n} day|for {n} days": {
@@ -5707,11 +5653,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "Η δήλωση σκοπού είναι το κριτήριο με το οποίο η κοινότητα αξιολογεί το έργο ή το εγχείρημα.",
   "Newest from elsewhere": "Τα πιο πρόσφατα από αλλού",
   "{amount} · held in trust": "{amount} · σε καταπίστευμα",
-  "Cancel Hold": "Ακύρωση καταπιστεύματος",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Είστε βέβαιοι ότι θέλετε να ακυρώσετε αυτό το καταπίστευμα; Οι πιστώσεις θα επιστραφούν.",
-  "The hold has been cancelled and the Beans refunded.": "Το καταπίστευμα ακυρώθηκε και οι πιστώσεις επιστράφηκαν.",
-  "Could not cancel the hold.": "Δεν ήταν δυνατή η ακύρωση του καταπιστεύματος.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Ακύρωση αυτής της συμφωνίας; Το καταπίστευμα θα επιστραφεί.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "Αποτυχία οριστικής εκκαθάρισης του λογαριασμού από τον διακομιστή. Ενεργές συναλλαγές μεσεγγύησης ίσως χρειαστεί να ολοκληρωθούν ή να ακυρωθούν πρώτα.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "Όταν δεν υπάρχει συμφωνία σε μια συναλλαγή, οι διαχειριστές της κοινότητας παρέχουν διαφανή διαιτησία για καταπιστεύματα που έχουν κολλήσει πάνω από 7 ημέρες.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**Αποδέσμευση στον πωλητή:** Αποδίδει τις δεσμευμένες πιστώσεις στον πωλητή (με το τυπικό τέλος κοινότητας).",
@@ -5866,7 +5807,6 @@
   "Add {tool} to Your tools": "Προσθήκη του {tool} στα εργαλεία σου",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Μετά από αυτό, κανένα αντίγραφο που γνωρίζει αυτό το τηλέφωνο δεν μπορεί να επαναφέρει τον λογαριασμό σου. Μόνο οι 12 λέξεις σου μπορούν, γι' αυτό κατάγραψέ τες πρώτα.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Μετά από αυτό, κανένα αντίγραφο που γνωρίζει αυτό το τηλέφωνο δεν μπορεί να επαναφέρει τον λογαριασμό σου. Αν δεν έχεις καταγράψει τις 12 λέξεις σου, η απώλεια αυτού του τηλεφώνου σημαίνει απώλεια του λογαριασμού σου: ένας διαχειριστής μπορεί μόνο να μεταφέρει τα φασόλια και το όνομά σου σε νέο κλειδί.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Ειδοποιήσεις για γεγονότα καταπιστεύματος (πιστώσεις κλειδωμένες, απελευθερωμένες, ακυρωμένες)",
   "All crops": "Όλες οι καλλιέργειες",
   "All deals": "Όλες οι συμφωνίες",
   "All deals, in the Market": "Όλες οι συμφωνίες, στην Αγορά",
@@ -7234,10 +7174,6 @@
   "A code to sign a computer in": "Κωδικός για σύνδεση υπολογιστή",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Αυτός ο κωδικός συνδέει έναν υπολογιστή στις Ρυθμίσεις της κοινότητάς σου. Για ιδιοκτήτες, διαχειριστές και συντονιστές: άνοιξε Ρυθμίσεις → Διαχείριση αυτής της κοινότητας από υπολογιστή (Συντονισμός, για συντονιστή) και σάρωσέ τον εκεί.",
   "Open Manage from a computer": "Άνοιγμα «Διαχείριση από υπολογιστή»",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Τέλος 1,5%: Ο βοηθός λαμβάνει {amount} φασόλι.",
-    "other": "Τέλος 1,5%: Ο βοηθός λαμβάνει {amount} φασόλια."
-  },
   "{n} partner|{n} partners": {
     "one": "{n} συνεργάτης",
     "other": "{n} συνεργάτες"
@@ -7499,22 +7435,6 @@
     "one": "{n} κιλό",
     "other": "{n} κιλά"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "Δεσμεύσατε {credits} πιστώσεις ({n} έτος) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά.",
-    "other": "Δεσμεύσατε {credits} πιστώσεις ({n} έτη) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "Δεσμεύσατε {credits} πιστώσεις ({n} κιλό) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά.",
-    "other": "Δεσμεύσατε {credits} πιστώσεις ({n} κιλά) σε πορτοφόλι καταπιστεύματος για αυτή την προσφορά."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} έτος) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης.",
-    "other": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} έτη) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} κιλό) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης.",
-    "other": "Ζητήσατε να λάβετε {credits} πιστώσεις ({n} κιλά) (καθαρά {net} μετά από τέλος συναλλαγής 1.5%) {owned} για την εκπλήρωση αυτής της ζήτησης."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "ΕΠΙΒΕΒΑΙΩΣΗ ΠΡΑΓΜΑΤΙΚΩΝ ΕΤΩΝ ΕΡΓΑΣΙΑΣ",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "ΕΠΙΒΕΒΑΙΩΣΗ ΠΡΑΓΜΑΤΙΚΟΥ ΒΑΡΟΥΣ (ΚΙΛΑ)",
   "TRUST COMMITMENT (UNITS)": "ΔΕΣΜΕΥΣΗ ΚΑΤΑΠΙΣΤΕΥΜΑΤΟΣ (ΜΟΝΑΔΕΣ)",
@@ -7573,5 +7493,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Ο διακομιστής της κοινότητάς σου δεν απάντησε, οπότε αυτή η πληρωμή μπορεί να έχει προχωρήσει. Έλεγξε το Καθολικό σου πριν πληρώσεις ξανά.",
   "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων.",
   "Phone or email": "Τηλέφωνο ή email",
-  "🔍 Search": "🔍 Αναζήτηση"
+  "🔍 Search": "🔍 Αναζήτηση",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Αυξήστε ή μειώστε τον τελικό χρόνο αν άλλαξε το αντικείμενο. Από αυτόν υπολογίζονται τα φασόλια που αποδεσμεύονται."
 }

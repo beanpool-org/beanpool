@@ -123,7 +123,7 @@ describe('finding 1: a free weekly or monthly listing is taken up as the one-off
         render(<MarketplacePage identity={identity} isMember={true} openPostId="need-minding" onPostOpened={() => {}} transactions={[request]} onRefreshTransactions={vi.fn()} />);
         await screen.findByRole('heading', { name: /Dog minding/ });
         await settle();
-        fireEvent.click(await screen.findByText('Approve & Hold in Trust'));
+        fireEvent.click(await screen.findByText('Approve and hold in trust'));
         await waitFor(() => expect(approve).toHaveBeenCalledWith('tx-req', ME));
         expect(screen.queryByTestId('standing-take-up')).toBeNull();
     });

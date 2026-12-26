@@ -26,7 +26,7 @@ import { CLIENT_POST_TYPES, EVENT_WINDOWS, eventsFeedFilter, formatDistance, hos
 import { CategoryPickerModal } from '../components/CategoryPickerModal';
 import { MyDealsModal, type DealsTab } from '../components/MyDealsModal';
 import { BILL_DOOR } from '../lib/bill-door';
-import { actualWorkedLabel, estimatedLabel, estimateLength, priceUnitSuffix, requestQuantityWords } from '../lib/price-unit-words';
+import { actualWorkedLabel, estimatedLabel, priceUnitSuffix, requestQuantityWords } from '../lib/price-unit-words';
 import { StandingPanel, StandingTakeUp, type StandingChoice, type StandingLowerStep } from '../components/StandingDeal';
 import { LocalCommunityAction, LocalCommunityLine } from '../components/LocalCommunityMark';
 import { MarketCircleLine } from '../components/MarketCircleLine';
@@ -39,6 +39,8 @@ import {
     tagIndex, freshBanner, recordFreshBannerDismissal, PINS_MAX, pinLive, upperCase,
     MARKET_SEEN_KEY, NEW_SINCE_LINE, newestListed, newSinceIndex, parseSeenListed, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel,
     standingFieldsFor, standingUnitForListing, weightTakeUpLine,
+    DEAL_WORDS, askedToEarnLine, cancelDealQuestion, heldWhenConfirmLine, heldWhenYesLine, helperGetsLine, helperWaitingLine,
+    loanAskLine, marketFeeLine, payNowLine, payOnYesLine, youGetLine,
 } from '@beanpool/core';
 import type { ComposerDraft } from '../tools/builder';
 import { TagPicker } from '../components/TagPicker';
@@ -1966,7 +1968,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             }
         };
         const cancelRow = async (m: DealMoves<MarketplaceTransaction>) => {
-            if (!identity || !confirm(t('Cancel this transaction and return the post to the market?'))) return;
+            const buyer = m.tx.buyerPublicKey === me ? { you: true as const } : { name: m.tx.buyerCallsign };
+            if (!identity || !confirm(cancelDealQuestion(m.tx.amount_c, buyer))) return;
             setAccepting(true);
             try {
                 await cancelMarketplaceTransaction(m.tx.id, me);
@@ -2194,7 +2197,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             disabled={accepting}
                             className="w-full py-2 rounded-lg border border-red-300 text-red-600 dark:text-red-300 font-bold text-sm hover:bg-red-50 dark:hover:bg-red-950/30"
                         >
-                            {t('❌ Cancel Hold')}
+                            {t(DEAL_WORDS.cancel)}
                         </button>
                     )}
                     {!!otherKey && otherKey !== me && (
@@ -2549,10 +2552,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                      {t('⏳ Pending Release by {name}', { name: targetPeerCallsign })}
                                  </p>
                                  <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
-                                     <Sentence
-                                         text={t('You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).')}
-                                         parts={{ owned: <span className="text-emerald-600 dark:text-emerald-500 font-bold">{t('(100% community owned)')}</span> }}
-                                     />
+                                     {helperWaitingLine(activeTx?.amount_c ?? selectedPost.price_c, targetPeerCallsign)}
                                  </p>
                              </>
                          )}
@@ -2561,7 +2561,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                              onClick={async () => {
                                  const txToCancel = activeTx?.id || selectedPost.pendingTransactionId;
                                  if (!identity || !txToCancel) return;
-                                 if (!confirm(t('Cancel this transaction and return the post to the market?'))) return;
+                                 const buyer = activeTx?.buyerPublicKey === me ? { you: true as const } : { name: activeTx?.buyerCallsign };
+                                 if (!confirm(cancelDealQuestion(activeTx?.amount_c, buyer))) return;
                                  setAccepting(true);
                                  try {
                                      await cancelMarketplaceTransaction(txToCancel, identity.publicKey);
@@ -2580,7 +2581,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                  accepting ? 'border-red-200 text-red-300 cursor-not-allowed' : 'border-red-300 text-red-500 hover:bg-red-50 dark:hover:bg-red-950/30 dark:hover:text-red-300'
                              }`}
                          >
-                             {t('❌ Cancel Hold')}
+                             {t(DEAL_WORDS.cancel)}
                          </button>
                          <button
                              type="button"
@@ -2696,7 +2697,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             disabled={accepting}
                                             className="flex-1 py-1.5 rounded-md bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold text-xs shadow-sm transition-colors"
                                         >
-                                            {t('Approve & Hold in Trust')}
+                                            {t(DEAL_WORDS.approve)}
                                         </button>
                                     </div>
                                     {approvingStanding === req.id && standingUnit && (
@@ -2759,10 +2760,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             card says it, and again on the Payee's line once the deal is agreed (cold start N4). */}
                                         {!isLoan && myRequest.amount_c > 0 && (
                                             <p className="text-xs text-nature-600 dark:text-nature-400 mb-4">
-                                                <Sentence
-                                                    text={t('You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits: formatHundredths(myRequest.amount_c), net: formatHundredths(myRequest.amount_c - feeOf(myRequest.amount_c)) })}
-                                                    parts={{ owned: <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('(100% community owned)')}</span> }}
-                                                />
+                                                {selectedPost.type === 'offer'
+                                                    ? payOnYesLine(myRequest.amount_c, selectedPost.authorCallsign)
+                                                    : askedToEarnLine(myRequest.amount_c)}
                                             </p>
                                         )}
                                         <button
@@ -2838,9 +2838,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             onChange={(e) => setAcceptHours(e.target.value)}
                                             className="w-full bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-lg px-3 py-2 text-nature-900 dark:text-white font-mono text-center focus:ring-2 focus:ring-amber-400 focus:outline-none"
                                         />
-                                        <p className="text-[10px] text-nature-500 mt-1 text-center">
-                                            {t('Credits will be reserved based on this estimate.')}
-                                        </p>
+                                        {/* A Need's author pays, on their yes. On an Offer the box below says it. */}
+                                        {selectedPost.type === 'need' && selectedPost.price_c !== 0 && (
+                                            <p className="text-[10px] text-nature-500 mt-1 text-center">
+                                                {heldWhenYesLine(selectedPost.authorCallsign)}
+                                            </p>
+                                        )}
                                         {/* Per kilo: the kilos and what they come to, as the node will hold it (core weightTakeUpLine), as on the phone. */}
                                         {selectedPost.priceType === 'per_kg' && (() => {
                                             const line = weightTakeUpLine(selectedPost.price_c, acceptHoursRead);
@@ -2872,45 +2875,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             if (asksTime && !standingNeed && !(acceptHoursValue > 0)) return null;
                                             return needAnswerLine(tot, selectedPost.authorCallsign);
                                         }
-                                        if (!isLoan && tot === 0) return t('This is a free listing (0 B). No credits transferred.');
-
-                                        const duration = asksTime ? estimateLength(selectedPost.priceType, hrs) : null;
-                                        const owned = <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('(100% community owned)')}</span>;
-
-                                        if (isLoan) {
-                                            // No days yet: the fee is not known, so it is not named.
-                                            if (tot === 0) {
-                                                return (
-                                                    <span>
-                                                        <Sentence
-                                                            text={t('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.')}
-                                                            parts={{ owned }}
-                                                        />
-                                                    </span>
-                                                );
-                                            }
-                                            const net = tot - feeOf(tot);
-                                            return (
-                                                <span>
-                                                    <Sentence
-                                                        text={t('Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: formatHundredths(tot), net: formatHundredths(net) })}
-                                                        parts={{ owned }}
-                                                    />
-                                                </span>
-                                            );
-                                        }
-                                        // An Offer (a loan and a Need returned above).
-                                        const net = tot - feeOf(tot);
-                                        return (
-                                            <span>
-                                                <Sentence
-                                                    text={duration
-                                                        ? t('By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: formatHundredths(tot), duration, net: formatHundredths(net) })
-                                                        : t('By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: formatHundredths(tot), net: formatHundredths(net) })}
-                                                    parts={{ owned }}
-                                                />
-                                            </span>
-                                        );
+                                        // Free by its price, not by hours not yet typed (the figure is 0 until they are).
+                                        if (!isLoan && !selectedPost.price_c) return t(DEAL_WORDS.free);
+                                        if (isLoan) return loanAskLine(tot === 0 ? null : tot, selectedPost.authorCallsign);
+                                        // An Offer (a loan and a Need returned above): the deal is made at once on Confirm.
+                                        if (tot === 0) return heldWhenConfirmLine();
+                                        return payNowLine(tot, selectedPost.authorCallsign);
                                     })()}
                                 </div>
                                 )}
@@ -3610,13 +3580,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         const eachFee = editEach ? perItemFeeLine({ price: editCredits, count: editItemCount, lot: editItemLot }) : null;
                                         if (eachFee) return eachFee;
                                         const read = parseHundredths(editCredits);
-                                        if (read.ok && read.value > 0) {
-                                            const net = read.value - feeOf(read.value);
-                                            return editType === 'offer'
-                                                ? tn(net / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: formatHundredths(net) })
-                                                : tn(net / 100, '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.', { amount: formatHundredths(net) });
-                                        }
-                                        return t('1.5% transaction fee funds community projects & solvency.');
+                                        if (read.ok && read.value > 0) return editType === 'offer' ? youGetLine(read.value) : helperGetsLine(read.value);
+                                        return marketFeeLine();
                                     })()}
                                 </p>
                                 </>)}

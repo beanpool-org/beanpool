@@ -27,7 +27,7 @@ import {
     stepDownConfirmText, removeKeeperConfirmText, applicantBackingText, successionTallyText,
     successionDeadlineText, myChoice, successionHeading, successionExplainer, type KeeperChangeLite,
 } from '../utils/keeper-governance';
-import { canRemoveMessage, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours } from '@beanpool/core';
+import { canRemoveMessage, formatDate, formatHundredths, formatNumber, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseAmount, parseHundredths, amountRefusalWords, isAmbiguousAmount, ANY_DECIMALS, releaseAsksHours, heldForLine } from '@beanpool/core';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
 import { EnterpriseDecisions } from '../components/EnterpriseDecisions';
@@ -617,8 +617,9 @@ export default function TreasuryManageScreen() {
         if (!treasuryKey) return;
         setActionState({ id: txId, type: 'approve' });
         try {
+            const bid = pendingBids.find(b => b.id === txId);
             await treasuryApprove(treasuryKey, txId);
-            Alert.alert(t('Bid Approved ✅'), t('Funds locked in trust successfully.'));
+            Alert.alert(t('Bid Approved ✅'), bid ? heldForLine(bid.amount_c) : undefined);
             load();
         } catch (e: any) {
             Alert.alert(t('Approve Failed'), e.message ? signedRequestWords(e.message) : t('Could not approve bid.'));

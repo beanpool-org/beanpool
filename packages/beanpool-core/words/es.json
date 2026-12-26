@@ -805,7 +805,6 @@
   "Taken up by someone else for now.": "Otra persona lo ha tomado por ahora.",
   "You've had this before · done {date}": "Ya lo tuviste antes · terminado el {date}",
   "⭐ Review": "⭐ Reseña",
-  "Transferring {n} B to {name}": "Transfiriendo {n} B a {name}",
   "That deal is done.": "Ese trato ya terminó.",
   "That request was declined.": "Esa solicitud fue rechazada.",
   "That deal was cancelled.": "Ese trato se canceló.",
@@ -2440,10 +2439,6 @@
     "one": "{count} × {price} = {n} frijol",
     "other": "{count} × {price} = {n} frijoles"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} frijol pasa a custodia ahora. {name} recibe {net} cuando lo liberas (el 1.5% va a la comunidad).",
-    "other": "{n} frijoles pasan a custodia ahora. {name} recibe {net} cuando los liberas (el 1.5% va a la comunidad)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "Solo queda {n} ahora. Elige {n} o menos.",
     "other": "Solo quedan {n} ahora. Elige {n} o menos."
@@ -2505,14 +2500,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "De uno en uno, {count} suman {n} frijol. El precio por todos no puede ser mayor.",
     "other": "De uno en uno, {count} suman {n} frijoles. El precio por todos no puede ser mayor."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "El 1.5% va a la comunidad. Recibes {n} frijol por cada uno.",
-    "other": "El 1.5% va a la comunidad. Recibes {n} frijoles por cada uno."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "El 1.5% va a la comunidad. Recibes {n} frijol por cada uno, o {all} frijoles por todos.",
-    "other": "El 1.5% va a la comunidad. Recibes {n} frijoles por cada uno, o {all} frijoles por todos."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Indica cuántos tienes: un número entero de 1 a {max}.",
   "A price for all of them needs 2 or more.": "Un precio por todos necesita 2 o más.",
@@ -3088,7 +3075,6 @@
   "Beans held in trust.": "Frijoles retenidos en custodia.",
   "Payment of Beans released to the provider.": "Pago de frijoles liberado al proveedor.",
   "Payment of Beans released to you.": "Pago de frijoles liberado para ti.",
-  "Trust hold cancelled and funds refunded.": "Retención en custodia cancelada y fondos reembolsados.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} frijol retenido en custodia.",
     "other": "{n} frijoles retenidos en custodia."
@@ -3965,5 +3951,75 @@
     "one": "{n} intercambio",
     "other": "{n} intercambios"
   },
-  "{rate}%": "{rate}%"
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Los frijoles quedan en custodia cuando confirmas.",
+  "The Beans are held in trust when {name} says yes.": "Los frijoles quedan en custodia cuando {name} diga que sí.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "No se retiene nada hasta que {name} diga que sí. Entonces la tarifa queda en custodia hasta que la liberes, cuando lo hayas devuelto. La cuota de mercado del {rate} va a los Bienes comunes.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "No se retiene nada hasta que {name} diga que sí. Entonces {n} frijol queda en custodia. Cuando lo hayas devuelto, liberas el frijol y {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes.",
+    "other": "No se retiene nada hasta que {name} diga que sí. Entonces {n} frijoles quedan en custodia. Cuando lo hayas devuelto, liberas los frijoles y {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Haz lo acordado y pide a {name} que libere los frijoles. Tras la cuota de mercado del {rate} recibes {net}.",
+  "If this post still shows here, you have not had your Beans yet.": "Si esta publicación sigue aquí, todavía no has recibido tus frijoles.",
+  "Cancel this deal? It is free, so no Beans move.": "¿Cancelar este trato? Es gratis, así que no se mueve ningún frijol.",
+  "Deal cancelled. It was free, so no Beans moved.": "Trato cancelado. Era gratis, así que no se movió ningún frijol.",
+  "Cancel this deal? The Beans held in trust go back to you.": "¿Cancelar este trato? Los frijoles en custodia vuelven a ti.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "¿Cancelar este trato? Los frijoles en custodia vuelven a {name}.",
+  "Deal cancelled. The Beans went back to you.": "Trato cancelado. Los frijoles volvieron a ti.",
+  "Deal cancelled. The Beans went back to {name}.": "Trato cancelado. Los frijoles volvieron a {name}.",
+  "the buyer": "quien compra",
+  "the seller": "quien vende",
+  "🤝 Held in trust": "🤝 En custodia",
+  "This one is free. No Beans move.": "Esto es gratis. No se mueven frijoles.",
+  "When Beans are held in trust, released or sent back": "Cuando los frijoles quedan en custodia, se liberan o se devuelven",
+  "Beans held in trust, released or in dispute": "Frijoles en custodia, liberados o en disputa",
+  "The {rate} market fee goes to the Commons.": "La cuota de mercado del {rate} va a los Bienes comunes.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Pagas {n} frijol. Queda en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes.",
+    "other": "Pagas {n} frijoles. Quedan en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes."
+  },
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Cuando {name} diga que sí, {n} frijol tuyo queda en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes.",
+    "other": "Cuando {name} diga que sí, {n} frijoles tuyos quedan en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a los Bienes comunes."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} frijol en custodia",
+    "other": "🤝 {n} frijoles en custodia"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} frijol está en custodia por {units}.",
+    "other": "{n} frijoles están en custodia por {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} frijol está en custodia.",
+    "other": "{n} frijoles están en custodia."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Pediste {n} frijol. Tras la cuota de mercado del {rate} recibes {net}.",
+    "other": "Pediste {n} frijoles. Tras la cuota de mercado del {rate} recibes {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "Liberando {n} frijol para {name}",
+    "other": "Liberando {n} frijoles para {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Tras la cuota de mercado del {rate} recibes {n} frijol.",
+    "other": "Tras la cuota de mercado del {rate} recibes {n} frijoles."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Tras la cuota de mercado del {rate}, quien te ayuda recibe {n} frijol.",
+    "other": "Tras la cuota de mercado del {rate}, quien te ayuda recibe {n} frijoles."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "{n} frijol queda ahora en custodia. {name} recibe {net} cuando lo liberes. La cuota de mercado del {rate} va a los Bienes comunes.",
+    "other": "{n} frijoles quedan ahora en custodia. {name} recibe {net} cuando los liberes. La cuota de mercado del {rate} va a los Bienes comunes."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Tras la cuota de mercado del {rate} recibes {n} frijol por cada uno.",
+    "other": "Tras la cuota de mercado del {rate} recibes {n} frijoles por cada uno."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Tras la cuota de mercado del {rate} recibes {n} frijol por cada uno, o {all} frijoles por todos.",
+    "other": "Tras la cuota de mercado del {rate} recibes {n} frijoles por cada uno, o {all} frijoles por todos."
+  }
 }

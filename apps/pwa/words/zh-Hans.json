@@ -53,13 +53,6 @@
   "1 member. You're first. Invite someone.": "1 位成员。你是第一个。邀请一个人吧。",
   "1 of {waiting}": "{waiting} 条中的第 1 条",
   "1 week before": "1 周前",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "1.5% 费用：履行方将收到 {amount} 豆子。"
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "1.5% 费用：你将收到 {amount} 豆子。"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% 的交易费用于社区项目和偿付能力。",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% 社区所有：收取的全部费用均保留在资金池中，用于本地资助和偿付能力保障 — 绝不用于私人牟利。",
   "12 words checked {date}": "12 位助记词已于 {date} 验证",
   "1y": "1年",
@@ -93,7 +86,6 @@
   "A leader, a goal, an end date": "负责人、筹款目标、截止日期",
   "A look around the app": "浏览应用功能",
   "A member": "一位成员",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "一位邻居提出愿意帮忙。请批准以安全暂管豆子。",
   "A new post": "一篇新帖子",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "支持额度填 0 也有效：在不承诺信誉额度的情况下参与协助运营，同样可以成为协作者。",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "支持额度填 0 也有效：在不承诺信誉额度的情况下参与协助运营，同样可以成为管理者。",
@@ -229,7 +221,6 @@
   "Appearance": "外观",
   "Apply — {distance} radius": "应用 — {distance} 半径",
   "Approve": "批准",
-  "Approve & Hold in Trust": "批准并存入托管",
   "Approve Bid ({amount} 🫘)": "批准投标 ({amount} 🫘)",
   "Approve and hold in trust": "批准并暂管",
   "Approve and release": "确认并放款",
@@ -333,8 +324,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "浏览器可能会在不提醒的情况下清除网站数据 — Safari 会在闲置 7 天后执行清理。",
   "But **don't leave it too long** — your browser could clear this data without asking.": "但**不要拖得太久**——你的浏览器可能会在不询问的情况下清除这些数据。",
   "By continuing, you agree to our {terms} and {privacy}.": "继续即表示你同意我们的{terms}和{privacy}。",
-  "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "继续操作即表示你将 {total} B ({duration}) 存入托管钱包。交易达成时，提供方将收到 {net} B（已扣除 1.5% 交易费 {owned}，用于资助公共池）。",
-  "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "继续操作即表示你将 {total} B 存入托管钱包。交易达成时，提供方将收到 {net} B（已扣除 1.5% 交易费 {owned}，用于资助公共池）。",
   "CANCELLED\u0004deal status": "已取消",
   "CANCELLED\u0004event": "已取消",
   "COMMUNITY ADMIN": "社区管理员",
@@ -369,8 +358,6 @@
   "Cancel this date": "取消此日期",
   "Cancel this date: {date}": "取消此日期：{date}",
   "Cancel this event? Everyone will see it as cancelled.": "要取消此活动吗？所有人都会看到活动已取消。",
-  "Cancel this hold and refund the credits?": "要取消此托管并退还额度吗？",
-  "Cancel this transaction and return the post to the market?": "要取消此交易并将条目重新放回市集吗？",
   "Cancel {date} and make a one-off on another date?": "取消 {date} 并在另一日期举办单次活动？",
   "Cancel {date}? Everyone going that day is told.": "取消 {date}？当天参加的每个人都将收到通知。",
   "Cancel, and keep near {town}": "取消，并保持在 {town} 附近",
@@ -600,7 +587,6 @@
   "Credit Line": "授信额度",
   "Credits (🫘 Beans)": "信用额度（🫘 豆子）",
   "Credits transacted through community exchange": "通过社区互助交易所流转的信用额度",
-  "Credits will be reserved based on this estimate.": "将根据此估算冻结额度。",
   "Crystal": "水晶",
   "Current Commons Balance": "当前公共资金池余额",
   "Customer: {name}": "买家：{name}",
@@ -745,7 +731,6 @@
   "Failed to approve member": "未能批准成员",
   "Failed to approve offer. Check your balance.": "批准提供失败。请检查你的余额。",
   "Failed to block user. Please try again.": "屏蔽用户失败。请重试。",
-  "Failed to cancel hold.": "取消托管失败。",
   "Failed to cancel request": "取消请求失败",
   "Failed to cancel transaction": "取消交易失败",
   "Failed to cancel wind-up": "取消清算失败",
@@ -913,7 +898,6 @@
   "Hide this post from feed?": "从动态中隐藏此帖子？",
   "Hide {name}'s 12 words": "隐藏 {name} 的 12 个词",
   "History": "历史记录",
-  "Hold cancelled and credits refunded.": "托管已取消，额度已退还。",
   "Holiday Mode": "休假模式",
   "Home\u0004tab": "首页",
   "Home is full: remove a card to add one.": "首页卡片已满：请先移除一张卡片以添加新卡片。",
@@ -1305,8 +1289,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "你的手机还没有传来任何内容。此代码来自 {host}。如果你的手机提示它来自一个手机不使用的服务器，请在你自己社区的地址打开 BeanPool，或先在手机上加入 {host}，然后重新扫描。如果你的手机没有显示数字，请更新手机上的 BeanPool 应用，然后重新扫描。",
   "Nothing here yet. Be the first:": "这里还没有任何内容。成为第一个发布者：",
   "Nothing is held until the lender says yes.": "在出借方同意之前，不会暂扣任何费用。",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "在出借方同意之前，不会暂扣任何费用。同意后费用将存入临时信任钱包，归还物品后出借方将收到扣除 1.5% 交易费 {owned} 后的费用，用于资助公共池。",
-  "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "在出借方同意之前，不会暂扣任何费用。同意后 {total} B 将存入托管钱包，归还物品后出借方将收到 {net} B（扣除 1.5% 交易费 {owned}，用于资助公共池）。",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "目前双方互不相欠，因此这将新开豆子信用记账 — 在此连接设定的上限之内。",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "目前双方互不相欠，因此这将新开最高 {n} 颗豆子的信用记账 — 在此连接设定的上限之内。"
@@ -2207,7 +2189,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "这个邀请已被使用——每个邀请只能用一次。请让邀请你的人给你一个新的。",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "这个邀请已过期——邀请的有效期是 30 天。请让邀请你的人给你一个新的。",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "此邀请由普通成员发起，而目前该社区仅允许管理员邀请新人。请向管理员索取新邀请。",
-  "This is a free listing (0 B). No credits transferred.": "这是免费条目 (0 B)。无需转移额度。",
   "This is how neighbours will know you. You can change it any time.": "这是邻居认识你的称呼。你随时可以更改。",
   "This is the **only** way to recover your identity if you lose this device.": "如果你丢失了这台设备，这是恢复身份的**唯一**办法。",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "这里是全球社区，不是 {name}。请先在这里加入，再到“寻找你的社区”中查找 {name}。",
@@ -2532,7 +2513,6 @@
   "You already have an open decision (limit 1 open decision per author).": "你已有正在进行中的决策（每位发起人同时限 1 项）。",
   "You already have an open decision (limit 1 open per author).": "你已有一项正在进行的决策（每位发起人限 1 项）。",
   "You are already a member of this community.": "你已经是该社区的成员。",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "你是收款方。请严格按照约定履行条款，付款方将释放你的额度（你将收到扣除 1.5% 交易费 {owned} 后的净额）。",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "你是 {group} 的首席召集人。请先将首席职位转交给其他人，然后你才可以离开。",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "你是 {group} 的首席召集人。请先将其中一位观察员设为成员，然后再将首席召集人移交给他们。",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2932,7 +2912,6 @@
   "{n} credit|{n} credits": {
     "other": "{n} 点数"
   },
-  "{n} d\u0004a number of days": "{n} 天",
   "{n} day ago|{n} days ago": {
     "other": "{n} 天前"
   },
@@ -2954,7 +2933,6 @@
   "{n} hour|{n} hours": {
     "other": "{n} 小时"
   },
-  "{n} hr\u0004a number of hours": "{n} 小时",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "已对 {n} 种物品与服务制定基准价"
   },
@@ -2964,7 +2942,6 @@
   "{n} live offer|{n} live offers": {
     "other": "{n} 个进行中的提供"
   },
-  "{n} m\u0004a number of months": "{n} 个月",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "找到 {n} 位成员（显示前 {limit} 位：输入更多姓名内容以缩小范围）"
   },
@@ -3015,7 +2992,6 @@
   "{n} vote|{n} votes": {
     "other": "{n} 票"
   },
-  "{n} w\u0004a number of weeks": "{n} 周",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "other": "{n} 人等待加入"
   },
@@ -3152,7 +3128,6 @@
   "✨ Generate New Invite": "✨ 生成新邀请函",
   "✨ Highest level reached": "✨ 已达最高等级",
   "✨ Your Working Style": "✨ 你的工作风格",
-  "❌ Cancel Hold": "❌ 取消托管",
   "⬇️ Export mine": "⬇️ 导出我的记录",
   "⭐ Edit rating for {name} (as {role})": "⭐ 编辑对 {name}（作为{role}）的评分",
   "⭐ Rate {name} as {role}": "⭐ 对 {name}（作为{role}）进行评分",
@@ -3243,9 +3218,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 转账豆子（需要完成 1 笔交易）",
   "🔒 Send Beans (needs positive balance)": "🔒 转账豆子（需要余额为正）",
   "🔒 This community's listings are for its members": "🔒 此社区的信息仅供其成员查看",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "other": "🔒 信任托管：{n} 颗豆子"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 你只能转出当前持有的豆子 — 直接转账要求余额为正。",
   "🔔 Notification Preferences": "🔔 通知偏好设置",
   "🔥 Purge Account": "🔥 彻底清除注销账户",
@@ -4250,7 +4222,6 @@
   "Find a chat": "查找聊天",
   "No chats yet.": "还没有聊天。",
   "Couldn't load your chats. Try again.": "无法加载你的聊天。请重试。",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "你已申请通过满足此需求来赚取 {credits} 信用额度（扣除 1.5% 交易费后实收 {net}）{owned}。",
   "Copied": "已复制",
   "Copy\u0004button: copy a message": "复制",
   "Copy message": "复制消息",
@@ -4359,7 +4330,6 @@
   "Requests, approvals & rejections": "请求、批准与拒绝",
   "Marketplace activity notifications": "集市动态通知",
   "Held in Trust & System": "托管与系统",
-  "Credits held in trust, released, or disputed": "信用额度已托管、释放或产生争议",
   "Held in trust and system notifications": "托管与系统通知",
   "When someone asks to join your community": "有人申请加入你的社区时",
   "Control which push notifications wake up your device. Changes are saved automatically.": "控制哪些推送通知可以唤醒你的设备。更改将自动保存。",
@@ -4851,9 +4821,6 @@
   "Tap a photo to choose what its card shows.": "点按照片以选择卡片上展示的部分。",
   "/ Yr\u0004price per year": "/年",
   "/ kg\u0004price per kilo": "/公斤",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "1.5% 费用：协助方将收到 {amount} 豆子。"
-  },
   "👥 Your contacts": "👥 你的联系人",
   "👥 Import contacts": "👥 导入联系人",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -4936,8 +4903,6 @@
   "ACTUAL YEARS WORKED": "实际工作年数",
   "ACTUAL WEIGHT (KILOS)": "实际重量（公斤）",
   "ESTIMATED YEARS": "预计年数",
-  "{n} yr\u0004a number of years": "{n} 年",
-  "{n} kg\u0004a weight in kilos": "{n} 公斤",
   "Enter units worked for \"{title}\":": "输入“{title}”的工作单位数：",
   "Enter units worked for \"deal\":": "输入“交易”的工作单位数：",
   "Enter days worked for \"{title}\":": "输入“{title}”的工作天数：",
@@ -5018,5 +4983,7 @@
   "Monthly (/mo)": "按月 (/月)",
   "Yearly (/yr)": "按年 (/年)",
   "Per kilo (/kg)": "按公斤 (/公斤)",
-  "Couldn't load more posts.": "无法加载更多帖子。"
+  "Couldn't load more posts.": "无法加载更多帖子。",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "一位邻居愿意做这件事。批准后豆子将被托管。",
+  "Could not cancel.": "无法取消。"
 }

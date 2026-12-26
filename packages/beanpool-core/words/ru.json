@@ -866,7 +866,6 @@
   "Taken up by someone else for now.": "Сейчас это взял кто-то другой.",
   "You've had this before · done {date}": "У вас это уже было · завершено {date}",
   "⭐ Review": "⭐ Отзыв",
-  "Transferring {n} B to {name}": "Перевод {n} B для {name}",
   "That deal is done.": "Эта сделка завершена.",
   "That request was declined.": "Этот запрос отклонён.",
   "That deal was cancelled.": "Эта сделка отменена.",
@@ -2618,12 +2617,6 @@
     "many": "{count} × {price} = {n} бобов",
     "other": "{count} × {price} = {n} боба"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "Сейчас удержано в сделке: {n} боб. {name} получит {net}, когда вы переведёте бобы (1.5% идёт сообществу).",
-    "few": "Сейчас удержано в сделке: {n} боба. {name} получит {net}, когда вы переведёте бобы (1.5% идёт сообществу).",
-    "many": "Сейчас удержано в сделке: {n} бобов. {name} получит {net}, когда вы переведёте бобы (1.5% идёт сообществу).",
-    "other": "Сейчас удержано в сделке: {n} боба. {name} получит {net}, когда вы переведёте бобы (1.5% идёт сообществу)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "Сейчас осталось всего {n}. Выберите не больше {n}.",
     "few": "Сейчас осталось всего {n}. Выберите не больше {n}.",
@@ -2711,18 +2704,6 @@
     "few": "По одному {count} выходит на {n} боба. Цена за все не может быть выше.",
     "many": "По одному {count} выходит на {n} бобов. Цена за все не может быть выше.",
     "other": "По одному {count} выходит на {n} боба. Цена за все не может быть выше."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% идёт сообществу. Вы получаете {n} боб за штуку.",
-    "few": "1.5% идёт сообществу. Вы получаете {n} боба за штуку.",
-    "many": "1.5% идёт сообществу. Вы получаете {n} бобов за штуку.",
-    "other": "1.5% идёт сообществу. Вы получаете {n} боба за штуку."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% идёт сообществу. Вы получаете {n} боб за штуку или {all} за все.",
-    "few": "1.5% идёт сообществу. Вы получаете {n} боба за штуку или {all} за все.",
-    "many": "1.5% идёт сообществу. Вы получаете {n} бобов за штуку или {all} за все.",
-    "other": "1.5% идёт сообществу. Вы получаете {n} боба за штуку или {all} за все."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Укажите, сколько у вас есть: целое число от 1 до {max}.",
   "A price for all of them needs 2 or more.": "Для цены за все нужно 2 или больше.",
@@ -3374,7 +3355,6 @@
   "Beans held in trust.": "Бобы удержаны на доверительном счёте.",
   "Payment of Beans released to the provider.": "Оплата бобами переведена исполнителю.",
   "Payment of Beans released to you.": "Оплата бобами переведена вам.",
-  "Trust hold cancelled and funds refunded.": "Удержание отменено, средства возвращены.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} боб удержан на доверительном счёте.",
     "few": "{n} боба удержаны на доверительном счёте.",
@@ -4329,5 +4309,101 @@
     "many": "{n} сделок",
     "other": "{n} сделки"
   },
-  "{rate}%": "{rate}%"
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Бобы будут удержаны, когда вы подтвердите.",
+  "The Beans are held in trust when {name} says yes.": "Бобы будут удержаны, когда {name} согласится.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Ничего не удерживается, пока {name} не согласится. Затем плата остаётся на удержании, пока вы не переведёте её после возврата. Плата за рынок {rate} идёт в Общие проекты.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Ничего не удерживается, пока {name} не согласится. Затем на удержании будет {n} боб. После возврата вы переводите его, и {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "few": "Ничего не удерживается, пока {name} не согласится. Затем на удержании будет {n} боба. После возврата вы переводите их, и {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "many": "Ничего не удерживается, пока {name} не согласится. Затем на удержании будет {n} бобов. После возврата вы переводите их, и {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "other": "Ничего не удерживается, пока {name} не согласится. Затем на удержании будет {n} боба. После возврата вы переводите их, и {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Сделайте, что договорились, и попросите {name} перевести бобы. Плата за рынок {rate} вычитается, вы получите {net}.",
+  "If this post still shows here, you have not had your Beans yet.": "Если это объявление всё ещё здесь, вы пока не получили свои бобы.",
+  "Cancel this deal? It is free, so no Beans move.": "Отменить эту сделку? Она бесплатная, бобы никуда не переходят.",
+  "Deal cancelled. It was free, so no Beans moved.": "Сделка отменена. Она была бесплатной, бобы никуда не переходили.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Отменить эту сделку? Удержанные бобы вернутся вам.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Отменить эту сделку? Удержанные бобы вернутся: {name}.",
+  "Deal cancelled. The Beans went back to you.": "Сделка отменена. Бобы вернулись вам.",
+  "Deal cancelled. The Beans went back to {name}.": "Сделка отменена. Бобы вернулись: {name}.",
+  "the buyer": "покупатель",
+  "the seller": "продавец",
+  "🤝 Held in trust": "🤝 На удержании",
+  "This one is free. No Beans move.": "Это бесплатно. Бобы никуда не переходят.",
+  "When Beans are held in trust, released or sent back": "Когда бобы на удержании, переводятся или возвращаются",
+  "Beans held in trust, released or in dispute": "Бобы: на удержании, переведены или в споре",
+  "The {rate} market fee goes to the Commons.": "Плата за рынок {rate} идёт в Общие проекты.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Вы платите {n} боб. Он остаётся на удержании, пока вы не скажете, что работа сделана. Тогда {name} получит {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "few": "Вы платите {n} боба. Они остаются на удержании, пока вы не скажете, что работа сделана. Тогда {name} получит {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "many": "Вы платите {n} бобов. Они остаются на удержании, пока вы не скажете, что работа сделана. Тогда {name} получит {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "other": "Вы платите {n} боба. Они остаются на удержании, пока вы не скажете, что работа сделана. Тогда {name} получит {net}. Плата за рынок {rate} идёт в Общие проекты."
+  },
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Когда {name} согласится, будет удержан {n} ваш боб, пока вы не скажете, что работа сделана. Тогда {name} получит {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "few": "Когда {name} согласится, будут удержаны {n} ваших боба, пока вы не скажете, что работа сделана. Тогда {name} получит {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "many": "Когда {name} согласится, будет удержано {n} ваших бобов, пока вы не скажете, что работа сделана. Тогда {name} получит {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "other": "Когда {name} согласится, будет удержано {n} ваших боба, пока вы не скажете, что работа сделана. Тогда {name} получит {net}. Плата за рынок {rate} идёт в Общие проекты."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} боб на удержании",
+    "few": "🤝 {n} боба на удержании",
+    "many": "🤝 {n} бобов на удержании",
+    "other": "🤝 {n} боба на удержании"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} боб удержан на {units}.",
+    "few": "{n} боба удержаны на {units}.",
+    "many": "{n} бобов удержано на {units}.",
+    "other": "{n} боба удержано на {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} боб на удержании.",
+    "few": "{n} боба на удержании.",
+    "many": "{n} бобов на удержании.",
+    "other": "{n} боба на удержании."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Вы запросили {n} боб. Плата за рынок {rate} вычитается, вы получите {net}.",
+    "few": "Вы запросили {n} боба. Плата за рынок {rate} вычитается, вы получите {net}.",
+    "many": "Вы запросили {n} бобов. Плата за рынок {rate} вычитается, вы получите {net}.",
+    "other": "Вы запросили {n} боба. Плата за рынок {rate} вычитается, вы получите {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "Переводим {n} боб: {name}",
+    "few": "Переводим {n} боба: {name}",
+    "many": "Переводим {n} бобов: {name}",
+    "other": "Переводим {n} боба: {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Плата за рынок {rate} вычитается, вы получите {n} боб.",
+    "few": "Плата за рынок {rate} вычитается, вы получите {n} боба.",
+    "many": "Плата за рынок {rate} вычитается, вы получите {n} бобов.",
+    "other": "Плата за рынок {rate} вычитается, вы получите {n} боба."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Плата за рынок {rate} вычитается, тот, кто вам помогает, получит {n} боб.",
+    "few": "Плата за рынок {rate} вычитается, тот, кто вам помогает, получит {n} боба.",
+    "many": "Плата за рынок {rate} вычитается, тот, кто вам помогает, получит {n} бобов.",
+    "other": "Плата за рынок {rate} вычитается, тот, кто вам помогает, получит {n} боба."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "Сейчас на удержании {n} боб. {name} получит {net}, когда вы его переведёте. Плата за рынок {rate} идёт в Общие проекты.",
+    "few": "Сейчас на удержании {n} боба. {name} получит {net}, когда вы их переведёте. Плата за рынок {rate} идёт в Общие проекты.",
+    "many": "Сейчас на удержании {n} бобов. {name} получит {net}, когда вы их переведёте. Плата за рынок {rate} идёт в Общие проекты.",
+    "other": "Сейчас на удержании {n} боба. {name} получит {net}, когда вы их переведёте. Плата за рынок {rate} идёт в Общие проекты."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Плата за рынок {rate} вычитается, вы получите {n} боб за каждый.",
+    "few": "Плата за рынок {rate} вычитается, вы получите {n} боба за каждый.",
+    "many": "Плата за рынок {rate} вычитается, вы получите {n} бобов за каждый.",
+    "other": "Плата за рынок {rate} вычитается, вы получите {n} боба за каждый."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Плата за рынок {rate} вычитается, вы получите {n} боб за каждый или {all} бобов за всё.",
+    "few": "Плата за рынок {rate} вычитается, вы получите {n} боба за каждый или {all} бобов за всё.",
+    "many": "Плата за рынок {rate} вычитается, вы получите {n} бобов за каждый или {all} бобов за всё.",
+    "other": "Плата за рынок {rate} вычитается, вы получите {n} боба за каждый или {all} бобов за всё."
+  }
 }

@@ -174,7 +174,7 @@ describe('Talk on the web in the pseudo-locale', () => {
         await waitFor(() => expect(screen.getByTestId('dm-quote').textContent).toContain('Bob'));
         expect(document.body.textContent).toContain(xx('{n} Beans held in trust.').replace('{n}', '5'));
         expect(document.body.textContent).toContain(xx('Payment of {n} Beans released to the provider.').replace('{n}', '5'));
-        expect(document.body.textContent).toContain(xx('🔒 Trust Hold: {n} Beans').replace('{n}', '3'));
+        expect(document.body.textContent).toContain(xx('🤝 {n} Beans held in trust').replace('{n}', '3'));
         expect(screen.getByRole('button', { name: xx('Rate your partner') })).toBeInTheDocument();
         await screen.findByText(xx('🔒 Image unavailable'));
         expect(bracketed()).toBeGreaterThan(15);
@@ -285,7 +285,7 @@ describe('Talk on the web in English', () => {
         await screen.findAllByText('Is the ladder still free?');
         expect(document.body.textContent).toContain('5 Beans held in trust.');
         expect(document.body.textContent).toContain('Payment of 5 Beans released to the provider.');
-        expect(screen.getByText('🔒 Trust Hold: 3 Beans')).toBeInTheDocument();
+        expect(screen.getByText('🤝 3 Beans held in trust')).toBeInTheDocument();
         // The time under a bubble: core's 24-hour time of day (was the browser's toLocaleTimeString).
         const d = new Date(NOW);
         expect(document.body.textContent).toContain(`edited · ${d.getHours()}:${String(d.getMinutes()).padStart(2, '0')}`);

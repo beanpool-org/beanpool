@@ -250,8 +250,6 @@ export const DEAL_WORDS = {
     free: word('This one is free. No Beans move.'),
     approve: word('Approve and hold in trust'),
     cancel: word('Cancel deal'),
-    /** After a yes that took the hold. */
-    approved: word('The Beans are now held in trust.'),
     /** The helper's warning: a listing still shown has paid nothing yet. */
     notPaidYet: word('If this post still shows here, you have not had your Beans yet.'),
     /** The phone's notification channel, and the Settings row. */

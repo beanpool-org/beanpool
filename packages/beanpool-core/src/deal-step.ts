@@ -7,6 +7,7 @@ import { t, tn } from './words.js';
 import { dealAmountFor, formatHundredths, isHundredths, quantityHundredths, shareOf } from './hundredths.js';
 import { amountRefusalWords, isAmbiguousAmount, type ParsedAmount } from './amount-input.js';
 import { standingLowerMoves, type StandingAsk, type StandingPeriodUnit, type StandingPhase } from './standing-deal.js';
+import { releasingLine } from './money-words.js';
 import { priceUnitTakesQuantity } from './price-units.js';
 
 export type DealRole = 'payer' | 'payee';
@@ -464,7 +465,7 @@ export function releaseAmount(deal: ReleaseDeal, units: number | undefined, list
 export function releaseLine(deal: ReleaseDeal, listing: ReleaseListing, typed: ParsedAmount | null, payeeName: string): string {
     if (typed && !typed.ok && isAmbiguousAmount(typed.refusal)) return amountRefusalWords(typed.refusal);
     const units = typed ? (typed.ok ? typed.value : NaN) : undefined;
-    return t('Transferring {n} B to {name}', { n: formatHundredths(releaseAmount(deal, units, listing)), name: payeeName });
+    return releasingLine(releaseAmount(deal, units, listing), deal.amount_c, payeeName);
 }
 
 /**

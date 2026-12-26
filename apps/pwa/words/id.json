@@ -53,13 +53,6 @@
   "1 member. You're first. Invite someone.": "1 anggota. Kamu yang pertama. Undang seseorang.",
   "1 of {waiting}": "1 dari {waiting}",
   "1 week before": "1 minggu sebelumnya",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "Biaya 1.5%: Pemenuh menerima {amount} kacang."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "Biaya 1.5%: Kamu akan menerima {amount} kacang."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Biaya transaksi 1.5% mendanai proyek komunitas & kesehatan keuangan.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% Milik Komunitas: Semua biaya yang dikumpulkan tetap berada di dalam pool untuk hibah lokal dan solvabilitas—tidak pernah diambil untuk keuntungan pribadi.",
   "12 words checked {date}": "12 kata diperiksa {date}",
   "1y": "1th",
@@ -93,7 +86,6 @@
   "A leader, a goal, an end date": "Pemimpin, target, tanggal akhir",
   "A look around the app": "Melihat-lihat aplikasi",
   "A member": "Seorang anggota",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "Seorang tetangga menawarkan untuk melakukan ini. Setujui untuk menahan kacang dengan aman.",
   "A new post": "Kiriman baru",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "Komitmen 0 valid: seseorang yang membantu menjalankannya tanpa menjaminkan reputasi tetap bisa menjadi kolaborator.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "Komitmen 0 valid: seseorang yang membantu menjalankannya tanpa menjaminkan reputasi tetap bisa menjadi pengurus.",
@@ -229,7 +221,6 @@
   "Appearance": "Tampilan",
   "Apply — {distance} radius": "Terapkan — radius {distance}",
   "Approve": "Setujui",
-  "Approve & Hold in Trust": "Setujui & Tahan di Trust",
   "Approve Bid ({amount} 🫘)": "Setujui Tawaran ({amount} 🫘)",
   "Approve and hold in trust": "Setujui dan tahan dalam jaminan",
   "Approve and release": "Setujui dan lepaskan",
@@ -333,8 +324,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Browser dapat menghapus data situs tanpa peringatan — Safari melakukannya setelah 7 hari tidak aktif.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Tapi **jangan terlalu lama menundanya** — browsermu bisa menghapus data ini tanpa bertanya.",
   "By continuing, you agree to our {terms} and {privacy}.": "Dengan melanjutkan, kamu menyetujui {terms} dan {privacy} kami.",
-  "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Dengan melanjutkan, Anda mengikatkan {total} B ({duration}) ke Trust Wallet. Setelah selesai, penyedia akan menerima {net} B (bersih setelah potongan biaya transaksi 1,5% {owned} untuk mendanai Commons Pool).",
-  "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Dengan melanjutkan, Anda mengikatkan {total} B ke Trust Wallet. Setelah selesai, penyedia akan menerima {net} B (bersih setelah potongan biaya transaksi 1,5% {owned} untuk mendanai Commons Pool).",
   "CANCELLED\u0004deal status": "DIBATALKAN",
   "CANCELLED\u0004event": "DIBATALKAN",
   "COMMUNITY ADMIN": "ADMIN KOMUNITAS",
@@ -369,8 +358,6 @@
   "Cancel this date": "Batalkan tanggal ini",
   "Cancel this date: {date}": "Batalkan tanggal ini: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "Batalkan acara ini? Semua orang akan melihatnya sebagai dibatalkan.",
-  "Cancel this hold and refund the credits?": "Batalkan hold ini dan kembalikan kredit?",
-  "Cancel this transaction and return the post to the market?": "Batalkan transaksi ini dan kembalikan postingan ke pasar?",
   "Cancel {date} and make a one-off on another date?": "Batalkan {date} dan jadikan acara satu kali pada tanggal lain?",
   "Cancel {date}? Everyone going that day is told.": "Batalkan {date}? Semua yang hadir pada hari itu akan diberi tahu.",
   "Cancel, and keep near {town}": "Batal, dan tetap di dekat {town}",
@@ -600,7 +587,6 @@
   "Credit Line": "Batas Kredit",
   "Credits (🫘 Beans)": "Kredit (🫘 Kacang)",
   "Credits transacted through community exchange": "Kredit yang ditransaksikan melalui pertukaran komunitas",
-  "Credits will be reserved based on this estimate.": "Kredit akan disisihkan berdasarkan estimasi ini.",
   "Crystal": "Kristal",
   "Current Commons Balance": "Saldo Sarana Bersama Saat Ini",
   "Customer: {name}": "Pelanggan: {name}",
@@ -745,7 +731,6 @@
   "Failed to approve member": "Gagal menyetujui anggota",
   "Failed to approve offer. Check your balance.": "Gagal menyetujui penawaran. Periksa saldo Anda.",
   "Failed to block user. Please try again.": "Gagal memblokir pengguna. Silakan coba lagi.",
-  "Failed to cancel hold.": "Gagal membatalkan hold.",
   "Failed to cancel request": "Gagal membatalkan permintaan",
   "Failed to cancel transaction": "Gagal membatalkan transaksi",
   "Failed to cancel wind-up": "Gagal membatalkan penutupan",
@@ -913,7 +898,6 @@
   "Hide this post from feed?": "Sembunyikan postingan ini dari feed?",
   "Hide {name}'s 12 words": "Sembunyikan 12 kata «{name}»",
   "History": "Riwayat",
-  "Hold cancelled and credits refunded.": "Hold dibatalkan dan kredit dikembalikan.",
   "Holiday Mode": "Mode Liburan",
   "Home\u0004tab": "Beranda",
   "Home is full: remove a card to add one.": "Beranda penuh: hapus kartu untuk menambahkan yang baru.",
@@ -1305,8 +1289,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "Belum ada yang datang dari ponselmu. Kode ini berasal dari {host}. Jika ponselmu mengatakan kode ini dari server yang tidak digunakannya, buka BeanPool di alamat komunitasmu sendiri, atau gabung dulu ke {host} di ponselmu, lalu pindai lagi. Jika ponselmu tidak menampilkan angka, perbarui aplikasi BeanPool di ponsel itu, lalu pindai lagi.",
   "Nothing here yet. Be the first:": "Belum ada apa-apa di sini. Jadilah yang pertama:",
   "Nothing is held until the lender says yes.": "Tidak ada yang ditahan sampai pemberi pinjaman setuju.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Tidak ada yang ditahan sampai pemberi pinjaman setuju. Kemudian biaya masuk ke Trust Wallet sementara, dan setelah barang kembali, pemberi pinjaman menerimanya bersih setelah dipotong biaya transaksi 1,5% {owned} untuk mendanai Commons Pool.",
-  "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Tidak ada yang ditahan sampai pemberi pinjaman setuju. Kemudian {total} B masuk ke Trust Wallet, dan setelah barang kembali, pemberi pinjaman menerima {net} B (bersih setelah dipotong biaya transaksi 1,5% {owned} untuk mendanai Commons Pool).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Saat ini tidak ada yang berutang, jadi ini akan membuka tagihan kacang baru — dalam batas pagu yang ditentukan untuk tautan ini.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "Saat ini tidak ada yang berutang, jadi ini akan membuka tagihan baru hingga {n} kacang — dalam batas pagu yang ditentukan untuk tautan ini."
@@ -2207,7 +2189,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Undangan ini sudah dipakai — setiap undangan hanya berlaku sekali. Minta yang baru dari orang yang mengundangmu.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Undangan ini sudah kedaluwarsa — undangan berlaku 30 hari. Minta yang baru dari orang yang mengundangmu.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Undangan ini dibuat oleh anggota, dan di komunitas ini sekarang hanya admin yang dapat mengajak orang masuk. Minta undangan baru ke admin.",
-  "This is a free listing (0 B). No credits transferred.": "Ini adalah listing gratis (0 B). Tidak ada kredit yang ditransfer.",
   "This is how neighbours will know you. You can change it any time.": "Begini cara para tetangga mengenalmu. Kamu bisa mengubahnya kapan saja.",
   "This is the **only** way to recover your identity if you lose this device.": "Ini **satu-satunya** cara memulihkan identitasmu jika kamu kehilangan perangkat ini.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Ini komunitas global, bukan {name}. Bergabunglah di sini dulu, lalu temukan {name} di Temukan komunitasmu.",
@@ -2532,7 +2513,6 @@
   "You already have an open decision (limit 1 open decision per author).": "Kamu sudah memiliki keputusan terbuka (batas 1 keputusan terbuka per pembuat).",
   "You already have an open decision (limit 1 open per author).": "Kamu sudah memiliki keputusan yang terbuka (dibatasi 1 yang terbuka per penulis).",
   "You are already a member of this community.": "Kamu sudah menjadi anggota komunitas ini.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Anda adalah Penerima. Penuhi persyaratan sesuai kesepakatan, dan Pembayar akan mencairkan kredit Anda (Anda akan menerima jumlah bersih dikurangi biaya transaksi 1,5% {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Kamu adalah koordinator utama {group}. Alihkan kepemimpinan kepada orang lain terlebih dahulu, baru kamu bisa keluar.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Kamu adalah koordinator utama {group}. Jadikan salah satu pengamat sebagai anggota terlebih dahulu, lalu serahkan kepemimpinan kepadanya.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2932,7 +2912,6 @@
   "{n} credit|{n} credits": {
     "other": "{n} kredit"
   },
-  "{n} d\u0004a number of days": "{n} hari",
   "{n} day ago|{n} days ago": {
     "other": "{n} hari lalu"
   },
@@ -2954,7 +2933,6 @@
   "{n} hour|{n} hours": {
     "other": "{n} jam"
   },
-  "{n} hr\u0004a number of hours": "{n} jam",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "{n} barang & layanan diukur"
   },
@@ -2964,7 +2942,6 @@
   "{n} live offer|{n} live offers": {
     "other": "{n} penawaran aktif"
   },
-  "{n} m\u0004a number of months": "{n} bulan",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "{n} anggota ditemukan (pertama {limit}: ketik lebih banyak nama untuk mempersempitnya)"
   },
@@ -3015,7 +2992,6 @@
   "{n} vote|{n} votes": {
     "other": "{n} suara"
   },
-  "{n} w\u0004a number of weeks": "{n} minggu",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "other": "{n} menunggu untuk diizinkan masuk"
   },
@@ -3152,7 +3128,6 @@
   "✨ Generate New Invite": "✨ Buat Undangan Baru",
   "✨ Highest level reached": "✨ Level tertinggi tercapai",
   "✨ Your Working Style": "✨ Gaya Kerjamu",
-  "❌ Cancel Hold": "❌ Batalkan Hold",
   "⬇️ Export mine": "⬇️ Ekspor milik saya",
   "⭐ Edit rating for {name} (as {role})": "⭐ Edit rating untuk {name} (sebagai {role})",
   "⭐ Rate {name} as {role}": "⭐ Beri rating {name} sebagai {role}",
@@ -3243,9 +3218,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Kirim Kacang (perlu 1 transaksi selesai)",
   "🔒 Send Beans (needs positive balance)": "🔒 Kirim Kacang (perlu saldo positif)",
   "🔒 This community's listings are for its members": "🔒 Iklan di komunitas ini hanya untuk anggotanya",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "other": "🔒 Trust Hold: {n} kacang"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 Kamu hanya dapat mengirim kacang yang kamu miliki saat ini — pengiriman langsung memerlukan saldo positif.",
   "🔔 Notification Preferences": "🔔 Preferensi Notifikasi",
   "🔥 Purge Account": "🔥 Bersihkan Akun",
@@ -4250,7 +4222,6 @@
   "Find a chat": "Cari obrolan",
   "No chats yet.": "Belum ada obrolan.",
   "Couldn't load your chats. Try again.": "Obrolan Anda tidak dapat dimuat. Coba lagi.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Anda telah mengajukan untuk mendapatkan {credits} kredit (bersih {net} setelah biaya transaksi 1,5%) {owned} untuk memenuhi kebutuhan ini.",
   "Copied": "Disalin",
   "Copy\u0004button: copy a message": "Salin",
   "Copy message": "Salin pesan",
@@ -4359,7 +4330,6 @@
   "Requests, approvals & rejections": "Permintaan, persetujuan & penolakan",
   "Marketplace activity notifications": "Notifikasi aktivitas pasar",
   "Held in Trust & System": "Ditahan dalam Jaminan & Sistem",
-  "Credits held in trust, released, or disputed": "Kredit ditahan dalam jaminan, dilepaskan, atau diperselisihkan",
   "Held in trust and system notifications": "Notifikasi ditahan dalam jaminan dan sistem",
   "When someone asks to join your community": "Saat seseorang meminta bergabung dengan komunitasmu",
   "Control which push notifications wake up your device. Changes are saved automatically.": "Atur notifikasi push mana yang membangunkan perangkatmu. Perubahan disimpan secara otomatis.",
@@ -4827,8 +4797,6 @@
   "ACTUAL WEIGHT (KILOS)": "BERAT SEBENARNYA (KILO)",
   "ESTIMATED YEARS": "ESTIMASI TAHUN",
   "WEIGHT (KILOS)": "BERAT (KILO)",
-  "{n} yr\u0004a number of years": "{n} thn",
-  "{n} kg\u0004a weight in kilos": "{n} kg",
   "{n} year|{n} years": {
     "other": "{n} tahun"
   },
@@ -4998,9 +4966,6 @@
   "/ kg\u0004price per kilo": "/ kg",
   "For {group} only. Who can see it stays as it is.": "Hanya untuk {group}. Siapa yang bisa melihatnya tetap sama.",
   "Price unit": "Satuan harga",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "Biaya 1.5%: Penolong menerima {amount} Kacang."
-  },
   "👥 Your contacts": "👥 Kontakmu",
   "👥 Import contacts": "👥 Impor kontak",
   "👥 Contacts": "👥 Kontak",
@@ -5018,5 +4983,7 @@
   "Monthly (/mo)": "Bulanan (/bulan)",
   "Yearly (/yr)": "Tahunan (/thn)",
   "Per kilo (/kg)": "Per kilo (/kg)",
-  "Couldn't load more posts.": "Tidak bisa memuat postingan lainnya."
+  "Couldn't load more posts.": "Tidak bisa memuat postingan lainnya.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "Seorang tetangga menawarkan untuk mengerjakannya. Setujui untuk menyimpan kacang dalam jaminan.",
+  "Could not cancel.": "Tidak dapat membatalkan."
 }

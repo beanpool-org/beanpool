@@ -79,9 +79,9 @@ import { readsOwn } from '../../utils/reads-own';
 import { pollsInformal, showcaseMode } from '../../utils/node-profile';
 import { PollCard } from '../../components/PollCard';
 import { LocalCommunityMark } from '../../components/showcase/LocalCommunityMark';
-import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths, weightTakeUpLine } from '@beanpool/core';
+import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, formatHundredths, isHundredths, parseHundredths, weightTakeUpLine, DEAL_WORDS, askedToEarnLine, cancelDealQuestion, heldForLine, heldWhenYesLine, heldWhenConfirmLine, helperGetsLine, helperWaitingLine, loanAskLine, marketFeeLine, payNowLine, payOnYesLine, youGetLine } from '@beanpool/core';
 import { dealAmountOrNull, priceAsTyped } from '../../utils/listing-money';
-import { committedOfferWords, confirmWorkedLabel, netWords, priceUnitWords, requestedNeedWords, requestQuantityWords, trustCommitmentCopy } from '../../utils/price-unit-words';
+import { confirmWorkedLabel, priceUnitWords, requestQuantityWords, trustCommitmentCopy } from '../../utils/price-unit-words';
 import { TagPicker } from '../../components/TagPicker';
 import { PostTagChips } from '../../components/PostTagChips';
 import { Sentence } from '../../components/Sentence';
@@ -1259,9 +1259,10 @@ function PostDetailModal() {
         } catch (e: any) { hapticWarning(); if (!giftRefused(e)) Alert.alert(t('Error'), signedRequestWords(e.message)); } finally { setAccepting(false); }
     };
     const cancelRow = (m: DealMoves) => {
-        Alert.alert(t('Cancel Transaction'), t('Return post to the market?'), [
-            { text: t('No'), style: 'cancel' },
-            { text: t('Yes, Cancel'), style: 'destructive', onPress: async () => {
+        const buyer = m.tx.buyerPublicKey === me ? { you: true as const } : { name: m.tx.buyerCallsign };
+        Alert.alert(t(DEAL_WORDS.cancel), cancelDealQuestion(m.tx.amount_c, buyer), [
+            { text: t('Keep'), style: 'cancel' },
+            { text: t(DEAL_WORDS.cancel), style: 'destructive', onPress: async () => {
                 setAccepting(true);
                 try {
                     await cancelMarketplaceTransaction(m.tx.id!, me);
@@ -1294,7 +1295,7 @@ function PostDetailModal() {
             <Text style={styles.confirmBoxLabel}>{confirmWorkedLabel(post.price_type)}</Text>
             <TextInput accessibilityLabel={t('Actual time worked')} style={styles.confirmBoxInput} value={completeHours} onChangeText={setCompleteHours} keyboardType="numeric" placeholder={t('e.g. {amount}', { amount: 2.5 })} placeholderTextColor={colors.text.muted} />
             <Text style={{ color: colors.text.secondary, fontSize: 12, textAlign: 'center', marginTop: 4, paddingHorizontal: 12 }}>
-                {t('Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.')}
+                {t('Adjust the final time up or down if the scope changed. The Beans released are worked out from it.')}
             </Text>
         </View>
     );
@@ -1345,7 +1346,7 @@ function PostDetailModal() {
                 ))}
                 {m.cancelHold && (
                     <Pressable accessibilityRole="button" accessibilityHint={t('Cancels the transaction and returns the post to the market')} style={styles.cancelTxBtn} disabled={accepting} onPress={() => cancelRow(m)}>
-                        <Text style={styles.cancelTxBtnText}>{t('❌ Cancel Trust Hold')}</Text>
+                        <Text style={styles.cancelTxBtnText}>{t(DEAL_WORDS.cancel)}</Text>
                     </Pressable>
                 )}
                 {!!otherKey && otherKey !== me && (
@@ -1598,10 +1599,12 @@ function PostDetailModal() {
             const updated = await getPost(post.id);
             setPost(updated);
             hapticSuccess();
-            Alert.alert(t('Approved'), t('Funds locked in trust successfully.'));
+            // A keeper's requests are the enterprise's, in their own list.
+            const held = [...requests, ...keptRequests].find(r => r.id === transactionId);
+            Alert.alert(t('Approved'), held ? heldForLine(held.amount_c, dealQuantityUnit(post.price_type), held.hours) : undefined);
+            const req = requests.find(r => r.id === transactionId);
             
             // Route to chat with requester
-            const req = requests.find(r => r.id === transactionId);
             const peerPubkey = req ? (post.type === 'need' ? req.seller_pubkey : req.buyer_pubkey) : null;
             if (peerPubkey) {
                 try {
@@ -1694,16 +1697,10 @@ function PostDetailModal() {
                 {isLoan ? (
                     t('Nothing is held until the lender says yes.')
                 ) : isOffer ? (
-                    req.hours
-                        ? committedOfferWords(dealQuantityUnit(post.price_type), req.hours, req.amount_c)
-                        : t('You have committed {credits} credits to a Trust Wallet for this offer.', { credits: formatHundredths(req.amount_c) })
+                    // A request holds nothing yet: what the yes will do (core payOnYesLine).
+                    payOnYesLine(req.amount_c, post.author_callsign)
                 ) : (
-                    <Sentence
-                        text={req.hours
-                            ? requestedNeedWords(dealQuantityUnit(post.price_type, post.lendable), req.hours, req.amount_c)
-                            : t('You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.', { credits: formatHundredths(req.amount_c), net: netWords(req.amount_c) })}
-                        parts={{ owned: <Text style={{ color: colors.brand.primary, fontWeight: 'bold' }}>{t('(100% community owned)')}</Text> }}
-                    />
+                    askedToEarnLine(req.amount_c)
                 )}
             </Text>
             <Pressable accessibilityRole="button" style={[styles.cancelActionBtn, { width: '100%' }]} onPress={handleWithdraw} disabled={accepting}>
@@ -1999,16 +1996,15 @@ function PostDetailModal() {
                                 </Text>
                                 <View style={{ paddingHorizontal: 16, marginBottom: 16, gap: 8 }}>
                                     <Text style={{ color: colors.text.body, fontSize: 14, textAlign: 'center', fontWeight: '600', lineHeight: 20 }}>
-                                        <Sentence
-                                            text={t('You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).')}
-                                            parts={{ owned: <Text style={{ color: colors.brand.primary, fontWeight: 'bold' }}>{t('(100% community owned)')}</Text> }}
-                                        />
+                                        {helperWaitingLine(activeTx?.amount_c ?? post.price_c, targetPeerCallsign)}
                                     </Text>
-                                    <View style={{ backgroundColor: colors.feedback.danger.bg, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.feedback.danger.border }}>
-                                        <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, textAlign: 'center', fontWeight: '700' }}>
-                                            {t('Note: If this post is still visible here, you have not yet received your credits.')}
-                                        </Text>
-                                    </View>
+                                    {(activeTx?.amount_c ?? post.price_c) !== 0 && (
+                                        <View style={{ backgroundColor: colors.feedback.danger.bg, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.feedback.danger.border }}>
+                                            <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, textAlign: 'center', fontWeight: '700' }}>
+                                                {t(DEAL_WORDS.notPaidYet)}
+                                            </Text>
+                                        </View>
+                                    )}
                                 </View>
                             </>
                         )}
@@ -2038,9 +2034,10 @@ function PostDetailModal() {
                                     Alert.alert(t('Loading'), t('Trust transaction details are still loading. Please wait a moment and try again.'));
                                     return;
                                 }
-                                Alert.alert(t('Cancel Transaction'), t('Return post to the market?'), [
-                                    { text: t('No'), style: 'cancel' },
-                                    { text: t('Yes, Cancel'), style: 'destructive', onPress: async () => {
+                                const buyer = activeTx?.buyer_pubkey === identity?.publicKey ? { you: true as const } : { name: activeTx?.buyer_callsign };
+                                Alert.alert(t(DEAL_WORDS.cancel), cancelDealQuestion(activeTx?.amount_c, buyer), [
+                                    { text: t('Keep'), style: 'cancel' },
+                                    { text: t(DEAL_WORDS.cancel), style: 'destructive', onPress: async () => {
                                         if(!identity) return;
                                         setAccepting(true);
                                         try {
@@ -2058,7 +2055,7 @@ function PostDetailModal() {
                                     }}
                                 ]);
                             }}>
-                                <Text style={styles.cancelTxBtnText}>{t('❌ Cancel Trust Hold')}</Text>
+                                <Text style={styles.cancelTxBtnText}>{t(DEAL_WORDS.cancel)}</Text>
                             </Pressable>
                             )}
 
@@ -2267,14 +2264,8 @@ function PostDetailModal() {
                                     <Text style={styles.editFeeNote}>
                                         {(() => {
                                             const parsed = parseHundredths(editCredits);
-                                            if (parsed.ok && parsed.value > 0) {
-                                                const paid = parsed.value - feeOf(parsed.value);
-                                                const net = formatHundredths(paid);
-                                                return editType === 'offer'
-                                                    ? tn(paid / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: net })
-                                                    : tn(paid / 100, '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.', { amount: net });
-                                            }
-                                            return t('1.5% transaction fee funds community projects & solvency.');
+                                            if (parsed.ok && parsed.value > 0) return editType === 'offer' ? youGetLine(parsed.value) : helperGetsLine(parsed.value);
+                                            return marketFeeLine();
                                         })()}
                                     </Text>
                                 )}
@@ -2456,18 +2447,15 @@ function PostDetailModal() {
 
                                 {isOffer ? (
                                 <View style={{ backgroundColor: colors.feedback.warning.bg, padding: 12, borderRadius: 8, borderColor: colors.feedback.warning.border, borderWidth: 1, marginBottom: 16 }}>
-                                    <Text style={{ color: theme === 'dark' ? colors.feedback.warning.fg : palette.orange700, fontSize: 12, fontWeight: 'bold', marginBottom: 4 }}>{t('🔒 Trust Wallet Protocol')}</Text>
-                                    <Text style={{ color: theme === 'dark' ? colors.text.secondary : palette.gray600, fontSize: 12, lineHeight: 18 }}>
-                                        <Sentence
-                                            text={isLoan
-                                                ? (post.price_c
-                                                    ? t('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.')
-                                                    : t('Free to borrow. Nothing is held: the lender says yes first.'))
-                                                : !asksTime
-                                                    ? t('By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.', { credits: formatHundredths(post.price_c) })
-                                                    : t('By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.')}
-                                            parts={{ owned: <Text style={{ color: colors.brand.primary, fontWeight: 'bold' }}>{t('(100% community owned)')}</Text> }}
-                                        />
+                                    <Text style={{ color: theme === 'dark' ? colors.feedback.warning.fg : palette.orange700, fontSize: 12, fontWeight: 'bold', marginBottom: 4 }}>{t(DEAL_WORDS.heldTitle)}</Text>
+                                    <Text testID="accept-hold-line" style={{ color: theme === 'dark' ? colors.text.secondary : palette.gray600, fontSize: 12, lineHeight: 18 }}>
+                                        {isLoan
+                                            ? (post.price_c
+                                                ? loanAskLine(needTotal, post.author_callsign)
+                                                : t('Free to borrow. Nothing is held: the lender says yes first.'))
+                                            : needTotal !== null
+                                                ? payNowLine(needTotal, post.author_callsign)
+                                                : heldWhenConfirmLine()}
                                     </Text>
                                 </View>
                                 ) : needAnswerWords !== null && (
@@ -2482,7 +2470,10 @@ function PostDetailModal() {
                                         <View style={{ marginBottom: 12 }}>
                                             <Text style={styles.confirmBoxLabel}>{commitmentCopy.label}</Text>
                                             <TextInput accessibilityLabel={commitmentCopy.accessibilityLabel} style={styles.confirmBoxInput} value={acceptHours} onChangeText={setAcceptHours} placeholder={commitmentCopy.placeholder} placeholderTextColor={colors.text.muted} keyboardType="numeric" editable={asksTime} />
-                                            <Text style={{ color: colors.text.muted, fontSize: 10, textAlign: 'center', marginTop: 4 }}>{t('Credits will be required upon approval.')}</Text>
+                                            {/* A Need's author pays, on their yes. On an Offer the line above says it. */}
+                                            {!isOffer && post.price_c !== 0 && (
+                                                <Text style={{ color: colors.text.muted, fontSize: 10, textAlign: 'center', marginTop: 4 }}>{heldWhenYesLine(post.author_callsign)}</Text>
+                                            )}
                                             {/* Per kilo: the kilos and what they come to, as the node will hold it (core weightTakeUpLine), as on the web. */}
                                             {post.price_type === 'per_kg' && (() => {
                                                 const line = weightTakeUpLine(post.price_c, needQuantity);
@@ -2675,7 +2666,7 @@ function PostDetailModal() {
                                         </Pressable>
                                         <Pressable accessibilityRole="button" style={[styles.approveBtn, accepting && {opacity: 0.5}, { flex: 2, alignItems: 'center' }]} disabled={accepting}
                                             onPress={() => (standingNeed && !isOperatorOfAuthor ? setApprovingStanding(req.id) : handleApprove(req.id))}>
-                                            <Text style={styles.approveBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Approve & Commit')}</Text>
+                                            <Text style={styles.approveBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t(DEAL_WORDS.approve)}</Text>
                                         </Pressable>
                                     </View>
                                     {/* A standing Need: its author pays, and agrees to the run on the payer's screen first (§4). */}

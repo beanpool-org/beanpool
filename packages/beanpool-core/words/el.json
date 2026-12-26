@@ -792,7 +792,6 @@
   "Taken up by someone else for now.": "Το έχει αναλάβει κάποιος άλλος προς το παρόν.",
   "You've had this before · done {date}": "Το είχες ξανά · ολοκληρώθηκε {date}",
   "⭐ Review": "⭐ Αξιολόγηση",
-  "Transferring {n} B to {name}": "Μεταφορά {n} B σε {name}",
   "That deal is done.": "Αυτή η συναλλαγή ολοκληρώθηκε.",
   "That request was declined.": "Αυτό το αίτημα απορρίφθηκε.",
   "That deal was cancelled.": "Αυτή η συναλλαγή ακυρώθηκε.",
@@ -2440,10 +2439,6 @@
     "one": "{count} × {price} = {n} φασόλι",
     "other": "{count} × {price} = {n} φασόλια"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "Τώρα σε καταπίστευμα: {n} φασόλι. Ο/Η {name} λαμβάνει {net} όταν κάνετε αποδέσμευση (το 1.5% πηγαίνει στην κοινότητα).",
-    "other": "Τώρα σε καταπίστευμα: {n} φασόλια. Ο/Η {name} λαμβάνει {net} όταν κάνετε αποδέσμευση (το 1.5% πηγαίνει στην κοινότητα)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "Απομένει μόνο {n} τώρα. Επιλέξτε {n} ή λιγότερα.",
     "other": "Απομένουν μόνο {n} τώρα. Επιλέξτε {n} ή λιγότερα."
@@ -2505,14 +2500,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "Ένα-ένα, τα {count} κάνουν {n} φασόλι. Η τιμή για όλα δεν μπορεί να είναι υψηλότερη.",
     "other": "Ένα-ένα, τα {count} κάνουν {n} φασόλια. Η τιμή για όλα δεν μπορεί να είναι υψηλότερη."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "Το 1.5% πηγαίνει στην κοινότητα. Λαμβάνετε {n} φασόλι για κάθε κομμάτι.",
-    "other": "Το 1.5% πηγαίνει στην κοινότητα. Λαμβάνετε {n} φασόλια για κάθε κομμάτι."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "Το 1.5% πηγαίνει στην κοινότητα. Λαμβάνετε {n} φασόλι για κάθε κομμάτι ή {all} για όλα.",
-    "other": "Το 1.5% πηγαίνει στην κοινότητα. Λαμβάνετε {n} φασόλια για κάθε κομμάτι ή {all} για όλα."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Δηλώστε πόσα έχετε: ένας ακέραιος αριθμός από 1 έως {max}.",
   "A price for all of them needs 2 or more.": "Η τιμή για όλα απαιτεί 2 ή περισσότερα.",
@@ -3088,7 +3075,6 @@
   "Beans held in trust.": "Φασόλια σε καταπίστευμα.",
   "Payment of Beans released to the provider.": "Η πληρωμή φασολιών αποδεσμεύτηκε στον πάροχο.",
   "Payment of Beans released to you.": "Η πληρωμή φασολιών αποδεσμεύτηκε σε εσάς.",
-  "Trust hold cancelled and funds refunded.": "Η δέσμευση καταπιστεύματος ακυρώθηκε και τα κεφάλαια επιστράφηκαν.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} φασόλι σε καταπίστευμα.",
     "other": "{n} φασόλια σε καταπίστευμα."
@@ -3965,5 +3951,75 @@
     "one": "{n} συναλλαγή",
     "other": "{n} συναλλαγές"
   },
-  "{rate}%": "{rate}%"
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Τα φασόλια μπαίνουν σε καταπίστευμα όταν επιβεβαιώσετε.",
+  "The Beans are held in trust when {name} says yes.": "Τα φασόλια μπαίνουν σε καταπίστευμα όταν πει ναι: {name}.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Δεν δεσμεύεται τίποτα μέχρι να πει ναι: {name}. Μετά το ποσό μένει σε καταπίστευμα μέχρι να το αποδεσμεύσετε, αφού επιστραφεί. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Δεν δεσμεύεται τίποτα μέχρι να πει ναι: {name}. Μετά {n} φασόλι μπαίνει σε καταπίστευμα. Όταν επιστραφεί, το αποδεσμεύετε και παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+    "other": "Δεν δεσμεύεται τίποτα μέχρι να πει ναι: {name}. Μετά {n} φασόλια μπαίνουν σε καταπίστευμα. Όταν επιστραφεί, τα αποδεσμεύετε και παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Κάντε ό,τι συμφωνήσατε και ζητήστε την αποδέσμευση των φασολιών από: {name}. Μετά το τέλος αγοράς {rate} παίρνετε {net}.",
+  "If this post still shows here, you have not had your Beans yet.": "Αν αυτή η δημοσίευση φαίνεται ακόμη εδώ, δεν έχετε πάρει ακόμη τα φασόλια σας.",
+  "Cancel this deal? It is free, so no Beans move.": "Ακύρωση αυτής της συμφωνίας; Είναι δωρεάν, άρα δεν μετακινούνται φασόλια.",
+  "Deal cancelled. It was free, so no Beans moved.": "Η συμφωνία ακυρώθηκε. Ήταν δωρεάν, άρα δεν μετακινήθηκαν φασόλια.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Ακύρωση αυτής της συμφωνίας; Τα φασόλια σε καταπίστευμα επιστρέφουν σε εσάς.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Ακύρωση αυτής της συμφωνίας; Τα φασόλια σε καταπίστευμα επιστρέφουν σε: {name}.",
+  "Deal cancelled. The Beans went back to you.": "Η συμφωνία ακυρώθηκε. Τα φασόλια επέστρεψαν σε εσάς.",
+  "Deal cancelled. The Beans went back to {name}.": "Η συμφωνία ακυρώθηκε. Τα φασόλια επέστρεψαν σε: {name}.",
+  "the buyer": "ο αγοραστής",
+  "the seller": "ο πωλητής",
+  "🤝 Held in trust": "🤝 Σε καταπίστευμα",
+  "This one is free. No Beans move.": "Αυτό είναι δωρεάν. Δεν μετακινούνται φασόλια.",
+  "When Beans are held in trust, released or sent back": "Όταν φασόλια μπαίνουν σε καταπίστευμα, αποδεσμεύονται ή επιστρέφονται",
+  "Beans held in trust, released or in dispute": "Φασόλια σε καταπίστευμα, αποδεσμευμένα ή σε διαφωνία",
+  "The {rate} market fee goes to the Commons.": "Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Μετά παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+    "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Μετά παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
+  },
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Όταν πει ναι: {name}, {n} δικό σας φασόλι μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Μετά παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+    "other": "Όταν πει ναι: {name}, {n} δικά σας φασόλια μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Μετά παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} φασόλι σε καταπίστευμα",
+    "other": "🤝 {n} φασόλια σε καταπίστευμα"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} φασόλι σε καταπίστευμα για {units}.",
+    "other": "{n} φασόλια σε καταπίστευμα για {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} φασόλι σε καταπίστευμα.",
+    "other": "{n} φασόλια σε καταπίστευμα."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Ζητήσατε {n} φασόλι. Μετά το τέλος αγοράς {rate} παίρνετε {net}.",
+    "other": "Ζητήσατε {n} φασόλια. Μετά το τέλος αγοράς {rate} παίρνετε {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "Αποδέσμευση {n} φασολιού προς: {name}",
+    "other": "Αποδέσμευση {n} φασολιών προς: {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Μετά το τέλος αγοράς {rate} παίρνετε {n} φασόλι.",
+    "other": "Μετά το τέλος αγοράς {rate} παίρνετε {n} φασόλια."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Μετά το τέλος αγοράς {rate}, όποιος σας βοηθά παίρνει {n} φασόλι.",
+    "other": "Μετά το τέλος αγοράς {rate}, όποιος σας βοηθά παίρνει {n} φασόλια."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "{n} φασόλι μπαίνει τώρα σε καταπίστευμα. Όταν το αποδεσμεύσετε, παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+    "other": "{n} φασόλια μπαίνουν τώρα σε καταπίστευμα. Όταν τα αποδεσμεύσετε, παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Μετά το τέλος αγοράς {rate} παίρνετε {n} φασόλι για το καθένα.",
+    "other": "Μετά το τέλος αγοράς {rate} παίρνετε {n} φασόλια για το καθένα."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Μετά το τέλος αγοράς {rate} παίρνετε {n} φασόλι για το καθένα ή {all} φασόλια για όλα.",
+    "other": "Μετά το τέλος αγοράς {rate} παίρνετε {n} φασόλια για το καθένα ή {all} φασόλια για όλα."
+  }
 }

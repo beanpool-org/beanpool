@@ -797,7 +797,6 @@
   "Delete": "Hapus",
   "Failed to delete post": "Gagal menghapus postingan",
   "Approved": "Disetujui",
-  "Funds locked in trust successfully.": "Dana berhasil disimpan dalam jaminan aman.",
   "The chat could not be opened.": "Obrolan tidak dapat dibuka.",
   "Offer declined": "Penawaran ditolak",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Pesan Anda tidak terkirim. Pesan ada di obrolan, siap dikirim lagi.",
@@ -831,25 +830,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "KONFIRMASI JUMLAH UNIT AKTUAL",
   "Actual time worked": "Waktu kerja aktual",
   "e.g. {amount}": "mis. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Sesuaikan waktu akhir naik atau turun jika ada perubahan ruang lingkup. Kredit akhir yang dilepaskan akan dihitung secara otomatis.",
   "Loading": "Memuat",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Detail transaksi jaminan masih dimuat. Harap tunggu sebentar dan coba lagi.",
   "Processing...": "Memproses...",
   "Release Beans": "Lepaskan kacang",
   "✅ Release Beans": "✅ Lepaskan kacang",
   "⏳ Pending Release by {name}": "⏳ Menunggu Pelepasan oleh {name}",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Anda adalah Penerima. Penuhi kesepakatan sesuai perjanjian, lalu minta Pembayar melepaskan kredit Anda. Anda akan menerima jumlah bersih setelah dipotong biaya transaksi 1,5% {owned} (disimpan untuk menyeimbangkan pool).",
   "(100% community owned)": "(100% milik komunitas)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Catatan: Jika postingan ini masih terlihat di sini, Anda belum menerima kredit Anda.",
   "💬 Message {name}": "💬 Kirim pesan ke {name}",
   "Cancels the transaction and returns the post to the market": "Membatalkan transaksi dan mengembalikan postingan ke pasar",
-  "Cancel Transaction": "Batalkan Transaksi",
-  "Return post to the market?": "Kembalikan postingan ke pasar?",
   "No": "Tidak",
-  "Yes, Cancel": "Ya, Batalkan",
   "Already Updated": "Sudah Diperbarui",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Transaksi ini sudah dibatalkan atau diselesaikan di perangkat lain. Feed Anda akan diperbarui secara otomatis.",
-  "❌ Cancel Trust Hold": "❌ Batalkan Penahanan Jaminan",
   "✅ Deal Completed": "✅ Kesepakatan Selesai",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Kesepakatan ini berhasil diselesaikan dan kredit telah diproses di Buku Kas.",
   "✏️ Edit Post": "✏️ Edit Postingan",
@@ -874,20 +866,12 @@
   "Activating…": "Mengaktifkan…",
   "▶️ Activate Offer": "▶️ Aktifkan Penawaran",
   "Deal Established": "Kesepakatan Terjalin",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Anda telah mengalokasikan {credits} kredit ({hours} jam) ke Dompet Jaminan untuk penawaran ini.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Anda telah mengalokasikan {credits} kredit ke Dompet Jaminan untuk penawaran ini.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Anda telah mengajukan untuk mendapatkan {credits} kredit ({hours} jam) (bersih {net} setelah biaya transaksi 1,5%) {owned} untuk memenuhi kebutuhan ini.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Anda telah mengajukan untuk mendapatkan {credits} kredit (bersih {net} setelah biaya transaksi 1,5%) {owned} untuk memenuhi kebutuhan ini.",
   "Withdrawing...": "Menarik...",
   "Withdraw Request": "Tarik Permintaan",
   "Accept this Offer?": "Terima Penawaran ini?",
-  "🔒 Trust Wallet Protocol": "🔒 Protokol Dompet Jaminan",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Dengan melanjutkan, Anda mengalokasikan {credits} kredit ke Dompet Jaminan sementara. Setelah selesai, penyedia menerima kredit bersih dipotong biaya 1,5% {owned} untuk mendanai Pool Bersama.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Dengan melanjutkan, Anda mengalokasikan kredit resmi Anda ke Dompet Jaminan sementara. Setelah selesai, penyedia menerima kredit bersih dipotong biaya 1,5% {owned} untuk mendanai Pool Bersama.",
   "TRUST COMMITMENT (HOURS)": "KOMITMEN JAMINAN (JAM)",
   "Trust commitment in hours": "Komitmen jaminan dalam jam",
   "Hours": "Jam",
-  "Credits will be required upon approval.": "Kredit akan diperlukan setelah persetujuan.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Postingan ini sudah diterima atau diubah di tempat lain. Menyegarkan layar Anda...",
   "Confirm": "Konfirmasi",
   "Finish your profile first": "Lengkapi profil Anda terlebih dahulu",
@@ -904,7 +888,6 @@
   "Offered to fulfill": "Menawarkan untuk memenuhi",
   "💬 Message": "💬 Pesan",
   "Deny": "Tolak",
-  "Approve & Commit": "Setujui & Komit",
   "★ Edit rating for {name}": "★ Edit penilaian untuk {name}",
   "★ Rate {name}": "★ Beri nilai {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1318,7 +1301,6 @@
   "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "Lepaskan {n} kacang ke penyedia? Tindakan ini bersifat final."
   },
-  "Cancel Deal": "Batalkan Kesepakatan",
   "Could not cancel.": "Tidak dapat membatalkan.",
   "{title}: {text}": "{title}: {text}",
   "View Post": "Lihat Postingan",
@@ -1537,7 +1519,6 @@
   "Beans held in trust.": "Kacang disimpan dalam jaminan.",
   "Payment of Beans released to you.": "Pembayaran kacang dilepaskan kepadamu.",
   "Payment of Beans released to the provider.": "Pembayaran kacang dilepaskan ke penyedia.",
-  "Trust hold cancelled and funds refunded.": "Penahanan jaminan dibatalkan dan dana dikembalikan.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Pesan ini tidak dapat diverifikasi, jadi tidak ditampilkan.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Pesan ini tidak dienkripsi, sehingga BeanPool tidak dapat memastikan siapa penulisnya. Pesan tidak ditampilkan.",
   "Shown out of the order it was written in.": "Ditampilkan di luar urutan penulisannya.",
@@ -1880,7 +1861,6 @@
   "Requests, approvals & rejections": "Permintaan, persetujuan & penolakan",
   "Marketplace activity notifications": "Notifikasi aktivitas pasar",
   "Held in Trust & System": "Ditahan dalam Jaminan & Sistem",
-  "Credits held in trust, released, or disputed": "Kredit ditahan dalam jaminan, dilepaskan, atau diperselisihkan",
   "Held in trust and system notifications": "Notifikasi ditahan dalam jaminan dan sistem",
   "Event reminders": "Pengingat acara",
   "Before an event you are going to, or interested in, starts": "Sebelum acara yang akan kamu hadiri, atau minati, dimulai",
@@ -4629,13 +4609,6 @@
   "Price": "Harga",
   "FREE": "GRATIS",
   "Not sure what to charge? View the Community Pricing Guide": "Tidak yakin berapa biayanya? Lihat Panduan Harga Komunitas",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "Biaya 1.5%: Kamu akan menerima {amount} kacang."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "Biaya 1.5%: Pemenuh menerima {amount} kacang."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Biaya transaksi 1.5% mendanai proyek komunitas & solvabilitas.",
   "Learn more ⓘ": "Pelajari lebih lanjut ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Dapat diulang — pertahankan listing aktif untuk pemesanan berkelanjutan",
   "💸 Cash also needed — for fuel or materials": "💸 Tunai juga diperlukan — untuk bensin atau bahan",
@@ -5232,7 +5205,6 @@
   "No thanks": "Tidak, terima kasih",
   "No tools here yet. They come with updates of the app.": "Belum ada alat di sini. Alat akan hadir bersama pembaruan aplikasi.",
   "Nothing is held until the lender says yes.": "Tidak ada yang ditahan sampai pemberi pinjaman setuju.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Tidak ada yang ditahan sampai pemberi pinjaman setuju. Kemudian biaya masuk ke Dompet Jaminan sementara, dan setelah barang dikembalikan, pemberi pinjaman menerimanya bersih setelah dipotong biaya transaksi 1,5% {owned} untuk mendanai Pool Bersama.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "Notifikasi dinonaktifkan untuk BeanPool di ponsel ini, sehingga pengingat tidak dapat muncul.",
   "Open {tool}": "Buka {tool}",
   "Options for {tool}": "Opsi untuk {tool}",
@@ -5258,24 +5230,6 @@
   "Update": "Perbarui",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "Perbarui BeanPool untuk menggunakannya. Versi Anda ditampilkan di bagian bawah Pengaturan.",
   "You have an unfinished post on the map. Going on replaces it.": "Kamu memiliki postingan yang belum selesai di peta. Melanjutkan akan menggantikannya.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "other": "Anda telah mengalokasikan {credits} kredit ({n} hari) ke Dompet Jaminan untuk penawaran ini."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "other": "Anda telah mengalokasikan {credits} kredit ({n} bulan) ke Dompet Jaminan untuk penawaran ini."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "other": "Anda telah mengalokasikan {credits} kredit ({n} minggu) ke Dompet Jaminan untuk penawaran ini."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Anda telah mengajukan untuk mendapatkan {credits} kredit ({n} hari) (bersih {net} setelah biaya transaksi 1,5%) {owned} untuk memenuhi kebutuhan ini."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Anda telah mengajukan untuk mendapatkan {credits} kredit ({n} bulan) (bersih {net} setelah biaya transaksi 1,5%) {owned} untuk memenuhi kebutuhan ini."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Anda telah mengajukan untuk mendapatkan {credits} kredit ({n} minggu) (bersih {net} setelah biaya transaksi 1,5%) {owned} untuk memenuhi kebutuhan ini."
-  },
   "Your community asks for a profile photo before you post.": "Komunitasmu meminta foto profil sebelum kamu memasang postingan.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "Server komunitasmu belum dapat menyimpan salinan, jadi untuk saat ini data hanya tersimpan di ponsel ini.",
   "for {n} day|for {n} days": {
@@ -5485,11 +5439,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "Pernyataan tujuan adalah dasar bagi komunitas untuk menilai proyek atau usaha ini.",
   "Newest from elsewhere": "Terbaru dari tempat lain",
   "{amount} · held in trust": "{amount} · dalam jaminan",
-  "Cancel Hold": "Batalkan Jaminan",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Yakin ingin membatalkan jaminan ini? Kredit akan dikembalikan.",
-  "The hold has been cancelled and the Beans refunded.": "Jaminan telah dibatalkan dan kredit dikembalikan.",
-  "Could not cancel the hold.": "Tidak dapat membatalkan jaminan.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Batalkan kesepakatan ini? Jaminan akan dikembalikan.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "Gagal menghapus permanen akun dari node. Pertukaran dana tertahan yang masih aktif mungkin perlu diselesaikan atau dibatalkan terlebih dahulu.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "Ketika suatu transaksi tidak dapat disepakati, administrator komunitas menyediakan arbitrase sengketa yang transparan untuk penahanan jaminan yang terhenti lebih dari 7 hari.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**Lepaskan ke Penjual:** Menyalurkan kredit yang dijaminkan ke penjual (dengan potongan biaya standar komunitas).",
@@ -5638,7 +5587,6 @@
   "Add {tool} to Your tools": "Tambahkan {tool} ke Alatmu",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Setelah ini, tidak ada salinan yang diketahui ponsel ini yang bisa memulihkan akunmu. Hanya 12 katamu yang bisa, jadi tuliskan dulu.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Setelah ini, tidak ada salinan yang diketahui ponsel ini yang bisa memulihkan akunmu. Kecuali kamu sudah menuliskan 12 katamu, kehilangan ponsel ini berarti kehilangan akunmu: admin hanya bisa memindahkan Kacang dan namamu ke kunci baru.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Peringatan untuk kejadian kepercayaan (kredit dikunci, dilepas, dibatalkan)",
   "All crops": "Semua tanaman",
   "All deals": "Semua kesepakatan",
   "All deals, in the Market": "Semua kesepakatan, di Pasar",
@@ -6972,9 +6920,6 @@
   "A code to sign a computer in": "Kode untuk masuk di komputer",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Kode itu memasukkan komputer ke Pengaturan komunitasmu. Untuk pemilik, admin, dan moderator: buka Pengaturan → Kelola komunitas ini dari komputer (Moderasi, untuk moderator) lalu pindai di sana.",
   "Open Manage from a computer": "Buka Kelola dari komputer",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "Biaya 1.5%: Penolong menerima {amount} Kacang."
-  },
   "{n} partner|{n} partners": {
     "other": "{n} mitra"
   },
@@ -7219,18 +7164,6 @@
   "{n} kilo|{n} kilos": {
     "other": "{n} kilo"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "other": "Anda telah mengalokasikan {credits} kredit ({n} tahun) ke Dompet Jaminan untuk penawaran ini."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "other": "Anda telah mengalokasikan {credits} kredit ({n} kilo) ke Dompet Jaminan untuk penawaran ini."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Anda telah mengajukan untuk mendapatkan {credits} kredit ({n} tahun) (bersih {net} setelah biaya transaksi 1,5%) {owned} untuk memenuhi kebutuhan ini."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "Anda telah mengajukan untuk mendapatkan {credits} kredit ({n} kilo) (bersih {net} setelah biaya transaksi 1,5%) {owned} untuk memenuhi kebutuhan ini."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "KONFIRMASI JUMLAH TAHUN KERJA AKTUAL",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "KONFIRMASI BERAT AKTUAL (KILO)",
   "TRUST COMMITMENT (UNITS)": "KOMITMEN JAMINAN (UNIT)",
@@ -7289,5 +7222,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Server komunitasmu tidak menjawab, jadi pembayaran ini mungkin sudah berhasil. Periksa Buku kasmu sebelum membayar lagi.",
   "Couldn't load more posts.": "Tidak bisa memuat postingan lainnya.",
   "Phone or email": "Telepon atau email",
-  "🔍 Search": "🔍 Cari"
+  "🔍 Search": "🔍 Cari",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Naikkan atau turunkan waktu akhir jika cakupannya berubah. Kacang yang dilepaskan dihitung darinya."
 }

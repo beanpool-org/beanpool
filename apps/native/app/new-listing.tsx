@@ -38,7 +38,7 @@ import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { StackActions, useRoute } from '@react-navigation/native';
 import {
     POST_TYPE_LINES, carryTotalToEach, feeOf, formatHundredths, parseHundredths, perItemCreateFields, perItemFeeLine, perItemLines,
-    isPriceUnit, priceUnitsOffered, t, upperCase, type PerItemField, type PriceUnit,
+    isPriceUnit, priceUnitsOffered, t, tn, upperCase, type PerItemField, type PriceUnit,
     giftCard, giftSpendSheet, type GiftCardThanks, type GiftSpendSheet, type StarterRow,
 } from '@beanpool/core';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -1211,8 +1211,9 @@ export default function NewListingScreen() {
                                         // (core feeOf, truncated once): what reaches the one paid, exactly.
                                         const parsed = parseHundredths(postCredits);
                                         if (parsed.ok && parsed.value > 0) {
-                                            const net = formatHundredths(parsed.value - feeOf(parsed.value));
-                                            return postType === 'offer' ? t('1.5% fee: You will receive {amount} Beans.', { amount: net }) : t('1.5% fee: Fulfiller receives {amount} Beans.', { amount: net });
+                                            const paid = parsed.value - feeOf(parsed.value);
+                                            const net = formatHundredths(paid);
+                                            return postType === 'offer' ? tn(paid / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: net }) : tn(paid / 100, '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.', { amount: net });
                                         }
                                         return t('1.5% transaction fee funds community projects & solvency.');
                                     })()}{' '}<Text style={{ color: colors.feedback.warning.fg, fontWeight: 'bold' }}>{t('Learn more ⓘ')}</Text>

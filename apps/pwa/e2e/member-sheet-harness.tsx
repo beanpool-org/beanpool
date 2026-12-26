@@ -26,7 +26,7 @@ function Harness() {
     useTheme();
     const none = () => {};
     if (view === 'menu') return <MemberMoreMenu name={NAME} blocked={false} onAddToContacts={none} onPick={none} onClose={none} />;
-    if (view === 'event') return <div className="p-4"><EventDetail post={event as never} identity={{ publicKey: ME, privateKey: 'k', callsign: 'Mia', createdAt: '' }} /></div>;
+    if (view === 'event') return <div className="p-4"><EventDetail post={event as never} identity={{ publicKey: ME, privateKey: 'k', callsign: 'Mia', createdAt: '' }} onBlocked={none} /></div>;
     return <MemberSheet kind={view as MemberSheetKind} me={ME} targetPubkey={THEM} name={NAME} onClose={none} />;
 }
 

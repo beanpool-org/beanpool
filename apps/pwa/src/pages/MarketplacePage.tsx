@@ -1752,6 +1752,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         </>
     );
     if (selectedPost) {
+        // Block beside Report, on a listing and an event alike: for a member (the node names no author to anyone else), and never
+        // an enterprise they keep, as its own page and the phone have it.
+        const mayBlockAuthor = !!identity && !isVisitor && isMember !== false && isMember !== null && !keeperOf.includes(selectedPost.authorPublicKey);
         if (selectedPost.type === 'event') {
             return (
                 <div className="p-4 sm:p-6 w-full max-w-3xl mx-auto pb-24" style={{ paddingBottom: 'calc(var(--bottom-nav-offset) + 4rem)' }}>
@@ -1788,7 +1791,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         onOpenFreeTag={openFree}
                         onChange={(p) => { setSelectedPost(p); setYourEventsKey(k => k + 1); refresh().catch(() => {}); }}
                         onCancelled={(p) => { if (p) setSelectedPost(p); setYourEventsKey(k => k + 1); refresh().catch(() => {}); }}
-                        onBlocked={() => { setSelectedPost(null); setSelectedTxId(null); backOut?.onBack(); }}
+                        onBlocked={mayBlockAuthor ? () => { setSelectedPost(null); setSelectedTxId(null); backOut?.onBack(); } : undefined}
                     />
                     {forumHere && <div className="mt-4"><ForumLinkedTopics kind="event" id={selectedPost.id} heading={t(LINK_WORDS.talkedAbout)} onOpenTopic={(id) => onNavigate?.('forum-topic', id)} /></div>}
                 </div>
@@ -4040,9 +4043,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     >
                                         {t('🚩 Report')}
                                     </button>
-                                    {identity && !isVisitor && isMember !== false && (
+                                    {mayBlockAuthor && (
                                         <BlockAuthorButton
-                                            me={identity.publicKey}
+                                            me={identity!.publicKey}
                                             authorPubkey={selectedPost.authorPublicKey}
                                             name={selectedPost.authorCallsign}
                                             onBlocked={() => {

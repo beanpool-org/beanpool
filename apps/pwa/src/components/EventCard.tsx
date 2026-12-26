@@ -758,7 +758,7 @@ interface EventDetailProps {
     onChange?: (post: MarketplacePost) => void;
     /** After a cancel, with the event as it reads now (CANCELLED), or null when it could not be re-read. */
     onCancelled?: (post: MarketplacePost | null) => void;
-    /** The member blocked the host from here: the page leaves the event. */
+    /** The member blocked the host from here: the page leaves the event. Absent where they can't (not a member here), and then no Block is offered. */
     onBlocked?: () => void;
     /**
      * Host only: open the create form in edit mode, filled from this event (events round 2, decision 29).
@@ -1218,7 +1218,7 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
                             >
                                 {t('🚩 Report')}
                             </button>
-                            {!copy && <BlockAuthorButton me={identity!.publicKey} authorPubkey={p.authorPublicKey} name={p.authorCallsign} onBlocked={onBlocked} />}
+                            {!copy && onBlocked && <BlockAuthorButton me={identity!.publicKey} authorPubkey={p.authorPublicKey} name={p.authorCallsign} onBlocked={onBlocked} />}
                         </div>
                         <ReportModal
                             isOpen={reporting}

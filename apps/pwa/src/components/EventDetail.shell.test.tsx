@@ -349,15 +349,14 @@ describe('🚩 Report, at the foot (the web\'s event page had none)', () => {
         expect(report.className.split(/\s+/)).toEqual(expect.arrayContaining(['min-h-[48px]', 'text-[0.8125rem]', 'font-bold', 'text-bp-ink-danger']));
         // Nothing to press after it.
         const buttons = within(screen.getByTestId('event-detail')).getAllByRole('button');
-        // Report, and Block beside it (R2): nothing else follows them.
-        expect(buttons.slice(-2)).toEqual([report, screen.getByTestId('block-author')]);
+        expect(buttons.at(-1)).toBe(report);
         await userEvent.click(report);
         const form = await screen.findByRole('dialog');
         expect(form.textContent).toContain(`Report ${market.title}`);
     });
 
     it.each(['report', 'block'] as const)('Child safety from its %s reaches the owners at once', async (door) => {
-        renderAt320(<EventDetail post={market} identity={identity} />);
+        renderAt320(<EventDetail post={market} identity={identity} onBlocked={() => {}} />);
         await userEvent.click(screen.getByTestId(door === 'report' ? 'event-report' : 'block-author'));
         if (door === 'block') { await childSafetyGoesAtOnce('block', 'host-pk', vi.mocked(api.reportAbuse) as unknown as Mock, vi.mocked(blockUser) as unknown as Mock); return; }
         await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: /^Child safety$/ }));
@@ -369,6 +368,8 @@ describe('🚩 Report, at the foot (the web\'s event page had none)', () => {
         const onBlocked = vi.fn();
         const { unmount } = renderAt320(<EventDetail post={market} identity={identity} onBlocked={onBlocked} />);
         expect(screen.getByTestId('block-author').textContent).toBe('Block Damo');
+        // Report, then Block: nothing to press after them.
+        expect(within(screen.getByTestId('event-detail')).getAllByRole('button').slice(-2)).toEqual([screen.getByTestId('event-report'), screen.getByTestId('block-author')]);
         await userEvent.click(screen.getByTestId('block-author'));
         await userEvent.click(screen.getByTestId('member-sheet-go'));
         await screen.findByTestId('member-sheet-done');
@@ -379,7 +380,7 @@ describe('🚩 Report, at the foot (the web\'s event page had none)', () => {
         expect(onBlocked).toHaveBeenCalledTimes(1);
         unmount();
         const from = { host: 'riverside.example', postId: 'home-1', name: 'Riverside', url: 'https://riverside.example', door: 'ask' };
-        renderAt320(<EventDetail post={{ ...market, shownCopy: true, shownFrom: from }} identity={identity} />);
+        renderAt320(<EventDetail post={{ ...market, shownCopy: true, shownFrom: from }} identity={identity} onBlocked={onBlocked} />);
         expect(screen.getByTestId('event-report')).toBeInTheDocument();
         expect(screen.queryByTestId('block-author')).toBeNull();
     });

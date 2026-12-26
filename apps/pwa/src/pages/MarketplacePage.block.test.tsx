@@ -128,4 +128,41 @@ describe('Block on a listing', () => {
         await open(loaves, false);
         expect(screen.queryByTestId('block-author')).toBeNull();
     });
+
+    it('is not offered to a keeper on their own enterprise\'s listing, as on the phone and on the enterprise\'s page; Report stays', async () => {
+        const enterprise = 'bakery-enterprise-pk';
+        vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 10000, isBlockedFromTrading: false, keeperOf: [enterprise] } as any);
+        await open({ ...loaves, authorPublicKey: enterprise, authorCallsign: 'Riverside Bakery' });
+        await waitFor(() => expect(screen.queryByTestId('block-author')).toBeNull());
+        expect(screen.getByTestId('listing-report')).toBeTruthy();
+        cleanup();
+        // Another member's listing, read by the same keeper.
+        await open();
+        expect(screen.getByTestId('block-author').textContent).toBe('Block Damo');
+    });
+});
+
+describe('Block on an event, from its page in the Market', () => {
+    const start = Date.now() + 7 * 24 * 3600_000;
+    const fair = {
+        id: 'ev-1', type: 'event', category: 'community', title: 'Riverside fair', description: 'Food and music', price_c: 0, priceType: 'fixed',
+        status: 'active', active: true, repeatable: false, authorPublicKey: DAMO, authorCallsign: 'Damo', createdAt: new Date().toISOString(), lat: 1, lng: 1,
+        eventStartAt: new Date(start).toISOString(), eventEndAt: new Date(start + 3600_000).toISOString(), eventState: 'scheduled', goingCount: 0, interestedCount: 0,
+    };
+
+    it('a member blocks its host, and the page leaves the event once Done is tapped', async () => {
+        await open(fair);
+        fireEvent.click(screen.getByTestId('block-author'));
+        fireEvent.click(screen.getByTestId('member-sheet-go'));
+        await screen.findByTestId('member-sheet-done');
+        expect(vi.mocked(blockUser).mock.calls).toEqual([[DAMO]]);
+        fireEvent.click(screen.getByRole('button', { name: 'Done' }));
+        await waitFor(() => expect(screen.queryByRole('heading', { name: 'Riverside fair' })).toBeNull());
+    });
+
+    it('someone not a member here, whom the node tells of no host, is offered none', async () => {
+        await open({ ...fair, authorPublicKey: 'hidden', authorCallsign: '' }, false);
+        expect(screen.getByTestId('event-report')).toBeTruthy();
+        expect(screen.queryByTestId('block-author')).toBeNull();
+    });
 });

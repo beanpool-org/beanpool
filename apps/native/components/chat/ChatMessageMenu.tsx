@@ -104,7 +104,7 @@ export function ChatMessageMenu({ item, author, note, actions, styles, bottomIns
                         </View>
                     )}
                     {/* Scrolls when a short phone or large text leaves the rows less than they need: none is ever cut off. */}
-                    <ScrollView style={styles.messageMenuRows}>
+                    <ScrollView testID="message-menu-rows" style={styles.messageMenuRows}>
                         {actions.reply && row('reply', 'reply', t('Reply'), now(onReply))}
                         {actions.copy && row(
                             'copy', answer === 'copied' ? 'check' : 'content-copy',

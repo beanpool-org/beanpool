@@ -17,7 +17,7 @@ It works only where both communities take messages from other communities. Their
 Your address card is a QR code and a link with your name and your community. Anyone you show it to can send you one message request from their own community.
 
 - **On the phone:** open **Settings**, then **My address card**. Tap **Show my card**, then show the code, or tap **Share my card** to send the link.
-- **In the web app:** open **Chat**, then **✉️ New DM**, then **🌐 Someone in another community**. Tap **Show my card**, then **Copy the link** or **Share my card**.
+- **In the web app:** open **Chat**, then **New message** (the pencil), then **🌐 Someone in another community**. Tap **Show my card**, then **Copy the link** or **Share my card**.
 
 Under the card is a switch: **People in other communities can send me a message request on this phone** (in the web app, **in this browser**). Each phone or browser you use has its own switch. With it off, nobody in another community can reach you there.
 
@@ -31,7 +31,7 @@ Then someone in another community who types your exact name, as you use it here,
 
 If they are in your contacts, you need no card: in **Contacts**, tap **Message** beside their name. A chat you have with them opens, or, if you share no community, a new chat across communities. Under your first message it says **They will see this if they take messages from other communities.**
 
-Otherwise, in **Chat**, open **New Message** (the pencil button; in the web app **✉️ New DM**), then **Someone in another community**.
+Otherwise, in **Chat**, open **New Message** (the pencil button), then **Someone in another community**.
 
 - **Their card:** tap **Scan a card** and point the camera at their card's QR code, or paste the link they sent you under **Paste a card link**, then tap **Read the card**. In the web app, **Scan a card** shows only where the browser can read a QR code.
 - **Their name:** under **Someone in another community**, type **Their community's address**, then **Their exact name**, and tap **Find them**. Only people who said yes can be found.

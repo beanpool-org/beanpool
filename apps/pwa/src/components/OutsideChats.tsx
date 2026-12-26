@@ -75,7 +75,7 @@ function stateWords(state: OutsideLineState | null): string | null {
 export function OutsideChatRow({ chat, face, onOpen }: { chat: OutsideChat; face?: ReactNode; onOpen: () => void }) {
     return (
         <button type="button" data-testid="outside-chat-row" onClick={onOpen} style={{
-            display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', textAlign: 'left', padding: '0.75rem 1rem', minHeight: '44px',
+            display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', textAlign: 'left', padding: '0.5rem 1rem', minHeight: '44px',
             background: 'none', border: 'none', color: 'var(--text-primary)', font: 'inherit', cursor: 'pointer',
         }}>
             {face}

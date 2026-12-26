@@ -72,7 +72,7 @@ export function GuestChatRow({ chat, face, onOpen }: { chat: GuestChat; face?: R
     const last = chat.lines[chat.lines.length - 1];
     return (
         <button type="button" data-testid="guest-chat-row" onClick={onOpen} style={{
-            display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', textAlign: 'left', padding: '0.75rem 1rem', minHeight: '44px',
+            display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', textAlign: 'left', padding: '0.5rem 1rem', minHeight: '44px',
             background: 'none', border: 'none', color: 'var(--text-primary)', font: 'inherit', cursor: 'pointer',
         }}>
             {face}

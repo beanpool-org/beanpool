@@ -9,7 +9,7 @@ import { contactsHoverLine } from './ContactsInfo';
 
 export function ChatListPanes({ pane, onPane, groupsUnread }: { pane: ChatListPane; onPane: (pane: ChatListPane) => void; groupsUnread: number }) {
     return (
-        <div data-testid="conversation-filter-chips" style={{ display: 'flex', gap: '3px', padding: '3px', marginBottom: '0.75rem', background: 'var(--bg-hover)', borderRadius: '12px' }}>
+        <div data-testid="conversation-filter-chips" style={{ display: 'flex', gap: '3px', padding: '3px', marginBottom: '0.5rem', background: 'var(--bg-hover)', borderRadius: '12px' }}>
             {CHAT_LIST_PANES.map((entry) => {
                 const id = entry.id;
                 const active = pane === id;
@@ -91,7 +91,7 @@ export function ChatListTools({ query, onQuery, filters, onFilters, sheetOpen, o
     );
     const sort = (value: ChatListSort, label: string) => chip(label, filters.sort === value, () => onFilters({ ...filters, sort: value }));
     return (
-        <div style={{ marginBottom: '0.75rem' }} onKeyDown={(e) => { if (e.key === 'Escape' && sheetOpen) onSheet(false); }}>
+        <div style={{ marginBottom: '0.5rem' }} onKeyDown={(e) => { if (e.key === 'Escape' && sheetOpen) onSheet(false); }}>
             <div data-testid="chat-list-tools" style={{ display: 'flex', flexWrap: 'nowrap', alignItems: 'center', gap: '6px' }}>
                 <div style={{ flex: 1, minWidth: 0, display: 'flex', alignItems: 'center', height: '44px', borderRadius: '12px', background: 'var(--bg-hover)' }}>
                     <input

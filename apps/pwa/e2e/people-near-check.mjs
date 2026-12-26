@@ -7,12 +7,12 @@
  *   1. global, a member with an area (Byron): People → Community asks once for the 50 nearest that point
  *      (lat/lng/limit=50), shows each "About N km away" nearest first; one letter asks nothing, two ask the node
  *      (q=…&limit=20); the whole directory is never read anywhere in the visit (People, Market, Chat);
- *   2. global, Chat → New DM: the member's friends (review of #1861, N5), a search the node answers, and a tap starts
+ *   2. global, Chat → New message: the member's friends (review of #1861, N5), a search the node answers, and a tap starts
  *      the chat;
  *   3. global, a member with no area: no nearness read, the line says how to set one, the search still answers;
  *   4. a local node: People → Community reads the whole directory as before and none of the small forms.
  *
- * Fails on any sideways scroll, a control under 44 px in the People panel or the New DM picker, or a request to any
+ * Fails on any sideways scroll, a control under 44 px in the People panel or the New message picker, or a request to any
  * host but this machine.
  *
  * Run: node e2e/people-near-check.mjs (in apps/pwa; @beanpool/core, engine and signin built)
@@ -161,7 +161,7 @@ async function globalMembers(browser, root) {
         for (const p of people) {
             if (p.at) await node.ask({ op: 'sql', sql: 'UPDATE members SET area_lat = ?, area_lng = ? WHERE public_key = ?', params: [p.at.lat, p.at.lng, p.id.publicKey] });
         }
-        // Ana's one friend, Adaeze, in Lagos: no chat with her, so New DM offers her only as a friend.
+        // Ana's one friend, Adaeze, in Lagos: no chat with her, so New message offers her only as a friend.
         const adaeze = people.find((p) => p.id.callsign === 'Adaeze').id;
         await node.ask({ op: 'sql', sql: 'INSERT INTO friends (owner_pubkey, friend_pubkey, added_at) VALUES (?, ?, ?)', params: [ana.publicKey, adaeze.publicKey, new Date().toISOString()] });
         const m = await openMember(browser, node.origin, ana);
@@ -208,28 +208,28 @@ async function globalMembers(browser, root) {
         check(shortS.length === 0, `every control with results is at least 44 px (${shortS.map((c) => `${c.what} ${c.h}`).join(', ') || 'all'})`);
         await m.page.screenshot({ path: path.join(os.tmpdir(), 'bp-people-shots', `${SCHEME}-people-search.png`), fullPage: true });
 
-        console.log('Chat → New DM, the same member:');
+        console.log('Chat → New message, the same member:');
         await tab(m.page, 'Chat').click();
-        await m.page.getByRole('button', { name: /New DM/ }).click();
+        await m.page.getByRole('button', { name: 'New message' }).click();
         const picker = m.page.getByTestId('new-message-on-demand');
         await picker.waitFor({ timeout: 10_000 });
         const friendsBox = m.page.getByTestId('new-message-friends');
         await friendsBox.waitFor({ timeout: 10_000 });
         const friendNames = (await friendsBox.getByTestId('dm-pick').allTextContents()).map((t) => t.replace(/\s+/g, ' ').trim());
-        check(friendNames.length === 1 && friendNames[0].endsWith('Adaeze'), `New DM offers the member's friend, from the friends list: ${friendNames.join(' | ')}`);
-        check((await sideways(m.page)) <= 0, 'no sideways scroll on New DM with friends');
+        check(friendNames.length === 1 && friendNames[0].endsWith('Adaeze'), `New message offers the member's friend, from the friends list: ${friendNames.join(' | ')}`);
+        check((await sideways(m.page)) <= 0, 'no sideways scroll on New message with friends');
         const shortF = await shortControls(m.page, '[data-testid="new-message-on-demand"]');
-        check(shortF.length === 0, `every control on New DM with friends is at least 44 px (${shortF.map((c) => `${c.what} ${c.h}`).join(', ') || 'all'})`);
+        check(shortF.length === 0, `every control on New message with friends is at least 44 px (${shortF.map((c) => `${c.what} ${c.h}`).join(', ') || 'all'})`);
         await friendsBox.evaluate((el) => el.scrollIntoView({ block: 'center' }));
         await m.page.screenshot({ path: path.join(os.tmpdir(), 'bp-people-shots', `${SCHEME}-new-dm-friends.png`), fullPage: true });
         const n1 = m.reads.length;
         await m.page.getByLabel('Find someone by name').fill('bo');
         await m.page.getByTestId('new-message-found').waitFor({ timeout: 10_000 });
         const dmSearch = small(m.reads.slice(n1));
-        check(dmSearch.length === 1 && dmSearch[0].params.get('q') === 'bo', `New DM asks the node: ${dmSearch.map((r) => `?${r.params}`).join(' ; ')}`);
-        check((await sideways(m.page)) <= 0, 'no sideways scroll on New DM');
+        check(dmSearch.length === 1 && dmSearch[0].params.get('q') === 'bo', `New message asks the node: ${dmSearch.map((r) => `?${r.params}`).join(' ; ')}`);
+        check((await sideways(m.page)) <= 0, 'no sideways scroll on New message');
         const shortD = await shortControls(m.page, '[data-testid="new-message-on-demand"]');
-        check(shortD.length === 0, `every control on New DM is at least 44 px (${shortD.map((c) => `${c.what} ${c.h}`).join(', ') || 'all'})`);
+        check(shortD.length === 0, `every control on New message is at least 44 px (${shortD.map((c) => `${c.what} ${c.h}`).join(', ') || 'all'})`);
         await m.page.screenshot({ path: path.join(os.tmpdir(), 'bp-people-shots', `${SCHEME}-new-dm.png`), fullPage: true });
         await m.page.getByTestId('new-message-found').getByRole('button', { name: /Bodhi/ }).click();
         await until(async () => (await picker.count()) === 0, 10_000);

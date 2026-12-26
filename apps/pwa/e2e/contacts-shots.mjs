@@ -2,7 +2,7 @@
  * The web's private contacts screens (DESIGN-private-contacts-fable.md slice C4) in a real Chromium layout: the Chat list
  * with its Contacts button, the Contacts page, Import, Choose who to bring (after a real file is picked) and the ⓘ, at
  * 320 × 568 with 1.3x text and at 1280 × 800, light and dark. It photographs each (at most 900 px wide) and checks that
- * nothing runs off sideways and that every button is a 44 px target (the Chat header's 36 px, as New DM's, excepted). It
+ * nothing runs off sideways and that every button is a 44 px target (the Groups view's 36 px header buttons excepted). It
  * prints a table (markdown) and exits non-zero on any failed check.
  *
  * Nothing here touches a BeanPool node: every /api request is answered here, and any other /api or /ws request is aborted.
@@ -41,7 +41,7 @@ function answer(url, method) {
 
 const MEASURE = () => {
     const small = [...document.querySelectorAll('button, a, summary, input:not([type=checkbox])')]
-        // The Chat list's filter chips were there before (40 px on a desktop): this run measures the contacts screens' own.
+        // The Chat list's panes are its own: this run measures the contacts screens' own.
         .filter((el) => el.getClientRects().length > 0 && !el.closest('[data-testid=conversation-filter-chips]'))
         .map((el) => ({ el, box: el.getBoundingClientRect() }))
         .filter(({ el, box }) => box.height < 44 && el.tagName !== 'SUMMARY' && !(el.getAttribute('style') ?? '').includes('min-height: 36px'))

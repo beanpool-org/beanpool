@@ -4241,7 +4241,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     className="hover:brightness-95 dark:hover:brightness-110"
                     style={{
                         display: 'flex', alignItems: 'center', gap: '0.75rem', width: '100%', minHeight: '52px', padding: '0.5rem 0.875rem',
-                        marginBottom: '1rem', background: 'var(--bg-card)', border: '1px solid var(--border-primary)', borderRadius: '12px',
+                        marginBottom: '0.5rem', background: 'var(--bg-card)', border: '1px solid var(--border-primary)', borderRadius: '12px',
                         color: 'var(--text-primary)', font: 'inherit', fontWeight: 700, cursor: 'pointer', textAlign: 'left',
                         boxShadow: '0 1px 2px rgba(0, 0, 0, 0.06)',
                     }}>
@@ -4396,7 +4396,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             <div
                                 key={conv.id}
                                 onClick={() => { setActiveConv(conv); loadMembers(); }}
-                                className={`p-3 px-4 flex items-center gap-3 cursor-pointer transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30 ${
+                                className={`py-2 px-4 flex items-center gap-3 cursor-pointer transition-colors hover:bg-oat-50/50 dark:hover:bg-nature-800/30 ${
                                     needsReview || dealsToAct.length > 0 ? 'bg-amber-50/40 dark:bg-amber-950/10 border-l-4 border-amber-500 pl-3' : ''
                                 }`}
                             >

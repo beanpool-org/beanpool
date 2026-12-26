@@ -36,7 +36,7 @@ import { TrustBadge, TrustLevel } from '../../components/TrustBadge';
 import { CreditBar } from '../../components/CreditBar';
 import { CreditBarUnread } from '../../components/CreditBarUnread';
 import { useTheme, useStyles } from '../ThemeContext';
-import { palette } from '../../constants/colors';
+import { palette, type AppColors } from '../../constants/colors';
 import {
     HOW_BEANS_WORDS, PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
@@ -130,6 +130,12 @@ function rowWhen(item: { at?: string | number | null; timestamp?: string }): str
     return dayOf(item.at) ?? item.timestamp ?? '';
 }
 
+/** The card, opened from the Wallet. "Held in trust" is on it only where deals are on: read as it opens. */
+function LedgerHowBeans({ colors, onClose }: { colors: AppColors; onClose: () => void }) {
+    const deals = useReaderFeatures().effective?.escrow !== false;
+    return <HowBeansSheet visible deals={deals} colors={colors} onClose={onClose} />;
+}
+
 export default function LedgerScreen() {
     // Large "Ledger" title above the page's one list; folds away once the list scrolls. The
     // profile/balance bar, cards and Levels/Wallet switch are the top of that list (#1633).
@@ -144,9 +150,7 @@ export default function LedgerScreen() {
     // node's profile is read (a moment, no network) the mode is unknown and the screen asks the node nothing: a preview
     // never asks for the reader's own ledger first.
     const beansMode = useShowcaseModeOnceKnown('beans');
-    // How Beans work at the Wallet's foot (DESIGN-money-words §2.5): where Beans are live, so never in a preview. "Held in
-    // trust" is on the card only where deals are on.
-    const dealsOn = useReaderFeatures().effective?.escrow !== false;
+    // How Beans work at the Wallet's foot (DESIGN-money-words §2.5): where Beans are live, so never in a preview.
     const [showHowBeans, setShowHowBeans] = useState(false);
     const preview = beansMode === 'preview';
     // Each load's answers land only while it is the latest: one begun under another mode never draws over the sample.
@@ -1683,7 +1687,7 @@ export default function LedgerScreen() {
                 onGivers={creditSeen && identity && vouchAnchor ? () => { setShowCreditSheet(false); setActiveTab('trust'); } : undefined}
                 onGuide={(slug) => { setShowCreditSheet(false); router.push({ pathname: '/guide/[slug]', params: { slug } }); }}
             />
-            <HowBeansSheet visible={showHowBeans} deals={dealsOn} colors={colors} onClose={() => setShowHowBeans(false)} />
+            {showHowBeans && <LedgerHowBeans colors={colors} onClose={() => setShowHowBeans(false)} />}
             {preview && <LocalCommunitySheet feature="beans" visible={sheetOpen} onClose={() => setSheetOpen(false)} />}
 
             {/* Voucher Budget Modal (V3) */}

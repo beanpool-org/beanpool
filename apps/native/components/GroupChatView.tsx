@@ -93,6 +93,7 @@ import {
 import { chatAuthorWords, chatLineWords } from '../utils/chat-line-words';
 import { signedRequestWords } from './signed-request-lines';
 import { NotDeliveredMark } from './chat/NotDeliveredMark';
+import { ChatTick } from './chat/ChatTick';
 import { groupNameShown, normaliseTappedUrl, t, tn, type GuestNameRows } from '@beanpool/core';
 import { makeChatStyles } from './chat/styles';
 import { ChatMessageList, scrollChatToBottom } from './chat/ChatMessageList';
@@ -1042,12 +1043,12 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
 
         const status = isMe ? (
             item.sendState === 'sending' ? (
-                <Text style={{ fontSize: 10, color: colors.chat.tickUnread }}> ◷</Text>
+                <ChatTick state="sending" />
             ) : item.sendState === 'failed' ? (
                 <NotDeliveredMark color={colors.feedback.danger.fg} />
             ) : (
                 // One tick: the node has it. A group has no single reader, so there is no second tick to earn.
-                <Text style={{ fontSize: 10, color: colors.chat.tickUnread }}> ✓</Text>
+                <ChatTick state="sent" />
             )
         ) : null;
 
@@ -1066,7 +1067,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
         ) : null;
         const photoFooter = (photoSlot || voiceSlot) && !item.text ? (
             <View style={{ flexDirection: 'row', alignItems: 'center', alignSelf: isMe ? 'flex-end' : 'flex-start', marginTop: 4 }}>
-                <Text style={[chat.messageTime, isMe ? chat.messageTimeMe : chat.messageTimeOther, { fontSize: 10 }]}>{messageTime(item)}</Text>
+                <Text style={[chat.messageTime, isMe ? chat.messageTimeMe : chat.messageTimeOther]}>{messageTime(item)}</Text>
                 {status}
             </View>
         ) : null;

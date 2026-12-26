@@ -2,7 +2,7 @@
  * One message bubble, for every kind of chat.
  *
  * Lifted out of app/chat/[id].tsx unchanged in behaviour: the quoted reply, tappable links, the reaction
- * badge, "edited · 12:14", and whatever the screen hands it as a status (the DM's ✓/✓✓, a clock, or
+ * badge, "edited · 12:14", and whatever the screen hands it as a status (the DM's ticks, a clock (ChatTick.tsx), or
  * "! not delivered"). A DM adds a photo through `attachment`; a group chat adds the author's name through
  * `authorLabel`. A deleted or removed message renders as a tombstone with nothing to tap.
  *
@@ -119,10 +119,10 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
             {!removed && attachment}
 
             {removed ? (
-                <Text style={[styles.messageText, textStyle, styles.messageRemoved]}>
+                <Text style={[styles.messageText, timeStyle, styles.messageRemoved]}>
                     {tombstoneWords(item, kind)}
                     {'  '}
-                    <Text style={[styles.messageTime, timeStyle, { fontSize: 10 }]}>{messageTime(item)}</Text>
+                    <Text style={[styles.messageTime, timeStyle]}>{messageTime(item)}</Text>
                 </Text>
             ) : (!!item.text || !attachment) ? (
                 fold.long ? (
@@ -142,7 +142,7 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                                     {fold.open ? t('less', undefined, 'folds a long message again') : t('…more', undefined, 'shows the rest of a long message')}
                                 </Text>
                             </Pressable>
-                            <Text style={[styles.messageTime, timeStyle, styles.foldTime, { fontSize: 10 }]}>
+                            <Text style={[styles.messageTime, timeStyle, styles.foldTime]}>
                                 {item.edited ? t('edited · {time}', { time: messageTime(item) }) : messageTime(item)}
                                 {status}
                             </Text>
@@ -152,7 +152,7 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                     <Text style={[styles.messageText, textStyle, attachment ? { marginTop: 6 } : null]} {...fold.measure}>
                         {renderTextWithLinks(item.text, isMe ? styles.linkMe : styles.linkOther, onPressUrl, onLongPress)}
                         {'  '}
-                        <Text style={[styles.messageTime, timeStyle, { fontSize: 10 }]}>
+                        <Text style={[styles.messageTime, timeStyle]}>
                             {item.edited ? t('edited · {time}', { time: messageTime(item) }) : messageTime(item)}
                         </Text>
                         {status}
@@ -190,10 +190,10 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
 export function ChatRemovedRunLine({ run, styles }: { run: ChatRemovedRun; styles: ChatStyles }) {
     return (
         <View accessibilityRole="text" style={[styles.messageBubble, styles.messageOther, { alignSelf: 'center' }]}>
-            <Text style={[styles.messageText, styles.messageTextOther, styles.messageRemoved]}>
+            <Text style={[styles.messageText, styles.messageTimeOther, styles.messageRemoved]}>
                 {removedRunLineText(run)}
                 {'  '}
-                <Text style={[styles.messageTime, styles.messageTimeOther, { fontSize: 10 }]}>{run.timestamp}</Text>
+                <Text style={[styles.messageTime, styles.messageTimeOther]}>{run.timestamp}</Text>
             </Text>
         </View>
     );

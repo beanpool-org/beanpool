@@ -69,6 +69,7 @@ import { isMuted, muteMenuLabel, type YourChatMute } from '../../utils/your-grou
 import { chatLineWords } from '../../utils/chat-line-words';
 import { listingHeaderStatusWords } from '../../utils/listing-status-words';
 import { NotDeliveredMark } from '../../components/chat/NotDeliveredMark';
+import { ChatTick } from '../../components/chat/ChatTick';
 import { NotSeenLine } from '../../components/chat/NotSeenLine';
 import { chatMoment, takeNotifyMoment, useNotifyLine, useScreenShowing, type NotifyLineOffer } from '../../components/NotifyLine';
 import { notSeenInThread, notSeenWords, notifyWaitedDays } from '@beanpool/core';
@@ -1865,13 +1866,11 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
 
         const status = isMe && item.outgoing ? (
             item.sendState === 'sending' ? (
-                <Text style={{ fontSize: 10, color: colors.chat.tickUnread }}> ◷</Text>
+                <ChatTick state="sending" />
             ) : item.sendState === 'failed' ? (
                 <NotDeliveredMark color={colors.feedback.danger.fg} />
             ) : (
-                <Text style={{ fontSize: 10, color: item.readByPeer ? palette.cyan200 : colors.chat.tickUnread }}>
-                    {item.readByPeer ? ' ✓✓' : ' ✓'}
-                </Text>
+                <ChatTick state={item.readByPeer ? 'read' : 'sent'} />
             )
         ) : null;
 
@@ -1926,14 +1925,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                                 <Text style={[chat.messageTime, isMe ? chat.messageTimeMe : chat.messageTimeOther]}>
                                     {messageTime(item)}
                                 </Text>
-                                {isMe && item.outgoing && (
-                                    <MaterialCommunityIcons
-                                        name={item.readByPeer ? 'check-all' : 'check'}
-                                        size={14}
-                                        color={item.readByPeer ? palette.cyan200 : colors.chat.tickUnread}
-                                        style={{ marginLeft: 3 }}
-                                    />
-                                )}
+                                {isMe && item.outgoing && <ChatTick state={item.readByPeer ? 'read' : 'sent'} />}
                             </View>
                         ) : null}
                         {/* A line the node moved or reordered (e2e-crypto checkDmThread). */}

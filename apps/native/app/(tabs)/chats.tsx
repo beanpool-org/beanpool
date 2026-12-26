@@ -1212,7 +1212,7 @@ export default function ChatsScreen() {
                     style={[styles.optionsToggleBtn, (showOptions || activeFiltersCount > 0) && styles.optionsToggleBtnActive]}
                     onPress={() => setShowOptions(!showOptions)}
                 >
-                    <MaterialCommunityIcons name="tune-variant" size={20} color={showOptions || activeFiltersCount > 0 ? colors.text.onAccent : palette.gray600} />
+                    <MaterialCommunityIcons name="tune-variant" size={20} color={showOptions || activeFiltersCount > 0 ? colors.text.onAccent : colors.text.secondary} />
                     {activeFiltersCount > 0 && (
                         <View style={styles.filterBadge}>
                             <Text style={styles.filterBadgeText}>{activeFiltersCount}</Text>

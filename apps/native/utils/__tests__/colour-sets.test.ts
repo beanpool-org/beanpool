@@ -43,19 +43,37 @@ const NIGHT_PATHS: Record<string, (set: 'dark' | 'night') => string> = {
     'tile.general.ink': (s) => brandColours(s).tile.general.ink,
     'card.sage.tint': (s) => brandColours(s).card.sage.tint,
     'card.sage.ink': (s) => brandColours(s).card.sage.ink,
+    'chat.tickUnread': (s) => brandColours(s).bubble.meta,
+    'chat.tickRead': (s) => brandColours(s).bubble.read,
+    'chat.messageTimeMe': (s) => brandColours(s).bubble.meta,
     'chat.quoteTextMe': (s) => brandColours(s).bubble.ink,
     'chat.messageMeBg': (s) => brandColours(s).bubble.tint,
     'chat.messageTextMe': (s) => brandColours(s).bubble.ink,
 };
 
+/**
+ * What has moved since that snapshot: chat slice CH1 (DESIGN-chat-whatsapp §6, Marty 27 Dec 2026). The time and the sent
+ * tick on your own bubble read `bubble.meta` (they were see-through inks under 4.5), and the read ticks got their own token,
+ * `bubble.read` (they were a cyan typed into the screens, 1.05:1 in Light). Nothing else.
+ */
+function sinceMain(tree: unknown, set: 'light' | 'dark'): { chat: Record<string, string> } {
+    const { chat, ...rest } = tree as { chat: Record<string, string> };
+    const { tickUnread: _was, messageTimeMe: _time, ...others } = chat;
+    const bubble = brandColours(set).bubble;
+    const moved = { tickUnread: bubble.meta, tickRead: bubble.read, messageTimeMe: bubble.meta, ...others };
+    // The same place in the tree, so the order check below still means something.
+    return Object.fromEntries(Object.keys(tree as object).map((k) => [k, k === 'chat' ? moved : (rest as Record<string, unknown>)[k]])) as { chat: Record<string, string> };
+}
+
 const get = (tree: unknown, path: string) => path.split('.').reduce<unknown>((n, k) => (n as Record<string, unknown>)?.[k], tree);
 
 describe("the phone's colour sets: one tree per set of the library, Classic unchanged", () => {
-    it('lightColors and darkColors deep-equal main, key order too', () => {
-        expect(lightColors).toEqual(MAIN.lightColors);
-        expect(darkColors).toEqual(MAIN.darkColors);
-        expect(JSON.stringify(lightColors)).toBe(JSON.stringify(MAIN.lightColors));
-        expect(JSON.stringify(darkColors)).toBe(JSON.stringify(MAIN.darkColors));
+    it('lightColors and darkColors deep-equal main, key order too, but for the chat marks moved since', () => {
+        const [light, dark] = [sinceMain(MAIN.lightColors, 'light'), sinceMain(MAIN.darkColors, 'dark')];
+        expect(lightColors).toEqual(light);
+        expect(darkColors).toEqual(dark);
+        expect(JSON.stringify(lightColors)).toBe(JSON.stringify(light));
+        expect(JSON.stringify(darkColors)).toBe(JSON.stringify(dark));
     });
 
     it('has a tree for every set of the library, light and Classic being lightColors and darkColors themselves', () => {

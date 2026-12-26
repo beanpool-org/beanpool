@@ -135,10 +135,13 @@ function answer(status: number, body: unknown) {
 const TRUST = { publicKey: PEER, callsign: 'Kofi', tier: { name: 'Newcomer', emoji: '🌱' }, completionRate: 0.5 };
 const NODE_ROW = { id: 'node-1', from_pubkey: PEER, to_pubkey: h.me.publicKey, amount_c: 500, fee_c: 0, memo: 'Eggs', timestamp: '2026-12-20T09:00:00.000Z' };
 
+/** A member at 0 with nothing said of a level: a first figure of 0 is still a figure. */
+const BALANCE = { balance_c: 0, commonsBalance_c: 0, floor_c: 0, tier: { name: 'Newcomer', emoji: '🌱' } };
+
 const fetchMock = vi.fn(async (url: string) => {
     const u = new URL(url);
     asked.push(u.pathname);
-    const good = u.pathname === '/api/trust/profile' ? TRUST : [NODE_ROW];
+    const good = u.pathname === '/api/trust/profile' ? TRUST : u.pathname.startsWith('/api/ledger/balance/') ? BALANCE : [NODE_ROW];
     switch (way) {
         case 'answers': return answer(200, good);
         case 'answers none': return answer(200, u.pathname === '/api/trust/profile' ? TRUST : []);
@@ -264,5 +267,67 @@ describe("the Wallet's transactions: the phone's copy x each way the node answer
         h.store.delete('beanpool_anchor_url');
         expect(await db.getTransactions(h.me.publicKey)).toEqual([]);
         expect(asked).toEqual([]);
+    });
+});
+
+describe('the read behind the copy is handed to a pull, and ends whichever way the node answers (slice P1)', () => {
+    for (const w of ['answers', "the node's own refusal (403)", 'network fails', 'never answers (the fetch ignores its abort)', 'a gateway error (502)'] as Way[]) {
+        it(`the node ${w}`, async () => {
+            sql.prepare("INSERT INTO transactions (id, from_pubkey, to_pubkey, amount_c, fee_c, memo, timestamp) VALUES ('copy-1', ?, ?, 300, 0, 'Lemons', '2026-12-01T09:00:00.000Z')").run(PEER, h.me.publicKey);
+            way = w;
+            let behind: Promise<void> | undefined;
+            await db.getTransactions(h.me.publicKey, { onNodeBehind: (read) => { behind = read; } });
+            expect(behind, 'handed').toBeInstanceOf(Promise);
+            expect(await settled(behind!)).toEqual({ value: undefined });
+        });
+    }
+});
+
+// ── 3. The Wallet's balance ("phone stale balance", 27 Dec) ───────────────────────────────────────────────────────
+
+describe("the Wallet's balance: whether the node gave a figure, and whether the copy holds one", () => {
+    const ME = h.me.publicKey;
+    beforeEach(() => { sql.prepare('DELETE FROM accounts').run(); });
+
+    // [the way, a figure]: null is what the Wallet's line under the figure stands on (app/(tabs)/ledger.tsx).
+    const ROWS: Array<[Way, boolean]> = [
+        ['answers', true],
+        ["the node's own refusal (403)", false],
+        ['network fails', false],
+        ['never answers (the fetch ignores its abort)', false],
+        ['a gateway error (502)', false],
+        ["a busy network's 429 page", false],
+    ];
+    for (const [w, figure] of ROWS) {
+        it(`the node ${w}: ${figure ? 'its figures' : 'null, by its deadline'}`, async () => {
+            way = w;
+            const out = await settled(db.refreshBalanceFromServer(ME));
+            expect(asked).toEqual([`/api/ledger/balance/${ME}`]);
+            expect(out, 'settled at its deadline').not.toBe('still waiting');
+            expect(out).toEqual({ value: figure ? BALANCE : null });
+        });
+    }
+
+    it('copyOnly reads the copy and asks the node nothing; without it the node is asked behind it, as before', async () => {
+        await db.getBalance(ME, { copyOnly: true });
+        await new Promise((r) => setTimeout(r, 0));
+        expect(asked).toEqual([]);
+        await db.getBalance(ME);
+        await vi.waitFor(() => expect(asked).toEqual([`/api/ledger/balance/${ME}`]));
+    });
+
+    it('a copy with no figure says so, whatever the line kept beside it says; a first figure of 0 is one, and tells the screens', async () => {
+        // The line's figures are kept outside the copy, so they outlive one that is made again.
+        await db.refreshBalanceFromServer(ME);
+        sql.prepare('DELETE FROM accounts').run();
+        expect(await db.getBalance(ME, { copyOnly: true })).toMatchObject({ balance_c: 0, lineKnown: true, balanceKnown: false });
+        h.emitted.length = 0;
+        await db.refreshBalanceFromServer(ME);
+        expect(h.emitted).toEqual(['sync_data_updated']);
+        expect(await db.getBalance(ME, { copyOnly: true })).toMatchObject({ balance_c: 0, lineKnown: true, balanceKnown: true });
+        // The same figure again is no change: a Wallet that reloads on it would never stop.
+        h.emitted.length = 0;
+        await db.refreshBalanceFromServer(ME);
+        expect(h.emitted).toEqual([]);
     });
 });

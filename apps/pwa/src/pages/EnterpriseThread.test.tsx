@@ -286,7 +286,7 @@ describe('Enterprise Discussion Thread (PWA)', () => {
             conversation: { id: 'enterprise-bakery-pubkey', type: 'enterprise_thread' },
             messages: cells.map((c, i) => ({
                 id: `m${i}`, conversationId: 'enterprise-bakery-pubkey', authorPubkey: c.author === 'me' ? 'keeper-alice-pubkey' : 'citizen-dan-pubkey', authorCallsign: `By ${i}`,
-                ciphertext: btoa(c.message.text ?? ''), nonce: 'plaintext-v1', type: c.message.type ?? 'text', systemType: c.message.systemType,
+                ciphertext: btoa(c.message.text ?? ''), nonce: 'plaintext-v1', type: c.message.type ?? 'text', systemType: c.message.systemType ?? undefined,
                 metadata: c.message.metadata ? JSON.stringify(c.message.metadata) : undefined, timestamp: c.message.rawTimestamp ?? '',
             })),
             readOnly: false,

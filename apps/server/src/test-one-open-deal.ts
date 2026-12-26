@@ -16,6 +16,8 @@
  *      request is refused, `deal_open`, while another helper may still ask; after the release, the helper may ask again.
  *   7. An enterprise taking up its own keeper's recurring Offer: a second accept while the first is held is refused before
  *      the keeper-pay check, so no deferred wage claim is recorded for a deal that was never made.
+ *   8. A release the server fails on (its database refuses the row): the deal is said not to be completed, in the money
+ *      words' plain English and never the database's, nothing moves, and the same release goes through once it can.
  *
  *   BEANPOOL_DATA_DIR=$(mktemp -d) node --import tsx src/test-one-open-deal.ts
  */
@@ -285,6 +287,21 @@ async function main(): Promise<void> {
     assert(wages() === 0 && ledgerSnapshot() === farmBefore,
         `no deferred wage claim recorded for a deal never made, nothing moved (claims ${wages()})`);
     assertConserved('after the enterprise');
+
+    // ── 8. A release the server fails on ──────────────────────────────────────────────────────────────────────────────
+    console.log('\n--- 8. A release the server fails on ---');
+    const vase = createPost('offer', 'household', 'Tall vase', 'One tall vase', hc(10), 'fixed', damo.pk)!;
+    const vaseId = (await accept(kofi, vase.id)).body?.transaction?.id as string;
+    const vaseBefore = ledgerSnapshot();
+    db.exec(`CREATE TEMP TRIGGER no_release BEFORE UPDATE OF status ON marketplace_transactions WHEN NEW.status = 'completed'
+             BEGIN SELECT RAISE(ABORT, 'the disk said no'); END`);
+    const failed = await release(kofi, vaseId);
+    db.exec('DROP TRIGGER temp.no_release');
+    assert(failed.status === 400 && failed.body?.error === "This deal couldn't be completed.", `the release fails in plain words (${show(failed)})`);
+    assert(ledgerSnapshot() === vaseBefore && dealsOf(vase.id, kofi.pk)[0]?.status === 'pending', 'nothing moved, and the deal is still under way');
+    const vaseReleased = await release(kofi, vaseId);
+    assert(vaseReleased.status === 200 && vaseReleased.body?.transaction?.status === 'completed', `then the same release goes through (${show(vaseReleased)})`);
+    assertConserved('after the failed release');
 
     console.log(`\n${passed}/${run} passed`);
     if (passed !== run) process.exitCode = 1;

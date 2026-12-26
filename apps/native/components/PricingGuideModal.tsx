@@ -551,7 +551,8 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
 
                 <View style={styles.priceCol}>
                     <View style={styles.priceBadge}>
-                        <Text style={styles.priceText}><BeansText text={`${BEANS_SIGN} ${formatNumber(effectivePrice)}`} size={styles.priceText.fontSize} /></Text>
+                        {/* The bean is a picture a screen reader skips, so the Text says the price in words, as the web's row does. */}
+                        <Text style={styles.priceText} accessibilityLabel={tn(effectivePrice, '{n} Bean', '{n} Beans')}><BeansText text={`${BEANS_SIGN} ${formatNumber(effectivePrice)}`} size={styles.priceText.fontSize} /></Text>
                         {item.unit && <Text style={styles.unitText}>/{item.unit}</Text>}
                         {item.trend === 'up' && <Text style={[styles.trendIndicator, { color: colors.brand.primary }]}>▲</Text>}
                         {item.trend === 'down' && <Text style={[styles.trendIndicator, { color: colors.feedback.danger.fg }]}>▼</Text>}

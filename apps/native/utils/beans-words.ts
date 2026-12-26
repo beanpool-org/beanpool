@@ -9,7 +9,7 @@
  * No `react-native` in this file: plain utils (utils/enterprise-season.ts) import it. The phone's version is handed in once
  * by components/LanguageProvider.tsx; until then, and in a test that hands in none, the sign is left as it is.
  */
-import { BEANS_SIGN, PER_ITEM_WORDS, beansAmount, formatHundredths, setSentenceAdapter, type Hundredths } from '@beanpool/core';
+import { BEANS_SIGN, PER_ITEM_WORDS, beansAmount, formatHundredths, isHundredths, setSentenceAdapter, signedBeans, type Hundredths } from '@beanpool/core';
 
 /** The first Android that draws 🫘. */
 export const BEANS_EMOJI_API = 33;
@@ -47,9 +47,14 @@ export function sentenceThisPhoneDraws(
 ): string {
     if (!sentence.includes(BEANS_SIGN) || !lacksBeans(phone) || DRAWN_AS_A_PICTURE.has(english)) return sentence;
     const beans = word('Beans');
+    // A translation may already name Beans beside its figure ("Maharagwe {amount} 🫘"): the sign then only goes.
+    const unsigned = sentence.split(BEANS_SIGN).join(' ').replace(/\s{2,}/g, ' ').toLowerCase();
+    const unit = beans.toLowerCase();
+    const withUnit = (figure: string) =>
+        unsigned.includes(`${unit} ${figure}`) || unsigned.includes(`${figure} ${unit}`) ? figure : `${figure} ${beans}`;
     const written = sentence
-        .replace(AFTER_A_FIGURE, (_, figure: string) => `${figure} ${beans}`)
-        .replace(BEFORE_A_FIGURE, (_, figure: string) => `${figure} ${beans}`)
+        .replace(AFTER_A_FIGURE, (_, figure: string) => withUnit(figure))
+        .replace(BEFORE_A_FIGURE, (_, figure: string) => withUnit(figure))
         .replace(ALONE_IN_BRACKETS, (_, open: string, close: string) => `${open}${beans}${close}`);
     return written.includes(BEANS_SIGN) ? withoutBeansSign(written) : written;
 }
@@ -60,6 +65,15 @@ export function sentenceThisPhoneDraws(
  */
 export function beansAfterFigure(c: Hundredths | null | undefined, phone: PhoneFont = phoneFont): string {
     return lacksBeans(phone) ? beansAmount(c as Hundredths) : `${formatHundredths(c as Hundredths)} ${BEANS_SIGN}`;
+}
+
+/**
+ * An amount moving, its direction in front: "+40 🫘", "−40 🫘". Where the sign would be a box it is core's signedBeans,
+ * which puts the direction on the number wherever the language puts the number ("+40 Beans"; Korean "콩 −5개").
+ */
+export function beansMoving(direction: '+' | '−', c: Hundredths | null | undefined, phone: PhoneFont = phoneFont): string {
+    if (!lacksBeans(phone) || !isHundredths(c)) return `${direction}${beansAfterFigure(c, phone)}`;
+    return signedBeans(direction === '+' ? Math.abs(c) : -Math.abs(c));
 }
 
 /** The same with the sign ahead of the figure ("🫘 40"); written as words the number comes first ("40 Beans"). */

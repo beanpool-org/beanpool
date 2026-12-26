@@ -9,18 +9,20 @@
  * Closes the class: every string and JSX text in the phone's own code and in core (the words the phone shows from there;
  * comments may name the glyphs), and every key and translation in both word catalogs. The one picture allowed is 🫘, the
  * Beans sign, and only where the words layer can write it out on an old phone (utils/beans-words.ts): inside a sentence
- * handed to t(), tn(), word() or wordn().
+ * handed to t(), tn(), word() or wordn(). And core's RETIRED_PRICING_PICTURES, which a node's row is compared with and
+ * which is never drawn; what is drawn for such a row is tested below.
  */
 import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
 import ts from 'typescript';
 
-import { BEANS_SIGN, PER_ITEM_WORDS, setLanguage, setSentenceAdapter, t, tn } from '@beanpool/core';
+import { BEANS_SIGN, DEFAULT_PRICING_CATALOG, PER_ITEM_WORDS, pricingItemWords, setLanguage, setSentenceAdapter, t, tn, type PricingGuideItem } from '@beanpool/core';
 import table from './old-android-emoji-table.json';
 import { newerPictures, type NewerThanAndroid8 } from './old-android-emoji-match';
 import { DOT } from '../dot-mark';
-import { beansAfterFigure, beansBeforeFigure, drawWordsThisPhoneCan, sentenceThisPhoneDraws, BEANS_EMOJI_API } from '../beans-words';
+import { beansAfterFigure, beansBeforeFigure, beansMoving, drawWordsThisPhoneCan, sentenceThisPhoneDraws, BEANS_EMOJI_API } from '../beans-words';
+import { signedBeans } from '../enterprise-season';
 import { catalogsFor } from '../words-catalogs';
 
 const NATIVE = path.join(__dirname, '..', '..');
@@ -54,6 +56,15 @@ function isSentence(node: ts.Node): boolean {
     return (SENTENCE_ARGUMENTS[call.expression.text] ?? []).includes(call.arguments.indexOf(at as ts.Expression));
 }
 
+/** A picture in RETIRED_PRICING_PICTURES' own lists: what a node may still send, compared with and never drawn. */
+function isRetiredPicture(node: ts.Node): boolean {
+    const list = node.parent;
+    const entry = list?.parent;
+    const table = entry?.parent?.parent;
+    return !!list && ts.isArrayLiteralExpression(list) && ts.isPropertyAssignment(entry) && !!table && ts.isVariableDeclaration(table)
+        && table.name.getText() === 'RETIRED_PRICING_PICTURES';
+}
+
 /** Every string literal, template piece and JSX text in a file that Android 8 would box, as "file:line pictures". */
 function boxedStrings(file: string): string[] {
     const rel = path.relative(ROOT, file).split(path.sep).join('/');
@@ -70,7 +81,7 @@ function boxedStrings(file: string): string[] {
             // The sign itself, named once in core so a card can put its Beans picture where it stands.
             const theSign = shown === BEANS_SIGN && ts.isVariableDeclaration(n.parent) && n.parent.name.getText() === 'BEANS_SIGN';
             if (theSign || isSentence(n)) found = found.filter((p) => p !== BEANS_SIGN);
-            if (found.length) out.push(`${rel}:${sf.getLineAndCharacterOfPosition(n.getStart()).line + 1} ${found.join(' ')}`);
+            if (found.length && !isRetiredPicture(n)) out.push(`${rel}:${sf.getLineAndCharacterOfPosition(n.getStart()).line + 1} ${found.join(' ')}`);
         }
         ts.forEachChild(n, visit);
     };
@@ -155,6 +166,9 @@ describe('nothing the phone draws is a picture Android 8 lacks', () => {
                         const asPicture = Object.values(PER_ITEM_WORDS).some((w) => typeof w !== 'string' && w.one === english);
                         if (boxed.some((p) => p !== BEANS_SIGN || !asPicture)) found.push(`${lang}: ${key} → ${drawn}`);
                         else if (!asPicture && UNIT.test(form) && !drawn.includes(beans)) found.push(`${lang}: the unit is gone from ${key} → ${drawn}`);
+                        // "Maharagwe {amount} Maharagwe": the translation named Beans itself and the sign was written out too.
+                        const twice = new RegExp(`${beans}\\s*\\{\\w+\\}\\s*${beans}`, 'i');
+                        if (twice.test(drawn)) found.push(`${lang}: the unit is said twice in ${key} → ${drawn}`);
                     }
                 }
             }
@@ -193,6 +207,19 @@ describe('the Beans sign on a phone whose font lacks it', () => {
         expect(beansAfterFigure(300)).toBe('3 Bohnen');
     });
 
+    it('beside an amount moving, puts the direction on the number wherever the language puts the number', () => {
+        expect(beansMoving('+', 500)).toBe('+5 Beans');
+        expect(beansMoving('−', 500)).toBe('−5 Beans');
+        expect(beansMoving('−', 100)).toBe('−1 Bean');
+        expect(signedBeans(350, 'spend')).toBe('−3.50 Beans');
+        setLanguage('ko', catalogsFor('ko'));
+        expect(beansMoving('−', 500)).toBe('콩 −5개');
+        expect(signedBeans(500, 'income')).toBe('콩 +5개');
+        for (const phone of [{ os: 'android', api: BEANS_EMOJI_API }, { os: 'ios', api: 15 }]) {
+            expect(beansMoving('−', 500, phone)).toBe(`−5 ${BEANS_SIGN}`);
+        }
+    });
+
     it("stays in the per-item card's short phrases, where the card draws the Beans picture", () => {
         expect(tn(300, PER_ITEM_WORDS.eachShort.one, PER_ITEM_WORDS.eachShort.other)).toBe(`300 ${BEANS_SIGN} each`);
     });
@@ -218,6 +245,39 @@ describe('the phone hands the words layer its own version', () => {
             .flatMap((file) => [...fs.readFileSync(file, 'utf8').matchAll(/\bwordsFor\((?!\))[^\n;]*/g)].map((m) => `${path.basename(file)}: ${m[0]}`));
         expect(calls.length).toBeGreaterThan(0);
         expect(calls.filter((call) => !call.includes('sentenceThisPhoneDraws'))).toEqual([]);
+    });
+});
+
+/**
+ * A node seeds its Pricing Guide once and never writes over a row, so one already running sends the pictures the catalog
+ * shipped before (main at 1be9e5f1), 35 of which Android 8 boxes. The phone draws `{ ...item, ...pricingItemWords(item) }`
+ * (components/PricingGuideModal.tsx).
+ */
+describe('the Pricing Guide on a community that seeded it before', () => {
+    const SEEDED = ('fp-007 🥬,fp-008 🧄,fp-013 🫒,fp-014 🫑,fp-016 🧅,fp-019 🫐,pm-004 🧁,pm-007 🫙,pm-009 🫓,pm-012 🧃,th-001 🪚,'
+        + 'th-002 🪜,th-005 🪵,th-007 🧱,th-008 🦽,th-009 🪛,th-010 🧯,ls-003 🧹,ls-004 🪵,ls-007 🧽,st-003 🪚,tv-003 🛻,'
+        + 'hs-004 🪵,ea-005 🧵,hg-003 🫙,hg-004 🪑,hg-005 🧺,rm-001 🪵,rm-002 🪵,rm-003 🪵,rm-004 🪨,kb-003 🪵,pg-003 🪱,'
+        + 'pg-004 🧪,ec-002 🪑').split(',').map((row) => row.split(' '));
+    const ours = (id: string) => DEFAULT_PRICING_CATALOG.find((i) => i.id === id)!;
+    const drawn = (item: PricingGuideItem) => ({ ...item, ...pricingItemWords(item) });
+
+    it('draws every seeded row with a picture Android 8 has: the one the catalog has today', () => {
+        expect(SEEDED).toHaveLength(35);
+        for (const [id, emoji] of SEEDED) {
+            const shown = drawn({ ...ours(id), emoji });
+            expect(shown.emoji, id).toBe(ours(id).emoji);
+            expect(newer(shown.emoji), id).toEqual([]);
+        }
+    });
+
+    it('keeps a picture the community chose, on a default item, a renamed one or one it added', () => {
+        const salad = ours('fp-007');
+        expect(drawn({ ...salad, emoji: '🥒' }).emoji).toBe('🥒');
+        // Another item's earlier picture is not this item's: the admin chose it.
+        expect(drawn({ ...salad, emoji: '🪵' }).emoji).toBe('🪵');
+        expect(drawn({ ...salad, name: 'Salad from the school garden', emoji: '🥬' }).emoji).toBe('🥬');
+        expect(drawn({ ...salad, id: 'custom-1a2b3c', emoji: '🥬' }).emoji).toBe('🥬');
+        expect(drawn({ ...salad, id: 'constructor', emoji: '🥬' }).emoji).toBe('🥬');
     });
 });
 

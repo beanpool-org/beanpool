@@ -241,6 +241,24 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
         expect(bypassing(host, CATALOG, alerts.said)).toEqual([]);
     });
 
+    it('a row the community seeded before is drawn with the picture the catalog has now (Android 8 boxes the old one)', async () => {
+        const salad = DEFAULT_PRICING_CATALOG.find((i) => i.id === 'fp-007')!;
+        globalThis.fetch = vi.fn(async () => ({ ok: true, json: async () => ({ items: [{ ...salad, emoji: '🥬' }] }) })) as unknown as typeof fetch;
+        await renderIn('en', createElement(PricingGuideModal, { isOpen: true, onClose() {} }));
+        expect(host.textContent).toContain(salad.name);
+        expect(host.textContent).toContain(salad.emoji);
+        expect(host.textContent).not.toContain('🥬');
+    });
+
+    it('the price is said in Beans: the bean is a picture a screen reader skips, and the row has no label of its own here', async () => {
+        const salad = DEFAULT_PRICING_CATALOG.find((i) => i.id === 'fp-007')!;
+        const hour = { ...salad, id: 'custom-1', name: 'One thing', priceBeans: 1 };
+        globalThis.fetch = vi.fn(async () => ({ ok: true, json: async () => ({ items: [salad, hour] }) })) as unknown as typeof fetch;
+        await renderIn('en', createElement(PricingGuideModal, { isOpen: true, onClose() {} }));
+        expect(byLabel(`${salad.priceBeans} Beans`)).not.toBeNull();
+        expect(byLabel('1 Bean')).not.toBeNull();
+    });
+
     it('a search with no matches', async () => {
         await renderIn('xx', createElement(PricingGuideModal, { isOpen: true, onClose() {} }));
         // The box as a 320 dp phone draws it: its short words.

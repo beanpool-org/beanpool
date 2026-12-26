@@ -365,16 +365,33 @@ const PRICING_UNIT_WORDS: Readonly<Record<string, WordKey>> = {
     walk: word('walk', 'pricing guide: a price per …'),
 };
 
-/** The catalog's own words by item id: each a word() key from the table above (so t() takes it). */
-interface CatalogWords { name: WordKey; description: WordKey; seasonalityHint?: WordKey }
+/**
+ * The pictures this catalog shipped for an item before today's, by item id. A node seeds its table once and boot never
+ * writes over a row (the server's db/pricing-guide-db.ts, INSERT OR IGNORE), so it goes on sending these, and Android 8
+ * draws each as an empty box. Compared with what a node sends, never drawn (old-android-emoji.test.ts lets these strings
+ * be newer than that phone for this one reason). Change a catalog item's picture: add the one it had here.
+ */
+const RETIRED_PRICING_PICTURES: Readonly<Record<string, readonly string[]>> = {
+    'fp-007': ['🥬'], 'fp-008': ['🧄'], 'fp-013': ['🫒'], 'fp-014': ['🫑'], 'fp-016': ['🧅'], 'fp-019': ['🫐'],
+    'pm-004': ['🧁'], 'pm-007': ['🫙'], 'pm-009': ['🫓'], 'pm-012': ['🧃'], 'th-001': ['🪚'], 'th-002': ['🪜'],
+    'th-005': ['🪵'], 'th-007': ['🧱'], 'th-008': ['🦽'], 'th-009': ['🪛'], 'th-010': ['🧯'], 'ls-003': ['🧹'],
+    'ls-004': ['🪵'], 'ls-007': ['🧽'], 'st-003': ['🪚'], 'tv-003': ['🛻'], 'hs-004': ['🪵'], 'ea-005': ['🧵'],
+    'hg-003': ['🫙'], 'hg-004': ['🪑'], 'hg-005': ['🧺'], 'rm-001': ['🪵'], 'rm-002': ['🪵'], 'rm-003': ['🪵'],
+    'rm-004': ['🪨'], 'kb-003': ['🪵'], 'pg-003': ['🪱'], 'pg-004': ['🧪'], 'ec-002': ['🪑'],
+};
+
+/** The catalog's own words by item id: each a word() key from the table above (so t() takes it). And its picture. */
+interface CatalogWords { emoji: string; name: WordKey; description: WordKey; seasonalityHint?: WordKey }
 const CATALOG_WORDS: ReadonlyMap<string, CatalogWords> = new Map(DEFAULT_PRICING_CATALOG.map((item) => [item.id, {
+    emoji: item.emoji,
     name: item.name as WordKey,
     description: item.description as WordKey,
     ...(item.seasonalityHint !== undefined ? { seasonalityHint: item.seasonalityHint as WordKey } : {}),
 }]));
 
-/** A guide item's words as a member reads them: what the Pricing Guide draws, and what a picked item fills an Offer with. */
+/** A guide item as a member reads it: what the Pricing Guide draws, and what a picked item fills an Offer with. */
 export interface PricingItemWords {
+    emoji: string;
     name: string;
     description: string;
     seasonalityHint?: string;
@@ -386,13 +403,19 @@ export interface PricingItemWords {
  * table, seeded from DEFAULT_PRICING_CATALOG: a field it sends exactly as the catalog wrote it for that id is the
  * catalog's word() key, shown through t(); a field a community changed, or an item it added, is its own words, shown as
  * written. A unit is shown through t() when the catalog knows it.
+ *
+ * Its picture: an item still under the catalog's name that the node sends with a picture this catalog has since replaced
+ * (RETIRED_PRICING_PICTURES) is drawn with today's. A picture the catalog never shipped for that id is the community's
+ * own, shown as sent, as is every picture of an item renamed or added.
  */
-export function pricingItemWords(item: Pick<PricingGuideItem, 'id' | 'name' | 'description' | 'seasonalityHint' | 'unit'>): PricingItemWords {
+export function pricingItemWords(item: Pick<PricingGuideItem, 'id' | 'emoji' | 'name' | 'description' | 'seasonalityHint' | 'unit'>): PricingItemWords {
     const ours = CATALOG_WORDS.get(item.id);
     const unit = typeof item.unit === 'string' && Object.prototype.hasOwnProperty.call(PRICING_UNIT_WORDS, item.unit) ? t(PRICING_UNIT_WORDS[item.unit]) : item.unit;
     const hint = item.seasonalityHint === undefined ? undefined
         : ours?.seasonalityHint !== undefined && item.seasonalityHint === ours.seasonalityHint ? t(ours.seasonalityHint) : item.seasonalityHint;
+    const retired = ours && item.name === ours.name && own(RETIRED_PRICING_PICTURES, item.id)?.includes(item.emoji);
     return {
+        emoji: retired ? ours.emoji : item.emoji,
         name: ours && item.name === ours.name ? t(ours.name) : item.name,
         description: ours && item.description === ours.description ? t(ours.description) : item.description,
         ...(hint !== undefined ? { seasonalityHint: hint } : {}),

@@ -11,7 +11,7 @@
  */
 
 import { formatDate, formatHundredths, isHundredths, keeperWords, t, tn, word, type WordKey } from '@beanpool/core';
-import { beansAfterFigure } from './beans-words';
+import { beansAfterFigure, beansMoving } from './beans-words';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PAUSE_DAYS = 90;
@@ -283,13 +283,13 @@ export function ledgerLineLabels(entry: { direction: 'income' | 'spend'; counter
  */
 export function signedBeans(amount_c: number, direction: 'income' | 'spend'): string {
     if (!isHundredths(amount_c)) return beansAfterFigure(amount_c);
-    return `${direction === 'income' ? '+' : '−'}${beansAfterFigure(Math.abs(amount_c))}`;
+    return beansMoving(direction === 'income' ? '+' : '−', Math.abs(amount_c));
 }
 
 /** A total (whole hundredths) with a sign, but never "−0" / "+0": nothing is plain "0". */
 function signedTotal(c: number, sign: '+' | '−'): string {
     const abs = Math.abs(c);
-    return abs === 0 ? beansAfterFigure(0) : `${sign}${beansAfterFigure(abs)}`;
+    return abs === 0 ? beansAfterFigure(0) : beansMoving(sign, abs);
 }
 
 export interface PlSummaryText {

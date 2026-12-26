@@ -21,7 +21,7 @@ import {
 } from '../utils/enterprise-season';
 import { approvedApplicantText } from '../utils/keeper-governance';
 import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered } from '@beanpool/core';
-import { beansAfterFigure } from '../utils/beans-words';
+import { beansAfterFigure, beansMoving } from '../utils/beans-words';
 import { handOverSend } from '../utils/send-handoff';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
@@ -1284,7 +1284,7 @@ export default function TreasuryDetailScreen() {
                                 </View>
                                 <Text style={[styles.flowAmount, { color: f.incoming ? colors.brand.primary : colors.feedback.warning.fg }]}>
                                     {/* The line's amount_c, whole hundredths (routes/treasury.ts flow). */}
-                                    {f.incoming ? '+' : '−'}{beansAfterFigure(isHundredths(f.amount_c) ? Math.abs(f.amount_c) : null)}
+                                    {beansMoving(f.incoming ? '+' : '−', isHundredths(f.amount_c) ? Math.abs(f.amount_c) : null)}
                                 </Text>
                             </View>
                         ))}

@@ -1,9 +1,10 @@
 import React from 'react';
-import { View, Text, Pressable, Modal, ScrollView, StyleSheet, Image } from 'react-native';
+import { View, Text, Pressable, Modal, ScrollView, StyleSheet, Image, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { t } from '@beanpool/core';
 import { useStyles, useTheme, type ThemeContextType } from '../app/ThemeContext';
 import type { MarketMoreRow } from '../utils/market-filters';
+import { useAfterDismiss } from '../utils/screen-presented';
 
 interface MarketMoreSheetProps {
     visible: boolean;
@@ -31,6 +32,14 @@ export function MarketMoreSheet(props: MarketMoreSheetProps) {
     const styles = useStyles(makeStyles);
     const { colors } = useTheme();
     const insets = useSafeAreaInsets();
+    // The guide is a window too. iOS refuses one asked for while this one is still closing, and never asks again (as the
+    // post chooser's Poll and Event, components/NewPostTypeSheet.tsx), so there it waits for this sheet's `onDismiss`.
+    const guide = useAfterDismiss<null>(() => props.onPricingGuide());
+    const openGuide = () => {
+        if (Platform.OS === 'ios') guide.hold(null);
+        onClose();
+        if (Platform.OS !== 'ios') props.onPricingGuide();
+    };
 
     const row = (key: string, icon: React.ReactNode, title: string, sub: string | null, on: boolean | null, onPress: () => void, role: 'switch' | 'radio' | 'button') => (
         <Pressable
@@ -55,7 +64,7 @@ export function MarketMoreSheet(props: MarketMoreSheetProps) {
     const emoji = (e: string) => <Text style={styles.emoji} allowFontScaling={false}>{e}</Text>;
 
     return (
-        <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose}>
+        <Modal visible={visible} transparent animationType="slide" onRequestClose={onClose} onDismiss={guide.release}>
             <View style={styles.overlay}>
                 <Pressable style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel={t('Close')} onPress={onClose} />
                 <View style={[styles.sheet, { paddingBottom: 12 + insets.bottom }]} testID="market-more-sheet">
@@ -73,7 +82,7 @@ export function MarketMoreSheet(props: MarketMoreSheetProps) {
                             </>
                         )}
                         {rows.includes('pricing') && row('pricing', emoji('💡'),
-                            t('Pricing Guide'), t('What things usually cost here'), null, props.onPricingGuide, 'button')}
+                            t('Pricing Guide'), t('What things usually cost here'), null, openGuide, 'button')}
                     </ScrollView>
                     <View style={styles.buttons}>
                         <Pressable testID="market-more-clear" accessibilityRole="button" onPress={props.onClearAll} style={styles.clear}>

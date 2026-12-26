@@ -53,10 +53,10 @@ import { EVENT_TYPES_QUERY, type EventWindow } from '../../utils/events';
 import { myEventAsPost, type MyEvent } from '../../utils/event-extras';
 import { FilterChipRow, FilterChipBar } from '../../components/FilterChipRow';
 import { FilterChipButton, FilterChipPanel } from '../../components/FilterChipPicker';
-import { CATEGORY_FILTER_CHIPS, categoryChipLabel, categoryPanelReducer } from '../../utils/map-filters';
+import { CATEGORY_FILTER_CHIPS, categoryPanelReducer } from '../../utils/map-filters';
 import {
     MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, forYouEmojis, marketFiltersActive, marketFilterSet, marketFilterSummary, marketFeedQuery, distanceChipLabel,
-    marketMoreRows, marketMoreCount, moreChipLabel, marketNarrowedPastType,
+    marketMoreRows, marketMoreCount, moreChipLabel, marketNarrowedPastType, marketCategoryChipLabel,
     type MarketTypeFilter, type MarketFilterState,
     marketSearchQuery, marketAnswerStands, marketSearchMatches, marketSearchToSave, saveSearchParam,
 } from '../../utils/market-filters';
@@ -1304,7 +1304,7 @@ export default function MarketScreen() {
                         {secondRow.category && (
                             <FilterChipButton
                                 variant="flat"
-                                label={categoryChipLabel(categoryFilter, categoryPanel.open)}
+                                label={marketCategoryChipLabel(categoryFilter, categoryPanel.open)}
                                 active={categoryFilter !== 'all'}
                                 activeColor={filterColor}
                                 expanded={categoryPanel.open}
@@ -2197,7 +2197,7 @@ export default function MarketScreen() {
                 onBeansOnly={pickBeansOnly}
                 onNewMembers={setNewMembers}
                 onGroup={setGroupFilter}
-                onPricingGuide={() => { setShowMore(false); setShowPricingGuide(true); }}
+                onPricingGuide={() => setShowPricingGuide(true)}
                 onClearAll={() => { pickBeansOnly(false); setNewMembers(false); setGroupFilter('all'); }}
                 onClose={() => setShowMore(false)}
             />

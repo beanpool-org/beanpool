@@ -21,6 +21,7 @@ import { foldApostrophes, HOME_SEARCH_MAX_CHARS, INTERESTS, interestsOf, listing
 import { CATEGORY_META, normalizeCategory } from '../constants/categories';
 import { EVENT_WINDOWS, eventInWindow, isEventInFeed, type EventWindow } from './events';
 import type { FilterChip } from './filter-chips';
+import { categoryChipLabel } from './map-filters';
 
 export type MarketTypeFilter = 'all' | 'for-you' | 'offers' | 'needs' | 'events' | 'polls';
 
@@ -309,6 +310,13 @@ export function marketNarrowedPastType(state: MarketFilterState): boolean {
 /** A search radius as the Distance chip and its picker write it: "500m", "5km" (components/RadiusPickerModal's steps). */
 export function radiusWords(radiusKm: number): string {
     return radiusKm < 1 ? t('{n}m', { n: Math.round(radiusKm * 1000) }) : t('{n}km', { n: radiusKm });
+}
+
+/** Row C's first chip: "Category" until one is picked, a shorter word than the map's "All Categories" (§3.2). */
+export function marketCategoryChipLabel(category: string, open: boolean): string {
+    if (category !== 'all') return categoryChipLabel(category, open);
+    const values = { emoji: CATEGORY_META.all.emoji, label: t('Category') };
+    return open ? t('{emoji} {label} ▴', values) : t('{emoji} {label} ▾', values);
 }
 
 export function distanceChipLabel(radiusKm: number | null): string {

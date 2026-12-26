@@ -167,6 +167,7 @@ vi.mock('../node-post', () => ({
     signedGet: () => new Promise(() => {}), signedPost: () => new Promise(() => {}),
     anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
 }));
+vi.mock('../../components/PricingGuideModal', () => ({ PricingGuideModal: () => createElement('div', { 'data-testid': 'pricing-guide' }) }));
 vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], BLOCKLIST_UPDATED_EVENT: 'blocklist_updated' }));
 const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
@@ -310,6 +311,31 @@ function bypassing(): string[] {
 }
 /** How many drawn texts came through t() (bracketed), so a check on an empty screen can't pass by itself. */
 const bracketed = () => Array.from(host.querySelectorAll('span')).filter((s) => /^\[.*\]$/su.test(s.textContent ?? '')).length;
+
+/** More's Pricing Guide is a window of its own, opened from a window: as the chooser's Poll and Event are. */
+describe('More › Pricing Guide opens its window once More has gone', () => {
+    const openMore = async () => { await click(byLabel('More filters'), 'the More chip'); };
+    const guide = () => host.querySelector('[data-testid="pricing-guide"]');
+
+    it('iOS: not asked for while More is still closing, which iOS would refuse for good', async () => {
+        modalControl.ios = true;
+        await renderIn('en');
+        await openMore();
+        await click(host.querySelector('[data-testid="market-more-pricing"]'), 'Pricing Guide');
+        expect(host.querySelector('[data-testid="market-more-sheet"]'), 'More is going').toBeNull();
+        expect(guide()).toBeNull();
+        await act(async () => { modalControl.finishClosing(); });
+        await settle();
+        expect(guide()).not.toBeNull();
+    });
+
+    it('Android: at once', async () => {
+        await renderIn('en');
+        await openMore();
+        await click(host.querySelector('[data-testid="market-more-pricing"]'), 'Pricing Guide');
+        expect(guide()).not.toBeNull();
+    });
+});
 
 /**
  * The Market's post buttons (Rob, iOS, 9 Nov: the Market stopped taking taps and scrolls). "Post your first Offer", the empty
@@ -704,14 +730,15 @@ describe('the Market follows a language picked in Settings', () => {
         await settle();
         const pills = () => Array.from(host.querySelectorAll('button')).map((b) => b.getAttribute('aria-label'));
         expect(pills()).toContain('Offers');
-        expect(host.textContent).toContain('🏷️ All Categories ▾');
+        expect(host.textContent).toContain('🏷️ Category ▾');
         await click(byTestId('settings-language'), 'Settings → Language');
         await click(byTestId('language-fr'), 'Français');
         expect(fr['Offers']).toBeTruthy();
         expect(pills()).toContain(fr['Offers']);
         expect(pills()).toContain(fr['Needs']);
         expect(pills()).not.toContain('Offers');
-        expect(host.textContent).toContain(`🏷️ ${fr['All Categories']} ▾`);
+        expect(fr['Category']).toBeTruthy();
+        expect(host.textContent).toContain(`🏷️ ${fr['Category']} ▾`);
         expect(host.textContent).toContain(fr['OFFER']);
         expect(host.textContent).toContain('Fresh duck eggs');
     });

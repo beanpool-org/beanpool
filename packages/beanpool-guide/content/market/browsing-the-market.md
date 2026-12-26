@@ -43,14 +43,24 @@ The row of buttons under the search chooses what you see:
 
 The second row narrows it down. On the phone:
 
-- **All Categories:** pick one category, like Food, Tools or Garden.
+- **Category:** pick one category, like Food, Tools or Garden.
 - **Distance:** only posts within a distance of a point. See "Finding things near you".
-- **Trust:** only posts by members who have not traded yet (**Founding**), by **Newcomers**, or by members with at least a certain trust badge.
+- **More:** the rest of the filters.
+
+While some of the filters under **More** are on, the button says how many, like **More · 2**. **More** holds:
+
 - **Beans only:** hides posts that also ask for some cash.
+- **New members:** only posts by members who have not traded yet.
+- **Everyone and my groups**, or one of your groups, if you belong to any.
+- **Pricing Guide:** what things usually cost here.
+
+Under **Polls** the second row is **Distance** and **More**. Under **Events** it is the date buttons and the calendar, with **More** if you belong to a group.
+
+The phone remembers your distance, **Beans only** and how the list looks. While a filter is on, **Filters on** and **Clear** show above the first post.
 
 In the web app the buttons are **Category**, **Distance**, **🌱 New members** (members who have not traded yet) and **🫘 Beans only**. There is no Trust filter.
 
-If you belong to groups, a row of group buttons appears too. **All Groups & Public** shows everything; a group's button shows only posts for that group. In the web app the groups are in a dropdown instead of a row.
+In the web app, if you belong to groups, they are in a dropdown. **All Groups & Public** shows everything; a group shows only posts for that group.
 
 On the phone, if nothing matches, tap **Clear All Filters**. In the web app an empty list says **No items found**, and there is no such button.
 

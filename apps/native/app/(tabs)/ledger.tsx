@@ -9,6 +9,7 @@ import {
     Image,
     DeviceEventEmitter,
     ScrollView,
+    RefreshControl,
     type NativeSyntheticEvent,
     type NativeScrollEvent,
 } from 'react-native';
@@ -38,7 +39,7 @@ import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
 import { AskForMore } from '../../components/AskForMore';
@@ -56,6 +57,7 @@ import { sampleBalance, sampleEscrowTotal, sampleTransactions, SAMPLE_MEMBER } f
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../../utils/credit-line-card';
 import { paymentAnswerLost, paymentFailedWords } from '../../components/signed-request-lines';
 import { PaymentHeld } from '../../components/PaymentHeld';
+import { usePullRefresh } from '../../utils/use-pull-refresh';
 import { HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, usePaymentHold } from '../../utils/payment-hold';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../../utils/credit-gift';
 import { CreditSeenByGivers } from '../../components/CreditSeenByGivers';
@@ -188,10 +190,22 @@ export default function LedgerScreen() {
     // account on this phone nothing is read: none, as before, never a wait that doesn't end.
     const listView = walletListView(preview || identity?.publicKey ? txns : [], preview ? false : txnsReadFailed);
     // The credit card waits for the member's own line (round 2 of #3134): before it is read, or with none of the node's
-    // figures on this phone yet (getBalance's `lineKnown: false`, a first open), an answer reads as "no credit line yet",
-    // which is untrue for most. `balanceUnread`: that read failed, so the card says so, with Try again.
-    const [balanceUnread, setBalanceUnread] = useState(false);
-    const creditUnread = balanceState === NO_BALANCE || balanceState.lineKnown === false;
+    // figures on this phone yet (getBalance's `lineKnown: false`, a first open, or `balanceKnown: false`, a copy just made or
+    // cleared), an answer reads as "no credit line yet" and "+0", which is untrue for most.
+    const creditUnread = balanceState === NO_BALANCE || balanceState.lineKnown === false || balanceState.balanceKnown === false;
+    // The latest read of the balance failed (this phone's copy, or the node behind it). What that says is core's
+    // walletBalanceView, as on the web: with no figure held the credit card couldn't be read; with one, "Couldn't update your
+    // balance." under it, until a read answers (Marty, 27 Dec: "phone stale balance").
+    const [balanceReadFailed, setBalanceReadFailed] = useState(false);
+    const balanceView = walletBalanceView(!creditUnread, !preview && balanceReadFailed);
+    // Each balance read is numbered as it starts, and says how it ended unless one started after it already has: a slow read
+    // from before a send never clears what the read after that send says, nor the other way round.
+    const balanceReads = useRef({ asked: 0, ended: 0 });
+    const balanceReadEnded = (read: number, answered: boolean) => {
+        if (read < balanceReads.current.ended) return;
+        balanceReads.current.ended = read;
+        setBalanceReadFailed(!answered);
+    };
     // The same, for every figure drawn from the standing: with none read, each is a dash (core standingFigure) and no level is
     // claimed, never 0 and never Newcomer for a member who may be a Steward (re-walk of 26 Dec 2026, Also seen 1; the web too).
     const standingUnread = creditUnread && !preview;
@@ -292,6 +306,13 @@ export default function LedgerScreen() {
 
         // Top bar
         topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
+        // The figure couldn't be updated: its line goes on under it as one card, at its right, the words and the button side
+        // by side or, in a longer language or at large text, one under the other.
+        topBarOverStale: { paddingBottom: 4, borderBottomWidth: 0 },
+        balanceStale: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', columnGap: 12, paddingHorizontal: 16, paddingBottom: 4, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
+        balanceStaleText: { fontSize: 13, lineHeight: 18, color: colors.text.body, textAlign: 'right', flexShrink: 1 },
+        balanceStaleRetry: { minHeight: 44, justifyContent: 'center' },
+        balanceStaleRetryText: { fontSize: 13, fontWeight: '800', color: colors.feedback.info.fg, textDecorationLine: 'underline' },
         profileChunk: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
         avatarRing: { width: 56, height: 56, borderRadius: 28, borderWidth: 2.5, borderColor: colors.brand.primary, overflow: 'hidden', shadowColor: colors.brand.primary, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 3 },
         profileName: { fontSize: 17, fontWeight: '800', color: colors.text.heading, marginBottom: 3 },
@@ -514,17 +535,16 @@ export default function LedgerScreen() {
         const latest = <T,>(set: (v: T) => void) => (v: T) => { if (gen === loadGen.current) set(v); };
         if (identity?.publicKey) {
             readGiftOffer(() => gen === loadGen.current);
-            const key = identity.publicKey;
-            // With none of the node's figures on this phone yet, the node is asked: its answer reloads the screen
-            // (sync_data_updated), and no answer at all means the line couldn't be read.
-            getBalance(identity.publicKey).then(latest((answer: any) => {
+            // This phone's copy is drawn at once, and the node is asked beside it: a figure it changed reloads the screen
+            // (sync_data_updated), and no figure from it means the one drawn is the last there was (balanceView).
+            const read = ++balanceReads.current.asked;
+            const copied = getBalance(identity.publicKey, { copyOnly: true }).then(latest((answer: any) => {
                 setBalanceState(answer);
                 // Only real figures count as read: with none on this phone yet, Send's gate would read zeros as "first trade".
-                if (answer?.lineKnown !== false) { setBalanceRead(true); setBalanceUnread(false); return; }
-                refreshBalanceFromServer(key)
-                    .then(latest((read: unknown) => setBalanceUnread(read === null)))
-                    .catch(() => latest(setBalanceUnread)(true));
-            })).catch((e) => { console.error(e); latest(setBalanceUnread)(true); });
+                if (answer?.lineKnown !== false && answer?.balanceKnown !== false) setBalanceRead(true);
+            })).then(() => true).catch((e) => { console.error(e); return false; });
+            const answered = refreshBalanceFromServer(identity.publicKey).then((figures) => isHundredths(figures?.balance_c)).catch(() => false);
+            const balanceDone = copied.then(async (drawn) => balanceReadEnded(read, drawn && await answered));
             // A failed read keeps the list it had and says so: never "No transactions yet" (P33). The phone's copy comes at
             // once; a node that then gave no answer leaves the rows and says it couldn't load them (db.ts getTransactions),
             // whichever lands first.
@@ -532,7 +552,8 @@ export default function LedgerScreen() {
             const missed = () => { nodeMissed = true; latest(setTxnsReadFailed)(true); };
             // The node's answer to it is a read of the member's own rows (core FormRows): once one comes, a Send pays without
             // reading them again first.
-            getTransactions(identity.publicKey, { onNodeMissed: missed, onNodeRows: payHold.ownRowsReading() }).then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(nodeMissed); })).catch(() => latest(setTxnsReadFailed)(true));
+            let behind: Promise<void> | undefined;
+            const listDone = getTransactions(identity.publicKey, { onNodeMissed: missed, onNodeRows: payHold.ownRowsReading(), onNodeBehind: (rest) => { behind = rest; } }).then(latest((rows: any[]) => { setTxns(rows); setTxnsReadFailed(nodeMissed); })).catch(() => latest(setTxnsReadFailed)(true)).then(() => behind);
             getBlockedUsers().then(list => setBlocked(new Set(list))).catch(() => {});
             getEscrowTotal(identity.publicKey).then(latest(setEscrowTotal)).catch(() => {});
             getPledgeHistory(identity.publicKey).then(latest(setPledgeHistory)).catch(() => {});
@@ -542,8 +563,18 @@ export default function LedgerScreen() {
                     askMyVouching(anchor, identity).then(latest(setMyVouching)).catch(() => {});
                 }
             }).catch(() => {});
+            // Ended once the balance and the list have been read from the node, or couldn't be: what a pull waits for.
+            return Promise.all([balanceDone, listDone]);
         }
     };
+
+    // The pull, and Try again under the figure: the Wallet read again, with the sync that brings the deals behind Held in
+    // trust, as the Market's and the Commons' pulls. It never touches a payment held after a lost answer (payHold): only a
+    // read of the Ledger for that payment lets its form go. In preview nothing is asked of the node.
+    const pull = usePullRefresh(() => Promise.all([
+        loadData(),
+        preview ? undefined : import('../../services/pillar-sync').then(({ requestSync }) => requestSync()),
+    ]));
 
     const handleExport = async () => {
         if (preview) { setSheetOpen(true); return; }
@@ -1474,7 +1505,7 @@ export default function LedgerScreen() {
             {preview && <LocalCommunityMark variant="strip" feature="beans" />}
             {preview && <ExampleHeader />}
             {/* ── Compact profile + balance bar ── */}
-            <View style={styles.topBar}>
+            <View style={[styles.topBar, balanceView === 'stale' && styles.topBarOverStale]}>
                 {/* Avatar + name + tier — left side */}
                 <Pressable style={styles.profileChunk} accessibilityRole="button" onPress={() => preview ? setSheetOpen(true) : identity?.publicKey && router.push({ pathname: '/public-profile', params: { publicKey: identity.publicKey, callsign: own.callsign || identity.callsign } })}>
                     <View style={styles.avatarRing}>
@@ -1501,12 +1532,22 @@ export default function LedgerScreen() {
                     <Text style={styles.balanceWord}>{t('BEANS')}</Text>
                 </Pressable>
             </View>
+            {/* The figure above is the last one read, and the latest read failed: said under it, never presented as current (core
+                walletBalanceView, the web's rule and words). Gone at the next read that answers. */}
+            {balanceView === 'stale' && (
+                <View style={styles.balanceStale} testID="ledger-balance-stale">
+                    <Text style={styles.balanceStaleText} accessibilityRole="alert" accessibilityLiveRegion="polite">{t(WALLET_TRUTH_WORDS.balanceStale)}</Text>
+                    <Pressable style={styles.balanceStaleRetry} accessibilityRole="button" testID="ledger-balance-retry" onPress={pull.onRefresh}>
+                        <Text style={styles.balanceStaleRetryText}>{t(WALLET_TRUTH_WORDS.tryAgain)}</Text>
+                    </Pressable>
+                </View>
+            )}
 
             {/* ── Credit position: an admin's freeze keeps its own card; everyone else, a newcomer too, the credit card. Until
                  the member's own line is in, the card's shape and no claim; if it couldn't be read, it says so. ── */}
             {creditUnread ? (
                 <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}>
-                    <CreditBarUnread failed={balanceUnread} onRetry={() => { setBalanceUnread(false); loadData(); }} colors={colors} />
+                    <CreditBarUnread failed={balanceView === 'unread'} onRetry={() => { setBalanceReadFailed(false); loadData(); }} colors={colors} />
                 </View>
             ) : creditLineCard(balanceState) === 'frozen' ? (
                 <View style={{ paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}>
@@ -1608,6 +1649,7 @@ export default function LedgerScreen() {
                 keyboardShouldPersistTaps="handled"
                 contentContainerStyle={{ padding: 16, paddingBottom: 48 }}
                 showsVerticalScrollIndicator={false}
+                refreshControl={<RefreshControl refreshing={pull.refreshing} onRefresh={pull.onRefresh} tintColor={colors.brand.primary} colors={[colors.brand.primary]} />}
                 // "No transactions yet." only from a read that answered with none (core walletListView, P33); before the first, a quiet wait.
                 ListEmptyComponent={activeTab !== 'financials' ? null
                     : listView.empty ? <Text style={{ textAlign: 'center', color: colors.text.muted, paddingTop: 32, fontSize: 14 }}>{t('No transactions yet.')}</Text>

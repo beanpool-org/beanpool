@@ -16,7 +16,7 @@ let read: () => unknown = () => undefined;
 function Host() { pull = usePullRefresh(() => read()); return null; }
 beforeEach(async () => {
     root = createRoot(document.createElement('div'));
-    await act(async () => { root.render(createElement(Host)); });
+    await act(async () => { root.render(createElement(Host) as any); });
 });
 afterEach(() => { act(() => root.unmount()); vi.restoreAllMocks(); });
 

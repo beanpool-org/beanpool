@@ -1263,7 +1263,7 @@ export function deleteGroupPost(db: Db, groupId: string, convenorPubkey: string,
         "SELECT COUNT(*) as c FROM marketplace_transactions WHERE post_id = ? AND status = 'pending'"
     ).get(postId) as any;
     if (pendingTx && pendingTx.c > 0) {
-        throw new Error(word('This post has a deal in escrow — complete or cancel the deal before deleting it'));
+        throw new Error(word('This post has a deal under way. Finish or cancel the deal before you delete the post.'));
     }
 
     let removed = false;

@@ -2681,6 +2681,8 @@ export function assessTradeRisk(s: {
     tier: TierInfo;
     tradeCount: number;
     completionRate: number | null;
+    completedDeals: number; // marketplace deals only; tradeCount also counts direct payments
+    fellThroughDeals: number; // cancelled after both sides agreed: a request withdrawn or never answered is no fault of theirs
     mutualCount: number; // connections in common by the four-way rule (getTrustProfileForViewer); one-way rows never count
     priorTradesWithViewer: number;
     wardsCount: number;
@@ -2693,8 +2695,9 @@ export function assessTradeRisk(s: {
         'Tell a friend where and when you\'re meeting.',
     ];
 
-    // Poor completion history is a caution regardless of other signals.
-    const poorCompletion = s.completionRate !== null && s.tradeCount >= 4 && s.completionRate < 0.5;
+    // Poor completion history is a caution regardless of other signals: under half completed, once 4 agreed deals have ended.
+    const endedDeals = s.completedDeals + s.fellThroughDeals;
+    const poorCompletion = endedDeals >= 4 && s.completedDeals * 2 < endedDeals;
 
     // 🟢 In your circle — invisible friction.
     if (s.priorTradesWithViewer > 0) {
@@ -2722,7 +2725,7 @@ export function assessTradeRisk(s: {
     const brandNew = s.tradeCount === 0 && s.ageDays < 14;
     if (brandNew || poorCompletion) {
         if (poorCompletion) {
-            reasons.push(`Only ${Math.round((s.completionRate ?? 0) * 100)}% of their trades completed.`);
+            reasons.push(`Only ${Math.floor((s.completedDeals / endedDeals) * 100)}% of their trades completed.`);
         } else {
             reasons.push('New member with no completed trades yet.');
         }
@@ -2913,12 +2916,19 @@ export function getTrustProfileForViewer(viewerPubkey: string, targetPubkey: str
     const compRow = db.prepare(`
         SELECT
             SUM(CASE WHEN status = 'completed' THEN 1 ELSE 0 END) as completed,
-            SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) as cancelled
-        FROM marketplace_transactions
+            SUM(CASE WHEN status = 'cancelled' THEN 1 ELSE 0 END) as cancelled,
+            SUM(CASE WHEN status = 'cancelled' AND EXISTS (
+                SELECT 1 FROM transactions h WHERE h.to_pubkey = 'escrow_' || mt.id
+            ) THEN 1 ELSE 0 END) as fellThrough
+        FROM marketplace_transactions mt
         WHERE buyer_pubkey = ? OR seller_pubkey = ?
     `).get(targetPubkey, targetPubkey) as any;
     const completedTrades = compRow?.completed || 0;
     const cancelledTrades = compRow?.cancelled || 0;
+    // Agreed and then cancelled: Beans were held for it, and the Ledger keeps that row for good (the escrow account itself is
+    // swept). A request nobody answered or its maker withdrew is 'cancelled' too, but never held any. A free deal holds
+    // none either, so one that fell through is not counted.
+    const fellThroughDeals = compRow?.fellThrough || 0;
     const totalResolved = completedTrades + cancelledTrades;
     const completionRate = totalResolved > 0 ? completedTrades / totalResolved : null;
 
@@ -2994,6 +3004,8 @@ export function getTrustProfileForViewer(viewerPubkey: string, targetPubkey: str
         tier,
         tradeCount: stats.tradeCount,
         completionRate,
+        completedDeals: completedTrades,
+        fellThroughDeals,
         mutualCount,
         priorTradesWithViewer,
         wardsCount,

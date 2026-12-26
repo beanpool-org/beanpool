@@ -119,7 +119,7 @@ a risk band that scales the friction:
 - 🟢 **Trusted / in your circle** (prior trades with you, or ≥1 mutual, or established + good completion) → green summary, normal Confirm. Invisible friction.
 - 🟡 **New to you** (solid record, no mutuals) → neutral info line, normal Confirm.
 - 🟡 **New here** (brand new, no trades yet, no mutuals) → amber caution + meeting-specific tips (meet in public first; don't share your address yet; tell a friend). Being new is not a fault.
-- 🔴 **Poor record** (under half of 4 or more deals completed) → red caution + the same tips + an explicit "I understand" tap before Confirm enables.
+- 🔴 **Poor record** (under half completed, once 4 or more agreed deals have ended; a request withdrawn or never answered doesn't count) → red caution + the same tips + an explicit "I understand" tap before Confirm enables.
 
 Only prompts on **first / low-trust** deals; repeat trades with a trusted partner never re-nag.
 

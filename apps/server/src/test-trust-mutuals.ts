@@ -383,25 +383,27 @@ async function main() {
     }
 
     // T15 — the verdict's table: every branch of assessTradeRisk. Red is a poor record's alone (under half of 4 or more
-    // deals completed); being new is amber ('yellow', the band every released phone draws), with the meeting advice.
+    // agreed deals completed); being new is amber ('yellow', the band every released phone draws), with the meeting advice.
     {
         type Band = 'green' | 'yellow' | 'red';
         const NEW = 'New here — take normal precautions';
         const rows: [string, Partial<Parameters<typeof assessTradeRisk>[0]>, Band, string, number][] = [
             ['joined today, no trades', { ageDays: 0 }, 'yellow', NEW, 3],
             ['13 days, no trades', { ageDays: 13 }, 'yellow', NEW, 3],
-            ['13 days, no trades, every deal cancelled (under 4 trades)', { ageDays: 13, completionRate: 0 }, 'yellow', NEW, 3],
+            ['13 days, 3 deals, all fell through', { ageDays: 13, completionRate: 0, fellThroughDeals: 3 }, 'yellow', NEW, 3],
+            ['13 days, 4 deals, all fell through', { ageDays: 13, completionRate: 0, fellThroughDeals: 4 }, 'red', 'Take normal precautions', 3],
+            ['13 days, requests unanswered, none agreed', { ageDays: 13, completionRate: 0 }, 'yellow', NEW, 3],
             ['14 days, no trades', { ageDays: 14 }, 'yellow', 'New to you', 0],
             ['new, a connection in common', { mutualCount: 1 }, 'green', 'In your circle', 0],
-            ['4 trades, 49% completed', { tradeCount: 4, completionRate: 0.49, ageDays: 90 }, 'red', 'Take normal precautions', 3],
-            ['4 trades, 49% completed, joined this week', { tradeCount: 4, completionRate: 0.49, ageDays: 3 }, 'red', 'Take normal precautions', 3],
-            ['4 trades, 49%, a connection in common', { tradeCount: 4, completionRate: 0.49, mutualCount: 1 }, 'red', 'Take normal precautions', 3],
-            ['4 trades, exactly half completed', { tradeCount: 4, completionRate: 0.5, ageDays: 90 }, 'yellow', 'New to you', 0],
-            ['3 trades, none completed', { tradeCount: 3, completionRate: 0, ageDays: 90 }, 'yellow', 'New to you', 0],
-            ['poor record, traded with the viewer before', { tradeCount: 4, completionRate: 0.25, priorTradesWithViewer: 1 }, 'green', "You've traded together before", 0],
+            ['4 of 9 deals completed', { tradeCount: 4, completedDeals: 4, fellThroughDeals: 5, completionRate: 0.44, ageDays: 90 }, 'red', 'Take normal precautions', 3],
+            ['4 of 9 deals completed, joined this week', { tradeCount: 4, completedDeals: 4, fellThroughDeals: 5, completionRate: 0.44, ageDays: 3 }, 'red', 'Take normal precautions', 3],
+            ['4 of 9 deals completed, a connection in common', { tradeCount: 4, completedDeals: 4, fellThroughDeals: 5, completionRate: 0.44, mutualCount: 1 }, 'red', 'Take normal precautions', 3],
+            ['exactly half of 8 deals completed', { tradeCount: 4, completedDeals: 4, fellThroughDeals: 4, completionRate: 0.5, ageDays: 90 }, 'yellow', 'New to you', 0],
+            ['4 direct payments, one deal fell through', { tradeCount: 4, fellThroughDeals: 1, completionRate: 0, ageDays: 90 }, 'yellow', 'New to you', 0],
+            ['poor record, traded with the viewer before', { tradeCount: 1, completedDeals: 1, fellThroughDeals: 3, completionRate: 0.25, priorTradesWithViewer: 1 }, 'green', "You've traded together before", 0],
         ];
         for (const [label, over, band, headline, tips] of rows) {
-            const r = assessTradeRisk({ tier: { name: 'Newcomer' } as any, tradeCount: 0, completionRate: null, mutualCount: 0, priorTradesWithViewer: 0, wardsCount: 0, ageDays: 0, ...over });
+            const r = assessTradeRisk({ tier: { name: 'Newcomer' } as any, tradeCount: 0, completionRate: null, completedDeals: 0, fellThroughDeals: 0, mutualCount: 0, priorTradesWithViewer: 0, wardsCount: 0, ageDays: 0, ...over });
             assert(r.band === band && r.headline === headline && r.tips.length === tips,
                 `T15 ${label}: ${band} "${headline}", ${tips} tips (${r.band} "${r.headline}", ${r.tips.length})`);
             const mutuals = over.mutualCount ?? 0;
@@ -410,19 +412,34 @@ async function main() {
         }
     }
 
-    // T16 — a poor record through the signed route: 4 deals completed and 5 cancelled is red, a brand-new member's is not.
+    // T16 — a poor record through the signed route. A deal that held Beans and was cancelled counts; a request that was
+    // withdrawn or never answered is 'cancelled' too and does not. Every member here joined today.
     {
         resetGatewayRateLimit();
-        const v = member('t16-viewer'), t = member('t16-target');
-        const other = member('t16-other');
-        db.pragma('foreign_keys = OFF'); // the deals' listings are not what is tested here
+        const v = member('t16-viewer'), other = member('t16-other');
         const deal = db.prepare('INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, status) VALUES (?, ?, ?, ?, ?)');
-        for (let i = 0; i < 9; i++) deal.run(`t16-${i}`, `t16-post-${i}`, other.pk, t.pk, i < 4 ? 'completed' : 'cancelled');
-        db.pragma('foreign_keys = ON');
-        const p = await profile(v, t);
-        assert(p.status === 200 && p.body?.risk?.band === 'red' && p.body.risk.headline === 'Take normal precautions'
-            && p.body.risk.reasons.includes('Only 44% of their trades completed.') && p.body.risk.tips.length === 3,
-            `T16: a poor record is red, with its share and the meeting advice (${p.status} ${p.body?.risk?.band} ${p.body?.risk?.headline} ${JSON.stringify(p.body?.risk?.reasons)})`);
+        const held = db.prepare("INSERT INTO transactions (id, from_pubkey, to_pubkey, amount_c, memo) VALUES (?, ?, ?, 100, 'held')");
+        const cases: [string, number, number, number, string, string][] = [
+            // who, completed, fell through, never agreed, band, a reason it gives
+            ['mixed', 4, 5, 0, 'red', 'Only 44% of their trades completed.'],
+            ['none-of-4', 0, 4, 0, 'red', 'Only 0% of their trades completed.'],
+            ['none-of-10', 0, 10, 0, 'red', 'Only 0% of their trades completed.'],
+            ['none-of-3', 0, 3, 0, 'yellow', 'New member with no completed trades yet.'],
+            ['unanswered', 0, 0, 10, 'yellow', 'New member with no completed trades yet.'],
+        ];
+        for (const [who, done, fell, unanswered, band, reason] of cases) {
+            const t = member(`t16-${who}`);
+            db.pragma('foreign_keys = OFF'); // the deals' listings are not what is tested here
+            for (let i = 0; i < done + fell + unanswered; i++) {
+                const id = `t16-${who}-${i}`;
+                deal.run(id, `${id}-post`, other.pk, t.pk, i < done ? 'completed' : 'cancelled');
+                if (i < done + fell) held.run(`${id}-hold`, other.pk, `escrow_${id}`);
+            }
+            db.pragma('foreign_keys = ON');
+            const p = await profile(v, t);
+            assert(p.status === 200 && p.body?.risk?.band === band && p.body.risk.reasons.includes(reason) && p.body.risk.tips.length === 3,
+                `T16 ${who}: ${done} completed, ${fell} fell through, ${unanswered} never agreed is ${band}, with the meeting advice (${p.status} ${p.body?.risk?.band} ${JSON.stringify(p.body?.risk?.reasons)})`);
+        }
     }
 
     // Every actor above was a plain member: only the founder holds a role.

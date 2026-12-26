@@ -3753,5 +3753,7 @@
   "{fee} fee to the Commons": "コモンズへの手数料 {fee}",
   "{n} day left|{n} days left": {
     "other": "残り{n}日"
-  }
+  },
+  "Messages\u0004talk pane": "メッセージ",
+  "Groups\u0004talk pane": "グループ"
 }

@@ -3929,5 +3929,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} araw ang natitira",
     "other": "{n} araw ang natitira"
-  }
+  },
+  "Messages\u0004talk pane": "Mga Mensahe",
+  "Groups\u0004talk pane": "Mga Grupo"
 }

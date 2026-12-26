@@ -3929,5 +3929,7 @@
   "{n} day left|{n} days left": {
     "one": "απομένει {n} ημέρα",
     "other": "απομένουν {n} ημέρες"
-  }
+  },
+  "Messages\u0004talk pane": "Μηνύματα",
+  "Groups\u0004talk pane": "Ομάδες"
 }

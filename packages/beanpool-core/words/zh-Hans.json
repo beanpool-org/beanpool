@@ -3753,5 +3753,7 @@
   "{fee} fee to the Commons": "交给公共资金池的费用 {fee}",
   "{n} day left|{n} days left": {
     "other": "剩余 {n} 天"
-  }
+  },
+  "Messages\u0004talk pane": "消息",
+  "Groups\u0004talk pane": "群组"
 }

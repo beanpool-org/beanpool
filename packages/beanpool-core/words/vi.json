@@ -3753,5 +3753,7 @@
   "{fee} fee to the Commons": "Phí {fee} cho Commons",
   "{n} day left|{n} days left": {
     "other": "còn {n} ngày"
-  }
+  },
+  "Messages\u0004talk pane": "Tin nhắn",
+  "Groups\u0004talk pane": "Nhóm"
 }

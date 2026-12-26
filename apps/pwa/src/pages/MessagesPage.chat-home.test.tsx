@@ -150,7 +150,7 @@ async function show(p: Props) {
     else view.rerender(draw(p));
     await act(async () => { await new Promise((r) => setTimeout(r, 20)); });
 }
-/** The chat list: its filter chips, nothing open over it. */
+/** The chat list: its panes, nothing open over it. */
 async function onTheList(where: string) {
     expect(await screen.findByTestId('conversation-filter-chips'), where).toBeInTheDocument();
     expect(screen.queryByTestId('chat-back'), where).toBeNull();
@@ -216,24 +216,24 @@ describe('Chat chosen in the menu while Chat shows: the chat list, the draft kep
         expect(await screen.findByTestId('message-requests')).toBeInTheDocument();
         await chooseChatInTheMenu();
         await onTheList('message requests');
-        // The list on All, as the requests' own Back leaves it.
-        expect(screen.getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+        // The list on Messages, as the requests' own Back leaves it.
+        expect(screen.getByRole('button', { name: 'Messages' })).toHaveAttribute('aria-pressed', 'true');
     });
 
     it('from New DM', async () => {
         await show({ open: null, home: nonce });
-        fireEvent.click(await screen.findByRole('button', { name: /New DM/ }));
+        fireEvent.click(await screen.findByRole('button', { name: 'New message' }));
         await waitFor(() => expect(screen.queryByTestId('conversation-filter-chips')).toBeNull());
         await chooseChatInTheMenu();
         await onTheList('new DM');
     });
 
-    it('on the chat list: it stays, with the filter chip the member picked', async () => {
+    it('on the chat list: it stays, on the pane the member picked', async () => {
         await show({ open: null, home: nonce });
-        fireEvent.click(await screen.findByRole('button', { name: 'Direct' }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Groups' }));
         await chooseChatInTheMenu();
         await onTheList('the list');
-        expect(screen.getByRole('button', { name: 'Direct' })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByRole('button', { name: 'Groups' })).toHaveAttribute('aria-pressed', 'true');
     });
 
     it('a chat sent from is not kept as a draft; an edit under way is never kept as one', async () => {
@@ -355,8 +355,8 @@ describe('the event chat: a send that lands after the member left', () => {
  */
 describe('the event chat: a line that lands after Back both lifts its chat and lets go of its words', () => {
     const SENT = 'Bringing gloves';
-    const NAMES = ['Sol', 'Kofi', 'Garden crew', 'Working bee'];
-    /** The rows' names in the order the list draws them. */
+    const NAMES = ['Garden crew', 'Working bee'];
+    /** The rows' names in the order Groups draws them. */
     const rowNames = () => {
         const list = screen.getByTestId('chat-list');
         const at = (name: string) => within(list).queryByText(name);
@@ -372,15 +372,15 @@ describe('the event chat: a line that lands after Back both lifts its chat and l
                 land = () => (outcome === 'taken' ? resolve({} as never) : reject(new Error('offline')));
             }));
             await show({ open: null, home: 0 });
+            fireEvent.click(await screen.findByRole('button', { name: 'Groups' }));
             await screen.findByTestId('chat-list');
             const before = await waitFor(() => {
                 const names = rowNames();
                 expect(names).toHaveLength(NAMES.length);
                 return names;
             });
-            // The chat with another community has the newest line; the event chat, none yet, is below it.
-            expect(before[0]).toBe('Sol');
-            expect(before.indexOf('Working bee')).toBeGreaterThan(0);
+            // Neither has a line yet (made the same day, as listed): the event chat is below the group's.
+            expect(before).toEqual(['Garden crew', 'Working bee']);
 
             await show({ open: EVENT_ID, home: 0 });
             await type(SENT);

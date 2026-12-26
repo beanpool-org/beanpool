@@ -3929,5 +3929,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} দিন বাকি",
     "other": "{n} দিন বাকি"
-  }
+  },
+  "Messages\u0004talk pane": "বার্তা",
+  "Groups\u0004talk pane": "গ্রুপ"
 }

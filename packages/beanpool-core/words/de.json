@@ -3929,5 +3929,7 @@
   "{n} day left|{n} days left": {
     "one": "noch {n} Tag",
     "other": "noch {n} Tage"
-  }
+  },
+  "Messages\u0004talk pane": "Nachrichten",
+  "Groups\u0004talk pane": "Gruppen"
 }

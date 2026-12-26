@@ -3929,5 +3929,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} நாள் மீதமுள்ளது",
     "other": "{n} நாட்கள் மீதமுள்ளன"
-  }
+  },
+  "Messages\u0004talk pane": "செய்திகள்",
+  "Groups\u0004talk pane": "குழுக்கள்"
 }

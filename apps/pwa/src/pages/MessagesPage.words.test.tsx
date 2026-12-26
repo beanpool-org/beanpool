@@ -19,7 +19,7 @@ import { groupChatNotice } from '../lib/group-chat-lines';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-xx.test-support';
 import { chooseAndShowLanguage } from '../lib/language';
 import { useLanguage } from '../lib/useLanguage';
-import { formatDate } from '@beanpool/core';
+import { formatDate, rowTime } from '@beanpool/core';
 import { webCatalog } from '../web-catalog.test-support';
 /** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
 const ruWords = webCatalog('ru');
@@ -81,7 +81,7 @@ const GROUP_ID = 'group-1';
 const bobDm: Conversation = {
     id: 'conv-1', type: 'dm', name: null, participants: ['my-pubkey', 'peer-pubkey'], createdBy: 'my-pubkey',
     peerCallsign: 'Bob', peerAvatar: 'https://example.test/bob.png', unreadCount: 0, createdAt: '2026-10-14T09:00:00Z',
-    peerLastReadAt: '2000-01-01T00:00:00Z',
+    peerLastReadAt: '2000-01-01T00:00:00Z', lastMessageAt: '2026-10-14T09:00:00Z', lastMsgType: 'text',
 } as Conversation;
 const tradeChat: Conversation = {
     id: 'conv-2', type: 'dm', name: null, participants: ['my-pubkey', 'other-pubkey'], createdBy: 'my-pubkey',
@@ -153,9 +153,19 @@ describe('Talk on the web in the pseudo-locale', () => {
     it('the list: rows, a deal on its pill, the date, the review prompt; then no conversations at all', async () => {
         await showIn('xx');
         render(<MessagesPage identity={me} />);
+        // One line under a name: with a step of mine in a deal, the deal's chip; a review to leave shows once there is none.
+        expect((await screen.findByTestId('deal-action-chip')).textContent).toContain(xx('Release Beans ({n})').replace('{n}', '1'));
+        expect(screen.queryByText(xx('Action Needed: Review Partner'))).toBeNull();
+        expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
+        cleanup();
+
+        state.txs = [FINISHED];
+        render(<MessagesPage identity={me} />);
         await screen.findByText(xx('Action Needed: Review Partner'));
         expect(screen.getByText(xx('HELD IN TRUST'))).toBeInTheDocument();
-        expect(screen.getByText(xx('💬 Messages'))).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: xx('New message') })).toBeInTheDocument();
+        // The second line of a row is its kind, or that there is none yet.
+        expect(screen.getAllByText(xx('No messages yet')).length).toBeGreaterThan(0);
         expect(bracketed()).toBeGreaterThan(8);
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
         cleanup();
@@ -163,7 +173,7 @@ describe('Talk on the web in the pseudo-locale', () => {
         state.conversations = [];
         render(<MessagesPage identity={me} />);
         await screen.findByText(xx('No conversations yet.'));
-        expect(screen.getByText(xx('Start by sending a DM or creating a group.'))).toBeInTheDocument();
+        expect(screen.getByRole('button', { name: xx('Browse Market') })).toBeInTheDocument();
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
     });
 
@@ -246,7 +256,7 @@ describe('Talk on the web in the pseudo-locale', () => {
     it('New DM: the directory, then people asked for by name (a short search, none found, friends unread)', async () => {
         await showIn('xx');
         render(<MessagesPage identity={me} />);
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: xx('✉️ New DM') })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: xx('New message') })); });
         await screen.findByText(xx('Choose someone to message:'));
         await screen.findByText('Charlie');
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
@@ -256,7 +266,7 @@ describe('Talk on the web in the pseudo-locale', () => {
         state.conversations = [];
         vi.mocked(getFriends).mockRejectedValue(new TypeError('Failed to fetch'));
         render(<MessagesPage identity={me} />);
-        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: xx('✉️ New DM') })); });
+        await act(async () => { fireEvent.click(await screen.findByRole('button', { name: xx('New message') })); });
         expect(await screen.findByTestId('new-message-friends-failed')).toHaveTextContent(xx("Couldn't load your friends just now. Search for them by name above."));
         const box = screen.getByLabelText(xx('Find someone by name'));
         expect(box).toHaveAttribute('placeholder', xx('Type a name…'));
@@ -272,15 +282,17 @@ describe('Talk on the web in the pseudo-locale', () => {
 
 describe('Talk on the web in English', () => {
     it('nothing is bracketed, and the words are as they were', async () => {
+        state.txs = [FINISHED];
         render(<MessagesPage identity={me} />);
         const prompt = await screen.findByText('Action Needed: Review Partner');
         expect(prompt.textContent).toBe('⭐ Action Needed: Review Partner');
         expect(screen.getByText('HELD IN TRUST')).toBeInTheDocument();
-        // The conversation's date from core's tables (was the browser's toLocaleDateString).
-        expect(screen.getByText('14 Oct 2026')).toBeInTheDocument();
+        // A row's time is its newest line's, from core's rowTime (never when the chat was made).
+        expect(screen.getByText(rowTime(bobDm.lastMessageAt))).toBeInTheDocument();
         expect(bracketed()).toBe(0);
         cleanup();
 
+        state.txs = [FINISHED, HELD];
         render(<MessagesPage identity={me} openConversationId="conv-1" />);
         await screen.findAllByText('Is the ladder still free?');
         expect(document.body.textContent).toContain('5 Beans held in trust.');
@@ -300,29 +312,35 @@ describe('Talk follows a language switch live (Settings → Language, the first 
     const Live = () => { useLanguage(); return <MessagesPage identity={me} />; };
 
     it('English → Russian → English on the open page: its words and dates follow, what members wrote stays', async () => {
+        const englishDate = rowTime(bobDm.lastMessageAt);
         render(<Live />);
-        await screen.findByText('Action Needed: Review Partner');
-        expect(screen.getAllByText('3 members').length).toBeGreaterThan(0);
-        expect(screen.getByText('14 Oct 2026')).toBeInTheDocument();
+        expect((await screen.findByTestId('deal-action-chip')).textContent).toContain('Release Beans (1)');
+        expect(screen.getAllByText('No messages yet').length).toBeGreaterThan(0);
+        expect(screen.getByText(englishDate)).toBeInTheDocument();
 
         await act(async () => { expect(await chooseAndShowLanguage('ru')).toBe(true); });
-        const threeMembers = (ruWords as unknown as Record<string, Record<string, string>>)['{n} member|{n} members'].few.replace('{n}', '3');
-        expect(threeMembers).not.toBe('3 members');
-        expect(screen.getAllByText(threeMembers).length).toBeGreaterThan(0);
-        expect(screen.queryByText('3 members')).toBeNull();
+        const release = (ruWords as unknown as Record<string, Record<string, string>>)['Release Beans ({n})|Release Beans ({n})'].one.replace('{n}', '1');
+        expect(release).not.toBe('Release Beans (1)');
+        expect(screen.getByTestId('deal-action-chip').textContent).toContain(release);
+        const noLine = (ruWords as unknown as Record<string, string>)['No messages yet'];
+        expect(noLine).not.toBe('No messages yet');
+        expect(screen.getAllByText(noLine).length).toBeGreaterThan(0);
+        expect(screen.queryByText('No messages yet')).toBeNull();
         // The row's date in Russian, from core's tables (the Russian date words came with the language).
-        const russianDate = formatDate(new Date(bobDm.createdAt), 'day-month-year');
-        expect(russianDate).not.toBe('14 Oct 2026');
+        const russianDate = rowTime(bobDm.lastMessageAt);
+        expect(russianDate).not.toBe(englishDate);
         expect(screen.getByText(russianDate)).toBeInTheDocument();
-        // The review prompt in Russian once it is drafted, else in English (never blank); members' words as they wrote them.
-        const reviewPrompt = (ruWords as unknown as Record<string, unknown>)['Action Needed: Review Partner'];
-        expect(screen.getByText(typeof reviewPrompt === 'string' ? reviewPrompt : 'Action Needed: Review Partner')).toBeInTheDocument();
-        expect(screen.getByText('Garden crew')).toBeInTheDocument();
+        // Members' words as they wrote them.
         expect(screen.getByText('Sourdough loaf')).toBeInTheDocument();
+        expect(screen.getByText('Bob')).toBeInTheDocument();
+        const [messagesPane, groupsPane] = Array.from(screen.getByTestId('conversation-filter-chips').querySelectorAll('button'));
+        fireEvent.click(groupsPane);
+        expect(screen.getByText('Garden crew')).toBeInTheDocument();
+        fireEvent.click(messagesPane);
 
         await act(async () => { expect(await chooseAndShowLanguage('en')).toBe(true); });
-        expect(screen.getAllByText('3 members').length).toBeGreaterThan(0);
-        expect(screen.getByText('14 Oct 2026')).toBeInTheDocument();
-        expect(screen.queryByText(threeMembers)).toBeNull();
+        expect(screen.getByTestId('deal-action-chip').textContent).toContain('Release Beans (1)');
+        expect(screen.getByText(englishDate)).toBeInTheDocument();
+        expect(screen.queryByText(noLine)).toBeNull();
     });
 });

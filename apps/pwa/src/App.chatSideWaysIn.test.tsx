@@ -81,8 +81,8 @@ vi.mock('./pages/MarketplacePage', () => ({ MarketplacePage: () => <div data-tes
 vi.mock('./pages/PeoplePage', () => ({ PeoplePage: () => <div data-testid="people-page" /> }));
 // The list stood in: it draws the switch it is handed (the frame) at its top, as the real one does.
 vi.mock('./pages/MessagesPage', () => ({
-    MessagesPage: ({ frame, openConversationId, homeNonce }: { frame?: React.ReactNode; openConversationId?: string | null; homeNonce?: number }) => (
-        <div data-testid="messages-page" data-open={openConversationId ?? ''} data-home={String(homeNonce ?? '')}>{frame}</div>
+    MessagesPage: ({ frame, openConversationId, homeNonce, openPane }: { frame?: React.ReactNode; openConversationId?: string | null; homeNonce?: number; openPane?: string | null }) => (
+        <div data-testid="messages-page" data-open={openConversationId ?? ''} data-home={String(homeNonce ?? '')} data-pane={openPane ?? ''}>{frame}</div>
     ),
 }));
 
@@ -172,6 +172,18 @@ describe('every way into the Chat tab from elsewhere lands on Chats, from the Fo
             fireEvent.click(within(bellSheet()).getByRole('button', { name: item.label }));
             await settle();
             landedOnChats(item.label);
+            await toForum();
+        }
+    });
+
+    // The list has two panes (slice CH2): the groups' row lands on Groups, the unread messages' row on Messages.
+    it("the needs-you rows name the pane they mean: your groups Groups, unread messages Messages", async () => {
+        await onChatTabAtForum();
+        for (const [item, pane] of [[GROUPS, 'groups'], [UNREAD, 'messages']] as const) {
+            await needs([UNREAD, GROUPS]);
+            fireEvent.click(within(bellSheet()).getByRole('button', { name: item.label }));
+            await settle();
+            expect(screen.getByTestId('messages-page'), item.label).toHaveAttribute('data-pane', pane);
             await toForum();
         }
     });

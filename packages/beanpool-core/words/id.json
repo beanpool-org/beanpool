@@ -3753,5 +3753,7 @@
   "{fee} fee to the Commons": "Biaya {fee} untuk Sarana Bersama",
   "{n} day left|{n} days left": {
     "other": "tersisa {n} hari"
-  }
+  },
+  "Messages\u0004talk pane": "Pesan",
+  "Groups\u0004talk pane": "Grup"
 }

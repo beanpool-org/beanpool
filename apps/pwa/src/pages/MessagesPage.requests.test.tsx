@@ -199,7 +199,7 @@ describe('the Message requests row', () => {
         expect(within(row).getByTestId('message-requests-dot')).toBeInTheDocument();
         expect(row.getAttribute('aria-description')).toBe('New since you last looked');
         expect(screen.queryByTestId('conversation-filter-count-requests')).toBeNull();
-        expect(Array.from((await chips()).querySelectorAll('button')).map(b => b.textContent)).toEqual(['All', 'Transactions', 'Direct', 'Groups']);
+        expect(Array.from((await chips()).querySelectorAll('button')).map(b => b.textContent)).toEqual(['Messages', 'Groups']);
     });
 
     it('counts what the node says waits, more than it lists, as 99+ past 99', async () => {
@@ -262,7 +262,7 @@ describe('the Message requests row', () => {
     it('is not there where requests are off (no `requests` in the list), nor when none are waiting', async () => {
         node.list = { conversations: [], totalUnread: 0, deletedAccounts: [] };
         const { unmount } = render(<MessagesPage identity={idOf(ann)} />);
-        expect(Array.from((await chips()).querySelectorAll('button')).map(b => b.textContent)).toEqual(['All', 'Transactions', 'Direct', 'Groups']);
+        expect(Array.from((await chips()).querySelectorAll('button')).map(b => b.textContent)).toEqual(['Messages', 'Groups']);
         unmount();
         node.list = annListWith([]);
         render(<MessagesPage identity={idOf(ann)} />);
@@ -270,7 +270,7 @@ describe('the Message requests row', () => {
         expect(screen.queryByTestId('message-requests-row')).toBeNull();
     });
 
-    it('goes when requests are turned off while it is open, and the list is back on All, never on no chip at all', async () => {
+    it('goes when requests are turned off while it is open, and the list is back on Messages, never on no pane at all', async () => {
         node.list = annListWith([requestEntry(bo, CONV)]);
         render(<MessagesPage identity={idOf(ann)} />);
         await openRequests();
@@ -279,7 +279,7 @@ describe('the Message requests row', () => {
         await ringDoorbell();
         const bar = await chips();
         await waitFor(() => expect(screen.queryByTestId('message-requests')).toBeNull());
-        expect(within(bar).getByRole('button', { name: 'All' })).toHaveAttribute('aria-pressed', 'true');
+        expect(within(bar).getByRole('button', { name: 'Messages' })).toHaveAttribute('aria-pressed', 'true');
         expect(screen.queryByTestId('message-requests')).toBeNull();
     });
 });

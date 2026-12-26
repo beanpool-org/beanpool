@@ -3929,5 +3929,7 @@
   "{n} day left|{n} days left": {
     "one": "siku {n} imebaki",
     "other": "siku {n} zimebaki"
-  }
+  },
+  "Messages\u0004talk pane": "Jumbe",
+  "Groups\u0004talk pane": "Vikundi"
 }

@@ -47,7 +47,7 @@ import { switchCommunity, communitySwitchUnderWay } from '../../utils/use-commun
 import { getPendingOnboarding } from '../../utils/onboarding-state';
 import { useOtherCommunitiesNotices } from '../../utils/use-notice-counts';
 import { OtherCommunityNotices } from '../../components/OtherCommunityNotices';
-import { chatSides, chatSideShown, formatHundredths, homeTail, requestsRowCount, t, tn, word, type ChatSide, type WordKey } from '@beanpool/core';
+import { CHAT_LIST_PANES, chatListFiltersOn, chatListKeeps, chatListMatches, chatSides, chatSideShown, formatHundredths, homeTail, requestsRowCount, t, tn, word, type ChatSide, type WordKey } from '@beanpool/core';
 import { ListPhoto } from '../../components/ListPhoto';
 import { ChatFrameSwitch } from '../../components/ChatFrameSwitch';
 import { unbreakable } from '../../utils/unbreakable';
@@ -63,8 +63,7 @@ import { backLineSeen, contactsHintStoreKey } from '../../utils/contacts-store';
 
 /** Talk's three panes: word() keys, shown through t() where the switch is drawn. */
 const TALK_PANES: ReadonlyArray<{ id: TalkView; label: WordKey }> = [
-    { id: 'messages', label: word('Messages', 'talk pane') },
-    { id: 'groups', label: word('Groups', 'talk pane') },
+    ...CHAT_LIST_PANES,
     { id: 'people', label: word('People', 'talk pane') },
 ];
 
@@ -165,7 +164,6 @@ export default function ChatsScreen() {
         const allowed = talkSort(sortBy, nodeProfile?.features);
         if (allowed !== sortBy) setSortBy(allowed);
     }, [sortBy, nodeProfile]);
-    const [statusFilter, setStatusFilter] = useState<'all' | 'active' | 'pending' | 'completed'>('all');
     const [readFilter, setReadFilter] = useState<'all' | 'unread'>('all');
     // The message requests kept for this community (utils/db getMessageRequests): undefined until read, null for none kept
     // (requests off on the node, a community not synced yet, or after Sign Out or Replace).
@@ -554,26 +552,10 @@ export default function ChatsScreen() {
             return { ...heldChat, id: c.key, heldChat, lastMessage: fill?.lastMessage ?? '', unread: fill?.unread ?? 0 };
         })];
 
-        // 1. Text Search Filter
-        if (searchQuery.trim() !== '') {
-            const q = searchQuery.toLowerCase().trim();
-            list = list.filter(c => {
-                const matchPeer = (c.peer || '').toLowerCase().includes(q);
-                const matchTitle = (c.postTitle || '').toLowerCase().includes(q);
-                const matchMsg = (c.lastMessage || '').toLowerCase().includes(q);
-                return matchPeer || matchTitle || matchMsg;
-            });
-        }
-
-        // 2. Read State Filter
-        if (readFilter === 'unread') {
-            list = list.filter(c => c.unread > 0);
-        }
-
-        // 3. People Filter
-        if (peopleFilter === 'friends') {
-            list = list.filter(c => c.peerPubkey && friendPubkeys.has(c.peerPubkey));
-        }
+        // Search, "Unread only" and "Friends only" (core chat-list-view.ts, the web's rule too).
+        const filters = { unreadOnly: readFilter === 'unread', friendsOnly: peopleFilter === 'friends' };
+        list = list.filter(c => chatListMatches(searchQuery, [c.peer, c.postTitle, c.lastMessage])
+            && chatListKeeps({ unread: c.unread, peerKey: c.peerPubkey }, filters, friendPubkeys));
 
         // Action Required is now per-DEAL (release / answer / review), derived from
         // marketplace_transactions — not from per-thread fields, since a thread is per-person
@@ -622,12 +604,11 @@ export default function ChatsScreen() {
     const resetFilters = () => {
         setSearchQuery('');
         setSortBy('recent');
-        setStatusFilter('all');
         setReadFilter('all');
         setPeopleFilter('all');
     };
 
-    const activeFiltersCount = (sortBy !== 'recent' ? 1 : 0) + (statusFilter !== 'all' ? 1 : 0) + (readFilter !== 'all' ? 1 : 0) + (peopleFilter !== 'all' ? 1 : 0);
+    const activeFiltersCount = chatListFiltersOn({ sort: sortBy, unreadOnly: readFilter === 'unread', friendsOnly: peopleFilter === 'friends' });
 
     useFocusEffect(
         React.useCallback(() => {

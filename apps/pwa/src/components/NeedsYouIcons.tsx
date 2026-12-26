@@ -56,7 +56,8 @@ export function goToWebNeedsTarget(target: NeedsTarget, onNavigate?: (tab: strin
         case 'my-deals': return onNavigate('marketplace');
         case 'decide': return onNavigate(...DECIDE_DOOR);
         case 'chat': return onNavigate('messages', target.conversationId);
-        case 'unread-messages': case 'your-groups': return onNavigate('messages');
+        case 'unread-messages': return onNavigate('messages');
+        case 'your-groups': return onNavigate('messages-groups');
         case 'enterprise': return onNavigate('enterprise', target.id);
         case 'group': return onNavigate('group', target.id);
         case 'invite': return onNavigate('group', target.id);

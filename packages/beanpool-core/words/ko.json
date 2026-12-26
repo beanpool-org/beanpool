@@ -3753,5 +3753,7 @@
   "{fee} fee to the Commons": "공유지로 가는 수수료 {fee}",
   "{n} day left|{n} days left": {
     "other": "{n}일 남음"
-  }
+  },
+  "Messages\u0004talk pane": "메시지",
+  "Groups\u0004talk pane": "모임"
 }

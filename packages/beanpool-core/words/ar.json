@@ -4633,5 +4633,7 @@
     "few": "بقيت {n} أيام",
     "many": "بقي {n} يومًا",
     "other": "بقي {n} يوم"
-  }
+  },
+  "Messages\u0004talk pane": "الرسائل",
+  "Groups\u0004talk pane": "المجموعات"
 }

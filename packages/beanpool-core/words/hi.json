@@ -3929,5 +3929,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} दिन शेष",
     "other": "{n} दिन शेष"
-  }
+  },
+  "Messages\u0004talk pane": "संदेश",
+  "Groups\u0004talk pane": "समूह"
 }

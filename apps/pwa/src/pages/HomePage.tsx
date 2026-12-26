@@ -2791,7 +2791,8 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                 case 'my-deals': return onNavigate('marketplace');
                 case 'decide': return onNavigate(...DECIDE_DOOR);
                 case 'chat': return onNavigate('messages', target.conversationId);
-                case 'unread-messages': case 'your-groups': return onNavigate('messages');
+                case 'unread-messages': return onNavigate('messages');
+                case 'your-groups': return onNavigate('messages-groups');
                 // A keepers' vote is never in Commons → Decide: it lands on the enterprise, whose Decisions block lists it.
                 case 'enterprise': return onNavigate('enterprise', target.id);
                 // A group's vote lands on the group: its info, where its Decisions block is; never the Messages list.

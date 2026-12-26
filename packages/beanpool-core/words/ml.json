@@ -3929,5 +3929,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} ദിവസം ബാക്കി",
     "other": "{n} ദിവസങ്ങൾ ബാക്കി"
-  }
+  },
+  "Messages\u0004talk pane": "സന്ദേശങ്ങൾ",
+  "Groups\u0004talk pane": "ഗ്രൂപ്പുകൾ"
 }

@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Un trato paso a paso
 summary: Desde consultar hasta recibir el pago, para una Oferta y una Necesidad, y dejar una reseña.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## La idea
@@ -42,7 +42,7 @@ Un trato periódico no retiene nada, así que nada de esto se aplica a él: no t
 Ambos ven un botón de **Mensaje** para hablar, y **Cancelar retención en custodia** para cancelarlo. En la app web, el botón para cancelarlo es **Cancelar retención**.
 
 - Haz el trabajo o entrega el objeto.
-- La persona que paga toca **Liberar frijoles** y luego **Liberar frijoles** de nuevo para confirmar. Para trabajos por hora primero introduce las horas realmente trabajadas. Si fueron menos, el resto vuelve a ella. Si fueron más, el monto adicional se le descuenta. Cada hora se paga a la tarifa en que se cerró el trato. Antes de confirmar, la app dice cuántos frijoles se van a transferir y a quién, como **Transfiriendo 100 B a Kofi**.
+- La persona que paga toca **Liberar frijoles** y luego **Liberar frijoles** de nuevo para confirmar. Para trabajos por hora primero introduce las horas realmente trabajadas. Si fueron menos, el resto vuelve a ella. Si fueron más, el monto adicional se le descuenta. Cada hora se paga a la tarifa en que se cerró el trato. Antes de confirmar, la app dice cuántos frijoles se van a transferir y a quién, como **Transfiriendo 100 frijoles a Kofi**.
 - Al vendedor se le paga de inmediato, descontando la comisión de mercado del 1.5%, que va a los Bienes comunes de tu comunidad.
 
 Solo la persona que paga puede liberar los frijoles. No hay límite de tiempo: los frijoles permanecen retenidos hasta que se liberen o se cancele el trato. Después de una semana, y cada semana a partir de entonces, la persona que paga recibe un recordatorio.

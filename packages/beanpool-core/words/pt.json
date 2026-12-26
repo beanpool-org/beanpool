@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "Outra pessoa pegou por enquanto.",
   "You've had this before · done {date}": "Você já teve isto antes · concluído em {date}",
   "⭐ Review": "⭐ Avaliação",
-  "Transferring {n} B to {name}": "Transferindo {n} B para {name}",
+  "Transferring {amount} to {name}": "Transferindo {amount} para {name}",
   "That deal is done.": "Esse negócio foi concluído.",
   "That request was declined.": "Essa solicitação foi recusada.",
   "That deal was cancelled.": "Esse negócio foi cancelado.",
@@ -3981,5 +3981,10 @@
   "Pledges to the project": "Promessas ao projeto",
   "Pledge returned: {title} didn't reach its goal": "Promessa devolvida: {title} não atingiu a meta",
   "Pledge returned: {title} had already reached its goal": "Promessa devolvida: {title} já tinha atingido a meta",
-  "Pledge to a project": "Promessa a um projeto"
+  "Pledge to a project": "Promessa a um projeto",
+  "This one is free. No Beans move.": "Este é gratuito. Nenhum feijão é movido.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Você paga {n} feijão. Ele fica retido em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns.",
+    "other": "Você paga {n} feijões. Eles ficam retidos em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns."
+  }
 }

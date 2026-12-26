@@ -126,7 +126,7 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         expect(beans.length).toBe(2);
         for (const i of beans) expect(lines.slice(i - 5, i).join('\n')).toContain('{showsBeans && (');
         // Each figure is whole hundredths of a Bean (a deal's amount_c, a listing's price_c), written by formatHundredths.
-        expect(block(src, '{showsBeans && (')).toContain("{isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}");
+        expect(block(src, '{showsBeans && (')).toContain("{movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}");
         expect(src.split('{showsBeans && (')[2]).toContain("{item.price_c === undefined ? '?' : formatHundredths(item.price_c)}");
         const market = read('app/(tabs)/market.tsx');
         const mount = market.slice(market.indexOf('<MyDealsSheet'), market.indexOf('/>', market.indexOf('<MyDealsSheet')));

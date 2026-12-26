@@ -925,7 +925,7 @@ export class FeatureOffError extends Error {
 
 const FEATURE_OFF_MESSAGES: Partial<Record<ProfileSwitch, string>> = {
     beans: 'Beans are switched off on this node.',
-    escrow: 'Escrow trades are switched off on this node, so nothing here is bought or sold for Beans.',
+    escrow: 'Deals in Beans are switched off on this node, so nothing here is bought or sold for Beans.',
     enterprises: 'Enterprises are switched off on this node.',
     treasuries: 'Treasuries are switched off on this node.',
     crowdfund: 'Crowdfunding is switched off on this node.',

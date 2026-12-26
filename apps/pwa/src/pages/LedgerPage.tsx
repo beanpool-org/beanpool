@@ -37,6 +37,7 @@ import { onSyncActivity } from '../lib/sync';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
 import { useMembersOnDemand, useMemberSearch, getMembersWhole, membersByKeys, MEMBERS_SEARCH_MIN_CHARS } from '../lib/members-on-demand';
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../lib/credit-line-card';
+import { beansAmount } from '@beanpool/core';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
 import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, type WordKey } from '@beanpool/core';
@@ -461,7 +462,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         // Sends are positive-balance only — you can only send beans you actually hold. Your credit
         // line (overdraft) is for trading, not for gifting yourself into debt.
         if (amount > balance) {
-            setError(t('You can only send beans you hold — your balance is {balance}B.', { balance: formatHundredths(balance) }));
+            setError(t('You can only send Beans you hold — your balance is {balance}.', { balance: beansAmount(balance) }));
             return;
         }
         if (payHold.held) return;
@@ -698,7 +699,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const selCurrent = !standingUnread && tierIdx === selLevel;
     const selNeeded = Math.max(0, sel.min - ec);
 
-    const hoursEquivalent = Math.abs(balance) / 4000; // at the 40-Beans-an-hour reference rate
+    // The hours the Credit line tile's own figure is worth, at 40 Beans an hour: never the balance's (W17).
+    const hoursEquivalent = creditLine / PROTOCOL_CONSTANTS.REFERENCE_RATE;
 
     // What is held in trust: the Beans of this member's deals under way as the payer, the figure the phone's Ledger shows as HELD IN TRUST.
     const inTrust = sample ? 0 : (deals ?? []).reduce((sum, d) => (d.status === 'pending' && d.buyerPublicKey === myKey ? sum + d.amount_c : sum), 0);
@@ -808,7 +810,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                     {/* The balance last read, or a dash when none has been (core walletFigure): never a confident 0 for a balance
                         that couldn't be read; the credit card below says it is being read, or couldn't be, with Try again. */}
                     <span className={`text-2xl font-black font-mono ${!balanceInfo ? 'text-nature-400 dark:text-nature-300' : balance >= 0 ? 'text-emerald-500' : 'text-red-500 dark:text-red-400'}`} data-testid="ledger-balance">
-                        {balanceInfo ? t('{amount}B', { amount: walletFigure(balance) }) : walletFigure(null)}
+                        {walletFigure(balanceInfo ? balance : null)}
                     </span>
                     <span className="text-[10px] font-bold text-nature-400 uppercase tracking-wider">{t('Beans')}</span>
                     {/* The figure above is the last one read, and a later read failed (after a send, say): said beside it, never
@@ -1136,7 +1138,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             {/* One name everywhere (credit bar R4): the card's "credit line", as a figure: 500, not −500. */}
                             <p className="text-2xl font-black font-mono text-nature-950 dark:text-white flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]" data-testid="ledger-tile-credit-line">
                                 {fromStanding(creditLine)}
-                                <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('B', undefined, 'the Beans sign')} />
+                                <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
                             </p>
                             <p className="text-nature-400 text-[10px] mt-1 font-semibold" data-testid="ledger-tile-hours">
                                 {t('≈ {hours} hrs capacity', { hours: standingUnread ? WALLET_NO_FIGURE : formatNumber(hoursEquivalent, 1) })}
@@ -1152,7 +1154,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             </p>
                             <p className="text-2xl font-black font-mono text-amber-500 flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]" data-testid="ledger-tile-commons">
                                 {fromStanding(balanceInfo?.commonsBalance_c ?? 0)}
-                                <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('B', undefined, 'the Beans sign')} />
+                                <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
                             </p>
                             <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold">
                                 {t('🌱 View Solvency & Tax')}
@@ -1170,7 +1172,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 <p className="text-nature-500 dark:text-nature-300 text-sm font-semibold mb-2">{t('Held in Trust')}</p>
                                 <p className="text-2xl font-black font-mono text-amber-700 dark:text-amber-400 flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]">
                                     {formatHundredths(inTrust)}
-                                    <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('B', undefined, 'the Beans sign')} />
+                                    <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
                                 </p>
                                 <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold">
                                     {t('Your deals in progress ›')}
@@ -1313,7 +1315,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 type="text"
                                                 inputMode="numeric"
                                                 aria-label={t('Credit line to give')}
-                                                placeholder={t('Amount (B)')}
+                                                placeholder={t('Amount in Beans')}
                                                 value={sendAmount}
                                                 onChange={(e) => setSendAmount(e.target.value)}
                                                 className="w-full p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-950 text-nature-900 dark:text-white text-[15px] font-medium mb-4 focus:ring-2 focus:ring-[#d97757] outline-none shadow-sm transition-all"
@@ -1349,7 +1351,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 <input
                                     type="text"
                                     inputMode="decimal"
-                                    placeholder={t('Amount (B)')}
+                                    placeholder={t('Amount in Beans')}
                                     value={sendAmount}
                                     onChange={(e) => setSendAmount(e.target.value)}
                                     className="w-full p-3.5 rounded-xl border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-950 text-nature-900 dark:text-white text-[15px] font-medium mb-3 focus:ring-2 focus:ring-[#d97757] outline-none shadow-sm transition-all"
@@ -1369,7 +1371,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                             <div className="bg-nature-100 dark:bg-nature-900 rounded-xl p-3 mb-4 text-xs space-y-1.5 border border-nature-200 dark:border-nature-800">
                                                 <div className="flex justify-between items-center text-nature-700 dark:text-nature-300">
                                                     <span>{t('Recipient receives:')}</span>
-                                                    <span className="font-mono font-bold text-nature-950 dark:text-white">{t('{amount} B', { amount: formatHundredths(parsedAmount) })}</span>
+                                                    <span className="font-mono font-bold text-nature-950 dark:text-white">{beansAmount(parsedAmount)}</span>
                                                 </div>
                                             </div>
                                         );
@@ -1410,7 +1412,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     {monthly > 0 && (
                                         <span className="text-[13px] font-bold font-mono flex items-center" data-testid="ledger-circulation-amount">
                                             −{formatHundredths(monthly)}
-                                            <img src="/assets/bean.png" className="w-[14px] h-[14px] ml-0.5" alt={t('B', undefined, 'the Beans sign')} />
+                                            <img src="/assets/bean.png" className="w-[14px] h-[14px] ml-0.5" alt={t('Beans')} />
                                         </span>
                                     )}
                                 </div>
@@ -1516,7 +1518,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                             <span className="flex items-center gap-1 shrink-0">
                                                 <span style={{ whiteSpace: 'nowrap' }} className={`text-lg font-bold font-mono ${amountColour} flex items-center`}>
                                                     {isSent ? '−' : '+'}{formatHundredths(amount)}
-                                                    <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('B', undefined, 'the Beans sign')} />
+                                                    <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('Beans')} />
                                                 </span>
                                                 <span aria-hidden="true" className="text-nature-400 text-lg leading-none">›</span>
                                             </span>
@@ -1547,7 +1549,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                         </div>
                                         <p style={{ whiteSpace: 'nowrap' }} className={`shrink-0 text-lg font-bold font-mono ${amountColour} flex items-center`}>
                                             {isSent ? '−' : '+'}{formatHundredths(amount)}
-                                            <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('B', undefined, 'the Beans sign')} />
+                                            <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('Beans')} />
                                         </p>
                                         {/* The fee under the row, at its right: beside the figure it took the note's width (as above). */}
                                         {feeLine && <p data-testid="ledger-row-fee" className="basis-full mt-1 text-[11px] text-nature-500 dark:text-nature-400 text-right">{feeLine}</p>}

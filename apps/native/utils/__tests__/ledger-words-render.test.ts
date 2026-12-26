@@ -372,7 +372,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(text()).toContain(xx('YOUR BALANCE'));
         expect(text()).toContain(xx('HELD IN TRUST'));
         expect(text()).toContain(xx('⚠️ Balance above 1000 — consider spending!'));
-        expect(text()).toContain(xx('-{amount} B').replace('{amount}', '25'));
+        expect(text()).toContain(xx('{n} Beans').replace('{n}', '−25'));
         expect(text()).toContain(xx('Held in trust: {title} (for {name})').replace('{title}', 'Fix the gate').replace('{name}', 'Mia'));
         expect(text()).toContain(xx('{name} paid you: {title}').replace('{title}', 'Bike repair').replace('{name}', 'Mia'));
         expect(text()).toContain(xx('Market deal'));
@@ -404,7 +404,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(text()).toContain(xx('Recipient receives:'));
         await click(row('Confirm Transfer'), 'Confirm Transfer');
         // The balance as every figure is written (core formatHundredths): no decimals when whole ("1200.00" before).
-        expect(text()).toContain(xx('You can only send beans you hold — your balance is {balance}B.').replace('{balance}', '1200'));
+        expect(text()).toContain(xx('You can only send Beans you hold — your balance is {balance}.').replace('{balance}', xx('{n} Beans').replace('{n}', '1200')));
         await type(byPlaceholder('Amount'), 'abc');
         await click(row('Confirm Transfer'), 'Confirm Transfer');
         expect(text()).toContain(xx('Enter a valid amount'));
@@ -559,7 +559,7 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         // The floor and the balance as every figure is written (core formatHundredths): a true minus, no decimals when whole,
         // grouped in English ("Floor -200" and "+1200.0" before).
         for (const english of ['YOUR BALANCE', '≈ 30.0 hrs of value · Credit line 200', 'COMMONS ⓘ', 'CREDIT LINE', 'HELD IN TRUST', 'Community Circulation ⓘ', 'per month → commons pool',
-            'PROJECT PLEDGES', '-25 B', '3 Oct 2026', 'RECENT TRANSACTIONS', 'Export CSV', 'Held in trust: Fix the gate (for Mia)', 'Mia paid you: Bike repair',
+            'PROJECT PLEDGES', '−25 Beans', '3 Oct 2026', 'RECENT TRANSACTIONS', 'Export CSV', 'Held in trust: Fix the gate (for Mia)', 'Mia paid you: Bike repair',
             'Market deal', 'Project Wallet', BLOCKED_BEANS_NOTE, 'View Offer', '+1,200']) {
             expect(text(), english).toContain(english);
         }

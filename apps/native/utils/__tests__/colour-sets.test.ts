@@ -44,6 +44,12 @@ const CHANGED: Record<string, (s: BrandSet) => unknown> = {
         chosenTint: rgbaOf(brandColours(s).event.fill, s === 'light' ? 0.15 : 0.45),
         border: s === 'light' ? brandColours(s).tile.event.tint : brandColours(s).event.fill,
     }),
+    // Chat slice CH1 (Marty, 27 Dec 2026): the time and the sent tick on your own bubble read `bubble.meta` (they were
+    // see-through inks under 4.5), and the read ticks got their own token, `bubble.read` (they were a cyan typed into the
+    // screens, 1.05:1 in Light).
+    'chat.tickUnread': (s) => brandColours(s).bubble.meta,
+    'chat.messageTimeMe': (s) => brandColours(s).bubble.meta,
+    'chat.tickRead': (s) => brandColours(s).bubble.read,
     'action.neutral': (s) => brandColours(s).neutral.fill,
     // No library role: the welcome screen's two greys, moved here as they were.
     'action.disabled': (s) => (s === 'light' ? '#cbd5e1' : '#404040'),
@@ -89,6 +95,9 @@ const NIGHT_PATHS: Record<string, (set: 'dark' | 'night') => string> = {
     'tile.general.ink': (s) => brandColours(s).tile.general.ink,
     'card.sage.tint': (s) => brandColours(s).card.sage.tint,
     'card.sage.ink': (s) => brandColours(s).card.sage.ink,
+    'chat.tickUnread': (s) => brandColours(s).bubble.meta,
+    'chat.tickRead': (s) => brandColours(s).bubble.read,
+    'chat.messageTimeMe': (s) => brandColours(s).bubble.meta,
     'border.field': (s) => brandGreys(s).edge.field,
     'surface.bar': (s) => rgbaOf(brandGrounds(s).phone.card, 0.95),
     'trust.newcomer.fg': (s) => brandColours(s).chip.quiet.ink,

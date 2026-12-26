@@ -342,7 +342,7 @@ describe('both sides of the deal (§2.3)', () => {
         expect(q('taker-line')?.textContent).toBe('✅ You took up 3 on 11 Nov · 900 Beans held in trust');
         await tap('release-open');
         expect(host.querySelector('[aria-label="Actual time worked"]')).toBeNull();
-        expect(q('release-line-panel')?.textContent).toBe('Transferring 900 B to Rob');
+        expect(q('release-line-panel')?.textContent).toBe('Transferring 900 Beans to Rob');
         await tap('release-confirm');
         expect(said.complete).toEqual([['tx-3', ME.publicKey, undefined]]);
     });

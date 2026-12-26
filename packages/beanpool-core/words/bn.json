@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "এখন অন্য কেউ এটি নিয়েছেন।",
   "You've had this before · done {date}": "আপনি আগে এটি নিয়েছেন · {date} সম্পন্ন",
   "⭐ Review": "⭐ রিভিউ",
-  "Transferring {n} B to {name}": "{name}-কে {n} B স্থানান্তর করা হচ্ছে",
+  "Transferring {amount} to {name}": "{name}-কে {amount} স্থানান্তর করা হচ্ছে",
   "That deal is done.": "সেই লেনদেন সম্পন্ন হয়েছে।",
   "That request was declined.": "সেই অনুরোধ প্রত্যাখ্যান করা হয়েছে।",
   "That deal was cancelled.": "সেই লেনদেন বাতিল করা হয়েছে।",
@@ -3981,5 +3981,10 @@
   "Pledges to the project": "প্রকল্পের জন্য প্রতিশ্রুতি",
   "Pledge returned: {title} didn't reach its goal": "প্রতিশ্রুতি ফেরত: {title} লক্ষ্যে পৌঁছায়নি",
   "Pledge returned: {title} had already reached its goal": "প্রতিশ্রুতি ফেরত: {title} আগেই লক্ষ্যে পৌঁছেছিল",
-  "Pledge to a project": "একটি প্রকল্পে প্রতিশ্রুতি"
+  "Pledge to a project": "একটি প্রকল্পে প্রতিশ্রুতি",
+  "This one is free. No Beans move.": "এটি বিনামূল্যে। কোনো শিম লেনদেন হয় না।",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
+    "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
+  }
 }

@@ -3,8 +3,8 @@
  * line said "1.5% fee: You will receive 4.93 B." on the phone and on the web (seen in video-02, 25 Nov): it says Beans now.
  *
  * Reads every words key the phone, the web app and core hand to t()/tn()/word() in their sources, and finds each one that
- * writes an amount followed by a bare "B" (or the Cyrillic "Б"). Those still left are the older lines named in LEFT, for a
- * words round of their own; the list only shrinks, and a new one goes red here.
+ * writes an amount followed by a bare "B" (or the Cyrillic "Б"). None is left (bundle B8 of the 23 Dec sweep), and a new
+ * one goes red here. scripts/words/no-letter-b.test.mjs holds the wider rule: any lone "B", tn() sentences and translations.
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -12,20 +12,6 @@ import { describe, expect, it } from 'vitest';
 
 const ROOT = path.resolve(__dirname, '../../../..');
 const SOURCES = ['apps/native/app', 'apps/native/components', 'apps/native/utils', 'apps/pwa/src', 'packages/beanpool-core/src'];
-
-/** Lines that still write "B" after an amount, each fixed in a words round of its own (small follow-ups 20). Only shrinks. */
-const LEFT = [
-    '-{amount} B',
-    '{amount} B',
-    '{amount}B',
-    'You can only send beans you hold — your balance is {balance}B.',
-    'This is a free listing (0 B). No credits transferred.',
-    'In active economies, members spend earned credits quickly (staying in the fee-free green zone under 200B). Holding fees alone are insufficient to cover defaults.',
-    'Transferring {n} B to {name}',
-    'Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).',
-    'By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).',
-    'By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).',
-].sort();
 
 /** An amount written as a placeholder or a number, then a bare B: "{amount} B", "{n}B.", "4.93 B". */
 const AMOUNT_THEN_B = /(?:\{\w+\}|\d)\s?[BБ](?![\p{L}\p{N}])/u;
@@ -86,8 +72,8 @@ describe('Beans are never a symbol', () => {
         }
     });
 
-    it('no words key in the phone, the web app or core writes B after an amount, but the older lines named here', () => {
-        expect(keysWritingB()).toEqual(LEFT);
+    it('no words key in the phone, the web app or core writes B after an amount', () => {
+        expect(keysWritingB()).toEqual([]);
     });
 
     it("each language's fee line carries the language's own word for Beans, never a B", () => {

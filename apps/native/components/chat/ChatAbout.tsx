@@ -86,6 +86,12 @@ interface CardProps {
     onOpen: (postId: string) => void;
 }
 
+/** What the card says, for its bubble's label (ChatBubble): the words ChatAboutCard draws. */
+export function chatAboutSaid(about: ChatAbout, live: AboutPostLike | null | undefined): string {
+    const card = chatAboutCard(about, live);
+    return (card.gone ? [card.goneWords] : [card.kindWords, card.title, card.price]).filter(Boolean).join('. ');
+}
+
 /** The card at the top of a bubble. A tap opens the listing; one this reader can't see says so and opens nothing. */
 export function ChatAboutCard({ about, live, isMe, onOpen }: CardProps) {
     const { colors } = useTheme();

@@ -86,20 +86,19 @@ export function AboutChipBar({ conversationId }: { conversationId: string }) {
     );
 }
 
-/** Which bubble a card sits in: my accent bubble, someone's plain one, or a line that was not delivered (the danger chip). */
+/** Which bubble a card sits in: my own tinted one, someone's plain one, or a line that was not delivered (the danger chip). */
 export type AboutTone = 'mine' | 'other' | 'failed';
 
 /**
- * The tints are plain rgba and the app's own colour tokens, never a mix of the text colour: an old Android WebView drops a
- * mixed colour and would draw no box (systemLineColours.test.ts holds the web app to this). On my accent bubble the card is
- * a darker shade of it under the same white words (white on the accent is the bubble's own pair, and a darker ground only
- * raises its contrast); in someone's bubble it takes the page's own hover ground and border, which both themes define; on a
- * line that was not delivered it is an outline in the chip's own ink.
+ * The app's own colour tokens, never a mix of the text colour: an old Android WebView drops a mixed colour and would draw no
+ * box (systemLineColours.test.ts holds the web app to this). On my bubble the card is the page's card ground under the
+ * bubble's own ink, edged in its `meta`; in someone's bubble it takes the page's own hover ground and border, which every
+ * look defines; on a line that was not delivered it is an outline in the chip's own ink.
  */
 const TONES: Record<AboutTone, { background: string; border: string }> = {
-    mine: { background: 'rgba(0, 0, 0, 0.18)', border: '1px solid rgba(255, 255, 255, 0.5)' },
+    mine: { background: 'var(--bg-card)', border: '1px solid var(--bp-bubble-meta)' },
     other: { background: 'var(--bg-hover)', border: '1px solid var(--border-primary)' },
-    failed: { background: 'rgba(0, 0, 0, 0.06)', border: '1px solid currentColor' },
+    failed: { background: 'transparent', border: '1px solid currentColor' },
 };
 
 /**

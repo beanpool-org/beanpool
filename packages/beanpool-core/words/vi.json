@@ -755,7 +755,7 @@
   "Taken up by someone else for now.": "Hiện người khác đã nhận.",
   "You've had this before · done {date}": "Bạn từng dùng cái này · xong ngày {date}",
   "⭐ Review": "⭐ Đánh giá",
-  "Transferring {n} B to {name}": "Đang chuyển {n} B cho {name}",
+  "Transferring {amount} to {name}": "Đang chuyển {amount} cho {name}",
   "That deal is done.": "Giao dịch đó đã xong.",
   "That request was declined.": "Yêu cầu đó đã bị từ chối.",
   "That deal was cancelled.": "Giao dịch đó đã bị hủy.",
@@ -3799,5 +3799,9 @@
   "Pledges to the project": "Cam kết cho dự án",
   "Pledge returned: {title} didn't reach its goal": "Đã trả lại cam kết: {title} không đạt mục tiêu",
   "Pledge returned: {title} had already reached its goal": "Đã trả lại cam kết: {title} đã đạt mục tiêu từ trước",
-  "Pledge to a project": "Cam kết cho một dự án"
+  "Pledge to a project": "Cam kết cho một dự án",
+  "This one is free. No Beans move.": "Cái này miễn phí. Không có Đậu nào được chuyển.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Bạn trả {n} Đậu. Số này được giữ uỷ thác cho đến khi bạn nói công việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} chuyển vào Commons."
+  }
 }

@@ -334,8 +334,7 @@
         "Trust hold cancelled and funds refunded."
       ],
       "node": [
-        "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first.",
-        "This enterprise has been closed, so its funds can no longer be moved."
+        "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first."
       ]
     },
     "beans in lower case": {
@@ -412,10 +411,7 @@
       ],
       "node": [
         "Cannot release backing: enterprise is in deficit ({deficit} beans) and remaining allowance ({allowance} beans) would not cover it",
-        "Send failed — you can only send beans you currently hold, and only after your first completed trade.",
-        "The beans stay with the link and will be spent by the next commission.",
         "This enterprise is {debt} beans in debt and your pledge is part of what covers it.",
-        "You can only spend your own beans",
         "You can step down once the debt is down to {covered} beans, or once the other keepers pledge {gap} beans more.",
         "Your own balance ({balance} beans) is using your known floor. Pledging that part to an enterprise would take you below your own floor ({floor} beans); pay down first or pledge less."
       ]

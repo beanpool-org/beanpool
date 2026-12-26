@@ -3056,7 +3056,7 @@ router.post('/api/local/admin/disputes/:id/resolve', async (ctx) => {
             transaction: tx
         };
     } catch (e: any) {
-        const msg = e?.message || 'Failed to resolve escrow dispute';
+        const msg = e?.message || "The dispute couldn't be settled";
         ctx.status = e?.status || (msg.includes('not found') ? 404 : 400);
         ctx.body = { error: msg };
     }

@@ -1,4 +1,4 @@
-import { render, screen, act, waitFor, fireEvent } from '@testing-library/react';
+import { render, screen, act, waitFor, fireEvent, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import React from 'react';
 import { MessagesPage } from './MessagesPage';
@@ -182,7 +182,7 @@ describe('Web instant chat message sending (optimistic)', () => {
         // 2. Marked as sending (clock ◷), never a false success tick
         const sendingMark = screen.getByTestId('chat-line-sending');
         expect(sendingMark).toBeInTheDocument();
-        expect(sendingMark.textContent).toContain('◷');
+        expect(within(sendingMark).getByTestId('chat-tick')).toHaveAttribute('data-state', 'sending');
         expect(screen.queryByLabelText('Sent')).toBeNull();
 
         // 3. Resolve the server send

@@ -597,7 +597,7 @@ for (const theme of ['light', 'dark'] as const) {
 
 /**
  * A deal's alert opens its listing with the deal's id (push-notice-check.ts noticeRoute). The pushes for a deal that is over
- * (engine/escrow.ts: ❌ Request Declined, 🚫 Deal Cancelled, 🎉 Deal Completed!, ⚖️ Escrow Dispute Resolved as a refund or
+ * (engine/escrow.ts: ❌ Request Declined, 🚫 Deal Cancelled, 🎉 Deal Completed!, ⚖️ Dispute Resolved as a refund or
  * a release) land on the listing as it stands for the member now, with what they may do on it, and one line on what
  * became of that deal; never a page with the deal over and no way to take the listing up again (review on #2588).
  */
@@ -624,13 +624,13 @@ describe("a finished deal's alert lands on the listing as it is now (review on #
             takeUp: '🤝 Accept Offer', said: 'That deal is done.',
         },
         {
-            push: '⚖️ Escrow Dispute Resolved, refunded: a borrower on a lendable Offer',
+            push: '⚖️ Dispute Resolved, refunded: a borrower on a lendable Offer',
             post: { title: 'Ladder', lendable: 1, repeatable: 0, price_c: 500 },
             tx: { id: 'tx-x', status: 'cancelled', amount_c: 500 },
             takeUp: '📦 Ask to borrow', said: 'That deal was cancelled.',
         },
         {
-            push: '⚖️ Escrow Dispute Resolved, released: a helper on a repeatable Need',
+            push: '⚖️ Dispute Resolved, released: a helper on a repeatable Need',
             post: { type: 'need', title: 'Weekly weeding', author_pubkey: 'kofi-key', author_callsign: 'Kofi', price_c: 2000, repeatable: 1 },
             tx: { id: 'tx-y', status: 'completed', buyerPublicKey: 'kofi-key', buyerCallsign: 'Kofi', sellerPublicKey: ME.publicKey, sellerCallsign: ME.callsign, amount_c: 2000, completedAt: '2026-10-27T10:00:00.000Z' },
             takeUp: '✋ I can do this', said: 'That deal is done.',

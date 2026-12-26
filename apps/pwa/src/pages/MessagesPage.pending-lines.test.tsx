@@ -401,9 +401,9 @@ describe('a line on its way', () => {
         expect(screen.queryByText('No messages yet. Say hello! 👋')).toBeNull();
     });
 
-    // Opus review of #2990, finding 2: this bubble is the accent colour with white words, as a sent one is, but had no
-    // bp-bubble-mine, so a link in it kept the page's accent focus ring (accent on accent) and the darker selection.
-    it('with a link in it: the link is drawn, and the bubble is the member\'s own (index.css draws that link\'s ring white there)', async () => {
+    // Opus review of #2990, finding 2: this bubble is drawn as a sent one is, but had no bp-bubble-mine, so it missed what
+    // the own bubble's class gives (index.css: its selection).
+    it('with a link in it: the link is drawn, and the bubble is the member\'s own', async () => {
         const { composer } = await openDm();
         await typedNoAnswer(composer, 'The roster is at https://byron.beanpool.org/roster');
         const bubble = (await screen.findByTestId('chat-line-pending')).querySelector('.bp-bubble-mine');
@@ -785,9 +785,9 @@ describe('a refused reply keeps what it answers', () => {
         vi.mocked(sendMessageApi).mockRejectedValueOnce(limit());
         await typed(composer, 'Yes');
         await waitFor(() => expect(composer.value).toBe('Yes'));
-        // Full ink on a failed line: at 0.85 the quote is 4.0:1 on the danger tint in light.
+        // Full ink on a failed line: at 0.85 the quote is 4.0:1 on the danger tint in light. No quote is dimmed now.
         const quotes = screen.getAllByTestId('dm-quote');
-        expect(quotes[quotes.length - 1].style.opacity).toBe('1');
+        expect(quotes[quotes.length - 1].style.opacity).toBe('');
         vi.mocked(sendMessageApi).mockResolvedValueOnce({ success: true } as never);
         await act(async () => { fireEvent.click(screen.getByTestId('chat-line-retry')); });
         await waitFor(() => expect(sendMessageApi).toHaveBeenCalledTimes(2));

@@ -26,7 +26,6 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { getProfileStatus } from '../lib/profile-status';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 
-vi.mock('./OnboardingGuide', () => ({ OnboardingGuide: () => null }));
 // What the node holds for the member: the wizard's save writes it, the gates read it.
 const held = vi.hoisted(() => ({ avatar: null as string | null }));
 vi.mock('../lib/api', () => ({
@@ -79,22 +78,23 @@ async function openPhotoStep() {
     await Promise.resolve();
     return onDone;
 }
-const next = () => screen.getByRole('button', { name: 'Next →' });
+/** The photo step's button: the wizard's last. */
+const done = () => screen.getByRole('button', { name: 'Done ✓' });
 const waitLine = () => screen.queryByTestId('photo-step-wait');
 
 type Row = { rule: 'on' | 'off'; picked: boolean; goesOn: boolean; saved: 'pick' | 'nothing saved'; postGate: boolean; acceptGate: boolean | 'no deals' };
 // Where Beans are off the server switches deals off too (config/node-profile.ts), so the take-up button is not there.
 const TABLE: Row[] = [
     { rule: 'on', picked: true, goesOn: true, saved: 'pick', postGate: true, acceptGate: true },
-    // Next waits, and says why: nothing is saved, Done is never shown, and the member was never told Done.
+    // Done waits, and says why: nothing is saved and the member stays on the step.
     { rule: 'on', picked: false, goesOn: false, saved: 'nothing saved', postGate: false, acceptGate: false },
     { rule: 'off', picked: true, goesOn: true, saved: 'pick', postGate: true, acceptGate: 'no deals' },
-    // Next goes on with the default picture the step shows; the post gate asks for none here. The photo did not change, so
+    // Done goes on with the default picture the step shows; the post gate asks for none here. The photo did not change, so
     // Done sends none (sweep B1: a Save sends only what the member changed; it once sent `avatar: null` here).
     { rule: 'off', picked: false, goesOn: true, saved: 'nothing saved', postGate: true, acceptGate: 'no deals' },
 ];
 
-describe('the web photo step: Next waits for a photo only where this community asks for one, and never sends the member round', () => {
+describe('the web photo step: Done waits for a photo only where this community asks for one, and never sends the member round', () => {
     for (const row of TABLE) {
         it(`photo asked ${row.rule}, ${row.picked ? 'a photo picked' : 'nothing picked'}: ${row.goesOn ? 'goes on' : 'waits'}, saves ${row.saved}, post gate ${row.postGate ? 'open' : 'closed'}`, async () => {
             info.beans = row.rule === 'on';
@@ -102,17 +102,16 @@ describe('the web photo step: Next waits for a photo only where this community a
             expect(await postGateOpen()).toBe(row.rule === 'off');
             const onDone = await openPhotoStep();
             if (row.picked) fireEvent.click(screen.getAllByRole('button', { name: /Select .* avatar/ })[0]);
-            await waitFor(() => expect(next().hasAttribute('disabled')).toBe(!row.goesOn));
-            // The one line says why, exactly while Next waits.
+            await waitFor(() => expect(done().hasAttribute('disabled')).toBe(!row.goesOn));
+            // The one line says why, exactly while Done waits.
             expect(waitLine()?.textContent ?? null).toBe(row.goesOn ? null : WAIT_LINE);
-            fireEvent.click(next());
+            fireEvent.click(done());
             if (row.goesOn) {
-                fireEvent.click(await screen.findByRole('button', { name: 'Done ✓' }));
                 await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
             } else {
-                // Still the photo step: no Done anywhere.
+                // Still the photo step, and nothing was said to be done.
                 expect(screen.getByText('📸 Choose your look')).toBeInTheDocument();
-                expect(screen.queryByRole('button', { name: 'Done ✓' })).toBeNull();
+                expect(onDone).not.toHaveBeenCalled();
             }
 
             const sent = vi.mocked(api.updateMemberProfile).mock.calls.map(c => (c[1] as { avatar?: string | null }).avatar ?? null);
@@ -134,10 +133,9 @@ describe('the web photo step: Next waits for a photo only where this community a
         render(<ProfileSetup identity={saved} onDone={onDone} onIdentityUpdated={vi.fn()} />);
         fireEvent.click(await screen.findByRole('button', { name: 'Next →' }));
         expect(await screen.findByText('📸 Choose your look')).toBeInTheDocument();
-        expect(next()).not.toBeDisabled();
+        expect(done()).not.toBeDisabled();
         expect(waitLine()).toBeNull();
-        fireEvent.click(next());
-        fireEvent.click(await screen.findByRole('button', { name: 'Done ✓' }));
+        fireEvent.click(done());
         await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
         expect(await postGateOpen()).toBe(true);
         expect((await getProfileStatus(saved)).complete).toBe(true);
@@ -147,7 +145,7 @@ describe('the web photo step: Next waits for a photo only where this community a
         info.fails = true;
         info.beans = false;
         await openPhotoStep();
-        await waitFor(() => expect(next()).toBeDisabled());
+        await waitFor(() => expect(done()).toBeDisabled());
         expect(waitLine()!.textContent).toBe(WAIT_LINE);
         expect(await postGateOpen()).toBe(false);
     });

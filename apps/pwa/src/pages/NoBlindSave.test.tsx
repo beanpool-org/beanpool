@@ -14,7 +14,6 @@ import { SettingsPage } from './SettingsPage';
 import { ProfileSetup } from '../components/ProfileSetup';
 import * as api from '../lib/api';
 
-vi.mock('../components/OnboardingGuide', () => ({ OnboardingGuide: () => null }));
 vi.mock('../components/ArchetypeQuizModal', () => ({ ArchetypeQuizModal: () => null }));
 vi.mock('../lib/visitor-lobby-gate', () => ({ communityInfoOnce: vi.fn(async () => ({ features: { beans: false } })) }));
 vi.mock('../lib/api', async () => {
@@ -148,7 +147,6 @@ const ROWS: Row[] = [
             await openWizard();
             fireEvent.click(screen.getByText('Next →'));
             fireEvent.click(screen.getAllByRole('button', { name: /Select .* avatar/ })[0]);
-            fireEvent.click(screen.getByText('Next →'));
             fireEvent.click(await screen.findByText('Done ✓'));
             await waitFor(() => expect(api.updateMemberProfile).toHaveBeenCalledTimes(1));
             const sent = vi.mocked(api.updateMemberProfile).mock.calls[0][1];

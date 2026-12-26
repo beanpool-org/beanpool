@@ -12,7 +12,7 @@
 import React, { useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { WELCOME_TILE_WORDS, brandColours, t, type WelcomeTileIcon, type WelcomeTileLine } from '@beanpool/core';
+import { HOW_BEANS_WORDS, WELCOME_TILE_WORDS, brandColours, t, type WelcomeTileIcon, type WelcomeTileLine } from '@beanpool/core';
 import type { AppColors } from '../../constants/colors';
 import { HOME_GUTTER_DP, HOME_TARGET_DP } from './HomeParts';
 
@@ -40,6 +40,8 @@ export interface WelcomeTileProps {
     colors: AppColors;
     onTour: () => void;
     onGotIt: () => void;
+    /** The Beans line, tapped: How Beans work. Absent: the line is only words. */
+    onHowBeans?: () => void;
 }
 
 export function WelcomeTile(props: WelcomeTileProps) {
@@ -75,7 +77,7 @@ export function WelcomeTile(props: WelcomeTileProps) {
     return <FullTile {...props} />;
 }
 
-function FullTile({ place, lines, tourLabel, colors, onTour, onGotIt }: WelcomeTileProps) {
+function FullTile({ place, lines, tourLabel, colors, onTour, onGotIt, onHowBeans }: WelcomeTileProps) {
     const ground = colors.brand.fill;
     const deep = colors.brand.fillPressed;
     const on = colors.text.onBrand;
@@ -95,14 +97,32 @@ function FullTile({ place, lines, tourLabel, colors, onTour, onGotIt }: WelcomeT
             {!!place && <Text style={[welcomeTileStyles.place, { color: on }]} testID="home-start-words">{place}</Text>}
             {/* Whose invite brought them, and "You're the first one here.", are the community's welcome card's (slice S7). */}
             <View style={welcomeTileStyles.facts}>
-                {lines.map((l, i) => (
-                    <View key={i} style={welcomeTileStyles.fact} testID={`home-welcome-fact-${l.icon}`}>
-                        <View style={[welcomeTileStyles.badge, { backgroundColor: PALE }]} importantForAccessibility="no-hide-descendants">
-                            <MaterialCommunityIcons name={ICONS[l.icon]} size={20} color={deep} />
-                        </View>
-                        <Text style={[welcomeTileStyles.factText, { color: on }]}>{l.text}</Text>
-                    </View>
-                ))}
+                {lines.map((l, i) => {
+                    const door = l.opensHowBeans && onHowBeans;
+                    const fact = (
+                        <>
+                            <View style={[welcomeTileStyles.badge, { backgroundColor: PALE }]} importantForAccessibility="no-hide-descendants">
+                                <MaterialCommunityIcons name={ICONS[l.icon]} size={20} color={deep} />
+                            </View>
+                            <Text style={[welcomeTileStyles.factText, { color: on }]}>{door ? `${l.text} ›` : l.text}</Text>
+                        </>
+                    );
+                    if (!door) return <View key={i} style={welcomeTileStyles.fact} testID={`home-welcome-fact-${l.icon}`}>{fact}</View>;
+                    // The whole line is the door (DESIGN-money-words §2.5): no line added, so the tile is no taller.
+                    return (
+                        <Pressable
+                            key={i}
+                            onPress={onHowBeans}
+                            style={({ pressed }) => [welcomeTileStyles.fact, pressed && { backgroundColor: deep }]}
+                            accessibilityRole="button"
+                            accessibilityLabel={l.text}
+                            accessibilityHint={t(HOW_BEANS_WORDS.title)}
+                            testID={`home-welcome-fact-${l.icon}`}
+                        >
+                            {fact}
+                        </Pressable>
+                    );
+                })}
             </View>
             {/* Side by side where they fit, stacked at 320 dp and 1.3× text. */}
             <View style={welcomeTileStyles.buttons}>

@@ -50,6 +50,8 @@ export interface WelcomeTileProps {
     onTour: () => void;
     /** Got it, and the band's ×. */
     onGotIt: () => void;
+    /** The Beans line, tapped: How Beans work. Absent: the line is only words. */
+    onHowBeans?: () => void;
 }
 
 export interface CommunityWelcomeProps {
@@ -63,7 +65,7 @@ export interface CommunityWelcomeProps {
     onAway: () => void;
 }
 
-export function WelcomeTile({ shape, place, lines, tourLabel, onTour, onGotIt }: WelcomeTileProps) {
+export function WelcomeTile({ shape, place, lines, tourLabel, onTour, onGotIt, onHowBeans }: WelcomeTileProps) {
     // The band opens the tile in place, for this visit only: nothing is written by it.
     const [open, setOpen] = useState(false);
     const titleId = useId();
@@ -100,14 +102,32 @@ export function WelcomeTile({ shape, place, lines, tourLabel, onTour, onGotIt }:
             </h2>
             {place && <p data-testid="home-welcome-where" className="relative m-0 mt-2 text-base font-bold break-words text-bp-commit-on">{place}</p>}
             <ul className="relative list-none m-0 mt-3.5 mb-4 p-0 flex flex-col gap-3">
-                {lines.map((l, i) => (
-                    <li key={i} data-testid={`home-welcome-fact-${l.icon}`} className="flex items-start gap-3 min-w-0">
-                        <span aria-hidden="true" className="shrink-0 w-[34px] h-[34px] rounded-full flex items-center justify-center text-lg font-black text-bp-commit-hover" style={{ backgroundColor: PALE }}>
-                            {GLYPHS[l.icon]}
-                        </span>
-                        <span className="min-w-0 flex-1 pt-[5px] text-base font-semibold break-words text-bp-commit-on">{l.text}</span>
-                    </li>
-                ))}
+                {lines.map((l, i) => {
+                    const fact = (
+                        <>
+                            <span aria-hidden="true" className="shrink-0 w-[34px] h-[34px] rounded-full flex items-center justify-center text-lg font-black text-bp-commit-hover" style={{ backgroundColor: PALE }}>
+                                {GLYPHS[l.icon]}
+                            </span>
+                            <span className="min-w-0 flex-1 pt-[5px] text-base font-semibold break-words text-bp-commit-on">
+                                {l.text}
+                                {l.opensHowBeans && onHowBeans && <span aria-hidden="true"> ›</span>}
+                            </span>
+                        </>
+                    );
+                    return (
+                        <li key={i} data-testid={`home-welcome-fact-${l.icon}`} className="flex min-w-0">
+                            {l.opensHowBeans && onHowBeans ? (
+                                // The whole line is the door (DESIGN-money-words §2.5): no line added, so the tile is no taller.
+                                <button type="button" data-testid="home-welcome-how-beans" onClick={onHowBeans}
+                                    className={`flex flex-1 min-w-0 min-h-[44px] items-start gap-3 p-0 text-left bg-transparent border-0 rounded-lg cursor-pointer hover:bg-bp-commit-hover ${FOCUS}`}>
+                                    {fact}
+                                </button>
+                            ) : (
+                                <span className="flex flex-1 min-w-0 items-start gap-3">{fact}</span>
+                            )}
+                        </li>
+                    );
+                })}
             </ul>
             {/* Side by side where they fit, stacked at 320 px and 130% text. */}
             <div className="relative flex flex-wrap gap-2.5">

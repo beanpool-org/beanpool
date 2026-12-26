@@ -15,7 +15,6 @@ import { generateIdentity, importIdentity, loadIdentity, type BeanPoolIdentity }
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resolveAvatarUrl } from '../lib/avatar';
 
-vi.mock('./OnboardingGuide', () => ({ OnboardingGuide: () => null }));
 vi.mock('../lib/api', () => ({
     updateMemberProfile: vi.fn(async () => ({ success: true, profile: {} })),
     // A photo is there already, so the steps are the name, then on.
@@ -39,13 +38,12 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
-/** The name `name`, then Next, Next and Done. */
+/** The name `name`, then Next and Done. */
 async function setName(name: string, onIdentityUpdated: (i: BeanPoolIdentity) => void) {
     render(<ProfileSetup identity={saved} onDone={vi.fn()} onIdentityUpdated={onIdentityUpdated} />);
     const field = await screen.findByLabelText('Your name');
     fireEvent.change(field, { target: { value: name } });
     fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Next →' }));
     fireEvent.click(await screen.findByRole('button', { name: 'Done ✓' }));
 }
 

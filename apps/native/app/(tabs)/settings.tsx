@@ -2142,7 +2142,7 @@ export default function SettingsScreen() {
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>✨</Text></View>
                         <View style={{ flex: 1 }}>
                             <Text style={styles.menuText}>{t("Re-run Setup")}</Text>
-                            <Text style={styles.menuSub}>{t("Update your name & photo, and how BeanPool works")}</Text>
+                            <Text style={styles.menuSub}>{t("Update your name & photo")}</Text>
                         </View>
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>

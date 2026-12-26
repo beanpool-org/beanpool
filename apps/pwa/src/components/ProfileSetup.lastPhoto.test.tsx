@@ -19,7 +19,6 @@ import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resolveAvatarUrl } from '../lib/avatar';
 import { rememberLastPhoto } from '../lib/last-photo';
 
-vi.mock('./OnboardingGuide', () => ({ OnboardingGuide: () => null }));
 const HERE = 'https://second.example.test';
 const FIRST = 'https://first.example.test';
 vi.mock('../lib/api', () => ({
@@ -65,8 +64,7 @@ const offer = () => screen.queryByTestId('last-photo-offer') as HTMLInputElement
 const preview = (container: HTMLElement) => (container.querySelector('.w-24.h-24') as HTMLElement).style.background;
 /** Done, and what it sent: a photo the member did not change is not sent at all (sweep B1), so a finish may send nothing. */
 async function finish() {
-    fireEvent.click(screen.getByRole('button', { name: 'Next →' }));
-    fireEvent.click(await screen.findByRole('button', { name: 'Done ✓' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Done ✓' }));
     await waitFor(() => expect(onDone).toHaveBeenCalledTimes(1));
     expect(vi.mocked(api.updateMemberProfile).mock.calls.length).toBeLessThanOrEqual(1);
     return vi.mocked(api.updateMemberProfile).mock.calls[0]?.[1] ?? {};

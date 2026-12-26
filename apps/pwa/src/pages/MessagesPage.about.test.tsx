@@ -162,9 +162,9 @@ describe('the line that carries it', () => {
         // The chip is spent once the line is on its way, and the line shows its card at once.
         expect(screen.queryByTestId('chat-about-chip')).toBeNull();
         expect(chatAboutDrafts.get(DM)).toBeNull();
-        // On my own accent bubble the card is a plain darker shade of it: plain rgba, never a mixed colour an old WebView drops.
+        // On my own bubble the card is the page's card ground: a plain colour token, never a mixed colour an old WebView drops.
         const mine = await screen.findByTestId('chat-about-card');
-        expect(mine.getAttribute('style')).toContain('rgba(0, 0, 0, 0.18)');
+        expect(mine.getAttribute('style')).toContain('background: var(--bg-card)');
         expect(mine.getAttribute('style')).not.toContain('color-mix');
     });
 

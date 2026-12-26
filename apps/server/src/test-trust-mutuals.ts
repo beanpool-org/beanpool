@@ -15,7 +15,7 @@ process.env.BEANPOOL_ADDRESSES = OWN_NAME;
 import crypto from 'node:crypto';
 import { buildBoundRequestHeaders, ed25519Signer } from '@beanpool/core';
 import { initTls } from './services/tls.js';
-import { initStateEngine, seedGenesisMember, broadcast } from './state-engine.js';
+import { initStateEngine, seedGenesisMember, broadcast, assessTradeRisk } from './state-engine.js';
 import { registerMemberInternal } from './engine/members.js';
 import { startHttpsServer } from './https-server.js';
 import { resetGatewayRateLimit } from './gateway-rate-limit.js';
@@ -40,7 +40,7 @@ let memberNo = 0;
 /** The one founder, who holds `owner` (seedGenesisMember grants it) and only invites: no check reads as them. */
 let founder: Id | null = null;
 /** A plain member of this node (invited by the founder: no owner or admin role), joined just now with no trades, so
- *  with no connection in common the band is red. The trade-safety band is mostly read by plain members, so every
+ *  with no connection in common the line is the new member's amber one (isNewHere). The trade-safety band is mostly read by plain members, so every
  *  viewer, friend, target and attacker here is one (#1911 review finding 1: a rule kept only for owners passed). */
 function join(id: Id): Id {
     if (!founder) { founder = keypair('founder'); seedGenesisMember(founder.pk, founder.callsign); }
@@ -82,6 +82,10 @@ async function remove(owner: Id, friendPk: string): Promise<boolean> {
 async function profile(viewer: Id, target: Id): Promise<{ status: number; body: any; text: string }> {
     return signed(viewer, 'POST', '/api/trust/profile', { targetPubkey: target.pk });
 }
+/** The new member's line: amber ('yellow'), said to be about being new, with the meeting advice. Not "New to you" (also
+ *  'yellow', no advice) and never 'red', which is a poor record's. */
+const isNewHere = (p: any): boolean => p?.risk?.band === 'yellow' && p.risk.headline === 'New here — take normal precautions'
+    && p.risk.tips?.length === 3;
 const names = (p: any): string[] => (p?.mutualConnections ?? []).map((m: any) => m.callsign);
 const keys = (p: any): string[] => (p?.mutualConnections ?? []).map((m: any) => m.publicKey);
 
@@ -154,7 +158,7 @@ async function main() {
         assert(q.body?.mutualCount === 12, `T2: mutualCount 12 (${q.body?.mutualCount})`);
     }
 
-    // T3 — any one of the four rows missing: nobody is named, and a new member with no trades stays red.
+    // T3 — any one of the four rows missing: nobody is named, and a new member with no trades stays on the new-member line.
     {
         resetGatewayRateLimit();
         const cases: [string, (v: Id, f: Id, t: Id) => void][] = [
@@ -169,12 +173,12 @@ async function main() {
             const p = await profile(v, t);
             assert(p.status === 200 && keys(p.body).length === 0 && p.body?.mutualCount === 0,
                 `T3 ${label}: nobody named, mutualCount 0 (${names(p.body).join(',') || 'none'}, ${p.body?.mutualCount})`);
-            assert(p.body?.risk?.band === 'red', `T3 ${label}: a new member with no trades is red, never green (${p.body?.risk?.band})`);
+            assert(isNewHere(p.body), `T3 ${label}: a new member with no trades gets the amber new-member line, never green (${p.body?.risk?.band} ${p.body?.risk?.headline})`);
         }
     }
 
     // T4 — forgery: a brand-new member adds every member one-way. A viewer with 5 real two-way friends sees no
-    // connection in common and a red band (the old query said green "In your circle" from T's adds alone).
+    // connection in common and the new-member line (the old query said green "In your circle" from T's adds alone).
     {
         resetGatewayRateLimit();
         const viewer = member('t4-viewer');
@@ -199,7 +203,7 @@ async function main() {
         const p = await profile(viewer, scammer);
         assert(p.status === 200 && keys(p.body).length === 0 && p.body?.mutualCount === 0,
             `T4: the viewer with 5 two-way friends sees no connection in common (${names(p.body).join(',') || 'none'}, ${p.body?.mutualCount})`);
-        assert(p.body?.risk?.band === 'red', `T4: the band is red, not "In your circle" (${p.body?.risk?.band} ${p.body?.risk?.headline})`);
+        assert(isNewHere(p.body), `T4: the line is the new member's amber one, not "In your circle" (${p.body?.risk?.band} ${p.body?.risk?.headline})`);
     }
 
     // T5 — sybils: A↔S1..S20, each Si has added T one-way. T's profile for A names none; for a third member who has
@@ -268,13 +272,13 @@ async function main() {
             const label = order[0] === v1 ? 'V1 then V2' : 'V2 then V1';
             assert(JSON.stringify(keys(seen.get(v1.pk))) === JSON.stringify([f.pk]) && seen.get(v1.pk)?.mutualCount === 1,
                 `T9 ${label}: V1 sees F (${names(seen.get(v1.pk)).join(',') || 'none'})`);
-            assert(keys(seen.get(v2.pk)).length === 0 && seen.get(v2.pk)?.mutualCount === 0 && seen.get(v2.pk)?.risk?.band === 'red',
-                `T9 ${label}: V2 sees nobody, red (${names(seen.get(v2.pk)).join(',') || 'none'}, ${seen.get(v2.pk)?.risk?.band})`);
+            assert(keys(seen.get(v2.pk)).length === 0 && seen.get(v2.pk)?.mutualCount === 0 && isNewHere(seen.get(v2.pk)),
+                `T9 ${label}: V2 sees nobody, new here (${names(seen.get(v2.pk)).join(',') || 'none'}, ${seen.get(v2.pk)?.risk?.band})`);
         }
     }
 
     // T10 — "show me as a connection in common", on by default: F turns it off with their own signed request and is
-    // named to nobody, nor counted (V's band goes red); turned back on, F is named again. Only F reads the setting.
+    // named to nobody, nor counted (V's line goes back to the new member's); turned back on, F is named again. Only F reads the setting.
     {
         resetGatewayRateLimit();
         const v = member('t10-viewer'), f = member('t10-friend'), t = member('t10-target');
@@ -287,8 +291,8 @@ async function main() {
         const off = await pref(f, false);
         assert(off.status === 200 && off.body?.success === true, `T10: F turns it off (${off.status} ${off.text.slice(0, 80)})`);
         const p = await profile(v, t);
-        assert(p.status === 200 && keys(p.body).length === 0 && p.body?.mutualCount === 0 && p.body?.risk?.band === 'red',
-            `T10: then F is named to nobody and not counted: red (${names(p.body).join(',') || 'none'}, ${p.body?.risk?.band})`);
+        assert(p.status === 200 && keys(p.body).length === 0 && p.body?.mutualCount === 0 && isNewHere(p.body),
+            `T10: then F is named to nobody and not counted: new here (${names(p.body).join(',') || 'none'}, ${p.body?.risk?.band})`);
         const own = await readPrefs(f, f), other = await readPrefs(v, f);
         assert(own.body?.show_as_connection_in_common === 'false', `T10: F reads it back off (${own.body?.show_as_connection_in_common})`);
         assert(!other.text.includes('show_as_connection_in_common'), `T10: another member never reads it (${other.status})`);
@@ -309,7 +313,7 @@ async function main() {
     };
     const seen = (p: { status: number; body: any }) => ({ status: p.status, names: keys(p.body), count: p.body?.mutualCount, band: p.body?.risk?.band });
 
-    // T11 — B↔A, B↔V, then B blocks A: V reads A's profile and B is not named, not counted, and the band is red. B
+    // T11 — B↔A, B↔V, then B blocks A: V reads A's profile and B is not named, not counted, and the line is the new member's. B
     // unblocks: B is named again, since no friend row was touched.
     {
         resetGatewayRateLimit();
@@ -321,8 +325,8 @@ async function main() {
         const blk = await block(b, a);
         assert(blk.status === 200, `T11: B blocks A with their own signed request (${blk.status} ${blk.text.slice(0, 80)})`);
         const after = await profile(v, a);
-        assert(after.status === 200 && keys(after.body).length === 0 && after.body?.mutualCount === 0 && after.body?.risk?.band === 'red',
-            `T11: after B blocks A, V reads A's profile: B is not named, mutualCount 0, red (${names(after.body).join(',') || 'none'}, ${after.body?.mutualCount}, ${after.body?.risk?.band})`);
+        assert(after.status === 200 && keys(after.body).length === 0 && after.body?.mutualCount === 0 && isNewHere(after.body),
+            `T11: after B blocks A, V reads A's profile: B is not named, mutualCount 0, new here (${names(after.body).join(',') || 'none'}, ${after.body?.mutualCount}, ${after.body?.risk?.band})`);
         assert(rowsAmong(a, b) === 2 && rowsAmong(b, v) === 2, `T11: the block touched no friend row (${rowsAmong(a, b)} B-A rows, ${rowsAmong(b, v)} B-V rows)`);
         const ub = await unblock(b, a);
         const again = await profile(v, a);
@@ -376,6 +380,49 @@ async function main() {
         const fOfVAfter = seen(await profile(f, v)), fOfTAfter = seen(await profile(f, t));
         assert(JSON.stringify(fOfVAfter) === JSON.stringify(fOfV) && JSON.stringify(fOfTAfter) === JSON.stringify(fOfT),
             `T14: F reads V's and T's profiles exactly as before (${JSON.stringify(fOfVAfter)} ${JSON.stringify(fOfTAfter)})`);
+    }
+
+    // T15 — the verdict's table: every branch of assessTradeRisk. Red is a poor record's alone (under half of 4 or more
+    // deals completed); being new is amber ('yellow', the band every released phone draws), with the meeting advice.
+    {
+        type Band = 'green' | 'yellow' | 'red';
+        const NEW = 'New here — take normal precautions';
+        const rows: [string, Partial<Parameters<typeof assessTradeRisk>[0]>, Band, string, number][] = [
+            ['joined today, no trades', { ageDays: 0 }, 'yellow', NEW, 3],
+            ['13 days, no trades', { ageDays: 13 }, 'yellow', NEW, 3],
+            ['13 days, no trades, every deal cancelled (under 4 trades)', { ageDays: 13, completionRate: 0 }, 'yellow', NEW, 3],
+            ['14 days, no trades', { ageDays: 14 }, 'yellow', 'New to you', 0],
+            ['new, a connection in common', { mutualCount: 1 }, 'green', 'In your circle', 0],
+            ['4 trades, 49% completed', { tradeCount: 4, completionRate: 0.49, ageDays: 90 }, 'red', 'Take normal precautions', 3],
+            ['4 trades, 49% completed, joined this week', { tradeCount: 4, completionRate: 0.49, ageDays: 3 }, 'red', 'Take normal precautions', 3],
+            ['4 trades, 49%, a connection in common', { tradeCount: 4, completionRate: 0.49, mutualCount: 1 }, 'red', 'Take normal precautions', 3],
+            ['4 trades, exactly half completed', { tradeCount: 4, completionRate: 0.5, ageDays: 90 }, 'yellow', 'New to you', 0],
+            ['3 trades, none completed', { tradeCount: 3, completionRate: 0, ageDays: 90 }, 'yellow', 'New to you', 0],
+            ['poor record, traded with the viewer before', { tradeCount: 4, completionRate: 0.25, priorTradesWithViewer: 1 }, 'green', "You've traded together before", 0],
+        ];
+        for (const [label, over, band, headline, tips] of rows) {
+            const r = assessTradeRisk({ tier: { name: 'Newcomer' } as any, tradeCount: 0, completionRate: null, mutualCount: 0, priorTradesWithViewer: 0, wardsCount: 0, ageDays: 0, ...over });
+            assert(r.band === band && r.headline === headline && r.tips.length === tips,
+                `T15 ${label}: ${band} "${headline}", ${tips} tips (${r.band} "${r.headline}", ${r.tips.length})`);
+            const mutuals = over.mutualCount ?? 0;
+            assert(!(mutuals > 0 && r.reasons.includes('No connections in common with you.')),
+                `T15 ${label}: never "no connections in common" beside one (${JSON.stringify(r.reasons)})`);
+        }
+    }
+
+    // T16 — a poor record through the signed route: 4 deals completed and 5 cancelled is red, a brand-new member's is not.
+    {
+        resetGatewayRateLimit();
+        const v = member('t16-viewer'), t = member('t16-target');
+        const other = member('t16-other');
+        db.pragma('foreign_keys = OFF'); // the deals' listings are not what is tested here
+        const deal = db.prepare('INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, status) VALUES (?, ?, ?, ?, ?)');
+        for (let i = 0; i < 9; i++) deal.run(`t16-${i}`, `t16-post-${i}`, other.pk, t.pk, i < 4 ? 'completed' : 'cancelled');
+        db.pragma('foreign_keys = ON');
+        const p = await profile(v, t);
+        assert(p.status === 200 && p.body?.risk?.band === 'red' && p.body.risk.headline === 'Take normal precautions'
+            && p.body.risk.reasons.includes('Only 44% of their trades completed.') && p.body.risk.tips.length === 3,
+            `T16: a poor record is red, with its share and the meeting advice (${p.status} ${p.body?.risk?.band} ${p.body?.risk?.headline} ${JSON.stringify(p.body?.risk?.reasons)})`);
     }
 
     // Every actor above was a plain member: only the founder holds a role.

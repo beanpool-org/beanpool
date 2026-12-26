@@ -2717,7 +2717,8 @@ export function assessTradeRisk(s: {
         return { band: 'green', headline: 'Established member', reasons, tips: [] };
     }
 
-    // 🔴 New with no record, or a poor track record → explicit caution + tips.
+    // New with no record, or a poor track record → explicit caution + tips. Being new is not a fault, so that one is
+    // 'yellow' (amber on screen); 'red' is kept for a poor record.
     const brandNew = s.tradeCount === 0 && s.ageDays < 14;
     if (brandNew || poorCompletion) {
         if (poorCompletion) {
@@ -2725,8 +2726,11 @@ export function assessTradeRisk(s: {
         } else {
             reasons.push('New member with no completed trades yet.');
         }
-        reasons.push('No connections in common with you.');
-        return { band: 'red', headline: 'New here — take normal precautions', reasons, tips: meetingTips };
+        // A poor record reaches here with connections in common too (they never make it "In your circle").
+        if (s.mutualCount === 0) reasons.push('No connections in common with you.');
+        return poorCompletion
+            ? { band: 'red', headline: 'Take normal precautions', reasons, tips: meetingTips }
+            : { band: 'yellow', headline: 'New here — take normal precautions', reasons, tips: meetingTips };
     }
 
     // 🟡 New to you — a real but limited record, no shared connections.

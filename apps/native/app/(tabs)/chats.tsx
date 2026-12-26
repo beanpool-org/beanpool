@@ -408,6 +408,7 @@ export default function ChatsScreen() {
         safeArea: { flex: 1, backgroundColor: colors.surface.page },
         talkBar: {
             flexDirection: 'row',
+            flexWrap: 'wrap',
             marginHorizontal: 16,
             // The gap above comes from PageTitle (or a spacer while it is folded away).
             backgroundColor: colors.surface.subtle,
@@ -415,8 +416,10 @@ export default function ChatsScreen() {
             padding: 3,
             gap: 3,
         },
+        // As wide as its name, sharing the spare room: a long one moves to a second line rather than being cut.
         talkTab: {
-            flex: 1,
+            flexGrow: 1,
+            flexShrink: 1,
             alignItems: 'center',
             justifyContent: 'center',
             minHeight: 44,
@@ -997,8 +1000,8 @@ export default function ChatsScreen() {
                         accessibilityState={{ selected: active }}
                         accessibilityLabel={count ? tn(count, '{label}, {n} unread', '{label}, {n} unread', { label }) : label}
                     >
-                        {/* A third of the bar each: a longer name wraps to two lines, and shrinks only after that, 15 % at most
-                            (utils/switch-label.ts). */}
+                        {/* A name too long to sit beside the others takes a second line of the bar; only a name wider than the
+                            whole bar wraps itself or shrinks, 15 % at most (utils/switch-label.ts). */}
                         <Text style={[styles.talkTabText, active && styles.talkTabTextActive]} numberOfLines={switchLines(label)} adjustsFontSizeToFit minimumFontScale={SWITCH_LABEL_MIN_SCALE}>
                             {label}
                         </Text>

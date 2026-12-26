@@ -387,10 +387,10 @@ export default function PublicProfileScreen() {
 
         // Tabs
         tabBar: {
-            flexDirection: 'row', backgroundColor: colors.surface.card,
+            flexDirection: 'row', flexWrap: 'wrap', backgroundColor: colors.surface.card,
             borderBottomWidth: 1, borderBottomColor: colors.border.default, paddingHorizontal: 16,
         },
-        tab: { flex: 1, paddingVertical: 14, alignItems: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
+        tab: { flexGrow: 1, flexShrink: 1, paddingHorizontal: 4, paddingVertical: 14, alignItems: 'center', borderBottomWidth: 2, borderBottomColor: 'transparent' },
         tabActive: { borderBottomColor: colors.brand.primary },
         tabText: { textAlign: 'center', fontSize: 14, fontWeight: '600', color: colors.text.muted },
         tabTextActive: { color: colors.brand.primary, fontWeight: '800' },
@@ -1110,7 +1110,8 @@ export default function PublicProfileScreen() {
         );
     }
 
-    // The three tabs' names, each wrapping to two lines before it shrinks (utils/switch-label.ts).
+    // The three tabs' names. Each tab is as wide as its name, and one too long to sit beside the others takes a second
+    // line of the bar (utils/switch-label.ts).
     const tabWords = {
         listings: activePosts.length > 0 ? t('Listings ({n})', { n: activePosts.length }) : t('Listings'),
         reviews: isSelf ? (ratings.length > 0 ? t('Received ({n})', { n: ratings.length }) : t('Received', undefined, 'reviews')) : (ratings.length > 0 ? t('Reviews ({n})', { n: ratings.length }) : t('Reviews')),

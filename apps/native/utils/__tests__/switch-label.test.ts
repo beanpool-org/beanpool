@@ -48,4 +48,20 @@ describe('the words on an in-page switch', () => {
             expect(text).not.toContain('allowFontScaling={false}');
         }
     });
+
+    // In a third of a 320 dp screen at 1.3× text, Malayalam's "Messages" would need 0.70 of its size and Tamil's
+    // "Given (12)" 0.54 (measured with HarfBuzz): equal thirds cut them at the 0.85 floor. Sized by its name, with the
+    // row free to wrap, each has the whole row if it needs it.
+    it.each([
+        ['app/(tabs)/pulse.tsx', 'laneBar', 'laneTab'],
+        ['app/(tabs)/chats.tsx', 'talkBar', 'talkTab'],
+        ['app/(tabs)/people.tsx', 'navRow', 'pill'],
+        ['app/public-profile.tsx', 'tabBar', 'tab'],
+    ])('%s: a tab is as wide as its name and the row wraps, so a long name is never cut', (file, row, tab) => {
+        const source = fs.readFileSync(path.resolve(__dirname, '../..', file), 'utf8');
+        const style = (name: string) => new RegExp(`\\n\\s+${name}: \\{([^}]*)\\}`).exec(source)?.[1] ?? '';
+        expect(style(row), row).toContain("flexWrap: 'wrap'");
+        expect(style(tab), tab).toContain('flexGrow: 1');
+        expect(style(tab), tab).not.toMatch(/\bflex: |flexBasis|\bwidth: /);
+    });
 });

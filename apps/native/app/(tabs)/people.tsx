@@ -124,7 +124,7 @@ export default function PeopleScreen() {
     
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         safeArea: { flex: 1, backgroundColor: colors.surface.page },
-        navRow: { flexDirection: 'row', padding: 12, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
+        navRow: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4, padding: 12, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
         // Each pill starts from its own words and shares what is left (no flex: 1, which is equal thirds): English's
         // "🏘️ Community" is ~96 dp at 11 sp × 1.3, more than the ~94 dp a third of 320 dp gives it.
         pill: { flexGrow: 1, flexShrink: 1, paddingVertical: 10, paddingHorizontal: 2, alignItems: 'center', borderRadius: 12, marginHorizontal: 2 },
@@ -1263,9 +1263,9 @@ export default function PeopleScreen() {
                             style={[styles.pill, isActive && styles.pillActive]}
                             onPress={() => { setView(v); setFromNotice(false); router.setParams({ view: v }); }}
                         >
-                            {/* A name too long for its third drops its emoji on a narrow screen, then wraps to two lines, then
-                                shrinks 15 % at most (utils/switch-label.ts). The emoji stays on the first word's line, so it
-                                is never alone above a cut word. */}
+                            {/* On a narrow screen the emoji goes. A name too long to sit beside the others takes a second line
+                                of the row; only one wider than the row wraps or shrinks, 15 % at most (utils/switch-label.ts).
+                                The emoji stays on the first word's line, so it is never alone above a cut word. */}
                             <Text numberOfLines={switchLines(name)} adjustsFontSizeToFit minimumFontScale={SWITCH_LABEL_MIN_SCALE} style={[styles.pillText, isActive && styles.pillTextActive, { textAlign: 'center' }]}>
                                 {name}
                             </Text>

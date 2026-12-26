@@ -485,9 +485,9 @@ export default function PulseScreen() {
                                 accessibilityState={{ selected: active }}
                                 accessibilityLabel={laneSpoken(l.id, l.count)}
                             >
-                                {/* A third of the bar each. On a narrow, text-scaled screen the icon gives the name its
-                                    room; a longer name then wraps to two lines, and shrinks only after that, 15 % at most
-                                    (utils/switch-label.ts). */}
+                                {/* As wide as its name. On a narrow, text-scaled screen the icon gives the name its room;
+                                    a name too long to sit beside the others takes a second line of the bar, and only one
+                                    wider than the bar wraps or shrinks, 15 % at most (utils/switch-label.ts). */}
                                 <Text
                                     style={[styles.laneTabText, active && styles.laneTabTextActive]}
                                     numberOfLines={switchLines(name)}
@@ -704,6 +704,7 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
         },
         laneBar: {
             flexDirection: 'row',
+            flexWrap: 'wrap',
             marginHorizontal: 16,
             marginBottom: 12,
             backgroundColor: colors.surface.subtle,
@@ -712,7 +713,8 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
             gap: 3,
         },
         laneTab: {
-            flex: 1,
+            flexGrow: 1,
+            flexShrink: 1,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'center',

@@ -48,9 +48,9 @@ interface Drawn { item?: ChatMessage; mark?: ChatMarkState | null; isMe?: boolea
 /** The bubble as a screen reader has it: its own label, or else the words inside it. */
 function heard({ item = line(), mark = null, isMe = true, extra = {} }: Drawn) {
     const { container } = render(createElement(ChatFoldProvider, null, createElement(ChatMessageRow, {
-        item, isMe, mark, kind: 'dm', styles: {} as any, actions: {} as MessageActions, showActions: false, showEmojiPicker: false,
-        pickerPosition: 'top', onPressBubble: () => { }, onReply: () => { }, onToggleEmojiPicker: () => { }, onEdit: () => { },
-        onDelete: () => { }, onRemove: () => { }, onPickEmoji: () => { }, onPressUrl: () => { }, ...extra,
+        item, isMe, mark, kind: 'dm', styles: {} as any, actions: {} as MessageActions, menuOpen: false,
+        onPressBubble: () => { }, onCloseMenu: () => { }, onReply: () => { }, onEdit: () => { }, onDelete: () => { },
+        onRemove: () => { }, onPickEmoji: () => { }, onPressUrl: () => { }, ...extra,
     })));
     // The bubble is the row's first button: the quote and the fold's button are inside it.
     const bubble = container.querySelector('button') ?? container.firstElementChild!;

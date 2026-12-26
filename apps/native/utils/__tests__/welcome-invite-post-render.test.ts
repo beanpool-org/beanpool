@@ -1405,7 +1405,7 @@ describe('6. an old small phone: 320 × 569 dp, the text at 1.3×, the navigatio
                 const { colors } = onboardingColors(dark ? 'night' : 'light');
                 expect(styleOf(recover).backgroundColor).toBe(dark ? colors.feedback.info.bg : palette.blue50);
                 expect(styleOf(recover).borderColor).toBe(dark ? colors.feedback.info.border : palette.blue200);
-                expect(styleOf(recover.firstElementChild!).color).toBe(dark ? palette.blue400 : palette.blue600);
+                expect(styleOf(recover.firstElementChild!).color).toBe(colors.text.link);
                 await press(RECOVER);
                 expect(text()).toContain('🔑 Recover Identity');
                 expect(phone.redeems).toEqual([]);

@@ -16,6 +16,7 @@ import {
     type AboutPostLike, type ChatAbout, type ChatAboutChip,
 } from '@beanpool/core';
 import { useTheme, type ThemeContextType } from '../../app/ThemeContext';
+import { useBubbleHold } from './bubbleHold';
 
 /**
  * The chip and the card, from the colour tokens the reply quote and the reply preview use (chat/styles.ts), so the card sits in a
@@ -94,6 +95,7 @@ export function chatAboutSaid(about: ChatAbout, live: AboutPostLike | null | und
 /** The card at the top of a bubble. A tap opens the listing; one this reader can't see says so and opens nothing. */
 export function ChatAboutCard({ about, live, isMe, onOpen }: CardProps) {
     const { colors } = useTheme();
+    const hold = useBubbleHold();
     const styles = useMemo(() => makeAboutStyles(colors), [colors]);
     const card = chatAboutCard(about, live);
     if (card.gone) {
@@ -108,6 +110,7 @@ export function ChatAboutCard({ about, live, isMe, onOpen }: CardProps) {
             accessibilityRole="button"
             accessibilityHint={chatAboutOpenWords(card.title)}
             onPress={() => onOpen(card.postId)}
+            onLongPress={hold}
             style={isMe ? styles.cardMe : styles.cardOther}
             testID="chat-about-card"
         >

@@ -7,6 +7,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, Pressable, Image, ActivityIndicator } from 'react-native';
 import { t } from '@beanpool/core';
 import { useTheme } from '../../app/ThemeContext';
+import { useBubbleHold } from './bubbleHold';
 import { getDecryptedAttachment, type DmKeyChange } from '../../utils/db';
 
 /**
@@ -31,6 +32,7 @@ export function dmKeyContextOf(change: Pick<DmKeyChange, 'offeredPeer' | 'firstS
 export function ChatImage({ conversationId, messageId, onOpen, keyContext = '', community }:
     { conversationId: string; messageId: string; onOpen?: (uri: string) => void; keyContext?: string; community?: string }) {
     const { colors } = useTheme();
+    const hold = useBubbleHold();
     const [uri, setUri] = useState<string | null>(null);
     const [failed, setFailed] = useState(false);
     useEffect(() => {
@@ -48,7 +50,7 @@ export function ChatImage({ conversationId, messageId, onOpen, keyContext = '', 
     if (failed) return <Text style={{ color: colors.text.muted, fontStyle: 'italic', padding: 8 }}>{t('🔒 Image unavailable')}</Text>;
     if (!uri) return <View style={{ width: 220, height: 220, alignItems: 'center', justifyContent: 'center' }}><ActivityIndicator color={colors.text.muted} /></View>;
     return (
-        <Pressable accessibilityRole="button" accessibilityLabel={t('View photo full screen')} onPress={() => onOpen?.(uri)}>
+        <Pressable accessibilityRole="button" accessibilityLabel={t('View photo full screen')} onPress={() => onOpen?.(uri)} onLongPress={hold}>
             <Image accessibilityLabel={t('Photo message')} source={{ uri }} style={{ width: 220, height: 220, borderRadius: 12 }} resizeMode="cover" />
         </Pressable>
     );

@@ -61,7 +61,7 @@ const PAIR_DIGITS_FONT = 40;
 const PAIR_DIGITS_SPACING = 8;
 
 export default function PairDeviceScreen() {
-    const { theme, colors } = useTheme();
+    const { colors } = useTheme();
     const { identity } = useIdentity();
     const [permission, requestPermission] = useCameraPermissions();
 
@@ -297,7 +297,7 @@ export default function PairDeviceScreen() {
                 justifyContent: 'flex-end',
             },
             sheet: {
-                backgroundColor: theme === 'dark' ? '#18181b' : '#ffffff',
+                backgroundColor: colors.surface.card,
                 borderTopLeftRadius: 24,
                 borderTopRightRadius: 24,
                 maxHeight: '90%',
@@ -321,7 +321,7 @@ export default function PairDeviceScreen() {
                 marginBottom: 20,
             },
             infoBox: {
-                backgroundColor: theme === 'dark' ? '#27272a' : palette.grayAlt100,
+                backgroundColor: colors.surface.subtle,
                 borderRadius: 14,
                 padding: 14,
                 marginBottom: 20,

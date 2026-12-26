@@ -48,6 +48,7 @@ import { beansOn, getCachedNodeProfile, type NodeFeatures } from '../../utils/no
 import { makeChatStyles } from '../../components/chat/styles';
 import { ChatMessageList, scrollChatToBottom } from '../../components/chat/ChatMessageList';
 import { ChatMessageRow } from '../../components/chat/ChatMessageRow';
+import { useMessageMenu } from '../../components/chat/useMessageMenu';
 import { ChatEditBanner, ChatMenuSheet, ChatReplyBanner, type ChatMenuItem } from '../../components/chat/ChatBanners';
 import { ChatAboutBanner, ChatAboutCard, chatAboutSaid } from '../../components/chat/ChatAbout';
 import { useAboutListings } from '../../utils/about-listings';
@@ -261,9 +262,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
     const { identity } = useIdentity();
     const { recheck } = useNodeStatus();
     const [messages, setMessages] = useState<any[]>([]);
-    const [activeMessageActionsId, setActiveMessageActionsId] = useState<string | null>(null);
-    const [activeEmojiPickerId, setActiveEmojiPickerId] = useState<string | null>(null);
-    const [pickerPosition, setPickerPosition] = useState<'top' | 'bottom'>('top');
+    const messageMenu = useMessageMenu();
     const [peerName, setPeerName] = useState(() => t('Loading...'));
     const [peerPubkey, setPeerPubkey] = useState<string | null>(null);
     /** Every key the other person is known by here (utils/db.ts getConversation peerKeys): a block of any holds the thread. */
@@ -388,15 +387,13 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
     // Replying to banner whole beside it (the field stops growing first), one line of the thread, then the bars and the
     // About chip, which scroll as pages or fold away while typing on a small phone (walk of 17 Nov: a market DM at 320 dp
     // and 1.3× left the thread 0 dp and the box under the keyboard; deciding review of f4bbcfa4: the banner folded). The
-    // composer and the banner are measured on their own, so no room waits on its own height. While a line's menu or emoji
-    // row is open the thread keeps room for the line and its menu (CHAT_MENU_ROOM), the bars and the About chip giving way,
-    // so Reply and Edit are in view (emulator walk 146: in one line of thread only Copy showed, and dragging it closes the menu).
+    // composer and the banner are measured on their own, so no room waits on its own height.
+    // A line's menu is a sheet over the screen (components/chat/ChatMessageMenu.tsx): it asks for no room here.
     const [inputHeight, setInputHeight] = useState(0);
     const [bannerHeight, setBannerHeight] = useState(0);
     const fit = chatColumnFit({
         column: column.column, box: column.composer, input: inputHeight, banner: bannerHeight,
         windowHeight, keyboard: keyboardHeight, paused: keyChangePending,
-        menu: !!(activeMessageActionsId || activeEmojiPickerId),
     });
     // Modals get their own native window, and keyboard-controller only hears keyboard
     // events on the main window. If a modal opens while the keyboard is up, the hide
@@ -1107,8 +1104,6 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
      * "Not available on this community yet" rather than as a raw error.
      */
     const handleDeletePress = async (item: any) => {
-        setActiveMessageActionsId(null);
-        setActiveEmojiPickerId(null);
         await KeyboardController.dismiss(); // Alert = separate window; see the phantom-keyboard note above
         Alert.alert(t('Delete for everyone?'), t('It will read "This message was deleted" for both of you.'), [
             { text: t('Cancel'), style: 'cancel' },
@@ -1789,9 +1784,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         if (item.unattributed || item.fromOfferedKey) return renderUnattributedLine(item);
 
         const isMe = identity?.publicKey ? item.senderId === identity.publicKey : false;
-        const showActions = activeMessageActionsId === item.id;
         const inRequest = requestMode !== 'none';
-        const showEmojiPicker = !inRequest && activeEmojiPickerId === item.id;
         const actions = messageActions(item, viewer);
 
         const handleEmojiSelect = async (emoji: string) => {
@@ -1799,8 +1792,6 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
             try {
                 await toggleMessageReactionApi(item.id, identity.publicKey, emoji, at);
                 hapticSuccess();
-                setActiveEmojiPickerId(null);
-                setActiveMessageActionsId(null);
                 loadMessages(true);
             } catch (e: any) {
                 console.error('Failed to react to message:', e);
@@ -1808,39 +1799,25 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
             }
         };
 
-        const toggleActions = (event: any) => {
-            // A link tap also bubbles to here — swallow it so we don't open the actions menu.
+        const openMenu = () => {
+            // A link tap also bubbles to here — swallow it so we don't open the menu.
             if (linkPressedRef.current) { linkPressedRef.current = false; return; }
-            // Failed sends get the resend/discard prompt instead of the actions menu.
+            // Failed sends get the resend/discard prompt instead of the menu.
             if (item.sendState === 'failed') { handleFailedMessagePress(item); return; }
-            // Nothing on offer (a tombstone, a blocked peer): no empty bar.
+            // Nothing on offer (a tombstone, a blocked peer): no empty sheet.
             if (!hasAnyAction(actions)) return;
-            const pageY = event?.nativeEvent?.pageY;
-            // If the touch is within the top 230px of the viewport, position the picker below the bubble
-            const isNearTop = pageY && pageY < 230;
-            setPickerPosition(isNearTop ? 'bottom' : 'top');
-
-            if (activeMessageActionsId === item.id) {
-                setActiveMessageActionsId(null);
-                setActiveEmojiPickerId(null);
-            } else {
-                setActiveMessageActionsId(item.id);
-                setActiveEmojiPickerId(null);
-            }
+            void messageMenu.open(item.id);
         };
 
         const handleReplyPress = () => {
             setReplyToMessage(item);
             setEditingMessage(null);
-            setActiveMessageActionsId(null);
         };
 
         const handleEditPress = () => {
             // The box takes the line's words from the effect on editingMessage, once the composer is drawn.
             setEditingMessage(item);
             setReplyToMessage(null);
-            setActiveMessageActionsId(null);
-            setActiveEmojiPickerId(null);
         };
 
         const quote = item.metadata?.replyToId ? (() => {
@@ -1872,19 +1849,16 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                 isMe={isMe}
                 styles={chat}
                 actions={actions}
-                showActions={showActions}
-                showEmojiPicker={showEmojiPicker}
-                pickerPosition={pickerPosition}
-                onPressBubble={toggleActions}
+                menuOpen={messageMenu.openId === item.id}
+                onPressBubble={openMenu}
+                onCloseMenu={messageMenu.close}
+                bottomInset={insets.bottom}
+                menuAuthor={convRow ? peerName : null}
                 onReply={handleReplyPress}
-                onToggleEmojiPicker={() => setActiveEmojiPickerId(activeEmojiPickerId === item.id ? null : item.id)}
                 onEdit={handleEditPress}
                 onDelete={() => handleDeletePress(item)}
                 onRemove={() => { /* a DM has no convenor: nobody removes anybody else's message here */ }}
-                onReport={() => {
-                    setActiveMessageActionsId(null);
-                    setReportingLine({ item, blocks: null });
-                }}
+                onReport={() => setReportingLine({ item, blocks: null })}
                 onPickEmoji={handleEmojiSelect}
                 onPressUrl={requestMode === 'none' ? openUrl : undefined}
                 editing={editingMessage?.id === item.id}
@@ -2237,13 +2211,8 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                         items={listItems}
                         styles={chat}
                         renderMessage={renderMessage}
-                        activeId={activeEmojiPickerId || activeMessageActionsId}
-                        activeEmojiRow={activeEmojiPickerId ? pickerPosition : null}
+                        keepPlaceRef={messageMenu.keepPlaceRef}
                         onAtBottomChange={atBottom => { atBottomRef.current = atBottom; }}
-                        onCloseMenu={() => {
-                            setActiveMessageActionsId(null);
-                            setActiveEmojiPickerId(null);
-                        }}
                         // Inverted list: "end" = the oldest loaded message (visual top). Reaching it grows the
                         // history window by one page, WhatsApp-style. If the last load came back short of the
                         // window, there is no older history to fetch and the grow is skipped.

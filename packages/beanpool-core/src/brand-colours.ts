@@ -456,8 +456,8 @@ export const BRAND_GROUNDS = {
 /**
  * The greys: the words a page is mostly made of, and the edge of a text field, per set (DESIGN-looks-colour-roles §3.1, Marty
  * 27 Dec 2026). Like the grounds they may differ in Dark (`night`), by hue and never by lightness, so they sit beside
- * BRAND_GROUNDS and not among BRAND_COLOURS' roles. No app reads them yet: the web's index.css does from slice S1, the
- * phone's constants/colors.ts from S5.
+ * BRAND_GROUNDS and not among BRAND_COLOURS' roles. The phone's constants/colors.ts reads them (slice S5); the web's
+ * index.css does from slice S1.
  */
 export const BRAND_GREYS = {
     text: {

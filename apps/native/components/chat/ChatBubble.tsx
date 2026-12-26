@@ -17,6 +17,7 @@ import { isTombstone, messageTime, tombstoneWords, reactionSummary, removedRunLi
 import { chatLineWords } from '../../utils/chat-line-words';
 import { CHAT_FOLD_LINES, splitTextWithLinks, t, tn } from '@beanpool/core';
 import { useChatFold } from './ChatFold';
+import { BubbleHold } from './bubbleHold';
 import { ChatMark, chatMarkWords, type ChatMarkState } from './ChatTick';
 import type { ChatStyles } from './styles';
 
@@ -40,10 +41,13 @@ interface Props {
     /** The listing this message is about (ChatAbout.tsx), drawn at the top of the bubble. */
     about?: React.ReactNode;
     onPress?: (event: any) => void;
-    /** Press and hold: opens what a tap opens (WhatsApp's way in), so Copy is one hold away. */
+    /** Press and hold: opens what a tap opens (WhatsApp's way in). */
     onLongPress?: (event: any) => void;
-    /** Copies the words. Given, a screen reader gets a "Copy message" action on the bubble itself. */
-    onCopy?: () => void;
+    /** The line's menu is open: the bubble is outlined. */
+    highlighted?: boolean;
+    /** What a screen reader offers on the bubble itself, and what runs one. */
+    actions?: BubbleAction[];
+    onAction?: (name: string) => void;
     /** Left out, a link reads as its words and nothing opens: a chat that is still a message request (R1). */
     onPressUrl?: (url: string) => void;
     /** A DM photo, drawn above the words. */
@@ -71,9 +75,9 @@ function renderTextWithLinks(text: string, linkStyle: any, onPressUrl?: (url: st
     );
 }
 
-const COPY_ACTION = 'copyMessage';
+export interface BubbleAction { name: string; label: string }
 
-export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about, onPress, onLongPress, onCopy, onPressUrl, attachment, mark, aboutSaid, noteSaid, footer, editing }: Props) {
+export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about, onPress, onLongPress, highlighted, actions, onAction, onPressUrl, attachment, mark, aboutSaid, noteSaid, footer, editing }: Props) {
     const removed = isTombstone(item);
     const fold = useChatFold(item.id, item.text ?? '', !removed && !editing);
     const { emojis, total } = removed ? { emojis: [] as string[], total: 0 } : reactionSummary(item.metadata);
@@ -103,9 +107,9 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
             accessibilityLabel={spoken}
             onPress={removed ? undefined : onPress}
             onLongPress={removed ? undefined : onLongPress}
-            // A screen reader's own menu for the bubble: Copy without opening the bar first.
-            accessibilityActions={!removed && onCopy ? [{ name: COPY_ACTION, label: t('Copy message') }] : undefined}
-            onAccessibilityAction={!removed && onCopy ? (e: any) => { if (e?.nativeEvent?.actionName === COPY_ACTION) onCopy(); } : undefined}
+            // A screen reader's own menu for the bubble: each action without opening the sheet first.
+            accessibilityActions={!removed && actions?.length ? actions : undefined}
+            onAccessibilityAction={!removed && actions?.length ? (e: any) => onAction?.(e?.nativeEvent?.actionName) : undefined}
             disabled={removed}
             style={[
                 styles.messageBubble,
@@ -114,94 +118,99 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                 total > 0 ? { paddingBottom: 24 } : null,
             ]}
         >
-            {!!authorLabel && !removed && (
-                <Text style={styles.messageAuthor} numberOfLines={1}>{authorLabel}</Text>
-            )}
-            {/* Its own line, free to wrap: the name's one line may be cut, the mark never is. */}
-            {!!authorLabel && !removed && !!item.authorHint && (
-                <Text style={styles.messageAuthorHint}>{chatLineWords(item.authorHint)}</Text>
-            )}
+            <BubbleHold.Provider value={removed ? undefined : onLongPress}>
+                {!!authorLabel && !removed && (
+                    <Text style={styles.messageAuthor} numberOfLines={1}>{authorLabel}</Text>
+                )}
+                {/* Its own line, free to wrap: the name's one line may be cut, the mark never is. */}
+                {!!authorLabel && !removed && !!item.authorHint && (
+                    <Text style={styles.messageAuthorHint}>{chatLineWords(item.authorHint)}</Text>
+                )}
 
-            {!removed && about}
+                {!removed && about}
 
-            {!!quote && !removed && (
-                <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t('Replying to {name}. Show the message.', { name: quote.author })}
-                    onPress={quote.onPress}
-                    style={[styles.quoteContainer, isMe ? styles.quoteMe : styles.quoteOther]}
-                >
-                    <Text style={[styles.quoteAuthor, isMe ? styles.quoteAuthorMe : styles.quoteAuthorOther]}>{quote.author}</Text>
-                    <Text style={[styles.quoteText, isMe ? styles.quoteTextMe : styles.quoteTextOther]} numberOfLines={1}>{quote.text}</Text>
-                    {quote.note ? (
-                        <Text style={[styles.quoteText, isMe ? styles.quoteTextMe : styles.quoteTextOther, { fontStyle: 'italic', fontSize: 11 }]}>⚠️ {quote.note}</Text>
-                    ) : null}
-                </Pressable>
-            )}
-
-            {!removed && attachment}
-
-            {removed ? (
-                <Text style={[styles.messageText, timeStyle, styles.messageRemoved]}>
-                    {tombstoneWords(item, kind)}
-                    {'  '}
-                    <Text style={[styles.messageTime, timeStyle]}>{messageTime(item)}</Text>
-                </Text>
-            ) : (!!item.text || !attachment) ? (
-                fold.long ? (
-                    <>
-                        <Text style={[styles.messageText, textStyle, attachment ? { marginTop: 6 } : null]} numberOfLines={fold.open ? undefined : CHAT_FOLD_LINES}>
-                            {renderTextWithLinks(item.text, isMe ? styles.linkMe : styles.linkOther, onPressUrl, onLongPress)}
-                        </Text>
-                        <View style={styles.foldRow}>
-                            <Pressable
-                                accessibilityRole="button"
-                                accessibilityHint={fold.open ? t('Show less') : t('Show the whole message')}
-                                accessibilityState={{ expanded: fold.open }}
-                                onPress={fold.toggle}
-                                style={styles.foldButton}
-                            >
-                                <Text style={[styles.foldText, isMe ? styles.foldTextMe : styles.foldTextOther]}>
-                                    {fold.open ? t('less', undefined, 'folds a long message again') : t('…more', undefined, 'shows the rest of a long message')}
-                                </Text>
-                            </Pressable>
-                            <Text style={[styles.messageTime, timeStyle, styles.foldTime]}>
-                                {timeWords}
-                                {mark ? <ChatMark state={mark} /> : null}
-                            </Text>
-                        </View>
-                    </>
-                ) : (
-                    <Text style={[styles.messageText, textStyle, attachment ? { marginTop: 6 } : null]} {...fold.measure}>
-                        {renderTextWithLinks(item.text, isMe ? styles.linkMe : styles.linkOther, onPressUrl, onLongPress)}
-                        {'  '}
-                        <Text style={[styles.messageTime, timeStyle]}>
-                            {timeWords}
-                        </Text>
-                        {mark ? <ChatMark state={mark} /> : null}
-                    </Text>
-                )
-            ) : null}
-
-            {!removed && footer}
-
-            {total > 0 && (
-                <View style={[
-                    styles.reactionBadgeContainer,
-                    isMe ? styles.reactionBadgeMe : styles.reactionBadgeOther,
-                    total === 1 ? { width: 28, paddingHorizontal: 0, justifyContent: 'center' } : {},
-                ]}>
-                    <Text
-                        accessibilityLabel={reactionWords!}
-                        style={[
-                            styles.reactionBadgeText,
-                            total === 1 ? { fontSize: 14, lineHeight: 14, marginTop: 1.5, marginLeft: 3.5 } : { marginTop: -1 },
-                        ]}
+                {!!quote && !removed && (
+                    <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel={t('Replying to {name}. Show the message.', { name: quote.author })}
+                        onPress={quote.onPress}
+                        onLongPress={onLongPress}
+                        style={[styles.quoteContainer, isMe ? styles.quoteMe : styles.quoteOther]}
                     >
-                        {emojis.join(' ')} {total > 1 ? total : ''}
+                        <Text style={[styles.quoteAuthor, isMe ? styles.quoteAuthorMe : styles.quoteAuthorOther]}>{quote.author}</Text>
+                        <Text style={[styles.quoteText, isMe ? styles.quoteTextMe : styles.quoteTextOther]} numberOfLines={1}>{quote.text}</Text>
+                        {quote.note ? (
+                            <Text style={[styles.quoteText, isMe ? styles.quoteTextMe : styles.quoteTextOther, { fontStyle: 'italic', fontSize: 11 }]}>⚠️ {quote.note}</Text>
+                        ) : null}
+                    </Pressable>
+                )}
+
+                {!removed && attachment}
+
+                {removed ? (
+                    <Text style={[styles.messageText, timeStyle, styles.messageRemoved]}>
+                        {tombstoneWords(item, kind)}
+                        {'  '}
+                        <Text style={[styles.messageTime, timeStyle]}>{messageTime(item)}</Text>
                     </Text>
-                </View>
-            )}
+                ) : (!!item.text || !attachment) ? (
+                    fold.long ? (
+                        <>
+                            <Text style={[styles.messageText, textStyle, attachment ? { marginTop: 6 } : null]} numberOfLines={fold.open ? undefined : CHAT_FOLD_LINES}>
+                                {renderTextWithLinks(item.text, isMe ? styles.linkMe : styles.linkOther, onPressUrl, onLongPress)}
+                            </Text>
+                            <View style={styles.foldRow}>
+                                <Pressable
+                                    accessibilityRole="button"
+                                    accessibilityHint={fold.open ? t('Show less') : t('Show the whole message')}
+                                    accessibilityState={{ expanded: fold.open }}
+                                    onPress={fold.toggle}
+                                    onLongPress={onLongPress}
+                                    style={styles.foldButton}
+                                >
+                                    <Text style={[styles.foldText, isMe ? styles.foldTextMe : styles.foldTextOther]}>
+                                        {fold.open ? t('less', undefined, 'folds a long message again') : t('…more', undefined, 'shows the rest of a long message')}
+                                    </Text>
+                                </Pressable>
+                                <Text style={[styles.messageTime, timeStyle, styles.foldTime]}>
+                                    {timeWords}
+                                    {mark ? <ChatMark state={mark} /> : null}
+                                </Text>
+                            </View>
+                        </>
+                    ) : (
+                        <Text style={[styles.messageText, textStyle, attachment ? { marginTop: 6 } : null]} {...fold.measure}>
+                            {renderTextWithLinks(item.text, isMe ? styles.linkMe : styles.linkOther, onPressUrl, onLongPress)}
+                            {'  '}
+                            <Text style={[styles.messageTime, timeStyle]}>
+                                {timeWords}
+                            </Text>
+                            {mark ? <ChatMark state={mark} /> : null}
+                        </Text>
+                    )
+                ) : null}
+
+                {!removed && footer}
+
+                {total > 0 && (
+                    <View style={[
+                        styles.reactionBadgeContainer,
+                        isMe ? styles.reactionBadgeMe : styles.reactionBadgeOther,
+                        total === 1 ? { width: 28, paddingHorizontal: 0, justifyContent: 'center' } : {},
+                    ]}>
+                        <Text
+                            accessibilityLabel={reactionWords!}
+                            style={[
+                                styles.reactionBadgeText,
+                                total === 1 ? { fontSize: 14, lineHeight: 14, marginTop: 1.5, marginLeft: 3.5 } : { marginTop: -1 },
+                            ]}
+                        >
+                            {emojis.join(' ')} {total > 1 ? total : ''}
+                        </Text>
+                    </View>
+                )}
+                {highlighted && <View testID="bubble-highlight" pointerEvents="none" style={styles.messageHighlight} />}
+            </BubbleHold.Provider>
         </Pressable>
     );
 }

@@ -7480,7 +7480,7 @@
     "one": "Garantiti {amount} a {n} persona",
     "other": "Garantiti {amount} a {n} persone"
   },
-  "{below} of {people} below zero · written off {amount}": "{below} su {people} sotto zero · ripianati {amount}",
+  "{below} of {people} below zero · written off {amount}": "{below} su {people} sotto zero · cancellati {amount}",
   "Their credit line is frozen, so their budget can’t be raised.": "La sua linea di credito è bloccata, quindi il suo budget non può essere aumentato.",
   "Their account is paused, so their budget can’t be raised.": "Il suo account è in pausa, quindi il suo budget non può essere aumentato.",
   "At the most a voucher can hold.": "Al massimo consentito per un garante.",

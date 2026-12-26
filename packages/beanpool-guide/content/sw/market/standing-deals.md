@@ -47,7 +47,7 @@ Chapisho linaonyesha makubaliano, kwa hivyo hulazimiki kuyatafuta, kwenye progra
 
 - **Mlipaji anaona:** **🔁 Makubaliano ya kudumu tangu 9 Nov · maharagwe 50 kwa mwezi**, kisha **50 za mwezi huu zilienda kwa Rob tarehe 9 Nov · 50 zinazofuata zitaenda tarehe 9 Des**. Ukichagua idadi, inasema pia **Mwezi 3 kati ya 6**.
 - **Mtoa huduma anaona:** **Makubaliano ya kudumu ya Marty · maharagwe 50 kwa mwezi · yamelipwa kwa mwezi huu tarehe 9 Nov · yajayo tarehe 9 Des**.
-- Wote wawili wana **Sitisha…** na **Ujumbe**. Chini ya mstari huo, kwenye chapisho, kuna kiungo kimoja zaidi kisicho na makelele cha kupunguza kipindi: **Omba kulipa kidogo zaidi mwezi ujao…** kwa mlipaji, **Punguza mwezi ujao…** kwa mtoa huduma. Tazama "Wiki ya upungufu: kulipa kidogo kwa kipindi kimoja" hapa chini. Hakuna Toa, hakuna Ghairi na hakuna Zuia malipo.
+- Wote wawili wana **Sitisha…** na **Ujumbe**. Chini ya mstari huo, kwenye chapisho, kuna kiungo kimoja zaidi kisicho na makelele cha kupunguza kipindi: **Omba kulipa kiasi pungufu mwezi ujao…** kwa mlipaji, **Punguza mwezi ujao…** kwa mtoa huduma. Tazama "Wiki ya upungufu: kulipa kidogo kwa kipindi kimoja" hapa chini. Hakuna Toa, hakuna Ghairi na hakuna Zuia malipo.
 
 Makubaliano ya kudumu yanayoendelea vizuri kamwe hayaongezi kwenye nambari nyekundu ya **Makubaliano yako** wala kwenye hesabu ya kengele: hayamsubiri mtu yeyote.
 
@@ -130,8 +130,8 @@ Kipindi kilichopunguzwa **kinahesabika kimelipwa kikamilifu** kwenye programu. T
 
 **Mlipaji anaomba.**
 
-- Kwenye chapisho, gusa **Omba kulipa kidogo zaidi mwezi ujao…** (**…mwezi huu…** wakati makubaliano yana upungufu).
-- Dirisha, **Omba kulipa kidogo zaidi?**, linasema **Uhifadhi wa Gari · mwezi kuanzia 9 Des · maharagwe 50**, pamoja na machaguo yaleyale. Linasema **Rob lazima akubali. Hadi wakati huo hakuna kinachobadilika: maharagwe yote 50 yanaenda tarehe 9 Des ikiwa unayo.** (Wakati makubaliano yana upungufu: **…tunaendelea kujaribu kwa maharagwe yote 50 hadi 24 Des.**) Na: **Ikiwa Rob atakubali, mwezi huo unahesabika umelipwa kikamilifu hapa. Kingine chochote mnachokubaliana ni kati yenu; BeanPool haihifadhi rekodi yake.**
+- Kwenye chapisho, gusa **Omba kulipa kiasi pungufu mwezi ujao…** (**…mwezi huu…** wakati makubaliano yana upungufu).
+- Dirisha, **Omba kulipa kiasi pungufu?**, linasema **Uhifadhi wa Gari · mwezi kuanzia 9 Des · maharagwe 50**, pamoja na machaguo yaleyale. Linasema **Rob lazima akubali. Hadi wakati huo hakuna kinachobadilika: maharagwe yote 50 yanaenda tarehe 9 Des ikiwa unayo.** (Wakati makubaliano yana upungufu: **…tunaendelea kujaribu kwa maharagwe yote 50 hadi 24 Des.**) Na: **Ikiwa Rob atakubali, mwezi huo unahesabika umelipwa kikamilifu hapa. Kingine chochote mnachokubaliana ni kati yenu; BeanPool haihifadhi rekodi yake.**
 - Gusa **Muulize Rob**, au **Ghairi**. Kadi yako kisha inasema **Uliomba kulipa maharagwe 25 kwa mwezi kuanzia 9 Des · inasubiri Rob**, pamoja na **Ondoa ombi**.
 - Ombi moja tu linaweza kusubiri kwa wakati mmoja, na unaweza kuomba kuhusu kipindi kimoja si zaidi ya mara 3. Baada ya mara ya tatu, kiungo kinaondoka hadi kipindi kinachofuata.
 

@@ -2499,7 +2499,7 @@
   "You are at zero": "0에 있어요",
   "{closed} is closed for now. One more live Offer opens all of it.": "지금은 {closed}만큼 닫혀 있어요. 진행 중인 제공이 하나 더 있으면 전부 열려요.",
   "{closed} is closed for now. One more live Offer opens {next} of your {line}, and {n} live Offer opens all of it.|{closed} is closed for now. One more live Offer opens {next} of your {line}, and {n} live Offers open all of it.": {
-    "other": "지금은 {closed}만큼 닫혀 있어요. 진행 중인 제공이 하나 더 있으면 {line} 중 {next}만큼 열리고, {n}개 더 있으면 전부 열려요."
+    "other": "지금은 {closed}만큼 닫혀 있어요. 진행 중인 제공이 하나 더 있으면 {line} 중 {next}만큼 열리고, 진행 중인 제공이 {n}개면 전부 열려요."
   },
   "Your {line} credit line is asleep. Post one Offer and all of it opens.": "{line} 신용 한도가 잠들어 있어요. 제공을 하나 올리면 전부 열려요.",
   "Your {line} credit line is asleep. Post one Offer and {open} of it opens.": "{line} 신용 한도가 잠들어 있어요. 제공을 하나 올리면 {open}만큼 열려요.",

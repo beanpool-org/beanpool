@@ -3,7 +3,7 @@ slug: enterprises
 title: Projeler ve girişimler
 summary: Kendi fasulyeleri olan ortak girişimler: birini bulun, destekleyin veya kendiniz başlatın.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Nedirler
@@ -25,7 +25,7 @@ Bir girişimin bir üyeninkinin on katı olan kendi günlük limitleri vardır: 
 
 Bir girişimin sayfası onun vitrinidir. Her üye yukarıdan aşağıya şunları görür:
 
-- en üstte boydan boya afiş fotoğrafı (bir afiş fotoğrafı seçene kadar üst kısımda, dükkânınızın kategori renginin üzerinde soluk ve tekrarlanmış olarak resminiz görünür), ardından logosu, adı, kategorisi ve ne zamandan beri burada olduğu;
+- en üstte boydan boya afiş fotoğrafı (onu tutanlardan biri bir afiş fotoğrafı seçene kadar üst kısımda, kategori renginin üzerinde soluk ve tekrarlanmış olarak logosu görünür), ardından logosu, adı, kategorisi ve ne zamandan beri burada olduğu;
 - ne için olduğu;
 - onu kimlerin yürüttüğü (**Tutanlar**; bir projede **Yürüten**), her birinin güven seviyesi, yıldızları ve kaç takas yaptığıyla birlikte. Bu rozetler her kişinin ne yaptığını gösterir. Hiçbir şeye karar vermezler;
 - bir projenin hedefi ve taahhüt kutusu;

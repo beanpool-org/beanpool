@@ -19,7 +19,7 @@ Kwenye simu unapata haya ukiwa na programu iliyosasishwa; kwenye kivinjari cha w
 
 Kwenye simu unapata haya ukiwa na programu iliyosasishwa; kwenye kivinjari cha wavuti, seva ya jumuiya yako inaposasishwa.
 
-- **Wiki fupi.** Wiki au mwezi mmoja wa mkataba wa kudumu unaweza kugharimu kidogo, kuanzia Maharagwe 0 kwenda juu. Mtoaji hugusa **Punguza wiki ijayo…**, au mlipaji hugusa **Omba kulipa kidogo zaidi wiki ijayo…** na mtoaji husema ndiyo au hapana. Wiki iliyopunguzwa huhesabiwa kuwa imelipwa kikamilifu katika programu, na wiki inayofuata ni bei kamili tena. Tazama "Mikataba ya kudumu".
+- **Wiki fupi.** Wiki au mwezi mmoja wa mkataba wa kudumu unaweza kugharimu kidogo, kuanzia Maharagwe 0 kwenda juu. Mtoaji hugusa **Punguza wiki ijayo…**, au mlipaji hugusa **Omba kulipa kiasi pungufu wiki ijayo…** na mtoaji husema ndiyo au hapana. Wiki iliyopunguzwa huhesabiwa kuwa imelipwa kikamilifu katika programu, na wiki inayofuata ni bei kamili tena. Tazama "Mikataba ya kudumu".
 - **Bei kwa wiki.** "Mikataba ya kudumu" sasa inaeleza kile ambacho bei ya kila wiki inamtaka mtu anayelipa, na jinsi ya kuweka bei anayoweza kuimudu kwa muda mrefu.
 - **Bili pamoja na mwaliko.** Kwenye **Mialiko**, **Ongeza bili kwa ajili yao (si lazima)** hutuma bili pamoja na mwaliko, ili mtu huyo ailipe kwa Maharagwe mara atakapokuwa amejiunga. Bili hailipwi yenyewe kamwe: hakuna kinachochukuliwa chenyewe kamwe. Kuona na kulipa bili katika programu kunakuja hivi karibuni. Tazama "Ombi la malipo".
 

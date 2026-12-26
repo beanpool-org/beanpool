@@ -46,7 +46,7 @@ Basta uno solo di questi per renderla alta.
 - **Deve 900 su 1.000, quasi tutto, e non fa vendite da 60 giorni.** Lo leggono proprietari e amministratori. Quasi tutto significa 9 decimi o più.
 - **Un amministratore ha deciso una controversia a suo sfavore negli ultimi 12 mesi.** Lo leggono proprietari e amministratori.
 - **Meno della metà dei suoi scambi è stata completata.** Lo legge chiunque conceda credito. Conta quando ne sono terminati 4 o più, come su un profilo.
-- **Un credito per cui aveva garantito è stato ripianato.** Lo leggono proprietari e amministratori.
+- **Un credito per cui aveva garantito è stato cancellato.** Lo leggono proprietari e amministratori.
 
 ### Medio
 

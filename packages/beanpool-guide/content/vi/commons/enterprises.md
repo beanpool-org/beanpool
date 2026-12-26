@@ -3,7 +3,7 @@ slug: enterprises
 title: Dự án và sáng kiến chung
 summary: Các dự án chung có quỹ đậu riêng: tìm kiếm, ủng hộ hoặc khởi tạo một dự án.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Dự án và doanh nghiệp là gì
@@ -25,7 +25,7 @@ Nhấn **Chung**, sau đó nhấn **Nhóm**, và chọn **Dự án** hoặc **Do
 
 Trang của một doanh nghiệp là mặt tiền cửa hàng của nó. Mọi thành viên đều thấy, từ trên xuống:
 
-- ảnh bìa trải ngang phía trên (cho đến khi bạn chọn ảnh bìa, phần trên cùng hiển thị ảnh của bạn, được làm mờ và lặp lại, trên màu danh mục của cửa hàng), sau đó là logo, tên, danh mục và thời điểm nó có mặt ở đây;
+- ảnh bìa trải ngang phía trên (cho đến khi một người quản lý chọn ảnh bìa, phần trên cùng hiển thị logo, được làm mờ và lặp lại, trên màu danh mục), sau đó là logo, tên, danh mục và thời điểm nó có mặt ở đây;
 - mục đích của nó;
 - ai quản lý nó (**Được giữ bởi**; **Điều hành bởi** đối với dự án), mỗi người kèm cấp độ tin cậy, số sao và số giao dịch họ đã thực hiện. Các huy hiệu này cho thấy mỗi người đã làm được gì. Chúng không quyết định điều gì;
 - mục tiêu và hộp cam kết đóng góp của một dự án;
@@ -55,7 +55,7 @@ Nếu bạn quản lý một doanh nghiệp, hoặc giúp điều hành một d�
 - các yêu cầu tham gia, các thay đổi người quản lý đang chờ và, khi người quản lý chính không hoạt động, việc chọn người mới. Xem "Người quản lý".
 - **Mặt tiền cửa hàng của nó:** tên và mục đích, logo, ảnh bìa, **Giới thiệu**, danh mục và **Cách chúng ta giao dịch**. Danh mục là một trong các danh mục của Chợ, giống như các danh mục mà mọi tin đăng đều có. Bất kỳ người quản lý nào cũng có thể thay đổi logo (một ảnh hoặc một trong các hình có sẵn), ảnh bìa, **Giới thiệu**, danh mục và **Cách chúng ta giao dịch**. Chỉ người quản lý chính, người quản lý duy nhất hoặc quản trị viên cộng đồng mới có thể thay đổi tên và mục đích; các người quản lý khác thấy chúng kèm một dòng thông báo như vậy. Một quản trị viên cộng đồng không quản lý doanh nghiệp có thể thay đổi tên, mục đích, logo và **Giới thiệu**, nhưng không thể thay đổi ảnh bìa, danh mục hay **Cách chúng ta giao dịch**. Logo và ảnh bìa là hai ảnh khác nhau: logo là ảnh tròn (một ảnh hoặc một trong các hình có sẵn), còn ảnh bìa trải ngang phía trên trang. Dưới **Ảnh bìa**, nhấn **Chọn ảnh bìa** (**Đổi ảnh bìa** khi đã có ảnh), hoặc **Xóa ảnh bìa** để quay lại ảnh bìa mặc định. Với một ảnh, dù cho logo hay ảnh bìa, hãy di chuyển và phóng to ảnh cho đến khi phần bạn muốn nằm trong khung (một hình tròn cho logo, một dải có chiều rộng gấp ba lần chiều cao cho ảnh bìa, như trang hiển thị), rồi nhấn **Xong**. Thay đổi những gì bạn muốn, rồi nhấn **Lưu** một lần. Trong ứng dụng web, **Lưu** chỉ gửi những gì bạn đã thay đổi, và nếu cộng đồng từ chối, ứng dụng sẽ cho biết lý do.
 - **Nổi bật** (chỉ các người quản lý): chọn tối đa sáu Lời đề nghị để hiển thị trước trên trang. Một Lời đề nghị phải nằm trong cửa hàng của nó trước: **Đưa chúng vào cửa hàng của nó** sẽ đưa các Lời đề nghị đang mở vào. Nếu nó chưa có cửa hàng, **Mở cửa hàng của nó** sẽ mở một cửa hàng.
-- **Điều khiển vận hành:** **Đăng lời đề nghị** và **Đăng nhu cầu** đăng bài dưới tên doanh nghiệp (một Lời đề nghị mới bắt đầu với danh mục của cửa hàng, bạn có thể đổi trước khi đăng). Mọi Lời đề nghị và Nhu cầu mới đều cần ít nhất một ảnh (tối đa năm ảnh), giống như bài của chính bạn: nhấn nút ảnh, rồi chọn **Máy ảnh**, **Thư viện ảnh** (mở tại **Album**), hoặc **Duyệt tệp** (trên điện thoại), hoặc chọn một ảnh (trong ứng dụng web). **Đến Dự án chung** gửi một phần thặng dư vào Commons. Các lượt nhận làm Nhu cầu và các giao dịch của nó cũng ở đây, để phê duyệt và thanh toán. Trong ứng dụng web, **Đặt ghim bản đồ** sẽ đưa nó lên bản đồ.
+- **Điều khiển vận hành:** **Đăng lời đề nghị** và **Đăng nhu cầu** đăng bài dưới tên doanh nghiệp (một Lời đề nghị mới bắt đầu với danh mục của cửa hàng, bạn có thể đổi trước khi đăng). Mọi Lời đề nghị và Nhu cầu mới đều cần ít nhất một ảnh (tối đa năm ảnh), giống như bài của chính bạn: nhấn nút ảnh, rồi chọn **Máy ảnh**, **Thư viện ảnh** (mở tại **Album**), hoặc **Duyệt tệp** (trên điện thoại), hoặc chọn một ảnh (trong ứng dụng web). **Đến Commons** gửi một phần thặng dư vào Commons. Các lượt nhận làm Nhu cầu và các giao dịch của nó cũng ở đây, để phê duyệt và thanh toán. Trong ứng dụng web, **Đặt ghim bản đồ** sẽ đưa nó lên bản đồ.
 - **Thay đổi Lời đề nghị và Nhu cầu của nó:** bất kỳ người quản lý nào cũng có thể mở một Lời đề nghị hoặc Nhu cầu của nó và nhấn **Chỉnh sửa bài đăng**, giống như với bài của chính mình: thay đổi nội dung, danh mục, giá và ảnh, rồi nhấn **Lưu**. Các người quản lý cũng có thể tạm dừng và tiếp tục các Lời đề nghị của nó (**Tạm dừng bài chia sẻ** và **Kích hoạt lại bài chia sẻ**). Một Lời đề nghị đang tạm dừng nằm dưới mục **Tạm dừng** trên trang của nó, chỉ các người quản lý mới thấy: nhấn vào để mở, rồi nhấn **Kích hoạt lại bài chia sẻ**. Nó vẫn thuộc về doanh nghiệp. Xem "Đăng Lời đề nghị hoặc Nhu cầu".
 - **Quyết định:** các cuộc bỏ phiếu của người quản lý.
 - Bãi nhiệm một người quản lý, và từ nhiệm.

@@ -2345,8 +2345,8 @@
   "{name} · {left} left ›": "{name} · {left} rimasti ›",
   "{who} · waiting to join · budget {level} ›": "{who} · in attesa di unirsi · budget {level} ›",
   "Vouched {amount} to {n} person · {recent} in the last 30 days · {belowZero} below zero · written off {writtenOff}|Vouched {amount} to {n} people · {recent} in the last 30 days · {belowZero} below zero · written off {writtenOff}": {
-    "one": "Garantiti {amount} a {n} persona · {recent} negli ultimi 30 giorni · {belowZero} sotto zero · {writtenOff} stornati",
-    "other": "Garantiti {amount} a {n} persone · {recent} negli ultimi 30 giorni · {belowZero} sotto zero · {writtenOff} stornati"
+    "one": "Garantiti {amount} a {n} persona · {recent} negli ultimi 30 giorni · {belowZero} sotto zero · {writtenOff} cancellati",
+    "other": "Garantiti {amount} a {n} persone · {recent} negli ultimi 30 giorni · {belowZero} sotto zero · {writtenOff} cancellati"
   },
   "Add to the names list": "Aggiungi all’elenco dei nomi",
   "Make a voucher": "Nomina un garante",
@@ -3250,7 +3250,7 @@
   "They owe {owed} of {line}, almost all of it, and have made no sale for {days}.": "Deve {owed} su {line}, quasi tutto, e non fa vendite da {days}.",
   "An admin decided a dispute against them in the last 12 months.": "Un amministratore ha deciso una controversia a suo sfavore negli ultimi 12 mesi.",
   "Fewer than half of their trades were completed.": "Meno della metà dei suoi scambi è stata completata.",
-  "Credit they stood behind was written off.": "Un credito per cui aveva garantito è stato ripianato.",
+  "Credit they stood behind was written off.": "Un credito per cui aveva garantito è stato cancellato.",
   "They owe {owed} of {line}: more than half.": "Deve {owed} su {line}: più della metà.",
   "They owe {owed} of {line}: more than {pct}%.": "Deve {owed} su {line}: più del {pct}%.",
   "Below zero ({owed}) with no sale for {days}.": "Sotto zero ({owed}) senza vendite da {days}.",

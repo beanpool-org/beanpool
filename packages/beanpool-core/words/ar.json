@@ -303,7 +303,7 @@
   "A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.": "المحادثة الفردية مشفرة تمامًا من طرف إلى طرف، فلا يمكن لخادم المجتمع قراءتها. محادثات المجموعات والفعاليات والمبادرات ليست مشفرة.",
   "When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "عند الاتفاق على صفقة، تُحجز فاصوليا المشتري حتى يكتمل العمل ويتم تأكيده. إذا تعثرت صفقة، يمكن للمسؤول التدخل.",
   "You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.": "يمكنك النزول عن الصفر: يبدأ رصيدك الائتماني بأول صفقة مكتملة وينمو مع تداولك مع المزيد من الأشخاص. النزول عن الصفر لا يكلفك شيئًا.",
-  "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "المستويات هي شارات للثقة التي تبنيها بالتداول: قادم جديد، مقيم، وكيل، رائد. المستوى هو تقدير وليس إذنًا: يمكن لكل عضو النشر والتداول والتصويت.",
+  "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "المستويات هي شارات للثقة التي تبنيها بالتداول: قادم جديد، مقيم، وكيل، حكيم. المستوى هو تقدير وليس إذنًا: يمكن لكل عضو النشر والتداول والتصويت.",
   "Neighbours trade in a local community, with its own Beans. Find one near you on Home and ask to join: any member there can let you in.": "يتداول الجيران في مجتمع محلي، بفاصوليائهم الخاصة. اعثر على مجتمع قريب منك في الرئيسية واطلب الانضمام: يمكن لأي عضو هناك قبولك.",
   "Know someone who'd fit in? Invite them from Chat, People, Invites: an invite works once and lasts 30 days.": "هل تعرف شخصًا مناسبًا؟ ادعه من المحادثة، الأعضاء، الدعوات: الدعوة تعمل مرة واحدة وصالحة لمدة 30 يومًا.",
   "Groups are for a street, a choir, a garden crew, a guild. Find them in Chat under Groups, or start one.": "المجموعات مخصصة لشارع، فرقة، فريق حديقة، نقابة. ابحث عنها في المحادثة تحت المجموعات، أو أنشئ واحدة.",
@@ -3870,8 +3870,8 @@
   "An admin froze their credit line.": "جمّد مشرف خطهم الائتماني.",
   "They owe {owed}, {over} more than their credit line allows.": "يدينون بـ {owed}، أي أكثر بـ {over} مما يسمح به خطهم الائتماني.",
   "Spending paused: they owe {owed}, more than the {usable} their Offers unlock.": "الإنفاق متوقف مؤقتًا: يدينون بـ {owed}، وهو أكثر من {usable} التي تفتحها عروضهم.",
-  "Their trades look like a ring: the same Beans going round a small group.": "تبدول تداولاتهم كحلقة مغلقة: نفس الفاصوليا تدور داخل مجموعة صغيرة.",
-  "They owe {owed} of {line}, almost all of it, and have made no sale for {days}.": "يدينون بـ {owed} من {line}، أي معظمه تقريبًا، ولم يُجروا أي عملية بيع منذ {days}.",
+  "Their trades look like a ring: the same Beans going round a small group.": "تبدو تداولاتهم كحلقة مغلقة: نفس الفاصوليا تدور داخل مجموعة صغيرة.",
+  "They owe {owed} of {line}, almost all of it, and have made no sale for {days}.": "يدينون بـ {owed} من {line}، أي كله تقريبًا، ولم يُجروا أي عملية بيع منذ {days}.",
   "An admin decided a dispute against them in the last 12 months.": "حسم مشرف نزاعًا ضدهم خلال الـ 12 شهرًا الماضية.",
   "Fewer than half of their trades were completed.": "اكتمل أقل من نصف صفقاتهم.",
   "Credit they stood behind was written off.": "شُطب ائتمان كانوا قد زكّوه.",
@@ -3889,7 +3889,7 @@
     "other": "أُلغيت {n} صفقة."
   },
   "Confirmed as known by an admin.": "تم تأكيده كشخص معروف من قِبل مشرف.",
-  "{n} completed trades with {k} different people outside their own circle.": "{n} صفقة مكتملة مع {k} أشخاص مختلفين خارج دائرتهم.",
+  "{n} completed trades with {k} different people outside their own circle.": "{n} من الصفقات المكتملة مع {k} من الأشخاص المختلفين خارج دائرتهم.",
   "New here: no completed trade yet.": "جديد هنا: لا توجد صفقة مكتملة بعد.",
   "{n} completed trade so far.|{n} completed trades so far.": {
     "zero": "{n} صفقة مكتملة حتى الآن.",

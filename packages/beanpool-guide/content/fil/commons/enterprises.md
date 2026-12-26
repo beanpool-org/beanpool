@@ -3,7 +3,7 @@ slug: enterprises
 title: Mga proyekto at negosyo
 summary: Pinagsasaluhang negosyo na may sariling munggo: maghanap ng isa, sumuporta sa isa, o magsimula ng isa.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Kung ano ang mga ito
@@ -25,7 +25,7 @@ I-tap ang **Komun**, pagkatapos ay **Mga Grupo**, at pumili ng **Mga Proyekto** 
 
 Ang pahina ng isang negosyo ay ang harapan ng tindahan nito. Nakikita ng bawat miyembro, mula sa itaas:
 
-- ang larawan ng banner nito sa itaas (hangga't hindi ka pa pumipili ng larawan ng banner, ipinapakita sa itaas ang iyong larawan, malabo at paulit-ulit, sa kulay ng kategorya ng iyong tindahan), pagkatapos ay ang logo nito, ang pangalan nito, ang kategorya nito at kung kailan pa ito narito;
+- ang larawan ng banner nito sa itaas (hangga't wala pang isa sa mga tagapangalaga nito ang pumipili ng larawan ng banner, ipinapakita sa itaas ang logo nito, malabo at paulit-ulit, sa kulay ng kategorya nito), pagkatapos ay ang logo nito, ang pangalan nito, ang kategorya nito at kung kailan pa ito narito;
 - kung para saan ito;
 - kung sino ang nangangalaga nito (**Pinangangalagaan ng**; **Pinapatakbo ng** sa isang proyekto), bawat isa ay may antas ng tiwala, mga bituin at kung ilang kalakalan na ang nagawa nila. Ipinapakita ng mga badge na ito kung ano ang nagawa ng bawat tao. Wala silang pinagpapasyahan;
 - ang layunin ng isang proyekto at ang kahon ng pangako nito;

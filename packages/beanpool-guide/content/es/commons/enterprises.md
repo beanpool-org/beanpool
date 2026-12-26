@@ -3,7 +3,7 @@ slug: enterprises
 title: Proyectos y emprendimientos
 summary: Iniciativas compartidas con frijoles propios: encuentra una, apóyala o inicia la tuya.
 related: keepers, commons-fund, proposing-a-decision, rules, beans-and-the-global-community
-source-hash: 04cffebbc8589131
+source-hash: ca043d6a7ffc5247
 ---
 
 ## Qué son
@@ -25,7 +25,7 @@ Toca **Bienes comunes**, luego **Grupos**, y elige **Proyectos** o **Emprendimie
 
 La página de un emprendimiento es su vitrina. Todos los miembros ven, de arriba abajo:
 
-- su foto de portada a lo ancho de la parte superior (hasta que elijas una foto de portada, la parte superior muestra tu imagen, atenuada y repetida, sobre el color de la categoría de tu tienda), luego su logotipo, su nombre, su categoría y desde cuándo está aquí;
+- su foto de portada a lo ancho de la parte superior (hasta que una persona a cargo elija una foto de portada, la parte superior muestra el logo, atenuado y repetido, sobre el color de la categoría), luego su logotipo, su nombre, su categoría y desde cuándo está aquí;
 - para qué es;
 - quién lo custodia (**Custodiado por**; **A cargo de** en un proyecto), cada persona con su nivel de confianza, sus estrellas y cuántos intercambios ha hecho. Estas insignias muestran lo que ha hecho cada persona. No deciden nada;
 - la meta de un proyecto y su cuadro de aportes;

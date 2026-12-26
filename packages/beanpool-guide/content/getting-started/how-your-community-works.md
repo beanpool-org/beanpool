@@ -8,7 +8,7 @@ related: home, joining, rules, messages, what-the-admins-can-see, credit-risk
 
 ## How this community works
 
-Every BeanPool community chooses its own rules and settings. You can check your community's rules at any time on Home, on the bottom card under the figures, by tapping **How it works**, or in **Settings → How this community works**.
+Every BeanPool community chooses its own rules and settings. You can check your community's rules at any time on Home, on the bottom card under the figures, by tapping **How this community works**, or in **Settings → How this community works**.
 
 Here is what each rule means.
 
@@ -28,9 +28,9 @@ When a **Private preview** is active, the community is getting ready. Only peopl
 
 In a community with Beans this page says: "People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded." Nothing to tick. See "What the admins can see" for what they see and "Credit risk: what it reads".
 
-## Confirmed members and the known floor
+## Confirmed members' credit line
 
-In communities where Beans and member confirmation are active, **confirmed members** can owe up to an agreed amount of Beans — the known floor — while keeping an offer listed. This gives members the confidence to start trading from day one. The page then says what the admins keep an eye on: "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days", in your community's own numbers.
+In communities where Beans and member confirmation are active, **confirmed members** get a credit line of an agreed number of Beans while keeping an offer listed. This gives members the confidence to start trading from day one. The page then says what the admins keep an eye on: "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days", in your community's own numbers.
 
 ## Messages
 

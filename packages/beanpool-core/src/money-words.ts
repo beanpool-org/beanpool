@@ -421,7 +421,7 @@ export function ledgerDealRowName(row: LedgerDealRow): LedgerRowName {
 /**
  * The notes the node itself writes on the rows of a hold's account (`escrow_<id>`): a Market deal's (engine/escrow.ts) and a
  * project pledge's (db.ts). They are how a row is told apart when the app holds no deal for it: the account's id says
- * nothing, a deal's and a project's being the same shape. apps/server/src/test-ledger-row-notes.ts pins each to the server.
+ * nothing, a deal's and a project's being the same shape. __tests__/ledger-row-names.test.ts pins each to the server.
  */
 const DEAL_NOTE = /^(?:Escrow (?:hold|payout|refund) |Adjust escrow |Refund unearned escrow |Dispute arbitrated by )/;
 const PLEDGE_DEFAULT_NOTES: ReadonlySet<string> = new Set(['Project Pledge', 'Enterprise Pledge']);

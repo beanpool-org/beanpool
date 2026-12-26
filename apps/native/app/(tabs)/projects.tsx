@@ -541,7 +541,7 @@ export default function ProjectsScreen() {
                         {/* Commons → Tools (DESIGN-tool-template-fable.md §1.5): above the pool and the Decide · Groups pills. */}
                         {toolsHere ? (
                             <View style={styles.toolsCard}>
-                                <ToolRow icon="🧰" title={t('Tools')} state={t('Things you can do on your own')} onPress={() => router.push('/tools')} testID="commons-tools-row" />
+                                <ToolRow icon="🛠️" title={t('Tools')} state={t('Things you can do on your own')} onPress={() => router.push('/tools')} testID="commons-tools-row" />
                             </View>
                         ) : null}
 

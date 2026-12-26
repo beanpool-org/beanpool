@@ -182,7 +182,7 @@ export function ArchetypeQuizModal({
                         {step === 'intro'
                             ? t('How you like to work')
                             : step === 'quiz'
-                            ? (mode === 'quick' ? t('⚡ Quick Spark') : t('🧭 Deep Resonance'))
+                            ? (mode === 'quick' ? t('⚡ Quick Spark') : t('🎯 Deep Resonance'))
                             : t('✨ Your Working Style')}
                     </Text>
 
@@ -296,7 +296,7 @@ export function ArchetypeQuizModal({
                                         { backgroundColor: colors.brand.tint },
                                     ]}
                                 >
-                                    <Text style={{ fontSize: 22 }}>🧭</Text>
+                                    <Text style={{ fontSize: 22 }}>🎯</Text>
                                 </View>
                                 <View style={{ flex: 1, marginLeft: 12 }}>
                                     <View style={styles.modeTitleRow}>
@@ -648,7 +648,7 @@ export function ArchetypeQuizModal({
                                             { color: colors.brand.primary },
                                         ]}
                                     >
-                                        {t('🧭 Deepen with 27 Questions (~3 min)')}
+                                        {t('🎯 Deepen with 27 Questions (~3 min)')}
                                     </Text>
                                 </Pressable>
                             )}

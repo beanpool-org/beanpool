@@ -20,6 +20,7 @@ import { useTheme } from '../app/ThemeContext';
 import { withJitter } from '../utils/jitter';
 import { signedGet } from '../utils/db';
 import { t, tn, activityTarget, formatHundredths, isHundredths } from '@beanpool/core';
+import { beansSign } from '../utils/glyphs-here';
 import { Sentence } from './Sentence';
 
 export interface ActivityFeedItem {
@@ -230,7 +231,7 @@ export function ActivityWaterfall({ onCreatePostPress, onOpenPost, onOpenProfile
                                 <Text style={[styles.itemText, { color: colors.text.body }]}>
                                     <Sentence text={t('{actor} traded with {target}')} parts={{ actor, target }} />
                                     {amount_c !== null ? (
-                                        <Text style={{ fontWeight: 'bold', color: colors.brand.primary }}> (🫘 {formatHundredths(amount_c)})</Text>
+                                        <Text style={{ fontWeight: 'bold', color: colors.brand.primary }}> ({beansSign()} {formatHundredths(amount_c)})</Text>
                                     ) : null}
                                 </Text>
                             );

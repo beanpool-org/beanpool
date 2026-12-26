@@ -100,7 +100,7 @@ export function ThingScreen({ host, params }: ThingsScreenProps) {
     if (!thing) {
         return (
             <div data-testid="thing-screen" className="min-w-0">
-                <ToolEmpty icon="🧰" title={t('This thing is no longer in your Tool shed.')} testId="thing-missing" />
+                <ToolEmpty icon="🛠️" title={t('This thing is no longer in your Tool shed.')} testId="thing-missing" />
             </div>
         );
     }

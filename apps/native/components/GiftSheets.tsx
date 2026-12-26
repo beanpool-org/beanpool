@@ -17,7 +17,7 @@
  * is asked here.
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import { Image, Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { router } from 'expo-router';
 import {
@@ -77,7 +77,7 @@ export function GiftFace({ giver, size, colors }: { giver: GiftGiver | null; siz
     }
     return (
         <View {...hidden} style={[giftStyles.faceBox, giftStyles.bean, { width: size, height: size, borderRadius: size / 2, backgroundColor: colors.card.orange.tint }]} testID="gift-face-community">
-            <Text style={{ fontSize: Math.round(size * 0.5) }}>🫘</Text>
+            <Image source={require('../assets/images/bean.png')} style={{ width: Math.round(size * 0.6), height: Math.round(size * 0.6), resizeMode: 'contain' }} />
         </View>
     );
 }

@@ -21,6 +21,7 @@ import {
 } from '../utils/enterprise-season';
 import { approvedApplicantText } from '../utils/keeper-governance';
 import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered } from '@beanpool/core';
+import { beansSign } from '../utils/glyphs-here';
 import { handOverSend } from '../utils/send-handoff';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';
@@ -1068,11 +1069,11 @@ export default function TreasuryDetailScreen() {
                             {/* Balance */}
                             <View style={styles.balanceCard}>
                                 <Text style={styles.balanceLabel}>{inCapitalsOf(t('Balance'))}</Text>
-                                <Text style={[styles.balanceValue, balance < 0 ? styles.balanceNeg : styles.balancePos]}>{formatHundredths(balance)} 🫘</Text>
+                                <Text style={[styles.balanceValue, balance < 0 ? styles.balanceNeg : styles.balancePos]}>{formatHundredths(balance)} {beansSign()}</Text>
                                 <View style={styles.balanceMetaRow}>
                                     <View style={styles.metaBox}>
                                         <Text style={styles.metaLabel}>{inCapitalsOf(t('Credit line'))}</Text>
-                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{formatHundredths(isHundredths(detail.creditLine_c) ? detail.creditLine_c : 0)} 🫘</Text>
+                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{formatHundredths(isHundredths(detail.creditLine_c) ? detail.creditLine_c : 0)} {beansSign()}</Text>
                                     </View>
                                     <View style={styles.metaBox}>
                                         <Text style={styles.metaLabel}>{inCapitalsOf(t('Live offers'))}</Text>
@@ -1082,11 +1083,11 @@ export default function TreasuryDetailScreen() {
                                 <View style={styles.balanceMetaRow}>
                                     <View style={styles.metaBox}>
                                         <Text style={styles.metaLabel}>{inCapitalsOf(t('Earned surplus'))}</Text>
-                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{formatHundredths(isHundredths(detail.earnedSurplus_c) ? detail.earnedSurplus_c : 0)} 🫘</Text>
+                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{formatHundredths(isHundredths(detail.earnedSurplus_c) ? detail.earnedSurplus_c : 0)} {beansSign()}</Text>
                                     </View>
                                     <View style={styles.metaBox}>
                                         <Text style={styles.metaLabel}>{inCapitalsOf(t('Capital ceiling'))}</Text>
-                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{detail.workingCapitalCeiling_c != null ? `${formatHundredths(detail.workingCapitalCeiling_c)} 🫘` : t('Uncapped')}</Text>
+                                        <Text style={styles.metaValue} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6}>{detail.workingCapitalCeiling_c != null ? `${formatHundredths(detail.workingCapitalCeiling_c)} ${beansSign()}` : t('Uncapped')}</Text>
                                     </View>
                                 </View>
                                 {balance < 0 && (
@@ -1112,7 +1113,7 @@ export default function TreasuryDetailScreen() {
                                                 {inCapitalsOf(t('Pending Wage Claims ({n})', { n: pendingClaims.length }))}
                                             </Text>
                                             <Text style={{ flexShrink: 0, fontSize: 13, fontWeight: '800', color: colors.feedback.warning.fg }}>
-                                                {formatHundredths(pendingClaimsTotal)} 🫘
+                                                {formatHundredths(pendingClaimsTotal)} {beansSign()}
                                             </Text>
                                         </View>
                                         <Text style={{ fontSize: 11, color: colors.text.secondary, marginTop: 4, lineHeight: 15 }}>
@@ -1252,13 +1253,13 @@ export default function TreasuryDetailScreen() {
                                                 <Text style={styles.ledgerFooterText}>
                                                     <Sentence
                                                         text={t('Starting balance: {amount}')}
-                                                        parts={{ amount: <Text style={{ fontWeight: '800', color: colors.text.body }}>{formatHundredths(ledger.summary.startingBalance)} 🫘</Text> }}
+                                                        parts={{ amount: <Text style={{ fontWeight: '800', color: colors.text.body }}>{formatHundredths(ledger.summary.startingBalance)} {beansSign()}</Text> }}
                                                     />
                                                 </Text>
                                                 <Text style={styles.ledgerFooterText}>
                                                     <Sentence
                                                         text={t('Ending balance: {amount}')}
-                                                        parts={{ amount: <Text style={{ fontWeight: '800', color: colors.text.body }}>{formatHundredths(ledger.summary.endingBalance)} 🫘</Text> }}
+                                                        parts={{ amount: <Text style={{ fontWeight: '800', color: colors.text.body }}>{formatHundredths(ledger.summary.endingBalance)} {beansSign()}</Text> }}
                                                     />
                                                 </Text>
                                             </View>
@@ -1283,7 +1284,7 @@ export default function TreasuryDetailScreen() {
                                 </View>
                                 <Text style={[styles.flowAmount, { color: f.incoming ? colors.brand.primary : colors.feedback.warning.fg }]}>
                                     {/* The line's amount_c, whole hundredths (routes/treasury.ts flow). */}
-                                    {f.incoming ? '+' : '−'}{formatHundredths(isHundredths(f.amount_c) ? Math.abs(f.amount_c) : null)} 🫘
+                                    {f.incoming ? '+' : '−'}{formatHundredths(isHundredths(f.amount_c) ? Math.abs(f.amount_c) : null)} {beansSign()}
                                 </Text>
                             </View>
                         ))}

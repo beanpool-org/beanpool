@@ -261,7 +261,7 @@ export default function YourShopScreen() {
                         ) : null}
 
                         <ToolSection testID="shop-as-members">
-                            <ToolRow icon="🪟" title={t('See it as members do')} state={t('Your shopfront, as members here see it')}
+                            <ToolRow icon="👀" title={t('See it as members do')} state={t('Your shopfront, as members here see it')}
                                 onPress={() => router.push({ pathname: '/shop/[id]', params: { id: shop.id } })} testID="shop-see-front" />
                         </ToolSection>
 
@@ -331,7 +331,7 @@ export default function YourShopScreen() {
                         </ToolSection>
 
                         <ToolSection title={t('Tools')}>
-                            <ToolRow icon="🧰" title={t('Tools')} state={t('Things you can do on your own')} onPress={() => router.push('/tools')} testID="shop-tools" />
+                            <ToolRow icon="🛠️" title={t('Tools')} state={t('Things you can do on your own')} onPress={() => router.push('/tools')} testID="shop-tools" />
                         </ToolSection>
 
                         <ToolSection testID="shop-ends">

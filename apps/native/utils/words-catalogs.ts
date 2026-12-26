@@ -11,6 +11,10 @@
  */
 
 import type { Catalog, UiLang } from '@beanpool/core';
+import { drawWordsThisPhoneCan } from './glyphs-here';
+
+// The language provider imports this file before any screen draws, so an old phone's words are right from the first one.
+drawWordsThisPhoneCan();
 
 let testCatalogsOverride: ((lang: UiLang) => Catalog[] | undefined) | null = null;
 

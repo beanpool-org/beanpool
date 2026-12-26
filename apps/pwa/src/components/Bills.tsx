@@ -133,7 +133,7 @@ export function BillsPanel({ me, openBillId, onBillOpened, onMessage, onOpenPost
                         className={`text-left w-full min-h-[48px] rounded-2xl p-4 border break-words text-sm font-bold text-nature-900 dark:text-white ${row!.accent
                             ? 'bg-amber-50 dark:bg-amber-950/30 border-amber-300 dark:border-amber-700'
                             : 'bg-white dark:bg-nature-900 border-nature-200 dark:border-nature-700'}`}>
-                        🧾 {row!.label}
+                        📃 {row!.label}
                     </button>
                 )))}
             {side === 'sent' && bills && (sent.length === 0

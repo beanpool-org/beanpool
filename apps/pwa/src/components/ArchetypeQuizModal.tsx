@@ -159,7 +159,7 @@ export function ArchetypeQuizModal({
                         {step === 'intro'
                             ? t('How you like to work')
                             : step === 'quiz'
-                            ? (mode === 'quick' ? t('⚡ Quick Spark') : t('🧭 Deep Resonance'))
+                            ? (mode === 'quick' ? t('⚡ Quick Spark') : t('🎯 Deep Resonance'))
                             : t('✨ Your Working Style')}
                     </h3>
 
@@ -234,7 +234,7 @@ export function ArchetypeQuizModal({
                             >
                                 <div className="flex items-start gap-3.5">
                                     <div className="w-11 h-11 rounded-xl bg-emerald-100 dark:bg-emerald-950/60 border border-emerald-300 dark:border-emerald-700 flex items-center justify-center text-2xl shrink-0" aria-hidden="true">
-                                        🧭
+                                        🎯
                                     </div>
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
@@ -433,7 +433,7 @@ export function ArchetypeQuizModal({
                                         }}
                                         className="w-full py-3 px-4 rounded-xl font-bold bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 text-emerald-600 dark:text-emerald-400 transition-all cursor-pointer text-xs sm:text-sm border border-emerald-300 dark:border-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                                     >
-                                        {t('🧭 Deepen with 27 Questions (~3 min)')}
+                                        {t('🎯 Deepen with 27 Questions (~3 min)')}
                                     </button>
                                 )}
                             </div>

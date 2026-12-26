@@ -14,6 +14,7 @@ import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext'
 import { palette } from '../constants/colors';
 import { enterpriseCardStatus } from '../utils/enterprise-card';
 import { deadlineDaysRemaining, formatHundredths, inCapitalsOf, isHundredths, t, tn } from '@beanpool/core';
+import { beansSign } from '../utils/glyphs-here';
 import { Sentence } from './Sentence';
 
 /** The Commons cards' styles, the enterprise card's and (in projects.tsx) the group card's, which shares most of them. */
@@ -167,7 +168,7 @@ export function EnterpriseCard({ item, sample = false }: { item: TreasurySummary
                         )}
                     </View>
                     <Text style={[styles.balanceText, balance_c !== null && balance_c < 0 ? styles.balanceNeg : styles.balancePos]}>
-                        {formatHundredths(balance_c)} 🫘
+                        {formatHundredths(balance_c)} {beansSign()}
                     </Text>
                 </View>
 

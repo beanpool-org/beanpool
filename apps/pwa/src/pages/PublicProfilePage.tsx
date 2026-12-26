@@ -865,7 +865,7 @@ export function PublicProfilePage({ identity, pubkey, onBack, onMessage, onNavig
                                             }}
                                             className="flex-1 py-2.5 px-3 rounded-xl text-xs font-bold bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-none cursor-pointer transition-colors min-w-0 shadow-sm break-words"
                                         >
-                                            {t('🧭 More accurate')}
+                                            {t('🎯 More accurate')}
                                         </button>
                                     )}
                                     <button

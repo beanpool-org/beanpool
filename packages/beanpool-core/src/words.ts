@@ -481,6 +481,13 @@ export function placeholdersOf(sentence: string): string[] {
 export type TFunction = <S extends string>(source: S & Sentence<S>, values?: WordValues, context?: string) => string;
 export type TnFunction = <A extends string, B extends string>(n: number, one: A & Sentence<A>, other: B & Sentence<B>, values?: WordValues) => string;
 
+/**
+ * A device's last word on a sentence before its values go in: the phone writes out a picture its font cannot draw
+ * (apps/native/utils/glyphs-here.ts). It is given the sentence in the reader's language, the English it came from and the
+ * same language's word for another short sentence. Values (a member's name, a title) are never its to change.
+ */
+export type SentenceAdapter = (sentence: string, english: string, word: (source: string) => string) => string;
+
 /** Everything that writes words, bound to ONE language: what a server uses to render for a recipient. */
 export interface Words {
     readonly lang: UiLang;
@@ -522,7 +529,7 @@ export function areCatalogsMachineDraft(catalogs: readonly Catalog[]): boolean {
  * English). Holds no global state, so two requests rendering for two recipients never see each other's language.
  * A tag that is not one of LANGS (or xx) gives English, never a throw.
  */
-export function wordsFor(requested: UiLang, catalogs: readonly Catalog[] = []): Words {
+export function wordsFor(requested: UiLang, catalogs: readonly Catalog[] = [], adapt?: SentenceAdapter): Words {
     const lang = usableLang(requested);
     const table = new Map<string, string | PluralForms>();
     const machineDraft = lang !== 'en' && lang !== PSEUDO_LANG && areCatalogsMachineDraft(catalogs);
@@ -535,7 +542,13 @@ export function wordsFor(requested: UiLang, catalogs: readonly Catalog[] = []): 
             }
         }
     }
-    const interpolate = (sentence: string, values?: WordValues): string => {
+    const lookUp = (source: string): string => {
+        if (lang === PSEUDO_LANG) return pseudoLocalise(source);
+        const hit = table.get(source);
+        return typeof hit === 'string' ? hit : source;
+    };
+    const interpolate = (written: string, english: string, values?: WordValues): string => {
+        const sentence = adapt ? adapt(written, english, lookUp) : written;
         if (!values) return sentence;
         return sentence.replace(/\{([A-Za-z0-9_]+)\}/g, (whole, name: string) => {
             if (!Object.prototype.hasOwnProperty.call(values, name)) return whole;
@@ -546,20 +559,20 @@ export function wordsFor(requested: UiLang, catalogs: readonly Catalog[] = []): 
     const t: TFunction = (source, values, context) => {
         const key = wordKey(source, context);
         const english = key.split(CONTEXT_SEPARATOR)[0];
-        if (lang === PSEUDO_LANG) return interpolate(pseudoLocalise(english), values);
+        if (lang === PSEUDO_LANG) return interpolate(pseudoLocalise(english), english, values);
         const hit = lang === 'en' ? undefined : table.get(key);
-        return interpolate(typeof hit === 'string' ? hit : english, values);
+        return interpolate(typeof hit === 'string' ? hit : english, english, values);
     };
     const tn: TnFunction = (n, one, other, values) => {
         const all: WordValues = { n, ...values };
         const englishPick: string = pluralCategory('en', n) === 'one' ? one : other;
-        if (lang === PSEUDO_LANG) return interpolate(pseudoLocalise(englishPick), all);
+        if (lang === PSEUDO_LANG) return interpolate(pseudoLocalise(englishPick), englishPick, all);
         const hit = lang === 'en' ? undefined : table.get(pluralKey(one, other));
         if (hit && typeof hit === 'object') {
             const chosen = hit[pluralCategory(lang, n)] ?? hit.other;
-            if (typeof chosen === 'string' && chosen.length > 0) return interpolate(chosen, all);
+            if (typeof chosen === 'string' && chosen.length > 0) return interpolate(chosen, englishPick, all);
         }
-        return interpolate(englishPick, all);
+        return interpolate(englishPick, englishPick, all);
     };
     return Object.freeze({
         lang,
@@ -575,13 +588,22 @@ export function wordsFor(requested: UiLang, catalogs: readonly Catalog[] = []): 
 // ── The device's language (the apps' one global; a server never sets it) ─────────────────────────────────────
 
 let active: Words = wordsFor('en');
+let activeCatalogs: readonly Catalog[] = [];
+let deviceAdapter: SentenceAdapter | undefined;
+
+/** Set (or take away) the device's last word on every sentence `t` and `tn` write. A server never calls this. */
+export function setSentenceAdapter(adapt: SentenceAdapter | undefined): void {
+    deviceAdapter = adapt;
+    active = wordsFor(active.lang, activeCatalogs, deviceAdapter);
+}
 
 /**
  * Switch the device's language: the app passes its own catalogs and core's for that language. Live: the next `t()`
  * reads the new table; the app's provider re-renders. A server never calls this: it uses `wordsFor(lang)` per request.
  */
 export function setLanguage(lang: UiLang, catalogs: readonly Catalog[] = []): void {
-    active = wordsFor(lang, catalogs);
+    activeCatalogs = catalogs;
+    active = wordsFor(lang, catalogs, deviceAdapter);
 }
 
 export function currentLanguage(): UiLang {

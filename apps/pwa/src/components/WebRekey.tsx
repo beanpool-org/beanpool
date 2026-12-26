@@ -215,7 +215,7 @@ export function WebRekey({ initialCode, onBound, onBack, deps = defaultDeps }: P
     }
     return (
         <div data-testid="web-rekey-form">
-            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.35rem' }}>{t('🪪 An admin gave me a re-key code')}</h3>
+            <h3 style={{ fontSize: '1.05rem', fontWeight: 700, marginBottom: '0.35rem' }}>{t('🎫 An admin gave me a re-key code')}</h3>
             <p style={{ color: 'var(--text-muted)', fontSize: '0.85rem', lineHeight: 1.5 }}>
                 {t('Lost your phone and your 12 words? An admin of this community checked it’s you and made a code. This device takes over your account: your Beans, your name and your history.')}
             </p>

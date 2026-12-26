@@ -130,7 +130,7 @@ export const billLines = {
     withdraw: () => t('Withdraw'),
 
     // Receiving and paying (§4.3)
-    billFrom: (name: string) => t('🧾 Bill from {name}', { name }),
+    billFrom: (name: string) => t('📃 Bill from {name}', { name }),
     amountBeans: (amount_c: Hundredths) => t('{n} Beans', { n: n2(amount_c) }),
     aboutListing: (title: string) => t('About: {title} ›', { title }),
     sentWaits: (sentOn: string, until: string) => t('Sent {date} · waits until {until}', { date: sentOn, until }),
@@ -157,7 +157,7 @@ export const billLines = {
         t('You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}.', { n: n2(amount_c), date: until }),
 
     // Bell, notices and the Ledger (§4.4)
-    noticeTitle: () => t('🧾 Bill'),
+    noticeTitle: () => t('📃 Bill'),
     arrived: (name: string, whatFor: string, amount_c: Hundredths) =>
         t('{name} sent you a bill: {whatFor} · {n} Beans. You choose whether to pay.', { name, whatFor, n: n2(amount_c) }),
     needsKnown: (name: string, whatFor: string, amount_c: Hundredths) =>

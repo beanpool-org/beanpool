@@ -1767,7 +1767,7 @@ export default function PublicProfileScreen() {
                                             style={[styles.synergyTakeQuizBtn, styles.quizBtnFlex]}
                                             onPress={() => { setQuizInitialMode('deep'); setShowQuizModal(true); }}
                                         >
-                                            <Text style={styles.synergyTakeQuizBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('🧭 More accurate')}</Text>
+                                            <Text style={styles.synergyTakeQuizBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('🎯 More accurate')}</Text>
                                         </Pressable>
                                     )}
                                     <Pressable

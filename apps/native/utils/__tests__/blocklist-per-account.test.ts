@@ -104,7 +104,7 @@ async function startApp() {
         ...blocklist,
         identity,
         /**
-         * Settings → Sign Out (Device Only). On a phone its last step also wipes the account's app storage
+         * Settings → Sign out of this phone. On a phone its last step also wipes the account's app storage
          * (identity.ts `wipeIdentity`), through a lazy `require` of AsyncStorage that can't load under vitest, so the
          * wipe is finished here as the phone does it.
          */

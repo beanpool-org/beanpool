@@ -3938,5 +3938,11 @@
   "{n} day left|{n} days left": {
     "one": "{n} araw ang natitira",
     "other": "{n} araw ang natitira"
-  }
+  },
+  "Show my 12 words": "Ipakita ang aking 12 salita",
+  "I still have my 12 words": "Hawak ko pa ang aking 12 salita",
+  "Add a sign-in": "Magdagdag ng sign-in",
+  "Connect a sign-in": "Magkonekta ng sign-in",
+  "Sign out anyway": "Mag-sign out pa rin",
+  "Go back": "Bumalik"
 }

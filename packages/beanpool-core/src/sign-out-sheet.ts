@@ -108,7 +108,7 @@ export const SIGN_OUT_WORDS = {
 } as const;
 const W = SIGN_OUT_WORDS;
 
-const button = (action: SignOutAction, label: WordKey, look: SignOutButton['look']): SignOutButton => ({ action, label: t(label), look });
+const button = (action: SignOutAction, label: string, look: SignOutButton['look']): SignOutButton => ({ action, label, look });
 
 /** "Google", "Google or Apple", "Google, Apple or Facebook": any one of them brings the account back. */
 function anyOf(names: readonly string[]): string {
@@ -122,12 +122,12 @@ export function signOutSheet(f: SignOutFacts): SignOutSheet {
 
     if (wayBackKept({ saidKept: f.saidKept, signIn: signIns.length > 0 })) {
         const back = signIns.length === 0 ? t(W.backWithWords)
-            : t(f.saidKept === true ? W.backWithBoth : W.backWithSignIn, { signIn: anyOf(signIns) });
+            : f.saidKept === true ? t(W.backWithBoth, { signIn: anyOf(signIns) }) : t(W.backWithSignIn, { signIn: anyOf(signIns) });
         return {
             kind: 'ready',
             title: t(W.readyTitle[f.on]),
-            lines: [t(f.manyCommunities && f.on === 'phone' ? W.readyMany : W.ready[f.on]), back],
-            buttons: [button('sign-out', W.signOut, 'main'), button('cancel', W.cancel, 'plain')],
+            lines: [f.manyCommunities && f.on === 'phone' ? t(W.readyMany) : t(W.ready[f.on]), back],
+            buttons: [button('sign-out', t(W.signOut), 'main'), button('cancel', t(W.cancel), 'plain')],
         };
     }
 
@@ -138,25 +138,25 @@ export function signOutSheet(f: SignOutFacts): SignOutSheet {
         return {
             kind: 'keep-words',
             title: t(W.keepWordsTitle),
-            lines: [t(noSignIn && f.saidKept === false ? W.keepWords : W.keepWordsUnchecked), t(W.keepWordsWhy[f.on])],
+            lines: [noSignIn && f.saidKept === false ? t(W.keepWords) : t(W.keepWordsUnchecked), t(W.keepWordsWhy[f.on])],
             buttons: [
-                button('show-words', W.showWords, 'main'),
-                button('still-have', W.stillHave, 'plain'),
-                ...(add ? [button('add-sign-in', W.addSignIn, 'plain')] : []),
-                button('leave-anyway', W.withoutThem, 'quiet'),
-                button('cancel', W.cancel, 'quiet'),
+                button('show-words', t(W.showWords), 'main'),
+                button('still-have', t(W.stillHave), 'plain'),
+                ...(add ? [button('add-sign-in', t(W.addSignIn), 'plain')] : []),
+                button('leave-anyway', t(W.withoutThem), 'quiet'),
+                button('cancel', t(W.cancel), 'quiet'),
             ],
         };
     }
     return {
         kind: 'keep-way',
         title: t(W.keepWayTitle),
-        lines: [t((noSignIn ? W.keepWay : W.keepWayUnchecked)[f.on]), t(W.keepWayWhy)],
+        lines: [noSignIn ? t(W.keepWay[f.on]) : t(W.keepWayUnchecked[f.on]), t(W.keepWayWhy)],
         buttons: [
-            ...(add ? [button('add-sign-in', W.connectSignIn, 'main')] : []),
-            button('still-have', W.stillHave, add ? 'plain' : 'main'),
-            button('leave-anyway', W.anyway, 'quiet'),
-            button('cancel', W.cancel, 'quiet'),
+            ...(add ? [button('add-sign-in', t(W.connectSignIn), 'main')] : []),
+            button('still-have', t(W.stillHave), add ? 'plain' : 'main'),
+            button('leave-anyway', t(W.anyway), 'quiet'),
+            button('cancel', t(W.cancel), 'quiet'),
         ],
     };
 }
@@ -166,7 +166,7 @@ export function signOutQuestion(): Omit<SignOutSheet, 'kind'> {
     return {
         title: t(W.sureTitle),
         lines: [t(W.sure)],
-        buttons: [button('go-back', W.goBack, 'main'), button('sign-out', W.anyway, 'danger')],
+        buttons: [button('go-back', t(W.goBack), 'main'), button('sign-out', t(W.anyway), 'danger')],
     };
 }
 

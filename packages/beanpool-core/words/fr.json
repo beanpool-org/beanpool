@@ -3938,5 +3938,11 @@
   "{n} day left|{n} days left": {
     "one": "reste {n} jour",
     "other": "restent {n} jours"
-  }
+  },
+  "Show my 12 words": "Afficher mes 12 mots",
+  "I still have my 12 words": "J'ai toujours mes 12 mots",
+  "Add a sign-in": "Ajouter une connexion",
+  "Connect a sign-in": "Associer un compte de connexion",
+  "Sign out anyway": "Se déconnecter quand même",
+  "Go back": "Retour"
 }

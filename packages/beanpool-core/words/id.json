@@ -3762,5 +3762,11 @@
   "{fee} fee to the Commons": "Biaya {fee} untuk Sarana Bersama",
   "{n} day left|{n} days left": {
     "other": "tersisa {n} hari"
-  }
+  },
+  "Show my 12 words": "Tampilkan 12 kataku",
+  "I still have my 12 words": "Saya masih memiliki 12 kataku",
+  "Add a sign-in": "Tambahkan akun masuk",
+  "Connect a sign-in": "Hubungkan akun masuk",
+  "Sign out anyway": "Tetap keluar",
+  "Go back": "Kembali"
 }

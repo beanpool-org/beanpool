@@ -161,12 +161,12 @@ const RESIDENT = {
 };
 /** The rows getTransactions answers (amount_c: whole hundredths): holds (to, from, no title), a project, Beans from someone blocked, an offer link. */
 const ROWS = [
-    { id: 't1', type: 'debit', amount_c: 3000, peer: 'Held in Trust: Fix the gate (to Mia)', held: { title: 'Fix the gate', counterparty: 'Mia', toCounterparty: true }, projectWallet: false, peerPubkey: 'escrow_1', memo: 'Fresh eggs', timestamp: '03/10/2026', at: DAY },
-    { id: 't2', type: 'credit', amount_c: 1200, peer: 'Held in Trust: Bike repair (from Mia)', held: { title: 'Bike repair', counterparty: 'Mia', toCounterparty: false }, projectWallet: false, peerPubkey: 'escrow_2', memo: '', timestamp: '03/10/2026', at: DAY },
-    { id: 't3', type: 'debit', amount_c: 500, peer: 'Held in Trust', held: { title: null, counterparty: null, toCounterparty: false }, projectWallet: false, peerPubkey: 'escrow_3', memo: '', timestamp: '03/10/2026', at: DAY },
-    { id: 't4', type: 'debit', amount_c: 2500, peer: 'Project Wallet', held: null, projectWallet: true, peerPubkey: 'project_9', memo: 'Community garden', timestamp: '03/10/2026', at: DAY },
-    { id: 't5', type: 'credit', amount_c: 700, peer: 'Rex', held: null, projectWallet: false, peerPubkey: 'rex-key', memo: 'a note Ana never sees', timestamp: '03/10/2026', at: DAY },
-    { id: 't6', type: 'credit', amount_c: 4000, peer: 'Mia', held: null, projectWallet: false, peerPubkey: 'mia-key', memo: `Paid for ${OFFER_ID} thanks`, timestamp: '03/10/2026', at: DAY },
+    { id: 't1', type: 'debit', amount_c: 3000, peer: '', deal: { dealId: 'd1', postId: 'p1', status: 'pending', title: 'Fix the gate', name: 'Mia', buyer: true }, projectWallet: false, peerPubkey: 'escrow_1', memo: 'Escrow hold for offer p1', timestamp: '03/10/2026', at: DAY },
+    { id: 't2', type: 'credit', amount_c: 1200, peer: '', deal: { dealId: 'd2', postId: 'p2', status: 'completed', title: 'Bike repair', name: 'Mia', buyer: false }, projectWallet: false, peerPubkey: 'escrow_2', memo: 'Escrow payout for completed post p2', timestamp: '03/10/2026', at: DAY },
+    { id: 't3', type: 'debit', amount_c: 500, peer: '', deal: null, projectWallet: false, peerPubkey: 'escrow_3', memo: 'Escrow hold for offer p3', timestamp: '03/10/2026', at: DAY },
+    { id: 't4', type: 'debit', amount_c: 2500, peer: 'Project Wallet', deal: null, projectWallet: true, peerPubkey: 'project_9', memo: 'Community garden', timestamp: '03/10/2026', at: DAY },
+    { id: 't5', type: 'credit', amount_c: 700, peer: 'Rex', deal: null, projectWallet: false, peerPubkey: 'rex-key', memo: 'a note Ana never sees', timestamp: '03/10/2026', at: DAY },
+    { id: 't6', type: 'credit', amount_c: 4000, peer: 'Mia', deal: null, projectWallet: false, peerPubkey: 'mia-key', memo: `Paid for ${OFFER_ID} thanks`, timestamp: '03/10/2026', at: DAY },
 ];
 const MEMBERS = [{ publicKey: 'mia-key', callsign: 'Mia' }];
 const PLEDGES = [{ id: 'p1', projectTitle: 'Community garden', timestamp: DAY, amount_c: 2500 }];
@@ -373,8 +373,10 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         expect(text()).toContain(xx('HELD IN TRUST'));
         expect(text()).toContain(xx('⚠️ Balance above 1000 — consider spending!'));
         expect(text()).toContain(xx('-{amount} B').replace('{amount}', '25'));
-        expect(text()).toContain(xx('Held in Trust: {title} (to {name})').replace('{title}', 'Fix the gate').replace('{name}', 'Mia'));
-        expect(text()).toContain(xx('Held in Trust: {title} (from {name})').replace('{title}', 'Bike repair').replace('{name}', 'Mia'));
+        expect(text()).toContain(xx('Held in trust: {title} (for {name})').replace('{title}', 'Fix the gate').replace('{name}', 'Mia'));
+        expect(text()).toContain(xx('{name} paid you: {title}').replace('{title}', 'Bike repair').replace('{name}', 'Mia'));
+        expect(text()).toContain(xx('Market deal'));
+        expect(text()).not.toMatch(/Escrow/);
         expect(text()).toContain(xx('Project Wallet'));
         expect(text()).toContain(xx(BLOCKED_BEANS_NOTE));
         expect(text()).not.toContain('a note Ana never sees');
@@ -557,8 +559,8 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         // The floor and the balance as every figure is written (core formatHundredths): a true minus, no decimals when whole,
         // grouped in English ("Floor -200" and "+1200.0" before).
         for (const english of ['YOUR BALANCE', '≈ 30.0 hrs of value · Credit line 200', 'COMMONS ⓘ', 'CREDIT LINE', 'HELD IN TRUST', 'Community Circulation ⓘ', 'per month → commons pool',
-            'PROJECT PLEDGES', '-25 B', '3 Oct 2026', 'RECENT TRANSACTIONS', 'Export CSV', 'Held in Trust: Fix the gate (to Mia)', 'Held in Trust: Bike repair (from Mia)',
-            'Held in Trust', 'Project Wallet', BLOCKED_BEANS_NOTE, 'View Offer', '+1,200']) {
+            'PROJECT PLEDGES', '-25 B', '3 Oct 2026', 'RECENT TRANSACTIONS', 'Export CSV', 'Held in trust: Fix the gate (for Mia)', 'Mia paid you: Bike repair',
+            'Market deal', 'Project Wallet', BLOCKED_BEANS_NOTE, 'View Offer', '+1,200']) {
             expect(text(), english).toContain(english);
         }
         expect(text()).toMatch(/\d{1,2} [A-Z][a-z]{2} · \d+d/);

@@ -4684,5 +4684,22 @@
     "few": "{n} عمليات تداول",
     "many": "{n} عملية تداول",
     "other": "{n} عملية تداول"
-  }
+  },
+  "Market deal: {title}": "صفقة في السوق: {title}",
+  "Market deal": "صفقة في السوق",
+  "Sent back to you: {title}": "أُعيدت إليك: {title}",
+  "{name} paid you: {title}": "دفع لك {name}: {title}",
+  "The buyer paid you: {title}": "دفع لك المشتري: {title}",
+  "Held in trust: {title} (for {name})": "محفوظ بالأمانة: {title} (لصالح {name})",
+  "Paid {name}: {title}": "دفعت إلى {name}: {title}",
+  "Held, then sent back: {title}": "حُفظت بالأمانة ثم أُعيدت: {title}",
+  "the seller": "البائع",
+  "The Commons": "المشاع",
+  "Another community": "مجتمع آخر",
+  "Purchase in another community": "شراء في مجتمع آخر",
+  "Pledge returned: the project was cancelled": "أُعيد التعهد: أُلغي المشروع",
+  "Pledges to the project": "تعهدات للمشروع",
+  "Pledge returned: {title} didn't reach its goal": "أُعيد التعهد: {title} لم يبلغ هدفه",
+  "Pledge returned: {title} had already reached its goal": "أُعيد التعهد: {title} كان قد بلغ هدفه",
+  "Pledge to a project": "تعهد لمشروع"
 }

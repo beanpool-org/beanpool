@@ -3960,5 +3960,22 @@
   "{n} trade|{n} trades": {
     "one": "{n} വ്യാപാരം",
     "other": "{n} വ്യാപാരങ്ങൾ"
-  }
+  },
+  "Market deal: {title}": "മാർക്കറ്റ് ഇടപാട്: {title}",
+  "Market deal": "മാർക്കറ്റ് ഇടപാട്",
+  "Sent back to you: {title}": "നിങ്ങൾക്ക് തിരികെ അയച്ചു: {title}",
+  "{name} paid you: {title}": "{name} നിങ്ങൾക്ക് പണം നൽകി: {title}",
+  "The buyer paid you: {title}": "വാങ്ങുന്നയാൾ നിങ്ങൾക്ക് പണം നൽകി: {title}",
+  "Held in trust: {title} (for {name})": "സുരക്ഷിതമായി സൂക്ഷിച്ചിരിക്കുന്നു: {title} ({name}-ന്)",
+  "Paid {name}: {title}": "{name}-ന് നൽകി: {title}",
+  "Held, then sent back: {title}": "സൂക്ഷിച്ചു, പിന്നീട് തിരികെ അയച്ചു: {title}",
+  "the seller": "വിൽക്കുന്നയാൾ",
+  "The Commons": "കോമൺസ്",
+  "Another community": "മറ്റൊരു കമ്മ്യൂണിറ്റി",
+  "Purchase in another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിയിലെ വാങ്ങൽ",
+  "Pledge returned: the project was cancelled": "വാഗ്ദാനം തിരികെ: പദ്ധതി റദ്ദാക്കി",
+  "Pledges to the project": "പദ്ധതിക്കുള്ള വാഗ്ദാനങ്ങൾ",
+  "Pledge returned: {title} didn't reach its goal": "വാഗ്ദാനം തിരികെ: {title} ലക്ഷ്യത്തിലെത്തിയില്ല",
+  "Pledge returned: {title} had already reached its goal": "വാഗ്ദാനം തിരികെ: {title} നേരത്തേ ലക്ഷ്യത്തിലെത്തിയിരുന്നു",
+  "Pledge to a project": "ഒരു പദ്ധതിക്കുള്ള വാഗ്ദാനം"
 }

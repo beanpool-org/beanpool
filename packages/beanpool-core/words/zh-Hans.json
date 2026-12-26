@@ -3782,5 +3782,22 @@
   },
   "{n} trade|{n} trades": {
     "other": "{n} 笔交易"
-  }
+  },
+  "Market deal: {title}": "市集交易：{title}",
+  "Market deal": "市集交易",
+  "Sent back to you: {title}": "已退回给你：{title}",
+  "{name} paid you: {title}": "{name} 付给了你：{title}",
+  "The buyer paid you: {title}": "买家付给了你：{title}",
+  "Held in trust: {title} (for {name})": "暂管中：{title}（给 {name}）",
+  "Paid {name}: {title}": "已付给 {name}：{title}",
+  "Held, then sent back: {title}": "暂管后已退回：{title}",
+  "the seller": "卖家",
+  "The Commons": "公共资金池",
+  "Another community": "另一个社区",
+  "Purchase in another community": "在另一个社区的购买",
+  "Pledge returned: the project was cancelled": "认捐已退回：项目已取消",
+  "Pledges to the project": "给项目的认捐",
+  "Pledge returned: {title} didn't reach its goal": "认捐已退回：{title} 未达到目标",
+  "Pledge returned: {title} had already reached its goal": "认捐已退回：{title} 此前已达到目标",
+  "Pledge to a project": "对项目的认捐"
 }

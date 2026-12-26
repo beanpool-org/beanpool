@@ -3964,5 +3964,22 @@
   "{n} trade|{n} trades": {
     "one": "{n} palitan",
     "other": "{n} palitan"
-  }
+  },
+  "Market deal: {title}": "Kasunduan sa Merkado: {title}",
+  "Market deal": "Kasunduan sa Merkado",
+  "Sent back to you: {title}": "Ibinalik sa iyo: {title}",
+  "{name} paid you: {title}": "Binayaran ka ni {name}: {title}",
+  "The buyer paid you: {title}": "Binayaran ka ng bumili: {title}",
+  "Held in trust: {title} (for {name})": "Hawak sa tiwala: {title} (para kay {name})",
+  "Paid {name}: {title}": "Binayaran si {name}: {title}",
+  "Held, then sent back: {title}": "Hinawakan, saka ibinalik: {title}",
+  "the seller": "ang nagbebenta",
+  "The Commons": "Ang Komun",
+  "Another community": "Ibang komunidad",
+  "Purchase in another community": "Pagbili sa ibang komunidad",
+  "Pledge returned: the project was cancelled": "Ibinalik ang pangako: kinansela ang proyekto",
+  "Pledges to the project": "Mga pangako sa proyekto",
+  "Pledge returned: {title} didn't reach its goal": "Ibinalik ang pangako: hindi naabot ng {title} ang layunin nito",
+  "Pledge returned: {title} had already reached its goal": "Ibinalik ang pangako: naabot na noon ng {title} ang layunin nito",
+  "Pledge to a project": "Pangako sa isang proyekto"
 }

@@ -3964,5 +3964,22 @@
   "{n} trade|{n} trades": {
     "one": "{n}টি লেনদেন",
     "other": "{n}টি লেনদেন"
-  }
+  },
+  "Market deal: {title}": "বাজারের লেনদেন: {title}",
+  "Market deal": "বাজারের লেনদেন",
+  "Sent back to you: {title}": "আপনাকে ফেরত দেওয়া হয়েছে: {title}",
+  "{name} paid you: {title}": "{name} আপনাকে পরিশোধ করেছেন: {title}",
+  "The buyer paid you: {title}": "ক্রেতা আপনাকে পরিশোধ করেছেন: {title}",
+  "Held in trust: {title} (for {name})": "আমানতে রাখা: {title} ({name}-এর জন্য)",
+  "Paid {name}: {title}": "{name}-কে পরিশোধ: {title}",
+  "Held, then sent back: {title}": "আমানতে রাখা হয়েছিল, পরে ফেরত: {title}",
+  "the seller": "বিক্রেতা",
+  "The Commons": "যৌথ তহবিল",
+  "Another community": "অন্য একটি কমিউনিটি",
+  "Purchase in another community": "অন্য কমিউনিটিতে কেনাকাটা",
+  "Pledge returned: the project was cancelled": "প্রতিশ্রুতি ফেরত: প্রকল্পটি বাতিল হয়েছে",
+  "Pledges to the project": "প্রকল্পের জন্য প্রতিশ্রুতি",
+  "Pledge returned: {title} didn't reach its goal": "প্রতিশ্রুতি ফেরত: {title} লক্ষ্যে পৌঁছায়নি",
+  "Pledge returned: {title} had already reached its goal": "প্রতিশ্রুতি ফেরত: {title} আগেই লক্ষ্যে পৌঁছেছিল",
+  "Pledge to a project": "একটি প্রকল্পে প্রতিশ্রুতি"
 }

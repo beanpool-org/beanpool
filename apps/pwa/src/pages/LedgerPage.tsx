@@ -31,7 +31,7 @@ import { CreditBarUnread } from '../components/CreditBarUnread';
 import { CreditSheet } from '../components/CreditSheet';
 import { RepaymentCard, useMyRepayment } from '../components/RepaymentCard';
 import { CreditSeenByGivers } from '../components/CreditSeenByGivers';
-import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, BLOCKED_BEANS_NOTE, billLedgerNote, ledgerLineNote, ledgerBudget, VOUCH_PRESET_WORDS, type TierName } from '@beanpool/core';
+import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, BLOCKED_BEANS_NOTE, billLedgerNote, ledgerLineNote, ledgerRowName, ledgerBudget, VOUCH_PRESET_WORDS, type TierName } from '@beanpool/core';
 import { withJitter } from '../lib/jitter';
 import { onSyncActivity } from '../lib/sync';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
@@ -77,11 +77,6 @@ export interface LedgerSendStart { to: string; note: string; enterprise?: boolea
 
 const ESCROW_ACCOUNT = 'escrow_';
 const LISTING_ID = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/;
-
-/** A ledger note as the member reads it: the node's "escrow" is "trust" here. */
-function noteWords(memo: string): string {
-    return memo.replace(/escrow hold/gi, 'Held in trust').replace(/escrow/gi, 'trust');
-}
 
 /** A Ledger row of this page: the shared row view, and the listing a hold's deal is on when the page can tell. */
 type LedgerRow = LedgerRowView & { dealPostId?: string | null };
@@ -255,13 +250,11 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const blockedSet = useMemo(() => new Set(getBlockedUsers()), [blocklistVersion]);
 
     function renderMemoText(memo: string) {
-        const sanitized = noteWords(memo);
-
         const uuidRegex = /([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/;
-        const match = sanitized.match(uuidRegex);
+        const match = memo.match(uuidRegex);
         if (match && onNavigate) {
             const offerId = match[1];
-            const parts = sanitized.split(offerId);
+            const parts = memo.split(offerId);
             return (
                 <span>
                     {parts[0]}
@@ -276,7 +269,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 </span>
             );
         }
-        return sanitized;
+        return memo;
     }
 
     const lastRefreshTimeRef = useRef<number>(0);
@@ -724,17 +717,27 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         // "Bill · Power, October · to Rob". Never in place of the blocked line.
         const peer = isSent ? tx.to : tx.from;
         const billNote = note === tx.memo ? billLedgerNote(tx.memo, isSent, members.find(m => m.publicKey === peer)?.callsign) : null;
+        // Core names a hold's row (and the Commons') from the deal's state; its note is then the member's own words or none,
+        // never the node's English about it. A row between two people keeps "Sent"/"Received" and its note.
+        const deal = account ? dealOfAccount(account) : undefined;
+        const buyer = deal?.buyerPublicKey === myKey;
+        const named = ledgerRowName({
+            incoming: !isSent, account: peer, memo: tx.memo,
+            deal: deal ? { status: deal.status, title: deal.postTitle, name: buyer ? deal.sellerCallsign : deal.buyerCallsign, buyer } : null,
+        });
         return {
             id: tx.id,
             sent: isSent,
-            note: billNote ?? note,
+            title: named?.text,
+            quiet: named?.quiet,
+            note: named ? named.note : billNote ?? note,
             // "1 Oct 2026, 9:00": core's date and time in the member's language, never the browser's own locale.
             when: Number.isFinite(at.getTime()) ? t('{date}, {time}', { date: formatDate(at, 'day-month-year'), time: formatDate(at, 'time') }) : '',
             // What moved on this member's own account (core walletRowAmount): received, less the fee that went to the Commons,
             // so a "+1 trust payout" that brought 0.99 reads +0.99, as the balance and Home's month line do.
             ...((moved) => ({ amount: moved.amount_c, fee: moved.fee_c }))(walletRowAmount(!isSent, tx.amount_c, tx.fee_c)),
             // The listing this hold's deal is on: from the member's deals, else the one the note names. None: just a row.
-            dealPostId: account ? (dealOfAccount(account)?.postId ?? tx.memo?.match(LISTING_ID)?.[0] ?? null) : null,
+            dealPostId: account ? (deal?.postId ?? tx.memo?.match(LISTING_ID)?.[0] ?? null) : null,
         };
     });
 
@@ -1481,13 +1484,17 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         </div>
                     ) : listView.rows && (
                         <div className="flex flex-col gap-2.5">
-                            {rows.map(({ id, sent: isSent, note, when, amount, fee, dealPostId }) => {
+                            {rows.map(({ id, sent: isSent, note, when, amount, fee, dealPostId, title, quiet }) => {
                                 // Received less a fee: the fee, in small words under the figure (core walletRowFeeLine).
                                 const feeLine = walletRowFeeLine(fee ?? 0);
+                                // A cancelled deal's pair is drawn quiet: nothing was lost or gained.
+                                const heading = title ?? (isSent ? t('↑ Sent') : t('↓ Received'));
+                                const headingColour = quiet ? 'text-nature-500 dark:text-nature-400' : isSent ? 'text-nature-900 dark:text-white' : 'text-emerald-700 dark:text-emerald-400';
+                                const amountColour = quiet ? 'text-nature-500 dark:text-nature-400' : isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400';
                                 // A hold whose deal is known is one button to it (the listing, where the member's deal shows). Its note
                                 // loses the listing id and the "View Offer" link: a link inside a button is two doors for one tap.
                                 if (dealPostId && onNavigate) {
-                                    const heldNote = noteWords(note).replace(LISTING_ID, '').replace(/\s+/g, ' ').trim();
+                                    const heldNote = note.replace(LISTING_ID, '').replace(/\s+/g, ' ').trim();
                                     return (
                                         <button
                                             key={id}
@@ -1497,8 +1504,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                             className="w-full min-h-[44px] text-left cursor-pointer bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 flex flex-wrap justify-between items-center gap-x-2 shadow-sm transition-transform hover:-translate-y-0.5 focus:outline-none focus-visible:ring-2 focus-visible:ring-amber-500/40"
                                         >
                                             <span className="block min-w-0 flex-1">
-                                                <span className={`block text-[14px] font-bold ${isSent ? 'text-nature-900 dark:text-white' : 'text-emerald-700 dark:text-emerald-400'}`}>
-                                                    {isSent ? t('↑ Sent') : t('↓ Received')}
+                                                <span className={`block text-[14px] font-bold break-words ${headingColour}`}>
+                                                    {heading}
                                                 </span>
                                                 {heldNote && (
                                                     <span className="block text-[13px] text-nature-700 dark:text-nature-400 mt-1 leading-snug">{heldNote}</span>
@@ -1507,7 +1514,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 <span className="sr-only">{t('Opens the deal')}</span>
                                             </span>
                                             <span className="flex items-center gap-1 shrink-0">
-                                                <span style={{ whiteSpace: 'nowrap' }} className={`text-lg font-bold font-mono ${isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'} flex items-center`}>
+                                                <span style={{ whiteSpace: 'nowrap' }} className={`text-lg font-bold font-mono ${amountColour} flex items-center`}>
                                                     {isSent ? '−' : '+'}{formatHundredths(amount)}
                                                     <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('B', undefined, 'the Beans sign')} />
                                                 </span>
@@ -1522,8 +1529,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 return (
                                     <div key={id} className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-xl p-4 flex flex-wrap justify-between items-center gap-x-2 shadow-sm transition-transform hover:-translate-y-0.5">
                                         <div className="min-w-0 flex-1">
-                                            <p className={`text-[14px] font-bold ${isSent ? 'text-nature-900 dark:text-white' : 'text-emerald-700 dark:text-emerald-400'}`}>
-                                                {isSent ? t('↑ Sent') : t('↓ Received')}
+                                            <p className={`text-[14px] font-bold break-words ${headingColour}`}>
+                                                {heading}
                                             </p>
                                             {note === BLOCKED_BEANS_NOTE ? (
                                                 <p className="text-[13px] italic text-nature-500 dark:text-nature-400 mt-1 leading-snug">
@@ -1538,7 +1545,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 {when}
                                             </p>
                                         </div>
-                                        <p style={{ whiteSpace: 'nowrap' }} className={`shrink-0 text-lg font-bold font-mono ${isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400'} flex items-center`}>
+                                        <p style={{ whiteSpace: 'nowrap' }} className={`shrink-0 text-lg font-bold font-mono ${amountColour} flex items-center`}>
                                             {isSent ? '−' : '+'}{formatHundredths(amount)}
                                             <img src="/assets/bean.png" className="w-4 h-4 ml-1" alt={t('B', undefined, 'the Beans sign')} />
                                         </p>

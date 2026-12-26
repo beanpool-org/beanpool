@@ -3964,5 +3964,22 @@
   "{n} trade|{n} trades": {
     "one": "{n} Tausch",
     "other": "{n} Tausche"
-  }
+  },
+  "Market deal: {title}": "Markt-Geschäft: {title}",
+  "Market deal": "Markt-Geschäft",
+  "Sent back to you: {title}": "An dich zurückgegangen: {title}",
+  "{name} paid you: {title}": "{name} hat dich bezahlt: {title}",
+  "The buyer paid you: {title}": "Der Käufer hat dich bezahlt: {title}",
+  "Held in trust: {title} (for {name})": "Treuhänderisch verwahrt: {title} (für {name})",
+  "Paid {name}: {title}": "{name} bezahlt: {title}",
+  "Held, then sent back: {title}": "Verwahrt, dann zurückgegangen: {title}",
+  "the seller": "die Verkäuferin oder der Verkäufer",
+  "The Commons": "Das Gemeingut",
+  "Another community": "Eine andere Community",
+  "Purchase in another community": "Kauf in einer anderen Community",
+  "Pledge returned: the project was cancelled": "Zusage zurück: Das Projekt wurde abgebrochen",
+  "Pledges to the project": "Zusagen für das Projekt",
+  "Pledge returned: {title} didn't reach its goal": "Zusage zurück: {title} hat sein Ziel nicht erreicht",
+  "Pledge returned: {title} had already reached its goal": "Zusage zurück: {title} hatte sein Ziel schon erreicht",
+  "Pledge to a project": "Zusage für ein Projekt"
 }

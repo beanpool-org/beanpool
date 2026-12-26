@@ -3964,5 +3964,22 @@
   "{n} trade|{n} trades": {
     "one": "{n} معامله",
     "other": "{n} معامله"
-  }
+  },
+  "Market deal: {title}": "معامله بازار: {title}",
+  "Market deal": "معامله بازار",
+  "Sent back to you: {title}": "به شما برگشت: {title}",
+  "{name} paid you: {title}": "{name} به شما پرداخت کرد: {title}",
+  "The buyer paid you: {title}": "خریدار به شما پرداخت کرد: {title}",
+  "Held in trust: {title} (for {name})": "نگهداری در امانت: {title} (برای {name})",
+  "Paid {name}: {title}": "پرداخت به {name}: {title}",
+  "Held, then sent back: {title}": "در امانت نگه داشته شد و سپس برگشت: {title}",
+  "the seller": "فروشنده",
+  "The Commons": "مشاع",
+  "Another community": "جامعه‌ای دیگر",
+  "Purchase in another community": "خرید در جامعه‌ای دیگر",
+  "Pledge returned: the project was cancelled": "تعهد برگشت: پروژه لغو شد",
+  "Pledges to the project": "تعهدها برای پروژه",
+  "Pledge returned: {title} didn't reach its goal": "تعهد برگشت: {title} به هدف خود نرسید",
+  "Pledge returned: {title} had already reached its goal": "تعهد برگشت: {title} پیش‌تر به هدف خود رسیده بود",
+  "Pledge to a project": "تعهد به یک پروژه"
 }

@@ -3960,5 +3960,22 @@
   "{n} trade|{n} trades": {
     "one": "{n} வர்த்தகம்",
     "other": "{n} வர்த்தகங்கள்"
-  }
+  },
+  "Market deal: {title}": "சந்தைப் பரிவர்த்தனை: {title}",
+  "Market deal": "சந்தைப் பரிவர்த்தனை",
+  "Sent back to you: {title}": "உங்களுக்குத் திருப்பி அனுப்பப்பட்டது: {title}",
+  "{name} paid you: {title}": "{name} உங்களுக்குச் செலுத்தினார்: {title}",
+  "The buyer paid you: {title}": "வாங்குபவர் உங்களுக்குச் செலுத்தினார்: {title}",
+  "Held in trust: {title} (for {name})": "நம்பிக்கையுடன் வைக்கப்பட்டுள்ளது: {title} ({name} என்பவருக்கு)",
+  "Paid {name}: {title}": "{name} என்பவருக்குச் செலுத்தியது: {title}",
+  "Held, then sent back: {title}": "வைக்கப்பட்டு, பின்னர் திருப்பி அனுப்பப்பட்டது: {title}",
+  "the seller": "விற்பவர்",
+  "The Commons": "பொது",
+  "Another community": "வேறொரு சமூகம்",
+  "Purchase in another community": "வேறொரு சமூகத்தில் வாங்கியது",
+  "Pledge returned: the project was cancelled": "உறுதிமொழி திரும்பியது: திட்டம் ரத்து செய்யப்பட்டது",
+  "Pledges to the project": "திட்டத்துக்கான உறுதிமொழிகள்",
+  "Pledge returned: {title} didn't reach its goal": "உறுதிமொழி திரும்பியது: {title} இலக்கை எட்டவில்லை",
+  "Pledge returned: {title} had already reached its goal": "உறுதிமொழி திரும்பியது: {title} ஏற்கனவே இலக்கை எட்டியிருந்தது",
+  "Pledge to a project": "ஒரு திட்டத்துக்கான உறுதிமொழி"
 }

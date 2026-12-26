@@ -3964,5 +3964,22 @@
   "{n} trade|{n} trades": {
     "one": "{n} συναλλαγή",
     "other": "{n} συναλλαγές"
-  }
+  },
+  "Market deal: {title}": "Συμφωνία στην Αγορά: {title}",
+  "Market deal": "Συμφωνία στην Αγορά",
+  "Sent back to you: {title}": "Επέστρεψαν σε εσένα: {title}",
+  "{name} paid you: {title}": "Πληρωμή από {name}: {title}",
+  "The buyer paid you: {title}": "Πληρωμή από τον αγοραστή: {title}",
+  "Held in trust: {title} (for {name})": "Σε καταπίστευμα: {title} (για {name})",
+  "Paid {name}: {title}": "Πληρωμή προς {name}: {title}",
+  "Held, then sent back: {title}": "Κρατήθηκαν και μετά επιστράφηκαν: {title}",
+  "the seller": "ο πωλητής",
+  "The Commons": "Τα Κοινά",
+  "Another community": "Άλλη κοινότητα",
+  "Purchase in another community": "Αγορά σε άλλη κοινότητα",
+  "Pledge returned: the project was cancelled": "Η υπόσχεση επιστράφηκε: το έργο ακυρώθηκε",
+  "Pledges to the project": "Υποσχέσεις προς το έργο",
+  "Pledge returned: {title} didn't reach its goal": "Η υπόσχεση επιστράφηκε: το {title} δεν έφτασε τον στόχο του",
+  "Pledge returned: {title} had already reached its goal": "Η υπόσχεση επιστράφηκε: το {title} είχε ήδη φτάσει τον στόχο του",
+  "Pledge to a project": "Υπόσχεση σε έργο"
 }

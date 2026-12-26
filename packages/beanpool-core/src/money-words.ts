@@ -6,7 +6,8 @@
  * - {@link beansAmount} / {@link signedBeans}: how an amount is written (§2.2). Zero never has a sign.
  * - {@link helpTimeWords}: "about 40 minutes of help" (§2.10).
  * - {@link howBeansCard}: the How Beans work card (§2.5). {@link MONEY_TIP_WORDS} and {@link priceTip}: the tips (§2.6).
- * - The level words (§2.7), the deal sentences (§2.4), the Ledger's row names (§2.8) and Home's month line (§2.9).
+ * - The level words (§2.7), the deal sentences (§2.4), the Ledger's row names (§2.8: {@link ledgerRowName}, both apps'
+ *   Ledger) and Home's month line (§2.9).
  *
  * Every figure is whole hundredths of a Bean (`*_c`), and every rate and threshold is read from the module the node itself
  * reads (protocol, circulation, hundredths): none is typed into a sentence. A screen takes its sentence from here and
@@ -413,6 +414,67 @@ export function ledgerDealRowName(row: LedgerDealRow): LedgerRowName {
     if (status === 'pending') return { text: t('Held in trust: {title} (for {name})', { title: what, name: to }), quiet };
     if (status === 'completed') return { text: t('Paid {name}: {title}', { name: to, title: what }), quiet };
     return { text: t('Held, then sent back: {title}', { title: what }), quiet };
+}
+
+// ── Every Ledger row, both apps (§2.8) ───────────────────────────────────────────────────────────────────────────
+
+/**
+ * The notes the node itself writes on the rows of a hold's account (`escrow_<id>`): a Market deal's (engine/escrow.ts) and a
+ * project pledge's (db.ts). They are how a row is told apart when the app holds no deal for it: the account's id says
+ * nothing, a deal's and a project's being the same shape. apps/server/src/test-ledger-row-notes.ts pins each to the server.
+ */
+const DEAL_NOTE = /^(?:Escrow (?:hold|payout|refund) |Adjust escrow |Refund unearned escrow |Dispute arbitrated by )/;
+const PLEDGE_DEFAULT_NOTES: ReadonlySet<string> = new Set(['Project Pledge', 'Enterprise Pledge']);
+const PLEDGE_CANCELLED_NOTE = 'Escrow Refund: Project Deleted';
+const PLEDGE_REACHED_NOTE = 'Escrow Release: Funding Goal Reached';
+const PLEDGE_SHORT_NOTE = /^Pledge returned: "([\s\S]*)" didn't reach its goal by its end date$/;
+const PLEDGE_LATE_NOTE = /^Pledge returned: "([\s\S]*)" had already reached its goal, so this pledge never reached it$/;
+/** A purchase from another community holds its Beans under the key this node made for it (`xn-…`, `xc-…`). */
+const OTHER_COMMUNITY_HOLD = /^escrow_x[nc]-/;
+
+export interface LedgerRowFacts {
+    /** The Beans came to the reader. */
+    incoming: boolean;
+    /** The other account on the row. */
+    account?: string | null;
+    /** The row's note as the node holds it. */
+    memo?: string | null;
+    /** The deal whose hold this is, where the app holds it. `buyer`: the reader is its buyer; `name`: the other person's. */
+    deal?: { status?: string | null; title?: string | null; name?: string | null; buyer: boolean } | null;
+}
+
+export interface LedgerRowTitle extends LedgerRowName {
+    /** The second line: a member's own words, or a node note the name doesn't replace; '' where the name says it all. */
+    note: string;
+}
+
+/**
+ * What core calls a Ledger row whose other side is the node's own account: a hold (a Market deal by its state, else a
+ * pledge or a purchase from another community), the Commons or another community. Null for a row between two people, which
+ * each app names by the person as before, with its note. Every row of a hold reads true with or without the deal, and none
+ * repeats the node's English note about it.
+ */
+export function ledgerRowName(row: LedgerRowFacts): LedgerRowTitle | null {
+    const account = row.account || '';
+    const memo = row.memo || '';
+    const named = (text: string, note = ''): LedgerRowTitle => ({ text, quiet: false, note });
+    if (account === 'COMMONS_POOL') return named(t('The Commons'), memo);
+    if (account.startsWith('bridge_')) return named(t('Another community'), memo);
+    if (!account.startsWith('escrow_')) return null;
+    if (row.deal) {
+        const flow: LedgerDealFlow = !row.incoming ? 'into-trust' : row.deal.buyer ? 'back-to-you' : 'paid-to-you';
+        return { ...ledgerDealRowName({ flow, status: row.deal.status, title: row.deal.title, name: row.deal.name }), note: '' };
+    }
+    if (OTHER_COMMUNITY_HOLD.test(account)) return named(t('Purchase in another community'));
+    if (memo === PLEDGE_CANCELLED_NOTE) return named(t('Pledge returned: the project was cancelled'));
+    if (memo === PLEDGE_REACHED_NOTE) return named(t('Pledges to the project'));
+    const short = PLEDGE_SHORT_NOTE.exec(memo);
+    if (short) return named(t("Pledge returned: {title} didn't reach its goal", { title: short[1]! }));
+    const late = PLEDGE_LATE_NOTE.exec(memo);
+    if (late) return named(t('Pledge returned: {title} had already reached its goal', { title: late[1]! }));
+    // Beans into a hold under a note no deal writes: a pledge, in the member's own words or the node's stock ones.
+    if (!row.incoming && memo && !DEAL_NOTE.test(memo)) return named(t('Pledge to a project'), PLEDGE_DEFAULT_NOTES.has(memo) ? '' : memo);
+    return { ...ledgerDealRowName({ flow: row.incoming ? 'back-to-you' : 'into-trust' }), note: '' };
 }
 
 // ── Home's month line (§2.9) ─────────────────────────────────────────────────────────────────────────────────────

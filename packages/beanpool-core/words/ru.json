@@ -4328,5 +4328,22 @@
     "few": "{n} сделки",
     "many": "{n} сделок",
     "other": "{n} сделки"
-  }
+  },
+  "Market deal: {title}": "Сделка на рынке: {title}",
+  "Market deal": "Сделка на рынке",
+  "Sent back to you: {title}": "Возвращено вам: {title}",
+  "{name} paid you: {title}": "{name} платит вам: {title}",
+  "The buyer paid you: {title}": "Покупатель заплатил вам: {title}",
+  "Held in trust: {title} (for {name})": "Удержано в сделке: {title} (для {name})",
+  "Paid {name}: {title}": "Оплата участнику {name}: {title}",
+  "Held, then sent back: {title}": "Было удержано и возвращено: {title}",
+  "the seller": "продавец",
+  "The Commons": "Общие проекты",
+  "Another community": "Другое сообщество",
+  "Purchase in another community": "Покупка в другом сообществе",
+  "Pledge returned: the project was cancelled": "Взнос возвращён: проект отменён",
+  "Pledges to the project": "Взносы в проект",
+  "Pledge returned: {title} didn't reach its goal": "Взнос возвращён: {title} не достиг цели",
+  "Pledge returned: {title} had already reached its goal": "Взнос возвращён: {title} уже достиг цели раньше",
+  "Pledge to a project": "Взнос в проект"
 }

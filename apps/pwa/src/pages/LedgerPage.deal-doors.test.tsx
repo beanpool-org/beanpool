@@ -99,11 +99,11 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         const held = await screen.findByTestId('ledger-held-row');
         expect(held.tagName).toBe('BUTTON');
         expect(held).toHaveClass('min-h-[44px]');
-        // Its name is the row's own words, and what it does.
-        expect(held).toHaveTextContent('Sent');
-        expect(held).toHaveTextContent('Held in trust for offer');
+        // Its name is what happened, from the deal's state, and what it does; no line made from the node's note.
+        expect(held).toHaveTextContent('Held in trust: Fix the gate (for Mia)');
         expect(held).toHaveTextContent('Opens the deal');
-        expect(screen.getByRole('button', { name: /Sent.*Held in trust for offer.*Opens the deal/ })).toBe(held);
+        expect(held.textContent).not.toMatch(/escrow|for offer/i);
+        expect(screen.getByRole('button', { name: /Held in trust: Fix the gate \(for Mia\).*Opens the deal/ })).toBe(held);
 
         fireEvent.click(held);
         expect(onNavigate).toHaveBeenCalledExactlyOnceWith('marketplace', LISTING);
@@ -143,8 +143,9 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(rows).toHaveLength(1);
         fireEvent.click(rows[0]);
         expect(onNavigate).toHaveBeenCalledExactlyOnceWith('marketplace', LISTING);
-        // The adjustment names no listing and no deal this member has: a plain row, not a button.
-        const plain = screen.getByText('Adjust trust for 3 hours');
+        // With no deal held, both read "Market deal"; the adjustment names no listing either: a plain row, not a button.
+        const [door, plain] = screen.getAllByText('Market deal');
+        expect(door.closest('button')).toBe(rows[0]);
         expect(plain.closest('button')).toBeNull();
         // Beans from a member that name a listing keep the inline link.
         expect(screen.getByRole('button', { name: 'View Offer' })).toBeInTheDocument();
@@ -158,5 +159,45 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         await screen.findByText('Commons Pool');
         expect(screen.queryByTestId('ledger-in-escrow')).not.toBeInTheDocument();
         expect(screen.queryByTestId('ledger-held-row')).not.toBeInTheDocument();
+    });
+});
+
+describe("each Ledger row says what happened, from the deal's state (design 2.8, sweep A7)", () => {
+    beforeEach(() => {
+        vi.clearAllMocks();
+        vi.mocked(getBalance).mockResolvedValue({ balance_c: 500, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
+    });
+
+    it('one row each: the name, no node note on a deal row, and a cancelled pair quiet', async () => {
+        vi.mocked(getTransactions).mockResolvedValue([
+            line('t1', ME, 'escrow_d1', `Escrow hold for offer ${LISTING}`),
+            line('t2', 'escrow_d2', ME, `Escrow payout for completed post ${LISTING}`),
+            line('t3', ME, 'escrow_d3', `Escrow hold for offer ${LISTING}`),
+            line('t4', 'escrow_d3', ME, `Escrow refund for cancelled post ${LISTING}`),
+            line('t5', ME, 'escrow_a-project', 'Project Pledge'),
+            line('t6', ME, 'COMMONS_POOL', 'Paid to the Commons'),
+            line('t7', ME, MIA, 'Thanks for the lemons'),
+        ] as any);
+        await wallet([
+            deal('d1', LISTING, 'completed', 3000),
+            deal('d2', LISTING, 'completed', 3000, { buyer: MIA, seller: ME }),
+            deal('d3', LISTING, 'cancelled', 3000),
+        ]);
+        const WANT: Array<[string, boolean]> = [
+            ['Paid Mia: Fix the gate', false],
+            ['Visitor paid you: Fix the gate', false],
+            ['Held, then sent back: Fix the gate', true],
+            ['Sent back to you: Fix the gate', true],
+            ['Pledge to a project', false],
+            ['The Commons', false],
+        ];
+        for (const [name, quiet] of WANT) {
+            const title = await screen.findByText(name, { selector: 'span.font-bold, p.font-bold' });
+            expect(title.className.includes('text-nature-500'), `${name} quiet`).toBe(quiet);
+        }
+        // A row between two people is as it was: the way the Beans went, and the member's note.
+        expect(screen.getByText('↑ Sent')).toBeInTheDocument();
+        expect(screen.getByText('Thanks for the lemons')).toBeInTheDocument();
+        expect(document.body.textContent).not.toMatch(/Escrow|Held in trust: Fix/);
     });
 });

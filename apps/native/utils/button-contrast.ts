@@ -30,9 +30,11 @@
  *     alias of the prop's switch (`isCreating = creating === id` under `disabled={!!creating}`). Those are counted
  *     (`stats.inactive`), not dropped silently, so an over-wide name or alias shows up as a number.
  *
+ * An icon from @expo/vector-icons is read by its `color` prop (else its style's) on the same background, held to 3:1.
+ *
  * What it does NOT judge (counted in the report, never silently passed as clean): words or backgrounds it cannot resolve
- * (`tone.fg`, `rgbaOf(...)`, a prop), words with no background set above them on the same screen (text-ink-contrast covers
- * the standard grounds), icons, and anything behind a component boundary (a custom component's own background).
+ * (`tone.fg`, `rgbaOf(...)`, a prop), words or icons with no background set above them on the same screen (text-ink-contrast
+ * covers the standard grounds), and anything behind a component boundary (a custom component's own background).
  * Styles it cannot follow add nothing, so they are counted too: `stats.opaqueStyles` (with the files that have most), and
  * `stats.unreadTables`, the files that read a style from a local declaration, whatever it is called (`styles`, `s`, `chat`), whose
  * StyleSheet.create table was not found (a spec function imported from another file, `const s = homeStyles(colors)`,
@@ -897,6 +899,18 @@ function groundRatios(paints: Paint[], ink: Rgba, theme: Theme, fade?: Chain['fa
 
 type Content = 'words' | 'glyph' | 'emoji' | 'chevron';
 
+/** The icon components a file imports from @expo/vector-icons (`MaterialCommunityIcons`, `Ionicons`), by the name it gives them. */
+function iconTags(sf: ts.SourceFile): Set<string> {
+    const names = new Set<string>();
+    for (const st of sf.statements) {
+        if (!ts.isImportDeclaration(st) || !ts.isStringLiteral(st.moduleSpecifier) || !st.moduleSpecifier.text.startsWith('@expo/vector-icons')) continue;
+        const clause = st.importClause;
+        if (clause?.name) names.add(clause.name.text);
+        if (clause?.namedBindings && ts.isNamedImports(clause.namedBindings)) for (const el of clause.namedBindings.elements) names.add(el.name.text);
+    }
+    return names;
+}
+
 /** A name that ends in "emoji": `emoji`, `Emoji`, `categoryEmoji`. Not `emojiLabel`, not `emojis`. */
 const EMOJI_NAME = /(?:^|[a-z0-9_$])[eE]moji$/;
 
@@ -988,6 +1002,7 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
     const sf = ts.createSourceFile(file, text, ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
     stats.files++;
     const unread = new Set<string>();
+    const icons = iconTags(sf);
     let opaque = 0;
     for (const theme of sets) {
         const ctx: Ctx = { sf, theme, opaque: { count: 0 }, unreadTables: new Set() };
@@ -1074,7 +1089,11 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
             // The style box's chip is a ground and its words in one element (see chipAlts).
             const chip = tag === 'CardChip' ? chipAlts(opening, ctx) : null;
             const own = chip ?? (scrolled ? simplify(cross(styleOf('style') ?? [emptyAlt()], scrolled)) : styleOf('style') ?? [emptyAlt()]);
-            const boxed = PLAIN_BOXES.has(tag) || TEXTS.has(tag) || chip !== null;
+            // An icon is drawn on whatever its parent sets, as words are (X18: a read tick in an icon's `color` prop went unread).
+            const icon = icons.has(tag);
+            const boxed = PLAIN_BOXES.has(tag) || TEXTS.has(tag) || chip !== null || icon;
+            const inkProp = icon ? attr('color')?.initializer : undefined;
+            const inkExpr = inkProp && ts.isJsxExpression(inkProp) ? inkProp.expression : inkProp;
             // The element's own `disabled` prop says which settings leave it inactive, however its fill is chosen.
             const disabledProp = attr('disabled');
             const disabledCases: Case[] | null = !disabledProp ? null
@@ -1111,6 +1130,14 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
                     }
                     c = { ...c, fade };
                     if ((TEXTS.has(tag) || chip) && alt.props.color) check(opening, alt.props.color, alt.props, c, cond, contentOf(node));
+                    // An icon is a graphical object (WCAG 1.4.11), held to 3:1 like a tick written as a character. Its `color`
+                    // prop wins over its style's, as the component draws it.
+                    if (inkExpr) {
+                        for (const o of colourOptions(inkExpr, ctx)) {
+                            const oc = mergeCond(cond, o.cond);
+                            if (oc && o.v) check(opening, o.v, alt.props, c, oc, 'glyph', [...o.cond.keys()]);
+                        }
+                    } else if (icon && alt.props.color) check(opening, alt.props.color, alt.props, c, cond, 'glyph');
                     next.push(c);
                     // A component taking its label's style as a prop: the label sits on this element's background.
                     if (!boxed) {

@@ -1,20 +1,19 @@
 // @vitest-environment jsdom
 /**
- * A link in the member's own chat bubble keeps a focus ring that can be seen, in light and in dark (Opus review of #2990, finding 2).
+ * A link in the member's own chat bubble keeps a focus ring that can be seen, in every look (Opus review of #2990, finding 2).
  *
- * The bubble is the accent colour, so the page's accent ring on a link there is accent on accent. index.css draws that link's ring
- * white. In dark the page has its own ring (`:root.dark-theme :focus-visible`, a pale sage) at the same specificity, and where the
- * two are the same the LATER rule wins: the white rule was written first, lost, and the ring measured #c0ccc0 on #809380, 2.0:1.
+ * The bubble was the sage fill, so the page's accent ring on a link there was accent on accent, and index.css drew a white one.
+ * The bubble is now the library's pale tint (chat slice CH1), where white would not show and the page's accent ring does: so
+ * the bubble has no ring of its own, and this measures the one the link gets against the bubble it is drawn on.
  *
  * This settles the cascade for that one element the way a browser does, from the source of index.css: every rule with a
  * `:focus-visible` selector that matches the link (matched by the DOM, with `:focus-visible` itself stood in for by `*`, since a
- * test has no keyboard), the highest specificity first, a later rule over an earlier one. It stands for the full measure in
- * Chromium (the review's headless run), which needs a browser.
+ * test has no keyboard), the highest specificity first, a later rule over an earlier one.
  */
 import { describe, it, expect, beforeEach, afterEach } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { brandCssVariableMap } from '@beanpool/core/brand-colours';
+import { BRAND_SETS, brandCssVariableMap, contrastRatio } from '@beanpool/core/brand-colours';
 
 const css = readFileSync(resolve(__dirname, 'index.css'), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 
@@ -74,10 +73,10 @@ function ringOf(link: Element): { selector: string; colour: string } {
     return winner;
 }
 
-describe("a link in the member's own chat bubble: its focus ring is white, in light and in dark", () => {
+describe("a link in the member's own chat bubble: its focus ring shows on the bubble, in every look", () => {
     let link: HTMLAnchorElement;
     beforeEach(() => {
-        document.body.innerHTML = '<div class="bp-bubble-mine"><span><a class="bp-chat-link" href="https://byron.beanpool.org">link</a></span></div>';
+        document.body.innerHTML = '<div class="bp-bubble-mine"><span><a class="bp-chat-link" href="https://riverside.example">link</a></span></div>';
         link = document.querySelector('a')!;
     });
     afterEach(() => {
@@ -85,20 +84,19 @@ describe("a link in the member's own chat bubble: its focus ring is white, in li
         document.body.innerHTML = '';
     });
 
-    it('in light the white ring wins over the page\'s accent one', () => {
-        document.documentElement.classList.remove('dark-theme');
-        expect(ringOf(link).colour).toBe('#fff');
-    });
-
-    it('in dark the white ring still wins over the dark theme\'s pale one (the same weight, written later, used to win)', () => {
-        document.documentElement.classList.add('dark-theme');
-        const ring = ringOf(link);
-        expect(ring.selector).toContain('.bp-chat-link');
-        expect(ring.colour).toBe('#fff');
+    it('takes the page\'s accent ring, 3:1 or more on the bubble\'s tint in Light, Classic and Dark', () => {
+        for (const set of BRAND_SETS) {
+            document.documentElement.classList.toggle('dark-theme', set !== 'light');
+            expect(ringOf(link).colour, set).toBe('var(--bp-accent-fill)');
+            const v = brandCssVariableMap(set);
+            expect(contrastRatio(v['--bp-accent-fill'], v['--bp-bubble-tint']), set).toBeGreaterThanOrEqual(3);
+        }
+        // Can fail: the white ring the sage bubble had, on Light's tint.
+        expect(contrastRatio('#ffffff', brandCssVariableMap('light')['--bp-bubble-tint'])).toBeLessThan(3);
     });
 
     it('a link anywhere else keeps the page\'s ring: the accent, which is the pale one in dark and the sage one in light', () => {
-        document.body.innerHTML = '<div><a class="bp-chat-link" href="https://byron.beanpool.org">link</a></div>';
+        document.body.innerHTML = '<div><a class="bp-chat-link" href="https://riverside.example">link</a></div>';
         link = document.querySelector('a')!;
         document.documentElement.classList.add('dark-theme');
         expect(ringOf(link).colour).toBe('var(--bp-accent-fill)');

@@ -12,7 +12,8 @@
  *   6. the page never scrolls sideways;
  *   7. the last card scrolls clear of the add button;
  *   8. the feed starts at or above 240 px at 360 x 780 with normal text.
- * Then: the category panel ends above the bottom bar; More's last button is on the screen, above everything.
+ * Then: the category panel ends above the bottom bar; More's last button is on the screen, above everything. And on Home and the
+ * Pulse the same round add button sits above the bottom bar, and wherever the page is scrolled it is never over a control.
  *
  * Run from the repo root: node apps/pwa/e2e/market-rows-320.mjs [--shots <dir>]
  * Run by the pwa_wide_pages check (package.json wide-pages-check).
@@ -46,6 +47,20 @@ const listing = (i, over) => ({
 });
 const POSTS = Array.from({ length: 9 }, (_, i) => listing(i, i % 3 === 0 ? { type: 'need' } : {}));
 
+const HOME = {
+    generatedAt: new Date().toISOString(), profile: 'local',
+    features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true, guestListingsOnly: false },
+    me: { joinedAt: '2026-01-01T00:00:00.000Z', isKeeper: false, probation: null, interests: ['arts'], area: null, firstOffer: false, standing: 'member', tour: { v: 1, state: 'skipped', at: '2026-10-01T00:00:00.000Z' } },
+    layout: { v: 2, cards: ['events', 'market', 'groups', 'beans'].map((t) => ({ id: t, type: t })), dismissed: {}, updatedAt: null },
+    cards: {
+        events: { items: [1, 2].map((i) => ({ id: `e${i}`, title: 'Seed swap', startsAt: new Date(Date.now() + i * DAY).toISOString(), endsAt: null, place: 'Town Hall', rsvp: null })), radiusKm: null },
+        market: { items: ['Pottery lessons', 'Sourdough', 'Borrow a drill'].map((title, i) => ({ id: `p${i}`, type: i === 2 ? 'need' : 'offer', title, category: 'food', price_c: 1000, photoUrl: null })), total14d: 3, more: false },
+        groups: { items: [{ id: 'g1', kind: 'group', name: 'Garden group', unread: 2, muted: false }], total: 1 },
+        beans: { balance_c: 123456, room_c: 20000, tier: 'Resident', activated: true, frozen: false },
+        community: { name: 'Hilltop', members: 81, tradesThisMonth: 23 },
+    },
+};
+
 const server = await createServer({ configFile: false, root: PWA_DIR, logLevel: 'error', esbuild: { jsx: 'automatic' }, define: { __APP_VERSION__: JSON.stringify('harness'), 'process.env': '{}' }, server: { port: 0, open: false } });
 await server.listen();
 const origin = server.resolvedUrls.local[0].replace(/\/$/, '');
@@ -60,14 +75,14 @@ async function open({ lang, dark, width, height, scale, page: which = 'market' }
     if (scale !== 1) await context.addInitScript(textSizeFromTheStart, TEXT_SCALE_CSS(scale));
     await context.route('**/api/**', (route) => {
         const url = new URL(route.request().url());
-        const body = url.pathname === '/api/groups' ? [{ id: 'g-1', name: 'Gardeners', viewerStatus: 'active' }] : mockResponse(url.pathname, url.search, POSTS);
+        const body = url.pathname === '/api/groups' ? [{ id: 'g-1', name: 'Gardeners', viewerStatus: 'active' }] : url.pathname === '/api/home' ? HOME : mockResponse(url.pathname, url.search, POSTS);
         return route.fulfill(body === undefined ? NO_ANSWER : { json: body });
     });
     await context.route('**/ws**', (route) => route.abort());
     const page = await context.newPage();
     page.on('pageerror', (e) => { failed++; console.error(`  ✗ the page threw: ${e.message}`); });
     await page.goto(`${origin}/e2e/market-rows-harness.html?lang=${lang}&page=${which}`);
-    if (which === 'market') await page.waitForSelector('[data-whole-card]', { timeout: 10_000 });
+    await page.waitForSelector({ market: '[data-whole-card]', home: '[data-testid="home-card-community"]', pulse: '[data-testid="pulse-add"]' }[which], { timeout: 10_000, state: 'attached' });
     await page.evaluate(() => document.fonts.ready);
     await page.waitForTimeout(250);
     return page;
@@ -177,6 +192,41 @@ async function run({ lang, dark, width, height, scale }) {
     await page.context().close();
 }
 
+/** Home and the Pulse: the round button, whole above the bar, and at every scroll either clear of the controls or out of the way. */
+async function addButton({ which, lang, dark }) {
+    const name = `${which}-${lang}-${dark ? 'classic' : 'light'}-320x545-1.3`;
+    const page = await open({ lang, dark, width: 320, height: 545, scale: 1.3, page: which });
+    await shoot(page, name);
+    const out = await page.evaluate(async (id) => {
+        const main = document.querySelector('main');
+        const add = document.querySelector(`[data-testid="${id}"]`);
+        const bar = document.querySelector('#bottom-bar').getBoundingClientRect().top;
+        const seen = { shown: 0, aside: 0, over: [] };
+        const r = add.getBoundingClientRect();
+        for (let top = 0; ; top += 40) {
+            main.scrollTop = top;
+            await new Promise((f) => setTimeout(f, 60));
+            if (getComputedStyle(add).visibility === 'hidden') seen.aside++;
+            else {
+                seen.shown++;
+                for (const el of main.querySelectorAll('button, a[href], input, select, textarea, [role="button"]')) {
+                    const k = el.getBoundingClientRect();
+                    // A pixel of touching edges is not a cover.
+                    if (el !== add && k.width > 0 && k.left < r.right - 2 && k.right > r.left + 2 && k.top < r.bottom - 2 && k.bottom > r.top + 2 && getComputedStyle(el).visibility !== 'hidden') seen.over.push(`${el.getAttribute('aria-label') || el.textContent.trim().slice(0, 30)} at ${top}`);
+                }
+            }
+            if (top >= main.scrollHeight - main.clientHeight) break;
+        }
+        return { ...seen, atEnd: getComputedStyle(add).visibility, width: r.width, height: r.height, bottom: r.bottom, right: innerWidth - r.right, bar, sideways: main.scrollWidth - main.clientWidth };
+    }, which === 'home' ? 'home-add-post' : 'pulse-add');
+    console.log(`  ${name}: ${Math.round(out.width)}x${Math.round(out.height)}, ends ${Math.round(out.bottom)} over a bar at ${Math.round(out.bar)}; shown at ${out.shown} scroll stops, aside at ${out.aside}`);
+    need(out.width === 56 && out.height === 56 && out.bottom <= out.bar && out.right >= 0, name, 'the add button is not a round 56 px one above the bar');
+    need(out.over.length === 0, name, `the add button is over ${out.over.join(', ')}`);
+    need(out.atEnd !== 'hidden', name, 'at the end of the page the add button is still out of the way');
+    need(out.sideways <= 0, name, `the page scrolls sideways by ${out.sideways} px`);
+    await page.context().close();
+}
+
 try {
     const jobs = [];
     for (const dark of [true, false]) {
@@ -186,6 +236,7 @@ try {
     jobs.push({ lang: 'de', dark: true, width: 360, height: 780, scale: 1 }, { lang: 'ml', dark: true, width: 360, height: 780, scale: 1 });
     // Two at a time: this Mac is shared.
     await Promise.all([0, 1].map(async (n) => { for (let i = n; i < jobs.length; i += 2) await run(jobs[i]); }));
+    await Promise.all(['home', 'pulse'].map(async (which) => { for (const [lang, dark] of [['en', true], ['ml', false]]) await addButton({ which, lang, dark }); }));
 } finally {
     await browser.close();
     await server.close();

@@ -93,13 +93,14 @@ export async function openMarket(browser, origin, { width, height = 1200, dark =
     // The app is LIGHT by default whatever the device is set to (useTheme, #930 and the day after): dark only
     // arrives from a stored Settings choice. So seed the choice itself, exactly as Settings would have written
     // it, rather than relying on the emulated colour scheme — otherwise every "dark" picture comes out light.
-    // `storage`: other keys a picture needs on the device, as the app would have written them (the view mode, a stamp).
+    // `storage`: other keys a picture needs on the device, as the app would have written them (the view mode, a stamp). The grid
+    // unless a picture asks for another view: on a phone's width the Market itself opens as a list.
     await context.addInitScript(([mode, extra]) => {
         try {
             localStorage.setItem('beanpool-theme-mode', mode);
             for (const [k, v] of Object.entries(extra)) localStorage.setItem(k, v);
         } catch { /* a picture of the default theme is still a picture */ }
-    }, [dark ? 'dark' : 'light', storage]);
+    }, [dark ? 'dark' : 'light', { marketplace_view_mode: 'grid', ...storage }]);
 
     const unrouted = [];
     await context.route('**/api/**', async (route) => {

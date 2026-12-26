@@ -86,7 +86,8 @@ export function AddButton({ words, name, onAdd, testId }: {
             // Hidden, not gone: its place on the screen is still what is looked under.
             style={{ bottom: 'calc(var(--bottom-nav-offset) + 16px)', visibility: aside ? 'hidden' : undefined }}
         >
-            {round ? <span aria-hidden="true">+</span> : words}
+            <span aria-hidden="true">+</span>
+            {!round && words}
         </button>
     );
 }

@@ -5148,7 +5148,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
             {/* The floating add button. Away while the category tiles are open: it would rest on them. */}
             {!isVisitor && !showCategoryPicker && (
-                <AddButton testId="market-add-post" words={`+ ${t('ADD POST')}`} name={t('Add a post')} onAdd={() => onNavigate?.('map-post')} />
+                <AddButton testId="market-add-post" words={t('ADD POST')} name={t('Add a post')} onAdd={() => onNavigate?.('map-post')} />
             )}
             {/* Modals */}
             {showMore && <MarketMoreSheet filters={moreFilters} onClose={() => setShowMore(false)} />}

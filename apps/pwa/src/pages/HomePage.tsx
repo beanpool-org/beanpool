@@ -3727,7 +3727,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
 
     return (
         <div ref={setPage} className={`px-4 pt-2 min-w-0 ${addsPost ? 'pb-24' : 'pb-6'}`} data-testid="home-page" data-columns={cols}>
-            {addsPost && <AddButton testId="home-add-post" words={`+ ${t('ADD POST')}`} name={t('Add a post')} onAdd={() => onNavigate('map-post')} />}
+            {addsPost && <AddButton testId="home-add-post" words={t('ADD POST')} name={t('Add a post')} onAdd={() => onNavigate('map-post')} />}
             <div className="mx-auto" style={{ maxWidth: gridWidth(cols) }}>
                 {reveal && <style>{HOME_CARD_IN_STYLE}</style>}
                 <p className="sr-only" aria-live="polite" data-testid="home-live">{live}</p>

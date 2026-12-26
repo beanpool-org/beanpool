@@ -1,0 +1,273 @@
+// @vitest-environment jsdom
+/**
+ * Reply and Edit give the keyboard back (components/chat/useMessageMenu.ts), in the two screens that have them, rendered for
+ * real: app/chat/[id].tsx (one-to-one) and components/GroupChatView.tsx (a group), with the real composer, row and sheet. The
+ * sheet closes the keyboard as it opens. If it was up, Reply or Edit puts the cursor back in the box, once the sheet's window
+ * has gone; if it was down, the box is left alone. The harness is dm-requests-chat-render.test.ts's.
+ */
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+// The shipped pictures' requires (utils/bundled-avatars.ts, through MemberAvatar and the picture sheet) load as a number.
+vi.hoisted(() => {
+    const Loader = (process as any).getBuiltinModule('node:module');
+    Loader._extensions['.jpg'] = (m: { exports: unknown }) => { m.exports = 1; };
+});
+import Module from 'node:module';
+import { act, createElement, Fragment, useEffect } from 'react';
+import { createRoot, type Root } from 'react-dom/client';
+
+(Module as any)._extensions['.png'] = (m: { exports: unknown }) => { m.exports = 1; };
+(globalThis as any).__DEV__ = false;
+(globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
+
+const alerts = vi.hoisted(() => ({ said: [] as string[], opened: [] as string[] }));
+/** The phone's keyboard: up or down, and closed as the real one closes (the box loses the cursor). */
+const keyboard = vi.hoisted(() => ({ up: false }));
+
+vi.mock('react-native', () => {
+    const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', radio: 'radio', alert: 'alert', progressbar: 'progressbar' };
+    const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(4).filter((x) => x && typeof x === 'object'));
+    const el = (tag: string) => function Host(props: Record<string, any>) {
+        const { children, onPress, onLayout, accessibilityLabel, testID, placeholder, onChangeText, disabled, ref } = props;
+        useEffect(() => { onLayout?.({ nativeEvent: { layout: { x: 0, y: 0, width: 288, height: 40 } } }); }, []);
+        const attrs: Record<string, unknown> = {};
+        if (testID) attrs['data-testid'] = testID;
+        if (onPress && !disabled) attrs.onClick = (e: { stopPropagation(): void }) => { e.stopPropagation(); onPress({ stopPropagation() {}, nativeEvent: {} }); };
+        if (accessibilityLabel) attrs['aria-label'] = accessibilityLabel;
+        if (placeholder) attrs.placeholder = placeholder;
+        // The box is a real input, so the cursor is where the document says it is; React Native's two calls on it besides.
+        if (onChangeText) {
+            attrs.onChange = () => {};
+            attrs.ref = (node: any) => {
+                if (node) Object.assign(node, { clear: () => { node.value = ''; }, setNativeProps: (p: { text: string }) => { node.value = p.text; } });
+                if (typeof ref === 'function') ref(node); else if (ref) ref.current = node;
+            };
+        }
+        return createElement(tag, attrs, onChangeText ? undefined : children);
+    };
+    const listener = () => ({ remove() {} });
+    const FlatList = ({ data, renderItem, keyExtractor, ListHeaderComponent, ListFooterComponent, ListEmptyComponent }: Record<string, any>) => createElement('div', null,
+        ListHeaderComponent,
+        (data ?? []).length
+            ? data.map((item: any, index: number) => createElement(Fragment, { key: keyExtractor ? keyExtractor(item, index) : index }, renderItem({ item, index })))
+            : ListEmptyComponent,
+        ListFooterComponent);
+    return {
+        Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
+        Image: el('img'),
+        Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
+        FlatList,
+        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
+        TouchableOpacity: el('button'), SafeAreaView: el('div'), RefreshControl: () => null, ActivityIndicator: () => createElement('span', { 'data-spinner': 'true' }),
+        Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
+        StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, absoluteFillObject: {}, flatten: (s: unknown) => flat(s) },
+        Alert: { alert: (title: string, body?: string, buttons?: Array<{ text?: string }>) => { alerts.said.push(title); if (body) alerts.said.push(body); for (const b of buttons ?? []) if (b.text) alerts.said.push(b.text); } },
+        Share: { share: async () => ({}) },
+        Linking: { openURL: async (url: string) => { alerts.opened.push(url); }, openSettings: async () => {} },
+        DeviceEventEmitter: { addListener: listener, emit() {} },
+        AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) },
+        AccessibilityInfo: { announceForAccessibility: () => {}, isScreenReaderEnabled: async () => false, isReduceMotionEnabled: async () => false, addEventListener: () => ({ remove() {} }) },
+        Keyboard: { addListener: listener, dismiss() {} },
+        LayoutAnimation: { configureNext() {}, create: () => ({}), Presets: { easeInEaseOut: {} } },
+        I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: () => {}, forceRTL: () => {} },
+        NativeModules: {},
+        useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
+    };
+});
+const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
+vi.mock('expo-router', async () => {
+    const { useEffect: effect } = await import('react');
+    return {
+        router: { push() {}, navigate() {}, replace() {}, back() {}, setParams() {}, canGoBack: () => true },
+        useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
+        useLocalSearchParams: () => params.now,
+        Stack: { Screen: () => null },
+        ErrorBoundary: () => null,
+    };
+});
+const store = vi.hoisted(() => ({ map: new Map<string, string>() }));
+vi.mock('@react-native-async-storage/async-storage', () => ({
+    default: {
+        getItem: vi.fn(async (k: string) => store.map.get(k) ?? null),
+        setItem: vi.fn(async (k: string, v: string) => { store.map.set(k, v); }),
+        removeItem: vi.fn(async (k: string) => { store.map.delete(k); }),
+    },
+}));
+vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: ({ name }: { name: string }) => createElement('i', { 'data-icon': name }) }));
+vi.mock('expo-status-bar', () => ({ StatusBar: () => null }));
+vi.mock('expo-image-picker', () => ({ requestCameraPermissionsAsync: async () => ({ granted: false }), launchCameraAsync: async () => ({ canceled: true }), launchImageLibraryAsync: async () => ({ canceled: true }) }));
+vi.mock('expo-image-manipulator', () => ({ manipulateAsync: async () => ({}), SaveFormat: { JPEG: 'jpeg' } }));
+vi.mock('expo-haptics', () => ({ impactAsync: async () => {}, notificationAsync: async () => {}, selectionAsync: async () => {}, ImpactFeedbackStyle: {}, NotificationFeedbackType: {} }));
+vi.mock('expo-secure-store', () => ({ getItemAsync: async () => null, setItemAsync: async () => {}, deleteItemAsync: async () => {}, WHEN_UNLOCKED_THIS_DEVICE_ONLY: 1, WHEN_UNLOCKED: 2, AFTER_FIRST_UNLOCK: 3 }));
+vi.mock('expo-crypto', async () => {
+    const { randomBytes } = await import('node:crypto');
+    return { getRandomBytes: (len: number) => new Uint8Array(randomBytes(len)), randomUUID: () => 'a-uuid' };
+});
+vi.mock('expo-constants', () => ({ default: { expoConfig: { version: '1.0.0' } } }));
+vi.mock('expo-sqlite', () => ({ openDatabaseAsync: vi.fn() }));
+vi.mock('expo-file-system/legacy', () => ({ cacheDirectory: '/tmp/cache/', documentDirectory: '/tmp/doc/', getInfoAsync: async () => ({ exists: false }), deleteAsync: async () => {}, writeAsStringAsync: async () => {}, readAsStringAsync: async () => '', makeDirectoryAsync: async () => {} }));
+vi.mock('expo-file-system', () => ({}));
+vi.mock('expo-local-authentication', () => ({ SecurityLevel: { NONE: 0 }, hasHardwareAsync: async () => false, isEnrolledAsync: async () => false, authenticateAsync: async () => ({ success: false }) }));
+vi.mock('expo-clipboard', () => ({ setStringAsync: async () => true }));
+vi.mock('expo-linking', () => ({ createURL: (p: string) => `beanpool://${p}`, openURL: async () => {} }));
+vi.mock('expo-web-browser', () => ({ openAuthSessionAsync: async () => ({}), maybeCompleteAuthSession: () => {} }));
+vi.mock('expo-apple-authentication', () => ({}));
+vi.mock('expo-image', () => ({ Image: () => createElement('img') }));
+vi.mock('expo-notifications', () => ({}));
+vi.mock('expo-device', () => ({}));
+vi.mock('expo-location', () => ({ getForegroundPermissionsAsync: async () => ({ status: 'denied' }) }));
+vi.mock('react-native-worklets', () => ({ scheduleOnRN: (fn: (...a: unknown[]) => void, ...a: unknown[]) => fn(...a) }));
+vi.mock('react-native-safe-area-context', () => ({
+    useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }),
+    SafeAreaView: ({ children }: { children?: unknown }) => createElement('div', null, children as any),
+}));
+vi.mock('react-native-keyboard-controller', () => {
+    const pass = ({ children }: { children?: unknown }) => createElement('div', null, children as any);
+    return {
+        KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardController: {
+            isVisible: () => keyboard.up,
+            dismiss: async () => { keyboard.up = false; (document.activeElement as HTMLElement | null)?.blur(); },
+            setInputMode: () => {}, setDefaultMode: () => {},
+        },
+        AndroidSoftInputModes: {}, useKeyboardState: (pick?: (s: { isVisible: boolean; height: number }) => unknown) => (pick ? pick({ isVisible: false, height: 0 }) : { isVisible: false, height: 0 }),
+        useKeyboardHandler: () => {},
+    };
+});
+vi.mock('../../services/pillar-sync', () => ({ requestSync: async () => {}, isPillarSyncActive: () => false, syncLandedOnThisCopy: async () => false, PILLAR_SYNC_ENDED: 'pillar_sync_ended' }));
+vi.mock('../../app/ThemeContext', async () => {
+    const { lightColors } = await import('../../constants/colors');
+    return {
+        useTheme: () => ({ theme: 'light', colors: lightColors }),
+        useStyles: (make: (t: { theme: string; colors: unknown; patternEnabled: boolean }) => unknown) => make({ theme: 'light', colors: lightColors, patternEnabled: false }),
+    };
+});
+const ME = { publicKey: 'me-key', privateKey: 'me-priv', callsign: 'Ana' };
+vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: ME }) }));
+vi.mock('../../components/MemberAvatar', () => ({ MemberAvatar: () => createElement('span', { 'data-avatar': 'true' }) }));
+vi.mock('../node-post', () => ({
+    signedGet: () => new Promise(() => {}), signedPost: () => new Promise(() => {}),
+    anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
+}));
+const blocks = vi.hoisted(() => ({ made: [] as string[], reports: [] as unknown[][], list: [] as string[] }));
+vi.mock('../blocklist', () => ({
+    isUserBlocked: async () => false, getBlockedUsers: async () => blocks.list, BLOCKLIST_UPDATED_EVENT: 'blocklist_updated',
+    blockUser: async (key: string, ...report: unknown[]) => { blocks.made.push(key); blocks.reports.push(report); return true; },
+}));
+// Which screen /chat/:id draws is utils/chat-route's call (tested there); here the test names it.
+const route = vi.hoisted(() => ({ now: { view: 'dm', screenId: 'dm1' } as { view: string; screenId: string } }));
+vi.mock('../chat-route', () => ({ routeChat: async () => route.now }));
+// The move a chat that doesn't open in place offers (utils/push-notice-switch.ts openNoticeIn): recorded, nothing switches.
+const moveTo = vi.hoisted(() => ({ run: null as null | ((...a: unknown[]) => Promise<unknown>) }));
+vi.mock('../push-notice-switch', async (orig) => ({ ...(await orig<Record<string, unknown>>()), openNoticeIn: (...a: unknown[]) => moveTo.run?.(...a) ?? Promise.resolve('held') }));
+// The group's key code (group-chat-keys.ts) is off the words layer; the screen's keyring answers "never held".
+vi.mock('../group-chat-keys', async (importOriginal) => ({ ...(await importOriginal<Record<string, unknown>>()), groupKeysLookUnopenable: () => false }));
+const net = vi.hoisted(() => ({ calls: [] as string[], answer: null as null | ((name: string, args: unknown[]) => Promise<unknown> | undefined) }));
+vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(net.calls, (name, args) => net.answer?.(name, args)));
+
+
+// The group screen's look for the account's key (utils/outside-chat-live.ts): none here.
+vi.mock('../identity', async (orig) => ({ ...(await orig<Record<string, unknown>>()), loadIdentity: async () => null }));
+
+import { LanguageProvider } from '../../components/LanguageProvider';
+import { GroupChatView } from '../../components/GroupChatView';
+import ChatRoute from '../../app/chat/[id]';
+import { SHEET_GONE_MS } from '../../components/chat/useMessageMenu';
+
+const NODE = 'https://riverside.example';
+const iso = () => new Date(Date.now() - 60_000).toISOString();
+
+function standIn(over: Record<string, unknown>): void {
+    const answers: Record<string, unknown> = {
+        getConversation: null, getMessages: [], getDealsBetween: [], getDmKeyChange: null, getDmKeyCodeInfo: null, getKnownChatMute: null, oldestUnreadAt: null,
+        markConversationRead: undefined, markThreadReadOnNode: undefined,
+        getDb: { getAllAsync: async () => [], getFirstAsync: async () => null, runAsync: async () => ({}) },
+        heldChatIsDm: true, closeHeldCopies: undefined, syncSingleConversation: true,
+        ...over,
+    };
+    net.answer = (name) => (name in answers ? Promise.resolve(answers[name]) : undefined);
+}
+
+let host: HTMLDivElement;
+let root: Root;
+beforeEach(() => {
+    host = document.createElement('div');
+    document.body.appendChild(host);
+    root = createRoot(host);
+    keyboard.up = false;
+    store.map.clear();
+    store.map.set('beanpool_anchor_url', NODE);
+    route.now = { view: 'dm', screenId: 'dm1' };
+    params.now = { id: 'dm1' };
+    globalThis.fetch = vi.fn(async () => new Response('{}', { status: 404 })) as typeof fetch;
+});
+afterEach(() => { act(() => root.unmount()); host.remove(); });
+
+const settle = async (n = 12) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
+const wait = (ms: number) => act(async () => { await new Promise((r) => setTimeout(r, ms)); });
+async function draw(screen: ReturnType<typeof createElement>): Promise<void> {
+    await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, screen) as any); });
+    await settle();
+}
+const openDm = () => {
+    standIn({
+        getConversation: { name: 'Kofi', otherPubkey: 'kofi-key', type: 'dm' },
+        getMessages: [
+            { id: 'theirs', senderId: 'kofi-key', authorPubkey: 'kofi-key', type: 'text', text: 'Is the ladder free?', rawTimestamp: iso(), timestamp: '10:00' },
+            { id: 'mine', senderId: ME.publicKey, authorPubkey: ME.publicKey, type: 'text', text: 'Yes it is', rawTimestamp: iso(), timestamp: '10:01' },
+        ],
+    });
+    return draw(createElement(ChatRoute));
+};
+const openGroup = () => {
+    const line = (id: string, author: string, words: string) => ({ id, type: 'text', authorPubkey: author, timestamp: iso(), metadata: {}, ciphertext: btoa(words), nonce: 'plaintext-v1' });
+    standIn({
+        getGroupChat: { messages: [line('theirs', 'kofi-key', 'Is the ladder free?'), line('mine', ME.publicKey, 'Yes it is')], canPost: true, isConvenor: false, readOnly: false },
+        fetchGroupDetails: null,
+        groupScreenKeyringFor: { seenLocked: async () => false, noteShownRoster: () => {}, serveMissing: async () => {}, sync: async () => null },
+    });
+    return draw(createElement(GroupChatView as any, { kind: 'group', id: 'g1', initialName: 'Bakers' }));
+};
+
+const box = () => host.querySelector<HTMLInputElement>('input[placeholder^="Message"]')!;
+const sheet = () => host.querySelector('[data-testid="message-menu"]');
+/** The member types (keyboard up, the cursor in the box), or has put the keyboard away. */
+function setKeyboard(up: boolean) {
+    keyboard.up = up;
+    act(() => { if (up) box().focus(); else box().blur(); });
+}
+/** Taps a line's bubble (twice: a second tap can land before the sheet does), then a row of its sheet or the backdrop. */
+async function pick(words: string, row: 'reply' | 'edit' | 'close'): Promise<void> {
+    const bubble = Array.from(host.querySelectorAll<HTMLElement>('button:not([aria-label])')).find((b) => b.textContent?.includes(words));
+    expect(bubble, `a bubble reading "${words}"`).toBeTruthy();
+    await act(async () => { bubble!.click(); bubble!.click(); });
+    await settle(2);
+    expect(sheet(), 'the sheet').not.toBeNull();
+    // The sheet is up and the keyboard has gone from under it.
+    expect(document.activeElement).not.toBe(box());
+    const to = row === 'close' ? 'button[aria-label="Close menu"]' : `[data-testid="message-menu-${row}"]`;
+    await act(async () => { host.querySelector<HTMLElement>(to)!.click(); });
+    await settle(2);
+}
+
+describe.each([['a one-to-one chat', openDm], ['a group chat', openGroup]] as const)('Reply and Edit in %s', (_name, openChat) => {
+    it.each([['reply', 'Is the ladder free?'], ['edit', 'Yes it is']] as const)('%s: the keyboard comes back if it was up, after the sheet has gone, and stays down otherwise', async (row, words) => {
+        await openChat();
+
+        setKeyboard(true);
+        await pick(words, row);
+        expect(sheet()).toBeNull();
+        expect(document.activeElement, 'not while the sheet\'s window may still be there').not.toBe(box());
+        await wait(SHEET_GONE_MS + 50);
+        expect(document.activeElement, 'the cursor back in the box').toBe(box());
+        if (row === 'edit') expect(box().value).toBe(words);
+
+        setKeyboard(false);
+        await pick(words, row);
+        await wait(SHEET_GONE_MS + 50);
+        expect(document.activeElement, 'the keyboard was down: the box is left alone').not.toBe(box());
+
+        setKeyboard(true);
+        await pick(words, 'close');
+        await wait(SHEET_GONE_MS + 50);
+        expect(document.activeElement, 'closed with neither: down').not.toBe(box());
+    });
+});

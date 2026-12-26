@@ -134,7 +134,7 @@ vi.mock('react-native-safe-area-context', () => ({
 vi.mock('react-native-keyboard-controller', () => {
     const pass = ({ children }: { children?: unknown }) => createElement('div', null, children as any);
     return {
-        KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardController: { dismiss: async () => {}, setInputMode: () => {}, setDefaultMode: () => {} },
+        KeyboardAvoidingView: pass, KeyboardAwareScrollView: pass, KeyboardController: { isVisible: () => false, dismiss: async () => {}, setInputMode: () => {}, setDefaultMode: () => {} },
         AndroidSoftInputModes: {}, useKeyboardState: (pick?: (s: { isVisible: boolean; height: number }) => unknown) => (pick ? pick({ isVisible: false, height: 0 }) : { isVisible: false, height: 0 }),
         useKeyboardHandler: () => {},
     };

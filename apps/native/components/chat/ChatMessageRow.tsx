@@ -72,7 +72,8 @@ export function ChatMessageRow({
                     about={about}
                     onPress={onPressBubble}
                     onLongPress={onPressBubble}
-                    highlighted={menuOpen}
+                    // The sheet's own condition: a line removed under an open menu loses the outline with the sheet.
+                    highlighted={menuOpen && hasAnyAction(actions)}
                     actions={readerActions.map(({ name, label }) => ({ name, label }))}
                     onAction={(name) => readerActions.find(a => a.name === name)?.run()}
                     onPressUrl={onPressUrl}

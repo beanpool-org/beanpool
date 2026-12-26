@@ -2,7 +2,7 @@
  * Tests only: core's one table of what a chat message offers (@beanpool/core/message-actions-vectors), run against the
  * phone's own screens (slice CH6). A screen hands each bubble it draws the actions on offer (ChatMessageRow's `actions`):
  * `recordingRow` keeps what was handed, and the row still draws them for real. What the row draws from them is
- * chat-line-menu-render.test.ts's and chat-message-actions-render.test.ts's.
+ * chat-line-menu-render.test.ts's and chat-message-menu-render.test.ts's.
  */
 import { createElement } from 'react';
 import { messageActionCells, offered, type ActionCell, type ActionName, type ActionRoleKey } from '@beanpool/core/message-actions-vectors';

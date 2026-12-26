@@ -1812,12 +1812,14 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         const handleReplyPress = () => {
             setReplyToMessage(item);
             setEditingMessage(null);
+            messageMenu.backToBox(() => composerRef.current?.focus());
         };
 
         const handleEditPress = () => {
             // The box takes the line's words from the effect on editingMessage, once the composer is drawn.
             setEditingMessage(item);
             setReplyToMessage(null);
+            messageMenu.backToBox(() => composerRef.current?.focus());
         };
 
         const quote = item.metadata?.replyToId ? (() => {

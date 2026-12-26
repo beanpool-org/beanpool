@@ -29,6 +29,10 @@ const MIN_PAIRS_MEASURED = 4300; // unchanged 5 Nov 2026: 7,041 measured (3,515 
 const MAX_UNREAD_STYLES = 1528; // 1,468 measured 6 Nov 2026 on feat/vouchers-names-list-phone once the scanner follows StyleSheet.create(namesListStyleSpec(colors)) into utils/names-list-style.ts (names-list.tsx is read now: 7,413 pairs, was 7,229), + the same ~60 margin; was 1,908 on main (1,848 measured)
 const MAX_UNREAD_TABLE_FILES = 45; // 5 Nov: 43 on main + A4's ArrangeGhost (#2895: Home's homeStyles table, its colours inline and read; the ghost is aria-hidden) + O2's StarterOffersSheet (#2894: the shared sheet-parts table, as AddCardSheet and CardSettingsSheet); was 43 on main f9fbbfd8 (31 Oct)
 
+// Words under 4.5:1 only because of `opacity` on them or on a parent: pressed, locked and past-item looks written before
+// the scanner read a parent's strength (27 Dec 2026). The count may only fall; lower it in the change that fixes some.
+const MAX_FADED_PAIRS = 154;
+
 describe('the phone\'s buttons and labels reach 4.5:1 in every colour set', () => {
     const report = scanTree(ROOT);
     const per = report.stats.checked;
@@ -57,6 +61,11 @@ describe('the phone\'s buttons and labels reach 4.5:1 in every colour set', () =
 
     it('has no exception that excuses nothing, or without a reason', () => {
         expect(report.badExceptions).toEqual([]);
+    });
+
+    it('adds no words dimmed under the bar by a part strength on them or on a parent', () => {
+        expect(report.faded.length, `${report.faded.length} pairs read under the bar once dimmed (ceiling ${MAX_FADED_PAIRS}): dim a picture or a fill, never words`)
+            .toBeLessThanOrEqual(MAX_FADED_PAIRS);
     });
 
     it('has no pair under the bar', () => {

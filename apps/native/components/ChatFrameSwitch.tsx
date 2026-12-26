@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { t, type ChatSide, type ChatSideEntry } from '@beanpool/core';
 import { useStyles } from '../app/ThemeContext';
-import { unbreakable } from '../utils/unbreakable';
+import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../utils/switch-label';
 
 /**
  * The Chat tab's top where this community's forum is on (slice T0; DESIGN-forums-messaging-joint-fable.md §2.1): Chats ·
@@ -60,16 +60,15 @@ export function ChatFrameSwitch({ sides, side, onChange, testID }: {
                         accessibilityState={{ selected: active }}
                         accessibilityLabel={t(entry.label)}
                     >
-                        {/* Half the row each: a longer name in another language shrinks to fit rather than being cut. Drawn with
-                            no-break spaces (utils/unbreakable.ts), so Vietnamese's "Diễn đàn" is never broken at its space and cut. */}
+                        {/* Half the row each: a longer name wraps to two lines, then shrinks 15 % at most (utils/switch-label.ts). */}
                         <Text
-                            style={[styles.label, active && styles.labelActive]}
-                            numberOfLines={1}
+                            style={[styles.label, active && styles.labelActive, { textAlign: 'center' }]}
+                            numberOfLines={switchLines(t(entry.label))}
                             adjustsFontSizeToFit
-                            minimumFontScale={0.7}
+                            minimumFontScale={SWITCH_LABEL_MIN_SCALE}
                             maxFontSizeMultiplier={1.3}
                         >
-                            {unbreakable(t(entry.label))}
+                            {t(entry.label)}
                         </Text>
                         {active && <View style={styles.underline} pointerEvents="none" />}
                     </Pressable>

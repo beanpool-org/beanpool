@@ -1048,3 +1048,40 @@ describe('every colour set, Dark (night) included', () => {
         expect(r.findings.filter((f) => f.theme === 'night')).toHaveLength(1);
     });
 });
+
+describe('a part strength on a parent dims the words on it (the tab bar\'s 60 % names hid from the check this way)', () => {
+    const screen = (wrap: string) => `
+export function Row({ focused }) {
+    const { colors } = useTheme();
+    return (
+        <View style={{ backgroundColor: colors.surface.card }}>
+            <View style={${wrap}}>
+                <Text style={{ color: colors.text.secondary, fontSize: 11 }}>Home</Text>
+            </View>
+        </View>
+    );
+}`;
+
+    it('at full strength nothing is under the bar', () => {
+        const r = scanRaw(screen('{ padding: 2 }'));
+        expect([r.findings, r.faded]).toEqual([[], []]);
+    });
+
+    it('at 0.6 the same words are reported, apart from the pairs that fail at full strength', () => {
+        const r = scanRaw(screen('{ opacity: 0.6 }'));
+        expect(r.findings).toEqual([]);
+        expect(r.faded.map((f) => [f.theme, f.faded, f.ratio < 4.5]).sort()).toEqual([['dark', true, true], ['light', true, true]]);
+    });
+
+    it('a strength chosen by a switch is read on the side that dims', () => {
+        const r = scanRaw(screen('{ opacity: focused ? 1 : 0.6 }'));
+        expect(r.faded.length).toBe(2);
+        for (const f of r.faded) expect(f.when).toContain('!(focused)');
+    });
+
+    it('nothing drawn (0) is not read, and a pair already under the bar stays a plain finding', () => {
+        expect(scanRaw(screen('{ opacity: 0 }')).faded).toEqual([]);
+        const same = scanRaw(screen('{ opacity: 0.6 }').replace('color: colors.text.secondary', 'color: colors.surface.card'));
+        expect([same.findings.length, same.faded.length]).toEqual([2, 0]);
+    });
+});

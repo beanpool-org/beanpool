@@ -26,7 +26,6 @@ import { normaliseInviteCode, redeemTargetUrl } from '../../utils/invite-parser'
 import { palette } from '../../constants/colors';
 import { useTheme, useStyles } from '../ThemeContext';
 import { initialPeopleView, isPeopleView, type PeopleView } from '../../utils/talk-views';
-import { unbreakable } from '../../utils/unbreakable';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
@@ -76,6 +75,7 @@ import { CREDIT_FILTERS, type CreditFilter } from '../../utils/credit-view';
 import { usePeopleVisitEnds } from '../../utils/people-visit';
 import { useShowCredit } from '../../utils/use-show-credit';
 import { useCommunityOnline, ONLINE_RETRY_MS } from '../../utils/use-community-online';
+import { SWITCH_LABEL_MIN_SCALE, narrowForSwitch, switchLabel, switchLines } from '../../utils/switch-label';
 
 type SubView = PeopleView;
 type SortOption = MemberSort;
@@ -131,7 +131,7 @@ export default function PeopleScreen() {
         pillActive: { backgroundColor: colors.surface.subtle, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1, borderWidth: 1, borderColor: colors.border.default },
         // The name's box is the pill's whole width (stretch), not just its own words' measured width, so a fraction of a dp
         // between how Android measures the words and how it draws them comes out of the pill's spare room, never the words.
-        pillText: { alignSelf: 'stretch', fontSize: 11, fontWeight: '600', color: colors.text.secondary },
+        pillText: { alignSelf: 'stretch', fontSize: 13, fontWeight: '600', color: colors.text.secondary },
         pillTextActive: { color: colors.text.body, fontWeight: '800' },
         
         emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
@@ -430,7 +430,8 @@ export default function PeopleScreen() {
     // The search box's room for its placeholder, and the member list's header height (its rows' places count it).
     const [searchRoom, setSearchRoom] = useState(0);
     const [memberHeaderHeight, setMemberHeaderHeight] = useState(0);
-    const { fontScale } = useWindowDimensions();
+    const { fontScale, width: windowWidth } = useWindowDimensions();
+    const narrow = narrowForSwitch(windowWidth, fontScale);
     const [sortOption, setSortOption] = useState<SortOption>('newest');
 
     const [friends, setFriends] = useState<any[]>([]);
@@ -1251,6 +1252,9 @@ export default function PeopleScreen() {
             <View style={styles.navRow}>
                 {(['friends', 'community', 'invites'] as SubView[]).map(v => {
                     const isActive = view === v;
+                    const name = switchLabel(v === 'invites'
+                        ? (isGuest ? t('🎟️ Register') : knockCount > 0 ? tn(knockCount, '🎟️ Invites ({n})', '🎟️ Invites ({n})') : t('🎟️ Invites'))
+                        : t(PANE_WORDS[v]), narrow);
                     return (
                         <Pressable
                             key={v}
@@ -1259,13 +1263,11 @@ export default function PeopleScreen() {
                             style={[styles.pill, isActive && styles.pillActive]}
                             onPress={() => { setView(v); setFromNotice(false); router.setParams({ view: v }); }}
                         >
-                            {/* One line each: a name too long for the row in another language shrinks, all three together. It never
-                                wraps and never breaks a word: its spaces are no-break spaces (utils/unbreakable.ts), so Android cannot
-                                put the emoji alone on a first line and cut the word below it (Marty, 28 Oct and 28 Nov 2026). */}
-                            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.pillText, isActive && styles.pillTextActive, { textAlign: 'center' }]}>
-                                {unbreakable(v === 'invites'
-                                    ? (isGuest ? t('🎟️ Register') : knockCount > 0 ? tn(knockCount, '🎟️ Invites ({n})', '🎟️ Invites ({n})') : t('🎟️ Invites'))
-                                    : t(PANE_WORDS[v]))}
+                            {/* A name too long for its third drops its emoji on a narrow screen, then wraps to two lines, then
+                                shrinks 15 % at most (utils/switch-label.ts). The emoji stays on the first word's line, so it
+                                is never alone above a cut word. */}
+                            <Text numberOfLines={switchLines(name)} adjustsFontSizeToFit minimumFontScale={SWITCH_LABEL_MIN_SCALE} style={[styles.pillText, isActive && styles.pillTextActive, { textAlign: 'center' }]}>
+                                {name}
                             </Text>
                         </Pressable>
                     );

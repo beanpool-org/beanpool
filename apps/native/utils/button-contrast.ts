@@ -85,7 +85,8 @@ interface Unresolved { unresolved: string }
 type Colour = Paint | Unresolved;
 /** The settings of the unknown conditions this style assumes: `active` -> true. */
 type Cond = Map<string, boolean>;
-interface Props { bg?: Colour; color?: Colour; size?: number; bold?: boolean }
+/** `opacity`: the element's strength, which dims it and everything on it over what is behind. */
+interface Props { bg?: Colour; color?: Colour; size?: number; bold?: boolean; opacity?: number }
 interface Alt { cond: Cond; props: Props }
 
 const isUnresolved = (c: Colour): c is Unresolved => 'unresolved' in c;
@@ -623,6 +624,7 @@ function override(base: Props, over: Props): Props {
         color: over.color ?? base.color,
         size: over.size ?? base.size,
         bold: over.bold ?? base.bold,
+        opacity: over.opacity ?? base.opacity,
     };
 }
 
@@ -652,6 +654,9 @@ function evalObject(o: ts.ObjectLiteralExpression, ctx: Ctx, depth: number): Alt
         if (name === 'backgroundColor' || name === 'color') {
             const options = colourOptions(init, ctx).flatMap((o2): Alt[] => (o2.v ? [{ cond: o2.cond, props: name === 'color' ? { color: o2.v } : { bg: o2.v } }] : []));
             if (options.length) acc = cross(acc, options);
+        } else if (name === 'opacity') {
+            const options = opacityOptions(init, ctx);
+            if (options.length) acc = cross(acc, options);
         } else if (name === 'fontSize') {
             const v = unwrap(init);
             if (ts.isNumericLiteral(v)) acc = cross(acc, [{ cond: new Map(), props: { size: Number(v.text) } }]);
@@ -662,6 +667,16 @@ function evalObject(o: ts.ObjectLiteralExpression, ctx: Ctx, depth: number): Alt
         }
     }
     return acc;
+}
+
+/** A written strength (`0.6`, `focused ? 1 : 0.6`). An animated or computed one is not read. */
+function opacityOptions(e0: ts.Expression, ctx: Ctx): Alt[] {
+    const e = unwrap(e0);
+    if (ts.isNumericLiteral(e)) return [{ cond: new Map(), props: { opacity: Number(e.text) } }];
+    if (!ts.isConditionalExpression(e)) return [];
+    const side = (when: boolean) => settingsWhere(e.condition, when, ctx)
+        .flatMap((c) => withCond(opacityOptions(when ? e.whenTrue : e.whenFalse, ctx), c));
+    return [...side(true), ...side(false)];
 }
 
 function returnedExpression(fn: ts.ArrowFunction | ts.FunctionExpression | ts.FunctionDeclaration): ts.Expression | undefined {
@@ -752,7 +767,7 @@ function evalStyle(e0: ts.Expression, ctx: Ctx, depth = 0): Alt[] {
 /** What an alternative sets, ignoring where it was written: two alternatives with the same signature read the same. */
 function signature(p: Props): string {
     const c = (x?: Colour) => (x ? ('unresolved' in x ? x.unresolved : [x.expr, x.rgba.r, x.rgba.g, x.rgba.b, x.rgba.a]) : null);
-    return JSON.stringify([c(p.bg), c(p.color), p.size ?? null, p.bold ?? null]);
+    return JSON.stringify([c(p.bg), c(p.color), p.size ?? null, p.bold ?? null, p.opacity ?? null]);
 }
 
 /**
@@ -795,6 +810,8 @@ interface Chain {
     disabled: Array<{ cases: Case[]; node: ts.Node }>;
     /** The switches a style chose a colour by on the way down (the render guards in `cond` are left out of a report). */
     styled: string[];
+    /** Strength set on the words' element or a parent: how much is left, and the paints behind the outermost dimmed one. */
+    fade?: { alpha: number; behind: Paint[]; keys: string[] };
 }
 
 /**
@@ -809,6 +826,8 @@ function heldInactive(disabled: Chain['disabled'], cond: Cond, sf: ts.SourceFile
 }
 
 export interface Finding {
+    /** Under the bar only because the words, or a parent of theirs, are drawn at part strength (`opacity`). */
+    faded?: boolean;
     file: string;
     /** The line of the words' element. */
     line: number;
@@ -848,20 +867,28 @@ export interface ContrastReport {
     excused: Array<Finding & { reason: string }>;
     /** Exceptions that excuse nothing, or that are malformed. */
     badExceptions: string[];
+    /** Pairs under the bar only because of a part strength on the words or a parent (e2e/button-contrast.check.ts caps them). */
+    faded: Finding[];
 }
 
 const WIDE_BOLD = 18.66;
 const WIDE = 24;
 const needed = (size: number | undefined, bold: boolean | undefined) => ((size ?? 14) >= WIDE || ((size ?? 14) >= WIDE_BOLD && bold) ? 3 : 4.5);
 
-function groundRatios(paints: Paint[], ink: Rgba, theme: Theme): { ratio: number; ground: string; inkHex: string } {
+function groundRatios(paints: Paint[], ink: Rgba, theme: Theme, fade?: Chain['fade']): { ratio: number; ground: string; inkHex: string } {
     const tree = TREES[theme];
     const bases: string[] = paints[0].rgba.a >= 0.995 ? [tree.surface.app] : [tree.surface.app, tree.surface.card];
     let worst = { ratio: Infinity, ground: '', inkHex: '' };
     for (const base of bases) {
-        let ground: string = base;
-        for (const p of paints) ground = p.rgba.a >= 0.995 ? toHex(p.rgba) : blendOver(toHex(p.rgba), p.rgba.a, ground);
-        const inkHex = ink.a >= 0.995 ? toHex(ink) : blendOver(toHex(ink), ink.a, ground);
+        const over = (under: string, stack: Paint[]) => stack.reduce((g, p) => (p.rgba.a >= 0.995 ? toHex(p.rgba) : blendOver(toHex(p.rgba), p.rgba.a, g)), under);
+        let ground: string = over(base, paints);
+        let inkHex = ink.a >= 0.995 ? toHex(ink) : blendOver(toHex(ink), ink.a, ground);
+        if (fade) {
+            // The dimmed element is drawn whole and then laid over what is behind it: its words and its fill both fade.
+            const behind = over(base, fade.behind);
+            ground = blendOver(ground, fade.alpha, behind);
+            inkHex = blendOver(inkHex, fade.alpha, behind);
+        }
         const ratio = contrastRatio(inkHex, ground);
         if (ratio < worst.ratio) worst = { ratio, ground, inkHex };
     }
@@ -981,21 +1008,26 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
             // Counted, so an over-wide name or alias shows up as a number in the report instead of passing silently.
             if (heldInactive(chain.disabled, cond, sf) || [...cond].some(([k, v]) => v && isDisabledName(k))) { stats.inactive++; return; }
             stats.checked[theme] = (stats.checked[theme] ?? 0) + 1;
-            const { ratio, ground, inkHex } = groundRatios(chain.paints, words.rgba, theme);
+            // A pair under the bar at full strength is that fault; one that fails only once dimmed is counted apart.
+            const full = groundRatios(chain.paints, words.rgba, theme);
+            const min0 = content === 'glyph' ? 3 : needed(props.size, props.bold);
+            const faded = chain.fade !== undefined && Number(full.ratio.toFixed(2)) >= min0;
+            const { ratio, ground, inkHex } = faded ? groundRatios(chain.paints, words.rgba, theme, chain.fade) : full;
             // A symbol on its own (a star, a tick, a cross) is a graphical object, held to WCAG 1.4.11's 3:1, not to the text bar.
             const min = content === 'glyph' ? 3 : needed(props.size, props.bold);
             if (Number(ratio.toFixed(2)) >= min) return;
-            const chosen = new Set([...chain.styled, ...extraKeys]);
+            // The switches that set only a strength are named for a dimmed pair alone.
+            const chosen = new Set([...chain.styled, ...extraKeys, ...(faded ? chain.fade!.keys : [])]);
             const when = [...cond].filter(([k]) => chosen.has(k)).map(([k, v]) => (v ? k : `!(${k})`));
             const line = lineOf(el, sf);
-            const key = [file, theme, words.in, words.expr, words.line, bg.in, bg.expr, bg.line, when.join('&')].join('|');
+            const key = [file, theme, words.in, words.expr, words.line, bg.in, bg.expr, bg.line, when.join('&'), faded].join('|');
             const prior = found.get(key);
             if (prior) { if (!prior.alsoAt.includes(line) && prior.line !== line) prior.alsoAt.push(line); return; }
             found.set(key, {
                 file, line, theme, ratio, min,
                 words: { expr: words.expr, line: words.line, hex: inkHex, ...(words.in ? { in: words.in } : {}) },
                 background: { expr: bg.expr, line: bg.line, hex: ground, ...(bg.in ? { in: bg.in } : {}) },
-                when, alsoAt: [],
+                when, alsoAt: [], ...(faded ? { faded } : {}),
             });
         };
 
@@ -1049,20 +1081,34 @@ function scanFile(file: string, text: string, stats: Stats, found: Map<string, F
                 : ts.isJsxExpression(disabledProp.initializer) && disabledProp.initializer.expression ? condCases(disabledProp.initializer.expression, ctx)
                 : null;
 
+            // The switches that choose a colour, a fill or a size here; the rest of `own`'s set only a strength.
+            const colourKeys = new Set(simplify(own.map((a) => ({ cond: a.cond, props: { ...a.props, opacity: undefined } }))).flatMap((a) => [...a.cond.keys()]));
+
             const next: Chain[] = [];
             for (const chain of boxed ? chains : fresh()) {
                 for (const alt of own) {
                     const cond = mergeCond(chain.cond, alt.cond);
                     if (!cond) continue;
                     const disabled = disabledCases ? [...chain.disabled, { cases: disabledCases, node }] : chain.disabled;
-                    const styled = [...chain.styled, ...alt.cond.keys()];
+                    const named = [...alt.cond.keys()].filter((k) => colourKeys.has(k));
+                    const styled = [...chain.styled, ...named];
+                    const strength = alt.props.opacity ?? 1;
+                    // Strength 0 draws nothing (an element waiting to appear), so there is nothing to read.
+                    const fade = strength > 0 && strength < 1
+                        ? {
+                            alpha: (chain.fade?.alpha ?? 1) * strength,
+                            behind: chain.fade?.behind ?? chain.paints,
+                            keys: [...(chain.fade?.keys ?? []), ...alt.cond.keys()],
+                        }
+                        : chain.fade;
                     let c: Chain = { cond, paints: chain.paints, poison: chain.poison, disabled, styled };
                     const bg = alt.props.bg;
                     if (bg && isUnresolved(bg)) c = { cond, paints: c.paints, poison: bg.unresolved, disabled, styled };
                     else if (bg && bg.rgba.a > 0) {
                         // An opaque fill hides what is above it: only its own switches chose the ground the words sit on.
-                        c = bg.rgba.a >= 0.995 ? { cond, paints: [bg], disabled, styled: [...alt.cond.keys()] } : { cond, paints: [...c.paints, bg], poison: c.poison, disabled, styled };
+                        c = bg.rgba.a >= 0.995 ? { cond, paints: [bg], disabled, styled: named } : { cond, paints: [...c.paints, bg], poison: c.poison, disabled, styled };
                     }
+                    c = { ...c, fade };
                     if ((TEXTS.has(tag) || chip) && alt.props.color) check(opening, alt.props.color, alt.props, c, cond, contentOf(node));
                     next.push(c);
                     // A component taking its label's style as a prop: the label sits on this element's background.
@@ -1143,9 +1189,11 @@ function applyExceptions(found: Finding[], exceptions: readonly ContrastExceptio
 }
 
 function report(found: Map<string, Finding>, stats: Stats, exceptions: readonly ContrastException[]): ContrastReport {
-    const { findings, excused, bad } = applyExceptions([...found.values()], exceptions);
+    const all = [...found.values()];
+    const faded = all.filter((f) => f.faded);
+    const { findings, excused, bad } = applyExceptions(all.filter((f) => !f.faded), exceptions);
     findings.sort((a, b) => a.file.localeCompare(b.file) || a.line - b.line || a.theme.localeCompare(b.theme));
-    return { stats, findings, excused, badExceptions: bad };
+    return { stats, findings, faded, excused, badExceptions: bad };
 }
 
 const newStats = (sets: readonly Theme[]): Stats => ({

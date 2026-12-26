@@ -114,7 +114,7 @@ function whoReadsIt(who: string, sees: boolean | null | undefined): string {
  * How a member asks for a vote on removing someone, in Propose a Decision: with the one Report both apps' profiles have
  * (design §2.4: the apps' two sentences become one).
  */
-export const REMOVAL_ASK = word('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.');
+export const REMOVAL_WORDS = { ask: word('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.') } as const;
 
 /** What both sheets show once a report is being written: under the tick on the Block sheet, at once on the Report sheet. */
 export interface ReportFieldWords {

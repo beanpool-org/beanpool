@@ -115,7 +115,8 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
                     changed.current = true;
                     said.push(block.done);
                     // Where this block holds, and how to hold it everywhere (slice S7b, lib/blocked-here.ts): under it once read.
-                    void afterBlockWords(block.done).then((all) => setDone((now) => now && now.map((line) => (line === block.done ? all : line))));
+                    void afterBlockWords(block.done).then((all) => setDone((now) => now && now.map((line) => (line === block.done ? all : line))))
+                        .catch(() => { /* the block is taken and said; only where else it holds is not */ });
                 }
             }
             setDone(said);

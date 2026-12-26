@@ -106,7 +106,7 @@ async function runTests() {
         purgeMemberSelf(alice.pubKeyHex);
     } catch (e: any) {
         failedAsExpected = true;
-        assert(e.message.includes('escrow') || e.message.includes('deals'), 'Purge is blocked when active escrow exists');
+        assert(e.message === "You can't delete your account while you have a deal under way or a request waiting for an answer. Finish or cancel it first.", 'Purge is blocked when active escrow exists');
     }
     assert(failedAsExpected, 'Active escrow correctly prevented account deletion');
 
@@ -229,7 +229,7 @@ async function runTests() {
     console.log(`\n========================================`);
     console.log(`Test Results: ${passed}/${run} assertions passed`);
     console.log(`========================================`);
-    process.exit(0);
+    process.exit(passed === run ? 0 : 1);
 }
 
 runTests().catch((err) => {

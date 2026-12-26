@@ -287,7 +287,7 @@ async function main(): Promise<void> {
     // The deal's figure as the node holds it: whole hundredths (5 Beans), in words as formatHundredths writes it.
     injectSystemMessage(listing.id, 'ESCROW_FUNDED', { amount_c: 500 } as any, ana.pk, ben.pk);
     const notice = db.prepare("SELECT * FROM messages WHERE conversation_id = ? AND type = 'system' ORDER BY timestamp DESC LIMIT 1").get(dmId) as any;
-    assert(notice?.ciphertext === '5 Beans placed in escrow.' && notice?.nonce === '00000',
+    assert(notice?.ciphertext === '5 Beans held in trust.' && notice?.nonce === '00000',
         `the node still writes its deal notice into the pair's DM, readable (got ${JSON.stringify(notice?.ciphertext)})`);
     const withNotice = await call('GET', ana, `/api/messages/${dmId}`);
     assert(withNotice.body?.messages?.some((m: any) => m.id === notice?.id), 'and Ana reads it there');

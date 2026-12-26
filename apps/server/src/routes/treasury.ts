@@ -163,7 +163,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         }
         if (blocked(statusOf(treasury))) {
             ctx.status = 403;
-            ctx.body = { error: word('This enterprise has been closed, so its funds can no longer be moved.') };
+            ctx.body = { error: word('This enterprise has been closed, so its Beans can no longer be moved.') };
             return null;
         }
         if (blocked(statusOf(actor))) {
@@ -565,7 +565,7 @@ export function createTreasuryRoutes(deps: RouteDeps): Router {
         }
         if (enterpriseStatus !== 'active') {
             ctx.status = 403;
-            ctx.body = { error: word('This enterprise has been closed, so its funds can no longer be moved.') };
+            ctx.body = { error: word('This enterprise has been closed, so its Beans can no longer be moved.') };
             return;
         }
         const memberEnterprise = db.prepare('SELECT deadline_at FROM members WHERE public_key = ?').get(treasury) as any;

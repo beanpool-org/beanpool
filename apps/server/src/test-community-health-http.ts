@@ -959,7 +959,7 @@ async function main(): Promise<void> {
         .find((d: any) => d.id === 't9-pair');
     for (const [where, d] of [['by its id', pairOne.body?.dispute], ['on the list', pairListed]] as const) {
         const shown = JSON.stringify({ chat: d?.chat ?? null, chatContext: d?.chatContext ?? null });
-        assert(pairOne.status === 200 && d?.chat?.conversationId === 'c9-pair' && /a line the pair wrote/.test(shown) && /9 Beans placed in escrow/.test(shown)
+        assert(pairOne.status === 200 && d?.chat?.conversationId === 'c9-pair' && /a line the pair wrote/.test(shown) && /9 Beans held in trust/.test(shown)
             && !/7 Beans/.test(shown) && !shown.includes(oldPost.id)
             && (d?.chat?.messages ?? []).length === 2 && (d?.chatContext ?? []).length === 2,
             `${where}, the dispute's chat shows the pair's line and this trade's notice, none of their older trade's (${shown.slice(0, 300)})`);
@@ -979,7 +979,7 @@ async function main(): Promise<void> {
     const boxOne = await one9('t9-box-new');
     const boxShown = JSON.stringify({ chat: boxOne.body?.dispute?.chat ?? null, chatContext: boxOne.body?.dispute?.chatContext ?? null });
     const boxSystem = (boxOne.body?.dispute?.chat?.messages ?? []).filter((m: any) => m.type === 'system' || m.authorPubkey === 'SYSTEM');
-    assert(boxOne.status === 200 && /5 Beans placed in escrow/.test(boxShown) && !/13 Beans/.test(boxShown) && !/older ruling/.test(boxShown)
+    assert(boxOne.status === 200 && /5 Beans held in trust/.test(boxShown) && !/13 Beans/.test(boxShown) && !/older ruling/.test(boxShown)
         && !/11 Beans/.test(boxShown) && !/17 Beans/.test(boxShown) && !/t9-box-old|t9-box-ruled/.test(boxShown) && boxSystem.length === 1,
         `a repeatable listing's dispute shows this trade's notice only, not the pair's earlier trade of it, another ruling or a notice with no trade id (${boxShown.slice(0, 400)})`);
 

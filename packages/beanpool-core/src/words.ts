@@ -483,7 +483,7 @@ export type TnFunction = <A extends string, B extends string>(n: number, one: A 
 
 /**
  * A device's last word on a sentence before its values go in: the phone writes out a picture its font cannot draw
- * (apps/native/utils/glyphs-here.ts). It is given the sentence in the reader's language, the English it came from and the
+ * (apps/native/utils/beans-words.ts). It is given the sentence in the reader's language, the English it came from and the
  * same language's word for another short sentence. Values (a member's name, a title) are never its to change.
  */
 export type SentenceAdapter = (sentence: string, english: string, word: (source: string) => string) => string;

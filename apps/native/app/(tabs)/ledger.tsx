@@ -505,7 +505,7 @@ export default function LedgerScreen() {
         txnIcon: { width: 38, height: 38, borderRadius: 19, justifyContent: 'center', alignItems: 'center', marginRight: 12 },
         txnIconCredit: { backgroundColor: colors.feedback.success.bg },
         txnIconDebit: { backgroundColor: colors.feedback.danger.bg },
-        txnIconQuiet: { backgroundColor: colors.surface.sunken },
+        txnIconQuiet: { backgroundColor: colors.surface.subtle },
         quiet: { color: colors.text.muted },
         txnPeer: { fontSize: 14, fontWeight: '800', color: colors.text.heading, marginBottom: 2 },
         txnMemo: { fontSize: 12, color: colors.text.secondary, marginBottom: 2 },

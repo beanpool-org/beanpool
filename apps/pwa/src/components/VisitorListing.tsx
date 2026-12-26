@@ -31,7 +31,7 @@ const TYPE_INK: Record<MarketplacePost['type'], string> = {
     event: 'var(--bp-ink-event)',
 };
 // Own keys only: the node's type "constructor" takes the grey, never Object.prototype's function as a colour.
-const typeInk = (type: MarketplacePost['type']): string => own(TYPE_INK, type) || 'var(--text-muted)';
+export const typeInk = (type: MarketplacePost['type']): string => own(TYPE_INK, type) || 'var(--text-muted)';
 
 /** The detail sheet's one button: who is behind the listing is what joining shows. */
 export function joinToSeeLabel(post: MarketplacePost): string {

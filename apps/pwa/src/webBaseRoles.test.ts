@@ -112,6 +112,12 @@ describe("the web's base variables are the library's roles, in every look", () =
         expect(src).not.toMatch(/color: typeColor/);
     });
 
+    it("an example listing's type word takes the same ink as a real one", () => {
+        const src = read('components/ExampleListings.tsx');
+        expect(src).toContain('style={{ color: typeInk(example.type) }}');
+        expect(src).not.toContain('POST_TYPE_COLORS');
+    });
+
     it("the side menu's title takes the page's ink in Light", () => {
         expect(read('App.tsx')).toMatch(/text-rainbow brand-on-page">\{t\('BeanPool'\)\}/);
         expect(CSS).toMatch(/:root:not\(\.dark-theme\) \.brand-on-page \{\s*color: var\(--text-primary\);/);

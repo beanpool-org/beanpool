@@ -4483,7 +4483,7 @@ const styles = StyleSheet.create({
     primaryBtnText: { color: colors.text.inverse, fontSize: 16, fontWeight: 'bold' },
     // In a step's footer (components/welcome/StepFooter.tsx): the footer's own padding spaces it.
     footerBtn: { marginTop: 0 },
-    disabledBtn: { backgroundColor: colors.border.strong },
+    disabledBtn: { backgroundColor: colors.action.disabled },
     // Identity-overwrite guard (confirm-replace screen)
     emphasis: { fontWeight: '700', color: colors.text.heading },
     replaceWarnBox: { backgroundColor: colors.feedback.warning.bg, borderWidth: 1, borderColor: colors.feedback.warning.border, borderRadius: 12, padding: 14, marginBottom: 16 },

@@ -306,6 +306,7 @@ function lightTree(set: BrandSet) {
         fab: brandLight.action.fill,
         cta: brandLight.cta.fill,   // terracotta call to action (white words)
         neutral: brandLight.neutral.fill, // a grey fill under white words: the Market's "All" type
+        disabled: palette.slate300, // a button that cannot be pressed yet (welcome)
     },
 
     // Translucent overlays on imagery (price / recurring badges over photos)
@@ -474,6 +475,7 @@ function darkTree(set: BrandSet) {
         fab: brandDark.action.fill,
         cta: brandDark.cta.fill,
         neutral: brandDark.neutral.fill,
+        disabled: palette.neutral700,
     },
 
     // Translucent overlays on imagery

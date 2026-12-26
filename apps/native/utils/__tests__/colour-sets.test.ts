@@ -45,6 +45,8 @@ const CHANGED: Record<string, (s: BrandSet) => unknown> = {
         border: s === 'light' ? brandColours(s).tile.event.tint : brandColours(s).event.fill,
     }),
     'action.neutral': (s) => brandColours(s).neutral.fill,
+    // No library role: the welcome screen's two greys, moved here as they were.
+    'action.disabled': (s) => (s === 'light' ? '#cbd5e1' : '#404040'),
 };
 /** The light tree alone has `trust.parent`, drawn as a resident. */
 const CHANGED_LIGHT: Record<string, (s: BrandSet) => unknown> = { ...CHANGED, 'trust.parent': (s) => level(s, 'resident') };

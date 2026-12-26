@@ -309,7 +309,7 @@ export default function MarketScreen() {
             marginHorizontal: 16,
             marginTop: 8,
             marginBottom: 8,
-            shadowColor: colors.action.fab,
+            shadowColor: '#000',
             shadowOffset: { width: 0, height: 2 },
             shadowOpacity: theme === 'dark' ? 0.2 : 0.05,
             shadowRadius: 4,

@@ -190,12 +190,12 @@ export function RadiusPickerModal({ visible, initialRadius, initialLat, initialL
                         step={1}
                         value={sliderIdx}
                         onValueChange={(val) => setSliderIdx(Math.round(val))}
-                        // Dark: the handle (surface.subtle) was 1.15:1 and the unfilled track (gray600) 2.30:1 on the
-                        // card; amber400 is 10.43:1 and text.muted 3.60:1. The filled part is the warning ink (amber400 in
-                        // dark, amber800 in Light), or it would sit at 1.52:1 against the lighter unfilled track in dark.
+                        // The handle and the filled part are one ink, the warning's; the rest is a field's edge. Each is
+                        // 3:1 or more on the card in every look, and the two halves differ enough to show where it is set
+                        // (dark-mode-sources.test.ts measures all three looks).
                         minimumTrackTintColor={colors.feedback.warning.fg}
-                        maximumTrackTintColor={theme === 'dark' ? colors.text.muted : palette.gray600}
-                        thumbTintColor={theme === 'dark' ? palette.amber400 : colors.surface.subtle}
+                        maximumTrackTintColor={colors.border.field}
+                        thumbTintColor={colors.feedback.warning.fg}
                         accessibilityLabel={t('Search radius')}
                         accessibilityHint={t('Adjusts search distance radius')}
                     />

@@ -32,6 +32,7 @@ import {
     KeeperProtectionPanel, VAULT_COPY_OPENERS, SIGN_IN_COPY_WORDS_ONLY, SIGN_IN_ROW,
 } from '../../components/KeeperProtectionPanel';
 import { noVault, useVault } from './fake-vault';
+import { signOutQuestion, signOutSheet } from '@beanpool/core';
 
 // The panel as a build with BeanPool's key vault shows it (V4). A build without one shows exactly what it did before the
 // vault: no-words.no-vault.test.ts is main's suite for that, unchanged.
@@ -102,6 +103,24 @@ describe('what a phone with no 12 words is told', () => {
     });
 
     it('signing out never promises the words bring the account back', () => {
+        // What this phone knows: no words here, none said kept, and the sign-ins looked for or not.
+        for (const saidKept of [false, null]) {
+            for (const [signIns, first] of [
+                [[], 'This phone has no copy of your 12 words, and no sign-in is connected.'],
+                [null, "This phone has no copy of your 12 words. We can't check right now whether a sign-in is connected."],
+            ] as const) {
+                const sheet = signOutSheet({ on: 'phone', wordsHere: false, saidKept, signIns });
+                expect(sheet.kind).toBe('keep-way');
+                expect(sheet.lines).toEqual([first, "If you sign out now, you can't get back in by yourself."]);
+                expect(sheet.buttons.map((b) => b.action)).not.toContain('show-words');
+                expect([sheet.title, ...sheet.lines, ...signOutQuestion().lines].join(' ')).not.toMatch(/To come back|bring|use your 12 words/);
+            }
+        }
+        // With a sign-in that brings it back, the way back named is the sign-in, not words this phone never had.
+        const back = signOutSheet({ on: 'phone', wordsHere: false, saidKept: false, signIns: ['Google'] });
+        expect(back.kind).toBe('ready');
+        expect(back.lines[1]).toBe('To come back, sign in with Google.');
+        expect(back.lines.join(' ')).not.toMatch(/12 words/);
     });
 
     // Was `not.toMatch(/view/i)`: #1147 hid "View" on a phone without words. Marty, 2026-09-25: the row stays, under

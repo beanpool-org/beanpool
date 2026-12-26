@@ -12,8 +12,10 @@
  *   6. the page never scrolls sideways;
  *   7. the last card scrolls clear of the add button;
  *   8. the feed starts at or above 240 px at 360 x 780 with normal text.
- * Then: the category panel ends above the bottom bar; More's last button is on the screen, above everything. And on Home and the
- * Pulse the same round add button sits above the bottom bar, and wherever the page is scrolled it is never over a control.
+ * Then: the category panel ends above the bottom bar, opened with the page part-way down too, and a listing opened under it closes with
+ * Escape; the add button is back once the bell's list has been scrolled and closed; More's last button is on the screen, above
+ * everything. And on Home and the Pulse the same round add button sits above the bottom bar, and wherever the page is scrolled it is
+ * never over a control.
  *
  * Run from the repo root: node apps/pwa/e2e/market-rows-320.mjs [--shots <dir>]
  * Run by the pwa_wide_pages check (package.json wide-pages-check).
@@ -47,6 +49,9 @@ const listing = (i, over) => ({
 });
 const POSTS = Array.from({ length: 9 }, (_, i) => listing(i, i % 3 === 0 ? { type: 'need' } : {}));
 
+/** Enough to scroll the bell's list. */
+const NOTICES = Array.from({ length: 14 }, (_, i) => ({ id: `n${i}`, kind: 'community.notice', title: `Notice ${i}`, body: 'The hall is open on Saturday.', data: {}, sentAt: Math.floor(Date.now() / 1000) - i * 600, seenAt: null }));
+
 const HOME = {
     generatedAt: new Date().toISOString(), profile: 'local',
     features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true, guestListingsOnly: false },
@@ -75,7 +80,7 @@ async function open({ lang, dark, width, height, scale, page: which = 'market' }
     if (scale !== 1) await context.addInitScript(textSizeFromTheStart, TEXT_SCALE_CSS(scale));
     await context.route('**/api/**', (route) => {
         const url = new URL(route.request().url());
-        const body = url.pathname === '/api/groups' ? [{ id: 'g-1', name: 'Gardeners', viewerStatus: 'active' }] : url.pathname === '/api/home' ? HOME : mockResponse(url.pathname, url.search, POSTS);
+        const body = url.pathname === '/api/groups' ? [{ id: 'g-1', name: 'Gardeners', viewerStatus: 'active' }] : url.pathname === '/api/home' ? HOME : url.pathname === '/api/notices/push' ? { notices: NOTICES } : mockResponse(url.pathname, url.search, POSTS);
         return route.fulfill(body === undefined ? NO_ANSWER : { json: body });
     });
     await context.route('**/ws**', (route) => route.abort());
@@ -192,6 +197,51 @@ async function run({ lang, dark, width, height, scale }) {
     await page.context().close();
 }
 
+/** What the deciding review of #3504 found in the browser: the panel opened part-way down, Escape under it, and the bell over the +. */
+async function afterwards({ lang, width, height, scale }) {
+    const name = `${lang}-${width}x${height}-${scale}`;
+    let page = await open({ lang, dark: true, width, height, scale });
+    const bar = await page.evaluate(() => document.querySelector('#bottom-bar').getBoundingClientRect().top);
+    const scrollTo = (top) => page.evaluate(async (y) => { document.querySelector('main').scrollTop = y; await new Promise((r) => setTimeout(r, 120)); return document.querySelector('main').scrollTop; }, top);
+
+    const down = await scrollTo(90);
+    need(down === 90, name, `the page scrolled ${down} px, not 90: nothing is checked below`);
+    await page.evaluate(() => document.querySelector('[data-testid="market-category-chip"]').click());
+    await page.waitForSelector('[data-testid="market-category-panel"]');
+    await scrollTo(0);
+    const panel = await inside(page, '[data-testid="market-category-panel"]');
+    console.log(`  ${name}: the panel opened 90 px down ends at ${Math.round(panel.bottom)} at the top, bar ${Math.round(bar)}`);
+    need(panel.bottom <= bar, name, `opened 90 px down, the category panel ends at ${Math.round(panel.bottom)} px at the top, under the bottom bar`);
+
+    // The panel is still open: open the first card under it, and leave by Escape.
+    await page.evaluate(() => { const card = document.querySelector('[data-whole-card]'); (card.querySelector('h3, h4') ?? card).click(); });
+    await page.waitForSelector('[data-testid="listing-type-chip"]');
+    await page.keyboard.press('Escape');
+    await page.waitForTimeout(150);
+    need(await page.locator('[data-testid="listing-type-chip"]').count() === 0, name, 'Escape does not close a listing opened under the category panel');
+    await page.context().close();
+
+    page = await open({ lang, dark: true, width, height, scale });
+    const shown = () => page.evaluate(() => getComputedStyle(document.querySelector('[data-testid="market-add-post"]')).visibility);
+    const before = await shown();
+    await page.click('[data-testid="header-bell"]');
+    await page.waitForSelector('[data-testid="bell-notice"]');
+    const moved = await page.evaluate(async () => {
+        const list = [...document.querySelectorAll('[data-testid="needs-sheet"] *')].find((el) => el.scrollHeight > el.clientHeight + 40 && getComputedStyle(el).overflowY === 'auto');
+        if (!list) return 0;
+        for (const top of [40, 90, 140]) { list.scrollTop = top; await new Promise((r) => setTimeout(r, 80)); }
+        return list.scrollTop;
+    });
+    need(moved > 0, name, 'the bell\'s list did not scroll: nothing is checked below');
+    await page.keyboard.press('Escape');
+    await page.waitForSelector('[data-testid="needs-sheet"]', { state: 'detached' });
+    await page.waitForTimeout(400);
+    const after = await shown();
+    console.log(`  ${name}: the add button is ${before} before the bell, ${after} after`);
+    need(before === 'visible' && after === before, name, `the add button is ${before} before the bell's list is scrolled, ${after} once it is closed`);
+    await page.context().close();
+}
+
 /** Home and the Pulse: the round button, whole above the bar, and at every scroll either clear of the controls or out of the way. */
 async function addButton({ which, lang, dark }) {
     const name = `${which}-${lang}-${dark ? 'classic' : 'light'}-320x545-1.3`;
@@ -236,6 +286,7 @@ try {
     jobs.push({ lang: 'de', dark: true, width: 360, height: 780, scale: 1 }, { lang: 'ml', dark: true, width: 360, height: 780, scale: 1 });
     // Two at a time: this Mac is shared.
     await Promise.all([0, 1].map(async (n) => { for (let i = n; i < jobs.length; i += 2) await run(jobs[i]); }));
+    await Promise.all([afterwards({ lang: 'en', width: 360, height: 640, scale: 1 }), afterwards({ lang: 'ml', width: 320, height: 640, scale: 1.3 })]);
     await Promise.all(['home', 'pulse'].map(async (which) => { for (const [lang, dark] of [['en', true], ['ml', false]]) await addButton({ which, lang, dark }); }));
 } finally {
     await browser.close();

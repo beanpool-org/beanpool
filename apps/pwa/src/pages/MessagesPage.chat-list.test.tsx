@@ -29,10 +29,13 @@ const state = vi.hoisted(() => ({ conversations: [] as unknown[], friends: [] as
 vi.mock('../lib/api', () => ({
     getConversations: vi.fn(async () => ({ conversations: state.conversations, totalUnread: 0 })),
     getConversationMessages: vi.fn(async () => ({ conversation: null, messages: [] })),
-    getMembers: vi.fn(async () => []),
     getFriends: vi.fn(async () => state.friends),
     getMyMarketplaceTransactions: vi.fn(async () => state.txs),
     markConversationReadApi: vi.fn(async () => ({ success: true })),
+    getMembers: vi.fn(async () => []),
+    getGroupChat: vi.fn(async (groupId: string) => ({ conversation: (state.conversations as Array<{ id: string }>).find((c) => c.id === groupId), messages: [], canPost: true })),
+    getGroupMembers: vi.fn(async () => []),
+    groupKeysNet: { get: vi.fn(async () => new Response('{}', { status: 404 })), post: vi.fn(async () => new Response('{}', { status: 404 })) },
 }));
 
 const ME: BeanPoolIdentity = { publicKey: 'member-ana', privateKey: 'k', callsign: 'Ana', createdAt: '2026-01-01T00:00:00.000Z' };

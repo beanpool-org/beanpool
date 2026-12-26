@@ -57,7 +57,10 @@ export function moneyWordsBreaks(extracted = extractRepo()) {
             const found = new Set();
             for (const pkg of extracted.filter((p) => packages.includes(p.name))) {
                 for (const call of pkg.calls) {
-                    for (const text of sentences(call)) if (rule.breaks(text, call)) found.add(text);
+                    // A plural call is one entry, its other form when that breaks: giving a listed sentence its form for
+                    // one Bean writes no new retired word.
+                    const broken = sentences(call).filter((text) => rule.breaks(text, call));
+                    if (broken.length) found.add(broken.at(-1));
                 }
             }
             if (found.size) (out[rule.name] ??= {})[area] = [...found].sort();
@@ -120,6 +123,14 @@ test('each rule, case by case: what is retired and what is not', () => {
     for (const [text, expected] of table) assert.deepEqual(breaking(text), expected, text);
     // A plural call has its form for one.
     assert.deepEqual(breaking('{n} Beans', 'tn'), []);
+});
+
+test('a plural call is one entry: its other form, or its one form when only that breaks', () => {
+    const of = (...calls) => moneyWordsBreaks([{ name: 'native', calls }]);
+    const tn = (text, other) => ({ fn: 'tn', text, other });
+    assert.deepEqual(of(tn('{n} bean', '{n} beans'), tn('A 1.5% fee: {n} Bean.', 'A 1.5% fee: {n} Beans.')),
+        { 'beans in lower case': { phone: ['{n} beans'] }, '1.5% typed in': { phone: ['A 1.5% fee: {n} Beans.'] } });
+    assert.deepEqual(of(tn('{n} credits left', '{n} Beans left')), { credits: { phone: ['{n} credits left'] } });
 });
 
 test('no sentence a member reads has a retired money word, past the list, and the list holds nothing that is clean', () => {

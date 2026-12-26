@@ -18,14 +18,14 @@ const fortyLines = Array.from({ length: 40 }, (_, i) => `Line ${i + 1} of a long
 const text = () => screen.getByTestId('chat-text');
 
 describe('a long message folds with …more', () => {
-    it('takes its ink from the bubble: white on my own, the accent on someone else\'s, and what a bubble of another colour says', () => {
+    it('takes its ink from the bubble: the bubble\'s ink on my own, the accent on someone else\'s, and what a bubble of another colour says', () => {
         const inkOf = (props: { mine?: boolean; ink?: string }) => {
             const { unmount } = render(<FoldedChatText text={fortyLines} {...props} />);
             const color = screen.getByRole('button', { name: '…more' }).style.color;
             unmount();
             return color;
         };
-        expect(inkOf({ mine: true })).toBe('rgb(255, 255, 255)');
+        expect(inkOf({ mine: true })).toBe('var(--bp-bubble-ink)');
         expect(inkOf({})).toBe('var(--bp-accent-fill)');
         expect(inkOf({ ink: 'var(--bp-chip-danger-ink)' })).toBe('var(--bp-chip-danger-ink)');
     });
@@ -128,14 +128,14 @@ describe('a long message folds with …more', () => {
         expect(text().style.display).toBe('block');
     });
 
-    it('the control is drawn as the bubble\'s own Reply and Edit are: underlined, white on my bubble and not white on someone else\'s', () => {
+    it('the control is drawn as the bubble\'s own Reply and Edit are: underlined, in the bubble\'s ink on my bubble and not on someone else\'s', () => {
         const { rerender } = render(<FoldedChatText text={fortyLines} mine />);
         const mine = screen.getByRole('button', { name: '…more' }).style;
-        expect(mine.color).toBe('rgb(255, 255, 255)');
+        expect(mine.color).toBe('var(--bp-bubble-ink)');
         expect(mine.textDecoration).toBe('underline');
         rerender(<FoldedChatText text={fortyLines} />);
         const theirs = screen.getByRole('button', { name: '…more' }).style;
-        expect(theirs.color).not.toBe('rgb(255, 255, 255)');
+        expect(theirs.color).not.toBe('var(--bp-bubble-ink)');
         expect(theirs.textDecoration).toBe('underline');
     });
 });

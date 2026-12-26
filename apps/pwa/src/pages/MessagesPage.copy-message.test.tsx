@@ -1,7 +1,7 @@
 /**
  * Web chats: the words can be selected and copied (Marty, 9 Nov: "I can't select and copy text from previous messages").
  *
- * What blocked it: the page's global ::selection is the accent colour, and a member's own bubble is the accent colour, so a
+ * What blocked it: the page's global ::selection is the accent colour, and a member's own bubble was the accent colour, so a
  * selection there was accent on accent: nothing showed (index.css .bp-bubble-mine). Nothing set user-select: none on the words.
  *
  * 1. The words sit in a bubble that is selectable, and nothing above it turns selection off; a member's own bubble carries the
@@ -131,7 +131,7 @@ describe('Web chats: select and copy a message', () => {
                 expect(el.className).not.toContain('select-none');
             }
         }
-        // The member's own bubble is the accent colour: its selection is drawn by its own class (index.css).
+        // The member's own bubble draws its selection by its own class (index.css).
         expect(mine.closest('[data-testid="chat-bubble"]')!.className).toContain('bp-bubble-mine');
         expect(theirs.closest('[data-testid="chat-bubble"]')!.className).not.toContain('bp-bubble-mine');
     });

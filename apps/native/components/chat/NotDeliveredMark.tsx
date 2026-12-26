@@ -9,7 +9,7 @@ import { t } from '@beanpool/core';
 
 export function NotDeliveredMark({ color }: { color: string }) {
     return (
-        <Text style={{ fontSize: 10, color, fontWeight: '800' }}>
+        <Text style={{ fontSize: 11, color, fontWeight: '800' }}>
             {' '}
             <Text>{t('! not delivered')}</Text>
         </Text>

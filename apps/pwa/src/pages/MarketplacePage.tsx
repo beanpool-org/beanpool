@@ -3613,8 +3613,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                         if (read.ok && read.value > 0) {
                                             const net = read.value - feeOf(read.value);
                                             return editType === 'offer'
-                                                ? t('1.5% fee: You will receive {amount} Beans.', { amount: formatHundredths(net) })
-                                                : t('1.5% fee: Helper receives {amount} Beans.', { amount: formatHundredths(net) });
+                                                ? tn(net / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: formatHundredths(net) })
+                                                : tn(net / 100, '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.', { amount: formatHundredths(net) });
                                         }
                                         return t('1.5% transaction fee funds community projects & solvency.');
                                     })()}

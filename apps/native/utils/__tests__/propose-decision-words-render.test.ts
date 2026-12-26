@@ -170,7 +170,7 @@ describe('the phone propose form on a Beans-off community ({ beans: false, decis
         // says how to ask for one instead.
         expect(radio('Remove Member')).toBeFalsy();
         expect(container.querySelector('[data-testid="removal-follows-a-pause"]')?.textContent).toBe(
-            "A vote on removing a member opens only when an admin pauses them. To ask for one, tell your community's moderators: blocking someone reports them, as reporting one of their posts does.",
+            "A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.",
         );
         expect(radio('Suspend Member')).toBeTruthy();
         expect(radio('Unsuspend Member')).toBeTruthy();

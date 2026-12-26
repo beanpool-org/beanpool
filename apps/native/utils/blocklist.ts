@@ -14,7 +14,8 @@
  * Builds before this one kept one list, and one queue of offline reports, for the whole phone. They move under the
  * account on the phone when this build starts ({@link moveAtStart}), before anything can change that account.
  *
- * A block also reports the person to the moderators of the community the member blocked them in (Apple Guideline 1.2).
+ * A block is private: it reports nobody (Marty, 27 Dec 2026). Only when the member also picked a reason does a report of
+ * the person go with it, to the moderators of the community the member blocked them in ({@link blockAndReport}).
  * A report the node didn't take is queued under the account that made it, with that community, and retried when the
  * app comes back ({@link retryPendingReports}). It goes only to that community, whichever the phone is set to by then,
  * and only signed by the key that made it ({@link sendReport}): a node files a report as whoever signs it, so never by
@@ -45,6 +46,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as SecureStore from 'expo-secure-store';
 import { DeviceEventEmitter } from 'react-native';
+import { reportKind } from '@beanpool/core';
 import { onAccountOnPhone } from './account-on-phone';
 import { loadIdentity } from './identity';
 import { signedGet, signedPost } from './node-post';
@@ -537,17 +539,22 @@ export function _newBlockRunForTests(): void {
     syncWhenRoom.clear();
 }
 
+/** A report that goes with a block: who makes it (the account on this phone) and the reason they picked, their words after it. */
+export interface ReportWithBlock { reporterPubkey: string; reason: string }
+
+/** What became of a block's report: taken by the community, kept on the phone to be sent again, neither, or none was asked for. */
+export type BlockReportOutcome = 'sent' | 'waiting' | 'not sent' | 'none';
+
 /**
- * Blocks a user for the account on this phone, notifies server moderation (per Apple Guideline 1.2) in that account's
- * name, queues a report the node didn't take for retry, and dispatches a global event for immediate UI updates.
- * With no account on the phone, nothing is blocked. The block stands on the phone at once, as a change the community
- * hears next ({@link syncBlocks}); its answer names every key the person is known by, and the list follows.
+ * Blocks a person for the account on this phone, and dispatches a global event for immediate UI updates. With no account
+ * on the phone, nothing is blocked. The block stands on the phone at once, as a change the community hears next
+ * ({@link syncBlocks}); its answer names every key the person is known by, and the list follows. It reports nobody unless
+ * the caller names the reporter and the reason they picked: there is no reason of the app's own.
  */
 export async function blockUser(
     targetPubkey: string,
     reporterPubkey?: string,
-    reason: string = 'User Blocked by Member',
-    postId?: string,
+    reason?: string,
     /**
      * Another community this phone holds, where the member blocked from (slice S3: a request card "In {community}", its
      * saved address): its report goes there and nowhere else, and that community hears the block now as well
@@ -556,17 +563,35 @@ export async function blockUser(
      */
     community?: string,
 ): Promise<boolean> {
-    if (!targetPubkey) return false;
+    return (await blockAndReport(targetPubkey, reporterPubkey && reason ? { reporterPubkey, reason } : null, community)).made;
+}
 
+/**
+ * {@link blockUser}, saying what became of the report too. `made`: the block is new on this phone. The report is about the
+ * person and names no post, so a block from a listing never counts towards hiding it, and it goes even when the phone could
+ * not write its list: a Child safety report never waits on the block.
+ */
+export async function blockAndReport(targetPubkey: string, report: ReportWithBlock | null, community?: string): Promise<{ made: boolean; report: BlockReportOutcome }> {
+    const nothing = { made: false, report: report ? 'not sent' : 'none' } as const;
+    if (!targetPubkey) return nothing;
+
+    let owner: string | null;
     try {
-        const owner = await accountOnPhone();
-        if (!owner) return false;
-        const made = await serially(async () => {
-            const blocks = await readBlocks(owner);
+        owner = await accountOnPhone();
+    } catch (e) {
+        console.error('[blocklist] Failed to block user', e);
+        return nothing;
+    }
+    if (!owner) return nothing;
+    const me = owner;
+    let made = false;
+    try {
+        made = await serially(async () => {
+            const blocks = await readBlocks(me);
             if (blocks.list.includes(targetPubkey)) return false;
             const was = asRead(blocks);
             recordChange(blocks.changes, [targetPubkey], true);
-            await saveBlocks(owner, blocks, was);
+            await saveBlocks(me, blocks, was);
             return true;
         });
         // Blocked on the phone already: the block goes to every community this phone holds without waiting for their
@@ -579,42 +604,43 @@ export async function blockUser(
         // member blocked (S7 design §2.2).
         void syncBlocks();
         if (community) void syncBlocksAt(community);
-        await reportBlock(owner, targetPubkey, reporterPubkey, reason, postId, community);
-        return made;
     } catch (e) {
         console.error('[blocklist] Failed to block user', e);
     }
-    return false;
+    if (!report) return { made, report: 'none' };
+    try {
+        return { made, report: await reportWithBlock(me, targetPubkey, report, community) };
+    } catch (e) {
+        console.error('[blocklist] Failed to report the person blocked', e);
+        return { made, report: 'not sent' };
+    }
 }
 
-/**
- * Apple Guideline 1.2: Blocking must notify developer of inappropriate content. The report a block of `targetPubkey` by
- * `owner` sends, when it names a reporter: queued when the node didn't take it.
- */
-async function reportBlock(owner: string, targetPubkey: string, reporterPubkey: string | undefined, reason: string, postId?: string, at?: string): Promise<void> {
-    if (reporterPubkey && reporterPubkey !== owner) {
+/** The report the member asked for with a block of `targetPubkey` by `owner`: queued when the node didn't take it. */
+async function reportWithBlock(owner: string, targetPubkey: string, { reporterPubkey, reason }: ReportWithBlock, at?: string): Promise<BlockReportOutcome> {
+    if (reporterPubkey !== owner) {
         console.warn('[blocklist] Not reporting the block: the reporter is not the account on this phone');
-    } else if (reporterPubkey) {
-        // Made where the member blocked, and sent only there: the community in place they blocked from (slice S3), else
-        // the community the phone is set to now.
-        const community = at ? await communityToSyncAt(at) : await AsyncStorage.getItem(ANCHOR_STORE_KEY);
-        if (!community) {
-            console.warn('[blocklist] Not reporting the block: the phone is set to no community');
-        } else {
-            const report: PendingReport = { reporterPubkey, community, targetPubkey, reason, postId, timestamp: Date.now() };
-            try {
-                if (!(await sendReport(report))) await queueReportForRetry(report);
-            } catch (err) {
-                if (isFinalReportRefusal(err)) {
-                    // Refused for good (a post no longer there): the block stands, nothing is queued.
-                    console.warn('[blocklist] The community refused the report sent with the block; not retrying:', err);
-                } else {
-                    console.warn('[blocklist] Failed to send reportAbuse to server on block, queuing for retry:', err);
-                    await queueReportForRetry(report);
-                }
-            }
-        }
+        return 'not sent';
     }
+    // Made where the member blocked, and sent only there: the community in place they blocked from (slice S3), else
+    // the community the phone is set to now.
+    const community = at ? await communityToSyncAt(at) : await AsyncStorage.getItem(ANCHOR_STORE_KEY);
+    if (!community) {
+        console.warn('[blocklist] Not reporting the block: the phone is set to no community');
+        return 'not sent';
+    }
+    const report: PendingReport = { reporterPubkey, community, targetPubkey, reason, timestamp: Date.now() };
+    try {
+        if (await sendReport(report)) return 'sent';
+    } catch (err) {
+        if (isFinalReportRefusal(err)) {
+            // Refused for good (not a member there): the block stands, nothing is queued.
+            console.warn('[blocklist] The community refused the report sent with the block; not retrying:', err);
+            return 'not sent';
+        }
+        console.warn('[blocklist] The report sent with the block did not go, queuing for retry:', err);
+    }
+    return (await queueReportForRetry(report)) ? 'waiting' : 'not sent';
 }
 
 /**
@@ -1622,8 +1648,8 @@ class ReportRefused extends Error {
 /**
  * Whether the community itself refused this report for good, so asking again changes nothing. Only the node's own
  * answer counts: a 4xx (not 401, a phone clock that is off, nor 408, 425 or 429, a timeout and the hourly limit) whose
- * JSON body carries one of the error codes the report route gives. A 404 is what a block on a post meets when the post
- * is no longer at the community: the block stays, and the report is not kept to be sent again every start for 7 days.
+ * JSON body carries one of the error codes the report route gives: the block stays, and the report is not kept to be sent
+ * again every start for 7 days (a 404 `not_found`, for one an earlier build queued on a post that is no longer there).
  * A 4xx from something in front of the node (Cloudflare's HTML 403, a tunnel's bare 404, a stranger's server at an old
  * address) clears once the name is fixed, so it is retried like a 5xx or no answer, until the 7-day limit.
  */
@@ -1635,23 +1661,28 @@ export function isFinalReportRefusal(err: unknown): boolean {
 
 /**
  * Queues a moderation report locally, under the account that made it and with the community it was made at, to retry
- * when network is restored. Deduplicates by target and community, enforces a 7-day TTL, and caps at 50 entries.
+ * when network is restored. Deduplicates by target and community, enforces a 7-day TTL, and caps at 50 entries. True once
+ * a report of the person is kept.
  */
-async function queueReportForRetry(report: PendingReport) {
+async function queueReportForRetry(report: PendingReport): Promise<boolean> {
     try {
         const key = pendingAbuseReportsStoreKey(report.reporterPubkey);
         let pending = parseReports(await AsyncStorage.getItem(key));
         // TTL: drop reports older than 7 days
         const now = Date.now();
         pending = pending.filter(p => now - p.timestamp < REPORT_TTL_MS);
-        // Deduplicate: keep only the latest report per target at each community
+        // Deduplicate: keep only the latest report per target at each community, but never in place of a Child safety one
+        // still waiting, as the node keeps it (routes/community.ts POST /api/reports)
+        if (reportKind(report.reason) !== 'child safety' && pending.some(p => sameReport(p, report) && reportKind(p.reason) === 'child safety')) return true;
         pending = pending.filter(p => !sameReport(p, report));
         // Cap queue size
         if (pending.length >= MAX_PENDING_REPORTS) pending.shift();
         pending.push(report);
         await AsyncStorage.setItem(key, JSON.stringify(pending));
+        return true;
     } catch (e) {
         console.error('[blocklist] Failed to queue report for retry', e);
+        return false;
     }
 }
 

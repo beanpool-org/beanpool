@@ -3762,5 +3762,7 @@
   "{fee} fee to the Commons": "공유지로 가는 수수료 {fee}",
   "{n} day left|{n} days left": {
     "other": "{n}일 남음"
-  }
+  },
+  "Block {name}": "{name}님 차단",
+  "Unblock {name}": "{name}님 차단 해제"
 }

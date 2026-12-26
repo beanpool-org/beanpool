@@ -3938,5 +3938,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} gün kaldı",
     "other": "{n} gün kaldı"
-  }
+  },
+  "Block {name}": "{name} adlı kişiyi engelle",
+  "Unblock {name}": "{name} engelini kaldır"
 }

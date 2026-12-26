@@ -3762,5 +3762,7 @@
   "{fee} fee to the Commons": "Biaya {fee} untuk Sarana Bersama",
   "{n} day left|{n} days left": {
     "other": "tersisa {n} hari"
-  }
+  },
+  "Block {name}": "Blokir {name}",
+  "Unblock {name}": "Buka blokir {name}"
 }

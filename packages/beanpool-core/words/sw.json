@@ -3938,5 +3938,7 @@
   "{n} day left|{n} days left": {
     "one": "siku {n} imebaki",
     "other": "siku {n} zimebaki"
-  }
+  },
+  "Block {name}": "Mzuie {name}",
+  "Unblock {name}": "Ondoa kizuizi kwa {name}"
 }

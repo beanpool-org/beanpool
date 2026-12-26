@@ -349,7 +349,7 @@ describe('the report a block sends', () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
         net.up = false;
-        expect(await app.blockUser(HARASSER, ana.publicKey, 'User Blocked by Member')).toBe(true);
+        expect(await app.blockUser(HARASSER, ana.publicKey, 'Offensive content')).toBe(true);
         expect(reportsSent()).toHaveLength(1); // tried once, and the node couldn't be reached
         net.up = true;
         net.sent = [];
@@ -363,7 +363,7 @@ describe('the report a block sends', () => {
         await app.restore(ana);
         await app.retryPendingReports();
         expect(reportsSent()).toEqual([
-            expect.objectContaining({ at: `${NODE}/api/reports`, signedBy: ana.publicKey, reporterPubkey: ana.publicKey, targetPubkey: HARASSER, reason: 'User Blocked by Member' }),
+            expect.objectContaining({ at: `${NODE}/api/reports`, signedBy: ana.publicKey, reporterPubkey: ana.publicKey, targetPubkey: HARASSER, reason: 'Offensive content' }),
         ]);
 
         // Sent once: the queue is empty now.
@@ -376,8 +376,8 @@ describe('the report a block sends', () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
         net.up = false;
-        await app.blockUser(HARASSER, ana.publicKey);
-        await app.blockUser(SPAMMER, ana.publicKey);
+        await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
+        await app.blockUser(SPAMMER, ana.publicKey, 'Offensive content');
         net.up = true;
         net.sent = [];
 
@@ -421,7 +421,7 @@ describe('the report a block sends', () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
         net.up = false;
-        expect(await app.blockUser(HARASSER, ana.publicKey, 'User Blocked by Member', 'post-at-test')).toBe(true);
+        expect(await app.blockUser(HARASSER, ana.publicKey, 'Offensive content')).toBe(true);
         net.up = true;
         net.sent = [];
 
@@ -436,7 +436,7 @@ describe('the report a block sends', () => {
         await app.restore(ana, OTHER);
         await app.retryPendingReports();
         expect(reportsSent()).toEqual([
-            expect.objectContaining({ at: `${NODE}/api/reports`, signedBy: ana.publicKey, reporterPubkey: ana.publicKey, targetPubkey: HARASSER, targetPostId: 'post-at-test' }),
+            expect.objectContaining({ at: `${NODE}/api/reports`, signedBy: ana.publicKey, reporterPubkey: ana.publicKey, targetPubkey: HARASSER, reason: 'Offensive content' }),
         ]);
     });
 
@@ -444,7 +444,7 @@ describe('the report a block sends', () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
         net.up = false;
-        await app.blockUser(HARASSER, ana.publicKey);
+        await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
         net.up = true;
         net.sent = [];
 
@@ -512,11 +512,11 @@ describe('the report a block sends', () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
         net.up = false;
-        await app.blockUser(HARASSER, ana.publicKey);
+        await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
         await app.unblockUser(HARASSER);
         // Ana switches to another community she belongs to, and blocks the same person there.
         mem.async.set(ANCHOR, OTHER);
-        await app.blockUser(HARASSER, ana.publicKey);
+        await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
         net.up = true;
         net.sent = [];
 
@@ -531,7 +531,7 @@ describe('the report a block sends', () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
         net.up = false;
-        await app.blockUser(SPAMMER, ana.publicKey);
+        await app.blockUser(SPAMMER, ana.publicKey, 'Offensive content');
         net.up = true;
         net.sent = [];
         // And one Ana queued at the same community eight days ago.
@@ -548,7 +548,7 @@ describe('the report a block sends', () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
         net.up = false;
-        await app.blockUser(HARASSER, ana.publicKey);
+        await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
         net.up = true;
         net.sent = [];
 
@@ -590,11 +590,11 @@ describe('the list in memory', () => {
         const app = await startApp();
         // Ben used this phone before, and blocked someone.
         await app.identity.importIdentity(ben);
-        await app.blockUser(SPAMMER, ben.publicKey);
+        await app.blockUser(SPAMMER, ben.publicKey, 'Offensive content');
         await app.signOut(ben);
 
         await app.identity.importIdentity(ana);
-        await app.blockUser(HARASSER, ana.publicKey);
+        await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
         expect(await app.getBlockedUsers()).toEqual([HARASSER]);
         rn.emit.mockClear();
 
@@ -608,16 +608,86 @@ describe('the list in memory', () => {
     });
 });
 
-describe('a report the community refuses for good', () => {
-    const gone = { error: 'not_found', message: 'That post is not here any more.' };
-    const queued = (pk: string) => JSON.parse(mem.async.get(reportsKey(pk)) ?? '[]') as unknown[];
+// Parity slice R1 (DESIGN-web-phone-parity-2612-fable.md §2.3; Marty, 27 Dec 2026): a block is private.
+describe('a block reports nobody unless the member picked a reason', () => {
+    const queued = (pk: string) => JSON.parse(mem.async.get(reportsKey(pk)) ?? '[]') as Array<{ reason: string }>;
 
-    it('a block on a post that is no longer there: the block stays, and the report is not queued to be sent again', async () => {
+    it('a block alone sends no report and queues none, online or offline, whoever is named as the reporter', async () => {
+        for (const up of [true, false]) {
+            mem.async.clear();
+            mem.secure.clear();
+            mem.async.set(ANCHOR, NODE);
+            const app = await startApp();
+            await app.identity.importIdentity(ana);
+            net.up = up;
+            expect(await app.blockUser(HARASSER)).toBe(true);
+            expect(await app.blockUser(SPAMMER, ana.publicKey)).toBe(true);
+            expect(await app.blockAndReport(HARASSER, null)).toEqual({ made: false, report: 'none' });
+            expect(reportsSent()).toEqual([]);
+            expect(queued(ana.publicKey)).toEqual([]);
+            expect(await app.isUserBlocked(HARASSER)).toBe(true);
+        }
+    });
+
+    it('with a reason: one report of the person, which names no post, and what became of it', async () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
-        net.status = 404;
+        expect(await app.blockAndReport(HARASSER, { reporterPubkey: ana.publicKey, reason: 'Child safety: he asked my son for photos' })).toEqual({ made: true, report: 'sent' });
+        expect(reportsSent()).toHaveLength(1);
+        expect(reportsSent()[0]).toEqual(expect.objectContaining({ signedBy: ana.publicKey, targetPubkey: HARASSER, reason: 'Child safety: he asked my son for photos' }));
+        expect(reportsSent()[0]).not.toHaveProperty('targetPostId');
+
+        net.up = false;
+        expect(await app.blockAndReport(SPAMMER, { reporterPubkey: ana.publicKey, reason: 'Other' })).toEqual({ made: true, report: 'waiting' });
+        net.up = true;
+        net.status = 400;
+        net.answer = { error: 'Failed — must be a registered member, cannot report yourself' };
+        expect(await app.blockAndReport('cc'.repeat(32), { reporterPubkey: ana.publicKey, reason: 'Other' })).toEqual({ made: true, report: 'not sent' });
+        // Never in another account's name.
+        expect(await app.blockAndReport('bb'.repeat(32), { reporterPubkey: ben.publicKey, reason: 'Other' })).toEqual({ made: true, report: 'not sent' });
+    });
+
+    it('Child safety still goes when the phone could not write its block list', async () => {
+        const app = await startApp();
+        await app.identity.importIdentity(ana);
+        const { default: AsyncStorage } = await import('@react-native-async-storage/async-storage');
+        const write = vi.mocked(AsyncStorage.setItem).getMockImplementation()!;
+        vi.mocked(AsyncStorage.setItem).mockImplementation(async (key, value) => { if (key.includes('block')) throw new Error('disk full'); return write(key, value); });
+        try {
+            expect(await app.blockAndReport(HARASSER, { reporterPubkey: ana.publicKey, reason: 'Child safety' })).toEqual({ made: false, report: 'sent' });
+        } finally {
+            vi.mocked(AsyncStorage.setItem).mockImplementation(write);
+        }
+        expect(reportsSent()).toEqual([expect.objectContaining({ targetPubkey: HARASSER, reason: 'Child safety' })]);
+        expect(await app.isUserBlocked(HARASSER)).toBe(false);
+    });
+
+    it('a Child safety report waiting to be sent is never replaced by a later one with another reason, and does replace one', async () => {
+        const app = await startApp();
+        await app.identity.importIdentity(ana);
+        net.up = false;
+        const report = (reason: string) => app.blockAndReport(HARASSER, { reporterPubkey: ana.publicKey, reason });
+        for (const [reason, kept] of [['Other', 'Other'], ['Spam or scam', 'Spam or scam'], ['Child safety: a', 'Child safety: a'], ['Other', 'Child safety: a'], ['Child safety: b', 'Child safety: b']]) {
+            expect((await report(reason)).report).toBe('waiting');
+            expect(queued(ana.publicKey).map((r) => r.reason)).toEqual([kept]);
+        }
+        net.up = true;
+        net.sent = [];
+        await app.retryPendingReports();
+        expect(reportsSent()).toEqual([expect.objectContaining({ targetPubkey: HARASSER, reason: 'Child safety: b' })]);
+    });
+});
+
+describe('a report the community refuses for good', () => {
+    const gone = { error: 'Failed — must be a registered member, cannot report yourself' };
+    const queued = (pk: string) => JSON.parse(mem.async.get(reportsKey(pk)) ?? '[]') as unknown[];
+
+    it('a report the community will never take: the block stays, and the report is not queued to be sent again', async () => {
+        const app = await startApp();
+        await app.identity.importIdentity(ana);
+        net.status = 400;
         net.answer = gone;
-        expect(await app.blockUser(HARASSER, ana.publicKey, 'Abusive content reported via Post', 'post-gone')).toBe(true);
+        expect(await app.blockUser(HARASSER, ana.publicKey, 'Offensive content')).toBe(true);
         expect(await app.isUserBlocked(HARASSER)).toBe(true);
         expect(reportsSent()).toHaveLength(1);
         expect(queued(ana.publicKey)).toEqual([]);
@@ -628,16 +698,16 @@ describe('a report the community refuses for good', () => {
         expect(reportsSent()).toEqual([]);
     });
 
-    it('a queued report that the community then refuses with 404 is dropped, not retried at every start for 7 days', async () => {
+    it('a queued report that the community then refuses for good is dropped, not retried at every start for 7 days', async () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
         net.up = false;
-        await app.blockUser(HARASSER, ana.publicKey, 'Abusive content reported via Post', 'post-gone');
+        await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
         expect(queued(ana.publicKey)).toHaveLength(1);
 
         net.up = true;
         net.sent = [];
-        net.status = 404;
+        net.status = 400;
         net.answer = gone;
         await app.retryPendingReports();
         expect(reportsSent()).toHaveLength(1);
@@ -657,7 +727,7 @@ describe('a report the community refuses for good', () => {
             await app.identity.importIdentity(ana);
             net.status = status;
             net.answer = { error: 'try later' };
-            await app.blockUser(SPAMMER, ana.publicKey, 'User Blocked by Member', 'post-up');
+            await app.blockUser(SPAMMER, ana.publicKey, 'Offensive content');
             expect(queued(ana.publicKey)).toHaveLength(1);
             await app.retryPendingReports();
             expect(queued(ana.publicKey)).toHaveLength(1);
@@ -682,7 +752,7 @@ describe('a report the community refuses for good', () => {
             net.raw = raw;
             net.answer = answer;
             // At the block: queued, not dropped.
-            await app.blockUser(HARASSER, ana.publicKey, 'Abusive content reported via Post', 'post-x');
+            await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
             expect(queued(ana.publicKey)).toHaveLength(1);
             // At the retry: kept.
             await app.retryPendingReports();
@@ -702,7 +772,7 @@ describe('a report the community refuses for good', () => {
             await app.identity.importIdentity(ana);
             net.status = status;
             net.answer = { error };
-            await app.blockUser(HARASSER, ana.publicKey, 'Abusive content reported via Post', 'post-x');
+            await app.blockUser(HARASSER, ana.publicKey, 'Offensive content');
             expect(queued(ana.publicKey)).toEqual([]);
         }
         for (const status of [408, 425]) {
@@ -713,7 +783,7 @@ describe('a report the community refuses for good', () => {
             await app.identity.importIdentity(ana);
             net.status = status;
             net.answer = { error: 'not_found' };
-            await app.blockUser(SPAMMER, ana.publicKey, 'User Blocked by Member', 'post-up');
+            await app.blockUser(SPAMMER, ana.publicKey, 'Offensive content');
             expect(queued(ana.publicKey)).toHaveLength(1);
             await app.retryPendingReports();
             expect(queued(ana.publicKey)).toHaveLength(1);

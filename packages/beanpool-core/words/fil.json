@@ -3938,5 +3938,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} araw ang natitira",
     "other": "{n} araw ang natitira"
-  }
+  },
+  "Block {name}": "I-block si {name}",
+  "Unblock {name}": "I-unblock si {name}"
 }

@@ -63,7 +63,7 @@ import { CategoryTile } from '../../components/CategoryTile';
 import { CardChip, useCardShell } from '../../components/market-card-shell';
 import { POST_CATEGORIES, categoryEmoji, categoryLabel } from '../../constants/categories';
 import { hapticSuccess, hapticWarning, hapticTick } from '../../utils/haptics';
-import { blockUser } from '../../utils/blocklist';
+import { ReportBlockSheet } from '../../components/ReportBlockSheet';
 import { palette } from '../../constants/colors';
 import { useTheme, useStyles } from '../ThemeContext';
 import { EventDetail } from '../../components/EventDetail';
@@ -79,7 +79,7 @@ import { readsOwn } from '../../utils/reads-own';
 import { pollsInformal, showcaseMode } from '../../utils/node-profile';
 import { PollCard } from '../../components/PollCard';
 import { LocalCommunityMark } from '../../components/showcase/LocalCommunityMark';
-import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, feeOf, formatHundredths, isHundredths, parseHundredths, weightTakeUpLine } from '@beanpool/core';
+import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, memberMenu, feeOf, formatHundredths, isHundredths, parseHundredths, weightTakeUpLine } from '@beanpool/core';
 import { dealAmountOrNull, priceAsTyped } from '../../utils/listing-money';
 import { committedOfferWords, confirmWorkedLabel, netWords, priceUnitWords, requestedNeedWords, requestQuantityWords, trustCommitmentCopy } from '../../utils/price-unit-words';
 import { TagPicker } from '../../components/TagPicker';
@@ -543,7 +543,7 @@ function PostDetailModal() {
     const [reportReason, setReportReason] = useState('');
     const [reportDetails, setReportDetails] = useState('');
     const [submittingReport, setSubmittingReport] = useState(false);
-    const [isBlocking, setIsBlocking] = useState(false);
+    const [blockSheetOpen, setBlockSheetOpen] = useState(false);
     const [promptReviewForTx, setPromptReviewForTx] = useState<{ txId: string; targetPubkey: string; targetCallsign: string } | null>(null);
     const [showDealsSheet, setShowDealsSheet] = useState(false);
     const [showPinSheet, setShowPinSheet] = useState(false);
@@ -1725,6 +1725,9 @@ function PostDetailModal() {
     // The peer's part of the page, as one condition (it was one block): the rating with the action, Message in the quiet row,
     // the convenor's box and Report at the foot. Message is not drawn where the deal's own box has it (a deal pending to them).
     const peerActions = !!identity && (!isOwnPost || post.status === 'pending' || post.status === 'completed' || !!activeTx);
+    // Block, at the foot beside Report: whoever posted it, never yourself (a deal of your own post draws that foot too).
+    const canBlockAuthor = !isOwnPost && !!post.author_pubkey && !isHiddenAuthor(post.author_pubkey);
+    const blockAuthorLabel = memberMenu({ name: post.author_callsign }).block;
     const peerMessage = peerActions && !!targetPeerPubkey && !((post.status === 'pending' || activeTx?.status === 'pending') && (isPayer || isPayee));
     // The take-up on the first screen (DESIGN-detail-pages-frame-fable.md §2): the note under IN RETURN runs to seven or eight
     // lines at 320 dp and 1.3x (the worldwide community's, which says what a local community does), so it clamps to three with
@@ -2896,54 +2899,14 @@ function PostDetailModal() {
                             >
                                 <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, fontWeight: '700' }}>{t('🚩 Report Post')}</Text>
                             </Pressable>
-                            <Text style={{ color: colors.text.muted }}>•</Text>
-                            <Pressable
-                                accessibilityRole="button"
-                                accessibilityLabel={post?.author_callsign ? t('Block user {name}', { name: post.author_callsign }) : t('Block user')}
-                                accessibilityState={{ busy: isBlocking }}
-                                hitSlop={{ top: 14, bottom: 14, left: 14, right: 14 }}
-                                disabled={isBlocking}
-                                style={{ flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingVertical: 4 }}
-                                onPress={() => {
-                                    if (!post?.author_pubkey || isBlocking) return;
-                                    const authorName = post.author_callsign;
-                                    Alert.alert(
-                                        t('Block this user?'),
-                                        authorName
-                                            ? t('This will instantly hide all posts from {name} and notify moderation.', { name: authorName })
-                                            : t('This will instantly hide all posts from this user and notify moderation.'),
-                                        [
-                                            { text: t('Cancel'), style: 'cancel' },
-                                            {
-                                                text: t('Block User'),
-                                                style: 'destructive',
-                                                onPress: async () => {
-                                                    try {
-                                                        setIsBlocking(true);
-                                                        await blockUser(post.author_pubkey, identity?.publicKey, 'Abusive content reported via Post', post.id);
-                                                        Alert.alert(t('User Blocked'), authorName
-                                                            ? t('{name} has been blocked and removed from your feed.', { name: authorName })
-                                                            : t('This user has been blocked and removed from your feed.'), [
-                                                            { text: t('OK'), onPress: () => leaveScreen(router, 'post/[id]') }
-                                                        ]);
-                                                    } catch (e) {
-                                                        Alert.alert(t('Error'), t('Failed to block user. Please try again.'));
-                                                    } finally {
-                                                        setIsBlocking(false);
-                                                    }
-                                                }
-                                            }
-                                        ]
-                                    );
-                                }}
-                            >
-                                {isBlocking ? (
-                                    <ActivityIndicator size="small" color={colors.feedback.danger.fg} style={{ marginRight: 4 }} />
-                                ) : null}
-                                <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, fontWeight: '700', opacity: isBlocking ? 0.6 : 1 }}>
-                                    {isBlocking ? t('Blocking…') : (<><Text aria-hidden={true} importantForAccessibility="no">🚫 </Text>{t('Block User')}</>)}
-                                </Text>
-                            </Pressable>
+                            {canBlockAuthor && (
+                                <>
+                                    <Text style={{ color: colors.text.muted }}>•</Text>
+                                    <Pressable testID="post-block" accessibilityRole="button" accessibilityLabel={blockAuthorLabel} style={{ minHeight: 48, justifyContent: 'center', flexShrink: 1 }} onPress={() => setBlockSheetOpen(true)}>
+                                        <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, fontWeight: '700' }}><Text aria-hidden={true} importantForAccessibility="no">🚫 </Text>{blockAuthorLabel}</Text>
+                                    </Pressable>
+                                </>
+                            )}
                         </View>
                         {showReportForm && (
                             <View style={[styles.confirmBox, { backgroundColor: colors.feedback.danger.bg, borderColor: colors.feedback.danger.border }]}>
@@ -3034,6 +2997,16 @@ function PostDetailModal() {
                         setPromptReviewForTx(null);
                         leaveScreen(router, 'post/[id]');
                     }}
+                />
+            )}
+            {canBlockAuthor && !!identity?.publicKey && (
+                <ReportBlockSheet
+                    open={blockSheetOpen ? 'block' : null}
+                    target={post.author_pubkey}
+                    name={post.author_callsign}
+                    me={identity.publicKey}
+                    onClose={() => setBlockSheetOpen(false)}
+                    onBlocked={() => { setBlockSheetOpen(false); leaveScreen(router, 'post/[id]'); }}
                 />
             )}
             {showDealsSheet && (

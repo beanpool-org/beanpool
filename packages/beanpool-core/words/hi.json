@@ -3938,5 +3938,7 @@
   "{n} day left|{n} days left": {
     "one": "{n} दिन शेष",
     "other": "{n} दिन शेष"
-  }
+  },
+  "Block {name}": "{name} को ब्लॉक करें",
+  "Unblock {name}": "{name} को अनब्लॉक करें"
 }

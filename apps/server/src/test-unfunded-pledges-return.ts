@@ -375,7 +375,7 @@ async function main(): Promise<void> {
     console.log('── 4. The notices ──');
     for (const who of [ann, ben, cal]) {
         const kept = keptFor(who.pubKeyHex).filter((n) => kindOf(n) === 'pledges_returned');
-        assert(kept.length === 1 && kept[0].body.includes('"Village Hall Roof"') && /went back to you/.test(kept[0].body),
+        assert(kept.length === 1 && kept[0].title === 'Your pledge came back' && kept[0].body.includes('"Village Hall Roof"') && /went back to you/.test(kept[0].body),
             `${who.callsign} has one notice kept that their pledge to "Village Hall Roof" went back ("${kept[0]?.title}": "${kept[0]?.body}")`);
         const read = await signedFetch('GET', '/api/notices?unseen=1', null, who);
         assert(read.status === 200 && (read.body?.notices ?? []).some((n: any) => n.id === kept[0]?.id),
@@ -385,7 +385,7 @@ async function main(): Promise<void> {
             `${who.callsign} is told live, on their own sockets only, with that notice's id`);
     }
     const leaKept = keptFor(lea.pubKeyHex).filter((n) => kindOf(n) === 'pledges_returned');
-    assert(leaKept.length === 1 && leaKept[0].body.includes('"Village Hall Roof"') && /3 backers/.test(leaKept[0].body) && /45 Beans/.test(leaKept[0].body),
+    assert(leaKept.length === 1 && leaKept[0].title === 'Pledges went back to their backers' && leaKept[0].body.includes('"Village Hall Roof"') && /3 backers/.test(leaKept[0].body) && /45 Beans/.test(leaKept[0].body),
         `the leader has one notice kept, counting the backers and the Beans ("${leaKept[0]?.body}")`);
     assert(!!leaKept[0] && ![ann, ben, cal].some((m) => leaKept[0].body.includes(m.callsign) || leaKept[0].body.includes(m.pubKeyHex.slice(0, 8))),
         "the leader's notice names none of the backers");
@@ -432,7 +432,7 @@ async function main(): Promise<void> {
     assert(shedRow?.deadline_at === shedNewDeadline, `the project's end date is the new one (${shedRow?.deadline_at})`);
     for (const who of [ann, ben]) {
         const kept = keptFor(who.pubKeyHex).filter((n) => kindOf(n) === 'project_end_date_moved');
-        assert(kept.length === 1 && kept[0].body.includes('"Tool Shed"'),
+        assert(kept.length === 1 && kept[0].title === 'A project you backed changed its end date' && kept[0].body.includes('"Tool Shed"'),
             `${who.callsign}, a backer, is told the end date moved ("${kept[0]?.title}": "${kept[0]?.body}")`);
     }
     assert(keptFor(lea.pubKeyHex).filter((n) => kindOf(n) === 'project_end_date_moved').length === 0, 'the leader, who moved it, is not told');

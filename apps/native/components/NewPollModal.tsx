@@ -31,7 +31,6 @@ import { KeyboardAvoidingView } from 'react-native-keyboard-controller';
 import * as Crypto from 'expo-crypto';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext';
-import { palette } from '../constants/colors';
 import { useIdentity } from '../app/IdentityContext';
 import { createPost, getPollNextStart, isOwnerOrAdminHere } from '../utils/db';
 import { pageSheetTopInset } from '../utils/modal-safe-area';
@@ -53,7 +52,7 @@ interface NewPollModalProps {
 }
 
 export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollModalProps) {
-    const { colors, theme } = useTheme();
+    const { colors } = useTheme();
     const styles = useStyles(makeStyles);
     const { identity } = useIdentity();
     // Android draws this pageSheet full-screen under the status bar; see utils/modal-safe-area.
@@ -417,7 +416,7 @@ export function NewPollModal({ visible, onClose, onSuccess, onShow }: NewPollMod
     );
 }
 
-const makeStyles = ({ colors, theme }: ThemeContextType) =>
+const makeStyles = ({ colors }: ThemeContextType) =>
     StyleSheet.create({
         container: {
             flex: 1,
@@ -432,7 +431,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             paddingBottom: 14,
             gap: 8,
             borderBottomWidth: 1,
-            borderBottomColor: theme === 'dark' ? '#374151' : '#e5e7eb',
+            borderBottomColor: colors.border.default,
         },
         // At 320 wide and 1.3x text the title pushed Create off the right edge; it now shrinks instead, onto two lines in a
         // longer language, and Cancel and Create shrink too.
@@ -511,8 +510,8 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         },
         noticeBanner: {
             flexDirection: 'row',
-            backgroundColor: theme === 'dark' ? '#2e1065' : '#f5f3ff',
-            borderColor: theme === 'dark' ? '#6d28d9' : '#ddd6fe',
+            backgroundColor: colors.pollCard.tint,
+            borderColor: colors.pollCard.border,
             borderWidth: 1,
             borderRadius: 12,
             padding: 12,
@@ -525,11 +524,11 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         noticeTitle: {
             fontSize: 13,
             fontWeight: '800',
-            color: theme === 'dark' ? '#ddd6fe' : '#5b21b6',
+            color: colors.pollCard.ink,
         },
         noticeBody: {
             fontSize: 12,
-            color: theme === 'dark' ? '#c4b5fd' : '#6d28d9',
+            color: colors.pollCard.ink,
             marginTop: 2,
             lineHeight: 16,
         },
@@ -543,7 +542,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         input: {
             backgroundColor: colors.surface.card,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db',
+            borderColor: colors.border.field,
             borderRadius: 12,
             paddingHorizontal: 14,
             paddingVertical: 10,
@@ -573,7 +572,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         addOptionText: {
             fontSize: 12,
             fontWeight: '700',
-            color: theme === 'dark' ? palette.violet300 : '#7c3aed', // violet600 is 2.9:1 on the dark card; violet300 9.43:1
+            color: colors.pollCard.ink,
         },
         optionInputRow: {
             flexDirection: 'row',
@@ -592,7 +591,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             flex: 1,
             backgroundColor: colors.surface.card,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db',
+            borderColor: colors.border.field,
             borderRadius: 10,
             paddingHorizontal: 12,
             paddingVertical: 8,
@@ -624,13 +623,13 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             paddingHorizontal: 4,
             borderRadius: 10,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db',
+            borderColor: colors.border.field,
             backgroundColor: colors.surface.card,
             alignItems: 'center',
         },
         durationBtnActive: {
             borderColor: '#7c3aed',
-            backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.2)' : '#f5f3ff',
+            backgroundColor: colors.pollCard.tint,
         },
         durationBtnText: {
             fontSize: 13,
@@ -639,7 +638,7 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
         },
         durationBtnTextActive: {
             fontWeight: '800',
-            color: theme === 'dark' ? palette.violet300 : '#7c3aed', // violet600 is 2.9:1 on the dark card; violet300 9.43:1
+            color: colors.pollCard.ink,
         },
         openVoteRow: {
             flexDirection: 'row',
@@ -649,16 +648,16 @@ const makeStyles = ({ colors, theme }: ThemeContextType) =>
             padding: 12,
             borderRadius: 12,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? '#4b5563' : '#d1d5db',
+            borderColor: colors.border.field,
             backgroundColor: colors.surface.card,
         },
         openVoteRowActive: {
             borderColor: '#7c3aed',
-            backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.2)' : '#f5f3ff',
+            backgroundColor: colors.pollCard.tint,
         },
         openVoteBox: {
             fontSize: 20,
-            color: theme === 'dark' ? palette.violet300 : '#7c3aed', // violet600 is 2.9:1 on the dark card; violet300 9.43:1
+            color: colors.pollCard.ink,
             lineHeight: 22,
         },
         openVoteTitle: {

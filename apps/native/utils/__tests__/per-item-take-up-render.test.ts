@@ -372,7 +372,7 @@ describe('both sides of the deal (§2.3)', () => {
 });
 
 describe("deleting a listing priced each while buyers hold some (the review of #3093): the node's own sentence", () => {
-    const NODE_SAYS = 'This post has a deal in escrow — complete or cancel the deal before deleting it';
+    const NODE_SAYS = 'This post has a deal under way. Finish or cancel the deal before you delete the post.';
     const mine = { ...PANELS, units_left: 17, author_pubkey: ME.publicKey, author_callsign: ME.callsign };
     const heldDeal = { id: 'tx-d', post_id: 'p-panels', status: 'pending', buyer_pubkey: DANA.pubkey, seller_pubkey: ME.publicKey, amount_c: 90000, hours: 3, item_option: 'each', created_at: HELD_AT };
     /** Delete Post, then the Delete in the "Are you sure" alert; the alert it leaves is what the member reads. */

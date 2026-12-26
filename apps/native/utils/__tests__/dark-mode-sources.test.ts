@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, statSync } from 'node:fs';
 import { join, relative } from 'node:path';
-import { darkColors, palette } from '../../constants/colors';
+import { COLOUR_SETS, darkColors, palette } from '../../constants/colors';
 
 /**
  * Dark mode on the phone (Damo via Marty, 13 Oct 2026): New Event's header stayed white, so its title vanished, and
@@ -265,6 +265,22 @@ describe('dark mode: themed screens draw with the theme', () => {
         const review = 'components/ReviewModal.tsx';
         expect(contrast(value(review, 'color', /starInactive/), card)).toBeGreaterThanOrEqual(3);
         expect(contrast(value(review, 'color', /submitText/), value(review, 'backgroundColor', /submitBtn/))).toBeGreaterThanOrEqual(4.5);
+    });
+
+    // In Light the slider's filled part once came within 1.07:1 of the rest of its track, and the handle was 1.15:1 on the
+    // card, so nothing showed where it was set. No light/dark switch on it: each prop is one token, read in every look.
+    it.each(Object.entries(COLOUR_SETS))('the distance slider shows where it is set in %s', (_set, tree) => {
+        const src = ALL.find(s => s.file === 'components/RadiusPickerModal.tsx')!.src;
+        const hex = (prop: string) => {
+            const token = new RegExp(`${prop}=\\{colors\\.([\\w.]+)\\}`).exec(src)?.[1];
+            expect(token, `${prop} is one colour token`).toBeTruthy();
+            return token!.split('.').reduce((o: any, k) => o[k], tree) as string;
+        };
+        const card = tree.surface.card;
+        const [filled, rest, handle] = [hex('minimumTrackTintColor'), hex('maximumTrackTintColor'), hex('thumbTintColor')];
+        for (const part of [filled, rest, handle]) expect(contrast(part, card)).toBeGreaterThanOrEqual(3);
+        expect(contrast(handle, rest)).toBeGreaterThanOrEqual(1.5);
+        expect(contrast(filled, rest)).toBeGreaterThanOrEqual(1.5);
     });
 
     // Your deals' History tab (showcase lane, 13 Oct): on main the Edit label was 2.00:1, the dates 3.60:1 (the shared

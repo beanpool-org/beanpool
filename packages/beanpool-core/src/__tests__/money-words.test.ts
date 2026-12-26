@@ -3,8 +3,7 @@
  * the node's own constants.
  */
 import { afterEach, describe, expect, it } from 'vitest';
-import trWords from '../../words/tr.json';
-import frWords from '../../words/fr.json';
+import { readFileSync } from 'node:fs';
 import {
     askedToEarnLine,
     beansAmount,
@@ -51,6 +50,9 @@ import { TIER_LEVELS } from '../protocol.js';
 import { setLanguage, type Catalog } from '../words.js';
 
 afterEach(() => setLanguage('en'));
+
+/** Read, never imported: a .json import from outside src moves tsc's output to dist/src. */
+const catalog = (lang: string) => JSON.parse(readFileSync(new URL(`../../words/${lang}.json`, import.meta.url), 'utf8')) as Catalog;
 
 describe('how an amount is written (§2.2)', () => {
     it('is a number and the word', () => {
@@ -213,9 +215,9 @@ describe('deals (§2.4)', () => {
     });
 
     it('writes the fee rate with the percent sign where the language puts it', () => {
-        setLanguage('tr', [trWords as Catalog]);
+        setLanguage('tr', [catalog('tr')]);
         expect(marketFeeRate()).toBe('%1,5');
-        setLanguage('fr', [frWords as Catalog]);
+        setLanguage('fr', [catalog('fr')]);
         expect(marketFeeRate()).toBe('1,5 %');
         setLanguage('en');
         expect(marketFeeRate()).toBe('1.5%');

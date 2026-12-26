@@ -75,7 +75,7 @@ describe('MarketplaceCard list card on the style box', () => {
         const row = getByTestId('listing-list-chips');
         const chips = Array.from(row.children) as HTMLElement[];
         expect(chips.map(c => c.textContent)).toEqual([
-            'OFFER', '👤 YOU', '🥕 Food & Produce', '↻ RECURRING', '💸 CASH TOO', '⏸ PAUSED', '🔒 Only Gardeners can see this', '✋ ASKED',
+            'OFFER', '👤 YOU', '🥕 Food', '↻ RECURRING', '💸 CASH TOO', '⏸ PAUSED', '🔒 Only Gardeners can see this', '✋ ASKED',
         ]);
         expect(chips.map(c => c.className)).toEqual([
             chip('offer'), chip('info'), chip('quiet'), chip('quiet'), chip('warn'), chip('warn'), chip('quiet', true), chip('warn'),
@@ -90,7 +90,7 @@ describe('MarketplaceCard list card on the style box', () => {
         const pinned = { ...post, pinnedAt: new Date().toISOString(), pinnedUntil: new Date(Date.now() + 86_400_000).toISOString() } as unknown as MarketplacePost;
         const again = render(<MarketplaceCard post={pinned} viewMode="list" />);
         const pinRow = Array.from(again.getByTestId('listing-list-chips').children) as HTMLElement[];
-        expect(pinRow.map(c => c.textContent)).toEqual(['OFFER', '📌 PINNED', '🥕 Food & Produce']);
+        expect(pinRow.map(c => c.textContent)).toEqual(['OFFER', '📌 PINNED', '🥕 Food']);
         expect(pinRow[1].className).toBe(chip('pinned'));
         expect(pinRow[1].getAttribute('data-testid')).toBe('card-pinned-chip');
     });

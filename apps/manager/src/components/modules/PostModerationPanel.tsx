@@ -5,7 +5,7 @@ import { ModalBackdrop } from '../common/ModalBackdrop';
 import { CHILD_SAFETY_OPEN } from '../../lib/takedown-words';
 import { nodeCredential } from '../../lib/profiles';
 import type { RolesViewer } from './NodeRolesPanel';
-import { KNOWLEDGE_TYPE, isHundredths, knowledgeTopic } from '@beanpool/core';
+import { MARKET_CATEGORIES, KNOWLEDGE_TYPE, isHundredths, knowledgeTopic } from '@beanpool/core';
 import { t } from '../../lib/fresh-proof';
 import { beansFigure } from '../../lib/beans';
 
@@ -168,24 +168,9 @@ export function putBackWords(json: { back?: unknown; stillHidden?: unknown; gone
         : `Put back: its author is told, and everyone sees it again.${closed}`;
 }
 
-const CATEGORIES = [
+const CATEGORY_OPTIONS = [
     { value: 'all', label: 'All Categories' },
-    { value: 'food', label: '🥕 Food' },
-    { value: 'services', label: '🤝 Services' },
-    { value: 'labour', label: '👷 Labour' },
-    { value: 'tools', label: '🛠️ Tools' },
-    { value: 'goods', label: '📦 Goods' },
-    { value: 'garden', label: '🌻 Garden' },
-    { value: 'housing', label: '🏠 Housing' },
-    { value: 'transport', label: '🚗 Transport' },
-    { value: 'education', label: '📚 Education' },
-    { value: 'arts', label: '🎨 Arts' },
-    { value: 'health', label: '🌿 Health' },
-    { value: 'care', label: '❤️ Care' },
-    { value: 'animals', label: '🐾 Animals' },
-    { value: 'tech', label: '💻 Tech' },
-    { value: 'energy', label: '☀️ Energy' },
-    { value: 'general', label: '🌱 General' },
+    ...MARKET_CATEGORIES.map((c) => ({ value: c.id as string, label: `${c.emoji} ${c.short}` })),
 ];
 
 export function PostModerationPanel({
@@ -416,7 +401,7 @@ export function PostModerationPanel({
                         onChange={(e) => setCategoryFilter(e.target.value)}
                         className="w-full bg-nature-950 border border-nature-700 rounded-xl px-3 py-2 text-xs text-white focus:outline-none focus:border-terra-500 min-h-[44px]"
                     >
-                        {CATEGORIES.map((cat) => (
+                        {CATEGORY_OPTIONS.map((cat) => (
                             <option key={cat.value} value={cat.value}>
                                 {cat.label}
                             </option>

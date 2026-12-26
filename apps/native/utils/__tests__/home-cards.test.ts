@@ -639,7 +639,7 @@ describe('interests reorder, they never filter (§4.3)', () => {
             expect(byId.get('music')).toMatchObject({ emoji: '🎵', short: 'Music' });
             expect(byId.get('culture')).toMatchObject({ emoji: '🗣️', short: 'Culture' });
             expect(byId.get('food')).toMatchObject({ emoji: '🥕', short: 'Food' });
-            expect(byId.get('transport')).toMatchObject({ emoji: '🚗', short: 'Transport' });
+            expect(byId.get('transport')).toMatchObject({ emoji: '🚲', short: 'Transport' });
         });
     });
 

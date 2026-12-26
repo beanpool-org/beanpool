@@ -21,7 +21,7 @@ import {
 } from '../utils/enterprise-season';
 import { approvedApplicantText } from '../utils/keeper-governance';
 import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered } from '@beanpool/core';
-import { beansSign } from '../utils/glyphs-here';
+import { beansSign } from '../utils/beans-words';
 import { handOverSend } from '../utils/send-handoff';
 import { loadIdentity } from '../utils/identity';
 import { MemberAvatar } from '../components/MemberAvatar';

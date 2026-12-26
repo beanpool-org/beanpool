@@ -14,7 +14,7 @@ import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext'
 import { palette } from '../constants/colors';
 import { enterpriseCardStatus } from '../utils/enterprise-card';
 import { deadlineDaysRemaining, formatHundredths, inCapitalsOf, isHundredths, t, tn } from '@beanpool/core';
-import { beansSign } from '../utils/glyphs-here';
+import { beansSign } from '../utils/beans-words';
 import { Sentence } from './Sentence';
 
 /** The Commons cards' styles, the enterprise card's and (in projects.tsx) the group card's, which shares most of them. */

@@ -11,7 +11,7 @@
  */
 
 import { formatDate, formatHundredths, isHundredths, keeperWords, t, tn, word, type WordKey } from '@beanpool/core';
-import { beansSign } from './glyphs-here';
+import { beansSign } from './beans-words';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 const PAUSE_DAYS = 90;

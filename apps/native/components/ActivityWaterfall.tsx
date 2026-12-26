@@ -20,7 +20,7 @@ import { useTheme } from '../app/ThemeContext';
 import { withJitter } from '../utils/jitter';
 import { signedGet } from '../utils/db';
 import { t, tn, activityTarget, formatHundredths, isHundredths } from '@beanpool/core';
-import { beansSign } from '../utils/glyphs-here';
+import { beansSign } from '../utils/beans-words';
 import { Sentence } from './Sentence';
 
 export interface ActivityFeedItem {

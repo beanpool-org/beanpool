@@ -8,21 +8,19 @@
  *
  * Closes the class: every string and JSX text in the phone's own code and in core (the words the phone shows from there;
  * comments may name the glyphs), and every key and translation in both word catalogs. The one picture allowed is 🫘, the
- * Beans sign, and only where the words layer can write it out on an old phone (utils/glyphs-here.ts): inside a sentence
+ * Beans sign, and only where the words layer can write it out on an old phone (utils/beans-words.ts): inside a sentence
  * handed to t(), tn(), word() or wordn().
  */
-import { describe, it, expect, vi, afterEach } from 'vitest';
+import { describe, it, expect, beforeAll, afterAll, afterEach } from 'vitest';
 import * as fs from 'fs';
 import * as path from 'path';
 import ts from 'typescript';
 
-vi.mock('react-native', () => ({ Platform: { OS: 'android', Version: 26 } }));
-
-import { BEANS_SIGN, PER_ITEM_WORDS, setLanguage, t, tn } from '@beanpool/core';
+import { BEANS_SIGN, PER_ITEM_WORDS, setLanguage, setSentenceAdapter, t, tn } from '@beanpool/core';
 import table from './old-android-emoji-table.json';
 import { newerPictures, type NewerThanAndroid8 } from './old-android-emoji-match';
 import { DOT } from '../dot-mark';
-import { beansSign, sentenceThisPhoneDraws, BEANS_EMOJI_API } from '../glyphs-here';
+import { beansSign, drawWordsThisPhoneCan, sentenceThisPhoneDraws, BEANS_EMOJI_API } from '../beans-words';
 import { catalogsFor } from '../words-catalogs';
 
 const NATIVE = path.join(__dirname, '..', '..');
@@ -161,6 +159,12 @@ describe('nothing the phone draws is a picture Android 8 lacks', () => {
 });
 
 describe('the Beans sign on a phone whose font lacks it', () => {
+    beforeAll(() => drawWordsThisPhoneCan(OLD));
+    afterAll(() => {
+        drawWordsThisPhoneCan({ os: '', api: NaN });
+        setSentenceAdapter(undefined);
+    });
+
     it('is written as Beans beside a number, and left out where it is decoration', () => {
         expect(t('Balance {amount} 🫘', { amount: 40 })).toBe('Balance 40 Beans');
         expect(t('Current estimate: 🫘 {price}', { price: 12 })).toBe('Current estimate: 12 Beans');
@@ -187,6 +191,21 @@ describe('the Beans sign on a phone whose font lacks it', () => {
             expect(sentenceThisPhoneDraws('{amount} 🫘', '{amount} 🫘', (w) => w, phone)).toBe('{amount} 🫘');
             expect(beansSign(phone)).toBe(BEANS_SIGN);
         }
+    });
+});
+
+describe('the phone hands the words layer its own version', () => {
+    it('as the language provider loads, before any screen draws', () => {
+        const source = fs.readFileSync(path.join(NATIVE, 'components', 'LanguageProvider.tsx'), 'utf8');
+        expect(source).toMatch(/^drawWordsThisPhoneCan\(thisPhone\(\)\);$/m);
+    });
+
+    it('and every other set of words the phone makes (`wordsFor`, what `useT` gives a screen) takes the same rule', () => {
+        const calls = ['app', 'components', 'utils', 'tools', 'constants', 'services', 'modules']
+            .flatMap((d) => sourceFiles(path.join(NATIVE, d)))
+            .flatMap((file) => [...fs.readFileSync(file, 'utf8').matchAll(/\bwordsFor\((?!\))[^\n;]*/g)].map((m) => `${path.basename(file)}: ${m[0]}`));
+        expect(calls.length).toBeGreaterThan(0);
+        expect(calls.filter((call) => !call.includes('sentenceThisPhoneDraws'))).toEqual([]);
     });
 });
 

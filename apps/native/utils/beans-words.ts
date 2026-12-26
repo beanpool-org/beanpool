@@ -59,6 +59,11 @@ export function beansSign(phone: PhoneFont = phoneFont): string {
     return lacksBeans(phone) ? t('Beans') : BEANS_SIGN;
 }
 
+/** A figure with the sign ahead of it ("🫘 40"); where the sign is a box, the word follows the figure ("40 Beans"). */
+export function beansBeforeFigure(figure: string, phone: PhoneFont = phoneFont): string {
+    return lacksBeans(phone) ? `${figure} ${t('Beans')}` : `${BEANS_SIGN} ${figure}`;
+}
+
 /** Take this phone's font into account from now on, in `beansSign` and in every sentence the words layer writes. */
 export function drawWordsThisPhoneCan(phone: PhoneFont): void {
     phoneFont = phone;

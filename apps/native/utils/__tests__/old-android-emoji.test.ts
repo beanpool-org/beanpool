@@ -20,7 +20,7 @@ import { BEANS_SIGN, PER_ITEM_WORDS, setLanguage, setSentenceAdapter, t, tn } fr
 import table from './old-android-emoji-table.json';
 import { newerPictures, type NewerThanAndroid8 } from './old-android-emoji-match';
 import { DOT } from '../dot-mark';
-import { beansSign, drawWordsThisPhoneCan, sentenceThisPhoneDraws, BEANS_EMOJI_API } from '../beans-words';
+import { beansBeforeFigure, beansSign, drawWordsThisPhoneCan, sentenceThisPhoneDraws, BEANS_EMOJI_API } from '../beans-words';
 import { catalogsFor } from '../words-catalogs';
 
 const NATIVE = path.join(__dirname, '..', '..');
@@ -130,6 +130,19 @@ describe('nothing the phone draws is a picture Android 8 lacks', () => {
         expect(files.flatMap(boxedStrings)).toEqual([]);
     });
 
+    it("in the titles the server writes for a member's bell", () => {
+        const file = path.join(ROOT, 'apps', 'server', 'src', 'engine', 'moderation-notices.ts');
+        expect(boxedStrings(file)).toEqual([]);
+    });
+
+    it('and a unit written ahead of its number follows it once it is a word ("40 Beans", never "Beans 40")', () => {
+        const ahead = ['app', 'components', 'utils', 'tools', 'constants', 'services', 'modules']
+            .flatMap((d) => sourceFiles(path.join(NATIVE, d)))
+            .filter((file) => /beansSign\(\)\}[ \t]*\$?\{/.test(fs.readFileSync(file, 'utf8')))
+            .map((file) => path.basename(file));
+        expect(ahead).toEqual([]);
+    });
+
     it("in both word catalogs, keys and translations, as an old phone writes them", () => {
         const found: string[] = [];
         for (const dir of [path.join(NATIVE, 'words'), path.join(CORE, 'words')]) {
@@ -173,6 +186,11 @@ describe('the Beans sign on a phone whose font lacks it', () => {
         expect(t('🫘 Beans only')).toBe('Beans only');
         expect(t("You're already in! 🫘")).toBe("You're already in!");
         expect(beansSign()).toBe('Beans');
+    });
+
+    it('follows a figure it stood ahead of, and stays ahead of it where the phone draws it', () => {
+        expect(beansBeforeFigure('40')).toBe('40 Beans');
+        expect(beansBeforeFigure('40', { os: 'android', api: BEANS_EMOJI_API })).toBe(`${BEANS_SIGN} 40`);
     });
 
     it("is written in the reader's language, and a member's own text is never touched", () => {

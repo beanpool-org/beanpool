@@ -196,6 +196,15 @@ describe('deals (§2.4)', () => {
         expect(getsWords('Wren')).toBe('Wren gets:');
     });
 
+    it('never writes a price of nothing as "0 Beans" (§2.2 rule 8)', () => {
+        for (const line of [youGetLine(0), helperGetsLine(0), heldForLine(0), heldForLine(0, 'hour', 2), heldChipLine(0)]) {
+            expect(line).toBe('This one is free. No Beans move.');
+        }
+        // A Send with no amount typed yet.
+        expect(sendButtonWords(0)).toBe('Send Beans');
+        expect(sendButtonWords(Number.NaN)).toBe('Send Beans');
+    });
+
     it('has one name for each button and notice', () => {
         expect(DEAL_WORDS).toEqual({
             heldTitle: '🤝 Held in trust',

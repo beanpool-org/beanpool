@@ -294,6 +294,7 @@ export function dealCancelledLine(buyer: { you: true } | { you?: false; name?: s
 
 /** A chat's line for a hold: "🤝 15 Beans held in trust". */
 export function heldChipLine(amount_c: Hundredths): string {
+    if (amount_c === 0) return t(DEAL_WORDS.free);
     return tn(counted(amount_c), '🤝 {n} Bean held in trust', '🤝 {n} Beans held in trust', { n: formatHundredths(amount_c) });
 }
 
@@ -313,6 +314,7 @@ function dealUnits(unit: DealQuantityUnit | null, count: number): string {
 
 /** What a deal holds, once it holds it: "30 Beans are held in trust for 2 days." */
 export function heldForLine(amount_c: Hundredths, unit: DealQuantityUnit | null = null, count = 0): string {
+    if (amount_c === 0) return t(DEAL_WORDS.free);
     const n = formatHundredths(amount_c);
     const units = dealUnits(unit, count);
     return units
@@ -337,6 +339,7 @@ export function releasingLine(amount_c: Hundredths, name?: string | null): strin
 
 /** Under a price the reader would be paid: "After the 1.5% market fee you get 14.78 Beans." */
 export function youGetLine(price_c: Hundredths): string {
+    if (price_c === 0) return t(DEAL_WORDS.free);
     const net = netOf(price_c);
     return tn(counted(net), 'After the {rate} market fee you get {n} Bean.', 'After the {rate} market fee you get {n} Beans.',
         { n: formatHundredths(net), rate: marketFeeRate() });
@@ -344,6 +347,7 @@ export function youGetLine(price_c: Hundredths): string {
 
 /** Under a price on the reader's own Need: what reaches whoever helps them. */
 export function helperGetsLine(price_c: Hundredths): string {
+    if (price_c === 0) return t(DEAL_WORDS.free);
     const net = netOf(price_c);
     return tn(counted(net), 'After the {rate} market fee, the person who helps you gets {n} Bean.', 'After the {rate} market fee, the person who helps you gets {n} Beans.',
         { n: formatHundredths(net), rate: marketFeeRate() });
@@ -354,8 +358,9 @@ export function marketFeeLine(): string {
     return t('The {rate} market fee goes to the Commons.', { rate: marketFeeRate() });
 }
 
-/** The Send form's button: "Send 20 Beans". */
+/** The Send form's button: "Send 20 Beans"; "Send Beans" until there is an amount. */
 export function sendButtonWords(amount_c: Hundredths): string {
+    if (!isMoveAmount(amount_c) || amount_c === 0) return t('Send Beans');
     return tn(counted(amount_c), 'Send {n} Bean', 'Send {n} Beans', { n: formatHundredths(amount_c) });
 }
 

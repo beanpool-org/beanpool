@@ -3764,5 +3764,25 @@
     "other": "残り{n}日"
   },
   "Messages\u0004talk pane": "メッセージ",
-  "Groups\u0004talk pane": "グループ"
+  "Groups\u0004talk pane": "グループ",
+  "Approve and hold in trust": "承認して預かり保管する",
+  "Cancel deal": "取引をキャンセル",
+  "{n} hour|{n} hours": {
+    "other": "{n}時間"
+  },
+  "{n} week|{n} weeks": {
+    "other": "{n}週間"
+  },
+  "{n} month|{n} months": {
+    "other": "{n}か月"
+  },
+  "{n} year|{n} years": {
+    "other": "{n}年"
+  },
+  "{n} kilo|{n} kilos": {
+    "other": "{n}キロ"
+  },
+  "{n} trade|{n} trades": {
+    "other": "取引{n}件"
+  }
 }

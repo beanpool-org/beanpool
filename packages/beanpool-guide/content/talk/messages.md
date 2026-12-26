@@ -67,14 +67,15 @@ Use these rather than typing the message again: if it did reach your community's
 
 ## Reply, react, edit, delete
 
-On the phone, tap a message. Small round buttons appear beside it:
+On the phone, tap a message, or press and hold it. A menu opens from the bottom: the line you picked, seven emojis, then these, each only where it applies:
 
 - **Reply** quotes it above what you write next. Tap the quote in a sent message to jump back to what it answers.
-- **React** opens seven emojis. Tap one to add it, tap it again to take it back. One reaction each; tapping a different one swaps it. The reactions show as a small badge under the message.
+- **The emojis** react to it. Tap one to add it, tap the same one again to take it back. One reaction each; tapping a different one swaps it. The reactions show as a small badge under the message.
+- **Copy** puts the message's words on your clipboard.
 - **Edit**, on your own messages, for 15 minutes after you sent it. The message then shows **edited**. Photos cannot be edited.
 - **Delete**, on your own messages, at any time — there is no time limit. It asks **Delete for everyone?** once. The message then reads **This message was deleted** for both of you, and nobody can react to it or reply to it.
 
-The same buttons are in a group's chat. See "Groups".
+The same menu is in a group's chat. See "Groups". Tap outside it, or use your phone's **Back**, to close it.
 
 Both apps have **Reply**, **React**, **Edit** and **Delete** (in the web app they are small words on each message).
 

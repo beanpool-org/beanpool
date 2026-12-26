@@ -21,7 +21,6 @@ function Harness() {
                     title="Chat"
                     isGuest={false}
                     identityPubkey={PUBLIC_KEY}
-                    displayVersion="1.2.82"
                     communityStatus={null}
                     onTitleClick={() => {}}
                     settingsSeen={false}

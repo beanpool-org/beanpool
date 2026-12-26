@@ -13,10 +13,12 @@
  *
  * Where it is drawn (AppHeader.tsx):
  * - The mobile header (under 768 px): beside the tab's name, in the room between the sync chip and the pill
- *   (HeaderTitle's `end`). The row's CSS gives the name its words first and this slot what is left, up to the bell's 44 px,
- *   so nothing measured here can cut the name. The slot measures its own width (onLayout, as the phone's), and stays
- *   mounted on every tab. On the map the logo is drawn over that room: the slot stops 4 px short of it. Between 28 and
- *   44 px, a 28 px bell.
+ *   (HeaderTitle's `end`). The bell is always drawn (Marty's small-screen rule, 27 Dec 2026, turning round the design's
+ *   "the name gets its words first": at 320 px with 130% text there was no bell on Home, Map, Commons or Chat): the slot
+ *   is the room the name leaves, up to the bell's 44 px and never under 28, and where that leaves too little the name is
+ *   cut. The slot measures its own width (onLayout, as the phone's), and stays mounted on every tab. Between 28 and 44 px,
+ *   a 28 px bell. On the map the logo is drawn over that room: the slot stops 4 px short of it, and the logo makes room
+ *   for the small bell (HeaderControls' useDotOnlyChip).
  * - The side bar (768 px and up): a row of its own above the connection status, the "?" and Settings. The header row still
  *   shows beside the side bar there (its md:hidden loses to its inline display), and its slot draws nothing.
  */
@@ -32,6 +34,7 @@ import { freshHomeForHeader, homeForHeader, onHomeRead, HOME_HEADER_WAIT_MS, for
 import { onConversationRead } from '../lib/conversation-read';
 import { onSyncActivity } from '../lib/sync';
 import { useDialogFocus } from './dialog-focus';
+import { HEADER_BELL_MIN_PX, HEADER_LOGO_CLEAR_PX } from './HeaderControls';
 import { billDoor } from '../lib/bill-door';
 import * as api from '../lib/api';
 import { markYesSeen, yesMark } from '../lib/knock';
@@ -40,10 +43,8 @@ import { YES_BELL_EVENT, landOnKnockRow, unseenYeses, type YesRow } from '../lib
 const NODE_MIN_GAP_MS = 15_000;
 const SAFETY_POLL_MS = 120_000;
 const WS_SETTLE_MS = 3_000;
-/** On the map: the room kept between the logo's right edge and the bell. */
-const LOGO_CLEAR_PX = 4;
 /** The small bell, where the slot has room for it but not for the full one. */
-const SMALL_BELL_PX = 28;
+const SMALL_BELL_PX = HEADER_BELL_MIN_PX;
 /** A notice kept: the list is read again this long after, so a burst is one read. */
 const BELL_SETTLE_MS = 300;
 
@@ -229,6 +230,7 @@ export function NeedsYouIcons({
     onNavigate,
     activeTab,
     besideLogo = false,
+    logoShift = 0,
     variant = 'header',
 }: {
     identityPubkey?: string;
@@ -236,6 +238,8 @@ export function NeedsYouIcons({
     activeTab?: string;
     /** The map's header row: its logo is drawn over the room, and the slot stops short of it. */
     besideLogo?: boolean;
+    /** How far that logo has moved aside (px). */
+    logoShift?: number;
     variant?: 'header' | 'sidebar';
 }) {
     const [entries, setEntries] = useState<NeedsItem[]>([]);
@@ -485,9 +489,9 @@ export function NeedsYouIcons({
         return () => observer.disconnect();
     }, [slot]);
 
-    // On the map: the logo, centred on the header, is drawn over the room, and the slot reaches no further left than 4 px
-    // short of its right edge: the bean, the word and the version under its end, which hangs past the logo's own box
-    // (12 px at 100% text, 19 at 130%). Both are where the row puts them whatever the slot draws.
+    // On the map: the logo is drawn over the room, and the slot reaches no further left than 4 px short of its right edge
+    // (the bean and the word, or the bean alone). Where the row and the logo's fit put them whatever the slot draws; a logo
+    // that only moved changed no size, so `logoShift` measures it again.
     useLayoutEffect(() => {
         const room = slot?.parentElement;
         const logo = besideLogo ? slot?.closest('header')?.querySelector<HTMLElement>('[data-testid="header-logo"]') : null;
@@ -496,19 +500,18 @@ export function NeedsYouIcons({
             return;
         }
         // The logo's mark (its first child; the second is the community's status, which opens below the row).
-        const parts = [logo, ...Array.from(logo.firstElementChild?.children ?? [])];
+        const mark = logo.firstElementChild ?? logo;
         const measure = () => {
             const r = room.getBoundingClientRect();
             if (!r.width) return; // hidden (the md: layout)
-            const logoRight = Math.max(...parts.map(p => p.getBoundingClientRect().right));
-            setLogoRoom(Math.max(0, Math.floor(r.right - logoRight - LOGO_CLEAR_PX)));
+            setLogoRoom(Math.max(0, Math.floor(r.right - mark.getBoundingClientRect().right - HEADER_LOGO_CLEAR_PX)));
         };
         measure();
         let observer: ResizeObserver | null = null;
         if (typeof ResizeObserver !== 'undefined') {
             observer = new ResizeObserver(measure);
             observer.observe(room);
-            for (const p of parts) observer.observe(p);
+            observer.observe(mark);
         }
         let live = true;
         document.fonts?.ready?.then(() => {
@@ -518,7 +521,7 @@ export function NeedsYouIcons({
             live = false;
             observer?.disconnect();
         };
-    }, [slot, besideLogo]);
+    }, [slot, besideLogo, logoShift]);
 
     // The yeses this app made rows for (global yes Y3): read again whenever one is kept or seen.
     useEffect(() => {
@@ -627,17 +630,17 @@ export function NeedsYouIcons({
 
     return (
         <>
-            {/* The slot: the bell's 44 px at most, shrinking to nothing before the title gives way (HeaderTitle), and on the
-                map no further than the logo. 44 px tall for the target, 38 px in the row (as the pill's). From 768 px none:
-                the side bar has the bell there (SidebarStatus), and the header row, though its md:hidden loses to its own
+            {/* The slot: the bell's 44 px at most, shrinking to the small bell's 28 before the title gives way (HeaderTitle's
+                flex-shrink is 1, this one's far larger), and on the map no further than the logo. 44 px tall for the target,
+                38 px in the row (as the pill's). From 768 px none: the side bar has the bell there (SidebarStatus), and the header row, though its md:hidden loses to its own
                 inline display and it still shows beside the side bar, mustn't draw it a second time. */}
             <div
                 ref={setSlot}
                 data-needs-slot
                 className="flex items-center justify-end md:hidden"
                 style={{
-                    flex: `0 1 ${HEADER_ALERT_SLOT_PX}px`,
-                    minWidth: 0,
+                    flex: `0 1000000 ${HEADER_ALERT_SLOT_PX}px`,
+                    minWidth: besideLogo ? 0 : SMALL_BELL_PX,
                     maxWidth: logoRoom !== undefined ? `${logoRoom}px` : undefined,
                     height: '44px',
                     margin: '-3px 0',

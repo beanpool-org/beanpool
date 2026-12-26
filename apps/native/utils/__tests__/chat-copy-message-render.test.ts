@@ -5,7 +5,7 @@
  * 1. The rule (chat-actions canCopyMessage / messageActions): words of any line the member can read, in every kind of chat
  *    (an event chat's ordinary member too); never a system line, a deleted or removed line, a line shown as nobody's, a photo
  *    with no caption.
- * 2. Press and hold opens what a tap opens, never closes it; Copy puts the line's words on the clipboard and says "Copied".
+ * 2. Press and hold opens the menu a tap opens, never closes it; Copy puts the line's words on the clipboard and says "Copied".
  * 3. A screen reader gets a "Copy message" action on the bubble itself.
  */
 import { describe, it, expect, vi, afterEach, beforeEach } from 'vitest';
@@ -36,6 +36,9 @@ vi.mock('react-native', () => {
         View: el('div'),
         Text: el('span'),
         Pressable: el('button'),
+        ScrollView: el('div'),
+        Modal: ({ visible, children }: any) => (visible ? createElement('div', null, children) : null),
+        Platform: { OS: 'android' },
         StyleSheet: { create: (s: any) => s },
         useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
         AccessibilityInfo: { announceForAccessibility: announce },
@@ -109,15 +112,15 @@ describe('canCopyMessage: which lines offer Copy', () => {
     });
 });
 
-/** A row the way a screen holds it: tapping or holding the bubble opens its bar. */
+/** A row the way a screen holds it: tapping or holding the bubble opens its menu. */
 function Row({ item, kind = 'dm', onPressUrl }: { item: ChatMessage; kind?: ChatKind; onPressUrl?: (url: string) => void }) {
     const [open, setOpen] = useState(false);
     const actions = messageActions(item, viewer(kind));
     return createElement(ChatMessageRow, {
         item, isMe: item.senderId === ME, styles, kind, actions,
-        showActions: open, showEmojiPicker: false, pickerPosition: 'top',
-        onPressBubble: () => { if (hasAnyAction(actions)) setOpen((v) => !v); },
-        onReply: () => {}, onToggleEmojiPicker: () => {}, onEdit: () => {}, onDelete: () => {}, onRemove: () => {}, onPickEmoji: () => {},
+        menuOpen: open,
+        onPressBubble: () => { if (hasAnyAction(actions)) setOpen(true); }, onCloseMenu: () => setOpen(false),
+        onReply: () => {}, onEdit: () => {}, onDelete: () => {}, onRemove: () => {}, onPickEmoji: () => {},
         onPressUrl,
     } as any);
 }
@@ -128,13 +131,13 @@ describe('Press and hold a message, then Copy', () => {
     beforeEach(() => { clipboard.setStringAsync.mockClear(); announce.mockClear(); });
     afterEach(() => { cleanup(); vi.useRealTimers(); });
 
-    it('a long press opens the bar with Copy; Copy writes the line\'s words and says Copied', async () => {
+    it('a long press opens the menu with Copy; Copy writes the line\'s words and says Copied', async () => {
         const { container } = render(createElement(Row, { item: line() }));
-        expect(screen.queryByRole('button', { name: 'Copy message' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Copy' })).toBeNull();
 
         fireEvent.contextMenu(bubbleOf(container));
-        const copy = screen.getByRole('button', { name: 'Copy message' });
-        expect(copy.textContent).toContain('Copy message');
+        const copy = screen.getByRole('button', { name: 'Copy' });
+        expect(copy.textContent).toContain('Copy');
 
         await act(async () => { fireEvent.click(copy); });
         expect(clipboard.setStringAsync).toHaveBeenCalledTimes(1);
@@ -144,38 +147,39 @@ describe('Press and hold a message, then Copy', () => {
         expect(announce).toHaveBeenCalledWith('Copied');
     });
 
-    it('goes back to "Copy message" after a moment', async () => {
+    it('the menu closes itself a moment after copying', async () => {
         vi.useFakeTimers();
         const { container } = render(createElement(Row, { item: line() }));
         fireEvent.contextMenu(bubbleOf(container));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy message' })); });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
         expect(screen.getByRole('button', { name: 'Copied' })).toBeTruthy();
-        await act(async () => { vi.advanceTimersByTime(COPIED_SHOWN_MS + 50); });
-        expect(screen.getByRole('button', { name: 'Copy message' }).textContent).toContain('Copy message');
+        await act(async () => { await vi.advanceTimersByTimeAsync(COPIED_SHOWN_MS + 50); });
+        expect(screen.queryByRole('button', { name: 'Copied' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Copy' })).toBeNull();
     });
 
-    it('a hold that lands on a link opens the bar too, so a link someone sent can be copied', async () => {
+    it('a hold that lands on a link opens the menu too, so a link someone sent can be copied', async () => {
         const url = 'https://example.org/working-bee';
         const { container } = render(createElement(Row, { item: line({ text: `Plans are at ${url}` }), onPressUrl: () => {} }));
         const link = Array.from(container.querySelectorAll('span')).find((s) => s.textContent === url) as HTMLElement;
         expect(link).toBeTruthy();
         fireEvent.contextMenu(link);
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy message' })); });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
         expect(clipboard.setStringAsync).toHaveBeenCalledWith(`Plans are at ${url}`);
     });
 
-    it('a second hold does not close the bar', () => {
+    it('a second hold does not close the menu', () => {
         const { container } = render(createElement(Row, { item: line() }));
         fireEvent.contextMenu(bubbleOf(container));
         fireEvent.contextMenu(bubbleOf(container));
-        expect(screen.getByRole('button', { name: 'Copy message' })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'Copy' })).toBeTruthy();
     });
 
     it('says so when the clipboard refuses, and puts nothing else on it', async () => {
         clipboard.setStringAsync.mockRejectedValueOnce(new Error('no clipboard'));
         const { container } = render(createElement(Row, { item: line() }));
         fireEvent.contextMenu(bubbleOf(container));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy message' })); });
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
         expect(screen.getByRole('button', { name: 'Could not copy' }).textContent).toContain('Could not copy');
         expect(announce).toHaveBeenCalledWith('Could not copy');
     });
@@ -185,7 +189,7 @@ describe('Press and hold a message, then Copy', () => {
             clipboard.setStringAsync.mockClear();
             const { container, unmount } = render(createElement(Row, { item, kind }));
             fireEvent.contextMenu(bubbleOf(container));
-            await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy message' })); });
+            await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Copy' })); });
             expect(clipboard.setStringAsync, kind).toHaveBeenCalledWith(item.text);
             unmount();
         }
@@ -194,17 +198,19 @@ describe('Press and hold a message, then Copy', () => {
     it('a deleted line offers nothing to hold: no Copy, nothing on the clipboard', () => {
         const { container } = render(createElement(Row, { item: line({ type: 'removed', text: 'This message was deleted' }) }));
         fireEvent.contextMenu(bubbleOf(container));
-        expect(screen.queryByRole('button', { name: 'Copy message' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Copy' })).toBeNull();
         expect(clipboard.setStringAsync).not.toHaveBeenCalled();
     });
 
-    it('gives a screen reader a "Copy message" action on the bubble, which copies without opening the bar', async () => {
+    it('gives a screen reader a "Copy message" action on the bubble, which copies without opening the menu', async () => {
         const { container } = render(createElement(Row, { item: line() }));
         const bubble = bubbleOf(container) as any;
-        expect(bubble.__actions).toEqual([{ name: 'copyMessage', label: 'Copy message' }]);
+        expect(bubble.__actions).toEqual([
+            { name: 'reply', label: 'Reply' }, { name: 'react', label: 'React' }, { name: 'copyMessage', label: 'Copy message' },
+        ]);
         await act(async () => { bubble.__onAction({ nativeEvent: { actionName: 'copyMessage' } }); });
         await waitFor(() => expect(clipboard.setStringAsync).toHaveBeenCalledWith('Bring the ladder\nand a thermos'));
-        expect(screen.queryByRole('button', { name: 'Copy message' })).toBeNull();
+        expect(screen.queryByRole('button', { name: 'Copy' })).toBeNull();
     });
 
     it('gives a deleted line no such action', () => {

@@ -3764,5 +3764,25 @@
     "other": "tersisa {n} hari"
   },
   "Messages\u0004talk pane": "Pesan",
-  "Groups\u0004talk pane": "Grup"
+  "Groups\u0004talk pane": "Grup",
+  "Approve and hold in trust": "Setujui dan tahan dalam jaminan",
+  "Cancel deal": "Batalkan kesepakatan",
+  "{n} hour|{n} hours": {
+    "other": "{n} jam"
+  },
+  "{n} week|{n} weeks": {
+    "other": "{n} minggu"
+  },
+  "{n} month|{n} months": {
+    "other": "{n} bulan"
+  },
+  "{n} year|{n} years": {
+    "other": "{n} tahun"
+  },
+  "{n} kilo|{n} kilos": {
+    "other": "{n} kilo"
+  },
+  "{n} trade|{n} trades": {
+    "other": "{n} transaksi"
+  }
 }

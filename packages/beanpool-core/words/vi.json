@@ -3764,5 +3764,25 @@
     "other": "còn {n} ngày"
   },
   "Messages\u0004talk pane": "Tin nhắn",
-  "Groups\u0004talk pane": "Nhóm"
+  "Groups\u0004talk pane": "Nhóm",
+  "Approve and hold in trust": "Duyệt và giữ an toàn",
+  "Cancel deal": "Hủy giao dịch",
+  "{n} hour|{n} hours": {
+    "other": "{n} giờ"
+  },
+  "{n} week|{n} weeks": {
+    "other": "{n} tuần"
+  },
+  "{n} month|{n} months": {
+    "other": "{n} tháng"
+  },
+  "{n} year|{n} years": {
+    "other": "{n} năm"
+  },
+  "{n} kilo|{n} kilos": {
+    "other": "{n} ký"
+  },
+  "{n} trade|{n} trades": {
+    "other": "{n} giao dịch"
+  }
 }

@@ -47,7 +47,7 @@ vi.mock('react-native', () => {
             data.length
                 ? data.map((item: unknown, index: number) => createElement(Fragment, { key: keyExtractor(item) }, renderItem({ item, index })))
                 : ListEmptyComponent),
-        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
+        View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), RefreshControl: () => null, TextInput: el('input'),
         TouchableOpacity: el('button'), TouchableWithoutFeedback: el('div'),
         Modal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? createElement('div', { 'data-modal': 'true' }, children as any) : null),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {}, flatten: (s: unknown) => s },

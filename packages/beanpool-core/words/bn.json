@@ -3940,5 +3940,31 @@
     "other": "{n} দিন বাকি"
   },
   "Messages\u0004talk pane": "বার্তা",
-  "Groups\u0004talk pane": "গ্রুপ"
+  "Groups\u0004talk pane": "গ্রুপ",
+  "Approve and hold in trust": "অনুমোদন করুন এবং আমানতে রাখুন",
+  "Cancel deal": "চুক্তি বাতিল করুন",
+  "{n} hour|{n} hours": {
+    "one": "{n} ঘণ্টা",
+    "other": "{n} ঘণ্টা"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} সপ্তাহ",
+    "other": "{n} সপ্তাহ"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} মাস",
+    "other": "{n} মাস"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} বছর",
+    "other": "{n} বছর"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} কেজি",
+    "other": "{n} কেজি"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n}টি লেনদেন",
+    "other": "{n}টি লেনদেন"
+  }
 }

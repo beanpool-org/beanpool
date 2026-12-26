@@ -257,11 +257,12 @@ describe('Talk → Groups: a group of another community this phone holds', () =>
         expect(chats).toContain('useHeldGroups(identity?.publicKey)');
         expect(chats).toMatch(/const loadGroups = \(\) => \{ if \(identity\?\.publicKey\) void heldGroups\.refresh\(identity\.publicKey\)/);
         expect(chats).toContain('onNoticeCounts(() => { void freshen(); loadGroups(); })');
-        // Each of its rows by its store's own place, and the pull (and Try again) asks both lists (review of #3358, F2 and F5).
+        // Each of its rows by its store's own place, and the pull (and Try again) asks both lists (review of #3358, F2 and F5),
+        // its spinner turning until both have ended (slice P1: it was fixed to off; chat-frame-render.test.ts presses it).
         expect(chats).toContain('groupsListed(yourGroups ?? [], groupsHeld, yourGroupsLive.movedAt)');
-        expect(chats).toMatch(/const refreshGroups = \(\) => \{\s+void yourGroupsLive\.refresh\(\);\s+if \(identity\?\.publicKey\) void heldGroups\.refresh\(identity\.publicKey\)\.catch\(\(\) => \{\}\);\s+\};/);
-        expect(chats).toContain('<RefreshControl refreshing={false} onRefresh={refreshGroups}');
-        expect(chats).toContain('onRetry={refreshGroups}');
+        expect(chats).toMatch(/const groupsPull = usePullRefresh\(\(\) => Promise\.all\(\[\s+yourGroupsLive\.refresh\(\),\s+identity\?\.publicKey \? heldGroups\.refresh\(identity\.publicKey\)\.catch\(\(\) => \{\}\) : undefined,\s+\]\)\);/);
+        expect(chats).toContain('<RefreshControl refreshing={groupsPull.refreshing} onRefresh={groupsPull.onRefresh}');
+        expect(chats).toContain('onRetry={groupsPull.onRefresh}');
     });
 });
 

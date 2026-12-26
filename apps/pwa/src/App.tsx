@@ -1601,7 +1601,6 @@ export function App() {
                     title={headerTitle}
                     isGuest={isGuest}
                     identityPubkey={identity?.publicKey}
-                    displayVersion={displayVersion}
                     communityStatus={communityStatus}
                     onTitleClick={toggleCommunityStatus}
                     settingsSeen={settingsSeen}

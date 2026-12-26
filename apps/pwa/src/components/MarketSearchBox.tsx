@@ -26,7 +26,7 @@ export function MarketSearchBox({ value, onChange }: { value: string; onChange: 
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
                 placeholder={small || cut ? t('Search') : long}
-                aria-label={t('Search marketplace')}
+                aria-label={long}
                 className="w-full h-[44px] ps-[34px] pe-[6px] rounded-full border border-nature-200 dark:border-nature-600 bg-white dark:bg-nature-900 text-nature-900 dark:text-white text-[14px] font-medium focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all hover:shadow-md"
             />
         </div>

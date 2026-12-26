@@ -85,6 +85,19 @@ describe('the Market\'s first view', () => {
     });
 });
 
+describe('the search', () => {
+    const width = window.innerWidth;
+    const windowIs = (px: number) => { Object.defineProperty(window, 'innerWidth', { value: px, configurable: true }); };
+    afterEach(() => { windowIs(width); });
+
+    it.each([[320, 'Search'], [1280, 'Search marketplace...']])('at %i px it says "%s", and is read out as the sentence every language has', async (px, says) => {
+        windowIs(px);
+        wideWindow(px >= 768);
+        await open();
+        expect(screen.getByRole('textbox', { name: 'Search marketplace...' })).toHaveAttribute('placeholder', says);
+    });
+});
+
 describe('the kinds', () => {
     it('are the phone\'s words with a drawn dot beside Offers and Needs', async () => {
         await open();
@@ -183,6 +196,75 @@ describe('"Filters on · Clear"', () => {
         await tap(screen.getByTestId('market-filters-clear'));
         expect(screen.getByTestId('market-category-chip')).toHaveTextContent('Category');
         expect(kind('Offers')).toHaveAttribute('aria-pressed', 'true');
+    });
+});
+
+describe('an empty list under a filter is not an empty Market (the deciding review of #3504)', () => {
+    /** Every filter the node itself narrows by, so its answer is empty while the Market is not. */
+    const answered = (narrowedBy: (f: any) => boolean) => vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (f) => (narrowedBy(f ?? {}) ? [] : posts) as any);
+    const pickGroup = async () => {
+        await tap(screen.getByTestId('market-more-chip'));
+        await tap(screen.getByTestId('market-more-groups'));
+        await tap(screen.getByRole('button', { name: 'Gardeners' }));
+        await tap(screen.getByTestId('market-more-done'));
+    };
+    const pickCategory = async () => {
+        await tap(screen.getByTestId('market-category-chip'));
+        await tap(within(screen.getByTestId('market-category-panel')).getByRole('button', { name: /Tools/ }));
+    };
+    const pickBeansOnly = async () => {
+        await tap(screen.getByTestId('market-more-chip'));
+        await tap(screen.getByRole('switch', { name: /Beans only/ }));
+        await tap(screen.getByTestId('market-more-done'));
+    };
+
+    it.each([
+        ['a group with no posts', (f: any) => !!f.targetGroupId, pickGroup],
+        ['a category with no posts', (f: any) => f.category === 'tools', pickCategory],
+        ['Beans only with none', (f: any) => !!f.beansOnly, pickBeansOnly],
+        ['Needs with none', (f: any) => f.type === 'need', () => tap(kind('Needs'))],
+    ])('%s: "No items found", and Clear filters brings the posts back', async (_name, narrowedBy, pick) => {
+        vi.spyOn(api, 'getGroups').mockResolvedValue(groups as any);
+        answered(narrowedBy);
+        await open();
+        await pick();
+        await settle();
+        expect(screen.queryByText('Bicycle Repair')).toBeNull();
+        expect(screen.queryByText('Nothing here yet. Be the first:')).toBeNull();
+        expect(screen.getByText('No items found')).toBeInTheDocument();
+        await tap(screen.getByTestId('market-empty-clear-filters'));
+        await settle();
+        expect(screen.getByText('Bicycle Repair')).toBeInTheDocument();
+        expect(screen.queryByTestId('market-empty-clear-filters')).toBeNull();
+    });
+
+    it('a visitor\'s too: a category with no posts is not "Nothing posted here yet"', async () => {
+        answered((f: any) => f.category === 'tools');
+        await open({ identity: null, isMember: false, visitor: { joinCard: null, beans: true } });
+        await pickCategory();
+        await settle();
+        expect(screen.queryByText('Nothing posted here yet')).toBeNull();
+        expect(screen.getByText('No items found')).toBeInTheDocument();
+        await tap(screen.getByTestId('market-empty-clear-filters'));
+        await settle();
+        expect(screen.getByText('Bicycle Repair')).toBeInTheDocument();
+    });
+});
+
+describe('Escape on a listing', () => {
+    it.each([
+        ['with nothing else open', async () => {}],
+        ['opened under the category tiles, which leave the screen with the list', () => tap(screen.getByTestId('market-category-chip'))],
+        ['opened while More was open', () => tap(screen.getByTestId('market-more-chip'))],
+    ])('closes it %s', async (_name, before) => {
+        await open();
+        await before();
+        await tap(screen.getByText('Bicycle Repair'));
+        await settle();
+        expect(screen.getByTestId('listing-type-chip')).toBeInTheDocument();
+        await act(async () => { fireEvent.keyDown(window, { key: 'Escape' }); });
+        expect(screen.queryByTestId('listing-type-chip')).toBeNull();
+        expect(screen.getByTestId('feed-type-filter')).toBeInTheDocument();
     });
 });
 

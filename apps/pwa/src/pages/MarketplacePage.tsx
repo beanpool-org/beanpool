@@ -691,12 +691,14 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         triggerElement?: HTMLElement | null;
     } | null>(null);
 
-    // Keyboard accessibility: Escape closes post detail view (defers to lightbox and child modals if open)
+    // Keyboard accessibility: Escape closes post detail view (defers to what can be open over it, which closes itself: the lightbox and
+    // Your deals). The category tiles, More and the Pricing Guide are drawn with the list only: left open there, they are not on screen
+    // here and would never answer the key.
     useEffect(() => {
         if (!selectedPost) return;
         const handleKeyDown = (e: globalThis.KeyboardEvent) => {
             if (e.key === 'Escape') {
-                if (lightboxState?.isOpen || showCategoryPicker || showMore || showPricingGuide || showDealsModal) return;
+                if (lightboxState?.isOpen || showDealsModal) return;
                 e.preventDefault();
                 e.stopPropagation();
                 setSelectedPost(null);
@@ -706,7 +708,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         };
         window.addEventListener('keydown', handleKeyDown);
         return () => window.removeEventListener('keydown', handleKeyDown);
-    }, [selectedPost, lightboxState?.isOpen, showCategoryPicker, showMore, showPricingGuide, showDealsModal, backOut]);
+    }, [selectedPost, lightboxState?.isOpen, showDealsModal, backOut]);
 
     // Clear the last commission's message when a DIFFERENT listing is opened (review finding — a real bug).
     // `commissionResult` is page-level state, so commissioning listing A and then opening listing B showed A's
@@ -4522,6 +4524,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
 
                 const narrowed = !!searchQuery.trim() || !!selectedTag || !!selectedFree || !!radiusSettings || categoryFilter !== 'all' || typeFilter !== 'all'
                     || groupFilter !== 'all' || beansOnly || foundingOnly;
+                // "Nothing here yet" is only for a Market with nothing in it. The node narrows by group, category and kind, so an
+                // empty answer under any of them says nothing about the rest: that list is a filtered one, with its Clear.
+                const nothingPosted = !narrowed && posts.length === 0;
                 // The whole Market, under no search, filter or picked distance: where the stamp is taken and the line may show.
                 const seenEligible = !visitor && !narrowed && searchResults === null && near?.from !== 'setting';
                 if (seenEligible) newestOnScreen.current = newestListed(unpinnedFiltered, orderNow) ?? newestOnScreen.current;
@@ -4548,12 +4553,12 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             {filtered.length === 0 ? (
                                 <div className="bg-white dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-3xl p-8 mt-2 text-center">
                                     <h4 className="font-bold text-lg text-nature-900 dark:text-white mb-2">
-                                        {posts.length > 0 || searchQuery.trim() ? t('No items found') : t('Nothing posted here yet')}
+                                        {nothingPosted ? t('Nothing posted here yet') : t('No items found')}
                                     </h4>
                                     <p className="text-nature-500 dark:text-nature-400 text-sm m-0">
                                         {searchQuery.trim()
                                             ? t('No matches for "{query}".', { query: searchQuery })
-                                            : posts.length > 0 ? t('Try adjusting your filters.') : t('Join to post the first offer.')}
+                                            : nothingPosted ? t('Join to post the first offer.') : t('Try adjusting your filters.')}
                                     </p>
                                     {marketFiltersOn && (
                                         <button type="button" data-testid="market-empty-clear-filters" onClick={clearMarketFilters}
@@ -4972,7 +4977,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                 {examples}
                             </div>
                         ) : filtered.length === 0 ? (
-                            (searchQuery.trim() || radiusSettings || categoryFilter !== 'all' || typeFilter !== 'all' || beansOnly || foundingOnly || posts.length > 0) ? (
+                            !nothingPosted ? (
                                 <div className="bg-white dark:bg-nature-950 border border-nature-200 dark:border-nature-800 rounded-3xl p-10 mt-2 text-center shadow-soft">
                                     <div className="text-5xl opacity-30 mb-4" aria-hidden="true">
                                         {searchQuery.trim() ? '🔍' : radiusSettings ? '📍' : '🛒'}

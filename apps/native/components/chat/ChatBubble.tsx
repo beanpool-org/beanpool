@@ -3,7 +3,8 @@
  *
  * Lifted out of app/chat/[id].tsx unchanged in behaviour: the quoted reply, tappable links, the reaction
  * badge, "edited · 12:14", and, on a line of mine, its mark (ChatTick.tsx: a clock, ticks, or "! not delivered"). A DM
- * adds a photo through `attachment`; a group chat adds the author's name through `authorLabel`. A deleted or removed message renders as a tombstone with nothing to tap.
+ * adds a photo through `attachment`; a group chat adds the author's name through `authorLabel`. A deleted or removed
+ * message renders as a tombstone with nothing to tap.
  *
  * Words that run past twelve lines fold with a "…more" button (ChatFold.tsx; the rule is core's chat-fold.ts). A folded
  * message moves its time and status out of the words, to the line with the button, or the clamp would cut them off.

@@ -128,7 +128,7 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     "This phone's key can't be read.": word("This phone's key can't be read."),
     // utils/delete-here.ts: deleting the account from this phone, from the not-recognised screen.
     "No other community saved on this phone has you as a member. This still erases the key for every community, including any this phone doesn't list.": word("No other community saved on this phone has you as a member. This still erases the key for every community, including any this phone doesn't list."),
-    'To take BeanPool off this phone altogether, switch, then use Settings → Account Deletion & Sign Out → Sign Out (Device Only).': word('To take BeanPool off this phone altogether, switch, then use Settings → Account Deletion & Sign Out → Sign Out (Device Only).'),
+    'To take BeanPool off this phone altogether, switch, then use Settings → Sign out of this phone.': word('To take BeanPool off this phone altogether, switch, then use Settings → Sign out of this phone.'),
     // utils/names-list.ts NAMES_COPY: the names list's own lines and buttons (the ones with no name or number in them).
     'Couldn’t reach the server for your names-list record. Nothing was changed. Try again.': word('Couldn’t reach the server for your names-list record. Nothing was changed. Try again.'),
     'The copy of your names-list record on the server didn’t check out: it wasn’t saved by this account, or it was changed. Nothing was read.': word('The copy of your names-list record on the server didn’t check out: it wasn’t saved by this account, or it was changed. Nothing was read.'),

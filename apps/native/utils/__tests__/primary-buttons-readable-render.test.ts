@@ -7,7 +7,7 @@
  *
  * app/(tabs)/settings.tsx is rendered for real (the same stand-ins as settings-words-render.test.ts), in light and in
  * dark, and each button is read by its background and its words' colour, as drawn: Save Profile, Show Recovery Phrase
- * and Confirm Sign Out. AddWordsForm's submit is read the same way, and the spinner each one shows while busy is read
+ * and the sign-out sheets' main buttons. AddWordsForm's submit is read the same way, and the spinner each one shows while busy is read
  * from the source (a render of the busy state needs a stand-in for the key code). Each pair must reach WCAG 2.x's 4.5:1.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -306,12 +306,15 @@ describe.each(SCHEMES)('Settings, %s scheme: its solid buttons read', (scheme, t
         expectReadableBrandPair(pairOf(buttonSaying('Show Recovery Phrase'), 'Show Recovery Phrase'), tree, `${scheme} Show Recovery Phrase`);
     });
 
-    it('Sign Out (Device Only): Confirm Sign Out', async () => {
+    it('Sign out of this phone: the main button of each sheet', async () => {
         await renderSettings();
-        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Account Deletion & Sign Out')), 'Account Deletion & Sign Out');
-        await click(Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Sign Out (Device Only)')), 'Sign Out (Device Only)');
-        await type(host.querySelector('input'), 'WIPE');
-        expectReadableBrandPair(pairOf(buttonSaying('Confirm Sign Out'), 'Confirm Sign Out'), tree, `${scheme} Confirm Sign Out`);
+        const open = () => Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('Sign out of this phone'));
+        await click(open(), 'Sign out of this phone');
+        // The sheet checks what is kept first (utils/sign-out-facts.ts).
+        await vi.waitFor(async () => { await settle(2); expect(buttonSaying('Show my 12 words')).not.toBeNull(); }, { timeout: 10_000 });
+        expectReadableBrandPair(pairOf(buttonSaying('Show my 12 words'), 'Show my 12 words'), tree, `${scheme} Show my 12 words`);
+        await click(buttonSaying('I still have my 12 words'), 'I still have my 12 words');
+        expectReadableBrandPair(pairOf(buttonSaying('Sign out'), 'Sign out'), tree, `${scheme} Sign out`);
     });
 });
 

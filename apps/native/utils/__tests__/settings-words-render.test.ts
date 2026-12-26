@@ -10,7 +10,7 @@
  * In the pseudo-locale (`xx`: every sentence accented, padded ~35 % and bracketed) any text, screen-reader label, hint,
  * placeholder or alert with letters outside a bracket bypassed t(). What members, the community and the vault wrote is
  * shown as written: names, a bio, an address, a node's refusal, the 12 words. Also as written: the words a member types
- * to confirm (CONFIRM, WIPE, DELETE: the code compares them) and beanpool.org.
+ * to confirm (CONFIRM, DELETE: the code compares them) and beanpool.org.
  *
  * Components Settings shares with other screens are drawn as stand-ins here (their sweeps are the screens they share):
  * AvatarPickerSheet, KeeperProtectionPanel, AddWordsForm, RecoveryKitButtons, SsoEnrolSheet, PricingGuideModal,
@@ -357,7 +357,7 @@ const NODE = 'https://mullum.example';
 /** Everything members, the community and the vault wrote, and what is typed or named as it is: shown as written. */
 const OTHERS = [
     'Ana', 'Mia', 'Grows beans by the river', '0400 000 000', 'Mullum Commons', 'Castlemaine', 'Hills', NODE, 'https://castle.example',
-    'beanpool.org', 'CONFIRM', 'WIPE', 'DELETE', 'Google', 'mia-key', `${KEY.slice(0, 6)}...${KEY.slice(-6)}`, KEY.slice(0, 16),
+    'beanpool.org', 'CONFIRM', 'DELETE', 'Google', 'mia-key', `${KEY.slice(0, 6)}...${KEY.slice(-6)}`, KEY.slice(0, 16),
     // "Use BeanPool on a computer" draws the address a piece to each dotted part ("mullum." "example"), without its https://.
     'yourtown.beanpool.org', 'INV-', 'mullum.example', 'mullum.', 'example', ...WORDS.split(' '),
 ].sort((a, b) => b.length - a.length);
@@ -424,6 +424,12 @@ const click = async (el: Element | null | undefined, what: string) => {
     await act(async () => { (el as HTMLElement).click(); });
     await settle(6);
 };
+/** The sign-out sheet once it has checked what is kept (utils/sign-out-facts.ts asks the community first). */
+const openSignOut = async () => {
+    await click(row('Sign out of this phone'), 'Sign out of this phone');
+    await checked();
+};
+const checked = async () => { await vi.waitFor(async () => { await settle(2); expect(host.querySelector('[data-spinner]')).toBeNull(); }, { timeout: 10_000 }); };
 const type = async (el: Element | null | undefined, text: string) => {
     expect(el).toBeTruthy();
     const input = el as HTMLInputElement;
@@ -650,27 +656,50 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(bypassing(), 'diagnostics').toEqual([]);
     });
 
-    it('Account Deletion & Sign Out: the options, device sign-out, the permanent delete with what this phone keeps', async () => {
+    it('Sign out of this phone: the rows, each sheet and the question, with no word to type and no pop-up before the lock', async () => {
         await renderIn('xx');
-        await click(row('Account Deletion & Sign Out'), 'Account Deletion & Sign Out');
-        expect(host.textContent).toContain(pseudoLocalise('Remove from This Device Only'));
-        expect(bypassing(), 'options').toEqual([]);
-        // The final-confirmation buttons are named by their visible words; what else the name said is in the hint.
-        namedByItsWords('Sign Out (Device Only)', 'Permanently Delete Account', 'Back to Settings');
-        expect(row('Permanently Delete Account')?.getAttribute('data-hint')).toBe(pseudoLocalise('Opens the confirmation to delete your account and node data'));
-        await click(row('Sign Out (Device Only)'), 'Sign Out (Device Only)');
-        expect(host.textContent).toContain(pseudoLocalise("TYPE '{word}' TO CONFIRM DEVICE SIGN OUT").replace('{word}', 'WIPE'));
-        await type(host.querySelector('input'), 'WIPE');
-        namedByItsWords('View Recovery Words First', 'Confirm Sign Out', 'Choose Another Option');
-        expect(row('Confirm Sign Out')?.getAttribute('data-hint')).toBe(pseudoLocalise('Signs you out of this device'));
-        await click(row('Confirm Sign Out'), 'Confirm Sign Out');
-        expect(bypassing(), 'device sign-out').toEqual([]);
-        await click(row('Choose Another Option'), 'Choose Another Option');
-        await click(row('Permanently Delete Account'), 'Permanently Delete Account');
+        expect(host.textContent).toContain(pseudoLocalise('Leaving'));
+        expect(host.textContent).toContain(pseudoLocalise('In {community}, for good').replace('{community}', 'mullum.example'));
+        await openSignOut();
+        expect(host.textContent).toContain(pseudoLocalise('Keep your 12 words first'));
+        namedByItsWords('Show my 12 words', 'I still have my 12 words', 'Sign out without them', 'Cancel');
+        expect(host.querySelector('input')).toBeNull();
+        expect(bypassing(), 'keep your 12 words first').toEqual([]);
+        await click(row('Sign out without them'), 'Sign out without them');
+        expect(host.textContent).toContain(pseudoLocalise('Sign out with no way back?'));
+        namedByItsWords('Go back', 'Sign out anyway');
+        expect(bypassing(), 'the question').toEqual([]);
+        await click(row('Go back'), 'Go back');
+        // Show my 12 words, then the page's own Back: the sheet again, read afresh.
+        await click(row('Show my 12 words'), 'Show my 12 words');
+        expect(host.textContent).toContain('apple');
+        await click(row('← Back'), 'Back');
+        await checked();
+        expect(host.textContent).toContain(pseudoLocalise('Keep your 12 words first'));
+        expect(host.textContent).not.toContain('apple');
+        await click(row('I still have my 12 words'), 'I still have my 12 words');
+        expect(host.textContent).toContain(pseudoLocalise('To come back, you will need your 12 words.'));
+        namedByItsWords('Sign out', 'Cancel');
+        expect(bypassing(), 'ready').toEqual([]);
+        expect(alerts.said).toEqual([]);
+    });
+
+    it('a phone without the 12 words: Keep a way back in first', async () => {
+        who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
+        await renderIn('xx');
+        await openSignOut();
+        expect(host.textContent).toContain(pseudoLocalise('Keep a way back in first'));
+        expect(host.textContent).not.toContain(pseudoLocalise('Show my 12 words'));
+        expect(bypassing()).toEqual([]);
+    });
+
+    it('Delete my account: the permanent delete with what this phone keeps', async () => {
+        await renderIn('xx');
+        await click(row('Delete my account'), 'Delete my account');
         await settle();
         expect(host.textContent).toContain(pseudoLocalise("{here} goes from this phone's list, with its copy on this phone, and the app opens {next}.").replace('{here}', 'Mullum Commons').replace('{next}', 'Castlemaine'));
         await type(host.querySelector('input'), 'DELETE');
-        namedByItsWords('Permanently Purge Account', 'Choose Another Option');
+        namedByItsWords('Permanently Purge Account', 'Back to Settings');
         await click(row('Permanently Purge Account'), 'Permanently Purge Account');
         expect(alerts.said).toContain(pseudoLocalise('Permanent Node Purge'));
         expect(bypassing(), 'delete').toEqual([]);
@@ -689,11 +718,10 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
     it('the permanent delete at the last community on the phone: View Recovery Words First is named by its words', async () => {
         node.lastPlan = true;
         await renderIn('xx');
-        await click(row('Account Deletion & Sign Out'), 'Account Deletion & Sign Out');
-        await click(row('Permanently Delete Account'), 'Permanently Delete Account');
+        await click(row('Delete my account'), 'Delete my account');
         await settle();
         expect(host.textContent).toContain(pseudoLocalise("{here} is the last community on this phone where you are a member, so this phone's key and 12 words go too. Only go ahead if you have written your 12 words down: they are the way back into any other community you belong to.").replace('{here}', 'Mullum Commons'));
-        namedByItsWords('View Recovery Words First', 'Permanently Purge Account', 'Choose Another Option');
+        namedByItsWords('View Recovery Words First', 'Permanently Purge Account', 'Back to Settings');
         expect(bypassing()).toEqual([]);
     });
 
@@ -713,7 +741,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         await renderIn('en');
         expect(bracketed()).toBe(0);
         for (const english of ['ACCOUNT & IDENTITY', 'Re-run Setup', 'Account Protection', 'APP SETTINGS', 'Holiday Mode', 'Going away? Hide your offers and pause requests',
-            'LEGAL & PRIVACY', 'Account Deletion & Sign Out', 'COMMUNITY ADMIN', 'Manage Mullum Commons', "You're an owner · opens the node's settings, signed in as you",
+            'LEGAL & PRIVACY', 'Leaving', 'Sign out of this phone', 'Your account stays in your community', 'Delete my account', 'COMMUNITY ADMIN', 'Manage Mullum Commons', "You're an owner · opens the node's settings, signed in as you",
             'Sign out everywhere', 'Same as phone', 'View Recovery Phrase', 'View your 12-word backup seed']) {
             expect(host.textContent, english).toContain(english);
         }

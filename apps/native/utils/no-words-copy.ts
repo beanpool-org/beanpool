@@ -15,7 +15,7 @@ export const NO_WORDS_WAY_BACK =
     'This phone was restored with a sign-in, so it has no 12 words. A connected sign-in is how you get back in.';
 
 /**
- * Before anything that takes the account off this phone: signing out, deleting, replacing it with another.
+ * Before anything that takes the account off this phone: deleting, replacing it with another (signing out has its own sheet).
  * `name` is for a screen that names the account it is about to remove.
  */
 export function noWordsBeforeWipe(name?: string): string {
@@ -43,10 +43,6 @@ export const NO_WORDS_VIEW_LINE =
 /** The buttons that take a words-less member to Account Protection (NoWordsNotice adds the shield). */
 export const NO_WORDS_CONNECT = 'Connect a sign-in';
 export const NO_WORDS_CHECK_FIRST = 'Check Account Protection first';
-
-/** Settings → sign out of this phone only, the confirming alert. */
-export const NO_WORDS_SIGN_OUT_ALERT =
-    `This removes your private key and local database from this phone. ${noWordsBeforeWipe()}`;
 
 /**
  * Account Protection, on a phone WITH words: what a connected sign-in gives back. A sign-in connected from a

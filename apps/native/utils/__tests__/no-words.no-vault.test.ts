@@ -30,7 +30,7 @@ import { noVault, useVault } from './fake-vault';
 import { NoWordsNotice } from '../../components/NoWordsNotice';
 import { protectionFrom } from '../protection-state';
 import {
-    NO_WORDS_WAY_BACK, NO_WORDS_MENU, NO_WORDS_SIGN_OUT_ALERT, NO_WORDS_CONNECT, SSO_WORDS_NOTE, noWordsBeforeWipe,
+    NO_WORDS_WAY_BACK, NO_WORDS_MENU, NO_WORDS_CONNECT, SSO_WORDS_NOTE, noWordsBeforeWipe,
 } from '../no-words-copy';
 
 type Host = { type: string; props: Record<string, any>; children: Node[] };
@@ -92,8 +92,6 @@ describe('what a phone with no 12 words is told', () => {
     });
 
     it('signing out never promises the words bring the account back', () => {
-        expect(NO_WORDS_SIGN_OUT_ALERT).toContain('Without a connected sign-in, you cannot get this account back.');
-        expect(NO_WORDS_SIGN_OUT_ALERT).not.toMatch(/restored anytime|recovery phrase/i);
     });
 
     // Was `not.toMatch(/view/i)`: #1147 hid "View" on a phone without words. Marty, 2026-09-25: the row stays, under

@@ -13,7 +13,7 @@
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { signedPost } from './node-post';
 import { finishOneWayBack, putAwayRecord, readOneWayBack } from './one-way-back';
-import { oneWayBackStoreKey, wordsKeptOwedStoreKey } from './storage-keys';
+import { oneWayBackStoreKey, wordsKeptOwedStoreKey, wordsWrittenDownStoreKey } from './storage-keys';
 import { communityKeyOf } from './community-index';
 import { communityRecordsReady } from './community-record';
 import type { BeanPoolIdentity } from './identity';
@@ -43,6 +43,9 @@ export async function keepWords(url: string | null, identity: BeanPoolIdentity, 
     // Kept under the community's record (S4 may have followed it): the records load first.
     await communityRecordsReady();
     try {
+        // Taken back in Ways back before: the newer word stands (utils/ways-back.ts reads this one first).
+        const noted = wordsWrittenDownStoreKey(identity.publicKey);
+        if ((await AsyncStorage.getItem(noted)) === '0') await AsyncStorage.removeItem(noted);
         if (await readOneWayBack(identity.publicKey)) await finishOneWayBack(identity.publicKey, 'checked');
         else if (url) await AsyncStorage.setItem(oneWayBackStoreKey(identity.publicKey), JSON.stringify({ ...putAwayRecord(url, now), done: 'checked' }));
     } catch {

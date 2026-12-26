@@ -236,7 +236,8 @@ function setKeyboard(up: boolean) {
 }
 /** The line's bubble, once the screen has read and drawn it (a busy machine takes longer than a fixed number of turns). */
 async function bubbleOf(words: string): Promise<HTMLElement> {
-    const find = () => Array.from(host.querySelectorAll<HTMLElement>('button:not([aria-label])')).find((b) => b.textContent?.includes(words));
+    // By its words: a line of my own is also named aloud with its time and ticks, another's is not.
+    const find = () => Array.from(host.querySelectorAll<HTMLElement>('button')).find((b) => b.textContent?.includes(words));
     for (let i = 0; i < 100 && !find(); i++) await wait(20);
     expect(find(), `a bubble reading "${words}"`).toBeTruthy();
     return find()!;

@@ -1204,6 +1204,10 @@ export default function RootLayout() {
         // (services/background-task.ts).
         void followRekeyedBlocks();
         void syncBlocks();
+        // A report kept on the phone because its community couldn't be reached is tried again now, on each return, with the
+        // 5-minute sync below and with the background sync: the member was told the phone keeps trying for 7 days
+        // (utils/blocklist.ts retryPendingReports). The owners hear of a Child safety report only once it arrives.
+        void retryPendingReports();
         // A push registration that didn't land (no connection, no answer, an error), and any community on the phone that
         // was never asked, is tried on each return and with the 5-minute sync, until it lands (utils/push-registrations.ts
         // `registerWhereMissing`). At start, the account's own registrations go anyway (RootLayoutNav).
@@ -1220,6 +1224,7 @@ export default function RootLayout() {
                 retryPushRegistrations();
                 void followRekeyedBlocks();
                 void syncBlocks();
+                void retryPendingReports();
                 void tendGlobalCopies();
                 void askOtherCommunitiesNow();
             }
@@ -1229,7 +1234,7 @@ export default function RootLayout() {
         const subscription = AppState.addEventListener('change', nextAppState => {
             if (appState.current.match(/inactive|background/) && nextAppState === 'active') {
                 requestSync();
-                retryPendingReports();
+                void retryPendingReports();
                 void followRekeyedBlocks();
                 void syncBlocks();
                 presentLeaveStatements();

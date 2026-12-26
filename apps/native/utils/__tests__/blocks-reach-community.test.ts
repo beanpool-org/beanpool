@@ -314,7 +314,7 @@ describe('a block made on the phone', () => {
         const app = await startApp();
         await app.identity.importIdentity(ana);
 
-        expect(await app.blockUser(HARASSER, ana.publicKey, 'Abusive user reported via Trust Profile')).toBe(true);
+        expect(await app.blockUser(HARASSER, ana.publicKey, 'Offensive content')).toBe(true);
         await app.blockSyncsEndedForTests();
         expect(blockChanges()).toEqual([{ at: `${NODE}/api/blocks`, signedBy: ana.publicKey, body: { targetPubkey: HARASSER } }]);
         expect([...listAt(NODE, ana.publicKey)]).toEqual([HARASSER]);
@@ -480,7 +480,7 @@ describe('a community that is slow to answer', () => {
         const atStart = app.syncBlocks();
         await vi.waitFor(() => expect(blockChanges()).toHaveLength(1));
 
-        expect(await withinASecond(app.blockUser(HARASSER, ana.publicKey, 'Abusive user reported via Trust Profile'))).toBe(true);
+        expect(await withinASecond(app.blockUser(HARASSER, ana.publicKey, 'Offensive content'))).toBe(true);
         expect(rn.emit).toHaveBeenLastCalledWith(app.BLOCKLIST_UPDATED_EVENT, [SPAMMER, HARASSER]);
         expect(await app.isUserBlocked(HARASSER)).toBe(true);
 
@@ -666,7 +666,7 @@ describe('a community the phone visits as a guest ("Guest view first", global-gu
             mem.async.set(ANCHOR, setTo);
             net.sent = [];
             await app.syncBlocks();
-            await app.blockUser(SPAMMER, ana.publicKey, 'Abusive user reported via Trust Profile');
+            await app.blockUser(SPAMMER, ana.publicKey, 'Offensive content');
             await app.blockSyncsEndedForTests();
             await app.syncBlocks();
             expect(blockChanges()).toEqual([]);
@@ -1335,7 +1335,7 @@ describe('a block is of a person: any order of block, unblock, re-key, follow an
                 // The node delivers by it, and the web app's list and thread read the participants the re-key moved: their key now.
                 community: community.length === 1 && community[0] === now,
                 web: community.includes(now),
-                // Settings' Manage Blocked Users: one row.
+                // Settings' Manage Blocked Members: one row.
                 settingsRow: (await app.getBlockedPeople()).length === 1,
             };
             const wrong = Object.entries(said).filter(([, v]) => v !== blocked).map(([k]) => k);
@@ -1354,21 +1354,20 @@ describe('a block is of a person, from every screen that blocks or unblocks, at 
     const NAMES: Record<string, string> = { [OLD]: 'old', [NEW]: 'new', [NEWER]: 'newer' };
     type Offer = 'block' | 'unblock' | 'unblock row' | 'unblock all';
     /**
-     * What each place in the app that calls blockUser, unblockUser or clearBlocklist offers. A call site the scan finds and
+     * What each place in the app that calls blockUser, blockAndReport, unblockUser or clearBlocklist offers. A call site the scan finds and
      * this table doesn't name fails the first test, so a new screen can't skip the table. Every Block is offered where the
      * screen shows the person unblocked (isUserBlocked of the key it holds is false), an Unblock where it shows them
      * blocked, Settings' rows once each (getBlockedPeople), and Unblock All while Settings lists anyone.
      */
     const ENTRIES: Record<string, Offer> = {
-        'app/public-profile.tsx blockUser': 'block',
         'app/public-profile.tsx unblockUser': 'unblock',
         'app/contacts.tsx unblockUser': 'unblock',
         'app/(tabs)/settings.tsx unblockUser': 'unblock row',
         'app/(tabs)/settings.tsx clearBlocklist': 'unblock all',
-        'app/treasury-detail.tsx blockUser': 'block',
-        'app/post/[id].tsx blockUser': 'block',
         'app/forum/[id].tsx blockUser': 'block',
         'components/Bills.tsx blockUser': 'block',
+        // The Report and Block sheet's (components/ReportBlockSheet.tsx): a profile, a listing, an event, an enterprise's page.
+        'utils/member-report.ts blockAndReport': 'block',
         'utils/request-report.ts blockUser': 'block',
         // An across chat's Block and Report (app/outside-chat/[id].tsx), told to the community that carries it too (#3310 r3 F1).
         'utils/outside-chat-live.ts blockUser': 'block',
@@ -1391,7 +1390,7 @@ describe('a block is of a person, from every screen that blocks or unblocks, at 
                 const rel = relative(root, at).split('\\').join('/');
                 if (!/\.tsx?$/.test(name) || rel === 'utils/blocklist.ts') continue;
                 const code = readFileSync(at, 'utf8').split('\n').filter((line) => !/^\s*import\b/.test(line)).join('\n');
-                for (const m of code.matchAll(/\b(blockUser|unblockUser|clearBlocklist)\s*\(/g)) found.add(`${rel} ${m[1]}`);
+                for (const m of code.matchAll(/\b(blockUser|blockAndReport|unblockUser|clearBlocklist)\s*\(/g)) found.add(`${rel} ${m[1]}`);
             }
         };
         for (const dir of ['app', 'components', 'utils']) walk(join(root, dir));
@@ -1664,7 +1663,7 @@ describe('a block made on another community\'s request card, in place (slice S3)
         await app.identity.importIdentity(ana);
         let release!: () => void;
         net.hold = new Promise<void>((r) => { release = r; });
-        const blocking = app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', undefined, OTHER);
+        const blocking = app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', OTHER);
         await new Promise((r) => setTimeout(r, 0));
         await MEANWHILE[what](app);
         const sentAtSwitch = net.sent.length;
@@ -1695,7 +1694,7 @@ describe('a block made on another community\'s request card, in place (slice S3)
         const app = await startApp();
         await app.identity.importIdentity(ana);
         await app.nodes.markGuestNode(OTHER);
-        expect(await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', undefined, OTHER)).toBe(true);
+        expect(await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', OTHER)).toBe(true);
         await app.blockSyncsEndedForTests();
         expect(net.sent.filter((s) => s.url.startsWith(OTHER))).toEqual([]);
         expect(await app.isUserBlocked(HARASSER)).toBe(true);
@@ -1718,8 +1717,8 @@ describe('a block made on another community\'s request card, in place (slice S3)
         net.sent = [];
 
         const again = reporter
-            ? await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', undefined, OTHER)
-            : await app.blockUser(HARASSER, undefined, undefined, undefined, OTHER);
+            ? await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', OTHER)
+            : await app.blockUser(HARASSER, undefined, undefined, OTHER);
         expect(again, 'not a new block on the phone').toBe(false);
         await app.blockSyncsEndedForTests();
 
@@ -1911,7 +1910,7 @@ describe('a block reaches every community this phone holds (slice S7a)', () => {
         },
         'Block again when already blocked, from a card in place at the held community': {
             before: blockedWhileTwoWereOut,
-            tap: async (app) => { expect(await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', undefined, HELD)).toBe(false); },
+            tap: async (app) => { expect(await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', HELD)).toBe(false); },
             cells: {
                 'in use': [[], [], ['H']],
                 'held, offline, then back': [[], ['block H'], ['H']],
@@ -2304,7 +2303,7 @@ describe('a block reaches every community this phone holds (slice S7a)', () => {
         const OUT_OF: Record<Out, string[]> = { none: [], 'in use': [IN_USE], held: [HELD], both: [IN_USE, HELD] };
         const tap = async (app: App, step: Step) => {
             if (step === 'block') await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam');
-            else if (step === 'block in place') await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', undefined, HELD);
+            else if (step === 'block in place') await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', HELD);
             else expect(await app.unblockUser(HARASSER)).toBe(true);
         };
         const ORDERS: Step[][] = [
@@ -2325,7 +2324,7 @@ describe('a block reaches every community this phone holds (slice S7a)', () => {
 
         it('blocked at both, then unblocked while the carrying community was out: its next round takes the block off there', async () => {
             const app = await phoneHolding(['in use', 'held and reachable']);
-            await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', undefined, HELD);
+            await app.blockUser(HARASSER, ana.publicKey, 'Spam or scam', HELD);
             await app.blockSyncsEndedForTests();
             expect(listOf(HELD, ana.publicKey)).toEqual(['H']);
             net.down.add(HELD);
@@ -2546,6 +2545,6 @@ describe('a block reaches every community this phone holds (slice S7a)', () => {
             const fn = lines.slice(0, i).reverse().map((l) => /^(?:export )?(?:async )?function (\w+)/.exec(l)).find(Boolean);
             readers.add(fn?.[1] ?? '?');
         });
-        expect([...readers].sort()).toEqual(['moveAtStart', 'reportBlock']);
+        expect([...readers].sort()).toEqual(['moveAtStart', 'reportWithBlock']);
     });
 });

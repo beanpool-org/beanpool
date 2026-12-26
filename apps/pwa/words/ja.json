@@ -3327,7 +3327,6 @@
   "A number of days from 1 to 365.": "1〜365の日数。",
   "A pay-back code is 32 letters and digits, as the admin shared it. Leave it empty to pay without one.": "返済コードは管理者が共有した32文字の英数字です。コードなしで支払う場合は空欄のままにしてください。",
   "A sign-in with Google, Apple or Facebook only lifts the limits on new 12-words accounts. We keep only a scrambled reference to it, never your email or name from there. This community keeps no copies of members' accounts, so your 12 words are your way back.": "Google、Apple、またはFacebookでのサインインは、12個の単語の新しいアカウントへの制限を外すだけです。保存するのはその、わからないように変換した参照だけで、そこにあるメールアドレスや名前は保存しません。このコミュニティはメンバーのアカウントのコピーを保管しないので、あなたの戻る道は12個の単語です。",
-  "A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report Member on their profile.": "メンバーの除名投票は、管理者がそのメンバーを一時停止したときにだけ始まります。投票を求めるには、相手のプロフィールの「メンバーを通報」で通報してください。",
   "About": "紹介",
   "About\u0004an enterprise's own words about itself": "紹介",
   "About your shop": "お店の紹介",

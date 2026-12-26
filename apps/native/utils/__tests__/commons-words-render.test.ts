@@ -674,7 +674,7 @@ describe('the Commons in the pseudo-locale: every word on it came through t() (w
         // Removal by vote S3: no removal is proposed (a pause opens that vote), so no debt disclosure for one; the form says
         // how a member asks for one instead.
         expect(host.textContent).not.toContain(inCapitalsOf(pseudoLocalise('Mandatory Debt Disclosure (§3.8)')));
-        expect(host.textContent).toContain(pseudoLocalise("A vote on removing a member opens only when an admin pauses them. To ask for one, tell your community's moderators: blocking someone reports them, as reporting one of their posts does."));
+        expect(host.textContent).toContain(pseudoLocalise("A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile."));
         expect(bypassing(), 'form').toEqual([]);
         await click(byLabel(pseudoLocalise('Submit Community Decision')), 'Submit');
         expect(alerts.said).toContain(pseudoLocalise('Missing Title'));

@@ -40,6 +40,8 @@ function adapterFor(name: string) {
 }
 
 const store = vi.hoisted(() => new Map<string, string>());
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('expo-sqlite', () => ({ openDatabaseAsync: vi.fn(async (name: string) => adapterFor(name)) }));
 vi.mock('@react-native-async-storage/async-storage', () => ({
     default: {

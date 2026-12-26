@@ -20,7 +20,7 @@ vi.mock('../db', () => ({
     copyForRead: vi.fn(async () => ({ dbName: 'beanpool_global.example.db', generation: 3 })),
 }));
 
-import { searchPath, nearPath, lookUpMembers, cardNeedsFetch, fetchCardByKey, keepCards, asHeldRow, CARD_FRESH_MS, forgetRecentLookups, lookUpWasSpent, lookUpSpentKind, RECENT_LOOKUP_MS } from '../members-lookup';
+import { memberSeesReports, searchPath, nearPath, lookUpMembers, cardNeedsFetch, fetchCardByKey, keepCards, asHeldRow, CARD_FRESH_MS, forgetRecentLookups, lookUpWasSpent, lookUpSpentKind, RECENT_LOOKUP_MS } from '../members-lookup';
 import { membersKeysPath } from '../members-on-demand';
 import { communityListEmpty, communityListNote } from '../community-list-note';
 
@@ -32,6 +32,26 @@ beforeEach(() => {
     writes.length = 0;
     writtenTo.length = 0;
     answer = { ok: true, body: [] };
+});
+
+describe('whether a member can read reports (the Report sheet\'s sentence, parity slice R1)', () => {
+    it('is read from their card by key: yes for an owner, admin or moderator, no for a card with no role', async () => {
+        for (const [nodeRole, sees] of [['owner', true], ['admin', true], ['moderator', true], [null, false]] as const) {
+            answer = { ok: true, body: [{ publicKey: KEY, callsign: 'Cy', nodeRole }] };
+            expect(await memberSeesReports(KEY), String(nodeRole)).toBe(sees);
+        }
+        expect(calls).toEqual(Array(4).fill(membersKeysPath([KEY])));
+        expect(writes, 'a role is asked for, never kept').toEqual([]);
+    });
+
+    it('is not known, never "no", when the community did not say: offline, busy, no card (an enterprise), another\'s card, a card with no role field', async () => {
+        const unsaid: Array<typeof answer> = ['throw', { ok: false, body: { code: 'busy' } }, { ok: true, body: [] }, { ok: true, body: { error: 'x' } },
+            { ok: true, body: [{ publicKey: 'd'.repeat(64), nodeRole: null }] }, { ok: true, body: [{ publicKey: KEY, callsign: 'Cy' }] }];
+        for (const a of unsaid) { answer = a; expect(await memberSeesReports(KEY)).toBeNull(); }
+        calls.length = 0;
+        expect(await memberSeesReports('escrow_1')).toBeNull();
+        expect(calls).toEqual([]);
+    });
 });
 
 describe('the node search and near reads', () => {

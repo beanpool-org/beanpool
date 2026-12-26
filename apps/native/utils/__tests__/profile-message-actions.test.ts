@@ -9,9 +9,9 @@ import { createRoot, type Root } from 'react-dom/client';
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
 vi.mock('react-native', async () => (await import('./profile-events-words-harness')).nativeMock(alerts));
 
-const nav = vi.hoisted(() => ({ params: {} as Record<string, string>, pushed: [] as unknown[] }));
+const nav = vi.hoisted(() => ({ params: {} as Record<string, string>, pushed: [] as unknown[], backs: 0 }));
 vi.mock('expo-router', () => ({
-    router: { push: (to: unknown) => nav.pushed.push(to), replace: (to: unknown) => nav.pushed.push(to), back: () => {}, canGoBack: () => true },
+    router: { push: (to: unknown) => nav.pushed.push(to), replace: (to: unknown) => nav.pushed.push(to), back: () => { nav.backs++; }, canGoBack: () => true },
     useLocalSearchParams: () => nav.params,
     useFocusEffect: () => {},
     ErrorBoundary: () => null,
@@ -66,6 +66,9 @@ const data = vi.hoisted(() => ({
     removeError: null as Error | null,
     blockedUsers: new Set<string>(),
     blockFails: false,
+    reportGoes: 'sent' as string,
+    reportFails: null as Error | null,
+    sees: null as boolean | null,
     unblockedUsers: [] as string[],
     unblockFails: false,
     conversationsCreated: [] as any[],
@@ -98,15 +101,18 @@ vi.mock('../db', () => ({
     }),
     getTrustProfile: vi.fn(async () => data.trust),
     updateMemberProfile: vi.fn(async () => undefined),
+    reportAbuse: vi.fn(async () => { if (data.reportFails) throw data.reportFails; return { success: true }; }),
 }));
 
+vi.mock('../../components/useModalKeyboardLift', () => ({ useModalKeyboardLift: () => ({ lift: 0, maxHeight: 500 }) }));
 vi.mock('../blocklist', () => ({
     BLOCKLIST_UPDATED_EVENT: 'beanpool_blocklist_updated',
-    // As blocklist.ts answers: false for someone already listed, or when the list was not written.
-    blockUser: vi.fn(async (target: string) => {
-        if (data.blockFails || data.blockedUsers.has(target)) return false;
+    // As blocklist.ts answers: not made for someone already listed, or when the list was not written.
+    blockAndReport: vi.fn(async (target: string, report: unknown) => {
+        const went = report ? data.reportGoes : 'none';
+        if (data.blockFails || data.blockedUsers.has(target)) return { made: false, report: went };
         data.blockedUsers.add(target);
-        return true;
+        return { made: true, report: went };
     }),
     unblockUser: vi.fn(async (target: string) => {
         if (data.unblockFails) return false;
@@ -126,7 +132,7 @@ vi.mock('../use-node-profile', () => ({
 }));
 vi.mock('../use-reader-features', () => ({ useShowcaseMode: () => 'off' }));
 vi.mock('../reads-own', () => ({ readsOwn: vi.fn(async () => true) }));
-vi.mock('../members-lookup', () => ({ cardNeedsFetch: () => false, fetchCardByKey: vi.fn(async () => 'fresh') }));
+vi.mock('../members-lookup', () => ({ cardNeedsFetch: () => false, fetchCardByKey: vi.fn(async () => 'fresh'), memberSeesReports: vi.fn(async () => data.sees) }));
 vi.mock('../image-processing', () => ({ avatarUri: (url: string | null) => url }));
 vi.mock('../node-post', () => ({ anchorUrl: async () => null, getCachedAnchorUrl: () => 'https://mullum.example' }));
 vi.mock('../bundled-avatars', () => ({ resolveBundledAvatar: () => null }));
@@ -140,7 +146,8 @@ vi.mock('../../components/showcase/LocalCommunityMark', async () => {
 
 import { LanguageProvider } from '../../components/LanguageProvider';
 import PublicProfileScreen from '../../app/public-profile';
-import { blockUser, isUserBlocked } from '../blocklist';
+import { blockAndReport, isUserBlocked } from '../blocklist';
+import { reportAbuse } from '../db';
 import { LOST_ANSWER_WORDS } from '@beanpool/core';
 
 let host: HTMLDivElement;
@@ -154,6 +161,7 @@ beforeEach(() => {
     alerts.buttons = [];
     nav.params = {};
     nav.pushed.length = 0;
+    nav.backs = 0;
     store.map.clear();
     store.map.set('beanpool_anchor_url', 'https://mullum.example');
     data.profiles = {
@@ -167,6 +175,11 @@ beforeEach(() => {
     data.removeError = null;
     data.blockedUsers.clear();
     data.blockFails = false;
+    data.reportGoes = 'sent';
+    data.reportFails = null;
+    data.sees = null;
+    vi.mocked(blockAndReport).mockClear();
+    vi.mocked(reportAbuse).mockClear();
     data.unblockedUsers = [];
     data.unblockFails = false;
     data.conversationsCreated = [];
@@ -346,70 +359,101 @@ describe('Phone public profile message and friend actions (S0)', () => {
         expect(Array.from(host.querySelectorAll('button')).some(b => b.textContent?.includes('Message'))).toBe(false);
     });
 
-    it('someone already blocked is offered no second block: the footer Block is gone, the header Block asks nothing', async () => {
-        data.blockedUsers.add(KOFI);
+    // Parity slice R1 (DESIGN-web-phone-parity-2612-fable.md §2.3): one ⋯ in the header, with Report and Block; a block is
+    // private, and a report goes only with a reason the member picked.
+    const byId = (id: string) => host.querySelector(`[data-testid="${id}"]`) as HTMLElement | null;
+    const tap = async (id: string) => {
+        expect(byId(id), id).toBeTruthy();
+        await act(async () => { byId(id)!.click(); });
+        await settle();
+    };
+    const pick = async (reason: string) => {
+        const chip = Array.from(host.querySelectorAll('button')).find(b => b.textContent === reason);
+        expect(chip, reason).toBeTruthy();
+        await act(async () => { chip!.click(); });
+        await settle();
+    };
+    const openMenu = async () => {
         nav.params = { publicKey: KOFI, callsign: 'Kofi' };
         await renderProfile();
-        vi.mocked(blockUser).mockClear();
+        await tap('profile-more');
+    };
 
-        expect(host.textContent).toContain('You blocked Kofi.');
-        const blocks = Array.from(host.querySelectorAll('button')).filter(b => b.getAttribute('aria-label') === 'Block user Kofi');
-        // The header's alone: the footer's "Block Kofi … and notify moderation" would promise a report that never goes.
-        expect(blocks.length).toBe(1);
-        expect(host.textContent).not.toContain('Block Kofi');
-        expect(host.textContent).not.toContain('notify moderation');
-
-        await act(async () => {
-            blocks[0].click();
-        });
-        await settle();
-
-        expect(alerts.said).toEqual([]);
-        expect(blockUser).not.toHaveBeenCalled();
-        expect(host.textContent).toContain('You blocked Kofi.');
+    it('the page has one door to Block and one to Report, both under ⋯: nothing in the header or at the foot', async () => {
+        nav.params = { publicKey: KOFI, callsign: 'Kofi' };
+        await renderProfile();
+        expect(host.textContent).not.toMatch(/Block|Report|moderation/);
+        expect(byId('profile-more')?.getAttribute('aria-label')).toBe('More options');
+        await tap('profile-more');
+        expect(byId('member-more-menu')?.textContent).toBe('Report KofiBlock Kofi');
     });
 
-    it('a block that did not happen is never announced', async () => {
-        data.blockFails = true;
-        nav.params = { publicKey: KOFI, callsign: 'Kofi' };
-        await renderProfile();
+    it('Block Kofi: says what it hides, reports nobody, and leaves the page once it is said', async () => {
+        await openMenu();
+        await tap('member-more-block');
+        expect(byId('member-sheet-block')?.textContent).toContain('Block Kofi?');
+        expect(byId('member-sheet-block')?.textContent).toContain("You won't see Kofi's posts in the Market or get direct messages from them.");
+        expect(blockAndReport).not.toHaveBeenCalled();
+        await tap('member-sheet-submit');
+        expect(vi.mocked(blockAndReport).mock.calls).toEqual([[KOFI, null]]);
+        expect(reportAbuse).not.toHaveBeenCalled();
+        expect(byId('member-sheet-done')?.textContent).toContain('Kofi is blocked. You can unblock them in Settings, under Blocked members.');
+        expect(byId('member-sheet-done')?.textContent).not.toMatch(/moderators|report/i);
+        expect(nav.backs).toBe(0);
+        await tap('member-sheet-ok');
+        expect(nav.backs).toBe(1);
+        expect(alerts.said).toEqual([]);
+    });
 
-        const headerBlock = Array.from(host.querySelectorAll('button')).find(b => b.getAttribute('aria-label') === 'Block user Kofi');
-        await act(async () => {
-            headerBlock!.click();
-        });
-        expect(alerts.said).toContain('Block this user?');
-        expect(alerts.said).toContain('This will instantly hide all posts, offers, and messages from Kofi, and notify moderation.');
-        const confirm = alerts.buttons.find(b => b.text === 'Block User');
-        alerts.said.length = 0;
-        await act(async () => {
-            await confirm!.onPress?.();
-        });
-        await settle();
+    it('Cancel blocks and reports nobody', async () => {
+        await openMenu();
+        await tap('member-more-block');
+        await tap('member-sheet-cancel');
+        expect(byId('member-sheet-block')).toBeNull();
+        expect(blockAndReport).not.toHaveBeenCalled();
+        expect(nav.backs).toBe(0);
+    });
 
-        expect(alerts.said).toContain('Failed to block user. Please try again.');
-        expect(alerts.said.some(s => s.includes('User Blocked') || s.includes('has been blocked'))).toBe(false);
+    it('Report Kofi without blocking: sent with the reason picked, about the person and no post, and the page stays', async () => {
+        await openMenu();
+        await tap('member-more-report');
+        await tap('member-sheet-submit');
+        expect(reportAbuse, 'nothing goes until a reason is picked').not.toHaveBeenCalled();
+        await pick('Child safety');
+        await tap('member-sheet-submit');
+        expect(vi.mocked(reportAbuse).mock.calls).toEqual([[OWN, KOFI, 'Child safety']]);
+        expect(blockAndReport).not.toHaveBeenCalled();
+        expect(byId('member-sheet-done')?.textContent).toContain("Thanks. This community's moderators will take a look.");
+        await tap('member-sheet-ok');
+        expect(nav.backs).toBe(0);
         expect(host.textContent).not.toContain('You blocked Kofi.');
     });
 
-    it('a block that happens is still announced', async () => {
-        nav.params = { publicKey: KOFI, callsign: 'Kofi' };
-        await renderProfile();
+    it('someone already blocked: the menu offers Unblock in place of Block, and Report still, with no second block on its sheet', async () => {
+        data.blockedUsers.add(KOFI);
+        await openMenu();
+        expect(host.textContent).toContain('You blocked Kofi.');
+        expect(byId('member-more-menu')?.textContent).toBe('Report KofiUnblock Kofi');
+        await tap('member-more-report');
+        expect(byId('member-sheet-also')).toBeNull();
+        await tap('member-sheet-cancel');
+        await tap('profile-more');
+        await tap('member-more-unblock');
+        expect(data.unblockedUsers).toEqual([KOFI]);
+        expect(host.textContent).not.toContain('You blocked Kofi.');
+    });
 
-        const headerBlock = Array.from(host.querySelectorAll('button')).find(b => b.getAttribute('aria-label') === 'Block user Kofi');
-        await act(async () => {
-            headerBlock!.click();
-        });
-        const confirm = alerts.buttons.find(b => b.text === 'Block User');
-        alerts.said.length = 0;
-        await act(async () => {
-            await confirm!.onPress?.();
-        });
-        await settle();
-
-        expect(data.blockedUsers.has(KOFI)).toBe(true);
-        expect(alerts.said).toContain('User Blocked');
-        expect(alerts.said).toContain('Kofi has been blocked and removed from your feed.');
+    it('a block that did not happen is never announced: the sheet stays for another try', async () => {
+        data.blockFails = true;
+        await openMenu();
+        await tap('member-more-block');
+        await tap('member-sheet-submit');
+        expect(byId('member-sheet-error')?.textContent).toBe('That did not go through. Please try again.');
+        expect(host.textContent).not.toContain('Kofi is blocked');
+        expect(host.textContent).not.toContain('You blocked Kofi.');
+        data.blockFails = false;
+        await tap('member-sheet-submit');
+        expect(byId('member-sheet-done')?.textContent).toContain('Kofi is blocked.');
     });
 
     const tapMessageFailing = async (err: Error) => {

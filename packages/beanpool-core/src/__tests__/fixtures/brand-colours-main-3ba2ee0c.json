@@ -1,0 +1,511 @@
+{
+  "brandColours": {
+    "night": {
+      "cta": {
+        "fill": "#b85236",
+        "hover": "#a3472e",
+        "on": "#ffffff"
+      },
+      "commit": {
+        "fill": "#047857",
+        "hover": "#065f46",
+        "on": "#ffffff"
+      },
+      "event": {
+        "fill": "#6d28d9",
+        "hover": "#5b21b6",
+        "on": "#ffffff"
+      },
+      "action": {
+        "fill": "#c2410c",
+        "hover": "#9a3412",
+        "on": "#ffffff"
+      },
+      "danger": {
+        "fill": "#b91c1c",
+        "hover": "#991b1b",
+        "on": "#ffffff"
+      },
+      "info": {
+        "fill": "#2563eb",
+        "hover": "#1d4ed8",
+        "on": "#ffffff"
+      },
+      "neutral": {
+        "fill": "#555555",
+        "hover": "#333333",
+        "on": "#ffffff"
+      },
+      "gold": {
+        "fill": "#f59e0b",
+        "hover": "#fbbf24",
+        "on": "#1d231d"
+      },
+      "accent": {
+        "fill": "#4cc2ff",
+        "hover": "#8ad8ff",
+        "on": "#0e1620"
+      },
+      "sage": {
+        "fill": "#0f73c6",
+        "hover": "#0c5ea2",
+        "on": "#ffffff"
+      },
+      "chip": {
+        "ok": {
+          "tint": "#022c22",
+          "ink": "#6ee7b7"
+        },
+        "need": {
+          "tint": "#7c2d12",
+          "ink": "#fdba74"
+        },
+        "warn": {
+          "tint": "#451a03",
+          "ink": "#fcd34d"
+        },
+        "danger": {
+          "tint": "#450a0a",
+          "ink": "#fca5a5"
+        },
+        "accent": {
+          "tint": "#174061",
+          "ink": "#4cc2ff",
+          "border": "#1f4e73"
+        },
+        "poll": {
+          "tint": "#4a044e",
+          "ink": "#f0abfc"
+        },
+        "quiet": {
+          "tint": "#474b55",
+          "ink": "#c5c9d1"
+        },
+        "info": {
+          "tint": "#172554",
+          "ink": "#93c5fd"
+        },
+        "learn": {
+          "tint": "#042f2e",
+          "ink": "#5eead4"
+        }
+      },
+      "deal": {
+        "held": {
+          "tint": "#022c22",
+          "ink": "#6ee7b7",
+          "border": "#34d399"
+        },
+        "released": {
+          "tint": "#064e3b",
+          "ink": "#6ee7b7",
+          "border": "#10b981"
+        },
+        "cancelled": {
+          "tint": "#450a0a",
+          "ink": "#fca5a5",
+          "border": "#f87171"
+        }
+      },
+      "tile": {
+        "food": {
+          "tint": "#431407",
+          "ink": "#fdba74"
+        },
+        "services": {
+          "tint": "#172554",
+          "ink": "#93c5fd"
+        },
+        "labour": {
+          "tint": "#451a03",
+          "ink": "#fcd34d"
+        },
+        "tools": {
+          "tint": "#292524",
+          "ink": "#d6d3d1"
+        },
+        "goods": {
+          "tint": "#5b5046",
+          "ink": "#ebe6df"
+        },
+        "garden": {
+          "tint": "#1a2e05",
+          "ink": "#bef264"
+        },
+        "housing": {
+          "tint": "#3c180e",
+          "ink": "#f0bcab"
+        },
+        "transport": {
+          "tint": "#083344",
+          "ink": "#67e8f9"
+        },
+        "education": {
+          "tint": "#1e1b4b",
+          "ink": "#a5b4fc"
+        },
+        "arts": {
+          "tint": "#500724",
+          "ink": "#f9a8d4"
+        },
+        "health": {
+          "tint": "#042f2e",
+          "ink": "#5eead4"
+        },
+        "care": {
+          "tint": "#4c0519",
+          "ink": "#fda4af"
+        },
+        "animals": {
+          "tint": "#022c22",
+          "ink": "#6ee7b7"
+        },
+        "tech": {
+          "tint": "#082f49",
+          "ink": "#7dd3fc"
+        },
+        "energy": {
+          "tint": "#422006",
+          "ink": "#fde047"
+        },
+        "mindset": {
+          "tint": "#4a044e",
+          "ink": "#f0abfc"
+        },
+        "general": {
+          "tint": "#3a3e46",
+          "ink": "#c5c9d1"
+        },
+        "event": {
+          "tint": "#2e1065",
+          "ink": "#c4b5fd"
+        },
+        "pulse": {
+          "tint": "#451a03",
+          "ink": "#fcd34d"
+        }
+      },
+      "card": {
+        "sage": {
+          "tint": "#3a3e46",
+          "ink": "#c5c9d1"
+        },
+        "sky": {
+          "tint": "#082f49",
+          "ink": "#7dd3fc"
+        },
+        "blue": {
+          "tint": "#172554",
+          "ink": "#93c5fd"
+        },
+        "indigo": {
+          "tint": "#1e1b4b",
+          "ink": "#a5b4fc"
+        },
+        "violet": {
+          "tint": "#2e1065",
+          "ink": "#c4b5fd"
+        },
+        "plum": {
+          "tint": "#4a044e",
+          "ink": "#f0abfc"
+        },
+        "pink": {
+          "tint": "#500724",
+          "ink": "#f9a8d4"
+        },
+        "rose": {
+          "tint": "#4c0519",
+          "ink": "#fda4af"
+        },
+        "clay": {
+          "tint": "#3c180e",
+          "ink": "#f0bcab"
+        },
+        "orange": {
+          "tint": "#431407",
+          "ink": "#fdba74"
+        },
+        "yellow": {
+          "tint": "#422006",
+          "ink": "#fde047"
+        },
+        "lime": {
+          "tint": "#1a2e05",
+          "ink": "#bef264"
+        },
+        "green": {
+          "tint": "#022c22",
+          "ink": "#6ee7b7"
+        },
+        "teal": {
+          "tint": "#042f2e",
+          "ink": "#5eead4"
+        },
+        "sand": {
+          "tint": "#5b5046",
+          "ink": "#ebe6df"
+        },
+        "amber": {
+          "tint": "#451a03",
+          "ink": "#fcd34d"
+        }
+      },
+      "ink": {
+        "brand": "#34d399",
+        "success": "#34d399",
+        "danger": "#fca5a5",
+        "warning": "#fbbf24",
+        "accent": "#4cc2ff",
+        "terra": "#e5967f",
+        "event": "#c4b5fd",
+        "learn": "#5eead4",
+        "info": "#93c5fd"
+      },
+      "map": {
+        "ring": "#d4a24e"
+      },
+      "bubble": {
+        "tint": "#0f283c",
+        "ink": "#e8f4ff"
+      }
+    }
+  },
+  "brandCssVariableMap": {
+    "night": {
+      "--bp-cta-fill": "#b85236",
+      "--bp-cta-hover": "#a3472e",
+      "--bp-cta-on": "#ffffff",
+      "--bp-commit-fill": "#047857",
+      "--bp-commit-hover": "#065f46",
+      "--bp-commit-on": "#ffffff",
+      "--bp-event-fill": "#6d28d9",
+      "--bp-event-hover": "#5b21b6",
+      "--bp-event-on": "#ffffff",
+      "--bp-action-fill": "#c2410c",
+      "--bp-action-hover": "#9a3412",
+      "--bp-action-on": "#ffffff",
+      "--bp-danger-fill": "#b91c1c",
+      "--bp-danger-hover": "#991b1b",
+      "--bp-danger-on": "#ffffff",
+      "--bp-info-fill": "#2563eb",
+      "--bp-info-hover": "#1d4ed8",
+      "--bp-info-on": "#ffffff",
+      "--bp-neutral-fill": "#555555",
+      "--bp-neutral-hover": "#333333",
+      "--bp-neutral-on": "#ffffff",
+      "--bp-gold-fill": "#f59e0b",
+      "--bp-gold-hover": "#fbbf24",
+      "--bp-gold-on": "#1d231d",
+      "--bp-accent-fill": "#4cc2ff",
+      "--bp-accent-hover": "#8ad8ff",
+      "--bp-accent-on": "#0e1620",
+      "--bp-sage-fill": "#0f73c6",
+      "--bp-sage-hover": "#0c5ea2",
+      "--bp-sage-on": "#ffffff",
+      "--bp-chip-ok-tint": "#022c22",
+      "--bp-chip-ok-ink": "#6ee7b7",
+      "--bp-chip-need-tint": "#7c2d12",
+      "--bp-chip-need-ink": "#fdba74",
+      "--bp-chip-warn-tint": "#451a03",
+      "--bp-chip-warn-ink": "#fcd34d",
+      "--bp-chip-danger-tint": "#450a0a",
+      "--bp-chip-danger-ink": "#fca5a5",
+      "--bp-chip-accent-tint": "#174061",
+      "--bp-chip-accent-ink": "#4cc2ff",
+      "--bp-chip-accent-border": "#1f4e73",
+      "--bp-chip-poll-tint": "#4a044e",
+      "--bp-chip-poll-ink": "#f0abfc",
+      "--bp-chip-quiet-tint": "#474b55",
+      "--bp-chip-quiet-ink": "#c5c9d1",
+      "--bp-chip-info-tint": "#172554",
+      "--bp-chip-info-ink": "#93c5fd",
+      "--bp-chip-learn-tint": "#042f2e",
+      "--bp-chip-learn-ink": "#5eead4",
+      "--bp-deal-held-tint": "#022c22",
+      "--bp-deal-held-ink": "#6ee7b7",
+      "--bp-deal-held-border": "#34d399",
+      "--bp-deal-released-tint": "#064e3b",
+      "--bp-deal-released-ink": "#6ee7b7",
+      "--bp-deal-released-border": "#10b981",
+      "--bp-deal-cancelled-tint": "#450a0a",
+      "--bp-deal-cancelled-ink": "#fca5a5",
+      "--bp-deal-cancelled-border": "#f87171",
+      "--bp-tile-food-tint": "#431407",
+      "--bp-tile-food-ink": "#fdba74",
+      "--bp-tile-services-tint": "#172554",
+      "--bp-tile-services-ink": "#93c5fd",
+      "--bp-tile-labour-tint": "#451a03",
+      "--bp-tile-labour-ink": "#fcd34d",
+      "--bp-tile-tools-tint": "#292524",
+      "--bp-tile-tools-ink": "#d6d3d1",
+      "--bp-tile-goods-tint": "#5b5046",
+      "--bp-tile-goods-ink": "#ebe6df",
+      "--bp-tile-garden-tint": "#1a2e05",
+      "--bp-tile-garden-ink": "#bef264",
+      "--bp-tile-housing-tint": "#3c180e",
+      "--bp-tile-housing-ink": "#f0bcab",
+      "--bp-tile-transport-tint": "#083344",
+      "--bp-tile-transport-ink": "#67e8f9",
+      "--bp-tile-education-tint": "#1e1b4b",
+      "--bp-tile-education-ink": "#a5b4fc",
+      "--bp-tile-arts-tint": "#500724",
+      "--bp-tile-arts-ink": "#f9a8d4",
+      "--bp-tile-health-tint": "#042f2e",
+      "--bp-tile-health-ink": "#5eead4",
+      "--bp-tile-care-tint": "#4c0519",
+      "--bp-tile-care-ink": "#fda4af",
+      "--bp-tile-animals-tint": "#022c22",
+      "--bp-tile-animals-ink": "#6ee7b7",
+      "--bp-tile-tech-tint": "#082f49",
+      "--bp-tile-tech-ink": "#7dd3fc",
+      "--bp-tile-energy-tint": "#422006",
+      "--bp-tile-energy-ink": "#fde047",
+      "--bp-tile-mindset-tint": "#4a044e",
+      "--bp-tile-mindset-ink": "#f0abfc",
+      "--bp-tile-general-tint": "#3a3e46",
+      "--bp-tile-general-ink": "#c5c9d1",
+      "--bp-tile-event-tint": "#2e1065",
+      "--bp-tile-event-ink": "#c4b5fd",
+      "--bp-tile-pulse-tint": "#451a03",
+      "--bp-tile-pulse-ink": "#fcd34d",
+      "--bp-card-sage-tint": "#3a3e46",
+      "--bp-card-sage-ink": "#c5c9d1",
+      "--bp-card-sky-tint": "#082f49",
+      "--bp-card-sky-ink": "#7dd3fc",
+      "--bp-card-blue-tint": "#172554",
+      "--bp-card-blue-ink": "#93c5fd",
+      "--bp-card-indigo-tint": "#1e1b4b",
+      "--bp-card-indigo-ink": "#a5b4fc",
+      "--bp-card-violet-tint": "#2e1065",
+      "--bp-card-violet-ink": "#c4b5fd",
+      "--bp-card-plum-tint": "#4a044e",
+      "--bp-card-plum-ink": "#f0abfc",
+      "--bp-card-pink-tint": "#500724",
+      "--bp-card-pink-ink": "#f9a8d4",
+      "--bp-card-rose-tint": "#4c0519",
+      "--bp-card-rose-ink": "#fda4af",
+      "--bp-card-clay-tint": "#3c180e",
+      "--bp-card-clay-ink": "#f0bcab",
+      "--bp-card-orange-tint": "#431407",
+      "--bp-card-orange-ink": "#fdba74",
+      "--bp-card-yellow-tint": "#422006",
+      "--bp-card-yellow-ink": "#fde047",
+      "--bp-card-lime-tint": "#1a2e05",
+      "--bp-card-lime-ink": "#bef264",
+      "--bp-card-green-tint": "#022c22",
+      "--bp-card-green-ink": "#6ee7b7",
+      "--bp-card-teal-tint": "#042f2e",
+      "--bp-card-teal-ink": "#5eead4",
+      "--bp-card-sand-tint": "#5b5046",
+      "--bp-card-sand-ink": "#ebe6df",
+      "--bp-card-amber-tint": "#451a03",
+      "--bp-card-amber-ink": "#fcd34d",
+      "--bp-ink-brand": "#34d399",
+      "--bp-ink-success": "#34d399",
+      "--bp-ink-danger": "#fca5a5",
+      "--bp-ink-warning": "#fbbf24",
+      "--bp-ink-accent": "#4cc2ff",
+      "--bp-ink-terra": "#e5967f",
+      "--bp-ink-event": "#c4b5fd",
+      "--bp-ink-learn": "#5eead4",
+      "--bp-ink-info": "#93c5fd",
+      "--bp-map-ring": "#d4a24e",
+      "--bp-deal-held-wash": "rgba(2, 44, 34, 0.4)",
+      "--bp-deal-released-wash": "rgba(6, 78, 59, 0.4)",
+      "--bp-deal-cancelled-wash": "rgba(69, 10, 10, 0.4)"
+    }
+  },
+  "brandGrounds": {
+    "light": {
+      "doodle": {
+        "ground": "#f1f1e4",
+        "line": "#c1c4b3"
+      },
+      "phone": {
+        "page": "#faf9f6",
+        "card": "#ffffff",
+        "sunken": "#f1efea"
+      },
+      "web": {
+        "page": "#f6f4f0",
+        "card": "#ffffff",
+        "sunken": "#fbfaf8",
+        "banner": "#fbfaf8",
+        "ramp": {
+          "50": "#f6f7f6",
+          "100": "#eef1ee",
+          "200": "#dce3dc",
+          "300": "#c0ccc0",
+          "400": "#9eaf9e",
+          "500": "#809380",
+          "600": "#647664",
+          "700": "#526052",
+          "800": "#434e43",
+          "900": "#384038",
+          "950": "#1d231d"
+        }
+      }
+    },
+    "dark": {
+      "doodle": {
+        "ground": "#141a1a",
+        "line": "#303a37"
+      },
+      "phone": {
+        "page": "#0a0a0a",
+        "card": "#222822",
+        "sunken": "#262626"
+      },
+      "web": {
+        "page": "#1d231d",
+        "card": "#2a322a",
+        "sunken": "#384038",
+        "banner": "#1d231d",
+        "ramp": {
+          "50": "#f6f7f6",
+          "100": "#eef1ee",
+          "200": "#dce3dc",
+          "300": "#c0ccc0",
+          "400": "#9eaf9e",
+          "500": "#809380",
+          "600": "#647664",
+          "700": "#526052",
+          "800": "#434e43",
+          "900": "#384038",
+          "950": "#1d231d"
+        }
+      }
+    },
+    "night": {
+      "doodle": {
+        "ground": "#17191c",
+        "line": "#343841"
+      },
+      "phone": {
+        "page": "#0a0a0a",
+        "card": "#24262c",
+        "sunken": "#262626"
+      },
+      "web": {
+        "page": "#202126",
+        "card": "#2d3036",
+        "sunken": "#3a3e46",
+        "banner": "#202126",
+        "ramp": {
+          "50": "#f6f7f8",
+          "100": "#f0f1f3",
+          "200": "#e0e2e6",
+          "300": "#c5c9d1",
+          "400": "#a5abb8",
+          "500": "#878ea0",
+          "600": "#6b7180",
+          "700": "#575c69",
+          "800": "#474b55",
+          "900": "#3a3e46",
+          "950": "#202126"
+        }
+      }
+    }
+  }
+}

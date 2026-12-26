@@ -240,7 +240,7 @@ describe('an empty list under a filter is not an empty Market (the deciding revi
 
     it('a visitor\'s too: a category with no posts is not "Nothing posted here yet"', async () => {
         answered((f: any) => f.category === 'tools');
-        await open({ identity: null, isMember: false, visitor: { joinCard: null, beans: true } });
+        await open({ identity: null, isMember: false, visitor: { joinCard: null, onJoin: vi.fn(), beans: true } });
         await pickCategory();
         await settle();
         expect(screen.queryByText('Nothing posted here yet')).toBeNull();

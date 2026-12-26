@@ -940,7 +940,7 @@
   "Taken up by someone else for now.": "أخذه شخص آخر حاليًا.",
   "You've had this before · done {date}": "سبق أن حصلت على هذا · اكتمل في {date}",
   "⭐ Review": "⭐ تقييم",
-  "Transferring {n} B to {name}": "جارٍ تحويل {n} B إلى {name}",
+  "Transferring {amount} to {name}": "جارٍ تحويل {amount} إلى {name}",
   "That deal is done.": "اكتملت تلك الصفقة.",
   "That request was declined.": "تم رفض ذلك الطلب.",
   "That deal was cancelled.": "أُلغيت تلك الصفقة.",
@@ -4690,5 +4690,14 @@
     "few": "{n} عمليات تداول",
     "many": "{n} عملية تداول",
     "other": "{n} عملية تداول"
+  },
+  "This one is free. No Beans move.": "هذا مجاني. لا تنتقل أي فاصوليا.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "zero": "تدفع {n} فاصوليا. تُحفظ بالأمانة إلى أن تقول إن العمل قد تم. بعدها يحصل {name} على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
+    "one": "تدفع فاصوليا واحدة ({n}). تُحفظ بالأمانة إلى أن تقول إن العمل قد تم. بعدها يحصل {name} على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
+    "two": "تدفع {n} فاصوليتين. تُحفظان بالأمانة إلى أن تقول إن العمل قد تم. بعدها يحصل {name} على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
+    "few": "تدفع {n} فاصوليا. تُحفظ بالأمانة إلى أن تقول إن العمل قد تم. بعدها يحصل {name} على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
+    "many": "تدفع {n} فاصوليا. تُحفظ بالأمانة إلى أن تقول إن العمل قد تم. بعدها يحصل {name} على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع.",
+    "other": "تدفع {n} فاصوليا. تُحفظ بالأمانة إلى أن تقول إن العمل قد تم. بعدها يحصل {name} على {net}. تذهب رسوم السوق البالغة {rate} إلى المشاع."
   }
 }

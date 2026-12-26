@@ -755,7 +755,7 @@
   "Taken up by someone else for now.": "Sedang diambil orang lain.",
   "You've had this before · done {date}": "Anda pernah mendapatkannya · selesai {date}",
   "⭐ Review": "⭐ Ulasan",
-  "Transferring {n} B to {name}": "Mentransfer {n} B ke {name}",
+  "Transferring {amount} to {name}": "Mentransfer {amount} ke {name}",
   "That deal is done.": "Kesepakatan itu sudah selesai.",
   "That request was declined.": "Permintaan itu ditolak.",
   "That deal was cancelled.": "Kesepakatan itu dibatalkan.",
@@ -3788,5 +3788,9 @@
   },
   "{n} trade|{n} trades": {
     "other": "{n} transaksi"
+  },
+  "This one is free. No Beans move.": "Ini gratis. Tidak ada Kacang yang berpindah.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
   }
 }

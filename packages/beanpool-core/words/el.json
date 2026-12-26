@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "Το έχει αναλάβει κάποιος άλλος προς το παρόν.",
   "You've had this before · done {date}": "Το είχες ξανά · ολοκληρώθηκε {date}",
   "⭐ Review": "⭐ Αξιολόγηση",
-  "Transferring {n} B to {name}": "Μεταφορά {n} B σε {name}",
+  "Transferring {amount} to {name}": "Μεταφορά {amount} σε {name}",
   "That deal is done.": "Αυτή η συναλλαγή ολοκληρώθηκε.",
   "That request was declined.": "Αυτό το αίτημα απορρίφθηκε.",
   "That deal was cancelled.": "Αυτή η συναλλαγή ακυρώθηκε.",
@@ -3970,5 +3970,10 @@
   "{n} trade|{n} trades": {
     "one": "{n} συναλλαγή",
     "other": "{n} συναλλαγές"
+  },
+  "This one is free. No Beans move.": "Αυτό είναι δωρεάν. Δεν μετακινούνται φασόλια.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+    "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
   }
 }

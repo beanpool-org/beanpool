@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Giao dịch từng bước một
 summary: Từ yêu cầu đến khi nhận thanh toán, cho Lời đề nghị và Nhu cầu, cùng việc để lại đánh giá.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## Khái niệm
@@ -42,7 +42,7 @@ Giao dịch định kỳ không giữ gì, vì vậy không phần nào dưới 
 Cả hai bạn đều thấy nút **Nhắn tin** để trò chuyện, và nút **Hủy giữ uỷ thác** để hủy bỏ giao dịch. Trong ứng dụng web, nút để hủy bỏ là **Hủy giữ tiền**.
 
 - Thực hiện công việc, hoặc bàn giao đồ vật.
-- Người thanh toán nhấn **Giải phóng đậu**, sau đó nhấn **Giải phóng đậu** một lần nữa để xác nhận. Đối với công việc theo giờ, trước tiên họ nhập số giờ thực tế đã làm việc. Nếu ít hơn, phần còn lại sẽ được hoàn trả cho họ. Nếu nhiều hơn, khoản chênh lệch sẽ được trừ thêm từ họ. Mỗi giờ đều được trả theo mức giá đã thỏa thuận khi lập giao dịch. Trước khi họ xác nhận, ứng dụng cho biết bao nhiêu đậu sẽ được chuyển và chuyển cho ai, chẳng hạn như **Đang chuyển 100 B cho Kofi**.
+- Người thanh toán nhấn **Giải phóng đậu**, sau đó nhấn **Giải phóng đậu** một lần nữa để xác nhận. Đối với công việc theo giờ, trước tiên họ nhập số giờ thực tế đã làm việc. Nếu ít hơn, phần còn lại sẽ được hoàn trả cho họ. Nếu nhiều hơn, khoản chênh lệch sẽ được trừ thêm từ họ. Mỗi giờ đều được trả theo mức giá đã thỏa thuận khi lập giao dịch. Trước khi họ xác nhận, ứng dụng cho biết bao nhiêu đậu sẽ được chuyển và chuyển cho ai, chẳng hạn như **Đang chuyển 100 Đậu cho Kofi**.
 - Người bán được thanh toán ngay lập tức, sau khi trừ đi 1,5% phí chợ được chuyển vào quỹ Commons của cộng đồng bạn.
 
 Chỉ người thanh toán mới có thể giải phóng đậu. Không có giới hạn thời gian: đậu vẫn được giữ cho đến khi chúng được giải phóng hoặc giao dịch bị hủy. Sau một tuần, và mỗi tuần sau đó, người thanh toán sẽ nhận được một lời nhắc.

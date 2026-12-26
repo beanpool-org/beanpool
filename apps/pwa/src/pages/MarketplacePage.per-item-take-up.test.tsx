@@ -261,7 +261,7 @@ describe('both sides of the deal (§2.3)', () => {
         expect(screen.getByTestId('taker-line')).toHaveTextContent('✅ You took up 3 on 11 Nov · 900 Beans held in trust');
         await click(screen.getByRole('button', { name: '✅ Release Beans' }));
         expect(screen.queryByText(/ACTUAL|Actual time/i)).toBeNull();
-        expect(screen.getByText('Transferring 900 B to Rob')).toBeInTheDocument();
+        expect(screen.getByText('Transferring 900 Beans to Rob')).toBeInTheDocument();
         await click(screen.getByRole('button', { name: 'Release Beans' }));
         await waitFor(() => expect(complete).toHaveBeenCalledWith('tx-3', ME, undefined));
     });

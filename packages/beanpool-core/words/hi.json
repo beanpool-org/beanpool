@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "अभी किसी और ने इसे लिया है।",
   "You've had this before · done {date}": "यह आपके पास पहले भी था · {date} को पूरा हुआ",
   "⭐ Review": "⭐ समीक्षा",
-  "Transferring {n} B to {name}": "{name} को {n} B स्थानांतरित कर रहे हैं",
+  "Transferring {amount} to {name}": "{name} को {amount} स्थानांतरित कर रहे हैं",
   "That deal is done.": "वह सौदा पूरा हो गया।",
   "That request was declined.": "वह अनुरोध अस्वीकार कर दिया गया।",
   "That deal was cancelled.": "वह सौदा रद्द कर दिया गया।",
@@ -3970,5 +3970,10 @@
   "{n} trade|{n} trades": {
     "one": "{n} लेनदेन",
     "other": "{n} लेनदेन"
+  },
+  "This one is free. No Beans move.": "यह मुफ़्त है। कोई फली इधर-उधर नहीं होती।",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "आप {n} फली देते हैं। यह सुरक्षित रखी जाती है, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+    "other": "आप {n} फलियाँ देते हैं। ये सुरक्षित रखी जाती हैं, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
   }
 }

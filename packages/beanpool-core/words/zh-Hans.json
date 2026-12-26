@@ -755,7 +755,7 @@
   "Taken up by someone else for now.": "暂时已被别人接下。",
   "You've had this before · done {date}": "你以前用过 · {date} 完成",
   "⭐ Review": "⭐ 评价",
-  "Transferring {n} B to {name}": "正在向 {name} 转账 {n} B",
+  "Transferring {amount} to {name}": "正在向 {name} 转账 {amount}",
   "That deal is done.": "那笔交易已完成。",
   "That request was declined.": "那个申请已被拒绝。",
   "That deal was cancelled.": "那笔交易已取消。",
@@ -3788,5 +3788,9 @@
   },
   "{n} trade|{n} trades": {
     "other": "{n} 笔交易"
+  },
+  "This one is free. No Beans move.": "这个是免费的。不会转移任何豆子。",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "你支付 {n} 颗豆子。这些豆子会暂管着，直到你说事情做完了。然后 {name} 收到 {net}。{rate} 的市场费归入公共资金池。"
   }
 }

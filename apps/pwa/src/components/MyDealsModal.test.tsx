@@ -291,7 +291,10 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
             expect(screen.getByText('cancelled')).toHaveClass('bg-nature-200', 'text-nature-700');
             // A cancelled deal is greyed, as before the preview came
             expect(screen.getByText('cancelled').closest('[data-testid^="deal-card-"]')).toHaveClass('opacity-60', 'grayscale-[50%]');
-            expect(screen.getByText('- 8')).toHaveClass('text-red-500');
+            // A cancelled deal moved nothing (W19): its figure has no sign and no loss colour.
+            expect(screen.queryByText('- 8')).toBeNull();
+            expect(screen.getByTestId('deal-amount-tx-cancelled')).toHaveTextContent(/^8$/);
+            expect(screen.getByTestId('deal-amount-tx-cancelled').className).not.toMatch(/text-(red|emerald)/);
             expect(screen.getByText('+ 15')).toHaveClass('text-emerald-500');
         });
 
@@ -540,3 +543,27 @@ describe('MyDealsModal Component & Keyboard Accessibility', () => {
     });
 });
 
+describe('History: only a finished deal wears a sign and a colour (sweep W19, 23 Dec 2026)', () => {
+    const ME = 'pubkey-me';
+    const row = (status: MarketplaceTransaction['status'], bought: boolean): MarketplaceTransaction => ({
+        id: 'tx-one', postId: 'p1', postTitle: 'Spare jars', status, amount_c: 200, createdAt: '2026-10-11T00:00:00Z',
+        buyerPublicKey: bought ? ME : 'other', buyerCallsign: 'Bea', sellerPublicKey: bought ? 'other' : ME, sellerCallsign: 'Vic',
+    });
+    const cases: Array<[MarketplaceTransaction['status'], boolean, string, RegExp | null]> = [
+        ['completed', true, '- 2', /text-red/],
+        ['completed', false, '+ 2', /text-emerald/],
+        ['cancelled', true, '2', null],
+        ['cancelled', false, '2', null],
+        ['rejected', true, '2', null],
+        ['rejected', false, '2', null],
+    ];
+    for (const [status, bought, figure, colour] of cases) {
+        it(`${status}, ${bought ? 'bought' : 'sold'}: "${figure}"`, () => {
+            render(<MyDealsModal visible identity={{ publicKey: ME }} onClose={vi.fn()} initialTab="history" posts={[]} transactions={[row(status, bought)]} />);
+            const amount = screen.getByTestId('deal-amount-tx-one');
+            expect(amount.textContent).toBe(figure);
+            if (colour) expect(amount.className).toMatch(colour);
+            else expect(amount.className).not.toMatch(/text-(red|emerald)/);
+        });
+    }
+});

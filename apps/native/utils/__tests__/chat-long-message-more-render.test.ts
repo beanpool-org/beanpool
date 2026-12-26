@@ -55,8 +55,11 @@ vi.mock('react-native', () => {
         useWindowDimensions: () => ({ width: layout.width, height: 569, scale: 1.5, fontScale: 1.3 }),
     };
 });
-vi.mock('@expo/vector-icons', () => ({ MaterialCommunityIcons: () => null }));
-vi.mock('../../app/ThemeContext', () => ({ useTheme: () => ({ colors: { text: { body: '#222' } } }) }));
+vi.mock('@expo/vector-icons', async () => {
+    const R = await import('react');
+    return { MaterialCommunityIcons: ({ testID }: any) => R.createElement('i', { 'data-testid': testID }) };
+});
+vi.mock('../../app/ThemeContext', () => ({ useTheme: () => ({ colors: { text: { body: '#222' }, chat: {}, feedback: { danger: {} } } }) }));
 
 import { ChatMessageRow } from '../../components/chat/ChatMessageRow';
 import { ChatFoldProvider } from '../../components/chat/ChatFold';
@@ -153,13 +156,13 @@ describe.each([['dm' as ChatKind], ['group' as ChatKind]])('a long message folds
     });
 
     it('keeps its time and status on the line with the button, where the clamp cannot cut them off', () => {
-        const status = createElement('span', { 'data-testid': 'status' }, ' ✓✓');
-        render(inList(row(message('m6', fortyLines), kind, { status }), row(message('m7', threeLines), kind, { status })));
+        const mine = { isMe: true, mark: 'read' };
+        render(inList(row(message('m6', fortyLines), kind, mine), row(message('m7', threeLines), kind, mine)));
         const more = screen.getByRole('button', { name: '…more' });
         const footer = more.parentElement as HTMLElement;
         expect(footer.textContent).toContain('12:14');
-        expect(footer.querySelector('[data-testid="status"]')).toBeTruthy();
-        expect(screen.getAllByTestId('status')).toHaveLength(2);
+        expect(footer.querySelector('[data-testid="chat-tick-read"]')).toBeTruthy();
+        expect(screen.getAllByTestId('chat-tick-read')).toHaveLength(2);
     });
 
     it('opening one message leaves the others folded, and the open one stays open for the life of the list', () => {

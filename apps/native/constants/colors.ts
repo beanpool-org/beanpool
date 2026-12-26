@@ -321,8 +321,10 @@ function lightTree(set: BrandSet) {
 
     // Chat specific tokens
     chat: {
-        tickUnread: 'rgba(30, 41, 30, 0.45)',
-        messageTimeMe: 'rgba(30, 41, 30, 0.55)',
+        // The small marks on your own bubble (core's `bubble.meta` and `bubble.read`): the time, the clock and the sent tick;
+        // the two read ticks, blue.
+        tickUnread: brandLight.bubble.meta,
+        messageTimeMe: brandLight.bubble.meta,
         daySeparatorBg: '#ebebe6',
         quoteMeBg: 'rgba(0, 0, 0, 0.05)',
         quoteOtherBg: 'rgba(0, 0, 0, 0.04)',
@@ -331,6 +333,7 @@ function lightTree(set: BrandSet) {
         messageOtherBg: '#ffffff',     // clean white receiver bubble
         messageTextMe: brandLight.bubble.ink, // dark forest charcoal text
         messageTextOther: '#1f2937',    // dark gray text
+        tickRead: brandLight.bubble.read,
     },
 
     // Onboarding specific cards & buttons
@@ -490,8 +493,8 @@ function darkTree(set: BrandSet) {
 
     // Chat specific tokens
     chat: {
-        tickUnread: 'rgba(255,255,255,0.45)',
-        messageTimeMe: 'rgba(255, 255, 255, 0.55)',
+        tickUnread: brandDark.bubble.meta,
+        messageTimeMe: brandDark.bubble.meta,
         daySeparatorBg: 'rgba(38, 38, 38, 0.85)',
         quoteMeBg: 'rgba(255, 255, 255, 0.06)',
         quoteOtherBg: 'rgba(255, 255, 255, 0.04)',
@@ -500,6 +503,7 @@ function darkTree(set: BrandSet) {
         messageOtherBg: '#262626',    // dark gray
         messageTextMe: brandDark.bubble.ink,
         messageTextOther: '#f3f4f6',
+        tickRead: brandDark.bubble.read,
     },
 
     // Onboarding specific cards & buttons

@@ -26,21 +26,21 @@ const showsApp = () => appLockScreen() === 'none';
 
 /** The lock screen, or the plain cover, over one surface. */
 export function AppLockScreenView({ screen }: { screen: 'cover' | 'lock' }): React.JSX.Element {
-    const { theme, colors } = useTheme();
-    const isDark = theme === 'dark';
-    const background = isDark ? '#0a0a0a' : '#FAF9F6';
+    const { colors } = useTheme();
+    // surface.app, not surface.page: page is see-through while the doodle pattern is on, and this covers the app.
+    const background = colors.surface.app;
     if (screen === 'cover') {
         return <View style={[styles.over, { backgroundColor: background }]} accessibilityViewIsModal testID="app-lock-cover" />;
     }
     return (
         <View style={[styles.over, styles.centred, { backgroundColor: background }]} accessibilityViewIsModal testID="app-lock-screen">
             <View style={{
-                backgroundColor: isDark ? '#141414' : '#FFFFFF',
+                backgroundColor: colors.surface.card,
                 padding: 32,
                 borderRadius: 24,
                 alignItems: 'center',
                 borderWidth: 1,
-                borderColor: isDark ? '#2e2e2e' : '#EBEBE6',
+                borderColor: colors.border.default,
                 shadowColor: '#000',
                 shadowOffset: { width: 0, height: 4 },
                 shadowOpacity: 0.1,
@@ -53,7 +53,7 @@ export function AppLockScreenView({ screen }: { screen: 'cover' | 'lock' }): Rea
                 <Text style={{
                     fontSize: 22,
                     fontWeight: 'bold',
-                    color: isDark ? '#ffffff' : '#1C1D1A',
+                    color: colors.text.heading,
                     marginBottom: 8,
                     textAlign: 'center'
                 }}>
@@ -61,7 +61,7 @@ export function AppLockScreenView({ screen }: { screen: 'cover' | 'lock' }): Rea
                 </Text>
                 <Text style={{
                     fontSize: 14,
-                    color: isDark ? '#a0a0a0' : '#646660',
+                    color: colors.text.secondary,
                     marginBottom: 32,
                     textAlign: 'center',
                     lineHeight: 20
@@ -80,7 +80,7 @@ export function AppLockScreenView({ screen }: { screen: 'cover' | 'lock' }): Rea
                     onPress={askToUnlockApp}
                     accessibilityRole="button"
                 >
-                    <Text style={{ color: '#ffffff', fontSize: 16, fontWeight: 'bold' }}>
+                    <Text style={{ color: colors.text.onBrand, fontSize: 16, fontWeight: 'bold' }}>
                         {t('Unlock App')}
                     </Text>
                 </Pressable>

@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { BRAND_SETS, brandColours, brandGrounds, brandScheme } from '@beanpool/core';
+import { BRAND_SETS, brandColours, brandGreys, brandGrounds, brandScheme, rgbaOf, type BrandSet } from '@beanpool/core';
 import { COLOUR_SETS, darkColors, doodleGround, lightColors } from '../../constants/colors';
 import { drawnColours } from '../drawn-colours';
 import { onboardingColors } from '../onboarding-colors';
@@ -11,12 +11,57 @@ import { onboardingColors } from '../onboarding-colors';
  * builds one tree per colour set of the library, and Classic does not move.
  *
  * fixtures/phone-colours-main-5ab8b7dc.json was written from main 5ab8b7dc's lightColors and darkColors before any edit
- * (the branch's first commit). Light and Classic dark must deep-equal it, key order too.
+ * (the branch's first commit). Light and Classic dark must deep-equal it, key order too, but for the leaves CHANGED names:
+ * slice S5 of DESIGN-looks-colour-roles (Marty, 27 Dec 2026) moved the trust levels and the link blue onto the library and
+ * added the tokens the screens' typed colour switches now read.
  */
 const MAIN = JSON.parse(readFileSync(join(__dirname, 'fixtures', 'phone-colours-main-5ab8b7dc.json'), 'utf8')) as {
     lightColors: unknown;
     darkColors: unknown;
 };
+
+/**
+ * Where Light and Classic dark have left main, each with the library value it reads in that set. Anything not named here is
+ * still main's. A new key sits last in its group, so main's key order holds.
+ */
+const level = (s: BrandSet, name: 'resident' | 'steward' | 'elder') => {
+    const chip = brandColours(s).tier[name];
+    return { fg: chip.ink, bg: chip.tint, border: chip.border };
+};
+const CHANGED: Record<string, (s: BrandSet) => unknown> = {
+    'text.link': (s) => brandColours(s).ink.info,
+    'feedback.info.fg': (s) => brandColours(s).ink.info,
+    'trust.newcomer': (s) => ({ fg: brandColours(s).chip.quiet.ink, bg: brandColours(s).chip.quiet.tint, border: brandColours(s).chip.quiet.tint }),
+    'trust.resident': (s) => level(s, 'resident'),
+    'trust.steward': (s) => level(s, 'steward'),
+    'trust.elder': (s) => level(s, 'elder'),
+    'border.field': (s) => brandGreys(s).edge.field,
+    'surface.bar': (s) => rgbaOf(brandGrounds(s).phone.card, 0.95),
+    eventNote: (s) => ({ border: s === 'light' ? rgbaOf(brandColours(s).event.fill, 0.2) : brandColours(s).event.fill }),
+    pollCard: (s) => ({
+        ink: brandColours(s).ink.event,
+        tint: brandColours(s).tile.event.tint,
+        chosenTint: rgbaOf(brandColours(s).event.fill, s === 'light' ? 0.15 : 0.45),
+        border: s === 'light' ? brandColours(s).tile.event.tint : brandColours(s).event.fill,
+    }),
+    'action.neutral': (s) => brandColours(s).neutral.fill,
+    // No library role: the welcome screen's two greys, moved here as they were.
+    'action.disabled': (s) => (s === 'light' ? '#cbd5e1' : '#404040'),
+};
+/** The light tree alone has `trust.parent`, drawn as a resident. */
+const CHANGED_LIGHT: Record<string, (s: BrandSet) => unknown> = { ...CHANGED, 'trust.parent': (s) => level(s, 'resident') };
+
+/** Main's tree with the changed leaves written over it. */
+function asChanged(main: unknown, set: BrandSet, changed: Record<string, (s: BrandSet) => unknown>): unknown {
+    const out = structuredClone(main) as Record<string, unknown>;
+    for (const [path, value] of Object.entries(changed)) {
+        const keys = path.split('.');
+        const last = keys.pop()!;
+        const group = keys.reduce((n, k) => n[k] as Record<string, unknown>, out);
+        group[last] = value(set);
+    }
+    return out;
+}
 
 /** Every leaf path where two trees differ (both are plain objects of strings). */
 function diffPaths(a: unknown, b: unknown, at = ''): string[] {
@@ -27,7 +72,8 @@ function diffPaths(a: unknown, b: unknown, at = ''): string[] {
 
 /**
  * Where the phone's Dark (`night`) tree differs from Classic dark, and the library role each one reads. A set changes only
- * what the library gives it (the 17 themed leaves of brand-colours.ts, the phone's card among the grounds); nothing local
+ * what the library gives it (the 19 themed leaves of brand-colours.ts, the phone's card among the grounds and the field
+ * edge among the greys); nothing local
  * to colors.ts. A new path here is a role that started following the set, and is listed with the library leaf it reads.
  */
 const NIGHT_PATHS: Record<string, (set: 'dark' | 'night') => string> = {
@@ -43,6 +89,11 @@ const NIGHT_PATHS: Record<string, (set: 'dark' | 'night') => string> = {
     'tile.general.ink': (s) => brandColours(s).tile.general.ink,
     'card.sage.tint': (s) => brandColours(s).card.sage.tint,
     'card.sage.ink': (s) => brandColours(s).card.sage.ink,
+    'border.field': (s) => brandGreys(s).edge.field,
+    'surface.bar': (s) => rgbaOf(brandGrounds(s).phone.card, 0.95),
+    'trust.newcomer.fg': (s) => brandColours(s).chip.quiet.ink,
+    'trust.newcomer.bg': (s) => brandColours(s).chip.quiet.tint,
+    'trust.newcomer.border': (s) => brandColours(s).chip.quiet.tint,
     'chat.quoteTextMe': (s) => brandColours(s).bubble.ink,
     'chat.messageMeBg': (s) => brandColours(s).bubble.tint,
     'chat.messageTextMe': (s) => brandColours(s).bubble.ink,
@@ -51,11 +102,21 @@ const NIGHT_PATHS: Record<string, (set: 'dark' | 'night') => string> = {
 const get = (tree: unknown, path: string) => path.split('.').reduce<unknown>((n, k) => (n as Record<string, unknown>)?.[k], tree);
 
 describe("the phone's colour sets: one tree per set of the library, Classic unchanged", () => {
-    it('lightColors and darkColors deep-equal main, key order too', () => {
-        expect(lightColors).toEqual(MAIN.lightColors);
-        expect(darkColors).toEqual(MAIN.darkColors);
-        expect(JSON.stringify(lightColors)).toBe(JSON.stringify(MAIN.lightColors));
-        expect(JSON.stringify(darkColors)).toBe(JSON.stringify(MAIN.darkColors));
+    it('lightColors and darkColors deep-equal main but for the leaves CHANGED names, key order too', () => {
+        const light = asChanged(MAIN.lightColors, 'light', CHANGED_LIGHT);
+        const dark = asChanged(MAIN.darkColors, 'dark', CHANGED);
+        expect(lightColors).toEqual(light);
+        expect(darkColors).toEqual(dark);
+        expect(JSON.stringify(lightColors)).toBe(JSON.stringify(light));
+        expect(JSON.stringify(darkColors)).toBe(JSON.stringify(dark));
+        // The one link blue of both apps, and the trust gold: what a member sees change.
+        expect([lightColors.text.link, darkColors.text.link]).toEqual(['#1d4ed8', '#93c5fd']);
+        expect([lightColors.trust.resident.fg, lightColors.trust.newcomer.bg]).toEqual(['#92400e', '#eef1ee']);
+        // The four word greys are the library's and are still main's.
+        for (const set of BRAND_SETS) {
+            const { heading, body, secondary, muted } = COLOUR_SETS[set].text;
+            expect({ heading, body, secondary, muted }, set).toEqual(brandGreys(set).text.phone);
+        }
     });
 
     it('has a tree for every set of the library, light and Classic being lightColors and darkColors themselves', () => {

@@ -75,7 +75,7 @@ function makeStyles(colors: AppColors, dark: boolean) {
             minHeight: 48, justifyContent: 'center', paddingHorizontal: 14, paddingVertical: 8, marginRight: 8, marginBottom: 8,
             backgroundColor: colors.surface.app, borderRadius: 999, borderWidth: 1, borderColor: colors.border.default,
         },
-        chipSelected: { borderColor: dark ? palette.blue400 : palette.blue600 },
+        chipSelected: { borderColor: colors.text.link },
         chipText: { color: colors.text.body, fontSize: 15, fontWeight: '600' },
         chipTextSelected: { color: colors.text.heading, fontWeight: '700' },
     });

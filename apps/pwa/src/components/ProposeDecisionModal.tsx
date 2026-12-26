@@ -5,7 +5,7 @@ import {
     type DecisionEffect,
 } from '../lib/api';
 import { type BeanPoolIdentity } from '../lib/identity';
-import { removalVoteNote, keeperWords, amountRefusalWords, isAmbiguousAmount, parseHundredths, t, word, type WordKey } from '@beanpool/core';
+import { keeperWords, amountRefusalWords, isAmbiguousAmount, parseHundredths, removalVoteNote, t, word, type WordKey } from '@beanpool/core';
 import { Sentence } from './Sentence';
 
 interface Props {

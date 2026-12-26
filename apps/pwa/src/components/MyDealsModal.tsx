@@ -645,8 +645,8 @@ export function MyDealsModal({
                                                             </span>
                                                         </div>
                                                         <div className="flex items-center shrink-0 whitespace-nowrap ml-auto">
-                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
-                                                                {isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
+                                                            <span className={`font-black text-sm whitespace-nowrap shrink-0 ${movedNothing(item.status) ? 'text-nature-500 dark:text-nature-400' : isBuyer ? 'text-bp-ink-danger' : 'text-emerald-500 dark:text-emerald-400'}`}>
+                                                                {movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{beans(item.amount_c)}
                                                             </span>
                                                             <img src="/assets/bean.png" className="w-3.5 h-3.5 ml-1 shrink-0" alt={t('Beans')} />
                                                         </div>

@@ -7,7 +7,8 @@
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
-import { App, navTabWeight } from './App';
+import { App, NAV_LABEL_FONT_SIZE, NAV_LABEL_MIN_SCALE, navTabWeight } from './App';
+import { contrastRatio } from '@beanpool/core';
 import { backToEnglish, bracketed, showIn, xx } from './words-xx.test-support';
 import { AS_WRITTEN, bypassing } from './words-w3.test-support';
 
@@ -93,5 +94,45 @@ describe('the app shell in the pseudo-locale: every word on it came through t() 
         expect(within(nav).getByText(xx('Market'))).toBeInTheDocument();
         expect(screen.getByTestId('header-title')).toHaveTextContent(xx('Home'));
         await act(async () => { backToEnglish(); });
+    });
+});
+
+describe('the bottom bar\'s names (DESIGN-looks-colour-roles §5.2)', () => {
+    // Only these two spies: restoreAllMocks would also take back matchMedia and the node's stubbed answers above.
+    const spies: Array<{ mockRestore(): void }> = [];
+    afterEach(() => { vi.unstubAllGlobals(); spies.splice(0).forEach((spy) => spy.mockRestore()); });
+
+    it('are sized by the screen and not by the text setting: 11px at 320, up to 13, shrinking 15% at most', () => {
+        expect(NAV_LABEL_FONT_SIZE).toBe('clamp(11px, 3.4vw, 13px)');
+        expect(NAV_LABEL_MIN_SCALE).toBe(0.85);
+    });
+
+    it('on a tab you are not on read at 4.5:1 or more in every look, even over a white banner', async () => {
+        const nav = await openApp();
+        const chip = within(nav).getByText('Market').parentElement!;
+        expect(chip.style.color).toBe('rgb(254, 254, 254)');
+        expect(chip.style.background).toBe('rgba(0, 0, 0, 0.45)');
+        expect(nav.querySelector('.bg-black\\/30')).not.toBeNull();
+        // The banner is a photo in every look; white is the worst it can be. Black at 30%, then the chip's black at 45%.
+        const under = Math.round(255 * 0.7 * 0.55).toString(16).padStart(2, '0');
+        expect(contrastRatio('#fefefe', `#${under}${under}${under}`)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it('a name too long for its share even at the smallest widens its own tab, and is never drawn smaller than that', async () => {
+        vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
+        // Each name's share is 40px, or what its tab was widened to; "Commons" needs 60px, the others 40.
+        const share = (el: Element) => parseFloat(el.closest('button')!.style.minWidth) || 40;
+        spies.push(vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) {
+            return this.closest('button') ? share(this) : 0;
+        }));
+        spies.push(vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(function (this: HTMLElement) {
+            return this.textContent === 'Commons' ? 60 : 40;
+        }));
+        const nav = await openApp();
+        const label = within(nav).getByText('Commons');
+        expect(label.closest('button')!.style.minWidth).toBe('51px');
+        expect(label.style.getPropertyValue('--nav-label-scale')).toBe('0.85');
+        expect(within(nav).getByText('Market').closest('button')!.style.minWidth).toBe('0px');
+        expect(within(nav).getByText('Market').style.getPropertyValue('--nav-label-scale')).toBe('');
     });
 });

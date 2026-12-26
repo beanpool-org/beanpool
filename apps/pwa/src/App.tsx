@@ -103,27 +103,47 @@ const WIDER_THAN_ITS_LENGTH: Record<string, number> = { Home: 5 };
 export function navTabWeight(label: string): number {
     return WIDER_THAN_ITS_LENGTH[label] ?? Math.max(4, label.length);
 }
-// Measured in headless Chrome at 320px: "Commons" in extrabold needs ~4.9px of row per px of
-// font and gets ~54px, so 3.3vw (10.6px there) keeps it whole; 0.6rem caps it on wider screens.
-export const NAV_LABEL_FONT_SIZE = 'min(0.6rem, 3.3vw)';
+// A tab's name is sized by the screen, never by the text setting (px and vw, no rem), as the phone's tab bar is
+// (apps/native/utils/tab-label.ts; DESIGN-looks-colour-roles §5.2): 11px at 320px, up to 13px on wider screens. Measured
+// in headless Chrome at 320px: "Commons" in extrabold needs ~4.9px of row per px of font and gets ~54px.
+export const NAV_LABEL_FONT_SIZE = 'clamp(11px, 3.4vw, 13px)';
 
-/** The smallest a tab's name is drawn to fit its share of the row (see useFitNavLabels). */
-export const NAV_LABEL_MIN_SCALE = 0.8;
+/** The smallest a tab's name is drawn to fit its share of the row: 15 % off at most (see useFitNavLabels). */
+export const NAV_LABEL_MIN_SCALE = 0.85;
 
 /**
  * A tab's name that doesn't fit its share of the row is drawn smaller until it does, down to NAV_LABEL_MIN_SCALE, as
  * the phone's tab strip shrinks a word to fit (adjustsFontSizeToFit); a name that fits is never touched, so English
- * reads as it always did. Measured at 320 px with 1.3x text and the phone's tab words (e2e/words-w3-screens-check.mjs):
- * es "Mapa" and "Comunes", pt "Mapa", fr "Communs" and two of ml's were cut by 2 to 6 px. Fitted again whenever the
- * row or a name changes size, and on a language change. Returns the ref for the row (a callback: it mounts after loading).
+ * reads as it always did. A name too long even then widens its own tab to hold it at that size, out of the others' room
+ * (pt "Comuns" and ml "ആളുകൾ" at 320px), so no word is cut. Fitted again whenever the row or a name changes size, and on
+ * a language change. Returns the ref for the row (a callback: it mounts after loading).
  */
 function useFitNavLabels(lang: string): (nav: HTMLElement | null) => void {
     const [nav, setNav] = useState<HTMLElement | null>(null);
     useLayoutEffect(() => {
         if (!nav || typeof ResizeObserver === 'undefined') return;
         const fit = () => {
-            for (const label of nav.querySelectorAll<HTMLElement>('[data-nav-label]')) {
+            const labels = [...nav.querySelectorAll<HTMLElement>('[data-nav-label]')];
+            for (const label of labels) {
                 label.style.removeProperty('--nav-label-scale');
+                const button = label.closest('button');
+                if (button) button.style.minWidth = '0px';
+            }
+            // First the widest words take the room they need at the smallest size (the button adds its own edge). That
+            // comes out of the others' room, which can put another word over, so look again (a tab is widened once)…
+            for (let pass = 0; pass < labels.length; pass++) {
+                const wider = labels.flatMap((label) => {
+                    const button = label.closest('button');
+                    const need = label.scrollWidth;
+                    const room = label.clientWidth;
+                    if (!button || button.style.minWidth !== '0px' || room <= 0 || need * NAV_LABEL_MIN_SCALE <= room) return [];
+                    return [{ button, width: Math.ceil(need * NAV_LABEL_MIN_SCALE) + button.clientWidth - room }];
+                });
+                if (wider.length === 0) break;
+                for (const { button, width } of wider) button.style.minWidth = `${width}px`;
+            }
+            // …then each name is drawn to fit the share it ended with.
+            for (const label of labels) {
                 const need = label.scrollWidth;
                 const room = label.clientWidth;
                 if (room > 0 && need > room + 0.5) label.style.setProperty('--nav-label-scale', String(Math.max(NAV_LABEL_MIN_SCALE, room / need)));
@@ -2096,9 +2116,8 @@ export function App() {
                                         </span>
                                     )}
                                 </span>
-                                {/* 0.6rem alone scales with the user's text size and cut "Market"/"Commons"
-                                    to "Mar…"/"Co…" on a 320px phone at 1.3x. The vw cap keeps whole labels
-                                    there; wider screens still get the full 0.6rem. */}
+                                {/* Sized by the screen (NAV_LABEL_FONT_SIZE): a text-scaled rem cut "Market" and
+                                    "Commons" on a 320px phone at 1.3x. White on the dark chip, full strength on every tab. */}
                                 <span data-nav-label className={`${isActive ? 'text-rainbow text-dark-aura font-extrabold' : 'text-dark-aura font-semibold'} truncate max-w-full text-center`} style={{ fontSize: `calc(${NAV_LABEL_FONT_SIZE} * var(--nav-label-scale, 1))`, lineHeight: 1.1 }}>
                                     {t(tab.label)}
                                 </span>

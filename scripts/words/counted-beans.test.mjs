@@ -37,6 +37,15 @@ const MOVED = [
     // drafted in all 24 phone catalogs (components/repayment-lines.ts writes it).
     ['apps/native/app/names-list.tsx', '{amount} Bean', '{amount} Beans'],
     ['apps/native/components/InviteNamesBoxes.tsx', '{amount} Bean', '{amount} Beans'],
+    // The 1.5% fee line: a price of 1.01 leaves exactly one Bean (New Post and Edit Post, both apps).
+    ['apps/native/app/new-listing.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
+    ['apps/native/app/new-listing.tsx', '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.'],
+    ['apps/native/app/post/[id].tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
+    ['apps/native/app/post/[id].tsx', '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.'],
+    ['apps/pwa/src/pages/MapPage.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
+    ['apps/pwa/src/pages/MapPage.tsx', '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.'],
+    ['apps/pwa/src/pages/MarketplacePage.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
+    ['apps/pwa/src/pages/MarketplacePage.tsx', '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.'],
 ];
 
 /** [file, key]: one-form counted Beans on main before this slice, for the next words slice. Only shrinks. */
@@ -44,11 +53,7 @@ const NEXT = [
     ["apps/native/app/(tabs)/ledger.tsx", "Nothing goes to the Commons while you hold {free} Beans or less."],
     ["apps/native/app/names-list.tsx", "Made @{callsign} a voucher with a budget of {amount} Beans."],
     ["apps/native/app/names-list.tsx", "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log."],
-    ["apps/native/app/new-listing.tsx", "1.5% fee: Fulfiller receives {amount} Beans."],
-    ["apps/native/app/new-listing.tsx", "1.5% fee: You will receive {amount} Beans."],
     ["apps/native/app/post/[id].tsx", "✅ You took this up on {date} · {n} Beans held in trust"],
-    ["apps/native/app/post/[id].tsx", "1.5% fee: Helper receives {amount} Beans."],
-    ["apps/native/app/post/[id].tsx", "1.5% fee: You will receive {amount} Beans."],
     ["apps/native/app/public-profile.tsx", "Raised vouch for @{name} to {total} Beans."],
     ["apps/native/app/public-profile.tsx", "Vouched {amount} Beans for @{name}."],
     ["apps/native/app/public-profile.tsx", "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans."],
@@ -69,11 +74,7 @@ const NEXT = [
     ["apps/pwa/src/lib/credit-sight.ts", "Raised vouch for @{name} to {total} Beans."],
     ["apps/pwa/src/lib/credit-sight.ts", "Vouched {amount} Beans for @{name}."],
     ["apps/pwa/src/pages/LedgerPage.tsx", "Nothing goes to the Commons while you hold {free} Beans or less."],
-    ["apps/pwa/src/pages/MapPage.tsx", "1.5% fee: Fulfiller receives {amount} Beans."],
-    ["apps/pwa/src/pages/MapPage.tsx", "1.5% fee: You will receive {amount} Beans."],
     ["apps/pwa/src/pages/MarketplacePage.tsx", "✅ You took this up on {date} · {n} Beans held in trust"],
-    ["apps/pwa/src/pages/MarketplacePage.tsx", "1.5% fee: Helper receives {amount} Beans."],
-    ["apps/pwa/src/pages/MarketplacePage.tsx", "1.5% fee: You will receive {amount} Beans."],
     ["apps/pwa/src/pages/PublicProfilePage.tsx", "Raised vouch for @{name} to {total} Beans."],
     ["apps/pwa/src/pages/PublicProfilePage.tsx", "Vouched {amount} Beans for @{name}."],
     ["apps/pwa/src/pages/PublicProfilePage.tsx", "You already vouched {prior} Beans for @{name}. You can raise it up to {max} Beans."],

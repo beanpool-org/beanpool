@@ -57,6 +57,7 @@ import {
 import { makeChatStyles } from './chat/styles';
 import { ChatMessageList, scrollChatToBottom } from './chat/ChatMessageList';
 import { ChatMessageRow } from './chat/ChatMessageRow';
+import { useMessageMenu } from './chat/useMessageMenu';
 import { ChatComposer, type ChatComposerHandle } from './chat/ChatComposer';
 import { ChatMenuSheet, type ChatMenuItem } from './chat/ChatBanners';
 import { ReportMessageSheet } from './ReportMessageSheet';
@@ -96,7 +97,7 @@ export function EventChatView({ eventId, inPlace }: Props) {
     const [view, setView] = useState<any | null>(null);
     const [error, setError] = useState<string | null>(null);
     const [sending, setSending] = useState(false);
-    const [activeMessageActionsId, setActiveMessageActionsId] = useState<string | null>(null);
+    const messageMenu = useMessageMenu();
     const listRef = useRef<FlatList>(null);
     const composerRef = useRef<ChatComposerHandle>(null);
     const atBottomRef = useRef(true);
@@ -201,7 +202,6 @@ export function EventChatView({ eventId, inPlace }: Props) {
     };
 
     const remove = (item: ChatMessage) => {
-        setActiveMessageActionsId(null);
         const author = item.authorName || (item.senderId || '').slice(0, 8);
         Alert.alert(t('Remove this message?'), t('It will read "removed by the host" to everyone in the chat.'), [
             { text: t('Keep it'), style: 'cancel' },
@@ -343,17 +343,17 @@ export function EventChatView({ eventId, inPlace }: Props) {
                 isMe={isMe}
                 styles={chat}
                 actions={actions}
-                showActions={activeMessageActionsId === item.id}
-                showEmojiPicker={false}
-                pickerPosition="top"
+                menuOpen={messageMenu.openId === item.id}
+                onCloseMenu={messageMenu.close}
+                bottomInset={insets.bottom}
+                menuAuthor={item.authorName || (item.senderId || '').slice(0, 8)}
                 onPressBubble={() => {
                     if (linkPressedRef.current) { linkPressedRef.current = false; return; }
-                    // Only a host has anything to do with a message here: no empty bar for anybody else.
+                    // Nothing on offer (a tombstone): no empty sheet.
                     if (!hasAnyAction(actions)) return;
-                    setActiveMessageActionsId(activeMessageActionsId === item.id ? null : item.id);
+                    void messageMenu.open(item.id);
                 }}
                 onReply={() => { }}
-                onToggleEmojiPicker={() => { }}
                 onEdit={() => { }}
                 onDelete={() => { }}
                 onRemove={() => remove(item)}
@@ -390,9 +390,8 @@ export function EventChatView({ eventId, inPlace }: Props) {
                 items={listItems}
                 styles={chat}
                 renderMessage={renderMessage}
-                activeId={activeMessageActionsId}
+                keepPlaceRef={messageMenu.keepPlaceRef}
                 onAtBottomChange={atBottom => { atBottomRef.current = atBottom; }}
-                onCloseMenu={() => setActiveMessageActionsId(null)}
                 ListEmptyComponent={
                     <Text style={chat.empty}>
                         {view.readOnly ? t('Nothing was said here.') : t('No messages yet. Say hello.')}
@@ -430,13 +429,13 @@ export function EventChatView({ eventId, inPlace }: Props) {
     );
 }
 
-const makeStyles = ({ colors, theme }: ThemeContextType) =>
+const makeStyles = ({ colors }: ThemeContextType) =>
     StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
         noteBox: {
             marginHorizontal: 12, marginTop: 10, padding: 12, borderRadius: 12, borderWidth: 1,
-            backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.15)' : '#f5f3ff',
-            borderColor: theme === 'dark' ? '#6d28d9' : '#ddd6fe',
+            backgroundColor: colors.tile.event.tint,
+            borderColor: colors.eventNote.border,
         },
         noteLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 0.5, color: colors.event.ink, marginBottom: 4 }, // EVENT_ACCENT was 2.6:1 on the dark tint
         noteText: { fontSize: 15, color: colors.text.body, lineHeight: 21 },

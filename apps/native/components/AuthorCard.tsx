@@ -112,12 +112,12 @@ export function AuthorCard({ label, pubkey, callsign, avatarUrl, rating, onPress
     );
 }
 
-const makeStyles = ({ colors, theme }: ThemeContextType) => StyleSheet.create({
+const makeStyles = ({ colors }: ThemeContextType) => StyleSheet.create({
     // Both pages pad their column 16 a side (DESIGN-detail-pages-fable.md §2.1): the box sits in it, 16 above the next part.
     card: { marginBottom: 16 },
     label: { marginBottom: 8 },
     row: { flexDirection: 'row', alignItems: 'center' },
-    avatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: theme === 'dark' ? 'rgba(217,119,87,0.2)' : 'rgba(217,119,87,0.1)', justifyContent: 'center', alignItems: 'center' },
+    avatar: { width: 48, height: 48, borderRadius: 24, backgroundColor: colors.card.clay.tint, justifyContent: 'center', alignItems: 'center' },
     // Shrinks so a long name wraps beside the face at 320 dp and 1.3× text, never past the card.
     info: { marginLeft: 12, flexShrink: 1 },
     name: { color: colors.text.body, fontSize: 16, fontWeight: '700' },

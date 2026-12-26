@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest';
 import {
-    beansAmount, beansHeld, wageNoteWords, payOutSplit, payOutFeeWords, checkPayOutAmount, scopedEffectsFor, scopedEffectLabel, rollChoices,
+    beansFigure, beansHeld, wageNoteWords, payOutSplit, payOutFeeWords, checkPayOutAmount, scopedEffectsFor, scopedEffectLabel, rollChoices,
     scopedEffectWords, scopedTallyWords, scopedOutcomeWords, scopedClosesWords, type RollPerson,
 } from '../scoped-decision';
 import { setLanguage } from '../words';
@@ -29,8 +29,8 @@ describe("an enterprise's keepers' vote, as the apps show it", () => {
         expect(payOutSplit(100)).toEqual({ receives: 99, fee: 1 });
         expect(payOutFeeWords(4000, 'Ali')).toBe('Ali receives 39.40 Beans. The 1.5% trade fee (0.60 Beans) goes to the Commons.');
         expect(payOutFeeWords(4000, 'Ali')).not.toMatch(/Ʀ/);
-        expect(beansAmount(1250)).toBe('12.50');
-        expect(beansAmount(300)).toBe('3');
+        expect(beansFigure(1250)).toBe('12.50');
+        expect(beansFigure(300)).toBe('3');
     });
 
     it('the amount: above 0, cents at most, no more than the enterprise holds', () => {

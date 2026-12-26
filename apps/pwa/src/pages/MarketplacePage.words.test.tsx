@@ -279,7 +279,7 @@ describe('the Market in the pseudo-locale', () => {
         await settle();
         fireEvent.click(screen.getByText(xx('📦 Ask to borrow')));
         await screen.findByText(xx('Ask to borrow this?'));
-        expect(document.body.textContent).toContain(xx('Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).').split('{total}')[0]);
+        expect(document.body.textContent).toContain(xx('Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.').split('{n}')[0]);
         allThroughT(10);
         fireEvent.click(screen.getByText(xx('Confirm')));
         await waitFor(() => expect(ask).toHaveBeenCalledWith('offer-lend-fee', ME, undefined));
@@ -558,11 +558,11 @@ describe('the Market in English', () => {
         expect(screen.getByText('/Hr')).toBeInTheDocument();
         expect(screen.getByText('≈ 0.5 hrs')).toBeInTheDocument();
         expect(screen.getByText('4.5 (2)')).toBeInTheDocument();
-        expect(screen.getByAltText('B')).toBeInTheDocument();
+        expect(screen.getByAltText('Beans')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'View enlarged photo 1 of 1: Bicycle Repair' })).toBeInTheDocument();
         fireEvent.click(screen.getByText('🤝 Accept Offer'));
-        const commit = await screen.findByText(/^By proceeding, you commit/);
-        expect(commit.textContent).toBe('By proceeding, you commit 20 B (1 hr) to a Trust Wallet. When finalized, the provider will receive 19.70 B (net of 1.5% transaction fee (100% community owned) to fund the Commons Pool).');
+        const commit = await screen.findByText(/^You pay/);
+        expect(commit.textContent).toBe('You pay 20 Beans. They are held in trust until you say the job is done. Then David gets 19.70 Beans. The 1.5% market fee goes to the Commons.');
         expect(screen.getByText('ESTIMATED HOURS')).toBeInTheDocument();
         fireEvent.click(screen.getByText('🚩 Report'));
         expect(screen.getByText('Child safety', { selector: 'span' }).closest('p')!.textContent).toBe('Child safety: A child at risk, or sexual content involving a minor.');

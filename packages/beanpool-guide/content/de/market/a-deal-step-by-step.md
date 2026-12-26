@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Deal Schritt für Schritt
 summary: Von der Anfrage bis zur Zahlung, für Angebote und Gesuche, und wie man eine Bewertung abgibt.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## Das Prinzip
@@ -42,7 +42,7 @@ Eine Dauervereinbarung verwahrt nichts, daher gilt nichts davon für sie: Sie ha
 Ihr beide seht eine Schaltfläche **Nachricht** zum Reden sowie **Treuhand-Halten abbrechen**, um den Deal abzusagen. In der Web-App heißt die Schaltfläche zum Absagen **Einbehalt aufheben**.
 
 - Erledigt die Arbeit oder übergebt den Gegenstand.
-- Die zahlende Person tippt auf **Bohnen freigeben** und zur Bestätigung erneut auf **Bohnen freigeben**. Bei stundenbasierter Arbeit trägt sie zuerst die tatsächlich geleisteten Stunden ein. Waren es weniger, geht der Rest an sie zurück. Waren es mehr, wird der Mehrbetrag von ihr eingezogen. Jede Stunde wird zu dem Satz bezahlt, zu dem der Deal vereinbart wurde. Vor der Bestätigung sagt die App, wie viele Bohnen an wen gehen, etwa **Übertrage 100 B an Kofi**.
+- Die zahlende Person tippt auf **Bohnen freigeben** und zur Bestätigung erneut auf **Bohnen freigeben**. Bei stundenbasierter Arbeit trägt sie zuerst die tatsächlich geleisteten Stunden ein. Waren es weniger, geht der Rest an sie zurück. Waren es mehr, wird der Mehrbetrag von ihr eingezogen. Jede Stunde wird zu dem Satz bezahlt, zu dem der Deal vereinbart wurde. Vor der Bestätigung sagt die App, wie viele Bohnen an wen gehen, etwa **Übertrage 100 Bohnen an Kofi**.
 - Der Verkäufer wird sofort bezahlt, abzüglich der Marktgebühr von 1,5 %, die an das Gemeingut deiner Community geht.
 
 Nur die zahlende Person kann die Bohnen freigeben. Es gibt keine zeitliche Begrenzung: Bohnen bleiben verwahrt, bis sie freigegeben werden oder der Deal abgebrochen wird. Nach einer Woche und danach jede weitere Woche erhält die zahlende Person eine Erinnerung.

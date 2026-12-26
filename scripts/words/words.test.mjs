@@ -23,6 +23,7 @@ import './b18-extraction.test.mjs';
 import './button-words.test.mjs';
 import './core-copies.test.mjs';
 import './kind-words.test.mjs';
+import './no-letter-b.test.mjs';
 
 const pkgOf = (file, text, extra = {}) => {
     const { calls, found, problems } = extractFromSource(file, text);
@@ -421,7 +422,7 @@ test('the repository is at or under the refusals baseline, and every member rout
     // The sweep marked the refusals T7 named (RESULT-audit-words.md, Appendix D's server sample): none is bare now.
     const bare = new Set(extracted.flatMap((p) => p.refusals.map((r) => r.text)));
     for (const s of ['Invalid cryptographic signature', 'Unsupported avatar MIME type', 'The Commons has already covered this escrow once',
-        'You can only spend your own beans', 'You cannot suspend yourself', 'Already waiting on this code in another tab.', 'Nothing waits for you by that id.']) {
+        'You can only spend your own Beans', 'You cannot suspend yourself', 'Already waiting on this code in another tab.', 'Nothing waits for you by that id.']) {
         assert.ok(!bare.has(s), `"${s}" is a words key`);
     }
 });

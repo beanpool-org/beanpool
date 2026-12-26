@@ -75,7 +75,7 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         await settle();
         return taken;
     };
-    const amount = () => screen.queryByPlaceholderText('Amount (B)') as HTMLInputElement | null;
+    const amount = () => screen.queryByPlaceholderText('Amount in Beans') as HTMLInputElement | null;
     const formOpen = () => screen.queryByRole('button', { name: '✕ Cancel' }) !== null;
 
     it('opens the Beans form on the enterprise, named and with its logo as the node reads it, never its key', async () => {
@@ -167,7 +167,7 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); });
         // Red if a send to an enterprise may reach into the credit line (floor −200 here): only the 120 held may go.
         expect(sendTransfer).not.toHaveBeenCalled();
-        expect(screen.getByText('You can only send beans you hold — your balance is 120B.')).toBeInTheDocument();
+        expect(screen.getByText('You can only send Beans you hold — your balance is 120 Beans.')).toBeInTheDocument();
     });
 
     const NONE: Array<[string, unknown]> = [

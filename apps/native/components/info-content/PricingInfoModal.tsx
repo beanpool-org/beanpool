@@ -216,7 +216,7 @@ export function PricingInfoModal({ isOpen, onClose, initialTab, onOpenFullCatalo
                         <View style={{ marginBottom: 12 }}>
                             <Text style={{ color: colors.text.heading, fontWeight: 'bold', fontSize: 14, marginBottom: 4 }}>{t('Circulation Fee Gap')}</Text>
                             <Text style={{ color: colors.text.body, fontSize: 13, lineHeight: 18 }}>
-                                {t('In active economies, members spend earned credits quickly (staying in the fee-free green zone under 200B). Holding fees alone are insufficient to cover defaults.')}
+                                {t('In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.')}
                             </Text>
                         </View>
 

@@ -383,7 +383,7 @@ describe('the Ledger in preview (a node that previews Beans): Example Valley, an
 
     it("reads no balance, transactions or members, polls nothing and takes up no socket nudge; the reader's own name never shows", async () => {
         render(<LedgerPage identity={identity} isMember={true} preview />);
-        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+85B');
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+85');
         fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
         expect(screen.getByText('A loaf of bread')).toBeInTheDocument();
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
@@ -399,12 +399,12 @@ describe('the Ledger in preview (a node that previews Beans): Example Valley, an
     it("turns live (BeanID's flip): the sample goes at once, and the member's own balance and rows are read and shown", async () => {
         reader.value = { beans: true };
         const { rerender } = render(<LedgerPage identity={identity} isMember={true} preview />);
-        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+85B');
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+85');
         rerender(<LedgerPage identity={identity} isMember={true} />);
         // Before the member's own land: never Example Valley's 85 Beans or name as theirs.
         expect(screen.queryByTestId('ledger-balance')?.textContent ?? '').not.toContain('85');
         expect(screen.queryByText('an example member')).toBeNull();
-        await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+4,321B'));
+        await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+4,321'));
         expect(getBalance).toHaveBeenCalledWith('viewer-pubkey');
         fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
         expect(screen.getByText('My own line')).toBeInTheDocument();
@@ -415,9 +415,9 @@ describe('the Ledger in preview (a node that previews Beans): Example Valley, an
     it("turns to preview while the member's own are on screen: Example Valley's at once, never the member's own under the marker", async () => {
         reader.value = { beans: true };
         const { rerender } = render(<LedgerPage identity={identity} isMember={true} />);
-        await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+4,321B'));
+        await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+4,321'));
         rerender(<LedgerPage identity={identity} isMember={true} preview />);
-        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+85B');
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+85');
         fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
         expect(screen.queryByText('My own line')).toBeNull();
         expect(screen.getByText('A loaf of bread')).toBeInTheDocument();
@@ -460,7 +460,7 @@ describe('the Wallet\'s Community Circulation box', () => {
     const walletWith = async (balance_c: number) => {
         vi.mocked(getBalance).mockResolvedValue({ balance_c, floor_c: 0, commonsBalance_c: 0, callsign: 'Visitor', tier: { name: 'Newcomer' } } as any);
         render(<LedgerPage identity={identity} isMember={true} />);
-        await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent(`+${formatHundredths(balance_c)}B`));
+        await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent(`+${formatHundredths(balance_c)}`));
         fireEvent.click(screen.getByRole('button', { name: /Wallet/ }));
         return screen.getByTestId('ledger-circulation');
     };
@@ -573,7 +573,7 @@ describe('the Ledger before the node has said what Beans are here', () => {
         // App now knows: Beans are a preview.
         rerender(<LedgerPage identity={identity} isMember={true} preview />);
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
-        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+85B');
+        expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+85');
         expect(getBalance).not.toHaveBeenCalled();
         expect(getTransactions).not.toHaveBeenCalled();
     });
@@ -583,7 +583,7 @@ describe('the Ledger before the node has said what Beans are here', () => {
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
         expect(getBalance).not.toHaveBeenCalled();
         await act(async () => { answer({ profile: 'local', features: {} }); });
-        await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+4,321B'));
+        await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+4,321'));
         expect(getBalance).toHaveBeenCalledTimes(1);
         expect(getTransactions).toHaveBeenCalledTimes(1);
         expect(screen.queryByRole('status')?.textContent ?? '').not.toContain('Loading your ledger');
@@ -628,7 +628,7 @@ describe('the Ledger before the node has said what Beans are here', () => {
             await act(async () => {
                 secondAnswer({ profile: 'local', features: {} });
             });
-            await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+4,321B'));
+            await waitFor(() => expect(screen.getByTestId('ledger-balance')).toHaveTextContent('+4,321'));
             expect(getBalance).toHaveBeenCalledTimes(1);
             expect(screen.queryByRole('status')?.textContent ?? '').not.toContain('Loading your ledger');
         } finally {
@@ -659,14 +659,14 @@ describe('Send Beans reads the amount in the member\'s language (#2202)', () => 
         fireEvent.click(await screen.findByRole('button', { name: /Send Beans/ }));
         fireEvent.click(screen.getByRole('button', { name: /Select recipient/ }));
         fireEvent.click(await screen.findByText('Dana'));
-        fireEvent.change(screen.getByPlaceholderText('Amount (B)'), { target: { value: amount } });
+        fireEvent.change(screen.getByPlaceholderText('Amount in Beans'), { target: { value: amount } });
         return screen.queryByText('Recipient receives:')?.parentElement?.textContent ?? null;
     }
     const confirm = async () => { await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Transfer' })); }); };
 
     it('the amount box keeps what was typed: text with a decimal pad, not a number box that empties "12,5"', async () => {
         await typeIn('fr', '12,5');
-        const box = screen.getByPlaceholderText('Amount (B)') as HTMLInputElement;
+        const box = screen.getByPlaceholderText('Amount in Beans') as HTMLInputElement;
         expect(box.type).toBe('text');
         expect(box.inputMode).toBe('decimal');
         expect(box.value).toBe('12,5');

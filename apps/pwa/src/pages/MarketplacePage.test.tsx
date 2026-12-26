@@ -1493,8 +1493,21 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             await open(listing({ title: 'Lawn mower', price_c: 4500 }), []);
             fireEvent.click(await screen.findByRole('button', { name: /Accept Offer/ }));
             expect(await screen.findByText('Accept this Offer?')).toBeInTheDocument();
-            expect(screen.getByText(/By proceeding, you commit 45 B/)).toBeInTheDocument();
+            expect(screen.getByText('You pay 45 Beans. They are held in trust until you say the job is done. Then Damo gets 44.33 Beans. The 1.5% market fee goes to the Commons.')).toBeInTheDocument();
             expect(screen.queryByText(/I can do this|You'd do it for/)).not.toBeInTheDocument();
+        });
+
+        it('a free Offer says it is free and that no Beans move', async () => {
+            await open(listing({ title: 'Spare seedlings', price_c: 0 }), []);
+            fireEvent.click(await screen.findByRole('button', { name: /Accept Offer/ }));
+            expect(await screen.findByText('This one is free. No Beans move.')).toBeInTheDocument();
+            expect(screen.queryByText(/0 Beans|0 B\b|credits/)).not.toBeInTheDocument();
+        });
+
+        it('a loan with a fee says what is held when the lender says yes, "1 Bean" for one', async () => {
+            await open(listing({ title: 'Ladder', price_c: 100, lendable: true }), []);
+            fireEvent.click(await screen.findByRole('button', { name: /Ask to borrow/ }));
+            expect(await screen.findByText('Nothing is held until the lender says yes. Then 1 Bean is held in trust, and once it is back the lender gets 0.99 Beans. The 1.5% market fee goes to the Commons.')).toBeInTheDocument();
         });
 
         it('the helper whose request is waiting reads the fee on the deal: the Beans, the 1.5% and what is theirs net', async () => {
@@ -1659,9 +1672,9 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         const row = await screen.findByTestId('deal-row-tx-d');
         fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
         const line = within(row).getByTestId('release-line-tx-d');
-        expect(line).toHaveTextContent('Transferring 60 B to Helper');
+        expect(line).toHaveTextContent('Transferring 60 Beans to Helper');
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '5' } });
-        expect(line).toHaveTextContent('Transferring 100 B to Helper');
+        expect(line).toHaveTextContent('Transferring 100 Beans to Helper');
         // A time that could mean two numbers says why, as the panel says it, and Release waits for one that can't.
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '1,000' } });
         expect(line).toHaveTextContent('Type the amount without thousands separators, like 1000.5.');
@@ -1676,9 +1689,9 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         fireEvent.click(await screen.findByRole('button', { name: /Release Beans/ }));
         // Opened at the 2 hours the deal was struck for, as each row and the phone open it (it opened at 1: 15 B).
         expect(screen.getByRole('textbox')).toHaveValue('2');
-        expect(await screen.findByText('Transferring 30 B to Damo')).toBeInTheDocument();
+        expect(await screen.findByText('Transferring 30 Beans to Damo')).toBeInTheDocument();
         fireEvent.change(screen.getByRole('textbox'), { target: { value: '3' } });
-        expect(screen.getByText('Transferring 45 B to Damo')).toBeInTheDocument();
+        expect(screen.getByText('Transferring 45 Beans to Damo')).toBeInTheDocument();
     });
 
     it('a door that named a deal over by now: the listing as it is, Accept again, and what became of that deal', async () => {

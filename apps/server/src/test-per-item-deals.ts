@@ -218,7 +218,7 @@ async function main(): Promise<void> {
     conserved('a take-up of 3');
     await settle();
     const told = toldSince(rob, mark1);
-    // Red if the push keeps "accepted … are now in escrow" for a per-item deal.
+    // Red if the push keeps the one-off deal's "accepted …" words for a per-item deal.
     assert(told.some(n => n.body === perItemLines.pushTook('each', 'Dana', 3, 'Solar panels', hc(900)) && n.body === 'Dana took 3 of "Solar panels". 900 Beans are held in trust.'),
         `the seller's push says how many (${JSON.stringify(told)})`);
     const line1 = fundedLine(d1);

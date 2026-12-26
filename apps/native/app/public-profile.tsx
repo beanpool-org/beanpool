@@ -197,7 +197,7 @@ export default function PublicProfileScreen() {
         safetyHeadline: { fontSize: 16, fontWeight: '800', flexShrink: 1 },
         safetyReason: { fontSize: 13, color: colors.text.secondary, lineHeight: 19, marginTop: 1 },
         safetyTips: { marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border.default },
-        safetyTip: { fontSize: 13, color: colors.feedback.danger.fg, fontWeight: '600', lineHeight: 20 },
+        safetyTip: { fontSize: 13, fontWeight: '600', lineHeight: 20 },
 
         trustSignalCard: {
             flexDirection: 'row', alignItems: 'center', gap: 12,
@@ -1243,7 +1243,7 @@ export default function PublicProfileScreen() {
                                         {(trust.risk?.tips || []).length > 0 && (
                                             <View style={styles.safetyTips}>
                                                 {trust.risk.tips.map((tip: string, i: number) => (
-                                                    <Text key={i} style={styles.safetyTip}>⚠️  {tip}</Text>
+                                                    <Text key={i} style={[styles.safetyTip, { color: band.text }]}>⚠️  {tip}</Text>
                                                 ))}
                                             </View>
                                         )}

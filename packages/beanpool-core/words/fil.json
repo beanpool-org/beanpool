@@ -3940,5 +3940,31 @@
     "other": "{n} araw ang natitira"
   },
   "Block {name}": "I-block si {name}",
-  "Unblock {name}": "I-unblock si {name}"
+  "Unblock {name}": "I-unblock si {name}",
+  "Approve and hold in trust": "Aprubahan at hawakan sa tiwala",
+  "Cancel deal": "Kanselahin ang deal",
+  "{n} hour|{n} hours": {
+    "one": "{n} oras",
+    "other": "{n} oras"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} linggo",
+    "other": "{n} linggo"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} buwan",
+    "other": "{n} buwan"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} taon",
+    "other": "{n} taon"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} kilo",
+    "other": "{n} kilo"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} palitan",
+    "other": "{n} palitan"
+  }
 }

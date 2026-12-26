@@ -3940,5 +3940,30 @@
     "other": "restent {n} jours"
   },
   "Block {name}": "Bloquer {name}",
-  "Unblock {name}": "Débloquer {name}"
+  "Unblock {name}": "Débloquer {name}",
+  "Approve and hold in trust": "Approuver et retenir en fiducie",
+  "{n} hour|{n} hours": {
+    "one": "{n} heure",
+    "other": "{n} heures"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} semaine",
+    "other": "{n} semaines"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} mois",
+    "other": "{n} mois"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} an",
+    "other": "{n} ans"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} kilo",
+    "other": "{n} kilos"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} échange",
+    "other": "{n} échanges"
+  }
 }

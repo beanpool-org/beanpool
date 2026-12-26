@@ -4644,5 +4644,47 @@
     "other": "بقي {n} يوم"
   },
   "Block {name}": "حظر {name}",
-  "Unblock {name}": "إلغاء حظر {name}"
+  "Unblock {name}": "إلغاء حظر {name}",
+  "Approve and hold in trust": "الموافقة والحفظ في الأمانة",
+  "Cancel deal": "إلغاء الصفقة",
+  "{n} week|{n} weeks": {
+    "zero": "{n} أسبوع",
+    "one": "{n} أسبوع",
+    "two": "{n} أسبوعين",
+    "few": "{n} أسابيع",
+    "many": "{n} أسبوعًا",
+    "other": "{n} أسبوع"
+  },
+  "{n} month|{n} months": {
+    "zero": "{n} شهر",
+    "one": "{n} شهر",
+    "two": "{n} شهرين",
+    "few": "{n} أشهر",
+    "many": "{n} شهرًا",
+    "other": "{n} شهر"
+  },
+  "{n} year|{n} years": {
+    "zero": "{n} سنة",
+    "one": "سنة واحدة",
+    "two": "سنتان",
+    "few": "{n} سنوات",
+    "many": "{n} سنة",
+    "other": "{n} سنة"
+  },
+  "{n} kilo|{n} kilos": {
+    "zero": "{n} كيلو",
+    "one": "كيلو واحد",
+    "two": "كيلوان",
+    "few": "{n} كيلوات",
+    "many": "{n} كيلو",
+    "other": "{n} كيلو"
+  },
+  "{n} trade|{n} trades": {
+    "zero": "{n} عملية تداول",
+    "one": "عملية تداول واحدة",
+    "two": "عمليتا تداول",
+    "few": "{n} عمليات تداول",
+    "many": "{n} عملية تداول",
+    "other": "{n} عملية تداول"
+  }
 }

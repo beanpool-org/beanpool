@@ -44,10 +44,13 @@ describe('the preview sources', () => {
         expect(ledger).toContain('const txns = heldSample === preview ? heldTxns : NO_TXNS;');
         expect(ledger).toMatch(/const beansMode = useShowcaseModeOnceKnown\('beans'\);/);
         for (const read of ['getBalance', 'getTransactions', 'getEscrowTotal', 'getPledgeHistory']) {
-            // getTransactions also takes the node's miss (walk of 25 Dec, row E) and its rows for the Send's form (review of
-            // #3477, payHold.ownRowsReading()): its answer still lands through latest().
-            expect(ledger, read).toMatch(new RegExp(`${read}\\(identity\\.publicKey(, \\{ onNodeMissed: \\w+(, onNodeRows: payHold\\.ownRowsReading\\(\\))? \\})?\\)\\.then\\(latest\\(`));
+            // getTransactions also takes the node's miss (walk of 25 Dec, row E), its rows for the Send's form (review of #3477,
+            // payHold.ownRowsReading()) and the read a pull waits for; getBalance reads the copy alone, the node being asked
+            // beside it ("phone stale balance", 27 Dec). Their answers still land through latest().
+            expect(ledger, read).toMatch(new RegExp(`${read}\\(identity\\.publicKey(, \\{ copyOnly: true \\}|, \\{ onNodeMissed: \\w+, onNodeRows: payHold\\.ownRowsReading\\(\\), onNodeBehind: [^}]+\\} \\})?\\)\\.then\\(latest\\(`));
         }
+        // The pull in preview is the sample drawn again: no sync is asked for.
+        expect(ledger).toMatch(/const pull = usePullRefresh\(\(\) => Promise\.all\(\[\s*loadData\(\),\s*preview \? undefined : import\(/);
         // The member's own name and picture are the one other reader, and it is the shared hook, never a call of the Ledger's
         // own: asked only once the mode is known and not in preview, so the sample member is never drawn over, or fed by, the
         // reader's own row. In preview the hook reads nothing (its first line returns), and each draw of it is guarded again.

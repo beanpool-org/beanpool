@@ -3940,5 +3940,31 @@
     "other": "noch {n} Tage"
   },
   "Block {name}": "{name} blockieren",
-  "Unblock {name}": "{name} freigeben"
+  "Unblock {name}": "{name} freigeben",
+  "Approve and hold in trust": "Bestätigen und treuhänderisch verwahren",
+  "Cancel deal": "Deal abbrechen",
+  "{n} hour|{n} hours": {
+    "one": "{n} Stunde",
+    "other": "{n} Stunden"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} Woche",
+    "other": "{n} Wochen"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} Monat",
+    "other": "{n} Monate"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} Jahr",
+    "other": "{n} Jahre"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} Kilo",
+    "other": "{n} Kilo"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} Tausch",
+    "other": "{n} Tausche"
+  }
 }

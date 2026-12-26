@@ -3782,5 +3782,9 @@
   },
   "{n} trade|{n} trades": {
     "other": "取引{n}件"
+  },
+  "This one is free. No Beans move.": "これは無料です。豆は動きません。",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
   }
 }

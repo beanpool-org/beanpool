@@ -3960,5 +3960,10 @@
   "{n} trade|{n} trades": {
     "one": "{n} വ്യാപാരം",
     "other": "{n} വ്യാപാരങ്ങൾ"
+  },
+  "This one is free. No Beans move.": "ഇത് സൗജന്യമാണ്. പയർ ഒന്നും കൈമാറുന്നില്ല.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
+    "other": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അവ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
   }
 }

@@ -336,8 +336,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "براؤزر بغیر کسی وارننگ کے سائٹ کا ڈیٹا صاف کر سکتے ہیں — سفاری 7 دن کی غیر فعالیت کے بعد ایسا کرتا ہے۔",
   "But **don't leave it too long** — your browser could clear this data without asking.": "لیکن **زیادہ دیر نہ کریں** — آپ کا براؤزر بغیر پوچھے یہ ڈیٹا صاف کر سکتا ہے۔",
   "By continuing, you agree to our {terms} and {privacy}.": "جاری رکھنے سے، آپ ہماری {terms} اور {privacy} سے اتفاق کرتے ہیں۔",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "آگے بڑھ کر، آپ ٹرسٹ والیٹ میں {total} ({duration}) جمع کراتے ہیں۔ حتمی ہونے پر، فراہم کنندہ کو {net} موصول ہوں گی (کامنز پول کی فنڈنگ کے لیے 1.5% فیس {owned} منہا کر کے)۔",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "آگے بڑھ کر، آپ ٹرسٹ والیٹ میں {total} جمع کراتے ہیں۔ حتمی ہونے پر، فراہم کنندہ کو {net} موصول ہوں گی (کامنز پول کی فنڈنگ کے لیے 1.5% فیس {owned} منہا کر کے)۔",
   "CANCELLED\u0004deal status": "منسوخ",
   "CANCELLED\u0004event": "منسوخ شدہ",
   "COMMUNITY ADMIN": "کمیونٹی ایڈمن",
@@ -1319,7 +1317,6 @@
   "Nothing here yet. Be the first:": "یہاں ابھی کچھ نہیں ہے۔ پہلے بنیں:",
   "Nothing is held until the lender says yes.": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔ پھر فیس ایک عارضی ٹرسٹ والیٹ میں چلی جاتی ہے، اور واپسی پر ادھار دینے والے کو کامنز پول کی فنڈنگ کے لیے 1.5% ٹرانزیکشن فیس {owned} منہا کر کے مل جاتی ہے۔",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔ پھر {total} ٹرسٹ والیٹ میں چلے جاتے ہیں، اور واپسی پر ادھار دینے والے کو {net} (کامنز پول کی فنڈنگ کے لیے 1.5% ٹرانزیکشن فیس {owned} منہا کر کے) موصول ہوتے ہیں۔",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "ابھی کسی طرف سے کچھ واجب الادا نہیں ہے، لہذا یہ اس لنک کے لیے مقرر کردہ حد کے اندر پھلیوں کا نیا ادھار کھولے گا۔",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "ابھی کسی طرف سے کچھ واجب الادا نہیں ہے، لہذا یہ اس لنک کے لیے مقرر کردہ حد کے اندر {n} پھلی تک کا نیا ادھار کھولے گا۔",
@@ -2242,7 +2239,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "یہ دعوت پہلے ہی استعمال ہو چکی ہے — ہر دعوت صرف ایک بار کام کرتی ہے۔ جس نے دعوت دی ہو اس سے نئی مانگیں۔",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "اس دعوت کی میعاد ختم ہو گئی ہے — دعوتیں 30 دن چلتی ہیں۔ جس نے دعوت دی ہو اس سے نئی مانگیں۔",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "یہ دعوت نامہ ایک رکن کی طرف سے بنایا گیا تھا، اور اس کمیونٹی میں اب صرف ایڈمنز ہی لوگوں کو شامل کرتے ہیں۔ کسی ایڈمن سے نیا دعوت نامہ مانگیں۔",
-  "This is a free listing. No credits transferred.": "یہ ایک مفت لسٹنگ ہے۔ کوئی کریڈٹ منتقل نہیں ہوا۔",
   "This is how neighbours will know you. You can change it any time.": "پڑوسی آپ کو اسی نام سے جانیں گے۔ آپ اسے کسی بھی وقت بدل سکتے ہیں۔",
   "This is the **only** way to recover your identity if you lose this device.": "ڈیوائس کھو جانے پر اپنی شناخت واپس پانے کا یہی **واحد** طریقہ ہے۔",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "یہ عالمی کمیونٹی ہے، {name} نہیں۔ پہلے یہاں شامل ہوں، پھر «اپنی کمیونٹی تلاش کریں» میں {name} تلاش کریں۔",
@@ -5208,5 +5204,9 @@
   "Monthly (/mo)": "ماہانہ (/ماہ)",
   "Yearly (/yr)": "سالانہ (/سال)",
   "Per kilo (/kg)": "فی کلو (/کلو)",
-  "Couldn't load more posts.": "مزید پوسٹس لوڈ نہیں ہو سکیں۔"
+  "Couldn't load more posts.": "مزید پوسٹس لوڈ نہیں ہو سکیں۔",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔ پھر {n} پھلی امانت میں محفوظ رہتی ہے، اور چیز واپس آنے پر ادھار دینے والے کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔",
+    "other": "جب تک ادھار دینے والا ہاں نہ کہے کچھ بھی روکا نہیں جاتا۔ پھر {n} پھلیاں امانت میں محفوظ رہتی ہیں، اور چیز واپس آنے پر ادھار دینے والے کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔"
+  }
 }

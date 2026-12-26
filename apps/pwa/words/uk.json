@@ -352,8 +352,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Браузери можуть очищати дані без попередження: Safari робить це через 7 днів неактивності.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Але **не зволікайте надто довго** — браузер може очистити ці дані без запиту.",
   "By continuing, you agree to our {terms} and {privacy}.": "Продовжуючи, ви погоджуєтеся з нашими {terms} та {privacy}.",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Продовжуючи, ви вносите {total} ({duration}) у Довірчий гаманець. Після завершення виконавець отримає {net} (за вирахуванням 1.5% комісії {owned} до Спільного фонду).",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Продовжуючи, ви вносите {total} у Довірчий гаманець. Після завершення виконавець отримає {net} (за вирахуванням 1.5% комісії {owned} до Спільного фонду).",
   "CANCELLED\u0004deal status": "СКАСОВАНО",
   "CANCELLED\u0004event": "СКАСОВАНО",
   "COMMUNITY ADMIN": "АДМІНІСТРАТОР СПІЛЬНОТИ",
@@ -1355,7 +1353,6 @@
   "Nothing here yet. Be the first:": "Тут поки нічого немає. Будьте першими:",
   "Nothing is held until the lender says yes.": "Нічого не утримується, доки позикодавець не погодиться.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Нічого не утримується, доки позикодавець не погодиться. Потім плата надходить у тимчасовий Довірчий гаманець, а після повернення позикодавець отримує її за вирахуванням 1.5% комісії {owned} до Спільного фонду.",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Нічого не утримується, доки позикодавець не погодиться. Потім {total} надходять у Довірчий гаманець, а після повернення позикодавець отримує {net} (за вирахуванням 1.5% комісії {owned} до Спільного фонду).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Зараз ніхто нікому не винен, тому це відкриє новий борг у бобах — у межах встановленої для цього зв'язку стелі.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Зараз ніхто нікому не винен, тому це відкриє новий борг до {n} боба — у межах встановленої для цього зв'язку стелі.",
@@ -2322,7 +2319,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Це запрошення вже використано — кожне діє лише один раз. Попросіть того, хто вас запросив, надіслати нове.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Термін дії запрошення минув — запрошення діють 30 днів. Попросіть того, хто вас запросив, надіслати нове.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Це запрошення створив учасник, а в цій спільноті запрошувати зараз можуть лише адміністратори. Попросіть нове запрошення в адміністратора.",
-  "This is a free listing. No credits transferred.": "Це безкоштовне оголошення. Кредити не переводяться.",
   "This is how neighbours will know you. You can change it any time.": "Так вас знатимуть сусіди. Ви зможете змінити це будь-коли.",
   "This is the **only** way to recover your identity if you lose this device.": "Це **єдиний** спосіб відновити ваш обліковий запис, якщо ви втратите цей пристрій.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Це глобальна спільнота, а не {name}. Спершу приєднайтеся тут, потім знайдіть {name} у розділі «Знайти свою спільноту».",
@@ -5582,5 +5578,11 @@
   "Monthly (/mo)": "Щомісяця (/міс)",
   "Yearly (/yr)": "Щороку (/рік)",
   "Per kilo (/kg)": "За кілограм (/кг)",
-  "Couldn't load more posts.": "Не вдалося завантажити більше публікацій."
+  "Couldn't load more posts.": "Не вдалося завантажити більше публікацій.",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Нічого не утримується, доки позикодавець не погодиться. Потім {n} біб переходить під захист, а після повернення речі позикодавець отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "few": "Нічого не утримується, доки позикодавець не погодиться. Потім {n} боби переходять під захист, а після повернення речі позикодавець отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "many": "Нічого не утримується, доки позикодавець не погодиться. Потім {n} бобів переходять під захист, а після повернення речі позикодавець отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "other": "Нічого не утримується, доки позикодавець не погодиться. Потім {n} боба переходять під захист, а після повернення речі позикодавець отримує {net}. Ринкова комісія {rate} іде до Спільного."
+  }
 }

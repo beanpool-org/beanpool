@@ -3068,7 +3068,7 @@
   "Solvency & Balance": "偿付能力与平衡",
   "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "作为零和互助信用网络，清理不活跃账户需要平衡账本。这些费用为公共资金池提供资金，以冲销未偿债务。",
   "Circulation Fee Gap": "流通费差距",
-  "In active economies, members spend earned credits quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "在活跃的经济体中，成员会快速花掉赚取的信用额度（保持在 200 颗豆子 以下的免收费绿色区域）。单靠持有费用不足以弥补违约。",
+  "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "在活跃的经济体中，成员会快速花掉赚取的豆子（保持在 200 颗豆子 以下的免收费绿色区域）。单靠持有费用不足以弥补违约。",
   "Community Projects": "社区项目",
   "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "公共资金池中超出维持偿付能力所需的盈余，都会通过社区决策重新投入到社区企业和项目中。",
   "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "**1.5% 费用**仅在信用额度成功释放给接收方时收取。信托钱包充值和取消（退款）完全免收手续费。",

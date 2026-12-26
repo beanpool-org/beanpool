@@ -336,8 +336,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Maaaring burahin ng mga browser ang data ng site nang walang babala — ginagawa ito ng Safari pagkatapos ng 7 araw na walang aktibidad.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Pero **huwag masyadong patagalin** — maaaring burahin ng browser mo ang data na ito nang hindi nagtatanong.",
   "By continuing, you agree to our {terms} and {privacy}.": "Sa pagpapatuloy, sumasang-ayon ka sa aming {terms} at {privacy}.",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Sa pagpapatuloy, naglalaan ka ng {total} ({duration}) sa Trust Wallet. Kapag natapos, matatanggap ng provider ang {net} (bawas ang 1.5% bayad sa transaksyon na {owned} para pondohan ang Commons Pool).",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Sa pagpapatuloy, naglalaan ka ng {total} sa Trust Wallet. Kapag natapos, matatanggap ng provider ang {net} (bawas ang 1.5% bayad sa transaksyon na {owned} para pondohan ang Commons Pool).",
   "CANCELLED\u0004deal status": "Kinansela",
   "CANCELLED\u0004event": "Kinansela",
   "COMMUNITY ADMIN": "ADMIN NG KOMUNIDAD",
@@ -1319,7 +1317,6 @@
   "Nothing here yet. Be the first:": "Wala pa rito. Mauna ka na:",
   "Nothing is held until the lender says yes.": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram. Pagkatapos, mapupunta ang bayad sa pansamantalang Trust Wallet, at kapag naibalik na ito, matatanggap ito ng nagpapahiram bawas ang 1.5% bayad sa transaksyon {owned} para pondohan ang Commons Pool.",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram. Pagkatapos, mapupunta ang {total} sa Trust Wallet, at kapag naibalik na ito, matatanggap ng nagpapahiram ang {net} (bawas ang 1.5% bayad sa transaksyon {owned} para pondohan ang Commons Pool).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Walang utang sa magkabilang panig ngayon, kaya magbubukas ito ng bagong tab ng munggo — pasok sa ceiling para sa link na ito.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Walang utang sa magkabilang panig ngayon, kaya magbubukas ito ng bagong tab na hanggang {n} munggo — pasok sa ceiling para sa link na ito.",
@@ -2242,7 +2239,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Nagamit na ang imbitasyong ito — isang beses lang gumagana ang bawat isa. Humingi ng bago sa nag-imbita sa iyo.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Nag-expire na ang imbitasyong ito — 30 araw ang tagal ng mga imbitasyon. Humingi ng bago sa nag-imbita sa iyo.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Ginawa ng isang miyembro ang imbitasyong ito, at sa komunidad na ito tanging mga admin na lang nito ang nagpapasali ng mga tao ngayon. Humingi sa admin ng bagong imbitasyon.",
-  "This is a free listing. No credits transferred.": "Libre ang listahang ito. Walang credit na ililipat.",
   "This is how neighbours will know you. You can change it any time.": "Ganito ka makikilala ng mga kapitbahay. Puwede mo itong palitan anumang oras.",
   "This is the **only** way to recover your identity if you lose this device.": "Ito ang **tanging** paraan para maibalik ang identity mo kapag nawala mo ang device na ito.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Ito ang pandaigdigang komunidad, hindi ang {name}. Sumali muna rito, saka hanapin ang {name} sa Hanapin ang komunidad mo.",
@@ -5200,5 +5196,9 @@
   "Monthly (/mo)": "Buwanan (/buwan)",
   "Yearly (/yr)": "Taunan (/taon)",
   "Per kilo (/kg)": "Bawat kilo (/kg)",
-  "Couldn't load more posts.": "Hindi ma-load ang iba pang mga post."
+  "Couldn't load more posts.": "Hindi ma-load ang iba pang mga post.",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram. Pagkatapos, {n} Munggo ang hahawakan sa tiwala, at kapag naibalik na ang gamit, matatanggap ng nagpapahiram ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun.",
+    "other": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram. Pagkatapos, {n} Munggo ang hahawakan sa tiwala, at kapag naibalik na ang gamit, matatanggap ng nagpapahiram ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun."
+  }
 }

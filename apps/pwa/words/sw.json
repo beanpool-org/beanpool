@@ -336,8 +336,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Vivinjari vinaweza kufuta data ya tovuti bila onyo — Safari hufanya hivyo baada ya siku 7 bila kutumika.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Lakini **usisubiri kwa muda mrefu sana** — kivinjari chako kinaweza kufuta data hii bila kukuuliza.",
   "By continuing, you agree to our {terms} and {privacy}.": "Ukiendelea, unakubali {terms} na {privacy} zetu.",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Kwa kuendelea, unaweka {total} ({duration}) kwenye Pochi ya Amana. Ikikamilika, mtoa huduma atapokea {net} (baada ya ada ya muamala ya 1.5% {owned} kuchukuliwa kufadhili Hazina ya Pamoja).",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Kwa kuendelea, unaweka {total} kwenye Pochi ya Amana. Ikikamilika, mtoa huduma atapokea {net} (baada ya ada ya muamala ya 1.5% {owned} kuchukuliwa kufadhili Hazina ya Pamoja).",
   "CANCELLED\u0004deal status": "LIMEGHAIRIWA",
   "CANCELLED\u0004event": "LIMEGHAIRIWA",
   "COMMUNITY ADMIN": "MSIMAMIZI WA JUMUIYA",
@@ -1319,7 +1317,6 @@
   "Nothing here yet. Be the first:": "Hakuna kitu hapa bado. Kuwa wa kwanza:",
   "Nothing is held until the lender says yes.": "Hakuna kinachozuiliwa hadi mkopeshaji akubali.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha ada huenda kwenye Mkoba wa Amana wa muda, na ikirudishwa mkopeshaji huipokea ukiondoa ada ya muamala ya 1.5% {owned} ili kufadhili Hazina ya Pamoja.",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha {total} huenda kwenye Mkoba wa Amana, na ikirudishwa mkopeshaji hupokea {net} (ukiondoa ada ya muamala ya 1.5% {owned} ili kufadhili Hazina ya Pamoja).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Hakuna anayedaiwa sasa hivi, kwa hivyo hii ingefungua deni jipya la maharagwe — ndani ya kiwango cha juu kilichowekwa kwa kiungo hiki.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Hakuna anayedaiwa sasa hivi, kwa hivyo hii ingefungua deni jipya la hadi maharagwe {n} — ndani ya kiwango cha juu kilichowekwa kwa kiungo hiki.",
@@ -2242,7 +2239,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Mwaliko huu tayari umetumika — kila mmoja hufanya kazi mara moja tu. Mwombe aliyekualika akupe mpya.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Mwaliko huu umeisha muda — mialiko hudumu siku 30. Mwombe aliyekualika akupe mpya.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Mwaliko huu ulitengenezwa na mwanachama, lakini katika jumuiya hii ni wasimamizi pekee wanaoweza kualika sasa. Mwombe msimamizi mwaliko mpya.",
-  "This is a free listing. No credits transferred.": "Hili ni tangazo la bure. Hakuna mikopo iliyohamishwa.",
   "This is how neighbours will know you. You can change it any time.": "Hivi ndivyo majirani watakavyokufahamu. Unaweza kulibadilisha wakati wowote.",
   "This is the **only** way to recover your identity if you lose this device.": "Hii ndiyo njia **pekee** ya kurejesha utambulisho wako ukipoteza kifaa hiki.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Hii ni jumuiya ya kimataifa, si {name}. Jiunge hapa kwanza, kisha tafuta {name} chini ya Tafuta jumuiya yako.",
@@ -5208,5 +5204,9 @@
   "Monthly (/mo)": "Kwa Mwezi (/mwezi)",
   "Yearly (/yr)": "Kwa Mwaka (/mwaka)",
   "Per kilo (/kg)": "Kwa Kilo (/kg)",
-  "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi."
+  "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi.",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha maharagwe {n} yanashikiliwa kwa amana, na kitu kikirudishwa mkopeshaji anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
+    "other": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha maharagwe {n} yanashikiliwa kwa amana, na kitu kikirudishwa mkopeshaji anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
+  }
 }

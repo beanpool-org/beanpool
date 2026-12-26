@@ -336,8 +336,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Τα προγράμματα περιήγησης μπορούν να διαγράψουν δεδομένα ιστότοπου χωρίς προειδοποίηση — το Safari το κάνει μετά από 7 ημέρες αδράνειας.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Αλλά **μην το αφήσετε πολύ** — το πρόγραμμα περιήγησής σας μπορεί να σβήσει αυτά τα δεδομένα χωρίς να ρωτήσει.",
   "By continuing, you agree to our {terms} and {privacy}.": "Συνεχίζοντας, συμφωνείτε με: {terms} και {privacy}.",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Προχωρώντας, δεσμεύετε {total} ({duration}) σε ένα πορτοφόλι καταπιστεύματος. Με την ολοκλήρωση, ο πάροχος θα λάβει {net} (καθαρά μετά από τέλος 1,5% {owned} για το Κοινό ταμείο).",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Προχωρώντας, δεσμεύετε {total} σε ένα πορτοφόλι καταπιστεύματος. Με την ολοκλήρωση, ο πάροχος θα λάβει {net} (καθαρά μετά από τέλος 1,5% {owned} για το Κοινό ταμείο).",
   "CANCELLED\u0004deal status": "Ακυρώθηκε",
   "CANCELLED\u0004event": "Ακυρώθηκε",
   "COMMUNITY ADMIN": "ΔΙΑΧΕΙΡΙΣΗ ΚΟΙΝΟΤΗΤΑΣ",
@@ -1318,7 +1316,6 @@
   "Nothing here yet. Be the first:": "Δεν υπάρχει τίποτα εδώ ακόμα. Γίνετε ο πρώτος:",
   "Nothing is held until the lender says yes.": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Στη συνέχεια, η χρέωση μπαίνει σε ένα προσωρινό πορτοφόλι καταπιστεύματος και μόλις επιστραφεί, ο δανειστής τη λαμβάνει καθαρή μετά από τέλος συναλλαγής 1.5% {owned} για τη χρηματοδότηση του Κοινού Ταμείου.",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Στη συνέχεια, {total} μπαίνουν σε ένα πορτοφόλι καταπιστεύματος και μόλις επιστραφεί, ο δανειστής λαμβάνει {net} (καθαρά μετά από τέλος συναλλαγής 1.5% {owned} για τη χρηματοδότηση του Κοινού Ταμείου).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Δεν υπάρχει καμία οφειλή αυτή τη στιγμή, οπότε αυτό θα ανοίξει έναν νέο λογαριασμό φασολιών — εντός του ορίου για αυτή τη σύνδεση.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Δεν υπάρχει καμία οφειλή αυτή τη στιγμή, οπότε αυτό θα ανοίξει έναν νέο λογαριασμό έως {n} φασόλι — εντός του ορίου που έχει οριστεί για αυτή τη σύνδεση.",
@@ -2241,7 +2238,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Αυτή η πρόσκληση έχει ήδη χρησιμοποιηθεί — κάθε μία λειτουργεί μόνο μία φορά. Ζητήστε από όποιον σας προσκάλεσε μια καινούργια.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Αυτή η πρόσκληση έχει λήξει — οι προσκλήσεις διαρκούν 30 ημέρες. Ζητήστε από όποιον σας προσκάλεσε μια καινούργια.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Αυτή η πρόσκληση έγινε από μέλος, και σε αυτή την κοινότητα μόνο οι διαχειριστές προσκαλούν νέα μέλη τώρα. Ζητήστε νέα πρόσκληση από διαχειριστή.",
-  "This is a free listing. No credits transferred.": "Αυτή είναι μια δωρεάν καταχώρηση. Δεν μεταφέρονται πιστώσεις.",
   "This is how neighbours will know you. You can change it any time.": "Έτσι θα σε γνωρίζουν οι γείτονες. Μπορείς να το αλλάξεις οποιαδήποτε στιγμή.",
   "This is the **only** way to recover your identity if you lose this device.": "Αυτός είναι ο **μοναδικός** τρόπος να ανακτήσετε την ταυτότητά σας αν χάσετε αυτή τη συσκευή.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Αυτή είναι η παγκόσμια κοινότητα, όχι το {name}. Γίνε πρώτα μέλος εδώ και μετά βρες το {name} στο «Βρείτε την κοινότητά σας».",
@@ -5200,5 +5196,9 @@
   "Monthly (/mo)": "Μηνιαίως (/μήνα)",
   "Yearly (/yr)": "Ετησίως (/έτος)",
   "Per kilo (/kg)": "Ανά κιλό (/kg)",
-  "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων."
+  "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων.",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Τότε {n} φασόλι μπαίνει σε καταπίστευμα και, μόλις επιστραφεί το αντικείμενο, ο δανειστής λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
+    "other": "Δεν δεσμεύεται τίποτα μέχρι να πει το ναι ο δανειστής. Τότε {n} φασόλια μπαίνουν σε καταπίστευμα και, μόλις επιστραφεί το αντικείμενο, ο δανειστής λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
+  }
 }

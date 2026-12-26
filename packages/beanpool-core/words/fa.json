@@ -3964,5 +3964,10 @@
   "{n} trade|{n} trades": {
     "one": "{n} معامله",
     "other": "{n} معامله"
+  },
+  "This one is free. No Beans move.": "این یکی رایگان است. هیچ لوبیایی جابه‌جا نمی‌شود.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
+    "other": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
   }
 }

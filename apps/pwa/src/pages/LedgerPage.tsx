@@ -37,7 +37,7 @@ import { onSyncActivity } from '../lib/sync';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
 import { useMembersOnDemand, useMemberSearch, getMembersWhole, membersByKeys, MEMBERS_SEARCH_MIN_CHARS } from '../lib/members-on-demand';
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../lib/credit-line-card';
-import { beansAmount } from '../lib/home-cards';
+import { beansAmount } from '@beanpool/core';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
 import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, type WordKey } from '@beanpool/core';

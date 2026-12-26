@@ -3964,5 +3964,10 @@
   "{n} trade|{n} trades": {
     "one": "{n}টি লেনদেন",
     "other": "{n}টি লেনদেন"
+  },
+  "This one is free. No Beans move.": "এটি বিনামূল্যে। কোনো শিম লেনদেন হয় না।",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
+    "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
   }
 }

@@ -3068,7 +3068,7 @@
   "Solvency & Balance": "지급 능력 및 장부 균형",
   "As a zero-sum mutual credit network, deleting inactive accounts requires balancing the ledger. These fees fund the Commons Pool to cover write-offs of unpaid debts.": "총합이 0인 상호 신용 네트워크에서는 비활성 계정을 정리할 때 장부 균형을 맞춰야 합니다. 이 수수료는 미상환 부채 결손을 처리하기 위한 공유 공간 기금으로 쓰입니다.",
   "Circulation Fee Gap": "순환 수수료 격차 보완",
-  "In active economies, members spend earned credits quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "경제가 활발하면 회원들이 번 크레딧을 빠르게 소비하여(콩 200개 미만의 수수료 면제 녹색 구간 유지) 잔액 보관 수수료만으로는 부도를 감당하기 어렵습니다.",
+  "In active economies, members spend earned Beans quickly (staying in the fee-free green zone under 200 Beans). Holding fees alone are insufficient to cover defaults.": "경제가 활발하면 회원들이 번 콩을 빠르게 소비하여(콩 200개 미만의 수수료 면제 녹색 구간 유지) 잔액 보관 수수료만으로는 부도를 감당하기 어렵습니다.",
   "Community Projects": "커뮤니티 프로젝트 지원",
   "Any surplus in the Commons Pool beyond maintaining solvency is recycled back into community enterprises and projects through community Decisions.": "건전성 유지에 필요한 수준을 넘어서는 기금 잉여분은 커뮤니티 결정을 통해 지역 사업체와 프로젝트로 환원됩니다.",
   "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.": "**1.5% 수수료**는 수취인에게 크레딧이 정상 지급될 때만 적용됩니다. 안전 지갑 보관 및 거래 취소(환불)에는 수수료가 전혀 부과되지 않습니다.",

@@ -352,8 +352,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Браузеры могут очистить данные сайта без предупреждения — Safari делает это после 7 дней неактивности.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Но **не откладывайте надолго** — браузер может удалить эти данные, не спрашивая.",
   "By continuing, you agree to our {terms} and {privacy}.": "Продолжая, вы соглашаетесь с документами: {terms} и {privacy}.",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Продолжая, вы резервируете {total} ({duration}) на доверительном счёте. При завершении исполнитель получит {net} (за вычетом комиссии 1,5% {owned} в фонд Общих проектов).",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Продолжая, вы резервируете {total} на доверительном счёте. При завершении исполнитель получит {net} (за вычетом комиссии 1,5% {owned} в фонд Общих проектов).",
   "CANCELLED\u0004deal status": "ОТМЕНЕНО",
   "CANCELLED\u0004event": "ОТМЕНЕНО",
   "COMMUNITY ADMIN": "АДМИНИСТРИРОВАНИЕ СООБЩЕСТВА",
@@ -1355,7 +1353,6 @@
   "Nothing here yet. Be the first:": "Здесь пока ничего нет. Будьте первыми:",
   "Nothing is held until the lender says yes.": "Ничего не удерживается, пока владелец не согласится.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Ничего не удерживается, пока владелец не согласится. Затем плата поступает во временный Доверительный кошелёк, а после возврата владелец получает её за вычетом комиссии 1,5% {owned} в Фонд общих проектов.",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Ничего не удерживается, пока владелец не согласится. Затем {total} поступают в Доверительный кошелёк, а после возврата владелец получает {net} (за вычетом комиссии 1,5% {owned} в Фонд общих проектов).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Сейчас никто никому ничего не должен, поэтому это откроет взаимный счёт в бобах — в пределах установленного лимита.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Сейчас никто никому ничего не должен, поэтому это откроет взаимный счёт на сумму до {n} боба — в пределах лимита этой связи.",
@@ -2322,7 +2319,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Это приглашение уже использовано — каждое работает ровно один раз. Попросите новое у того, кто вас пригласил.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Срок этого приглашения истёк — приглашения действуют 30 дней. Попросите новое у того, кто вас пригласил.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Это приглашение было создано участником, но в этом сообществе теперь только администраторы приглашают людей. Попросите у администратора новое приглашение.",
-  "This is a free listing. No credits transferred.": "Это бесплатное объявление. Кредиты не переводятся.",
   "This is how neighbours will know you. You can change it any time.": "Так вас будут знать соседи. Вы сможете изменить его в любой момент.",
   "This is the **only** way to recover your identity if you lose this device.": "Это **единственный** способ восстановить вашу личность, если вы потеряете это устройство.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Это глобальное сообщество, а не {name}. Сначала вступите здесь, затем найдите {name} в разделе «Найти своё сообщество».",
@@ -5582,5 +5578,11 @@
   "Monthly (/mo)": "За месяц (/мес)",
   "Yearly (/yr)": "За год (/год)",
   "Per kilo (/kg)": "За килограмм (/кг)",
-  "Couldn't load more posts.": "Не удалось загрузить больше публикаций."
+  "Couldn't load more posts.": "Не удалось загрузить больше публикаций.",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Ничего не удерживается, пока владелец не согласится. Затем {n} боб будет удержан в сделке, а после возврата вещи владелец получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "few": "Ничего не удерживается, пока владелец не согласится. Затем {n} боба будут удержаны в сделке, а после возврата вещи владелец получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "many": "Ничего не удерживается, пока владелец не согласится. Затем {n} бобов будет удержано в сделке, а после возврата вещи владелец получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
+    "other": "Ничего не удерживается, пока владелец не согласится. Затем {n} боба будут удержаны в сделке, а после возврата вещи владелец получает {net}. Плата за рынок {rate} идёт в Общие проекты."
+  }
 }

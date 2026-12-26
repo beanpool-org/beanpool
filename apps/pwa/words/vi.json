@@ -328,8 +328,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Trình duyệt có thể xóa dữ liệu trang mà không báo trước — Safari thực hiện sau 7 ngày không hoạt động.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Nhưng **đừng để quá lâu** — trình duyệt của bạn có thể xóa dữ liệu này mà không hỏi.",
   "By continuing, you agree to our {terms} and {privacy}.": "Khi tiếp tục, bạn đồng ý với {terms} và {privacy} của chúng tôi.",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Khi tiếp tục, bạn cam kết gửi {total} ({duration}) vào Ví ký quỹ. Khi hoàn tất, bên cung cấp sẽ nhận {net} (đã trừ 1,5% phí giao dịch {owned} để góp vào Quỹ công cộng).",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Khi tiếp tục, bạn cam kết gửi {total} vào Ví ký quỹ. Khi hoàn tất, bên cung cấp sẽ nhận {net} (đã trừ 1,5% phí giao dịch {owned} để góp vào Quỹ công cộng).",
   "CANCELLED\u0004deal status": "ĐÃ HỦY",
   "CANCELLED\u0004event": "ĐÃ HỦY",
   "COMMUNITY ADMIN": "QUẢN TRỊ CỘNG ĐỒNG",
@@ -1301,7 +1299,6 @@
   "Nothing here yet. Be the first:": "Chưa có gì ở đây. Hãy là người đầu tiên:",
   "Nothing is held until the lender says yes.": "Không có khoản nào bị giữ cho đến khi người cho mượn đồng ý.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Không có khoản nào bị giữ cho đến khi người cho mượn đồng ý. Sau đó khoản phí sẽ được chuyển vào Ví uỷ thác tạm thời, và khi món đồ được trả lại, người cho mượn sẽ nhận được số tiền sau khi trừ 1.5% phí giao dịch {owned} để đóng góp vào Quỹ chung.",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Không có khoản nào bị giữ cho đến khi người cho mượn đồng ý. Sau đó {total} sẽ được chuyển vào Ví ủy thác, và khi món đồ được trả lại, người cho mượn sẽ nhận được {net} (đã trừ 1.5% phí giao dịch {owned} để đóng góp vào Quỹ chung).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Hiện tại hai bên không nợ nhau, nên việc này sẽ mở một khoản nợ ghi sổ bằng đậu — trong hạn mức đã đặt cho liên kết này.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "Hiện tại hai bên không nợ nhau, nên việc này sẽ mở một khoản nợ ghi sổ mới tối đa {n} đậu — trong hạn mức đã đặt cho liên kết này."
@@ -2202,7 +2199,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Lời mời này đã được dùng — mỗi lời mời chỉ dùng được đúng một lần. Hãy nhờ người đã mời bạn gửi lời mời mới.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Lời mời này đã hết hạn — lời mời có hiệu lực 30 ngày. Hãy nhờ người đã mời bạn gửi lời mời mới.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Lời mời này do một thành viên tạo, và ở cộng đồng này hiện chỉ có quản trị viên mới có thể mời người khác. Hãy hỏi quản trị viên một lời mời mới.",
-  "This is a free listing. No credits transferred.": "Đây là mục miễn phí. Không có tín dụng nào được chuyển.",
   "This is how neighbours will know you. You can change it any time.": "Đây là cách hàng xóm sẽ biết bạn. Bạn có thể thay đổi bất cứ lúc nào.",
   "This is the **only** way to recover your identity if you lose this device.": "Đây là cách **duy nhất** để khôi phục danh tính nếu bạn mất thiết bị này.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Đây là cộng đồng toàn cầu, không phải {name}. Hãy tham gia ở đây trước, rồi tìm {name} trong Tìm cộng đồng của bạn.",
@@ -5009,5 +5005,8 @@
   "Monthly (/mo)": "Hàng tháng (/tháng)",
   "Yearly (/yr)": "Hàng năm (/năm)",
   "Per kilo (/kg)": "Theo ký (/kg)",
-  "Couldn't load more posts.": "Không thể tải thêm bài đăng."
+  "Couldn't load more posts.": "Không thể tải thêm bài đăng.",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Không có khoản nào bị giữ cho đến khi người cho mượn đồng ý. Sau đó {n} Đậu được giữ uỷ thác, và khi món đồ được trả lại, người cho mượn nhận {net}. Phí chợ {rate} chuyển vào Commons."
+  }
 }

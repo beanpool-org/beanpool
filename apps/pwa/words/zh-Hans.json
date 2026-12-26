@@ -328,8 +328,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "浏览器可能会在不提醒的情况下清除网站数据 — Safari 会在闲置 7 天后执行清理。",
   "But **don't leave it too long** — your browser could clear this data without asking.": "但**不要拖得太久**——你的浏览器可能会在不询问的情况下清除这些数据。",
   "By continuing, you agree to our {terms} and {privacy}.": "继续即表示你同意我们的{terms}和{privacy}。",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "继续操作即表示你将 {total} ({duration}) 存入托管钱包。交易达成时，提供方将收到 {net}（已扣除 1.5% 交易费 {owned}，用于资助公共池）。",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "继续操作即表示你将 {total} 存入托管钱包。交易达成时，提供方将收到 {net}（已扣除 1.5% 交易费 {owned}，用于资助公共池）。",
   "CANCELLED\u0004deal status": "已取消",
   "CANCELLED\u0004event": "已取消",
   "COMMUNITY ADMIN": "社区管理员",
@@ -1301,7 +1299,6 @@
   "Nothing here yet. Be the first:": "这里还没有任何内容。成为第一个发布者：",
   "Nothing is held until the lender says yes.": "在出借方同意之前，不会暂扣任何费用。",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "在出借方同意之前，不会暂扣任何费用。同意后费用将存入临时信任钱包，归还物品后出借方将收到扣除 1.5% 交易费 {owned} 后的费用，用于资助公共池。",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "在出借方同意之前，不会暂扣任何费用。同意后 {total} 将存入托管钱包，归还物品后出借方将收到 {net}（扣除 1.5% 交易费 {owned}，用于资助公共池）。",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "目前双方互不相欠，因此这将新开豆子信用记账 — 在此连接设定的上限之内。",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "目前双方互不相欠，因此这将新开最高 {n} 颗豆子的信用记账 — 在此连接设定的上限之内。"
@@ -2202,7 +2199,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "这个邀请已被使用——每个邀请只能用一次。请让邀请你的人给你一个新的。",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "这个邀请已过期——邀请的有效期是 30 天。请让邀请你的人给你一个新的。",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "此邀请由普通成员发起，而目前该社区仅允许管理员邀请新人。请向管理员索取新邀请。",
-  "This is a free listing. No credits transferred.": "这是免费条目。无需转移额度。",
   "This is how neighbours will know you. You can change it any time.": "这是邻居认识你的称呼。你随时可以更改。",
   "This is the **only** way to recover your identity if you lose this device.": "如果你丢失了这台设备，这是恢复身份的**唯一**办法。",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "这里是全球社区，不是 {name}。请先在这里加入，再到“寻找你的社区”中查找 {name}。",
@@ -5009,5 +5005,8 @@
   "Monthly (/mo)": "按月 (/月)",
   "Yearly (/yr)": "按年 (/年)",
   "Per kilo (/kg)": "按公斤 (/公斤)",
-  "Couldn't load more posts.": "无法加载更多帖子。"
+  "Couldn't load more posts.": "无法加载更多帖子。",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "在出借方同意之前，不会暂扣任何豆子。同意后 {n} 颗豆子会暂管着，物品归还后出借方收到 {net}。{rate} 的市场费归入公共资金池。"
+  }
 }

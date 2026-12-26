@@ -3964,5 +3964,10 @@
   "{n} trade|{n} trades": {
     "one": "{n} intercambio",
     "other": "{n} intercambios"
+  },
+  "This one is free. No Beans move.": "Esto es gratis. No se mueven frijoles.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Pagas {n} frijol. Queda retenido en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes.",
+    "other": "Pagas {n} frijoles. Quedan retenidos en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes."
   }
 }

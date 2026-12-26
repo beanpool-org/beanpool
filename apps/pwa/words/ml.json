@@ -336,8 +336,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "ബ്രൗസറുകൾ മുന്നറിയിപ്പില്ലാതെ സൈറ്റ് ഡാറ്റ മായ്‌ച്ചേക്കാം — സന്ദർശിക്കാതിരുന്നാൽ 7 ദിവസത്തിന് ശേഷം Safari ഇത് ചെയ്യുന്നു.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "പക്ഷേ **അധികം വൈകരുത്** — ചോദിക്കാതെ തന്നെ നിങ്ങളുടെ ബ്രൗസർ ഈ ഡാറ്റ മായ്ച്ചേക്കാം.",
   "By continuing, you agree to our {terms} and {privacy}.": "തുടരുന്നതിലൂടെ, നിങ്ങൾ ഞങ്ങളുടെ {terms} ഉം {privacy} ഉം അംഗീകരിക്കുന്നു.",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "മുന്നോട്ട് പോകുന്നതിലൂടെ, നിങ്ങൾ ഒരു ട്രസ്റ്റ് വാലറ്റിലേക്ക് {total} ({duration}) നൽകുന്നു. അന്തിമമാകുമ്പോൾ, ദാതാവിന് {net} ലഭിക്കും (കോമൺസ് പൂളിനായി 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചതിന് ശേഷം).",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "മുന്നോട്ട് പോകുന്നതിലൂടെ, നിങ്ങൾ ഒരു ട്രസ്റ്റ് വാലറ്റിലേക്ക് {total} നൽകുന്നു. അന്തിമമാകുമ്പോൾ, ദാതാവിന് {net} ലഭിക്കും (കോമൺസ് പൂളിനായി 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചതിന് ശേഷം).",
   "CANCELLED\u0004deal status": "റദ്ദാക്കി",
   "CANCELLED\u0004event": "റദ്ദാക്കി",
   "COMMUNITY ADMIN": "കമ്മ്യൂണിറ്റി അഡ്മിൻ",
@@ -1319,7 +1317,6 @@
   "Nothing here yet. Be the first:": "ഇവിടെ ഇതുവരെ ഒന്നുമില്ല. ആദ്യത്തെയാളാകൂ:",
   "Nothing is held until the lender says yes.": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. തുടർന്ന് ഫീസ് ഒരു താൽക്കാലിക ട്രസ്റ്റ് വാലറ്റിലേക്ക് പോകും, അത് തിരികെ ലഭിച്ചുകഴിഞ്ഞാൽ കോമൺസ് പൂളിനായി 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചുള്ള തുക നൽകുന്നയാൾക്ക് ലഭിക്കും.",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. തുടർന്ന് {total} ഒരു ട്രസ്റ്റ് വാലറ്റിലേക്ക് പോകും, അത് തിരികെ ലഭിച്ചുകഴിഞ്ഞാൽ നൽകുന്നയാൾക്ക് {net} ലഭിക്കും (കോമൺസ് പൂളിനായി 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചതിന് ശേഷം).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "ഇപ്പോൾ ഇരുവശത്തുനിന്നും ഒന്നും നൽകാനില്ല, അതിനാൽ ഇത് പയറിന്റെ ഒരു പുതിയ കടം തുറക്കും — ഈ ലിങ്കിനായി നിശ്ചയിച്ചിട്ടുള്ള പരിധിക്കുള്ളിൽ.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "ഇപ്പോൾ ഇരുവശത്തുനിന്നും ഒന്നും നൽകാനില്ല, അതിനാൽ ഇത് {n} പയർ വരെയുള്ള ഒരു പുതിയ കടം തുറക്കും — ഈ ലിങ്കിനായി നിശ്ചയിച്ചിട്ടുള്ള പരിധിക്കുള്ളിൽ.",
@@ -2242,7 +2239,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "ഈ ക്ഷണം നേരത്തെ ഉപയോഗിച്ചുകഴിഞ്ഞു — ഓരോ ക്ഷണവും ഒരു തവണ മാത്രമേ പ്രവർത്തിക്കൂ. ക്ഷണിച്ച ആളോട് പുതിയതൊന്ന് ചോദിക്കുക.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "ഈ ക്ഷണത്തിന്റെ കാലാവധി കഴിഞ്ഞു — ക്ഷണങ്ങൾ 30 ദിവസം നിലനിൽക്കും. ക്ഷണിച്ച ആളോട് പുതിയതൊന്ന് ചോദിക്കുക.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "ഈ ക്ഷണം ഒരു അംഗം ഉണ്ടാക്കിയതാണ്, എന്നാൽ ഈ കമ്മ്യൂണിറ്റിയിൽ ഇപ്പോൾ അഡ്മിൻമാർക്ക് മാത്രമേ ആളുകളെ കൊണ്ടുവരാൻ കഴിയൂ. അഡ്മിനോട് പുതിയ ക്ഷണം ആവശ്യപ്പെടുക.",
-  "This is a free listing. No credits transferred.": "ഇതൊരു സൗജന്യ ലിസ്റ്റിംഗാണ്. ക്രെഡിറ്റുകളൊന്നും കൈമാറിയിട്ടില്ല.",
   "This is how neighbours will know you. You can change it any time.": "അയൽക്കാർ നിങ്ങളെ അറിയുന്നത് ഇങ്ങനെയാണ്. ഇത് എപ്പോൾ വേണമെങ്കിലും മാറ്റാം.",
   "This is the **only** way to recover your identity if you lose this device.": "ഈ ഉപകരണം നഷ്ടപ്പെട്ടാൽ നിങ്ങളുടെ ഐഡന്റിറ്റി തിരിച്ചെടുക്കാനുള്ള **ഏക** വഴി ഇതാണ്.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "ഇത് ആഗോള കമ്മ്യൂണിറ്റിയാണ്, {name} അല്ല. ആദ്യം ഇവിടെ ചേരുക, തുടർന്ന് «നിങ്ങളുടെ കമ്മ്യൂണിറ്റി കണ്ടെത്തുക» എന്നതിൽ {name} കണ്ടെത്തുക.",
@@ -5200,5 +5196,9 @@
   "Monthly (/mo)": "മാസംതോറും (/മാസം)",
   "Yearly (/yr)": "വർഷംതോറും (/വർഷം)",
   "Per kilo (/kg)": "കിലോയ്ക്ക് (/കി.ഗ്രാം)",
-  "Couldn't load more posts.": "കൂടുതൽ പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല."
+  "Couldn't load more posts.": "കൂടുതൽ പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല.",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു; സാധനം തിരികെ ലഭിച്ചാൽ നൽകുന്നയാൾക്ക് {net} ലഭിക്കും. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
+    "other": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു; സാധനം തിരികെ ലഭിച്ചാൽ നൽകുന്നയാൾക്ക് {net} ലഭിക്കും. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
+  }
 }

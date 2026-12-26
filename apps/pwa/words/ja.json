@@ -328,8 +328,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "ブラウザは予告なくサイトデータを消去することがあります（Safariは7日間操作がないと消去します）。",
   "But **don't leave it too long** — your browser could clear this data without asking.": "でも、**あまり長く放置しないでください**。ブラウザがこのデータを確認なしに消去することがあります。",
   "By continuing, you agree to our {terms} and {privacy}.": "続けると、{terms}と{privacy}に同意したことになります。",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "続行すると、{total}（{duration}）がトラストウォレットに預けられます。完了時に、コモンズプール拠出の1.5%の手数料{owned}を差し引いた{net}が提供者に支払われます。",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "続行すると、{total}がトラストウォレットに預けられます。完了時に、コモンズプール拠出の1.5%の手数料{owned}を差し引いた{net}が提供者に支払われます。",
   "CANCELLED\u0004deal status": "キャンセル",
   "CANCELLED\u0004event": "中止",
   "COMMUNITY ADMIN": "コミュニティ管理者",
@@ -1301,7 +1299,6 @@
   "Nothing here yet. Be the first:": "ここにはまだ何もありません。最初になりましょう:",
   "Nothing is held until the lender says yes.": "貸し手が同意するまで何も保留されません。",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "貸し手が同意するまで何も保留されません。同意後、利用料は一時的なトラストウォレットに預託され、返却されると貸し手はコモンズプール手数料1.5%{owned}を差し引いた額を受け取ります。",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "貸し手が同意するまで何も保留されません。同意後、{total}がトラストウォレットに預託され、返却されると貸し手は{net}（コモンズプール手数料1.5%{owned}控除後）を受け取ります。",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "現在どちらにも貸し借りはありません。そのため、このリンクの上限内で新しい豆のツケが開始されます。",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "現在どちらにも貸し借りはありません。そのため、このリンクの上限内で、最大{n}豆の新しいツケが開始されます。"
@@ -2202,7 +2199,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "この招待はすでに使われています。招待は1回しか使えません。招待してくれた人に新しいものをもらってください。",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "この招待は期限が切れています。招待の有効期間は30日です。招待してくれた人に新しいものをもらってください。",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "この招待はメンバーによって作成されましたが、現在のこのコミュニティでは管理者のみが参加を受け入れています。管理者に新しい招待を依頼してください。",
-  "This is a free listing. No credits transferred.": "これは無料の掲載です。クレジットの移動はありません。",
   "This is how neighbours will know you. You can change it any time.": "ご近所のみんなに表示される名前です。いつでも変更できます。",
   "This is the **only** way to recover your identity if you lose this device.": "この端末をなくしたときにIDを復元できる、**唯一**の方法です。",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "ここはグローバルコミュニティで、{name}ではありません。先にここに参加してから、「コミュニティを見つける」で{name}を探してください。",
@@ -5009,5 +5005,8 @@
   "Monthly (/mo)": "月額（/月）",
   "Yearly (/yr)": "年額（/年）",
   "Per kilo (/kg)": "キロ単価（/kg）",
-  "Couldn't load more posts.": "続きの投稿を読み込めませんでした。"
+  "Couldn't load more posts.": "続きの投稿を読み込めませんでした。",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "貸し手が同意するまで何も保留されません。同意後、{n}豆が預かり中になり、品物が返却されると貸し手は{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
+  }
 }

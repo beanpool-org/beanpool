@@ -4,6 +4,7 @@
  */
 
 import { t, tn } from './words.js';
+import { beansAmount } from './money-words.js';
 import { dealAmountFor, formatHundredths, isHundredths, quantityHundredths, shareOf } from './hundredths.js';
 import { amountRefusalWords, isAmbiguousAmount, type ParsedAmount } from './amount-input.js';
 import { standingLowerMoves, type StandingAsk, type StandingPeriodUnit, type StandingPhase } from './standing-deal.js';
@@ -465,7 +466,7 @@ export function releaseLine(deal: ReleaseDeal, listing: ReleaseListing, typed: P
     if (typed && !typed.ok && isAmbiguousAmount(typed.refusal)) return amountRefusalWords(typed.refusal);
     const units = typed ? (typed.ok ? typed.value : NaN) : undefined;
     const moved = releaseAmount(deal, units, listing);
-    const amount = tn(moved / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(moved) });
+    const amount = beansAmount(moved);
     return t('Transferring {amount} to {name}', { amount, name: payeeName });
 }
 

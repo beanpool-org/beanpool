@@ -336,8 +336,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "Browser können Website-Daten ohne Vorwarnung löschen — Safari tut dies nach 7 Tagen Inaktivität.",
   "But **don't leave it too long** — your browser could clear this data without asking.": "Aber **warte nicht zu lange** — dein Browser könnte diese Daten löschen, ohne zu fragen.",
   "By continuing, you agree to our {terms} and {privacy}.": "Wenn du fortfährst, stimmst du unseren {terms} und unserer {privacy} zu.",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Mit dem Fortfahren reservierst du {total} ({duration}) auf einem Treuhandkonto. Nach Abschluss erhält der Anbieter {net} (abzüglich 1,5% Transaktionsgebühr {owned} für den Gemeinschaftspool).",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Mit dem Fortfahren reservierst du {total} auf einem Treuhandkonto. Nach Abschluss erhält der Anbieter {net} (abzüglich 1,5% Transaktionsgebühr {owned} für den Gemeinschaftspool).",
   "CANCELLED\u0004deal status": "Abgebrochen",
   "CANCELLED\u0004event": "Abgesagt",
   "COMMUNITY ADMIN": "COMMUNITY-ADMIN",
@@ -1319,7 +1317,6 @@
   "Nothing here yet. Be the first:": "Hier gibt es noch nichts. Sei der Erste:",
   "Nothing is held until the lender says yes.": "Nichts wird einbehalten, bis die verleihende Person zustimmt.",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Nichts wird einbehalten, bis die verleihende Person zustimmt. Dann geht die Gebühr auf ein temporäres Treuhandkonto, und sobald es zurück ist, erhält die verleihende Person sie abzüglich 1.5% Transaktionsgebühr {owned} für den Gemeinschaftspool.",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "Nichts wird einbehalten, bis die verleihende Person zustimmt. Dann gehen {total} auf ein Treuhandkonto, und sobald es zurück ist, erhält die verleihende Person {net} (abzüglich 1.5% Transaktionsgebühr {owned} für den Gemeinschaftspool).",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Aktuell besteht beiderseits keine Schuld, dies würde also ein neues Bohnen-Konto eröffnen — innerhalb des Limits für diese Verbindung.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Aktuell besteht beiderseits keine Schuld, dies würde also ein neues Konto von bis zu {n} Bohne eröffnen — innerhalb des Limits für diese Verbindung.",
@@ -2242,7 +2239,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "Diese Einladung wurde schon benutzt — jede funktioniert genau einmal. Bitte die Person, die dich eingeladen hat, um eine neue.",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "Diese Einladung ist abgelaufen — Einladungen gelten 30 Tage. Bitte die Person, die dich eingeladen hat, um eine neue.",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "Diese Einladung stammt von einem Mitglied; in dieser Community dürfen derzeit nur Admins neue Leute aufnehmen. Bitte einen Admin um eine frische Einladung.",
-  "This is a free listing. No credits transferred.": "Dies ist ein kostenloser Eintrag. Es wird kein Guthaben übertragen.",
   "This is how neighbours will know you. You can change it any time.": "So werden dich Nachbarn kennen. Du kannst es jederzeit ändern.",
   "This is the **only** way to recover your identity if you lose this device.": "Das ist der **einzige** Weg, deine Identität wiederherzustellen, wenn du dieses Gerät verlierst.",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "Das ist die weltweite Community, nicht {name}. Tritt zuerst hier bei und finde {name} dann unter „Finde deine Community“.",
@@ -5200,5 +5196,9 @@
   "＋ Add": "＋ Hinzufügen",
   "＋ Add a link": "＋ Link hinzufügen",
   "＋ Add to my contacts": "＋ Zu Kontakten hinzufügen",
-  "Couldn't load more posts.": "Weitere Beiträge konnten nicht geladen werden."
+  "Couldn't load more posts.": "Weitere Beiträge konnten nicht geladen werden.",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Nichts wird einbehalten, bis die verleihende Person zustimmt. Dann wird {n} Bohne treuhänderisch verwahrt, und sobald die Sache zurück ist, erhält die verleihende Person {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
+    "other": "Nichts wird einbehalten, bis die verleihende Person zustimmt. Dann werden {n} Bohnen treuhänderisch verwahrt, und sobald die Sache zurück ist, erhält die verleihende Person {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
+  }
 }

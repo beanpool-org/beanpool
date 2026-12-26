@@ -336,8 +336,6 @@
   "Browsers can clear site data without warning — Safari does it after 7 days of inactivity.": "ব্রাউজার কোনো সতর্কতা ছাড়াই সাইটের ডেটা মুছে ফেলতে পারে — Safari ৭ দিন নিষ্ক্রিয় থাকার পর এটি করে।",
   "But **don't leave it too long** — your browser could clear this data without asking.": "তবে **বেশি দেরি করবেন না** — আপনার ব্রাউজার না জানিয়েই এই ডেটা মুছে দিতে পারে।",
   "By continuing, you agree to our {terms} and {privacy}.": "চালিয়ে গেলে আপনি আমাদের {terms} ও {privacy} মেনে নিচ্ছেন।",
-  "By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "এগিয়ে যাওয়ার মাধ্যমে আপনি ট্রাস্ট ওয়ালেটে {total} ({duration}) প্রদান করবেন। চূড়ান্ত হলে প্রদানকারী {net} পাবেন (কমন্স পুল তহবিলের জন্য ১.৫% ফি {owned} কাটার পর)।",
-  "By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "এগিয়ে যাওয়ার মাধ্যমে আপনি ট্রাস্ট ওয়ালেটে {total} প্রদান করবেন। চূড়ান্ত হলে প্রদানকারী {net} পাবেন (কমন্স পুল তহবিলের জন্য ১.৫% ফি {owned} কাটার পর)।",
   "CANCELLED\u0004deal status": "বাতিল",
   "CANCELLED\u0004event": "বাতিল",
   "COMMUNITY ADMIN": "কমিউনিটি অ্যাডমিন",
@@ -1319,7 +1317,6 @@
   "Nothing here yet. Be the first:": "এখানে এখনও কিছু নেই। প্রথম হন:",
   "Nothing is held until the lender says yes.": "ধারদাতা সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না।",
   "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "ধারদাতা সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর ফি একটি অস্থায়ী আস্থার ওয়ালেটে যায়, এবং এটি ফেরত আসার পর ধারদাতা যৌথ তহবিলের জন্য 1.5% লেনদেন ফি {owned} বাদ দিয়ে তা পাবেন।",
-  "Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).": "ধারদাতা সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর ট্রাস্ট ওয়ালেটে {total} যায়, এবং এটি ফেরত আসার পর ধারদাতা {net} পাবেন (যৌথ তহবিলের জন্য 1.5% লেনদেন ফি {owned} বাদ দিয়ে)।",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "বর্তমানে কারও কাছে কিছু পাওনা নেই, তাই এটি শিমের একটি নতুন হিসাব খুলবে — যা এই লিঙ্কের জন্য নির্ধারিত সীমার মধ্যে।",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "বর্তমানে কারও কাছে কিছু পাওনা নেই, তাই এটি সর্বোচ্চ {n}টি শিমের একটি নতুন হিসাব খুলবে — যা এই লিঙ্কের জন্য নির্ধারিত সীমার মধ্যে।",
@@ -2242,7 +2239,6 @@
   "This invite has already been used — each one works exactly once. Ask whoever invited you for a fresh one.": "এই আমন্ত্রণটি আগেই ব্যবহার হয়ে গেছে — প্রতিটি আমন্ত্রণ ঠিক একবারই কাজ করে। যিনি আমন্ত্রণ জানিয়েছেন তাঁর কাছে নতুন একটি চান।",
   "This invite has expired — invites last 30 days. Ask whoever invited you for a fresh one.": "এই আমন্ত্রণের মেয়াদ শেষ — আমন্ত্রণ 30 দিন চলে। যিনি আমন্ত্রণ জানিয়েছেন তাঁর কাছে নতুন একটি চান।",
   "This invite was made by a member, and in this community only its admins bring people in now. Ask an admin for a fresh invite.": "এই আমন্ত্রণটি একজন সদস্য তৈরি করেছিলেন, এবং এই কমিউনিটিতে এখন শুধুমাত্র অ্যাডমিনরাই নতুনদের অন্তর্ভুক্ত করেন। নতুন আমন্ত্রণের জন্য একজন অ্যাডমিনকে অনুরোধ করুন।",
-  "This is a free listing. No credits transferred.": "এটি একটি বিনামূল্যের তালিকা। কোনো ক্রেডিট স্থানান্তর করা হয়নি।",
   "This is how neighbours will know you. You can change it any time.": "প্রতিবেশীরা আপনাকে এভাবেই চিনবেন। আপনি যেকোনো সময় এটি পরিবর্তন করতে পারবেন।",
   "This is the **only** way to recover your identity if you lose this device.": "এই ডিভাইস হারালে আপনার পরিচয় ফিরে পাওয়ার এটাই **একমাত্র** উপায়।",
   "This is the global community, not {name}. Join here first, then find {name} under Find your community.": "এটি বিশ্বব্যাপী কমিউনিটি, {name} নয়। আগে এখানে যোগ দিন, তারপর «আপনার কমিউনিটি খুঁজুন»-এর অধীনে {name} খুঁজুন।",
@@ -5208,5 +5204,9 @@
   "Monthly (/mo)": "মাসিক (/মাস)",
   "Yearly (/yr)": "বার্ষিক (/বছর)",
   "Per kilo (/kg)": "প্রতি কেজি (/কেজি)",
-  "Couldn't load more posts.": "আরও পোস্ট লোড করা যায়নি।"
+  "Couldn't load more posts.": "আরও পোস্ট লোড করা যায়নি।",
+  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "ধারদাতা হ্যাঁ না বলা পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আমানতে রাখা হয়, আর জিনিস ফেরত এলে ধারদাতা পান {net}। {rate} বাজার ফি কমনসে যায়।",
+    "other": "ধারদাতা হ্যাঁ না বলা পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আমানতে রাখা হয়, আর জিনিস ফেরত এলে ধারদাতা পান {net}। {rate} বাজার ফি কমনসে যায়।"
+  }
 }

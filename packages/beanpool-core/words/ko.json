@@ -3782,5 +3782,9 @@
   },
   "{n} trade|{n} trades": {
     "other": "거래 {n}건"
+  },
+  "This one is free. No Beans move.": "이건 무료예요. 콩은 오가지 않아요.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "콩 {n}개를 내요. 일이 끝났다고 말할 때까지 안전 보관돼요. 그다음 {name}님이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
   }
 }

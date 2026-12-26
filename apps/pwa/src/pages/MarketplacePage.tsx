@@ -26,7 +26,7 @@ import { CLIENT_POST_TYPES, EVENT_WINDOWS, eventsFeedFilter, formatDistance, hos
 import { CategoryPickerModal } from '../components/CategoryPickerModal';
 import { MyDealsModal, type DealsTab } from '../components/MyDealsModal';
 import { BILL_DOOR } from '../lib/bill-door';
-import { actualWorkedLabel, estimatedLabel, estimateLength, priceUnitSuffix, requestQuantityWords } from '../lib/price-unit-words';
+import { actualWorkedLabel, estimatedLabel, priceUnitSuffix, requestQuantityWords } from '../lib/price-unit-words';
 import { StandingPanel, StandingTakeUp, type StandingChoice, type StandingLowerStep } from '../components/StandingDeal';
 import { LocalCommunityAction, LocalCommunityLine } from '../components/LocalCommunityMark';
 import { MarketCircleLine } from '../components/MarketCircleLine';
@@ -77,7 +77,7 @@ import { INTERESTS, INTERESTS_WORDS, interestsShown, isStarred } from '@beanpool
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { usePhotoFocusByPhoto } from '../lib/photo-focus';
 import { LISTING_AFTER_JOIN_WORDS } from '@beanpool/core';
-import { beansAmount } from '../lib/home-cards';
+import { beansAmount, marketFeeRate, payNowLine } from '@beanpool/core';
 import { BeansText } from '../components/BeansText';
 import {
     carryTotalToEach, itemsHeldIn, perItemAfterUnitsChanged, perItemEditFields, perItemEditStart, perItemFeeLine, perItemHeldNote, perItemLines,
@@ -2873,45 +2873,26 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             if (asksTime && !standingNeed && !(acceptHoursValue > 0)) return null;
                                             return needAnswerLine(tot, selectedPost.authorCallsign);
                                         }
-                                        if (!isLoan && tot === 0) return t('This is a free listing. No credits transferred.');
+                                        // An Offer (a Need returned above): accepting takes the hold at once (node acceptPost), and core's
+                                        // sentence says so, a free one included (core money-words.ts).
+                                        if (!isLoan) return payNowLine(tot, selectedPost.authorCallsign);
 
-                                        const duration = asksTime ? estimateLength(selectedPost.priceType, hrs) : null;
-                                        const owned = <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('(100% community owned)')}</span>;
-
-                                        if (isLoan) {
-                                            // No days yet: the fee is not known, so it is not named.
-                                            if (tot === 0) {
-                                                return (
-                                                    <span>
-                                                        <Sentence
-                                                            text={t('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.')}
-                                                            parts={{ owned }}
-                                                        />
-                                                    </span>
-                                                );
-                                            }
-                                            const net = tot - feeOf(tot);
+                                        // No days yet: the fee is not known, so it is not named.
+                                        if (tot === 0) {
+                                            const owned = <span className="text-emerald-600 dark:text-emerald-400 font-bold">{t('(100% community owned)')}</span>;
                                             return (
                                                 <span>
                                                     <Sentence
-                                                        text={t('Nothing is held until the lender says yes. Then {total} go into a Trust Wallet, and once it is back the lender receives {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: beansAmount(tot), net: beansAmount(net) })}
+                                                        text={t('Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.')}
                                                         parts={{ owned }}
                                                     />
                                                 </span>
                                             );
                                         }
-                                        // An Offer (a loan and a Need returned above).
-                                        const net = tot - feeOf(tot);
-                                        return (
-                                            <span>
-                                                <Sentence
-                                                    text={duration
-                                                        ? t('By proceeding, you commit {total} ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: beansAmount(tot), duration, net: beansAmount(net) })
-                                                        : t('By proceeding, you commit {total} to a Trust Wallet. When finalized, the provider will receive {net} (net of 1.5% transaction fee {owned} to fund the Commons Pool).', { total: beansAmount(tot), net: beansAmount(net) })}
-                                                    parts={{ owned }}
-                                                />
-                                            </span>
-                                        );
+                                        return tn(tot / 100,
+                                            'Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.',
+                                            'Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.',
+                                            { n: formatHundredths(tot), net: beansAmount(tot - feeOf(tot)), rate: marketFeeRate() });
                                     })()}
                                 </div>
                                 )}

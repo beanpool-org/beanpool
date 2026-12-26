@@ -25,7 +25,7 @@
  * Every words-on-fill pair, and every ink on every page or card it can sit on in either app, is at least 4.5:1 (WCAG
  * 2.x AA for normal text; the audience reads at 320 dp with 130 % text, where a button label is still "small").
  * `__tests__/brand-colours.test.ts` computes them all and fails below the bar. A role may drop to 3.0 only if it is
- * listed in LARGE_TEXT_ROLES, which is empty.
+ * listed in LARGE_TEXT_ROLES, which is empty. The edge of a text field is not words: its bar is 3.0 (EDGE_BAR).
  *
  * Not here on purpose: the logo (an image), the phone's GlobalHeader and map pins, and the web map's pin colours,
  * which keep their own hex and are not re-coloured by this file.
@@ -40,6 +40,10 @@
  * A set changes the hue of a colour, never how light or dark it is (the tests hold it), and only the sage accent family,
  * the own chat bubble and the grey base may change at all: green stays money and yes, red danger, gold Vouch, orange Need,
  * violet events, in every set.
+ *
+ * THREE LOOKS, NO FOURTH (Marty, 27 Dec 2026): Classic, Light and Dark, each measured on both apps before a change merges;
+ * a fourth needs Marty's word. docs/brand-colours.md lists what measures each. Slices named S1, S5 and S7 below are those of
+ * DESIGN-looks-colour-roles-2612-fable.md, CH1 that of DESIGN-chat-whatsapp-2612-fable.md.
  *
  * Pure: no I/O, no Node built-ins, no regular expressions (the barrel is bundled for the phone,
  * barrel-is-universal.test.ts).
@@ -99,11 +103,15 @@ const EMERALD_700 = '#047857';
 const EMERALD_800 = '#065f46';
 const EMERALD_900 = '#064e3b';
 const EMERALD_950 = '#022c22';
+const AMBER_50 = '#fffbeb';
 const AMBER_100 = '#fef3c7';
+const AMBER_200 = '#fde68a';
 const AMBER_300 = '#fcd34d';
 const AMBER_400 = '#fbbf24';
 const AMBER_500 = '#f59e0b';
+const AMBER_600 = '#d97706';
 const AMBER_800 = '#92400e';
+const AMBER_900 = '#78350f';
 const AMBER_950 = '#451a03';
 const ORANGE_100 = '#ffedd5';
 const ORANGE_300 = '#fdba74';
@@ -122,6 +130,9 @@ const GREY_333 = '#333333';
 const BLUE_300 = '#93c5fd';
 const BLUE_600 = '#2563eb';
 const BLUE_700 = '#1d4ed8';
+const FUCHSIA_300 = '#f0abfc';
+const FUCHSIA_800 = '#86198f';
+const FUCHSIA_900 = '#701a75';
 const VIOLET_300 = '#c4b5fd';
 const VIOLET_700 = '#6d28d9';
 const VIOLET_800 = '#5b21b6';
@@ -129,15 +140,21 @@ const VIOLET_800 = '#5b21b6';
 const NATURE_100 = '#eef1ee';
 const NATURE_200 = '#dce3dc';
 const NATURE_300 = '#c0ccc0';
+const NATURE_400 = '#9eaf9e';
+const NATURE_500 = '#809380';
 const NATURE_600 = '#647664';
 const SAGE_650 = '#5b6b5b';
 const NATURE_700 = '#526052';
 const NATURE_800 = '#434e43';
 const NATURE_900 = '#384038';
+const OAT_100 = '#f6f4f0'; // the web's page in light, and its headings and body in the dark looks
 // Dark (`night`, DESIGN-themes-fable.md §3.2): the bright blue accent, its deep button blue, and the charcoal greys, each
 // as light as the Classic grey it stands in for.
 const NIGHT_BLUE = '#4cc2ff';
+const NIGHT_200 = '#e0e2e6';
 const NIGHT_300 = '#c5c9d1';
+const NIGHT_400 = '#a5abb8';
+const NIGHT_500 = '#878ea0';
 const NIGHT_800 = '#474b55';
 const NIGHT_900 = '#3a3e46';
 const NIGHT_950 = '#202126';
@@ -184,6 +201,12 @@ export const BRAND_COLOURS = {
      * the detail-pages slices (DP1 / DW1), not here.
      */
     event: { fill: same(VIOLET_700), hover: same(VIOLET_800), on: same(WHITE) },
+    /**
+     * A poll's button and chosen answer (DESIGN-looks-colour-roles §3.1, Marty 27 Dec 2026): one deep plum in every look under
+     * white words, the hue of the POLL chip (`chip.poll`), so a poll and an event are two colours all through. `ink.poll` is
+     * the same plum as words. The poll cards still draw violet; they move to this role in slice S7.
+     */
+    poll: { fill: same(FUCHSIA_800), hover: same(FUCHSIA_900), on: same(WHITE) },
     /** The orange action: the phone's floating + button, the Need toggle. */
     action: { fill: same(ORANGE_700), hover: same(ORANGE_800), on: same(WHITE) },
     /** Destructive: Submit report, Remove, Delete; alert badges. */
@@ -241,6 +264,16 @@ export const BRAND_COLOURS = {
          * the topic chip, "LOCAL KNOWLEDGE" on a page, the 📖 tile. The `card.teal` pair, so it is not an Offer's emerald.
          */
         learn: { tint: themed('#ccfbf1', '#042f2e'), ink: themed('#115e59', '#5eead4') },
+    },
+    /**
+     * Trust levels, one gold that deepens with the level (DESIGN-looks-colour-roles §3.1, Marty 27 Dec 2026: the phone's gold on
+     * both apps). `ink` reads on its `tint`, and as plain words on any page, card or row, so a level's name needs no tint.
+     * `border` is decoration. Newcomer is not here: it carries no gold and draws the quiet grey chip, `chip.quiet`.
+     */
+    tier: {
+        resident: { tint: themed(AMBER_50, AMBER_950), ink: themed(AMBER_800, AMBER_400), border: themed(AMBER_200, AMBER_900) },
+        steward: { tint: themed(AMBER_100, AMBER_950), ink: themed(AMBER_800, AMBER_300), border: themed(AMBER_300, AMBER_800) },
+        elder: { tint: themed(AMBER_200, AMBER_900), ink: themed(AMBER_800, AMBER_200), border: themed(AMBER_500, AMBER_600) },
     },
     /**
      * A trade's lines in a direct message: Beans held in trust, released to the provider, cancelled. Light is the web's
@@ -319,9 +352,12 @@ export const BRAND_COLOURS = {
         /** Learn's teal as words and icons: "See all ›", "In Learn: …" (DESIGN-local-knowledge-fable.md §3.1). The `chip.learn` ink. */
         learn: themed('#115e59', '#5eead4'),
         /**
-         * The onboarding blue as words, outlines, rings and progress (the web's --link pair). Web only: see WEB_ONLY_INKS.
+         * The link blue as words, outlines, rings and progress, on both apps. Light is #1d4ed8 (Marty, 27 Dec 2026): #2563eb was
+         * 4.498 on the phone's sunken row and 4.16 on the web's hover row.
          */
-        info: themed(BLUE_600, BLUE_300),
+        info: themed(BLUE_700, BLUE_300),
+        /** The poll plum as words and outlines: the `chip.poll` ink, and `poll`'s fill in light. */
+        poll: themed(FUCHSIA_800, FUCHSIA_300),
     },
     /**
      * Lines drawn on a map, never words. `ring` is a community's area (map-area-ring.ts): the two themes are picked apart
@@ -336,10 +372,16 @@ export const BRAND_COLOURS = {
      * Your own chat bubble on the phone: `ink` words on the `tint` ground (DESIGN-themes-fable.md §3.2). Classic's values are
      * the phone's own until now (constants/colors.ts `chat.messageMeBg` / `messageTextMe`), moved here unchanged; slice T2
      * points colors.ts at them. Phone only (PHONE_ONLY_ROLES): the web's own bubble is the `sage` button, white words.
+     *
+     * `meta` and `read` are the small marks on that ground (DESIGN-chat-whatsapp §6, Marty 27 Dec 2026): `meta` the time,
+     * "edited", the clock and the sent tick; `read` the two read ticks, blue in every look. Both apps draw them from slice CH1,
+     * which gives the web this bubble; until then no screen does.
      */
     bubble: {
         tint: themed('#d8f2e1', '#1e2923', { night: '#0f283c' }),
         ink: themed('#1e291e', '#e6f4ea', { night: '#e8f4ff' }),
+        meta: themed(NATURE_700, NATURE_400, { night: NIGHT_300 }),
+        read: themed(BLUE_700, BLUE_300, { night: NIGHT_BLUE }),
     },
 } as const satisfies {
     readonly [role: string]: FillRole | { readonly [name: string]: ChipRole } | { readonly [name: string]: Themed };
@@ -386,21 +428,23 @@ export const BRAND_GROUNDS = {
     },
     /**
      * The web app: the page (--bg-primary), the card (--bg-card), the sunken row (--bg-secondary: message rows, the
-     * radius picker), the banner (--header-bg: the ground of the leafy header banner, and the browser bar's colour that
-     * runs on from it), and the grey ramp (the `nature` scale, the same steps in light and dark; Dark's is its own).
+     * radius picker), the hover row (--bg-hover: a row under the pointer, a pill; index.css reads it from here from slice S1),
+     * the banner (--header-bg: the ground of the leafy header banner, and the browser bar's colour that runs on from it), and
+     * the grey ramp (the `nature` scale, the same steps in light and dark; Dark's is its own).
      */
     web: {
-        page: themed('#f6f4f0', CHARCOAL, { night: NIGHT_950 }),
+        page: themed(OAT_100, CHARCOAL, { night: NIGHT_950 }),
         card: themed(WHITE, '#2a322a', { night: '#2d3036' }),
         sunken: themed('#fbfaf8', NATURE_900, { night: NIGHT_900 }),
+        hover: themed('#ebe6df', NATURE_800, { night: NIGHT_800 }),
         banner: themed('#fbfaf8', CHARCOAL, { night: NIGHT_950 }),
         ramp: {
             '50': same('#f6f7f6', { night: '#f6f7f8' }),
             '100': same(NATURE_100, { night: '#f0f1f3' }),
-            '200': same(NATURE_200, { night: '#e0e2e6' }),
+            '200': same(NATURE_200, { night: NIGHT_200 }),
             '300': same(NATURE_300, { night: NIGHT_300 }),
-            '400': same('#9eaf9e', { night: '#a5abb8' }),
-            '500': same('#809380', { night: '#878ea0' }),
+            '400': same(NATURE_400, { night: NIGHT_400 }),
+            '500': same(NATURE_500, { night: NIGHT_500 }),
             '600': same(NATURE_600, { night: '#6b7180' }),
             '700': same(NATURE_700, { night: '#575c69' }),
             '800': same(NATURE_800, { night: NIGHT_800 }),
@@ -408,6 +452,40 @@ export const BRAND_GROUNDS = {
             '950': same(CHARCOAL, { night: NIGHT_950 }),
         } satisfies { readonly [S in RampStep]: Themed },
     },
+} as const;
+
+/**
+ * The greys: the words a page is mostly made of, and the edge of a text field, per set (DESIGN-looks-colour-roles §3.1, Marty
+ * 27 Dec 2026). Like the grounds they may differ in Dark (`night`), by hue and never by lightness, so they sit beside
+ * BRAND_GROUNDS and not among BRAND_COLOURS' roles. No app reads them yet: the web's index.css does from slice S1, the
+ * phone's constants/colors.ts from S5.
+ */
+export const BRAND_GREYS = {
+    text: {
+        /** The phone's four, neutral: constants/colors.ts `text.heading`, `body`, `secondary` and `muted`, unchanged. */
+        phone: {
+            heading: themed('#1c1d1a', WHITE),
+            body: themed('#2d2f2a', '#f3f4f6'),
+            secondary: themed('#55574f', '#9ca3af'),
+            muted: themed('#686a63', '#898f99'),
+        },
+        /**
+         * The web's three, sage: index.css --text-primary, --text-secondary and --text-muted. Light's `muted` (captions, hints,
+         * times) is a half step deeper than the --text-muted it replaces, #647664, which was 4.43 on the page. On a hover row
+         * in the dark looks quiet words are `chip.quiet`'s ink, not `muted` (3.77 there).
+         */
+        web: {
+            primary: themed(CHARCOAL, OAT_100),
+            secondary: themed(NATURE_900, NATURE_200, { night: NIGHT_200 }),
+            muted: themed(SAGE_650, NATURE_400, { night: NIGHT_400 }),
+        },
+    },
+    /**
+     * `field`: the edge of a text field, or of any control whose edge is all that marks it, on both apps: 3.0 or more on every
+     * page, card and sunken row (WCAG 2.x 1.4.11; the web's --border-input is 1.66 on Light's card). Not for a hover row in
+     * the dark looks (2.66).
+     */
+    edge: { field: themed('#748874', NATURE_500, { night: NIGHT_500 }) },
 } as const;
 
 /**
@@ -422,6 +500,14 @@ export type BrandGroundsFor = BrandColoursFor<typeof BRAND_GROUNDS>;
 /** One set's grounds, the same shape as BRAND_GROUNDS with plain hex leaves. */
 export function brandGrounds(set: BrandSet): BrandGroundsFor {
     return mapThemed(BRAND_GROUNDS, set) as BrandGroundsFor;
+}
+
+/** BRAND_GREYS with each leaf resolved to one set's hex. */
+export type BrandGreysFor = BrandColoursFor<typeof BRAND_GREYS>;
+
+/** One set's greys, the same shape as BRAND_GREYS with plain hex leaves. */
+export function brandGreys(set: BrandSet): BrandGreysFor {
+    return mapThemed(BRAND_GREYS, set) as BrandGreysFor;
 }
 
 const unique = (values: readonly string[]): string[] => values.filter((v, i) => values.indexOf(v) === i);
@@ -473,11 +559,10 @@ export const WEB_INK_GROUNDS: { readonly [T in BrandTheme]: readonly string[] } 
 export const PHONE_ONLY_ROLES: readonly string[] = ['bubble'];
 
 /**
- * Inks only the web app draws, judged on WEB_INK_GROUNDS (still 4.5). The phone's colors.ts never reads them
- * (__tests__/brand-colours.test.ts checks). `info`: #2563eb is 4.71-5.17 on the web's grounds but 4.498 on the phone's
- * sunken row (#f1efea), where it is never drawn; deepening it would change the web's light mode, which needs no change.
+ * The inks that read on the web's hover row (`web.hover`) in every set, judged there too. The rest do not: `brand` and
+ * `success` are 4.42 in Light, `accent` 4.35 in Dark, `terra` 3.74 in the dark looks. The test holds the list exact.
  */
-export const WEB_ONLY_INKS: readonly string[] = ['info'];
+export const HOVER_ROW_INKS: readonly string[] = ['danger', 'warning', 'event', 'learn', 'info', 'poll'];
 
 /**
  * How much of a deal tint the web lays over the chat (its old rgba alpha). Its words are judged on that composite; the
@@ -494,6 +579,9 @@ export const MAP_GROUNDS: { readonly [T in BrandTheme]: readonly string[] } = {
     light: ['#d3f8e2', '#f7f6f6', '#e9eaef', '#8fd8ec', '#f2efe9', '#aad3df', '#add19e', '#e0dfdf'],
     dark: ['#414e61', '#0f2f4d'],
 };
+
+/** The bar for a line that marks a control and is not words, `edge.field` (WCAG 2.x 1.4.11 Non-text Contrast, AA). */
+export const EDGE_BAR = 3;
 
 /** Roles allowed 3.0 instead of 4.5 because their words are always 24 px or larger (WCAG "large text"). None today. */
 export const LARGE_TEXT_ROLES: readonly string[] = [];
@@ -586,11 +674,11 @@ export function contrastRatio(a: string, b: string): number {
     return (Math.max(la, lb) + 0.05) / (Math.min(la, lb) + 0.05);
 }
 
-/** One pair a reader sees: `ink` words on `ground`, the bar it must clear, and what it reaches. */
+/** One pair a reader sees: `ink` words (or a field's edge) on `ground`, the bar it must clear, and what it reaches. */
 export interface BrandContrastPair {
     /** The set the pair is drawn in (`light`, `dark` or `night`); the field keeps its old name. */
     theme: BrandSet;
-    /** The role, e.g. `cta`, `chip.ok`, `ink.brand`. */
+    /** The role, e.g. `cta`, `chip.ok`, `ink.brand`, `text.web.muted`, `edge.field`. */
     role: string;
     /** What is being judged, e.g. `on / fill`, `on / hover`, `ink / tint`, `ink / #faf9f6`. */
     pair: string;
@@ -600,16 +688,18 @@ export interface BrandContrastPair {
     min: number;
 }
 
-/** Every words-on-colour pair the brand colours make, in every set, each ink on that set's own grounds. */
+/** Every words-on-colour pair the brand colours and the greys make, in every set, each ink on that set's own grounds. */
 export function brandContrastPairs(): BrandContrastPair[] {
     const pairs: BrandContrastPair[] = [];
     const min = (role: string) => (LARGE_TEXT_ROLES.includes(role) ? 3 : 4.5);
     for (const set of BRAND_SETS) {
         const at = (colour: Themed) => colourIn(colour, set);
-        const add = (role: string, pair: string, ink: string, ground: string) =>
-            pairs.push({ theme: set, role, pair, ink, ground, ratio: contrastRatio(ink, ground), min: min(role) });
+        const add = (role: string, pair: string, ink: string, ground: string, bar = min(role)) =>
+            pairs.push({ theme: set, role, pair, ink, ground, ratio: contrastRatio(ink, ground), min: bar });
         const webGrounds = brandWebInkGrounds(set);
         const inkGrounds = brandInkGrounds(set);
+        const g = brandGrounds(set);
+        const hover = g.web.hover;
         for (const [role, node] of Object.entries(BRAND_COLOURS)) {
             // A line on a map is not words: __tests__/map-area-ring.test.ts judges it on MAP_GROUNDS.
             if (role === 'map') continue;
@@ -624,12 +714,18 @@ export function brandContrastPairs(): BrandContrastPair[] {
                 for (const [name, chip] of Object.entries(node as { [name: string]: ChipRole })) {
                     add(`${role}.${name}`, 'ink / tint', at(chip.ink), at(chip.tint));
                 }
+            } else if (role === 'tier') {
+                // A level's name on its own tint, and as plain words on any page, card or row.
+                for (const [name, chip] of Object.entries(node as BrandColours['tier'])) {
+                    add(`tier.${name}`, 'ink / tint', at(chip.ink), at(chip.tint));
+                    for (const ground of [...inkGrounds, hover]) add(`tier.${name}`, `ink / ${ground}`, at(chip.ink), ground);
+                }
             } else if (role === 'bubble') {
                 const bubble = node as BrandColours['bubble'];
-                add(role, 'ink / tint', at(bubble.ink), at(bubble.tint));
+                for (const mark of ['ink', 'meta', 'read'] as const) add(role, `${mark} / tint`, at(bubble[mark]), at(bubble.tint));
             } else if (role === 'ink') {
                 for (const [name, ink] of Object.entries(node as BrandColours['ink'])) {
-                    for (const ground of WEB_ONLY_INKS.includes(name) ? webGrounds : inkGrounds) add(`ink.${name}`, `ink / ${ground}`, at(ink), ground);
+                    for (const ground of HOVER_ROW_INKS.includes(name) ? [...inkGrounds, hover] : inkGrounds) add(`ink.${name}`, `ink / ${ground}`, at(ink), ground);
                 }
             } else {
                 const fill = node as FillRole;
@@ -637,6 +733,17 @@ export function brandContrastPairs(): BrandContrastPair[] {
                 add(role, 'on / hover', at(fill.on), at(fill.hover));
             }
         }
+        // The greys. Each app's words on its own grounds, both apps' on the doodle; the web's on its hover row too, but for
+        // `muted` in the dark looks, where quiet words there are chip.quiet's ink. A field's edge the same, at EDGE_BAR.
+        const greys = brandGreys(set);
+        const quietOnHover = set === 'light' ? [hover] : [];
+        for (const [name, ink] of Object.entries(greys.text.phone)) {
+            for (const ground of [g.phone.page, g.phone.card, g.phone.sunken, g.doodle.ground]) add(`text.phone.${name}`, `ink / ${ground}`, ink, ground);
+        }
+        for (const [name, ink] of Object.entries(greys.text.web)) {
+            for (const ground of [...webGrounds, g.doodle.ground, ...(name === 'muted' ? quietOnHover : [hover])]) add(`text.web.${name}`, `ink / ${ground}`, ink, ground);
+        }
+        for (const ground of [...inkGrounds, ...quietOnHover]) add('edge.field', `edge / ${ground}`, greys.edge.field, ground, EDGE_BAR);
     }
     return pairs;
 }

@@ -24,6 +24,7 @@ import { GuestChatRow, GuestChatThread, GuestInvitationCard, guestChatAsListed, 
 import { guestRowsKnown } from '../lib/guest-chat-live';
 import { guestChatListed, isOwnEmptyRequest, requestsRowCount, requestsPillText } from '@beanpool/core';
 import { notSeenInThread, notSeenWords } from '@beanpool/core';
+import { isTombstone, messageActions, type ChatViewer } from '@beanpool/core';
 import { useRequestsUnseen } from '../lib/requests-seen';
 import { AddressCardPanel } from '../components/AddressCardPanel';
 import { OUTSIDE_CHATS_EVENT, chatsShown, outsideContext } from '../lib/outside-mail';
@@ -98,7 +99,6 @@ import { giftSheetFor } from '../lib/gift-moment';
 import { draftKey, draftSent, keepDraft, useKeptDraft } from '../lib/chat-drafts';
 
 const ALLOWED_REACTIONS = ['👍', '❤️', '😂', '😮', '😢', '🙏', '😁'];
-const MESSAGE_EDIT_WINDOW_MS = 15 * 60 * 1000;
 
 /**
  * A group chat as this page holds it (lib/group-chat-lines.ts): the node's chat answer, whether it is locked (by the node's
@@ -148,20 +148,6 @@ function postStatusWords(status: string): string {
 function nodeSaidNo(err: unknown): boolean {
     const status = (err as { status?: unknown } | null)?.status;
     return !!nodeRefusal(err) || !!requestPendingRefusal(err) || (typeof status === 'number' && status >= 400 && status < 500);
-}
-
-/**
- * A deleted line, by the rule the thread draws one by (`isTombstone` below; the phone's chat-actions.ts isTombstone): the
- * "Not seen yet" mark (notSeenHere) and the newest line the named line hangs under (newestLine) pass over it.
- */
-function isDeletedRow(m: { type?: string; metadata?: string }): boolean {
-    if (m.type === 'removed') return true;
-    try {
-        const meta: unknown = m.metadata ? JSON.parse(m.metadata) : null;
-        return !!meta && typeof meta === 'object' && (meta as { removed?: unknown }).removed === true;
-    } catch {
-        return false;
-    }
 }
 
 /** The one time under a bubble: core's time of day in the member's language ("9:05", as the phone's), empty for an unreadable stamp. */
@@ -671,7 +657,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             at: m.timestamp,
             seen: readAt != null && new Date(m.timestamp).getTime() <= readAt,
             delivered: true,
-            counts: m.type !== 'system' && m.authorPubkey !== 'SYSTEM' && !dmLineIsUnattributed(lineViews?.get(m.id)) && !isDeletedRow(m),
+            counts: m.type !== 'system' && m.authorPubkey !== 'SYSTEM' && !dmLineIsUnattributed(lineViews?.get(m.id)) && !isTombstone(m),
         })), Date.now());
         return found ? { id: shownMessages[found.index].id, notSeen: found.notSeen } : null;
     }, [shownMessages, activeConv, loadedDmId, identity.publicKey, lineViews, requestMode]);
@@ -695,7 +681,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         if (!activeConv || activeConv.type !== 'dm' || loadedDmId !== activeConv.id) return null;
         for (let i = shownMessages.length - 1; i >= 0; i--) {
             const m = shownMessages[i];
-            if (m.type === 'system' || m.authorPubkey === 'SYSTEM' || dmLineIsUnattributed(lineViews?.get(m.id)) || isDeletedRow(m)) continue;
+            if (m.type === 'system' || m.authorPubkey === 'SYSTEM' || dmLineIsUnattributed(lineViews?.get(m.id)) || isTombstone(m)) continue;
             return { id: m.id, mine: m.authorPubkey === identity.publicKey };
         }
         return null;
@@ -2509,6 +2495,17 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
             </button>
         ) : null;
         const inRequest = requestMode !== 'none';
+        // Who this member is in this chat, for core's rule on what a line offers (the phone's screens say the same three things).
+        const viewer: ChatViewer = {
+            kind: activeConv.type === 'dm' ? 'dm' : isGroupChat ? 'group' : 'enterprise',
+            myPubkey: identity.publicKey,
+            canPost: isGroupChat ? openGroup?.answer?.canPost !== false : !isPeerBlocked,
+            isModerator: isGroupChat && !!openGroup?.answer?.isConvenor,
+            inRequest,
+            // Someone else's line is reported with its own key in a locked group chat (S6), or as sealed, with its sender's
+            // signature, in a direct message (R0).
+            reportsLines: isGroupChat ? groupLocked : activeConv.type === 'dm',
+        };
         // Voice messages (V4, the phone's rules): in a DM both have accepted and a locked group's chat this member may write in,
         // where the community takes voice lines; never in a request, an event's or an enterprise's chat, or while editing.
         const voiceChat = nodeVoice && !editingMessage && !pendingImage && !isPeerBlocked && (
@@ -3057,18 +3054,17 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             }
                         } catch {}
 
-                        const isTombstone = msg.type === 'removed' || metaObj?.removed === true;
-                        const isConvenor = isGroupChat && !!openGroup?.answer?.isConvenor;
-                        const isTextEditable = isMe && !isTombstone && msg.type !== 'image' && msg.type !== 'voice' && msg.type !== 'system' && !msg.systemType &&
-                            (!isGroupChat || openGroup?.answer?.canPost !== false);
-                        const elapsedMs = isTextEditable ? Date.now() - new Date(msg.timestamp).getTime() : 0;
-                        const canEdit = isTextEditable && elapsedMs <= MESSAGE_EDIT_WINDOW_MS;
-                        const editClosed = isTextEditable && elapsedMs > MESSAGE_EDIT_WINDOW_MS;
-                        // Group chats and DMs, as on the phone: an enterprise chat refuses it (403). In a DM with a blocked peer the
-                        // phone's canPost is false, so it offers no Delete either.
-                        const canDelete = ((isGroupChat && openGroup?.answer?.canPost !== false) || (activeConv.type === 'dm' && !isPeerBlocked)) &&
-                            isMe && !isTombstone && msg.type !== 'system' && !msg.systemType;
-                        const canRemove = isGroupChat && isConvenor && !isMe && !isTombstone && msg.type !== 'system' && !msg.systemType;
+                        const removed = isTombstone(msg);
+                        // What Copy puts on the clipboard: the words as the bubble shows them. Nothing for a deleted or removed
+                        // line, a line that did not open, or a photo with no caption.
+                        const copyWords = copyableChatText(removed ? null : decryptMessage(msg), { removed, unreadable: UNREADABLE_BODIES });
+                        // What this line offers is core's rule, the phone's too (message-actions.ts): here only what it is and who is
+                        // looking. A line shown as nobody's was drawn above, and one of mine still on its way is drawn after the rows
+                        // (pendingHere), with its own Resend and Discard.
+                        const actions = messageActions({
+                            senderId: isMe ? identity.publicKey : groupLine ? groupLine.signer : msg.authorPubkey,
+                            text: copyWords, type: msg.type, systemType: msg.systemType, metadata: msg.metadata, rawTimestamp: msg.timestamp,
+                        }, viewer);
 
                         const reactions: { emoji: string; author: string }[] = Array.isArray(metaObj?.reactions)
                             ? metaObj.reactions.filter((r: any) => r && typeof r === 'object' && typeof r.emoji === 'string')
@@ -3081,13 +3077,10 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         const uniqueEmojis = Object.keys(reactionCounts);
                         const totalReactionsCount = reactions.length;
                         const myReaction = reactions.find((r: any) => r && r.author === identity.publicKey);
-                        const showEmojiPicker = !inRequest && activeEmojiPickerId === msg.id;
+                        const showEmojiPicker = actions.react && activeEmojiPickerId === msg.id;
                         const isTopMessage = index < 2;
                         // A long message folds with "…more" (FoldedChatText); never a removed line, nor one being edited.
-                        const foldable = !isTombstone && editingMessage?.id !== msg.id;
-                        // What Copy puts on the clipboard: the words as the bubble shows them. Nothing for a deleted or removed
-                        // line, a line that did not open, or a photo with no caption.
-                        const copyWords = copyableChatText(isTombstone ? null : decryptMessage(msg), { removed: isTombstone, unreadable: UNREADABLE_BODIES });
+                        const foldable = !removed && editingMessage?.id !== msg.id;
                         // Links in the words open, as on the phone (chat-links.ts): never in a line that did not open or was
                         // deleted (no words to copy), nor in a chat that is still a request (the phone's onPressUrl is left out
                         // there too: a stranger's first words are not a way out of the app).
@@ -3181,7 +3174,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                 }}>
                                     {/* The listing this line is about, opened from its own sealed part (aboutOfLines): a card at the top of the bubble it
                                         belongs to, never a header over the chat. Never on a deleted line. */}
-                                    {!isTombstone && aboutOfLines.get(msg.id) && (
+                                    {!removed && aboutOfLines.get(msg.id) && (
                                         <AboutCard about={aboutOfLines.get(msg.id)!} tone={isMe ? 'mine' : 'other'} onOpen={(postId) => onNavigate?.('marketplace', postId)} />
                                     )}
                                     {metaObj && metaObj.replyToId && replyQuote(metaObj.replyToId, isMe)}
@@ -3250,7 +3243,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                     )}
                                                 </>
                                             );
-                                        })() : msg.type === 'voice' && !isTombstone ? (() => {
+                                        })() : msg.type === 'voice' && !removed ? (() => {
                                             // A voice message (V4): its words (empty) opened first; then its sealed part, under the same key
                                             // and sender (a DM's thread check, a group's view). One from a request stays closed, unfetched.
                                             if (groupLine && openGroup) {
@@ -3315,11 +3308,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 {readByPeer ? '✓✓' : '✓'}
                                             </span>
                                         )}
-                                        {/* No replies or reactions in a chat that is still a request: the opener's are
-                                            refused until it is accepted, and the person it is for decides first. Nor on
-                                            a deleted line: the node refuses a reaction to it (403), as the phone hides them. */}
-                                        {!inRequest && !isTombstone && <>
-                                        <button
+                                        {actions.reply && <button
                                             type="button"
                                             onClick={(e) => { e.stopPropagation(); handleStartReply(msg); }}
                                             style={{
@@ -3341,8 +3330,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             aria-label={t('Reply to message')}
                                         >
                                             {t('Reply')}
-                                        </button>
-                                        <button
+                                        </button>}
+                                        {actions.react && <button
                                             type="button"
                                             onClick={(e) => {
                                                 e.stopPropagation();
@@ -3368,12 +3357,10 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             title={t('React')}
                                         >
                                             {t('React')}
-                                        </button>
+                                        </button>}
                                         {/* Someone else's line of a locked group chat, opened here: reported with its own key (S6);
                                             or of a direct message: reported as sealed, with its sender's signature (R0). */}
-                                        {(groupLine
-                                            ? groupLocked && !groupLine.mine && !groupLine.unattributed && !!openGroup?.thread?.views.get(msg.id)?.signer
-                                            : activeConv?.type === 'dm' && msg.authorPubkey !== identity.publicKey && isEncryptedNonce(msg.nonce) && lineViews?.get(msg.id)?.text != null) && (
+                                        {actions.report && (
                                             <button
                                                 type="button"
                                                 onClick={(e) => { e.stopPropagation(); setReportingLine(msg); }}
@@ -3398,9 +3385,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 {t('Report', undefined, 'button: report a message')}
                                             </button>
                                         )}
-                                        </>}
-                                        {/* Open to a chat that is still a request too: copying sends nothing to anyone. */}
-                                        {copyWords !== null && (
+                                        {actions.copy && copyWords !== null && (
                                             <CopyMessageButton
                                                 text={copyWords}
                                                 style={{
@@ -3421,7 +3406,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 }}
                                             />
                                         )}
-                                        {canDelete && (
+                                        {actions.delete && (
                                             <button
                                                 type="button"
                                                 onClick={(e) => { e.stopPropagation(); setConfirmDeleteMsg(msg); }}
@@ -3446,7 +3431,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 {t('Delete')}
                                             </button>
                                         )}
-                                        {canRemove && (
+                                        {actions.remove && (
                                             <button
                                                 type="button"
                                                 onClick={(e) => { e.stopPropagation(); setConfirmRemoveMsg(msg); }}
@@ -3471,7 +3456,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 {t('Remove')}
                                             </button>
                                         )}
-                                        {canEdit && (
+                                        {actions.edit && (
                                             <button
                                                 type="button"
                                                 onClick={(e) => { e.stopPropagation(); handleStartEdit(msg); }}
@@ -3496,7 +3481,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 {t('Edit', undefined, 'button: edit a message')}
                                             </button>
                                         )}
-                                        {editClosed && (
+                                        {actions.editClosed && (
                                             activeEditNoticeId === msg.id ? (
                                                 <span
                                                     role="status"

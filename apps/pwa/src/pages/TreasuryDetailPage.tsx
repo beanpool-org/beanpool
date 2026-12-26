@@ -35,6 +35,7 @@ import {
     isAmbiguousAmount, parseAmount, type PriceUnit, type WordKey, BANNER_PICTURE, releaseAsksHours,
     carryTotalToEach, perItemCreateFields, perItemLines, priceUnitsOffered, upperCase, type PerItemField, enterpriseSendOffered,
     HOLD_CLOCK_SLACK_MS, HOLD_WORDS, sweepInLedger, transferInRows,
+    canRemoveMessage,
 } from '@beanpool/core';
 import { usePictureCrop } from '../components/PictureCropDialog';
 import { ReportModal } from '../components/ReportModal';
@@ -1234,6 +1235,9 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
     const myPubkey: string | null = identity?.publicKey ?? null;
     const iAmLead = keeperList.some((k) => k.publicKey === myPubkey && k.role === 'lead');
     const removableKeepers = keeperList.filter((k) => canRemoveKeeper(k, myPubkey, iAmLead, keeperChanges));
+    // The discussion's messages a keeper may remove, by core's rule on what a message offers (the phone's Manage asks it too).
+    const removableMessages = threadMessages.filter((m) => canRemoveMessage(
+        { senderId: m.authorPubkey, type: m.type, systemType: m.systemType, metadata: m.metadata }, { kind: 'enterprise', myPubkey, canPost: !threadReadOnly, isModerator: isKeeperOfThis }));
     const isEligibleSuccessor = isKeeperOfThis && !!identity?.publicKey && !!leadInactivity?.leadPubkey && identity.publicKey !== leadInactivity.leadPubkey;
 
     // Map pin: only this enterprise's ACTIVE keepers, and never on a closed enterprise. The keepers list marks
@@ -2124,7 +2128,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 )}
 
                                 {/* The discussion's messages a keeper may remove (each then shows as removed by a keeper). */}
-                                {!isEffectivePreview && isKeeperOfThis && threadMessages.some((m) => m.type !== 'removed') && (
+                                {!isEffectivePreview && removableMessages.length > 0 && (
                                     <section data-testid="manage-thread" aria-labelledby="manage-thread-heading" className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm space-y-3">
                                         <div>
                                             <h2 id="manage-thread-heading" className="m-0 text-base font-extrabold text-nature-900 dark:text-white">
@@ -2136,7 +2140,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         </div>
                                         {threadError && <p role="alert" className="m-0 text-sm font-medium text-bp-ink-danger">{threadError}</p>}
                                         <ul className="m-0 p-0 list-none divide-y divide-nature-100 dark:divide-nature-800">
-                                            {threadMessages.filter((m) => m.type !== 'removed').map((m) => {
+                                            {removableMessages.map((m) => {
                                                 const authorName = m.authorCallsign || (m.authorPubkey ? m.authorPubkey.slice(0, 8) : t('Member'));
                                                 return (
                                                     <li key={m.id} className="py-2 flex items-start gap-3">

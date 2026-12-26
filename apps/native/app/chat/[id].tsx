@@ -1604,9 +1604,14 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         myPubkey: identity?.publicKey ?? null,
         canPost: !isPeerBlocked,
         isModerator: false,
+        // A chat that is still a request offers no Reply and no React, on either side of it: the person it is for decides
+        // first, and their reaction would reach the opener while it still reads waiting; the opener's are refused until it
+        // is accepted (PR #2540 review 4394827119). Nor a line's own Report: a request's is the bar's, which blocks its
+        // sender too. Their own line still edits and deletes.
+        inRequest: requestMode !== 'none',
         // A report goes to the moderators of the chat's own community: in place, that community's (slice S3).
         reportsLines: true,
-    }), [identity?.publicKey, isPeerBlocked]);
+    }), [identity?.publicKey, isPeerBlocked, requestMode]);
 
     // One line reported to the moderators, as its sender's signature and these words (core dm-line-report.ts). `blocks`:
     // Report on a request, which blocks its sender too (utils/request-report.ts). The sheet stays under the dialog until OK.
@@ -1785,14 +1790,9 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
 
         const isMe = identity?.publicKey ? item.senderId === identity.publicKey : false;
         const showActions = activeMessageActionsId === item.id;
-        // A chat that is still a request offers no Reply and no React, as the web (MessagesPage `inRequest`): the person it
-        // is for decides first, and their reaction would reach the opener while it still reads waiting; the opener's are
-        // refused until it is accepted (PR #2540 review 4394827119). Their own line still edits and deletes.
         const inRequest = requestMode !== 'none';
         const showEmojiPicker = !inRequest && activeEmojiPickerId === item.id;
-        const allowed = messageActions(item, viewer);
-        // Nor a line's own Report: a request's is the bar's, which blocks its sender too (the web's the same).
-        const actions = inRequest ? { ...allowed, reply: false, react: false, report: false } : allowed;
+        const actions = messageActions(item, viewer);
 
         const handleEmojiSelect = async (emoji: string) => {
             if (!identity?.publicKey || inRequest) return;

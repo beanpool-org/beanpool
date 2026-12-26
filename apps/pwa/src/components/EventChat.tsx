@@ -12,7 +12,7 @@
  */
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { formatDate, t } from '@beanpool/core';
+import { formatDate, messageActions, t, type ChatViewer } from '@beanpool/core';
 import { chatLineWords } from '../lib/chat-line-words';
 import {
     getEventChat, postEventChatMessage, removeEventChatMessage,
@@ -219,6 +219,8 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
     }
 
     const canPost = view.canPost && !!identity;
+    // Who this member is here, for core's rule on what a message offers (the phone's EventChatView says the same).
+    const viewer: ChatViewer = { kind: 'event', myPubkey: identity?.publicKey ?? null, canPost, isModerator: view.isHost };
 
     return (
         <div data-testid="event-chat" className="h-full max-w-4xl mx-auto w-full flex flex-col min-w-0">
@@ -268,6 +270,9 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                             const author = m.authorCallsign || m.authorPubkey?.slice(0, 8) || t('Member');
                             // The words as drawn; nothing to copy on a removed line.
                             const copyWords = copyableChatText(decodeEventChatText(m.ciphertext, m.type, m.metadata), { removed: isRemoved });
+                            const actions = messageActions({
+                                senderId: m.authorPubkey, text: copyWords, type: m.type, systemType: m.systemType, metadata: m.metadata, rawTimestamp: m.timestamp,
+                            }, viewer);
                             return (
                                 <li key={m.id} className="py-3 flex items-start gap-2 min-w-0">
                                     <MemberAvatar avatarUrl={m.authorAvatar} pubkey={m.authorPubkey} callsign={author} size={32} alt="" className="flex-shrink-0 bg-nature-100 dark:bg-nature-800" />
@@ -279,15 +284,15 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                                         <p dir="auto" className={`m-0 mt-1 text-sm leading-relaxed whitespace-pre-wrap break-words select-text ${isRemoved ? 'italic text-nature-400 dark:text-nature-400' : 'text-nature-800 dark:text-nature-200'}`}>
                                             <FoldedChatText text={decodeEventChatText(m.ciphertext, m.type, m.metadata)} enabled={!isRemoved} display="block" links={copyWords !== null} />
                                         </p>
-                                        {(copyWords !== null || (view.isHost && !isRemoved)) && (
+                                        {(actions.copy || actions.remove) && (
                                             <div className="flex flex-wrap items-center -ml-2">
-                                                {copyWords !== null && (
+                                                {actions.copy && copyWords !== null && (
                                                     <CopyMessageButton
                                                         text={copyWords}
                                                         className="mt-1 min-h-[48px] px-2 bg-transparent border-0 text-xs font-bold text-nature-700 dark:text-nature-300 cursor-pointer"
                                                     />
                                                 )}
-                                                {view.isHost && !isRemoved && (
+                                                {actions.remove && (
                                                     <button
                                                         type="button"
                                                         onClick={() => remove(m)}

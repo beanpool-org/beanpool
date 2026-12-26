@@ -748,7 +748,7 @@ export default function ProjectsScreen() {
             />
             <FloatingAddButton
                 label={t('Start something')}
-                color={colors.brand.fill}
+                fill={colors.brand.fill}
                 onPress={() => setShowStartSomething(true)}
                 testID="commons-add"
             />

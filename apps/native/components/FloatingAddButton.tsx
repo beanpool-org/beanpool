@@ -11,7 +11,7 @@ import { isSmallScreen } from '../utils/small-screen';
  * It always sits whole above Android's bar. Whether it steps aside is the screen's (utils/fab-band.ts). The Map's copy is in
  * the protected map file and is not this one.
  */
-export function FloatingAddButton({ label, words, onPress, testID, color }: {
+export function FloatingAddButton({ label, words, onPress, testID, fill }: {
     /** What a screen reader says. */
     label: string;
     /** The words beside the "+" from 360 up; none: round at every width. */
@@ -19,7 +19,7 @@ export function FloatingAddButton({ label, words, onPress, testID, color }: {
     onPress: () => void;
     testID: string;
     /** Its fill; the Needs orange unless the page has its own. */
-    color?: string;
+    fill?: string;
 }) {
     const { colors } = useTheme();
     const { width, fontScale } = useWindowDimensions();
@@ -35,7 +35,7 @@ export function FloatingAddButton({ label, words, onPress, testID, color }: {
             testID={testID}
             style={[
                 styles.fab,
-                { bottom: fabBottomDp(insets.bottom), right: small ? 16 : 24, backgroundColor: color ?? colors.action.fab },
+                { bottom: fabBottomDp(insets.bottom), right: small ? 16 : 24, backgroundColor: fill ?? colors.action.fab },
                 round ? [styles.round, { width: size, height: size, borderRadius: size / 2 }] : styles.pill,
             ]}
         >

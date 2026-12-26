@@ -1138,7 +1138,7 @@ export function removePost(broadcast: BroadcastFn, id: string, callerPublicKey: 
     // standing deal stops after its current period, which is still paid at its end, and the listing hides at once.
     const pendingTx = db.prepare(`SELECT COUNT(*) as c FROM marketplace_transactions WHERE post_id = ? AND status = 'pending' AND standing_id IS NULL`).get(id) as any;
     const dealSides = openDealSides(id);
-    if (pendingTx && pendingTx.c > 0) throw new Error(word('This post has a deal in escrow — complete or cancel the deal before deleting it'));
+    if (pendingTx && pendingTx.c > 0) throw new Error(word('This post has a deal under way. Finish or cancel the deal before you delete the post.'));
 
     let removed = false;
     let standingTold: StandingNotice[] = [];

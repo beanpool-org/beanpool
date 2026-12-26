@@ -104,19 +104,6 @@
         "Trust hold cancelled and funds refunded."
       ]
     },
-    "escrow": {
-      "node": [
-        "Buyer has insufficient balance to cover escrow",
-        "Escrow release failed",
-        "Failed to lock funds in escrow",
-        "Failed to lock funds in escrow — insufficient balance or ledger error",
-        "Failed to refund escrow funds",
-        "Failed to refund the unearned escrow hours",
-        "Failed to release escrow funds",
-        "Failed to top up escrow for the extra hours",
-        "This post has a deal in escrow — complete or cancel the deal before deleting it"
-      ]
-    },
     "B as the unit": {
       "phone": [
         "-{amount} B",
@@ -236,11 +223,6 @@
         "or all for {n} 🫘",
         "{n} 🫘 each",
         "🫘 Thank {name}"
-      ],
-      "node": [
-        "🫘 A project you backed changed its end date",
-        "🫘 Pledges went back to their backers",
-        "🫘 Your pledge came back"
       ]
     },
     "Commons Pool": {
@@ -353,10 +335,6 @@
       ],
       "node": [
         "Cannot delete enterprise account with non-zero balance ({balance} Beans). Sweep or refund funds first.",
-        "Failed to lock funds in escrow",
-        "Failed to lock funds in escrow — insufficient balance or ledger error",
-        "Failed to refund escrow funds",
-        "Failed to release escrow funds",
         "This enterprise has been closed, so its funds can no longer be moved."
       ]
     },

@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ru by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продажа нескольких штук — BeanPool members' guide</title>
+    <meta name="description" content="Укажите цену Предложения за штуку, сколько у вас есть, и добавьте цену за все. Как покупатель выбирает количество и как меняется счёт, когда сделки начинаются, завершаются и отменяются.">
+    <link rel="canonical" href="https://beanpool.org/guide/ru/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Продажа нескольких штук — BeanPool members' guide">
+    <meta property="og:description" content="Укажите цену Предложения за штуку, сколько у вас есть, и добавьте цену за все. Как покупатель выбирает количество и как меняется счёт, когда сделки начинаются, завершаются и отменяются.">
+    <meta property="og:url" content="https://beanpool.org/guide/ru/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Рынок</a></p>
+        <h1>Продажа нескольких штук</h1>
+        <p class="lede">Укажите цену Предложения за штуку, сколько у вас есть, и добавьте цену за все. Как покупатель выбирает количество и как меняется счёт, когда сделки начинаются, завершаются и отменяются.</p>
+        <h2>Когда это использовать</h2>
+        <p>У публикации одна цена за одну сделку. Для партии одинаковых вещей — например, 20 солнечных панелей, банок мёда или рассады помидоров — выберите для Предложения цену <strong>За штуку</strong>. Она включает три вещи:</p>
+        <ul>
+            <li><strong>цену за одну</strong>,</li>
+            <li><strong>сколько у вас есть</strong> и</li>
+            <li>при желании — <strong>цену за все</strong>.</li>
+        </ul>
+        <p>В примерах на этой странице продавец Rob продаёт 20 солнечных панелей по 300 бобов за штуку или все 20 за 5 500 бобов.</p>
+        <p>Покупатель затем выбирает, сколько взять. Публикация с одной ценой работает точно так же, как раньше. <strong>За штуку</strong> — только для Предложений: Спрос, вещь, которую вы одалживаете, и еженедельную или ежемесячную публикацию нельзя выставить с ценой <strong>За штуку</strong>.</p>
+        <h2>Как опубликовать</h2>
+        <p>Начните публикацию как обычно (см. «Публикация объявления»), выберите <strong>Предложение</strong> и в качестве единицы выберите <strong>За штуку</strong> — сразу после <strong>Всего</strong>. Появятся три поля:</p>
+        <ul>
+            <li><strong>ЦЕНА ЗА ШТУКУ:</strong> сколько стоит одна. Нажмите <strong>БЕСПЛАТНО</strong> (в веб-приложении введите 0), чтобы отдать их даром.</li>
+            <li><strong>СКОЛЬКО У ВАС ЕСТЬ?</strong> Целое число от 1 до 9 999.</li>
+            <li><strong>ИЛИ ВСЕ ВМЕСТЕ ЗА (НЕОБЯЗАТЕЛЬНО):</strong> одна цена за все вещи вместе. Оставьте поле пустым, чтобы продавать только по одной.</li>
+        </ul>
+        <p>Строка под последним полем показывает, как обстоят дела:</p>
+        <ul>
+            <li>Пусто: <strong>Оставьте пустым, чтобы продавать только по одному.</strong></li>
+            <li>Выгодная цена — меньше, чем по одной, или такая же: <strong>Все 20 за 5 500 бобов. По одному выходит 6 000.</strong></li>
+            <li>Больше, чем при покупке по одной: <strong>По одному 20 выходит на 6 000 бобов. Цена за все не может быть выше.</strong> Публикация не принимается, пока вы не снизите цену.</li>
+        </ul>
+        <p>Под ценой приложение показывает, что вы получите после комиссии Рынка 1,5%, за одну и за все: <strong>1.5% идёт сообществу. Вы получаете 295,50 боба за штуку или 5 417,50 за все.</strong> У бесплатной публикации нет цены за все, а цена за все бывает только для 2 и более вещей.</p>
+        <p>Если вы уже ввели всю цену как <strong>Всего</strong>, а затем выбрали <strong>За штуку</strong>, эта сумма переносится в поле для всех, а поле для одной остаётся пустым, чтобы вы его заполнили.</p>
+        <p>Остальная форма — как для любого Предложения: хотя бы одно фото, метки, место и кто может её видеть. <strong>Повторяющееся</strong> не предлагается для Предложения с ценой <strong>За штуку</strong>: его место занимает счётчик, и публикация закрывается, когда всё продано.</p>
+        <h2>Что видят покупатели</h2>
+        <p>На карточке строка выглядит так: <strong>300 бобов за штуку · ещё 20 · или все за 5 500</strong>. На маленькой карточке цена стоит в конце строки как <strong>по 300 🫘</strong>, с <strong>ещё 20 · или все за 5 500 🫘</strong> под заголовком, а плитка показывает <strong>ЕЩЁ 20</strong>. Бесплатная показывает <strong>Бесплатно</strong> и под этим <strong>ещё 20</strong>. На самой публикации поле цены показывает цену за одну, сколько осталось, и <strong>или все 20 за 5 500 бобов</strong>.</p>
+        <p>Цена за все — ровно за это количество. Она показывается, только пока все вещи на месте:</p>
+        <ul>
+            <li>Как только кто-то берёт одну отдельно, цена за все перестаёт показываться, и публикация показывает <strong>ещё 19</strong>. Цена за все 20 не подходит к 19.</li>
+            <li>Если эту сделку отменят, все 20 вернутся, и цена за все снова появится.</li>
+            <li>Если часть продана окончательно, откройте <strong>Редактировать объявление</strong> и задайте новую цену за остаток.</li>
+        </ul>
+        <p>Когда не осталось ни одной, но сделка ещё идёт, публикация показывает <strong>Пока всё разобрано</strong>. Если ту сделку отменят, вещи вернутся. Когда не осталось ни одной и все сделки завершены, публикация закрывается как <strong>Распродано</strong>, как любое проданное Предложение.</p>
+        <h2>Как взять несколько</h2>
+        <p>Откройте Предложение и нажмите <strong>🤝 Принять Предложение</strong>. Окно спросит: <strong>Сколько вы хотите взять?</strong></p>
+        <ul>
+            <li><strong>Выберите количество:</strong> используйте <strong>−</strong> и <strong>+</strong> или введите число. Это целое число от 1 до оставшегося количества, и окно показывает цену за одну и сколько осталось.</li>
+            <li><strong>Все 20 за 5 500 бобов:</strong> показывается, только пока действует цена за все, вместе с тем, насколько это дешевле, чем по одной (больше ничего, если цена та же). Если дойти до всех 20, этот вариант выбирается за вас, так что никто не платит 6 000 там, где предлагается 5 500.</li>
+        </ul>
+        <p>Под вариантами окно показывает, сколько вы заплатите и что с этим будет: <strong>3 × 300 = 900 бобов</strong>, затем <strong>Сейчас удержано в сделке: 900 бобов. Rob получит 886,50, когда вы переведёте бобы (1.5% идёт сообществу).</strong> За все: <strong>Все 20 за 5 500 бобов</strong> и <strong>Сейчас удержано в сделке: 5 500 бобов. Rob получит 5 417,50, когда вы переведёте бобы (1.5% идёт сообществу).</strong></p>
+        <p>Нажмите <strong>Подтвердить</strong>. В сделке удерживаются ровно показанные бобы, и тем же шагом эти вещи уходят из счётчика, так что никто другой не может их взять. Ждать согласия продавца не нужно, и нельзя сначала спросить, а договориться позже. Как и с любым Предложением, по одной публикации у вас может быть только одна сделка за раз.</p>
+        <p>Если что-то изменилось, пока вы смотрели, окно сообщит об этом и покажет публикацию в её текущем виде. Ничего никогда не удерживается в сумме, которую вы не видели. Вы можете увидеть:</p>
+        <ul>
+            <li><strong>Сейчас осталось всего 2. Выберите не больше 2.</strong></li>
+            <li><strong>Все уже разобраны.</strong></li>
+            <li><strong>Одну штуку только что взяли, поэтому цена за все больше не действует. Остальные всё ещё можно брать по одному.</strong></li>
+            <li><strong>Цена изменилась, пока вы смотрели. Проверьте её и попробуйте ещё раз.</strong></li>
+            <li><strong>Выберите целое число, 1 или больше.</strong></li>
+        </ul>
+        <h2>Сделка с обеих сторон</h2>
+        <p>Публикация покупателя показывает <strong>✅ 11 нояб.: вы взяли 3 · удержано в сделке: 900 бобов</strong> (за все — <strong>✅ 11 нояб.: вы взяли все 20 · удержано в сделке: 5 500 бобов</strong>). Продавцу приходит сообщение: <strong>Dana: взято 3 из «Солнечные панели». Удержано в сделке: 900 бобов.</strong></p>
+        <p>Публикация продавца показывает <strong>ещё 17 · 3 отложено для покупателей</strong>, а в разделе <strong>Сделки в процессе</strong> каждая сделка — отдельная строка: <strong>Dana · 3 за 900 бобов удержано · с 11 нояб.</strong> или <strong>Dana · все 20 за 5 500 бобов удержано · с 11 нояб.</strong> В разделе <strong>Ваши сделки</strong> и в чате сделка называется <strong>3 × Солнечные панели</strong> или <strong>Все 20 × Солнечные панели</strong>.</p>
+        <p>Дальше — как в «Сделка шаг за шагом». Выполните работу или передайте вещь, и покупатель нажмёт <strong>Перевести бобы</strong>, когда всё готово. Сделка на несколько вещей оплачивает то, что было удержано: поля для полученного количества нет. Если из рук в руки перешло меньше, любой из вас отменяет сделку, и покупатель снова берёт нужное количество. Комиссия Рынка 1,5% берётся один раз со всей сделки и идёт в Фонд общих проектов вашего сообщества.</p>
+        <h2>Как меняется счётчик</h2>
+        <p>Счётчик никогда не является деньгами и никогда не меняет баланс. Он меняется вместе со сделками:</p>
+        <ul>
+            <li><strong>Бобы покупателя удерживаются в сделке:</strong> счётчик уменьшается на взятое количество.</li>
+            <li><strong>Сделку отменяет любой из вас:</strong> эти вещи возвращаются. Приостановленная публикация остаётся приостановленной.</li>
+            <li><strong>Бобы по сделке переведены:</strong> вещи проданы и в счётчик не возвращаются.</li>
+            <li><strong>Администратор разрешает неудавшуюся сделку</strong> (см. «Если сделка не удалась»): возврат средств возвращает вещи; перевод или раздел засчитывает их как проданные.</li>
+        </ul>
+        <h2>Как изменить</h2>
+        <p>Откройте свою публикацию и нажмите <strong>Редактировать объявление</strong>. Вы увидите те же поля, а счётчик будет называться <strong>СКОЛЬКО У ВАС ОСТАЛОСЬ?</strong> Когда часть отложена для покупателей, об этом говорит строка: <strong>Для покупателей сейчас отложено: 3. Здесь это не считается.</strong> Введите, сколько у вас осталось, не считая их.</p>
+        <ul>
+            <li>Вы можете менять счётчик и цену за все, пока идут сделки. Это ваш запас, и каждая сделка сохраняет цифры, по которым была заключена.</li>
+            <li>Цену за одну нельзя менять, пока идёт сделка, как и у любого Предложения. Сначала отклоните или отмените сделку.</li>
+            <li>Цена за все действует для одного количества — того, с которым вы её сохранили. Если с тех пор покупатели взяли часть и она больше не подходит, её поле открывается пустым со строкой вроде <strong>Ваша цена за все была рассчитана на 20. Сейчас осталось 17, поэтому она не показывается. Задайте цену на остаток (17) или оставьте поле пустым.</strong> Если оставить его пустым, цена сама вернётся, если те сделки отменят. Цена, которую вы задаёте сейчас, действует для количества, с которым вы её сохраните.</li>
+            <li>Если покупатель берёт часть, пока вы редактируете, сохранение останавливается с сообщением <strong>Пока вы редактировали, кто-то взял часть. Сейчас осталось 17. Проверьте число и сохраните снова.</strong> Ничего из этого сохранения не записано.</li>
+            <li>Количество 0 не принимается: <strong>Чтобы прекратить продажу, приостановите или удалите объявление.</strong> Можно использовать <strong>Приостановить Предложение</strong>, как для любого Предложения.</li>
+            <li>Нельзя удалить публикацию, пока по одной из её сделок удерживаются бобы. Приложение сообщит об этом; сначала завершите или отмените сделку.</li>
+        </ul>
+        <h2>В глобальном сообществе</h2>
+        <p>Копия публикации с ценой «За штуку» в глобальном сообществе показывает только цену за одну, например <strong>300 бобов за штуку в Byron</strong>. Она не показывает ни счётчик, ни цену за все, потому что в вашем сообществе они меняются каждый час. Как и любую копию, там её никто не может взять. Чтобы купить, нужно попросить о вступлении в ваше сообщество.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Публикация объявления</strong><span>Разместите то, что вы отдадите или сделаете для других, или то, что вы ищете.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Сделка шаг за шагом</strong><span>От первого вопроса до оплаты, для Предложения и для Спроса, и написание отзыва.</span></a></li>
+            <li><a href="my-deals.html"><strong>Ваши сделки</strong><span>Единое место для текущих обменов, активных объявлений и истории сделок.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Если сделка не удалась</strong><span>Отмена сделки и порядок действий, если не получается договориться.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Обзор Рынка</strong><span>Поиск Предложений и Спроса с фильтрами по категориям и расстоянию.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

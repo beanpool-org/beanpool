@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risque de crédit : d’où il vient — BeanPool members' guide</title>
+    <meta name="description" content="Le mot que les propriétaires, admins et parrains voient à côté de la ligne de crédit d’un membre, ce sur quoi il repose, chaque raison qu’il peut donner et comment on peut le fausser.">
+    <link rel="canonical" href="https://beanpool.org/guide/fr/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Risque de crédit : d’où il vient — BeanPool members' guide">
+    <meta property="og:description" content="Le mot que les propriétaires, admins et parrains voient à côté de la ligne de crédit d’un membre, ce sur quoi il repose, chaque raison qu’il peut donner et comment on peut le fausser.">
+    <meta property="og:url" content="https://beanpool.org/guide/fr/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fr_FR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Registre</a></p>
+        <h1>Risque de crédit : d’où il vient</h1>
+        <p class="lede">Le mot que les propriétaires, admins et parrains voient à côté de la ligne de crédit d’un membre, ce sur quoi il repose, chaque raison qu’il peut donner et comment on peut le fausser.</p>
+        <h2>Ce que c'est</h2>
+        <p>Le <strong>risque de crédit</strong> est un mot que les personnes qui accordent du crédit ici (les propriétaires, les administrateurs et les parrains) voient à côté de la ligne de crédit d'un membre. Il les aide à décider s'il faut accorder davantage à quelqu'un. C'est un conseil destiné à une personne. Ce n'est pas une note, ce n'est pas un badge de mérite, et il ne figure pas sur votre profil.</p>
+        <p>Ce mot est l'un des 4 possibles, chacun avec une forme, pour qu'il ne repose jamais sur la seule couleur :</p>
+        <ul>
+            <li>○ <strong>Risque de crédit : pas encore connu.</strong></li>
+            <li>✓ <strong>Risque de crédit : faible.</strong></li>
+            <li>! <strong>Risque de crédit : moyen.</strong></li>
+            <li>✕ <strong>Risque de crédit : élevé.</strong></li>
+        </ul>
+        <p>Sous le mot figurent les raisons, chacune en une phrase. La règle la plus grave qui s'applique fixe le mot : une seule raison de niveau élevé le rend donc élevé, quel que soit le nombre de raisons de niveau faible.</p>
+        <p><strong>Pas encore connu n'est pas une mauvaise note.</strong> C'est ce que lit une personne nouvelle, et cela veut dire : commencer petit.</p>
+        <p>Vous pouvez lire ce que voient de vous les personnes qui accordent du crédit : <strong>Ce que voient les personnes qui accordent du crédit</strong>, dans votre Registre.</p>
+        <h2>Sur quoi il repose</h2>
+        <p>Chaque fait se trouve sur le propre serveur de votre communauté. Il y en a 3 types :</p>
+        <ul>
+            <li><strong>Les faits que tout membre peut déjà lire sur un profil :</strong> quand la personne a rejoint la communauté et qui l'a invitée, et combien de ses échanges ont été menés à terme et annulés.</li>
+            <li><strong>Le solde et la ligne de crédit :</strong> la part de la ligne que la personne utilise. Toute personne qui accorde du crédit le voit. Pendant 30 jours, cela compte aussi la dette qu'un don de haricots a remboursée (voir ci-dessous).</li>
+            <li><strong>Les faits que seuls les propriétaires et les administrateurs voient :</strong> si la personne est confirmée, qui s'est porté garant pour elle et pour combien, si un administrateur a gelé sa ligne de crédit, si ses échanges ressemblent à un circuit fermé, un litige qu'un administrateur a tranché en sa défaveur, la date de sa dernière vente, et comment vont les personnes dont elle s'est portée garante.</li>
+        </ul>
+        <p>Les chiffres dans les raisons ci-dessous sont des exemples.</p>
+        <h2>Les raisons, par niveau</h2>
+        <h3>Élevé</h3>
+        <p>Une seule de ces raisons suffit à le rendre élevé.</p>
+        <ul>
+            <li><strong>Un administrateur a gelé sa ligne de crédit.</strong> Les propriétaires et les administrateurs lisent ceci.</li>
+            <li><strong>Cette personne doit 900, soit 100 de plus que ne l’autorise sa ligne de crédit.</strong> Toute personne qui accorde du crédit lit ceci. La ligne a été abaissée ou gelée après ses dépenses.</li>
+            <li><strong>Dépenses en pause : cette personne doit 900, plus que les 300 débloqués par ses Offres.</strong> Toute personne qui accorde du crédit lit ceci.</li>
+            <li><strong>Ses échanges ressemblent à un circuit fermé : les mêmes haricots tournent dans un petit groupe.</strong> Les propriétaires et les administrateurs lisent ceci.</li>
+            <li><strong>Cette personne doit 900 sur 1 000, presque la totalité, et n’a fait aucune vente depuis 60 jours.</strong> Les propriétaires et les administrateurs lisent ceci. Presque la totalité veut dire 9 dixièmes ou plus.</li>
+            <li><strong>Un administrateur a tranché un litige en sa défaveur au cours des 12 derniers mois.</strong> Les propriétaires et les administrateurs lisent ceci.</li>
+            <li><strong>Moins de la moitié de ses échanges ont été menés à terme.</strong> Toute personne qui accorde du crédit lit ceci. Cela compte dès que 4 échanges ou plus ont pris fin, comme sur un profil.</li>
+            <li><strong>Du crédit qu’elle garantissait a été passé en perte.</strong> Les propriétaires et les administrateurs lisent ceci.</li>
+        </ul>
+        <h3>Moyen</h3>
+        <ul>
+            <li><strong>Cette personne doit 900 sur 1 000 : plus de la moitié.</strong> Toute personne qui accorde du crédit lit ceci.</li>
+            <li><strong>Sous zéro (900) sans aucune vente depuis 60 jours.</strong> Les propriétaires et les administrateurs lisent ceci.</li>
+            <li><strong>2 des 4 personnes qu’elle garantissait sont sous zéro.</strong> Les propriétaires et les administrateurs lisent ceci. Il en faut au moins 2, et au moins la moitié.</li>
+            <li><strong>Uniquement des échanges au sein de son propre cercle jusqu’ici.</strong> Les propriétaires et les administrateurs lisent ceci. Son cercle, c'est la personne qui l'a invitée, les personnes qu'elle a invitées, celles qui se sont portées garantes pour elle et celles dont elle s'est portée garante.</li>
+            <li><strong>3 échanges annulés.</strong> Toute personne qui accorde du crédit lit ceci. Il en faut 2 ou plus, et moins de 8 sur 10 menés à terme.</li>
+        </ul>
+        <h3>Faible</h3>
+        <p>Aucune des raisons ci-dessus, et une raison de faire confiance :</p>
+        <ul>
+            <li><strong>Confirmé comme connu par un administrateur.</strong> Les propriétaires et les administrateurs lisent ceci.</li>
+            <li><strong>5 échanges terminés avec 3 personnes différentes hors de son propre cercle.</strong> Les propriétaires et les administrateurs lisent ceci. Il faut au moins 3 échanges avec 2 personnes, et 30 jours ici.</li>
+        </ul>
+        <p>Un solde au-dessus de zéro n'est jamais une raison de faire confiance. Une personne proche peut envoyer des haricots pour un après-midi, et pendant 30 jours, un don n'efface pas non plus ce que quelqu'un devait.</p>
+        <h3>Pas encore connu</h3>
+        <p>Aucune des raisons ci-dessus.</p>
+        <ul>
+            <li><strong>Nouveau membre : aucun échange terminé pour l’instant.</strong> Toute personne qui accorde du crédit lit ceci.</li>
+            <li><strong>2 échanges terminés jusqu’ici.</strong> Toute personne qui accorde du crédit lit ceci.</li>
+        </ul>
+        <h2>Quand un don de haricots a payé la dette</h2>
+        <p>Si une personne devait des haricots et qu'un autre membre lui en a envoyé en don, le solde affiché pour cette personne est le vrai, tout de suite. Le mot, lui, attend. Pendant 30 jours, il lit encore ce que la personne devrait par ses propres échanges, jusqu'à ce que ses propres ventes l'aient regagné. Les 5 raisons fondées sur ce que quelqu'un doit se lisent alors ainsi.</p>
+        <p>Niveau élevé :</p>
+        <ul>
+            <li><strong>Par ses propres échanges, cette personne devrait 900, soit 100 de plus que ce que sa ligne de crédit permet. Un don de haricots en a payé 900 au cours des 30 derniers jours.</strong> Toute personne qui accorde du crédit lit ceci.</li>
+            <li><strong>Par ses propres échanges, cette personne devrait 900, plus que les 300 que ses Offres débloquent. Un don de haricots en a payé 900 au cours des 30 derniers jours.</strong> Toute personne qui accorde du crédit lit ceci.</li>
+            <li><strong>Par ses propres échanges, cette personne devrait 900 sur 1 000, presque tout, et n'a fait aucune vente depuis 60 jours. Un don de haricots en a payé 900 au cours des 30 derniers jours.</strong> Les propriétaires et les administrateurs lisent ceci.</li>
+        </ul>
+        <p>Niveau moyen :</p>
+        <ul>
+            <li><strong>Par ses propres échanges, cette personne devrait 900 sur 1 000 : plus de la moitié. Un don de haricots en a payé 900 au cours des 30 derniers jours.</strong> Toute personne qui accorde du crédit lit ceci.</li>
+            <li><strong>Par ses propres échanges, cette personne serait sous zéro (900), sans aucune vente depuis 60 jours. Un don de haricots en a payé 900 au cours des 30 derniers jours.</strong> Les propriétaires et les administrateurs lisent ceci.</li>
+        </ul>
+        <p>Un don à quelqu'un qui ne doit rien n'est pas compté : le mot de personne ne s'aggrave parce qu'on lui a envoyé des haricots. Une vente, un remboursement, une facture payée ou une subvention des Communs n'est pas un don. Un accord que la personne prend et qui est ensuite annulé dans les 30 jours ne fait rien regagner : les haricots qui y sont entrés puis revenus comptent comme s'ils n'avaient jamais bougé. La raison ne dit jamais qui a envoyé les haricots, ni quand.</p>
+        <h2>Ce que voit un parrain</h2>
+        <p>Un parrain voit le même mot qu'un propriétaire ou un administrateur. Les raisons qui lui sont présentées sont celles que tout membre pourrait lire et celles fondées sur le solde et la ligne. Là où un fait que seuls les propriétaires et les administrateurs voient a modifié le mot, une ligne de plus s'affiche :</p>
+        <ul>
+            <li><strong>Un propriétaire ou un administrateur peut en dire plus.</strong></li>
+        </ul>
+        <p>Ainsi, un parrain qui consulte une personne qui doit 900 sur 1 000 et n'a rien vendu depuis 60 jours lit élevé, puis <strong>Cette personne doit 900 sur 1 000 : plus de la moitié.</strong>, puis <strong>Un propriétaire ou un administrateur peut en dire plus.</strong> Un parrain n'est jamais informé d'un gel, d'un circuit fermé, d'un litige, ni de qui se porte garant pour quelqu'un. Si une personne proche envoie ensuite 900 haricots à cette personne, le parrain lit le même mot et la même raison sous la forme ci-dessus, avec le montant payé par le don.</p>
+        <h2>La moitié, 60 jours, 9 dixièmes et 30 jours</h2>
+        <p>« Plus de la moitié » et « 60 jours » sont les 2 seuils propres à votre communauté, ceux que le propriétaire fixe et que l'écran d'adhésion indique. Si un propriétaire les modifie, les raisons changent avec eux. Presque toute la ligne, c'est 9 dixièmes.</p>
+        <p>Un don de haricots continue de compter pendant 30 jours. La liste des membres de votre communauté qui doivent plus de la moitié lit ce qu'ils doivent maintenant ; pendant ces 30 jours, le mot compte aussi la dette qu'un don a payée.</p>
+        <h2>Comment on peut le fausser</h2>
+        <p>Dit simplement, parce que les personnes qui accordent du crédit doivent savoir où le mot peut se tromper :</p>
+        <ul>
+            <li><strong>Des proches qui échangent pour se donner de l'ancienneté.</strong> 3 petits échanges avec 2 proches peuvent donner faible. Seuls comptent les échanges avec des personnes hors du propre cercle de quelqu'un, et la vérification de circuit fermé repère les mêmes haricots qui tournent. Un circuit réparti sur des comptes sans lien entre eux passe quand même. C'est coûteux, pas impossible.</li>
+            <li><strong>Renflouer avant de demander.</strong> Une personne proche envoie des haricots, et la ligne affiche Solde 0 ou plus 50, tel quel. Le mot ne suit pas le don : pendant 30 jours, il lit ce que la personne devrait par ses propres échanges, et indique combien un don a payé. Un don n'est pas une vente : sa dernière vente ne bouge donc pas, et un solde au-dessus de zéro n'est jamais une raison de faire confiance. Un don ne peut pas être renvoyé depuis un solde de zéro : le chemin du retour est un achat, qui remet la dette et le mot comme avant.</li>
+            <li><strong>Une nouvelle clé pour effacer un mauvais historique.</strong> Les annulations et les litiges restent sur l'ancien compte. Un nouveau compte se lit pas encore connu. Il ne se lit faible qu'une fois qu'un administrateur l'a confirmé, ou après de vrais échanges avec des personnes hors de son cercle sur 30 jours. Une confirmation, c'est une personne sur une entrée de la liste des noms, refusée s'il reste une dette ouverte, avec le nom de l'administrateur visible par les propriétaires et les administrateurs.</li>
+            <li><strong>Un parrain complaisant ou une invitation transférée.</strong> Une confirmation ne vaut que ce que vaut l'administrateur qui l'a faite. Une invitation destinée à une personne nommée, si elle est transférée, confirme quiconque l'utilise. La fiche que voient les propriétaires et les administrateurs indique qui se porte garant pour quelqu'un, pour qu'ils puissent en juger aussi. Un parrain n'apprend pas qui. Pour une personne qu'un administrateur a confirmée, un parrain lit Risque de crédit : faible, la raison que tout membre pourrait lire, et « Un propriétaire ou un administrateur peut en dire plus. »</li>
+            <li><strong>Attendre que le temps passe.</strong> Attendre 30 jours ne coûte rien. Cela ne fait passer de pas encore connu à faible qu'avec de vrais échanges.</li>
+            <li><strong>Un chiffre invite à une fausse précision.</strong> Moins 40, c'est peu sur une ligne de 2 000 et presque tout sur une ligne de 50 : un solde est donc toujours accompagné de la ligne à côté.</li>
+            <li><strong>Dépenser vite pour obtenir un nouveau budget.</strong> Un parrain consacre tout son budget de parrainage à des proches, en demande davantage et reçoit un nouveau budget. La demande indique comment vont les personnes garanties, un parrain peut demander au plus une fois par semaine, et le plafond de 2 000 ainsi que les limites pour une même personne restent en vigueur.</li>
+            <li><strong>Regarder sans accorder.</strong> Chaque consultation est enregistrée avec qui a regardé et qui a été regardé, et le comité de crédit peut lire combien de personnes un parrain a consultées à côté du nombre de parrainages accordés. Arrêter le budget d'un parrain lui retire cet accès immédiatement.</li>
+            <li><strong>Un don déguisé en vente ou en facture.</strong> La personne proche achète une Offre ou paie une facture au lieu d'envoyer un don, et cela compte comme les propres échanges du membre. Cela coûte les frais de marché de 1,5 % dans chaque sens, laisse un accord ou une facture dans l'historique, et les vérifications de cercle et de circuit fermé lisent l'accord. C'est coûteux, pas impossible.</li>
+            <li><strong>Laisser les haricots en place 30 jours.</strong> La personne proche laisse les haricots pendant les 30 jours entiers, et le mot ne tient plus compte de la dette. D'ici là, c'est un prêt d'un mois qui ne peut pas revenir sous forme de don, et le membre n'a rien dû pendant un mois.</li>
+            <li><strong>Payer les dettes des personnes garanties avant de demander.</strong> Un parrain envoie des haricots aux personnes garanties, pour que « 2 sur 9 sous zéro » devienne 0 sur 9 au moment de demander davantage. Ce chiffre est un simple décompte des personnes sous zéro à cet instant. Cela coûte au parrain de vrais haricots, impossibles à reprendre, et le mot de chacune de ces personnes compte toujours le don.</li>
+        </ul>
+        <h2>Ce qu'il ne fait pas</h2>
+        <p>Le serveur de votre communauté n'impose rien à partir de ce mot. Les limites restent les limites : le maximum qu'une personne peut devoir, le budget d'un parrain, le montant pour lequel un parrain peut se porter garant d'une même personne, et la règle selon laquelle un membre sous zéro ne peut pas être parrainé.</p>
+        <p>Un don qui ramène quelqu'un à zéro lui permet bien d'être de nouveau parrainé : cette règle lit le solde tel qu'il est.</p>
+        <p>Voir « Votre ligne de crédit » et « Ce que voient les admins ».</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Votre ligne de crédit</strong><span>Jusqu'où descendre sous zéro et comment elle augmente.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Ce que voient les admins</strong><span>Qui peut voir votre solde et votre ligne de crédit, et que chaque consultation est enregistrée. Dans une communauté où les admins tiennent une liste des noms : ce qu’elle contient sur vous, qui peut la lire et ce que signifie être confirmé.</span></a></li>
+            <li><a href="people.html"><strong>Membres et amis</strong><span>Trouver des membres de votre communauté, ajouter des amis et, si vous accordez du crédit, voir les lignes de crédit des gens et parrainer quelqu’un.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Badges de mérite</strong><span>Arrivant, Résident, Pilier et Doyen. Leur signification et pourquoi ils ne débloquent rien.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>Limite de 500 haricots</strong><span>Pourquoi échanger avec de nombreuses personnes crée plus de confiance qu'échanger beaucoup avec une seule.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

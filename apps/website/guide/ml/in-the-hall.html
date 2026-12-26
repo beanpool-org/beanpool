@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ml by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ml">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ഹാളിൽ — BeanPool members' guide</title>
+    <meta name="description" content="ഇന്റർനെറ്റും ഫോൺ നെറ്റ്‌വർക്കും നിലച്ചാൽ, നിങ്ങളുടെ കമ്മ്യൂണിറ്റിക്ക് ഒരു ഹാളിലെ ലാപ്‌ടോപ്പിൽ നിന്ന് തുടരാം. പോസ്റ്ററിലെ നാല് വരികൾ, എന്തെല്ലാം പ്രവർത്തിക്കും, ഹാളിലെ Wi-Fi-യിലുള്ള മറ്റുള്ളവർക്ക് എന്ത് വായിക്കാം, രേഖ എത്ര പഴയതാണ്, എങ്ങനെ തിരികെ എത്താം.">
+    <link rel="canonical" href="https://beanpool.org/guide/ml/in-the-hall">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="ഹാളിൽ — BeanPool members' guide">
+    <meta property="og:description" content="ഇന്റർനെറ്റും ഫോൺ നെറ്റ്‌വർക്കും നിലച്ചാൽ, നിങ്ങളുടെ കമ്മ്യൂണിറ്റിക്ക് ഒരു ഹാളിലെ ലാപ്‌ടോപ്പിൽ നിന്ന് തുടരാം. പോസ്റ്ററിലെ നാല് വരികൾ, എന്തെല്ലാം പ്രവർത്തിക്കും, ഹാളിലെ Wi-Fi-യിലുള്ള മറ്റുള്ളവർക്ക് എന്ത് വായിക്കാം, രേഖ എത്ര പഴയതാണ്, എങ്ങനെ തിരികെ എത്താം.">
+    <meta property="og:url" content="https://beanpool.org/guide/ml/in-the-hall">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ml_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">തുടങ്ങാം</a></p>
+        <h1>ഹാളിൽ</h1>
+        <p class="lede">ഇന്റർനെറ്റും ഫോൺ നെറ്റ്‌വർക്കും നിലച്ചാൽ, നിങ്ങളുടെ കമ്മ്യൂണിറ്റിക്ക് ഒരു ഹാളിലെ ലാപ്‌ടോപ്പിൽ നിന്ന് തുടരാം. പോസ്റ്ററിലെ നാല് വരികൾ, എന്തെല്ലാം പ്രവർത്തിക്കും, ഹാളിലെ Wi-Fi-യിലുള്ള മറ്റുള്ളവർക്ക് എന്ത് വായിക്കാം, രേഖ എത്ര പഴയതാണ്, എങ്ങനെ തിരികെ എത്താം.</p>
+        <h2>ഇത് എന്താണ്</h2>
+        <p>ഇന്റർനെറ്റും ഫോൺ നെറ്റ്‌വർക്കും നിലച്ചാൽ, നിങ്ങളുടെ കമ്മ്യൂണിറ്റി നിൽക്കേണ്ടതില്ല. അതിന്റെ ഉടമകളിൽ ഒരാൾക്ക് അതിന്റെ രേഖ ഒരു ഹാളിലോ സ്കൂളിലോ അടുക്കളയിലോ ഉള്ള ഒരു ലാപ്ടോപ്പിലേക്ക് കൊണ്ടുവന്ന്, ഹാൾ ഓണാക്കി, ഒരു പോസ്റ്റർ പതിക്കാം. നിങ്ങളുടെ കൈവശമുള്ള ഫോൺ ഉപയോഗിച്ച് നിങ്ങൾ ലാപ്ടോപ്പിന്റെ Wi-Fi-യിൽ ചേരുകയും, അയൽക്കാരുമായി ഓഫർ ചെയ്യലും ചോദിക്കലും വ്യാപാരവും സന്ദേശമയയ്ക്കലും തുടരുകയും ചെയ്യുന്നു.</p>
+        <p><strong>അടുത്ത റിലീസിൽ വരുന്നു.</strong> BeanPool ആപ്പിലെ ഹാൾ വാതിൽ നിർമ്മിച്ചുകൊണ്ടിരിക്കുകയാണ്. അത് പുറത്തിറങ്ങുന്നതുവരെ ഇവിടെയുള്ളതൊന്നും പ്രവർത്തിക്കുന്നില്ല, എന്ത് പ്രതീക്ഷിക്കാമെന്ന് ഈ പേജ് പറയുന്നു.</p>
+        <h2>പോസ്റ്ററിലെ നാല് വരികൾ</h2>
+        <p>പോസ്റ്ററിൽ നാല് വരികളുണ്ട്, അത്രയേ ഉള്ളൂ:</p>
+        <ul>
+            <li><strong>ഫ്ലൈറ്റ് മോഡ് ഓണാക്കുക, എന്നിട്ട് Wi-Fi വീണ്ടും ഓണാക്കുക.</strong> ഇപ്പോൾ ഒന്നും എത്തിക്കാനാകാത്ത മൊബൈൽ നെറ്റ്‌വർക്കിലൂടെ നിങ്ങളുടെ ഫോൺ എല്ലാം അയയ്ക്കുന്നത് ഇത് തടയുന്നു.</li>
+            <li><strong>ഹാളിലെ Wi-Fi-യിൽ ചേരുക. കണക്റ്റഡ് ആയി തുടരണോ എന്ന് ഫോൺ ചോദിച്ചാൽ ശരി എന്ന് പറയുക.</strong> Wi-Fi-യുടെ പേരും പാസ്‌വേഡും പോസ്റ്ററിൽ എഴുതിയിട്ടുണ്ട്. ഇന്റർനെറ്റ് ഇല്ലെന്ന് നിങ്ങളുടെ ഫോൺ പറഞ്ഞേക്കാം. അത് ശരിയാണ്, അതിൽ കുഴപ്പമില്ല.</li>
+            <li><strong>BeanPool ആപ്പ് തുറന്ന് ഈ കോഡ് സ്കാൻ ചെയ്യുക. ഇത് നിങ്ങളെ ഹാളിലെ ലാപ്ടോപ്പിലേക്ക് കൊണ്ടുപോകും.</strong> ലാപ്ടോപ്പ് ശരിക്കും നിങ്ങളുടെ കമ്മ്യൂണിറ്റി തന്നെയാണോ എന്ന് നിങ്ങളുടെ ആപ്പ് ആദ്യം പരിശോധിക്കുന്നു, അതിനുശേഷം മാത്രമേ അത് മാറുകയുള്ളൂ. കോഡ് ഉപയോഗിക്കുക, അല്ലെങ്കിൽ പോസ്റ്ററിലുള്ള ലാപ്ടോപ്പിന്റെ വിലാസം ആപ്പിൽ ടൈപ്പ് ചെയ്യുക.</li>
+            <li><strong>Android ഫോണിൽ ആപ്പ് ഇല്ലേ? ലാപ്ടോപ്പിൽ നിന്ന് ലഭിക്കാൻ ഈ കോഡ് സ്കാൻ ചെയ്യുക.</strong> പിന്നീട് വരുന്നു. അതുവരെ, വെളിച്ചം അണയുന്നതിന് മുമ്പ്, ഇപ്പോൾ തന്നെ ആപ്പ് ഫോണിൽ ഇടുക.</li>
+        </ul>
+        <p>ഇത് കണക്റ്റ് ആകുന്നില്ലെങ്കിൽ, നിങ്ങളുടെ ഫോണിലെ തീയതിയും സമയവും ശരിയാണോ എന്ന് പരിശോധിക്കുക.</p>
+        <h2>തുടർന്നും പ്രവർത്തിക്കുന്നത്</h2>
+        <p>മിക്കവാറും എല്ലാം: മാർക്കറ്റ്, ഓഫർ ചെയ്യലും ചോദിക്കലും, തുടക്കം മുതൽ ഒടുക്കം വരെ ഇടപാടുകൾ, പയർ അയയ്ക്കൽ, നിങ്ങളുടെ ബാലൻസും കമ്മ്യൂണിറ്റിയുടെ ലെഡ്ജറും, നേരിട്ടുള്ള സന്ദേശങ്ങളും ഗ്രൂപ്പ് ചാറ്റുകളും, ഇവന്റുകൾ, പോളുകൾ, നിങ്ങളുടെ ഗ്രൂപ്പുകൾ, ഫോട്ടോകൾ, നിങ്ങളുടെ 12 വാക്കുകൾ ഉപയോഗിച്ച് രണ്ടാമതൊരു ഫോണിൽ സൈൻ ഇൻ ചെയ്യൽ എന്നിവ.</p>
+        <p>ഹാളിന് <strong>ഒരു രേഖ</strong> മാത്രമേയുള്ളൂ, ലാപ്ടോപ്പിന്റേത്. നിങ്ങൾ ചെയ്യുന്നതെന്തും അവിടേക്കാണ് പോകുന്നത്.</p>
+        <h2>പ്രവർത്തിക്കാത്തത്</h2>
+        <ul>
+            <li><strong>വെബ് ആപ്പ്.</strong> ഹാളിൽ ഇത് പ്രവർത്തിക്കില്ല, കാരണം https ഉപയോഗിക്കാത്ത ഒരു പേജിൽ Safari-ക്ക് നിങ്ങളുടെ കീ ഉണ്ടാക്കാനോ ഉപയോഗിക്കാനോ കഴിയില്ല. <strong>നിങ്ങൾ ഒരു iPhone ഉപയോഗിക്കുന്നുണ്ടെങ്കിൽ, വെളിച്ചം അണയുന്നതിന് മുമ്പ് ആപ്പ് ഇൻസ്റ്റാൾ ചെയ്യുക.</strong> ഒരു ഉടമയുടെ ക്രമീകരണങ്ങൾ പേജ് പ്രവർത്തിക്കും.</li>
+            <li>അടച്ച ആപ്പിലേക്കുള്ള <strong>അറിയിപ്പുകൾ</strong>, <strong>മാപ്പിലെ തെരുവുകൾ</strong>.</li>
+            <li><strong>Google, Apple അല്ലെങ്കിൽ Facebook ഉപയോഗിച്ച് സൈൻ ഇൻ ചെയ്യൽ</strong>, <strong>മറ്റ് കമ്മ്യൂണിറ്റികൾ</strong>. നിങ്ങളുടെ 12 വാക്കുകൾ എപ്പോഴും പ്രവർത്തിക്കും.</li>
+        </ul>
+        <h2>ഹാളിലെ Wi-Fi-യിലുള്ള മറ്റുള്ളവർക്ക് വായിക്കാൻ കഴിയുന്നത്</h2>
+        <p>ഹാളിലെ Wi-Fi-യിൽ, നിങ്ങൾ പോസ്റ്റ് ചെയ്യുന്നതും നിങ്ങളുടെ ബാലൻസും ആ Wi-Fi-യിലുള്ള മറ്റുള്ളവർക്ക് വായിക്കാൻ കഴിയും: പോസ്റ്റുകൾ, ബാലൻസുകൾ, ആര് ആരുമായി വ്യാപാരം ചെയ്യുന്നു, ഫോട്ടോകൾ. <strong>നിങ്ങളുടെ സന്ദേശങ്ങൾ സ്വകാര്യമായി തുടരും.</strong> നേരിട്ടുള്ള സന്ദേശങ്ങളും ഗ്രൂപ്പ് ചാറ്റുകളും ഫോണുകളിൽ തന്നെ പൂട്ടുന്നു, അതിനാൽ ആർക്കും വായിക്കാൻ കഴിയാത്ത പൂട്ടിയ വരികളായി മാത്രമേ ലാപ്ടോപ്പ് അവ സൂക്ഷിക്കുന്നുള്ളൂ.</p>
+        <h2>രേഖ എത്ര പഴയതാണ്</h2>
+        <p>ലാപ്ടോപ്പിന്റെ രേഖ അതിന്റെ അവസാന പകർപ്പിന്റെ അത്ര പഴയതാണ്, മുകളിലുള്ള ഒരു വരിയിൽ ആപ്പ് അത് പറയുന്നു: &quot;രേഖ ചൊവ്വ, നവംബർ 3, 14:02 വരെയുള്ളതാണ്. അതിനുശേഷം പഴയ സെർവറിൽ നടന്ന ഇടപാടുകൾ ഇവിടെയില്ല.&quot; ആ സമയത്തിന് ശേഷം നിങ്ങൾ വ്യാപാരം നടത്തിയിട്ടുണ്ടെങ്കിൽ, ഒരു ഉടമയോട് പറയുക. ഇന്റർനെറ്റ് തിരിച്ചെത്തുമ്പോഴേക്കായി അവർ അത് എഴുതിവെക്കുന്നു, ഒരു സാധാരണ അയയ്ക്കലിലൂടെ നിങ്ങൾ അത് തീർക്കുന്നു.</p>
+        <h2>വീട്ടിലേക്ക് മടങ്ങൽ</h2>
+        <p>ഇന്റർനെറ്റ് തിരിച്ചെത്തുമ്പോൾ, ഒരു ഉടമ ഹാൾ ഓഫാക്കുന്നു. നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സ്വന്തം വിലാസം അതേ കമ്മ്യൂണിറ്റിയായി മറുപടി നൽകുന്നുണ്ടോ എന്ന് നിങ്ങളുടെ ആപ്പ് പരിശോധിക്കുകയും, നിങ്ങളുടെ പകർപ്പ് വീട്ടിലേക്ക് കൊണ്ടുപോകുകയും ചെയ്യുന്നു. നിങ്ങൾ ഒന്നും ടാപ്പ് ചെയ്യേണ്ടതില്ല, ഇന്റർനെറ്റ് തിരിച്ചെത്തിയെന്ന് മുകളിലെ വരി മാറിപ്പറയും. ലാപ്ടോപ്പ് പാക്ക് ചെയ്തുകഴിഞ്ഞെങ്കിൽ, നിങ്ങളുടെ ആപ്പ് ഇടയ്ക്കിടെ നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ വിലാസം പരീക്ഷിക്കുകയും ഒരു കാർഡ് കാണിക്കുകയും ചെയ്യുന്നു: &quot;അതിലേക്ക് മടങ്ങണോ?&quot;</p>
+        <p>ഹാളിന്റെ രേഖയാണ് കണക്കിലെടുക്കുന്നത്. ലാപ്ടോപ്പിന്റെ അവസാന പകർപ്പിന് ശേഷം പഴയ സെർവർ രേഖപ്പെടുത്തിയതും, ഹാളിന് പുറത്തുള്ളവർ അതിൽ ചെയ്തതും ഹാളിൽ ഇല്ല. ഹാളിൽ നിങ്ങൾ പോസ്റ്റ് ചെയ്തതൊന്നും നഷ്ടപ്പെടുന്നില്ല.</p>
+        <h2>ഇപ്പോൾ എന്ത് ചെയ്യണം</h2>
+        <ul>
+            <li><strong>ആപ്പ് നിങ്ങളുടെ ഫോണിൽ ഉണ്ടായിരിക്കട്ടെ.</strong> പ്രത്യേകിച്ച് ഒരു iPhone-ൽ.</li>
+            <li><strong>നിങ്ങളുടെ 12 വാക്കുകൾ എഴുതിവെക്കുക</strong>, സുരക്ഷിതമായ ഒരിടത്ത് സൂക്ഷിക്കുക (നിങ്ങളുടെ 12 വാക്കുകൾ കാണുക).</li>
+            <li><strong>നിങ്ങളുടെ ഫോണിലെ തീയതിയും സമയവും പരിശോധിക്കുക</strong>, അവ ശരിയാണെന്ന് ഉറപ്പാക്കുക.</li>
+            <li><strong>നിങ്ങളുടെ ഉടമകൾ ആരാണെന്ന് അറിയുക.</strong> ഹാൾ തുറക്കുന്നത് അവരാണ്.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="web-app.html"><strong>വെബ് ബ്രൗസറിൽ BeanPool ഉപയോഗിക്കൽ</strong><span>ഫോൺ ആപ്പിലുള്ള ഭൂരിഭാഗം കാര്യങ്ങളും വെബ് ആപ്പിലും ലഭ്യമാണ്. ബ്രൗസറിൽ ഗ്ലോബൽ കമ്മ്യൂണിറ്റിയിൽ ചേരൽ, സൈൻ-ഇൻ വഴി അക്കൗണ്ട് തിരികെ നേടൽ, അതേ അക്കൗണ്ട് ഫോണിൽ ചേർക്കൽ, ബട്ടൺ പേരുകളിലെ വ്യത്യാസങ്ങൾ.</span></a></li>
+            <li><a href="your-12-words.html"><strong>നിങ്ങളുടെ 12 വാക്കുകൾ</strong><span>ഈ 12 വാക്കുകളാണ് നിങ്ങളുടെ അക്കൗണ്ടിന്റെ താക്കോൽ. അവയുടെ പ്രാധാന്യം, എവിടെ കണ്ടെത്താം, എങ്ങനെ സുരക്ഷിതമായി സൂക്ഷിക്കാം, സൈൻ-ഇൻ രണ്ടാമതൊരു വഴിയായി ചേർക്കൽ.</span></a></li>
+            <li><a href="getting-help.html"><strong>സഹായം നേടൽ</strong><span>സംശയങ്ങളുണ്ടാകുമ്പോൾ എവിടെ നോക്കണം, ആരോട് ചോദിക്കണം.</span></a></li>
+            <li><a href="how-your-community-works.html"><strong>ഈ കമ്മ്യൂണിറ്റി എങ്ങനെ പ്രവർത്തിക്കുന്നു</strong><span>നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ നിയമങ്ങളും ക്രമീകരണങ്ങളും: ആർക്കൊക്കെ ചേരാം, പയറുകൾ, തീരുമാനങ്ങൾ, സന്ദേശ അഭ്യർത്ഥനകൾ, സുരക്ഷ.</span></a></li>
+            <li><a href="privacy.html"><strong>സ്വകാര്യത</strong><span>നിങ്ങളെക്കുറിച്ച് മറ്റുള്ളവർക്ക് എന്തൊക്കെ കാണാം, അത് നിയന്ത്രിക്കുന്ന ക്രമീകരണങ്ങൾ.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 11.</p>
+    </main>
+</body>
+</html>

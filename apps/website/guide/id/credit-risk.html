@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/id by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risiko kredit: dasar penilaiannya — BeanPool members' guide</title>
+    <meta name="description" content="Satu kata yang dilihat pemilik, admin, dan penjamin di samping batas kredit anggota: dari apa kata itu dibentuk, setiap alasan yang bisa diberikannya, dan bagaimana kata itu bisa diakali.">
+    <link rel="canonical" href="https://beanpool.org/guide/id/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Risiko kredit: dasar penilaiannya — BeanPool members' guide">
+    <meta property="og:description" content="Satu kata yang dilihat pemilik, admin, dan penjamin di samping batas kredit anggota: dari apa kata itu dibentuk, setiap alasan yang bisa diberikannya, dan bagaimana kata itu bisa diakali.">
+    <meta property="og:url" content="https://beanpool.org/guide/id/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Buku kas</a></p>
+        <h1>Risiko kredit: dasar penilaiannya</h1>
+        <p class="lede">Satu kata yang dilihat pemilik, admin, dan penjamin di samping batas kredit anggota: dari apa kata itu dibentuk, setiap alasan yang bisa diberikannya, dan bagaimana kata itu bisa diakali.</p>
+        <h2>Apa itu</h2>
+        <p><strong>Risiko kredit</strong> adalah satu kata yang dilihat oleh orang yang memberi kredit di sini (pemilik, admin, dan penjamin) di samping batas kredit seorang anggota. Kata itu membantu mereka memutuskan apakah akan memberi seseorang lebih banyak. Ini adalah saran untuk dipertimbangkan oleh seseorang. Ini bukan skor, bukan lencana percaya, dan tidak ada di profilmu.</p>
+        <p>Kata itu adalah salah satu dari empat, masing-masing dengan bentuknya sendiri sehingga tidak pernah hanya bergantung pada warna:</p>
+        <ul>
+            <li>○ <strong>Risiko kredit: belum diketahui.</strong></li>
+            <li>✓ <strong>Risiko kredit: rendah.</strong></li>
+            <li>! <strong>Risiko kredit: sedang.</strong></li>
+            <li>✕ <strong>Risiko kredit: tinggi.</strong></li>
+        </ul>
+        <p>Di bawah kata itu ada alasan-alasannya, masing-masing satu kalimat. Aturan terburuk yang berlaku menentukan katanya, jadi satu alasan di tingkat tinggi membuatnya tinggi, berapa pun banyaknya alasan yang rendah.</p>
+        <p><strong>Belum diketahui bukanlah tanda buruk.</strong> Itulah yang terbaca untuk pendatang baru, dan artinya: mulailah dari yang kecil.</p>
+        <p>Kamu bisa membaca apa yang dilihat para pemberi kredit tentangmu: <strong>Yang dilihat oleh pemberi kredit</strong>, di Buku kasmu.</p>
+        <h2>Dari apa kata itu dibentuk</h2>
+        <p>Setiap fakta ada di server komunitasmu sendiri. Ada tiga jenis:</p>
+        <ul>
+            <li><strong>Fakta yang sudah bisa dibaca anggota mana pun di profil:</strong> kapan seseorang bergabung dan siapa yang mengundangnya, serta berapa banyak transaksinya yang diselesaikan dan yang dibatalkan.</li>
+            <li><strong>Saldo dan batas kredit:</strong> berapa banyak batas kredit yang sedang dipakai seseorang. Setiap pemberi kredit melihat ini. Selama 30 hari, ini juga menghitung utang yang dilunasi oleh hadiah Kacang (lihat di bawah).</li>
+            <li><strong>Fakta yang hanya dilihat pemilik dan admin:</strong> apakah ia terkonfirmasi, siapa yang menjaminnya dan berapa banyak, apakah admin membekukan batas kreditnya, apakah transaksinya terlihat berputar di tempat, sengketa yang diputuskan admin dengan merugikannya, kapan terakhir kali ia melakukan penjualan, dan bagaimana keadaan orang-orang yang ia jamin.</li>
+        </ul>
+        <p>Angka-angka dalam alasan di bawah ini adalah contoh.</p>
+        <h2>Alasan-alasannya, menurut tingkat</h2>
+        <h3>Tinggi</h3>
+        <p>Salah satu saja dari alasan ini membuatnya tinggi.</p>
+        <ul>
+            <li><strong>Admin membekukan batas kreditnya.</strong> Pemilik dan admin membaca ini.</li>
+            <li><strong>Ia berutang 900, 100 lebih dari yang diizinkan batas kreditnya.</strong> Setiap pemberi kredit membaca ini. Batas kreditnya diturunkan atau dibekukan setelah ia membelanjakannya.</li>
+            <li><strong>Pengeluaran dijeda: ia berutang 900, lebih dari 300 yang dibuka oleh Penawarannya.</strong> Setiap pemberi kredit membaca ini.</li>
+            <li><strong>Transaksinya terlihat berputar di tempat: Kacang yang sama berputar di kelompok kecil.</strong> Pemilik dan admin membaca ini.</li>
+            <li><strong>Ia berutang 900 dari 1.000, hampir seluruhnya, dan belum ada penjualan selama 60 hari.</strong> Pemilik dan admin membaca ini. Hampir seluruhnya berarti sembilan per sepuluh atau lebih.</li>
+            <li><strong>Admin memutuskan sengketa yang merugikannya dalam 12 bulan terakhir.</strong> Pemilik dan admin membaca ini.</li>
+            <li><strong>Kurang dari separuh transaksinya diselesaikan.</strong> Setiap pemberi kredit membaca ini. Ini baru dihitung setelah 4 transaksi atau lebih berakhir, seperti di profil.</li>
+            <li><strong>Kredit yang ia jamin pernah dihapusbukukan.</strong> Pemilik dan admin membaca ini.</li>
+        </ul>
+        <h3>Sedang</h3>
+        <ul>
+            <li><strong>Ia berutang 900 dari 1.000: lebih dari separuh.</strong> Setiap pemberi kredit membaca ini.</li>
+            <li><strong>Di bawah nol (900) tanpa penjualan selama 60 hari.</strong> Pemilik dan admin membaca ini.</li>
+            <li><strong>2 dari 4 orang yang ia jamin berada di bawah nol.</strong> Pemilik dan admin membaca ini. Ini memerlukan setidaknya 2 orang, dan setidaknya separuhnya.</li>
+            <li><strong>Sejauh ini hanya bertransaksi di dalam lingkarannya sendiri.</strong> Pemilik dan admin membaca ini. Lingkarannya adalah orang yang mengundangnya, orang-orang yang ia undang, yang menjaminnya, dan yang ia jamin.</li>
+            <li><strong>3 transaksi dibatalkan.</strong> Setiap pemberi kredit membaca ini. Ini memerlukan 2 pembatalan atau lebih, dan kurang dari 8 dari 10 transaksi yang diselesaikan.</li>
+        </ul>
+        <h3>Rendah</h3>
+        <p>Tidak ada satu pun dari yang di atas, dan ada alasan untuk percaya:</p>
+        <ul>
+            <li><strong>Dikonfirmasi sebagai dikenal oleh admin.</strong> Pemilik dan admin membaca ini.</li>
+            <li><strong>5 transaksi selesai dengan 3 orang berbeda di luar lingkarannya sendiri.</strong> Pemilik dan admin membaca ini. Ini memerlukan setidaknya 3 transaksi dengan 2 orang, dan 30 hari di sini.</li>
+        </ul>
+        <p>Saldo di atas nol tidak pernah menjadi alasan untuk percaya. Seorang teman bisa mengirim Kacang untuk satu sore saja, dan selama 30 hari hadiah juga tidak menghapus apa yang pernah diutang seseorang.</p>
+        <h3>Belum diketahui</h3>
+        <p>Tidak ada satu pun dari yang di atas.</p>
+        <ul>
+            <li><strong>Baru di sini: belum ada transaksi selesai.</strong> Setiap pemberi kredit membaca ini.</li>
+            <li><strong>2 transaksi selesai sejauh ini.</strong> Setiap pemberi kredit membaca ini.</li>
+        </ul>
+        <h2>Saat hadiah Kacang melunasi utang</h2>
+        <p>Jika seseorang berutang Kacang dan anggota lain mengirimkan Kacang kepadanya sebagai hadiah, saldo di barisnya adalah saldo yang sebenarnya, saat itu juga. Kata risikonya menunggu. Selama 30 hari kata itu tetap membaca berapa yang akan ia utang dari transaksinya sendiri, sampai penjualannya sendiri telah menghasilkannya kembali. Selama itu, kelima alasan yang dibentuk dari utang seseorang terbaca seperti ini.</p>
+        <p>Di tingkat tinggi:</p>
+        <ul>
+            <li><strong>Dari transaksi mereka sendiri, utang mereka akan menjadi 900, 100 lebih dari yang diizinkan batas kredit mereka. Hadiah Kacang telah membayar 900 di antaranya dalam 30 hari terakhir.</strong> Setiap pemberi kredit membaca ini.</li>
+            <li><strong>Dari transaksi mereka sendiri, utang mereka akan menjadi 900, lebih dari 300 yang dibuka oleh Penawaran mereka. Hadiah Kacang telah membayar 900 di antaranya dalam 30 hari terakhir.</strong> Setiap pemberi kredit membaca ini.</li>
+            <li><strong>Dari transaksi mereka sendiri, utang mereka akan menjadi 900 dari 1.000, hampir semuanya, dan tidak ada penjualan selama 60 hari. Hadiah Kacang telah membayar 900 di antaranya dalam 30 hari terakhir.</strong> Pemilik dan admin membaca ini.</li>
+        </ul>
+        <p>Di tingkat sedang:</p>
+        <ul>
+            <li><strong>Dari transaksi mereka sendiri, utang mereka akan menjadi 900 dari 1.000: lebih dari separuh. Hadiah Kacang telah membayar 900 di antaranya dalam 30 hari terakhir.</strong> Setiap pemberi kredit membaca ini.</li>
+            <li><strong>Dari transaksi mereka sendiri, saldo mereka akan di bawah nol (900), tanpa penjualan selama 60 hari. Hadiah Kacang telah membayar 900 di antaranya dalam 30 hari terakhir.</strong> Pemilik dan admin membaca ini.</li>
+        </ul>
+        <p>Hadiah kepada seseorang yang tidak berutang apa pun tidak dihitung, jadi kata siapa pun tidak menjadi lebih buruk karena ia dikirimi Kacang. Penjualan, pengembalian dana, tagihan yang dibayar, atau hibah dari Sarana Bersama bukanlah hadiah. Kesepakatan yang ia ambil lalu dibatalkan dalam 30 hari itu tidak menghasilkan apa pun kembali: Kacang yang masuk ke dalamnya lalu kembali dihitung seolah-olah tidak pernah berpindah. Alasan itu tidak pernah menyebutkan siapa yang mengirim Kacang atau kapan.</p>
+        <h2>Yang dilihat penjamin</h2>
+        <p>Penjamin melihat kata yang sama seperti pemilik atau admin. Mereka membaca alasan yang bisa dibaca anggota mana pun dan alasan yang dibentuk dari saldo dan batas kredit. Jika fakta yang hanya dilihat pemilik dan admin yang menggeser kata itu, mereka membaca satu baris tambahan:</p>
+        <ul>
+            <li><strong>Pemilik atau admin bisa menjelaskan lebih lanjut.</strong></li>
+        </ul>
+        <p>Jadi penjamin yang melihat seseorang yang berutang 900 dari 1.000 dan belum menjual apa pun selama 60 hari membaca tinggi, lalu <strong>Ia berutang 900 dari 1.000: lebih dari separuh.</strong>, lalu <strong>Pemilik atau admin bisa menjelaskan lebih lanjut.</strong> Mereka tidak pernah diberi tahu tentang pembekuan, transaksi yang berputar di tempat, sengketa, atau siapa yang menjamin seseorang. Jika seorang teman kemudian mengirimi orang itu 900 Kacang, penjamin membaca kata yang sama dan alasan yang sama dalam bentuk di atas, beserta berapa banyak yang dibayar oleh hadiah itu.</p>
+        <h2>Separuh, 60 hari, sembilan per sepuluh, dan 30 hari</h2>
+        <p>&quot;Lebih dari separuh&quot; dan &quot;60 hari&quot; adalah dua garis batas milik komunitasmu sendiri, yang ditetapkan pemilik dan dinyatakan di layar bergabung. Jika pemilik menggesernya, alasan-alasannya ikut bergeser. Hampir seluruh batas kredit berarti sembilan per sepuluh.</p>
+        <p>Hadiah Kacang terus dihitung selama 30 hari. Daftar anggota komunitasmu yang berutang lebih dari separuh membaca utang mereka saat ini; selama 30 hari itu, kata risikonya juga menghitung utang yang dibayar oleh hadiah.</p>
+        <h2>Bagaimana kata ini bisa diakali</h2>
+        <p>Disampaikan dengan terus terang, karena orang yang memberi kredit perlu tahu di mana kata ini bisa salah:</p>
+        <ul>
+            <li><strong>Teman-teman bertransaksi agar terlihat mapan.</strong> Tiga transaksi kecil dengan dua teman bisa terbaca rendah. Hanya transaksi dengan orang di luar lingkaran seseorang yang dihitung, dan pemeriksaan putaran mencari Kacang yang sama yang berputar-putar. Putaran yang tersebar di akun-akun yang tidak saling terkait tetap lolos. Itu mahal, bukan mustahil.</li>
+            <li><strong>Menambah saldo sebelum meminta.</strong> Seorang teman mengirim Kacang, dan baris itu terbaca Saldo 0 atau plus 50, sesuai keadaannya. Kata risikonya tidak mengikuti hadiah: selama 30 hari kata itu membaca berapa yang akan ia utang dari transaksinya sendiri, dan menyebutkan berapa yang dibayar oleh hadiah. Hadiah bukan penjualan, jadi penjualan terakhirnya tidak bergeser, dan saldo di atas nol tidak pernah menjadi alasan untuk percaya. Hadiah tidak bisa dikirim kembali dari saldo nol: cara mengembalikannya adalah pembelian, yang mengembalikan utang dan kata risikonya seperti semula.</li>
+            <li><strong>Kunci baru menghapus catatan buruk.</strong> Pembatalan dan sengketa tetap melekat pada akun lama. Akun baru terbaca belum diketahui. Akun itu baru terbaca rendah setelah admin mengonfirmasinya, atau setelah transaksi nyata dengan orang di luar lingkarannya selama tiga puluh hari. Konfirmasi adalah satu orang pada satu entri daftar nama, ditolak jika masih ada utang yang belum selesai, dengan nama admin tercantum di sana untuk pemilik dan admin.</li>
+            <li><strong>Penjamin yang terlalu ramah atau undangan yang diteruskan.</strong> Status terkonfirmasi hanya sebaik admin yang mengonfirmasinya. Undangan yang diteruskan untuk orang tertentu mengonfirmasi siapa pun yang menggunakannya. Kartu yang dilihat pemilik dan admin menyebutkan siapa yang menjamin seseorang, sehingga mereka juga bisa menilai hal itu. Penjamin tidak diberi tahu siapa. Untuk seseorang yang dikonfirmasi admin, penjamin membaca Risiko kredit: rendah, alasan yang bisa dibaca anggota mana pun, dan &quot;Pemilik atau admin bisa menjelaskan lebih lanjut.&quot;</li>
+            <li><strong>Menunggu sampai waktunya lewat.</strong> Tiga puluh hari itu murah. Waktu itu hanya menggeser belum diketahui menjadi rendah jika disertai transaksi nyata.</li>
+            <li><strong>Angka mengundang ketepatan palsu.</strong> Minus 40 itu kecil pada batas kredit 2.000 dan hampir seluruhnya pada batas kredit 50, jadi saldo selalu ditampilkan bersama batas kreditnya di sampingnya.</li>
+            <li><strong>Membelanjakan dengan cepat agar diisi ulang.</strong> Seorang penjamin menjaminkan seluruh anggarannya kepada teman-teman, meminta lebih banyak, dan diisi ulang. Permintaan itu menyertakan bagaimana keadaan orang-orang yang ia jamin, penjamin hanya bisa meminta seminggu sekali, dan batas atas 2.000 serta batasan untuk satu orang tetap berlaku.</li>
+            <li><strong>Melihat, bukan memberi.</strong> Setiap kali melihat dicatat beserta siapa yang melihat dan siapa yang dilihat, dan komite kredit bisa membaca berapa banyak orang yang dilihat seorang penjamin di samping berapa banyak yang ia jamin. Menghentikan anggaran penjamin langsung mengakhiri akses lihatnya.</li>
+            <li><strong>Hadiah yang disamarkan sebagai penjualan atau tagihan.</strong> Temannya membeli Penawaran atau membayar tagihan alih-alih mengirim hadiah, dan itu dihitung sebagai transaksi anggota itu sendiri. Cara itu dikenai biaya pasar 1,5% di setiap arah, meninggalkan catatan kesepakatan atau tagihan, dan pemeriksaan lingkaran serta putaran membaca kesepakatan itu. Itu mahal, bukan mustahil.</li>
+            <li><strong>Memarkir Kacang selama 30 hari.</strong> Temannya membiarkan Kacang itu di sana selama 30 hari penuh, dan kata risikonya menjadi bersih. Saat itu, itu sudah menjadi pinjaman sebulan yang tidak bisa kembali sebagai hadiah, dan anggota itu sudah tidak berutang apa pun selama sebulan.</li>
+            <li><strong>Melunasi utang orang-orang yang dijamin sebelum meminta.</strong> Seorang penjamin mengirim Kacang kepada orang-orang yang ia jamin, sehingga &quot;2 dari 9 di bawah nol&quot; terbaca 0 dari 9 saat ia meminta lebih banyak. Hitungan itu adalah hitungan sederhana tentang siapa yang sedang di bawah nol saat ini. Cara itu membuat penjamin kehilangan Kacang sungguhan yang tidak bisa ia ambil kembali, dan kata milik masing-masing orang itu tetap menghitung hadiah tersebut.</li>
+        </ul>
+        <h2>Yang tidak dilakukannya</h2>
+        <p>Server komunitasmu tidak memberlakukan apa pun berdasarkan kata ini. Batasan tetap batasan: jumlah terbanyak yang bisa diutang seseorang, anggaran penjamin, seberapa banyak satu penjamin bisa menjamin satu orang, dan aturan bahwa anggota yang berada di bawah nol tidak bisa dijamin.</p>
+        <p>Hadiah yang menaikkan saldo seseorang ke nol memang membuatnya bisa dijamin lagi: aturan itu membaca saldo apa adanya.</p>
+        <p>Lihat &quot;Batas kreditmu&quot; dan &quot;Yang bisa dilihat admin&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Batas kreditmu</strong><span>Seberapa jauh saldomu bisa di bawah nol, dan bagaimana batas ini bertambah.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Yang bisa dilihat admin</strong><span>Siapa yang bisa melihat saldo dan batas kreditmu, dan setiap kali dilihat selalu tercatat. Dalam komunitas yang adminnya menyimpan daftar nama: apa yang tercatat tentangmu, siapa yang bisa membacanya, dan arti status terkonfirmasi.</span></a></li>
+            <li><a href="people.html"><strong>Orang dan teman</strong><span>Cari anggota komunitasmu, tambahkan teman, dan, jika kamu memberi kredit, lihat batas kredit orang dan jamin seseorang.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Lencana percaya</strong><span>Pendatang Baru, Warga, Pengelola, dan Tetua. Artinya, dan mengapa lencana tidak membuka hak istimewa.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>Batas mitra 500 kacang</strong><span>Mengapa bertransaksi dengan banyak orang membangun kepercayaan lebih besar daripada bertransaksi banyak hanya dengan satu orang.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

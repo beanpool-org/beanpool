@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/it by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Accordi ricorrenti — BeanPool members' guide</title>
+    <meta name="description" content="Pagare qualcosa a settimana o a mese. Ogni settimana o mese si paga quando inizia, nulla viene bloccato e ognuno di voi può interromperlo.">
+    <link rel="canonical" href="https://beanpool.org/guide/it/standing-deals">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Accordi ricorrenti — BeanPool members' guide">
+    <meta property="og:description" content="Pagare qualcosa a settimana o a mese. Ogni settimana o mese si paga quando inizia, nulla viene bloccato e ognuno di voi può interromperlo.">
+    <meta property="og:url" content="https://beanpool.org/guide/it/standing-deals">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercato</a></p>
+        <h1>Accordi ricorrenti</h1>
+        <p class="lede">Pagare qualcosa a settimana o a mese. Ogni settimana o mese si paga quando inizia, nulla viene bloccato e ognuno di voi può interromperlo.</p>
+        <h2>Cos'è un accordo ricorrente</h2>
+        <p>Un accordo ricorrente è un unico accordo che paga di nuovo ogni settimana o ogni mese: il deposito di un'auto, un passaggio settimanale, una pulizia regolare. Vi accordate una volta sola. Dopo di che, lo stesso importo passa da chi paga a chi fornisce all'inizio di ogni settimana o mese, finché uno di voi non lo ferma o non si esaurisce il numero di settimane o mesi scelto.</p>
+        <p>Inizia quando accetti un post con prezzo <strong>a settimana</strong> o <strong>al mese</strong>. La scheda mostra <strong>/sett.</strong> o <strong>/mese</strong>. Ogni altro post crea l'accordo singolo descritto in &quot;Accordo passo dopo passo&quot;: un prezzo all'ora o al giorno, un totale fisso, un post gratuito e un oggetto che presti.</p>
+        <p>In questa pagina si usano due nomi. <strong>Chi paga</strong> è la persona che paga: chi accetta un'Offerta, o chi ha pubblicato una Richiesta. <strong>Chi fornisce</strong> è la persona che viene pagata.</p>
+        <h2>Nulla viene vincolato</h2>
+        <p>Un accordo singolo vincola i fagioli di chi paga finché il lavoro non è concluso. Un accordo ricorrente non vincola nulla. Ogni settimana o mese viene <strong>pagato quando inizia</strong>, come un affitto pagato in anticipo, quindi chi fornisce ha i fagioli prima del lavoro.</p>
+        <ul>
+            <li>In un accordo ricorrente non ci sono <strong>Sblocca fagioli</strong>, <strong>Annulla vincolo di garanzia</strong> né <strong>Trattieni</strong>. Non c'è nulla di vincolato da sbloccare, quindi nessuno deve toccare un pulsante ogni mese.</li>
+            <li>La commissione di mercato dell'1,5% viene tolta da ciò che riceve chi fornisce, come in qualsiasi accordo, e va ai Beni comuni della tua comunità.</li>
+            <li>Un pagamento è definitivo. Se paghi per un mese e non ricevi nulla, al massimo perdi quel mese, perché puoi fermare il resto con un tocco. L'app non può riprendersi un mese pagato e, senza nulla di vincolato, non c'è niente che un amministratore possa dirimere. Vedi &quot;Se un accordo va storto&quot;.</li>
+        </ul>
+        <h2>Accettare un'Offerta</h2>
+        <ul>
+            <li>Apri l'Offerta e tocca <strong>Accetta Offerta</strong>. Al posto delle ore si apre una schermata, <strong>Accettare questo accordo?</strong>. Indica il titolo, l'importo e da chi proviene, ad esempio <strong>Deposito auto · 50 fagioli al mese · da Rob</strong>.</li>
+            <li>Sotto <strong>Per quanto tempo?</strong> scegli <strong>Finché uno di noi non lo ferma</strong>, oppure <strong>Per 6 mesi</strong> (o settimane). I pulsanti <strong>−</strong> e <strong>+</strong> cambiano il numero, da 1 a 52.</li>
+            <li>Sotto <strong>Inizio:</strong> scegli <strong>Oggi</strong>, oppure <strong>Fino a 30 giorni in anticipo</strong> e usa <strong>−</strong> e <strong>+</strong> per scegliere il giorno.</li>
+            <li>Leggi le righe sotto. Dicono cosa succede ora, ad esempio <strong>50 fagioli vanno subito a Rob per il primo mese (9 nov – 9 dic), poi 50 all'inizio di ogni mese, finché uno di voi non lo ferma.</strong> Se hai scelto un inizio successivo, il primo periodo viene comunque pagato quando tocchi Accetta, e copre il periodo che comincia nel tuo giorno di inizio.</li>
+            <li>Le ultime righe riguardano il caso in cui manchino fagioli: <strong>Se ti mancano fagioli alla scadenza di un mese, ti avvisiamo qualche giorno prima.</strong> e <strong>A corto questo mese? Puoi chiedere a Rob di abbassarlo.</strong> (In un accordo settimanale: <strong>il giorno prima</strong> e <strong>A corto questa settimana?</strong>) Vedi &quot;Una settimana difficile: pagare meno per un periodo&quot; qui sotto.</li>
+            <li>Tocca <strong>Accetta e paga 50 fagioli</strong>. Oppure tocca <strong>Annulla</strong> e non succede nulla.</li>
+        </ul>
+        <p>Quando tocchi Accetta, il tuo telefono (o il tuo browser) firma un unico accordo con la tua chiave. Vi sono indicati l'importo, la settimana o il mese, quanti periodi, chi viene pagato e il giorno di inizio. Il server della tua comunità può pagare solo esattamente questo: mai di più, mai più spesso, mai oltre il numero stabilito, mai a qualcun altro.</p>
+        <p>Se non hai il margine per pagare il primo periodo, il pulsante <strong>Accetta</strong> è in grigio e la schermata spiega perché, ad esempio <strong>Ti servono 50 fagioli di margine; ne hai 30</strong>. Il tuo margine è il tuo saldo più la parte della linea di credito che puoi usare. Vedi &quot;Linea di credito&quot;.</p>
+        <h2>Aiutare con una Richiesta</h2>
+        <ul>
+            <li>Su una Richiesta con prezzo a settimana o al mese, tocca <strong>Posso farlo io</strong> come per qualsiasi Richiesta. Non ti viene chiesto per quante settimane o mesi. Ti offri di aiutare, e chi ha pubblicato la Richiesta sceglie quanto dura.</li>
+            <li>Chi ha pubblicato la Richiesta vede la tua richiesta e tocca <strong>Approva e impegna</strong> (nell'app web, <strong>Approva e vincola</strong>, anche se in un accordo ricorrente nulla viene vincolato). Dalla sua parte si apre la stessa schermata <strong>Accettare questo accordo?</strong>, e lì tocca <strong>Accetta e paga</strong>.</li>
+            <li>Chi ha pubblicato la Richiesta è chi paga. Ti paga subito il primo periodo, e ciascuno dei successivi al suo inizio.</li>
+        </ul>
+        <h2>Cosa vede ciascuno di voi</h2>
+        <p>Il post mostra l'accordo, così non devi mai cercarlo, sia nell'app per telefono sia nell'app web. I tuoi accordi lo contrassegna con <strong>🔁 RICORRENTE</strong> e mostra la stessa riga del post.</p>
+        <ul>
+            <li><strong>Chi paga vede:</strong> <strong>🔁 Accordo ricorrente dal 9 nov · 50 fagioli al mese</strong>, poi <strong>I 50 di questo mese sono andati a Rob il 9 nov · i prossimi 50 vanno il 9 dic</strong>. Se hai scelto un numero, indica anche <strong>Mese 3 di 6</strong>.</li>
+            <li><strong>Chi fornisce vede:</strong> <strong>Accordo ricorrente di Marty · 50 fagioli al mese · pagato per questo mese il 9 nov · prossimo il 9 dic</strong>.</li>
+            <li>Entrambe le parti hanno <strong>Ferma…</strong> e <strong>Messaggio</strong>. Sotto la riga, sul post, c'è un altro link discreto per abbassare un periodo: <strong>Chiedi di pagare meno il mese prossimo…</strong> per chi paga, <strong>Abbassa il mese prossimo…</strong> per chi fornisce. Vedi &quot;Una settimana difficile: pagare meno per un periodo&quot; qui sotto. Non ci sono Sblocca, Annulla né Trattieni.</li>
+        </ul>
+        <p>Un accordo ricorrente che procede bene non si aggiunge mai al numero rosso su <strong>I tuoi accordi</strong> né al conteggio sulla campanella: non è in attesa di nessuno.</p>
+        <p>Ogni volta che un periodo viene pagato:</p>
+        <ul>
+            <li><strong>Chi paga</strong> riceve una riga nel Mastro, ad esempio <strong>Accordo ricorrente · Deposito auto · mese 3</strong>, e una riga nella chat dell'accordo. Non c'è nessun avviso: è il tuo ordine permanente.</li>
+            <li><strong>Chi fornisce</strong> riceve un avviso, come per qualsiasi pagamento, e la stessa riga nel Mastro e nella chat: <strong>50 fagioli per Deposito auto arrivati da Marty · mese 3</strong>.</li>
+        </ul>
+        <h2>Date</h2>
+        <p>Le settimane sono esattamente di 7 giorni. Un mese mantiene il giorno in cui hai iniziato, più o meno alla stessa ora, e un mese senza quel giorno usa il suo ultimo giorno. Un accordo che inizia il 31 gennaio viene pagato di nuovo il 28 febbraio (29 negli anni bisestili), poi il 31 marzo, poi il 30 aprile. Non slitta mai: ogni data è calcolata dall'inizio, non da quella precedente.</p>
+        <h2>Fermarlo</h2>
+        <p>Ciascuno di voi può fermare un accordo ricorrente in qualsiasi momento. Tocca <strong>Ferma…</strong> e l'app chiede prima conferma.</p>
+        <ul>
+            <li><strong>Chi paga</strong> vede <strong>Fermare dopo questo mese?</strong> e <strong>Hai pagato per questo mese; Rob lo tiene; non verrà pagato altro.</strong></li>
+            <li><strong>Chi fornisce</strong> vede <strong>Fermare dopo questo mese?</strong> e <strong>Dopo il 9 dic non ti verrà pagato altro.</strong></li>
+            <li>Tocca <strong>Fermalo</strong> per procedere, o <strong>Mantienilo</strong> per lasciarlo attivo. Nell'app web i pulsanti sono <strong>OK</strong> e <strong>Annulla</strong>. (In un accordo settimanale dice <strong>settimana</strong>.)</li>
+        </ul>
+        <p>Il periodo pagato resta pagato, e l'accordo termina quando quel periodo finisce. La scheda dice <strong>Termina il 9 dic · questo mese è pagato</strong>, e l'altra persona riceve un avviso. Un post che non è Ripetibile torna sul mercato quando l'accordo termina. Mettere in pausa un post non ferma i suoi accordi ricorrenti.</p>
+        <h2>Quando il periodo successivo non può essere pagato</h2>
+        <p>Un periodo è dovuto quando inizia. Se chi paga non ha il margine per pagarlo, l'accordo è <strong>scoperto</strong>, e nessuno resta nel dubbio.</p>
+        <p><strong>L'avviso.</strong> Qualche giorno prima (3 per un mese, 1 per una settimana), se il margine di chi paga non bastasse a coprirlo, chi paga riceve un avviso che lo dice: <strong>Deposito auto: 50 fagioli vanno a Rob il 9 dic e te ne mancano 30. Guadagna o ricevi fagioli entro quella data, oppure ferma l'accordo ricorrente.</strong> A questo punto chi fornisce non riceve nulla. Solo chi paga viene mai a sapere il proprio saldo o quanto manca.</p>
+        <p><strong>La tolleranza.</strong> Se il periodo è dovuto e non è pagato, l'accordo ottiene una tolleranza di <strong>mezzo periodo</strong>: circa 15 giorni per un accordo mensile, 3½ giorni per uno settimanale. L'app indica l'ultimo giorno. Durante la tolleranza:</p>
+        <ul>
+            <li>Il server riprova ogni ora.</li>
+            <li><strong>Nel momento in cui i fagioli arrivano a chi paga</strong>, in qualsiasi modo (un pagamento per qualcosa, un dono, un rimborso), l'intero periodo viene pagato subito a chi fornisce. Non viene mai pagato a rate, e le date restano le stesse.</li>
+            <li>Se il margine di chi paga cresce senza che arrivino fagioli, ad esempio con una linea di credito più alta, il tentativo orario successivo lo paga, quindi può volerci fino a un'ora.</li>
+            <li><strong>Ciascuno di voi può fermarlo subito</strong> (vedi sotto).</li>
+            <li>Se non arriva nulla e nessuno lo ferma, l'accordo termina quando finisce la tolleranza.</li>
+        </ul>
+        <p><strong>Esempio, un mese.</strong> Marty paga a Rob 50 fagioli al mese per Deposito auto. Il secondo mese scade il 9 dic, e a Marty mancano 30 fagioli.</p>
+        <ul>
+            <li>6 dic: Marty riceve l'avviso che mancheranno 30 fagioli. Rob non riceve nulla.</li>
+            <li>9 dic: i 50 non possono essere pagati. Entrambe le parti ricevono un avviso. La scheda di Marty dice <strong>⚠️ Impossibile pagare i 50 fagioli di questo mese · servono 50 entro il 24 dic o termina</strong>. Quella di Rob dice <strong>Questo mese non è ancora pagato · continueremo a provare fino al 24 dic</strong>, e Rob può fermarlo subito.</li>
+            <li>Verso il 16 dic, a metà: entrambe le parti ricevono un promemoria, ad esempio <strong>Deposito auto: 50 fagioli in ritardo di 7 giorni. Guadagna o ricevi fagioli entro il 24 dic, o termina.</strong></li>
+            <li>17 dic: qualcuno paga Marty per un lavoro, abbastanza da coprirlo. I 50 vanno subito a Rob, ed entrambe le parti ricevono un avviso: <strong>Deposito auto: i 50 fagioli di questo mese sono andati a Rob.</strong> I prossimi 50 scadono comunque il 9 gen.</li>
+            <li>Se non fosse arrivato nulla: il 23 dic entrambe le parti ricevono l'avviso che termina domani, a meno che i 50 non arrivino a Rob. Il 24 dic termina. Marty riceve <strong>Deposito auto terminato: impossibile pagare i fagioli di questo mese. Non verrà prelevato altro. Parlane con Rob.</strong> Rob riceve <strong>Deposito auto di Marty terminato: impossibile pagare i fagioli di questo mese. Nulla è dovuto tramite l'app per i giorni dal 9 dic.</strong></li>
+        </ul>
+        <p><strong>Esempio, una settimana.</strong> Ana paga a Sam 20 fagioli a settimana per un passaggio settimanale, ogni lunedì. La tolleranza è di 3½ giorni, quindi una settimana non pagata il lunedì ha tempo fino a giovedì circa. Un accordo settimanale non ha il promemoria a metà, perché arriverebbe solo 18 ore prima di quello che annuncia che termina domani. Il resto è uguale: l'avviso il giorno prima, entrambe le parti avvisate il lunedì, il pagamento nel momento in cui arrivano i fagioli, ed entrambe le parti avvisate il mercoledì che termina a meno che non arrivino i 20.</p>
+        <h2>Mentre è scoperto: Ferma ora</h2>
+        <p>In un accordo scoperto il pulsante su entrambe le schede diventa <strong>Ferma ora</strong>, sia per chi paga sia per chi fornisce.</p>
+        <ul>
+            <li><strong>Chi paga</strong> vede <strong>Fermare ora?</strong> e <strong>Termina ora. I 50 fagioli di questo mese non sono pagati e non lo saranno; nulla è dovuto tramite l'app per i giorni dal 9 dic. Parlane con Rob.</strong></li>
+            <li><strong>Chi fornisce</strong> vede <strong>Fermare ora?</strong> e <strong>Termina ora. I 50 fagioli di questo mese non arriveranno; nulla è dovuto tramite l'app per i giorni dal 9 dic.</strong></li>
+            <li><strong>Fermalo</strong> termina subito l'accordo. Per quel periodo non viene pagato nulla, né ora né dopo, e il Mastro non riporta nulla. L'altra persona riceve un avviso con parole come <strong>Marty ha fermato Deposito auto. I 50 fagioli di questo mese non sono stati pagati; nulla è dovuto tramite l'app per i giorni dal 9 dic.</strong></li>
+            <li><strong>Mantienilo</strong> lo lascia attivo.</li>
+            <li>Nell'app web i pulsanti sono <strong>OK</strong> e <strong>Annulla</strong>.</li>
+        </ul>
+        <p><strong>&quot;Nulla è dovuto tramite l'app&quot;</strong> significa che BeanPool non tiene alcun conto per i giorni non pagati. Se Rob ha custodito l'auto per 2 settimane di quel mese e voi due pensate che sia dovuto qualcosa, sistematelo tra voi. L'app non lo conteggerà, e niente al suo interno può riscuoterlo.</p>
+        <h2>Dove lo vedi</h2>
+        <p>Un accordo scoperto è un passaggio che spetta a chi paga, quindi mentre è scoperto:</p>
+        <ul>
+            <li>Sotto <strong>Richiede il tuo intervento</strong> in cima alla campanella (<strong>Notifiche</strong>), e nella scheda <strong>Richiede il tuo intervento</strong> della Home, chi paga ha una riga: <strong>Deposito auto: 50 fagioli in ritardo di 3 giorni · fino al 24 dic</strong>. È color ambra e conta nel numero. Il giorno della scadenza dice <strong>dovuti oggi</strong>.</li>
+            <li>Anche chi fornisce ne ha una: <strong>I 50 fagioli di Marty per Deposito auto: in ritardo di 3 giorni · riproviamo fino al 24 dic · puoi fermarlo ora</strong>. È elencata ma non conta nel numero, perché non è un passaggio che spetta a chi fornisce.</li>
+            <li>La riga aggiorna da sola i suoi giorni ogni giorno. <strong>✕</strong> e <strong>Cancella tutto</strong> non la rimuovono. Scompare da sola quando il periodo viene pagato, o quando l'accordo viene fermato o termina. Toccala per aprire l'accordo.</li>
+            <li>Ogni avviso qui sopra resta anche come notifica nella campanella, sotto <strong>Richiede il tuo intervento</strong>. Queste puoi cancellarle, e scompaiono da sole dopo 7 giorni. Sulla schermata di blocco un avviso dice soltanto <strong>Ci sono novità su uno dei tuoi scambi.</strong> Il testo completo è nella campanella. Vedi &quot;Notifiche&quot;.</li>
+        </ul>
+        <h2>Una settimana difficile: pagare meno per un periodo</h2>
+        <p>Una settimana o un mese di un accordo ricorrente può costare meno del suo prezzo, da 0 fagioli in su. Chi fornisce può abbassarlo senza chiedere a nessuno. Chi paga può chiederlo, e chi fornisce risponde sì o no. È sempre un periodo alla volta: quello che scade dopo o, mentre l'accordo è scoperto, quello che non è stato possibile pagare. Mai un periodo già pagato, e non su un accordo che si sta fermando o che è arrivato al suo ultimo periodo. Il periodo successivo torna da solo al prezzo pieno.</p>
+        <p>Un periodo abbassato <strong>risulta pagato per intero</strong> nell'app. Le date non cambiano, l'accordo prosegue, e per quel periodo non è dovuto altro tramite l'app. Qualsiasi altra cosa che voi due concordiate per quel periodo resta tra voi: BeanPool non ne tiene traccia.</p>
+        <p><strong>Chi fornisce lo abbassa.</strong></p>
+        <ul>
+            <li>Sul post, tocca <strong>Abbassa il mese prossimo…</strong> (<strong>Abbassa questo mese…</strong> mentre l'accordo è scoperto; in un accordo settimanale, <strong>settimana</strong>).</li>
+            <li>Un pannello, <strong>Abbassare il mese prossimo?</strong>, propone la metà di quanto costa ora, ad esempio <strong>25 fagioli (metà)</strong>, poi <strong>0 fagioli</strong> e <strong>Un altro importo</strong>. Dice <strong>Marty paga questo importo invece di 50 fagioli per il mese dal 9 dic, e quel mese risulta pagato per intero qui. Puoi abbassarlo ancora, ma non riportarlo su. Il mese successivo torna a 50 fagioli.</strong></li>
+            <li>Tocca <strong>Abbassa a 25 fagioli</strong>, o <strong>Annulla</strong>. Vale subito.</li>
+            <li>Chi paga riceve un avviso, una notifica nella campanella e una riga nella chat dell'accordo: <strong>Rob ha abbassato il mese dal 9 dic di Deposito auto a 25 fagioli. Risulta pagato per intero qui.</strong></li>
+        </ul>
+        <p><strong>Chi paga lo chiede.</strong></p>
+        <ul>
+            <li>Sul post, tocca <strong>Chiedi di pagare meno il mese prossimo…</strong> (<strong>…questo mese…</strong> mentre l'accordo è scoperto).</li>
+            <li>Un pannello, <strong>Chiedere di pagare meno?</strong>, dice <strong>Deposito auto · il mese dal 9 dic · 50 fagioli</strong>, con le stesse scelte. Dice <strong>Rob deve dire sì. Fino ad allora non cambia nulla: tutti i 50 fagioli vanno il 9 dic se li hai.</strong> (Mentre l'accordo è scoperto: <strong>…continuiamo a provare per tutti i 50 fagioli fino al 24 dic.</strong>) E: <strong>Se Rob dice sì, quel mese risulta pagato per intero qui. Qualsiasi altro accordo tra voi due resta tra voi; BeanPool non ne tiene traccia.</strong></li>
+            <li>Tocca <strong>Chiedi a Rob</strong>, o <strong>Annulla</strong>. La tua scheda dice poi <strong>Hai chiesto di pagare 25 fagioli per il mese dal 9 dic · in attesa di Rob</strong>, con <strong>Ritira</strong>.</li>
+            <li>Può essere in attesa una sola richiesta alla volta, e per un periodo puoi chiedere al massimo 3 volte. Dopo la terza, il link scompare fino al periodo successivo.</li>
+        </ul>
+        <p><strong>Chi fornisce risponde.</strong> Chi fornisce riceve un avviso e una riga sotto <strong>Richiede il tuo intervento</strong>, color ambra e conteggiata, perché è un passaggio che spetta a chi fornisce: <strong>Marty chiede di pagare 25 fagioli, invece di 50, per il mese dal 9 dic di Deposito auto.</strong> La sua scheda dice <strong>⚠️ Marty chiede di pagare 25 fagioli per il mese dal 9 dic</strong>, con <strong>Rispondi</strong>. Il pannello dice <strong>25 fagioli invece di 50</strong> e <strong>Se dici sì, quel mese risulta pagato per intero qui: non è dovuto altro tramite l'app per quel mese. Il mese successivo torna a 50 fagioli.</strong></p>
+        <ul>
+            <li><strong>Sì, 25 fagioli</strong>: chi paga riceve un avviso, una notifica e una riga in chat: <strong>Rob ha detto sì: il mese dal 9 dic di Deposito auto è 25 fagioli, invece di 50. Risulta pagato per intero qui.</strong></li>
+            <li><strong>No, mantieni 50</strong>: chi paga riceve un avviso e una notifica, <strong>Rob ha detto no: il mese dal 9 dic di Deposito auto resta 50 fagioli.</strong> Nella chat non compare nulla.</li>
+            <li>Mentre una richiesta è in attesa, chi fornisce risponde a quella invece di abbassare il periodo per conto proprio. Dopo la risposta può abbassare di nuovo il periodo.</li>
+            <li>Non rispondere non equivale a un sì. Quando il periodo scade, si prova a pagare il prezzo pieno come sempre. Se viene pagato, la richiesta si chiude. Se non può essere pagato, la richiesta resta aperta per tutta la tolleranza, e chi fornisce può ancora dire sì. Una richiesta che si chiude senza risposta lascia a chi paga una notifica nella campanella, senza avviso: <strong>La tua richiesta di pagare meno per il mese dal 9 dic non ha ricevuto risposta in tempo.</strong> Fermare l'accordo chiude una richiesta aperta senza dire nulla.</li>
+        </ul>
+        <p><strong>Cosa fa un periodo abbassato.</strong></p>
+        <ul>
+            <li>Viene pagato al suo inizio come qualsiasi altro, all'importo più basso, e anche l'avviso qualche giorno prima usa l'importo più basso. La commissione dell'1,5% viene tolta da quell'importo. La riga nel Mastro dice <strong>Accordo ricorrente · Deposito auto · mese 2 · 25 di 50 fagioli per accordo</strong>, e lo stesso dice la riga dell'accordo in <strong>Cronologia</strong> in I tuoi accordi.</li>
+            <li>A 0 non si muove nulla: nessuna riga nel Mastro e nessuna commissione. <strong>Cronologia</strong> dice <strong>Accordo ricorrente · Deposito auto · mese 2 · 0 di 50 fagioli per accordo</strong>.</li>
+            <li>Le schede lo indicano. Prima della scadenza, chi paga legge <strong>…· il mese prossimo sono 25 fagioli per accordo, il 9 dic</strong>. Una volta pagato: <strong>I 25 di questo mese sono andati a Rob il 9 dic (per accordo, non 50) · i prossimi 50 vanno il 9 gen</strong>, e chi fornisce legge <strong>Accordo ricorrente di Marty · 50 fagioli al mese · pagato per questo mese il 9 dic: 25 per accordo · prossimi 50 il 9 gen</strong>. A 0: <strong>Questo mese è 0 fagioli per accordo · i prossimi 50 vanno il 9 gen</strong>.</li>
+            <li><strong>Durante la tolleranza</strong>, un abbassamento o un sì paga subito l'importo più basso se il margine di chi paga lo copre, e a 0 il periodo risulta semplicemente pagato. Se il margine non lo copre, l'accordo resta scoperto all'importo più basso, con lo stesso ultimo giorno. Da quel momento i promemoria, le righe <strong>Richiede il tuo intervento</strong> e ciò che deve arrivare usano tutti l'importo più basso. I fagioli che arrivano a chi paga mentre una richiesta attende ancora risposta pagano subito il prezzo pieno, come sempre.</li>
+            <li>Un periodo abbassato può essere abbassato ancora, mai rialzato.</li>
+            <li>Mentre una richiesta è in attesa, la sua riga compare anche sulla scheda dell'accordo in <strong>I tuoi accordi</strong>. Tocca la scheda per aprire il post, dove si trovano <strong>Rispondi</strong> e <strong>Ritira</strong>.</li>
+        </ul>
+        <p>Abbassare sposta meno fagioli; non ne crea mai. Nulla qui compra o vende fagioli.</p>
+        <h2>Altri modi in cui termina</h2>
+        <ul>
+            <li><strong>Il numero di periodi si esaurisce.</strong> Ricevi un avviso quando viene pagato l'ultimo periodo, e l'accordo termina il giorno in cui finisce quel periodo: <strong>Deposito auto: l'ultimo mese di questo accordo ricorrente è pagato. Termina il 9 giu.</strong></li>
+            <li><strong>Chi ha pubblicato il post lo rimuove.</strong> Il periodo già pagato resta pagato e l'accordo termina quando quel periodo finisce. In un accordo scoperto termina subito. L'altra persona riceve un avviso.</li>
+            <li><strong>Un amministratore rimuove il post.</strong> L'accordo termina subito, ed entrambe le parti ricevono un avviso. I periodi già pagati restano pagati.</li>
+            <li><strong>Uno di voi elimina il proprio account, oppure la comunità rimuove uno di voi.</strong> L'accordo termina subito.</li>
+            <li><strong>Il server è rimasto irraggiungibile.</strong> Se resta spento per poco tempo, il periodo viene pagato quando torna attivo, con le date invariate. Se passa un'intera settimana o un intero mese senza nessuno che lo paghi, per quel periodo non viene pagato nulla e l'accordo termina. Entrambe le parti ricevono l'avviso: <strong>Il server di questa comunità è stato irraggiungibile per più di un intero periodo, quindi l'accordo ricorrente per Deposito auto è terminato e non è stato pagato nulla. Parlatevi e riprendetelo se entrambi lo volete.</strong></li>
+            <li><strong>Non può continuare.</strong> Se qualcosa non lo permette più, l'accordo termina ed entrambe le parti ricevono l'avviso: <strong>L'accordo ricorrente per Deposito auto non può proseguire, quindi è terminato. Non verrà pagato altro.</strong></li>
+        </ul>
+        <h2>Prezzi a settimana o al mese</h2>
+        <p>Prima di pubblicare un prezzo settimanale o mensile, valuta quanto chi paga può davvero guadagnare in fagioli. Un riferimento approssimativo è 40 fagioli per un'ora del tempo di una persona.</p>
+        <ul>
+            <li><strong>200 fagioli a settimana sono circa 5 ore di lavoro</strong> che chi paga deve vendere ad altri membri, ogni settimana, per tutta la durata dell'accordo: 10.400 fagioli all'anno. Per restare con 200 dopo la commissione dell'1,5% sulle proprie vendite, deve venderne circa 203.</li>
+            <li><strong>Una linea di credito copre qualche settimana, una volta sola.</strong> Non è un reddito: i fagioli spesi da essa non ci sono più finché non vengono guadagnati di nuovo. Conta solo la parte aperta, e <strong>Accetta</strong> è in grigio finché non basta a pagare la prima settimana o il primo mese. Il credito che altri hanno dato a chi paga si apre con la sua prima Offerta. Ciò che ha guadagnato si apre con le sue Offerte attive: un'Offerta attiva ne apre i primi 200, cioè una settimana a 200. La soglia nota di un membro confermato, 1.000 fagioli a meno che la tua comunità non abbia scelto un altro importo, equivale a 5 settimane. La linea più profonda, 2.000 fagioli a meno che la tua comunità non abbia scelto di più, equivale a 10 settimane. Vedi &quot;Linea di credito&quot;.</li>
+            <li><strong>Pagare una sola persona costruisce poco credito.</strong> Gli scambi con una singola persona contano per la fiducia solo fino a 500 fagioli. Vedi &quot;Limite di 500 fagioli per partner&quot;.</li>
+            <li><strong>Anche chi fornisce deve spenderli.</strong> A 200 a settimana chi fornisce riceve 197 (3 vanno ai Beni comuni), oltre 10.000 fagioli all'anno da spendere nella comunità. Sui fagioli posseduti oltre 200 si paga la tassa di circolazione mensile, sulla parte eccedente. Vedi &quot;Tassa di circolazione&quot;.</li>
+        </ul>
+        <p>Quindi metti sul post i fagioli che puoi spendere e che chi paga può davvero guadagnare, diciamo 50 o 100 a settimana, e sistemate il resto tra voi fuori da BeanPool. Scrivilo nella descrizione, con parole tue. Riserva l'abbassamento di un periodo alla settimana storta occasionale, non a ogni settimana: ripara una settimana, e solo il prezzo sul post fa funzionare l'accordo settimana dopo settimana.</p>
+        <p>BeanPool gestisce solo fagioli. Nulla qui compra fagioli, li vende o trasforma denaro in fagioli.</p>
+        <h2>Buono a sapersi</h2>
+        <ul>
+            <li><strong>Modalità vacanza.</strong> Chi paga non può attivare la Modalità vacanza mentre è in corso un suo accordo ricorrente. L'app dice <strong>Prima ferma il tuo accordo ricorrente per Deposito auto.</strong> Chi fornisce può andare via mentre i suoi accordi sono in corso.</li>
+            <li><strong>Imprese.</strong> Un accordo ricorrente non può pagare un custode dell'impresa che lo paga. Paga invece ogni lavoro come un accordo singolo.</li>
+            <li><strong>Recensioni.</strong> Un accordo ricorrente chiede una sola recensione, sul primo periodo, non una al mese.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="a-deal-step-by-step.html"><strong>Accordo passo dopo passo</strong><span>Dalla richiesta al pagamento, sia per un'Offerta che per una Richiesta, fino alla recensione.</span></a></li>
+            <li><a href="my-deals.html"><strong>I tuoi accordi</strong><span>Un unico posto per ogni scambio in corso, ogni tuo annuncio e le transazioni passate.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Se un accordo va storto</strong><span>Annullare un accordo e cosa succede quando non si riesce a trovare un'intesa.</span></a></li>
+            <li><a href="posting.html"><strong>Pubblicare un'offerta o richiesta</strong><span>Pubblica qualcosa che darai o farai per gli altri, oppure qualcosa che stai cercando.</span></a></li>
+            <li><a href="credit-line.html"><strong>Linea di credito</strong><span>Quanto puoi andare sotto zero e come aumenta questa disponibilità.</span></a></li>
+            <li><a href="holiday-mode.html"><strong>Assenza</strong><span>La Modalità vacanza nasconde le tue Offerte e mette in pausa le nuove richieste mentre sei via.</span></a></li>
+            <li><a href="notifications.html"><strong>Notifiche</strong><span>Scegli quali avvisi ricevere sul telefono o nel browser e quando ricevere promemoria per gli eventi.</span></a></li>
+            <li><a href="bills.html"><strong>Fatture</strong><span>Chiedere a qualcuno di pagarti dei fagioli per qualcosa. Una fattura non si paga mai da sola: l'altra persona sceglie se pagare. Per ora, una fattura può accompagnare un invito.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

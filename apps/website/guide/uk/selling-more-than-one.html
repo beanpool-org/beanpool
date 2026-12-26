@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/uk by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Продаж кількох одиниць — BeanPool members' guide</title>
+    <meta name="description" content="Вкажіть ціну Пропозиції за одиницю, скільки у вас є, і додайте ціну за всі. Як покупець обирає кількість і як змінюється залишок, коли угоди починаються, завершуються чи скасовуються.">
+    <link rel="canonical" href="https://beanpool.org/guide/uk/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Продаж кількох одиниць — BeanPool members' guide">
+    <meta property="og:description" content="Вкажіть ціну Пропозиції за одиницю, скільки у вас є, і додайте ціну за всі. Як покупець обирає кількість і як змінюється залишок, коли угоди починаються, завершуються чи скасовуються.">
+    <meta property="og:url" content="https://beanpool.org/guide/uk/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="uk_UA">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Ринок</a></p>
+        <h1>Продаж кількох одиниць</h1>
+        <p class="lede">Вкажіть ціну Пропозиції за одиницю, скільки у вас є, і додайте ціну за всі. Як покупець обирає кількість і як змінюється залишок, коли угоди починаються, завершуються чи скасовуються.</p>
+        <h2>Коли це використовувати</h2>
+        <p>Оголошення має одну ціну за одну угоду. Для партії однакових речей, як-от 20 сонячних панелей, банки меду чи розсада помідорів, вкажіть ціну Пропозиції <strong>За штуку</strong>. Вона містить три речі:</p>
+        <ul>
+            <li><strong>ціну за одну штуку</strong>,</li>
+            <li><strong>скільки у вас є</strong> і</li>
+            <li>за бажанням — <strong>ціну за всі разом</strong>.</li>
+        </ul>
+        <p>Приклади на цій сторінці — продавець Роб із 20 сонячними панелями по 300 бобів за штуку або всі 20 за 5 500 бобів.</p>
+        <p>Покупець потім вибирає, скільки взяти. Оголошення з однією ціною працює точнісінько як раніше. <strong>За штуку</strong> — лише для Пропозицій: Потребу, річ, яку ви позичаєте, і щотижневе чи щомісячне оголошення не можна оцінити <strong>За штуку</strong>.</p>
+        <h2>Публікація</h2>
+        <p>Почніть оголошення як завжди (див. «Публікація Пропозиції чи Потреби»), виберіть <strong>Пропозиція</strong> і виберіть одиницю <strong>За штуку</strong>, одразу після <strong>Загалом</strong>. З'являться три поля:</p>
+        <ul>
+            <li><strong>ЦІНА ЗА ШТУКУ:</strong> скільки коштує одна. Торкніться <strong>БЕЗКОШТОВНО</strong> (у вебдодатку введіть 0), щоб віддати їх задарма.</li>
+            <li><strong>СКІЛЬКИ У ВАС Є?</strong> Ціле число від 1 до 9 999.</li>
+            <li><strong>АБО ВСІ РАЗОМ ЗА (НЕОБОВ'ЯЗКОВО):</strong> одна ціна за всі речі разом. Залиште поле порожнім, щоб продавати лише по одній.</li>
+        </ul>
+        <p>Рядок під останнім полем показує, як справи:</p>
+        <ul>
+            <li>Порожньо: <strong>Залиште порожнім, щоб продавати лише по одному.</strong></li>
+            <li>Хороша ціна, менша, ніж поодинці, або така сама: <strong>Усі 20 за 5 500 бобів. Поодинці виходить 6 000.</strong></li>
+            <li>Більше, ніж купувати поодинці: <strong>Поодинці 20 виходить на 6 000 бобів. Ціна за всі не може бути вищою.</strong> Оголошення не приймається, доки ви її не знизите.</li>
+        </ul>
+        <p>Під ціною додаток показує, що ви отримаєте після ринкової комісії 1,5%, за одну й за всі: <strong>1,5% іде спільноті. Ви отримуєте 295,50 боба за штуку або 5 417,50 боба за всі.</strong> Безкоштовне оголошення не має ціни за всі, а ціна за всі — лише для 2 або більше речей.</p>
+        <p>Якщо ви вже ввели всю ціну як <strong>Загалом</strong>, а потім вибрали <strong>За штуку</strong>, ця сума переходить у поле для всіх, а поле для однієї залишається порожнім, щоб ви його заповнили.</p>
+        <p>Решта форми — як для будь-якої Пропозиції: щонайменше одне фото, теги, місце і хто може її бачити. <strong>Регулярно</strong> не пропонується для Пропозиції з ціною <strong>За штуку</strong>: його місце займає кількість, і оголошення закривається, коли все продано.</p>
+        <h2>Що бачать покупці</h2>
+        <p>На картці рядок виглядає так: <strong>по 300 бобів · ще 20 · або всі за 5 500</strong>. На маленькій картці ціна стоїть у кінці рядка як <strong>по 300 🫘</strong>, під назвою — <strong>ще 20 · або всі за 5 500 🫘</strong>, а плитка показує <strong>ЩЕ 20</strong>. Безкоштовна показує <strong>Безкоштовно</strong>, а під цим <strong>ще 20</strong>. На самому оголошенні поле ціни показує ціну за одну, скільки залишилося, і <strong>або всі 20 за 5 500 бобів</strong>.</p>
+        <p>Ціна за всі — рівно за таку кількість. Вона показується, лише поки всі ще на місці:</p>
+        <ul>
+            <li>Щойно хтось бере одну окремо, вона зникає, і оголошення показує <strong>ще 19</strong>. Ціна за всі 20 не підходить для 19.</li>
+            <li>Якщо цю угоду скасовано, 20 повертаються, і ціна за всі знову показується.</li>
+            <li>Якщо частину продано остаточно, відкрийте <strong>Редагувати публікацію</strong> і задайте нову ціну за те, що залишилося.</li>
+        </ul>
+        <p>Коли нічого не залишилося, але угода ще триває, оголошення показує <strong>Поки що все розібрано</strong>. Якщо цю угоду скасовано, речі повертаються. Коли нічого не залишилося і кожну угоду завершено, оголошення закривається як <strong>Розпродано</strong>, як будь-яка Пропозиція, що продається.</p>
+        <h2>Як узяти кілька</h2>
+        <p>Відкрийте Пропозицію і торкніться <strong>🤝 Прийняти пропозицію</strong>. Вікно запитує <strong>Скільки ви хочете взяти?</strong></p>
+        <ul>
+            <li><strong>Оберіть кількість:</strong> скористайтеся <strong>−</strong> і <strong>+</strong> або введіть число. Це ціле число від 1 до того, скільки залишилося, і вікно показує ціну за одну та скільки залишилося.</li>
+            <li><strong>Усі 20 за 5 500 бобів:</strong> показується, лише поки діє ціна за всі, разом із тим, наскільки це менше, ніж поодинці (нічого більше, якщо ціна та сама). Якщо дійти до всіх 20, цей варіант вибирається за вас, тож ніхто не платить 6 000 там, де пропонують 5 500.</li>
+        </ul>
+        <p>Під варіантами вікно показує, що ви заплатите і що з цим станеться: <strong>3 × 300 = 900 бобів</strong>, потім <strong>Зараз під захистом: 900 бобів. Роб отримає 886,50, коли ви виплатите боби (1,5% іде спільноті).</strong> За всі: <strong>Усі 20 за 5 500 бобів</strong> і <strong>Зараз під захистом: 5 500 бобів. Роб отримає 5 417,50, коли ви виплатите боби (1,5% іде спільноті).</strong></p>
+        <p>Торкніться <strong>Підтвердити</strong>. У трасті утримується рівно показана кількість бобів, і на тому самому кроці ці речі вибувають із кількості, тож ніхто інший не може їх узяти. Не потрібно чекати, поки продавець погодиться, і немає способу спершу запитати, а погодитися пізніше. Як і з будь-якою Пропозицією, на одному оголошенні у вас може бути одна угода за раз.</p>
+        <p>Якщо щось змінилося, поки ви дивилися, вікно про це повідомляє й показує оголошення таким, яким воно є зараз. Ніщо ніколи не утримується в сумі, якої ви не бачили. Ви можете побачити:</p>
+        <ul>
+            <li><strong>Зараз залишилося лише 2. Оберіть не більше 2.</strong></li>
+            <li><strong>Усе вже розібрано.</strong></li>
+            <li><strong>Одну штуку щойно взяли, тому ціна за всі більше не діє. Решту ще можна брати по одному.</strong></li>
+            <li><strong>Ціна змінилася, поки ви дивилися. Перевірте її та спробуйте ще раз.</strong></li>
+            <li><strong>Оберіть ціле число, 1 або більше.</strong></li>
+        </ul>
+        <h2>Угода з обох боків</h2>
+        <p>Оголошення покупця показує <strong>✅ 11 листопада: ви взяли 3 · під захистом: 900 бобів</strong> (за всі — <strong>✅ 11 листопада: ви взяли всі 20 · під захистом: 5 500 бобів</strong>). Продавцеві повідомляють: <strong>Дана: взято 3 із «Сонячні панелі». Під захистом: 900 бобів.</strong></p>
+        <p>Оголошення продавця показує <strong>ще 17 · 3 відкладено для покупців</strong>, а в розділі <strong>Угоди в процесі</strong> кожна угода — це рядок: <strong>Дана · 3 за 900 бобів під захистом · з 11 листопада</strong> або <strong>Дана · всі 20 за 5 500 бобів під захистом · з 11 листопада</strong>. У розділі <strong>Ваші угоди</strong> і в чаті назва угоди — <strong>3 × Сонячні панелі</strong> або <strong>Усі 20 × Сонячні панелі</strong>.</p>
+        <p>Далі все так, як описано на сторінці «Обмін крок за кроком». Виконайте роботу або передайте річ, а покупець торкнеться <strong>Виплатити боби</strong>, коли все готово. Угода на кілька речей виплачує те, що утримувалося: поля для того, скільки ви отримали, немає. Якщо з рук у руки перейшло менше, будь-хто з вас скасовує угоду, і покупець знову бере правильну кількість. Ринкова комісія 1,5% стягується один раз, з усієї угоди, і йде до Спільного вашої спільноти.</p>
+        <h2>Як змінюється кількість</h2>
+        <p>Кількість — це ніколи не гроші, і вона ніколи не змінює баланс. Вона змінюється разом з угодами:</p>
+        <ul>
+            <li><strong>Боби покупця йдуть у траст:</strong> кількість зменшується на те, що взято.</li>
+            <li><strong>Угоду скасовано, будь-ким із вас:</strong> ці речі повертаються. Призупинене оголошення залишається призупиненим.</li>
+            <li><strong>Угоду виплачено:</strong> речі продано, і вони залишаються поза кількістю.</li>
+            <li><strong>Адміністратор урегульовує угоду, що пішла не так</strong> (див. «Коли в обміні виникли проблеми»): повернення коштів повертає речі; виплата або розподіл зараховує їх як продані.</li>
+        </ul>
+        <h2>Як це змінити</h2>
+        <p>Відкрийте своє оголошення і торкніться <strong>Редагувати публікацію</strong>. Ви бачите ті самі поля, а кількість підписано <strong>СКІЛЬКИ У ВАС ЗАЛИШИЛОСЯ?</strong> Коли покупці утримують частину, рядок про це повідомляє: <strong>Для покупців зараз відкладено: 3. Тут це не враховується.</strong> Введіть, скільки у вас залишилося, крім цих.</p>
+        <ul>
+            <li>Ви можете змінювати кількість і ціну за всі, поки тривають угоди. Це ваш запас, і кожна угода зберігає ті цифри, за якими її укладено.</li>
+            <li>Ви не можете змінити ціну за одну, поки триває угода, як і для будь-якої Пропозиції. Спершу відхиліть або скасуйте угоду.</li>
+            <li>Ціна за всі — для одного числа: кількості, з якою ви її зберегли. Якщо відтоді покупці взяли частину і вона вже не підходить, її поле відкривається порожнім із рядком на кшталт <strong>Ваша ціна за всі була розрахована на 20. Зараз залишилося 17, тому її не показано. Задайте ціну на залишок (17) або залиште поле порожнім.</strong> Залиште його порожнім, і вона повернеться сама, якщо ці угоди скасують. Ціна, яку ви задаєте зараз, — для кількості, з якою ви її збережете.</li>
+            <li>Якщо покупець бере частину, поки ви редагуєте, збереження зупиняється з повідомленням <strong>Поки ви редагували, хтось узяв частину. Зараз залишилося 17. Перевірте кількість і збережіть знову.</strong> Нічого з цього збереження не залишилося.</li>
+            <li>Кількість 0 не приймається: <strong>Щоб припинити продаж, призупиніть або видаліть оголошення.</strong> Ви можете скористатися <strong>Призупинити пропозицію</strong>, як для будь-якої Пропозиції.</li>
+            <li>Ви не можете видалити оголошення, поки за однією з його угод утримуються боби. Додаток про це повідомить; спершу завершіть або скасуйте угоду.</li>
+        </ul>
+        <h2>У глобальній спільноті</h2>
+        <p>Копія оголошення з ціною за штуку в глобальній спільноті показує лише ціну за одну, наприклад <strong>по 300 бобів у Byron</strong>. Вона не показує ні кількості, ні ціни за всі, бо вони щогодини змінюються вдома. Як і з будь-якою копією, там ніхто не може її взяти. Щоб купити, людина просить про вступ до вашої спільноти.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Публікація Пропозиції чи Потреби</strong><span>Розмістіть те, що ви віддасте чи зробите для інших, або те, що ви шукаєте.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Обмін крок за кроком</strong><span>Від запиту до отримання оплати для Пропозицій і Потреб, а також залишення відгуку.</span></a></li>
+            <li><a href="my-deals.html"><strong>Ваші угоди</strong><span>Єдине місце для кожного вашого обміну, кожного активного оголошення та минулих угод.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Коли в обміні виникли проблеми</strong><span>Скасування обміну та що відбувається, коли не вдається дійти згоди.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Перегляд ринку</strong><span>Знаходьте Пропозиції та Потреби за допомогою пошуку, фільтрів і відстані.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

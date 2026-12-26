@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ar by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>الإعارة والاستعارة — BeanPool members' guide</title>
+    <meta name="description" content="يحفظ «مخزن الأدوات» ما تملكه وقد تعيره، ومن لديه. اعرض شيئًا في السوق، وأعره خارج BeanPool، وشاهد ما هو مُعار.">
+    <link rel="canonical" href="https://beanpool.org/guide/ar/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="الإعارة والاستعارة — BeanPool members' guide">
+    <meta property="og:description" content="يحفظ «مخزن الأدوات» ما تملكه وقد تعيره، ومن لديه. اعرض شيئًا في السوق، وأعره خارج BeanPool، وشاهد ما هو مُعار.">
+    <meta property="og:url" content="https://beanpool.org/guide/ar/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ar_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">السوق</a></p>
+        <h1>الإعارة والاستعارة</h1>
+        <p class="lede">يحفظ «مخزن الأدوات» ما تملكه وقد تعيره، ومن لديه. اعرض شيئًا في السوق، وأعره خارج BeanPool، وشاهد ما هو مُعار.</p>
+        <h2>فتح مخزن الأدوات</h2>
+        <p>افتح علامة تبويب <strong>المشاع</strong>، واضغط على <strong>أدوات</strong>، ثم <strong>مخزن الأدوات</strong>. وإذا وضعت مخزن الأدوات في الرئيسية، فإن بطاقته تفتحه أيضًا.</p>
+        <p>في المرة الأولى، يسألك كيف تبدأ. يُدخلك <strong>أقوم بهذا بالفعل</strong> مباشرة. ويعرض <strong>ما زلت أبدأ</strong> بعض الأمثلة ويرشدك إلى هذه الصفحة.</p>
+        <h2>أشياؤك</h2>
+        <p>اضغط على <strong>إضافة شيء</strong>. أعطه اسمًا. والباقي متروك لك: صورة، وفئة، وحالته، وقيمته إذا ضاع أو تعطل، وطريقة إعارتك له، وأطول مدة إعارة بالأيام، وملاحظة لا يراها غيرك.</p>
+        <ul>
+            <li>تبقى الصورة على هاتفك (في تطبيق الويب، في هذا المتصفح). ولا تذهب إلى السوق إلا مع إعلان تنشره.</li>
+            <li><strong>إذا ضاع أو تعطل</strong> يُكتب بكلماتك وبعملتك، مثل «120 دولارًا» أو «مثلًا بمثل». وتتم تسويته بينك وبين المستعير. لا يحتفظ BeanPool به أبدًا ولا يحصّله.</li>
+            <li><strong>ملاحظتك الخاصة</strong> لك وحدك: أين يُحفظ الشيء، أو رقمه التسلسلي.</li>
+        </ul>
+        <p>تعرض القائمة أحدث أشيائك أولاً، مع مكان كل منها: <strong>على رفّك</strong>، أو <strong>في متجرك</strong>، أو <strong>معار للغير</strong>، أو <strong>الطرف الآخر</strong> مع اسم الشخص الذي أعرته إياه. وتضيّق <strong>الكل</strong> و<strong>في متجرك</strong> و<strong>معار</strong> و<strong>على رفّك</strong> القائمة.</p>
+        <p>يتسع مخزن الأدوات لبضع مئات من الأشياء. وهو يحسب المساحة التي تشغلها، لا عددها، لذا تشغل الملاحظات والشروط الطويلة مساحة أكبر. وتحت <strong>إضافة شيء</strong> يوضح تقريبًا كم شيئًا إضافيًا يتسع، بناءً على أشيائك الحالية. وعندما يمتلئ، يوضح ذلك ولا يحفظ أي شيء جديد حتى تحذف شيئًا أو تختصر بعض الملاحظات. وحذف شيء يعيد كل المساحة التي كان يشغلها. وخادم المجتمع الذي لم يُحدَّث بعد يحفظ نصف هذه المساحة، وما دامت النسخة على خادمك مفعّلة، يحسب مخزن الأدوات المساحة وفقًا لذلك. وإذا فعّلت النسخة وأشياؤك تتجاوز ما يحفظه ذلك الخادم، فلا يتغير شيء: يوضح تقريبًا كم شيئًا يجب حذفه أولاً. أو اترك النسخة متوقفة، فتبقى أشياؤك على هاتفك (في تطبيق الويب، في هذا المتصفح) بكامل مساحتها.</p>
+        <h2>إعارته عبر BeanPool</h2>
+        <p>افتح شيئًا واضغط على <strong>اعرضه في متجرك</strong>. على الهاتف، اختر أجرة الإعارة أولاً: <strong>مجاني</strong>، أو <strong>فاصوليا في اليوم</strong>، أو <strong>فاصوليا في الأسبوع</strong>، أو <strong>عدد ثابت من الفاصوليا</strong> (حيث تكون الفاصوليا متوقفة، تكون الإعارة مجانية)، ثم اضغط على <strong>المتابعة للنشر</strong>. ويكون <strong>ضع هذا في متجرك</strong> محددًا هناك ما لم يكن متجرك مغلقًا حاليًا (انظر «متجرك»). يُفتح نموذج العرض باسم الشيء وصورته وطريقة إعارته. راجعه واضغط على <strong>نشر</strong>. لا يُنشر شيء قبل ذلك، وإذا كان مجتمعك يطلب صورة للملف الشخصي أولاً، يوضح النموذج ذلك.</p>
+        <p>ثم افتح الشيء مرة أخرى، واضغط على <strong>اربطه بعرضك</strong> واختر العرض الذي نشرته. الآن يعرف مخزن الأدوات أنه في متجرك.</p>
+        <p>حيث يحتوي دليل الأسعار في مجتمعك على شيء مشابه، يوضح الشيء ما يقترحه الدليل في اليوم أو في الأسبوع. والمجاني مقبول أيضًا.</p>
+        <p>من يريد استعارته يطلب ذلك عبر العرض، كما في أي عرض، وتتفقان عليه في الصفقة (انظر «الصفقة، خطوة بخطوة»). تعرض نسخته من العرض <strong>طلبت استعارته · لا شيء محفوظ حتى يوافق</strong> (اسمك)، وتعرض بطاقته في السوق <strong>مطلوب</strong>. وأثناء إعارته، يعرض الشيء <strong>معار للغير</strong>، ويُدرج عرضك الإعارة تحت <strong>صفقات جارية</strong>، وأي شخص آخر يفتحه يقرأ <strong>أخذه شخص آخر حاليًا.</strong> وعندما تنتهي الصفقة، ينتهي عرضها أيضًا، فيعرض الشيء <strong>اختفى عرضه من السوق</strong>. اضغط على <strong>اعرضه مجددًا</strong> لنشر عرض جديد، أو <strong>نسيانه</strong> لإبقائه على رفّك.</p>
+        <p>يوقف <strong>أخرجه من متجرك</strong> عرضه مؤقتًا. ويعيد <strong>أعده إلى متجرك</strong> العرض نفسه إلى السوق.</p>
+        <p>يمكن أن يعود عرض شيء أُخرج من متجرك إلى السوق بدون مخزن الأدوات: إذا أعدت نشره في السوق نفسه، أو أعدت فتح متجر كان يحتفظ به. عندها يعرض الشيء <strong>عرضه معروض في السوق مجددًا</strong>: اضغط على <strong>أعده إلى متجرك</strong> فيعرضه مخزن الأدوات في متجرك أيضًا. وإذا استعاره شخص ما في هذه الأثناء، يعرض <strong>معار للغير</strong> ويكون في <strong>الإعارات</strong>.</p>
+        <p>إذا كان متجرك مغلقًا حاليًا، فلا يعود إليه أي شيء حتى تعيد فتحه: يوضح <strong>أعده إلى متجرك</strong> ذلك، ولا يغيّر شيئًا. ولا يظهر <strong>أخرجه من متجرك</strong> أثناء إغلاقه. والشيء الذي تعيره خارج BeanPool أو تحذفه أثناء إغلاقه يبقى عرضه خارج السوق عند إعادة فتحه، وكذلك الشيء الذي أخرجته قبل إغلاقه.</p>
+        <h2>إعارته خارج BeanPool</h2>
+        <p>اضغط على <strong>مُعار لشخص خارج BeanPool</strong>. اكتب من لديه الشيء ومتى يجب أن يعود: خلال 3 أو 7 أو 14 أو 30 يومًا، أو بدون تاريخ. وإذا كان في متجرك، يتوقف عرضه مؤقتًا أثناء غيابه.</p>
+        <p>عندما يعود، اضغط على <strong>عاد</strong>. وإذا كان في متجرك، يعود عرضه إلى السوق. وإذا كان متجرك مغلقًا حاليًا، يعود الشيء مُخرجًا من متجرك بدلاً من ذلك: اضغط على <strong>أعده إلى متجرك</strong> بمجرد إعادة فتحه.</p>
+        <p>على الهاتف، يذكّرك مخزن الأدوات عندما يحين موعد عودة شيء أُعير خارج BeanPool. يمكنك إيقاف ذلك من <strong>الإعدادات</strong> في مخزن الأدوات (<strong>…</strong> في الأعلى).</p>
+        <h2>الإعارات</h2>
+        <p>تسرد <strong>الإعارات</strong> كل ما لك وهو معار، أو طلب أحدهم استعارته، مع المتأخر أولاً. اضغط على أحدها لفتحه.</p>
+        <h2>أين يُحفظ</h2>
+        <p>يُحفظ مخزن الأدوات على هاتفك (في تطبيق الويب، في هذا المتصفح)، مع نسخة خاصة على خادم مجتمعك لا يستطيع أحد سواك قراءتها عبر التطبيق. ومثل كل شيء على ذلك الخادم، يمكن لمشغّله قراءتها. يمكنك إيقاف النسخة من <strong>الإعدادات</strong> في مخزن الأدوات، و<strong>إزالة بياناتي</strong> هناك يزيل كل ما فيه.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>نشر عرض أو طلب</strong><span>انشر شيئًا ستقدّمه أو تفعله للآخرين، أو شيئًا تبحث عنه.</span></a></li>
+            <li><a href="your-shop.html"><strong>متجرك</strong><span>واجهة على حسابك الخاص، للعروض التي تختارها، تحت اسم واحد.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>الصفقة، خطوة بخطوة</strong><span>من الطلب إلى استلام الدفع، للعرض وللطلب، وترك تقييم.</span></a></li>
+            <li><a href="my-deals.html"><strong>صفقاتك</strong><span>مكان واحد لكل معاملة تشارك فيها، وكل منشور لديك، وتداولاتك السابقة.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>عند تعثر الصفقة</strong><span>إلغاء الصفقة، وما يحدث عندما لا تتفقان.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

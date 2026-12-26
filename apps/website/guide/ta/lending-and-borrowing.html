@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ta by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>கடன் கொடுத்தல், வாங்குதல் — BeanPool members' guide</title>
+    <meta name="description" content="உங்களிடம் உள்ளவை, நீங்கள் கடன் கொடுக்கக்கூடியவை, அவை யாரிடம் உள்ளன என்பதைக் கருவிக் கொட்டகை வைத்திருக்கும். சந்தையில் ஒரு பொருளைப் பதிவிடுங்கள், BeanPool-க்கு வெளியே கடன் கொடுங்கள், வெளியே உள்ளவற்றைப் பாருங்கள்.">
+    <link rel="canonical" href="https://beanpool.org/guide/ta/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="கடன் கொடுத்தல், வாங்குதல் — BeanPool members' guide">
+    <meta property="og:description" content="உங்களிடம் உள்ளவை, நீங்கள் கடன் கொடுக்கக்கூடியவை, அவை யாரிடம் உள்ளன என்பதைக் கருவிக் கொட்டகை வைத்திருக்கும். சந்தையில் ஒரு பொருளைப் பதிவிடுங்கள், BeanPool-க்கு வெளியே கடன் கொடுங்கள், வெளியே உள்ளவற்றைப் பாருங்கள்.">
+    <meta property="og:url" content="https://beanpool.org/guide/ta/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ta_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">சந்தை</a></p>
+        <h1>கடன் கொடுத்தல், வாங்குதல்</h1>
+        <p class="lede">உங்களிடம் உள்ளவை, நீங்கள் கடன் கொடுக்கக்கூடியவை, அவை யாரிடம் உள்ளன என்பதைக் கருவிக் கொட்டகை வைத்திருக்கும். சந்தையில் ஒரு பொருளைப் பதிவிடுங்கள், BeanPool-க்கு வெளியே கடன் கொடுங்கள், வெளியே உள்ளவற்றைப் பாருங்கள்.</p>
+        <h2>கருவிக் கொட்டகையைத் திறத்தல்</h2>
+        <p><strong>பொது</strong> தாவலைத் திறந்து, <strong>கருவிகள்</strong> என்பதைத் தட்டி, பின்னர் <strong>கருவிக் கொட்டகை</strong> என்பதைத் தட்டவும். கருவிக் கொட்டகையை உங்கள் முகப்பில் வைத்திருந்தால், அதன் அட்டையும் அதைத் திறக்கும்.</p>
+        <p>முதல் முறை, நீங்கள் எப்படித் தொடங்குகிறீர்கள் என்று அது கேட்கும். <strong>நான் ஏற்கனவே இதைச் செய்கிறேன்</strong> நேரடியாக உள்ளே செல்லும். <strong>நான் இப்போதுதான் தொடங்குகிறேன்</strong> சில எடுத்துக்காட்டுகளைக் காட்டி இந்தப் பக்கத்திற்கான இணைப்பைத் தரும்.</p>
+        <h2>உங்கள் பொருட்கள்</h2>
+        <p><strong>ஒரு பொருளைச் சேர்க்கவும்</strong> என்பதைத் தட்டவும். அதற்கு ஒரு பெயர் கொடுங்கள். மீதி உங்கள் விருப்பம்: ஒரு புகைப்படம், ஒரு வகை, அதன் நிலை, அது தொலைந்தாலோ உடைந்தாலோ அதன் மதிப்பு என்ன, நீங்கள் அதை எப்படிக் கடன் கொடுக்கிறீர்கள், நாட்களில் மிக நீண்ட கடன் காலம், மற்றும் நீங்கள் மட்டுமே பார்க்கும் ஒரு குறிப்பு.</p>
+        <ul>
+            <li>புகைப்படம் உங்கள் தொலைபேசியில் இருக்கும் (வலைப் பயன்பாட்டில், இந்த உலாவியில்). நீங்கள் பதிவிடும் ஒரு பட்டியலுடன் மட்டுமே அது சந்தைக்குச் செல்லும்.</li>
+            <li><strong>இது தொலைந்தாலோ உடைந்தாலோ</strong> என்பது உங்கள் சொந்தச் சொற்களிலும் பணத்திலும் இருக்கும், &quot;$120&quot; அல்லது &quot;அதற்கு ஈடான பொருள்&quot; போல. அது உங்களுக்கும் கடன் வாங்குபவருக்கும் இடையே தீர்க்கப்படுகிறது. BeanPool அதை ஒருபோதும் வைத்திருப்பதோ வசூலிப்பதோ இல்லை.</li>
+            <li><strong>உங்கள் சொந்தக் குறிப்பு</strong> உங்களுக்கானது: அது எங்கே இருக்கிறது, ஒரு வரிசை எண்.</li>
+        </ul>
+        <p>பட்டியல் உங்கள் புதிய பொருட்களை முதலில் காட்டுகிறது, ஒவ்வொன்றும் எங்கே உள்ளது என்பதுடன்: <strong>உங்கள் அலமாரியில்</strong>, <strong>உங்கள் கடையில்</strong>, <strong>கடனாக வெளியே உள்ளது</strong>, அல்லது நீங்கள் கடன் கொடுத்த நபர்-<strong>இடம்</strong>, அவருடைய பெயருடன். <strong>அனைத்தும்</strong>, <strong>உங்கள் கடையில்</strong>, <strong>வெளியே</strong> மற்றும் <strong>உங்கள் அலமாரியில்</strong> பட்டியலைச் சுருக்குகின்றன.</p>
+        <p>கருவிக் கொட்டகையில் சில நூறு பொருட்களுக்கு இடம் உண்டு. அது எத்தனை பொருட்கள் என்பதை அல்ல, அவை எடுக்கும் இடத்தைக் கணக்கிடுகிறது, எனவே நீண்ட குறிப்புகளும் நிபந்தனைகளும் அதிக இடம் எடுக்கும். <strong>ஒரு பொருளைச் சேர்க்கவும்</strong> என்பதன் கீழ், உங்களிடம் உள்ள பொருட்களை வைத்து, இன்னும் சுமார் எத்தனை பொருந்தும் என்று அது கூறுகிறது. அது நிரம்பியதும், அவ்வாறே கூறி, நீங்கள் எதையாவது நீக்கும் வரை அல்லது சில குறிப்புகளைச் சுருக்கும் வரை புதிதாக எதையும் வைக்காது. ஒரு பொருளை நீக்குவது அது எடுத்த இடம் முழுவதையும் திருப்பித் தரும். இன்னும் புதுப்பிக்கப்படாத ஒரு சமூக சேவையகம் அதில் பாதியை மட்டுமே வைத்திருக்கும், மேலும் உங்கள் சேவையகத்தில் உள்ள நகல் இயக்கத்தில் இருக்கும் வரை, கருவிக் கொட்டகை அந்த அளவை வைத்தே இடத்தைக் கணக்கிடுகிறது. அந்தச் சேவையகம் வைத்திருப்பதை விட அதிகமாக இருக்கும்போது நகலை இயக்கினால், எதுவும் மாறாது: முதலில் சுமார் எத்தனை பொருட்களை நீக்க வேண்டும் என்று அது கூறும். அல்லது நகலை அணைத்தே வையுங்கள், உங்கள் பொருட்கள் அவற்றின் முழு இடத்துடன் உங்கள் தொலைபேசியில் (வலைப் பயன்பாட்டில், இந்த உலாவியில்) இருக்கும்.</p>
+        <h2>BeanPool மூலம் கடன் கொடுத்தல்</h2>
+        <p>ஒரு பொருளைத் திறந்து <strong>உங்கள் கடையில் பட்டியலிடவும்</strong> என்பதைத் தட்டவும். தொலைபேசியில், முதலில் ஒரு கட்டணத்தைத் தேர்ந்தெடுக்கவும்: <strong>இலவசம்</strong>, <strong>நாளுக்குப் பயறுகள்</strong>, <strong>வாரத்துக்குப் பயறுகள்</strong> அல்லது <strong>நிலையான எண்ணிக்கையிலான பயறுகள்</strong> (பயறுகள் அணைக்கப்பட்டுள்ள இடத்தில், அது இலவசம்), பின்னர் <strong>பதிவிடத் தொடரவும்</strong> என்பதைத் தட்டவும். உங்கள் கடை தற்போது மூடப்பட்டிருந்தால் தவிர, அங்கே <strong>இதை உங்கள் கடையில் வையுங்கள்</strong> டிக் செய்யப்பட்டிருக்கும் (&quot;உங்கள் கடை&quot; என்பதைப் பார்க்கவும்). பொருளின் பெயர், புகைப்படம் மற்றும் நீங்கள் அதை எப்படிக் கடன் கொடுக்கிறீர்கள் என்பதுடன் சலுகைப் படிவம் திறக்கும். அதைச் சரிபார்த்து <strong>பதிவிடு</strong> என்பதைத் தட்டவும். அதற்கு முன் எதுவும் பதிவிடப்படாது, மேலும் உங்கள் சமூகம் முதலில் ஒரு சுயவிவரப் புகைப்படத்தைக் கேட்டால், படிவம் அவ்வாறே கூறும்.</p>
+        <p>பின்னர் பொருளை மீண்டும் திறந்து, <strong>உங்கள் சலுகையுடன் இணைக்கவும்</strong> என்பதைத் தட்டி, நீங்கள் பதிவிட்ட சலுகையைத் தேர்ந்தெடுக்கவும். இப்போது அது உங்கள் கடையில் உள்ளது என்று கருவிக் கொட்டகைக்குத் தெரியும்.</p>
+        <p>உங்கள் சமூகத்தின் விலை வழிகாட்டியில் அதைப் போன்ற ஒன்று இருக்கும் இடங்களில், வழிகாட்டி ஒரு நாளுக்கோ ஒரு வாரத்திற்கோ என்ன பரிந்துரைக்கிறது என்பதைப் பொருள் கூறுகிறது. இலவசமும் சரிதான்.</p>
+        <p>அதைக் கடன் வாங்க விரும்பும் ஒருவர், எந்தச் சலுகைக்கும் போலவே, சலுகையின் மூலம் கேட்கிறார், நீங்கள் ஒப்பந்தத்தில் அதை ஒப்புக்கொள்கிறீர்கள் (&quot;பரிமாற்றம் படிநிலைகள்&quot; என்பதைப் பார்க்கவும்). அவர்களின் சலுகை நகல் <strong>நீங்கள் இதை இரவல் கேட்டீர்கள் ·</strong> (உங்கள் பெயர்) <strong>ஒப்புக்கொள்ளும் வரை எதுவும் வைக்கப்படாது</strong> என்று கூறுகிறது, மேலும் சந்தையில் அதன் அட்டை <strong>✋ கேட்கப்பட்டது</strong> என்று கூறுகிறது. அது வெளியே இருக்கும் வரை, பொருள் <strong>கடனாக வெளியே உள்ளது</strong> என்று கூறுகிறது, உங்கள் சலுகை அந்தக் கடனை <strong>நடக்கும் பரிவர்த்தனைகள்</strong> என்பதன் கீழ் பட்டியலிடுகிறது, மேலும் அதைத் திறக்கும் வேறு எவரும் <strong>இப்போது வேறொருவர் இதை எடுத்துள்ளார்.</strong> என்று படிப்பார்கள். ஒப்பந்தம் முடிந்ததும், அதன் சலுகையும் முடிந்துவிடும், எனவே பொருள் <strong>இதன் சலுகை சந்தையிலிருந்து நீங்கிவிட்டது</strong> என்று கூறுகிறது. புதிய ஒன்றைப் பதிவிட <strong>மீண்டும் பட்டியலிடவும்</strong> என்பதைத் தட்டவும், அல்லது அதை உங்கள் அலமாரியில் வைத்திருக்க <strong>அதை மறந்துவிடு</strong> என்பதைத் தட்டவும்.</p>
+        <p><strong>உங்கள் கடையிலிருந்து அகற்றவும்</strong> அதன் சலுகையை இடைநிறுத்துகிறது. <strong>உங்கள் கடையில் மீண்டும் வைக்கவும்</strong> அதே சலுகையைச் சந்தையில் மீண்டும் வைக்கிறது.</p>
+        <p>உங்கள் கடையிலிருந்து எடுக்கப்பட்ட ஒரு பொருளின் சலுகை, கருவிக் கொட்டகை இல்லாமலேயே சந்தையில் மீண்டும் வரலாம்: நீங்கள் அதைச் சந்தையிலேயே மீண்டும் பதிவிட்டீர்கள், அல்லது அதை வைத்திருந்த ஒரு கடையை மீண்டும் திறந்தீர்கள். அப்போது பொருள் <strong>இதன் சலுகை சந்தையில் மீண்டும் உள்ளது</strong> என்று கூறுகிறது: <strong>உங்கள் கடையில் மீண்டும் வைக்கவும்</strong> என்பதைத் தட்டினால் கருவிக் கொட்டகையும் அதை உங்கள் கடையில் காட்டும். இதற்கிடையில் யாராவது அதைக் கடன் வாங்கினால், அது <strong>கடனாக வெளியே உள்ளது</strong> என்று கூறி <strong>கடன்கள்</strong> என்பதில் இருக்கும்.</p>
+        <p>உங்கள் கடை தற்போது மூடப்பட்டிருந்தால், நீங்கள் அதை மீண்டும் திறக்கும் வரை எதுவும் அதில் திரும்பச் செல்லாது: <strong>உங்கள் கடையில் மீண்டும் வைக்கவும்</strong> அவ்வாறே கூறி, எதையும் மாற்றாது. கடை மூடப்பட்டிருக்கும் வரை <strong>உங்கள் கடையிலிருந்து அகற்றவும்</strong> இருக்காது. கடை மூடப்பட்டிருக்கும்போது BeanPool-க்கு வெளியே நீங்கள் கடன் கொடுக்கும் அல்லது நீக்கும் ஒரு பொருளின் சலுகை, நீங்கள் கடையை மீண்டும் திறக்கும்போதும் சந்தைக்கு வெளியேயே இருக்கும்; கடையை மூடுவதற்கு முன் நீங்கள் எடுத்த பொருளுக்கும் அப்படியே.</p>
+        <h2>BeanPool-க்கு வெளியே கடன் கொடுத்தல்</h2>
+        <p><strong>BeanPool-க்கு வெளியே ஒருவருக்குக் கடனாகக் கொடுக்கப்பட்டது</strong> என்பதைத் தட்டவும். அது யாரிடம் உள்ளது, எப்போது திரும்ப வர வேண்டும் என்பதை எழுதவும்: 3, 7, 14 அல்லது 30 நாட்களில், அல்லது தேதி இல்லாமல். அது உங்கள் கடையில் இருந்தால், அது வெளியே இருக்கும் வரை அதன் சலுகை இடைநிறுத்தப்படும்.</p>
+        <p>அது வீடு திரும்பியதும், <strong>திரும்பி வந்தது</strong> என்பதைத் தட்டவும். அது உங்கள் கடையில் இருந்திருந்தால், அதன் சலுகை சந்தைக்குத் திரும்பும். உங்கள் கடை தற்போது மூடப்பட்டிருந்தால், அதற்குப் பதிலாக பொருள் உங்கள் கடையிலிருந்து எடுக்கப்பட்ட நிலையில் திரும்பும்: கடையை மீண்டும் திறந்ததும் <strong>உங்கள் கடையில் மீண்டும் வைக்கவும்</strong> என்பதைத் தட்டவும்.</p>
+        <p>தொலைபேசியில், BeanPool-க்கு வெளியே கடன் கொடுக்கப்பட்ட ஒன்று திரும்ப வர வேண்டிய நேரத்தில் கருவிக் கொட்டகை உங்களுக்கு நினைவூட்டும். கருவிக் கொட்டகையின் <strong>அமைப்புகள்</strong> என்பதில் (மேலே உள்ள <strong>…</strong>) அதை அணைக்கலாம்.</p>
+        <h2>கடன்கள்</h2>
+        <p><strong>கடன்கள்</strong> வெளியே உள்ள அல்லது யாராவது கடன் வாங்கக் கேட்ட உங்கள் எல்லாப் பொருட்களையும், காலம் கடந்தவற்றை முதலில் வைத்துப் பட்டியலிடுகிறது. ஒன்றைத் திறக்க அதைத் தட்டவும்.</p>
+        <h2>அது எங்கே வைக்கப்படுகிறது</h2>
+        <p>கருவிக் கொட்டகை உங்கள் தொலைபேசியில் (வலைப் பயன்பாட்டில், இந்த உலாவியில்) வைக்கப்படுகிறது, உங்கள் சமூகத்தின் சேவையகத்தில் ஒரு தனிப்பட்ட நகலுடன்; அதைச் செயலி மூலம் நீங்கள் மட்டுமே படிக்க முடியும். அந்தச் சேவையகத்தில் உள்ள எல்லாவற்றையும் போலவே, அதன் இயக்குநரால் அதைப் படிக்க முடியும். கருவிக் கொட்டகையின் <strong>அமைப்புகள்</strong> என்பதில் நகலை அணைக்கலாம், மேலும் அங்குள்ள <strong>என் தரவை அகற்று</strong> அதில் உள்ள அனைத்தையும் நீக்கிவிடும்.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>உதவி அல்லது தேவையைப் பதிவிடுதல்</strong><span>பிறருக்கு நீங்கள் கொடுக்கும் அல்லது செய்யும் ஒன்றை, அல்லது நீங்கள் தேடும் ஒன்றைப் பதிவிடுங்கள்.</span></a></li>
+            <li><a href="your-shop.html"><strong>உங்கள் கடை</strong><span>உங்கள் சொந்தக் கணக்கின் முன் சாளரம், நீங்கள் தேர்ந்தெடுக்கும் சலுகைகளுக்கானது, ஒரே பெயரின் கீழ்.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>பரிமாற்றம் படிநிலைகள்</strong><span>கேட்பது முதல் பணம் பெறுவது வரை, உதவி மற்றும் தேவைக்கான நடைமுறைகள், மற்றும் மதிப்பாய்வு இடுதல்.</span></a></li>
+            <li><a href="my-deals.html"><strong>உங்கள் ஒப்பந்தங்கள்</strong><span>நீங்கள் ஈடுபட்டுள்ள ஒவ்வொரு பரிமாற்றம், பதிவிட்டவை மற்றும் கடந்தகாலப் பரிமாற்றங்களுக்கான ஒரே இடம்.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>பரிமாற்றத்தில் சிக்கல் எழும்போது</strong><span>பரிமாற்றத்தை ரத்துசெய்தல் மற்றும் உடன்பாடு எட்டப்படாதபோது என்ன நடக்கும் என்பது.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

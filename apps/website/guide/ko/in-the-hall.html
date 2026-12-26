@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ko by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>회관에서 — BeanPool members' guide</title>
+    <meta name="description" content="인터넷과 휴대폰 통신망이 끊겨도 커뮤니티는 회관의 노트북으로 계속 운영될 수 있어요. 포스터의 네 줄, 계속 작동하는 것, 회관 Wi-Fi의 다른 사람이 읽을 수 있는 것, 기록이 얼마나 오래되었는지, 그리고 원래대로 돌아가는 방법이에요.">
+    <link rel="canonical" href="https://beanpool.org/guide/ko/in-the-hall">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="회관에서 — BeanPool members' guide">
+    <meta property="og:description" content="인터넷과 휴대폰 통신망이 끊겨도 커뮤니티는 회관의 노트북으로 계속 운영될 수 있어요. 포스터의 네 줄, 계속 작동하는 것, 회관 Wi-Fi의 다른 사람이 읽을 수 있는 것, 기록이 얼마나 오래되었는지, 그리고 원래대로 돌아가는 방법이에요.">
+    <meta property="og:url" content="https://beanpool.org/guide/ko/in-the-hall">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">시작하기</a></p>
+        <h1>회관에서</h1>
+        <p class="lede">인터넷과 휴대폰 통신망이 끊겨도 커뮤니티는 회관의 노트북으로 계속 운영될 수 있어요. 포스터의 네 줄, 계속 작동하는 것, 회관 Wi-Fi의 다른 사람이 읽을 수 있는 것, 기록이 얼마나 오래되었는지, 그리고 원래대로 돌아가는 방법이에요.</p>
+        <h2>무엇인가요</h2>
+        <p>인터넷과 휴대폰 통신망이 끊겨도 커뮤니티가 멈출 필요는 없어요. 소유자 중 한 명이 커뮤니티의 기록을 회관이나 학교, 부엌에 있는 노트북으로 가져와 회관을 켜고 포스터를 붙일 수 있어요. 이미 가지고 있는 휴대폰으로 노트북의 Wi-Fi에 연결하면 이웃들과 계속 제공하고, 요청하고, 거래하고, 메시지를 주고받을 수 있어요.</p>
+        <p><strong>다음 릴리스에서 제공될 예정이에요.</strong> BeanPool 앱의 회관 연결 기능은 지금 만들고 있어요. 출시되기 전까지는 여기에 나온 어떤 것도 아직 작동하지 않으며, 이 페이지는 무엇을 기대하면 되는지 알려줘요.</p>
+        <h2>포스터의 네 줄</h2>
+        <p>포스터에는 네 줄이 있고, 그게 전부예요:</p>
+        <ul>
+            <li><strong>비행기 모드를 켠 다음 Wi-Fi를 다시 켜세요.</strong> 이렇게 하면 휴대폰이 지금은 아무 응답도 없는 모바일 통신망으로 모든 것을 보내려는 것을 멈춰요.</li>
+            <li><strong>회관의 Wi-Fi에 연결하세요. 휴대폰이 연결을 유지할지 물으면 '예'를 선택하세요.</strong> Wi-Fi 이름과 비밀번호는 포스터에 적혀 있어요. 휴대폰이 인터넷이 없다고 알릴 수도 있어요. 맞는 말이고, 괜찮아요.</li>
+            <li><strong>BeanPool 앱을 열고 이 코드를 스캔하세요. 회관의 노트북으로 연결됩니다.</strong> 앱은 노트북이 정말 내 커뮤니티인지 확인한 뒤에만 옮겨 가요. 코드를 쓰거나, 앱에서 포스터에 적힌 노트북 주소를 입력하세요.</li>
+            <li><strong>Android 휴대폰에 앱이 없나요? 이 코드를 스캔하면 노트북에서 받을 수 있습니다.</strong> 나중에 제공될 예정이에요. 그때까지는 불이 꺼지기 전에, 지금 휴대폰에 앱을 설치해 두세요.</li>
+        </ul>
+        <p>연결되지 않으면 휴대폰의 날짜와 시간이 맞는지 확인하세요.</p>
+        <h2>계속 작동하는 것</h2>
+        <p>거의 모든 것이요: 장터, 제공과 요청, 처음부터 끝까지의 거래, 콩 보내기, 내 잔액과 커뮤니티 장부, 개인 메시지와 모임 대화, 행사, 설문과 내 모임, 사진, 그리고 12개 단어로 두 번째 휴대폰에 로그인하기까지요.</p>
+        <p>회관에는 <strong>기록이 하나</strong>뿐이에요. 바로 노트북의 기록이에요. 내가 하는 모든 일은 그곳에 남아요.</p>
+        <h2>작동하지 않는 것</h2>
+        <ul>
+            <li><strong>웹 앱.</strong> 회관에서는 작동하지 않아요. Safari는 https를 쓰지 않는 페이지에서 키를 만들거나 사용할 수 없기 때문이에요. <strong>iPhone을 쓴다면 불이 꺼지기 전에 앱을 설치하세요.</strong> 소유자의 설정 페이지는 작동해요.</li>
+            <li>닫힌 앱으로 가는 <strong>알림</strong>, 그리고 <strong>지도의 거리</strong>.</li>
+            <li><strong>Google, Apple 또는 Facebook으로 로그인하기</strong>, 그리고 <strong>다른 커뮤니티</strong>. 12개 단어는 항상 작동해요.</li>
+        </ul>
+        <h2>회관 Wi-Fi의 다른 사람들이 읽을 수 있는 것</h2>
+        <p>회관 Wi-Fi에서는 내가 올린 것과 내 잔액을 같은 Wi-Fi에 있는 다른 사람들이 읽을 수 있어요: 게시물, 잔액, 누가 누구와 거래하는지, 사진이요. <strong>메시지는 비공개로 유지돼요.</strong> 개인 메시지와 모임 대화는 휴대폰에서 잠기므로, 노트북은 그것들을 아무도 읽을 수 없는 잠긴 줄로만 보관해요.</p>
+        <h2>기록이 얼마나 오래되었는지</h2>
+        <p>노트북의 기록은 마지막 사본을 만든 시점의 것이며, 앱은 맨 위의 한 줄로 이를 알려줘요: &quot;기록은 11월 3일(화) 14:02 기준이에요. 그 이후 이전 서버에서 이루어진 거래는 여기에 없어요.&quot; 그 시간 이후에 거래했다면 소유자에게 알려 주세요. 소유자가 인터넷이 돌아올 때를 위해 적어 두고, 그 거래는 일반 보내기로 정산해요.</p>
+        <h2>집으로 돌아가기</h2>
+        <p>인터넷이 돌아오면 소유자가 회관을 꺼요. 앱은 커뮤니티의 원래 주소가 같은 커뮤니티로 응답하는지 확인하고, 내 사본을 집으로 가져가요. 아무것도 탭할 필요가 없으며, 맨 위의 줄이 인터넷이 돌아왔다는 내용으로 바뀌어요. 노트북이 이미 정리되었다면 앱이 이따금 커뮤니티의 주소에 접속을 시도하고, &quot;그쪽으로 돌아갈까요?&quot;라는 카드 하나를 보여줘요.</p>
+        <p>인정되는 기록은 회관의 기록이에요. 노트북의 마지막 사본 이후에 이전 서버에 기록된 것, 그리고 회관 밖의 사람들이 그 서버에서 한 일은 회관에 없어요. 회관에서 올린 것은 하나도 사라지지 않아요.</p>
+        <h2>지금 할 일</h2>
+        <ul>
+            <li><strong>휴대폰에 앱을 설치해 두세요.</strong> 특히 iPhone이라면요.</li>
+            <li><strong>12개 단어를 적어 두고</strong> 안전한 곳에 보관하세요(내 12개 단어 참조).</li>
+            <li><strong>휴대폰의 날짜와 시간이 맞는지 확인하세요.</strong></li>
+            <li><strong>소유자가 누구인지 알아 두세요.</strong> 회관을 여는 사람들이에요.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="web-app.html"><strong>웹 브라우저에서 BeanPool 사용하기</strong><span>웹 앱에서도 휴대폰 앱의 대부분 기능을 사용할 수 있어요. 브라우저에서 글로벌 커뮤니티 가입, 로그인으로 계정 복구, 휴대폰에 동일 계정 연결, 웹 앱의 다른 버튼 명칭 안내예요.</span></a></li>
+            <li><a href="your-12-words.html"><strong>내 12개 단어</strong><span>12개 단어는 계정의 열쇠예요. 중요한 이유, 확인 위치, 안전하게 보관하는 법, 보조 복구 수단으로 간편 로그인을 추가하는 방법이에요.</span></a></li>
+            <li><a href="getting-help.html"><strong>도움받기</strong><span>문제가 생겼을 때 확인할 곳과 문의할 사람 안내예요.</span></a></li>
+            <li><a href="how-your-community-works.html"><strong>이 커뮤니티의 운영 방식</strong><span>내 커뮤니티의 규칙과 설정: 누가 가입할 수 있는지, 콩, 의사결정, 메시지 요청, 안전에 대해 알아보세요.</span></a></li>
+            <li><a href="privacy.html"><strong>개인정보 보호</strong><span>다른 멤버에게 공개되는 내 정보와 이를 설정하는 방법이에요.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

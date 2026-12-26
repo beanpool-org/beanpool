@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ja by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>人から渡されたクレジット — BeanPool members' guide</title>
+    <meta name="description" content="誰かからクレジットを渡されたら、最初の提供を出した時点から使えるようになります。どんな提供でもよく、小さなものでもかまいません。その後はずっと使えます。">
+    <link rel="canonical" href="https://beanpool.org/guide/ja/credit-someone-gave-you">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="人から渡されたクレジット — BeanPool members' guide">
+    <meta property="og:description" content="誰かからクレジットを渡されたら、最初の提供を出した時点から使えるようになります。どんな提供でもよく、小さなものでもかまいません。その後はずっと使えます。">
+    <meta property="og:url" content="https://beanpool.org/guide/ja/credit-someone-gave-you">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">台帳</a></p>
+        <h1>人から渡されたクレジット</h1>
+        <p class="lede">誰かからクレジットを渡されたら、最初の提供を出した時点から使えるようになります。どんな提供でもよく、小さなものでもかまいません。その後はずっと使えます。</p>
+        <h2>これは何か</h2>
+        <p>誰かがあなたにクレジットを渡すことがあります。あなたを保証する保証人、自分のクレジット枠の一部をあなたに渡すメンバー、または管理者があなたを確認したときのコミュニティ（既知の下限）です。クレジットがあると、ゼロ未満まで使うことができます。ゼロ未満であっても費用はかかりません。</p>
+        <p>誰が渡したかは知らされます。たとえば「Marty からあなたに 100 豆のクレジットが贈られました」のように表示されます。</p>
+        <h2>最初の提供で開きます</h2>
+        <p>人から渡されたクレジットは、提供を1つ共有すると使えるようになります。提供は1つ、1回だけで、ずっと有効です。</p>
+        <ul>
+            <li>どんな提供でも数に入り、小さなものでも構いません。あなたの1時間、車での送迎、庭の木のレモン、貸し出せる道具などです。</li>
+            <li>あなたが管理している事業体のために投稿した提供も数に入ります。</li>
+            <li>求め、イベント、アンケートでは開きません。</li>
+            <li>それまでも、持っている豆は自由に使えます。その豆で提供を受けたり、その豆でまかなえる求めを投稿したりできます。</li>
+        </ul>
+        <h2>ホームで</h2>
+        <p>クレジットが待っている間、ホームには、渡した人の名前が入ったカードが表示されます。たとえば「Marty からあなたに 100 豆のクレジットが贈られました」とあり、その下に「あなたが提供できることを一つシェアすれば、使えるようになります。」とあります。</p>
+        <p>カードには、始めるためのアイデアがあります：<strong>町までの送迎</strong>、<strong>うちの木のレモン</strong>、<strong>庭で1時間</strong>、<strong>知っていることを教えます</strong>、<strong>道具の貸し出し</strong>。</p>
+        <ul>
+            <li>スマートフォンや幅の狭いウィンドウでは、カードに最初の3つが表示されます。<strong>ほかのアイデア ›</strong>で5つすべてが表示され、続いてあなたが星を付けたものからいくつか、最後に空のフォーム用の<strong>ほかのもの</strong>が表示されます。</li>
+            <li>アイデアをタップすると、言葉があらかじめ入った提供のフォームが開きます。言葉はすべて自由に変えられ、あなたが投稿するまで何も投稿されません。</li>
+            <li>フォームには、やはり写真が1枚必要です：「写真を1枚追加してください。あなた、庭、道具など、内容が伝わるものなら何でも。」</li>
+            <li>何を提供すればいいかわからないときは、アイデアと一緒にある「迷ったら、Marty に聞いてみましょう ›」で、クレジットを渡してくれた人とのチャットが開きます。</li>
+        </ul>
+        <p><strong>今はしない</strong>でカードは閉じ、「Marty からの 100 豆があなたを待っています ›」のような1行が残ります。それをタップすると、カードがまた表示されます。誰かがさらにクレジットを渡すと、カード全体が1回だけまた表示されます。</p>
+        <h2>使おうとしたとき</h2>
+        <p>タップしたものに、待っているクレジットが必要な場合（提供、請求、あなたの求めに応じてくれた人への承諾）、アプリがその旨を伝えます。たとえば「Marty からの 100 豆があなたを待っています。あなたが提供できることを一つシェアすれば、使えるようになります。」です。<strong>私の提供を投稿</strong>でアイデアが開きます。<strong>今はしない</strong>で閉じます。</p>
+        <p>これが表示されるのは、提供を1つ出せば支払える場合だけです。価格があなたのクレジットでまかなえる額を超えている場合は、足りないとアプリが伝えます。</p>
+        <p>持っている豆でまかなえない求めも、最初の提供まで待ちます。誰もあなたにクレジットを渡していない場合、アプリは「まず、あなたが提供できることを一つシェアしてください。それから何でも頼めます。」と表示します。</p>
+        <h2>最初の提供を共有したとき</h2>
+        <p>アプリがお礼を伝えます：「ありがとう、Sam」、続いて「あなたの提供は、ご近所の人が見られるようになりました。」と「Marty からの 100 豆は、あなたが使えます。」。<strong>私の提供を見る</strong>でその提供が開きます。</p>
+        <p>あなたにクレジットを渡した人（最大3人）には、「Sam が初めての『ゆずれる』をシェアしました」という短いお知らせが、あなたの提供のタイトルとともに届きます。あなたの豆や残高が伝えられることは決してありません。コミュニティだけがあなたにクレジットを渡した場合は、あなたを招待した人がいれば、その人に届きます。</p>
+        <h2>そのあと</h2>
+        <ul>
+            <li>クレジットは開いたままです。あとで提供を取り下げても、売れても、一時停止しても閉じません。</li>
+            <li>モデレーターがあなたの唯一の提供を削除した場合、クレジットは再び待ち状態になり、ホームにその旨が表示されます。別の提供を共有すると、また開きます。非表示になっているだけの投稿や、取り下げられてもまだ元に戻せる投稿は、引き続き数に入ります。</li>
+            <li>そのときに豆を借りている場合は、別の提供を共有するか、残高がゼロに戻るまで、支払いが一時停止されます。何も取り上げられることはありません。</li>
+        </ul>
+        <h2>自分で得たクレジット</h2>
+        <p>持っている豆は、いつでも自由に使えます。取引で得たクレジットは、これまでどおりに機能します。有効な提供によって開き、有効な提供が1つで最初の200が開き、提供が増えるごとにさらに開きます（最大5つまで）。「信用枠」を参照してください。</p>
+        <h2>オーナーに見えるもの</h2>
+        <p>コミュニティのオーナーには、クレジットが待っている人の数が、名前なしの数字として見えます。オーナーはそれぞれの人に、30日に1回を上限として、リマインダーを1回送ることができます。これまでどおり、ここでクレジットを与える人（オーナー、管理者、保証人）は、仲間の一覧で各人のクレジット枠と、それが待っているかどうかを見ることができます。「管理者が確認できる情報」を参照してください。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>信用枠</strong><span>残高をどこまでマイナスにできるか、またその枠がどのように増えるかを説明します。</span></a></li>
+            <li><a href="posting.html"><strong>提供や求めの投稿</strong><span>ほかの人のためにゆずるもの・できること、または探しているものを投稿します。</span></a></li>
+            <li><a href="your-balance.html"><strong>残高と履歴</strong><span>保有している豆の数、保留中の分、すべての取引とギフト、そして残高を見られる人。</span></a></li>
+            <li><a href="joining.html"><strong>BeanPoolへの参加</strong><span>参加方法は2つあります。メンバーからの招待によるコミュニティ参加、または公開されているグローバルコミュニティへの12個の秘密の単語か1つのサインインによる参加です。参加申請や他者の招待方法も説明します。</span></a></li>
+            <li><a href="rules.html"><strong>ルールと決定の仕組み</strong><span>投票、投票率、秘密投票、投票できる人、停止処分、メンバーの除名、小さなコミュニティ、運営者、まとめ役および代表まとめ役について説明します。</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>管理者が確認できる情報</strong><span>誰があなたの残高と信用枠を見られるか、そして見るたびに記録されること。管理者が氏名リストを持つコミュニティでは：あなたについて記録される内容、誰が読めるか、確認済みとは何か。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

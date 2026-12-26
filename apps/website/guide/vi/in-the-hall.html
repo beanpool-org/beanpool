@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/vi by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ở hội trường — BeanPool members' guide</title>
+    <meta name="description" content="Nếu internet và mạng điện thoại ngừng, cộng đồng của bạn vẫn có thể tiếp tục từ một máy tính xách tay ở hội trường. Bốn dòng trên áp phích, những gì vẫn hoạt động, người khác trên Wi-Fi của hội trường đọc được gì, bản ghi cũ đến đâu và cách quay về.">
+    <link rel="canonical" href="https://beanpool.org/guide/vi/in-the-hall">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Ở hội trường — BeanPool members' guide">
+    <meta property="og:description" content="Nếu internet và mạng điện thoại ngừng, cộng đồng của bạn vẫn có thể tiếp tục từ một máy tính xách tay ở hội trường. Bốn dòng trên áp phích, những gì vẫn hoạt động, người khác trên Wi-Fi của hội trường đọc được gì, bản ghi cũ đến đâu và cách quay về.">
+    <meta property="og:url" content="https://beanpool.org/guide/vi/in-the-hall">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="vi_VN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">Bắt đầu</a></p>
+        <h1>Ở hội trường</h1>
+        <p class="lede">Nếu internet và mạng điện thoại ngừng, cộng đồng của bạn vẫn có thể tiếp tục từ một máy tính xách tay ở hội trường. Bốn dòng trên áp phích, những gì vẫn hoạt động, người khác trên Wi-Fi của hội trường đọc được gì, bản ghi cũ đến đâu và cách quay về.</p>
+        <h2>Đây là gì</h2>
+        <p>Nếu internet và mạng điện thoại bị mất, cộng đồng của bạn không phải dừng lại. Một trong các chủ sở hữu có thể mang sổ ghi của cộng đồng đến một máy tính xách tay đặt ở hội trường, trường học hoặc nhà bếp, bật chế độ hội trường, và dán một tấm áp phích. Bạn kết nối vào Wi-Fi của máy tính xách tay bằng chính chiếc điện thoại bạn đang có, và tiếp tục chia sẻ, nhờ giúp, giao dịch và nhắn tin với hàng xóm.</p>
+        <p><strong>Sẽ có trong bản phát hành tiếp theo.</strong> Lối vào hội trường trong ứng dụng BeanPool đang được xây dựng. Cho đến khi nó được phát hành, chưa có gì ở đây hoạt động, và trang này cho bạn biết điều gì sẽ đến.</p>
+        <h2>Bốn dòng trên áp phích</h2>
+        <p>Áp phích có bốn dòng, và đó là tất cả:</p>
+        <ul>
+            <li><strong>Bật chế độ máy bay, rồi bật lại Wi-Fi.</strong> Việc này ngăn điện thoại gửi mọi thứ qua mạng di động, vốn lúc này không hoạt động.</li>
+            <li><strong>Kết nối vào Wi-Fi của hội trường. Nếu điện thoại hỏi có giữ kết nối không, hãy chọn có.</strong> Tên và mật khẩu Wi-Fi được ghi trên áp phích. Điện thoại có thể báo không có internet. Điều đó đúng, và không sao cả.</li>
+            <li><strong>Mở ứng dụng BeanPool và quét mã này. Mã sẽ đưa bạn đến máy tính xách tay của hội trường.</strong> Ứng dụng kiểm tra rằng máy tính xách tay thật sự là cộng đồng của bạn trước khi chuyển sang, và chỉ khi đó mới chuyển. Hãy dùng mã, hoặc nhập trong ứng dụng địa chỉ của máy tính xách tay ghi trên áp phích.</li>
+            <li><strong>Điện thoại Android của bạn chưa có ứng dụng? Quét mã này để tải từ máy tính xách tay.</strong> Sẽ có sau. Cho đến lúc đó, hãy cài ứng dụng lên điện thoại ngay bây giờ, trước khi mất điện.</li>
+        </ul>
+        <p>Nếu không kết nối được, hãy kiểm tra xem ngày giờ trên điện thoại có đúng không.</p>
+        <h2>Những gì vẫn hoạt động</h2>
+        <p>Gần như mọi thứ: Chợ, chia sẻ và nhờ giúp, giao dịch từ đầu đến cuối, gửi Đậu, số dư của bạn và Sổ cái của cộng đồng, tin nhắn trực tiếp và chat nhóm, sự kiện, thăm dò và các nhóm của bạn, ảnh, và đăng nhập trên điện thoại thứ hai bằng 12 từ của bạn.</p>
+        <p>Hội trường có <strong>một sổ ghi duy nhất</strong>, của máy tính xách tay. Mọi việc bạn làm đều được ghi vào đó.</p>
+        <h2>Những gì không hoạt động</h2>
+        <ul>
+            <li><strong>Ứng dụng web.</strong> Ở hội trường, ứng dụng web không hoạt động, vì Safari không thể tạo hoặc dùng khóa của bạn trên một trang không dùng https. <strong>Nếu bạn dùng iPhone, hãy cài ứng dụng trước khi mất điện.</strong> Trang Cài đặt của chủ sở hữu thì vẫn hoạt động.</li>
+            <li><strong>Thông báo</strong> gửi đến ứng dụng đang đóng, và <strong>đường phố trên bản đồ</strong>.</li>
+            <li><strong>Đăng nhập bằng Google, Apple hoặc Facebook</strong>, và <strong>các cộng đồng khác</strong>. 12 từ của bạn luôn hoạt động.</li>
+        </ul>
+        <h2>Những gì người khác trên Wi-Fi của hội trường có thể đọc</h2>
+        <p>Trên Wi-Fi của hội trường, những gì bạn đăng và số dư của bạn có thể bị người khác trên cùng Wi-Fi đó đọc được: bài đăng, số dư, ai giao dịch với ai, và ảnh. <strong>Tin nhắn của bạn vẫn riêng tư.</strong> Tin nhắn trực tiếp và chat nhóm được khóa trên điện thoại, nên máy tính xách tay chỉ giữ chúng dưới dạng các dòng đã khóa mà không ai đọc được.</p>
+        <h2>Sổ ghi cũ đến mức nào</h2>
+        <p>Sổ ghi của máy tính xách tay chỉ mới đến lần sao chép cuối cùng của nó, và ứng dụng cho biết điều đó bằng một dòng ở trên cùng: &quot;Sổ ghi tính đến Thứ Ba 3 tháng 11, 14:02. Các giao dịch đã làm kể từ đó trên máy chủ cũ không có ở đây.&quot; Nếu bạn đã giao dịch sau thời điểm đó, hãy báo cho một chủ sở hữu. Họ ghi lại để dùng khi có internet trở lại, và bạn thanh toán khoản đó bằng một lần gửi thông thường.</p>
+        <h2>Về nhà</h2>
+        <p>Khi internet trở lại, một chủ sở hữu tắt chế độ hội trường. Ứng dụng kiểm tra rằng địa chỉ riêng của cộng đồng bạn phản hồi đúng là cùng cộng đồng đó, và đưa bản sao của bạn về nhà. Bạn không cần nhấn gì, và dòng ở trên cùng đổi sang báo rằng internet đã trở lại. Nếu máy tính xách tay đã được cất đi, ứng dụng thỉnh thoảng thử địa chỉ của cộng đồng bạn, và đưa ra một thẻ: &quot;Quay lại dùng nó?&quot;</p>
+        <p>Sổ ghi của hội trường là sổ được tính. Những gì máy chủ cũ đã ghi sau lần sao chép cuối cùng của máy tính xách tay, và những gì người ở ngoài hội trường đã làm trên máy chủ đó, không có trong hội trường. Không có gì bạn đã đăng trong hội trường bị mất.</p>
+        <h2>Việc cần làm ngay bây giờ</h2>
+        <ul>
+            <li><strong>Cài sẵn ứng dụng trên điện thoại.</strong> Đặc biệt là trên iPhone.</li>
+            <li><strong>Ghi lại 12 từ của bạn</strong> và cất ở nơi an toàn (xem 12 từ của bạn).</li>
+            <li><strong>Kiểm tra ngày giờ trên điện thoại</strong> có đúng không.</li>
+            <li><strong>Biết chủ sở hữu của cộng đồng bạn là ai.</strong> Họ là những người khởi động hội trường.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="web-app.html"><strong>Dùng BeanPool trên trình duyệt web</strong><span>Ứng dụng web làm được hầu hết những gì ứng dụng điện thoại làm. Tham gia cộng đồng toàn cầu trên trình duyệt, khôi phục tài khoản, đồng bộ sang điện thoại và các tên nút khác biệt.</span></a></li>
+            <li><a href="your-12-words.html"><strong>12 từ của bạn</strong><span>12 từ là chìa khóa tài khoản của bạn. Tầm quan trọng của chúng, nơi tìm thấy, cách giữ an toàn và thêm phương thức đăng nhập phụ.</span></a></li>
+            <li><a href="getting-help.html"><strong>Nhận trợ giúp</strong><span>Tìm ở đâu khi bạn gặp khó khăn và nên hỏi ai.</span></a></li>
+            <li><a href="how-your-community-works.html"><strong>Cộng đồng này hoạt động thế nào</strong><span>Quy tắc và cài đặt của cộng đồng bạn: ai có thể tham gia, đậu, quyết định, yêu cầu nhắn tin và an toàn.</span></a></li>
+            <li><a href="privacy.html"><strong>Quyền riêng tư</strong><span>Những gì người khác có thể thấy về bạn và các cài đặt để kiểm soát điều đó.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

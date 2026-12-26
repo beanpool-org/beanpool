@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ru by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>В зале — BeanPool members' guide</title>
+    <meta name="description" content="Если пропадут интернет и мобильная связь, ваше сообщество может работать дальше с ноутбука в зале. Четыре строки на плакате, что продолжает работать, что могут прочитать другие в Wi-Fi зала, насколько свежи данные и как вернуться домой.">
+    <link rel="canonical" href="https://beanpool.org/guide/ru/in-the-hall">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="В зале — BeanPool members' guide">
+    <meta property="og:description" content="Если пропадут интернет и мобильная связь, ваше сообщество может работать дальше с ноутбука в зале. Четыре строки на плакате, что продолжает работать, что могут прочитать другие в Wi-Fi зала, насколько свежи данные и как вернуться домой.">
+    <meta property="og:url" content="https://beanpool.org/guide/ru/in-the-hall">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ru_RU">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">С чего начать</a></p>
+        <h1>В зале</h1>
+        <p class="lede">Если пропадут интернет и мобильная связь, ваше сообщество может работать дальше с ноутбука в зале. Четыре строки на плакате, что продолжает работать, что могут прочитать другие в Wi-Fi зала, насколько свежи данные и как вернуться домой.</p>
+        <h2>Что это такое</h2>
+        <p>Если отключатся интернет и мобильная сеть, вашему сообществу не обязательно останавливаться. Один из владельцев может перенести данные сообщества на ноутбук в зале, школе или на кухне, включить режим зала и повесить плакат. Вы подключаетесь к Wi-Fi ноутбука со своего обычного телефона и продолжаете предлагать, просить, торговать и переписываться с соседями.</p>
+        <p><strong>Появится в следующем выпуске.</strong> Вход в зал в приложении BeanPool ещё разрабатывается. Пока он не выпущен, ничего из описанного здесь не работает, а эта страница рассказывает, чего ожидать.</p>
+        <h2>Четыре строки на плакате</h2>
+        <p>На плакате четыре строки, и больше на нём ничего нет:</p>
+        <ul>
+            <li><strong>Включите режим полёта, а затем снова включите Wi-Fi.</strong> Так телефон перестанет отправлять всё через мобильную сеть, которая сейчас всё равно не работает.</li>
+            <li><strong>Подключитесь к Wi-Fi зала. Если телефон спросит, оставаться ли подключённым, ответьте «да».</strong> Название и пароль Wi-Fi написаны на плакате. Телефон может сообщить, что нет подключения к интернету. Это правда, и это нормально.</li>
+            <li><strong>Откройте приложение BeanPool и отсканируйте этот код. Он приведёт вас к ноутбуку в зале.</strong> Прежде чем переключиться, приложение проверяет, что ноутбук действительно ваше сообщество, и переключается только после этого. Используйте код или введите в приложении адрес ноутбука с плаката.</li>
+            <li><strong>Нет приложения на Android-телефоне? Отсканируйте этот код, чтобы получить его с ноутбука.</strong> Появится позже. А пока установите приложение на телефон сейчас, пока свет не погас.</li>
+        </ul>
+        <p>Если подключиться не удаётся, проверьте, что дата и время на телефоне указаны верно.</p>
+        <h2>Что продолжает работать</h2>
+        <p>Почти всё: Рынок, предложения и запросы, сделки от начала до конца, отправка бобов, ваш баланс и реестр сообщества, личные сообщения и групповые чаты, события, опросы и ваши группы, фотографии, а также вход на втором телефоне по вашим 12 словам.</p>
+        <p>В зале есть <strong>только одна копия данных</strong> — на ноутбуке. Всё, что вы делаете, попадает туда.</p>
+        <h2>Что не работает</h2>
+        <ul>
+            <li><strong>Веб-приложение.</strong> В зале оно не работает, потому что Safari не может создать или использовать ваш ключ на странице без https. <strong>Если у вас iPhone, установите приложение, пока свет не погас.</strong> Страница Настроек владельца при этом работает.</li>
+            <li><strong>Уведомления</strong> в закрытое приложение и <strong>улицы на карте</strong>.</li>
+            <li><strong>Вход через Google, Apple или Facebook</strong> и <strong>другие сообщества</strong>. Ваши 12 слов работают всегда.</li>
+        </ul>
+        <h2>Что могут прочитать другие в Wi-Fi зала</h2>
+        <p>В Wi-Fi зала то, что вы публикуете, и ваш баланс могут прочитать другие люди в этой сети: публикации, балансы, кто с кем торгует, и фотографии. <strong>Ваши сообщения остаются личными.</strong> Личные сообщения и групповые чаты зашифрованы на телефонах, поэтому ноутбук хранит их только в зашифрованном виде, и никто не может их прочитать.</p>
+        <h2>Насколько свежи данные</h2>
+        <p>Данные на ноутбуке актуальны на момент его последней копии, и приложение сообщает об этом строкой вверху: «Данные актуальны на вт, 3 нояб., 14:02. Сделок, совершённых с тех пор на старом сервере, здесь нет.» Если вы торговали после этого времени, скажите владельцу. Владелец запишет это до возвращения интернета, и тогда вы рассчитаетесь обычным переводом.</p>
+        <h2>Возвращение домой</h2>
+        <p>Когда возвращается интернет, владелец выключает режим зала. Приложение проверяет, что собственный адрес вашего сообщества отвечает как то же самое сообщество, и переносит вашу копию домой. Вам ничего не нужно нажимать, а строка вверху сменится и сообщит, что интернет вернулся. Если ноутбук уже убрали, приложение время от времени пробует адрес вашего сообщества и предлагает одну карточку: «Вернуться туда?»</p>
+        <p>В расчёт идут данные зала. То, что старый сервер записал после последней копии ноутбука, и то, что люди вне зала делали на нём, в данных зала нет. Ничего из опубликованного вами в зале не теряется.</p>
+        <h2>Что сделать сейчас</h2>
+        <ul>
+            <li><strong>Установите приложение на телефон.</strong> Особенно если у вас iPhone.</li>
+            <li><strong>Запишите свои 12 слов</strong> и храните их в надёжном месте (см. «Ваши 12 слов»).</li>
+            <li><strong>Проверьте, что дата и время на телефоне</strong> указаны верно.</li>
+            <li><strong>Знайте, кто ваши владельцы.</strong> Именно они запускают зал.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="web-app.html"><strong>BeanPool в браузере</strong><span>Веб-приложение умеет почти всё то же, что и мобильное. Вход в глобальное сообщество в браузере, восстановление доступа, перенос аккаунта на телефон и отличия в названиях кнопок.</span></a></li>
+            <li><a href="your-12-words.html"><strong>Ваши 12 слов</strong><span>12 слов — главный ключ к аккаунту. Зачем они нужны, где их найти, как сберечь и как привязать вход через сторонний аккаунт.</span></a></li>
+            <li><a href="getting-help.html"><strong>Помощь</strong><span>Где искать ответы, если возникли трудности, и к кому обратиться.</span></a></li>
+            <li><a href="how-your-community-works.html"><strong>Как устроено это сообщество</strong><span>Правила и настройки вашего сообщества: кто может вступить, бобы, решения, запросы на сообщение и безопасность.</span></a></li>
+            <li><a href="privacy.html"><strong>Приватность</strong><span>Что другие видят о вас и какие параметры этим управляют.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

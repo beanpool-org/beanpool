@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ta by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ta">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>மண்டபத்தில் — BeanPool members' guide</title>
+    <meta name="description" content="இணையமும் தொலைபேசி நெட்வொர்க்கும் நின்றால், உங்கள் சமூகம் ஒரு மண்டபத்தில் உள்ள மடிக்கணினியிலிருந்து தொடரலாம். சுவரொட்டியின் நான்கு வரிகள், எது தொடர்ந்து இயங்கும், மண்டப Wi-Fi-யில் பிறர் எதைப் படிக்கலாம், பதிவு எவ்வளவு பழையது, மீண்டும் எப்படித் திரும்புவது.">
+    <link rel="canonical" href="https://beanpool.org/guide/ta/in-the-hall">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="மண்டபத்தில் — BeanPool members' guide">
+    <meta property="og:description" content="இணையமும் தொலைபேசி நெட்வொர்க்கும் நின்றால், உங்கள் சமூகம் ஒரு மண்டபத்தில் உள்ள மடிக்கணினியிலிருந்து தொடரலாம். சுவரொட்டியின் நான்கு வரிகள், எது தொடர்ந்து இயங்கும், மண்டப Wi-Fi-யில் பிறர் எதைப் படிக்கலாம், பதிவு எவ்வளவு பழையது, மீண்டும் எப்படித் திரும்புவது.">
+    <meta property="og:url" content="https://beanpool.org/guide/ta/in-the-hall">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ta_IN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">தொடங்குதல்</a></p>
+        <h1>மண்டபத்தில்</h1>
+        <p class="lede">இணையமும் தொலைபேசி நெட்வொர்க்கும் நின்றால், உங்கள் சமூகம் ஒரு மண்டபத்தில் உள்ள மடிக்கணினியிலிருந்து தொடரலாம். சுவரொட்டியின் நான்கு வரிகள், எது தொடர்ந்து இயங்கும், மண்டப Wi-Fi-யில் பிறர் எதைப் படிக்கலாம், பதிவு எவ்வளவு பழையது, மீண்டும் எப்படித் திரும்புவது.</p>
+        <h2>இது என்ன</h2>
+        <p>இணையமும் தொலைபேசி வலையமைப்பும் செயலிழந்தால், உங்கள் சமூகம் நின்றுவிட வேண்டியதில்லை. அதன் உரிமையாளர்களில் ஒருவர் அதன் பதிவேட்டை ஒரு மண்டபம், பள்ளி அல்லது சமையலறையில் உள்ள மடிக்கணினிக்குக் கொண்டு வந்து, மண்டபத்தை இயக்கி, ஒரு சுவரொட்டியை ஒட்டலாம். உங்களிடம் ஏற்கனவே உள்ள தொலைபேசியைக் கொண்டு மடிக்கணினியின் Wi-Fi-யில் இணைந்து, உங்கள் அயலவர்களுடன் தொடர்ந்து வழங்கலாம், கேட்கலாம், வர்த்தகம் செய்யலாம், செய்திகள் அனுப்பலாம்.</p>
+        <p><strong>அடுத்த வெளியீட்டுடன் வருகிறது.</strong> BeanPool செயலியில் மண்டப வாசல் உருவாக்கப்பட்டு வருகிறது. அது வெளியாகும் வரை, இங்குள்ள எதுவும் இன்னும் வேலை செய்யாது, என்ன எதிர்பார்க்கலாம் என்பதை இந்தப் பக்கம் உங்களுக்குக் கூறுகிறது.</p>
+        <h2>சுவரொட்டியில் உள்ள நான்கு வரிகள்</h2>
+        <p>சுவரொட்டியில் நான்கு வரிகள் உள்ளன, அவ்வளவுதான்:</p>
+        <ul>
+            <li><strong>விமானப் பயன்முறையை இயக்கி, பிறகு Wi-Fi-யை மீண்டும் இயக்குங்கள்.</strong> இப்போது எதுவும் சொல்ல இல்லாத மொபைல் வலையமைப்பு வழியாக உங்கள் தொலைபேசி எல்லாவற்றையும் அனுப்புவதை இது நிறுத்துகிறது.</li>
+            <li><strong>மண்டபத்தின் Wi-Fi-யில் இணையுங்கள். இணைப்பில் இருக்க வேண்டுமா என்று உங்கள் தொலைபேசி கேட்டால், ஆம் என்று சொல்லுங்கள்.</strong> Wi-Fi-யின் பெயரும் கடவுச்சொல்லும் சுவரொட்டியில் எழுதப்பட்டிருக்கும். இணையம் இல்லை என்று உங்கள் தொலைபேசி கூறலாம். அது உண்மைதான், அதில் பிரச்சினை இல்லை.</li>
+            <li><strong>BeanPool செயலியைத் திறந்து இந்தக் குறியீட்டை ஸ்கேன் செய்யுங்கள். அது உங்களை மண்டபத்தின் மடிக்கணினிக்கு அழைத்துச் செல்லும்.</strong> மடிக்கணினி உண்மையிலேயே உங்கள் சமூகம்தானா என்பதை உங்கள் செயலி நகர்வதற்கு முன் சரிபார்க்கிறது, அதன் பிறகே நகரும். குறியீட்டைப் பயன்படுத்தவும், அல்லது செயலியில் சுவரொட்டியில் உள்ள மடிக்கணினியின் முகவரியைத் தட்டச்சு செய்யவும்.</li>
+            <li><strong>உங்கள் Android தொலைபேசியில் செயலி இல்லையா? மடிக்கணினியிலிருந்து பெற இந்தக் குறியீட்டை ஸ்கேன் செய்யுங்கள்.</strong> இது பின்னர் வரும். அதுவரை, விளக்குகள் அணையும் முன்பே, இப்போதே செயலியை உங்கள் தொலைபேசியில் நிறுவுங்கள்.</li>
+        </ul>
+        <p>அது இணையவில்லை என்றால், உங்கள் தொலைபேசியின் தேதியும் நேரமும் சரியாக உள்ளதா என்று சரிபார்க்கவும்.</p>
+        <h2>தொடர்ந்து வேலை செய்பவை</h2>
+        <p>ஏறக்குறைய அனைத்தும்: சந்தை, வழங்குதலும் கேட்பதும், தொடக்கம் முதல் முடிவு வரை ஒப்பந்தங்கள், பயறுகளை அனுப்புதல், உங்கள் இருப்பும் சமூகத்தின் பேரேடும், நேரடிச் செய்திகளும் குழு அரட்டைகளும், நிகழ்வுகள், வாக்கெடுப்புகள் மற்றும் உங்கள் குழுக்கள், புகைப்படங்கள், மற்றும் உங்கள் 12 சொற்களைக் கொண்டு இரண்டாவது தொலைபேசியில் உள்நுழைதல்.</p>
+        <p>மண்டபத்தில் <strong>ஒரே ஒரு பதிவேடு</strong> உள்ளது, மடிக்கணினியுடையது. நீங்கள் செய்யும் அனைத்தும் அங்கே செல்லும்.</p>
+        <h2>வேலை செய்யாதவை</h2>
+        <ul>
+            <li><strong>இணையச் செயலி.</strong> மண்டபத்தில் அது வேலை செய்யாது, ஏனெனில் https பயன்படுத்தாத பக்கத்தில் Safari-யால் உங்கள் சாவியை உருவாக்கவோ பயன்படுத்தவோ முடியாது. <strong>நீங்கள் iPhone பயன்படுத்தினால், விளக்குகள் அணையும் முன்பே செயலியை நிறுவுங்கள்.</strong> ஓர் உரிமையாளரின் அமைப்புகள் பக்கம் வேலை செய்யும்.</li>
+            <li>மூடப்பட்ட செயலிக்கு வரும் <strong>அறிவிப்புகள்</strong>, மற்றும் <strong>வரைபடத்தின் தெருக்கள்</strong>.</li>
+            <li><strong>Google, Apple அல்லது Facebook மூலம் உள்நுழைதல்</strong>, மற்றும் <strong>பிற சமூகங்கள்</strong>. உங்கள் 12 சொற்கள் எப்போதும் வேலை செய்யும்.</li>
+        </ul>
+        <h2>மண்டபத்தின் Wi-Fi-யில் உள்ள மற்றவர்கள் படிக்கக்கூடியவை</h2>
+        <p>மண்டபத்தின் Wi-Fi-யில், நீங்கள் பதிவிடுவதையும் உங்கள் இருப்பையும் அந்த Wi-Fi-யில் உள்ள மற்றவர்கள் படிக்க முடியும்: பதிவுகள், இருப்புகள், யார் யாருடன் வர்த்தகம் செய்கிறார்கள், புகைப்படங்கள். <strong>உங்கள் செய்திகள் தனிப்பட்டவையாகவே இருக்கும்.</strong> நேரடிச் செய்திகளும் குழு அரட்டைகளும் தொலைபேசிகளிலேயே பூட்டப்படுகின்றன, எனவே மடிக்கணினி அவற்றை யாராலும் படிக்க முடியாத பூட்டப்பட்ட வரிகளாக மட்டுமே வைத்திருக்கும்.</p>
+        <h2>பதிவேடு எவ்வளவு பழையது</h2>
+        <p>மடிக்கணினியின் பதிவேடு அதன் கடைசி நகல் அளவுக்குப் பழையது, செயலி அதை மேலே உள்ள ஒரு வரியில் கூறும்: &quot;பதிவு செவ்வாய் 3 நவம்பர், 14:02 வரையிலானது. அதற்குப் பிறகு பழைய சேவையகத்தில் நடந்த பரிவர்த்தனைகள் இங்கு இல்லை.&quot; அந்த நேரத்திற்குப் பிறகு நீங்கள் வர்த்தகம் செய்திருந்தால், ஓர் உரிமையாளரிடம் சொல்லுங்கள். இணையம் திரும்பும்போதைக்காக அவர்கள் அதை எழுதி வைப்பார்கள், நீங்கள் ஒரு சாதாரண அனுப்புதல் மூலம் அதைத் தீர்த்துக்கொள்ளலாம்.</p>
+        <h2>வீடு திரும்புதல்</h2>
+        <p>இணையம் திரும்பும்போது, ஓர் உரிமையாளர் மண்டபத்தை அணைக்கிறார். உங்கள் சமூகத்தின் சொந்த முகவரி அதே சமூகமாகப் பதிலளிக்கிறதா என்பதை உங்கள் செயலி சரிபார்த்து, உங்கள் நகலை வீட்டுக்குக் கொண்டு செல்கிறது. நீங்கள் எதையும் தட்ட வேண்டியதில்லை, மேலே உள்ள வரி இணையம் திரும்பிவிட்டது என்று கூறும்படி மாறும். மடிக்கணினி ஏற்கனவே எடுத்து வைக்கப்பட்டிருந்தால், உங்கள் செயலி அவ்வப்போது உங்கள் சமூகத்தின் முகவரியை முயற்சித்து, ஓர் அட்டையை வழங்கும்: &quot;அதற்குத் திரும்பிச் செல்லலாமா?&quot;</p>
+        <p>மண்டபத்தின் பதிவேடுதான் கணக்கில் கொள்ளப்படும். மடிக்கணினியின் கடைசி நகலுக்குப் பிறகு பழைய சேவையகம் பதிவு செய்தவையும், மண்டபத்திற்கு வெளியே உள்ளவர்கள் அதில் செய்தவையும் மண்டபத்தில் இல்லை. மண்டபத்தில் நீங்கள் பதிவிட்ட எதுவும் இழக்கப்படாது.</p>
+        <h2>இப்போது செய்ய வேண்டியவை</h2>
+        <ul>
+            <li><strong>செயலியை உங்கள் தொலைபேசியில் வைத்திருங்கள்.</strong> குறிப்பாக iPhone-இல்.</li>
+            <li><strong>உங்கள் 12 சொற்களை எழுதி</strong> பாதுகாப்பான இடத்தில் வைத்திருங்கள் (உங்கள் 12 சொற்கள் என்பதைப் பார்க்கவும்).</li>
+            <li><strong>உங்கள் தொலைபேசியின் தேதியையும் நேரத்தையும் சரிபார்த்து</strong>, அவை சரியாக உள்ளதா என்று உறுதிசெய்யுங்கள்.</li>
+            <li><strong>உங்கள் உரிமையாளர்கள் யார் என்று தெரிந்துகொள்ளுங்கள்.</strong> மண்டபத்தைத் தொடங்குபவர்கள் அவர்களே.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="web-app.html"><strong>வலை உலாவியில் BeanPool பயன்பாடு</strong><span>தொலைபேசி செயலி செய்வதில் பெரும்பாலானவற்றை வலைப் பயன்பாடும் செய்கிறது. உலாவியில் உலகளாவிய சமூகத்தில் இணைவது, கணக்கை மீட்டெடுப்பது, தொலைபேசியில் அதே கணக்கை வைப்பது, மற்றும் பொத்தான் பெயர்களில் உள்ள வேறுபாடுகள்.</span></a></li>
+            <li><a href="your-12-words.html"><strong>உங்கள் 12 சொற்கள்</strong><span>12 சொற்கள் உங்கள் கணக்கின் திறவுகோல். அவை ஏன் முக்கியம், எங்கு காண்பது, எவ்வாறு பாதுகாப்பது மற்றும் இரண்டாவது வழியாக உள்நுழைவைச் சேர்ப்பது.</span></a></li>
+            <li><a href="getting-help.html"><strong>உதவி பெறுதல்</strong><span>சந்தேகம் வரும்போது எங்கு பார்ப்பது மற்றும் யாரிடம் கேட்பது.</span></a></li>
+            <li><a href="how-your-community-works.html"><strong>இந்தச் சமூகம் எப்படி இயங்குகிறது</strong><span>உங்கள் சமூகத்தின் விதிகளும் அமைப்புகளும்: யார் சேரலாம், பயறுகள், முடிவுகள், செய்தி கோரிக்கைகள், பாதுகாப்பு.</span></a></li>
+            <li><a href="privacy.html"><strong>உங்கள் தனியுரிமை</strong><span>உங்களைப் பற்றி மற்றவர்கள் என்ன பார்க்க முடியும் மற்றும் அதைக் கட்டுப்படுத்தும் அமைப்புகள்.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

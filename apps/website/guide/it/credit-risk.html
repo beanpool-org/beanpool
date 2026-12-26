@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/it by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rischio di credito: su cosa si basa — BeanPool members' guide</title>
+    <meta name="description" content="La parola che proprietari, admin e garanti vedono accanto alla linea di credito di un membro, da cosa è composta, ogni motivo che può dare e come si può aggirare.">
+    <link rel="canonical" href="https://beanpool.org/guide/it/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Rischio di credito: su cosa si basa — BeanPool members' guide">
+    <meta property="og:description" content="La parola che proprietari, admin e garanti vedono accanto alla linea di credito di un membro, da cosa è composta, ogni motivo che può dare e come si può aggirare.">
+    <meta property="og:url" content="https://beanpool.org/guide/it/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="it_IT">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Mastro</a></p>
+        <h1>Rischio di credito: su cosa si basa</h1>
+        <p class="lede">La parola che proprietari, admin e garanti vedono accanto alla linea di credito di un membro, da cosa è composta, ogni motivo che può dare e come si può aggirare.</p>
+        <h2>Che cos'è</h2>
+        <p>Il <strong>Rischio di credito</strong> è una parola che chi qui concede credito (i proprietari, gli amministratori e i garanti) vede accanto alla linea di credito di un membro. Aiuta a decidere se concedere a qualcuno di più. È un consiglio rivolto a una persona. Non è un punteggio, non è un badge di fiducia e non compare sul tuo profilo.</p>
+        <p>La parola è una di quattro, ognuna con una forma, così non si basa mai solo sul colore:</p>
+        <ul>
+            <li>○ <strong>Rischio di credito: non ancora noto.</strong></li>
+            <li>✓ <strong>Rischio di credito: basso.</strong></li>
+            <li>! <strong>Rischio di credito: medio.</strong></li>
+            <li>✕ <strong>Rischio di credito: alto.</strong></li>
+        </ul>
+        <p>Sotto la parola ci sono i motivi, ognuno in una frase. A decidere la parola è la regola più grave tra quelle che valgono: basta un solo motivo di livello alto per renderla alta, per quanti siano quelli di livello basso.</p>
+        <p><strong>Non ancora noto non è un brutto voto.</strong> È ciò che si legge per chi è appena arrivato, e vuol dire: comincia con poco.</p>
+        <p>Puoi leggere cosa vede di te chi concede credito: <strong>Cosa vede chi concede credito</strong>, nel tuo Mastro.</p>
+        <h2>Su cosa si basa</h2>
+        <p>Ogni dato si trova sul server della tua comunità. Ce ne sono di tre tipi:</p>
+        <ul>
+            <li><strong>Dati che qualsiasi membro può già leggere su un profilo:</strong> quando una persona è entrata e chi l'ha invitata, e quanti dei suoi scambi sono stati completati e annullati.</li>
+            <li><strong>Il saldo e la linea di credito:</strong> quanta parte della linea qualcuno sta usando. Lo vede chiunque conceda credito. Per 30 giorni conta anche il debito che un dono di fagioli ha saldato (vedi sotto).</li>
+            <li><strong>Dati che vedono solo proprietari e amministratori:</strong> se ha ricevuto la conferma, chi ha garantito per questa persona e per quanto, se un amministratore ha bloccato la sua linea di credito, se i suoi scambi sembrano un giro chiuso, una controversia che un amministratore ha deciso a suo sfavore, quando ha fatto l'ultima vendita, e come se la cavano le persone per cui ha garantito.</li>
+        </ul>
+        <p>Le cifre nei motivi qui sotto sono esempi.</p>
+        <h2>I motivi, per livello</h2>
+        <h3>Alto</h3>
+        <p>Basta uno solo di questi per renderla alta.</p>
+        <ul>
+            <li><strong>Un amministratore ha bloccato la sua linea di credito.</strong> Lo leggono proprietari e amministratori.</li>
+            <li><strong>Deve 900, 100 più di quanto consenta la sua linea di credito.</strong> Lo legge chiunque conceda credito. La linea è stata abbassata o bloccata dopo che la persona aveva speso.</li>
+            <li><strong>Spesa in pausa: deve 900, più dei 300 sbloccati dalle sue Offerte.</strong> Lo legge chiunque conceda credito.</li>
+            <li><strong>I suoi scambi sembrano un giro chiuso: gli stessi fagioli passano in un piccolo gruppo.</strong> Lo leggono proprietari e amministratori.</li>
+            <li><strong>Deve 900 su 1.000, quasi tutto, e non fa vendite da 60 giorni.</strong> Lo leggono proprietari e amministratori. Quasi tutto significa 9 decimi o più.</li>
+            <li><strong>Un amministratore ha deciso una controversia a suo sfavore negli ultimi 12 mesi.</strong> Lo leggono proprietari e amministratori.</li>
+            <li><strong>Meno della metà dei suoi scambi è stata completata.</strong> Lo legge chiunque conceda credito. Conta quando ne sono terminati 4 o più, come su un profilo.</li>
+            <li><strong>Un credito per cui aveva garantito è stato cancellato.</strong> Lo leggono proprietari e amministratori.</li>
+        </ul>
+        <h3>Medio</h3>
+        <ul>
+            <li><strong>Deve 900 su 1.000: più della metà.</strong> Lo legge chiunque conceda credito.</li>
+            <li><strong>Sotto zero (900) senza vendite da 60 giorni.</strong> Lo leggono proprietari e amministratori.</li>
+            <li><strong>2 delle 4 persone per cui ha garantito sono sotto zero.</strong> Lo leggono proprietari e amministratori. Servono almeno 2 persone, e almeno la metà.</li>
+            <li><strong>Finora solo scambi dentro la propria cerchia.</strong> Lo leggono proprietari e amministratori. La cerchia di una persona è formata da chi l'ha invitata, dalle persone che ha invitato, da chi ha garantito per lei e da quelle per cui ha garantito.</li>
+            <li><strong>3 scambi annullati.</strong> Lo legge chiunque conceda credito. Servono 2 o più annullamenti, e meno di 8 su 10 completati.</li>
+        </ul>
+        <h3>Basso</h3>
+        <p>Nessuno dei motivi sopra, e un motivo per fidarsi:</p>
+        <ul>
+            <li><strong>Confermato come persona nota da un amministratore.</strong> Lo leggono proprietari e amministratori.</li>
+            <li><strong>5 scambi completati con 3 persone diverse fuori dalla propria cerchia.</strong> Lo leggono proprietari e amministratori. Servono almeno 3 scambi con 2 persone, e 30 giorni qui.</li>
+        </ul>
+        <p>Un saldo sopra zero non è mai un motivo per fidarsi. Una persona amica può mandare fagioli per un pomeriggio, e per 30 giorni neppure un dono cancella ciò che qualcuno doveva.</p>
+        <h3>Non ancora noto</h3>
+        <p>Nessuno dei motivi sopra.</p>
+        <ul>
+            <li><strong>Nuovo qui: nessuno scambio ancora completato.</strong> Lo legge chiunque conceda credito.</li>
+            <li><strong>2 scambi completati finora.</strong> Lo legge chiunque conceda credito.</li>
+        </ul>
+        <h2>Quando un dono di fagioli ha saldato il debito</h2>
+        <p>Se qualcuno doveva fagioli e un altro membro ha mandato fagioli in dono a questa persona, il saldo sulla sua riga è quello reale, subito. La parola invece aspetta. Per 30 giorni continua a leggere ciò che la persona dovrebbe in base ai propri scambi, finché le sue vendite non l'hanno riguadagnato. In quel periodo i 5 motivi basati su ciò che qualcuno deve si leggono così.</p>
+        <p>Al livello alto:</p>
+        <ul>
+            <li><strong>Con i propri scambi dovrebbe 900, 100 più di quanto consenta la sua linea di credito. Un dono di fagioli ne ha pagati 900 negli ultimi 30 giorni.</strong> Lo legge chiunque conceda credito.</li>
+            <li><strong>Con i propri scambi dovrebbe 900, più dei 300 che le sue Offerte sbloccano. Un dono di fagioli ne ha pagati 900 negli ultimi 30 giorni.</strong> Lo legge chiunque conceda credito.</li>
+            <li><strong>Con i propri scambi dovrebbe 900 su 1.000, quasi tutto, e non fa una vendita da 60 giorni. Un dono di fagioli ne ha pagati 900 negli ultimi 30 giorni.</strong> Lo leggono proprietari e amministratori.</li>
+        </ul>
+        <p>Al livello medio:</p>
+        <ul>
+            <li><strong>Con i propri scambi dovrebbe 900 su 1.000: più della metà. Un dono di fagioli ne ha pagati 900 negli ultimi 30 giorni.</strong> Lo legge chiunque conceda credito.</li>
+            <li><strong>Con i propri scambi sarebbe sotto zero (900), senza vendite da 60 giorni. Un dono di fagioli ne ha pagati 900 negli ultimi 30 giorni.</strong> Lo leggono proprietari e amministratori.</li>
+        </ul>
+        <p>Un dono a chi non deve nulla non viene contato, così nessuno vede peggiorare la propria parola per aver ricevuto fagioli. Una vendita, un rimborso, una fattura pagata o un contributo dai Beni comuni non sono doni. Un accordo che la persona prende e che poi viene annullato entro i 30 giorni non fa riguadagnare nulla: i fagioli che ci sono entrati e sono tornati contano come se non si fossero mai mossi. Il motivo non dice mai chi ha mandato i fagioli né quando.</p>
+        <h2>Cosa vede un garante</h2>
+        <p>Un garante vede la stessa parola di un proprietario o di un amministratore. Legge i motivi che qualsiasi membro potrebbe leggere e quelli basati sul saldo e sulla linea. Dove a spostare la parola è stato un dato che vedono solo proprietari e amministratori, legge una riga in più:</p>
+        <ul>
+            <li><strong>Un proprietario o un amministratore può dire di più.</strong></li>
+        </ul>
+        <p>Quindi un garante che guarda qualcuno che deve 900 su 1.000 e non vende da 60 giorni legge alto, poi <strong>Deve 900 su 1.000: più della metà.</strong>, poi <strong>Un proprietario o un amministratore può dire di più.</strong> Al garante non viene mai detto nulla di un blocco, di un giro chiuso, di una controversia o di chi garantisce per qualcuno. Se poi un amico o un'amica manda 900 fagioli a quella persona, il garante legge la stessa parola e lo stesso motivo nella forma vista sopra, con quanto ha pagato il dono.</p>
+        <h2>La metà, 60 giorni, 9 decimi e 30 giorni</h2>
+        <p>&quot;Più della metà&quot; e &quot;60 giorni&quot; sono le due soglie della tua comunità, quelle che imposta il proprietario e che la schermata di adesione dichiara. Se un proprietario le sposta, i motivi si spostano con loro. Quasi tutta la linea significa 9 decimi.</p>
+        <p>Un dono di fagioli continua a contare per 30 giorni. L'elenco della tua comunità dei membri che devono più della metà legge ciò che devono ora; per quei 30 giorni la parola conta anche il debito che un dono ha saldato.</p>
+        <h2>Come la si può aggirare</h2>
+        <p>Detto chiaramente, perché chi concede credito deve sapere dove la parola può sbagliare:</p>
+        <ul>
+            <li><strong>Amici che scambiano tra loro per sembrare affidabili.</strong> 3 piccoli scambi con 2 amici possono dare basso. Contano solo gli scambi con persone fuori dalla cerchia di qualcuno, e il controllo dei giri chiusi cerca gli stessi fagioli che girano. Un giro distribuito su account senza legami tra loro passa comunque. È costoso, non impossibile.</li>
+            <li><strong>Ricaricare prima di chiedere.</strong> Una persona amica manda fagioli, e la riga mostra Saldo 0 o più 50, così com'è. La parola non segue il dono: per 30 giorni legge ciò che la persona dovrebbe in base ai propri scambi, e dice quanto ha pagato un dono. Un dono non è una vendita, quindi la sua ultima vendita non cambia, e un saldo sopra zero non è mai un motivo per fidarsi. Da un saldo pari a zero un dono non si può rimandare indietro: per restituirlo serve un acquisto, che riporta il debito e la parola a com'erano.</li>
+            <li><strong>Una nuova chiave cancella un brutto passato.</strong> Annullamenti e controversie restano al vecchio account. Un nuovo account legge non ancora noto. Legge basso solo quando un amministratore lo conferma, o dopo scambi reali con persone fuori dalla sua cerchia nell'arco di 30 giorni. Una conferma vale per una sola persona su una sola voce dell'elenco dei nomi, viene rifiutata se c'è un debito aperto, e porta il nome dell'amministratore, visibile a proprietari e amministratori.</li>
+            <li><strong>Un garante compiacente o un invito inoltrato.</strong> Confermato vale quanto l'amministratore che ha confermato. Un invito per una persona indicata per nome, se inoltrato, conferma chiunque lo usi. La scheda che vedono proprietari e amministratori indica chi garantisce per qualcuno, così possono valutare anche questo. A un garante non viene detto chi. Per qualcuno confermato da un amministratore, un garante legge Rischio di credito: basso, il motivo che qualsiasi membro potrebbe leggere, e &quot;Un proprietario o un amministratore può dire di più.&quot;</li>
+            <li><strong>Aspettare che passi.</strong> 30 giorni costano poco. Spostano da non ancora noto a basso solo insieme a scambi reali.</li>
+            <li><strong>Una cifra suggerisce una falsa precisione.</strong> Meno 40 è poco su una linea di 2.000 e quasi tutto su una linea di 50, quindi un saldo compare sempre con la linea accanto.</li>
+            <li><strong>Spendere in fretta per farsi ricaricare.</strong> Un garante impegna tutto il suo budget di garanzia per gli amici, ne chiede altro e viene ricaricato. La richiesta riporta come stanno le persone per cui garantisce, un garante può chiedere una volta a settimana, e il tetto di 2.000 e i limiti per una singola persona restano validi.</li>
+            <li><strong>Guardare senza concedere.</strong> Ogni consultazione viene registrata, con chi ha guardato e il profilo guardato, e il comitato di credito può leggere quante persone un garante ha guardato accanto a quante ne ha garantite. Fermare il budget di un garante toglie subito al garante la possibilità di vedere.</li>
+            <li><strong>Un dono travestito da vendita o da fattura.</strong> La persona amica compra un'Offerta o paga una fattura invece di mandare un dono, e questo conta come scambio del membro stesso. Costa la commissione di mercato dell'1,5% in ciascun senso, lascia un accordo o una fattura registrati, e i controlli su cerchia e giri chiusi leggono l'accordo. È costoso, non impossibile.</li>
+            <li><strong>Lasciare i fagioli fermi per 30 giorni.</strong> La persona amica lascia lì i fagioli per tutti i 30 giorni, e la parola torna pulita. A quel punto è un prestito di un mese che non può più tornare indietro come dono, e il membro non ha dovuto nulla per un mese.</li>
+            <li><strong>Pagare i debiti delle proprie persone prima di chiedere.</strong> Un garante manda fagioli alle persone per cui ha garantito, così che &quot;2 su 9 sotto zero&quot; diventi 0 su 9 quando chiede di più. Quel conteggio è un semplice conteggio di chi è sotto zero ora. Costa al garante fagioli veri che non può riprendersi, e la parola di ciascuna di quelle persone conta comunque il dono.</li>
+        </ul>
+        <h2>Cosa non fa</h2>
+        <p>Il server della tua comunità non impone nulla in base a questa parola. I limiti restano i limiti: il massimo che una persona può dovere, il budget di un garante, quanto un garante può garantire per una sola persona, e la regola per cui non si può garantire per un membro che è sotto zero.</p>
+        <p>Un dono che riporta qualcuno a zero permette invece di garantire di nuovo per quella persona: quella regola legge il saldo così com'è.</p>
+        <p>Vedi &quot;Linea di credito&quot; e &quot;Cosa possono vedere gli admin&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Linea di credito</strong><span>Quanto puoi andare sotto zero e come aumenta questa disponibilità.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Cosa possono vedere gli admin</strong><span>Chi può vedere il tuo saldo e la tua linea di credito, e che ogni consultazione viene registrata. In una comunità i cui admin tengono un elenco dei nomi: cosa contiene su di te, chi può leggerlo e cosa significa essere confermati.</span></a></li>
+            <li><a href="people.html"><strong>Persone e amici</strong><span>Trova membri della tua comunità, aggiungi amici e, se dai credito, vedi le linee di credito delle persone e fai da garante a qualcuno.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Badge di fiducia</strong><span>Nuovo arrivato, Residente, Custode e Saggio. Cosa significano e perché non sbloccano privilegi.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>Limite di 500 fagioli per partner</strong><span>Perché scambiare con molte persone crea più fiducia rispetto a fare molti scambi con una sola.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

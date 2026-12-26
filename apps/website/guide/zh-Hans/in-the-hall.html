@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hans by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hans">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在会场 — BeanPool members' guide</title>
+    <meta name="description" content="如果互联网和手机网络中断，你的社区可以靠会场里的一台笔记本电脑继续运作。海报上的四行内容、哪些功能照常运作、会场 Wi-Fi 上的其他人能看到什么、记录有多旧，以及如何恢复正常。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hans/in-the-hall">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="在会场 — BeanPool members' guide">
+    <meta property="og:description" content="如果互联网和手机网络中断，你的社区可以靠会场里的一台笔记本电脑继续运作。海报上的四行内容、哪些功能照常运作、会场 Wi-Fi 上的其他人能看到什么、记录有多旧，以及如何恢复正常。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hans/in-the-hall">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_CN">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#getting-started">新手入门</a></p>
+        <h1>在会场</h1>
+        <p class="lede">如果互联网和手机网络中断，你的社区可以靠会场里的一台笔记本电脑继续运作。海报上的四行内容、哪些功能照常运作、会场 Wi-Fi 上的其他人能看到什么、记录有多旧，以及如何恢复正常。</p>
+        <h2>这是什么</h2>
+        <p>如果互联网和手机网络都断了，你的社区不必停下来。社区的某位所有者可以把社区的记录带到大厅、学校或厨房里的一台笔记本电脑上，开启大厅，并贴出一张海报。你用自己现有的手机连接笔记本电脑的 Wi-Fi，就可以继续和邻居们提供、求助、交易和互发消息。</p>
+        <p><strong>将在下一个版本推出。</strong>BeanPool 应用中的大厅入口正在开发中。在它推出之前，这里的一切都还不能使用，本页先告诉你会是什么样子。</p>
+        <h2>海报上的四行字</h2>
+        <p>海报上有四行字，这就是全部内容：</p>
+        <ul>
+            <li><strong>先开启飞行模式，再重新打开 Wi-Fi。</strong>这样你的手机就不会通过移动网络发送一切，而移动网络此刻毫无响应。</li>
+            <li><strong>连接大厅的 Wi-Fi。如果手机询问是否保持连接，请选择“是”。</strong>Wi-Fi 的名称和密码写在海报上。你的手机可能会提示没有互联网。这是事实，也没关系。</li>
+            <li><strong>打开 BeanPool 应用并扫描此二维码，它会带你连接到大厅的笔记本电脑。</strong>你的应用会先确认这台笔记本电脑确实是你的社区，只有确认后才会切换过去。使用二维码，或在应用中输入海报上写的笔记本电脑地址。</li>
+            <li><strong>Android 手机上还没有应用？扫描此二维码，即可从笔记本电脑获取。</strong>此功能稍后推出。在那之前，请现在就把应用装到手机上，趁停电之前。</li>
+        </ul>
+        <p>如果无法连接，请检查手机的日期和时间是否正确。</p>
+        <h2>哪些功能照常可用</h2>
+        <p>几乎所有功能：市集、提供和求助、从开始到结束的整个交易、发送豆子、你的余额和社区的账本、私信和群聊、活动、投票和你的群组、照片，以及用你的 12 个助记词在第二台手机上登录。</p>
+        <p>大厅里只有<strong>一份记录</strong>，就是笔记本电脑上的那份。你做的一切都会记在那里。</p>
+        <h2>哪些功能不可用</h2>
+        <ul>
+            <li><strong>网页版。</strong>它在大厅里无法使用，因为在不使用 https 的网页上，Safari 无法创建或使用你的密钥。<strong>如果你用的是 iPhone，请在停电之前安装应用。</strong>所有者的设置页面可以使用。</li>
+            <li>发往已关闭应用的<strong>通知</strong>，以及<strong>地图上的街道</strong>。</li>
+            <li><strong>使用 Google、Apple 或 Facebook 登录</strong>，以及<strong>其他社区</strong>。你的 12 个助记词始终有效。</li>
+        </ul>
+        <h2>大厅 Wi-Fi 上的其他人能读到什么</h2>
+        <p>在大厅的 Wi-Fi 上，你发布的内容和你的余额可以被同一 Wi-Fi 上的其他人读到：帖子、余额、谁和谁交易，以及照片。<strong>你的消息保持私密。</strong>私信和群聊在手机上是加密的，因此笔记本电脑上保存的只是谁都读不懂的加密内容。</p>
+        <h2>记录有多新</h2>
+        <p>笔记本电脑上的记录停留在它最后一次复制的时间，应用会在顶部用一行字说明：“记录截至 11 月 3 日周二 14:02。此后在旧服务器上进行的交易不在这里。”如果你在那个时间之后有过交易，请告诉所有者。他们会把它记下来，等互联网恢复后，你再用一次普通的发送来结清。</p>
+        <h2>回到原来的社区</h2>
+        <p>互联网恢复后，所有者会关闭大厅。你的应用会确认社区自己的地址以同一个社区的身份响应，然后把你的副本带回去。你什么都不用点，顶部的那行字会改为说明互联网已经恢复。如果笔记本电脑已经收起来了，你的应用会不时尝试连接社区的地址，并提供一张卡片：“要回到那里吗？”</p>
+        <p>大厅的记录才是算数的那一份。旧服务器在笔记本电脑最后一次复制之后记录的内容，以及大厅外的人在旧服务器上做的事，都不在大厅里。你在大厅里发布的任何内容都不会丢失。</p>
+        <h2>现在该做什么</h2>
+        <ul>
+            <li><strong>在手机上装好应用。</strong>尤其是 iPhone。</li>
+            <li><strong>写下你的 12 个助记词</strong>，并把它们放在安全的地方（参见你的 12 个助记词）。</li>
+            <li><strong>检查手机的日期和时间</strong>是否正确。</li>
+            <li><strong>知道谁是你们的所有者。</strong>大厅就是由他们开启的。</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="web-app.html"><strong>在网页浏览器中使用 BeanPool</strong><span>网页版拥有手机版的大部分功能。在浏览器中加入全球社区、通过登录找回账户、在手机上同步相同账户，以及网页版按钮名称的不同之处。</span></a></li>
+            <li><a href="your-12-words.html"><strong>你的 12 个助记词</strong><span>这 12 个助记词是你账户的密钥。它们为何重要、在哪里找到、如何安全保存，以及添加登录方式作为备用找回途径。</span></a></li>
+            <li><a href="getting-help.html"><strong>获取帮助</strong><span>遇到问题时在哪里查找答案，以及向谁求助。</span></a></li>
+            <li><a href="how-your-community-works.html"><strong>这个社区如何运作</strong><span>你所在社区的规则与设置：谁可以加入、豆子、决策、消息请求以及安全。</span></a></li>
+            <li><a href="privacy.html"><strong>个人隐私</strong><span>他人能看到的关于你的信息，以及控制这些信息的设置项。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/pt by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Risco de crédito: no que se baseia — BeanPool members' guide</title>
+    <meta name="description" content="A palavra que proprietários, administradores e recomendadores veem ao lado da linha de crédito de um membro, do que ela é feita, cada motivo que pode dar e como pode ser manipulada.">
+    <link rel="canonical" href="https://beanpool.org/guide/pt/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Risco de crédito: no que se baseia — BeanPool members' guide">
+    <meta property="og:description" content="A palavra que proprietários, administradores e recomendadores veem ao lado da linha de crédito de um membro, do que ela é feita, cada motivo que pode dar e como pode ser manipulada.">
+    <meta property="og:url" content="https://beanpool.org/guide/pt/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Registro</a></p>
+        <h1>Risco de crédito: no que se baseia</h1>
+        <p class="lede">A palavra que proprietários, administradores e recomendadores veem ao lado da linha de crédito de um membro, do que ela é feita, cada motivo que pode dar e como pode ser manipulada.</p>
+        <h2>O que é</h2>
+        <p><strong>Risco de crédito</strong> é uma palavra que as pessoas que dão crédito aqui (os proprietários, administradores e recomendadores) veem ao lado da linha de crédito de um membro. Ela as ajuda a decidir se dão mais crédito a alguém. É uma orientação para uma pessoa considerar. Não é uma pontuação, não é um emblema de confiança e não aparece no seu perfil.</p>
+        <p>A palavra é uma de quatro, cada uma com um símbolo, para nunca depender só da cor:</p>
+        <ul>
+            <li>○ <strong>Risco de crédito: ainda desconhecido.</strong></li>
+            <li>✓ <strong>Risco de crédito: baixo.</strong></li>
+            <li>! <strong>Risco de crédito: médio.</strong></li>
+            <li>✕ <strong>Risco de crédito: alto.</strong></li>
+        </ul>
+        <p>Abaixo da palavra ficam os motivos, cada um em uma frase. A regra mais grave que se aplica define a palavra, então um único motivo de risco alto deixa o risco alto, por mais motivos de risco baixo que haja.</p>
+        <p><strong>Ainda desconhecido não é uma marca ruim.</strong> É o que aparece para quem acabou de chegar, e significa começar com pouco.</p>
+        <p>Você pode ler o que quem dá crédito vê sobre você: <strong>O que quem dá crédito vê</strong>, no seu Registro.</p>
+        <h2>Do que ela é feita</h2>
+        <p>Todos os fatos estão no próprio servidor da sua comunidade. São três tipos:</p>
+        <ul>
+            <li><strong>Fatos que qualquer membro já pode ler em um perfil:</strong> quando alguém entrou e quem convidou essa pessoa, e quantas das trocas dela foram concluídas e canceladas.</li>
+            <li><strong>O saldo e a linha de crédito:</strong> quanto da linha alguém está usando. Todas as pessoas que dão crédito veem isso. Por 30 dias, isso também conta a dívida que um presente de feijões pagou (veja abaixo).</li>
+            <li><strong>Fatos que só proprietários e administradores veem:</strong> se a pessoa foi confirmada, quem a recomendou e com quanto, se um administrador congelou a linha de crédito dela, se as trocas dela parecem um circuito fechado, uma disputa que um administrador decidiu contra ela, quando ela fez a última venda e como estão as pessoas que ela garantiu.</li>
+        </ul>
+        <p>Os números nos motivos abaixo são exemplos.</p>
+        <h2>Os motivos, por nível</h2>
+        <h3>Alto</h3>
+        <p>Qualquer um destes deixa o risco alto.</p>
+        <ul>
+            <li><strong>Um administrador congelou a linha de crédito dessa pessoa.</strong> Proprietários e administradores leem isso.</li>
+            <li><strong>Deve 900, 100 a mais do que sua linha de crédito permite.</strong> Todas as pessoas que dão crédito leem isso. A linha foi reduzida ou congelada depois que a pessoa gastou.</li>
+            <li><strong>Gastos pausados: deve 900, mais do que os 300 que suas Ofertas liberam.</strong> Todas as pessoas que dão crédito leem isso.</li>
+            <li><strong>Suas trocas parecem um circuito fechado: os mesmos feijões circulando em um grupo pequeno.</strong> Proprietários e administradores leem isso.</li>
+            <li><strong>Deve 900 de 1.000, quase tudo, e não fez nenhuma venda há 60 dias.</strong> Proprietários e administradores leem isso. Quase tudo significa nove décimos ou mais.</li>
+            <li><strong>Um administrador decidiu uma disputa contra essa pessoa nos últimos 12 meses.</strong> Proprietários e administradores leem isso.</li>
+            <li><strong>Menos da metade de suas trocas foi concluída.</strong> Todas as pessoas que dão crédito leem isso. Só conta quando 4 ou mais trocas já terminaram, como num perfil.</li>
+            <li><strong>Crédito que garantiu foi dado como perdido.</strong> Proprietários e administradores leem isso.</li>
+        </ul>
+        <h3>Médio</h3>
+        <ul>
+            <li><strong>Deve 900 de 1.000: mais da metade.</strong> Todas as pessoas que dão crédito leem isso.</li>
+            <li><strong>Abaixo de zero (900) sem vendas há 60 dias.</strong> Proprietários e administradores leem isso.</li>
+            <li><strong>2 das 4 pessoas que garantiu estão abaixo de zero.</strong> Proprietários e administradores leem isso. São necessárias pelo menos 2, e pelo menos metade.</li>
+            <li><strong>Até agora, apenas trocas dentro do próprio círculo.</strong> Proprietários e administradores leem isso. O círculo da pessoa é quem a convidou, as pessoas que ela convidou, quem a recomendou e quem ela recomendou.</li>
+            <li><strong>3 trocas canceladas.</strong> Todas as pessoas que dão crédito leem isso. São necessárias 2 ou mais, e menos de 8 em cada 10 concluídas.</li>
+        </ul>
+        <h3>Baixo</h3>
+        <p>Nenhum dos motivos acima, e um motivo para confiar:</p>
+        <ul>
+            <li><strong>Confirmado como pessoa conhecida por um administrador.</strong> Proprietários e administradores leem isso.</li>
+            <li><strong>5 trocas concluídas com 3 pessoas diferentes fora do próprio círculo.</strong> Proprietários e administradores leem isso. São necessárias pelo menos 3 trocas com 2 pessoas, e 30 dias aqui.</li>
+        </ul>
+        <p>Um saldo acima de zero nunca é motivo para confiar. Uma pessoa amiga pode enviar feijões por uma tarde, e, por 30 dias, um presente também não apaga o que alguém devia.</p>
+        <h3>Ainda desconhecido</h3>
+        <p>Nenhum dos motivos acima.</p>
+        <ul>
+            <li><strong>Novo por aqui: nenhuma troca concluída ainda.</strong> Todas as pessoas que dão crédito leem isso.</li>
+            <li><strong>2 trocas concluídas até agora.</strong> Todas as pessoas que dão crédito leem isso.</li>
+        </ul>
+        <h2>Quando um presente de feijões pagou a dívida</h2>
+        <p>Se alguém devia feijões e outro membro enviou feijões para essa pessoa como presente, o saldo que aparece para ela na lista é o real, na hora. A palavra espera. Por 30 dias, ela continua mostrando o que a pessoa deveria pelas próprias trocas, até que as vendas dela mesma tenham recuperado esse valor. Então os cinco motivos feitos a partir do que alguém deve ficam assim.</p>
+        <p>No nível alto:</p>
+        <ul>
+            <li><strong>Pelas próprias trocas, deveria 900, 100 a mais do que a sua linha de crédito permite. Um presente de feijões pagou 900 dessa dívida nos últimos 30 dias.</strong> Todas as pessoas que dão crédito leem isso.</li>
+            <li><strong>Pelas próprias trocas, deveria 900, mais do que os 300 que as suas Ofertas liberam. Um presente de feijões pagou 900 dessa dívida nos últimos 30 dias.</strong> Todas as pessoas que dão crédito leem isso.</li>
+            <li><strong>Pelas próprias trocas, deveria 900 de 1.000, quase tudo, e não faz nenhuma venda há 60 dias. Um presente de feijões pagou 900 dessa dívida nos últimos 30 dias.</strong> Proprietários e administradores leem isso.</li>
+        </ul>
+        <p>No nível médio:</p>
+        <ul>
+            <li><strong>Pelas próprias trocas, deveria 900 de 1.000: mais da metade. Um presente de feijões pagou 900 dessa dívida nos últimos 30 dias.</strong> Todas as pessoas que dão crédito leem isso.</li>
+            <li><strong>Pelas próprias trocas, estaria abaixo de zero (900), sem nenhuma venda há 60 dias. Um presente de feijões pagou 900 dessa dívida nos últimos 30 dias.</strong> Proprietários e administradores leem isso.</li>
+        </ul>
+        <p>Um presente para alguém que não deve nada não é contado, então ninguém tem a palavra piorada por ter recebido feijões. Uma venda, um reembolso, uma cobrança paga ou uma verba dos Bens comuns não é um presente. Um acordo que a pessoa aceita e que depois é cancelado dentro dos 30 dias não recupera nada: os feijões que entraram nele e voltaram contam como se nunca tivessem saído. O motivo nunca diz quem enviou os feijões nem quando.</p>
+        <h2>O que quem recomenda vê</h2>
+        <p>Quem recomenda vê a mesma palavra que um proprietário ou administrador. Lê os motivos que qualquer membro poderia ler e os motivos feitos a partir do saldo e da linha. Onde um fato que só proprietários e administradores veem mudou a palavra, lê mais uma linha:</p>
+        <ul>
+            <li><strong>Um dono ou administrador pode dar mais detalhes.</strong></li>
+        </ul>
+        <p>Então, quem recomenda e olha para alguém que deve 900 de 1.000 e não vende há 60 dias lê alto, depois <strong>Deve 900 de 1.000: mais da metade.</strong>, depois <strong>Um dono ou administrador pode dar mais detalhes.</strong> Quem recomenda nunca fica sabendo de um congelamento, de um circuito fechado, de uma disputa nem de quem garante alguém. Se uma pessoa amiga então enviar 900 feijões para essa pessoa, quem recomenda lê a mesma palavra e o mesmo motivo na forma acima, com quanto o presente pagou.</p>
+        <h2>Metade, 60 dias, nove décimos e 30 dias</h2>
+        <p>&quot;Mais da metade&quot; e &quot;60 dias&quot; são os dois limites próprios da sua comunidade, os que o proprietário define e a tela de entrada informa. Se um proprietário os mudar, os motivos mudam junto. Quase toda a linha são nove décimos.</p>
+        <p>Um presente de feijões continua contando por 30 dias. A lista da sua comunidade de membros que devem mais da metade mostra o que eles devem agora; durante esses 30 dias, a palavra também conta a dívida que um presente pagou.</p>
+        <h2>Como ela pode ser burlada</h2>
+        <p>Dito com clareza, porque quem dá crédito deve saber onde a palavra pode errar:</p>
+        <ul>
+            <li><strong>Pessoas amigas trocando entre si para parecer estabelecidas.</strong> 3 trocas pequenas com 2 pessoas amigas podem dar risco baixo. Só contam trocas com pessoas fora do próprio círculo de alguém, e a verificação de circuito fechado procura os mesmos feijões circulando. Um circuito espalhado por contas sem relação entre si ainda passa. É caro, não impossível.</li>
+            <li><strong>Completar o saldo antes de pedir.</strong> Uma pessoa amiga envia feijões, e a lista mostra Saldo 0 ou mais 50, como de fato está. A palavra não acompanha o presente: por 30 dias, ela mostra o que a pessoa deveria pelas próprias trocas e diz quanto um presente pagou. Um presente não é uma venda, então a última venda não muda, e um saldo acima de zero nunca é motivo para confiar. Um presente não pode ser devolvido a partir de um saldo zero: o caminho de volta é uma compra, que devolve a dívida e a palavra ao que eram.</li>
+            <li><strong>Uma chave nova apaga um histórico ruim.</strong> Cancelamentos e disputas ficam com a conta antiga. Uma conta nova mostra ainda desconhecido. Ela só mostra baixo depois que um administrador a confirma, ou depois de trocas reais com pessoas fora do seu círculo ao longo de 30 dias. Uma confirmação é uma pessoa em uma entrada da lista de nomes, recusada se houver dívida em aberto, com o nome do administrador nela para os proprietários e administradores.</li>
+            <li><strong>Quem recomenda por amizade, ou um convite repassado.</strong> Uma confirmação só vale tanto quanto o administrador que a fez. Um convite repassado, feito para uma pessoa com nome, confirma quem quer que o use. O cartão que proprietários e administradores veem diz quem garante alguém, para que eles também possam julgar isso. Quem recomenda não fica sabendo quem. Para alguém que um administrador confirmou, quem recomenda lê Risco de crédito: baixo, o motivo que qualquer membro poderia ler e &quot;Um dono ou administrador pode dar mais detalhes.&quot;</li>
+            <li><strong>Esperar o tempo passar.</strong> 30 dias custam pouco. Isso só leva de ainda desconhecido para baixo junto com trocas reais.</li>
+            <li><strong>Um número sugere uma precisão falsa.</strong> Menos 40 é pouco numa linha de 2.000 e quase tudo numa linha de 50, então um saldo sempre vem com a linha ao lado.</li>
+            <li><strong>Gastar rápido para receber mais.</strong> Quem recomenda usa todo o seu orçamento recomendando pessoas amigas, pede mais e recebe mais. O pedido mostra como estão as pessoas que essa pessoa recomendou, quem recomenda só pode pedir uma vez por semana, e o teto de 2.000 e os limites para uma mesma pessoa continuam valendo.</li>
+            <li><strong>Olhar sem dar.</strong> Cada consulta fica registrada, com quem olhou e para quem, e o comitê de crédito pode ver quantas pessoas alguém que recomenda consultou, ao lado de quantas recomendou. Suspender o orçamento de quem recomenda encerra na hora o que essa pessoa pode ver.</li>
+            <li><strong>Um presente disfarçado de venda ou de cobrança.</strong> A pessoa amiga compra uma Oferta ou paga uma cobrança em vez de enviar um presente, e isso conta como trocas do próprio membro. Custa a taxa de mercado de 1,5% em cada sentido, deixa um acordo ou uma cobrança registrados, e as verificações de círculo e de circuito fechado leem o acordo. É caro, não impossível.</li>
+            <li><strong>Deixar os feijões parados por 30 dias.</strong> A pessoa amiga deixa os feijões lá durante os 30 dias inteiros, e a palavra deixa de contar a dívida. A essa altura, é um empréstimo de um mês que não pode voltar como presente, e o membro passou um mês sem dever nada.</li>
+            <li><strong>Pagar as dívidas das suas pessoas antes de pedir.</strong> Quem recomenda envia feijões para as pessoas que garantiu, para que &quot;2 de 9 abaixo de zero&quot; mostre 0 de 9 quando pedir mais. Essa contagem é uma contagem simples de quem está abaixo de zero agora. Isso custa a quem recomenda feijões reais que não pode pegar de volta, e a palavra de cada uma dessas pessoas continua contando o presente.</li>
+        </ul>
+        <h2>O que ela não faz</h2>
+        <p>O servidor da sua comunidade não impõe nada a partir desta palavra. Os limites continuam sendo os limites: o máximo que uma pessoa pode dever, o orçamento de quem recomenda, quanto alguém que recomenda pode garantir para uma mesma pessoa e a regra de que um membro abaixo de zero não pode ser recomendado.</p>
+        <p>Um presente que leva alguém a zero permite, sim, que essa pessoa seja recomendada de novo: essa regra lê o saldo como ele está.</p>
+        <p>Veja &quot;Sua linha de crédito&quot; e &quot;O que administradores veem&quot;.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Sua linha de crédito</strong><span>Até quanto você pode ficar abaixo de zero e como esse valor aumenta.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>O que administradores veem</strong><span>Quem pode ver seu saldo e sua linha de crédito, e que cada consulta fica registrada. Em comunidades onde administradores mantêm lista de nomes: o que ela tem sobre você, quem lê e o que significa estar confirmado.</span></a></li>
+            <li><a href="people.html"><strong>Pessoas e amigos</strong><span>Encontre membros da sua comunidade, adicione amigos e, se você dá crédito, veja as linhas de crédito das pessoas e apoie alguém.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Emblemas</strong><span>Recém-chegado, Morador, Guardião e Ancião. O que significam e por que não desbloqueiam nada.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>Limite de 500 feijões</strong><span>Por que negociar com várias pessoas constrói mais confiança do que negociar muito com apenas uma.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

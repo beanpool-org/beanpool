@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ur by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ur">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ایک سے زیادہ بیچنا — BeanPool members' guide</title>
+    <meta name="description" content="پیشکش کی فی عدد قیمت رکھیں، بتائیں آپ کے پاس کتنے ہیں، اور سب کی ایک قیمت شامل کریں۔ خریدار تعداد کیسے چنتا ہے، اور سودے شروع، مکمل اور منسوخ ہونے پر گنتی کیسے بدلتی ہے۔">
+    <link rel="canonical" href="https://beanpool.org/guide/ur/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="ایک سے زیادہ بیچنا — BeanPool members' guide">
+    <meta property="og:description" content="پیشکش کی فی عدد قیمت رکھیں، بتائیں آپ کے پاس کتنے ہیں، اور سب کی ایک قیمت شامل کریں۔ خریدار تعداد کیسے چنتا ہے، اور سودے شروع، مکمل اور منسوخ ہونے پر گنتی کیسے بدلتی ہے۔">
+    <meta property="og:url" content="https://beanpool.org/guide/ur/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ur_PK">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">مارکیٹ</a></p>
+        <h1>ایک سے زیادہ بیچنا</h1>
+        <p class="lede">پیشکش کی فی عدد قیمت رکھیں، بتائیں آپ کے پاس کتنے ہیں، اور سب کی ایک قیمت شامل کریں۔ خریدار تعداد کیسے چنتا ہے، اور سودے شروع، مکمل اور منسوخ ہونے پر گنتی کیسے بدلتی ہے۔</p>
+        <h2>اسے کب استعمال کریں</h2>
+        <p>ایک پوسٹ کی ایک سودے کے لیے ایک قیمت ہوتی ہے۔ ایک ہی چیز کی کھیپ کے لیے، جیسے 20 سولر پینل، شہد کے مرتبان یا ٹماٹر کی پنیری، پیشکش کی قیمت <strong>ہر ایک</strong> کے حساب سے رکھیں۔ اس میں تین چیزیں ہوتی ہیں:</p>
+        <ul>
+            <li><strong>ایک کی قیمت</strong>،</li>
+            <li><strong>آپ کے پاس کتنے ہیں</strong>، اور</li>
+            <li>اگر آپ چاہیں، تو <strong>سب کی ایک قیمت</strong>۔</li>
+        </ul>
+        <p>اس صفحے کی مثالیں ایک بیچنے والے، راب، کی ہیں، جن کے پاس 20 سولر پینل ہیں، ہر ایک 300 پھلیوں کا، یا تمام 20، 5,500 پھلیوں میں۔</p>
+        <p>پھر خریدار چنتے ہیں کہ کتنے لینے ہیں۔ ایک قیمت والی پوسٹ بالکل پہلے کی طرح کام کرتی ہے۔ <strong>ہر ایک</strong> صرف پیشکشوں کے لیے ہے: ضرورت، کوئی چیز جو آپ ادھار دیتے ہیں، اور ہفتہ وار یا ماہانہ پوسٹ کی قیمت <strong>ہر ایک</strong> کے حساب سے نہیں رکھی جا سکتی۔</p>
+        <h2>اسے پوسٹ کرنا</h2>
+        <p>معمول کے مطابق پوسٹ شروع کریں (&quot;پیشکش یا ضرورت پوسٹ کرنا&quot; دیکھیں)، <strong>پیشکش</strong> چنیں، اور اکائی کے طور پر <strong>ہر ایک</strong> چنیں، جو <strong>کل</strong> کے فوراً بعد ہے۔ تین خانے ظاہر ہوتے ہیں:</p>
+        <ul>
+            <li><strong>ایک کی قیمت:</strong> ایک کتنے کا ہے۔ انہیں مفت دینے کے لیے <strong>مفت</strong> پر ٹیپ کریں (ویب ایپ میں، 0 ٹائپ کریں)۔</li>
+            <li><strong>آپ کے پاس کتنے ہیں؟</strong> 1 سے 9,999 تک کوئی پورا عدد۔</li>
+            <li><strong>یا سب ایک ساتھ اتنے میں (اختیاری):</strong> تمام اشیاء کی ایک ساتھ ایک قیمت۔ صرف ایک ایک کر کے بیچنے کے لیے اسے خالی چھوڑیں۔</li>
+        </ul>
+        <p>آخری خانے کے نیچے ایک سطر بتاتی ہے کہ آپ کی صورتحال کیا ہے:</p>
+        <ul>
+            <li>خالی: <strong>صرف ایک ایک کر کے بیچنے کے لیے اسے خالی چھوڑیں۔</strong></li>
+            <li>اچھی قیمت، ایک ایک کر کے بیچنے سے کم یا برابر: <strong>تمام 20، 5,500 پھلیوں میں۔ ایک ایک کر کے یہ 6,000 بنتے ہیں۔</strong></li>
+            <li>ایک ایک کر کے خریدنے سے زیادہ: <strong>ایک ایک کر کے، 20 کی قیمت 6,000 پھلیاں بنتی ہے۔ سب کی قیمت اس سے زیادہ نہیں ہو سکتی۔</strong> جب تک آپ اسے کم نہ کریں، پوسٹ قبول نہیں کی جاتی۔</li>
+        </ul>
+        <p>قیمت کے نیچے، ایپ دکھاتی ہے کہ 1.5% مارکیٹ فیس کے بعد آپ کو کیا ملتا ہے، ایک کے لیے اور سب کے لیے: <strong>1.5% کمیونٹی کو جاتا ہے۔ آپ کو ہر ایک کے لیے 295.50 پھلیاں ملتی ہیں، یا سب کے لیے 5,417.50 پھلیاں۔</strong> مفت پوسٹ میں سب کی قیمت نہیں ہوتی، اور سب کی قیمت 2 یا زیادہ اشیاء کے لیے ہوتی ہے۔</p>
+        <p>اگر آپ نے پوری قیمت پہلے ہی <strong>کل</strong> کے طور پر ٹائپ کر دی تھی اور پھر <strong>ہر ایک</strong> چنا، تو وہ رقم سب والے خانے میں چلی جاتی ہے، اور ایک والا خانہ آپ کے بھرنے کے لیے خالی چھوڑ دیا جاتا ہے۔</p>
+        <p>باقی فارم کسی بھی پیشکش جیسا ہے: کم از کم ایک تصویر، ٹیگز، جگہ اور یہ کہ اسے کون دیکھ سکتا ہے۔ <strong>ہر ایک</strong> کے حساب سے قیمت والی پیشکش پر <strong>قابل تکرار</strong> پیش نہیں کیا جاتا: تعداد اس کی جگہ لیتی ہے، اور سب کچھ بک جانے پر پوسٹ بند ہو جاتی ہے۔</p>
+        <h2>خریداروں کو کیا دکھائی دیتا ہے</h2>
+        <p>کارڈ پر، سطر یوں ہوتی ہے <strong>ہر ایک 300 پھلیاں · 20 باقی · یا سب 5,500 میں</strong>۔ چھوٹے کارڈ پر، قیمت قطار کے آخر میں <strong>ہر ایک 300 🫘</strong> کے طور پر ہوتی ہے، عنوان کے نیچے <strong>20 باقی · یا سب 5,500 🫘 میں</strong> کے ساتھ، اور ایک خانہ <strong>20 باقی</strong> دکھاتا ہے۔ مفت والی پر <strong>مفت</strong> لکھا ہوتا ہے اور اس کے نیچے <strong>20 باقی</strong>۔ خود پوسٹ پر، قیمت کا خانہ ایک کی قیمت، کتنے باقی ہیں، اور <strong>یا تمام 20، 5,500 پھلیوں میں</strong> دکھاتا ہے۔</p>
+        <p>سب کی قیمت بالکل اتنی ہی تعداد کے لیے ہے۔ یہ صرف اس وقت تک دکھائی دیتی ہے جب تک ہر ایک چیز موجود ہو:</p>
+        <ul>
+            <li>جیسے ہی کوئی ایک چیز الگ سے لیتا ہے، یہ دکھنا بند ہو جاتی ہے، اور پوسٹ پر <strong>19 باقی</strong> لکھا ہوتا ہے۔ تمام 20 کی قیمت 19 پر پوری نہیں اترتی۔</li>
+            <li>اگر وہ سودا منسوخ ہو جائے، تو 20 واپس آ جاتے ہیں اور سب کی قیمت دوبارہ دکھائی دیتی ہے۔</li>
+            <li>اگر کچھ ہمیشہ کے لیے بک جائیں، تو <strong>پوسٹ میں ترمیم کریں</strong> کھولیں اور جو باقی ہے اس کی نئی قیمت رکھیں۔</li>
+        </ul>
+        <p>جب کچھ باقی نہ ہو لیکن کوئی سودا ابھی چل رہا ہو، تو پوسٹ پر <strong>فی الحال سب لے لیے گئے</strong> لکھا ہوتا ہے۔ اگر وہ سودا منسوخ ہو جائے، تو وہ واپس آ جاتے ہیں۔ جب کچھ باقی نہ ہو اور ہر سودا مکمل ہو چکا ہو، تو پوسٹ <strong>ختم ہو گیا</strong> کے طور پر بند ہو جاتی ہے، کسی بھی بکنے والی پیشکش کی طرح۔</p>
+        <h2>کچھ لینا</h2>
+        <p>پیشکش کھولیں اور 🤝 <strong>پیشکش قبول کریں</strong> پر ٹیپ کریں۔ ایک خانہ پوچھتا ہے <strong>آپ کو کتنے چاہئیں؟</strong></p>
+        <ul>
+            <li><strong>تعداد چنیں:</strong> <strong>−</strong> اور <strong>+</strong> استعمال کریں، یا عدد ٹائپ کریں۔ یہ 1 سے لے کر باقی تعداد تک کوئی پورا عدد ہے، اور خانہ ایک کی قیمت اور یہ کہ کتنے باقی ہیں، دکھاتا ہے۔</li>
+            <li><strong>تمام 20، 5,500 پھلیوں میں:</strong> صرف اس وقت دکھایا جاتا ہے جب سب کی قیمت پیش کی جا رہی ہو، اس کے ساتھ کہ یہ ایک ایک کر کے لینے سے کتنی کم ہے (جب قیمت برابر ہو تو اس سے زیادہ کچھ نہیں)۔ بڑھاتے بڑھاتے تمام 20 تک پہنچنے پر یہ انتخاب آپ کے لیے خود چن لیا جاتا ہے، تاکہ جہاں 5,500 کی پیشکش ہو وہاں کوئی 6,000 ادا نہ کرے۔</li>
+        </ul>
+        <p>انتخابات کے نیچے، خانہ دکھاتا ہے کہ آپ کیا ادا کریں گے اور اس کا کیا ہوگا: <strong>3 × 300 = 900 پھلیاں</strong>، پھر <strong>900 پھلیاں ابھی امانت میں جاتی ہیں۔ جب آپ انہیں جاری کریں گے تو راب کو 886.50 ملیں گی (1.5% کمیونٹی کو جاتا ہے)۔</strong> سب کے لیے: <strong>تمام 20، 5,500 پھلیوں میں</strong>، اور <strong>5,500 پھلیاں ابھی امانت میں جاتی ہیں۔ جب آپ انہیں جاری کریں گے تو راب کو 5,417.50 ملیں گی (1.5% کمیونٹی کو جاتا ہے)۔</strong></p>
+        <p><strong>تصدیق کریں</strong> پر ٹیپ کریں۔ بالکل اتنی ہی پھلیاں امانت میں رکھی جاتی ہیں جتنی دکھائی گئی تھیں، اور اسی قدم میں وہ اشیاء تعداد سے نکل جاتی ہیں، تاکہ کوئی اور انہیں نہ لے سکے۔ بیچنے والے کی ہاں کا انتظار نہیں ہوتا، اور پہلے پوچھ کر بعد میں طے کرنے کا کوئی طریقہ نہیں۔ کسی بھی پیشکش کی طرح، ایک ہی پوسٹ پر آپ کا ایک وقت میں ایک ہی سودا ہو سکتا ہے۔</p>
+        <p>اگر آپ کے دیکھتے ہوئے کچھ بدل گیا ہو، تو خانہ یہ بتاتا ہے اور پوسٹ کو اس کی موجودہ حالت میں دکھاتا ہے۔ کبھی بھی کوئی ایسی رقم امانت میں نہیں رکھی جاتی جو آپ نے نہ دیکھی ہو۔ آپ یہ پڑھ سکتے ہیں:</p>
+        <ul>
+            <li><strong>اب صرف 2 باقی ہیں۔ 2 یا اس سے کم منتخب کریں۔</strong></li>
+            <li><strong>سب لے لیے گئے ہیں۔</strong></li>
+            <li><strong>ابھی ایک لے لیا گیا ہے، اس لیے سب کی قیمت ختم ہو گئی۔ جو باقی ہیں وہ آپ اب بھی ایک ایک کر کے لے سکتے ہیں۔</strong></li>
+            <li><strong>آپ کے دیکھتے ہوئے قیمت بدل گئی۔ اسے دیکھ لیں اور دوبارہ کوشش کریں۔</strong></li>
+            <li><strong>ایک پورا عدد منتخب کریں، 1 یا زیادہ۔</strong></li>
+        </ul>
+        <h2>سودا، دونوں طرف سے</h2>
+        <p>خریدار کی پوسٹ پر <strong>✅ آپ نے 11 نومبر کو 3 لیے · 900 پھلیاں امانت میں</strong> لکھا ہوتا ہے (سب کے لیے، <strong>✅ آپ نے 11 نومبر کو تمام 20 لیے · 5,500 پھلیاں امانت میں</strong>)۔ بیچنے والے کو بتایا جاتا ہے: <strong>ڈانا نے &quot;سولر پینلز&quot; میں سے 3 لیے۔ 900 پھلیاں امانت میں ہیں۔</strong></p>
+        <p>بیچنے والے کی پوسٹ پر <strong>17 باقی · 3 خریداروں کے لیے محفوظ</strong> لکھا ہوتا ہے، اور <strong>زیر عمل سودے</strong> کے تحت ہر سودا ایک قطار ہوتا ہے: <strong>ڈانا · 3، 900 پھلیاں امانت میں · 11 نومبر سے</strong>، یا <strong>ڈانا · تمام 20، 5,500 پھلیاں امانت میں · 11 نومبر سے</strong>۔ <strong>آپ کے معاہدے</strong> میں اور چیٹ میں، سودے کا عنوان <strong>3 × سولر پینلز</strong> ہوتا ہے، یا <strong>تمام 20 × سولر پینلز</strong>۔</p>
+        <p>باقی سب &quot;سودا، قدم بہ قدم&quot; کی طرح ہے۔ کام کریں یا چیز حوالے کریں، اور کام ہو جانے پر خریدار <strong>پھلیاں جاری کریں</strong> پر ٹیپ کرتے ہیں۔ کئی اشیاء کا سودا وہی ادا کرتا ہے جو امانت میں رکھا گیا تھا: یہ لکھنے کا کوئی خانہ نہیں کہ آپ کو کتنے ملے۔ اگر کم اشیاء کا لین دین ہوا، تو آپ میں سے کوئی بھی سودا منسوخ کر دے اور خریدار دوبارہ صحیح تعداد لیں۔ 1.5% مارکیٹ فیس ایک بار، پورے سودے سے لی جاتی ہے، اور آپ کی کمیونٹی کے کامنز میں جاتی ہے۔</p>
+        <h2>تعداد کیسے بدلتی ہے</h2>
+        <p>تعداد کبھی رقم نہیں ہوتی، اور کبھی کسی بیلنس کو نہیں بدلتی۔ یہ سودوں کے ساتھ بدلتی ہے:</p>
+        <ul>
+            <li><strong>خریدار کی پھلیاں امانت میں جاتی ہیں:</strong> تعداد اتنی کم ہو جاتی ہے جتنی انہوں نے لیں۔</li>
+            <li><strong>سودا منسوخ ہوتا ہے، آپ میں سے کسی کی طرف سے بھی:</strong> وہ اشیاء واپس آ جاتی ہیں۔ جو پوسٹ روکی ہوئی تھی وہ روکی ہوئی رہتی ہے۔</li>
+            <li><strong>سودے کی پھلیاں جاری کر دی جاتی ہیں:</strong> اشیاء بک جاتی ہیں، اور تعداد سے باہر رہتی ہیں۔</li>
+            <li><strong>کوئی ایڈمن ایسا سودا نمٹاتا ہے جس میں مسئلہ ہوا</strong> (&quot;جب سودے میں مسئلہ ہو&quot; دیکھیں): رقم کی واپسی اشیاء کو واپس لے آتی ہے؛ پھلیاں جاری کرنا، یا تقسیم، انہیں بکا ہوا شمار کرتی ہے۔</li>
+        </ul>
+        <h2>اسے بدلنا</h2>
+        <p>اپنی پوسٹ کھولیں اور <strong>پوسٹ میں ترمیم کریں</strong> پر ٹیپ کریں۔ آپ کو وہی خانے دکھائی دیتے ہیں، اور تعداد والے خانے پر <strong>آپ کے پاس کتنے باقی ہیں؟</strong> لکھا ہوتا ہے۔ جب خریداروں کے لیے کچھ امانت میں ہوں، تو ایک سطر یہ بتاتی ہے: <strong>3 خریداروں کے لیے محفوظ ہیں۔ یہ یہاں شمار نہیں ہوتے۔</strong> ان کے علاوہ آپ کے پاس جتنے باقی ہیں وہ ٹائپ کریں۔</p>
+        <ul>
+            <li>جب سودے چل رہے ہوں تب بھی آپ تعداد اور سب کی قیمت بدل سکتے ہیں۔ یہ آپ کا ذخیرہ ہے، اور ہر سودا انہی اعداد پر رہتا ہے جن پر وہ بنا تھا۔</li>
+            <li>جب کوئی سودا چل رہا ہو تو آپ ایک کی قیمت نہیں بدل سکتے، جیسا کہ کسی بھی پیشکش میں ہوتا ہے۔ پہلے سودا مسترد یا منسوخ کریں۔</li>
+            <li>سب کی قیمت ایک تعداد کے لیے ہوتی ہے، وہ تعداد جس کے ساتھ آپ نے اسے محفوظ کیا۔ اگر اس کے بعد خریداروں نے کچھ لے لیے ہوں، جس سے یہ اب پوری نہ اترے، تو اس کا خانہ خالی کھلتا ہے، ایسی سطر کے ساتھ جیسے <strong>سب کی آپ کی قیمت 20 کے لیے تھی۔ اب 17 باقی ہیں، اس لیے یہ نہیں دکھ رہی۔ باقی 17 کی قیمت رکھیں، یا اسے خالی چھوڑ دیں۔</strong> اسے خالی چھوڑیں تو وہ سودے منسوخ ہونے کی صورت میں یہ خود واپس آ جاتی ہے۔ جو قیمت آپ اب رکھیں وہ اس تعداد کے لیے ہے جس کے ساتھ آپ اسے محفوظ کرتے ہیں۔</li>
+            <li>اگر آپ کے ترمیم کرتے وقت کوئی خریدار کچھ لے لے، تو محفوظ کرنا اس پیغام کے ساتھ رک جاتا ہے: <strong>آپ کے ترمیم کرتے وقت کسی نے کچھ لے لیے۔ اب 17 باقی ہیں۔ تعداد دیکھ کر دوبارہ محفوظ کریں۔</strong> اس بار محفوظ کرنے میں سے کچھ بھی نہیں رکھا گیا۔</li>
+            <li>0 کی تعداد قبول نہیں کی جاتی: <strong>بیچنا روکنے کے لیے لسٹنگ کو روکیں یا ہٹائیں۔</strong> آپ کسی بھی پیشکش کی طرح <strong>پیشکش روکیں</strong> استعمال کر سکتے ہیں۔</li>
+            <li>جب تک پوسٹ کے کسی سودے کی پھلیاں امانت میں ہوں، آپ اسے حذف نہیں کر سکتے۔ ایپ یہ بتاتی ہے؛ پہلے سودا مکمل یا منسوخ کریں۔</li>
+        </ul>
+        <h2>عالمی کمیونٹی پر</h2>
+        <p>عالمی کمیونٹی پر ہر ایک والی پوسٹ کی کاپی صرف ایک کی قیمت دکھاتی ہے، جیسے <strong>بائرن میں ہر ایک 300 پھلیاں</strong>۔ یہ نہ تعداد دکھاتی ہے اور نہ سب کی قیمت، کیونکہ یہ اپنی کمیونٹی میں ہر گھنٹے بدلتی رہتی ہیں۔ کسی بھی کاپی کی طرح، وہاں کوئی اسے نہیں لے سکتا۔ خریدنے کے لیے، کوئی آپ کی کمیونٹی میں شامل ہونے کی درخواست کرتا ہے۔</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>پیشکش یا ضرورت پوسٹ کرنا</strong><span>کوئی ایسی چیز لگائیں جو آپ دوسروں کو دیں گے یا ان کے لیے کریں گے، یا جس کی آپ کو تلاش ہے۔</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>سودا، قدم بہ قدم</strong><span>پیشکش اور ضرورت کے لیے پوچھنے سے لے کر ادائیگی وصول کرنے اور ریویو چھوڑنے تک۔</span></a></li>
+            <li><a href="my-deals.html"><strong>آپ کے معاہدے</strong><span>آپ کے ہر جاری سودے، پوسٹ اور ماضی کی تجارت کے لیے ایک جگہ۔</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>جب سودے میں مسئلہ ہو</strong><span>سودا منسوخ کرنا، اور جب آپ متفق نہ ہو سکیں تو کیا ہوتا ہے۔</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>مارکیٹ کا جائزہ</strong><span>تلاش، فلٹرز اور فاصلے کے ذریعے پیشکشیں اور ضروریات تلاش کریں۔</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

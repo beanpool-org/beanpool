@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/zh-Hant by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>定期交易 — BeanPool members' guide</title>
+    <meta name="description" content="按週或按月為某樣東西付款。每週或每月的款項在該期開始時支付，不暫扣任何款項，雙方都可以停止。">
+    <link rel="canonical" href="https://beanpool.org/guide/zh-Hant/standing-deals">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="定期交易 — BeanPool members' guide">
+    <meta property="og:description" content="按週或按月為某樣東西付款。每週或每月的款項在該期開始時支付，不暫扣任何款項，雙方都可以停止。">
+    <meta property="og:url" content="https://beanpool.org/guide/zh-Hant/standing-deals">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="zh_TW">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">市集</a></p>
+        <h1>定期交易</h1>
+        <p class="lede">按週或按月為某樣東西付款。每週或每月的款項在該期開始時支付，不暫扣任何款項，雙方都可以停止。</p>
+        <h2>什麼是定期交易</h2>
+        <p>定期交易是一份每週或每月重複付款的約定：例如停放車輛、每週順風車、定期打掃。你只需約定一次。之後在每週或每月開始時，相同的金額會從付款的人轉給提供的人，直到你們其中一方停止它，或你選擇的週數或月數用完為止。</p>
+        <p>當你接受一則以<strong>每週</strong>或<strong>每月</strong>計價的貼文時，定期交易就會開始。卡片上會顯示<strong>週</strong>或<strong>月</strong>。其他所有貼文都會成立「交易步驟詳解」中所述的一次性交易：按小時或按天計價、固定總額、免費貼文，以及你出借的物品。</p>
+        <p>本頁使用兩種稱呼。<strong>付款方</strong>是付錢的人：接受「提供」的人，或發布「需求」的人。<strong>提供方</strong>是收款的人。</p>
+        <h2>沒有任何豆子受到保管</h2>
+        <p>一次性交易會將付款方的豆子受託保管，直到工作完成。定期交易則不保管任何東西。每一週或每一個月都<strong>在開始時支付</strong>，就像預付的租金，因此提供方會在工作之前就拿到豆子。</p>
+        <ul>
+            <li>定期交易上沒有<strong>撥付豆子</strong>、沒有<strong>取消代管</strong>，也沒有<strong>暫扣</strong>。沒有任何受到保管的豆子需要撥付，所以沒有人需要每個月點擊一次。</li>
+            <li>與任何交易一樣，1.5% 的市集手續費會從提供方收到的款項中扣除，並撥入你社群的公共板塊。</li>
+            <li>付款即為最終確定。如果你支付了一個月卻什麼都沒得到，你最多損失那一個月，因為你點擊一下就能停止其餘的付款。應用程式無法收回已支付的月份，而且由於沒有保管任何東西，也沒有任何事需要管理員來處理。參見「交易出現問題時」。</li>
+        </ul>
+        <h2>接受「提供」</h2>
+        <ul>
+            <li>開啟該「提供」並點擊<strong>接受提供</strong>。一個名為<strong>接下這個嗎？</strong>的畫面會開啟，取代原本輸入時數的地方。畫面上會寫明標題、金額以及提供者，例如<strong>車輛停放 · 每月 50 個豆子 · 來自Rob</strong>。</li>
+            <li>在<strong>多久？</strong>下方選擇<strong>直到我們其中一方停止</strong>，或<strong>為期 6個月</strong>（或週）。<strong>−</strong> 和 <strong>+</strong> 可更改數字，範圍為 1 到 52。</li>
+            <li>在<strong>開始：</strong>下方選擇<strong>今天</strong>，或<strong>最多提前 30 天</strong>，並使用 <strong>−</strong> 和 <strong>+</strong> 選擇日期。</li>
+            <li>請閱讀下方的說明文字。它們會說明現在會發生什麼，例如<strong>現在先支付 50 顆豆子給 Rob 作為第一個月（11月9日 – 12月9日）的費用，之後每個月初會自動支付 50 顆，直到你們其中一方停止為止。</strong>如果你選擇較晚的開始日期，第一期仍會在你點擊「同意」時支付，並涵蓋從你的開始日起算的那一期。</li>
+            <li>最後幾行與豆子不足有關：<strong>如果到期時你的豆子不足，我們會提前幾天通知你。</strong>以及<strong>某個月手頭較緊嗎？你可以請求 Rob 調降該月金額。</strong>（在每週交易中則為<strong>提前一天</strong>與<strong>某一週手頭較緊嗎？</strong>）參見下方的「手頭緊的一週：某一期少付一點」。</li>
+            <li>點擊<strong>同意並支付 50 顆豆子</strong>。或點擊<strong>取消</strong>，則不會發生任何事。</li>
+        </ul>
+        <p>當你點擊「同意」時，你的手機（或瀏覽器）會用你的金鑰簽署一份約定。其中寫明金額、按週或按月、期數、收款人以及開始日期。你社群的伺服器只能完全按照該約定付款：絕不多付、絕不更頻繁、絕不超過期數，也絕不付給其他任何人。</p>
+        <p>如果你沒有足夠的可用額度支付第一期，<strong>同意</strong>會呈現灰色，畫面會說明原因，例如<strong>你需要 50 顆豆子的可用額度；你目前有 30</strong>。你的可用額度是你的餘額加上你可使用的信用額度。參見「信用額度」。</p>
+        <h2>協助滿足「需求」</h2>
+        <ul>
+            <li>在以每週或每月計價的「需求」上，與任何「需求」一樣點擊<strong>我可以做</strong>。系統不會問你要幾週或幾個月。你提出協助，由發布者選擇持續多久。</li>
+            <li>發布「需求」的人會看到你的請求，並點擊<strong>核准並預存</strong>（在網頁版應用程式中為<strong>核准並存入託管</strong>，雖然定期交易不會保管任何東西）。對方那邊會開啟同樣的<strong>接下這個嗎？</strong>畫面，對方再點擊<strong>同意並支付</strong>。</li>
+            <li>發布「需求」的人是付款方。對方會立即支付你第一期，之後每一期都在其開始時支付。</li>
+        </ul>
+        <h2>雙方各自看到什麼</h2>
+        <p>貼文上會顯示這筆交易，所以你永遠不必去找它，手機應用程式和網頁版應用程式都一樣。「你的交易」會將它標記為<strong>🔁 定期</strong>，並顯示與貼文相同的說明。</p>
+        <ul>
+            <li><strong>付款方會看到：</strong> <strong>🔁 自 11月9日 起的定期交易 · 每月 50 個豆子</strong>，接著是<strong>本月的 50 顆已於 11月9日 付給 Rob · 下一次 50 顆將於 12月9日 支付</strong>。如果你選擇了期數，還會顯示<strong>第3個月，共6個月</strong>。</li>
+            <li><strong>提供方會看到：</strong> <strong>Marty 的定期交易 · 每月 50 顆豆子 · 本月已於 11月9日 付款 · 下次於 12月9日</strong>。</li>
+            <li>雙方都有<strong>停止…</strong>和<strong>訊息</strong>。在貼文上的說明下方，還有一個不起眼的連結，用來調降某一期的金額：付款方為<strong>申請下個月少付一點…</strong>，提供方為<strong>調降下個月金額…</strong>。參見下方的「手頭緊的一週：某一期少付一點」。沒有「撥付」、沒有「取消」，也沒有「暫扣」。</li>
+        </ul>
+        <p>運作順利的定期交易絕不會增加<strong>你的交易</strong>上的紅色數字，也不會增加鈴鐺上的計數：它並沒有在等待任何人。</p>
+        <p>每次支付一期時：</p>
+        <ul>
+            <li><strong>付款方</strong>會收到一筆帳本紀錄，例如<strong>定期交易 · 車輛停放 · 第3個月</strong>，以及交易聊天中的一行訊息。不會有提醒：這是你自己設定的定期付款。</li>
+            <li><strong>提供方</strong>會和任何付款一樣收到提醒，以及相同的帳本紀錄與聊天訊息：<strong>來自 Marty 的「車輛停放」款項 50 顆豆子已入帳 · 第 3 個月</strong>。</li>
+        </ul>
+        <h2>日期</h2>
+        <p>每週正好是 7 天。每月會沿用你開始的那一天，時間大約在一天中的同一時刻；沒有那一天的月份則使用該月的最後一天。一筆在 1月31日 開始的交易，會在 2月28日（閏年為 29 日）再次付款，然後是 3月31日，再來是 4月30日。日期絕不會漂移：每個日期都從開始日起算，而不是從前一個日期起算。</p>
+        <h2>停止定期交易</h2>
+        <p>你們任何一方都可以隨時停止定期交易。點擊<strong>停止…</strong>，應用程式會先詢問。</p>
+        <ul>
+            <li><strong>付款方</strong>會看到<strong>本月後停止？</strong>以及<strong>你已支付本月款項；Rob 會保留該筆款項；之後不會再付款。</strong></li>
+            <li><strong>提供方</strong>會看到<strong>本月後停止？</strong>以及<strong>12月9日 之後不會再有款項付給你。</strong></li>
+            <li>點擊<strong>停止它</strong>確定停止，或點擊<strong>保留</strong>讓它繼續運作。在網頁版應用程式中，按鈕為<strong>確定</strong>和<strong>取消</strong>。（在每週交易中會顯示<strong>週</strong>。）</li>
+        </ul>
+        <p>已支付的那一期仍然有效，交易在該期結束時結束。卡片會顯示<strong>將於 12月9日 停止 · 本月已付款</strong>，並通知對方。不是「可重複」的貼文，會在交易結束時重新回到市集。暫停貼文不會停止它的定期交易。</p>
+        <h2>下一期無法支付時</h2>
+        <p>每一期在開始時到期。如果付款方沒有足夠的可用額度支付，該交易就處於<strong>短缺</strong>狀態，而且不會讓任何人摸不著頭緒。</p>
+        <p><strong>警告。</strong>在到期前幾天（每月交易為 3 天，每週交易為 1 天），如果付款方的可用額度不足以支付，付款方會收到一則提醒說明此事：<strong>車輛停放：將於 12月9日 支付 50 顆豆子給 Rob，你目前還差 30 顆。請在該日期前賺取或接收豆子，或停止此定期交易。</strong>此時提供方不會收到任何通知。只有付款方本人才會得知自己的餘額或短缺多少。</p>
+        <p><strong>寬限期。</strong>如果某一期已到期但未支付，該交易會獲得<strong>半個週期</strong>的寬限期：每月交易約 15 天，每週交易為 3½ 天。應用程式會寫明最後一天。在寬限期內：</p>
+        <ul>
+            <li>伺服器每小時會再嘗試一次。</li>
+            <li><strong>豆子一到付款方手上</strong>，無論以何種方式（某項物品的付款、贈送、退款），整期款項就會立即付給提供方。絕不會分批支付，日期也保持不變。</li>
+            <li>如果付款方的可用額度在沒有豆子進帳的情況下增加了，例如信用額度提高，下一次每小時的嘗試就會付款，因此最多可能需要一小時。</li>
+            <li><strong>你們任何一方現在都可以停止它</strong>（見下文）。</li>
+            <li>如果沒有任何豆子進帳，也沒有人停止，交易會在寬限期結束時結束。</li>
+        </ul>
+        <p><strong>範例：每月。</strong> Marty 每月支付 Rob 50 顆豆子作為車輛停放的費用。第二個月在 12月9日 到期，而 Marty 短缺 30 顆豆子。</p>
+        <ul>
+            <li>12月6日：Marty 收到警告，得知自己將短缺 30 顆。Rob 不會收到任何通知。</li>
+            <li>12月9日：無法支付 50 顆。雙方都會收到通知。Marty 的卡片顯示<strong>⚠️ 本月的 50 顆豆子無法支付 · 需於 12月24日 前備足 50 顆，否則將自動結束</strong>。Rob 的卡片顯示<strong>本月尚未付款 · 我們會持續嘗試扣款直到 12月24日</strong>，而且 Rob 現在就可以停止它。</li>
+            <li>約 12月16日，寬限期過半：雙方都會收到提醒，例如<strong>車輛停放：50 顆豆子已逾期 7 天。請在 12月24日 前賺取或接收豆子，否則將結束。</strong></li>
+            <li>12月17日：有人為一項工作付給 Marty 足夠的豆子來支付這一期。50 顆會立即付給 Rob，雙方都會收到通知：<strong>車輛停放：本月的 50 顆豆子已付給 Rob。</strong>下一次的 50 顆仍於 1月9日 到期。</li>
+            <li>如果沒有任何豆子進帳：在 12月23日，雙方都會收到通知，除非 50 顆豆子付給 Rob，否則交易將於明天結束。12月24日 交易結束。Marty 會收到<strong>「車輛停放」已結束：本月的豆子無法支付。不會再扣款。如有需要請與 Rob 溝通。</strong>Rob 會收到<strong>Marty 的「車輛停放」已結束：本月的豆子無法支付。自 12月9日 起的天數在應用程式中不產生任何欠款。</strong></li>
+        </ul>
+        <p><strong>範例：每週。</strong> Ana 每週支付 Sam 20 顆豆子作為每週順風車的費用，每週一到期。寬限期為 3½ 天，因此週一未支付的那一週，大約可以等到週四。每週交易沒有寬限期過半的提醒，因為那則提醒只會比「明天結束」的那則通知早 18 小時。其餘都相同：前一天的警告、週一雙方都會收到通知、豆子一進帳就立即支付，以及在週三通知雙方，除非 20 顆進帳，否則交易將結束。</p>
+        <h2>短缺期間：立即停止</h2>
+        <p>在短缺的交易上，雙方卡片上的按鈕都會變成<strong>立即停止</strong>，付款方和提供方都一樣。</p>
+        <ul>
+            <li><strong>付款方</strong>會看到<strong>現在就停止？</strong>以及<strong>現在立即結束。本月的 50 顆豆子未支付且不會再支付；自 12月9日 起的天數在應用程式中不產生任何欠款。如有需要請與 Rob 溝通。</strong></li>
+            <li><strong>提供方</strong>會看到<strong>現在就停止？</strong>以及<strong>現在立即結束。本月的 50 顆豆子不會入帳；自 12月9日 起的天數在應用程式中不產生任何欠款。</strong></li>
+            <li><strong>停止它</strong>會立即結束交易。該期不會支付任何款項，無論現在或以後，帳本上也不會有任何相關紀錄。對方會收到類似這樣的通知：<strong>Marty 停止了「車輛停放」。本月的 50 顆豆子未支付；自 12月9日 起的天數在應用程式中不產生任何欠款。</strong></li>
+            <li><strong>保留</strong>會讓它繼續運作。</li>
+            <li>在網頁版應用程式中，按鈕為<strong>確定</strong>和<strong>取消</strong>。</li>
+        </ul>
+        <p><strong>「在應用程式中不產生任何欠款」</strong>的意思是 BeanPool 不會為未支付的天數記帳。如果 Rob 在那個月中停放了兩週的車，而你們兩人認為有所欠款，請由你們自行協商解決。應用程式不會計算這筆欠款，其中也沒有任何功能可以追討它。</p>
+        <h2>在哪裡看到</h2>
+        <p>短缺的交易是付款方要處理的步驟，因此在短缺期間：</p>
+        <ul>
+            <li>在鈴鐺（<strong>通知</strong>）頂端的<strong>需要你處理</strong>下方，以及首頁的<strong>需要你處理</strong>卡片上，付款方會有一行：<strong>車輛停放：50 顆豆子已逾期 3 天 · 等候至 12月24日</strong>。它呈琥珀色，並計入數字。在到期當天，它會顯示<strong>今天到期</strong>。</li>
+            <li>提供方也會有一行：<strong>Marty 用於「車輛停放」的 50 顆豆子：已逾期 3 天 · 我們會持續嘗試至 12月24日 · 你現在可以停止它</strong>。它會列出，但不計入數字，因為這不是提供方要處理的步驟。</li>
+            <li>這一行每天都會更新其中的天數。<strong>✕</strong> 和<strong>全部清除</strong>都無法移除它。當該期付清、交易被停止或結束時，它會自行消失。點擊它即可開啟該交易。</li>
+            <li>上述每則提醒也會以通知的形式保留在鈴鐺中的<strong>需要你處理</strong>下方。你可以清除這些通知，它們也會在 7 天後自行消失。在你的鎖定畫面上，提醒只會顯示<strong>你的一筆交易有新動態。</strong>具體內容在鈴鐺裡。參見「通知設定」。</li>
+        </ul>
+        <h2>手頭緊的一週：某一期少付一點</h2>
+        <p>定期交易中的某一週或某一個月，可以低於其價格，最低可到 0 顆豆子。提供方可以獨自調降。付款方可以提出請求，由提供方同意或拒絕。每次都只針對一期：即下一個到期的那一期，或在交易短缺期間，無法支付的那一期。絕不能是已經支付的那一期，也不能是正在停止或已到最後一期的交易。之後的那一期會自動恢復為全價。</p>
+        <p>調降後的那一期在應用程式中<strong>視為已全額付清</strong>。日期不會變動，交易繼續進行，而且在應用程式中不會再有該期的欠款。你們兩人對該期另外約定的任何事，都由你們自行處理：BeanPool 不會留下任何紀錄。</p>
+        <p><strong>提供方調降。</strong></p>
+        <ul>
+            <li>在貼文上點擊<strong>調降下個月金額…</strong>（交易短缺期間為<strong>調降本月金額…</strong>；每週交易則為<strong>週</strong>）。</li>
+            <li>一個名為<strong>要調降下個月金額嗎？</strong>的頁面會提供目前金額的一半，例如<strong>25 顆豆子（一半）</strong>，接著是<strong>0 顆豆子</strong>和<strong>其他金額</strong>。頁面上寫著<strong>Marty 在自 12月9日 起的該月改付此金額（而非 50 顆豆子），且該月在這裡視為已全額付清。你可以再次調降，但不能調回更高。再下一個月會恢復為 50 顆豆子。</strong></li>
+            <li>點擊<strong>降至 25 豆子</strong>，或點擊<strong>取消</strong>。調降會立即生效。</li>
+            <li>付款方會收到一則提醒、鈴鐺中的一則通知，以及交易聊天中的一行訊息：<strong>Rob 已將「車輛停放」自 12月9日 起的該月調降為 25 顆豆子。這在這裡視為已全額付清。</strong></li>
+        </ul>
+        <p><strong>付款方提出請求。</strong></p>
+        <ul>
+            <li>在貼文上點擊<strong>申請下個月少付一點…</strong>（交易短缺期間為<strong>…本月…</strong>）。</li>
+            <li>一個名為<strong>確定要申請少付一點嗎？</strong>的頁面會寫著<strong>車輛停放 · 自 12月9日 起的該月 · 50 顆豆子</strong>，並提供相同的選項。頁面上寫著<strong>Rob 必須同意。在此之前不會有任何變更：如果你有足夠的豆子，全額 50 顆豆子會於 12月9日 支付。</strong>（交易短缺期間：<strong>…我們會持續嘗試扣取全額 50 顆豆子直到 12月24日。</strong>）以及：<strong>如果 Rob 同意，該月在這裡即視為已全額付清。你們兩人另外約定的任何事都由你們自行處理；BeanPool 不會留下任何紀錄。</strong></li>
+            <li>點擊<strong>詢問 Rob</strong>，或點擊<strong>取消</strong>。接著你的卡片會顯示<strong>你已請求在自 12月9日 起的該月支付 25 顆豆子 · 等待 Rob 回覆</strong>，並附有<strong>撤回</strong>。</li>
+            <li>一次只能有一則請求在等待，而針對同一期你最多可以提出 3 次請求。第三次之後，該連結會消失，直到下一期為止。</li>
+        </ul>
+        <p><strong>提供方回覆。</strong>提供方會收到一則提醒，以及<strong>需要你處理</strong>下方的一行（琥珀色並計入數字），因為這是提供方要處理的步驟：<strong>Marty 請求在「車輛停放」自 12月9日 起的該月支付 25 顆豆子，而非 50 顆。</strong>提供方的卡片會顯示<strong>⚠️ Marty 請求在自 12月9日 起的該月支付 25 顆豆子</strong>，並附有<strong>回覆</strong>。頁面上寫著<strong>改付 25 顆豆子，而非 50</strong>以及<strong>如果你同意，該月在這裡即視為已全額付清：在應用程式中不會再有該月的欠款。再下一個月會恢復為 50 顆豆子。</strong></p>
+        <ul>
+            <li><strong>同意，25 顆豆子</strong>：付款方會收到一則提醒、一則通知和一行聊天訊息：<strong>Rob 已同意：「車輛停放」自 12月9日 起的該月改為 25 顆豆子，而非 50 顆。這在這裡視為已全額付清。</strong></li>
+            <li><strong>不同意，維持 50</strong>：付款方會收到一則提醒和一則通知：<strong>Rob 不同意：「車輛停放」自 12月9日 起的該月維持為 50 顆豆子。</strong>聊天中不會有任何訊息。</li>
+            <li>當有請求在等待時，提供方要回覆該請求，而不是獨自調降。回覆之後，提供方可以再次調降該期。</li>
+            <li>不回應不等於同意。該期到期時，會一如往常嘗試支付全價。如果支付成功，該請求即關閉。如果無法支付，該請求會在整個寬限期內保持開啟，提供方仍可同意。未獲回覆而關閉的請求，會在鈴鐺中為付款方留下一則通知，不會有提醒：<strong>你針對自 12月9日 起該月的少付請求未能在時限內獲得回覆。</strong>停止交易會不發一語地關閉尚未回覆的請求。</li>
+        </ul>
+        <p><strong>調降後的那一期會怎樣。</strong></p>
+        <ul>
+            <li>它和其他任何一期一樣在開始時支付，金額為調降後的金額，到期前幾天的警告也會使用調降後的金額。1.5% 的手續費會從該金額中扣除。帳本紀錄會顯示<strong>定期交易 · 車輛停放 · 第2個月 · 依約定支付 50 顆中的 25 顆豆子</strong>，「你的交易」中<strong>歷史紀錄</strong>裡的該筆交易也是如此。</li>
+            <li>金額為 0 時，不會有任何豆子轉移：沒有帳本紀錄，也沒有手續費。<strong>歷史紀錄</strong>會顯示<strong>定期交易 · 車輛停放 · 第2個月 · 依約定支付 50 顆中的 0 顆豆子</strong>。</li>
+            <li>卡片上也會顯示。到期之前，付款方會看到<strong>…· 依約定下個月為 25 顆豆子，將於 12月9日 支付</strong>。付款之後：<strong>本月的 25 顆已於 12月9日 付給 Rob（依約定金額，而非 50 顆）· 下一次 50 顆將於 1月9日 支付</strong>，而提供方會看到<strong>Marty 的定期交易 · 每月 50 顆豆子 · 本月已於 12月9日 付款：依約定為 25 顆 · 下次 50 顆於 1月9日</strong>。金額為 0 時：<strong>依約定本月為 0 顆豆子 · 下一次 50 顆將於 1月9日 支付</strong>。</li>
+            <li><strong>在寬限期內</strong>，如果付款方的可用額度足以支付，調降或同意會立即支付調降後的金額；金額為 0 時，該期即直接視為已支付。如果可用額度不足，交易會以調降後的金額維持短缺狀態，最後一天不變。從那時起，提醒、<strong>需要你處理</strong>中的那一行以及必須進帳的金額，都會使用調降後的金額。在請求仍等待回覆期間進帳給付款方的豆子，會一如往常立即支付全價。</li>
+            <li>調降後的那一期可以再次調降，但絕不能調回更高。</li>
+            <li>當有請求在等待時，它的那一行也會出現在<strong>你的交易</strong>中該筆交易的卡片上。點擊卡片即可開啟貼文，<strong>回覆</strong>和<strong>撤回</strong>都在那裡。</li>
+        </ul>
+        <p>調降只會讓轉移的豆子變少，絕不會憑空產生豆子。這裡沒有任何功能可以購買或出售豆子。</p>
+        <h2>其他結束方式</h2>
+        <ul>
+            <li><strong>期數用完。</strong>最後一期付款時你會收到通知，交易會在該期結束的那一天結束：<strong>車輛停放：此定期交易的最後一個月已付款。將於 6月9日 結束。</strong></li>
+            <li><strong>發布者將貼文下架。</strong>已支付的那一期仍然有效，交易在該期結束時結束。如果是短缺的交易，則會立即結束。對方會收到通知。</li>
+            <li><strong>管理員移除貼文。</strong>交易立即結束，雙方都會收到通知。已支付的各期仍然有效。</li>
+            <li><strong>你們任何一方刪除帳號，或被移出社群。</strong>交易會立即結束。</li>
+            <li><strong>伺服器離線。</strong>如果伺服器只是短時間關閉，該期會在伺服器恢復後支付，日期保持不變。如果整整一週或一個月過去都沒有伺服器可以付款，該期就不會支付任何款項，交易也會結束。雙方都會收到通知：<strong>本社群的伺服器離線超過一整個週期，因此「車輛停放」的定期交易已結束且未支付費用。如果雙方都願意，請彼此溝通後重新建立。</strong></li>
+            <li><strong>無法繼續。</strong>如果某些情況不再允許它，交易就會結束，雙方都會收到通知：<strong>「車輛停放」的定期交易無法繼續，因此已結束。之後不會再付款。</strong></li>
+        </ul>
+        <h2>按週或按月訂價</h2>
+        <p>在你發布按週或按月的價格之前，請先算算付款方實際上能賺到多少豆子。粗略參考：一個人一小時的時間約為 40 顆豆子。</p>
+        <ul>
+            <li><strong>每週 200 顆豆子大約相當於 5 小時的工作</strong>，付款方必須每週把這些工作賣給其他成員，只要交易持續就得一直如此：一年 10,400 顆豆子。要在自己的銷售扣除 1.5% 手續費後剩下 200 顆，付款方需要賣出約 203 顆。</li>
+            <li><strong>信用額度只能支應幾週，而且只有一次。</strong>它不是收入：從信用額度花掉的豆子，在賺回來之前就沒了。只有已開啟的部分才算數，而當它無法支付第一週或第一個月時，<strong>同意</strong>會呈現灰色。他人給付款方的信用，會在付款方發布第一則「提供」時開啟。付款方透過交易賺得的信用，則隨其有效「提供」開啟：1 則有效「提供」會開啟其中的前 200 顆，也就是以每週 200 計算的一週。已確認成員的已知底線為 1,000 顆豆子（除非你的社群選擇了其他金額），相當於五週。最深的額度為 2,000 顆豆子（除非你的社群選擇了更多），相當於十週。參見「信用額度」。</li>
+            <li><strong>只付款給同一個人，累積的信用很少。</strong>與任何一個人的交易，最多只有 500 顆豆子計入信任。參見「500 豆夥伴限額」。</li>
+            <li><strong>提供方也必須把豆子花掉。</strong>以每週 200 計算，提供方會收到 197 顆（3 顆撥入公共板塊），一年有超過 10,000 顆豆子要在社群中花用。持有的豆子超過 200 顆時，超出的部分需支付每月流通費。參見「流通費」。</li>
+        </ul>
+        <p>因此，請在貼文上標示你能花用、付款方也確實能賺到的豆子數量，例如每週 50 或 100，其餘部分則由你們在 BeanPool 之外自行協商。請在說明中用你自己的話寫明這一點。調降某一期是為了偶爾不順的一週，而不是每一週：它能補救一週，但只有貼文上的價格才能讓交易一週接一週地運作下去。</p>
+        <p>BeanPool 只承載豆子。這裡沒有任何功能可以購買豆子、出售豆子，或將金錢換成豆子。</p>
+        <h2>值得知道</h2>
+        <ul>
+            <li><strong>休假模式。</strong>付款方在自己的定期交易仍在運作時，無法開啟休假模式。應用程式會顯示<strong>請先停止你為車輛停放設定的定期交易。</strong>提供方則可以在其定期交易運作期間休假。</li>
+            <li><strong>在地事業。</strong>定期交易不能付款給出資的在地事業的管理人。請改為將每項工作當作一筆交易來支付。</li>
+            <li><strong>評價。</strong>定期交易只會要求一次評價，在第一期時，而不是每個月一次。</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="a-deal-step-by-step.html"><strong>交易步驟詳解</strong><span>從發起詢問到完成付款，針對提供與需求的流程，以及留下評價。</span></a></li>
+            <li><a href="my-deals.html"><strong>你的交易</strong><span>集中管理你參與的每一筆交易、發布的每一則刊登以及過去的交易紀錄。</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>交易出現問題時</strong><span>取消交易，以及雙方無法達成共識時該如何處理。</span></a></li>
+            <li><a href="posting.html"><strong>發布提供或需求</strong><span>發布你願意為他人提供或去做的事，或者你正在尋找的東西。</span></a></li>
+            <li><a href="credit-line.html"><strong>信用額度</strong><span>你的餘額最多可以透支多少，以及額度如何增長。</span></a></li>
+            <li><a href="holiday-mode.html"><strong>休假模式</strong><span>在外出時，休假模式會隱藏你的「提供」並暫停接收新的請求。</span></a></li>
+            <li><a href="notifications.html"><strong>通知設定</strong><span>選擇哪些提醒會推送到你的手機或瀏覽器，以及活動何時向你發出提醒。</span></a></li>
+            <li><a href="bills.html"><strong>付款請求</strong><span>請某人為某件事向你支付豆子。付款請求不會自動支付，是否支付由對方決定。目前，付款請求可以隨邀請一起發出。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

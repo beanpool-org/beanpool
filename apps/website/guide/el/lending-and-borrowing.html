@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/el by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="el">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Δανείζω και δανείζομαι — BeanPool members' guide</title>
+    <meta name="description" content="Η Αποθήκη εργαλείων κρατά ό,τι έχετε και ίσως δανείσετε, και ποιος το έχει. Βάλτε κάτι στην Αγορά, δανείστε το εκτός BeanPool και δείτε τι είναι δανεισμένο.">
+    <link rel="canonical" href="https://beanpool.org/guide/el/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Δανείζω και δανείζομαι — BeanPool members' guide">
+    <meta property="og:description" content="Η Αποθήκη εργαλείων κρατά ό,τι έχετε και ίσως δανείσετε, και ποιος το έχει. Βάλτε κάτι στην Αγορά, δανείστε το εκτός BeanPool και δείτε τι είναι δανεισμένο.">
+    <meta property="og:url" content="https://beanpool.org/guide/el/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="el_GR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Αγορά</a></p>
+        <h1>Δανείζω και δανείζομαι</h1>
+        <p class="lede">Η Αποθήκη εργαλείων κρατά ό,τι έχετε και ίσως δανείσετε, και ποιος το έχει. Βάλτε κάτι στην Αγορά, δανείστε το εκτός BeanPool και δείτε τι είναι δανεισμένο.</p>
+        <h2>Άνοιγμα της Αποθήκης εργαλείων</h2>
+        <p>Ανοίξτε την καρτέλα <strong>Κοινά</strong>, πατήστε <strong>Εργαλεία</strong> και μετά <strong>Αποθήκη εργαλείων</strong>. Αν έχετε βάλει την Αποθήκη εργαλείων στην Αρχική σας, την ανοίγει και η κάρτα της.</p>
+        <p>Την πρώτη φορά, σας ρωτά πώς ξεκινάτε. Το <strong>Το κάνω ήδη</strong> σας πηγαίνει κατευθείαν μέσα. Το <strong>Τώρα ξεκινάω</strong> δείχνει μερικά παραδείγματα και παραπέμπει σε αυτή τη σελίδα.</p>
+        <h2>Τα αντικείμενά σας</h2>
+        <p>Πατήστε <strong>Προσθήκη αντικειμένου</strong>. Δώστε του ένα όνομα. Τα υπόλοιπα είναι στην επιλογή σας: μια φωτογραφία, μια κατηγορία, η κατάστασή του, πόσο αξίζει αν χαθεί ή χαλάσει, πώς το δανείζετε, ο μεγαλύτερος δανεισμός σε ημέρες και μια σημείωση που βλέπετε μόνο εσείς.</p>
+        <ul>
+            <li>Η φωτογραφία μένει στο τηλέφωνό σας (στην εφαρμογή ιστού, σε αυτό το πρόγραμμα περιήγησης). Πηγαίνει στην Αγορά μόνο με μια καταχώριση που αναρτάτε εσείς.</li>
+            <li>Το πεδίο <strong>Αν χαθεί ή χαλάσει</strong> γράφεται με δικά σας λόγια και χρήματα, όπως «120 €» ή «ίδιο με ίδιο». Ρυθμίζεται μεταξύ εσάς και του ατόμου που το δανείζεται. Το BeanPool δεν το κρατά ούτε το εισπράττει ποτέ.</li>
+            <li>Το πεδίο <strong>Η δική σου σημείωση</strong> είναι για εσάς: πού φυλάσσεται, ένας σειριακός αριθμός.</li>
+        </ul>
+        <p>Η λίστα δείχνει πρώτα τα νεότερα αντικείμενά σας, το καθένα με το πού βρίσκεται: <strong>Στο ράφι σας</strong>, <strong>Στο κατάστημά σας</strong>, <strong>Δανεισμένο</strong>, ή <strong>Με</strong> και το άτομο στο οποίο το δανείσατε. Τα <strong>Όλα</strong>, <strong>Στο κατάστημά σας</strong>, <strong>Δανεισμένο</strong> και <strong>Στο ράφι σας</strong> περιορίζουν τη λίστα.</p>
+        <p>Η Αποθήκη εργαλείων έχει χώρο για μερικές εκατοντάδες αντικείμενα. Μετρά τον χώρο που πιάνουν, όχι πόσα είναι, οπότε οι μεγάλες σημειώσεις και οι όροι πιάνουν περισσότερο. Κάτω από το <strong>Προσθήκη αντικειμένου</strong> λέει περίπου πόσα ακόμα χωρούν, με βάση τα αντικείμενα που έχετε. Όταν γεμίσει, το λέει και δεν κρατά τίποτα νέο μέχρι να διαγράψετε κάτι ή να συντομεύσετε μερικές σημειώσεις. Η διαγραφή ενός αντικειμένου επιστρέφει όλο τον χώρο που έπιανε. Ένας διακομιστής κοινότητας που δεν έχει ενημερωθεί ακόμα κρατά τον μισό χώρο, και όσο το αντίγραφο στον διακομιστή σας είναι ενεργό, η Αποθήκη εργαλείων μετρά τον χώρο με βάση αυτόν. Αν ενεργοποιήσετε το αντίγραφο με περισσότερα από όσα κρατά εκείνος ο διακομιστής, δεν αλλάζει τίποτα: σας λέει περίπου πόσα αντικείμενα να διαγράψετε πρώτα. Ή αφήστε το αντίγραφο απενεργοποιημένο, και τα αντικείμενά σας μένουν στο τηλέφωνό σας (στην εφαρμογή ιστού, σε αυτό το πρόγραμμα περιήγησης) με όλο τον χώρο τους.</p>
+        <h2>Δανεισμός μέσω του BeanPool</h2>
+        <p>Ανοίξτε ένα αντικείμενο και πατήστε <strong>Καταχώρηση στο κατάστημά σου</strong>. Στο τηλέφωνο, επιλέξτε πρώτα αντίτιμο: <strong>Δωρεάν</strong>, <strong>Φασόλια ανά ημέρα</strong>, <strong>Φασόλια ανά εβδομάδα</strong> ή <strong>Σταθερός αριθμός φασολιών</strong> (όπου τα Φασόλια είναι απενεργοποιημένα, είναι δωρεάν), και μετά πατήστε <strong>Συνέχεια για δημοσίευση</strong>. Το <strong>Βάλτε αυτό στο κατάστημά σας</strong> είναι επιλεγμένο εκεί, εκτός αν το κατάστημά σας είναι κλειστό προς το παρόν (δείτε «Κατάστημα»). Η φόρμα Προσφοράς ανοίγει με το όνομα, τη φωτογραφία του αντικειμένου και το πώς το δανείζετε. Ελέγξτε τη και πατήστε <strong>Δημοσίευση</strong>. Τίποτα δεν αναρτάται πριν από αυτό, και αν η κοινότητά σας ζητά πρώτα φωτογραφία προφίλ, η φόρμα το λέει.</p>
+        <p>Μετά ανοίξτε ξανά το αντικείμενο, πατήστε <strong>Σύνδεσέ το με την Προσφορά σου</strong> και επιλέξτε την Προσφορά που αναρτήσατε. Τώρα η Αποθήκη εργαλείων ξέρει ότι είναι στο κατάστημά σας.</p>
+        <p>Όπου ο οδηγός τιμών της κοινότητάς σας έχει κάτι παρόμοιο, το αντικείμενο λέει τι προτείνει ο οδηγός για μία ημέρα ή μία εβδομάδα. Και το δωρεάν είναι μια χαρά.</p>
+        <p>Όποιος θέλει να το δανειστεί το ζητά μέσω της Προσφοράς, όπως για κάθε Προσφορά, και το συμφωνείτε στη συμφωνία (δείτε «Μια συμφωνία βήμα προς βήμα»). Το αντίγραφο της Προσφοράς που βλέπει το άτομο αυτό γράφει <strong>Ζητήσατε να το δανειστείτε · τίποτα δεν δεσμεύεται μέχρι</strong> το όνομά σας <strong>να πει ναι</strong>, και η κάρτα της στην Αγορά γράφει ✋ <strong>ΖΗΤΗΘΗΚΕ</strong>. Όσο είναι δανεισμένο, το αντικείμενο γράφει <strong>Δανεισμένο</strong>, η Προσφορά σας δείχνει τον δανεισμό κάτω από το <strong>Συναλλαγές σε εξέλιξη</strong>, και όποιος άλλος την ανοίξει διαβάζει <strong>Το έχει αναλάβει κάποιος άλλος προς το παρόν.</strong> Όταν η συμφωνία ολοκληρωθεί, ολοκληρώνεται και η Προσφορά της, οπότε το αντικείμενο γράφει <strong>Η Προσφορά του έφυγε από την Αγορά</strong>. Πατήστε <strong>Καταχώρισέ το ξανά</strong> για να αναρτήσετε νέα, ή <strong>Αγνόηση</strong> για να το κρατήσετε στο ράφι σας.</p>
+        <p>Το <strong>Αφαίρεση από το κατάστημά σου</strong> θέτει σε παύση την Προσφορά του. Το <strong>Επιστροφή στο κατάστημά σου</strong> επαναφέρει την ίδια Προσφορά στην Αγορά.</p>
+        <p>Ένα αντικείμενο που αφαιρέσατε από το κατάστημά σας μπορεί να έχει ξανά την Προσφορά του στην Αγορά χωρίς την Αποθήκη εργαλείων: την επαναφέρατε μέσα από την ίδια την Αγορά, ή ανοίξατε ξανά ένα κατάστημα που την κρατούσε. Το αντικείμενο τότε γράφει <strong>Η Προσφορά του είναι ξανά ενεργή στην Αγορά</strong>: πατήστε <strong>Επιστροφή στο κατάστημά σου</strong> και η Αποθήκη εργαλείων το δείχνει κι αυτή στο κατάστημά σας. Αν κάποιος το δανειστεί στο μεταξύ, γράφει <strong>Δανεισμένο</strong> και βρίσκεται στα <strong>Δάνεια</strong>.</p>
+        <p>Αν το κατάστημά σας είναι κλειστό προς το παρόν, τίποτα δεν επιστρέφει σε αυτό μέχρι να το ανοίξετε ξανά: το <strong>Επιστροφή στο κατάστημά σου</strong> το λέει, και δεν αλλάζει τίποτα. Το <strong>Αφαίρεση από το κατάστημά σου</strong> δεν υπάρχει όσο είναι κλειστό. Ένα αντικείμενο που δανείζετε εκτός BeanPool ή διαγράφετε όσο είναι κλειστό κρατά την Προσφορά του εκτός Αγοράς όταν ανοίξετε ξανά, και το ίδιο ισχύει για ένα που αφαιρέσατε πριν το κλείσετε.</p>
+        <h2>Δανεισμός εκτός BeanPool</h2>
+        <p>Πατήστε <strong>Δανεισμένο σε κάποιον εκτός BeanPool</strong>. Γράψτε ποιος το έχει και πότε πρέπει να επιστρέψει: σε 3, 7, 14 ή 30 ημέρες, ή χωρίς ημερομηνία. Αν είναι στο κατάστημά σας, η Προσφορά του τίθεται σε παύση όσο λείπει.</p>
+        <p>Όταν γυρίσει, πατήστε <strong>Επέστρεψε</strong>. Αν ήταν στο κατάστημά σας, η Προσφορά του επιστρέφει στην Αγορά. Αν το κατάστημά σας είναι κλειστό προς το παρόν, το αντικείμενο γυρίζει εκτός καταστήματος: πατήστε <strong>Επιστροφή στο κατάστημά σου</strong> μόλις ανοίξετε ξανά.</p>
+        <p>Στο τηλέφωνο, η Αποθήκη εργαλείων σας θυμίζει πότε πρέπει να επιστρέψει κάτι που δανείσατε εκτός BeanPool. Μπορείτε να το απενεργοποιήσετε στις <strong>Ρυθμίσεις</strong> της Αποθήκης εργαλείων (το <strong>…</strong> στην κορυφή).</p>
+        <h2>Δάνεια</h2>
+        <p>Τα <strong>Δάνεια</strong> δείχνουν ό,τι δικό σας είναι δανεισμένο ή έχει ζητήσει κάποιος να δανειστεί, με τα εκπρόθεσμα πρώτα. Πατήστε ένα για να το ανοίξετε.</p>
+        <h2>Πού φυλάσσεται</h2>
+        <p>Η Αποθήκη εργαλείων φυλάσσεται στο τηλέφωνό σας (στην εφαρμογή ιστού, σε αυτό το πρόγραμμα περιήγησης), με ένα ιδιωτικό αντίγραφο στον διακομιστή της κοινότητάς σας που μπορείτε να διαβάσετε μόνο εσείς μέσα από την εφαρμογή. Όπως με ό,τι βρίσκεται σε εκείνο τον διακομιστή, θα μπορούσε να το διαβάσει και όποιος τον διαχειρίζεται. Μπορείτε να απενεργοποιήσετε το αντίγραφο στις <strong>Ρυθμίσεις</strong> της Αποθήκης εργαλείων, και το <strong>Αφαίρεση των δεδομένων μου</strong> εκεί αφαιρεί όλο το περιεχόμενό του.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Ανάρτηση προσφοράς ή ανάγκης</strong><span>Δημοσιεύστε κάτι που θα δώσετε ή θα κάνετε για άλλους, ή κάτι που αναζητάτε.</span></a></li>
+            <li><a href="your-shop.html"><strong>Κατάστημα</strong><span>Μια βιτρίνα στον δικό σας λογαριασμό, για τις Προσφορές που επιλέγετε, κάτω από ένα όνομα.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Μια συμφωνία βήμα προς βήμα</strong><span>Από το αίτημα μέχρι την πληρωμή, για Προσφορά και Ανάγκη, και υποβολή αξιολόγησης.</span></a></li>
+            <li><a href="my-deals.html"><strong>Συμφωνίες σας</strong><span>Ένα μέρος για κάθε συναλλαγή σας, κάθε ενεργή ανάρτηση και τις παλιές σας συμφωνίες.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Όταν μια συμφωνία στραβώσει</strong><span>Ακύρωση συμφωνίας και τι συμβαίνει όταν δεν μπορείτε να συμφωνήσετε.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

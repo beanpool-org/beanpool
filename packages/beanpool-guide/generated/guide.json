@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "version": 168,
-  "hash": "2dcaee0fa09a8dee22b427832bb3949d65559809294f81572825f1ef6efa1c0c",
+  "version": 169,
+  "hash": "ed350614225e9d7475641c8d0eed5b994e2407c4baae9fecc7ffec2098b2478f",
   "sections": [
     {
       "id": "about",
@@ -108,10 +108,11 @@
     {
       "id": "ledger",
       "title": "Ledger",
-      "summary": "Your balance, your credit line, gifts, trust badges, the limit per trading partner, and the circulation fee.",
+      "summary": "Your balance, your credit line, credit someone gave you, gifts, trust badges, the limit per trading partner, and the circulation fee.",
       "slugs": [
         "your-balance",
         "credit-line",
+        "credit-someone-gave-you",
         "credit-risk",
         "gifts",
         "trust-badges",
@@ -188,7 +189,7 @@
         },
         {
           "type": "p",
-          "text": "In a community with Beans, before you can post a Need, or ask for someone else's Offer, you must have posted at least one Offer of your own. Everyone brings something. Where there are no Beans, as on the global community, your first post can be a Need."
+          "text": "In a community with Beans, the Beans you hold are yours to spend: you can ask for someone's Offer with them, and post a Need they cover. A Need they don't cover waits until you have shared your first Offer. Everyone brings something. Where there are no Beans, as on the global community, your first post can be a Need."
         },
         {
           "type": "h2",
@@ -255,22 +256,22 @@
         },
         {
           "type": "p",
-          "text": "You can only use as much of your credit line as your live Offers open. With no live Offer, none of it is open."
+          "text": "How much of your credit line you can use depends on your Offers."
         },
         {
           "type": "ul",
           "items": [
-            "One live Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor) and the first 200 you earned.",
-            "What you earned by trading opens in steps: 2 Offers open 500 of it, 3 open 1,000, 4 open 1,500 and 5 open 2,000."
+            "Your first Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor), and it stays open: taking that Offer down later doesn't close it. See \"Credit someone gave you\".",
+            "What you earned by trading opens with your live Offers, in steps: 1 live Offer opens the first 200 of it, 2 open 500, 3 open 1,000, 4 open 1,500 and 5 open 2,000. With no live Offer, none of it is open."
           ]
         },
         {
           "type": "p",
-          "text": "If you take Offers down while you are below zero, you may owe more than your Offers now cover. Then you cannot spend more until you are back within your limit. You can still earn beans, and nothing is taken from you."
+          "text": "If you take Offers down while you are below zero, the credit you earned may cover less than you owe. Then you cannot spend more until you are back within your limit. You can still earn beans, and nothing is taken from you."
         },
         {
           "type": "p",
-          "text": "Some communities confirm who their members are. There, a confirmed member gets a credit line straight away: 1,000 beans, unless the community chose another amount. One live Offer unlocks all of it. The deepest line there can be up to 5,000. See \"Your credit line\"."
+          "text": "Some communities confirm who their members are. There, a confirmed member gets a credit line straight away: 1,000 beans, unless the community chose another amount. Their first Offer opens all of it, for good. The deepest line there can be up to 5,000. See \"Your credit line\"."
         },
         {
           "type": "h2",
@@ -693,6 +694,10 @@
             "**Admin an owner made a voucher:** 25, 50, 75 or 100 Beans, a budget of 100 to 2,000, up to 100 for one person.",
             "**Voucher on the names list:** the same as an admin."
           ]
+        },
+        {
+          "type": "p",
+          "text": "Credit someone gives a member (a vouch, part of a credit line, or the known floor) is theirs to use once they have shared one Offer, and it stays open after that; it waits again only if the moderators remove their only Offer, until they share another: see \"Credit someone gave you\"."
         }
       ]
     },
@@ -750,7 +755,7 @@
         },
         {
           "type": "p",
-          "text": "Two things set how far below zero you can go. Your trust from trading sets the most you could ever go. Your live Offers set how much of that you may use right now. With no live Offers, you cannot go below zero at all. Most people start by selling: post an Offer, and when someone takes it up, you earn beans and your first trust."
+          "text": "Two things set how far below zero you can go. Your credit line sets the most you could ever go: the trust you earned from trading, and any credit someone gave you. Your Offers set how much of that you may use right now: your first Offer opens credit someone gave you, for good, and your live Offers open what you earned. Until you share your first Offer, you cannot go below zero at all. Most people start by selling: post an Offer, and when someone takes it up, you earn beans and your first trust."
         },
         {
           "type": "h2",
@@ -884,6 +889,23 @@
         "communities"
       ],
       "blocks": [
+        {
+          "type": "h2",
+          "text": "Credit someone gave you"
+        },
+        {
+          "type": "p",
+          "text": "On the phone you get these with an up-to-date app; in a web browser, when your community's server is updated."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**Your first Offer opens it.** Credit a voucher, another member or your community gave you is yours to use once you share one Offer, any Offer, and small is fine. After that it stays open. See \"Credit someone gave you\".",
+            "**A card on Home** names who gave it, with ideas for a first Offer that open the form with words already in it.",
+            "**The Beans you hold are always yours.** You can take up an Offer with them, and post a Need they cover, before your first Offer.",
+            "**The giver hears.** When you share your first Offer, the people who gave you credit get a short note with its title, never your Beans."
+          ]
+        },
         {
           "type": "h2",
           "text": "A short week, and bills"
@@ -1290,17 +1312,18 @@
           "type": "ul",
           "items": [
             "**Needs you:** only while something is waiting for you: a deal waiting on you (someone asked for your listing, or your Beans are held in trust and waiting for you to release them), unread messages from people, new lines in your groups, a vote you have not cast yet (amber when it closes within two days), an invitation to join a group (tap it to see the invitation and join; in the web app it opens the group, with **Accept invitation**), and, for owners, admins and moderators, the admin work waiting for them, such as reports to review. On the phone and in the web app these are the same things the small icons at the top of the screen show (the web app has no icon for admin work: it is in this card only). This card stays first and cannot be moved or hidden.",
+            "**Credit someone gave you:** while credit someone gave you waits for your first Offer, a card names who gave it, such as \"Marty gave you 100 Beans of credit\", with ideas that open the Offer form with words already in it. It sits near the top of Home, and it is not one you arrange. Put away, it leaves one line in its place. Not on the global community. See \"Credit someone gave you\".",
             "**Your way back in:** if you joined with 12 words and have no connected sign-in, this card reminds you to keep them safe or add a sign-in. Tap **✕** to put it away. On the phone it comes back once when you first have Beans, once 30 days after you joined, then every 90 days while you have something to lose here (see \"Getting your account back\"), and lives in **Settings**, under **Account Protection**, between times. In the web app it says **If this browser forgets your account, this is how you get back in.**, comes back on the same days (only Beans or an open deal count for the 90 days there), and lives at the top of Settings between times. A **✕** in either app puts it away in both. Once BeanPool's key vault is live, it will not show where the vault holds a copy of your key.",
             "**Find your community:** on the global community only. It shows the communities nearest you and lets you ask to join them (see \"Finding a community near you\"). On the phone it has **Communities near you**, **Start a community** and **Tell me when one starts here**. In the web app, each community is a link to its own page. If it does not know where you are, tap **or type your town** and pick your town instead of sharing your location, on the phone and in the web app. The web app's card also has **Share my area**. Once you have picked a town, the web app's card says \"Near\" and the town, with **change**. If the web app's card already has a place, **Not here? Type your town** does the same. For your first 30 days on the global community it stays at the top, and it cannot be removed or moved. After your first 30 days it stays while a request to join is waiting for an answer or you have a watch for a community near you. When a community no longer holds your request, the card says so; tap **Got it** and the card can be moved or removed again.",
-            "**First steps:** a short checklist. On a local community: post your first Offer, add a profile photo, pick a few things you like, and, once you have posted an Offer, where invites are on, invite someone. Where only the admins invite, the phone shows that last line only to owners and admins. The web app shows it to every member, and a line not done keeps the card. On the phone the card goes when every line is done. In the web app it also stays for your first 14 days.",
+            "**First steps:** a short checklist. On a local community: post your first Offer, add a profile photo, pick a few things you like, and, once you have posted an Offer, where invites are on, invite someone. Where only the admins invite, the phone shows that last line only to owners and admins. The web app shows it to every member, and a line not done keeps the card. On the phone the card goes when every line is done. In the web app it also stays for your first 14 days. While Home has the card for credit someone gave you, First steps leaves out its first Offer line: that card asks instead.",
             "**Your first week on the global community:** a seven-step checklist: choose a name, say roughly where you are, add a picture, look at an example Ledger, post something free or for swap, say hello to someone near you, and tell me when a community starts here or say you'd help start one. Steps are ticked as you do them. It can also say the limits on a new account, such as how many posts and new chats you can make a day at first. The card ends after 14 days or when all steps are done.",
             "**Tips:** one short tip at a time about how BeanPool works, for members. Tap **Next** for the next one, or **Read more** to open the page of this guide it comes from. A new tip also shows on your first visit of a new day. The card goes by itself once you have seen every tip, or at once when you tap **Don't show tips again**. Adding it again with **Add a card** starts the tips again from the first one.",
-            "**What are you into?:** lets you star categories you like. Members only. It shows when you have no categories starred yet, or when you tap **Tune** on the Market card, and it stays on screen while you pick.",
+            "**What are you into?:** lets you star what you like. Members only. It shows when you have nothing starred yet, or when you tap **Tune** on the Market card, and it stays on screen while you pick.",
             "**Your deals:** shows up to 3 open deals: title, with whom, whether it is waiting on you or waiting on them, and when; tapping a deal opens it in the Market. **All deals ›** opens your deals in the Market. Not on the global community: there, **Your deals** in the Market shows example deals from a local community instead.",
             "**Your enterprise:** shows the enterprise's name and whether it is ongoing or a project, its balance and keepers, this month's trades and figures in and out, the latest line on its book, and requests waiting to be approved. It is called **Your project** when the one you keep is a project. Tap a request to open **Manage**, where you approve it. Not on the global community: there, **Commons** shows an example enterprise from a local community instead.",
             "**Coming up:** upcoming events near you, with your RSVP.",
             "**Learn something local:** up to three pages of Local knowledge from Learn: the newest, marked **New**, if it came in the last 14 days, then pages your community picks for the day, the same for every member all day. Tap a page to open it, or **See all** to open Learn. It shows only where your community has Learn turned on and has a page in it. Not on the global community.",
-            "**New in the Market:** the newest listings, with starred categories first. On the global community it is called **Near you**, and the nearest listings come first. If you typed your town in **Find your community**, the phone counts from that town. On wide cards (480 px and over in the web app), listings stand in a 2 × 2 grid of tiles with their photo, Offer or Need badge, title, price and distance. Tap **Tune** to pick your interests, or **See all** to open the Market. While there are only a few listings, it may show a couple of example listings, marked as examples, if your community has them turned on.",
+            "**New in the Market:** the newest listings, with what you starred first. On the global community it is called **Near you**, and the nearest listings come first. If you typed your town in **Find your community**, the phone counts from that town. On wide cards (480 px and over in the web app), listings stand in a 2 × 2 grid of tiles with their photo, Offer or Need badge, title, price and distance. Tap **Tune** to pick your interests, or **See all** to open the Market. While there are only a few listings, it may show a couple of example listings, marked as examples, if your community has them turned on.",
             "**Decide:** open Decisions and open polls. On the phone, Decisions open **Decide** in **Commons** and polls open **Polls** in the Market. In the web app, the card shows open counts at the top right, then up to 3 open Decisions (title, when it closes, and whether you voted or **Not yet**), the question and closing day of the first open poll, and **Decide ›** to open Commons. You choose what it shows: tap **…** then **Settings…** (or choose when you add it). **Summary** is the usual choice: the Decisions closing soonest (up to 3) and the first open poll. **All open** shows up to 5 open Decisions and the first open poll. **My votes** shows only the open Decisions you have voted in or proposed (up to 5), each saying whether you voted or **Not yet**, and no polls, and no open counts at the top right (they would count only your Decisions); when none are yours the card doesn't show, and **Arrange** says \"Nothing to show now\". The phone and the web app offer the same three choices. Not on the global community: polls there are in the Market's **Polls**, and **Commons** shows an example Decision from a local community.",
             "**A saved search:** listings that match words you choose. You can have up to five. Its first line is your words and the distance, such as \"eggs · within 5 km\". Then come up to four listings (in rows or wide tiles, like the Market card), each opening the listing; **See more** opens the Market with your words already in its search. It finds what the Market's search finds, so \"eggs\" also finds listings with words that mean much the same. When nothing matches it says so, such as \"No eggs within 5 km right now\". A search you have just added or changed without a connection says \"Shows when your community answers\" until your community's server answers. To change the words, tap **…** then **Settings…**: the card stays where it is.",
             "**Your groups:** your groups, enterprises and events, with unread message counts or quiet. In the web app, each also shows the latest message, with who sent it and how long ago (locked messages show 🔒 Message). Tap opens the chat.",
@@ -1396,13 +1419,13 @@
         },
         {
           "type": "p",
-          "text": "Tap categories you like (Food, Tools, Services, Garden and others) to star them:"
+          "text": "Tap what you like (Food, Tools, Services, Garden and others) to star it. In the web app there are also five themes: Music, Sport, Fun & Games, Clothing and Culture. A theme finds listings by their tags, wherever they are filed: a star on Music finds guitar lessons filed under Education."
         },
         {
           "type": "ul",
           "items": [
-            "Starred categories come first on Home in **New in the Market** and **The Pulse**.",
-            "Starred categories never hide anything: other listings and posts follow right after.",
+            "What you starred comes first on Home in **New in the Market**. In **The Pulse**, a category you starred comes first (a theme doesn't move it).",
+            "Your stars never hide anything: other listings and posts follow right after.",
             "The stars you pick on Home are the exact same stars used under **★ For You** in the Market tab.",
             "Tap **Tune** on the Market card anytime to change your stars."
           ]
@@ -1431,7 +1454,7 @@
           "type": "ul",
           "items": [
             "When you sign out of a device (in the web app, **Sign Out (Device Only)**, also labelled **Remove from This Device Only**), the copies of your Home that device kept are removed from it: its last answer, your layout and your stars. In the web app, **Force Clear & Re-Sync** and deleting your account clear the same copies.",
-            "Your layout and starred categories are also saved on your account at your community. Sign in again, on this device or another, and you get them back. A different account starts with its own layout and stars.",
+            "Your layout and what you starred are also saved on your account at your community. Sign in again, on this device or another, and you get them back. A different account starts with its own layout and stars.",
             "In the web app, signing out in another tab clears Home immediately from the browser.",
             "If you put **A chat** on Home, your community's server keeps which chats you pinned (at most three), never what they say. It already knows which chats you are in. A chat between two people, or a locked group's chat, comes still locked, and only your phone or browser opens it. An event's or an enterprise's chat, or a group's chat on a server that can't lock group chats yet, is readable by the server, as it is in **Chat**. The copy of Home a device keeps holds the locked ones locked, never opened."
           ]
@@ -3110,7 +3133,7 @@
         },
         {
           "type": "p",
-          "text": "A listing that is no longer up on the global community stays behind, and so does one you have paused. If a photo can't be fetched, the app says so. A listing with no photo left stays behind too, because every Offer and Need needs one, and the app names it. A community with Beans takes a Need only once you have listed an Offer there, so with no Offer to bring your Needs wait: list one, and the app asks again. With no connection the app keeps the offer, and after a yes it tries the rest again from **Home**."
+          "text": "A listing that is no longer up on the global community stays behind, and so does one you have paused. If a photo can't be fetched, the app says so. A listing with no photo left stays behind too, because every Offer and Need needs one, and the app names it. With no connection the app keeps the offer, and after a yes it tries the rest again from **Home**."
         },
         {
           "type": "p",
@@ -3774,7 +3797,7 @@
           "type": "ul",
           "items": [
             "**All**, **Offers** or **Needs**.",
-            "**For You:** posts in the categories you star under **Customize interests** (the same stars you set on Home), and your upcoming events, the ones you said you are going to or are interested in.",
+            "**For You:** posts that match what you star under **Customize interests** (the same stars you set on Home), and your upcoming events, the ones you said you are going to or are interested in.",
             "**Events** and **Polls**."
           ]
         },
@@ -3937,11 +3960,11 @@
       "blocks": [
         {
           "type": "h2",
-          "text": "Offer first"
+          "text": "Your first Offer"
         },
         {
           "type": "p",
-          "text": "In a community with Beans, you must have posted at least one **Offer** before you can post a **Need** or take up someone's Offer. Everyone brings something. How many Offers you have up also decides how far below zero you can go. See \"Your credit line\"."
+          "text": "In a community with Beans, the Beans you hold are yours to spend: you can take up someone's Offer with them, and post a **Need** they cover. A Need they don't cover waits until you have shared your first **Offer**. Everyone brings something. If someone gave you credit, your first Offer opens it too: see \"Credit someone gave you\". How many Offers you have up decides how much of the credit you earned by trading you can use. See \"Your credit line\"."
         },
         {
           "type": "p",
@@ -4563,7 +4586,7 @@
         },
         {
           "type": "p",
-          "text": "You need to have posted an Offer of your own first. If you have not, the app offers **Create an Offer**."
+          "text": "You can pay with the Beans you hold before you have shared an Offer. If paying needs credit someone gave you and you haven't shared one yet, the app says so, with **Post my Offer**. See \"Credit someone gave you\"."
         },
         {
           "type": "h2",
@@ -5016,7 +5039,7 @@
           "type": "ul",
           "items": [
             "**200 Beans a week is about 5 hours of work** that the payer has to sell to other members, every week, for as long as the deal runs: 10,400 Beans a year. To have 200 left after the 1.5% fee on their own sales, they need to sell about 203.",
-            "**A credit line covers a few weeks, once.** It is not an income: Beans spent from it are gone until they are earned back. With no live Offer, none of it is open, and **Agree** is greyed out. One live Offer opens the first 200 of credit someone earned, which is one week at 200. A confirmed member's known floor, 1,000 Beans unless your community chose another amount, is five weeks. The deepest line, 2,000 Beans unless your community chose more, is ten weeks. See \"Your credit line\".",
+            "**A credit line covers a few weeks, once.** It is not an income: Beans spent from it are gone until they are earned back. Only the open part counts, and **Agree** is greyed out while it can't pay the first week or month. Credit someone gave the payer opens with their first Offer. What they earned opens with their live Offers: one live Offer opens the first 200 of it, which is one week at 200. A confirmed member's known floor, 1,000 Beans unless your community chose another amount, is five weeks. The deepest line, 2,000 Beans unless your community chose more, is ten weeks. See \"Your credit line\".",
             "**Paying one person builds little credit.** Trade with any one person counts toward trust only up to 500 Beans. See \"The 500-bean partner limit\".",
             "**The provider has to spend it too.** At 200 a week the provider receives 197 (3 go to the Commons), over 10,000 Beans a year to spend in the community. Beans held above 200 pay the monthly circulation fee on the part above. See \"The circulation fee\"."
           ]
@@ -5125,7 +5148,7 @@
           "items": [
             "Paying moves the Beans at once and for good. It can't be undone.",
             "The 1.5% community fee comes off what the sender receives, as in any deal. A bill of 60 Beans gives the sender 59.10, and 0.90 goes to your community's Commons.",
-            "**A first bill uses Beans you hold.** If you and the sender have finished a deal on a listing (either of you paying), or have a standing deal running, you can pay their bill from your credit line, as far as your live Offers open it (see \"Your credit line\"). Otherwise, a bill from them can only be paid with Beans you hold: it can never take you below zero.",
+            "**A first bill uses Beans you hold.** If you and the sender have finished a deal on a listing (either of you paying), or have a standing deal running, you can pay their bill from your credit line, as far as it is open (see \"Your credit line\"). Otherwise, a bill from them can only be paid with Beans you hold: it can never take you below zero.",
             "Saying no is quiet. The sender is not told: their bill reads \"not paid\" until it expires.",
             "A bill waits 30 days from reaching you, then expires. Until it is paid, the sender can withdraw it.",
             "The app never reminds you about a bill. A bill from someone you have never added, written to or traded with makes no alert and adds nothing to any count.",
@@ -5838,8 +5861,7 @@
             "Each message also remembers the newest message its writer had when they wrote it. If the server shows it before that one, it reads **Shown out of the order it was written in.** underneath. Two messages written at the same moment, neither after the other, can come in either order without it.",
             "Anything in a chat between two people that is not locked is never shown as either person's words: it reads **This message wasn't encrypted, so BeanPool can't confirm who wrote it.** in the middle of the chat, and its words are not shown. Your list of chats shows the same line.",
             "A message your community's admins send you from the server's admin page is not locked, and is not a private message. It shows in the middle of the chat, never as someone's own message, with **From your community's admins. Not a private message: the community's server can read it.** underneath.",
-            "Each message, and each photo in it, is also signed by the person who wrote it. The two of you share one lock, so without the signature either of you could lock words in the other's name. A message that isn't signed by the person it is shown as from never shows as theirs: it reads **This message couldn't be verified, so it isn't shown.** in the middle of the chat, as nobody's, and a photo stays locked. So does a message in an older app's form dated from 12 November 2026 on. Your community's server refuses a message from an older app, and the app is told to update.",
-            "Messages written before 12 November 2026, before BeanPool signed every message, show again under one line: **Older messages from before 12 November 2026. They were sent before BeanPool signed every message.** Each opens as it did then, as its writer's, with any photo in it, and the listing it was about if it named one. Tap a photo to open it full screen. You can read, copy and report them, but not answer, quote, edit, delete or react to them. A photo from then that can't be opened reads **Image unavailable**. Nothing signed proves who wrote one of them: the other person could have locked words in your name then, and in the oldest ones the server could show either person's message as the other's, or one of their photos in another's place. A message from then that wasn't locked stays hidden, as above.",
+            "Each message, and each photo in it, is also signed by the person who wrote it. The two of you share one lock, so without the signature either of you could lock words in the other's name. A message that isn't signed by the person it is shown as from never shows as theirs: it reads **This message couldn't be verified, so it isn't shown.** in the middle of the chat, as nobody's, and a photo stays locked. So does a message from an app older than BeanPool 1.4, which didn't sign messages this way. Your community's server refuses a message from an older app, and the app is told to update.",
             "A reply shows the message it answers the way that message itself is shown. It names the writer only when their message opened, and carries that message's line underneath, such as **Moved here from another conversation.** It names **Notice** for one of the server's notices and **Your community's admins** for the admins' message. Anything that didn't open or wasn't locked is quoted as **Not confirmed**, with the line that stands in for its words.",
             "So the server alone cannot make either of you seem to write words you did not write. It can still hold a message back, deliver it late, or make it read **This message was deleted**. It can show an edited message's earlier words instead of the new ones: both are really the sender's. It sees which message each message answers, but cannot change that unseen. It can add or take away an emoji reaction in either person's name: reactions aren't locked. And it can add its own notices to a chat. A notice shows as a notice, is quoted as **Notice**, and reads **Notice:** in your list of chats, never as either of you.",
             "The signature proves which of the two of you wrote a message. The other person can't make words show as yours, even with the help of the people who run your server: the most they can make is a message that reads as not verified.",
@@ -8552,7 +8574,7 @@
         {
           "type": "ul",
           "items": [
-            "its banner photo across the top (until you choose a banner photo, the top shows your picture, faded and repeated, on your shop's category colour), then its logo, its name, its category and since when it has been here;",
+            "its banner photo across the top (until one of its keepers chooses a banner photo, the top shows its logo, faded and repeated, on its category's colour), then its logo, its name, its category and since when it has been here;",
             "what it is for;",
             "who keeps it (**Kept by**; **Run by** on a project), each with their trust level, stars and how many trades they have done. These badges show what each person has done. They don't decide anything;",
             "a project's goal and its pledge box;",
@@ -9007,18 +9029,18 @@
         },
         {
           "type": "p",
-          "text": "You can only use as much of your credit line as your live Offers open. With no live Offer, none of it is open."
+          "text": "How much of your credit line you can use depends on your Offers."
         },
         {
           "type": "ul",
           "items": [
-            "One live Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor) and the first 200 you earned.",
-            "What you earned by trading opens in steps: 2 Offers open 500 of it, 3 open 1,000, 4 open 1,500 and 5 open 2,000."
+            "Your first Offer opens everything people stand behind for you (a vouch, a credit-line gift, the known floor), and it stays open: taking that Offer down later doesn't close it. See \"Credit someone gave you\".",
+            "What you earned by trading opens with your live Offers, in steps: 1 live Offer opens the first 200 of it, 2 open 500, 3 open 1,000, 4 open 1,500 and 5 open 2,000. With no live Offer, none of it is open."
           ]
         },
         {
           "type": "p",
-          "text": "The card says what is open. For example: \"You can spend 380 more: your live Offer opens 500 of your 900 credit line.\", and under it \"400 is closed for now. One more live Offer opens 800 of your 900, and 3 live Offers open all of it.\" With no live Offer it says, for example, \"Your 500 credit line is asleep. Post one Offer and all of it opens.\""
+          "text": "The card says what is open. For example: \"You can spend 380 more: your live Offer opens 500 of your 900 credit line.\", and under it \"400 is closed for now. One more live Offer opens 800 of your 900, and 3 live Offers open all of it.\" Before your first Offer it says, for example, \"Your 100 Beans from Marty are waiting. Share one thing you could offer, and they're yours to use.\" or \"Your 500 credit line is asleep. Post one Offer and all of it opens.\""
         },
         {
           "type": "h2",
@@ -9031,7 +9053,7 @@
         {
           "type": "ul",
           "items": [
-            "One live Offer lets you use all of it. With no Offers, you can't use it.",
+            "Your first Offer lets you use all of it, and it stays open. Until you have shared one, you can't use it.",
             "Trust you earn by trading adds to it, up to your community's cap (2,000 Beans unless it chose more, up to 5,000).",
             "An admin can set a smaller limit for you, for example while you are new. That never takes Beans from you: if you are already below it, spending pauses until you are back above it.",
             "If you are working off a debt from an earlier account, the Beans you receive above 0 go to the Commons until it is paid. Your Ledger says how much is left. You can also pay some or all of it yourself with **Pay back now** in that notice on your Ledger: your pay-back code is filled in there. Or tap **Pay the Commons** in **Ledger → Wallet** and enter the one an admin gives you. What you pay with the code comes off the debt at once, and when nothing is left the debt is settled: nothing more is taken, by a payment or from what you receive. A payment without the code goes to the Commons but not off your debt, and the app says so: to have it count, ask an admin to count it toward your debt with its reference. Until they do, the debt is still being worked off: the next time you receive Beans, what is left is taken from what you hold above 0. The amount in the admin's message is what was left when they shared it: if less is left now, your server refuses a larger payment and says how much is left, and nothing is paid. If the app says a payment may have gone through, tap **Try again** on the same screen: the same payment is never paid twice. If you left that screen, check your Ledger before you pay again."
@@ -9080,7 +9102,7 @@
           "type": "ul",
           "items": [
             "**Only credit someone gave you:** you can only give credit that a voucher or another member gave you. You cannot give your known floor or credit you earned by trading.",
-            "**Only what you aren't using:** you can give only as much credit as your balance and your live Offers leave unused, so giving credit never pauses your spending.",
+            "**Only what you aren't using:** you can give only as much credit as your balance and your Offers leave unused, so giving credit never pauses your spending.",
             "**After your first trade:** you can give credit once you have completed your first trade in the market, the same rule as sending Beans.",
             "**Up to the community's setting:** a gift is at most 100 Beans, or less if an owner set it lower. A setting of 0 switches giving off.",
             "**It is theirs for good:** the credit line moves to the recipient permanently. It never makes them a voucher. You cannot give credit to yourself, an enterprise, or a paused or frozen member.",
@@ -9094,13 +9116,139 @@
         },
         {
           "type": "p",
-          "text": "If you go below what your Offers allow, for example because you took an Offer down, the Ledger says **Spending paused**. You can still earn and sell. Post an Offer, or earn back up, and it lifts. Nothing is taken from you."
+          "text": "If you go below what your Offers allow, for example because you took an Offer down while using credit you earned by trading, or the moderators removed your only Offer, the Ledger says **Spending paused**. You can still earn and sell. Post an Offer, or earn back up, and it lifts. Nothing is taken from you."
+        }
+      ]
+    },
+    {
+      "slug": "credit-someone-gave-you",
+      "title": "Credit someone gave you",
+      "summary": "When someone gives you credit, it is yours to use once you share your first Offer. Any Offer counts, and small is fine. After that it stays open.",
+      "section": "ledger",
+      "related": [
+        "credit-line",
+        "posting",
+        "your-balance",
+        "joining",
+        "rules",
+        "what-the-admins-can-see"
+      ],
+      "blocks": [
+        {
+          "type": "h2",
+          "text": "What it is"
+        },
+        {
+          "type": "p",
+          "text": "Someone can give you credit: a voucher who vouches for you, a member who gives you part of their credit line, or your community, when an admin confirms you (the known floor). Credit lets you spend below zero. Being below zero costs nothing."
+        },
+        {
+          "type": "p",
+          "text": "You are told who gave it, for example \"Marty gave you 100 Beans of credit\"."
+        },
+        {
+          "type": "h2",
+          "text": "Your first Offer opens it"
+        },
+        {
+          "type": "p",
+          "text": "Credit someone gave you is yours to use once you have shared one Offer. One Offer, once, for good."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "Any Offer counts, and small is fine: an hour of your time, a lift, lemons from your tree, a tool to borrow.",
+            "An Offer you post for an enterprise you keep counts too.",
+            "A Need, an event or a poll doesn't open it.",
+            "Until then, the Beans you hold are still yours to spend. You can take up an Offer with them, and post a Need they cover."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "On Home"
+        },
+        {
+          "type": "p",
+          "text": "While your credit waits, Home has a card with the name of the person who gave it, such as \"Marty gave you 100 Beans of credit\", and under it \"Share one thing you could offer, and they're yours to use.\""
+        },
+        {
+          "type": "p",
+          "text": "The card has ideas to start from: **A lift into town**, **Lemons from my tree**, **An hour in the garden**, **Teach something I know** and **Lend a tool**."
+        },
+        {
+          "type": "ul",
+          "items": [
+            "On a phone or a narrow window the card shows the first three. **More ideas ›** shows all five, then a few from what you starred, then **Something else** for an empty form.",
+            "Tap an idea and the Offer form opens with words already in it. Every word is yours to change, and nothing is posted until you post it.",
+            "The form still needs one photo: \"Add one photo: you, your garden, your tools, anything that shows it.\"",
+            "Not sure what to offer? With the ideas, \"Not sure? Ask Marty ›\" opens a chat with the person who gave you the credit."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "**Not now** puts the card away and leaves one line, such as \"Your 100 Beans from Marty are waiting ›\". Tap it to see the card again. If someone gives you more credit, the whole card comes back once."
+        },
+        {
+          "type": "h2",
+          "text": "When you try to spend it"
+        },
+        {
+          "type": "p",
+          "text": "If something you tap needs the credit that is waiting (an Offer, a bill, saying yes to a helper on your Need), the app says so, for example \"Your 100 Beans from Marty are waiting. Share one thing you could offer, and they're yours to use.\" **Post my Offer** opens the ideas. **Not now** closes it."
+        },
+        {
+          "type": "p",
+          "text": "It says this only when an Offer would be enough to pay. If the price is more than your credit would cover, the app says there isn't enough."
+        },
+        {
+          "type": "p",
+          "text": "A Need that the Beans you hold don't cover waits for your first Offer too. If nobody has given you credit, the app says \"Share one thing you could offer first. Then ask for anything.\""
+        },
+        {
+          "type": "h2",
+          "text": "When you share your first Offer"
+        },
+        {
+          "type": "p",
+          "text": "The app thanks you: \"Thank you, Sam\", then \"Your offer is up for your neighbours to see.\" and \"Your 100 Beans from Marty are yours to use.\" **See my Offer** opens it."
+        },
+        {
+          "type": "p",
+          "text": "The people who gave you credit (up to three) get a short note, \"Sam just shared their first offer\", with your Offer's title. It never says your Beans or your balance. If only your community gave you credit, the person who invited you gets it, if someone did."
+        },
+        {
+          "type": "h2",
+          "text": "After that"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "It stays open. Taking your Offer down later, selling it or pausing it doesn't close it.",
+            "If the moderators remove your only Offer, your credit waits again, and Home says so. Share another Offer and it opens again. A post that is only hidden, or taken down but can still be put back, still counts.",
+            "If you owe Beans when that happens, spending pauses until you share another Offer or are back at zero. Nothing is taken from you."
+          ]
+        },
+        {
+          "type": "h2",
+          "text": "Credit you earned"
+        },
+        {
+          "type": "p",
+          "text": "The Beans you hold are always yours to spend. Credit you earned by trading works as before: your live Offers open it, the first 200 with one live Offer and more with each Offer up to five. See \"Your credit line\"."
+        },
+        {
+          "type": "h2",
+          "text": "What owners see"
+        },
+        {
+          "type": "p",
+          "text": "Your community's owners see how many people have credit waiting, as a count with no names. An owner can send each of them one reminder, at most once in 30 days. As before, the people who give credit here (the owners, admins and vouchers) see each person's credit line on the People list, and whether it is waiting: see \"What the admins can see\"."
         }
       ]
     },
     {
       "slug": "credit-risk",
-      "title": "\"Credit risk: what it reads\"",
+      "title": "Credit risk: what it reads",
       "summary": "The one word the owners, admins and vouchers see beside a member's credit line, what it is built from, every reason it can give, and how it can be gamed.",
       "section": "ledger",
       "related": [
@@ -10442,7 +10590,7 @@
             "Switch each kind on or off:",
             "**Direct Messages:** when someone messages you, writes in one of your groups or mentions you, invites you to join a group, or when a vote opens in a group or enterprise you are in. Also when your community opens a vote on removing a member that you can vote on and, where a jury decides that vote instead, when you are drawn for the jury, and the reminders a juror gets.",
             "**Marketplace Activity:** requests, approvals and refusals on your deals, and what happened to a post you reported or one of yours the admins removed. Also news about events you are going to, notices from your community's admins, and a community starting near a place you asked about.",
-            "**When a neighbour asks for something I'm into:** when someone in your community posts a Need in a category you starred on **What are you into?** on **Home**, at most once a day. It is on until you switch it off. It comes with your **Marketplace Activity** alerts, so it stops if you switch those off too. Only communities that send it show this switch: the global community doesn't.",
+            "**When a neighbour asks for something I'm into:** when someone in your community posts a Need that matches what you starred on **What are you into?** on **Home**, at most once a day. It is on until you switch it off. It comes with your **Marketplace Activity** alerts, so it stops if you switch those off too. Only communities that send it show this switch: the global community doesn't.",
             "**When someone posts a new event:** when someone in your community posts an event open to everyone there, at most once a day. You aren't told of an event you posted yourself, or of one only a group can see. It is on until you switch it off. It comes with your **Marketplace Activity** alerts, so it stops if you switch those off too. Only communities that send it show this switch: the global community doesn't.",
             "**Held in Trust & System:** beans held, released or in question.",
             "**Requests to join:** when someone asks to join your community from the global community, so you can help welcome them. Only members who can let people in see it: owners and admins are always told, so they have no switch, and in a community where only admins let people in it isn't shown.",
@@ -10787,7 +10935,7 @@
         },
         {
           "type": "p",
-          "text": "Your account and every community you saved are removed from this phone. So are the links to Instagram or TikTok you made for your channels, and the categories you starred under **For You**. In the phone app, your community keeps those categories with your account, so they come back when you do. Your block list stays on the phone, kept for your account: come back with the same account and your blocks are still there. Another account on this phone does not get them. In the web app, your community keeps your blocks with your account: sign in again, on any browser, and they are back. Nothing about them stays on the computer. **Without your 12 words you cannot get back in.** Check you have them first."
+          "text": "Your account and every community you saved are removed from this phone. So are the links to Instagram or TikTok you made for your channels, and what you starred under **For You**. In the phone app, your community keeps your stars with your account, so they come back when you do. Your block list stays on the phone, kept for your account: come back with the same account and your blocks are still there. Another account on this phone does not get them. In the web app, your community keeps your blocks with your account: sign in again, on any browser, and they are back. Nothing about them stays on the computer. **Without your 12 words you cannot get back in.** Check you have them first."
         },
         {
           "type": "p",

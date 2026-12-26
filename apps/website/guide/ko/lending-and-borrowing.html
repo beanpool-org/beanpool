@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ko by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>빌려주기와 빌리기 — BeanPool members' guide</title>
+    <meta name="description" content="공구 창고에는 내가 가진 것 중 빌려줄 수 있는 것과 지금 누가 가지고 있는지가 담겨요. 장터에 올리고, BeanPool 밖에서 빌려주고, 빌려준 것을 확인하세요.">
+    <link rel="canonical" href="https://beanpool.org/guide/ko/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="빌려주기와 빌리기 — BeanPool members' guide">
+    <meta property="og:description" content="공구 창고에는 내가 가진 것 중 빌려줄 수 있는 것과 지금 누가 가지고 있는지가 담겨요. 장터에 올리고, BeanPool 밖에서 빌려주고, 빌려준 것을 확인하세요.">
+    <meta property="og:url" content="https://beanpool.org/guide/ko/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">장터</a></p>
+        <h1>빌려주기와 빌리기</h1>
+        <p class="lede">공구 창고에는 내가 가진 것 중 빌려줄 수 있는 것과 지금 누가 가지고 있는지가 담겨요. 장터에 올리고, BeanPool 밖에서 빌려주고, 빌려준 것을 확인하세요.</p>
+        <h2>공구 창고 열기</h2>
+        <p><strong>공유지</strong> 탭을 열고 <strong>공구</strong>를 탭한 다음 <strong>공구 창고</strong>를 탭하세요. 홈에 공구 창고를 넣어 두었다면 그 카드로도 열 수 있어요.</p>
+        <p>처음에는 어떻게 시작하는지 물어요. <strong>이미 이렇게 하고 있어요</strong>를 고르면 바로 들어가요. <strong>처음 시작해요</strong>를 고르면 몇 가지 예시를 보여주고 이 페이지로 연결해요.</p>
+        <h2>내 물건</h2>
+        <p><strong>물건 추가</strong>를 탭하세요. 이름을 붙이세요. 나머지는 원하는 대로예요: 사진, 카테고리, 상태, 잃어버리거나 망가졌을 때의 가치, 빌려주는 방식, 최대 대여 기간(일), 그리고 나만 보는 메모예요.</p>
+        <ul>
+            <li>사진은 내 휴대폰에(웹 앱에서는 이 브라우저에) 남아 있어요. 내가 게시물을 올릴 때만 그 게시물과 함께 장터로 가요.</li>
+            <li><strong>잃어버리거나 망가지면</strong>은 내 말과 내 돈 단위로 적어요. 예를 들어 &quot;$120&quot;이나 &quot;같은 물건으로&quot;처럼요. 이것은 나와 빌린 사람 사이에서 해결해요. BeanPool은 절대 이것을 보관하거나 받아 가지 않아요.</li>
+            <li><strong>내가 쓰는 메모</strong>는 나를 위한 것이에요: 어디에 두는지, 일련번호 같은 것이요.</li>
+        </ul>
+        <p>목록에는 최신 물건이 먼저 나오고, 각 물건이 어디에 있는지 함께 표시돼요: <strong>내 선반에</strong>, <strong>내 가게에 있음</strong>, <strong>대여 중</strong>, 또는 빌려 간 <strong>상대</strong>의 이름. <strong>전체</strong>, <strong>내 가게에 있음</strong>, <strong>대여 중</strong>, <strong>내 선반에</strong>로 목록을 좁힐 수 있어요.</p>
+        <p>공구 창고에는 물건 수백 개를 넣을 공간이 있어요. 물건의 개수가 아니라 차지하는 공간을 세므로, 긴 메모와 조건은 공간을 더 차지해요. <strong>물건 추가</strong> 아래에 지금 가진 물건을 기준으로 대략 몇 개를 더 넣을 수 있는지 나와요. 가득 차면 그렇다고 알려주고, 무언가를 삭제하거나 메모를 줄일 때까지 새로운 것은 저장하지 않아요. 물건을 삭제하면 차지하던 공간이 모두 돌아와요. 아직 업데이트되지 않은 커뮤니티 서버는 절반만 보관하며, 서버에 사본을 켜 둔 동안에는 공구 창고가 그 기준으로 공간을 세요. 그 서버가 보관하는 것보다 많은 상태에서 사본을 켜면 아무것도 바뀌지 않아요: 먼저 대략 몇 개를 삭제해야 하는지 알려줘요. 아니면 사본을 끈 채로 두면, 물건은 모든 공간과 함께 내 휴대폰에(웹 앱에서는 이 브라우저에) 남아요.</p>
+        <h2>BeanPool을 통해 빌려주기</h2>
+        <p>물건을 열고 <strong>내 가게에 올리기</strong>를 탭하세요. 휴대폰에서는 먼저 대여료를 고르세요: <strong>무료</strong>, <strong>하루당 콩</strong>, <strong>주당 콩</strong>, 또는 <strong>고정된 콩 수량</strong>(콩이 꺼져 있는 곳에서는 무료예요). 그다음 <strong>게시글 작성으로 이동</strong>을 탭하세요. 가게를 잠시 닫아 둔 경우가 아니라면 그곳에 <strong>내 가게에 넣기</strong>가 체크되어 있어요(&quot;내 가게&quot; 참조). 물건의 이름, 사진, 빌려주는 방식이 채워진 제공 양식이 열려요. 확인하고 <strong>게시</strong>를 탭하세요. 그 전에는 아무것도 게시되지 않으며, 커뮤니티가 먼저 프로필 사진을 요구하면 양식에 그렇게 나와요.</p>
+        <p>그런 다음 물건을 다시 열고 <strong>내 제공에 연결</strong>을 탭해 방금 올린 제공을 고르세요. 이제 공구 창고가 그 물건이 내 가게에 있다는 걸 알아요.</p>
+        <p>커뮤니티의 가격 안내에 비슷한 것이 있으면, 물건에 안내가 제안하는 하루 또는 일주일 가격이 나와요. 무료도 괜찮아요.</p>
+        <p>빌리고 싶은 사람은 다른 제공처럼 그 제공을 통해 요청하고, 거래에서 합의해요(&quot;단계별 거래 진행 방식&quot; 참조). 그 사람이 보는 제공에는 <strong>빌리고 싶다고 요청했어요</strong>, 그리고 내 이름과 함께 <strong>승낙할 때까지 아무것도 보관되지 않아요</strong>라고 나오고, 장터의 카드에는 <strong>✋ 요청함</strong>이 나와요. 밖에 나가 있는 동안 물건에는 <strong>대여 중</strong>이라고 나오고, 내 제공의 <strong>진행 중인 거래</strong> 아래에 그 대여가 표시되며, 그 제공을 여는 다른 사람에게는 <strong>지금은 다른 사람이 맡았어요.</strong>라고 나와요. 거래가 끝나면 그 제공도 끝나므로, 물건에 <strong>그 제공이 장터에서 사라졌어요</strong>라고 나와요. 새로 올리려면 <strong>다시 올리기</strong>를, 선반에 그대로 두려면 <strong>삭제</strong>를 탭하세요.</p>
+        <p><strong>내 가게에서 내리기</strong>는 그 제공을 일시 중지해요. <strong>내 가게에 다시 넣기</strong>는 같은 제공을 장터에 다시 올려요.</p>
+        <p>내 가게에서 내린 물건도 공구 창고를 거치지 않고 제공이 장터에 다시 올라올 수 있어요: 장터에서 직접 다시 올렸거나, 그 제공을 담고 있던 가게를 다시 연 경우예요. 그러면 물건에 <strong>그 제공이 장터에 다시 올라왔어요</strong>라고 나와요: <strong>내 가게에 다시 넣기</strong>를 탭하면 공구 창고에서도 내 가게에 있는 것으로 보여요. 그동안 누군가 빌려 가면 <strong>대여 중</strong>으로 나오고 <strong>대여</strong>에 있어요.</p>
+        <p>가게를 잠시 닫았다면 다시 열 때까지 아무것도 가게에 돌아가지 않아요: <strong>내 가게에 다시 넣기</strong>를 누르면 그렇다고 알려주고 아무것도 바뀌지 않아요. 가게가 닫혀 있는 동안에는 <strong>내 가게에서 내리기</strong>가 없어요. 가게가 닫혀 있는 동안 BeanPool 밖에서 빌려주거나 삭제한 물건은 다시 열 때 제공이 장터에 올라가지 않으며, 닫기 전에 내린 물건도 마찬가지예요.</p>
+        <h2>BeanPool 밖에서 빌려주기</h2>
+        <p><strong>BeanPool 밖의 사람에게 빌려줌</strong>을 탭하세요. 누가 가지고 있는지와 언제 돌아와야 하는지 적으세요: 3, 7, 14 또는 30일 후, 또는 날짜 없음. 내 가게에 있는 물건이면 밖에 나가 있는 동안 제공이 일시 중지돼요.</p>
+        <p>돌아오면 <strong>돌아왔어요</strong>를 탭하세요. 내 가게에 있던 물건이면 제공이 장터에 다시 올라가요. 가게를 잠시 닫아 두었다면, 물건은 대신 내 가게에서 내린 상태로 돌아와요: 가게를 다시 연 뒤에 <strong>내 가게에 다시 넣기</strong>를 탭하세요.</p>
+        <p>휴대폰에서는 BeanPool 밖에 빌려준 물건이 돌아올 때가 되면 공구 창고가 알려줘요. 공구 창고의 <strong>설정</strong>(상단의 <strong>…</strong>)에서 끌 수 있어요.</p>
+        <h2>대여</h2>
+        <p><strong>대여</strong>에는 밖에 나가 있거나 누군가 빌리고 싶다고 요청한 내 물건이 모두 나오며, 기한이 지난 것이 먼저 나와요. 하나를 탭하면 열려요.</p>
+        <h2>보관되는 곳</h2>
+        <p>공구 창고는 내 휴대폰에(웹 앱에서는 이 브라우저에) 보관되고, 커뮤니티 서버에 앱을 통해 나만 읽을 수 있는 비공개 사본이 있어요. 그 서버의 다른 모든 것처럼, 서버를 운영하는 사람은 읽을 수 있어요. 공구 창고의 <strong>설정</strong>에서 사본을 끌 수 있으며, 그곳의 <strong>내 데이터 삭제</strong>를 누르면 사본에 있는 모든 것이 없어져요.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>제공 또는 요청 등록하기</strong><span>다른 사람을 위해 나누거나 해 줄 수 있는 것, 또는 구하는 것을 올려 보세요.</span></a></li>
+            <li><a href="your-shop.html"><strong>내 가게</strong><span>내가 고른 제공만 한 이름 아래 보여주는, 내 계정의 진열창이에요.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>단계별 거래 진행 방식</strong><span>제공과 요청에서 요청부터 지급 완료까지의 과정, 후기 작성 안내예요.</span></a></li>
+            <li><a href="my-deals.html"><strong>내 거래</strong><span>진행 중인 모든 거래, 내가 올린 게시글, 지난 거래 내역을 한곳에서 확인하세요.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>거래에 문제가 생겼을 때</strong><span>거래 취소 방법과 서로 합의되지 않을 때 진행되는 절차예요.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

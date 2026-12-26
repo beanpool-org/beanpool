@@ -190,7 +190,7 @@ interface Props {
     /**
      * Changes each time the member chooses Chat in the menu while Chat already shows (App's chatHomeNonce): the list again,
      * whatever was open over it (a chat, an outside chat, the address cards, Message requests, New DM, Contacts), with the
-     * filter chip the member picked. A chat's unsent words wait in its box for the next time it opens (lib/chat-drafts.ts).
+     * pane the member picked. A chat's unsent words wait in its box for the next time it opens (lib/chat-drafts.ts).
      */
     homeNonce?: number;
     /** A way in that names a pane ("your groups", unread messages, a request notice): taken once. */
@@ -404,6 +404,13 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     useEffect(() => { setViewerUri(null); }, [activeConv?.id]);
     const activeConvRef = useRef<Conversation | null>(null);
     useLayoutEffect(() => { activeConvRef.current = activeConv; }, [activeConv]);
+    // Back from a chat lands on the pane that lists it, however it was opened (a notice, Commons, Home). A request's own
+    // chat stays with the requests.
+    useEffect(() => {
+        if (!activeConv) return;
+        const pane = isGroupLikeChat(activeConv) ? 'groups' : 'messages';
+        setActiveTab((tab) => (tab === 'requests' ? tab : pane));
+    }, [activeConv?.id]);
     // Whether the open DM still waits on the other person reading the member's newest line. No doorbell rings for a read
     // (POST /api/messages/mark-read broadcasts nothing), so while a "✓" can still turn "✓✓" the backstop below reads every
     // 30 s, as it did before slice L0, socket or not (review of #2558).
@@ -4468,8 +4475,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                             )}
                                         </div>
                                     )}
-                                    {/* One line: your step in a deal, else a line that couldn't go, else the last line's kind (CH10
-                                        opens its words); the unread count beside it. */}
+                                    {/* One line: your step in a deal, else a line that couldn't go, else a review to leave, else the
+                                        last line's kind (CH10 opens its words); the unread count beside it. */}
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', marginTop: '0.15rem' }}>
                                         <div style={{ flex: 1, minWidth: 0, fontSize: '0.8rem' }}>
                                             {dealsToAct.length > 0 ? (
@@ -4479,12 +4486,13 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                                 }}>
                                                     <span aria-hidden="true">⚡</span><span>{dealsToActWords}</span>
                                                 </span>
+                                            ) : chatsNotDelivered.has(conv.id) ? (
+                                                <span data-testid="chat-row-not-delivered" style={{ fontWeight: 700, color: 'var(--bp-ink-danger)' }}>{t('! not delivered')}</span>
                                             ) : needsReview ? (
+                                                // Asked of nobody, and it can wait for ever: never over a line that couldn't go.
                                                 <span style={{ fontWeight: 700, color: 'var(--bp-ink-warning)' }}>
                                                     <span aria-hidden="true">⭐ </span>{t('Action Needed: Review Partner')}
                                                 </span>
-                                            ) : chatsNotDelivered.has(conv.id) ? (
-                                                <span data-testid="chat-row-not-delivered" style={{ fontWeight: 700, color: 'var(--bp-ink-danger)' }}>{t('! not delivered')}</span>
                                             ) : (
                                                 <div data-testid="chat-row-last-line" style={{ color: unread > 0 ? 'var(--text-primary)' : 'var(--text-muted)', fontWeight: unread > 0 ? 700 : 400, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                                                     {lastLineKindWords(conv, identity.publicKey) ?? t('No messages yet')}

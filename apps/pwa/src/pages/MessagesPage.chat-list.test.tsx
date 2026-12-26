@@ -9,6 +9,7 @@ import React from 'react';
 import { rowTime } from '@beanpool/core';
 import { MessagesPage } from './MessagesPage';
 import { resetChatListSendsForTest } from '../lib/chat-list-order';
+import { resetPendingChatLinesForTest, sendChatLine } from '../lib/pending-chat-lines';
 import type { BeanPoolIdentity } from '../lib/identity';
 import type { Conversation } from '../lib/api';
 
@@ -85,6 +86,44 @@ describe('a row', () => {
         expect(within(row('Cy')).getByTestId('chat-row-unread').style.background).toBe('var(--bg-hover)');
         expect(within(row('Cy')).getByRole('img', { name: 'muted' })).toBeInTheDocument();
         expect(within(row('Di')).queryByTestId('chat-row-unread')).toBeNull();
+    });
+});
+
+describe("a row's one line, by what matters most", () => {
+    const TRADE = { postId: 'post-9', buyerPublicKey: ME.publicKey, sellerPublicKey: 'key-Bo', amount_c: 500, createdAt: MADE_AT, ratedByBuyer: false, ratedBySeller: false };
+    const failedLine = () => sendChatLine(
+        { id: 'pending-1', conversationId: 'conv-Bo', owner: ME.publicKey, text: 'on my way', replyToId: null },
+        async () => 'refused',
+    );
+    beforeEach(() => { resetPendingChatLinesForTest(); vi.spyOn(window, 'alert').mockImplementation(() => {}); state.conversations = [dm('Bo')]; });
+    afterEach(() => { resetPendingChatLinesForTest(); vi.restoreAllMocks(); });
+
+    it("a step of mine in a deal comes first, over a line that couldn't go", async () => {
+        state.txs = [{ ...TRADE, id: 'tx-held', status: 'pending' }];
+        failedLine();
+        await open();
+        expect(await within(row('Bo')).findByTestId('deal-action-chip')).toHaveTextContent('Release Beans (1)');
+        expect(within(row('Bo')).queryByTestId('chat-row-not-delivered')).toBeNull();
+    });
+
+    it("a line that couldn't go comes over a review still to leave", async () => {
+        state.txs = [{ ...TRADE, id: 'tx-done', status: 'completed', completedAt: MADE_AT }];
+        await open();
+        expect(await within(row('Bo')).findByText('Action Needed: Review Partner')).toBeInTheDocument();
+        failedLine();
+        expect(await within(row('Bo')).findByTestId('chat-row-not-delivered')).toHaveTextContent('! not delivered');
+        expect(within(row('Bo')).queryByText('Action Needed: Review Partner')).toBeNull();
+    });
+});
+
+describe('Back from a chat opened from elsewhere', () => {
+    it('lands on the pane that lists it: a group chat on Groups', async () => {
+        const group = { id: 'g-1', type: 'group_thread', name: 'Garden crew', participants: [ME.publicKey], createdBy: ME.publicKey, createdAt: MADE_AT };
+        state.conversations = [group, dm('Bo')];
+        render(<MessagesPage identity={ME} openConversationId="g-1" onConversationOpened={() => {}} />);
+        fireEvent.click(await screen.findByTestId('chat-back'));
+        expect(await screen.findByRole('button', { name: 'Groups' })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByText('Garden crew')).toBeInTheDocument();
     });
 });
 

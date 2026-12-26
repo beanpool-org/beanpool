@@ -940,7 +940,7 @@
   "Taken up by someone else for now.": "أخذه شخص آخر حاليًا.",
   "You've had this before · done {date}": "سبق أن حصلت على هذا · اكتمل في {date}",
   "⭐ Review": "⭐ تقييم",
-  "Transferring {n} B to {name}": "جارٍ تحويل {n} B إلى {name}",
+  "Transferring {amount} to {name}": "جارٍ تحويل {amount} إلى {name}",
   "That deal is done.": "اكتملت تلك الصفقة.",
   "That request was declined.": "تم رفض ذلك الطلب.",
   "That deal was cancelled.": "أُلغيت تلك الصفقة.",

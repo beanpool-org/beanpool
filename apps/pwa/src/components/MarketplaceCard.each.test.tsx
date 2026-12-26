@@ -25,7 +25,7 @@ describe('the grid tile', () => {
         render(<MarketplaceCard post={post()} viewMode="grid" />);
         const pill = screen.getByTestId('grid-each-price');
         expect(lines(pill)).toEqual(['300 each', 'all 5,500']);
-        expect(within(pill).getAllByAltText('B')).toHaveLength(2);
+        expect(within(pill).getAllByAltText('Beans')).toHaveLength(2);
         expect(screen.getByTestId('card-stock-chip')).toHaveTextContent('20 LEFT');
     });
     it('one taken singly: the price for all is gone from the pill and the chip says 19 LEFT (red if the lot is not tied to the count)', () => {
@@ -45,7 +45,7 @@ describe('the grid tile', () => {
     it('a free one: "Free" in the price place, no Beans sign, 20 LEFT in the chip', () => {
         render(<MarketplaceCard post={post({ price_c: 0, lot: null })} viewMode="grid" />);
         expect(screen.getByText('Free')).toBeInTheDocument();
-        expect(screen.queryByAltText('B')).toBeNull();
+        expect(screen.queryByAltText('Beans')).toBeNull();
         expect(screen.getByTestId('card-stock-chip')).toHaveTextContent('20 LEFT');
     });
     it('a deal, a pause or a group lock takes the chip first (the box\'s order: deal > paused > group lock > stock)', () => {
@@ -99,7 +99,7 @@ describe('where the price is not shown there is no count, and any other listing 
     it.each(LAYOUTS)('%s, Beans marked (the global node): no price, no count, no price for all', (viewMode) => {
         const { container } = render(<MarketplaceCard post={post()} viewMode={viewMode} beansMarked />);
         expect(container.textContent).not.toMatch(/left|LEFT|each|all for|5,500/);
-        expect(screen.queryByAltText('B')).toBeNull();
+        expect(screen.queryByAltText('Beans')).toBeNull();
     });
     it.each(LAYOUTS)('%s, a member\'s copy on the global community: its line only, never a count', (viewMode) => {
         const copy = { shownCopy: true, shownFrom: { host: 'byron.example', postId: null, name: 'Byron', url: 'https://byron.example', door: 'ask' }, shownPrice: '30000 each' };

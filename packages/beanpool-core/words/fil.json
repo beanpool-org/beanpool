@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "May ibang kumuha nito sa ngayon.",
   "You've had this before · done {date}": "Nakuha mo na ito dati · natapos noong {date}",
   "⭐ Review": "⭐ Review",
-  "Transferring {n} B to {name}": "Inililipat ang {n} B kay {name}",
+  "Transferring {amount} to {name}": "Inililipat ang {amount} kay {name}",
   "That deal is done.": "Tapos na ang kasunduang iyon.",
   "That request was declined.": "Tinanggihan ang kahilingang iyon.",
   "That deal was cancelled.": "Kinansela ang kasunduang iyon.",

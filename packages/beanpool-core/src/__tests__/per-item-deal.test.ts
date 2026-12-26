@@ -221,7 +221,7 @@ describe('Release pays what a per-item deal holds (D5, F7)', () => {
         expect(releaseAmount({ amount_c: c(900), hours: 3, itemOption: 'each' }, 1, { priceType: 'each' })).toBe(c(900));
         expect(releaseAmount({ amount_c: c(900), hours: 3 }, 1, { priceType: 'each' })).toBe(c(900));
         expect(releaseAmount({ amount_c: c(5500), hours: 20, itemOption: 'lot' }, 5, { priceType: 'fixed' })).toBe(c(5500));
-        expect(releaseLine({ amount_c: c(900), hours: 3, itemOption: 'each' }, { priceType: 'each' }, null, 'Rob')).toBe('Transferring 900 B to Rob');
+        expect(releaseLine({ amount_c: c(900), hours: 3, itemOption: 'each' }, { priceType: 'each' }, null, 'Rob')).toBe('Transferring 900 Beans to Rob');
     });
     it('an hourly deal is still re-rated by the time confirmed (unchanged)', () => {
         expect(releaseAmount({ amount_c: c(30), hours: 3 }, 1, { priceType: 'hourly' })).toBe(c(10));

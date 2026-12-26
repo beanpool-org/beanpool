@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Makubaliano hatua kwa hatua
 summary: Kuanzia kuomba hadi kulipwa, kwa Ofa na kwa Hitaji, na kuacha maoni.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## Wazo lake
@@ -42,7 +42,7 @@ Makubaliano ya kudumu hayashikilii chochote, kwa hivyo hakuna kati ya haya kinac
 Ninyi nyote mnaona kitufe cha **Ujumbe** cha kuzungumza, na **Ghairi Uzuiaji wa Amana** ili kulifuta. Kwenye programu ya wavuti, kitufe cha kulifuta ni **Ghairi Uzuiaji**.
 
 - Fanya kazi hiyo, au mkabidhi kitu hicho.
-- Mtu anayelipa anagusa **Toa maharagwe**, kisha **Toa maharagwe** tena ili kuthibitisha. Kwa kazi ya saa kwanza huandika masaa yaliyofanyiwa kazi hasa. Ikiwa yalikuwa machache, yaliyobaki yanamrudia. Ikiwa yalikuwa mengi zaidi, ya ziada yanachukuliwa kutoka kwake. Kila saa inalipwa kwa kiwango ambacho makubaliano yalifanywa kwacho. Kabla hajathibitisha, programu husema maharagwe mangapi yataenda na kwa nani, kama vile **Inahamisha maharagwe 100 kwenda kwa Kofi**.
+- Mtu anayelipa anagusa **Toa maharagwe**, kisha **Toa maharagwe** tena ili kuthibitisha. Kwa kazi ya saa kwanza huandika masaa yaliyofanyiwa kazi hasa. Ikiwa yalikuwa machache, yaliyobaki yanamrudia. Ikiwa yalikuwa mengi zaidi, ya ziada yanachukuliwa kutoka kwake. Kila saa inalipwa kwa kiwango ambacho makubaliano yalifanywa kwacho. Kabla hajathibitisha, programu husema maharagwe mangapi yataenda na kwa nani, kama vile **Inahamisha Maharagwe 100 kwenda kwa Kofi**.
 - Muuzaji hulipwa mara moja, ukiondoa ada ya soko ya 1.5%, ambayo huenda kwenye Mali za Pamoja za jumuiya yako.
 
 Mtu anayelipa pekee ndiye anayeweza kutoa maharagwe. Hakuna kikomo cha muda: maharagwe hubaki yamezuiliwa hadi yatolewe au biashara ighairiwe. Baada ya wiki moja, na kila wiki baada ya hapo, mtu anayelipa hupata kikumbusho.

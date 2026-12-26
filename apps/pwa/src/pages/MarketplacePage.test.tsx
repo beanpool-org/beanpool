@@ -1488,7 +1488,7 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
             await open(listing({ title: 'Lawn mower', price_c: 4500 }), []);
             fireEvent.click(await screen.findByRole('button', { name: /Accept Offer/ }));
             expect(await screen.findByText('Accept this Offer?')).toBeInTheDocument();
-            expect(screen.getByText(/By proceeding, you commit 45 B/)).toBeInTheDocument();
+            expect(screen.getByText(/By proceeding, you commit 45 Beans/)).toBeInTheDocument();
             expect(screen.queryByText(/I can do this|You'd do it for/)).not.toBeInTheDocument();
         });
 
@@ -1654,9 +1654,9 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         const row = await screen.findByTestId('deal-row-tx-d');
         fireEvent.click(within(row).getByRole('button', { name: /Release Beans/ }));
         const line = within(row).getByTestId('release-line-tx-d');
-        expect(line).toHaveTextContent('Transferring 60 B to Helper');
+        expect(line).toHaveTextContent('Transferring 60 Beans to Helper');
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '5' } });
-        expect(line).toHaveTextContent('Transferring 100 B to Helper');
+        expect(line).toHaveTextContent('Transferring 100 Beans to Helper');
         // A time that could mean two numbers says why, as the panel says it, and Release waits for one that can't.
         fireEvent.change(within(row).getByRole('textbox'), { target: { value: '1,000' } });
         expect(line).toHaveTextContent('Type the amount without thousands separators, like 1000.5.');
@@ -1671,9 +1671,9 @@ describe('MarketplacePage (deals-s4): a listing shows your deal for who you are'
         fireEvent.click(await screen.findByRole('button', { name: /Release Beans/ }));
         // Opened at the 2 hours the deal was struck for, as each row and the phone open it (it opened at 1: 15 B).
         expect(screen.getByRole('textbox')).toHaveValue('2');
-        expect(await screen.findByText('Transferring 30 B to Damo')).toBeInTheDocument();
+        expect(await screen.findByText('Transferring 30 Beans to Damo')).toBeInTheDocument();
         fireEvent.change(screen.getByRole('textbox'), { target: { value: '3' } });
-        expect(screen.getByText('Transferring 45 B to Damo')).toBeInTheDocument();
+        expect(screen.getByText('Transferring 45 Beans to Damo')).toBeInTheDocument();
     });
 
     it('a door that named a deal over by now: the listing as it is, Accept again, and what became of that deal', async () => {

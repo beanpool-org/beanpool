@@ -866,7 +866,7 @@
   "Taken up by someone else for now.": "Зараз це взяв хтось інший.",
   "You've had this before · done {date}": "У вас це вже було · завершено {date}",
   "⭐ Review": "⭐ Відгук",
-  "Transferring {n} B to {name}": "Переказ {n} бобів користувачеві {name}",
+  "Transferring {amount} to {name}": "Переказ {amount} користувачеві {name}",
   "That deal is done.": "Ця угода завершена.",
   "That request was declined.": "Цей запит відхилено.",
   "That deal was cancelled.": "Цю угоду скасовано.",

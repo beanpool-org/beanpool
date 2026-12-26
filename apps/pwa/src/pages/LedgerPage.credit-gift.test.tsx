@@ -110,7 +110,7 @@ describe('the Credit line tab beside Beans on Send (G1), on the web', () => {
             fireEvent.click(await screen.findByRole('button', { name: /Send Beans/ }));
             expect(screen.queryByTestId('send-kind-tabs')).toBeNull();
             expect(creditLineOutsideTile()).toEqual([]);
-            expect(screen.getByPlaceholderText('Amount (B)')).toBeInTheDocument();
+            expect(screen.getByPlaceholderText('Amount in Beans')).toBeInTheDocument();
             unmount();
             vi.mocked(request).mockClear();
         }

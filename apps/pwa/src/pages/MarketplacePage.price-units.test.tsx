@@ -144,7 +144,7 @@ describe('every price unit × Offer and Need, taken up on the web: what is shown
                     expect(held).toBe(1875);
                     if (kind === 'offer') {
                         expect(screen.getByText(/^By proceeding, you commit/).textContent).toBe(
-                            `By proceeding, you commit ${formatHundredths(held)} B (${estimateLength(unit, 2.5)}) to a Trust Wallet. When finalized, the provider will receive ${formatHundredths(held - feeOf(held))} B (net of 1.5% transaction fee (100% community owned) to fund the Commons Pool).`);
+                            `By proceeding, you commit ${formatHundredths(held)} Beans (${estimateLength(unit, 2.5)}) to a Trust Wallet. When finalized, the provider will receive ${formatHundredths(held - feeOf(held))} Beans (net of 1.5% transaction fee (100% community owned) to fund the Commons Pool).`);
                     } else {
                         expect(screen.getByText(needAnswerLine(held, 'David'))).toBeInTheDocument();
                     }
@@ -174,7 +174,7 @@ describe('every price unit × Offer and Need, taken up on the web: what is shown
                     // A total: nothing asked, the posted price held and sent with no quantity.
                     expect(screen.queryByText(/ESTIMATED|WEIGHT/)).toBeNull();
                     if (kind === 'offer') {
-                        expect(screen.getByText(/^By proceeding, you commit/).textContent).toContain(`commit ${formatHundredths(PRICE)} B to a Trust Wallet`);
+                        expect(screen.getByText(/^By proceeding, you commit/).textContent).toContain(`commit ${formatHundredths(PRICE)} Beans to a Trust Wallet`);
                     } else {
                         expect(screen.getByText(needAnswerLine(PRICE, 'David'))).toBeInTheDocument();
                     }
@@ -236,11 +236,11 @@ describe('a per-kilo deal released on the web: the weight confirmed, the figure 
         expect(actualWorkedLabel('per_kg')).toBe('ACTUAL WEIGHT (KILOS)');
         const box = screen.getByText('ACTUAL WEIGHT (KILOS)').parentElement!.querySelector('input') as HTMLInputElement;
         expect(box.value).toBe('2.5');
-        expect(screen.getByText(`Transferring ${formatHundredths(held)} B to David`)).toBeInTheDocument();
+        expect(screen.getByText(`Transferring ${formatHundredths(held)} Beans to David`)).toBeInTheDocument();
         fireEvent.change(box, { target: { value: '3' } });
         const paid = releaseAmount({ amount_c: held, hours: 2.5 }, 3, { priceType: 'per_kg' });
         expect(paid).toBe(2250);
-        expect(screen.getByText(`Transferring ${formatHundredths(paid)} B to David`)).toBeInTheDocument();
+        expect(screen.getByText(`Transferring ${formatHundredths(paid)} Beans to David`)).toBeInTheDocument();
         fireEvent.change(box, { target: { value: '0' } });
         expect((screen.getByRole('button', { name: 'Release Beans' }) as HTMLButtonElement).disabled).toBe(true);
         fireEvent.change(box, { target: { value: '3' } });

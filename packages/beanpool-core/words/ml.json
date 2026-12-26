@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "ഇപ്പോൾ മറ്റൊരാൾ ഇത് ഏറ്റെടുത്തു.",
   "You've had this before · done {date}": "നിങ്ങൾക്ക് മുമ്പ് ഇത് ലഭിച്ചിട്ടുണ്ട് · {date}-ന് പൂർത്തിയായി",
   "⭐ Review": "⭐ അവലോകനം",
-  "Transferring {n} B to {name}": "{name}-ലേക്ക് {n} പയർ കൈമാറുന്നു",
+  "Transferring {amount} to {name}": "{name}-ലേക്ക് {amount} കൈമാറുന്നു",
   "That deal is done.": "ആ ഇടപാട് പൂർത്തിയായി.",
   "That request was declined.": "ആ അഭ്യർത്ഥന നിരസിച്ചു.",
   "That deal was cancelled.": "ആ ഇടപാട് റദ്ദാക്കി.",

@@ -755,7 +755,7 @@
   "Taken up by someone else for now.": "Hiện người khác đã nhận.",
   "You've had this before · done {date}": "Bạn từng dùng cái này · xong ngày {date}",
   "⭐ Review": "⭐ Đánh giá",
-  "Transferring {n} B to {name}": "Đang chuyển {n} B cho {name}",
+  "Transferring {amount} to {name}": "Đang chuyển {amount} cho {name}",
   "That deal is done.": "Giao dịch đó đã xong.",
   "That request was declined.": "Yêu cầu đó đã bị từ chối.",
   "That deal was cancelled.": "Giao dịch đó đã bị hủy.",

@@ -464,7 +464,9 @@ export function releaseAmount(deal: ReleaseDeal, units: number | undefined, list
 export function releaseLine(deal: ReleaseDeal, listing: ReleaseListing, typed: ParsedAmount | null, payeeName: string): string {
     if (typed && !typed.ok && isAmbiguousAmount(typed.refusal)) return amountRefusalWords(typed.refusal);
     const units = typed ? (typed.ok ? typed.value : NaN) : undefined;
-    return t('Transferring {n} B to {name}', { n: formatHundredths(releaseAmount(deal, units, listing)), name: payeeName });
+    const moved = releaseAmount(deal, units, listing);
+    const amount = tn(moved / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(moved) });
+    return t('Transferring {amount} to {name}', { amount, name: payeeName });
 }
 
 /**

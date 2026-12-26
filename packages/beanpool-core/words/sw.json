@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "Mtu mwingine amechukua kwa sasa.",
   "You've had this before · done {date}": "Umewahi kupata hiki · kilikamilika {date}",
   "⭐ Review": "⭐ Maoni",
-  "Transferring {n} B to {name}": "Inahamisha maharagwe {n} kwenda kwa {name}",
+  "Transferring {amount} to {name}": "Inahamisha {amount} kwenda kwa {name}",
   "That deal is done.": "Mkataba huo umekamilika.",
   "That request was declined.": "Ombi hilo limekataliwa.",
   "That deal was cancelled.": "Mkataba huo umeghairiwa.",

@@ -755,7 +755,7 @@
   "Taken up by someone else for now.": "Sedang diambil orang lain.",
   "You've had this before · done {date}": "Anda pernah mendapatkannya · selesai {date}",
   "⭐ Review": "⭐ Ulasan",
-  "Transferring {n} B to {name}": "Mentransfer {n} B ke {name}",
+  "Transferring {amount} to {name}": "Mentransfer {amount} ke {name}",
   "That deal is done.": "Kesepakatan itu sudah selesai.",
   "That request was declined.": "Permintaan itu ditolak.",
   "That deal was cancelled.": "Kesepakatan itu dibatalkan.",

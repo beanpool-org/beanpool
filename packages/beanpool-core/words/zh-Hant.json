@@ -755,7 +755,7 @@
   "Taken up by someone else for now.": "暫時已被別人接下。",
   "You've had this before · done {date}": "你以前用過 · {date} 完成",
   "⭐ Review": "⭐ 評價",
-  "Transferring {n} B to {name}": "正在向 {name} 轉帳 {n} B",
+  "Transferring {amount} to {name}": "正在向 {name} 轉帳 {amount}",
   "That deal is done.": "那筆交易已完成。",
   "That request was declined.": "那個申請已被拒絕。",
   "That deal was cancelled.": "那筆交易已取消。",

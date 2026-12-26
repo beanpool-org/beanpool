@@ -616,7 +616,7 @@ export default function LedgerScreen() {
         // Sends are positive-balance only — you can only send beans you actually hold. Your credit
         // line (overdraft) is for trading, not for gifting yourself into debt.
         if (amount_c > balanceState.balance_c) {
-            setSendError(t('You can only send beans you hold — your balance is {balance}B.', { balance: formatHundredths(balanceState.balance_c) }));
+            setSendError(t('You can only send Beans you hold — your balance is {balance}.', { balance: tn(balanceState.balance_c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(balanceState.balance_c) }) }));
             return;
         }
         if (payHold.held) return;
@@ -1249,7 +1249,7 @@ export default function LedgerScreen() {
                                     <Text style={styles.pledgeName} numberOfLines={1}>{pl.projectTitle}</Text>
                                     <Text style={styles.pledgeDate}>{dayOf(pl.timestamp) ?? ''}</Text>
                                 </View>
-                                <Text style={styles.pledgeAmt}>{t('-{amount} B', { amount: formatHundredths(pl.amount_c) })}</Text>
+                                <Text style={styles.pledgeAmt}>{tn(pl.amount_c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(-pl.amount_c) })}</Text>
                             </View>
                         ))}
                     </View>

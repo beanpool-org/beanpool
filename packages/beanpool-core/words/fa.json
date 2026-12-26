@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "فعلاً شخص دیگری آن را گرفته است.",
   "You've had this before · done {date}": "قبلاً این را داشته‌اید · انجام‌شده در {date}",
   "⭐ Review": "⭐ نظر",
-  "Transferring {n} B to {name}": "در حال انتقال {n} B به {name}",
+  "Transferring {amount} to {name}": "در حال انتقال {amount} به {name}",
   "That deal is done.": "آن معامله انجام شد.",
   "That request was declined.": "آن درخواست رد شد.",
   "That deal was cancelled.": "آن معامله لغو شد.",

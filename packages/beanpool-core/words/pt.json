@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "Outra pessoa pegou por enquanto.",
   "You've had this before · done {date}": "Você já teve isto antes · concluído em {date}",
   "⭐ Review": "⭐ Avaliação",
-  "Transferring {n} B to {name}": "Transferindo {n} B para {name}",
+  "Transferring {amount} to {name}": "Transferindo {amount} para {name}",
   "That deal is done.": "Esse negócio foi concluído.",
   "That request was declined.": "Essa solicitação foi recusada.",
   "That deal was cancelled.": "Esse negócio foi cancelado.",

@@ -3982,7 +3982,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             <div className="flex gap-2 min-w-0 max-w-full">
                             {/* Text, not type="number": a number box reads "12,5" by the browser's language, not the member's (#2202). */}
                             <input
-                                placeholder={t('B', undefined, 'the Beans sign')}
+                                placeholder={t('Beans')}
                                 type="text"
                                 inputMode="decimal"
                                 ref={newPostPriceRef}

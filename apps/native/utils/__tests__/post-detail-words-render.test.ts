@@ -789,9 +789,9 @@ describe('every price unit, taken up on the phone: the box, the total, and what 
         expect(confirmWorkedLabel('per_kg')).toBe('CONFIRM ACTUAL WEIGHT (KILOS)');
         const box = Array.from(host.querySelectorAll('input')).find((i) => i.value === '2.5') as HTMLInputElement;
         expect(box).toBeTruthy();
-        expect(host.textContent).toContain('Transferring 18.75 B to Kofi');
+        expect(host.textContent).toContain('Transferring 18.75 Beans to Kofi');
         await type(box, '3');
-        expect(host.textContent).toContain(`Transferring ${formatHundredths(releaseAmount({ amount_c: 1875, hours: 2.5 }, 3, { priceType: 'per_kg' }))} B to Kofi`);
+        expect(host.textContent).toContain(`Transferring ${formatHundredths(releaseAmount({ amount_c: 1875, hours: 2.5 }, 3, { priceType: 'per_kg' }))} Beans to Kofi`);
         const release = host.querySelector('[data-testid="release-confirm"]') as HTMLButtonElement;
         await act(async () => { release.click(); });
         await settle(4);

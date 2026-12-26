@@ -486,7 +486,7 @@ describe('Send opened by an enterprise\'s page (stall slice 3)', () => {
         await click(confirm(), 'Confirm');
         // Red if a send to an enterprise may reach into the credit line (floor −150 here): only the 120 held may go.
         expect(node.sends).toEqual([]);
-        expect(text()).toContain('You can only send beans you hold — your balance is 120B.');
+        expect(text()).toContain('You can only send Beans you hold — your balance is 120 Beans.');
     });
 
     it.each([['first trade required'], ['positive balance required']] as const)('%s: today\'s alert, word for word, and no form', async (reader) => {

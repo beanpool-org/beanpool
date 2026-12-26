@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "अभी किसी और ने इसे लिया है।",
   "You've had this before · done {date}": "यह आपके पास पहले भी था · {date} को पूरा हुआ",
   "⭐ Review": "⭐ समीक्षा",
-  "Transferring {n} B to {name}": "{name} को {n} B स्थानांतरित कर रहे हैं",
+  "Transferring {amount} to {name}": "{name} को {amount} स्थानांतरित कर रहे हैं",
   "That deal is done.": "वह सौदा पूरा हो गया।",
   "That request was declined.": "वह अनुरोध अस्वीकार कर दिया गया।",
   "That deal was cancelled.": "वह सौदा रद्द कर दिया गया।",

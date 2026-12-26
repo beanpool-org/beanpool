@@ -792,7 +792,7 @@
   "Taken up by someone else for now.": "இப்போது வேறொருவர் இதை எடுத்துள்ளார்.",
   "You've had this before · done {date}": "இதை முன்பே பெற்றுள்ளீர்கள் · {date} அன்று முடிந்தது",
   "⭐ Review": "⭐ மதிப்புரை",
-  "Transferring {n} B to {name}": "{name}-க்கு {n} பயறு மாற்றப்படுகிறது",
+  "Transferring {amount} to {name}": "{name}-க்கு {amount} மாற்றப்படுகிறது",
   "That deal is done.": "அந்தப் பரிவர்த்தனை முடிந்தது.",
   "That request was declined.": "அந்தக் கோரிக்கை நிராகரிக்கப்பட்டது.",
   "That deal was cancelled.": "அந்தப் பரிவர்த்தனை ரத்துசெய்யப்பட்டது.",

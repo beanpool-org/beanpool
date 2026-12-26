@@ -805,7 +805,7 @@
   "Taken up by someone else for now.": "Otra persona lo ha tomado por ahora.",
   "You've had this before · done {date}": "Ya lo tuviste antes · terminado el {date}",
   "⭐ Review": "⭐ Reseña",
-  "Transferring {n} B to {name}": "Transfiriendo {n} B a {name}",
+  "Transferring {amount} to {name}": "Transfiriendo {amount} a {name}",
   "That deal is done.": "Ese trato ya terminó.",
   "That request was declined.": "Esa solicitud fue rechazada.",
   "That deal was cancelled.": "Ese trato se canceló.",

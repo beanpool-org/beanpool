@@ -6,17 +6,18 @@
  * text is large it scrolls sideways with a › hint (wrapping cost a second line at 320dp + 1.3x).
  *
  * Second row, always in the same place, changes with the type:
- * - All, For You, Offers, Needs: the map's category chip (one chip naming the current category, opening a
- *   panel of every category as tiles), then 📍 Distance, 🤝 Trust and 🫘 Beans only.
- * - Polls: Distance and Trust. Polls carry no goods category and no price, so the category chip and Beans
- *   only never applied to them; they are not shown there.
- * - Events: the map's date chips (All / Today / This weekend / Next 7 days), and nothing else.
+ * - All, For You, Offers, Needs: Category (one chip naming the current category, opening a panel of every
+ *   category as tiles), 📍 Distance, and More (components/MarketMoreSheet.tsx: Beans only, New members, my
+ *   groups, the Pricing Guide). DESIGN-market-small-screens-2612 §3.1, slice SM2.
+ * - Polls: Distance and More. Polls carry no goods category and no price, and are not a first trade, so Category,
+ *   Beans only and New members are not offered there.
+ * - Events: the map's date chips (All / Today / This weekend / Next 7 days); More only for a member in a group.
  *
  * As on the map, every choice is REMEMBERED across type switches but filters only while its chip is on
  * screen: a filter the member cannot see never hides a post.
  */
 
-import { foldApostrophes, HOME_SEARCH_MAX_CHARS, INTERESTS, interestsOf, listingFreeTags, readSearchSettings, searchFromMarket, searchTermsFor, postTagsOf, searchTagsFor, t, tierIndexForCredit, word, type HomeSearchSettings, type WordKey, own } from '@beanpool/core';
+import { foldApostrophes, HOME_SEARCH_MAX_CHARS, INTERESTS, interestsOf, listingFreeTags, readSearchSettings, searchFromMarket, searchTermsFor, postTagsOf, searchTagsFor, t, word, type HomeSearchSettings, type WordKey, own } from '@beanpool/core';
 import { CATEGORY_META, normalizeCategory } from '../constants/categories';
 import { EVENT_WINDOWS, eventInWindow, isEventInFeed, type EventWindow } from './events';
 import type { FilterChip } from './filter-chips';
@@ -116,7 +117,7 @@ export function marketSearchMatches(p: { title?: string | null; description?: st
     return false;
 }
 
-export type MarketExtraFilter = 'distance' | 'trust' | 'beans';
+export type MarketExtraFilter = 'distance' | 'beans' | 'newMembers';
 
 export type MarketSecondRow =
     | { kind: 'filters'; category: boolean; extras: MarketExtraFilter[] }
@@ -126,8 +127,8 @@ const EVENT_WINDOW_CHIPS: FilterChip<EventWindow>[] = EVENT_WINDOWS.map(w => ({ 
 
 export function marketSecondRow(type: MarketTypeFilter): MarketSecondRow {
     if (type === 'events') return { kind: 'eventWindows', chips: EVENT_WINDOW_CHIPS };
-    if (type === 'polls') return { kind: 'filters', category: false, extras: ['distance', 'trust'] };
-    return { kind: 'filters', category: true, extras: ['distance', 'trust', 'beans'] };
+    if (type === 'polls') return { kind: 'filters', category: false, extras: ['distance'] };
+    return { kind: 'filters', category: true, extras: ['distance', 'beans', 'newMembers'] };
 }
 
 export interface MarketFilterState {
@@ -135,18 +136,18 @@ export interface MarketFilterState {
     /** 'all' or a category id from CATEGORY_META. */
     category: string;
     eventWindow: EventWindow;
-    /** 'all' or a TRUST_FILTERS id. */
-    trust: string;
+    /** Posts from members still to make their first trade only (More's "New members"). */
+    newMembers: boolean;
     beansOnly: boolean;
     radiusKm: number | null;
     /** Where the radius is measured from; null falls back to the default centre. */
     center: { lat: number; lng: number } | null;
-    /** 'all' or a group id. The group chips are their own row and always on screen. */
+    /** 'all' or a group id, picked in More, under every type. */
     groupId: string;
 }
 
 export const DEFAULT_MARKET_FILTERS: MarketFilterState = {
-    type: 'all', category: 'all', eventWindow: 'all', trust: 'all', beansOnly: false, radiusKm: null, center: null, groupId: 'all',
+    type: 'all', category: 'all', eventWindow: 'all', newMembers: false, beansOnly: false, radiusKm: null, center: null, groupId: 'all',
 };
 
 /** The radius centre when the member has not picked one (kept from the feed's original filter). */
@@ -173,7 +174,7 @@ function onScreen(state: MarketFilterState) {
         category: row.kind === 'filters' && row.category,
         eventWindow: row.kind === 'eventWindows',
         distance: extras.includes('distance'),
-        trust: extras.includes('trust'),
+        newMembers: extras.includes('newMembers'),
         beans: extras.includes('beans'),
     };
 }
@@ -238,16 +239,8 @@ export function feedPostVisible(p: any, state: MarketFilterState, ctx: MarketFil
     // #108: beans-only browse hides anything that also asks for cash, and polls and events (no price).
     if (show.beans && state.beansOnly && (type === 'poll' || type === 'event' || p.cash_also_needed === 1)) return false;
 
-    if (show.trust && state.trust !== 'all') {
-        // author_energy_cycled is the author's tier credit, whole hundredths of a Bean as the node sends it (core's tier
-        // thresholds are in hundredths too); 'resident' / 'steward' / 'elder' mean "at least".
-        const tierIdx = tierIndexForCredit(p.author_energy_cycled ?? 0);
-        if (state.trust === 'founding' && (type === 'poll' || type === 'event' || !p.authorFoundingNeeded)) return false;
-        if (state.trust === 'new' && tierIdx > 0) return false;
-        if (state.trust === 'resident' && tierIdx < 1) return false;
-        if (state.trust === 'steward' && tierIdx < 2) return false;
-        if (state.trust === 'elder' && tierIdx < 3) return false;
-    }
+    // A post by someone still to make their first trade; polls and events are not a first trade.
+    if (show.newMembers && state.newMembers && (type === 'poll' || type === 'event' || !p.authorFoundingNeeded)) return false;
 
     // A post with no location is kept, as before: the radius cannot place it.
     if (show.distance && state.radiusKm && p.lat && p.lng) {
@@ -300,7 +293,7 @@ export function marketFilterSet(state: MarketFilterState): boolean {
 }
 
 /**
- * Whether a chip past the type pills narrows the list: a group, a category, the event window, a distance, a trust level or
+ * Whether a filter past the type pills narrows the list: a group, a category, the event window, a distance, New members or
  * Beans only, each where it shows.
  */
 export function marketNarrowedPastType(state: MarketFilterState): boolean {
@@ -309,7 +302,7 @@ export function marketNarrowedPastType(state: MarketFilterState): boolean {
         || (show.category && state.category !== 'all')
         || (show.eventWindow && state.eventWindow !== 'all')
         || (show.distance && state.radiusKm !== null)
-        || (show.trust && state.trust !== 'all')
+        || (show.newMembers && state.newMembers)
         || (show.beans && state.beansOnly);
 }
 
@@ -323,21 +316,41 @@ export function distanceChipLabel(radiusKm: number | null): string {
     return t('📍 {distance} ▾', { distance: radiusWords(radiusKm) });
 }
 
-/** `trust` is the chosen TRUST_FILTERS entry (components/TrustPickerSheet). */
-export function trustChipLabel(trust: { id: string; emoji: string; label: WordKey } | undefined): string {
-    return trust && trust.id !== 'all' ? t('{emoji} {label} ▾', { emoji: trust.emoji, label: t(trust.label) }) : t('🤝 Trust ▾');
+/** The rows the More sheet holds, in order. Empty: the More chip is not drawn. */
+export type MarketMoreRow = 'beans' | 'newMembers' | 'who' | 'pricing';
+
+/**
+ * What More offers under this type (§3.1): the switches the type answers to, my groups for a member in one, and the Pricing
+ * Guide where the community trades in Beans. Under Events only the group choice, which narrows events too.
+ */
+export function marketMoreRows(type: MarketTypeFilter, { showsBeans, inGroup }: { showsBeans: boolean; inGroup: boolean }): MarketMoreRow[] {
+    const row = marketSecondRow(type);
+    if (row.kind !== 'filters') return inGroup ? ['who'] : [];
+    const out: MarketMoreRow[] = [];
+    if (showsBeans && row.extras.includes('beans')) out.push('beans');
+    if (row.extras.includes('newMembers')) out.push('newMembers');
+    if (inGroup) out.push('who');
+    if (showsBeans) out.push('pricing');
+    return out;
 }
 
-export function beansChipLabel(beansOnly: boolean): string {
-    return beansOnly ? t('🫘 Beans only ✓') : t('🫘 Beans only');
+/** How many of More's filters are on and narrowing the list under this type. */
+export function marketMoreCount(state: Pick<MarketFilterState, 'type' | 'beansOnly' | 'newMembers' | 'groupId'>): number {
+    const row = marketSecondRow(state.type);
+    const extras = row.kind === 'filters' ? row.extras : [];
+    return Number(extras.includes('beans') && state.beansOnly)
+        + Number(extras.includes('newMembers') && state.newMembers)
+        + Number(state.groupId !== 'all');
+}
+
+export function moreChipLabel(on: number): string {
+    return on > 0 ? t('More · {n} ▾', { n: on }) : t('More ▾');
 }
 
 /** Longest the search term may run in the active-filter chip before it is cut with an ellipsis. */
 const SUMMARY_SEARCH_MAX = 16;
 
 export interface MarketFilterSummaryLabels {
-    /** Trust filter label by id, in the member's language (TRUST_FILTERS lives with its React Native sheet). */
-    trustLabel?: (id: string) => string | undefined;
     /** Group name by id. */
     groupName?: (id: string) => string | undefined;
 }
@@ -366,7 +379,7 @@ export function marketFilterSummary(state: MarketFilterState, search: string, la
         if (w) parts.push(t(w.label));
     }
     if (show.distance && state.radiusKm !== null) parts.push(radiusWords(state.radiusKm));
-    if (show.trust && state.trust !== 'all') parts.push(labels.trustLabel?.(state.trust) ?? state.trust);
+    if (show.newMembers && state.newMembers) parts.push(t('New members'));
     if (show.beans && state.beansOnly) parts.push(t('Beans only'));
     if (state.groupId !== 'all') parts.push(labels.groupName?.(state.groupId) ?? t('Group'));
     return parts.length ? parts.join(' · ') : null;

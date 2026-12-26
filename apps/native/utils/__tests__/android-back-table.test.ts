@@ -377,7 +377,7 @@ describe("Android's Back on a sheet (A3): every phone <Modal> has onRequestClose
 
     // The six the walk found (its seventh, CreateGroupModal.tsx:13, is a comment; that sheet already had one).
     it.each([
-        'components/TrustPickerSheet.tsx',
+        'components/MarketMoreSheet.tsx',
         'components/MyDealsSheet.tsx',
         'components/CategoryPickerSheet.tsx',
         'components/ReviewModal.tsx',

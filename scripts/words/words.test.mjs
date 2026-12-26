@@ -22,6 +22,7 @@ import './money-words.test.mjs';
 import './b18-extraction.test.mjs';
 import './button-words.test.mjs';
 import './core-copies.test.mjs';
+import './kind-words.test.mjs';
 
 const pkgOf = (file, text, extra = {}) => {
     const { calls, found, problems } = extractFromSource(file, text);

@@ -1,32 +1,11 @@
 /**
- * Marketplace Categories — 16-category spec
  * Blue (#3b82f6) = Offers, Orange (#f97316) = Needs
- *
- * Each category's name is a word() key, shown through t(cat.label) where a member reads it (the phone's
- * constants/categories.ts keys where the words are the same: 'Services', 'Tools', …). The id is what the node stores.
  */
 import type { PhotoFocus, ShownFromLine } from '@beanpool/core';
-import { t, word } from '@beanpool/core';
+import { MARKET_CATEGORIES, t } from '@beanpool/core';
 
-export const MARKETPLACE_CATEGORIES = [
-    { id: 'food', emoji: '🥕', label: word('Food & Produce') },
-    { id: 'services', emoji: '🤝', label: word('Services') },
-    { id: 'labour', emoji: '👷', label: word('Labour') },
-    { id: 'tools', emoji: '🛠️', label: word('Tools') },
-    { id: 'goods', emoji: '📦', label: word('Goods') },
-    { id: 'garden', emoji: '🌻', label: word('Garden') },
-    { id: 'housing', emoji: '🏠', label: word('Housing') },
-    { id: 'transport', emoji: '🚗', label: word('Transport') },
-    { id: 'education', emoji: '📚', label: word('Education') },
-    { id: 'arts', emoji: '🎨', label: word('Arts') },
-    { id: 'health', emoji: '🌿', label: word('Health & Wellness') },
-    { id: 'care', emoji: '❤️', label: word('Care & Support') },
-    { id: 'animals', emoji: '🐾', label: word('Animals') },
-    { id: 'tech', emoji: '💻', label: word('Tech & Digital') },
-    { id: 'energy', emoji: '☀️', label: word('Energy') },
-    { id: 'mindset', emoji: '📜', label: word('Mindset & Philosophy') },
-    { id: 'general', emoji: '🌱', label: word('General') },
-] as const;
+/** Core's one list with the short names (word() keys, shown through t(cat.label)). The id is what the node stores. */
+export const MARKETPLACE_CATEGORIES = MARKET_CATEGORIES.map(c => ({ id: c.id, emoji: c.emoji, label: c.short }));
 
 // ⚡ Bolt: O(1) Map lookup for marketplace categories instead of repeated O(N) .find() scans
 export const MARKETPLACE_CATEGORIES_BY_ID = new Map(

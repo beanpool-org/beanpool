@@ -3938,5 +3938,27 @@
   "{n} day left|{n} days left": {
     "one": "{n} நாள் மீதமுள்ளது",
     "other": "{n} நாட்கள் மீதமுள்ளன"
+  },
+  "Approve and hold in trust": "ஒப்புதல் அளித்து நம்பிக்கையுடன் வைக்கவும்",
+  "Cancel deal": "ஒப்பந்தத்தை ரத்து செய்",
+  "{n} week|{n} weeks": {
+    "one": "{n} வாரம்",
+    "other": "{n} வாரங்கள்"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} மாதம்",
+    "other": "{n} மாதங்கள்"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} ஆண்டு",
+    "other": "{n} ஆண்டுகள்"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} கிலோ",
+    "other": "{n} கிலோ"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} வர்த்தகம்",
+    "other": "{n} வர்த்தகங்கள்"
   }
 }

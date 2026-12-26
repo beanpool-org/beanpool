@@ -261,17 +261,6 @@ export function enterpriseKnownShare(keepers: Array<{ knownGrant: number; enterp
     return keepers.reduce((sum, k) => sum + Math.floor(Math.floor(Math.max(0, k.knownGrant) / 2) / Math.max(1, k.enterprisesKept)), 0);
 }
 
-/**
- * Formats an amount (whole hundredths) as an approximate time equivalent.
- * Examples: 500 (5 Beans) → "≈ 8min", 4000 (40) → "≈ 1.0hr", 32000 (320) → "≈ 8hr"
- */
-export function formatTimeEquivalent(amount: Hundredths): string {
-    const hours = Math.abs(amount) / PROTOCOL_CONSTANTS.REFERENCE_RATE;
-    if (hours < 0.5) return `≈ ${Math.round(hours * 60)}min`;
-    if (hours < 10) { const tenths = Math.round(hours * 10); return `≈ ${Math.trunc(tenths / 10)}.${tenths % 10}hr`; }
-    return `≈ ${Math.round(hours)}hr`;
-}
-
 // ── Synthetic accounts ────────────────────────────────────────────────────────
 // Accounts that are not people. They hold balances and trade, but they have no member
 // record, no profile, no trust tier, and must never be addressable as a transfer

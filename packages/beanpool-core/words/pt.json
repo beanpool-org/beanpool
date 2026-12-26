@@ -3938,5 +3938,31 @@
   "{n} day left|{n} days left": {
     "one": "resta {n} dia",
     "other": "restam {n} dias"
+  },
+  "Approve and hold in trust": "Aprovar e reter em custódia",
+  "Cancel deal": "Cancelar acordo",
+  "{n} hour|{n} hours": {
+    "one": "{n} hora",
+    "other": "{n} horas"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} semana",
+    "other": "{n} semanas"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} mês",
+    "other": "{n} meses"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} ano",
+    "other": "{n} anos"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} quilo",
+    "other": "{n} quilos"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} troca",
+    "other": "{n} trocas"
   }
 }

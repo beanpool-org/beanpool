@@ -2271,10 +2271,11 @@ function PostDetailModal() {
                                         {(() => {
                                             const parsed = parseHundredths(editCredits);
                                             if (parsed.ok && parsed.value > 0) {
-                                                const net = formatHundredths(parsed.value - feeOf(parsed.value));
+                                                const paid = parsed.value - feeOf(parsed.value);
+                                                const net = formatHundredths(paid);
                                                 return editType === 'offer'
-                                                    ? t('1.5% fee: You will receive {amount} Beans.', { amount: net })
-                                                    : t('1.5% fee: Helper receives {amount} Beans.', { amount: net });
+                                                    ? tn(paid / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: net })
+                                                    : tn(paid / 100, '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.', { amount: net });
                                             }
                                             return t('1.5% transaction fee funds community projects & solvency.');
                                         })()}

@@ -38,7 +38,7 @@ type Step = ProfileStep;
 export default function ProfileSetupScreen() {
     // Follows light/dark like the rest of the app; light draws exactly as before (utils/onboarding-colors.ts).
     const { colors, dark } = useOnboardingColors();
-    const styles = useMemo(() => makeStyles(colors, dark), [colors, dark]);
+    const styles = useMemo(() => makeStyles(colors), [colors]);
     const { identity, setIdentity } = useIdentity();
     // When launched as the wizard-on-join, `redirect` says where to land after
     // finishing (or cancelling) — the member has already joined, so there's no
@@ -524,7 +524,7 @@ export default function ProfileSetupScreen() {
     );
 }
 
-function makeStyles(colors: AppColors, dark: boolean) {
+function makeStyles(colors: AppColors) {
 return StyleSheet.create({
     container: { flex: 1, backgroundColor: colors.surface.page },
     scroll: { padding: 20, paddingBottom: 48 },
@@ -561,7 +561,7 @@ return StyleSheet.create({
         alignItems: 'center', justifyContent: 'center', flexShrink: 0,
     },
     // Filled blue with a white tick. The outline is the lighter blue in dark: the fill alone reads 2.9:1 on the dark row, under the 3:1 a control needs.
-    offerBoxOn: { backgroundColor: palette.blue600, borderColor: dark ? palette.blue400 : palette.blue600 },
+    offerBoxOn: { backgroundColor: palette.blue600, borderColor: colors.text.link },
     offerTick: { color: colors.text.inverse, fontSize: 15, fontWeight: '800' },
     offerThumb: { marginRight: 12, flexShrink: 0 },
     offerText: { flex: 1, flexShrink: 1, color: colors.text.body, fontSize: 14, lineHeight: 20, fontWeight: '600' },
@@ -572,7 +572,7 @@ return StyleSheet.create({
     photoWait: { color: colors.text.secondary, fontSize: 14, lineHeight: 20, marginBottom: 12, textAlign: 'center' },
     // Name-step availability hints
     hintMuted: { color: colors.text.secondary, fontSize: 13, marginTop: -8, marginBottom: 12 },
-    hintOk: { color: dark ? palette.emerald400 : (palette.green700 || '#15803d'), fontSize: 13, fontWeight: '600', marginTop: -8, marginBottom: 12 },
+    hintOk: { color: colors.feedback.success.fg, fontSize: 13, fontWeight: '600', marginTop: -8, marginBottom: 12 },
     hintTaken: { color: colors.feedback.danger.fg, fontSize: 13, fontWeight: '600', marginTop: -8, marginBottom: 10 },
     suggestRow: { flexDirection: 'row', flexWrap: 'wrap', marginBottom: 12 },
     suggestChip: {

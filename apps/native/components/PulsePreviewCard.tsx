@@ -58,7 +58,7 @@ export function PulsePreviewCard({
     onToggleOptIn,
     showReviewToggle = false,
 }: Props) {
-    const { colors, theme } = useTheme();
+    const { colors } = useTheme();
     const styles = useStyles(makeStyles);
     const [imageError, setImageError] = useState(false);
 
@@ -196,7 +196,7 @@ export const makeStyles = ({ colors, theme }: { colors: AppColors; theme: string
             elevation: 2,
         },
         cardDuplicate: {
-            borderColor: theme === 'dark' ? '#d97706' : '#f59e0b',
+            borderColor: colors.feedback.warning.solid,
         },
         cardOptedOut: {
             opacity: 0.6,
@@ -249,7 +249,7 @@ export const makeStyles = ({ colors, theme }: { colors: AppColors; theme: string
         categoryBadge: {
             flexDirection: 'row',
             alignItems: 'center',
-            backgroundColor: theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)',
+            backgroundColor: colors.surface.subtle,
             paddingVertical: 4,
             paddingHorizontal: 8,
             borderRadius: 12,
@@ -316,14 +316,14 @@ export const makeStyles = ({ colors, theme }: { colors: AppColors; theme: string
         duplicateBanner: {
             flexDirection: 'row',
             alignItems: 'center',
-            backgroundColor: theme === 'dark' ? 'rgba(245, 158, 11, 0.15)' : '#fef3c7',
+            backgroundColor: colors.feedback.warning.bg,
             paddingVertical: 8,
             paddingHorizontal: 12,
             borderRadius: 10,
             marginTop: 12,
             gap: 8,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? 'rgba(245, 158, 11, 0.3)' : '#fde68a',
+            borderColor: colors.feedback.warning.border,
         },
         duplicateIcon: {
             fontSize: 14,

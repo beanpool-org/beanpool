@@ -140,7 +140,7 @@ function SheetBody({ open, target, name, me, blocked = false, onUnblock, onClose
         return (
             <View style={styles.backdrop}>
                 <View style={[styles.sheet, { paddingBottom: Math.max(insets.bottom, 12), maxHeight: lift.maxHeight }]} testID="member-sheet-done">
-                    <ScrollView style={styles.scroll} contentContainerStyle={styles.body}>
+                    <ScrollView style={styles.scroll} contentContainerStyle={[styles.body, { paddingTop: 20 }]}>
                         <Text style={styles.text} accessibilityRole="alert" accessibilityLiveRegion="polite">{said}</Text>
                     </ScrollView>
                     <View style={styles.foot}>

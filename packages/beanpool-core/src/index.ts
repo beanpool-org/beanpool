@@ -195,6 +195,8 @@ export * from './event-repeat.js';
 export * from './words.js';
 export * from './amount-input.js';
 export * from './report-kind.js';
+// Reporting and blocking a member: the reasons, both sheets' words and what a tap sends (both apps).
+export * from './member-report.js';
 export * from './group-options.js';
 export * from './start-something.js';
 export * from './starter-offers.js';

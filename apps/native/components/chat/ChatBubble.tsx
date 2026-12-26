@@ -17,6 +17,7 @@ import { isTombstone, messageTime, tombstoneWords, reactionSummary, removedRunLi
 import { chatLineWords } from '../../utils/chat-line-words';
 import { CHAT_FOLD_LINES, splitTextWithLinks, t, tn } from '@beanpool/core';
 import { useChatFold } from './ChatFold';
+import { BubbleHold } from './bubbleHold';
 import type { ChatStyles } from './styles';
 
 export interface ChatQuote {
@@ -39,10 +40,13 @@ interface Props {
     /** The listing this message is about (ChatAbout.tsx), drawn at the top of the bubble. */
     about?: React.ReactNode;
     onPress?: (event: any) => void;
-    /** Press and hold: opens what a tap opens (WhatsApp's way in), so Copy is one hold away. */
+    /** Press and hold: opens what a tap opens (WhatsApp's way in). */
     onLongPress?: (event: any) => void;
-    /** Copies the words. Given, a screen reader gets a "Copy message" action on the bubble itself. */
-    onCopy?: () => void;
+    /** The line's menu is open: the bubble is outlined. */
+    highlighted?: boolean;
+    /** What a screen reader offers on the bubble itself, and what runs one. */
+    actions?: BubbleAction[];
+    onAction?: (name: string) => void;
     /** Left out, a link reads as its words and nothing opens: a chat that is still a message request (R1). */
     onPressUrl?: (url: string) => void;
     /** A DM photo, drawn above the words. */
@@ -66,9 +70,9 @@ function renderTextWithLinks(text: string, linkStyle: any, onPressUrl?: (url: st
     );
 }
 
-const COPY_ACTION = 'copyMessage';
+export interface BubbleAction { name: string; label: string }
 
-export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about, onPress, onLongPress, onCopy, onPressUrl, attachment, status, footer, editing }: Props) {
+export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about, onPress, onLongPress, highlighted, actions, onAction, onPressUrl, attachment, status, footer, editing }: Props) {
     const removed = isTombstone(item);
     const fold = useChatFold(item.id, item.text ?? '', !removed && !editing);
     const { emojis, total } = removed ? { emojis: [] as string[], total: 0 } : reactionSummary(item.metadata);
@@ -80,9 +84,9 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
             accessibilityRole={removed ? 'text' : 'button'}
             onPress={removed ? undefined : onPress}
             onLongPress={removed ? undefined : onLongPress}
-            // A screen reader's own menu for the bubble: Copy without opening the bar first.
-            accessibilityActions={!removed && onCopy ? [{ name: COPY_ACTION, label: t('Copy message') }] : undefined}
-            onAccessibilityAction={!removed && onCopy ? (e: any) => { if (e?.nativeEvent?.actionName === COPY_ACTION) onCopy(); } : undefined}
+            // A screen reader's own menu for the bubble: each action without opening the sheet first.
+            accessibilityActions={!removed && actions?.length ? actions : undefined}
+            onAccessibilityAction={!removed && actions?.length ? (e: any) => onAction?.(e?.nativeEvent?.actionName) : undefined}
             disabled={removed}
             style={[
                 styles.messageBubble,
@@ -91,6 +95,7 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                 total > 0 ? { paddingBottom: 24 } : null,
             ]}
         >
+        <BubbleHold.Provider value={removed ? undefined : onLongPress}>
             {!!authorLabel && !removed && (
                 <Text style={styles.messageAuthor} numberOfLines={1}>{authorLabel}</Text>
             )}
@@ -106,6 +111,7 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                     accessibilityRole="button"
                     accessibilityLabel={t('Replying to {name}. Show the message.', { name: quote.author })}
                     onPress={quote.onPress}
+                    onLongPress={onLongPress}
                     style={[styles.quoteContainer, isMe ? styles.quoteMe : styles.quoteOther]}
                 >
                     <Text style={[styles.quoteAuthor, isMe ? styles.quoteAuthorMe : styles.quoteAuthorOther]}>{quote.author}</Text>
@@ -136,6 +142,7 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                                 accessibilityHint={fold.open ? t('Show less') : t('Show the whole message')}
                                 accessibilityState={{ expanded: fold.open }}
                                 onPress={fold.toggle}
+                                onLongPress={onLongPress}
                                 style={styles.foldButton}
                             >
                                 <Text style={[styles.foldText, isMe ? styles.foldTextMe : styles.foldTextOther]}>
@@ -179,6 +186,8 @@ export function ChatBubble({ item, isMe, styles, kind, authorLabel, quote, about
                     </Text>
                 </View>
             )}
+            {highlighted && <View testID="bubble-highlight" pointerEvents="none" style={styles.messageHighlight} />}
+        </BubbleHold.Provider>
         </Pressable>
     );
 }

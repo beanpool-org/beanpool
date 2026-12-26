@@ -97,6 +97,7 @@ import { groupNameShown, normaliseTappedUrl, t, tn, type GuestNameRows } from '@
 import { makeChatStyles } from './chat/styles';
 import { ChatMessageList, scrollChatToBottom } from './chat/ChatMessageList';
 import { ChatMessageRow } from './chat/ChatMessageRow';
+import { useMessageMenu } from './chat/useMessageMenu';
 import { ChatComposer, type ChatComposerHandle } from './chat/ChatComposer';
 import { VoiceBubble } from './chat/VoiceBubble';
 import { VoicePlaybackProvider } from './chat/VoicePlayback';
@@ -246,9 +247,7 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
     const [editingMessage, setEditingMessage] = useState<ChatMessage | null>(null);
     // The line being reported (group chat photos S6): its report sheet is open while this is set.
     const [reportingMessage, setReportingMessage] = useState<ChatMessage | null>(null);
-    const [activeMessageActionsId, setActiveMessageActionsId] = useState<string | null>(null);
-    const [activeEmojiPickerId, setActiveEmojiPickerId] = useState<string | null>(null);
-    const [pickerPosition, setPickerPosition] = useState<'top' | 'bottom'>('top');
+    const messageMenu = useMessageMenu();
     // Seeded from this chat's "Your groups" row, so a mute set on an earlier visit shows (and can be undone) before
     // the chat loads — and on a node too old to return the mute with an enterprise thread.
     const [mute, setMute] = useState<YourChatMute | null>(() => chatMuteFromRows(at ? heldGroups.rowsOf(at) : yourGroupsStore.getState().items, id));
@@ -772,8 +771,6 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
 
     const react = async (messageId: string, emoji: string) => {
         if (!me) return;
-        setActiveEmojiPickerId(null);
-        setActiveMessageActionsId(null);
         try {
             await toggleMessageReactionApi(messageId, me, emoji, at, id);
             hapticSuccess();
@@ -785,8 +782,6 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
     };
 
     const removeMessage = async (item: ChatMessage) => {
-        setActiveMessageActionsId(null);
-        setActiveEmojiPickerId(null);
         const author = chatAuthorWords(item.authorName) || (item.senderId || '').slice(0, 8);
         await Promise.race([KeyboardController.dismiss(), new Promise(r => setTimeout(r, 400))]);
         Alert.alert(t('Remove this message?'), t('It will read "Removed by a convenor" to everyone in the chat.'), [
@@ -803,8 +798,6 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
     };
 
     const openReport = (item: ChatMessage) => {
-        setActiveMessageActionsId(null);
-        setActiveEmojiPickerId(null);
         setReportingMessage(item);
     };
 
@@ -827,8 +820,6 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
     };
 
     const deleteMessage = async (item: ChatMessage) => {
-        setActiveMessageActionsId(null);
-        setActiveEmojiPickerId(null);
         await Promise.race([KeyboardController.dismiss(), new Promise(r => setTimeout(r, 400))]);
         Alert.alert(t('Delete for everyone?'), t('It will read "This message was deleted" to everyone in the chat.'), [
             { text: t('Cancel'), style: 'cancel' },
@@ -1079,32 +1070,24 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 isMe={isMe}
                 styles={chat}
                 actions={actions}
-                showActions={activeMessageActionsId === item.id}
-                showEmojiPicker={activeEmojiPickerId === item.id}
-                pickerPosition={pickerPosition}
-                onPressBubble={(event: any) => {
+                menuOpen={messageMenu.openId === item.id}
+                onCloseMenu={messageMenu.close}
+                bottomInset={insets.bottom}
+                menuAuthor={chatAuthorWords(item.authorName) || (item.senderId || '').slice(0, 8)}
+                // The message's details, in its menu: an earlier key of the member's, or a name on a new key (§6).
+                menuNote={item.integrityNote ? chatLineWords(item.integrityNote) : null}
+                onPressBubble={() => {
                     if (linkPressedRef.current) { linkPressedRef.current = false; return; }
                     if (item.sendState === 'failed') { handleFailedMessagePress(item); return; }
-                    // Nothing on offer (an enterprise thread, an observer, a tombstone): no empty bar.
+                    // Nothing on offer (a tombstone): no empty sheet.
                     if (!hasAnyAction(actions)) return;
-                    const pageY = event?.nativeEvent?.pageY;
-                    setPickerPosition(pageY && pageY < 230 ? 'bottom' : 'top');
-                    if (activeMessageActionsId === item.id) {
-                        setActiveMessageActionsId(null);
-                        setActiveEmojiPickerId(null);
-                    } else {
-                        setActiveMessageActionsId(item.id);
-                        setActiveEmojiPickerId(null);
-                    }
+                    void messageMenu.open(item.id);
                 }}
-                onReply={() => { setReplyToMessage(item); setEditingMessage(null); setActiveMessageActionsId(null); }}
-                onToggleEmojiPicker={() => setActiveEmojiPickerId(activeEmojiPickerId === item.id ? null : item.id)}
+                onReply={() => { setReplyToMessage(item); setEditingMessage(null); }}
                 onEdit={() => {
                     setEditingMessage(item);
                     setReplyToMessage(null);
                     composerRef.current?.setText(item.text || '');
-                    setActiveMessageActionsId(null);
-                    setActiveEmojiPickerId(null);
                 }}
                 onDelete={() => deleteMessage(item)}
                 onRemove={() => removeMessage(item)}
@@ -1119,10 +1102,6 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 attachment={photoSlot ?? voiceSlot}
                 footer={photoFooter}
             />
-            {/* The message's details, with its actions: an earlier key of the member's, or a name on a new key (§6). */}
-            {activeMessageActionsId === item.id && !!item.integrityNote && (
-                <Text style={styles.sealedDetails} accessibilityRole="text">{chatLineWords(item.integrityNote)}</Text>
-            )}
             </>
         );
     };
@@ -1173,10 +1152,8 @@ export function GroupChatView({ kind, id, justCreated, initialName, openInfo, in
                 items={listItems}
                 styles={chat}
                 renderMessage={renderMessage}
-                activeId={activeEmojiPickerId || activeMessageActionsId}
-                activeEmojiRow={activeEmojiPickerId ? pickerPosition : null}
+                keepPlaceRef={messageMenu.keepPlaceRef}
                 onAtBottomChange={atBottom => { atBottomRef.current = atBottom; }}
-                onCloseMenu={() => { setActiveMessageActionsId(null); setActiveEmojiPickerId(null); }}
                 // Inverted: the footer is what renders at the visual TOP, above the oldest message.
                 ListFooterComponent={showInvitePrompt ? invitePrompt : null}
                 ListEmptyComponent={
@@ -1332,7 +1309,6 @@ const makeStyles = ({ colors }: ThemeContextType) =>
         skipText: { fontSize: 15, fontWeight: '700', color: colors.text.secondary },
         inviteHint: { fontSize: 12, color: colors.text.muted, textAlign: 'center' },
         systemWrap: { alignItems: 'center', marginVertical: 6, paddingHorizontal: 16 },
-        sealedDetails: { fontSize: 12, color: colors.text.muted, textAlign: 'center', marginTop: 2 },
         securing: { marginHorizontal: 12, marginBottom: 6, fontSize: 13, color: colors.text.secondary, textAlign: 'center' },
         keyNotice: {
             marginHorizontal: 12, marginBottom: 6, padding: 8, borderRadius: 10, fontSize: 13, textAlign: 'center',

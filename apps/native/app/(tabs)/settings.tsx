@@ -46,7 +46,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { databaseFileUris, storageSizeWords } from '../../utils/database-file-size';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
-import { settingsBack, type SettingsMode, type SignOutStep } from '../../utils/in-screen-back';
+import { settingsBack, signOutStepOn, type SettingsMode, type SignOutStep } from '../../utils/in-screen-back';
 import { useInScreenBack } from '../../utils/use-in-screen-back';
 import { useSubpageAtTop } from '../../utils/subpage-at-top';
 import { communitySwitched } from '../../utils/community-switch';
@@ -1087,6 +1087,8 @@ export default function SettingsScreen() {
     useEffect(() => {
         if (mode !== 'protection') putProtectionWordsAway();
         if (mode !== 'seed') putSeedWordsAway();
+        // And the sign-out sheet closes on any page it doesn't open: the card's Edit, tapped while it shows.
+        setSignOutStep((step) => signOutStepOn(mode, step));
     }, [mode, putProtectionWordsAway, putSeedWordsAway]);
     // A Sign out counts only on the step it was tapped on: Go back, Cancel, Back or another page takes it back.
     useEffect(() => { signOutTurnRef.current += 1; }, [mode, signOutStep]);

@@ -693,6 +693,28 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(alerts.said).toEqual([]);
     });
 
+    // The profile card is above every page: its Edit and its photo leave the sheet without its Cancel (deciding review of #3499).
+    it.each([
+        ['Edit', 'the sheet', 'Cancel'], ['Edit', 'the question', 'Cancel'], ['the photo', 'the sheet', 'Cancel'], ['Edit', 'the sheet', 'Save Profile'],
+    ])('%s tapped over %s, then %s: Back from the next page is the list, never the sheet', async (by, over, out) => {
+        // The community takes the profile, so Save goes back to the list.
+        const answered = globalThis.fetch;
+        globalThis.fetch = vi.fn(async (url: RequestInfo | URL, init?: RequestInit) => (String(url).includes('/api/profile/update')
+            ? new Response(JSON.stringify({ success: true, profile: {} }), { status: 200 }) : answered(url, init))) as typeof fetch;
+        await renderIn('en');
+        await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
+        await checked();
+        if (over === 'the question') await click(row('Sign out without them', 'en'), 'Sign out without them');
+        await click(by === 'Edit' ? row('✏️ Edit', 'en') : byLabel('Edit profile'), by);
+        expect(row('Save Profile', 'en')).toBeTruthy();
+        await click(row(out, 'en'), out);
+        const list = () => { expect(row('Sign out of this phone', 'en')).toBeTruthy(); expect(host.textContent).not.toContain('Keep your 12 words first'); };
+        list();
+        await click(row('Account Protection', 'en'), 'Account Protection');
+        await click(row('← Back', 'en'), 'Back');
+        list();
+    });
+
     it('a phone without the 12 words: Keep a way back in first', async () => {
         who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
         await renderIn('xx');

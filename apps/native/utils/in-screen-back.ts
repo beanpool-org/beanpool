@@ -32,6 +32,15 @@ export function settingsBack({ mode, signOutStep }: SettingsPlace): SettingsPlac
     return toSheet ? { mode: 'signOut', signOutStep: 'sheet' } : { mode: 'menu', signOutStep: 'closed' };
 }
 
+/**
+ * The sign-out step once `mode` shows: kept on the sheet's own page and the two it opens (the 12 words, a sign-in), closed by
+ * any other. The profile card is drawn above every page, so its Edit or photo leaves the sheet without its Cancel: left open,
+ * Back from the next page went to the sheet and not to the list (deciding review of #3499).
+ */
+export function signOutStepOn(mode: SettingsMode, step: SignOutStep): SignOutStep {
+    return mode === 'signOut' || mode === 'seed' || mode === 'protection' ? step : 'closed';
+}
+
 /** Chat's Messages (app/(tabs)/chats.tsx `messagesFilter`): every chat, or the Message requests page opened from its row. */
 export type ChatMessagesFilter = 'all' | 'requests';
 

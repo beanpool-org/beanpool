@@ -29,7 +29,7 @@ import { act, createElement as h } from 'react';
 import { createRoot, type Root } from 'react-dom/client';
 import { TabRouter } from '@react-navigation/routers';
 import { tabRouterOverride } from 'expo-router/build/layouts/TabRouter';
-import { chatMessagesBack, chatRequestsShown, settingsBack, type ChatPlace, type SettingsMode, type SettingsPlace } from '../in-screen-back';
+import { chatMessagesBack, chatRequestsShown, settingsBack, signOutStepOn, type ChatPlace, type SettingsMode, type SettingsPlace, type SignOutStep } from '../in-screen-back';
 import { useInScreenBack } from '../use-in-screen-back';
 
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
@@ -202,6 +202,26 @@ describe("Android's Back on a page inside a screen (A2)", () => {
         expect(settingsBack({ mode: 'signOut', signOutStep: 'sheet' })).toEqual({ mode: 'menu', signOutStep: 'closed' });
         expect(SETTINGS).toMatch(/onClose=\{\(\) => \{ setMode\('menu'\); setSignOutStep\('closed'\); \}\}/);
         expect(settingsBack({ mode: 'menu', signOutStep: 'closed' })).toBeNull();
+    });
+
+    // The profile card is above every page, so any page can be reached with the sheet still up (deciding review of #3499): every
+    // page × every step. The sheet lasts only where it is drawn and on the two pages it opens; from any other, the list.
+    it.each(ALL_MODES.flatMap((mode) => (['closed', 'sheet', 'question'] as SignOutStep[]).map((step) => ({ mode, step }))))(
+        'the sheet at $step, then the page $mode: it is kept only where the sheet leads',
+        ({ mode, step }) => {
+            const under = signOutStepOn(mode, step);
+            expect(under).toBe(['signOut', 'seed', 'protection'].includes(mode) ? step : 'closed');
+            if (!['signOut', 'seed', 'protection'].includes(mode)) {
+                expect(settingsBacks({ mode, signOutStep: under })).toEqual(mode === 'menu' ? ['navigator'] : ['menu', 'navigator']);
+            }
+            // The list always ends it: no page opened from the list goes back to a sheet.
+            expect(signOutStepOn('menu', under)).toBe('closed');
+        },
+    );
+
+    it('Settings runs that rule on every change of page', () => {
+        const from = SETTINGS.indexOf("if (mode !== 'protection') putProtectionWordsAway();");
+        expect(SETTINGS.slice(from, SETTINGS.indexOf('}, [mode,', from))).toContain('setSignOutStep((step) => signOutStepOn(mode, step));');
     });
 
     // Chat, every place it can be in: the side, the pane, Messages' filter, and whether there are requests to draw. What the

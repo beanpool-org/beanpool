@@ -108,7 +108,9 @@ const BEN = 'b'.repeat(64);
 const view = (v: Record<string, unknown>) => ({
     hidden: false, text: '', name: null, nameHint: null, details: null, unverified: false, waitingKey: false, signer: null, after: null, epoch: null, ...v,
 });
-const thread = vi.hoisted(() => ({ views: new Map<string, any>() }));
+const thread = vi.hoisted(() => ({ views: new Map<string, any>(), seenLocked: true }));
+// The real row, with the actions the screen hands it kept (message-action-cells.ts).
+vi.mock('../../components/chat/ChatMessageRow', async (orig) => (await import('./message-action-cells')).recordingRow(await orig<Record<string, any>>()));
 vi.mock('../group-chat-lines', async (orig) => ({
     ...(await orig<any>()),
     openGroupThread: vi.fn(async () => ({ views: thread.views, waitingForNextKey: false })),
@@ -126,7 +128,8 @@ vi.mock('../db', async (orig) => ({
     })),
     fetchGroupDetails: vi.fn(async () => null),
     markThreadReadOnNode: vi.fn(async () => { }),
-    groupScreenKeyringFor: vi.fn(async () => ({ seenLocked: async () => true, noteShownRoster: () => { }, serveMissing: async () => { }, sync: async () => null })),
+    getEnterpriseChat: vi.fn(),
+    groupScreenKeyringFor: vi.fn(async () => ({ seenLocked: async () => thread.seenLocked, noteShownRoster: () => { }, serveMissing: async () => { }, sync: async () => null })),
     getDecryptedGroupPhoto: vi.fn(async () => null),
     reportGroupChatLine: vi.fn(),
 }));
@@ -135,7 +138,9 @@ vi.mock('../canonical-profile', () => ({ getCanonicalProfile: vi.fn(), saveCanon
 
 import { Alert } from 'react-native';
 import { GroupChatView } from '../../components/GroupChatView';
-import { reportGroupChatLine } from '../db';
+import { getEnterpriseChat, getGroupChat, reportGroupChatLine } from '../db';
+import { ACTION_ROLES, type ActionRoleKey } from '@beanpool/core/message-actions-vectors';
+import { cellsOf, handed, offersBeside, removalOf } from './message-action-cells';
 import { GroupKeysRequestError } from '../group-chat-keys';
 
 let host: HTMLDivElement;
@@ -160,12 +165,12 @@ const click = async (el: Element | null | undefined) => {
 const byLabel = (label: string) => host.querySelector(`[aria-label="${label}"]`);
 const button = (text: string) => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === text);
 
-async function open(): Promise<void> {
+async function open(kind: 'group' | 'enterprise' = 'group'): Promise<void> {
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
     await act(async () => {
-        root.render(createElement(GroupChatView, { kind: 'group', id: G, initialName: 'Bakers' }) as unknown as Parameters<Root['render']>[0]);
+        root.render(createElement(GroupChatView, { kind, id: G, initialName: 'Bakers' }) as unknown as Parameters<Root['render']>[0]);
     });
     await settle();
 }
@@ -218,5 +223,35 @@ describe('Report message in a locked group chat (S6)', () => {
         expect(vi.mocked(Alert.alert).mock.calls[0].slice(0, 2)).toEqual(['Not sent', 'Message not found']);
         expect(host.querySelector('[data-modal]')).toBeTruthy();
         expect(button('✓ Offensive content')).toBeTruthy();
+    });
+});
+
+describe("what a line of a group's or an enterprise's chat offers is core's answer, in every cell (slice CH6: core message-actions-vectors)", () => {
+    const ROLES = (Object.keys(ACTION_ROLES) as ActionRoleKey[]).filter((r) => ['group', 'enterprise'].includes(ACTION_ROLES[r].viewer.kind) && r !== 'enterpriseKeeper');
+    afterEach(() => { thread.seenLocked = true; });
+
+    // A line of mine still going, or not delivered, is this screen's own (never the node's): the same rule, asked by the DM's cells.
+    it.each(ROLES.map((r) => [ACTION_ROLES[r].name, r] as const))('%s', async (_name, role) => {
+        const { viewer } = ACTION_ROLES[role];
+        const sealed = !!viewer.reportsLines;
+        const lines = cellsOf(role, (c) => !c.message.sendState);
+        const messages = lines.map(({ cell, id }) => {
+            const author = cell.author === 'me' ? ME : BEN;
+            const words = cell.message.text ?? '';
+            if (sealed) thread.views.set(id, view(cell.state === 'nobodys' ? { text: 'Not confirmed', unverified: true } : { text: words, name: 'Someone', signer: author, epoch: 1 }));
+            return {
+                id, type: cell.message.type, systemType: cell.message.systemType, authorPubkey: author, timestamp: cell.message.rawTimestamp,
+                metadata: { ...(sealed ? { epoch: 1, sender: author } : {}), ...removalOf(cell, author) },
+                ...(sealed && cell.state !== 'system' ? { ciphertext: 'c', nonce: 'group-xc20p-v1:n' } : { ciphertext: btoa(words), nonce: 'plaintext-v1' }),
+            };
+        });
+        thread.seenLocked = sealed;
+        const answer = { messages, canPost: viewer.canPost, isConvenor: !!viewer.isModerator, readOnly: !viewer.canPost, ...(sealed ? { encryption: { current: 1, stale: false, fromEpoch: 1 } } : {}) };
+        vi.mocked(viewer.kind === 'group' ? getGroupChat : getEnterpriseChat).mockResolvedValueOnce(answer as any);
+        handed.clear();
+        await open(viewer.kind as 'group' | 'enterprise');
+        const { got, want } = offersBeside(lines);
+        expect(Object.keys(want).length).toBeGreaterThanOrEqual(20);
+        expect(got).toEqual(want);
     });
 });

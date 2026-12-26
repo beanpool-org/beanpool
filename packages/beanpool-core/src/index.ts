@@ -175,6 +175,8 @@ export * from './chat-fold.js';
 // A chat list's order, both apps (16 Nov 2026): newest line first, the sender's own included; unread is the badge, not the order.
 export * from './chat-list-order.js';
 export * from './chat-links.js';
+// What a chat message offers (Reply, Copy, Edit, Delete, Remove, Report…): the one rule both apps ask (slice CH6).
+export * from './message-actions.js';
 export * from './tour.js';
 export * from './first-steps.js';
 // When notifications may be raised, and what a phone keeps of the answers (DESIGN-notify-and-backup-asks-fable-amend2.md, slice N1).

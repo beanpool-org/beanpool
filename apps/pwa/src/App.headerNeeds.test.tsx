@@ -216,7 +216,7 @@ describe("App's header row: one mounted header, the tab and the needs changing i
         expect(titleWords()).toBeNull();
         // Where it usually sits the logo reaches the pill: it moves aside, and the small bell is drawn beside it.
         expect(drawn()).toBe('small');
-        expect(header().querySelector<HTMLElement>('[data-testid="header-logo"] > div')!.style.transform).toBe('translateX(-32px) translateY(-2px)');
+        expect(header().querySelector<HTMLElement>('[data-testid="header-logo"] > div')!.style.transform).toBe('translateX(-33px) translateY(-2px)');
 
         await goTo(/Home/);
         expect(titleWords()).toBe('Home');
@@ -264,10 +264,11 @@ describe("App's header row: one mounted header, the tab and the needs changing i
         await needs([]);
         expect(slot.style.flex).toBe('0 1000000 44px');
 
-        // On the map the slot ends where the logo does (the middle's right edge less the logo's, and its 4 px).
+        // On the map the slot ends where the logo does (the middle's right edge less the logo's, and its 4 px): the small
+        // bell's 28, and the pixel the logo leaves over for Safari, which draws it at a whole one.
         await goTo(/Map/);
         await screen.findByTestId('map-page');
-        expect(slot.style.maxWidth).toBe('28px');
+        expect(slot.style.maxWidth).toBe('29px');
         await goTo(/Home/);
         expect(slot.style.maxWidth).toBe('');
     });

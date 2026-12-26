@@ -1,4 +1,4 @@
-/* global process, console, document, getComputedStyle, innerWidth, window, requestAnimationFrame, setTimeout, URL */
+/* global process, console, document, getComputedStyle, innerWidth, matchMedia, indexedDB, window, requestAnimationFrame, setTimeout, URL */
 /**
  * The bell (it took the needs-you icons' place: DESIGN-web-notifications-fable.md §2.1, Marty 9 Nov 2026) in App's real
  * header row and side bar (e2e/header-alerts-harness.tsx: MobileHeader and

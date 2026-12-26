@@ -1300,9 +1300,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             phoneLater={phoneLater}
                             onOpenShape={() => setShapeModalOpen(true)}
                             onRemoveHere={() => {
-                                setDeletionMode('confirm_local');
+                                setDeletionMode('sign_out');
                                 setPurgeError(null);
-                                setTimeout(() => document.querySelector('[data-testid="sign-out-device-confirm"]')?.scrollIntoView({ block: 'center' }), 0);
+                                setTimeout(() => document.querySelector('[data-testid="sign-out-sheet"]')?.scrollIntoView({ block: 'center' }), 0);
                             }}
                         />
 
@@ -2195,7 +2195,7 @@ export function BeanPoolSettingsGroup({ onHelp, onSuggest, feedbackLive = FEEDBA
     /** How to restore on phone (lib/global-entry.ts phoneLaterLines) */
     phoneLater?: string[] | null;
     onOpenShape?: () => void;
-    /** After Put your account on your phone: the Danger zone's own "remove from this device" confirm (front doors S9). */
+    /** After Put your account on your phone: the sign-out sheet, under Leaving (front doors S9). */
     onRemoveHere?: () => void;
 }) {
     const isPhone = usePhoneBrowser();

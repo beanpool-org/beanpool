@@ -19,6 +19,9 @@ vi.mock('../lib/api', async () => ({
     getHome: vi.fn(), getSignInRecovery: vi.fn(), saveHomePreferences: vi.fn(async () => { throw new Error('offline'); }),
 }));
 
+// Settings' "Put your account on your phone", once the phone has it: its Remove from this browser alone (its own test draws the rest).
+vi.mock('./BringToPhone', () => ({ BringToPhone: ({ onRemoveHere }: { onRemoveHere?: () => void }) => <button type="button" onClick={onRemoveHere}>Remove from this browser</button> }));
+
 const WORDS = Array.from({ length: 12 }, (_, i) => `fake${i + 1}`);
 const ME = { publicKey: 'me-pk', privateKey: 'not-a-key', callsign: 'Kim', mnemonic: WORDS } as unknown as BeanPoolIdentity;
 const NO_WORDS = { publicKey: 'me-pk', privateKey: 'not-a-key', callsign: 'Kim' } as unknown as BeanPoolIdentity;
@@ -161,5 +164,14 @@ describe('the sheet', () => {
         fireEvent.click(screen.getByRole('button', { name: '← Back to Settings' }));
         await waitFor(() => expect(screen.getByText('Sign out of this browser?')).toBeInTheDocument());
         expect(document.body.textContent).not.toContain(WORDS[0]);
+    });
+
+    it('in Settings: Remove from this browser, after the account went to a phone, opens the same sheet', async () => {
+        answers({ wayBack: 'covered', wordsKept: false }, ['google']);
+        render(<SettingsPage identity={ME} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
+        for (const more of screen.queryAllByRole('button', { name: /Use the phone app/ })) fireEvent.click(more);
+        fireEvent.click(await screen.findByRole('button', { name: 'Remove from this browser' }));
+        expect(await screen.findByText('Sign out of this browser?')).toBeInTheDocument();
+        expect(screen.getByText('To come back, sign in with Google.')).toBeInTheDocument();
     });
 });

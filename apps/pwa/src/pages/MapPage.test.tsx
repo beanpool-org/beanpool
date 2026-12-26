@@ -701,11 +701,15 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
         createdAt: '2026-09-17T00:00:00.000Z', active: true, status: 'active', repeatable: true,
         lat: -28.5495, lng: 153.5005,
     };
-    // Starts in a quarter of an hour, so it is inside "Next 7 days" whenever the suite runs.
-    const soon = ev('ev-soon', 'Repair café', 0.25);
+    // A real event carries its day at its place (eventStartLocal); without it the calendar reads the UTC date, which is
+    // tomorrow in the hour before midnight UTC (CI at 23:xx, 26 Dec 2026), so the calendar opened on another day.
+    const todayAt = (hhmm: string) => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}T${hhmm}`; };
+    // Starts in a quarter of an hour, so it is inside "Next 7 days" whenever the suite runs; its day is today's.
+    const soon = ev('ev-soon', 'Repair café', 0.25, { eventStartLocal: todayAt('23:59') });
     const later = ev('ev-later', 'Spring working bee', 24 * 20);
     const cancelled = ev('ev-cancelled', 'Called off', 2, { eventState: 'cancelled' });
-    const ended = ev('ev-ended', 'Already over', -5, { eventEndAt: inHours(-3) });
+    // Over two days ago, so it never shares today's square in the calendar with the Repair café.
+    const ended = ev('ev-ended', 'Already over', -50, { eventEndAt: inHours(-48) });
 
     const eventPins = () => mockCreatedMarkers.filter(m => m.opts?.className?.includes('custom-event-pin'));
 

@@ -40,6 +40,7 @@ import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
     ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf,
+    beansAmount,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
 import { AskForMore } from '../../components/AskForMore';
@@ -651,7 +652,7 @@ export default function LedgerScreen() {
         // Sends are positive-balance only — you can only send beans you actually hold. Your credit
         // line (overdraft) is for trading, not for gifting yourself into debt.
         if (amount_c > balanceState.balance_c) {
-            setSendError(t('You can only send Beans you hold — your balance is {balance}.', { balance: tn(balanceState.balance_c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(balanceState.balance_c) }) }));
+            setSendError(t('You can only send Beans you hold — your balance is {balance}.', { balance: beansAmount(balanceState.balance_c) }));
             return;
         }
         if (payHold.held) return;
@@ -1279,7 +1280,7 @@ export default function LedgerScreen() {
                                     <Text style={styles.pledgeName} numberOfLines={1}>{pl.projectTitle}</Text>
                                     <Text style={styles.pledgeDate}>{dayOf(pl.timestamp) ?? ''}</Text>
                                 </View>
-                                <Text style={styles.pledgeAmt}>{tn(pl.amount_c / 100, '{n} Bean', '{n} Beans', { n: formatHundredths(-pl.amount_c) })}</Text>
+                                <Text style={styles.pledgeAmt}>{beansAmount(-pl.amount_c)}</Text>
                             </View>
                         ))}
                     </View>

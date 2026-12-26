@@ -52,8 +52,8 @@ export const CHAT_THREAD_LINE = 44;
  * under it (32 dp and the row's 6-dp gap, components/chat/styles lineRow, #3307), then Copy and Report. The walk's two-line
  * line (83 dp) with Copy (44) and Report (43) under it took 174 dp (emulator walk 146); two lines more (2 × 22 dp × 1.3) and
  * the buttons' line make it 269.2, 277.2 on the padding. Yoga's table (utils/__tests__/chat-line-menu-render) lays four-line
- * lines out, on the padding, at 274.4 for someone else's with Reply, React, Copy and Report, 272.8 for mine past the edit
- * window with its "You can edit a message for 15 minutes" note and Copy, and 224.4 for mine with Reply, React, Edit, Delete
+ * lines out, on the padding, at 274.4 for someone else's with Reply, React, Copy and Report, 274.8 for mine past the edit
+ * window with its "You can edit a message for 15 minutes" note and Copy, and 226.4 for mine with Reply, React, Edit, Delete
  * and Copy. This is the least whole dp that holds them all, whole as the thread counts it (within the half dp chatLineInView
  * gives a measure's fractions), so it takes no more from the bars than that: one dp more and a tall phone at 1.3× with the
  * walk's bars, the About chip and a menu open would scroll its bars by that dp. It was 240 while the buttons sat beside the

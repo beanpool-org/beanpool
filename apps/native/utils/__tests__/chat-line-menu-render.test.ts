@@ -426,10 +426,10 @@ describe('the DM\'s menu room holds a four-line line and its menu whole at 320 d
     // Where things are doesn't change with the theme: the dark one, as below.
     beforeEach(() => { theme.colors = darkColors; theme.name = 'dark'; });
     const st = () => makeChatStyles({ theme: 'dark', colors: darkColors } as any) as any;
-    /** The bubble's lines of words, from its height: its padding, its border (someone else's) and a line of 22 dp × the text size. */
+    /** The bubble's lines of words, from its height: its padding, its border and a line of 22 dp × the text size. */
     const wordLines = (open: OpenLine, isMe: boolean) => {
         const s = st();
-        const frame = 2 * s.messageBubble.paddingVertical + (isMe ? 0 : 2 * s.messageOther.borderWidth);
+        const frame = 2 * s.messageBubble.paddingVertical + 2 * (isMe ? s.messageMe : s.messageOther).borderWidth;
         return (open.bubble!.bottom - open.bubble!.top - frame) / (s.messageText.lineHeight * 1.3);
     };
     for (const p of PHONES.filter((x) => x.width === 320)) for (const line of MENU_ROOM_LINES) {
@@ -461,12 +461,12 @@ describe('the DM\'s menu room holds a four-line line and its menu whole at 320 d
         const s = st();
         // Walk 146's line on the phone (its dump, scratch/walks/emulator-146/r1 shot 15): two lines of words, 83 dp, with Copy
         // and Report under it, 174 dp in all. Two lines more (22 dp × 1.3 each) and the round buttons' line under it (32 dp
-        // and the row's 6-dp gap), on the list's padding: 277.2 dp. Yoga's tallest above, someone else's, is 274.4.
+        // and the row's 6-dp gap), on the list's padding: 277.2 dp. Yoga's tallest above, mine past the edit window, is 274.8.
         const walk = 174 + 2 * s.messageText.lineHeight * 1.3 + s.circleActionButton.height + s.lineRow.rowGap + LIST_BOTTOM;
         // flake-ok(clock-per-row): each openLine renders one line alone, in no list, so nothing sorts by its time
         const yoga = Math.max(...MENU_ROOM_LINES.map((l) => openLine(l, PHONES[0], 1.3).height + LIST_BOTTOM));
         expect(walk).toBeCloseTo(277.2, 5);
-        expect(yoga).toBeCloseTo(274.4, 3); // Yoga counts in 32-bit floats
+        expect(yoga).toBeCloseTo(274.8, 3); // Yoga counts in 32-bit floats
         // Whole as the thread counts it: within the half dp chatLineInView gives the fractions of a measure. One dp more would
         // take the tall phone's last dp of bars with the walk's DM and a menu open (market-dm-fit-render: it moves nothing).
         expect(CHAT_MENU_ROOM).toBe(Math.ceil(Math.max(walk, yoga) - 0.5));

@@ -338,3 +338,26 @@ describe('D: an invite is in Pending once, by its code (the whole table)', () =>
         expect(await pendingCodes(), 'Pending after the next read of mine').toHaveLength(after.length);
     });
 });
+
+describe('E: an offline ticket made while the community answers', () => {
+    it('stays in Pending and on the phone: the answer never writes the list from before over it', async () => {
+        node.mine = [OLD];
+        let answer!: () => void;
+        const held = new Promise<void>((resolve) => { answer = resolve; });
+        const reach = globalThis.fetch;
+        // The read of this member's invites is slow, and Generate finds no connection: the phone makes a ticket.
+        globalThis.fetch = vi.fn(async (url: unknown, init?: RequestInit) => {
+            if (String(url).includes('/api/invite/mine/')) await held;
+            return reach(url as string, init);
+        }) as typeof fetch;
+        await open();
+        node.answers = [{ thrown: true }];
+        await generate();
+        expect(tickets.made).toBe(1);
+        expect(saved()).toEqual(['BP-TICKET']);
+        answer();
+        await settle();
+        expect(saved()).toEqual(['BP-TICKET', 'INV-OLD1']);
+        expect(q('invites-pending-fold')?.textContent).toContain('Pending (2)');
+    });
+});

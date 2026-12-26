@@ -17,7 +17,7 @@
  * A report a block sends that can't reach the node waits in memory for the next try (retryPendingReports). Once the
  * account is known, only its own reports are sent.
  */
-import { t, word } from '@beanpool/core';
+import { reportKind, t, word } from '@beanpool/core';
 import { reportAbuse, getBlockList, addToBlockList, removeFromBlockList, clearBlockList, type BlockList } from './api';
 import { BLOCKLIST_DOORBELL_EVENT } from './blocklist-doorbell';
 
@@ -345,12 +345,17 @@ const MAX_PENDING_REPORTS = 50;
 /** Reports waiting for the next try, in this page's memory only. */
 let pendingReports: PendingReport[] = [];
 
+const isChildSafety = (report: PendingReport): boolean => reportKind(report.reason) === 'child safety';
+
 /**
  * Queues a moderation report in memory to retry when the network is back.
- * Deduplicates by targetPubkey, enforces a 7-day TTL, and caps at 50 entries.
+ * Deduplicates by targetPubkey, enforces a 7-day TTL, and caps at 50 entries. As on the phone, a Child safety report waiting
+ * is never replaced by one with another reason, nor a newer report by an older one a retry puts back.
  */
 export function queueReportForRetry(report: PendingReport) {
     const now = Date.now();
+    const waiting = pendingReports.find(p => p.targetPubkey === report.targetPubkey && now - p.timestamp < REPORT_TTL_MS);
+    if (waiting && (isChildSafety(waiting) !== isChildSafety(report) ? isChildSafety(waiting) : waiting.timestamp > report.timestamp)) return;
     pendingReports = pendingReports
         .filter(p => now - p.timestamp < REPORT_TTL_MS)
         .filter(p => p.targetPubkey !== report.targetPubkey);

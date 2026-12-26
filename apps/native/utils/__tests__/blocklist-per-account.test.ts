@@ -135,6 +135,8 @@ const started: { blockSyncsEndedForTests(): Promise<void> }[] = [];
 const net = {
     up: true,
     hold: null as Promise<void> | null,
+    /** What becomes of the report held, when it is not what the node answers the others: no answer, or a refusal. */
+    held: null as 'no answer' | { status: number; answer: Record<string, unknown> } | null,
     /** The status the node answers with (200 unless a test says otherwise). */
     status: 200,
     answer: { success: true } as Record<string, unknown>,
@@ -163,6 +165,7 @@ beforeEach(async () => {
     rn.emit.mockClear();
     net.up = true;
     net.hold = null;
+    net.held = null;
     net.status = 200;
     net.answer = { success: true };
     net.raw = null;
@@ -174,6 +177,10 @@ beforeEach(async () => {
             const hold = net.hold;
             net.hold = null;
             await hold;
+            const { held } = net;
+            net.held = null;
+            if (held === 'no answer') throw new TypeError('Network request failed');
+            if (held) return { ok: false, status: held.status, json: async () => held.answer, text: async () => JSON.stringify(held.answer) } as unknown as Response;
         }
         if (!net.up) throw new TypeError('Network request failed');
         const answer = net.answer;
@@ -788,5 +795,172 @@ describe('a report the community refuses for good', () => {
             await app.retryPendingReports();
             expect(queued(ana.publicKey)).toHaveLength(1);
         }
+    });
+});
+
+// The deciding review of #3509: "This phone keeps trying for 7 days" has to be so. A report the member was told is waiting
+// goes, or still waits, whatever else the phone was sending as it was queued.
+describe('a report the member was told is waiting is never lost', () => {
+    const CHILD = 'Child safety: he asked my son for photos';
+    const queued = () => JSON.parse(mem.async.get(reportsKey(ana.publicKey)) ?? '[]') as Array<{ targetPubkey: string; community: string; reason: string; timestamp: number }>;
+    const said = (r: { targetPubkey: string; reason: string; community?: string; at?: string }) => `${r.reason} | ${r.targetPubkey === HARASSER ? 'him' : 'another'} | ${(r.community ?? r.at)!.replace('/api/reports', '')}`;
+    async function anasApp() {
+        const app = await startApp();
+        await app.identity.importIdentity(ana);
+        return { ...app, report: async (who: string, reason: string, at?: string) => (await app.blockAndReport(who, { reporterPubkey: ana.publicKey, reason }, at)).report };
+    }
+    /** The next report sent is held at the node until the function given back is called. */
+    function holdTheNextReport(): () => void {
+        let answer!: () => void;
+        net.hold = new Promise<void>((resolve) => { answer = resolve; });
+        return () => answer();
+    }
+
+    const FATES = {
+        taken: null,
+        'refused for good': { status: 404, answer: { error: 'not_found' } },
+        'no answer': 'no answer',
+    } as const;
+    const MEANWHILE: Record<string, { who: string; reason: string; at?: string }> = {
+        'another person, for Child safety': { who: SPAMMER, reason: CHILD },
+        'another person, for another reason': { who: SPAMMER, reason: 'Spam or scam' },
+        'the same person, for Child safety': { who: HARASSER, reason: CHILD },
+        'the same person, for another reason': { who: HARASSER, reason: 'Spam or scam' },
+        'the same person, for the same reason again': { who: HARASSER, reason: '(the first)' },
+        'the same person, at another community': { who: HARASSER, reason: 'Spam or scam', at: OTHER },
+    };
+    const TABLE = ['Other', 'Child safety: the first'].flatMap((first) => (Object.keys(FATES) as Array<keyof typeof FATES>)
+        .flatMap((fate) => Object.keys(MEANWHILE).map((meanwhile) => [first, fate, meanwhile] as const)));
+
+    it.each(TABLE)('"%s" is being sent again (%s) as the member reports %s', async (first, fate, meanwhile) => {
+        const app = await anasApp();
+        net.up = false;
+        expect(await app.report(HARASSER, first)).toBe('waiting');
+        net.up = true;
+        net.sent = [];
+        const answer = holdTheNextReport();
+        const retry = app.retryPendingReports();
+        await vi.waitFor(() => expect(reportsSent()).toHaveLength(1));
+
+        const { who, at = NODE, ...then } = MEANWHILE[meanwhile];
+        const reason = then.reason === '(the first)' ? first : then.reason;
+        net.up = false;
+        expect(await app.report(who, reason, at)).toBe('waiting');
+        net.up = true;
+        net.sent = [];
+        net.held = FATES[fate];
+        answer();
+        await retry;
+
+        // One report waits per person at each community: the later one, but never in place of a Child safety one.
+        const same = who === HARASSER && at === NODE;
+        const stands = same && first.startsWith('Child safety') && !reason.startsWith('Child safety') ? first : reason;
+        const theOneToldOf = said({ targetPubkey: who, reason: stands, at });
+        expect([...reportsSent(), ...queued()].map(said), 'sent, or still waiting').toContain(theOneToldOf);
+        // The next retry sends what is left, and nothing twice.
+        await app.retryPendingReports();
+        expect(reportsSent().map(said).sort()).toEqual([
+            theOneToldOf, ...(fate === 'no answer' && !same ? [said({ targetPubkey: HARASSER, reason: first, at: NODE })] : []),
+        ].sort());
+        expect(queued()).toEqual([]);
+    });
+
+    it('reports queued side by side are all kept', async () => {
+        const app = await anasApp();
+        net.up = false;
+        const people = Array.from({ length: 12 }, (_, i) => (0x10 + i).toString(16).repeat(32));
+        expect(await Promise.all(people.map((who) => app.report(who, 'Other')))).toEqual(people.map(() => 'waiting'));
+        expect(queued().map((r) => r.targetPubkey).sort()).toEqual([...people].sort());
+    });
+
+    it('one retry at a time: asked again while one is out, nothing goes twice; and the background sync waits for it no longer than it may', async () => {
+        const app = await anasApp();
+        net.up = false;
+        await app.report(HARASSER, 'Other');
+        await app.report(SPAMMER, CHILD);
+        net.up = true;
+        net.sent = [];
+        const answer = holdTheNextReport();
+        const first = app.retryPendingReports();
+        await vi.waitFor(() => expect(reportsSent()).toHaveLength(1));
+        const again = app.retryPendingReports();
+        // The node hasn't answered: this comes back all the same.
+        await app.retryPendingReports(20);
+        expect(reportsSent()).toHaveLength(1);
+        expect(queued()).toHaveLength(2);
+        answer();
+        await Promise.all([first, again]);
+        // Child safety goes first.
+        expect(reportsSent().map((r) => r.reason)).toEqual([CHILD, 'Other']);
+        expect(queued()).toEqual([]);
+    });
+
+    it('an answer that stops half-way is given up on, so the tries after it are not held up', async () => {
+        const app = await anasApp();
+        net.up = false;
+        await app.report(HARASSER, CHILD);
+        await app.blockSyncsEndedForTests();
+        net.up = true;
+        vi.stubGlobal('fetch', vi.fn(async () => ({ ok: false, status: 502, text: () => new Promise(() => {}) }) as unknown as Response));
+        vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+        try {
+            let ended = false;
+            const retry = app.retryPendingReports().then(() => { ended = true; });
+            await vi.advanceTimersByTimeAsync(11_900);
+            expect(ended).toBe(false);
+            await vi.advanceTimersByTimeAsync(200);
+            await retry;
+            expect(ended).toBe(true);
+        } finally {
+            vi.useRealTimers();
+        }
+        expect(queued().map((r) => r.reason)).toEqual([CHILD]);
+    });
+
+    it('a full queue drops nothing it holds: the next report is said not to have gone, and a Child safety one is kept all the same', async () => {
+        const app = await anasApp();
+        const waiting = Array.from({ length: 50 }, (_, i) => ({ reporterPubkey: ana.publicKey, community: NODE, targetPubkey: (0x40 + i).toString(16).repeat(32), reason: 'Other', timestamp: Date.now() - DAY }));
+        mem.async.set(reportsKey(ana.publicKey), JSON.stringify(waiting));
+        net.up = false;
+        expect(await app.report(SPAMMER, 'Other')).toBe('not sent');
+        expect(queued()).toEqual(waiting);
+        // Someone already on it: their later report takes the first one's place.
+        expect(await app.report(waiting[0].targetPubkey, 'Spam or scam')).toBe('waiting');
+        expect(queued()).toHaveLength(50);
+        expect(await app.report(HARASSER, CHILD)).toBe('waiting');
+        expect(queued()).toHaveLength(51);
+        expect(queued().map((r) => r.targetPubkey)).toEqual(expect.arrayContaining([HARASSER, ...waiting.map((r) => r.targetPubkey)]));
+    });
+
+    it('a Child safety report the member is told of again waits 7 days from then', async () => {
+        const app = await anasApp();
+        mem.async.set(reportsKey(ana.publicKey), JSON.stringify([{ reporterPubkey: ana.publicKey, community: NODE, targetPubkey: HARASSER, reason: CHILD, timestamp: Date.now() - 6 * DAY }]));
+        net.up = false;
+        expect(await app.report(HARASSER, 'Other')).toBe('waiting');
+        expect(queued()).toEqual([expect.objectContaining({ targetPubkey: HARASSER, reason: CHILD })]);
+        expect(Date.now() - queued()[0].timestamp).toBeLessThan(DAY);
+    });
+
+    it('is tried again as the app starts, every 5 minutes while it is open, as it comes back, and with the background sync before the mail', async () => {
+        const { readFileSync } = await import('node:fs');
+        const { join } = await import('node:path');
+        const layout = readFileSync(join(__dirname, '..', '..', 'app', '_layout.tsx'), 'utf8');
+        const between = (from: string, to: string) => {
+            const start = layout.indexOf(from);
+            expect(start, from).toBeGreaterThan(0);
+            const end = layout.indexOf(to, start);
+            expect(end, to).toBeGreaterThan(start);
+            return layout.slice(start, end);
+        };
+        const call = 'void retryPendingReports();';
+        expect(between('initDB()\n', '// Set up foreground polling fallback'), 'at start').toContain(call);
+        expect(between("if (appState.current === 'active') {", '}, 300000);'), 'every 5 minutes').toContain(call);
+        expect(between("AppState.addEventListener('change'", 'appState.current = nextAppState;'), 'coming back').toContain(call);
+        expect(layout.split(call)).toHaveLength(4);
+
+        const task = readFileSync(join(__dirname, '..', '..', 'services', 'background-task.ts'), 'utf8');
+        const reports = task.indexOf('if (budget > 0) await retryPendingReports(budget);');
+        expect(reports).toBeGreaterThan(task.indexOf('await performSync();'));
+        expect(task.indexOf('await mailAfterBackgroundSync(wokeAt);')).toBeGreaterThan(reports);
     });
 });

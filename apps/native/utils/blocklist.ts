@@ -16,8 +16,9 @@
  *
  * A block is private: it reports nobody (Marty, 27 Dec 2026). Only when the member also picked a reason does a report of
  * the person go with it, to the moderators of the community the member blocked them in ({@link blockAndReport}).
- * A report the node didn't take is queued under the account that made it, with that community, and retried when the
- * app comes back ({@link retryPendingReports}). It goes only to that community, whichever the phone is set to by then,
+ * A report the node didn't take is queued under the account that made it, with that community, and tried again for 7 days:
+ * as the app starts and comes back, every 5 minutes while it is open, and with the background sync
+ * ({@link retryPendingReports}). It goes only to that community, whichever the phone is set to by then,
  * and only signed by the key that made it ({@link sendReport}): a node files a report as whoever signs it, so never by
  * the next account on the phone.
  *
@@ -1606,8 +1607,10 @@ async function sendReport(report: PendingReport): Promise<boolean> {
         reason: report.reason,
         targetPostId: report.postId,
     };
-    const res = await withTimeout(signedPost(report.community, REPORTS_PATH, body, signer), REPORT_TIMEOUT_MS);
-    if (!res.ok) throw new ReportRefused(res.status, await nodeErrorCode(res));
+    // The whole answer in time, a refusal's body too: a retry waits for this one, and the tries after it for that retry.
+    await withTimeout(signedPost(report.community, REPORTS_PATH, body, signer).then(async (res) => {
+        if (!res.ok) throw new ReportRefused(res.status, await nodeErrorCode(res));
+    }), REPORT_TIMEOUT_MS);
     return true;
 }
 
@@ -1659,27 +1662,64 @@ export function isFinalReportRefusal(err: unknown): boolean {
     return err.code !== null && FINAL_REPORT_ERRORS.has(err.code);
 }
 
+let reportsChanging: Promise<unknown> = Promise.resolve();
+
 /**
- * Queues a moderation report locally, under the account that made it and with the community it was made at, to retry
- * when network is restored. Deduplicates by target and community, enforces a 7-day TTL, and caps at 50 entries. True once
- * a report of the person is kept.
+ * The one writer of the queued reports: each read of a queue and the write that follows it run whole, after the one before,
+ * and nothing is sent inside one. So a report queued while others are being sent is never written over by what the queue held
+ * before it (deciding review of #3509: a Child safety report the member was told is waiting was wiped as an older one went).
+ * Gives back the queue as `change` leaves it.
+ */
+function changeReports<T extends StoredReport>(owner: string, change: (stored: StoredReport[]) => T[]): Promise<T[]> {
+    const run = reportsChanging.then(async () => {
+        const key = pendingAbuseReportsStoreKey(owner);
+        const raw = await AsyncStorage.getItem(key);
+        const queue = change(parseReports(raw));
+        const text = JSON.stringify(queue);
+        if (queue.length === 0) await AsyncStorage.removeItem(key);
+        else if (text !== raw) await AsyncStorage.setItem(key, text);
+        return queue;
+    });
+    reportsChanging = run.catch(() => undefined);
+    return run;
+}
+
+/** Whether a queued report may still go: younger than 7 days, made by `owner`, and naming the community to send it to. */
+function stillWaiting(report: StoredReport, owner: string): report is PendingReport {
+    return Date.now() - report.timestamp < REPORT_TTL_MS && report.reporterPubkey === owner && !!report.community;
+}
+
+/** One queued report and no other: a later one of the same person at the same community is another. */
+function reportId(report: StoredReport): string {
+    return JSON.stringify([report.targetPubkey, report.community, report.reason, report.postId ?? null, report.timestamp]);
+}
+
+const isChildSafety = (report: StoredReport): boolean => reportKind(report.reason) === 'child safety';
+
+/**
+ * Queues a moderation report locally, under the account that made it and with the community it was made at, to be sent when
+ * the community can be reached ({@link retryPendingReports}), for 7 days. One waits per person at each community. True once
+ * a report of the person is kept; false when this one could not be, so the member is told it did not go: nothing already
+ * waiting is ever dropped to make room, since its member was told the phone keeps trying.
  */
 async function queueReportForRetry(report: PendingReport): Promise<boolean> {
     try {
-        const key = pendingAbuseReportsStoreKey(report.reporterPubkey);
-        let pending = parseReports(await AsyncStorage.getItem(key));
-        // TTL: drop reports older than 7 days
-        const now = Date.now();
-        pending = pending.filter(p => now - p.timestamp < REPORT_TTL_MS);
-        // Deduplicate: keep only the latest report per target at each community, but never in place of a Child safety one
-        // still waiting, as the node keeps it (routes/community.ts POST /api/reports)
-        if (reportKind(report.reason) !== 'child safety' && pending.some(p => sameReport(p, report) && reportKind(p.reason) === 'child safety')) return true;
-        pending = pending.filter(p => !sameReport(p, report));
-        // Cap queue size
-        if (pending.length >= MAX_PENDING_REPORTS) pending.shift();
-        pending.push(report);
-        await AsyncStorage.setItem(key, JSON.stringify(pending));
-        return true;
+        let kept = true;
+        await changeReports(report.reporterPubkey, (stored) => {
+            const waiting = stored.filter(p => stillWaiting(p, report.reporterPubkey));
+            const others = waiting.filter(p => !sameReport(p, report));
+            // The latest report of a person stands, but never in place of a Child safety one still waiting, as the node keeps
+            // it (routes/community.ts POST /api/reports): that one waits on, 7 days from now, as the member is told again.
+            const child = isChildSafety(report) ? undefined : waiting.find(p => sameReport(p, report) && isChildSafety(p));
+            if (child) return [...others, { ...child, timestamp: report.timestamp }];
+            // Full: a Child safety report is kept all the same.
+            if (others.length >= MAX_PENDING_REPORTS && !isChildSafety(report)) {
+                kept = false;
+                return waiting;
+            }
+            return [...others, report];
+        });
+        return kept;
     } catch (e) {
         console.error('[blocklist] Failed to queue report for retry', e);
         return false;
@@ -1703,49 +1743,48 @@ async function movePhoneWideReports(owner: string, community: string | null): Pr
         .filter(p => p.reporterPubkey === owner)
         .map((p): PendingReport => ({ ...p, community }));
     if (theirs.length === 0) return;
-    const key = pendingAbuseReportsStoreKey(owner);
-    const own = parseReports(await AsyncStorage.getItem(key));
-    await AsyncStorage.setItem(key, JSON.stringify([...own, ...theirs.filter(p => !own.some(q => sameReport(p, q)))]));
+    await changeReports(owner, (own) => [...own, ...theirs.filter(p => !own.some(q => sameReport(p, q)))]);
 }
 
+/** The retry under way, if any: one at a time, so no report is sent twice over. */
+let retrying: Promise<void> | null = null;
+
 /**
- * Retries sending the reports the account on this phone queued offline, each to the community it was made at. Another
- * account's queue waits on the phone for that account, and a report goes out only while its own account is still on
- * the phone (see {@link sendReport}).
+ * Sends again the reports the account on this phone has waiting, each to the community it was made at: as the app starts and
+ * comes back and every 5 minutes while it is open (app/_layout.tsx), and with the background sync
+ * (services/background-task.ts), which waits for it no longer than `withinMs`. A retry already under way is the one waited
+ * for. Another account's queue waits on the phone for that account, and a report goes out only while its own account is still
+ * on the phone (see {@link sendReport}). Never throws.
  */
-export async function retryPendingReports(): Promise<void> {
+export function retryPendingReports(withinMs?: number): Promise<void> {
+    retrying ??= sendWaitingReports().finally(() => { retrying = null; });
+    return withinMs === undefined ? retrying : withTimeout(retrying, withinMs).catch(() => undefined);
+}
+
+async function sendWaitingReports(): Promise<void> {
     try {
         const owner = await accountOnPhone();
         if (!owner) return;
         await movePhoneWide(owner);
-        const key = pendingAbuseReportsStoreKey(owner);
-        const stored = parseReports(await AsyncStorage.getItem(key));
-        if (!stored.length) {
-            await AsyncStorage.removeItem(key);
-            return;
-        }
-
-        // Prune stale reports, any this account didn't make, and any that name no community to send them to, before
-        // retrying
-        const now = Date.now();
-        const pending = stored.filter((p): p is PendingReport =>
-            now - p.timestamp < REPORT_TTL_MS && p.reporterPubkey === owner && !!p.community);
-
-        const remaining: PendingReport[] = [];
-        for (const item of pending) {
+        const tried = new Set<string>();
+        for (;;) {
+            // The queue is read again before each: what the member queued or replaced while the last one was out is what goes.
+            // Any past its 7 days, and any this account didn't make or that names no community, are dropped here.
+            const waiting = await changeReports(owner, (stored) => stored.filter((p): p is PendingReport => stillWaiting(p, owner)));
+            const untried = waiting.filter(p => !tried.has(reportId(p)));
+            const next = untried.find(isChildSafety) ?? untried[0];
+            if (!next) return;
+            const id = reportId(next);
+            tried.add(id);
             try {
-                // False when the account changed while the queue was being sent: the report waits for its account.
-                if (!(await sendReport(item))) remaining.push(item);
+                // False when the account changed while the queue was being sent: its reports wait for it.
+                if (!(await sendReport(next))) return;
             } catch (err) {
-                // Refused for good (a post no longer there): dropped, not sent again at every start for 7 days.
-                if (!isFinalReportRefusal(err)) remaining.push(item);
+                // Refused for good (a post no longer there), it goes, not sent again for 7 days; anything else waits.
+                if (!isFinalReportRefusal(err)) continue;
             }
-        }
-
-        if (remaining.length === 0) {
-            await AsyncStorage.removeItem(key);
-        } else if (remaining.length !== stored.length) {
-            await AsyncStorage.setItem(key, JSON.stringify(remaining));
+            // Only the very report that was sent or refused: a newer one of the same person stays, and is sent next.
+            await changeReports(owner, (stored) => stored.filter(p => reportId(p) !== id));
         }
     } catch (e) {
         console.error('[blocklist] Error retrying pending reports', e);

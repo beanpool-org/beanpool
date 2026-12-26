@@ -630,8 +630,8 @@ export function NeedsYouIcons({
     return (
         <>
             {/* The slot: the bell's 44 px at most, shrinking to the small bell's 28 before the title gives way (HeaderTitle's
-                flex-shrink is 1, this one's far larger), and on the map no further than the logo. 44 px tall for the target, 38 px in the row (as the pill's). From 768 px none:
-                the side bar has the bell there (SidebarStatus), and the header row, though its md:hidden loses to its own
+                flex-shrink is 1, this one's far larger), and on the map no further than the logo. 44 px tall for the target,
+                38 px in the row (as the pill's). From 768 px none: the side bar has the bell there (SidebarStatus), and the header row, though its md:hidden loses to its own
                 inline display and it still shows beside the side bar, mustn't draw it a second time. */}
             <div
                 ref={setSlot}

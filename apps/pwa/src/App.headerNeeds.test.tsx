@@ -8,11 +8,10 @@
  *    icons' room, and the two could settle on a cut "Commons".
  * 3. The side bar: every kind drawn in its 256 px row pushed Settings off the side bar.
  *
- * jsdom lays nothing out. The header's rule is CSS: the tab's title takes its own words first (`flex: 1 0 auto`, never
- * wider than the row), and the icons' slot takes what is left, up to a slot for each kind (`flex: 0 1 <kinds × 44 px>`),
- * and on the map no further than the logo. `layoutStub` gives the slot the width that rule gives it in Chromium
- * (e2e/header-alerts-shots.mjs measures the real one at every width); the slot then draws what the phone's fitNeedsYou
- * draws in it. Everything else is the real App.
+ * jsdom lays nothing out. The header's rule is CSS: the tab's title gets what the bell leaves and the bell is never under
+ * 28 px (`flex: 1 1 auto` against `flex: 0 1000000 44px; min-width: 28px`), and on the map no further than the logo, which
+ * makes room for it. `layoutStub` gives the slot the width that rule gives it in Chromium (e2e/header-alerts-shots.mjs
+ * measures the real one at every width). Everything else is the real App.
  */
 import { act, fireEvent, render, screen, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';

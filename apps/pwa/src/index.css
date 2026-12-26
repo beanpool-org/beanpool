@@ -81,37 +81,31 @@
 }
 
 /* ——— The base, Light ———
-   Every sage, charcoal and ground below is a variable the colour library writes per set (tailwind.config.js, the
-   brandVariables plugin): --bp-web-page / card / sunken / banner, --bp-doodle-ground, and the grey ramp as channels,
-   --bp-n-50 to --bp-n-950 (the `nature` scale; rgb(var(--bp-n-600)) is nature-600). So a look (Classic, Dark) re-colours
-   these without a block of its own here. Change a value in packages/beanpool-core/src/brand-colours.ts, never here.
-   The oat, terracotta, blue and status hexes are not the accent family and stay as they are in every look. */
+   Every colour here that changes with the look is a variable the colour library writes per set (tailwind.config.js, the
+   brandVariables plugin): the grounds --bp-web-page / card / sunken / hover / banner and --bp-doodle-ground, the grey
+   ramp as channels, --bp-n-50 to --bp-n-950 (the `nature` scale; rgb(var(--bp-n-600)) is nature-600), the words
+   --bp-text-primary / secondary / muted, the field edge --bp-edge-field, and the brand roles (--bp-ink-*, --bp-danger-*,
+   --bp-chip-* …). So a look (Classic, Dark) re-colours these without a block of its own here. Change a value in
+   packages/beanpool-core/src/brand-colours.ts, never here. The oat, terracotta and blue hexes below are not the accent
+   family and stay as they are in every look. */
 :root {
   --bg-primary: var(--bp-web-page);       /* oat-100 */
   --bg-secondary: var(--bp-web-sunken);   /* oat-50 */
   --bg-card: var(--bp-web-card);
   --bg-input: var(--bp-web-card);
-  --bg-hover: #ebe6df;        /* oat-200 */
-  --text-primary: rgb(var(--bp-n-950));   /* Charcoal */
-  --text-secondary: rgb(var(--bp-n-900));
-  --text-muted: rgb(var(--bp-n-600));     /* Sage Green */
+  --bg-hover: var(--bp-web-hover);        /* oat-200 in Light: a row under the pointer, a pill */
+  --text-primary: var(--bp-text-primary);
+  --text-secondary: var(--bp-text-secondary);
+  --text-muted: var(--bp-text-muted);     /* sage: captions, hints, times */
+  /* The chat's time under another member's message, and nothing else: that line is the chat ticks and times slice's
+     (CH1), which draws it in --text-muted and lets this name go. Words never take it (2.3:1 on a white card). */
   --text-faint: rgb(var(--bp-n-400));
   --text-muted-on-hover: var(--text-muted); /* muted words on a --bg-hover pill (a removed group line) */
   --border-primary: rgb(var(--bp-n-200));
   --border-secondary: rgb(var(--bp-n-100));
-  --border-input: rgb(var(--bp-n-300));
-  --danger: #c2583b;          /* terra-600 (Soft Terracotta) */
-  --on-danger: #fff;
-  --link: #2563eb;
-  /* Trust levels (LedgerPage TIER_LOOK) */
-  --tier-newcomer: #16a34a; --tier-newcomer-bg: #f0fdf4; --tier-newcomer-border: #bbf7d0;
-  --tier-resident: #2563eb; --tier-resident-bg: #eff6ff; --tier-resident-border: #bfdbfe;
-  --tier-steward: #7c3aed; --tier-steward-bg: #f5f3ff; --tier-steward-border: #ddd6fe;
-  --tier-elder: #d97706; --tier-elder-bg: #fffbeb; --tier-elder-border: #fde68a;
-  --cta-go: #10b981;
-  --sync-guest: #d97706; --sync-guest-bg: #fffbeb; --sync-offline: #ef4444;
-  --tier-track: #e2e8f0; --tier-card: #fff; --tier-card-border: #e5e7eb;
-  --success: rgb(var(--bp-n-600));
+  --border-input: var(--bp-edge-field);   /* the edge of a text field: 3:1 on every page, card and sunken row */
+  --danger: var(--bp-ink-danger);         /* error words. A badge or a button takes --bp-danger-fill and -on. */
+  --link: var(--bp-ink-info);
   --scrollbar-thumb: rgb(var(--bp-n-300));
   --header-bg: var(--bp-web-banner);      /* oat-50: the leafy banner's ground, and the browser bar's */
   --banner-image: url('/assets/neon-vines-banner.png'); /* the leafy banner: the header and the bottom bar (Dark swaps it, below) */
@@ -119,10 +113,8 @@
   --pattern-image-hidpi: image-set(url('/pattern-light.webp') 1x, url('/pattern-light-2x.webp') 2x);
   --pattern-image-hidpi-webkit: -webkit-image-set(url('/pattern-light.webp') 1x, url('/pattern-light-2x.webp') 2x);
   --pattern-bg: var(--bp-doodle-ground); /* the tile's own ground — what shows between the doodles */
-  --header-overlay: rgba(251, 250, 248, 0.85);
   --image-viewer-bg: rgba(0, 0, 0, 0.92);
   --image-viewer-close-bg: rgba(0, 0, 0, 0.5);
-  --nav-bg: #ffffff;
   --shadow-card: 0 4px 6px -1px rgb(var(--bp-n-600) / 0.1), 0 2px 4px -2px rgb(var(--bp-n-600) / 0.05);
   --nav-height: 4rem;
   --bottom-nav-height: 4rem;
@@ -151,48 +143,25 @@
 }
 
 /* ——— The base, dark: Classic, and every dark look on top of it (Dark is :root.dark-theme[data-bp-theme="night"], whose
-   block the plugin writes with only the library variables it changes). The same variables as the light block above. */
+   block the plugin writes with only the library variables it changes). Only what the dark looks say differently from the
+   light block above; the rest follows because the library's variables change with the look. */
 :root.dark-theme {
   --bg-primary: var(--bp-web-page);
   --bg-secondary: var(--bp-web-sunken);
   --bg-card: var(--bp-web-card);
   --bg-input: var(--bp-web-card);
-  --bg-hover: rgb(var(--bp-n-800));
-  --text-primary: #f6f4f0;
-  --text-secondary: rgb(var(--bp-n-200));
-  --text-muted: rgb(var(--bp-n-400));
-  --text-faint: rgb(var(--bp-n-400));
-  --text-muted-on-hover: var(--bp-chip-quiet-ink); /* #c0ccc0, 5.25:1 on --bg-hover (the quiet chip's own pair: its tint is
-     nature-800); --text-muted's #9eaf9e is 3.77 there. Not ink.accent: in Dark that is the blue, 4.35:1 on Dark's grey. */
   --border-primary: rgb(var(--bp-n-800));
   --border-secondary: rgb(var(--bp-n-900));
-  --border-input: rgb(var(--bp-n-500));
-  --danger: #e5967f;
-  --on-danger: rgb(var(--bp-n-950));
-  --link: #93c5fd;
-  /* A visitor listing's Offer / Need / Poll / Event word on the dark card (the 500s were 2.6 to 4.2:1 on #384038). */
-  --post-type-offer: #34d399; --post-type-need: #f0a08a; --post-type-poll: #c4b5fd; --post-type-event: #c4b5fd;
-  --legal-link: var(--link); /* Welcome's Terms and Privacy links: #3b82f6 was 3.5:1 on the dark backdrop */
-  /* Trust levels: the 400 inks on a tint of the same hue over the dark card (light slabs before, 13 Oct). */
-  --tier-newcomer: #4ade80; --tier-newcomer-bg: #1f3a27; --tier-newcomer-border: #2f6b44;
-  --tier-resident: #93c5fd; --tier-resident-bg: #1e2f45; --tier-resident-border: #2f4f7a;
-  --tier-steward: #c4b5fd; --tier-steward-bg: #2e2645; --tier-steward-border: #4c3d7a;
-  --tier-elder: #fcd34d; --tier-elder-bg: #3a2f17; --tier-elder-border: #6b5520;
-  --cta-go: #047857;
-  --sync-guest: #fcd34d; --sync-guest-bg: #3a2f17; --sync-offline: #f87171;
-  --credit-red: #f0a08a; --credit-warm: #f2b765; --credit-bean: #6fd38a; --credit-muted: rgb(var(--bp-n-400));
-  --tier-track: rgb(var(--bp-n-800)); --tier-card: var(--bp-web-card); --tier-card-border: rgb(var(--bp-n-800));
-  --success: rgb(var(--bp-n-500));
+  --text-muted-on-hover: var(--bp-chip-quiet-ink); /* #c0ccc0, 5.25:1 on --bg-hover (the quiet chip's own pair: its tint is
+     nature-800); --text-muted's #9eaf9e is 3.77 there. Not ink.accent: in Dark that is the blue, 4.35:1 on Dark's grey. */
   --scrollbar-thumb: rgb(var(--bp-n-700));
   --header-bg: var(--bp-web-banner);
-  --header-overlay: rgb(var(--bp-n-950) / 0.85);
   --image-viewer-bg: rgba(0, 0, 0, 0.95);
   --image-viewer-close-bg: rgba(0, 0, 0, 0.6);
   --pattern-image: url('/pattern-dark.webp');
   --pattern-image-hidpi: image-set(url('/pattern-dark.webp') 1x, url('/pattern-dark-2x.webp') 2x);
   --pattern-image-hidpi-webkit: -webkit-image-set(url('/pattern-dark.webp') 1x, url('/pattern-dark-2x.webp') 2x);
   --pattern-bg: var(--bp-doodle-ground);
-  --nav-bg: var(--bp-web-card);
   --shadow-card: 0 4px 12px rgba(0,0,0,0.3);
 }
 
@@ -209,22 +178,28 @@
 }
 
 /*
- * The node's alerts (SystemAlerts): each severity's heading and border (ink), and its button (fill, with white words).
- * WCAG AA on the dialog's --bg-primary: ink 5.9:1 or more in light, 5.8:1 or more in dark; white on each fill 5.0:1 or
- * more (measured by e2e/moderation-notices-check.mjs). The old blue, amber and red 500s were 2.1 to 3.8:1.
+ * The node's alerts (SystemAlerts): each severity's heading and border (ink), and its button (fill, with its own words:
+ * white on blue and red, charcoal on gold). All from the library, which holds every pair to AA on each look's grounds;
+ * e2e/moderation-notices-check.mjs measures them in the dialog.
  */
 :root {
-  --alert-info-ink: #1d4ed8;      /* blue-700 */
-  --alert-warning-ink: #92400e;   /* amber-800 */
-  --alert-critical-ink: #b91c1c;  /* red-700 */
-  --alert-info-fill: #1d4ed8;     /* blue-700 */
-  --alert-warning-fill: #b45309;  /* amber-700 */
-  --alert-critical-fill: #b91c1c; /* red-700 */
+  --alert-info-ink: var(--bp-ink-info);
+  --alert-warning-ink: var(--bp-ink-warning);
+  --alert-critical-ink: var(--bp-ink-danger);
+  --alert-info-fill: var(--bp-info-fill);
+  --alert-info-on: var(--bp-info-on);
+  --alert-warning-fill: var(--bp-gold-fill);
+  --alert-warning-on: var(--bp-gold-on);
+  --alert-critical-fill: var(--bp-danger-fill);
+  --alert-critical-on: var(--bp-danger-on);
 }
-:root.dark-theme {
-  --alert-info-ink: #60a5fa;      /* blue-400 */
-  --alert-warning-ink: #fbbf24;   /* amber-400 */
-  --alert-critical-ink: #f87171;  /* red-400 */
+
+/* The side menu's "BeanPool" is drawn over the page, not the leafy banner: in Light its oat white all but vanished
+   there, so it takes the page's own ink. The dark looks keep the oat brand words. */
+:root:not(.dark-theme) .brand-on-page {
+  color: var(--text-primary);
+  -webkit-text-fill-color: var(--text-primary);
+  text-shadow: none;
 }
 
 html, body, #root {

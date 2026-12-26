@@ -1,0 +1,149 @@
+/**
+ * The web's base colours are the colour library's roles (looks and colour roles, slice S1; Marty, 27 Dec 2026).
+ *
+ * index.css used to type its own hex for hover rows, quiet words, field edges, the error red, links, trust levels, the sync
+ * chip, a visitor listing's type word and the node's alerts, and none of them was measured in Light. Each now reads a role
+ * of @beanpool/core/brand-colours, whose own tests hold the pair to AA in every look. This resolves index.css's variables
+ * as a browser does, per look, and holds them to the roles; it holds the screens to those names; and it works the Ledger's
+ * words on the levels' tints, which the class check (e2e/dark-class-check.mjs) can't see: it reads class strings, and the
+ * tints are inline styles.
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { describe, expect, it } from 'vitest';
+import { BRAND_SETS, brandColours, brandGreys, brandGrounds, contrastRatio, type BrandSet } from '@beanpool/core/brand-colours';
+
+const SRC = __dirname;
+const strip = (css: string) => css.replace(/\/\*[\s\S]*?\*\//g, '');
+const CSS = strip(fs.readFileSync(path.join(SRC, 'index.css'), 'utf8'));
+const read = (file: string) => fs.readFileSync(path.join(SRC, file), 'utf8');
+
+type Config = {
+    brandBase: () => Record<string, Record<string, string>>;
+    themeBlockSelector: (set: BrandSet) => string;
+};
+const load = async (): Promise<Config> => import(/* @vite-ignore */ pathToFileURL(path.resolve(SRC, '../tailwind.config.js')).href);
+
+function cssBlock(selector: string): Record<string, string> {
+    const out: Record<string, string> = {};
+    for (const m of CSS.matchAll(/([^{}]+)\{([^{}]*)\}/g)) {
+        if (m[1].trim() !== selector) continue;
+        for (const d of m[2].matchAll(/(--[\w-]+)\s*:\s*([^;]+);/g)) out[d[1]] = d[2].trim();
+    }
+    return out;
+}
+
+/** Every custom property on <html> in one look, as the cascade gives it: the plugin's blocks and index.css's, by weight. */
+async function variables(set: BrandSet): Promise<Record<string, string>> {
+    const { brandBase, themeBlockSelector } = await load();
+    const base = brandBase();
+    const layers = [base[':root'], cssBlock(':root')];
+    if (set !== 'light') layers.push(base[':root.dark-theme'], cssBlock(':root.dark-theme'));
+    if (set === 'night') layers.push(base[themeBlockSelector(set)]);
+    return Object.assign({}, ...layers);
+}
+
+function resolve(vars: Record<string, string>, name: string, depth = 0): string {
+    const value = vars[name];
+    if (value === undefined) throw new Error(`${name} is not declared`);
+    const ref = /^var\((--[\w-]+)\)$/.exec(value);
+    return ref && depth < 6 ? resolve(vars, ref[1], depth + 1) : value.toLowerCase();
+}
+
+describe("the web's base variables are the library's roles, in every look", () => {
+    it.each(BRAND_SETS)('%s: hover rows, words, field edge, error words, links and alerts', async (set) => {
+        const vars = await variables(set);
+        const c = brandColours(set);
+        const greys = brandGreys(set);
+        const expected: Record<string, string> = {
+            '--bg-hover': brandGrounds(set).web.hover,
+            '--text-primary': greys.text.web.primary,
+            '--text-secondary': greys.text.web.secondary,
+            '--text-muted': greys.text.web.muted,
+            '--border-input': greys.edge.field,
+            '--danger': c.ink.danger,
+            '--link': c.ink.info,
+            '--alert-info-ink': c.ink.info,
+            '--alert-warning-ink': c.ink.warning,
+            '--alert-critical-ink': c.ink.danger,
+            '--alert-info-fill': c.info.fill,
+            '--alert-info-on': c.info.on,
+            '--alert-warning-fill': c.gold.fill,
+            '--alert-warning-on': c.gold.on,
+            '--alert-critical-fill': c.danger.fill,
+            '--alert-critical-on': c.danger.on,
+        };
+        const got = Object.fromEntries(Object.keys(expected).map((name) => [name, resolve(vars, name)]));
+        expect(got).toEqual(Object.fromEntries(Object.entries(expected).map(([name, hex]) => [name, hex.toLowerCase()])));
+    });
+
+    it('the names that had their own hex, and those nothing used, are gone: declared nowhere, read nowhere', () => {
+        const gone = /--(?:tier|sync|post-type|credit)-[a-z]|--(?:on-danger|cta-go|success|legal-link|nav-bg|header-overlay)(?![\w-])/;
+        const files = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
+            const p = path.join(dir, e.name);
+            if (e.isDirectory()) return files(p);
+            return /\.(tsx?|css)$/.test(e.name) && !/\.test\.tsx?$/.test(e.name) ? [p] : [];
+        });
+        const found = files(SRC).flatMap((file) => strip(fs.readFileSync(file, 'utf8')).split('\n')
+            .filter((line) => gone.test(line)).map((line) => `${path.relative(SRC, file)}: ${line.trim()}`));
+        expect(found).toEqual([]);
+    });
+
+    it('a count badge is the danger fill under its own words; --danger is for words only', () => {
+        for (const file of ['App.tsx', 'pages/MessagesPage.tsx']) {
+            const src = read(file);
+            expect(src, file).not.toMatch(/(?:background|boxShadow): '[^']*var\(--danger\)/);
+            expect(src, file).toContain("background: 'var(--bp-danger-fill)'");
+        }
+    });
+
+    it('the sync chip and its note take the state inks, with no hex of their own', () => {
+        const chip = read('components/SyncChip.tsx');
+        const config = chip.slice(chip.indexOf('const STATUS_CONFIG'), chip.indexOf('export function SyncChip'));
+        expect(config).not.toMatch(/#[0-9a-f]{3,8}\b|rgba?\(/i);
+        for (const role of ['--bp-ink-success', '--bp-chip-warn-ink', '--bp-chip-warn-tint', '--bp-ink-danger']) expect(config).toContain(`var(${role})`);
+        expect(read('components/SyncStatus.tsx')).toContain("background: 'var(--bp-chip-warn-tint)'");
+    });
+
+    it("a visitor listing's type word takes its role's ink", () => {
+        const src = read('components/VisitorListing.tsx');
+        for (const role of ['--bp-chip-ok-ink', '--bp-chip-need-ink', '--bp-ink-poll', '--bp-ink-event']) expect(src).toContain(`var(${role})`);
+        expect(src).not.toMatch(/color: typeColor/);
+    });
+
+    it("the side menu's title takes the page's ink in Light", () => {
+        expect(read('App.tsx')).toMatch(/text-rainbow brand-on-page">\{t\('BeanPool'\)\}/);
+        expect(CSS).toMatch(/:root:not\(\.dark-theme\) \.brand-on-page \{\s*color: var\(--text-primary\);/);
+    });
+});
+
+describe('trust levels are one gold on the Ledger and beside a name', () => {
+    it('both tables name the library tier roles, Newcomer the quiet chip', () => {
+        const ledger = read('pages/LedgerPage.tsx');
+        const badge = read('components/PostAuthorTrust.tsx');
+        for (const level of ['resident', 'steward', 'elder']) {
+            expect(ledger).toContain(`color: 'var(--bp-tier-${level}-ink)', bg: 'var(--bp-tier-${level}-tint)'`);
+            expect(badge).toContain(`color: 'text-bp-tier-${level}-ink'`);
+        }
+        expect(ledger).toContain("color: 'var(--bp-chip-quiet-ink)', bg: 'var(--bp-chip-quiet-tint)'");
+        expect(badge).toContain("color: 'text-bp-chip-quiet-ink'");
+    });
+
+    it("the quiet words on a level's tint read at 4.5:1 in every look (the chosen tile's line, the card's level line)", () => {
+        const ledger = read('pages/LedgerPage.tsx');
+        expect(ledger).toContain("isSel ? 'text-nature-700 dark:text-nature-200' : 'text-text-muted'");
+        expect(ledger).toContain('text-nature-700 dark:text-nature-300 mt-1" data-testid="ledger-level-line"');
+        for (const set of BRAND_SETS) {
+            const c = brandColours(set);
+            const ramp = brandGrounds(set).web.ramp;
+            const light = set === 'light';
+            for (const tint of [c.chip.quiet.tint, c.tier.resident.tint, c.tier.steward.tint, c.tier.elder.tint]) {
+                expect(contrastRatio(light ? ramp['700'] : ramp['200'], tint), `${set} chosen tile on ${tint}`).toBeGreaterThanOrEqual(4.5);
+                expect(contrastRatio(light ? ramp['700'] : ramp['300'], tint), `${set} level line on ${tint}`).toBeGreaterThanOrEqual(4.5);
+            }
+        }
+        // Can fail: the quiet grey on the chosen Elder tile, on Classic's dark gold, is under the bar.
+        expect(contrastRatio(brandGreys('dark').text.web.muted, brandColours('dark').tier.elder.tint)).toBeLessThan(4.5);
+    });
+});

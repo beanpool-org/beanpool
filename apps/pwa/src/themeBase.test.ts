@@ -68,20 +68,23 @@ function resolve(vars: Record<string, string>, value: string, depth = 0): string
     return v.toLowerCase();
 }
 
-/** main 5ab8b7dc's index.css: each base variable this slice moved onto the library, as main declared it. */
+/**
+ * main 5ab8b7dc's index.css: each base variable T1 moved onto the library, as that main declared it. The looks' slice S1
+ * (Marty, 27 Dec 2026) changed two of Light's on purpose, --text-muted (#647664, 4.43:1 on the page) and --border-input
+ * (#c0ccc0, 1.66:1 on a white card), and deleted the variables nothing should use (--success, --on-danger, --credit-muted,
+ * --tier-*, --header-overlay, --nav-bg); webBaseRoles.test.ts holds those.
+ */
 const MAIN_LIGHT: Record<string, string> = {
     '--bg-primary': '#f6f4f0', '--bg-secondary': '#fbfaf8', '--bg-card': '#ffffff', '--bg-input': '#ffffff',
-    '--text-primary': '#1d231d', '--text-secondary': '#384038', '--text-muted': '#647664', '--text-faint': '#9eaf9e',
-    '--border-primary': '#dce3dc', '--border-secondary': '#eef1ee', '--border-input': '#c0ccc0',
-    '--success': '#647664', '--scrollbar-thumb': '#c0ccc0', '--header-bg': '#fbfaf8', '--pattern-bg': '#f1f1e4',
+    '--text-primary': '#1d231d', '--text-secondary': '#384038', '--text-muted': '#5b6b5b', '--text-faint': '#9eaf9e',
+    '--border-primary': '#dce3dc', '--border-secondary': '#eef1ee', '--border-input': '#748874',
+    '--scrollbar-thumb': '#c0ccc0', '--header-bg': '#fbfaf8', '--pattern-bg': '#f1f1e4',
 };
 const MAIN_DARK: Record<string, string> = {
     '--bg-primary': '#1d231d', '--bg-secondary': '#384038', '--bg-card': '#2a322a', '--bg-input': '#2a322a', '--bg-hover': '#434e43',
     '--text-secondary': '#dce3dc', '--text-muted': '#9eaf9e', '--text-faint': '#9eaf9e',
-    '--border-primary': '#434e43', '--border-secondary': '#384038', '--border-input': '#809380', '--on-danger': '#1d231d',
-    '--credit-muted': '#9eaf9e', '--tier-track': '#434e43', '--tier-card': '#2a322a', '--tier-card-border': '#434e43',
-    '--success': '#809380', '--scrollbar-thumb': '#526052', '--header-bg': '#1d231d', '--header-overlay': 'rgba(29, 35, 29, 0.85)',
-    '--pattern-bg': '#141a1a', '--nav-bg': '#2a322a',
+    '--border-primary': '#434e43', '--border-secondary': '#384038', '--border-input': '#809380',
+    '--scrollbar-thumb': '#526052', '--header-bg': '#1d231d', '--pattern-bg': '#141a1a',
 };
 /** main's tailwind.config.js `nature` scale. */
 const MAIN_NATURE: Record<string, string> = {
@@ -149,10 +152,12 @@ describe("the web's base comes from the colour library, per set", () => {
         const base = brandBase();
         const night = base[':root.dark-theme[data-bp-theme="night"]'];
         for (const [name, value] of Object.entries(night)) expect(base[':root.dark-theme'][name], name).not.toBe(value);
-        // The 15 accent-family roles T0 gives Dark, the 11 ramp steps and the 5 grounds.
-        expect(Object.keys(night).filter((n) => !n.startsWith('--bp-n-') && !/^--bp-(web|doodle)-/.test(n))).toHaveLength(15);
+        // The 15 accent-family roles T0 gives Dark, the 11 ramp steps, the 6 grounds (with the hover row) and the 3 greys
+        // that differ (secondary, muted, the field edge; the primary words are Classic's).
+        expect(Object.keys(night).filter((n) => !n.startsWith('--bp-n-') && !/^--bp-(web|doodle|text|edge)-/.test(n))).toHaveLength(15);
+        expect(Object.keys(night).filter((n) => /^--bp-(text|edge)-/.test(n))).toHaveLength(3);
         expect(Object.keys(night).filter((n) => n.startsWith('--bp-n-'))).toHaveLength(11);
-        expect(Object.keys(night).filter((n) => /^--bp-(web|doodle)-/.test(n))).toHaveLength(5);
+        expect(Object.keys(night).filter((n) => /^--bp-(web|doodle)-/.test(n))).toHaveLength(6);
     });
 
     it("the own chat bubble is the sage fill under white: 4.86:1 in Classic dark (main's --accent was 3.28), 4.5+ in every set", () => {

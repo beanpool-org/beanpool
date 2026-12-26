@@ -7,7 +7,8 @@
  *
  * The tier is the node's own (@beanpool/core tierForCredit). `energyCycled` is the post's
  * authorEnergyCycled, which the node fills with the author's tier credit (earned + granted),
- * so the badge matches the tier on the author's own Ledger. Only the colours live here.
+ * so the badge matches the tier on the author's own Ledger. Only the colours live here: the library's `tier.*`, one gold
+ * that deepens with the level, and the quiet grey chip for Newcomer, the same scheme as the Ledger's and the phone's.
  */
 
 import { useState } from 'react';
@@ -17,10 +18,10 @@ import { tierWords } from '../lib/trust-tier';
 import { MemberAvatar } from './MemberAvatar';
 
 const TIER_LOOK: Record<TierName, { color: string; bg: string; border: string }> = {
-    Newcomer: { color: 'text-nature-600 dark:text-nature-300', bg: 'bg-nature-500/10', border: 'border-nature-500/20' },
-    Resident: { color: 'text-blue-600 dark:text-blue-400',     bg: 'bg-blue-500/10',   border: 'border-blue-500/20' },
-    Steward:  { color: 'text-violet-600 dark:text-violet-400', bg: 'bg-violet-500/10', border: 'border-violet-500/20' },
-    Elder:    { color: 'text-amber-600 dark:text-amber-500',   bg: 'bg-amber-500/15',  border: 'border-amber-500/30' },
+    Newcomer: { color: 'text-bp-chip-quiet-ink',    bg: 'bg-bp-chip-quiet-tint',    border: 'border-bp-chip-quiet-tint' },
+    Resident: { color: 'text-bp-tier-resident-ink', bg: 'bg-bp-tier-resident-tint', border: 'border-bp-tier-resident-border' },
+    Steward:  { color: 'text-bp-tier-steward-ink',  bg: 'bg-bp-tier-steward-tint',  border: 'border-bp-tier-steward-border' },
+    Elder:    { color: 'text-bp-tier-elder-ink',    bg: 'bg-bp-tier-elder-tint',    border: 'border-bp-tier-elder-border' },
 };
 
 export function getTrustTier(energyCycled: number = 0): TierLevel & { label: TierName; color: string; bg: string; border: string } {

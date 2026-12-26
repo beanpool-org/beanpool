@@ -79,11 +79,12 @@ describe("a removed group line's words (the tombstone on --bg-hover)", () => {
         const [light, dark] = decl('--text-muted-on-hover');
         expect(light).toBe('var(--text-muted)');
         expect(dark).toBe('var(--bp-chip-quiet-ink)');
-        // Dark --bg-hover is the ramp's 800 (index.css, from the library per set), which is the quiet chip's own tint.
-        expect(decl('--bg-hover')[1]).toBe('rgb(var(--bp-n-800))');
+        // --bg-hover is the library's hover row in every look; in the dark looks that is the ramp's 800, the quiet chip's own tint.
+        expect(decl('--bg-hover')).toEqual(['var(--bp-web-hover)']);
         expect(theme.dark['--bp-chip-quiet-ink']).toBe('#c0ccc0'); // Classic: the colour these words had before T1
         for (const set of ['dark', 'night'] as const) {
-            const hover = brandGrounds(set).web.ramp['800'];
+            const hover = brandGrounds(set).web.hover;
+            expect(hover, set).toBe(brandGrounds(set).web.ramp['800']);
             expect(brandColours(set).chip.quiet.tint, set).toBe(hover);
             expect(contrastRatio(brandColours(set).chip.quiet.ink, hover), set).toBeGreaterThanOrEqual(4.5);
         }

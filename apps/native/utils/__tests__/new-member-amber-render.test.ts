@@ -106,7 +106,7 @@ const spanOf = (words: string) => Array.from(host.querySelectorAll('span')).find
 async function draw(set: typeof look.set, band: string) {
     look.set = set;
     verdict.risk = { band, headline: HEADLINE, reasons: [REASON], tips: [TIP] };
-    await act(async () => { root.render(createElement(PublicProfileScreen)); });
+    await act(async () => { root.render(createElement(PublicProfileScreen) as any); });
     for (let i = 0; i < 8; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); });
     const headline = spanOf(HEADLINE)!;
     expect(headline, 'the verdict is drawn').toBeTruthy();

@@ -1038,6 +1038,8 @@ export default function SettingsScreen() {
     // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or the
     // sign-out sheet it was opened from (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
     const backStep = settingsBack({ mode, signOutStep });
+    const signOutAskedRef = React.useRef(false);
+    const signOutTurnRef = React.useRef(0);
     const goBack = () => { if (backStep) { setMode(backStep.mode); setSignOutStep(backStep.signOutStep); } };
     useInScreenBack(backStep ? goBack : null);
     const [purgeConfirm, setPurgeConfirm] = useState('');
@@ -1085,6 +1087,7 @@ export default function SettingsScreen() {
     useEffect(() => {
         if (mode !== 'protection') putProtectionWordsAway();
         if (mode !== 'seed') putSeedWordsAway();
+        if (mode !== 'signOut') signOutTurnRef.current += 1;
     }, [mode, putProtectionWordsAway, putSeedWordsAway]);
     useFocusEffect(
         React.useCallback(() => () => {
@@ -1092,6 +1095,7 @@ export default function SettingsScreen() {
             putSeedWordsAway();
         }, [putProtectionWordsAway, putSeedWordsAway])
     );
+    useFocusEffect(React.useCallback(() => () => { signOutTurnRef.current += 1; }, []));
     // And when the member comes back to the app after 15 seconds or more away, App Lock on or off.
     usePutAwayAfterLeave(revealWords, putProtectionWordsAway);
     usePutAwayAfterLeave(seedWords !== null, putSeedWordsAway);
@@ -1828,10 +1832,15 @@ export default function SettingsScreen() {
      * words, which the sheet shows, and `anyway` goes on without it. Then the account leaves the phone.
      */
     async function handleSignOut(anyway: boolean): Promise<NamesNote | null> {
-        const success = await authenticateUser(t("Confirm it's you to sign out of this phone."));
-        if (!success) return null;
-        setAdvancedLoading(true);
+        // One at a time, and only for the sheet it was asked on: a second tap, or a pass that lands after the member closed
+        // the sheet or left the tab, signs nobody out.
+        if (signOutAskedRef.current) return null;
+        signOutAskedRef.current = true;
+        const turn = signOutTurnRef.current;
         try {
+            const success = await authenticateUser(t("Confirm it's you to sign out of this phone."));
+            if (!success || turn !== signOutTurnRef.current) return null;
+            setAdvancedLoading(true);
             const unconfirmed = anyway ? null : namesSignOutWords(await namesCopiesBeforeSignOut(identity));
             if (unconfirmed) return unconfirmed;
             // Its push alerts stop (signed by its key, so before the wipe), its saved communities and
@@ -1842,6 +1851,7 @@ export default function SettingsScreen() {
         } catch (e: any) {
             Alert.alert(t("Sign Out Failed"), e.message || t("Failed to sign out."));
         } finally {
+            signOutAskedRef.current = false;
             setAdvancedLoading(false);
         }
         return null;

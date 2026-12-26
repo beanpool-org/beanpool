@@ -425,7 +425,7 @@ describe("every way the account leaves this phone, or comes off it, asks the pho
             const body = slice(s, start, '\n    }\n');
             const quoted = reason.includes("'") ? `"${reason}"` : `'${reason}'`;
             const asked = body.indexOf(`const success = await authenticateUser(t(${quoted}));`);
-            const refused = body.search(/if \(!success\) return(?: null)?;/);
+            const refused = body.search(/if \(!success(?: \|\| turn !== signOutTurnRef\.current)?\) return(?: null)?;/);
             expect(asked).toBeGreaterThan(-1);
             expect(refused).toBeGreaterThan(asked);
             expect(body.indexOf(removal)).toBeGreaterThan(refused);

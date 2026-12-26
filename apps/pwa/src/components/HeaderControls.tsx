@@ -10,18 +10,38 @@ import { openHelp } from '../lib/tour-store';
 export const HEADER_PILL_PX = 100;
 
 /**
+ * The narrowest the header's bell goes: at 320 px with 130% text the tab's title gives way to it, never it to the title
+ * (Marty's small-screen rule, 27 Dec 2026: the bell was not drawn at all on Home, Map, Commons and Chat).
+ */
+export const HEADER_BELL_MIN_PX = 28;
+/** On the map: the room kept between the logo and the bell, and between the logo and the sync chip. */
+export const HEADER_LOGO_CLEAR_PX = 4;
+/**
+ * And one more between the logo and the bell where the logo moves aside for it: Safari's engine draws the logo at a whole
+ * device pixel, so it can sit a fraction to the right of the place worked out here, and the bell's room was then 27.9 px
+ * and the bell not drawn (PR #3496's deciding review: iPhone widths, at a few text sizes).
+ */
+const HEADER_LOGO_SNAP_PX = 1;
+/** The map's logo sits this far left of the header's centre where there is room for it there. */
+export const HEADER_LOGO_OFFSET_PX = -12;
+
+/** How the map's logo makes room: `shift` px from its usual place (0 where it fits there), and whether only the bean is drawn. */
+export interface LogoFit { shift: number; wordHidden: boolean }
+const LOGO_AS_DRAWN: LogoFit = { shift: 0, wordHidden: false };
+
+/**
  * The mobile header's title: the tab's name in the middle of the room the row leaves between the sync chip and the pill
  * (the row's flexible middle, so the chip's real width counts: "● Online" is 82 px at 320 px with 130% text), never drawn
- * over either. Where the name wouldn't fit beside the chip's words the chip goes to its dot (useDotOnlyChip); only where
- * even that leaves too little room is the name cut, with an ellipsis. The padding is
+ * over either. Where the name wouldn't fit beside the chip's words and the bell the chip goes to its dot (useDotOnlyChip);
+ * only where even that leaves too little room is the name cut, with an ellipsis. The padding is
  * room for the words' glow (text-rainbow's shadow; the cut clips at the padding box), given back by the margins so the
  * words sit where they always did. `children`: what opens under the title (the community's status).
  *
- * `end`: what shares that room, at its right (the needs-you icons). The name takes its words first, by the row's own CSS
- * and no measure: its box never shrinks (flex 1 0 auto) and grows into what `end` leaves, but is never wider than the room
- * (max-width 100%), so `end` gives way first, to nothing, before the name gives a pixel, and the name is cut only where it
- * wouldn't fit alone. The room is the same whatever `end` draws, so the chip's choice doesn't depend on it. `title`: null on
- * the map, whose logo is drawn over the room (`end` alone); the same element either way, so `end` stays mounted across tabs.
+ * `end`: what shares that room, at its right (the bell). By the row's own CSS and no measure: the name's box grows into
+ * what `end` leaves (flex 1 1 auto), and `end` gives way first (its own far larger flex-shrink), down to its min-width, the
+ * smallest bell; only then is the name cut. The room is the same whatever `end` draws, so the chip's choice doesn't depend
+ * on it. `title`: null on the map, whose logo is drawn over the room (`end` alone); the same element either way, so `end`
+ * stays mounted across tabs.
  */
 export function HeaderTitle({ title, onClick, children, end }: { title: string | null; onClick?: () => void; children?: ReactNode; end?: ReactNode }) {
     const handleKeyDown = (e: React.KeyboardEvent) => {
@@ -34,7 +54,7 @@ export function HeaderTitle({ title, onClick, children, end }: { title: string |
     return (
         <div data-header-middle className="relative z-10 flex-1 min-w-0 flex justify-end items-center">
             {title !== null && (
-                <div className="relative min-w-0 flex justify-center items-center" style={{ flex: '1 0 auto', maxWidth: '100%', padding: '0 6px' }}>
+                <div className="relative min-w-0 flex justify-center items-center" style={{ flex: '1 1 auto', maxWidth: '100%', padding: '0 6px' }}>
                     <span
                         data-testid="header-title"
                         className={`font-extrabold text-[1.4rem] tracking-tight text-rainbow drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)] pointer-events-auto text-center truncate ${
@@ -57,48 +77,104 @@ export function HeaderTitle({ title, onClick, children, end }: { title: string |
 }
 
 /**
- * Whether the header row's sync chip shows its dot alone: where the tab's title, whole, wouldn't fit between the chip with
- * its words and the pill (at 320 px with 130% text, "Commons" and "The Pulse" were cut to "Com…" and "The P…"). Measured
- * in the row as laid out, again whenever the row, the chip or the title changes size: the chip at its dot alone keeps its
- * words laid out but hidden (SyncChip), so the room the title would have beside them is known either way. The words come
- * back only with a pixel to spare, so the chip can't flick between the two at the edge. The room is HeaderTitle's whole
- * middle, not the title's box: the icons beside the title (its `end`) give way before the title does, so they never send
- * the chip to its dot, and nothing they draw changes the room. `title`: null where the row has no title (the map's).
- * Returns the ref for the header row (a callback, so a row that mounts after the first render, as App's does after
- * loading, is measured) and whether the chip is at its dot alone.
+ * Whether the header row's sync chip shows its dot alone, and on the map how the logo makes room.
+ *
+ * With a title: the dot where the tab's title, whole, wouldn't fit between the chip with its words and the pill beside the
+ * smallest bell (`bell`: whether the row draws one). The room is HeaderTitle's whole middle, not the title's box, so
+ * nothing the bell draws changes it. The chip at its dot alone keeps its words laid out but hidden (SyncChip), so the room
+ * beside them is known either way; they come back only with a pixel to spare, so the chip can't flick between the two.
+ *
+ * With none (`title` null, the map): the logo stays where it is drawn if it is clear of the chip and leaves the smallest
+ * bell its room. Else it moves aside; else the chip goes to its dot; else only the bean is drawn (the word stays laid out,
+ * hidden, so its width is still known).
+ *
+ * Measured in the row as laid out, again whenever the row, the chip, the title or the logo changes size. What is measured is
+ * looked up each time, never kept: SyncStatus draws its chip anew when the node's sentence comes or goes (a closed account),
+ * and a chip kept from before stays as it was for good, which had the row change its mind on every frame. `wide`: the side
+ * bar shows, and the chip is hidden beside it. Returns the ref for the header row (a callback, so a row that mounts after
+ * the first render, as App's does after loading, is measured), whether the chip is at its dot alone, and the logo's fit.
  */
-export function useDotOnlyChip(title: string | null): [(row: HTMLElement | null) => void, boolean] {
+export function useDotOnlyChip(
+    title: string | null,
+    { bell = false, wide = false }: { bell?: boolean; wide?: boolean } = {},
+): [(row: HTMLElement | null) => void, boolean, LogoFit] {
     const [el, setRow] = useState<HTMLElement | null>(null);
     const [dotOnly, setDotOnly] = useState(false);
+    const [logoFit, setLogoFit] = useState<LogoFit>(LOGO_AS_DRAWN);
     useLayoutEffect(() => {
-        if (!el || title === null || typeof ResizeObserver === 'undefined') {
+        if (!el || typeof ResizeObserver === 'undefined') {
             setDotOnly(false);
+            setLogoFit(LOGO_AS_DRAWN);
             return;
         }
-        const chip = el.querySelector<HTMLElement>('[data-testid="sync-chip"]');
-        const words = chip?.querySelector<HTMLElement>('[data-chip-words]');
-        const span = el.querySelector<HTMLElement>('[data-testid="header-title"]');
-        const box = span?.closest<HTMLElement>('[data-header-middle]');
-        if (!chip || !words || !span || !box) return;
-        const measure = () => {
-            if (!el.getBoundingClientRect().width) return; // hidden (the md: layout)
-            const now = chip.dataset.dotOnly === 'true';
-            const cs = getComputedStyle(span);
-            const range = document.createRange();
-            range.selectNodeContents(span);
-            // The words' own width (the span itself is clamped to the room) and its padding (HeaderTitle's margins give it back).
-            const need = range.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight);
-            const room = box.getBoundingClientRect().width - (now ? words.getBoundingClientRect().width + (parseFloat(getComputedStyle(chip).columnGap) || 0) : 0);
-            setDotOnly(now ? need > room - 1 : need > room + 0.01);
+        /** The row's parts as they are in it now. */
+        const parts = () => {
+            const chip = el.querySelector<HTMLElement>('[data-testid="sync-chip"]');
+            const words = chip?.querySelector<HTMLElement>('[data-chip-words]');
+            const box = el.querySelector<HTMLElement>('[data-header-middle]');
+            const span = title === null ? null : el.querySelector<HTMLElement>('[data-testid="header-title"]');
+            const mark = title === null ? el.querySelector<HTMLElement>('[data-testid="header-logo"]')?.firstElementChild : null;
+            const bean = mark?.querySelector<HTMLElement>('img');
+            const word = mark?.querySelector<HTMLElement>('[data-logo-word]');
+            return { chip, words, box, span, logo: mark && bean && word ? { mark, bean, word } : null };
         };
-        measure();
-        // A frame later, not inside the observer: the chip's own change of size would loop it.
+        // A frame later, not inside the observer: the chip's own change of size would loop it. A part taken out of the row is
+        // reported too (its size is then nothing), so a chip drawn anew is found.
         let frame = 0;
         const observer = new ResizeObserver(() => {
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(measure);
         });
-        for (const e of [el, chip, words, span, box]) observer.observe(e);
+        let watched: Element[] = [];
+        const watch = (now: Element[]) => {
+            for (const e of watched) if (!now.includes(e)) observer.unobserve(e);
+            for (const e of now) if (!watched.includes(e)) observer.observe(e);
+            watched = now;
+        };
+        const measure = () => {
+            const { chip, words, box, span, logo } = parts();
+            watch([el, chip, words, span, box, logo?.bean, logo?.word].filter((e): e is HTMLElement => !!e));
+            if (!box || !(title === null ? logo : chip && words && span)) {
+                setDotOnly(false);
+                setLogoFit(LOGO_AS_DRAWN);
+                return;
+            }
+            const row = el.getBoundingClientRect();
+            if (!row.width) return; // hidden (the md: layout)
+            const now = chip?.dataset.dotOnly === 'true';
+            // What the chip's words take beside its dot.
+            const wordsRoom = chip && words ? words.getBoundingClientRect().width + (parseFloat(getComputedStyle(chip).columnGap) || 0) : 0;
+            const room = box.getBoundingClientRect();
+            if (span) {
+                const cs = getComputedStyle(span);
+                const range = document.createRange();
+                range.selectNodeContents(span);
+                // The words' own width (the span itself is clamped to the room), its padding (HeaderTitle's margins give it back),
+                // and the smallest bell beside it.
+                const need = range.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight)
+                    + (bell ? HEADER_BELL_MIN_PX : 0);
+                const beside = room.width - (now ? wordsRoom : 0);
+                setDotOnly(now ? need > beside - 1 : need > beside + 0.01);
+                setLogoFit(LOGO_AS_DRAWN);
+                return;
+            }
+            if (!logo) return;
+            const beanWidth = logo.bean.getBoundingClientRect().width;
+            const whole = beanWidth + (parseFloat(getComputedStyle(logo.mark).columnGap) || 0) + logo.word.getBoundingClientRect().width;
+            const right = room.right - (bell ? HEADER_BELL_MIN_PX + HEADER_LOGO_CLEAR_PX + HEADER_LOGO_SNAP_PX : 0);
+            const leftOfWords = room.left + (now ? wordsRoom : 0) + HEADER_LOGO_CLEAR_PX;
+            const leftOfDot = leftOfWords - wordsRoom;
+            const fitsBesideWords = (width: number) => width <= right - leftOfWords - (now ? 1 : 0);
+            const wordHidden = !fitsBesideWords(whole) && whole > right - leftOfDot;
+            const width = wordHidden ? beanWidth : whole;
+            const dot = !fitsBesideWords(width);
+            const usual = row.left + row.width / 2 + HEADER_LOGO_OFFSET_PX - width / 2;
+            // Rounded down: a fraction to the right would take the bell's room.
+            const shift = Math.floor(Math.max(dot ? leftOfDot : leftOfWords, Math.min(usual, right - width)) - usual);
+            setDotOnly(dot);
+            setLogoFit((was) => (was.shift === shift && was.wordHidden === wordHidden ? was : { shift, wordHidden }));
+        };
+        measure();
         let live = true;
         document.fonts?.ready.then(() => live && measure());
         return () => {
@@ -106,8 +182,8 @@ export function useDotOnlyChip(title: string | null): [(row: HTMLElement | null)
             observer.disconnect();
             cancelAnimationFrame(frame);
         };
-    }, [el, title]);
-    return [setRow, dotOnly];
+    }, [el, title, bell, wide]);
+    return [setRow, dotOnly, logoFit];
 }
 
 /** The "?" (DESIGN-getting-started-fable.md §4–§5): help for the screen you're on, in the pill and the sidebar. */

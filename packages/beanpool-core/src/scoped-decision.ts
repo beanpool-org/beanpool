@@ -66,7 +66,7 @@ export interface ScopedDecisionList {
 export interface RollPerson { pubkey: string; name: string; role?: string }
 
 /** A figure (whole hundredths) in words: "40", "39.40", "0.60" (formatHundredths). */
-export function beansAmount(c: Hundredths): string {
+export function beansFigure(c: Hundredths): string {
     return formatHundredths(c);
 }
 

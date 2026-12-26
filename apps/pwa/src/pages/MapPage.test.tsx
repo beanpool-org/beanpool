@@ -549,7 +549,7 @@ describe('MapPage: guest balance and the pages that open over the map', () => {
         let view: ReturnType<typeof render> | undefined;
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost initialPostType={kind} />); });
         const panel = await view!.findByTestId('map-new-post-panel');
-        await act(async () => { fireEvent.change(within(panel).getByPlaceholderText('B'), { target: { value: '1.01' } }); });
+        await act(async () => { fireEvent.change(within(panel).getByPlaceholderText('Beans'), { target: { value: '1.01' } }); });
         expect(panel.textContent).toContain(line);
         expect(panel.textContent).not.toContain('1 Beans');
     });

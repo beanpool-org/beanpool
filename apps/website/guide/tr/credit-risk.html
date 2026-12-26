@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/tr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kredi riski: neye bakar — BeanPool members' guide</title>
+    <meta name="description" content="Sahiplerin, yöneticilerin ve kefillerin bir üyenin kredi limitinin yanında gördüğü tek kelime: neyden oluştuğu, verebileceği her neden ve nasıl kandırılabileceği.">
+    <link rel="canonical" href="https://beanpool.org/guide/tr/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Kredi riski: neye bakar — BeanPool members' guide">
+    <meta property="og:description" content="Sahiplerin, yöneticilerin ve kefillerin bir üyenin kredi limitinin yanında gördüğü tek kelime: neyden oluştuğu, verebileceği her neden ve nasıl kandırılabileceği.">
+    <meta property="og:url" content="https://beanpool.org/guide/tr/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">Defter</a></p>
+        <h1>Kredi riski: neye bakar</h1>
+        <p class="lede">Sahiplerin, yöneticilerin ve kefillerin bir üyenin kredi limitinin yanında gördüğü tek kelime: neyden oluştuğu, verebileceği her neden ve nasıl kandırılabileceği.</p>
+        <h2>Nedir</h2>
+        <p><strong>Kredi riski</strong>, burada kredi verenlerin (sahipler, yöneticiler ve kefiller) bir üyenin kredi limitinin yanında gördüğü tek bir kelimedir. Birine daha fazla verip vermemeye karar vermelerine yardım eder. Bir kişiye yönelik bir tavsiyedir. Bir puan değildir, bir güven rozeti değildir ve profilinizde yer almaz.</p>
+        <p>Bu kelime dört seçenekten biridir; her birinin bir şekli vardır, böylece asla yalnızca renge dayanmaz:</p>
+        <ul>
+            <li>○ <strong>Kredi riski: henüz bilinmiyor.</strong></li>
+            <li>✓ <strong>Kredi riski: düşük.</strong></li>
+            <li>! <strong>Kredi riski: orta.</strong></li>
+            <li>✕ <strong>Kredi riski: yüksek.</strong></li>
+        </ul>
+        <p>Kelimenin altında, her biri tek cümlelik nedenler bulunur. Geçerli olan en kötü kural kelimeyi belirler; bu yüzden yüksek seviyedeki tek bir neden, kaç neden düşük olursa olsun kelimeyi yüksek yapar.</p>
+        <p><strong>Henüz bilinmiyor kötü bir not değildir.</strong> Yeni gelen birinin okuduğu budur ve küçük başlayın anlamına gelir.</p>
+        <p>Kredi verenlerin sizin hakkınızda ne gördüğünü okuyabilirsiniz: Defterinizde <strong>Kredi verebilen kişilerin gördüğü</strong>.</p>
+        <h2>Neyden oluşur</h2>
+        <p>Her bilgi topluluğunuzun kendi sunucusundadır. Üç türü vardır:</p>
+        <ul>
+            <li><strong>Herhangi bir üyenin bir profilde zaten okuyabildiği bilgiler:</strong> birinin ne zaman katıldığı ve onu kimin davet ettiği, takaslarından kaçının tamamlandığı ve kaçının iptal edildiği.</li>
+            <li><strong>Bakiye ve kredi limiti:</strong> birinin limitin ne kadarını kullandığı. Her kredi veren bunu görür. 30 gün boyunca bir Fasulye hediyesinin ödediği borcu da sayar (aşağıya bakın).</li>
+            <li><strong>Yalnızca sahiplerin ve yöneticilerin gördüğü bilgiler:</strong> o kişinin teyit edilmiş olup olmadığı, ona kimin ve ne kadar kefil olduğu, bir yöneticinin kredi limitini dondurup dondurmadığı, takaslarının bir döngü gibi görünüp görünmediği, bir yöneticinin aleyhine karara bağladığı bir uyuşmazlık, en son ne zaman satış yaptığı ve arkasında durduğu kişilerin ne durumda olduğu.</li>
+        </ul>
+        <p>Aşağıdaki nedenlerdeki rakamlar örnektir.</p>
+        <h2>Seviyelere göre nedenler</h2>
+        <h3>Yüksek</h3>
+        <p>Bunlardan herhangi biri kelimeyi yüksek yapar.</p>
+        <ul>
+            <li><strong>Bir yönetici kredi limitini dondurdu.</strong> Bunu sahipler ve yöneticiler okur.</li>
+            <li><strong>Borcu 900; kredi limitinin izin verdiğinden 100 fazla.</strong> Bunu her kredi veren okur. Limit, kişi harcadıktan sonra düşürülmüş ya da dondurulmuştur.</li>
+            <li><strong>Harcama duraklatıldı: borcu 900, Tekliflerinin açtığı 300 tutarından fazla.</strong> Bunu her kredi veren okur.</li>
+            <li><strong>Takasları bir döngü gibi görünüyor: aynı Fasulyeler küçük bir grup içinde dönüp duruyor.</strong> Bunu sahipler ve yöneticiler okur.</li>
+            <li><strong>1.000 limitin 900 kadarını borçlanmış, neredeyse tamamı, ve 60 gün boyunca hiç satış yapmamış.</strong> Bunu sahipler ve yöneticiler okur. Neredeyse tamamı, onda dokuz ya da daha fazlası demektir.</li>
+            <li><strong>Bir yönetici son 12 ayda bir uyuşmazlığı aleyhine karara bağladı.</strong> Bunu sahipler ve yöneticiler okur.</li>
+            <li><strong>Takaslarının yarısından azı tamamlandı.</strong> Bunu her kredi veren okur. Bir profilde olduğu gibi, 4 ya da daha fazla takas sona erdiğinde sayılır.</li>
+            <li><strong>Kefil olduğu kredi silindi.</strong> Bunu sahipler ve yöneticiler okur.</li>
+        </ul>
+        <h3>Orta</h3>
+        <ul>
+            <li><strong>1.000 limitin 900 kadarını borçlanmış: yarısından fazlası.</strong> Bunu her kredi veren okur.</li>
+            <li><strong>Sıfırın altında (900) ve 60 gün boyunca satış yok.</strong> Bunu sahipler ve yöneticiler okur.</li>
+            <li><strong>Kefil olduğu 4 kişiden 2 tanesi sıfırın altında.</strong> Bunu sahipler ve yöneticiler okur. En az 2 kişi ve en az yarısı olması gerekir.</li>
+            <li><strong>Şimdiye kadar yalnızca kendi çevresi içinde takas yapmış.</strong> Bunu sahipler ve yöneticiler okur. Kişinin çevresi; onu davet eden kişi, onun davet ettiği kişiler, ona kefil olanlar ve onun kefil olduğu kişilerdir.</li>
+            <li><strong>3 takas iptal edildi.</strong> Bunu her kredi veren okur. 2 ya da daha fazla iptal ve 10 takastan 8'inden azının tamamlanmış olması gerekir.</li>
+        </ul>
+        <h3>Düşük</h3>
+        <p>Yukarıdakilerin hiçbiri yoksa ve güvenmek için bir neden varsa:</p>
+        <ul>
+            <li><strong>Bir yönetici tarafından tanınan kişi olarak onaylandı.</strong> Bunu sahipler ve yöneticiler okur.</li>
+            <li><strong>Kendi çevresi dışından 3 farklı kişiyle 5 tamamlanmış takas.</strong> Bunu sahipler ve yöneticiler okur. En az 2 kişiyle 3 takas ve burada 30 gün gerekir.</li>
+        </ul>
+        <p>Sıfırın üzerindeki bir bakiye asla güvenmek için bir neden değildir. Bir arkadaş bir öğleden sonralığına Fasulye gönderebilir ve 30 gün boyunca bir hediye, birinin borçlu olduğu miktarı da temizlemez.</p>
+        <h3>Henüz bilinmiyor</h3>
+        <p>Yukarıdakilerin hiçbiri yoksa.</p>
+        <ul>
+            <li><strong>Burada yeni: henüz tamamlanmış takas yok.</strong> Bunu her kredi veren okur.</li>
+            <li><strong>Şimdiye kadar 2 tamamlanmış takas.</strong> Bunu her kredi veren okur.</li>
+        </ul>
+        <h2>Bir Fasulye hediyesi borcu ödediğinde</h2>
+        <p>Biri Fasulye borçluyken başka bir üye ona hediye olarak Fasulye gönderdiyse, satırındaki bakiye hemen gerçek bakiyedir. Kelime bekler. 30 gün boyunca, kendi satışları onu geri kazanana kadar, kişinin kendi takaslarıyla ne kadar borçlu olacağını okumaya devam eder. O sırada birinin borcundan oluşan beş neden şöyle okunur.</p>
+        <p>Yüksek seviyede:</p>
+        <ul>
+            <li><strong>Kendi takaslarıyla 900 borçlu olurdu, kredi limitinin izin verdiğinden 100 fazla. Bir fasulye hediyesi bu borcun 900 kadarını son 30 günde ödedi.</strong> Bunu her kredi veren okur.</li>
+            <li><strong>Kendi takaslarıyla 900 borçlu olurdu, Tekliflerinin açtığı 300 miktarından fazla. Bir fasulye hediyesi bu borcun 900 kadarını son 30 günde ödedi.</strong> Bunu her kredi veren okur.</li>
+            <li><strong>Kendi takaslarıyla 1.000 içinden 900 borçlu olurdu, neredeyse tamamı, ve 60 gün boyunca satış yapmadı. Bir fasulye hediyesi bu borcun 900 kadarını son 30 günde ödedi.</strong> Bunu sahipler ve yöneticiler okur.</li>
+        </ul>
+        <p>Orta seviyede:</p>
+        <ul>
+            <li><strong>Kendi takaslarıyla 1.000 içinden 900 borçlu olurdu: yarısından fazlası. Bir fasulye hediyesi bu borcun 900 kadarını son 30 günde ödedi.</strong> Bunu her kredi veren okur.</li>
+            <li><strong>Kendi takaslarıyla sıfırın altında olurdu (900), 60 gün boyunca hiç satış yapmadan. Bir fasulye hediyesi bu borcun 900 kadarını son 30 günde ödedi.</strong> Bunu sahipler ve yöneticiler okur.</li>
+        </ul>
+        <p>Hiç borcu olmayan birine verilen hediye sayılmaz; bu yüzden kimsenin kelimesi kendisine Fasulye gönderildiği için kötüleşmez. Bir satış, bir iade, ödenmiş bir fatura ya da Ortak Alandan bir hibe hediye değildir. Kişinin girdiği ve sonra 30 gün içinde iptal edilen bir anlaşma hiçbir şeyi geri kazandırmaz: ona giren ve geri dönen Fasulyeler hiç hareket etmemiş gibi sayılır. Neden, Fasulyeleri kimin ya da ne zaman gönderdiğini asla söylemez.</p>
+        <h2>Bir kefil ne görür</h2>
+        <p>Bir kefil, bir sahip ya da yöneticiyle aynı kelimeyi görür. Herhangi bir üyenin okuyabileceği nedenleri ve bakiye ile limitten oluşan nedenleri okur. Kelimeyi yalnızca sahiplerin ve yöneticilerin gördüğü bir bilgi değiştirdiyse bir satır daha okur:</p>
+        <ul>
+            <li><strong>Bir sahip veya yönetici daha fazlasını söyleyebilir.</strong></li>
+        </ul>
+        <p>Yani 1.000 limitin 900 kadarını borçlanmış ve 60 gündür satış yapmamış birine bakan bir kefil önce yüksek, sonra <strong>1.000 limitin 900 kadarını borçlanmış: yarısından fazlası.</strong>, sonra <strong>Bir sahip veya yönetici daha fazlasını söyleyebilir.</strong> okur. Kefile bir dondurma, bir döngü, bir uyuşmazlık ya da birinin arkasında kimin durduğu hakkında asla bir şey söylenmez. Ardından bir arkadaş o kişiye 900 Fasulye gönderirse kefil aynı kelimeyi ve aynı nedeni yukarıdaki biçimde, hediyenin ne kadarını ödediğiyle birlikte okur.</p>
+        <h2>Yarı, 60 gün, onda dokuz ve 30 gün</h2>
+        <p>&quot;Yarısından fazlası&quot; ve &quot;60 gün&quot; topluluğunuzun kendi iki eşiğidir: sahibin belirlediği ve katılma ekranının bildirdiği eşikler. Bir sahip bunları değiştirirse nedenler de onlarla birlikte değişir. Limitin neredeyse tamamı onda dokuzdur.</p>
+        <p>Bir Fasulye hediyesi 30 gün boyunca sayılmaya devam eder. Topluluğunuzun limitinin yarısından fazlasını borçlu olan üyeler listesi şu anki borçlarını okur; o 30 gün boyunca kelime bir hediyenin ödediği borcu da sayar.</p>
+        <h2>Nasıl kandırılabilir</h2>
+        <p>Açıkça söyleyelim, çünkü kredi verenler kelimenin nerede yanılabileceğini bilmeli:</p>
+        <ul>
+            <li><strong>Köklü görünmek için arkadaşlarla takas.</strong> İki arkadaşla yapılan üç küçük takas düşük okunabilir. Yalnızca kişinin kendi çevresi dışındaki insanlarla yapılan takaslar sayılır ve döngü kontrolü aynı Fasulyelerin dönüp dolaşmasına bakar. Birbiriyle ilgisiz hesaplara yayılmış bir döngü yine de geçer. Pahalıdır, imkânsız değil.</li>
+            <li><strong>İstemeden önce bakiyeyi doldurmak.</strong> Bir arkadaş Fasulye gönderir ve satır, olduğu gibi Bakiye 0 ya da artı 50 okur. Kelime hediyeyi izlemez: 30 gün boyunca kişinin kendi takaslarıyla ne kadar borçlu olacağını okur ve bir hediyenin ne kadarını ödediğini söyler. Hediye bir satış değildir; bu yüzden son satışı değişmez ve sıfırın üzerindeki bir bakiye asla güvenmek için bir neden değildir. Sıfır bakiyeden bir hediye geri gönderilemez: geri dönüş yolu bir satın almadır ve bu, borcu ve kelimeyi eski hâline getirir.</li>
+            <li><strong>Yeni bir anahtarla kötü bir sicili silmek.</strong> İptaller ve uyuşmazlıklar eski hesapta kalır. Yeni bir hesap henüz bilinmiyor okur. Ancak bir yönetici onu teyit ettiğinde ya da otuz gün boyunca kendi çevresi dışındaki insanlarla gerçek takaslardan sonra düşük okur. Teyit, isimler listesinin tek bir kaydında tek bir kişidir; açık bir borç varken reddedilir ve sahipler ile yöneticiler için üzerinde yöneticinin adı bulunur.</li>
+            <li><strong>Göz yuman bir kefil ya da başkasına iletilen bir davet.</strong> Teyit, ancak teyit eden yönetici kadar iyidir. Adı belirtilmiş bir kişi için yapılmış bir davet başkasına iletilirse, onu kim kullanırsa onu teyit eder. Sahiplerin ve yöneticilerin gördüğü kart birinin arkasında kimin durduğunu adlandırır; böylece bunu da değerlendirebilirler. Kefile kim olduğu söylenmez. Bir yöneticinin teyit ettiği biri için kefil Kredi riski: düşük, herhangi bir üyenin okuyabileceği nedeni ve &quot;Bir sahip veya yönetici daha fazlasını söyleyebilir.&quot; okur.</li>
+            <li><strong>Süreyi beklemek.</strong> Otuz gün ucuzdur. Kelimeyi henüz bilinmiyor'dan düşüğe ancak gerçek takaslarla birlikte taşır.</li>
+            <li><strong>Bir rakam yanlış bir kesinlik çağrıştırır.</strong> Eksi 40, 2.000'lik bir limitte küçüktür, 50'lik bir limitte ise neredeyse her şeydir; bu yüzden bir bakiye her zaman yanında limitle birlikte gelir.</li>
+            <li><strong>Bütçesi doldurulsun diye hızlı harcamak.</strong> Bir kefil tüm bütçesini arkadaşlarına kefil olarak harcar, daha fazlasını ister ve bütçesi yeniden doldurulur. İstek, kefil olduğu kişilerin ne durumda olduğunu da taşır; bir kefil haftada bir kez isteyebilir ve 2.000'lik üst sınır ile tek bir kişiye ilişkin sınırlar geçerliliğini korur.</li>
+            <li><strong>Vermeden bakmak.</strong> Her bakış, kimin kime baktığıyla birlikte kaydedilir ve kredi kurulu bir kefilin kaç kişiye baktığını, kaç kişiye kefil olduğunun yanında okuyabilir. Bir kefilin bütçesini durdurmak onun görme yetkisini hemen sona erdirir.</li>
+            <li><strong>Satış ya da fatura kılığında bir hediye.</strong> Arkadaş hediye göndermek yerine bir Teklif satın alır ya da bir fatura öder ve bu, üyenin kendi takası sayılır. Her yönde %1,5 pazar ücretine mal olur, kayıtlarda bir anlaşma ya da fatura bırakır ve çevre ile döngü kontrolleri anlaşmayı okur. Pahalıdır, imkânsız değil.</li>
+            <li><strong>Fasulyeleri 30 gün park etmek.</strong> Arkadaş Fasulyeleri 30 günün tamamı boyunca orada bırakır ve kelime temizlenir. O zamana kadar bu, hediye olarak geri dönemeyen bir aylık bir ödünçtür ve üye bir ay boyunca hiç borçlu olmamıştır.</li>
+            <li><strong>İstemeden önce kişilerinin borçlarını ödemek.</strong> Bir kefil, arkasında durduğu kişilere Fasulye gönderir; böylece daha fazlasını istediğinde &quot;9 kişiden 2'si sıfırın altında&quot; yerine 9 kişiden 0'ı okunur. O sayı, şu anda kimin sıfırın altında olduğunun düz bir sayımıdır. Kefile geri alamayacağı gerçek Fasulyelere mal olur ve o kişilerin her birinin kendi kelimesi hediyeyi yine sayar.</li>
+        </ul>
+        <h2>Ne yapmaz</h2>
+        <p>Topluluğunuzun sunucusu bu kelimeye dayanarak hiçbir şeyi zorunlu kılmaz. Sınırlar sınır olarak kalır: bir kişinin borçlanabileceği en yüksek miktar, bir kefilin bütçesi, bir kefilin tek bir kişinin arkasında ne kadar durabileceği ve sıfırın altındaki bir üyeye kefil olunamayacağı kuralı.</p>
+        <p>Birini sıfıra çıkaran bir hediye, ona yeniden kefil olunabilmesini sağlar: o kural bakiyeyi olduğu gibi okur.</p>
+        <p>&quot;Kredi limitiniz&quot; ve &quot;Yöneticilerin görebildikleri&quot; bölümlerine bakın.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>Kredi limitiniz</strong><span>Sıfırın ne kadar altına inebileceğiniz ve bu limitin nasıl büyüdüğü.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>Yöneticilerin görebildikleri</strong><span>Bakiyenizi ve kredi limitinizi kimlerin görebileceği ve her bakışın kaydedildiği. Yöneticilerin isim listesi tuttuğu bir toplulukta: sizin hakkınızda neleri içerdiği, kimlerin okuyabileceği ve onaylanmanın anlamı.</span></a></li>
+            <li><a href="people.html"><strong>Kişiler ve arkadaşlar</strong><span>Topluluk üyelerini bulma, arkadaş ekleme ve kredi veriyorsanız insanların kredi limitlerini görme ve birine kefil olma.</span></a></li>
+            <li><a href="trust-badges.html"><strong>Güven rozetleri</strong><span>Yeni Gelen, Sakin, Temsilci ve Büyük. Anlamları ve neden ayrıcalık kilidi açmadıkları.</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>500 fasulye ortak limiti</strong><span>Neden tek bir kişiyle çok takas yapmak yerine birçok kişiyle takas yapmanın daha fazla güven oluşturduğu.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

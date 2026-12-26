@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/fa by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="fa">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروش بیش از یک عدد — BeanPool members' guide</title>
+    <meta name="description" content="برای یک پیشنهاد قیمت هر عدد را بگذارید، بگویید چند تا دارید و یک قیمت برای همه اضافه کنید. خریدار چگونه تعداد را انتخاب می‌کند و شمار با شروع، پایان و لغو معامله‌ها چگونه تغییر می‌کند.">
+    <link rel="canonical" href="https://beanpool.org/guide/fa/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="فروش بیش از یک عدد — BeanPool members' guide">
+    <meta property="og:description" content="برای یک پیشنهاد قیمت هر عدد را بگذارید، بگویید چند تا دارید و یک قیمت برای همه اضافه کنید. خریدار چگونه تعداد را انتخاب می‌کند و شمار با شروع، پایان و لغو معامله‌ها چگونه تغییر می‌کند.">
+    <meta property="og:url" content="https://beanpool.org/guide/fa/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="fa_IR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">بازار</a></p>
+        <h1>فروش بیش از یک عدد</h1>
+        <p class="lede">برای یک پیشنهاد قیمت هر عدد را بگذارید، بگویید چند تا دارید و یک قیمت برای همه اضافه کنید. خریدار چگونه تعداد را انتخاب می‌کند و شمار با شروع، پایان و لغو معامله‌ها چگونه تغییر می‌کند.</p>
+        <h2>چه وقت از آن استفاده کنید</h2>
+        <p>یک پست یک قیمت برای یک معامله دارد. برای یک دسته از یک چیز، مانند ۲۰ پنل خورشیدی، شیشه‌های عسل یا نشاء گوجه‌فرنگی، قیمت پیشنهاد را <strong>هر کدام</strong> تعیین کنید. این حالت سه چیز را در خود دارد:</p>
+        <ul>
+            <li><strong>قیمت هر کدام</strong>،</li>
+            <li><strong>چند تا دارید</strong>، و</li>
+            <li>اگر بخواهید، <strong>قیمتی برای همه آن‌ها</strong>.</li>
+        </ul>
+        <p>نمونه‌های این صفحه درباره فروشنده‌ای به نام راب است، با ۲۰ پنل خورشیدی به قیمت هر کدام ۳۰۰ لوبیا، یا هر ۲۰ تا به ۵٬۵۰۰ لوبیا.</p>
+        <p>سپس خریدار انتخاب می‌کند چند تا بگیرد. پستی که یک قیمت دارد دقیقاً مانند قبل کار می‌کند. <strong>هر کدام</strong> فقط برای پیشنهادهاست: یک نیاز، چیزی که قرض می‌دهید، و یک پست هفتگی یا ماهانه نمی‌توانند با <strong>هر کدام</strong> قیمت‌گذاری شوند.</p>
+        <h2>پست کردن آن</h2>
+        <p>مانند همیشه یک پست را شروع کنید («ثبت پیشنهاد یا نیاز» را ببینید)، <strong>پیشنهاد</strong> را انتخاب کنید و <strong>هر کدام</strong> را به عنوان واحد، درست بعد از <strong>مجموع</strong>، انتخاب کنید. سه کادر ظاهر می‌شود:</p>
+        <ul>
+            <li><strong>قیمت هر کدام:</strong> قیمت یک عدد. برای رایگان دادن آن‌ها روی <strong>رایگان</strong> بزنید (در برنامه تحت وب، ۰ تایپ کنید).</li>
+            <li><strong>چند تا دارید؟</strong> یک عدد صحیح از ۱ تا ۹٬۹۹۹.</li>
+            <li><strong>یا همه به قیمت (اختیاری):</strong> یک قیمت برای همه اقلام با هم. برای فروش فقط تکی، آن را خالی بگذارید.</li>
+        </ul>
+        <p>خطی زیر آخرین کادر به شما می‌گوید در چه وضعیتی هستید:</p>
+        <ul>
+            <li>خالی: <strong>برای فروش فقط تکی، این را خالی بگذارید.</strong></li>
+            <li>یک قیمت خوب، کمتر از خرید تکی یا برابر با آن: <strong>همه ۲۰ تا به ۵٬۵۰۰ لوبیا. تکی روی هم ۶٬۰۰۰ می‌شود.</strong></li>
+            <li>بیشتر از خرید تکی: <strong>تکی، ۲۰ تا می‌شود ۶٬۰۰۰ لوبیا. قیمت همه نمی‌تواند بیشتر از این باشد.</strong> تا زمانی که آن را پایین نیاورید، پست پذیرفته نمی‌شود.</li>
+        </ul>
+        <p>زیر قیمت، برنامه نشان می‌دهد پس از کارمزد ۱٫۵٪ بازار چه دریافت می‌کنید، برای یک عدد و برای همه: <strong>۱٫۵٪ به جامعه می‌رسد. برای هر کدام ۲۹۵٫۵۰ لوبیا، یا برای همه ۵٬۴۱۷٫۵۰ لوبیا دریافت می‌کنید.</strong> یک پست رایگان قیمتی برای همه ندارد، و قیمت همه برای ۲ قلم یا بیشتر است.</p>
+        <p>اگر کل قیمت را از قبل به عنوان <strong>مجموع</strong> تایپ کرده بودید و سپس <strong>هر کدام</strong> را انتخاب کنید، آن رقم به کادر قیمت همه منتقل می‌شود، و کادر قیمت یک عدد خالی می‌ماند تا آن را پر کنید.</p>
+        <p>بقیه فرم مانند هر پیشنهاد دیگری است: دست‌کم یک عکس، برچسب‌ها، یک مکان و اینکه چه کسی می‌تواند آن را ببیند. <strong>تکرارشونده</strong> در پیشنهادی که با <strong>هر کدام</strong> قیمت‌گذاری شده ارائه نمی‌شود: شمارش جای آن را می‌گیرد، و پست وقتی همه چیز فروخته شد بسته می‌شود.</p>
+        <h2>آنچه خریداران می‌بینند</h2>
+        <p>روی یک کارت، خط این‌طور است: <strong>هر کدام ۳۰۰ لوبیا · ۲۰ مانده · یا همه به ۵٬۵۰۰</strong>. روی یک کارت کوچک، قیمت در انتهای ردیف به صورت <strong>هر کدام 300 🫘</strong> می‌نشیند، با <strong>20 مانده · یا همه به 5,500 🫘</strong> زیر عنوان، و یک کاشی <strong>20 مانده</strong> را نشان می‌دهد. یک مورد رایگان <strong>رایگان</strong> را با <strong>20 مانده</strong> زیر آن نشان می‌دهد. در خود پست، کادر قیمت، قیمت یک عدد، تعداد باقی‌مانده و <strong>یا همه ۲۰ تا به ۵٬۵۰۰ لوبیا</strong> را نشان می‌دهد.</p>
+        <p>قیمت همه دقیقاً برای همان تعداد است. فقط تا زمانی نشان داده می‌شود که همه آن‌ها هنوز موجود باشند:</p>
+        <ul>
+            <li>لحظه‌ای که کسی یکی را به‌تنهایی بگیرد، دیگر نشان داده نمی‌شود، و پست <strong>19 مانده</strong> را نشان می‌دهد. قیمتی برای هر ۲۰ تا با ۱۹ تا جور درنمی‌آید.</li>
+            <li>اگر آن معامله لغو شود، ۲۰ تا برمی‌گردند و قیمت همه دوباره نشان داده می‌شود.</li>
+            <li>اگر تعدادی برای همیشه فروخته شوند، <strong>ویرایش پست</strong> را باز کنید و برای آنچه مانده قیمت جدیدی بگذارید.</li>
+        </ul>
+        <p>وقتی هیچ‌کدام نمانده اما معامله‌ای هنوز در جریان است، پست <strong>فعلاً همه گرفته شده‌اند</strong> را نشان می‌دهد. اگر آن معامله لغو شود، برمی‌گردند. وقتی هیچ‌کدام نمانده و همه معامله‌ها تمام شده‌اند، پست مانند هر پیشنهادی که فروخته می‌شود با <strong>تمام شد</strong> بسته می‌شود.</p>
+        <h2>گرفتن تعدادی</h2>
+        <p>پیشنهاد را باز کنید و روی <strong>🤝 پذیرش پیشنهاد</strong> بزنید. کادری می‌پرسد <strong>چند تا می‌خواهید؟</strong></p>
+        <ul>
+            <li><strong>تعداد را انتخاب کنید:</strong> از <strong>−</strong> و <strong>+</strong> استفاده کنید، یا عدد را تایپ کنید. یک عدد صحیح از ۱ تا تعداد باقی‌مانده است، و کادر قیمت یک عدد و تعداد باقی‌مانده را نشان می‌دهد.</li>
+            <li><strong>همه ۲۰ تا به ۵٬۵۰۰ لوبیا:</strong> فقط تا زمانی نشان داده می‌شود که قیمت همه ارائه شده باشد، همراه با اینکه چقدر کمتر از خرید تکی است (وقتی قیمت یکسان است، چیز بیشتری نشان نمی‌دهد). بالا بردن تعداد تا هر ۲۰ تا این گزینه را برای شما انتخاب می‌کند، تا هیچ‌کس ۶٬۰۰۰ نپردازد وقتی ۵٬۵۰۰ ارائه شده است.</li>
+        </ul>
+        <p>زیر گزینه‌ها، کادر نشان می‌دهد چه می‌پردازید و چه بر سر آن می‌آید: <strong>3 × 300 = 900 لوبیا</strong>، سپس <strong>900 لوبیا همین حالا در امانت نگه‌داشته می‌شود. وقتی آن‌ها را آزاد کنید، 886.50 به راب می‌رسد (1.5% به جامعه می‌رسد).</strong> برای همه: <strong>همه 20 تا به 5,500 لوبیا</strong>، و <strong>5,500 لوبیا همین حالا در امانت نگه‌داشته می‌شود. وقتی آن‌ها را آزاد کنید، 5,417.50 به راب می‌رسد (1.5% به جامعه می‌رسد).</strong></p>
+        <p>روی <strong>تأیید</strong> بزنید. دقیقاً همان لوبیاهای نشان‌داده‌شده در امانت نگه داشته می‌شوند، و در همان مرحله آن اقلام از شمارش خارج می‌شوند، تا هیچ‌کس دیگری نتواند آن‌ها را بگیرد. نه منتظر ماندن برای موافقت فروشنده در کار است، و نه راهی برای اول پرسیدن و بعد توافق کردن. مانند هر پیشنهادی، در هر زمان فقط یک معامله روی همان پست می‌توانید داشته باشید.</p>
+        <p>اگر در حین نگاه کردن شما چیزی تغییر کرده باشد، کادر این را می‌گوید و پست را همان‌طور که اکنون هست نشان می‌دهد. هیچ‌وقت مبلغی که ندیده‌اید نگه داشته نمی‌شود. ممکن است این‌ها را بخوانید:</p>
+        <ul>
+            <li><strong>اکنون فقط 2 مانده است. 2 یا کمتر انتخاب کنید.</strong></li>
+            <li><strong>همه گرفته شده‌اند.</strong></li>
+            <li><strong>یکی همین الان گرفته شد، پس قیمت همه دیگر برقرار نیست. هنوز می‌توانید باقی‌مانده را تکی بگیرید.</strong></li>
+            <li><strong>قیمت در حین دیدن شما تغییر کرد. آن را بررسی کنید و دوباره تلاش کنید.</strong></li>
+            <li><strong>یک عدد صحیح انتخاب کنید، 1 یا بیشتر.</strong></li>
+        </ul>
+        <h2>معامله، از هر دو سو</h2>
+        <p>پست خریدار این را نشان می‌دهد: <strong>✅ ۳ تا را در ۱۱ نوامبر گرفتید · ۹۰۰ لوبیا در امانت نگه‌داشته شده</strong> (برای همه، <strong>✅ همه ۲۰ تا را در ۱۱ نوامبر گرفتید · ۵٬۵۰۰ لوبیا در امانت نگه‌داشته شده</strong>). به فروشنده گفته می‌شود: <strong>دانا تعداد ۳ از «پنل‌های خورشیدی» را گرفت. ۹۰۰ لوبیا در امانت نگه‌داشته شده است.</strong></p>
+        <p>پست فروشنده <strong>۱۷ مانده · ۳ برای خریداران نگه‌داشته شده</strong> را نشان می‌دهد، و زیر <strong>معامله‌های در جریان</strong> هر معامله یک ردیف است: <strong>دانا · ۳ تا به ۹۰۰ لوبیای نگه‌داشته‌شده · از ۱۱ نوامبر</strong>، یا <strong>دانا · همه ۲۰ تا به ۵٬۵۰۰ لوبیای نگه‌داشته‌شده · از ۱۱ نوامبر</strong>. در <strong>معاملات شما</strong> و در گفتگو، عنوان معامله <strong>۳ × پنل‌های خورشیدی</strong> یا <strong>همه ۲۰ × پنل‌های خورشیدی</strong> است.</p>
+        <p>بقیه مانند «مراحل گام‌به‌گام یک معامله» است. کار را انجام دهید یا چیز را تحویل دهید، و خریدار وقتی کار تمام شد روی <strong>آزادسازی لوبیا</strong> می‌زند. معامله‌ای برای تعدادی قلم همان مبلغی را می‌پردازد که نگه داشته شده است: کادری برای اینکه چند تا گرفتید وجود ندارد. اگر تعداد کمتری دست‌به‌دست شد، یکی از شما دو نفر معامله را لغو می‌کند و خریدار دوباره تعداد درست را می‌گیرد. کارمزد ۱٫۵٪ بازار یک بار، از کل معامله، گرفته می‌شود و به مشاع جامعه شما می‌رود.</p>
+        <h2>شمارش چگونه تغییر می‌کند</h2>
+        <p>شمارش هرگز پول نیست و هرگز موجودی کسی را تغییر نمی‌دهد. همراه با معامله‌ها تغییر می‌کند:</p>
+        <ul>
+            <li><strong>لوبیاهای یک خریدار در امانت قرار می‌گیرد:</strong> شمارش به اندازه آنچه گرفته کم می‌شود.</li>
+            <li><strong>یک معامله، توسط هر یک از شما، لغو می‌شود:</strong> آن اقلام برمی‌گردند. پستی که موقتاً متوقف شده بود متوقف می‌ماند.</li>
+            <li><strong>یک معامله آزاد می‌شود:</strong> آن‌ها فروخته شده‌اند و بیرون از شمارش می‌مانند.</li>
+            <li><strong>یک مدیر معامله‌ای را که خراب شده حل‌وفصل می‌کند</strong> («هنگام بروز مشکل در معامله» را ببینید): بازپرداخت اقلام را برمی‌گرداند؛ آزادسازی، یا تقسیم، آن‌ها را فروخته‌شده حساب می‌کند.</li>
+        </ul>
+        <h2>تغییر دادن آن</h2>
+        <p>پست خود را باز کنید و روی <strong>ویرایش پست</strong> بزنید. همان کادرها را می‌بینید، و شمارش <strong>چند تا مانده است؟</strong> را نشان می‌دهد. وقتی خریداران تعدادی را نگه داشته‌اند، خطی این را می‌گوید: <strong>3 تا برای خریداران نگه‌داشته شده است. اینجا شمرده نمی‌شوند.</strong> تعدادی را که جدا از آن‌ها برایتان مانده تایپ کنید.</p>
+        <ul>
+            <li>می‌توانید شمارش و قیمت همه را در حالی که معامله‌ها در جریان‌اند تغییر دهید. آن‌ها موجودی شما هستند، و هر معامله ارقامی را که با آن بسته شده نگه می‌دارد.</li>
+            <li>نمی‌توانید قیمت یک عدد را در حالی که معامله‌ای در جریان است تغییر دهید، مانند هر پیشنهادی. ابتدا معامله را رد یا لغو کنید.</li>
+            <li>قیمت همه برای یک عدد است، همان شمارشی که با آن ذخیره‌اش کردید. اگر از آن پس خریداران تعدادی گرفته باشند، طوری که دیگر جور درنیاید، کادر آن خالی باز می‌شود با خطی مانند <strong>قیمت شما برای همه، برای 20 تا بود. اکنون 17 تا مانده است، پس نشان داده نمی‌شود. برای 17 تا قیمتی بگذارید یا خالی بگذارید.</strong> آن را خالی بگذارید تا اگر آن معامله‌ها لغو شوند خودبه‌خود برگردد. قیمتی که اکنون می‌گذارید برای شمارشی است که با آن ذخیره می‌کنید.</li>
+            <li>اگر خریداری در حین ویرایش شما تعدادی بگیرد، ذخیره کردن با <strong>وقتی ویرایش می‌کردید، کسی تعدادی را گرفت. اکنون 17 تا مانده است. تعداد را بررسی کنید و دوباره ذخیره کنید.</strong> متوقف می‌شود. هیچ چیز از آن ذخیره نگه داشته نشد.</li>
+            <li>شمارش ۰ پذیرفته نمی‌شود: <strong>برای توقف فروش، آگهی را موقتاً متوقف یا حذف کنید.</strong> می‌توانید مانند هر پیشنهادی از <strong>توقف پیشنهاد</strong> استفاده کنید.</li>
+            <li>تا زمانی که لوبیاهای یکی از معامله‌های یک پست در امانت است، نمی‌توانید آن پست را حذف کنید. برنامه این را می‌گوید؛ ابتدا معامله را تکمیل یا لغو کنید.</li>
+        </ul>
+        <h2>در جامعه جهانی</h2>
+        <p>نسخه‌ای از یک پست «هر کدام» در جامعه جهانی فقط قیمت یک عدد را نشان می‌دهد، مانند <strong>هر کدام ۳۰۰ لوبیا در بایرون</strong>. هیچ شمارش و هیچ قیمتی برای همه نشان نمی‌دهد، چون آن‌ها در جامعه خودتان ساعت به ساعت تغییر می‌کنند. مانند هر نسخه دیگری، هیچ‌کس نمی‌تواند آن را آنجا بگیرد. برای خرید، فرد درخواست پیوستن به جامعه شما را می‌دهد.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>ثبت پیشنهاد یا نیاز</strong><span>چیزی را که به دیگران می‌دهید یا برایشان انجام می‌دهید، یا چیزی را که به دنبالش هستید، ثبت کنید.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>مراحل گام‌به‌گام یک معامله</strong><span>از درخواست تا پرداخت، برای پیشنهاد و نیاز، و ثبت بازخورد.</span></a></li>
+            <li><a href="my-deals.html"><strong>معاملات شما</strong><span>یکجا برای تمام معاملات جاری، پست‌های فعال و معاملات گذشته شما.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>هنگام بروز مشکل در معامله</strong><span>لغو معامله، و آنچه هنگام عدم توافق رخ می‌دهد.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>گشت‌وگذار در بازار</strong><span>یافتن پیشنهادها و نیازها با جستجو، فیلترها و فاصله.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

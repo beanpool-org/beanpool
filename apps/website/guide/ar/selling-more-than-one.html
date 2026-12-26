@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ar by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بيع أكثر من قطعة — BeanPool members' guide</title>
+    <meta name="description" content="سعّر العرض للقطعة الواحدة، واذكر كم لديك، وأضف سعرًا للكل. كيف يختار المشتري عددًا، وكيف يتغير العدد عندما تبدأ الصفقات وتنتهي وتُلغى.">
+    <link rel="canonical" href="https://beanpool.org/guide/ar/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="بيع أكثر من قطعة — BeanPool members' guide">
+    <meta property="og:description" content="سعّر العرض للقطعة الواحدة، واذكر كم لديك، وأضف سعرًا للكل. كيف يختار المشتري عددًا، وكيف يتغير العدد عندما تبدأ الصفقات وتنتهي وتُلغى.">
+    <meta property="og:url" content="https://beanpool.org/guide/ar/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ar_AR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">السوق</a></p>
+        <h1>بيع أكثر من قطعة</h1>
+        <p class="lede">سعّر العرض للقطعة الواحدة، واذكر كم لديك، وأضف سعرًا للكل. كيف يختار المشتري عددًا، وكيف يتغير العدد عندما تبدأ الصفقات وتنتهي وتُلغى.</p>
+        <h2>متى تستخدمه</h2>
+        <p>للمنشور سعر واحد لصفقة واحدة. ولدفعة من الشيء نفسه، مثل 20 لوحًا شمسيًا أو برطمانات عسل أو شتلات طماطم، سعّر العرض <strong>للقطعة</strong>. وهو يحمل ثلاثة أشياء:</p>
+        <ul>
+            <li><strong>سعر القطعة</strong>،</li>
+            <li><strong>عدد ما لديك</strong>، و</li>
+            <li>إذا أردت، <strong>سعرًا للكل</strong>.</li>
+        </ul>
+        <p>تأتي الأمثلة في هذه الصفحة من عرض لروب: 20 لوحًا شمسيًا بسعر 300 فاصوليا للقطعة، أو الـ 20 كلها مقابل 5,500 فاصوليا.</p>
+        <p>ثم يختار المشتري عدد ما يأخذه. والمنشور ذو السعر الواحد يعمل تمامًا كما كان من قبل. و<strong>للقطعة</strong> مخصص للعروض فقط: لا يمكن تسعير طلب، أو شيء تُعيره، أو منشور أسبوعي أو شهري بـ <strong>للقطعة</strong>.</p>
+        <h2>نشره</h2>
+        <p>ابدأ منشورًا كالمعتاد (انظر «نشر عرض أو طلب»)، واختر <strong>عرض</strong>، واختر <strong>للقطعة</strong> كوحدة، بعد <strong>الإجمالي</strong> مباشرة. تظهر ثلاثة مربعات:</p>
+        <ul>
+            <li><strong>سعر القطعة:</strong> ثمن القطعة الواحدة. اضغط على <strong>مجانًا</strong> (في تطبيق الويب، اكتب 0) لتقديمها مجانًا.</li>
+            <li><strong>كم عدد ما لديك؟</strong> عدد صحيح من 1 إلى 9,999.</li>
+            <li><strong>أو الكل مقابل (اختياري):</strong> سعر واحد لجميع القطع معًا. اتركه فارغًا لبيعها واحدة واحدة فقط.</li>
+        </ul>
+        <p>يخبرك سطر تحت المربع الأخير بوضعك:</p>
+        <ul>
+            <li>فارغ: <strong>اتركه فارغًا لبيعها واحدة واحدة فقط.</strong></li>
+            <li>سعر جيد، أقل من البيع بالواحدة أو مساوٍ له: <strong>كل الـ 20 مقابل 5,500 فاصوليا. وبالواحدة يبلغ المجموع 6,000.</strong></li>
+            <li>أكثر من شرائها بالواحدة: <strong>بالواحدة، 20 تبلغ 6,000 فاصوليا. لا يمكن أن يكون سعر الكل أكثر من ذلك.</strong> ويُرفض المنشور حتى تخفضه.</li>
+        </ul>
+        <p>تحت السعر، يعرض التطبيق ما تستلمه بعد رسوم السوق البالغة 1.5%، للقطعة الواحدة وللكل: <strong>1.5% يذهب إلى المجتمع. تستلم 295.50 فاصوليا عن كل قطعة، أو 5,417.50 فاصوليا عن الكل.</strong> والمنشور المجاني ليس له سعر للكل، وسعر الكل مخصص لـ 2 من القطع أو أكثر.</p>
+        <p>إذا كنت قد كتبت السعر الكامل بالفعل في <strong>الإجمالي</strong> ثم اخترت <strong>للقطعة</strong>، ينتقل ذلك الرقم إلى مربع الكل، ويُترك مربع القطعة الواحدة فارغًا لتملأه.</p>
+        <p>بقية النموذج كما في أي عرض: صورة واحدة على الأقل، ووسوم، ومكان، ومن يمكنه رؤيته. ولا يُعرض <strong>قابل للتكرار</strong> في عرض مُسعّر <strong>للقطعة</strong>: يحل العدد محله، ويُغلق المنشور عندما يُباع كل شيء.</p>
+        <h2>ما يراه المشترون</h2>
+        <p>على البطاقة، يُقرأ السطر <strong>300 فاصوليا للقطعة · بقي 20 · أو الكل مقابل 5,500</strong>. وعلى البطاقة الصغيرة، يأتي السعر في نهاية الصف بصيغة <strong>300 🫘 للقطعة</strong>، مع <strong>بقي 20 · أو الكل مقابل 5,500 🫘</strong> تحت العنوان، ويعرض مربع <strong>بقي 20</strong>. والمنشور المجاني يُقرأ <strong>مجاني</strong> مع <strong>بقي 20</strong> تحته. وفي المنشور نفسه، يعرض مربع السعر سعر القطعة الواحدة، وعدد ما تبقى، و<strong>أو الـ 20 كلها مقابل 5,500 فاصوليا</strong>.</p>
+        <p>سعر الكل مخصص لهذا العدد بالضبط. ولا يظهر إلا ما دامت كل القطع لا تزال موجودة:</p>
+        <ul>
+            <li>في اللحظة التي يأخذ فيها شخص قطعة واحدة بمفردها، يتوقف ظهوره، ويُقرأ المنشور <strong>بقي 19</strong>. فسعر الـ 20 كلها لا يناسب 19.</li>
+            <li>إذا أُلغيت تلك الصفقة، تعود الـ 20 ويظهر سعر الكل مرة أخرى.</li>
+            <li>إذا بيعت بعض القطع نهائيًا، افتح <strong>تعديل المنشور</strong> وحدد سعرًا جديدًا لما تبقى.</li>
+        </ul>
+        <p>عندما لا يتبقى شيء ولكن لا تزال صفقة جارية، يعرض المنشور <strong>جميعها مأخوذة حاليًا</strong>. وإذا أُلغيت تلك الصفقة، تعود القطع. وعندما لا يتبقى شيء وتنتهي كل الصفقات، يُغلق المنشور بحالة <strong>نفدت الكمية</strong>، مثل أي عرض يُباع.</p>
+        <h2>أخذ بعضها</h2>
+        <p>افتح العرض واضغط على <strong>🤝 قبول العرض</strong>. يسألك مربع <strong>كم العدد المطلوب؟</strong></p>
+        <ul>
+            <li><strong>اختر العدد:</strong> استخدم <strong>−</strong> و<strong>+</strong>، أو اكتب الرقم. وهو عدد صحيح من 1 إلى ما تبقى، ويعرض المربع سعر القطعة الواحدة وعدد ما تبقى.</li>
+            <li><strong>كل الـ 20 مقابل 5,500 فاصوليا:</strong> يظهر فقط ما دام سعر الكل معروضًا، مع مقدار ما يقل عن البيع بالواحدة (لا شيء إضافي عندما يكون السعر نفسه). والوصول بالعدد إلى الـ 20 كلها يختار هذا الخيار لك، حتى لا يدفع أحد 6,000 حيث يُعرض 5,500.</li>
+        </ul>
+        <p>تحت الخيارات، يعرض المربع ما ستدفعه وما يحدث له: <strong>3 × 300 = 900 فاصوليا</strong>، ثم <strong>تُحفظ 900 فاصوليا بالأمانة الآن. يصل 886.50 إلى روب عندما تُفرج عنها (1.5% يذهب إلى المجتمع).</strong> وللكل: <strong>كل الـ 20 مقابل 5,500 فاصوليا</strong>، و<strong>تُحفظ 5,500 فاصوليا بالأمانة الآن. يصل 5,417.50 إلى روب عندما تُفرج عنها (1.5% يذهب إلى المجتمع).</strong></p>
+        <p>اضغط على <strong>تأكيد</strong>. تُحفظ بالأمانة الفاصوليا المعروضة بالضبط، وفي الخطوة نفسها تخرج تلك القطع من العدد، فلا يستطيع أحد غيرك أخذها. لا يوجد انتظار لموافقة البائع، ولا طريقة للسؤال أولاً والموافقة لاحقًا. وكما في أي عرض، يمكن أن تكون لديك صفقة واحدة في كل مرة على المنشور نفسه.</p>
+        <p>إذا تغيّر شيء أثناء نظرك، يوضح المربع ذلك ويعرض المنشور كما هو الآن. لا يُحجز أي شيء أبدًا بمبلغ لم تره. قد تقرأ:</p>
+        <ul>
+            <li><strong>بقيت اثنتان فقط الآن. اختر اثنتين أو واحدة.</strong></li>
+            <li><strong>تم أخذها جميعًا.</strong></li>
+            <li><strong>تم أخذ إحداها للتو، لذلك لم يعد سعر الكل متاحًا. يمكنك أخذ المتبقي واحدة واحدة.</strong></li>
+            <li><strong>تغيّر السعر أثناء تصفحك. راجعه وحاول مجددًا.</strong></li>
+            <li><strong>اختر عددًا صحيحًا، 1 أو أكثر.</strong></li>
+        </ul>
+        <h2>الصفقة، من الجانبين</h2>
+        <p>يُقرأ منشور المشتري <strong>✅ أخذت 3 في 11 نوفمبر · 900 فاصوليا محفوظة بالأمانة</strong> (وللكل، <strong>✅ أخذت كل الـ 20 في 11 نوفمبر · 5,500 فاصوليا محفوظة بالأمانة</strong>). ويُبلَّغ البائع: <strong>تم أخذ 3 من «ألواح شمسية» بواسطة دانا. 900 فاصوليا محفوظة بالأمانة.</strong></p>
+        <p>يُقرأ منشور البائع <strong>بقي 17 · 3 محجوزة للمشترين</strong>، وتحت <strong>صفقات جارية</strong> تظهر كل صفقة في صف: <strong>دانا · 3 مقابل 900 فاصوليا محفوظة · منذ 11 نوفمبر</strong>، أو <strong>دانا · كل الـ 20 مقابل 5,500 فاصوليا محفوظة · منذ 11 نوفمبر</strong>. وفي <strong>صفقاتك</strong> وفي الدردشة، يكون عنوان الصفقة <strong>3 × ألواح شمسية</strong>، أو <strong>الكل 20 × ألواح شمسية</strong>.</p>
+        <p>الباقي كما في «الصفقة، خطوة بخطوة». أنجز العمل أو سلّم الشيء، ويضغط المشتري على <strong>تحرير الفاصوليا</strong> عند الانتهاء. صفقة عدد من القطع تدفع ما تم حجزه: لا يوجد مربع لعدد ما حصلت عليه. وإذا تم تسليم عدد أقل، يلغي أي منكما الصفقة ويأخذ المشتري العدد الصحيح مرة أخرى. وتُخصم رسوم السوق البالغة 1.5% مرة واحدة، من الصفقة كلها، وتذهب إلى مشاع مجتمعك.</p>
+        <h2>كيف يتغير العدد</h2>
+        <p>العدد ليس مالاً أبدًا، ولا يغيّر رصيدًا أبدًا. إنه يتحرك مع الصفقات:</p>
+        <ul>
+            <li><strong>تُحفظ فاصوليا المشتري بالأمانة:</strong> ينخفض العدد بمقدار ما أخذه.</li>
+            <li><strong>تُلغى صفقة، من قِبل أي منكما:</strong> تعود تلك القطع. والمنشور الذي كان متوقفًا مؤقتًا يبقى متوقفًا.</li>
+            <li><strong>تُحرَّر صفقة:</strong> تُعتبر القطع مَبيعة، وتبقى خارج العدد.</li>
+            <li><strong>يسوّي مشرف صفقة تعثرت</strong> (انظر «عند تعثر الصفقة»): الاسترداد يعيد القطع؛ والتحرير، أو التقسيم، يحتسبها مَبيعة.</li>
+        </ul>
+        <h2>تغييره</h2>
+        <p>افتح منشورك واضغط على <strong>تعديل المنشور</strong>. ترى المربعات نفسها، ويُقرأ العدد <strong>كم بقي لديك؟</strong> وعندما يحجز مشترون بعض القطع، يوضح سطر ذلك: <strong>3 محجوزة لمشترين الآن. لا تُحسب هنا.</strong> اكتب عدد ما تبقى لديك باستثناء تلك.</p>
+        <ul>
+            <li>يمكنك تغيير العدد وسعر الكل أثناء وجود صفقات جارية. فهي مخزونك، وكل صفقة تحتفظ بالأرقام التي أُبرمت بها.</li>
+            <li>لا يمكنك تغيير سعر القطعة الواحدة أثناء وجود صفقة جارية، كما في أي عرض. ارفض الصفقة أو ألغها أولاً.</li>
+            <li>سعر الكل مخصص لعدد واحد، هو العدد الذي حفظته به. وإذا أخذ مشترون بعض القطع منذ ذلك الحين، فلم يعد يناسب، يُفتح مربعه فارغًا مع سطر مثل <strong>كان سعرك للكل لعدد 20. المتبقي الآن 17، لذا لا يظهر. حدّد سعرًا للـ 17 المتبقية، أو اتركه فارغًا.</strong> اتركه فارغًا وسيعود من تلقاء نفسه إذا أُلغيت تلك الصفقات. والسعر الذي تحدده الآن مخصص للعدد الذي تحفظه معه.</li>
+            <li>إذا أخذ مشترٍ بعض القطع أثناء تعديلك، يتوقف الحفظ مع <strong>أخذ أحدهم بعضها أثناء تعديلك. المتبقي الآن 17. راجع العدد واحفظ مجددًا.</strong> لم يُحفظ أي شيء من عملية الحفظ تلك.</li>
+            <li>يُرفض العدد 0: <strong>لإيقاف البيع، أوقف الإعلان مؤقتًا أو أزله.</strong> يمكنك استخدام <strong>إيقاف العرض مؤقتًا</strong> كما في أي عرض.</li>
+            <li>لا يمكنك حذف منشور ما دامت إحدى صفقاته محجوزة. يوضح التطبيق ذلك؛ أكمل الصفقة أو ألغها أولاً.</li>
+        </ul>
+        <h2>في المجتمع العالمي</h2>
+        <p>نسخة منشور مسعّر للقطعة في المجتمع العالمي تعرض سعر القطعة الواحدة فقط، مثل <strong>300 فاصوليا للقطعة في بايرون</strong>. ولا تعرض أي عدد ولا سعر للكل، لأن هذه تتغير كل ساعة في المجتمع الأصلي. لا يمكن لأحد أخذه هناك، كما في أي نسخة. وللشراء، يطلب الشخص الانضمام إلى مجتمعك.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>نشر عرض أو طلب</strong><span>انشر شيئًا ستقدّمه أو تفعله للآخرين، أو شيئًا تبحث عنه.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>الصفقة، خطوة بخطوة</strong><span>من الطلب إلى استلام الدفع، للعرض وللطلب، وترك تقييم.</span></a></li>
+            <li><a href="my-deals.html"><strong>صفقاتك</strong><span>مكان واحد لكل معاملة تشارك فيها، وكل منشور لديك، وتداولاتك السابقة.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>عند تعثر الصفقة</strong><span>إلغاء الصفقة، وما يحدث عندما لا تتفقان.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>تصفح السوق</strong><span>ابحث عن العروض والطلبات باستخدام البحث، والتصنيفات، والمسافة.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

@@ -1,7 +1,7 @@
 {
   "schema": 2,
-  "version": 161,
-  "hash": "483833bafcd5f9dc05884cbdc066e07a34186ebf39b06ae7cf1631e066641fda",
+  "version": 162,
+  "hash": "5b2817da37ebe7bd3654c82c2cee94c5e817bee45b3a491d98e27f48ae47f6f8",
   "sections": [
     {
       "id": "setup",
@@ -164,7 +164,7 @@
         },
         {
           "type": "p",
-          "text": "A name survives a change of server; a number does not. If your server or its IP address changes, every member has to type the new one, while a name can be pointed at the new server. You can add a .beanpool.org name later in Settings → Public Address, or your own domain under **Your own address** there: members who use the IP address keep working, and new members are sent to the name. Members' phones then move to the name by themselves, with no card and nothing to tap, once it has answered each phone with your server's key (see A number or a name, in Address, identity and peers)."
+          "text": "A name stays the same when the server changes; a number does not. If your server or its IP address changes, every member has to type the new one, while a name can be pointed at the new server. You can add a .beanpool.org name later in Settings → Public Address, or your own domain under **Your own address** there: members who use the IP address keep working, and new members are sent to the name. Members' phones then move to the name by themselves, with no card and nothing to tap, once it has answered each phone with your server's key (see A number or a name, in Address, identity and peers)."
         },
         {
           "type": "p",
@@ -3427,7 +3427,7 @@
           "type": "ul",
           "items": [
             "**state.db** (with state.db-wal and state.db-shm beside it while the server runs): members, posts, deals, beans, votes, messages;",
-            "**libp2p_key**: the server's own identity. It signs what your server sends to standbys, to other communities and to the service that gives it its web address. Lose it and the server comes back as a stranger: its address has to be claimed again with help, every link with another community made again by hand on both sides, and every standby set up again. Members, beans and posts are in state.db and survive;",
+            "**libp2p_key**: the server's own identity. It signs what your server sends to standbys, to other communities and to the service that gives it its web address. Lose it and the server comes back as a stranger: its address has to be claimed again with help, every link with another community made again by hand on both sides, and every standby set up again. Members, beans and posts are in state.db and are kept;",
             "**connectors.json**: your links with other communities;",
             "**genesis.json** and **community.key**: the community's founding record and a key kept for later. community.key signs nothing today. Keep both anyway;",
             "**recovery-seal.key**: the key that opens members' sign-in recovery copies. A member who connects Google, Apple or Facebook has a locked copy of their account on the server, so that sign-in can bring it back, and the server locks every such copy again with this key. A main server makes it at its first start; a standby has none of its own. It is never in state.db, so a copy of the database alone opens no member's copy. The server locks the push address of each member's phone with it too, so a copy of the database alone can't send anyone a notification. Lose it and those copies can't be opened: members' 12 words still work, and each member connects their sign-in again. Each phone gets notifications again once its app next opens. A server that took over or was restored may also hold files named **recovery-seal-retired-** followed by 16 letters and digits and .key: keys it replaced, kept so that nothing they locked is lost. Keep them;",
@@ -3586,7 +3586,7 @@
           "items": [
             "With a recovery code, a downloaded snapshot is a locked backup like the one above, holding the snapshot as its database and the server's keys and settings as they are now. The file's name starts with the snapshot's name and ends in .bpsealed.",
             "Without a recovery code, a downloaded snapshot is a .tar.gz of the snapshot and the photos it kept, not locked, like the backup above.",
-            "The snapshots in data/snapshots are never locked: they sit next to the live database, so locking them would protect nothing. They are on the same disk as the server, so they do not survive a lost disk. Download one off the server now and then."
+            "The snapshots in data/snapshots are never locked: they sit next to the live database, so locking them would protect nothing. They are on the same disk as the server, so a lost disk takes them with it. Download one off the server now and then."
           ]
         },
         {
@@ -4561,7 +4561,7 @@
         },
         {
           "type": "p",
-          "text": "Take the new docker-compose.yml with each update, not only the image. The server needs no access to Docker itself: if your docker-compose.yml still has the line /var/run/docker.sock:/var/run/docker.sock, remove it, because anything that can use that file controls the whole machine. Settings shows a red warning under **Public Address** while it is there. If you added a cloudflared service to your docker-compose.yml yourself for a .beanpool.org name, remove that too: the tunnel now runs inside the server."
+          "text": "Take the new docker-compose.yml with each update, not only the image. Changes of your own in docker-compose.yml are lost with the old file, so keep them in docker-compose.override.yml beside it instead: Docker Compose reads that file by itself, and an update of your own (docker compose pull, then docker compose up -d) leaves it alone (Rate limits has one, for a tunnel or web server on the same machine). deploy.sh does not: see Updating with deploy.sh below. The server needs no access to Docker itself: if your docker-compose.yml still has the line /var/run/docker.sock:/var/run/docker.sock, remove it, because anything that can use that file controls the whole machine. Settings shows a red warning under **Public Address** while it is there. If you added a cloudflared service to your docker-compose.yml yourself for a .beanpool.org name, remove that too: the tunnel now runs inside the server."
         },
         {
           "type": "p",
@@ -4581,7 +4581,7 @@
         },
         {
           "type": "p",
-          "text": "If you update your servers from a copy of the BeanPool source code with deploy.sh (the copy must be a git clone, run from its top folder, because deploy.sh sends only the files git tracks, so a new file needs git add before it ships), this is what it does on each one: it stops the server, moves the data folder and .env out of the way into the home folder (as beanpool-data-backup and beanpool-env-backup, each followed by the server's folder name), puts the new code in place, moves both back, and only then starts the server. It needs the flock command on the server, which comes with almost every Linux; if it says flock is missing, install util-linux."
+          "text": "If you update your servers from a copy of the BeanPool source code with deploy.sh (the copy must be a git clone, run from its top folder, because deploy.sh sends only the files git tracks, so a new file needs git add before it ships), this is what it does on each one: it stops the server, moves the data folder and .env out of the way into the home folder (as beanpool-data-backup and beanpool-env-backup, each followed by the server's folder name), puts the new code in place, moves both back, and only then starts the server. It needs the flock command on the server, which comes with almost every Linux; if it says flock is missing, install util-linux. A server reached only through a tunnel or web server on its own machine can have loopback as a seventh field on its line in deploy-targets.conf: deploy.sh then publishes that server's ports on 127.0.0.1 only, and once every one of them is, writes docker-compose.override.yml with BEANPOOL_PORTS_ON_LOOPBACK=yes, which tells the server so; if a port is left anywhere else, or docker-compose.yml is laid out in a way deploy.sh does not read (it reads only the plain layout the file comes in: no lists or maps written in brackets or braces, and a variable only in image: and the environment list), or the server's folder holds another compose file or a .env that names COMPOSE_FILE (either could start ports it never checked), it says so, writes nothing, and starts the server anyway, and it never creates or changes a .env for this."
         },
         {
           "type": "ul",
@@ -4596,7 +4596,7 @@
         },
         {
           "type": "p",
-          "text": "deploy.sh replaces everything in the server folder except the data folder and .env, so a copy of the data folder kept inside the server folder is deleted by the next update. Keep any copy of it outside the server folder, for example in the home folder beside the parked copy, as the dated commands it prints do. deploy.sh never deletes a copy it parked or one you set aside there. Once your server runs well on the right copy, delete any copies you set aside yourself, when you no longer need them."
+          "text": "deploy.sh replaces everything in the server folder except the data folder and .env. A docker-compose.override.yml you wrote there yourself is deleted by the next update with the rest: for a tunnel or web server on the same machine, give the server's line the loopback field instead (above), and deploy.sh writes that file itself on each update. A copy of the data folder kept inside the server folder is deleted by the next update too. Keep any copy of it outside the server folder, for example in the home folder beside the parked copy, as the dated commands it prints do. deploy.sh never deletes a copy it parked or one you set aside there. Once your server runs well on the right copy, delete any copies you set aside yourself, when you no longer need them."
         },
         {
           "type": "h2",
@@ -5136,7 +5136,7 @@
         },
         {
           "type": "p",
-          "text": "**Behind a home router** with no ports forwarded, use a .beanpool.org name. Nothing on the internet can reach your server to check an IP address or a domain. If you do forward ports 80 and 443 to it, an IP address or your own domain works the same way. But a home connection's IP address can change at any time, and only a name survives that. The tunnel is BeanPool's dynamic DNS. If you want your own domain on a changing home address, your router or DNS provider updates the record, and your server's certificate follows."
+          "text": "**Behind a home router** with no ports forwarded, use a .beanpool.org name. Nothing on the internet can reach your server to check an IP address or a domain. If you do forward ports 80 and 443 to it, an IP address or your own domain works the same way. But a home connection's IP address can change at any time, and only a name stays the same through that. The tunnel is BeanPool's dynamic DNS. If you want your own domain on a changing home address, your router or DNS provider updates the record, and your server's certificate follows."
         },
         {
           "type": "p",
@@ -5144,11 +5144,15 @@
         },
         {
           "type": "p",
-          "text": "Once your server holds a certificate of its own for any of its addresses (its IP address's is enough, and so is one that has since expired), port 80 gives visitors only a redirect to https. A proxy that hands visitors' https requests on to port 80 is then sent round in a loop, unless it says they came over https, or passes them on to port 443 (over https) instead. Caddy and Traefik say so by themselves, for pages and for live updates alike, and so does a Cloudflare Tunnel. In nginx, add this line to the https server block: proxy_set_header X-Forwarded-Proto $scheme; Saying so works only for a proxy that reaches your server from a private address (the same machine, a Docker network, your local network): a proxy on a public address is sent round the loop whatever it says, so pass it on to port 443."
+          "text": "Once your server holds a certificate of its own for any of its addresses (its IP address's is enough, and so is one that has since expired), port 80 gives visitors only a redirect to https. A proxy that hands visitors' https requests on to port 80 is then sent round in a loop, unless it says they came over https, or passes them on to port 443 (over https) instead. Caddy and Traefik say so by themselves, for pages and for live updates alike, and so does a Cloudflare Tunnel. In nginx, add this line to the https server block: proxy_set_header X-Forwarded-Proto $scheme; Saying so works with nothing set for a proxy on a private address: one on the same machine, in another container or on your local network. A proxy on a public address must be listed in TRUSTED_PROXIES first; until it is, it is sent round the loop whatever it says, so list it, or pass it on to port 443. Saying how a visitor arrived is not the same as being believed about who they are: until you tell the server about your proxy, everyone it passes on shares one set of limits (see Behind a proxy or tunnel of your own, in Rate limits)."
         },
         {
           "type": "p",
           "text": "Your server reads what the proxy says from the X-Forwarded-Proto header, which those proxies set themselves. A proxy that sends only the Forwarded header passes on what a visitor wrote there, and in X-Forwarded-Proto, so port 80 can't be kept to the redirect behind it: a visitor who reaches that proxy over plain http can write either header and be answered in the clear. Pass such a proxy on to port 443, or use one of those named above."
+        },
+        {
+          "type": "p",
+          "text": "Your server reads the address a visitor asked for from the Host header your proxy passes on, never from X-Forwarded-Host, whoever sends it: Cloudflare passes a visitor's own X-Forwarded-Host on unchanged, so it proves nothing. Caddy and Traefik pass the visitor's Host on by themselves. In nginx, add this line too: proxy_set_header Host $host; Without it, your server sees nginx's own name for it (such as 127.0.0.1:8080) wherever it names itself to a visitor, for example when an AI assistant signs in."
         },
         {
           "type": "h3",
@@ -5164,7 +5168,7 @@
         },
         {
           "type": "p",
-          "text": "A name survives a change of server; a number does not. If your server or its IP address changes, every member who uses the number has to type the new one. A name can be pointed at the new server."
+          "text": "A name stays the same when the server changes; a number does not. If your server or its IP address changes, every member who uses the number has to type the new one. A name can be pointed at the new server."
         },
         {
           "type": "ul",
@@ -5574,8 +5578,40 @@
           "text": "A school, a village hall's wifi or a mobile network can put many people behind one internet address. Signed-in members each get their own gateway allowance, but sign-in and recovery attempts are counted per address, each kind separately, so a crowd all checking names or pairing at once can hit the 15-a-minute limit for that one thing. Ask them to wait a minute and try again. Joining through the open door has its own limits instead (see The open door's numbers): there, a crowd is asked for a little more setting up, not turned away by the join limits. A very large crowd on one address can still meet the open door's own 600 requests a minute per address, or the gateway's allowance for people who are not members yet (on the global community, 600 a minute per address), and both answer with a refusal."
         },
         {
+          "type": "h2",
+          "text": "Behind a proxy or tunnel of your own"
+        },
+        {
           "type": "p",
-          "text": "If your server sits behind a proxy on another machine, list that proxy in TRUSTED_PROXIES in .env. Otherwise everyone looks like the proxy's address, so everything counted per address (people not signed in, sign-in and recovery attempts, Settings, the wrong-code brake) is one shared allowance. Signed-in members still keep their own. For the wrong-code brake that means everyone is one address, so a few wrong codes from anyone make everyone who types a code wait, for up to 10 minutes. The log says so and names TRUSTED_PROXIES, with the proxy's code rather than its address. Add your proxy's address there and run docker compose up -d; starting the server again also clears the brake."
+          "text": "A server reached through its own .beanpool.org name needs nothing here: that tunnel runs inside the server. Nor does a server reached straight over the internet, or through Cloudflare's proxy."
+        },
+        {
+          "type": "p",
+          "text": "If something of your own passes visitors on to your server (a web server such as nginx or Caddy, or a cloudflared tunnel you run yourself), tell the server so, as below. Until you do, everyone looks like the proxy's address, so everything counted per address (people not signed in, sign-in and recovery attempts, Settings, the wrong-code brake) is one shared allowance. Signed-in members still keep their own. For the wrong-code brake that means everyone is one address, so a few wrong codes from anyone make everyone who types a code wait, for up to 10 minutes. The log says so and names what to set, with the proxy's code rather than its address. Set it as below and run docker compose up -d; starting the server again also clears the brake. Nothing changes for a visitor's own domain: the server still answers to the name they typed. Until then your community keeps working, on those shared limits: a proxy on a private address that says the visitor came over https (X-Forwarded-Proto) is never sent round a redirect loop for not being named (Address, identity and peers). A proxy that does not say it, such as nginx without proxy_set_header X-Forwarded-Proto $scheme;, can still loop on a server with a certificate of its own. Each time the server starts, its log says who it believes, in a line that says \"Visitors' addresses are believed from\"."
+        },
+        {
+          "type": "p",
+          "text": "Anything that arrives from a proxy the server believes can claim to be anyone. So the server believes only an address that nothing but your proxy can have, never a whole Docker network, and never Docker's gateway until the ports are on 127.0.0.1:"
+        },
+        {
+          "type": "ul",
+          "items": [
+            "**A proxy on another machine**: list that machine's address, for example TRUSTED_PROXIES=192.0.2.10.",
+            "**A tunnel or web server on the same machine**: publish the server's ports on 127.0.0.1 only, with BEANPOOL_PORTS_ON_LOOPBACK=yes beside them, in one file, as below. Nothing goes in .env. With the ports open on every address, anyone who reaches one over IPv6, or from another container, arrives from the same place as your tunnel and could claim any address, which is why the server believes your tunnel only once the file that publishes the ports says they are on 127.0.0.1. The server can't see that for itself: Docker shows a server nothing of where its ports are published.",
+            "**A proxy in another container**: Docker can give a container a different address each time it starts or is recreated, so the address you see today may not stay its own. Once it changes, your proxy is no longer believed, and whichever container gets its old address is. Either run the proxy with network_mode: host in its compose file, which makes it a proxy on the same machine (above), or give it an address that never changes (below)."
+          ]
+        },
+        {
+          "type": "p",
+          "text": "To publish the ports on 127.0.0.1 only, in a way that updates keep, run this in the folder with docker-compose.yml: printf 'services:\\n  beanpool-node:\\n    ports: !override\\n      - \"127.0.0.1:8080:8080\"\\n      - \"127.0.0.1:8443:8443\"\\n    environment:\\n      - BEANPOOL_PORTS_ON_LOOPBACK=yes\\n' > docker-compose.override.yml"
+        },
+        {
+          "type": "p",
+          "text": "Then run docker compose up -d. Docker Compose reads docker-compose.override.yml by itself, and an update of your own replaces only docker-compose.yml, so the change stays. deploy.sh replaces everything in the server folder except the data folder and .env, this file included: there, give the server's line the loopback field instead (Updates, health checks and disk space). The ports and BEANPOOL_PORTS_ON_LOOPBACK stay together: if the file goes, both go, and the server stops believing the gateway rather than believing whoever reaches an open port. That is why BEANPOOL_PORTS_ON_LOOPBACK does nothing in .env. Never make the change in docker-compose.yml itself: the next update undoes it. TRUSTED_PROXIES=docker-host in .env says the same as BEANPOOL_PORTS_ON_LOOPBACK for a server whose ports are put on 127.0.0.1 some other way; it stays when the ports open again, with nothing to tell you, so use the override where you can. The \"ip\" setting in /etc/docker/daemon.json does not do this either: it covers only Docker's own default network, and your server is not on it. If you already have a docker-compose.override.yml, add those lines to it instead. Point your tunnel or web server at http://127.0.0.1:8080, or https://127.0.0.1:8443. If 8080 or 8443 is taken on the machine, change the first number on that line and point it there. Then check: docker compose ps shows the ports as 127.0.0.1:8080 and 127.0.0.1:8443 only, never 0.0.0.0 or [::]. On Linux, ss -ltn shows nothing listening on 0.0.0.0:8080 or [::]:8080. Without !override, Docker Compose adds the two lists together and the ports stay open on every address. From then on, nothing on your local network reaches the server directly, only through your tunnel or web server."
+        },
+        {
+          "type": "p",
+          "text": "To give a proxy in a container an address that never changes, make it a network of its own with a fixed range: docker network create --subnet 172.30.99.0/24 --ip-range 172.30.99.128/25 beanpool-proxy (any private range your machine does not use yet). Docker refuses a fixed address on a network made without --subnet, as beanpool-shared is, so it has to be a new one. In the proxy's own compose file, put it on that network with ipv4_address: 172.30.99.10. That is outside the --ip-range, so Docker never hands it to anything else. Join your server to the network in a way that your own updates keep (deploy.sh deletes this file with the rest of the server folder and has no field for it, so write it again after each deploy.sh update): printf 'services:\\n  beanpool-node:\\n    networks:\\n      - beanpool-proxy\\nnetworks:\\n  beanpool-proxy:\\n    external: true\\n' > docker-compose.override.yml (or add those lines to the one you have). Then set TRUSTED_PROXIES=172.30.99.10, run docker compose up -d, and point the proxy at beanpool-node, port 8080 or 8443. Keep that network to the proxy and your server."
         },
         {
           "type": "h2",
@@ -6786,7 +6822,7 @@
           "items": [
             "Read the message: it names the limit. See Rate limits.",
             "Many people joining at once from one wifi can hit the sign-in limit. It clears within a minute.",
-            "If everyone hits the gateway limit at once, your server may think every member has the same internet address. That happens behind a proxy on another machine: set TRUSTED_PROXIES.",
+            "If everyone hits the gateway limit at once, your server may think every member has the same internet address. That happens behind a proxy or tunnel of your own that the server has not been told about. The server's log says who it believes, each time it starts; Rate limits, Behind a proxy or tunnel of your own, gives the one step for each kind of proxy.",
             "A restart clears every count, if you need it right now."
           ]
         },

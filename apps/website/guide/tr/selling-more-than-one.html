@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/tr by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birden fazla satmak — BeanPool members' guide</title>
+    <meta name="description" content="Bir Teklif için tane başına fiyat verin, kaç tane olduğunu söyleyin ve hepsi için bir fiyat ekleyin. Alıcının nasıl adet seçtiği ve takaslar başlayıp biterken ya da iptal edilirken sayının nasıl değiştiği.">
+    <link rel="canonical" href="https://beanpool.org/guide/tr/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Birden fazla satmak — BeanPool members' guide">
+    <meta property="og:description" content="Bir Teklif için tane başına fiyat verin, kaç tane olduğunu söyleyin ve hepsi için bir fiyat ekleyin. Alıcının nasıl adet seçtiği ve takaslar başlayıp biterken ya da iptal edilirken sayının nasıl değiştiği.">
+    <meta property="og:url" content="https://beanpool.org/guide/tr/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="tr_TR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Pazar</a></p>
+        <h1>Birden fazla satmak</h1>
+        <p class="lede">Bir Teklif için tane başına fiyat verin, kaç tane olduğunu söyleyin ve hepsi için bir fiyat ekleyin. Alıcının nasıl adet seçtiği ve takaslar başlayıp biterken ya da iptal edilirken sayının nasıl değiştiği.</p>
+        <h2>Ne zaman kullanılır</h2>
+        <p>Bir gönderinin tek bir anlaşma için tek bir fiyatı vardır. Aynı şeyden bir parti için, örneğin 20 güneş paneli, kavanozlarca bal veya domates fidesi, Teklifi <strong>Tanesi</strong> olarak fiyatlandırın. Üç şey içerir:</p>
+        <ul>
+            <li><strong>bir tanesinin fiyatı</strong>,</li>
+            <li><strong>kaç tane olduğu</strong> ve</li>
+            <li>isterseniz <strong>hepsi için bir fiyat</strong>.</li>
+        </ul>
+        <p>Bu sayfadaki örneklerde, tanesi 300 Fasulyeden ya da 20'sinin tamamı 5.500 Fasulyeye 20 güneş paneli olan bir satıcı, Rob, var.</p>
+        <p>Ardından bir alıcı kaç tane alacağını seçer. Tek fiyatlı bir gönderi tam olarak eskisi gibi çalışır. <strong>Tanesi</strong> yalnızca Teklifler içindir: bir İhtiyaç, ödünç verdiğiniz bir şey ve haftalık ya da aylık bir gönderi <strong>Tanesi</strong> olarak fiyatlandırılamaz.</p>
+        <h2>Paylaşma</h2>
+        <p>Her zamanki gibi bir gönderi başlatın (bkz. &quot;Teklif veya İhtiyaç paylaşma&quot;), <strong>Teklif</strong> seçeneğini seçin ve birim olarak <strong>Toplam</strong>'ın hemen ardından gelen <strong>Tanesi</strong> seçeneğini seçin. Üç kutu görünür:</p>
+        <ul>
+            <li><strong>TANESİNİN FİYATI:</strong> bir tanesinin ne kadar tuttuğu. Bunları hediye etmek için <strong>ÜCRETSİZ</strong> seçeneğine dokunun (web uygulamasında 0 yazın).</li>
+            <li><strong>KAÇ TANEN VAR?</strong> 1 ile 9.999 arasında bir tam sayı.</li>
+            <li><strong>YA DA HEPSİ İÇİN (İSTEĞE BAĞLI):</strong> tüm ürünler için birlikte tek bir fiyat. Yalnızca tek tek satmak için boş bırakın.</li>
+        </ul>
+        <p>Son kutunun altındaki bir satır size durumunuzu söyler:</p>
+        <ul>
+            <li>Boş: <strong>Yalnızca tek tek satmak için boş bırak.</strong></li>
+            <li>İyi bir fiyat, tek tek satıştan az veya aynı: <strong>20 adedin tamamı 5.500 fasulye. Tek tek 6.000 tutar.</strong></li>
+            <li>Tek tek satın almaktan fazla: <strong>Tek tek 20 adet 6.000 fasulye eder. Hepsi için fiyat bundan yüksek olamaz.</strong> Siz fiyatı düşürene kadar gönderi reddedilir.</li>
+        </ul>
+        <p>Fiyatın altında uygulama, %1,5 pazar ücretinden sonra bir tanesi ve tamamı için ne alacağınızı gösterir: <strong>%1,5 topluluğa gider. Her biri için 295,50 fasulye ya da hepsi için 5.417,50 fasulye alırsın.</strong> Ücretsiz bir gönderinin hepsi için fiyatı olmaz ve hepsi için fiyat 2 veya daha fazla ürün içindir.</p>
+        <p>Tüm fiyatı zaten <strong>Toplam</strong> olarak yazdıysanız ve ardından <strong>Tanesi</strong> seçeneğini seçerseniz, o rakam hepsi için olan kutuya taşınır ve bir tanesi için olan kutu sizin doldurmanız için boş bırakılır.</p>
+        <p>Formun geri kalanı her Teklif için olduğu gibidir: en az bir fotoğraf, etiketler, bir yer ve kimin görebileceği. <strong>Tanesi</strong> olarak fiyatlandırılmış bir Teklifte <strong>Tekrarlanabilir</strong> sunulmaz: onun yerini adet alır ve her şey satıldığında gönderi kapanır.</p>
+        <h2>Alıcıların gördükleri</h2>
+        <p>Bir kartta satır <strong>tanesi 300 fasulye · 20 kaldı · ya da hepsi 5.500</strong> şeklinde okunur. Küçük bir kartta fiyat satırın sonunda <strong>tanesi 300 🫘</strong> olarak durur, başlığın altında <strong>20 kaldı · ya da hepsi 5.500 🫘</strong> yazar ve bir kutucukta <strong>20 KALDI</strong> görünür. Ücretsiz olan <strong>Ücretsiz</strong> yazar ve altında <strong>20 kaldı</strong> bulunur. Gönderinin kendisinde fiyat kutusu bir tanesinin fiyatını, kaç tane kaldığını ve <strong>ya da 20 adedin tamamı 5.500 fasulye</strong> bilgisini gösterir.</p>
+        <p>Hepsi için fiyat tam olarak o sayı içindir. Yalnızca her biri hâlâ oradayken görünür:</p>
+        <ul>
+            <li>Biri tek başına bir tane aldığı anda görünmez olur ve gönderide <strong>19 kaldı</strong> yazar. 20'sinin tamamı için bir fiyat 19'a uymaz.</li>
+            <li>O anlaşma iptal edilirse 20 adet geri gelir ve hepsi için fiyat yeniden görünür.</li>
+            <li>Bazıları kesin olarak satıldıysa <strong>İlanı Düzenle</strong> seçeneğini açın ve kalanlar için yeni bir fiyat belirleyin.</li>
+        </ul>
+        <p>Hiç kalmadığında ama bir anlaşma hâlâ sürüyorsa gönderide <strong>Şimdilik hepsi alındı</strong> yazar. O anlaşma iptal edilirse geri gelirler. Hiç kalmadığında ve her anlaşma bittiğinde gönderi, satılan her Teklif gibi <strong>Tükendi</strong> olarak kapanır.</p>
+        <h2>Bir kısmını almak</h2>
+        <p>Teklifi açın ve <strong>Teklifi Kabul Et</strong> seçeneğine dokunun. Bir kutu <strong>Kaç tane istersin?</strong> diye sorar.</p>
+        <ul>
+            <li><strong>Adedi seç:</strong> <strong>−</strong> ve <strong>+</strong> düğmelerini kullanın veya sayıyı yazın. 1 ile kalan sayı arasında bir tam sayıdır ve kutu bir tanesinin fiyatını ve kaç tane kaldığını gösterir.</li>
+            <li><strong>20 adedin tamamı 5.500 fasulye:</strong> yalnızca hepsi için fiyat sunulurken, tek tek almaktan ne kadar az olduğuyla birlikte gösterilir (fiyat aynıysa başka bir şey yazmaz). 20'nin tamamına çıkmak bu seçeneği sizin için seçer; böylece 5.500 sunulurken kimse 6.000 ödemez.</li>
+        </ul>
+        <p>Seçeneklerin altında kutu ne ödeyeceğinizi ve buna ne olacağını gösterir: <strong>3 × 300 = 900 fasulye</strong>, ardından <strong>900 fasulye şimdi güvencede tutuluyor. Sen serbest bıraktığında Rob 886,50 alır (%1,5 topluluğa gider).</strong> Hepsi için: <strong>20 adedin tamamı 5.500 fasulye</strong> ve <strong>5.500 fasulye şimdi güvencede tutuluyor. Sen serbest bıraktığında Rob 5.417,50 alır (%1,5 topluluğa gider).</strong></p>
+        <p><strong>Onayla</strong> seçeneğine dokunun. Tam olarak gösterilen Fasulyeler güvencede tutulur ve aynı adımda o ürünler adetten düşer, böylece başka kimse onları alamaz. Satıcının evet demesini beklemek yoktur ve önce sorup sonra anlaşmanın bir yolu da yoktur. Her Teklifte olduğu gibi, aynı gönderide aynı anda tek bir anlaşmanız olabilir.</p>
+        <p>Siz bakarken bir şey değiştiyse kutu bunu söyler ve gönderiyi şimdiki haliyle gösterir. Hiçbir şey asla görmediğiniz bir tutarla tutulmaz. Şunları okuyabilirsiniz:</p>
+        <ul>
+            <li><strong>Şimdi yalnızca 2 kaldı. 2 veya daha azını seç.</strong></li>
+            <li><strong>Hepsi alındı.</strong></li>
+            <li><strong>Biri az önce alındı, bu yüzden hepsi için olan fiyat geçerli değil. Kalanları yine tek tek alabilirsin.</strong></li>
+            <li><strong>Sen bakarken fiyat değişti. Kontrol edip tekrar dene.</strong></li>
+            <li><strong>1 veya daha büyük bir tam sayı seç.</strong></li>
+        </ul>
+        <h2>Anlaşma, iki taraftan</h2>
+        <p>Alıcının gönderisinde <strong>✅ 11 Kasım tarihinde 3 aldın · 900 fasulye güvencede tutuluyor</strong> yazar (hepsi için <strong>✅ 11 Kasım tarihinde 20 adedin tamamını aldın · 5.500 fasulye güvencede tutuluyor</strong>). Satıcıya şu söylenir: <strong>Dana, &quot;Güneş Panelleri&quot; ilanından 3 aldı. 900 fasulye güvencede tutuluyor.</strong></p>
+        <p>Satıcının gönderisinde <strong>17 kaldı · 3 adet alıcılar için ayrıldı</strong> yazar ve <strong>Süren anlaşmalar</strong> altında her anlaşma bir satırdır: <strong>Dana · 3 adet, 900 fasulye tutuluyor · 11 Kasım tarihinden beri</strong> ya da <strong>Dana · 20 adedin tamamı, 5.500 fasulye tutuluyor · 11 Kasım tarihinden beri</strong>. <strong>Anlaşmaların</strong> bölümünde ve sohbette anlaşmanın başlığı <strong>3 × Güneş Panelleri</strong> ya da <strong>20 × Güneş Panelleri (tamamı)</strong> olur.</p>
+        <p>Geri kalanı &quot;Adım adım bir takas&quot; bölümündeki gibidir. İşi yapın veya şeyi teslim edin; iş bittiğinde alıcı <strong>Fasulyeleri serbest bırak</strong> seçeneğine dokunur. Birkaç ürünlük bir anlaşma tutulan tutarı öder: kaç tane aldığınızı yazacak bir kutu yoktur. Daha azı el değiştirdiyse ikinizden biri anlaşmayı iptal eder ve alıcı doğru sayıyı yeniden alır. %1,5 pazar ücreti bir kez, anlaşmanın tamamından alınır ve topluluğunuzun Ortak'ına gider.</p>
+        <h2>Adet nasıl değişir</h2>
+        <p>Adet asla para değildir ve asla bir bakiyeyi değiştirmez. Anlaşmalarla birlikte değişir:</p>
+        <ul>
+            <li><strong>Bir alıcının Fasulyeleri güvenceye alınır:</strong> adet, aldığı kadar düşer.</li>
+            <li><strong>Bir anlaşma ikinizden biri tarafından iptal edilir:</strong> o ürünler geri gelir. Duraklatılmış bir gönderi duraklatılmış kalır.</li>
+            <li><strong>Bir anlaşma serbest bırakılır:</strong> ürünler satılmıştır ve adetin dışında kalır.</li>
+            <li><strong>Bir yönetici ters giden bir anlaşmayı çözer</strong> (bkz. &quot;Takasta sorun çıktığında&quot;): bir iade ürünleri geri koyar; bir serbest bırakma ya da bir bölüşme onları satılmış sayar.</li>
+        </ul>
+        <h2>Değiştirme</h2>
+        <p>Gönderinizi açın ve <strong>İlanı Düzenle</strong> seçeneğine dokunun. Aynı kutuları görürsünüz ve adet kutusunda <strong>KAÇ TANEN KALDI?</strong> yazar. Alıcılar bir kısmını tutuyorsa bir satır bunu söyler: <strong>3 adet şu anda alıcılar için ayrıldı. Burada sayılmaz.</strong> Bunlar dışında kaç tane kaldığını yazın.</p>
+        <ul>
+            <li>Anlaşmalar sürerken adedi ve hepsi için fiyatı değiştirebilirsiniz. Onlar sizin stoğunuzdur ve her anlaşma yapıldığı andaki rakamları korur.</li>
+            <li>Her Teklifte olduğu gibi, bir anlaşma sürerken bir tanesinin fiyatını değiştiremezsiniz. Önce anlaşmayı reddedin veya iptal edin.</li>
+            <li>Hepsi için fiyat tek bir sayı içindir: onu kaydettiğiniz adet. O zamandan beri alıcılar bir kısmını aldıysa ve artık uymuyorsa, kutusu şuna benzer bir satırla boş açılır: <strong>Hepsi için koyduğun fiyat 20 adet içindi. 17 adet kaldı, bu yüzden gösterilmiyor. Kalan 17 adet için fiyat belirle ya da boş bırak.</strong> Boş bırakırsanız o anlaşmalar iptal edildiğinde kendiliğinden geri gelir. Şimdi belirlediğiniz bir fiyat, onunla birlikte kaydettiğiniz adet içindir.</li>
+            <li>Siz düzenlerken bir alıcı bir kısmını alırsa kaydetme şu mesajla durur: <strong>Sen düzenlerken biri bir kısmını aldı. Şimdi 17 adet kaldı. Sayıyı kontrol et ve yeniden kaydet.</strong> O kaydetmeden hiçbir şey saklanmadı.</li>
+            <li>0 adet reddedilir: <strong>Satışı durdurmak için ilanı duraklat ya da kaldır.</strong> Her Teklifte olduğu gibi <strong>Teklifi Duraklat</strong> seçeneğini kullanabilirsiniz.</li>
+            <li>Anlaşmalarından biri tutulurken bir gönderiyi silemezsiniz. Uygulama bunu söyler; önce anlaşmayı tamamlayın veya iptal edin.</li>
+        </ul>
+        <h2>Küresel toplulukta</h2>
+        <p>Küresel topluluktaki bir Tanesi gönderisinin kopyası yalnızca bir tanesinin fiyatını gösterir, örneğin <strong>Byron'da tanesi 300 fasulye</strong>. Adet ve hepsi için fiyat göstermez, çünkü bunlar evde saatten saate değişir. Her kopyada olduğu gibi orada kimse onu alamaz. Satın almak için biri topluluğunuza katılmak ister.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Teklif veya İhtiyaç paylaşma</strong><span>Başkaları için vereceğiniz ya da yapacağınız bir şeyi veya aradığınız bir şeyi paylaşın.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Adım adım bir takas</strong><span>Teklif ve İhtiyaç için sormaktan ödeme almaya kadar tüm aşamalar ve değerlendirme bırakma.</span></a></li>
+            <li><a href="my-deals.html"><strong>Anlaşmaların</strong><span>Dahil olduğunuz her takas, yayındaki her ilanınız ve geçmiş takaslarınız için tek bir yer.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Takasta sorun çıktığında</strong><span>Bir takası iptal etme ve anlaşmazlık durumunda neler olacağı.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Pazarda gezinme</strong><span>Arama, filtreler ve mesafe ile Teklifleri ve İhtiyaçları bulun.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

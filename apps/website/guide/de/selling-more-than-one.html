@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/de by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mehr als eins verkaufen — BeanPool members' guide</title>
+    <meta name="description" content="Gib einem Angebot einen Preis pro Stück, sag, wie viele du hast, und füge einen Preis für alle hinzu. Wie Käufer eine Anzahl wählen und wie sich die Zahl ändert, wenn Vereinbarungen beginnen, enden oder abgebrochen werden.">
+    <link rel="canonical" href="https://beanpool.org/guide/de/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Mehr als eins verkaufen — BeanPool members' guide">
+    <meta property="og:description" content="Gib einem Angebot einen Preis pro Stück, sag, wie viele du hast, und füge einen Preis für alle hinzu. Wie Käufer eine Anzahl wählen und wie sich die Zahl ändert, wenn Vereinbarungen beginnen, enden oder abgebrochen werden.">
+    <meta property="og:url" content="https://beanpool.org/guide/de/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Markt</a></p>
+        <h1>Mehr als eins verkaufen</h1>
+        <p class="lede">Gib einem Angebot einen Preis pro Stück, sag, wie viele du hast, und füge einen Preis für alle hinzu. Wie Käufer eine Anzahl wählen und wie sich die Zahl ändert, wenn Vereinbarungen beginnen, enden oder abgebrochen werden.</p>
+        <h2>Wann du es nutzt</h2>
+        <p>Ein Beitrag hat einen Preis für einen Deal. Für mehrere gleiche Dinge, etwa 20 Solarmodule, Gläser Honig oder Tomatensetzlinge, wähle für das Angebot den Preis pro <strong>Stück</strong>. Dann enthält es drei Dinge:</p>
+        <ul>
+            <li>den <strong>Preis pro Stück</strong>,</li>
+            <li><strong>wie viele du hast</strong>, und</li>
+            <li>auf Wunsch einen <strong>Preis für alle zusammen</strong>.</li>
+        </ul>
+        <p>In den Beispielen auf dieser Seite verkauft Rob 20 Solarmodule zu je 300 Bohnen oder alle 20 für 5.500 Bohnen.</p>
+        <p>Wer kauft, wählt dann, wie viele übernommen werden. Ein Beitrag mit einem einzigen Preis funktioniert genau wie bisher. <strong>Stück</strong> gibt es nur für Angebote: Ein Gesuch, etwas, das du verleihst, und ein wöchentlicher oder monatlicher Beitrag können keinen Preis pro <strong>Stück</strong> haben.</p>
+        <h2>So veröffentlichst du es</h2>
+        <p>Beginne einen Beitrag wie gewohnt (siehe „Angebot oder Gesuch aufgeben“), wähle <strong>Angebot</strong> und als Einheit <strong>Stück</strong>, direkt nach <strong>Gesamt</strong>. Drei Felder erscheinen:</p>
+        <ul>
+            <li><strong>PREIS PRO STÜCK:</strong> was eines kostet. Tippe auf <strong>KOSTENLOS</strong> (in der Web-App gib 0 ein), um sie zu verschenken.</li>
+            <li><strong>WIE VIELE HAST DU?</strong> Eine ganze Zahl von 1 bis 9.999.</li>
+            <li><strong>ODER ALLE ZUSAMMEN FÜR (OPTIONAL):</strong> ein Preis für alle Stücke zusammen. Lass das Feld leer, um nur einzeln zu verkaufen.</li>
+        </ul>
+        <p>Eine Zeile unter dem letzten Feld sagt dir, wo du stehst:</p>
+        <ul>
+            <li>Leer: <strong>Lass das Feld leer, um nur einzeln zu verkaufen.</strong></li>
+            <li>Ein guter Preis, niedriger als einzeln oder gleich: <strong>Alle 20 für 5.500 Bohnen. Einzeln ergibt das 6.000.</strong></li>
+            <li>Mehr als beim Einzelkauf: <strong>Einzeln kosten 20 zusammen 6.000 Bohnen. Der Preis für alle darf nicht höher sein.</strong> Der Beitrag wird abgelehnt, bis du ihn senkst.</li>
+        </ul>
+        <p>Unter dem Preis zeigt die App, was du nach der Marktgebühr von 1,5 % erhältst, für eines und für alle: <strong>1,5 % gehen an die Community. Du erhältst 295,50 Bohnen pro Stück oder 5.417,50 Bohnen für alle zusammen.</strong> Ein kostenloser Beitrag hat keinen Preis für alle, und ein Preis für alle gilt für 2 oder mehr Stücke.</p>
+        <p>Hattest du den ganzen Preis schon als <strong>Gesamt</strong> eingegeben und wählst dann <strong>Stück</strong>, wandert diese Zahl in das Feld für alle zusammen, und das Feld für eines bleibt leer, damit du es ausfüllst.</p>
+        <p>Der Rest des Formulars ist wie bei jedem Angebot: mindestens ein Foto, Stichwörter, ein Ort und wer es sehen kann. <strong>Wiederholbar</strong> wird bei einem Angebot mit Preis pro <strong>Stück</strong> nicht angeboten: Die Anzahl tritt an seine Stelle, und der Beitrag schließt sich, wenn alles verkauft ist.</p>
+        <h2>Was Kaufende sehen</h2>
+        <p>Auf einer Karte lautet die Zeile <strong>300 Bohnen je Stück · 20 übrig · oder alle für 5.500</strong>. Auf einer kleinen Karte steht der Preis am Ende der Zeile als <strong>300 🫘 je Stück</strong>, mit <strong>20 übrig · oder alle für 5.500 🫘</strong> unter dem Titel, und eine Kachel zeigt <strong>20 ÜBRIG</strong>. Ein kostenloses Angebot zeigt <strong>Kostenlos</strong> mit <strong>20 übrig</strong> darunter. Im Beitrag selbst zeigt das Preisfeld den Preis pro Stück, wie viele noch übrig sind, und <strong>oder alle 20 für 5.500 Bohnen</strong>.</p>
+        <p>Der Preis für alle gilt für genau diese Anzahl. Er wird nur angezeigt, solange noch jedes Stück da ist:</p>
+        <ul>
+            <li>Sobald jemand eines einzeln nimmt, wird er nicht mehr angezeigt, und der Beitrag zeigt <strong>19 übrig</strong>. Ein Preis für alle 20 passt nicht zu 19.</li>
+            <li>Wird dieser Deal abgebrochen, sind die 20 wieder da, und der Preis für alle wird wieder angezeigt.</li>
+            <li>Sind einige endgültig verkauft, öffne <strong>Beitrag bearbeiten</strong> und lege einen neuen Preis für den Rest fest.</li>
+        </ul>
+        <p>Ist nichts mehr übrig, aber ein Deal noch im Gange, zeigt der Beitrag <strong>Vorerst alles vergeben</strong>. Wird dieser Deal abgebrochen, kommen sie zurück. Ist nichts mehr übrig und jeder Deal abgeschlossen, schließt sich der Beitrag als <strong>Ausverkauft</strong>, wie jedes Angebot, das verkauft wird.</p>
+        <h2>Einige übernehmen</h2>
+        <p>Öffne das Angebot und tippe auf <strong>🤝 Angebot annehmen</strong>. Ein Fenster fragt <strong>Wie viele möchtest du?</strong></p>
+        <ul>
+            <li><strong>Anzahl wählen:</strong> Nutze <strong>−</strong> und <strong>+</strong> oder gib die Zahl ein. Es ist eine ganze Zahl von 1 bis zu dem, was übrig ist, und das Fenster zeigt den Preis pro Stück und wie viele noch übrig sind.</li>
+            <li><strong>Alle 20 für 5.500 Bohnen:</strong> wird nur angezeigt, solange der Preis für alle angeboten wird, mit der Ersparnis gegenüber dem Einzelkauf (nichts weiter, wenn der Preis gleich ist). Gehst du schrittweise bis auf alle 20 hoch, wird diese Wahl für dich getroffen, sodass niemand 6.000 zahlt, wo 5.500 angeboten werden.</li>
+        </ul>
+        <p>Unter den Optionen zeigt das Fenster, was du zahlst und was damit passiert: <strong>3 × 300 = 900 Bohnen</strong>, dann <strong>900 Bohnen werden jetzt treuhänderisch verwahrt. Rob erhält 886,50, wenn du sie freigibst (1,5 % gehen an die Community).</strong> Für alle zusammen: <strong>Alle 20 für 5.500 Bohnen</strong> und <strong>5.500 Bohnen werden jetzt treuhänderisch verwahrt. Rob erhält 5.417,50, wenn du sie freigibst (1,5 % gehen an die Community).</strong></p>
+        <p>Tippe auf <strong>Bestätigen</strong>. Genau die angezeigten Bohnen werden treuhänderisch verwahrt, und im selben Schritt verlassen diese Stücke die Anzahl, sodass niemand anderes sie nehmen kann. Es gibt kein Warten auf ein Ja der verkaufenden Person und keine Möglichkeit, erst zu fragen und später zuzustimmen. Wie bei jedem Angebot kannst du auf demselben Beitrag jeweils einen Deal haben.</p>
+        <p>Hat sich etwas geändert, während du geschaut hast, sagt das Fenster das und zeigt den Beitrag, wie er jetzt ist. Nie wird ein Betrag verwahrt, den du nicht gesehen hast. Du liest dann vielleicht:</p>
+        <ul>
+            <li><strong>Nur noch 2 übrig. Wähle 2 oder weniger.</strong></li>
+            <li><strong>Alle wurden bereits übernommen.</strong></li>
+            <li><strong>Gerade wurde eines übernommen, deshalb gilt der Preis für alle nicht mehr. Du kannst den Rest weiter einzeln übernehmen.</strong></li>
+            <li><strong>Der Preis hat sich geändert, während du geschaut hast. Prüfe ihn und versuche es erneut.</strong></li>
+            <li><strong>Wähle eine ganze Zahl, 1 oder mehr.</strong></li>
+        </ul>
+        <h2>Der Deal, auf beiden Seiten</h2>
+        <p>Für die kaufende Person zeigt der Beitrag <strong>✅ Du hast 3 am 11. Nov. übernommen · 900 Bohnen treuhänderisch verwahrt</strong> (für alle zusammen <strong>✅ Du hast alle 20 am 11. Nov. übernommen · 5.500 Bohnen treuhänderisch verwahrt</strong>). Die verkaufende Person erfährt: <strong>Dana hat 3 von „Solarmodule“ übernommen. 900 Bohnen sind treuhänderisch verwahrt.</strong></p>
+        <p>Für die verkaufende Person zeigt der Beitrag <strong>17 übrig · 3 für Käufer reserviert</strong>, und unter <strong>Laufende Geschäfte</strong> ist jeder Deal eine Zeile, etwa <strong>Dana · 3 für 900 Bohnen verwahrt · seit 11. Nov.</strong> oder <strong>Dana · alle 20 für 5.500 Bohnen verwahrt · seit 11. Nov.</strong> In <strong>Deine Vereinbarungen</strong> und im Chat lautet der Titel des Deals <strong>3 × Solarmodule</strong> oder <strong>Alle 20 × Solarmodule</strong>.</p>
+        <p>Der Rest ist wie in „Deal Schritt für Schritt“. Erledige die Arbeit oder übergib die Sache, und die kaufende Person tippt auf <strong>Bohnen freigeben</strong>, wenn es erledigt ist. Ein Deal über eine Anzahl von Stücken zahlt, was verwahrt wurde: Es gibt kein Feld dafür, wie viele du bekommen hast. Wurden weniger übergeben, bricht einer von euch den Deal ab, und die kaufende Person übernimmt erneut die richtige Anzahl. Die Marktgebühr von 1,5 % wird einmal vom ganzen Deal genommen und geht an das Gemeingut deiner Community.</p>
+        <h2>Wie sich die Anzahl bewegt</h2>
+        <p>Die Anzahl ist nie Geld und ändert nie einen Kontostand. Sie bewegt sich mit den Deals:</p>
+        <ul>
+            <li><strong>Die Bohnen einer kaufenden Person werden treuhänderisch verwahrt:</strong> Die Anzahl sinkt um das, was sie genommen hat.</li>
+            <li><strong>Ein Deal wird abgebrochen, von einem von euch:</strong> Diese Stücke kommen zurück. Ein pausierter Beitrag bleibt pausiert.</li>
+            <li><strong>Ein Deal wird freigegeben:</strong> Sie sind verkauft und bleiben aus der Anzahl heraus.</li>
+            <li><strong>Ein Admin klärt einen gescheiterten Deal</strong> (siehe „Wenn ein Deal scheitert“): Eine Rückerstattung legt die Stücke zurück; eine Freigabe oder eine Aufteilung zählt sie als verkauft.</li>
+        </ul>
+        <h2>Es ändern</h2>
+        <p>Öffne deinen Beitrag und tippe auf <strong>Beitrag bearbeiten</strong>. Du siehst dieselben Felder, und die Anzahl heißt <strong>WIE VIELE HAST DU NOCH?</strong> Halten Kaufende gerade einige, sagt das eine Zeile: <strong>3 sind gerade für Käufer reserviert. Sie werden hier nicht mitgezählt.</strong> Gib ein, wie viele du außer diesen noch hast.</p>
+        <ul>
+            <li>Du kannst die Anzahl und den Preis für alle ändern, während Deals laufen. Sie sind dein Bestand, und jeder Deal behält die Zahlen, zu denen er gemacht wurde.</li>
+            <li>Den Preis pro Stück kannst du nicht ändern, solange ein Deal läuft, wie bei jedem Angebot. Lehne den Deal zuerst ab oder brich ihn ab.</li>
+            <li>Ein Preis für alle gilt für eine Zahl: die Anzahl, mit der du ihn gespeichert hast. Haben Kaufende seitdem einige genommen, sodass er nicht mehr passt, öffnet sich sein Feld leer mit einer Zeile wie <strong>Dein Preis für alle galt für 20. Es sind noch 17 übrig, daher wird er nicht angezeigt. Lege einen Preis für die übrigen 17 fest oder lass das Feld leer.</strong> Lässt du es leer, kommt er von selbst zurück, wenn diese Deals abgebrochen werden. Ein Preis, den du jetzt festlegst, gilt für die Anzahl, mit der du ihn speicherst.</li>
+            <li>Nimmt jemand einige, während du bearbeitest, stoppt das Speichern mit <strong>Jemand hat etwas übernommen, während du bearbeitet hast. Jetzt sind 17 übrig. Prüfe die Zahl und speichere erneut.</strong> Nichts von diesem Speichervorgang wurde behalten.</li>
+            <li>Eine Anzahl von 0 wird abgelehnt: <strong>Um nicht mehr zu verkaufen, pausiere oder entferne den Eintrag.</strong> Du kannst wie bei jedem Angebot <strong>Angebot pausieren</strong> nutzen.</li>
+            <li>Du kannst einen Beitrag nicht löschen, solange für einen seiner Deals Bohnen verwahrt werden. Die App sagt das; schließe den Deal zuerst ab oder brich ihn ab.</li>
+        </ul>
+        <h2>In der globalen Community</h2>
+        <p>Eine Kopie eines Beitrags mit Preis pro Stück in der globalen Community zeigt nur den Preis pro Stück, etwa <strong>300 Bohnen je Stück in Byron</strong>. Sie zeigt keine Anzahl und keinen Preis für alle, weil sich diese zu Hause stündlich ändern. Dort kann sie niemand übernehmen, wie bei jeder Kopie. Um zu kaufen, bittet jemand darum, deiner Community beizutreten.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Angebot oder Gesuch aufgeben</strong><span>Stelle etwas ein, das du für andere gibst oder tust, oder etwas, das du suchst.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Deal Schritt für Schritt</strong><span>Von der Anfrage bis zur Zahlung, für Angebote und Gesuche, und wie man eine Bewertung abgibt.</span></a></li>
+            <li><a href="my-deals.html"><strong>Vereinbarungen</strong><span>Ein Ort für alle deine laufenden Deals, aktiven Beiträge und vergangenen Abschlüsse.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Wenn ein Deal scheitert</strong><span>Einen Deal abbrechen und was passiert, wenn ihr euch nicht einig werdet.</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>Im Markt stöbern</strong><span>Angebote und Gesuche über Suche, Filter und Entfernung finden.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

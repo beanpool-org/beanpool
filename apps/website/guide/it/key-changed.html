@@ -67,7 +67,6 @@
         <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#talk">Chat</a></p>
         <h1>Quando cambia una chiave o un nome</h1>
         <p class="lede">Cosa significa la riga grigia su una chiave cambiata, come verificare un codice chiave con la persona e a cosa serve Segna come verificato.</p>
-        <p class="guide-stale-note">This page is newer in English.</p>
         <h2>Cosa significa</h2>
         <p>Ogni messaggio tra due persone è protetto in modo che solo il telefono dell'altra persona possa aprirlo. È protetto con la sua <strong>chiave</strong>, non con il suo nome. La tua comunità indica quale chiave appartiene alla persona, e il tuo telefono ricorda con quale chiave ha protetto la vostra chat.</p>
         <p>Quando la tua comunità indica una nuova chiave per la persona, ciò che fa il tuo telefono dipende da una sola cosa: se l'hai segnata come verificata su questo telefono.</p>
@@ -91,8 +90,8 @@
         <p>Il codice non è segreto. Puoi leggerlo a voce alta in tutta sicurezza.</p>
         <h2>Segna come verificato</h2>
         <p><strong>Segna come verificato</strong> fa sì che il tuo telefono ti chieda conferma prima di inviare a una nuova chiave di questa persona. La schermata del codice chiave mostra poi <strong>Verificato ✓</strong>, e così anche la parte alta della chat, accanto a <strong>🔒 Crittografia end-to-end</strong> sotto il suo nome.</p>
-        <p>Il segno è conservato solo su questo telefono, per questa chat in questa comunità. La web app non lo ha, e reimpostare la memoria chat della comunità (vedi sotto) lo rimuove.</p>
-        <p>Per annullarlo, apri di nuovo <strong>Codice chiave</strong>, tocca <strong>Rimuovi verifica</strong> e conferma con <strong>Rimuovi verifica</strong>.</p>
+        <p>Il segno riguarda la sua chiave, e vale in ogni comunità su questo telefono: qualsiasi chat con quella stessa chiave, in qualsiasi delle tue comunità, mostra anch'essa <strong>Verificato ✓</strong>, senza un secondo tocco. È conservato solo su questo telefono. La web app non lo ha, e reimpostare la memoria chat di una comunità (vedi sotto) non lo rimuove.</p>
+        <p>Per annullarlo, apri <strong>Codice chiave</strong> in una chat con quella persona, tocca <strong>Rimuovi verifica</strong> e conferma con <strong>Rimuovi verifica</strong>. In questo modo lo annulli per quella chiave in ogni comunità su questo telefono.</p>
         <h2>Se cambia la chiave di una persona che hai segnato come verificata</h2>
         <p>Il tuo telefono si ferma e ti chiede cosa fare, anziché inviare alla nuova chiave. In cima alla chat vedi <strong>La chiave di &quot;Ben&quot; è cambiata.</strong> Il banner inizia con <strong>Hai segnato Ben come persona verificata, quindi questo telefono chiede prima di inviare a una nuova chiave.</strong> e mostra il nuovo codice chiave.</p>
         <p>La casella del messaggio è disattivata in grigio, e sopra c'è scritto <strong>La chiave di Ben è cambiata, quindi l'invio è sospeso.</strong> Un messaggio dalla nuova chiave riporta <strong>Inviato con la nuova chiave. Verrà mostrato dopo aver continuato.</strong> finché non decidi. La chat mostra l'etichetta <strong>chiave cambiata</strong> in <strong>Chat</strong>.</p>
@@ -100,6 +99,7 @@
         <p>Se il codice non corrisponde, o non puoi verificarlo, tocca <strong>Non ora</strong>. Non viene inviato nulla e nulla cambia. La chat resta sospesa finché non continui: la tua comunità conserva un'unica chat per voi due, quindi avviare una nuova chat con la stessa persona apre questa stessa chat.</p>
         <p>Se il codice non corrisponde, non continuare. Avvisa la persona e gli amministratori della tua comunità: qualcuno potrebbe tentare di leggere i tuoi messaggi.</p>
         <p>Nella schermata del codice chiave, anche <strong>Rimuovi verifica</strong> mette fine alla sospensione: la chat prosegue con la nuova chiave, senza la verifica.</p>
+        <p>Se hai la stessa persona in più di una comunità, la chat di ciascuna comunità te lo chiede per conto suo, quando quella comunità indica la sua nuova chiave. Una comunità che indica ancora la chiave che hai verificato prosegue come prima: l'elenco di una comunità non sospende mai una chat in un'altra.</p>
         <h2>Se la comunità fornisce una data</h2>
         <p>Quando la tua comunità può dimostrare che l'account ha rinnovato la chiave, il banner lo segnala, ad esempio: <strong>Questa comunità segnala che l'account ha rinnovato la chiave il 3 ott 2026.</strong> Questo ti aiuta a capire cosa è accaduto, ma non sostituisce la verifica del codice: anche un server potrebbe affermarlo.</p>
         <h2>Se non c'è una chiave con cui proseguire</h2>
@@ -110,10 +110,10 @@
         <p>Il tuo telefono controlla ciascuna chat confrontandola con i messaggi precedenti che conserva. Se quei messaggi provenivano da una chiave più vecchia di quella che la tua comunità indica ora, la chat prosegue con la chiave indicata, i messaggi precedenti restano leggibili e la riga grigia compare una volta.</p>
         <p>Se il tuo telefono non riesce ad associare alcuni di essi a nessuna chiave, la chat prosegue comunque con la chiave indicata dalla tua comunità, senza alcuna riga. Un messaggio che non è riuscito ad aprire riporta <strong>Impossibile verificare questo messaggio, quindi non viene mostrato.</strong> Resta così.</p>
         <h2>Memoria chat</h2>
-        <p>Il tuo telefono conserva una piccola memoria per ciascuna comunità: con quale chiave si svolge ciascuna delle tue chat, chi hai segnato come verificato e quali chat sono private. È conservata sul telefono. Rimane sul telefono anche se ti disconnetti, quindi uscire e rientrare non la cancella. Il telefono non la reimposta mai di propria iniziativa.</p>
+        <p>Il tuo telefono conserva una piccola memoria per ciascuna comunità: con quale chiave si svolge ciascuna delle tue chat e quali chat sono private. Chi hai segnato come verificato viene conservato a parte, una sola volta per tutte le tue comunità. La memoria è conservata sul telefono. Rimane sul telefono anche se ti disconnetti, quindi uscire e rientrare non la cancella. Il telefono non la reimposta mai di propria iniziativa.</p>
         <p>Puoi reimpostarla per una singola comunità: apri <strong>Impostazioni</strong>, tocca <strong>Memoria chat</strong> sotto <strong>ACCOUNT E IDENTITÀ</strong>, tocca <strong>Reimposta</strong> accanto alla comunità, leggi l'avviso e tocca nuovamente <strong>Reimposta</strong>. L'app ti indirizza qui solo quando segnala di non essere riuscita a leggere quella memoria e riprovare non ha risolto il problema.</p>
         <p>Dopo una reimpostazione, il telefono controlla di nuovo ogni chat di quella comunità dall'inizio, a partire dai messaggi conservati, come fa dopo un ripristino.</p>
-        <p>L'avviso dice cosa può cambiare prima che tu confermi. Una chat sospesa per cambio di chiave potrebbe aprirsi con la nuova chiave. Una chat privata scomparsa da Chat potrebbe tornare come chat di gruppo leggibile dalla comunità. Le persone che hai segnato come verificate in questa comunità tornano a non essere verificate. Controlla il codice chiave, o chi partecipa alla chat, prima di inviare messaggi.</p>
+        <p>L'avviso dice cosa può cambiare prima che tu confermi. Una chat sospesa per cambio di chiave potrebbe aprirsi con la nuova chiave. Una chat privata scomparsa da Chat potrebbe tornare come chat di gruppo leggibile dalla comunità. Controlla il codice chiave, o chi partecipa alla chat, prima di inviare messaggi. Le persone che hai segnato come verificate restano verificate.</p>
         <p>Questo avviene nell'app per telefono. La web app non ha alcuna memoria chat.</p>
         <h2>Nella web app</h2>
         <p>La web app non memorizza le chiavi. Ogni volta che invii, protegge il tuo messaggio con l'unica chiave che la tua comunità indica per la persona, e se ne indica diverse o nessuna, il tuo messaggio non viene inviato. Per questo non mostra nessuna riga grigia né alcun banner, e non ha <strong>Segna come verificato</strong>: una persona che hai segnato come verificata sul telefono non ha nessuna sospensione nella web app.</p>
@@ -123,11 +123,11 @@
         <p>La riga non sa distinguere un nuovo telefono da una chiave scambiata. Solo il codice chiave può farlo, e solo <strong>Segna come verificato</strong> fa fermare il tuo telefono la volta successiva. Se una chat è importante per te, verifica il codice di persona, o con una chiamata in cui hai la certezza che si tratti di lei, e poi segna la persona come verificata.</p>
         <h2 class="guide-related">Related</h2>
         <ul class="guide-list">
-            <li><a href="messages.html"><strong>Messaggi</strong><span>Avvia una chat, invia foto, rispondi, invia reazioni, modifica, elimina, silenzia e gestisci la privacy.</span></a></li>
+            <li><a href="messages.html"><strong>Messaggi</strong><span>Avvia una chat, invia messaggi e foto, rispondi, invia reazioni, modifica, elimina, silenzia e gestisci la privacy.</span></a></li>
             <li><a href="your-12-words.html"><strong>Le tue 12 parole</strong><span>Le 12 parole sono la chiave del tuo account. Perché sono importanti, dove trovarle, come custodirle e come aggiungere un accesso come metodo secondario.</span></a></li>
-            <li><a href="people.html"><strong>Persone e amici</strong><span>Trovare membri della comunità, i loro profili e badge di fiducia, e contrassegnare gli amici per accorgersi se qualcuno esce.</span></a></li>
+            <li><a href="people.html"><strong>Persone e amici</strong><span>Trova membri della tua comunità, aggiungi amici e, se dai credito, vedi le linee di credito delle persone e fai da garante a qualcuno.</span></a></li>
         </ul>
-        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 9.</p>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
     </main>
 </body>
 </html>

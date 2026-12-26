@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ja by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>複数を販売する — BeanPool members' guide</title>
+    <meta name="description" content="提供にひとつあたりの価格を付け、持っている数を伝え、まとめての価格も付けられます。買い手が数を選ぶ方法と、取引の開始・完了・キャンセルに応じて数がどう変わるかを説明します。">
+    <link rel="canonical" href="https://beanpool.org/guide/ja/selling-more-than-one">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="複数を販売する — BeanPool members' guide">
+    <meta property="og:description" content="提供にひとつあたりの価格を付け、持っている数を伝え、まとめての価格も付けられます。買い手が数を選ぶ方法と、取引の開始・完了・キャンセルに応じて数がどう変わるかを説明します。">
+    <meta property="og:url" content="https://beanpool.org/guide/ja/selling-more-than-one">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">市場</a></p>
+        <h1>複数を販売する</h1>
+        <p class="lede">提供にひとつあたりの価格を付け、持っている数を伝え、まとめての価格も付けられます。買い手が数を選ぶ方法と、取引の開始・完了・キャンセルに応じて数がどう変わるかを説明します。</p>
+        <h2>使うとき</h2>
+        <p>投稿には、1つの取引に1つの価格があります。同じものをまとめて出すとき、たとえばソーラーパネル20枚、ハチミツの瓶、トマトの苗などは、提供の価格の単位を<strong>1つ</strong>にします。次の3つを入れます：</p>
+        <ul>
+            <li><strong>1つあたりの価格</strong>、</li>
+            <li><strong>持っている数</strong>、そして</li>
+            <li>必要なら、<strong>全部まとめての価格</strong>。</li>
+        </ul>
+        <p>このページの例は、売り手のRobさんです。ソーラーパネル20枚を1枚300豆、または20枚全部を5,500豆で出しています。</p>
+        <p>買い手は、いくつ引き受けるかを選びます。価格が1つだけの投稿は、これまでとまったく同じように働きます。<strong>1つ</strong>は提供専用です：求め、貸し出すもの、毎週または毎月の投稿は、価格の単位を<strong>1つ</strong>にできません。</p>
+        <h2>投稿する</h2>
+        <p>いつもどおり投稿を始め（「提供や求めの投稿」を参照）、<strong>提供</strong>を選び、単位として<strong>合計</strong>のすぐ後にある<strong>1つ</strong>を選びます。3つの欄が表示されます：</p>
+        <ul>
+            <li><strong>1つあたりの価格:</strong> 1つの値段です。無料で譲るには<strong>無料</strong>をタップします（Webアプリでは0を入力します）。</li>
+            <li><strong>いくつありますか？</strong> 1から9,999までの整数です。</li>
+            <li><strong>または全部まとめての価格（任意）:</strong> すべての品物をまとめた1つの価格です。1つずつだけ売るなら空欄のままにします。</li>
+        </ul>
+        <p>最後の欄の下の1行で、今の状態がわかります：</p>
+        <ul>
+            <li>空欄：<strong>空欄のままにすると、1つずつだけ売ります。</strong></li>
+            <li>1つずつより安いか同じ、よい価格：<strong>20個全部で5,500豆。1つずつだと6,000になります。</strong></li>
+            <li>1つずつ買うより高い：<strong>1つずつだと、20個で6,000豆になります。全部まとめての価格はそれより高くできません。</strong> 価格を下げるまで、投稿は受け付けられません。</li>
+        </ul>
+        <p>価格の下に、1.5%のマーケット手数料を引いたあとに受け取る額が、1つ分と全部分で表示されます：<strong>1.5%はコミュニティに入ります。1つにつき295.50豆、全部で5,417.50豆を受け取ります。</strong> 無料の投稿には全部まとめての価格はなく、全部まとめての価格は品物が2個以上のときに使えます。</p>
+        <p>すでに価格全体を<strong>合計</strong>として入力してから<strong>1つ</strong>を選んだ場合、その金額は全部まとめての欄に移り、1つあたりの欄は空欄のまま残るので、入力してください。</p>
+        <p>フォームのほかの部分は、ほかの提供と同じです：写真を少なくとも1枚、タグ、場所、誰が見られるか。単位が<strong>1つ</strong>の提供には<strong>繰り返し可能</strong>はありません：数がその代わりになり、すべて売れると投稿は締め切られます。</p>
+        <h2>買い手に見えるもの</h2>
+        <p>カードでは、その行は<strong>1つ300豆 · 残り20 · または全部で5,500</strong>となります。小さなカードでは、価格は行の最後に<strong>1つ 300 🫘</strong>と表示され、タイトルの下に<strong>残り20 · または全部で5,500 🫘</strong>、タイルに<strong>残り20</strong>と表示されます。無料のものは<strong>無料</strong>と表示され、その下に<strong>残り20</strong>とあります。投稿そのものでは、価格欄に1つあたりの価格、残りの数、<strong>または20個全部で5,500豆</strong>が表示されます。</p>
+        <p>全部まとめての価格は、ちょうどその数のためのものです。全部がまだ残っている間だけ表示されます：</p>
+        <ul>
+            <li>誰かが1つだけ引き受けた瞬間に表示されなくなり、投稿は<strong>残り19</strong>になります。20個全部の価格は19個には合いません。</li>
+            <li>その取引がキャンセルされると、20個が戻り、全部まとめての価格がまた表示されます。</li>
+            <li>いくつかが本当に売れたら、<strong>投稿を編集</strong>を開いて、残りの分に新しい価格を設定します。</li>
+        </ul>
+        <p>残りがなくても取引がまだ進行中のときは、投稿に<strong>今はすべて引き受けられています</strong>と表示されます。その取引がキャンセルされると、品物は戻ってきます。残りがなく、すべての取引が終わると、売れたほかの提供と同じように、投稿は<strong>売り切れ</strong>として締め切られます。</p>
+        <h2>いくつか引き受ける</h2>
+        <p>提供を開いて<strong>🤝 提案を受ける</strong>をタップします。<strong>いくつにしますか？</strong>と尋ねる欄が表示されます。</p>
+        <ul>
+            <li><strong>数を選んでください:</strong> <strong>−</strong>と<strong>+</strong>を使うか、数を入力します。1から残りの数までの整数で、欄には1つあたりの価格と残りの数が表示されます。</li>
+            <li><strong>20個全部で5,500豆:</strong> 全部まとめての価格が出ている間だけ表示され、1つずつよりいくら安いかも表示されます（同じ価格なら何も足されません）。20個全部まで増やすと、この選択肢が自動で選ばれるので、5,500で出ているのに6,000を払う人は出ません。</li>
+        </ul>
+        <p>選択肢の下に、支払う額とその行き先が表示されます：<strong>3 × 300 = 900豆</strong>、続いて<strong>900豆が今、預かりになります。あなたが支払うと、Robさんは886.50を受け取ります（1.5%はコミュニティに入ります）。</strong> 全部の場合は、<strong>20個全部で5,500豆</strong>、そして<strong>5,500豆が今、預かりになります。あなたが支払うと、Robさんは5,417.50を受け取ります（1.5%はコミュニティに入ります）。</strong></p>
+        <p><strong>確定</strong>をタップします。表示された豆がちょうどその額だけ預かりになり、同じ手順でその品物は数から外れるので、ほかの人は引き受けられません。売り手の承諾を待つことはなく、先に依頼してあとで合意する方法もありません。ほかの提供と同じく、同じ投稿で同時に持てる取引は1つだけです。</p>
+        <p>見ている間に何かが変わった場合は、欄にそう表示され、投稿の今の状態が表示されます。あなたが見ていない額で預かりになることは決してありません。次のように表示されることがあります：</p>
+        <ul>
+            <li><strong>今は残り2つだけです。2つ以下で選んでください。</strong></li>
+            <li><strong>すべて引き受けられました。</strong></li>
+            <li><strong>ちょうど1つ引き受けられたため、全部まとめての価格は使えなくなりました。残りは1つずつ引き受けられます。</strong></li>
+            <li><strong>ご覧の間に価格が変わりました。確認して、もう一度お試しください。</strong></li>
+            <li><strong>1以上の整数を選んでください。</strong></li>
+        </ul>
+        <h2>取引：両方の側から</h2>
+        <p>買い手の投稿には<strong>✅ 11月11日に3個を引き受けました · 900豆を預かり中</strong>（全部の場合は<strong>✅ 11月11日に20個全部を引き受けました · 5,500豆を預かり中</strong>）と表示されます。売り手には<strong>Danaさんが「ソーラーパネル」を3個引き受けました。900豆が預かりになっています。</strong>と伝えられます。</p>
+        <p>売り手の投稿には<strong>残り17 · 3個を買い手のために確保中</strong>と表示され、<strong>進行中の取引</strong>の下に各取引が1行ずつ並びます：<strong>Danaさん · 3個分の900豆を預かり中 · 11月11日から</strong>、または<strong>Danaさん · 20個全部の5,500豆を預かり中 · 11月11日から</strong>。<strong>あなたの取引</strong>とチャットでは、取引のタイトルは<strong>3 × ソーラーパネル</strong>、または<strong>20個全部 × ソーラーパネル</strong>です。</p>
+        <p>その後は「取引のステップ」と同じです。仕事をするか品物を渡し、終わったら買い手が<strong>豆を支払う</strong>をタップします。複数の品物の取引では、預かられた額が支払われます：受け取った数を入力する欄はありません。実際に渡した数が少なかったら、どちらかが取引をキャンセルし、買い手が正しい数でもう一度引き受けます。1.5%のマーケット手数料は取引全体から1回だけ差し引かれ、コミュニティのコモンズに入ります。</p>
+        <h2>数の動き方</h2>
+        <p>数はお金ではなく、残高を変えることも決してありません。取引に合わせて動きます：</p>
+        <ul>
+            <li><strong>買い手の豆が預かりになる:</strong> 引き受けた分だけ数が減ります。</li>
+            <li><strong>どちらかが取引をキャンセルする:</strong> その品物が戻ります。一時停止していた投稿は一時停止のままです。</li>
+            <li><strong>取引の豆が支払われる:</strong> 品物は売れたことになり、数からは外れたままです。</li>
+            <li><strong>問題が起きた取引を管理者が解決する</strong>（「取引で問題が起きたとき」を参照）：返金なら品物は数に戻り、支払いや分割なら売れたものとして数えます。</li>
+        </ul>
+        <h2>変更する</h2>
+        <p>自分の投稿を開いて<strong>投稿を編集</strong>をタップします。同じ欄が表示され、数の欄は<strong>残りはいくつありますか？</strong>になります。買い手が確保している分があるときは、そう示す1行があります：<strong>3つは今、買い手のために確保中です。ここには数えません。</strong> それらを除いた、残りの数を入力してください。</p>
+        <ul>
+            <li>取引の進行中でも、数と全部まとめての価格は変更できます。それはあなたの在庫で、各取引は作られたときの数字のままです。</li>
+            <li>ほかの提供と同じく、取引の進行中は1つあたりの価格を変更できません。先に取引を辞退するかキャンセルしてください。</li>
+            <li>全部まとめての価格は1つの数、つまり一緒に保存したときの数のためのものです。その後に買い手がいくつか引き受けて合わなくなった場合、その欄は空で開き、次のような1行が表示されます：<strong>全部まとめての価格は20つ分でした。今は残り17つなので、表示されていません。残りの17つの価格を設定するか、空欄のままにしてください。</strong> 空欄のままにすると、それらの取引がキャンセルされたときに自動で戻ります。今設定する価格は、一緒に保存する数のためのものです。</li>
+            <li>編集中に買い手がいくつか引き受けると、保存は止まり、<strong>編集中に他の人が引き受けました。今は残り17つです。数を確認して、もう一度保存してください。</strong>と表示されます。その保存の内容は何も残りません。</li>
+            <li>数を0にすることはできません：<strong>販売をやめるには、投稿を一時停止するか削除してください。</strong> ほかの提供と同じく<strong>提案を一時停止</strong>を使えます。</li>
+            <li>取引の豆が預かられている間は、その投稿を削除できません。アプリにそう表示されます。先に取引を完了するかキャンセルしてください。</li>
+        </ul>
+        <h2>グローバルコミュニティでは</h2>
+        <p>グローバルコミュニティにある、単位が1つの投稿のコピーには、<strong>Byronで1つ300豆</strong>のように1つあたりの価格だけが表示されます。数や全部まとめての価格は、元のコミュニティでは刻々と変わるため表示されません。ほかのコピーと同じく、そこでは誰も引き受けられません。買うには、あなたのコミュニティへの参加を申請します。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>提供や求めの投稿</strong><span>ほかの人のためにゆずるもの・できること、または探しているものを投稿します。</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>取引のステップ</strong><span>問い合わせから支払いまで、提供と求めの双方について、そしてレビューの記入方法を説明します。</span></a></li>
+            <li><a href="my-deals.html"><strong>あなたの取引</strong><span>参加中のすべての取引、公開中の投稿、過去の取引を一か所で管理します。</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>取引で問題が起きたとき</strong><span>取引のキャンセルや、合意が得られない場合の対応について説明します。</span></a></li>
+            <li><a href="browsing-the-market.html"><strong>マーケットの閲覧</strong><span>検索、フィルター、距離を利用して提供と求めを探します。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

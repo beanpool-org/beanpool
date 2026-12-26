@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/pt by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Acordos recorrentes — BeanPool members' guide</title>
+    <meta name="description" content="Pagar por algo por semana ou por mês. Cada semana ou mês é pago quando começa, nada fica retido e qualquer um de vocês pode parar.">
+    <link rel="canonical" href="https://beanpool.org/guide/pt/standing-deals">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Acordos recorrentes — BeanPool members' guide">
+    <meta property="og:description" content="Pagar por algo por semana ou por mês. Cada semana ou mês é pago quando começa, nada fica retido e qualquer um de vocês pode parar.">
+    <meta property="og:url" content="https://beanpool.org/guide/pt/standing-deals">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="pt_BR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Mercado</a></p>
+        <h1>Acordos recorrentes</h1>
+        <p class="lede">Pagar por algo por semana ou por mês. Cada semana ou mês é pago quando começa, nada fica retido e qualquer um de vocês pode parar.</p>
+        <h2>O que é um acordo recorrente</h2>
+        <p>Um acordo recorrente é um único combinado que paga de novo toda semana ou todo mês: guardar um carro, uma carona semanal, uma limpeza regular. Vocês combinam uma vez. Depois disso, o mesmo valor vai da pessoa que paga para a pessoa que fornece no início de cada semana ou mês, até que um de vocês o encerre ou acabe o número de semanas ou meses que vocês escolheram.</p>
+        <p>Ele começa quando você aceita uma publicação com preço <strong>por semana</strong> ou <strong>por mês</strong>. O cartão mostra <strong>/sem</strong> ou <strong>/mês</strong>. Qualquer outra publicação gera o acordo único de &quot;Um acordo passo a passo&quot;: um preço por hora ou por dia, um total fixo, uma publicação gratuita e algo que você empresta.</p>
+        <p>Esta página usa dois nomes. <strong>Quem paga</strong> é a pessoa que paga: quem aceita uma Oferta, ou quem publicou um Pedido. <strong>Quem fornece</strong> é a pessoa que recebe o pagamento.</p>
+        <h2>Nada fica retido</h2>
+        <p>Um acordo único retém em custódia os feijões de quem paga até o trabalho estar feito. Um acordo recorrente não retém nada. Cada semana ou mês é <strong>pago quando começa</strong>, como um aluguel pago adiantado, então quem fornece tem os feijões antes do trabalho.</p>
+        <ul>
+            <li>Não há <strong>Liberar feijões</strong>, nem <strong>Cancelar retenção em custódia</strong>, nem <strong>Segurar</strong> em um acordo recorrente. Não há nada retido para liberar, então ninguém precisa tocar em nada a cada mês.</li>
+            <li>A taxa de mercado de 1,5% sai do que quem fornece recebe, como em qualquer acordo, e vai para os Bens comuns da sua comunidade.</li>
+            <li>Um pagamento é definitivo. Se você pagar por um mês e não receber nada, o máximo que você perde é esse mês, porque pode encerrar o resto com um toque. O app não pode desfazer um mês pago e, sem nada retido, não há nada para um administrador resolver. Veja &quot;Se um acordo der errado&quot;.</li>
+        </ul>
+        <h2>Aceitar uma Oferta</h2>
+        <ul>
+            <li>Abra a Oferta e toque em <strong>Aceitar Oferta</strong>. Uma tela, <strong>Aceitar este acordo?</strong>, abre no lugar das horas. Ela diz o título, o valor e de quem é, como <strong>Guarda de veículo · 50 feijões por mês · de Rob</strong>.</li>
+            <li>Em <strong>Por quanto tempo?</strong>, escolha <strong>Até um de nós encerrar</strong>, ou <strong>Por 6 meses</strong> (ou semanas). O <strong>−</strong> e o <strong>+</strong> mudam o número, de 1 a 52.</li>
+            <li>Em <strong>Início:</strong>, escolha <strong>Hoje</strong>, ou <strong>Até 30 dias de antecedência</strong> e use o <strong>−</strong> e o <strong>+</strong> para escolher o dia.</li>
+            <li>Leia as linhas abaixo disso. Elas dizem o que acontece agora, como <strong>50 feijões vão para Rob agora pelo primeiro mês (9 nov – 9 dez), depois 50 no início de cada mês, até que um de vocês encerre.</strong> Se você escolheu um início mais tarde, o primeiro período ainda é pago quando você toca em Concordar, e ele cobre o período que começa no seu dia de início.</li>
+            <li>As últimas linhas falam de quando faltar saldo: <strong>Se faltar saldo quando um mês vencer, você será avisado alguns dias antes.</strong> e <strong>Apertado neste mês? Você pode pedir a Rob para reduzir.</strong> (Em um acordo semanal: <strong>no dia anterior</strong> e <strong>Apertado nesta semana?</strong>) Veja &quot;Uma semana apertada: pagar menos por um período&quot;, abaixo.</li>
+            <li>Toque em <strong>Concordar e pagar 50 feijões</strong>. Ou toque em <strong>Cancelar</strong> e nada acontece.</li>
+        </ul>
+        <p>Seu celular (ou seu navegador) assina um único combinado com a sua chave quando você toca em Concordar. Ele indica o valor, a semana ou o mês, quantos, quem recebe e o dia de início. O servidor da sua comunidade só pode pagar exatamente isso: nunca mais, nunca com mais frequência, nunca além do número combinado, nunca para outra pessoa.</p>
+        <p>Se você não tiver margem para pagar o primeiro período, <strong>Concordar</strong> fica esmaecido e a tela diz por quê, como <strong>Você precisa de 50 feijões de margem; você tem 30</strong>. Sua margem é o seu saldo mais a linha de crédito que você pode usar. Veja &quot;Sua linha de crédito&quot;.</p>
+        <h2>Ajudar com um Pedido</h2>
+        <ul>
+            <li>Em um Pedido com preço por semana ou por mês, toque em <strong>Eu posso fazer isso</strong>, como em qualquer Pedido. Ninguém pergunta quantas semanas ou meses. Você se oferece para ajudar, e a pessoa que publicou o Pedido escolhe por quanto tempo ele dura.</li>
+            <li>A pessoa que publicou o Pedido vê sua solicitação e toca em <strong>Aprovar e comprometer</strong> (no aplicativo web, <strong>Aprovar e reter em custódia</strong>, embora nada fique retido em um acordo recorrente). A mesma tela <strong>Aceitar este acordo?</strong> abre do lado dela, e ela toca em <strong>Concordar e pagar</strong>.</li>
+            <li>A pessoa que publicou o Pedido é quem paga. Ela paga a você o primeiro período na hora, e cada um dos seguintes no início dele.</li>
+        </ul>
+        <h2>O que cada um de vocês vê</h2>
+        <p>A publicação mostra o acordo, então você nunca precisa procurá-lo, tanto no aplicativo de celular quanto no aplicativo web. Seus acordos o marca como <strong>🔁 RECORRENTE</strong> e mostra a mesma linha da publicação.</p>
+        <ul>
+            <li><strong>Quem paga vê:</strong> <strong>🔁 Acordo recorrente desde 9 nov · 50 feijões por mês</strong>, depois <strong>Os 50 deste mês foram para Rob em 9 nov · os próximos 50 vão em 9 dez</strong>. Se você escolheu um número, também diz <strong>Mês 3 de 6</strong>.</li>
+            <li><strong>Quem fornece vê:</strong> <strong>Acordo recorrente de Marty · 50 feijões por mês · pago este mês em 9 nov · próximo em 9 dez</strong>.</li>
+            <li>Os dois lados têm <strong>Parar…</strong> e <strong>Mensagem</strong>. Abaixo da linha, na publicação, há mais um link discreto para reduzir um período: <strong>Pedir para pagar menos no próximo mês…</strong> para quem paga, <strong>Reduzir o próximo mês…</strong> para quem fornece. Veja &quot;Uma semana apertada: pagar menos por um período&quot;, abaixo. Não há Liberar, nem Cancelar, nem Segurar.</li>
+        </ul>
+        <p>Um acordo recorrente que está correndo bem nunca aumenta o número vermelho em <strong>Seus acordos</strong> nem a contagem no sino: ele não está esperando por ninguém.</p>
+        <p>Cada vez que um período é pago:</p>
+        <ul>
+            <li><strong>Quem paga</strong> recebe uma linha no Registro, como <strong>Acordo recorrente · Guarda de veículo · mês 3</strong>, e uma linha na conversa do acordo. Não há alerta: é a sua própria ordem de pagamento recorrente.</li>
+            <li><strong>Quem fornece</strong> recebe um alerta, como em qualquer pagamento, e a mesma linha no Registro e na conversa: <strong>50 feijões por Guarda de veículo entraram de Marty · mês 3</strong>.</li>
+        </ul>
+        <h2>Datas</h2>
+        <p>As semanas têm exatamente 7 dias. Um mês mantém o dia em que você começou, mais ou menos no mesmo horário, e um mês sem esse dia usa o último dia dele. Um acordo que começa em 31 de janeiro é pago de novo em 28 de fevereiro (29 em ano bissexto), depois em 31 de março, depois em 30 de abril. Ele nunca escorrega: cada data é calculada a partir do início, não a partir da anterior.</p>
+        <h2>Encerrar</h2>
+        <p>Qualquer um de vocês pode encerrar um acordo recorrente a qualquer momento. Toque em <strong>Parar…</strong> e o app pergunta antes.</p>
+        <ul>
+            <li><strong>Quem paga</strong> vê <strong>Parar após este mês?</strong> e <strong>Você já pagou por este mês; Rob fica com o valor; nada mais será pago.</strong></li>
+            <li><strong>Quem fornece</strong> vê <strong>Parar após este mês?</strong> e <strong>Nada mais será pago a você depois de 9 dez.</strong></li>
+            <li>Toque em <strong>Interromper</strong> para seguir em frente, ou em <strong>Manter</strong> para deixar o acordo continuar. No aplicativo web, os botões são <strong>OK</strong> e <strong>Cancelar</strong>. (Em um acordo semanal, diz <strong>semana</strong>.)</li>
+        </ul>
+        <p>O período pago continua pago, e o acordo termina quando esse período termina. O cartão diz <strong>Termina em 9 dez · este mês está pago</strong>, e a outra pessoa recebe um aviso. Uma publicação que não é Recorrente volta ao Mercado quando o acordo termina. Pausar uma publicação não encerra os acordos recorrentes dela.</p>
+        <h2>Quando o próximo período não pode ser pago</h2>
+        <p>Um período vence quando começa. Se quem paga não tiver margem para pagá-lo, o acordo fica <strong>pendente</strong>, e ninguém fica sem saber o que acontece.</p>
+        <p><strong>O aviso.</strong> Alguns dias antes (3 para um mês, 1 para uma semana), se a margem de quem paga não for cobrir o valor, quem paga recebe um alerta que diz isso: <strong>Guarda de veículo: 50 feijões vão para Rob em 9 dez e faltam 30 para você. Ganhe ou receba feijões até lá, ou encerre o acordo recorrente.</strong> Quem fornece não recebe nenhum aviso nesse momento. Só quem paga fica sabendo, em qualquer momento, do próprio saldo ou de quanto falta.</p>
+        <p><strong>A carência.</strong> Se o período vencer e não for pago, o acordo ganha uma carência de <strong>meio período</strong>: cerca de 15 dias em um acordo mensal, 3½ dias em um semanal. O app indica o último dia. Durante a carência:</p>
+        <ul>
+            <li>O servidor tenta de novo a cada hora.</li>
+            <li><strong>No momento em que chegam feijões para quem paga</strong>, de qualquer forma (um pagamento por algo, um presente, um reembolso), o período inteiro é pago a quem fornece de uma vez. Ele nunca é pago em partes, e as datas continuam as mesmas.</li>
+            <li>Se a margem de quem paga aumentar sem chegarem feijões, como com uma linha de crédito maior, a próxima tentativa de hora em hora paga o período, então pode levar até uma hora.</li>
+            <li><strong>Qualquer um de vocês pode encerrar agora</strong> (veja abaixo).</li>
+            <li>Se nada chegar e ninguém encerrar, o acordo termina quando a carência termina.</li>
+        </ul>
+        <p><strong>Exemplo, um mês.</strong> Marty paga a Rob 50 feijões por mês pela Guarda de veículo. O segundo mês vence em 9 dez, e faltam 30 feijões para Marty.</p>
+        <ul>
+            <li>6 dez: Marty recebe o aviso de que vão faltar 30. Rob não recebe nada.</li>
+            <li>9 dez: os 50 não podem ser pagos. As duas pessoas recebem um aviso. O cartão de Marty diz <strong>⚠️ Não foi possível pagar os 50 feijões deste mês · 50 necessários até 24 dez ou o acordo termina</strong>. O de Rob diz <strong>Este mês ainda não foi pago · continuaremos tentando até 24 dez</strong>, e Rob pode encerrar agora.</li>
+            <li>Por volta de 16 dez, na metade: as duas pessoas recebem um lembrete, como <strong>Guarda de veículo: 50 feijões com 7 dias de atraso. Ganhe ou receba feijões até 24 dez, ou o acordo termina.</strong></li>
+            <li>17 dez: alguém paga a Marty o suficiente por um trabalho para cobrir o valor. Os 50 vão para Rob na hora, e as duas pessoas recebem um aviso: <strong>Guarda de veículo: os 50 feijões deste mês foram para Rob.</strong> Os próximos 50 continuam vencendo em 9 jan.</li>
+            <li>Se nada tivesse chegado: em 23 dez, as duas pessoas recebem o aviso de que o acordo termina amanhã, a menos que os 50 cheguem a Rob. Em 24 dez, ele termina. Marty recebe <strong>Guarda de veículo terminou: os feijões deste mês não puderam ser pagos. Nada mais será cobrado. Converse com Rob sobre isso.</strong> Rob recebe <strong>Guarda de veículo de Marty terminou: os feijões deste mês não puderam ser pagos. Nada é devido pelo app pelos dias desde 9 dez.</strong></li>
+        </ul>
+        <p><strong>Exemplo, uma semana.</strong> Ana paga a Sam 20 feijões por semana por uma carona semanal, com vencimento toda segunda-feira. A carência é de 3½ dias, então uma semana que não é paga na segunda-feira tem até mais ou menos quinta-feira. Um acordo semanal não tem lembrete na metade, porque ele chegaria só 18 horas antes daquele que diz que o acordo termina amanhã. O resto é igual: o aviso no dia anterior, o aviso às duas pessoas na segunda-feira, o pagamento no momento em que chegam feijões e o aviso às duas pessoas na quarta-feira de que o acordo termina a menos que os 20 cheguem.</p>
+        <h2>Enquanto estiver pendente: Parar já</h2>
+        <p>Em um acordo pendente, o botão nos dois cartões vira <strong>Parar já</strong>, tanto para quem paga quanto para quem fornece.</p>
+        <ul>
+            <li><strong>Quem paga</strong> vê <strong>Parar já?</strong> e <strong>Termina agora. Os 50 feijões deste mês não estão pagos e não serão; nada é devido pelo app pelos dias desde 9 dez. Converse com Rob sobre isso.</strong></li>
+            <li><strong>Quem fornece</strong> vê <strong>Parar já?</strong> e <strong>Termina agora. Os 50 feijões deste mês não virão; nada é devido pelo app pelos dias desde 9 dez.</strong></li>
+            <li><strong>Interromper</strong> encerra o acordo na hora. Nada é pago por aquele período, nem agora nem depois, e o Registro não mostra nada por ele. A outra pessoa recebe um aviso com palavras como <strong>Marty encerrou Guarda de veículo. Os 50 feijões deste mês não foram pagos; nada é devido pelo app pelos dias desde 9 dez.</strong></li>
+            <li><strong>Manter</strong> deixa o acordo continuar.</li>
+            <li>No aplicativo web, os botões são <strong>OK</strong> e <strong>Cancelar</strong>.</li>
+        </ul>
+        <p><strong>&quot;Nada é devido pelo app&quot;</strong> significa que o BeanPool não guarda nenhuma conta dos dias não pagos. Se Rob guardou o carro por duas semanas daquele mês e vocês dois acham que algo é devido, resolvam isso entre vocês. O app não vai contar isso, e nada nele pode cobrar esse valor.</p>
+        <h2>Onde você vê</h2>
+        <p>Um acordo pendente é um passo de quem paga, então, enquanto estiver pendente:</p>
+        <ul>
+            <li>Em <strong>Precisa de você</strong>, no topo do sino (<strong>Notificações</strong>), e no cartão <strong>Precisa de você</strong> do Início, quem paga tem uma linha: <strong>Guarda de veículo: 50 feijões com 3 dias de atraso · até 24 dez</strong>. Ela fica em âmbar e entra na contagem. No dia do vencimento, diz <strong>vencem hoje</strong>.</li>
+            <li>Quem fornece também tem uma: <strong>50 feijões de Marty por Guarda de veículo: 3 dias de atraso · tentaremos até 24 dez · você pode encerrar agora</strong>. Ela aparece na lista, mas não entra na contagem, porque não é um passo dessa pessoa.</li>
+            <li>A linha reescreve os próprios dias a cada dia. <strong>✕</strong> e <strong>Limpar tudo</strong> não a removem. Ela sai sozinha quando o período é pago, ou quando o acordo é encerrado ou termina. Toque nela para abrir o acordo.</li>
+            <li>Cada alerta acima também fica guardado como um aviso no sino, em <strong>Precisa de você</strong>. Você pode limpar esses avisos, e eles saem sozinhos depois de 7 dias. Na sua tela de bloqueio, um alerta diz só <strong>Há novidades em uma das suas trocas.</strong> As palavras ficam no sino. Veja &quot;Notificações&quot;.</li>
+        </ul>
+        <h2>Uma semana apertada: pagar menos por um período</h2>
+        <p>Uma semana ou um mês de um acordo recorrente pode custar menos do que o preço, a partir de 0 feijões. Quem fornece pode reduzir por conta própria. Quem paga pode pedir, e quem fornece aceita ou recusa. É sempre um período por vez: o próximo a vencer ou, enquanto o acordo estiver pendente, o que não pôde ser pago. Nunca um período já pago, e não em um acordo que está terminando ou que chegou ao último período. O período seguinte volta a custar o preço cheio automaticamente.</p>
+        <p>Um período reduzido <strong>conta como pago integralmente</strong> no app. As datas não mudam, o acordo continua e nada mais é devido pelo app por ele. Qualquer outra coisa que vocês dois combinarem para aquele período fica entre vocês: o BeanPool não guarda registro disso.</p>
+        <p><strong>Quem fornece reduz.</strong></p>
+        <ul>
+            <li>Na publicação, toque em <strong>Reduzir o próximo mês…</strong> (<strong>Reduzir este mês…</strong> enquanto o acordo estiver pendente; em um acordo semanal, <strong>semana</strong>).</li>
+            <li>Um painel, <strong>Reduzir o próximo mês?</strong>, oferece metade do que custa agora, como <strong>25 feijões (metade)</strong>, depois <strong>0 feijões</strong> e <strong>Outro valor</strong>. Ele diz <strong>Marty paga isto em vez de 50 feijões pelo mês a partir de 9 dez, e esse mês conta como pago integralmente aqui. Você pode reduzir de novo, mas não aumentar de volta. O mês seguinte volta a ser 50 feijões.</strong></li>
+            <li>Toque em <strong>Baixar para 25 feijões</strong>, ou em <strong>Cancelar</strong>. Vale na hora.</li>
+            <li>Quem paga recebe um alerta, um aviso no sino e uma linha na conversa do acordo: <strong>Rob reduziu o mês a partir de 9 dez de Guarda de veículo para 25 feijões. Conta como pago integralmente aqui.</strong></li>
+        </ul>
+        <p><strong>Quem paga pede.</strong></p>
+        <ul>
+            <li>Na publicação, toque em <strong>Pedir para pagar menos no próximo mês…</strong> (<strong>…este mês…</strong> enquanto o acordo estiver pendente).</li>
+            <li>Um painel, <strong>Pedir para pagar menos?</strong>, diz <strong>Guarda de veículo · o mês a partir de 9 dez · 50 feijões</strong>, com as mesmas opções. Ele diz <strong>Rob precisa aceitar. Até lá nada muda: os 50 feijões inteiros vão em 9 dez se você tiver.</strong> (Enquanto o acordo estiver pendente: <strong>…continuamos tentando os 50 feijões inteiros até 24 dez.</strong>) E: <strong>Se Rob aceitar, esse mês conta como pago integralmente aqui. Qualquer outro combinado fica entre vocês dois; o BeanPool não guarda registro disso.</strong></li>
+            <li>Toque em <strong>Pedir a Rob</strong>, ou em <strong>Cancelar</strong>. Seu cartão então diz <strong>Você pediu para pagar 25 feijões pelo mês a partir de 9 dez · aguardando Rob</strong>, com <strong>Retirar</strong>.</li>
+            <li>Só um pedido pode ficar esperando por vez, e você pode pedir sobre um mesmo período no máximo 3 vezes. Depois do terceiro, o link some até o próximo período.</li>
+        </ul>
+        <p><strong>Quem fornece responde.</strong> Quem fornece recebe um alerta e uma linha em <strong>Precisa de você</strong>, em âmbar e contada, porque é um passo dessa pessoa: <strong>Marty pede para pagar 25 feijões, em vez de 50, pelo mês a partir de 9 dez de Guarda de veículo.</strong> O cartão dessa pessoa diz <strong>⚠️ Marty pede para pagar 25 feijões pelo mês a partir de 9 dez</strong>, com <strong>Responder</strong>. O painel diz <strong>25 feijões em vez de 50</strong> e <strong>Se você aceitar, esse mês conta como pago integralmente aqui: nada mais é devido pelo app por ele. O mês seguinte volta a ser 50 feijões.</strong></p>
+        <ul>
+            <li><strong>Sim, 25 feijões</strong>: quem paga recebe um alerta, um aviso e uma linha na conversa: <strong>Rob aceitou: o mês a partir de 9 dez de Guarda de veículo fica em 25 feijões, em vez de 50. Conta como pago integralmente aqui.</strong></li>
+            <li><strong>Não, manter 50</strong>: quem paga recebe um alerta e um aviso, <strong>Rob recusou: o mês a partir de 9 dez de Guarda de veículo continua em 50 feijões.</strong> Nada vai para a conversa.</li>
+            <li>Enquanto um pedido espera, quem fornece responde a ele em vez de reduzir por conta própria. Depois da resposta, pode reduzir o período de novo.</li>
+            <li>Não dizer nada não é um sim. Quando o período vence, o preço cheio é tentado como sempre. Se for pago, o pedido se encerra. Se não puder ser pago, o pedido fica aberto durante a carência, e quem fornece ainda pode aceitar. Um pedido que se encerra sem resposta deixa para quem paga um aviso no sino, sem alerta: <strong>Seu pedido para pagar menos pelo mês a partir de 9 dez não foi respondido a tempo.</strong> Encerrar o acordo fecha um pedido aberto sem dizer nada.</li>
+        </ul>
+        <p><strong>O que um período reduzido faz.</strong></p>
+        <ul>
+            <li>Ele é pago no início como qualquer outro, no valor menor, e o aviso alguns dias antes também usa o valor menor. A taxa de 1,5% sai desse valor. A linha do Registro diz <strong>Acordo recorrente · Guarda de veículo · mês 2 · 25 de 50 feijões por combinado</strong>, assim como a linha do acordo em <strong>Histórico</strong>, em Seus acordos.</li>
+            <li>Em 0, nada se move: nenhuma linha no Registro e nenhuma taxa. <strong>Histórico</strong> diz <strong>Acordo recorrente · Guarda de veículo · mês 2 · 0 de 50 feijões por combinado</strong>.</li>
+            <li>Os cartões mostram isso. Antes do vencimento, quem paga lê <strong>…· o próximo mês é 25 feijões por combinado, em 9 dez</strong>. Depois de pago: <strong>Os 25 deste mês foram para Rob em 9 dez (por combinado, não 50) · os próximos 50 vão em 9 jan</strong>, e quem fornece lê <strong>Acordo recorrente de Marty · 50 feijões por mês · pago este mês em 9 dez: 25 por combinado · próximos 50 em 9 jan</strong>. Em 0: <strong>Este mês é 0 feijões por combinado · os próximos 50 vão em 9 jan</strong>.</li>
+            <li><strong>Na carência</strong>, uma redução ou um sim paga o valor menor na hora se a margem de quem paga cobrir, e em 0 o período simplesmente fica pago. Se a margem não cobrir, o acordo continua pendente no valor menor, com o mesmo último dia. A partir daí, os lembretes, as linhas de <strong>Precisa de você</strong> e o que precisa chegar usam o valor menor. Feijões que chegam para quem paga enquanto um pedido ainda espera resposta pagam o preço cheio na hora, como sempre.</li>
+            <li>Um período reduzido pode ser reduzido de novo, nunca aumentado de volta.</li>
+            <li>Enquanto um pedido espera, a linha dele também aparece no cartão do acordo em <strong>Seus acordos</strong>. Toque no cartão para abrir a publicação, onde ficam <strong>Responder</strong> e <strong>Retirar</strong>.</li>
+        </ul>
+        <p>Reduzir move menos feijões; nunca cria nenhum. Nada aqui compra ou vende feijões.</p>
+        <h2>Outras formas de terminar</h2>
+        <ul>
+            <li><strong>O número de períodos acaba.</strong> Você recebe um aviso quando o último período é pago, e o acordo termina no dia em que esse período termina: <strong>Guarda de veículo: o último mês deste acordo recorrente está pago. Termina em 9 jun.</strong></li>
+            <li><strong>Quem publicou tira a publicação do ar.</strong> O período já pago continua pago e o acordo termina quando esse período termina. Em um acordo pendente, ele termina na hora. A outra pessoa recebe um aviso.</li>
+            <li><strong>Um administrador remove a publicação.</strong> O acordo termina agora, e as duas pessoas recebem um aviso. Os períodos já pagos continuam pagos.</li>
+            <li><strong>Um de vocês exclui a própria conta, ou a comunidade remove um de vocês.</strong> O acordo termina na hora.</li>
+            <li><strong>O servidor ficou fora do ar.</strong> Se ficar desligado por pouco tempo, o período é pago quando ele voltar, com as datas inalteradas. Se uma semana ou um mês inteiro passar sem ninguém para pagá-lo, nada é pago por ele e o acordo termina. As duas pessoas recebem: <strong>O servidor desta comunidade ficou fora do ar por mais de um período inteiro, então o acordo recorrente de Guarda de veículo terminou e nada foi pago por ele. Conversem entre si e retomem se ambos quiserem.</strong></li>
+            <li><strong>Ele não pode continuar.</strong> Se algo deixar de permitir o acordo, ele termina e as duas pessoas recebem: <strong>O acordo recorrente de Guarda de veículo não pode continuar, por isso terminou. Nada mais será pago.</strong></li>
+        </ul>
+        <h2>Preço por semana ou por mês</h2>
+        <p>Antes de publicar um preço semanal ou mensal, calcule o que quem paga consegue de fato ganhar em feijões. Uma referência aproximada é 40 feijões por hora do tempo de alguém.</p>
+        <ul>
+            <li><strong>200 feijões por semana são cerca de 5 horas de trabalho</strong> que quem paga precisa vender a outros membros, toda semana, enquanto o acordo durar: 10.400 feijões por ano. Para ficar com 200 depois da taxa de 1,5% sobre as próprias vendas, é preciso vender cerca de 203.</li>
+            <li><strong>Uma linha de crédito cobre algumas semanas, uma vez.</strong> Ela não é uma renda: feijões gastos dela se vão até serem ganhos de volta. Só a parte aberta conta, e <strong>Concordar</strong> fica esmaecido enquanto ela não puder pagar a primeira semana ou o primeiro mês. O crédito que alguém deu a quem paga se abre com a primeira Oferta dessa pessoa. O que a pessoa ganhou se abre com as Ofertas ativas dela: uma Oferta ativa abre os primeiros 200, o que dá uma semana a 200. O piso conhecido de um membro confirmado, 1.000 feijões a menos que sua comunidade tenha escolhido outro valor, equivale a cinco semanas. A linha mais funda, 2.000 feijões a menos que sua comunidade tenha escolhido mais, equivale a dez semanas. Veja &quot;Sua linha de crédito&quot;.</li>
+            <li><strong>Pagar uma só pessoa gera pouco crédito.</strong> As trocas com cada pessoa contam para a confiança só até 500 feijões. Veja &quot;Limite de 500 feijões&quot;.</li>
+            <li><strong>Quem fornece também precisa gastar.</strong> A 200 por semana, quem fornece recebe 197 (3 vão para os Bens comuns), mais de 10.000 feijões por ano para gastar na comunidade. Feijões guardados acima de 200 pagam a taxa de circulação mensal sobre a parte acima. Veja &quot;Taxa de circulação&quot;.</li>
+        </ul>
+        <p>Então coloque na publicação os feijões que você pode gastar e que quem paga consegue de fato ganhar, digamos 50 ou 100 por semana, e resolva o resto entre vocês fora do BeanPool. Diga isso na descrição, com suas próprias palavras. Reduza um período só para uma semana ruim de vez em quando, não toda semana: isso conserta uma semana, e só o preço na publicação faz o acordo funcionar semana após semana.</p>
+        <p>O BeanPool só transporta feijões. Nada aqui compra feijões, vende feijões ou transforma dinheiro em feijões.</p>
+        <h2>É bom saber</h2>
+        <ul>
+            <li><strong>Modo férias.</strong> Quem paga não pode ativar o Modo férias enquanto um acordo recorrente seu estiver em andamento. O app diz <strong>Primeiro encerre seu acordo recorrente de Guarda de veículo.</strong> Quem fornece pode viajar enquanto os seus estiverem em andamento.</li>
+            <li><strong>Empreendimentos.</strong> Um acordo recorrente não pode pagar um custódio do empreendimento que o paga. Pague cada trabalho como um acordo.</li>
+            <li><strong>Avaliações.</strong> Um acordo recorrente pede uma avaliação, no primeiro período, não uma por mês.</li>
+        </ul>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="a-deal-step-by-step.html"><strong>Um acordo passo a passo</strong><span>Do contato inicial ao pagamento, para uma Oferta e um Pedido, e avaliação.</span></a></li>
+            <li><a href="my-deals.html"><strong>Seus acordos</strong><span>Um só lugar para cada troca em andamento, cada anúncio ativo e suas trocas passadas.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Se um acordo der errado</strong><span>Cancelar um acordo e o que acontece quando vocês não chegam a um consenso.</span></a></li>
+            <li><a href="posting.html"><strong>Publicar Oferta ou Pedido</strong><span>Publique algo que você vai dar ou fazer pelos outros, ou algo que está procurando.</span></a></li>
+            <li><a href="credit-line.html"><strong>Sua linha de crédito</strong><span>Até quanto você pode ficar abaixo de zero e como esse valor aumenta.</span></a></li>
+            <li><a href="holiday-mode.html"><strong>Ausentar-se</strong><span>O Modo férias oculta suas Ofertas e pausa novos pedidos enquanto você estiver fora.</span></a></li>
+            <li><a href="notifications.html"><strong>Notificações</strong><span>Escolha quais alertas chegam ao seu celular ou ao seu navegador e quando os eventos enviam lembretes.</span></a></li>
+            <li><a href="bills.html"><strong>Cobranças</strong><span>Pedir a alguém que pague feijões a você por alguma coisa. Uma cobrança nunca se paga sozinha: a outra pessoa decide se paga. Por enquanto, uma cobrança pode ir junto com um convite.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

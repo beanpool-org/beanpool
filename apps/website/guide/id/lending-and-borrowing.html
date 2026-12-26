@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/id by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meminjamkan dan meminjam — BeanPool members' guide</title>
+    <meta name="description" content="Gudang alat menyimpan barang milikmu yang mungkin kamu pinjamkan, dan siapa yang memegangnya. Pasang barang di Pasar, pinjamkan di luar BeanPool, dan lihat apa yang sedang dipinjam.">
+    <link rel="canonical" href="https://beanpool.org/guide/id/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Meminjamkan dan meminjam — BeanPool members' guide">
+    <meta property="og:description" content="Gudang alat menyimpan barang milikmu yang mungkin kamu pinjamkan, dan siapa yang memegangnya. Pasang barang di Pasar, pinjamkan di luar BeanPool, dan lihat apa yang sedang dipinjam.">
+    <meta property="og:url" content="https://beanpool.org/guide/id/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="id_ID">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Pasar</a></p>
+        <h1>Meminjamkan dan meminjam</h1>
+        <p class="lede">Gudang alat menyimpan barang milikmu yang mungkin kamu pinjamkan, dan siapa yang memegangnya. Pasang barang di Pasar, pinjamkan di luar BeanPool, dan lihat apa yang sedang dipinjam.</p>
+        <h2>Membuka Gudang alat</h2>
+        <p>Buka tab <strong>Sarana Bersama</strong>, ketuk <strong>Peralatan</strong>, lalu <strong>Gudang alat</strong>. Jika kamu menaruh Gudang alat di Beranda, kartunya juga membukanya.</p>
+        <p>Pertama kali, Gudang alat menanyakan bagaimana kamu memulai. <strong>Saya sudah melakukan ini</strong> langsung masuk. <strong>Saya baru mulai</strong> menampilkan beberapa contoh dan tautan ke halaman ini.</p>
+        <h2>Barang-barangmu</h2>
+        <p>Ketuk <strong>Tambah barang</strong>. Beri nama. Sisanya terserah kamu: foto, kategori, kondisinya, berapa nilainya jika hilang atau rusak, bagaimana kamu meminjamkannya, lama pinjaman terpanjang dalam hari, dan catatan yang hanya kamu lihat.</p>
+        <ul>
+            <li>Foto tetap di ponselmu (di web app, di browser ini). Foto hanya masuk ke Pasar bersama listing yang kamu posting.</li>
+            <li><strong>Jika hilang atau rusak</strong> ditulis dengan kata-kata dan mata uangmu sendiri, seperti &quot;$120&quot; atau &quot;ganti dengan yang setara&quot;. Ini diselesaikan antara kamu dan peminjam. BeanPool tidak pernah menahan atau menagihnya.</li>
+            <li><strong>Catatanmu sendiri</strong> untukmu: di mana barang itu disimpan, nomor seri.</li>
+        </ul>
+        <p>Daftar menampilkan barang terbarumu lebih dulu, masing-masing dengan keberadaannya: <strong>Di rakmu</strong>, <strong>Di tokomu</strong>, <strong>Sedang dipinjam</strong>, atau <strong>Dengan</strong> orang yang meminjamnya darimu. <strong>Semua</strong>, <strong>Di tokomu</strong>, <strong>Dipinjam</strong>, dan <strong>Di rakmu</strong> mempersempit daftar.</p>
+        <p>Gudang alat memiliki ruang untuk beberapa ratus barang. Gudang alat menghitung ruang yang dipakai barang-barang itu, bukan jumlahnya, jadi catatan dan ketentuan yang panjang memakai lebih banyak ruang. Di bawah <strong>Tambah barang</strong> tertulis kira-kira berapa banyak lagi yang muat, berdasarkan barang-barang yang kamu miliki. Saat penuh, Gudang alat memberitahukannya dan tidak menyimpan apa pun yang baru sampai kamu menghapus sesuatu atau memperpendek beberapa catatan. Menghapus barang mengembalikan semua ruang yang dipakainya. Server komunitas yang belum diperbarui hanya menyimpan setengahnya, dan selama salinan di servermu aktif, Gudang alat menghitung ruang berdasarkan batas itu. Jika kamu mengaktifkan salinan dengan isi lebih banyak daripada yang disimpan server itu, tidak ada yang berubah: Gudang alat menyebutkan kira-kira berapa barang yang perlu dihapus terlebih dahulu. Atau biarkan salinan nonaktif, dan barang-barangmu tetap di ponselmu (di web app, di browser ini) dengan seluruh ruangnya.</p>
+        <h2>Meminjamkannya lewat BeanPool</h2>
+        <p>Buka sebuah barang dan ketuk <strong>Daftarkan di tokomu</strong>. Di ponsel, pilih biaya terlebih dahulu: <strong>Gratis</strong>, <strong>Kacang per hari</strong>, <strong>Kacang per minggu</strong>, atau <strong>Jumlah kacang tetap</strong> (jika Kacang dimatikan, gratis), lalu ketuk <strong>Lanjut memasang</strong>. <strong>Masukkan ini ke tokomu</strong> dicentang di sana kecuali tokomu sedang tutup untuk sementara (lihat &quot;Tokomu&quot;). Formulir Penawaran terbuka dengan nama barang, foto, dan cara kamu meminjamkannya. Periksa lalu ketuk <strong>Pasang</strong>. Tidak ada yang diposting sebelum itu, dan jika komunitasmu meminta foto profil terlebih dahulu, formulir akan memberitahukannya.</p>
+        <p>Lalu buka barang itu lagi, ketuk <strong>Tautkan ke Penawaranmu</strong> dan pilih Penawaran yang kamu posting. Sekarang Gudang alat tahu barang itu ada di tokomu.</p>
+        <p>Jika panduan harga komunitasmu memiliki sesuatu yang serupa, barang itu menyebutkan saran panduan untuk sehari atau seminggu. Gratis juga tidak apa-apa.</p>
+        <p>Seseorang yang ingin meminjamnya meminta lewat Penawaran, seperti Penawaran lainnya, dan kalian menyepakatinya dalam kesepakatan (lihat &quot;Tahapan kesepakatan&quot;). Salinan Penawaran di pihak mereka bertuliskan <strong>Anda meminta meminjamnya · tidak ada yang ditahan sampai</strong> namamu <strong>setuju</strong>, dan kartunya di Pasar bertuliskan <strong>✋ DIMINTA</strong>. Selama dipinjam, barang itu bertuliskan <strong>Sedang dipinjam</strong>, Penawaranmu mencantumkan pinjaman itu di bawah <strong>Kesepakatan berjalan</strong>, dan siapa pun yang membukanya membaca <strong>Sedang diambil orang lain.</strong> Saat kesepakatan selesai, Penawarannya juga selesai, jadi barang itu bertuliskan <strong>Penawarannya sudah hilang dari Pasar</strong>. Ketuk <strong>Daftarkan lagi</strong> untuk memposting yang baru, atau <strong>Lupakan saja</strong> untuk menyimpannya di rakmu.</p>
+        <p><strong>Keluarkan dari tokomu</strong> menjeda Penawarannya. <strong>Kembalikan ke tokomu</strong> mengembalikan Penawaran yang sama ke Pasar.</p>
+        <p>Barang yang dikeluarkan dari tokomu bisa saja Penawarannya kembali ke Pasar tanpa lewat Gudang alat: kamu menaikkannya lagi di Pasar itu sendiri, atau kamu membuka kembali toko yang menahannya. Barang itu kemudian bertuliskan <strong>Penawarannya naik lagi di Pasar</strong>: ketuk <strong>Kembalikan ke tokomu</strong> dan Gudang alat juga menampilkannya di tokomu. Jika seseorang meminjamnya sementara itu, barang itu bertuliskan <strong>Sedang dipinjam</strong> dan ada di <strong>Pinjaman</strong>.</p>
+        <p>Jika tokomu sedang tutup untuk sementara, tidak ada yang kembali ke dalamnya sampai kamu membukanya lagi: <strong>Kembalikan ke tokomu</strong> memberitahukannya, dan tidak mengubah apa pun. <strong>Keluarkan dari tokomu</strong> tidak ada selama toko tutup. Barang yang kamu pinjamkan di luar BeanPool atau kamu hapus selama toko tutup tetap membuat Penawarannya tidak tampil di Pasar saat kamu membukanya lagi, begitu pula barang yang kamu keluarkan sebelum kamu menutupnya.</p>
+        <h2>Meminjamkannya di luar BeanPool</h2>
+        <p>Ketuk <strong>Dipinjamkan ke seseorang di luar BeanPool</strong>. Tulis siapa yang membawanya dan kapan harus kembali: dalam 3, 7, 14, atau 30 hari, atau tanpa tanggal. Jika barang itu ada di tokomu, Penawarannya dijeda selama barang itu pergi.</p>
+        <p>Saat barang itu kembali, ketuk <strong>Sudah kembali</strong>. Jika barang itu ada di tokomu, Penawarannya kembali ke Pasar. Jika tokomu sedang tutup untuk sementara, barang itu kembali dalam keadaan dikeluarkan dari tokomu: ketuk <strong>Kembalikan ke tokomu</strong> setelah kamu membukanya lagi.</p>
+        <p>Di ponsel, Gudang alat mengingatkanmu saat sesuatu yang dipinjamkan di luar BeanPool sudah waktunya kembali. Kamu dapat mematikannya di <strong>Pengaturan</strong> Gudang alat (<strong>…</strong> di bagian atas).</p>
+        <h2>Pinjaman</h2>
+        <p><strong>Pinjaman</strong> mencantumkan semua barangmu yang sedang dipinjam, atau yang diminta untuk dipinjam seseorang, dengan yang terlambat ditampilkan lebih dulu. Ketuk salah satunya untuk membukanya.</p>
+        <h2>Tempat penyimpanannya</h2>
+        <p>Gudang alat disimpan di ponselmu (di web app, di browser ini), dengan salinan pribadi di server komunitasmu yang hanya dapat kamu baca lewat aplikasi. Seperti semua hal di server itu, operatornya dapat membacanya. Kamu dapat mematikan salinan itu di <strong>Pengaturan</strong> Gudang alat, dan <strong>Hapus data saya</strong> di sana menghapus semua isinya.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Memasang Penawaran atau Permintaan</strong><span>Pasang sesuatu yang akan kamu berikan atau lakukan untuk orang lain, atau sesuatu yang kamu cari.</span></a></li>
+            <li><a href="your-shop.html"><strong>Tokomu</strong><span>Etalase di akunmu sendiri, untuk Penawaran yang kamu pilih, dalam satu nama.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Tahapan kesepakatan</strong><span>Dari permintaan hingga pembayaran, untuk Penawaran maupun Permintaan, serta memberikan ulasan.</span></a></li>
+            <li><a href="my-deals.html"><strong>Kesepakatanmu</strong><span>Satu tempat untuk setiap transaksi yang sedang berlangsung, semua kirimanmu, dan riwayat transaksimu.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Jika kesepakatan bermasalah</strong><span>Membatalkan kesepakatan, dan apa yang terjadi jika tidak ada kata sepakat.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

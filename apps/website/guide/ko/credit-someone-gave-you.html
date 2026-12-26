@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ko by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>다른 사람이 준 신용 — BeanPool members' guide</title>
+    <meta name="description" content="누군가 신용을 주면 첫 제공을 올린 뒤부터 쓸 수 있어요. 어떤 제공이든 되고, 작아도 괜찮아요. 그 뒤로는 계속 열려 있어요.">
+    <link rel="canonical" href="https://beanpool.org/guide/ko/credit-someone-gave-you">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="다른 사람이 준 신용 — BeanPool members' guide">
+    <meta property="og:description" content="누군가 신용을 주면 첫 제공을 올린 뒤부터 쓸 수 있어요. 어떤 제공이든 되고, 작아도 괜찮아요. 그 뒤로는 계속 열려 있어요.">
+    <meta property="og:url" content="https://beanpool.org/guide/ko/credit-someone-gave-you">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ko_KR">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">장부</a></p>
+        <h1>다른 사람이 준 신용</h1>
+        <p class="lede">누군가 신용을 주면 첫 제공을 올린 뒤부터 쓸 수 있어요. 어떤 제공이든 되고, 작아도 괜찮아요. 그 뒤로는 계속 열려 있어요.</p>
+        <h2>무엇인가요</h2>
+        <p>누군가 나에게 신용을 줄 수 있어요: 나를 보증해 주는 보증인, 자기 신용 한도의 일부를 나눠 주는 멤버, 또는 관리자가 나를 확인할 때의 커뮤니티(알려진 하한)예요. 신용이 있으면 0 아래로 쓸 수 있어요. 0 아래에 있어도 비용은 전혀 들지 않아요.</p>
+        <p>누가 줬는지 알려 드려요. 예를 들면 &quot;Marty에게서 100 콩 신용을 받았어요&quot;처럼요.</p>
+        <h2>첫 제공이 신용을 열어요</h2>
+        <p>누군가 나에게 준 신용은 제공을 하나 공유하면 쓸 수 있어요. 제공 하나를 한 번만 올리면 계속 열려 있어요.</p>
+        <ul>
+            <li>어떤 제공이든 되고, 작아도 괜찮아요: 내 시간 한 시간, 차 태워 주기, 우리 집 나무의 레몬, 빌려줄 도구 등이에요.</li>
+            <li>내가 운영하는 기업을 위해 올린 제공도 인정돼요.</li>
+            <li>요청, 행사, 설문으로는 열리지 않아요.</li>
+            <li>그전까지도 가지고 있는 콩은 여전히 쓸 수 있어요. 그 콩으로 제공을 받거나, 그 콩으로 충당되는 요청을 올릴 수 있어요.</li>
+        </ul>
+        <h2>홈에서</h2>
+        <p>신용이 기다리는 동안 홈에는 신용을 준 사람의 이름이 적힌 카드가 있어요. 예를 들면 &quot;Marty에게서 100 콩 신용을 받았어요&quot;이고, 그 아래에 &quot;제공할 수 있는 것 하나를 공유하면 쓸 수 있어요.&quot;라고 나와요.</p>
+        <p>카드에는 시작해 볼 만한 아이디어가 있어요: <strong>시내 가는 차편</strong>, <strong>우리 집 나무의 레몬</strong>, <strong>정원에서 한 시간</strong>, <strong>아는 것 가르쳐 주기</strong>, <strong>도구 빌려주기</strong>예요.</p>
+        <ul>
+            <li>휴대폰이나 좁은 창에서는 카드에 처음 세 개가 보여요. <strong>더 많은 아이디어 ›</strong>를 누르면 다섯 개 모두와 내가 별표한 것에서 고른 몇 가지가 보이고, 마지막으로 빈 양식을 여는 <strong>다른 것</strong>이 나와요.</li>
+            <li>아이디어를 탭하면 글이 미리 채워진 제공 양식이 열려요. 모든 글은 내가 바꿀 수 있고, 내가 올리기 전에는 아무것도 게시되지 않아요.</li>
+            <li>양식에는 여전히 사진 한 장이 필요해요: &quot;사진 한 장을 추가하세요. 나, 내 정원, 내 도구 등 보여 줄 수 있는 것이면 무엇이든 좋아요.&quot;</li>
+            <li>무엇을 제공할지 모르겠나요? 아이디어와 함께 있는 &quot;잘 모르겠나요? Marty에게 물어보세요 ›&quot;를 누르면 나에게 신용을 준 사람과의 대화가 열려요.</li>
+        </ul>
+        <p><strong>나중에</strong>를 누르면 카드가 치워지고 &quot;Marty에게서 받은 100 콩이 기다리고 있어요 ›&quot; 같은 한 줄이 남아요. 그 줄을 탭하면 카드가 다시 보여요. 누군가 신용을 더 주면 전체 카드가 한 번 다시 나타나요.</p>
+        <h2>신용을 쓰려고 할 때</h2>
+        <p>내가 탭한 것에 기다리는 신용이 필요하면(제공, 청구서, 내 요청에 도와줄 사람을 수락하기), 앱이 그렇게 알려줘요. 예를 들면 &quot;Marty에게서 받은 100 콩이 기다리고 있어요. 제공할 수 있는 것 하나를 공유하면 쓸 수 있어요.&quot;예요. <strong>내 제공 등록하기</strong>를 누르면 아이디어가 열려요. <strong>나중에</strong>를 누르면 닫혀요.</p>
+        <p>이 안내는 제공 하나로 결제할 수 있게 될 때만 나와요. 가격이 내 신용으로 충당할 수 있는 금액보다 크면 앱이 충분하지 않다고 알려줘요.</p>
+        <p>가지고 있는 콩으로 충당되지 않는 요청도 첫 제공을 기다려요. 아무도 나에게 신용을 주지 않았다면 앱에 &quot;먼저 제공할 수 있는 것 하나를 공유하세요. 그런 다음 무엇이든 요청하세요.&quot;라고 나와요.</p>
+        <h2>첫 제공을 공유하면</h2>
+        <p>앱이 고마움을 전해요: &quot;고마워요, Sam&quot;, 이어서 &quot;내 제공이 이웃에게 보이고 있어요.&quot;와 &quot;Marty에게서 받은 100 콩은 이제 쓸 수 있어요.&quot;라고 나와요. <strong>내 제공 보기</strong>를 누르면 제공이 열려요.</p>
+        <p>나에게 신용을 준 사람들(최대 3명)은 내 제공 제목과 함께 &quot;Sam 님이 첫 제공을 공유했어요&quot;라는 짧은 알림을 받아요. 내 콩이나 잔액은 절대 알려 주지 않아요. 커뮤니티만 나에게 신용을 줬다면, 나를 초대한 사람이 있는 경우 그 사람이 알림을 받아요.</p>
+        <h2>그 뒤에는</h2>
+        <ul>
+            <li>계속 열려 있어요. 나중에 제공을 내리거나, 팔거나, 일시 정지해도 닫히지 않아요.</li>
+            <li>중재자가 내 유일한 제공을 삭제하면 신용은 다시 기다리는 상태가 되고, 홈에 그렇게 표시돼요. 다른 제공을 공유하면 다시 열려요. 숨겨지기만 한 게시물이나, 내려졌지만 아직 되돌릴 수 있는 게시물은 여전히 인정돼요.</li>
+            <li>그때 콩을 빚지고 있다면, 다른 제공을 공유하거나 다시 0으로 돌아올 때까지 지출이 일시 중지돼요. 내게서 가져가는 것은 아무것도 없어요.</li>
+        </ul>
+        <h2>내가 쌓은 신용</h2>
+        <p>가지고 있는 콩은 언제나 내가 쓸 수 있어요. 거래로 쌓은 신용은 전과 같이 작동해요: 진행 중인 제공이 열어 주며, 진행 중인 제공 하나로 처음 200이 열리고, 제공이 하나 늘 때마다 다섯 개까지 더 열려요. &quot;내 신용 한도&quot;를 참조하세요.</p>
+        <h2>소유자에게 보이는 것</h2>
+        <p>커뮤니티 소유자는 신용이 기다리는 사람이 몇 명인지 이름 없이 숫자로만 봐요. 소유자는 그 사람들 각각에게 알림을 한 번 보낼 수 있으며, 30일에 최대 한 번이에요. 전과 같이, 이곳에서 신용을 주는 사람(소유자, 관리자, 보증인)은 사람 목록에서 각 사람의 신용 한도와 그것이 기다리는 중인지를 볼 수 있어요: &quot;관리자가 볼 수 있는 정보&quot;를 참조하세요.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>내 신용 한도</strong><span>잔액이 마이너스로 내려갈 수 있는 범위와 한도 상향 방식이에요.</span></a></li>
+            <li><a href="posting.html"><strong>제공 또는 요청 등록하기</strong><span>다른 사람을 위해 나누거나 해 줄 수 있는 것, 또는 구하는 것을 올려 보세요.</span></a></li>
+            <li><a href="your-balance.html"><strong>내 잔액 및 내역</strong><span>보유 콩 수량, 보류 중인 수량, 모든 거래와 선물 내역, 그리고 내 잔액을 볼 수 있는 사람이에요.</span></a></li>
+            <li><a href="joining.html"><strong>BeanPool 가입하기</strong><span>가입 방법 2가지: 멤버의 초대를 통한 커뮤니티 가입, 개방 시 12개 비밀 단어 또는 간편 로그인으로 글로벌 커뮤니티 가입. 가입 요청과 다른 사람 초대 방법이에요.</span></a></li>
+            <li><a href="rules.html"><strong>규칙 및 의사결정 방식</strong><span>투표, 투표율, 비밀 투표, 투표 자격, 활동 정지, 멤버 제명, 작은 커뮤니티, 운영자, 주최자와 대표 주최자 안내예요.</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>관리자가 볼 수 있는 정보</strong><span>누가 내 잔액과 신용 한도를 볼 수 있는지, 그리고 볼 때마다 기록된다는 것. 관리자가 실명 명단을 관리하는 커뮤니티에서: 나에 대해 담긴 정보, 누가 읽을 수 있는지, 확인 완료의 의미예요.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

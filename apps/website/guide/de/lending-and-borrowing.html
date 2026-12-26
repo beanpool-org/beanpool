@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/de by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verleihen und ausleihen — BeanPool members' guide</title>
+    <meta name="description" content="Der Werkzeugschuppen hält fest, was du besitzt und verleihen könntest, und wer es hat. Biete etwas im Markt an, verleih es außerhalb von BeanPool und sieh, was verliehen ist.">
+    <link rel="canonical" href="https://beanpool.org/guide/de/lending-and-borrowing">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="Verleihen und ausleihen — BeanPool members' guide">
+    <meta property="og:description" content="Der Werkzeugschuppen hält fest, was du besitzt und verleihen könntest, und wer es hat. Biete etwas im Markt an, verleih es außerhalb von BeanPool und sieh, was verliehen ist.">
+    <meta property="og:url" content="https://beanpool.org/guide/de/lending-and-borrowing">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="de_DE">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#market">Markt</a></p>
+        <h1>Verleihen und ausleihen</h1>
+        <p class="lede">Der Werkzeugschuppen hält fest, was du besitzt und verleihen könntest, und wer es hat. Biete etwas im Markt an, verleih es außerhalb von BeanPool und sieh, was verliehen ist.</p>
+        <h2>Den Werkzeugschuppen öffnen</h2>
+        <p>Öffne den Tab <strong>Gemeingut</strong>, tippe auf <strong>Werkzeuge</strong> und dann auf <strong>Werkzeugschuppen</strong>. Hast du den Werkzeugschuppen auf deine Startseite gelegt, öffnet ihn auch seine Karte.</p>
+        <p>Beim ersten Mal fragt er, wie du anfängst. <strong>Ich mache das schon</strong> führt direkt hinein. <strong>Ich fange gerade an</strong> zeigt ein paar Beispiele und verlinkt auf diese Seite.</p>
+        <h2>Deine Gegenstände</h2>
+        <p>Tippe auf <strong>Gegenstand hinzufügen</strong>. Gib ihm einen Namen. Der Rest liegt bei dir: ein Foto, eine Kategorie, sein Zustand, was er wert ist, wenn er verloren geht oder kaputtgeht, wie du ihn verleihst, die längste Leihdauer in Tagen und eine Notiz, die nur du siehst.</p>
+        <ul>
+            <li>Das Foto bleibt auf deinem Telefon (in der Web-App in diesem Browser). In den Markt kommt es nur mit einem Eintrag, den du veröffentlichst.</li>
+            <li><strong>Wenn es verloren geht oder kaputtgeht</strong> steht in deinen eigenen Worten und deinem eigenen Geld, etwa „120 €“ oder „gleichwertiger Ersatz“. Das regelst du mit der Person, die leiht. BeanPool verwahrt oder kassiert es niemals.</li>
+            <li><strong>Deine eigene Notiz</strong> ist für dich: wo der Gegenstand aufbewahrt wird, eine Seriennummer.</li>
+        </ul>
+        <p>Die Liste zeigt deine neuesten Gegenstände zuerst, jeweils mit ihrem Ort: <strong>In deinem Regal</strong>, <strong>In deinem Shop</strong>, <strong>Verliehen</strong> oder <strong>Mit</strong> und dem Namen der Person, der du ihn verliehen hast. <strong>Alle</strong>, <strong>In deinem Shop</strong>, <strong>Verliehen</strong> und <strong>In deinem Regal</strong> grenzen die Liste ein.</p>
+        <p>Der Werkzeugschuppen hat Platz für einige hundert Gegenstände. Er zählt den Platz, den sie brauchen, nicht ihre Anzahl, daher brauchen lange Notizen und Bedingungen mehr davon. Unter <strong>Gegenstand hinzufügen</strong> steht ungefähr, wie viele noch hineinpassen, gemessen an den Gegenständen, die du hast. Ist er voll, sagt er das und speichert nichts Neues, bis du etwas löschst oder einige Notizen kürzt. Wenn du einen Gegenstand löschst, wird der ganze Platz frei, den er gebraucht hat. Ein Community-Server, der noch nicht aktualisiert wurde, speichert halb so viel, und solange die Kopie auf deinem Server an ist, rechnet der Werkzeugschuppen den Platz daran. Schaltest du die Kopie mit mehr ein, als dieser Server speichert, ändert sich nichts: Er sagt dir, wie viele Gegenstände du ungefähr zuerst löschen musst. Oder lass die Kopie aus, dann bleiben deine Gegenstände mit ihrem ganzen Platz auf deinem Telefon (in der Web-App in diesem Browser).</p>
+        <h2>Über BeanPool verleihen</h2>
+        <p>Öffne einen Gegenstand und tippe auf <strong>In deinem Shop einstellen</strong>. Wähle auf dem Telefon zuerst eine Gebühr: <strong>Kostenlos</strong>, <strong>Bohnen pro Tag</strong>, <strong>Bohnen pro Woche</strong> oder <strong>Ein fester Bohnenbetrag</strong> (wo Bohnen ausgeschaltet sind, ist es kostenlos), und tippe dann auf <strong>Weiter zum Beitrag</strong>. <strong>In deinen Shop legen</strong> ist dort angehakt, außer dein Shop ist gerade geschlossen (siehe „Dein Shop“). Das Angebotsformular öffnet sich mit dem Namen, dem Foto des Gegenstands und der Art, wie du ihn verleihst. Prüfe es und tippe auf <strong>Veröffentlichen</strong>. Vorher wird nichts veröffentlicht, und wenn deine Community zuerst ein Profilfoto verlangt, sagt das Formular das.</p>
+        <p>Öffne den Gegenstand dann erneut, tippe auf <strong>Mit deinem Angebot verknüpfen</strong> und wähle das Angebot, das du veröffentlicht hast. Jetzt weiß der Werkzeugschuppen, dass er in deinem Shop ist.</p>
+        <p>Wo der Preisleitfaden deiner Community etwas Ähnliches hat, sagt der Gegenstand, was der Leitfaden pro Tag oder pro Woche vorschlägt. Kostenlos ist auch in Ordnung.</p>
+        <p>Wer ihn leihen möchte, fragt über das Angebot, wie bei jedem Angebot, und ihr vereinbart es im Deal (siehe „Deal Schritt für Schritt“). Die Ansicht dieser Person zeigt beim Angebot <strong>Du hast gefragt, es zu leihen · nichts wird verwahrt, bis</strong> dein Name <strong>zusagt</strong>, und seine Karte im Markt zeigt <strong>✋ ANGEFRAGT</strong>. Solange er verliehen ist, zeigt der Gegenstand <strong>Verliehen</strong>, dein Angebot führt die Leihe unter <strong>Laufende Geschäfte</strong>, und alle anderen, die es öffnen, lesen <strong>Gerade von jemand anderem übernommen.</strong> Ist der Deal abgeschlossen, ist auch sein Angebot abgeschlossen, daher zeigt der Gegenstand <strong>Sein Angebot ist aus dem Markt verschwunden.</strong> Tippe auf <strong>Erneut einstellen</strong>, um ein neues zu veröffentlichen, oder auf <strong>Verwerfen</strong>, um ihn in deinem Regal zu behalten.</p>
+        <p><strong>Aus deinem Shop nehmen</strong> pausiert sein Angebot. <strong>Wieder in deinen Shop stellen</strong> bringt dasselbe Angebot zurück in den Markt.</p>
+        <p>Bei einem Gegenstand, den du aus deinem Shop genommen hast, kann das Angebot auch ohne den Werkzeugschuppen wieder in den Markt kommen: Du hast es im Markt selbst wieder eingestellt, oder du hast einen Shop wieder geöffnet, der es zurückgehalten hat. Der Gegenstand zeigt dann <strong>Sein Angebot ist im Markt wieder eingestellt.</strong> Tippe auf <strong>Wieder in deinen Shop stellen</strong>, und der Werkzeugschuppen zeigt ihn ebenfalls in deinem Shop. Leiht ihn jemand in der Zwischenzeit, zeigt er <strong>Verliehen</strong> und steht unter <strong>Verleih</strong>.</p>
+        <p>Ist dein Shop gerade geschlossen, kommt nichts in ihn zurück, bis du ihn wieder öffnest: <strong>Wieder in deinen Shop stellen</strong> sagt das und ändert nichts. <strong>Aus deinem Shop nehmen</strong> gibt es nicht, solange er geschlossen ist. Ein Gegenstand, den du außerhalb von BeanPool verleihst oder löschst, während der Shop geschlossen ist, hält sein Angebot beim Wiederöffnen aus dem Markt heraus, ebenso einer, den du vor dem Schließen herausgenommen hast.</p>
+        <h2>Außerhalb von BeanPool verleihen</h2>
+        <p>Tippe auf <strong>An jemanden außerhalb von BeanPool verliehen</strong>. Schreib, wer ihn hat und wann er zurück sein soll: in 3, 7, 14 oder 30 Tagen oder ohne Datum. Ist er in deinem Shop, wird sein Angebot pausiert, solange er weg ist.</p>
+        <p>Kommt er zurück, tippe auf <strong>Es ist zurück</strong>. War er in deinem Shop, kommt sein Angebot zurück in den Markt. Ist dein Shop gerade geschlossen, kommt der Gegenstand stattdessen aus deinem Shop genommen zurück: Tippe auf <strong>Wieder in deinen Shop stellen</strong>, sobald du ihn wieder öffnest.</p>
+        <p>Auf dem Telefon erinnert dich der Werkzeugschuppen, wenn etwas, das du außerhalb von BeanPool verliehen hast, zurück sein soll. Das kannst du in den <strong>Einstellungen</strong> des Werkzeugschuppens ausschalten (das <strong>…</strong> oben).</p>
+        <h2>Verleih</h2>
+        <p><strong>Verleih</strong> listet alles von dir, was verliehen ist oder was jemand leihen möchte, Überfälliges zuerst. Tippe auf einen Eintrag, um ihn zu öffnen.</p>
+        <h2>Wo er gespeichert wird</h2>
+        <p>Der Werkzeugschuppen wird auf deinem Telefon gespeichert (in der Web-App in diesem Browser), mit einer privaten Kopie auf dem Server deiner Community, die nur du über die App lesen kannst. Wie alles auf diesem Server könnte sie dessen Betreiber lesen. Du kannst die Kopie in den <strong>Einstellungen</strong> des Werkzeugschuppens ausschalten, und <strong>Meine Daten entfernen</strong> dort entfernt alles, was darin ist.</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="posting.html"><strong>Angebot oder Gesuch aufgeben</strong><span>Stelle etwas ein, das du für andere gibst oder tust, oder etwas, das du suchst.</span></a></li>
+            <li><a href="your-shop.html"><strong>Dein Shop</strong><span>Ein Schaufenster auf dein eigenes Konto, für die Angebote, die du auswählst, unter einem Namen.</span></a></li>
+            <li><a href="a-deal-step-by-step.html"><strong>Deal Schritt für Schritt</strong><span>Von der Anfrage bis zur Zahlung, für Angebote und Gesuche, und wie man eine Bewertung abgibt.</span></a></li>
+            <li><a href="my-deals.html"><strong>Vereinbarungen</strong><span>Ein Ort für alle deine laufenden Deals, aktiven Beiträge und vergangenen Abschlüsse.</span></a></li>
+            <li><a href="when-a-deal-goes-wrong.html"><strong>Wenn ein Deal scheitert</strong><span>Einen Deal abbrechen und was passiert, wenn ihr euch nicht einig werdet.</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

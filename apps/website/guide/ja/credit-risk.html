@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<!-- Generated from packages/beanpool-guide/content/ja by packages/beanpool-guide/scripts/build.mjs. Do not edit by hand. -->
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>信用リスク：何から判断するか — BeanPool members' guide</title>
+    <meta name="description" content="オーナー、管理者、保証人がメンバーの信用枠の横に見るひとつの言葉。何からできているか、示しうるすべての理由、そしてどう操作されうるか。">
+    <link rel="canonical" href="https://beanpool.org/guide/ja/credit-risk">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="BeanPool">
+    <meta property="og:title" content="信用リスク：何から判断するか — BeanPool members' guide">
+    <meta property="og:description" content="オーナー、管理者、保証人がメンバーの信用枠の横に見るひとつの言葉。何からできているか、示しうるすべての理由、そしてどう操作されうるか。">
+    <meta property="og:url" content="https://beanpool.org/guide/ja/credit-risk">
+    <meta property="og:image" content="https://beanpool.org/og-image.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="The BeanPool bean logo beside the words BeanPool and Exchange for Communities, Not Commercial Banks">
+    <meta property="og:locale" content="ja_JP">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/png" href="../../favicon.png">
+    <link rel="stylesheet" href="../../fonts/fonts.css">
+    <link rel="stylesheet" href="../../style.css?v=2.5">
+    <style>
+        /* Width only: .legal-content's top margin is what clears the fixed navbar. */
+        .guide { max-width: 760px; }
+        .guide .kicker { color: var(--text-muted); font-size: 0.85rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+        .guide .lede { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 1.5rem; }
+        .guide h3 { font-family: var(--font-header); color: var(--text-primary); font-size: 1.1rem; margin: 1.4rem 0 0.5rem; }
+        .guide strong { color: var(--text-primary); }
+        .guide .guide-list { list-style: none; padding: 0; margin: 1.5rem 0 0; }
+        .guide .guide-list li { margin: 0 0 0.75rem; }
+        .guide .guide-list a { display: block; padding: 1rem 1.15rem; border: 1px solid var(--border); border-radius: 12px; text-decoration: none; }
+        .guide .guide-list a span { display: block; color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.2rem; }
+        .guide .guide-toc { border: 1px solid var(--border); border-radius: 12px; padding: 0.9rem 1.15rem; margin: 1rem 0 0.5rem; }
+        .guide .guide-toc h2 { margin: 0 0 0.4rem; font-size: 1rem; }
+        .guide .guide-toc ul { margin: 0; padding-left: 1.1rem; }
+        .guide .guide-toc a { display: inline-block; padding: 0.7rem 0; min-height: 48px; box-sizing: border-box; }
+        .guide h2[id], .guide h3[id] { scroll-margin-top: 110px; }
+        .guide .guide-manual, .guide .guide-related { margin-top: 2.5rem; }
+        .guide .guide-foot { margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 0.95rem; }
+        .guide-nav .nav-links { gap: 1.25rem; }
+        /* The site hides nav links on phones (the home page has a menu instead); these stay, as 48px targets. */
+        @media (max-width: 768px) { .guide-nav .nav-links a { display: inline-flex !important; align-items: center; min-height: 48px; } }
+        @media (max-width: 480px) {
+            .guide { margin-left: 16px; margin-right: 16px; padding: 1.5rem 1.1rem; }
+            .guide-nav .logo span { display: none; }
+            /* Three links don't fit beside the logo at 320px with large text; the bean logo already goes home. */
+            .guide-nav .nav-inner { padding-left: 16px; padding-right: 16px; }
+            .guide-nav .nav-links a.guide-nav-home { display: none !important; }
+        }
+    </style>
+</head>
+<body>
+    <nav id="navbar" class="guide-nav">
+        <div class="nav-inner">
+            <a href="../../index.html" class="logo"><img src="../../bean.png" alt="BeanPool" style="width: 44px; height: 44px; object-fit: contain; vertical-align: middle; margin-right: 0.2rem;" /> <span>BeanPool</span></a>
+            <div class="nav-links">
+                <a href="../index.html">Members' guide</a>
+                <a href="../../help.html">Help</a>
+                <a href="../../index.html" class="guide-nav-home">Home</a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="legal-content glass-panel guide">
+        <p class="kicker"><a href="../index.html">Members' guide</a> · <a href="../index.html#ledger">台帳</a></p>
+        <h1>信用リスク：何から判断するか</h1>
+        <p class="lede">オーナー、管理者、保証人がメンバーの信用枠の横に見るひとつの言葉。何からできているか、示しうるすべての理由、そしてどう操作されうるか。</p>
+        <h2>これは何か</h2>
+        <p><strong>信用リスク</strong>は、ここでクレジットを与える人（オーナー、管理者、保証人）が、メンバーのクレジット枠の横に見る1つの言葉です。誰かにもっと与えるかどうかを決める助けになります。人に向けた助言です。点数ではなく、信頼バッジでもなく、あなたのプロフィールにも表示されません。</p>
+        <p>言葉は4つのうちのどれかで、それぞれに形が付いているので、色だけに頼ることはありません：</p>
+        <ul>
+            <li>○ <strong>信用リスク：まだ不明。</strong></li>
+            <li>✓ <strong>信用リスク：低。</strong></li>
+            <li>! <strong>信用リスク：中。</strong></li>
+            <li>✕ <strong>信用リスク：高。</strong></li>
+        </ul>
+        <p>言葉の下には理由が、それぞれ1文で表示されます。当てはまるルールのうち最も悪いものが言葉を決めるので、高の理由が1つあれば、低の理由がいくつあっても高になります。</p>
+        <p><strong>まだ不明は悪い評価ではありません。</strong> 新しく来た人に表示される言葉で、小さく始めるという意味です。</p>
+        <p>クレジットを与える人にあなたについて何が見えているかは、台帳の<strong>クレジットを与える人に見える情報</strong>で読むことができます。</p>
+        <h2>何から作られているか</h2>
+        <p>すべての事実は、あなたのコミュニティ自身のサーバーにあります。次の3種類です：</p>
+        <ul>
+            <li><strong>どのメンバーもすでにプロフィールで読める事実：</strong> いつ参加したか、誰が招待したか、取引が何件完了し何件キャンセルされたか。</li>
+            <li><strong>残高とクレジット枠：</strong> クレジット枠をどれだけ使っているか。クレジットを与える人は全員これを見ます。30日間は、豆の贈り物で支払われた借りも数に入ります（下記参照）。</li>
+            <li><strong>オーナーと管理者だけが見る事実：</strong> 確認済みかどうか、誰がどれだけ保証したか、管理者がクレジット枠を凍結したかどうか、取引が循環しているように見えるかどうか、管理者がこの人に不利な裁定を下した争い、最後に販売したのはいつか、この人が保証した人たちの状況。</li>
+        </ul>
+        <p>以下の理由に出てくる数字は例です。</p>
+        <h2>レベル別の理由</h2>
+        <h3>高</h3>
+        <p>次のうちどれか1つでも当てはまると高になります。</p>
+        <ul>
+            <li><strong>管理者がこの人のクレジット枠を凍結しました。</strong> オーナーと管理者が読みます。</li>
+            <li><strong>借り入れは900で、クレジット枠の上限を100超えています。</strong> クレジットを与える人は全員これを読みます。使ったあとでクレジット枠が下げられたか、凍結されたということです。</li>
+            <li><strong>支払い一時停止中：借り入れが900あり、提供で使える300を超えています。</strong> クレジットを与える人は全員これを読みます。</li>
+            <li><strong>取引が循環しているように見えます：同じ豆が小さなグループ内を回っています。</strong> オーナーと管理者が読みます。</li>
+            <li><strong>1,000のうち900（ほぼ上限）を借りており、60日間販売がありません。</strong> オーナーと管理者が読みます。ほぼ上限とは、10分の9以上のことです。</li>
+            <li><strong>過去12か月以内に、管理者がこの人に不利な裁定を下しました。</strong> オーナーと管理者が読みます。</li>
+            <li><strong>完了した取引が半分未満です。</strong> クレジットを与える人は全員これを読みます。プロフィールと同じように、終わった取引が4件以上になってから数えます。</li>
+            <li><strong>この人が保証したクレジットが償却されました。</strong> オーナーと管理者が読みます。</li>
+        </ul>
+        <h3>中</h3>
+        <ul>
+            <li><strong>1,000のうち900（半分超）を借りています。</strong> クレジットを与える人は全員これを読みます。</li>
+            <li><strong>マイナス残高（900）で、60日間販売がありません。</strong> オーナーと管理者が読みます。</li>
+            <li><strong>この人が保証した4人のうち2人がマイナス残高です。</strong> オーナーと管理者が読みます。少なくとも2人、かつ半分以上が必要です。</li>
+            <li><strong>これまでの取引は、自身のサークル内のみです。</strong> オーナーと管理者が読みます。サークルとは、その人を招待した人、その人が招待した人、その人を保証した人、その人が保証した人のことです。</li>
+            <li><strong>取引3件がキャンセルされました。</strong> クレジットを与える人は全員これを読みます。2件以上で、かつ完了が10件中8件未満の場合です。</li>
+        </ul>
+        <h3>低</h3>
+        <p>上のどれにも当てはまらず、信頼する理由がある場合：</p>
+        <ul>
+            <li><strong>管理者によって既知のメンバーとして確認済みです。</strong> オーナーと管理者が読みます。</li>
+            <li><strong>自分のサークル外の3人と、5件の取引を完了しました。</strong> オーナーと管理者が読みます。少なくとも2人と3件の取引、そしてここで30日が必要です。</li>
+        </ul>
+        <p>ゼロを超える残高が、信頼する理由になることは決してありません。友人が午後のあいだだけ豆を送ることもできますし、30日間は、贈り物で借りが帳消しになったとも見なされません。</p>
+        <h3>まだ不明</h3>
+        <p>上のどれにも当てはまらない場合。</p>
+        <ul>
+            <li><strong>参加したばかり：まだ完了した取引はありません。</strong> クレジットを与える人は全員これを読みます。</li>
+            <li><strong>これまでに完了した取引は2件です。</strong> クレジットを与える人は全員これを読みます。</li>
+        </ul>
+        <h2>豆の贈り物で借りが支払われたとき</h2>
+        <p>誰かが豆を借りていて、別のメンバーが贈り物としてその人に豆を送った場合、その人の行の残高は、すぐに実際の残高になります。言葉は待ちます。30日間は、本人の販売で取り戻すまで、本人の取引だけで見た場合の借りを読み続けます。その間、借りから作られる5つの理由は次のように表示されます。</p>
+        <p>高：</p>
+        <ul>
+            <li><strong>本人の取引だけで見ると900の借りがあり、クレジット枠の上限を100超えています。豆の贈り物が、過去30日間にそのうち900を支払いました。</strong> クレジットを与える人は全員これを読みます。</li>
+            <li><strong>本人の取引だけで見ると900の借りがあり、提供の投稿で使える300を超えています。豆の贈り物が、過去30日間にそのうち900を支払いました。</strong> クレジットを与える人は全員これを読みます。</li>
+            <li><strong>本人の取引だけで見ると1,000のうち900の借りがあり、ほぼ全額で、60日間販売がありません。豆の贈り物が、過去30日間にそのうち900を支払いました。</strong> オーナーと管理者が読みます。</li>
+        </ul>
+        <p>中：</p>
+        <ul>
+            <li><strong>本人の取引だけで見ると1,000のうち900の借りがあり、半分を超えています。豆の贈り物が、過去30日間にそのうち900を支払いました。</strong> クレジットを与える人は全員これを読みます。</li>
+            <li><strong>本人の取引だけで見ると残高はマイナス（900）で、60日間販売がありません。豆の贈り物が、過去30日間にそのうち900を支払いました。</strong> オーナーと管理者が読みます。</li>
+        </ul>
+        <p>借りが何もない人への贈り物は数に入らないので、豆を送られたせいで誰かの言葉が悪くなることはありません。販売、返金、支払われた請求、コモンズからの助成金は贈り物ではありません。その人が受けた取引が30日以内にキャンセルされた場合は、何も取り戻したことになりません。取引に入って戻ってきた豆は、まったく動かなかったものとして数えられます。理由に、誰がいつ豆を送ったかが書かれることは決してありません。</p>
+        <h2>保証人に見えるもの</h2>
+        <p>保証人には、オーナーや管理者と同じ言葉が見えます。保証人が読むのは、どのメンバーでも読める理由と、残高とクレジット枠から作られる理由です。オーナーと管理者だけが見る事実が言葉を動かした場合は、もう1行読みます：</p>
+        <ul>
+            <li><strong>オーナーまたは管理者が詳しく説明できます。</strong></li>
+        </ul>
+        <p>そのため、1,000のうち900を借りていて60日間販売していない人を見た保証人には、高、続いて<strong>1,000のうち900（半分超）を借りています。</strong>、そして<strong>オーナーまたは管理者が詳しく説明できます。</strong>と表示されます。凍結、循環、争い、誰がその人を保証しているかについて、保証人に知らされることは決してありません。そのあと友人がその人に900豆を送った場合、保証人には同じ言葉と同じ理由が上の形で、贈り物がいくら支払ったかとともに表示されます。</p>
+        <h2>半分、60日、10分の9、30日</h2>
+        <p>「半分超」と「60日」は、あなたのコミュニティ自身の2つの基準で、オーナーが設定し、参加画面に書かれているものです。オーナーがそれらを変えると、理由も一緒に変わります。クレジット枠のほぼ全額とは、10分の9のことです。</p>
+        <p>豆の贈り物は30日間数え続けられます。半分を超えて借りているメンバーのコミュニティの一覧は、いまの借りを読みます。その30日間は、言葉も贈り物で支払われた借りを数えます。</p>
+        <h2>どう悪用されうるか</h2>
+        <p>クレジットを与える人は、この言葉がどこで間違いうるかを知っておくべきなので、はっきり書きます：</p>
+        <ul>
+            <li><strong>友人同士で取引して、実績があるように見せる。</strong> 2人の友人との3件の小さな取引で、低と表示されることがあります。数に入るのはその人自身のサークル外の人との取引だけで、循環のチェックは同じ豆が回っていないかを探します。無関係なアカウントに広げた循環は、それでも通ってしまいます。手間はかかりますが、不可能ではありません。</li>
+            <li><strong>頼む前に残高を補う。</strong> 友人が豆を送ると、行には「残高 0」や「プラス50」が、そのとおりに表示されます。言葉は贈り物に従いません。30日間は本人の取引だけで見た場合の借りを読み、贈り物がいくら支払ったかを示します。贈り物は販売ではないので、最後の販売の日は変わらず、ゼロを超える残高が信頼する理由になることは決してありません。残高ゼロからは贈り物を送り返せません。戻す方法は購入で、そうすると借りと言葉が元に戻ります。</li>
+            <li><strong>新しい鍵で悪い記録を消す。</strong> キャンセルや争いは古いアカウントに残ります。新しいアカウントは、まだ不明と表示されます。低になるのは、管理者が確認したときか、30日間にわたってサークル外の人と実際に取引したあとだけです。確認は、名前の一覧の1つの項目に対して1人が行うもので、未払いの借りがあると断られ、オーナーと管理者には確認した管理者の名前が見えます。</li>
+            <li><strong>甘い保証人や転送された招待。</strong> 確認済みの価値は、確認した管理者次第です。特定の人に宛てた招待が転送されると、それを使った人が誰であれ確認されます。オーナーと管理者が見るカードには、誰がその人を保証しているかが書かれているので、それも判断できます。保証人には、それが誰かは知らされません。管理者が確認した人について、保証人には「信用リスク：低」、どのメンバーでも読める理由、そして「オーナーまたは管理者が詳しく説明できます。」が表示されます。</li>
+            <li><strong>時間がたつのを待つ。</strong> 30日待つのは簡単です。ただし、まだ不明が低に変わるのは、実際の取引が伴った場合だけです。</li>
+            <li><strong>数字が誤った精密さを招く。</strong> マイナス40は、2,000のクレジット枠では小さく、50のクレジット枠ではほぼすべてです。そのため、残高には必ずクレジット枠が横に表示されます。</li>
+            <li><strong>早く使い切って補充してもらう。</strong> 保証人が予算をすべて友人の保証に使い、追加を頼んで補充してもらう。その依頼には保証した人たちの状況が添えられ、保証人が頼めるのは週に1回までで、2,000の上限と1人あたりの制限は変わりません。</li>
+            <li><strong>与えずに見るだけ。</strong> 閲覧はすべて、誰が誰を見たかとともに記録され、クレジット委員会は、保証人が何人を見たかを、何人を保証したかと並べて読むことができます。保証人の予算を止めると、すぐに見ることもできなくなります。</li>
+            <li><strong>販売や請求に見せかけた贈り物。</strong> 友人が贈り物を送る代わりに提供を買ったり請求を支払ったりすると、それはメンバー自身の取引として数えられます。それには片道ごとに1.5%のマーケット手数料がかかり、取引や請求が記録に残り、サークルと循環のチェックがその取引を読みます。手間はかかりますが、不可能ではありません。</li>
+            <li><strong>30日間豆を置いておく。</strong> 友人が30日間ずっと豆をそのままにしておけば、言葉は元に戻ります。その時点で、それは贈り物としては戻せない1か月分の貸し付けになっていて、メンバーは1か月間何も借りていない状態です。</li>
+            <li><strong>頼む前に保証した人たちの借りを払う。</strong> 保証人が、保証した人たちに豆を送り、追加を頼むときに「9人中2人がマイナス」が「9人中0人」と表示されるようにする。この数は、いまマイナスになっている人を単純に数えたものです。保証人は取り戻せない本物の豆を使うことになり、その人たち一人ひとりの言葉では、贈り物が引き続き数に入ります。</li>
+        </ul>
+        <h2>これがしないこと</h2>
+        <p>あなたのコミュニティのサーバーは、この言葉をもとに何かを強制することはありません。制限は制限のままです。1人が借りられる最大額、保証人の予算、1人の保証人が1人をどれだけ保証できるか、そしてマイナス残高のメンバーは保証を受けられないというルールです。</p>
+        <p>贈り物で誰かの残高がゼロまで上がれば、その人は再び保証を受けられるようになります。そのルールは、残高をそのまま読むからです。</p>
+        <p>「信用枠」と「管理者が確認できる情報」を参照してください。</p>
+        <h2 class="guide-related">Related</h2>
+        <ul class="guide-list">
+            <li><a href="credit-line.html"><strong>信用枠</strong><span>残高をどこまでマイナスにできるか、またその枠がどのように増えるかを説明します。</span></a></li>
+            <li><a href="what-the-admins-can-see.html"><strong>管理者が確認できる情報</strong><span>誰があなたの残高と信用枠を見られるか、そして見るたびに記録されること。管理者が氏名リストを持つコミュニティでは：あなたについて記録される内容、誰が読めるか、確認済みとは何か。</span></a></li>
+            <li><a href="people.html"><strong>メンバーと友達</strong><span>コミュニティのメンバーを探し、友達を追加し、クレジットを渡す人なら、メンバーの信用枠を見て誰かを保証できます。</span></a></li>
+            <li><a href="trust-badges.html"><strong>信頼バッジ</strong><span>新規、住民、世話人、長老。それぞれの意味と、特権が付与されるわけではない理由を説明します。</span></a></li>
+            <li><a href="trading-partner-limit.html"><strong>取引相手ごとの500豆制限</strong><span>特定の人と多額の取引をするより、多くの人と取引する方が信頼を築ける理由を説明します。</span></a></li>
+        </ul>
+        <p class="guide-foot">The same guide is in the BeanPool app, and works there without a connection: open Settings, then "Help &amp; how it works" under BeanPool. Every other rule, guide and manual is in the <a href="../../help.html">Help Centre</a>. Guide version 10.</p>
+    </main>
+</body>
+</html>

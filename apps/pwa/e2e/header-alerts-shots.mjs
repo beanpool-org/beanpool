@@ -18,13 +18,22 @@
  * answered here with three notices, so the red count is drawn at every step. Then the sheet, at 320 px and 130% text in both themes: inside the screen, every row at least 44 px tall,
  * no sideways scroll (crops sheet-*.png).
  *
+ * Then two passes for what Chromium's settled rows never show (PR #3496's deciding review):
+ * - `iphones`: Safari's engine (Playwright WebKit) at iPhone widths, 390 to 440 px at their own pixel densities, the Map
+ *   opened from Home at every text size from 100% to 150%. WebKit draws the map's logo at a whole device pixel, so it can sit
+ *   a fraction to the right of where the row's sum put it, and the bell's room was 27.9 px at a few text sizes: no bell.
+ * - `refused`: in both engines, a node that refuses the account AFTER the header has drawn (the membership probe's 403
+ *   `account_closed`), so SyncStatus draws its chip again inside the note's button. Fails where the chip then goes between
+ *   its words and its dot (any change in 60 frames), or on anything the first pass fails on.
+ *
  * Run from apps/pwa: node e2e/header-alerts-shots.mjs   (HEADER_ALERTS_SHOTS_DIR=<dir>: where the crops and results.json
- * go; default e2e/screenshots/header-alerts, gitignored; HEADER_ALERTS_WIDTHS=320,360: only those widths, 690 px tall at
- * the narrowest as the small phones are). Nothing here talks to a node: every request off this machine
- * is aborted, and so is every /api request.
+ * go; default e2e/screenshots/header-alerts, gitignored; HEADER_ALERTS_WIDTHS=320,360: only those widths in the first pass,
+ * 690 px tall at the narrowest as the small phones are; HEADER_ALERTS_PASSES=route,sheet,iphones,refused: only those
+ * passes, all four by default). Nothing here talks to a node: every request off this machine is aborted, and so is every
+ * /api request but the bell's list and, in `refused`, the membership probe, which are answered here.
  */
 import { createServer } from 'vite';
-import { chromium } from 'playwright';
+import { chromium, webkit } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -35,6 +44,7 @@ const SHOTS_DIR = process.env.HEADER_ALERTS_SHOTS_DIR || path.join(PWA_DIR, 'e2e
 fs.mkdirSync(SHOTS_DIR, { recursive: true });
 
 const WIDTHS = (process.env.HEADER_ALERTS_WIDTHS || '320,360,375,390,412,430,480,700,1024,1280').split(',').map(Number);
+const PASSES = new Set((process.env.HEADER_ALERTS_PASSES || 'route,sheet,iphones,refused').split(','));
 const TEXT = [100, 130];
 const THEMES = ['light', 'dark'];
 /** [tab, kinds of need, Settings open]: one mounted header the whole way. */
@@ -194,7 +204,7 @@ const measure = () => {
 
 const results = [];
 let failures = 0;
-for (const width of WIDTHS) {
+for (const width of PASSES.has('route') ? WIDTHS : []) {
     const isDesktop = width >= 768;
     const chips = isDesktop ? ['online-time', 'offline-time', 'syncing', 'plain'] : ['ago', 'plain'];
     const langs = isDesktop ? ['en', 'de', 'ru', 'ml'] : ['en'];
@@ -244,7 +254,7 @@ for (const width of WIDTHS) {
     }
 }
 // The sheet, at the floor: 320 px and 130% text, both themes, with three needs and three notices.
-for (const theme of THEMES) {
+for (const theme of PASSES.has('sheet') ? THEMES : []) {
     const ctx = await browser.newContext({ viewport: { width: 320, height: 640 }, colorScheme: theme, reducedMotion: 'reduce' });
     await ctx.route('**/*', (route) => {
         const u = new URL(route.request().url());
@@ -280,6 +290,115 @@ for (const theme of THEMES) {
     await page.screenshot({ path: path.join(SHOTS_DIR, `${key}.png`), clip: { x: 0, y: 0, width: 320, height: 640 } });
     await ctx.close();
 }
+
+// ---- The passes in Safari's engine, and with a refused account ----
+
+/** The harness in a page of its own, settled, with `text`% text. `refusal`: a promise; the membership probe waits for it, and is then refused. */
+async function openHarness(engine, { width, density = 1, text, refusal }) {
+    const ctx = await engine.newContext({ viewport: { width, height: 690 }, deviceScaleFactor: density, colorScheme: 'light', reducedMotion: 'reduce' });
+    await ctx.route('**/*', async (route) => {
+        const u = new URL(route.request().url());
+        if (u.hostname === 'localhost' && u.pathname === '/api/notices/push') return route.fulfill({ json: BELL_LIST });
+        if (refusal && u.hostname === 'localhost' && u.pathname.startsWith('/api/community/membership/')) {
+            await refusal;
+            return route.fulfill({ status: 403, json: { error: 'Your account in this community was closed.', code: 'account_closed' } });
+        }
+        return u.hostname === 'localhost' && !u.pathname.startsWith('/api/') ? route.continue() : route.abort();
+    });
+    // The probe asks only for an account this browser holds: a made-up one (lib/identity.ts's store).
+    if (refusal) {
+        await ctx.addInitScript(() => {
+            const open = indexedDB.open('beanpool-identity', 1);
+            open.onupgradeneeded = () => open.result.createObjectStore('keys');
+            open.onsuccess = () => {
+                open.result.transaction('keys', 'readwrite').objectStore('keys')
+                    .put({ publicKey: 'a'.repeat(64), privateKey: 'b'.repeat(64), callsign: 'Zara', createdAt: '2026-01-01T00:00:00.000Z' }, 'sovereign-identity');
+            };
+        });
+    }
+    const page = await ctx.newPage();
+    await page.goto(`${origin}/e2e/header-alerts-harness.html?chip=plain`, { waitUntil: 'load' });
+    await page.waitForFunction(() => !!window.harness);
+    await page.addStyleTag({ content: '*, *::before, *::after { transition: none !important; }' });
+    await page.evaluate((pct) => { document.documentElement.style.setProperty('font-size', `${pct}%`, 'important'); }, text);
+    await page.evaluate(() => document.fonts.ready);
+    return { ctx, page };
+}
+
+/** The header at `tab` with `text`% text, once it has settled: changed in place, as the app does. */
+async function show(page, tab, text) {
+    await page.evaluate(([at, pct]) => {
+        document.documentElement.style.setProperty('font-size', `${pct}%`, 'important');
+        window.harness.set({ tab: at });
+        return new Promise(res => requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(res, 30))));
+    }, [tab, text]);
+}
+
+/** What was measured, kept; a crop of the header where it has a problem. */
+async function keep(page, key, row) {
+    results.push({ key, ...row });
+    if (!row.problems.length) return;
+    failures++;
+    console.log('FAIL', key, row.problems.join('; '));
+    await page.screenshot({ path: path.join(SHOTS_DIR, `header-${key}.png`), clip: { x: 0, y: 0, width: row.width, height: 90 } });
+}
+
+/** `run` for every job, at most four pages at a time. */
+async function fourAtATime(jobs, run) {
+    const left = [...jobs];
+    await Promise.all(Array.from({ length: 4 }, async () => { while (left.length) await run(left.shift()); }));
+}
+
+const safari = PASSES.has('iphones') || PASSES.has('refused') ? await webkit.launch() : null;
+
+if (PASSES.has('iphones')) {
+    // [CSS width, pixel density]; the last two are a narrow window on a plain monitor, where a snapped pixel is a whole one.
+    const IPHONES = [[390, 3], [402, 3], [414, 2], [428, 3], [430, 3], [440, 3], [412, 1], [430, 1]];
+    await fourAtATime(IPHONES, async ([width, density]) => {
+        const { ctx, page } = await openHarness(safari, { width, density, text: 100 });
+        for (let text = 100; text <= 150; text++) {
+            for (const tab of ['home', 'map']) {
+                await show(page, tab, text);
+                await keep(page, `webkit-${width}@${density}x-${text}-${tab}`, { width, density, text, tab, ...await page.evaluate(measure) });
+            }
+        }
+        await ctx.close();
+    });
+}
+
+if (PASSES.has('refused')) {
+    const cases = [];
+    for (const engine of [browser, safari]) {
+        for (const width of [320, 360, 390]) for (const text of TEXT) for (const tab of ['home', 'projects', 'map', 'messages']) cases.push({ engine, width, text, tab });
+    }
+    await fourAtATime(cases, async ({ engine, width, text, tab }) => {
+        let refuse;
+        const { ctx, page } = await openHarness(engine, { width, text, refusal: new Promise(res => { refuse = res; }) });
+        await show(page, tab, text);
+        // The header has drawn; only now does the node refuse.
+        const early = await page.locator('[data-testid="sync-note"]').count();
+        refuse();
+        await page.waitForSelector('header [data-testid="sync-note"]');
+        await show(page, tab, text);
+        const flips = await page.evaluate(() => new Promise((res) => {
+            const at = () => document.querySelector('header [data-testid="sync-chip"]').dataset.dotOnly;
+            let was = at(), changes = 0, frames = 0;
+            const look = () => {
+                if (at() !== was) { changes++; was = at(); }
+                if (++frames < 60) requestAnimationFrame(look); else res(changes);
+            };
+            requestAnimationFrame(look);
+        }));
+        const m = await page.evaluate(measure);
+        if (early) m.problems.push('the note was there before the header had drawn');
+        if (flips) m.problems.push(`the sync chip changed ${flips} times in 60 frames`);
+        const name = engine === safari ? 'webkit' : 'chromium';
+        await keep(page, `refused-${name}-${width}-${text}-${tab}`, { engine: name, width, text, tab, flips, ...m });
+        await ctx.close();
+    });
+}
+await safari?.close();
+
 fs.writeFileSync(path.join(SHOTS_DIR, 'results.json'), JSON.stringify(results, null, 1));
 await browser.close();
 await server.close();

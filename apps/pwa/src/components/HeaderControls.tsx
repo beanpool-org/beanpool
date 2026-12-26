@@ -16,6 +16,12 @@ export const HEADER_PILL_PX = 100;
 export const HEADER_BELL_MIN_PX = 28;
 /** On the map: the room kept between the logo and the bell, and between the logo and the sync chip. */
 export const HEADER_LOGO_CLEAR_PX = 4;
+/**
+ * And one more between the logo and the bell where the logo moves aside for it: Safari's engine draws the logo at a whole
+ * device pixel, so it can sit a fraction to the right of the place worked out here, and the bell's room was then 27.9 px
+ * and the bell not drawn (PR #3496's deciding review: iPhone widths, at a few text sizes).
+ */
+const HEADER_LOGO_SNAP_PX = 1;
 /** The map's logo sits this far left of the header's centre where there is room for it there. */
 export const HEADER_LOGO_OFFSET_PX = -12;
 
@@ -82,7 +88,9 @@ export function HeaderTitle({ title, onClick, children, end }: { title: string |
  * bell its room. Else it moves aside; else the chip goes to its dot; else only the bean is drawn (the word stays laid out,
  * hidden, so its width is still known).
  *
- * Measured in the row as laid out, again whenever the row, the chip, the title or the logo changes size. `wide`: the side
+ * Measured in the row as laid out, again whenever the row, the chip, the title or the logo changes size. What is measured is
+ * looked up each time, never kept: SyncStatus draws its chip anew when the node's sentence comes or goes (a closed account),
+ * and a chip kept from before stays as it was for good, which had the row change its mind on every frame. `wide`: the side
  * bar shows, and the chip is hidden beside it. Returns the ref for the header row (a callback, so a row that mounts after
  * the first render, as App's does after loading, is measured), whether the chip is at its dot alone, and the logo's fit.
  */
@@ -94,21 +102,43 @@ export function useDotOnlyChip(
     const [dotOnly, setDotOnly] = useState(false);
     const [logoFit, setLogoFit] = useState<LogoFit>(LOGO_AS_DRAWN);
     useLayoutEffect(() => {
-        const chip = el?.querySelector<HTMLElement>('[data-testid="sync-chip"]');
-        const words = chip?.querySelector<HTMLElement>('[data-chip-words]');
-        const span = title === null ? null : el?.querySelector<HTMLElement>('[data-testid="header-title"]');
-        const box = el?.querySelector<HTMLElement>('[data-header-middle]');
-        const mark = title === null ? el?.querySelector<HTMLElement>('[data-testid="header-logo"]')?.firstElementChild : null;
-        const bean = mark?.querySelector<HTMLElement>('img');
-        const word = mark?.querySelector<HTMLElement>('[data-logo-word]');
-        const logo = mark && bean && word ? { mark, bean, word } : null;
-        const measured = title === null ? !!logo : !!(chip && words && span);
-        if (!el || !box || !measured || typeof ResizeObserver === 'undefined') {
+        if (!el || typeof ResizeObserver === 'undefined') {
             setDotOnly(false);
             setLogoFit(LOGO_AS_DRAWN);
             return;
         }
+        /** The row's parts as they are in it now. */
+        const parts = () => {
+            const chip = el.querySelector<HTMLElement>('[data-testid="sync-chip"]');
+            const words = chip?.querySelector<HTMLElement>('[data-chip-words]');
+            const box = el.querySelector<HTMLElement>('[data-header-middle]');
+            const span = title === null ? null : el.querySelector<HTMLElement>('[data-testid="header-title"]');
+            const mark = title === null ? el.querySelector<HTMLElement>('[data-testid="header-logo"]')?.firstElementChild : null;
+            const bean = mark?.querySelector<HTMLElement>('img');
+            const word = mark?.querySelector<HTMLElement>('[data-logo-word]');
+            return { chip, words, box, span, logo: mark && bean && word ? { mark, bean, word } : null };
+        };
+        // A frame later, not inside the observer: the chip's own change of size would loop it. A part taken out of the row is
+        // reported too (its size is then nothing), so a chip drawn anew is found.
+        let frame = 0;
+        const observer = new ResizeObserver(() => {
+            cancelAnimationFrame(frame);
+            frame = requestAnimationFrame(measure);
+        });
+        let watched: Element[] = [];
+        const watch = (now: Element[]) => {
+            for (const e of watched) if (!now.includes(e)) observer.unobserve(e);
+            for (const e of now) if (!watched.includes(e)) observer.observe(e);
+            watched = now;
+        };
         const measure = () => {
+            const { chip, words, box, span, logo } = parts();
+            watch([el, chip, words, span, box, logo?.bean, logo?.word].filter((e): e is HTMLElement => !!e));
+            if (!box || !(title === null ? logo : chip && words && span)) {
+                setDotOnly(false);
+                setLogoFit(LOGO_AS_DRAWN);
+                return;
+            }
             const row = el.getBoundingClientRect();
             if (!row.width) return; // hidden (the md: layout)
             const now = chip?.dataset.dotOnly === 'true';
@@ -131,7 +161,7 @@ export function useDotOnlyChip(
             if (!logo) return;
             const beanWidth = logo.bean.getBoundingClientRect().width;
             const whole = beanWidth + (parseFloat(getComputedStyle(logo.mark).columnGap) || 0) + logo.word.getBoundingClientRect().width;
-            const right = room.right - (bell ? HEADER_BELL_MIN_PX + HEADER_LOGO_CLEAR_PX : 0);
+            const right = room.right - (bell ? HEADER_BELL_MIN_PX + HEADER_LOGO_CLEAR_PX + HEADER_LOGO_SNAP_PX : 0);
             const leftOfWords = room.left + (now ? wordsRoom : 0) + HEADER_LOGO_CLEAR_PX;
             const leftOfDot = leftOfWords - wordsRoom;
             const fitsBesideWords = (width: number) => width <= right - leftOfWords - (now ? 1 : 0);
@@ -145,13 +175,6 @@ export function useDotOnlyChip(
             setLogoFit((was) => (was.shift === shift && was.wordHidden === wordHidden ? was : { shift, wordHidden }));
         };
         measure();
-        // A frame later, not inside the observer: the chip's own change of size would loop it.
-        let frame = 0;
-        const observer = new ResizeObserver(() => {
-            cancelAnimationFrame(frame);
-            frame = requestAnimationFrame(measure);
-        });
-        for (const e of [el, chip, words, span, box, logo?.bean, logo?.word]) if (e) observer.observe(e);
         let live = true;
         document.fonts?.ready.then(() => live && measure());
         return () => {

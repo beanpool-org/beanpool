@@ -34,7 +34,9 @@ const DAY = 86400_000;
 const hc = (beans: number) => Math.round(beans * 100);
 
 /** The words the design retires (§2.1's "Never" column) that a deal's sentence could still say. */
-const RETIRED = /escrow|\bcredits?\b|\bfunds?\b|refund|\bprovider\b|trust hold|trust wallet|\blocked\b|\bbeans\b|\u{1FAD8}|Ʀ/u;
+const RETIRED = /escrow|\bcredits?\b|\bfunds?\b|refund|\bprovider\b|trust hold|trust wallet|\blocked\b/i;
+/** And what is retired as written: Beans in lower case, the bean picture, the old sign. */
+const RETIRED_AS_WRITTEN = /\bbeans\b|\u{1FAD8}|Ʀ/u;
 
 interface Id { pk: string; priv: crypto.KeyObject; name: string }
 function newId(name: string): Id {
@@ -253,7 +255,7 @@ async function main(): Promise<void> {
             ...(db.prepare('SELECT title, body FROM push_notices').all() as any[]).flatMap(r => [r.title, r.body]),
             ...(db.prepare("SELECT ciphertext FROM messages WHERE type = 'system'").all() as any[]).map(r => r.ciphertext),
         ] as string[];
-        const bad = [...new Set(kept.filter(t => RETIRED.test(t)))];
+        const bad = [...new Set(kept.filter(t => RETIRED.test(t) || RETIRED_AS_WRITTEN.test(t)))];
         assert(kept.length >= 40 && bad.length === 0, `${kept.length} titles, bodies and chat lines read, none with a retired word (${JSON.stringify(bad)})`);
     } finally {
         (globalThis as any).fetch = realFetch;

@@ -2406,18 +2406,6 @@
   },
   "All taken for now": "തൽക്കാലം എല്ലാം ഏറ്റെടുത്തു",
   "Sold out": "വിറ്റുതീർന്നു",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "ഒന്നിന് {n} 🫘",
-    "other": "ഒന്നിന് {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "അഥവാ എല്ലാം {n} 🫘",
-    "other": "അഥവാ എല്ലാം {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "എല്ലാം {n} 🫘",
-    "other": "എല്ലാം {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} ബാക്കി",
     "other": "{n} ബാക്കി"
@@ -3965,5 +3953,16 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
     "other": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അവ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
-  }
+  },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "അഥവാ എല്ലാം {n} പയർ",
+    "other": "അഥവാ എല്ലാം {n} പയർ"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "എല്ലാം {n} പയർ",
+    "other": "എല്ലാം {n} പയർ"
+  },
+  "This month: {trades} · {in} in · {out} out": "ഈ മാസം: {trades} · {in} വന്നു · {out} പോയി",
+  "This month so far: {trades} · {in} in · {out} out": "ഈ മാസം (ഭാഗികം): {trades} · {in} വന്നു · {out} പോയി",
+  "This month: no trades yet.": "ഈ മാസം: ഇതുവരെ ഇടപാടുകളൊന്നുമില്ല."
 }

@@ -2406,18 +2406,6 @@
   },
   "All taken for now": "Vorerst alles vergeben",
   "Sold out": "Ausverkauft",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘 je Stück",
-    "other": "{n} 🫘 je Stück"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "oder alle für {n} 🫘",
-    "other": "oder alle für {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "alle für {n} 🫘",
-    "other": "alle für {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} ÜBRIG",
     "other": "{n} ÜBRIG"
@@ -3969,5 +3957,16 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
     "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
-  }
+  },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "oder alle für {n} Bohne",
+    "other": "oder alle für {n} Bohnen"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "alle für {n} Bohne",
+    "other": "alle für {n} Bohnen"
+  },
+  "This month: {trades} · {in} in · {out} out": "Dieser Monat: {trades} · {in} ein · {out} aus",
+  "This month so far: {trades} · {in} in · {out} out": "Dieser Monat (teilweise): {trades} · {in} ein · {out} aus",
+  "This month: no trades yet.": "Dieser Monat: noch keine Tausche."
 }

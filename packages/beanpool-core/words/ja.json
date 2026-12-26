@@ -2325,15 +2325,6 @@
   },
   "All taken for now": "今はすべて引き受けられています",
   "Sold out": "売り切れ",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "1つ {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "または全部で {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "全部 {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "残り{n}"
   },
@@ -3786,5 +3777,14 @@
   "This one is free. No Beans move.": "これは無料です。豆は動きません。",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
-  }
+  },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "または全部で {n}豆"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "全部 {n}豆"
+  },
+  "This month: {trades} · {in} in · {out} out": "今月：{trades} · 入 {in} · 出 {out}",
+  "This month so far: {trades} · {in} in · {out} out": "今月（途中）：{trades} · 入 {in} · 出 {out}",
+  "This month: no trades yet.": "今月: 取引はまだありません。"
 }

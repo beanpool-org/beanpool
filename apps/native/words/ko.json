@@ -6082,8 +6082,6 @@
   "This link doesn't name a community this app can open.": "이 링크는 이 앱이 열 수 있는 커뮤니티를 가리키지 않아요.",
   "This link doesn't name a post this app can open.": "이 링크는 이 앱이 열 수 있는 게시물을 가리키지 않아요.",
   "This message's key isn't on this phone, so it can't be reported from here.": "이 메시지의 키가 이 휴대폰에 없어서 여기서는 신고할 수 없어요.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "이번 달(진행 중): {trades} · 들어온 것 +{in} · 나간 것 −{out}",
-  "This month: {trades} · +{in} in · −{out} out": "이번 달: {trades} · 들어온 것 +{in} · 나간 것 −{out}",
   "This phone already has a BeanPool account, so nothing was changed.": "이 휴대폰에는 이미 BeanPool 계정이 있어서 아무것도 바뀌지 않았어요.",
   "This phone can’t read its own key, so no copy was made.": "이 휴대폰이 자기 키를 읽을 수 없어서 사본이 만들어지지 않았어요.",
   "This phone couldn't save the claim. Try again.": "이 휴대폰이 소유권 등록을 저장하지 못했어요. 다시 시도하세요.",

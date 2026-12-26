@@ -238,13 +238,9 @@ export function EnterpriseBody({ card, colors }: { card: NonNullable<HomeCards['
             : tn(card.keepers, '{n} keeper', '{n} keepers', { n: card.keepers });
         const openTreasury = () => router.push({ pathname: '/treasury-detail', params: { publicKey: card.id, name: card.name } });
 
-        let monthLine: string | null = null;
+        let monthText: string | null = null;
         if (card.month) {
-            monthLine = t('This month: {trades} · +{in} in · −{out} out', {
-                trades: tn(card.month.trades, '{n} trade', '{n} trades', { n: formatCount(card.month.trades) }),
-                in: formatBeans(card.month.in_c),
-                out: formatBeans(card.month.out_c),
-            });
+            monthText = monthLine(card.month);
         }
 
         let latestLine: string | null = null;
@@ -303,11 +299,11 @@ export function EnterpriseBody({ card, colors }: { card: NonNullable<HomeCards['
                     onPress={openTreasury}
                     testID="home-enterprise-balance"
                 />
-                {monthLine && (
+                {monthText && (
                     <HomeRow
                         colors={colors}
-                        text={monthLine}
-                        a11y={t('{line}. Opens the enterprise ledger.', { line: monthLine })}
+                        text={monthText}
+                        a11y={t('{line}. Opens the enterprise ledger.', { line: monthText })}
                         onPress={openTreasury}
                         testID="home-enterprise-month"
                     />
@@ -681,17 +677,7 @@ export function BeansBody({ card, colors }: { card: NonNullable<HomeCards['beans
     const s = homeStyles(colors);
     const { main, sub } = beansLines(card);
     if (card.month) {
-        const monthText = card.month.more
-            ? t('This month (partial): {trades} · +{in} in · −{out} out', {
-                trades: tn(card.month.trades, '{n} trade', '{n} trades', { n: formatCount(card.month.trades) }),
-                in: formatBeans(card.month.in_c),
-                out: formatBeans(card.month.out_c),
-            })
-            : t('This month: {trades} · +{in} in · −{out} out', {
-                trades: tn(card.month.trades, '{n} trade', '{n} trades', { n: formatCount(card.month.trades) }),
-                in: formatBeans(card.month.in_c),
-                out: formatBeans(card.month.out_c),
-            });
+        const monthText = monthLine(card.month);
         const tier = card.tier && Object.prototype.hasOwnProperty.call(TIER_WORDS, card.tier) ? t(TIER_WORDS[card.tier as keyof typeof TIER_WORDS]) : card.tier || null;
         const tierKey = card.tier ? card.tier.toLowerCase() : undefined;
         const trustToken = tierKey && tierKey !== 'star' && tierKey in colors.trust

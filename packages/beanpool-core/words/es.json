@@ -2406,18 +2406,6 @@
   },
   "All taken for now": "Todos reservados por ahora",
   "Sold out": "Agotado",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘 c/u",
-    "other": "{n} 🫘 c/u"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "o todos por {n} 🫘",
-    "other": "o todos por {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "todos {n} 🫘",
-    "other": "todos {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "QUEDA {n}",
     "other": "QUEDAN {n}"
@@ -3969,5 +3957,16 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Pagas {n} frijol. Queda retenido en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes.",
     "other": "Pagas {n} frijoles. Quedan retenidos en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes."
-  }
+  },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "o todos por {n} frijol",
+    "other": "o todos por {n} frijoles"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "todos {n} frijol",
+    "other": "todos {n} frijoles"
+  },
+  "This month: {trades} · {in} in · {out} out": "Este mes: {trades} · {in} entran · {out} salen",
+  "This month so far: {trades} · {in} in · {out} out": "Este mes (parcial): {trades} · {in} entran · {out} salen",
+  "This month: no trades yet.": "Este mes: todavía no hay intercambios."
 }

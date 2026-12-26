@@ -6312,8 +6312,6 @@
   "This link doesn't name a community this app can open.": "این پیوند نام جامعه‌ای را نمی‌دهد که این برنامه بتواند باز کند.",
   "This link doesn't name a post this app can open.": "این پیوند نام پستی را نمی‌دهد که این برنامه بتواند باز کند.",
   "This message's key isn't on this phone, so it can't be reported from here.": "کلید این پیام روی این گوشی نیست، پس از اینجا نمی‌شود آن را گزارش کرد.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "این ماه (ناقص): {trades} · +{in} ورودی · −{out} خروجی",
-  "This month: {trades} · +{in} in · −{out} out": "این ماه: {trades} · +{in} ورودی · −{out} خروجی",
   "This phone already has a BeanPool account, so nothing was changed.": "این گوشی از قبل یک حساب BeanPool دارد، پس چیزی تغییر نکرد.",
   "This phone can’t read its own key, so no copy was made.": "این گوشی نمی‌تواند کلید خود را بخواند، پس نسخه‌ای ساخته نشد.",
   "This phone couldn't save the claim. Try again.": "این گوشی نتوانست ادعای مالکیت را ذخیره کند. دوباره تلاش کنید.",

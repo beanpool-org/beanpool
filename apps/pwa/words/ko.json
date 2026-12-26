@@ -3877,8 +3877,6 @@
   "This message couldn't be verified.": "이 메시지는 검증할 수 없어요.",
   "This message's key isn't in this browser, so it can't be edited here.": "이 메시지의 키가 이 브라우저에 없어서 여기서는 수정할 수 없어요.",
   "This message's key isn't in this browser, so it can't be reported from here.": "이 메시지의 키가 이 브라우저에 없어서 여기서는 신고할 수 없어요.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "이번 달(진행 중): {trades} · 들어온 것 +{in} · 나간 것 −{out}",
-  "This month: {trades} · +{in} in · −{out} out": "이번 달: {trades} · 들어온 것 +{in} · 나간 것 −{out}",
   "This node answered with a locked group's chat, not a direct message, so nothing opened.": "이 노드는 다이렉트 메시지가 아니라 잠긴 그룹의 채팅으로 응답해서 아무것도 열리지 않았어요.",
   "This node is serving an older key than one this app already holds.": "이 노드가 이 앱이 이미 가지고 있는 키보다 이전 버전의 키를 제공하고 있어요.",
   "This node now says this chat isn't locked. This browser has seen it locked, so it still locks every message, and sends nothing it can't lock.": "이 노드는 이제 이 채팅이 잠겨 있지 않다고 해요. 이 브라우저는 이 채팅이 잠긴 것을 본 적이 있으므로 모든 메시지를 계속 잠그고, 잠글 수 없는 것은 보내지 않아요.",

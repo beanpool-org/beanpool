@@ -4009,8 +4009,6 @@
   "This message couldn't be verified.": "Impossibile verificare questo messaggio.",
   "This message's key isn't in this browser, so it can't be edited here.": "La chiave di questo messaggio non è in questo browser, quindi non può essere modificato qui.",
   "This message's key isn't in this browser, so it can't be reported from here.": "La chiave di questo messaggio non è in questo browser, quindi non può essere segnalato da qui.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "Questo mese (parziale): {trades} · +{in} entrate · −{out} uscite",
-  "This month: {trades} · +{in} in · −{out} out": "Questo mese: {trades} · +{in} entrate · −{out} uscite",
   "This node answered with a locked group's chat, not a direct message, so nothing opened.": "Questo nodo ha risposto con la chat di un gruppo protetto, non con un messaggio diretto, quindi non si è aperto nulla.",
   "This node is serving an older key than one this app already holds.": "Questo nodo fornisce una chiave precedente a quella che l'app possiede già.",
   "This node now says this chat isn't locked. This browser has seen it locked, so it still locks every message, and sends nothing it can't lock.": "Questo nodo ora dice che questa chat non è protetta. Questo browser l'ha vista protetta, quindi protegge comunque ogni messaggio e non invia nulla che non possa proteggere.",

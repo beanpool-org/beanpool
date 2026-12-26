@@ -6082,8 +6082,6 @@
   "This link doesn't name a community this app can open.": "這個連結沒有指向本應用程式能開啟的社群。",
   "This link doesn't name a post this app can open.": "這個連結沒有指向本應用程式能開啟的貼文。",
   "This message's key isn't on this phone, so it can't be reported from here.": "這則訊息的金鑰不在這支手機上，所以無法從這裡檢舉。",
-  "This month (partial): {trades} · +{in} in · −{out} out": "本月（截至目前）：{trades} · 收入 +{in} · 支出 −{out}",
-  "This month: {trades} · +{in} in · −{out} out": "本月：{trades} · 收入 +{in} · 支出 −{out}",
   "This phone already has a BeanPool account, so nothing was changed.": "這支手機上已經有一個 BeanPool 帳號，所以沒有做任何更改。",
   "This phone can’t read its own key, so no copy was made.": "這支手機無法讀取它自己的金鑰，所以沒有建立副本。",
   "This phone couldn't save the claim. Try again.": "這支手機無法儲存認領。請重試。",

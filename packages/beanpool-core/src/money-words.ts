@@ -34,6 +34,20 @@ export function signedBeans(c: Hundredths): string {
     return tn(counted(c), '{n} Bean', '{n} Beans', { n: `+${formatHundredths(c)}` });
 }
 
+/** A written amount cut at its figure, so a card can draw the word small beside a large number (§2.2, rule 5). */
+export interface AmountParts { before: string; figure: string; after: string }
+
+/**
+ * `words` cut at the figure of `c` as written in it: "15 Beans an hour" is ['', '15', ' Beans an hour']. Words that don't
+ * carry the figure (a language that writes "one Bean" without a digit) come back whole, as the figure.
+ */
+export function amountParts(c: Hundredths, words: string = beansAmount(c)): AmountParts {
+    const figure = formatHundredths(c);
+    const at = words.indexOf(figure);
+    if (at < 0) return { before: '', figure: words, after: '' };
+    return { before: words.slice(0, at), figure, after: words.slice(at + figure.length) };
+}
+
 /** The market fee as it is written, "1.5%", from the rate the node charges (hundredths.ts FEE_NUM / FEE_DEN). */
 export function marketFeeRate(): string {
     const percent = (FEE_NUM * 100) / FEE_DEN;

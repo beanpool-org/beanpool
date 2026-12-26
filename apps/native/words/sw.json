@@ -6311,8 +6311,6 @@
   "This link doesn't name a community this app can open.": "Kiungo hiki hakitaji jumuiya ambayo programu hii inaweza kufungua.",
   "This link doesn't name a post this app can open.": "Kiungo hiki hakitaji chapisho ambalo programu hii inaweza kufungua.",
   "This message's key isn't on this phone, so it can't be reported from here.": "Ufunguo wa ujumbe huu haupo kwenye simu hii, kwa hivyo hauwezi kuripotiwa kutoka hapa.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "Mwezi huu (sehemu): {trades} · +{in} ndani · −{out} nje",
-  "This month: {trades} · +{in} in · −{out} out": "Mwezi huu: {trades} · +{in} ndani · −{out} nje",
   "This phone already has a BeanPool account, so nothing was changed.": "Simu hii tayari ina akaunti ya BeanPool, kwa hivyo hakuna kilichobadilishwa.",
   "This phone can’t read its own key, so no copy was made.": "Simu hii haiwezi kusoma ufunguo wake yenyewe, kwa hivyo hakuna nakala iliyotengenezwa.",
   "This phone couldn't save the claim. Try again.": "Simu hii haikuweza kuhifadhi dai. Jaribu tena.",

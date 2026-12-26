@@ -26,6 +26,7 @@ import { starredFirst as interestsStarredFirst } from '@beanpool/core';
 import { learnHomeLines, type HomeLearnCard } from '@beanpool/core';
 import { FIRST_STEPS_WORDS, firstStepsLeft, firstStepsOver, welcomeShape } from '@beanpool/core';
 import { FIND_COMMUNITY_WORDS, communitiesNear, communityPromiseLines, findCommunityState, isNearKm, knownCommunityCount, notAnsweringLately, t, type FindCommunityState } from '@beanpool/core';
+import { beansAmount, monthLine } from '@beanpool/core';
 import { closingDaysAway, formatCount, formatDate, formatNumber, tn, word, type WordKey } from '@beanpool/core';
 import { deviceLocalClock, eventWhenParts, repeatCaption, type RepeatPattern } from '@beanpool/core';
 import { LEARN_OPENS, STARTER_LAYOUT, cardOnNode, cardOrder, pinnedCards, type HomeCardInstance, type HomeLayoutV2 } from './home-layout';
@@ -828,7 +829,7 @@ export function beansFigure(c: number): string {
 }
 
 /** "12 Beans", "1 Bean", "12.50 Beans", "1,234.50 Beans": the member's balance in words, from whole hundredths. */
-export const beansAmount = (c: number) => tn(c / 100, '{n} Bean', '{n} Beans', { n: beansFigure(c) });
+export { beansAmount };
 
 /** "12 Beans · room to spend 200 · Resident"; a new member's "0 Beans · nothing to repay". Their own balance only (§3.1). */
 export function beansLines(b: NonNullable<HomeCards['beans']>): { line: string; note: string | null } {
@@ -1051,18 +1052,14 @@ export function dealStatusLine(d: DealItem): string {
     return when ? `${status} · ${when}` : status;
 }
 
-/** "This month: 5 trades · +120 in · −60 out" */
+/** "This month: 5 trades · 120 in · 60 out" (core money-words.ts, the words both apps say). */
 export function monthSummaryLine(m: MonthFigures): string {
-    const trades = tn(m.trades, '{n} trade', '{n} trades');
-    if (m.more) {
-        return t('This month (partial): {trades} · +{in} in · −{out} out', { trades, in: beansFigure(m.in_c), out: beansFigure(m.out_c) });
-    }
-    return t('This month: {trades} · +{in} in · −{out} out', { trades, in: beansFigure(m.in_c), out: beansFigure(m.out_c) });
+    return monthLine(m);
 }
 
 /** An enterprise's latest line: "Latest: +12 Beans from Ana · 2h ago" */
 export function enterpriseLatestLine(l: EnterpriseLine): string {
-    const sign = l.amount_c >= 0 ? '+' : '−';
+    const sign = l.amount_c > 0 ? '+' : l.amount_c < 0 ? '−' : '';
     const amount = `${sign}${beansFigure(Math.abs(l.amount_c))}`;
     const n = Math.abs(l.amount_c) / 100;
     const when = l.at ? formatRelativeTime(l.at) : '';

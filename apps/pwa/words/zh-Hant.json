@@ -3877,8 +3877,6 @@
   "This message couldn't be verified.": "此訊息無法驗證。",
   "This message's key isn't in this browser, so it can't be edited here.": "這則訊息的金鑰不在這個瀏覽器中，所以無法在這裡編輯。",
   "This message's key isn't in this browser, so it can't be reported from here.": "這則訊息的金鑰不在這個瀏覽器中，所以無法從這裡檢舉。",
-  "This month (partial): {trades} · +{in} in · −{out} out": "本月（截至目前）：{trades} · 收入 +{in} · 支出 −{out}",
-  "This month: {trades} · +{in} in · −{out} out": "本月：{trades} · 收入 +{in} · 支出 −{out}",
   "This node answered with a locked group's chat, not a direct message, so nothing opened.": "這個伺服器回傳的是一個已鎖定群組的聊天，而不是私訊，所以沒有開啟任何內容。",
   "This node is serving an older key than one this app already holds.": "此節點提供的金鑰版本早於此應用程式已持有的金鑰。",
   "This node now says this chat isn't locked. This browser has seen it locked, so it still locks every message, and sends nothing it can't lock.": "這個伺服器現在說這個聊天沒有被鎖定。這個瀏覽器曾看到它被鎖定，所以仍會鎖定每一則訊息，並且不會傳送任何無法鎖定的內容。",

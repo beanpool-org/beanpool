@@ -7232,8 +7232,6 @@
   "This link doesn't name a community this app can open.": "لا يحدد هذا الرابط مجتمعًا يمكن لهذا التطبيق فتحه.",
   "This link doesn't name a post this app can open.": "لا يحدد هذا الرابط منشورًا يمكن لهذا التطبيق فتحه.",
   "This message's key isn't on this phone, so it can't be reported from here.": "مفتاح هذه الرسالة غير موجود على هذا الهاتف، لذا لا يمكن الإبلاغ عنها من هنا.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "هذا الشهر (جزئي): {trades} · +{in} وارد · −{out} صادر",
-  "This month: {trades} · +{in} in · −{out} out": "هذا الشهر: {trades} · +{in} وارد · −{out} صادر",
   "This phone already has a BeanPool account, so nothing was changed.": "لدى هذا الهاتف حساب BeanPool بالفعل، لذا لم يتغير شيء.",
   "This phone can’t read its own key, so no copy was made.": "لا يستطيع هذا الهاتف قراءة مفتاحه، لذا لم تُنشأ نسخة.",
   "This phone couldn't save the claim. Try again.": "لم يستطع هذا الهاتف حفظ المطالبة. حاول مجددًا.",

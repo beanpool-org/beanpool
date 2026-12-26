@@ -6313,8 +6313,6 @@
   "This is {name}'s account on {host}. Bring it to this phone?": "Esta es la cuenta de {name} en {host}. ¿Traerla a este teléfono?",
   "This link doesn't name a post this app can open.": "Este enlace no indica una publicación que esta app pueda abrir.",
   "This message's key isn't on this phone, so it can't be reported from here.": "La clave de este mensaje no está en este teléfono, así que no se puede denunciar desde aquí.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "Este mes (parcial): {trades} · +{in} entran · −{out} salen",
-  "This month: {trades} · +{in} in · −{out} out": "Este mes: {trades} · +{in} entran · −{out} salen",
   "This phone already has a BeanPool account, so nothing was changed.": "Este teléfono ya tiene una cuenta de BeanPool, así que no se cambió nada.",
   "This phone can’t read its own key, so no copy was made.": "Este teléfono no puede leer su propia clave, así que no se hizo ninguna copia.",
   "This phone couldn't save the claim. Try again.": "Este teléfono no pudo guardar el reclamo. Inténtalo de nuevo.",

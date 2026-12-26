@@ -6081,8 +6081,6 @@
   "This link doesn't name a community this app can open.": "Tautan ini tidak menyebut komunitas yang bisa dibuka aplikasi ini.",
   "This link doesn't name a post this app can open.": "Tautan ini tidak menyebut postingan yang bisa dibuka aplikasi ini.",
   "This message's key isn't on this phone, so it can't be reported from here.": "Kunci pesan ini tidak ada di ponsel ini, jadi tidak bisa dilaporkan dari sini.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "Bulan ini (sebagian): {trades} · +{in} masuk · −{out} keluar",
-  "This month: {trades} · +{in} in · −{out} out": "Bulan ini: {trades} · +{in} masuk · −{out} keluar",
   "This phone already has a BeanPool account, so nothing was changed.": "Ponsel ini sudah punya akun BeanPool, jadi tidak ada yang diubah.",
   "This phone can’t read its own key, so no copy was made.": "Ponsel ini tidak bisa membaca kuncinya sendiri, jadi tidak ada salinan yang dibuat.",
   "This phone couldn't save the claim. Try again.": "Ponsel ini tidak bisa menyimpan klaim. Coba lagi.",

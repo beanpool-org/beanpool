@@ -6311,8 +6311,6 @@
   "This link doesn't name a community this app can open.": "Dieser Link nennt keine Community, die diese App öffnen kann.",
   "This link doesn't name a post this app can open.": "Dieser Link nennt keinen Beitrag, den diese App öffnen kann.",
   "This message's key isn't on this phone, so it can't be reported from here.": "Der Schlüssel dieser Nachricht ist nicht auf diesem Telefon, daher kann sie von hier aus nicht gemeldet werden.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "Dieser Monat (teilweise): {trades} · +{in} ein · −{out} aus",
-  "This month: {trades} · +{in} in · −{out} out": "Dieser Monat: {trades} · +{in} ein · −{out} aus",
   "This phone already has a BeanPool account, so nothing was changed.": "Dieses Telefon hat bereits ein BeanPool-Konto, daher wurde nichts geändert.",
   "This phone can’t read its own key, so no copy was made.": "Dieses Telefon kann seinen eigenen Schlüssel nicht lesen, daher wurde keine Kopie angelegt.",
   "This phone couldn't save the claim. Try again.": "Dieses Telefon konnte den Anspruch nicht speichern. Versuche es erneut.",

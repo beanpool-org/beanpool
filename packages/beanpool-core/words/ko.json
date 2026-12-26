@@ -2325,15 +2325,6 @@
   },
   "All taken for now": "지금은 전부 다른 사람이 맡았어요",
   "Sold out": "품절",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "개당 {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "또는 전부 {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "전부 {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "{n}개 남음"
   },
@@ -3786,5 +3777,14 @@
   "This one is free. No Beans move.": "이건 무료예요. 콩은 오가지 않아요.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "콩 {n}개를 내요. 일이 끝났다고 말할 때까지 안전 보관돼요. 그다음 {name}님이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
-  }
+  },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "또는 전부 콩 {n}개"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "전부 콩 {n}개"
+  },
+  "This month: {trades} · {in} in · {out} out": "이번 달: {trades} · 들어온 것 {in} · 나간 것 {out}",
+  "This month so far: {trades} · {in} in · {out} out": "이번 달(진행 중): {trades} · 들어온 것 {in} · 나간 것 {out}",
+  "This month: no trades yet.": "이번 달: 아직 거래가 없어요."
 }

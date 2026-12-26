@@ -6311,8 +6311,6 @@
   "This link doesn't name a community this app can open.": "Bu bağlantı, bu uygulamanın açabileceği bir topluluğu göstermiyor.",
   "This link doesn't name a post this app can open.": "Bu bağlantı, bu uygulamanın açabileceği bir gönderiyi göstermiyor.",
   "This message's key isn't on this phone, so it can't be reported from here.": "Bu mesajın anahtarı bu telefonda yok, bu yüzden buradan bildirilemez.",
-  "This month (partial): {trades} · +{in} in · −{out} out": "Bu ay (kısmi): {trades} · +{in} giren · −{out} çıkan",
-  "This month: {trades} · +{in} in · −{out} out": "Bu ay: {trades} · +{in} giren · −{out} çıkan",
   "This phone already has a BeanPool account, so nothing was changed.": "Bu telefonda zaten bir BeanPool hesabı var, bu yüzden hiçbir şey değişmedi.",
   "This phone can’t read its own key, so no copy was made.": "Bu telefon kendi anahtarını okuyamıyor, bu yüzden kopya yapılmadı.",
   "This phone couldn't save the claim. Try again.": "Bu telefon sahiplenmeyi kaydedemedi. Tekrar dene.",

@@ -83,6 +83,10 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
     // The form goes once it is done: focus goes to the heading, which stays, never to the page behind.
     useEffect(() => { if (done) card.current?.querySelector<HTMLElement>('h2')?.focus(); }, [!!done]);
 
+    // The tick asks for a reason: on a small screen the reasons open below the fold, so they are brought into view.
+    const why = useRef<HTMLParagraphElement>(null);
+    useEffect(() => { if (alsoReport) why.current?.scrollIntoView?.({ block: 'start' }); }, [alsoReport]);
+
     const block = blockSheet({ name, alsoReport, sees });
     const report = reportSheet({ name, sees });
     const reporting = kind === 'report' || (kind === 'block' && alsoReport);
@@ -129,7 +133,8 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
     }
 
     const tick = (checked: boolean, set: (on: boolean) => void, label: string, testId: string) => (
-        <label className="flex items-center gap-3 min-h-[44px] text-sm font-semibold text-nature-900 dark:text-white cursor-pointer">
+        // shrink-0: in a card taller than the window a long name's lines were squeezed into 44 px, over the sentence above.
+        <label className="shrink-0 flex items-center gap-3 min-h-[44px] text-sm font-semibold text-nature-900 dark:text-white cursor-pointer">
             <input type="checkbox" data-testid={testId} checked={checked} disabled={sending} onChange={(e) => { set(e.target.checked); setError(null); }}
                 className="w-5 h-5 shrink-0 accent-bp-danger-fill cursor-pointer" />
             <span className="min-w-0 break-words">{label}</span>
@@ -163,7 +168,7 @@ export function MemberSheet({ kind, me, targetPubkey, name, onClose, onBlockChan
                         {kind === 'block' && tick(alsoReport, setAlsoReport, block.alsoReport, 'also-report')}
                         {reporting && (
                             <>
-                                <p data-testid="member-sheet-note" className="m-0 text-sm text-nature-700 dark:text-nature-200 break-words">{note}</p>
+                                <p ref={why} data-testid="member-sheet-note" className="m-0 text-sm text-nature-700 dark:text-nature-200 break-words">{note}</p>
                                 <div role="group" aria-labelledby="member-sheet-why">
                                     <p id="member-sheet-why" className="m-0 mb-2 text-sm font-bold text-nature-900 dark:text-white">{report.why}</p>
                                     <ReportReasons picked={reason} onPick={(r) => { setReason(r); setError(null); }} />

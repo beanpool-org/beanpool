@@ -552,7 +552,7 @@ export default function ProjectsScreen() {
                                 <Text style={styles.statCardLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{inCapitalsOf(t('Commons Pool'))}</Text>
                                 <View style={styles.statCardValueRow}>
                                     {poolKnown
-                                        ? <CurrencyDisplay amount={formatHundredths(balanceState.commons_c)} style={styles.statCardAmount} />
+                                        ? <CurrencyDisplay amount={formatHundredths(balanceState.commons_c)} amount_c={balanceState.commons_c} small style={styles.statCardAmount} />
                                         : <Text style={styles.statCardAmount} testID="commons-pool-unknown">—</Text>}
                                 </View>
                             </View>

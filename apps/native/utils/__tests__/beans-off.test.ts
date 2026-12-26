@@ -122,12 +122,12 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         const src = read('components/MyDealsSheet.tsx');
         expect(src).toContain("initialTab = 'pending', showsBeans = true }: MyDealsSheetProps");
         const lines = src.split('\n');
-        const beans = lines.flatMap((l, i) => (l.includes("require('../assets/images/bean.png')") ? [i] : []));
+        const beans = lines.flatMap((l, i) => (l.includes('<CurrencyDisplay ') ? [i] : []));
         expect(beans.length).toBe(2);
         for (const i of beans) expect(lines.slice(i - 5, i).join('\n')).toContain('{showsBeans && (');
         // Each figure is whole hundredths of a Bean (a deal's amount_c, a listing's price_c), written by formatHundredths.
-        expect(block(src, '{showsBeans && (')).toContain("{movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}");
-        expect(src.split('{showsBeans && (')[2]).toContain("{item.price_c === undefined ? '?' : formatHundredths(item.price_c)}");
+        expect(block(src, '{showsBeans && (')).toContain("amount={`${movedNothing(item.status) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`}");
+        expect(src.split('{showsBeans && (')[2]).toContain("amount={item.price_c === undefined ? '?' : formatHundredths(item.price_c)}");
         const market = read('app/(tabs)/market.tsx');
         const mount = market.slice(market.indexOf('<MyDealsSheet'), market.indexOf('/>', market.indexOf('<MyDealsSheet')));
         // Where deals are previewed, the sample's amounts are Example Valley's Beans, drawn as a local community's are.
@@ -164,12 +164,11 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         expect(src.split("router.push('/(tabs)/ledger')").length - 1).toBe(1);
         // The listing's figure sits in the showsBeans block that holds it (the Trust & safety panel has its own above it).
         // The figure is the listing's price in whole hundredths (price_c), written by formatHundredths.
-        const figure = src.indexOf('{formatHundredths(p.price_c)}');
+        const figure = src.indexOf('amount={formatHundredths(p.price_c)}');
         expect(figure).toBeGreaterThan(-1);
         const listing = block(src.slice(src.lastIndexOf('\n', src.lastIndexOf('{showsBeans && (', figure)) + 1), '{showsBeans && (');
-        expect(listing).toContain('{formatHundredths(p.price_c)}');
-        expect(listing).toContain('bean.png');
-        expect(src.split('bean.png').length - 1).toBe(1);
+        expect(listing).toContain('<CurrencyDisplay amount={formatHundredths(p.price_c)}');
+        expect(src).not.toContain('bean.png');
     });
 
     it('Settings: no Community Pricing Guide (Beans estimates)', () => {

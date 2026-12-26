@@ -12,8 +12,8 @@ interface Props {
     price_c: number | null | undefined;
     /** 'offer' or 'need'. */
     type: string | null | undefined;
-    /** The unit written after a priced amount ("/Hr"); a free listing draws none. */
-    unit?: string;
+    /** The listing's price unit (price_type): a priced amount says it in words, "Beans an hour". A free listing draws none. */
+    per?: string | null;
     style?: StyleProp<TextStyle>;
     /**
      * The listing itself (the phone's cached row, or a post): an Offer priced for each one then draws "300 🫘 each" in place of the
@@ -26,10 +26,10 @@ interface Props {
 
 /**
  * A listing's price on a card, a row or a map card (the Market's grid, compact and list cards and the map's preview card): the
- * amount with the Beans sign and its unit, or "Free" for a listing priced at 0 (core listing-price.ts, the one rule both apps
+ * amount and the word, small, with its unit, or "Free" for a listing priced at 0 (core listing-price.ts, the one rule both apps
  * read). Free is words and nothing else: no Beans sign, no unit, and a screen reader reads "Free", not "0".
  */
-export function ListingPrice({ price_c, type, unit = '', style, listing, showAll = false }: Props) {
+export function ListingPrice({ price_c, type, per, style, listing, showAll = false }: Props) {
     const free = freePriceWords(price_c, type, 'short');
     const each = free || listing === undefined ? null : perItemCard(listing);
     if (free || each?.price) {
@@ -52,5 +52,5 @@ export function ListingPrice({ price_c, type, unit = '', style, listing, showAll
             </View>
         );
     }
-    return <CurrencyDisplay amount={`${price_c === undefined ? '?' : formatHundredths(price_c)}${unit}`} style={style} asView={true} />;
+    return <CurrencyDisplay amount={price_c === undefined ? '?' : formatHundredths(price_c)} amount_c={price_c} per={per} small style={style} asView={true} />;
 }

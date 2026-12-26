@@ -15,6 +15,7 @@ import { ReviewModal } from '../components/ReviewModal';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
 import { clearWaitingArchetype, keepQuizResult, keepWaitingArchetype, onGuestVisit, removeWorkingStyle } from '../utils/working-style';
 import { parseArchetype, calculateSynergy, newestArchetype, publicArchetype, ARCHETYPES, type QuizResult, type PublicCreatorChannel } from '@beanpool/core';
+import { CurrencyDisplay } from '../components/CurrencyDisplay';
 import { ListPhoto } from '../components/ListPhoto';
 import { getCanonicalProfile } from '../utils/canonical-profile';
 import { ChannelChips } from '../components/ChannelChips';
@@ -1686,8 +1687,8 @@ export default function PublicProfileScreen() {
                         </View>
                         <View style={styles.trustRight}>
                             <View style={{ alignItems: 'flex-end' }}>
-                                {/* Whole hundredths (getBalance's balance_c): a true minus below zero, a plus at and above it. */}
-                                <Text style={styles.trustBalance}>{(balanceInfo.balance_c ?? 0) >= 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c ?? 0)}</Text>
+                                {/* Whole hundredths (getBalance's balance_c): a true minus below zero, a plus above it, zero with no sign. */}
+                                <Text style={styles.trustBalance}>{(balanceInfo.balance_c ?? 0) > 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c ?? 0)}</Text>
                                 <Text style={styles.trustSub}>{t('Beans')}</Text>
                             </View>
                             <MaterialCommunityIcons name="chevron-right" size={22} color={colors.text.secondary} />
@@ -1921,8 +1922,7 @@ export default function PublicProfileScreen() {
                                                                     {/* Priced at 0 it reads Free, with no Beans sign (core listing-price.ts, as on every card). The price is
                                                                         whole hundredths (the copy's price_c): formatHundredths, "—" for one that isn't. */}
                                                                     {freePriceWords(p.price_c, p.type) ? <Text style={styles.creditAmount}>{freePriceWords(p.price_c, p.type)}</Text> : <>
-                                                                    <Text style={styles.creditAmount}>{formatHundredths(p.price_c)}</Text>
-                                                                    <Image accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" source={require('../assets/images/bean.png')} style={styles.beanIcon} />
+                                                                    <CurrencyDisplay amount={formatHundredths(p.price_c)} amount_c={p.price_c} small style={styles.creditAmount} />
                                                                     </>}
                                                                 </View>
                                                                 )}

@@ -1872,9 +1872,8 @@ function PostDetailModal() {
                         <Text style={[shell.boxLabel, styles.termsLabel]}>{priceLabel}</Text>
                         <View style={styles.priceRow}>
                             {freeWords ? <Text style={styles.priceValue} testID="price-free">{freeWords}</Text> : eachPrice ?? <>
-                            <CurrencyDisplay amount={formatHundredths(post.price_c)} style={styles.priceValue} asView={true} />
-                            {/* The unit, a space after the amount: " / Hr". */}
-                            <Text style={styles.priceUnit}>{priceUnitWords(post.price_type) ? ` ${priceUnitWords(post.price_type)}` : ''}</Text>
+                            {/* The amount, the word small beside it, and the rate in words: "10 Beans an hour". */}
+                            <CurrencyDisplay amount={formatHundredths(post.price_c)} amount_c={post.price_c} per={post.price_type} small style={styles.priceValue} asView={true} />
                             </>}
                         </View>
                         {/* An Offer priced for each one (DESIGN-per-item-price-fable.md §2.2): how many are left, then the price for all of

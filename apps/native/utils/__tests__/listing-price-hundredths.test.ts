@@ -29,31 +29,37 @@ let root: Root | null = null;
 let host: HTMLElement | null = null;
 afterEach(() => { act(() => root?.unmount()); host?.remove(); root = null; host = null; setLanguage('en'); });
 
-function figure(price_c: number | null | undefined, unit = '', type = 'offer'): string {
+function figure(price_c: number | null | undefined, per = '', type = 'offer'): string {
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
-    act(() => root!.render(createElement(ListingPrice, { price_c, type, unit }) as any));
-    // CurrencyDisplay writes the figure, a no-break space, then the Beans sign (an image, no text).
-    return (host.textContent ?? '').replace(/\u00A0/g, '');
+    act(() => root!.render(createElement(ListingPrice, { price_c, type, per }) as any));
+    // The figure and the word, with no picture standing for the unit (money words §2.2).
+    expect(host.querySelector('img')).toBeNull();
+    return host.textContent ?? '';
 }
 
 describe('the card\'s figure (ListingPrice) reads whole hundredths', () => {
     it.each([
-        [1, '0.01'], [100, '1'], [4925, '49.25'], [50000, '500'], [123456, '1,234.56'], [1250, '12.50'],
-    ])('%i hundredths: "%s" and its unit', (price_c, shown) => {
-        expect(figure(price_c, '/Hr')).toBe(`${shown}/Hr`);
+        [1, '0.01 Beans'], [100, '1 Bean'], [4925, '49.25 Beans'], [50000, '500 Beans'], [123456, '1,234.56 Beans'], [1250, '12.50 Beans'],
+    ])('%i hundredths: "%s"', (price_c, shown) => {
+        expect(figure(price_c)).toBe(shown);
+    });
+
+    it('a rate is said in words, never "/Hr"', () => {
+        expect(figure(2000, 'hourly')).toBe('20 Beans an hour');
+        expect(figure(100, 'per_kg')).toBe('1 Bean a kilo');
     });
 
     it('0 is Free, words only (no figure, no unit); no figure held is "—", never Free; none sent is "?"', () => {
-        expect(figure(0, '/Hr')).toBe('Free');
-        expect(figure(null)).toBe('—');
-        expect(figure(undefined)).toBe('?');
+        expect(figure(0, 'hourly')).toBe('Free');
+        expect(figure(null)).toBe('— Beans');
+        expect(figure(undefined)).toBe('? Beans');
     });
 
     it('in the member\'s language: the decimal mark is theirs', () => {
         setLanguage('fr');
-        expect(figure(4925)).toBe('49,25');
+        expect(figure(4925)).toBe('49,25 haricots');
     });
 });
 

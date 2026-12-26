@@ -778,7 +778,7 @@ export default function ChatsScreen() {
                 </View>
                 {item.amount_c ? (
                     <View style={styles.actionAmountBadge}>
-                        <CurrencyDisplay amount={formatHundredths(item.amount_c)} style={styles.actionAmountText} asView />
+                        <CurrencyDisplay amount={formatHundredths(item.amount_c)} amount_c={item.amount_c} small style={styles.actionAmountText} asView />
                     </View>
                 ) : null}
             </View>

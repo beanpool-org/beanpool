@@ -2048,7 +2048,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                                     <Text style={styles.dealCardMeta} numberOfLines={1}>{dealStateWords(dealStep(localDealRow(d, identity!.publicKey), identity!.publicKey), null)}</Text>
                                 ) : (
                                     <Text style={styles.dealCardMeta} numberOfLines={1}>
-                                        <Sentence text={d.status === 'completed' ? t('{amount} · completed') : t('{amount} · held in trust')} parts={{ amount: <CurrencyDisplay amount={formatHundredths(d.amount_c)} style={styles.dealCardMeta} /> }} />
+                                        <Sentence text={d.status === 'completed' ? t('{amount} · completed') : t('{amount} · held in trust')} parts={{ amount: <CurrencyDisplay amount={formatHundredths(d.amount_c)} amount_c={d.amount_c} style={styles.dealCardMeta} /> }} />
                                     </Text>
                                 )}
                                 {(() => {
@@ -2161,7 +2161,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                             <MaterialCommunityIcons name="check-circle-outline" size={18} color={colors.text.inverse} style={{ marginRight: 6 }} />
                             <Text style={[styles.inlineActionReleaseText, { flexShrink: 1 }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
                                 {actionLoading ? t('Processing...') : (
-                                    <Sentence text={t('Release {amount}')} parts={{ amount: <CurrencyDisplay amount={formatHundredths(pendingTx.amount_c)} style={styles.inlineActionReleaseText} /> }} />
+                                    <Sentence text={t('Release {amount}')} parts={{ amount: <CurrencyDisplay amount={formatHundredths(pendingTx.amount_c)} amount_c={pendingTx.amount_c} style={styles.inlineActionReleaseText} /> }} />
                                 )}
                             </Text>
                         </Pressable>

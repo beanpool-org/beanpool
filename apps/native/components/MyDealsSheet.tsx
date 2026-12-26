@@ -10,6 +10,7 @@ import { useTheme, useStyles } from '../app/ThemeContext';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { listSheetLayout } from '../utils/bottom-sheet-layout';
 import { billLines, dealsNeedingMe, openDeals, dealStep, dealStateWords, formatDate, formatHundredths, itemDealTitle, notSeenOfDeal, notSeenWords, standingHistoryLine, standingLines, standingLoweredHistoryLine, standingPanel, t, word, type WordKey } from '@beanpool/core';
+import { CurrencyDisplay } from './CurrencyDisplay';
 import { Sentence } from './Sentence';
 import { LISTING_MOMENT, takeNotifyMoment, useNotifyLine } from './NotifyLine';
 import { ExampleHeader, LocalCommunityMark, LocalCommunitySheet } from './showcase/LocalCommunityMark';
@@ -622,10 +623,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                                 turned-down deal moved nothing: no sign and no loss colour (W19). */}
                             {showsBeans && (
                             <View testID={`deal-amount-${item.id}`} style={{ flexDirection: 'row', alignItems: 'center', marginLeft: 'auto', flexShrink: 0 }}>
-                                <Text style={[styles.creditAmount, { color: movedNothing(item.status) ? colors.text.muted : isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} numberOfLines={1}>
-                                    {movedNothing(item.status) ? '' : isBuyer ? '- ' : '+ '}{formatHundredths(item.amount_c)}
-                                </Text>
-                                <Image source={require('../assets/images/bean.png')} style={styles.beanIcon} />
+                                <CurrencyDisplay amount={`${movedNothing(item.status) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`} amount_c={item.amount_c} small style={[styles.creditAmount, { color: movedNothing(item.status) ? colors.text.muted : isBuyer ? colors.feedback.danger.fg : colors.brand.primary }]} />
                             </View>
                             )}
                         </View>
@@ -758,10 +756,7 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                             {/* The listing's price, whole hundredths: none sent reads "?", as it always did; one that isn't whole hundredths "—". */}
                             {showsBeans && (
                             <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                <Text style={styles.creditAmount} numberOfLines={1}>
-                                    {item.price_c === undefined ? '?' : formatHundredths(item.price_c)}
-                                </Text>
-                                <Image source={require('../assets/images/bean.png')} style={styles.beanIcon} />
+                                <CurrencyDisplay amount={item.price_c === undefined ? '?' : formatHundredths(item.price_c)} amount_c={item.price_c} small style={styles.creditAmount} />
                             </View>
                             )}
                         </View>

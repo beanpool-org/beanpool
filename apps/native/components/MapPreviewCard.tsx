@@ -60,26 +60,6 @@ export function MapPreviewCard({ post, copy, showsBeans, onOpen, onClose }: MapP
     );
 }
 
-/** The unit after a listing's price, as the Market's list card writes it (market.tsx `priceUnit`): per hour, day, week, month, year or kilo. */
-function priceUnit(priceType: string | null | undefined): string {
-    if (!isPriceUnit(priceType)) return '';
-    switch (priceType) {
-        case 'hourly': return t('/Hr', undefined, 'price per hour');
-        case 'daily': return t('/Dy', undefined, 'price per day');
-        case 'weekly': return t('/Wk', undefined, 'price per week');
-        case 'monthly': return t('/Mo', undefined, 'price per month');
-        case 'yearly': return t('/Yr', undefined, 'price per year');
-        case 'per_kg': return t('/kg', undefined, 'price per kilo');
-        case 'fixed':
-        case 'each':
-            return '';
-        default: {
-            const _exhaustive: never = priceType;
-            return _exhaustive;
-        }
-    }
-}
-
 function ListingPinCard({ post, copy, showsBeans, me, onOpen }: {
     post: any; copy: EventCopy | null; showsBeans: boolean; me: string | null; onOpen: () => void;
 }) {
@@ -124,7 +104,7 @@ function ListingPinCard({ post, copy, showsBeans, me, onOpen }: {
                         {groupOnly && <CardChip shell={shell} role="quiet" label={t('🔒 Only {group} can see this', { group: groupName })} wrap />}
                     </View>
                     {showsBeans && !copy && (
-                        <ListingPrice price_c={post.price_c} type={post.type} unit={priceUnit(post.price_type)} style={shell.price} listing={post} />
+                        <ListingPrice price_c={post.price_c} type={post.type} per={post.price_type} style={shell.price} listing={post} />
                     )}
                 </View>
                 <Text style={[shell.loud, styles.title]} numberOfLines={1}>{post.title}</Text>

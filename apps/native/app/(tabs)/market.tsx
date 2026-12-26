@@ -89,26 +89,6 @@ const FOR_YOU_HEADING = word('★ For You Feed');
 /** A listing's type badge, in the member's language (the listing branch only: polls and events have cards of their own). */
 const typeBadge = (type: string): string => (type === 'offer' ? t('OFFER') : t('NEED'));
 
-/** The unit after a listing's price: per hour, day, week, month, year or kilo, or none for a total. */
-function priceUnit(priceType: string | null | undefined): string {
-    if (!isPriceUnit(priceType)) return '';
-    switch (priceType) {
-        case 'hourly': return t('/Hr', undefined, 'price per hour');
-        case 'daily': return t('/Dy', undefined, 'price per day');
-        case 'weekly': return t('/Wk', undefined, 'price per week');
-        case 'monthly': return t('/Mo', undefined, 'price per month');
-        case 'yearly': return t('/Yr', undefined, 'price per year');
-        case 'per_kg': return t('/kg', undefined, 'price per kilo');
-        case 'fixed':
-        case 'each':
-            return '';
-        default: {
-            const _exhaustive: never = priceType;
-            return _exhaustive;
-        }
-    }
-}
-
 /** The compact row's author line: whole sentences per variant, with the Elder mark and the member's own. */
 function byLine(name: string, elder: boolean, own: boolean): string {
     if (elder && own) return t('by {name} ⛰️ 👤 (You)', { name });
@@ -1691,7 +1671,6 @@ export default function MarketScreen() {
         const groupName = item.target_group_name || item.targetGroupName || t('Group');
         const groupScopeBadgeText = isGroupScope ? t('🔒 Only {group} can see this', { group: groupName }) : null;
 
-        const priceLabel = priceUnit(item.price_type);
         // A member's copy on the global community: where it is from and its price there, in words, where its author would be.
         const copy = eventCopyOf(item);
         // An Offer priced for each one (core per-item.ts, DESIGN-per-item-price-fable.md §2.1): "300 🫘 each" where the price stands and
@@ -1767,7 +1746,7 @@ export default function MarketScreen() {
                         )}
                         {showsBeans && !copy && (
                             <View style={[shell.gridBadge, shell.gridPriceEnd]}>
-                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={shell.gridPriceText} listing={item} showAll />
+                                <ListingPrice price_c={item.price_c} type={item.type} per={item.price_type} style={shell.gridPriceText} listing={item} showAll />
                             </View>
                         )}
                         </View>
@@ -1848,7 +1827,7 @@ export default function MarketScreen() {
                         </View>
                         <View style={shell.compactEnd}>
                             {showsBeans && !copy && (
-                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={shell.compactPrice} listing={item} showAll />
+                                <ListingPrice price_c={item.price_c} type={item.type} per={item.price_type} style={shell.compactPrice} listing={item} showAll />
                             )}
                             {/* The one chip (10/800, 6 x 2, corners 6): OFFER / NEED in their pairs. */}
                             <CardChip
@@ -1900,7 +1879,7 @@ export default function MarketScreen() {
                                 {groupScopeBadgeText && <CardChip shell={shell} role="quiet" label={groupScopeBadgeText} testID="card-group-chip" wrap />}
                             </View>
                             {showsBeans && !copy && (
-                                <ListingPrice price_c={item.price_c} type={item.type} unit={priceLabel || ''} style={[styles.price, { fontSize: 16 }]} listing={item} />
+                                <ListingPrice price_c={item.price_c} type={item.type} per={item.price_type} style={[styles.price, { fontSize: 16 }]} listing={item} />
                             )}
                         </View>
 

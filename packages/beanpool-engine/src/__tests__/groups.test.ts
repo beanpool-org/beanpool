@@ -908,6 +908,14 @@ describe('Groups Engine & Convenor Moderation (§9)', () => {
             deleteGroupPost(db, group.id, 'carol_pub', 'post_g1');
         }, /UNAUTHORIZED/i);
 
+        // A deal under way on it: refused, and the post stays up, until the deal ends
+        db.prepare("INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, status) VALUES ('tx_g1', 'post_g1', 'carol_pub', 'bob_pub', 'pending')").run();
+        assert.throws(() => {
+            deleteGroupPost(db, group.id, 'alice_pub', 'post_g1');
+        }, { message: 'This post has a deal under way. Finish or cancel the deal before you delete the post.' });
+        assert.strictEqual((db.prepare("SELECT active FROM posts WHERE id = 'post_g1'").get() as any).active, 1);
+        db.prepare("UPDATE marketplace_transactions SET status = 'cancelled' WHERE id = 'tx_g1'").run();
+
         // Convenor deletes post
         const deleted = deleteGroupPost(db, group.id, 'alice_pub', 'post_g1');
         assert.ok(deleted);

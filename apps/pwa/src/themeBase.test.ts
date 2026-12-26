@@ -152,27 +152,28 @@ describe("the web's base comes from the colour library, per set", () => {
         const base = brandBase();
         const night = base[':root.dark-theme[data-bp-theme="night"]'];
         for (const [name, value] of Object.entries(night)) expect(base[':root.dark-theme'][name], name).not.toBe(value);
-        // The 15 accent-family roles T0 gives Dark, the 11 ramp steps, the 6 grounds (with the hover row) and the 3 greys
-        // that differ (secondary, muted, the field edge; the primary words are Classic's).
-        expect(Object.keys(night).filter((n) => !n.startsWith('--bp-n-') && !/^--bp-(web|doodle|text|edge)-/.test(n))).toHaveLength(15);
+        // The 15 accent-family roles T0 gives Dark, the own bubble's 4 (the web's since chat slice CH1), the 11 ramp steps,
+        // the 6 grounds (with the hover row) and the 3 greys that differ (secondary, muted, the field edge; the primary
+        // words are Classic's).
+        expect(Object.keys(night).filter((n) => !n.startsWith('--bp-n-') && !/^--bp-(web|doodle|text|edge)-/.test(n))).toHaveLength(19);
+        expect(Object.keys(night).filter((n) => n.startsWith('--bp-bubble-'))).toHaveLength(4);
         expect(Object.keys(night).filter((n) => /^--bp-(text|edge)-/.test(n))).toHaveLength(3);
         expect(Object.keys(night).filter((n) => n.startsWith('--bp-n-'))).toHaveLength(11);
         expect(Object.keys(night).filter((n) => /^--bp-(web|doodle)-/.test(n))).toHaveLength(6);
     });
 
-    it("the own chat bubble is the sage fill under white: 4.86:1 in Classic dark (main's --accent was 3.28), 4.5+ in every set", () => {
+    it("the own chat bubble is the library's tint under its ink, 4.5+ in every set (chat slice CH1)", () => {
         const page = fs.readFileSync(path.join(SRC, 'pages/MessagesPage.tsx'), 'utf8');
-        expect(page).toContain("background: isMe ? 'var(--bp-sage-fill)' : 'var(--bg-card)',");
-        expect(page).toContain("background: failed ? 'var(--bp-chip-danger-tint)' : 'var(--bp-sage-fill)',"); // a line still going
+        expect(page).toContain("background: isMe ? 'var(--bp-bubble-tint)' : 'var(--bg-card)',");
+        expect(page).toContain("background: failed ? 'var(--bp-chip-danger-tint)' : 'var(--bp-bubble-tint)',"); // a line still going
         for (const set of BRAND_SETS) {
             const v = brandCssVariableMap(set);
-            expect(v['--bp-sage-on'], set).toBe('#ffffff');
-            expect(contrastRatio(v['--bp-sage-on'], v['--bp-sage-fill']), set).toBeGreaterThanOrEqual(4.5);
+            for (const mark of ['ink', 'meta', 'read']) {
+                expect(contrastRatio(v[`--bp-bubble-${mark}`], v['--bp-bubble-tint']), `${set} ${mark}`).toBeGreaterThanOrEqual(4.5);
+            }
         }
-        expect(contrastRatio('#ffffff', brandCssVariableMap('dark')['--bp-sage-fill']).toFixed(2)).toBe('4.86');
-        expect(brandCssVariableMap('light')['--bp-sage-fill']).toBe('#647664'); // Light's bubble: main's --accent, unchanged
-        // Can fail: main's dark --accent under the same white words.
-        expect(contrastRatio('#ffffff', '#809380').toFixed(2)).toBe('3.28');
+        // Can fail: white words, the sage bubble's, on Light's tint.
+        expect(contrastRatio('#ffffff', brandCssVariableMap('light')['--bp-bubble-tint']).toFixed(2)).toBe('1.19');
     });
 
     it('--accent is gone: no declaration in index.css, no var(--accent) or *-accent class in the app', () => {

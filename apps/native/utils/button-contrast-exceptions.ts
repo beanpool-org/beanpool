@@ -8,7 +8,7 @@ import type { BrandSet } from '@beanpool/core';
  * (3:1 for words of 24px, or 18.66px and bold) in any colour set (light, Classic dark, Dark). An entry here excuses ONE such pair, in one file:
  * the words' colour written at `wordsLine` over the background written at `backgroundLine`. Every element that draws
  * that one pair is excused (the report's "also drawn at" lines); the same two colours written anywhere else in the file
- * are another pair, and still fail until they have their own entry. It starts empty and is meant to stay that way: a pair
+ * are another pair, and still fail until they have their own entry. It is meant to stay short: a pair
  * that reads badly is fixed in the screen (fill under words is brand.fill with text.onBrand, never text.heading with
  * text.inverse - they are the same white in dark), not listed.
  *
@@ -36,4 +36,18 @@ export interface ContrastException {
     reason: string;
 }
 
-export const BUTTON_CONTRAST_EXCEPTIONS: readonly ContrastException[] = [];
+// The header draws the leafy banner picture under a half-black wash, over the card fill of its own wrapper
+// (components/GlobalHeader.tsx, the absoluteFill View): the scanner reads the wrapper's fill and can't see the picture, so
+// its white icons read as white on Light's white card. GlobalHeader is a protected file.
+const OVER_BANNER = 'Drawn over the header\'s banner picture and its half-black wash, not on the card fill under them.';
+const header = (words: string, wordsLine: number): ContrastException =>
+    ({ file: 'components/GlobalHeader.tsx', words, wordsLine, background: 'colors.surface.card', backgroundLine: 58, theme: 'light', reason: OVER_BANNER });
+
+export const BUTTON_CONTRAST_EXCEPTIONS: readonly ContrastException[] = [
+    header('"#ffffff"', 444),
+    header('"#ffffff"', 457),
+    header('colors.feedback.warning.solid', 476),
+    header("'#ffffff'", 476),
+    // The bell's pressed wash, in the same header.
+    { file: 'components/NeedsYouIcons.tsx', words: 'NEUTRAL', wordsLine: 399, background: "'rgba(255,255,255,0.15)'", backgroundLine: 510, theme: 'light', reason: OVER_BANNER },
+];

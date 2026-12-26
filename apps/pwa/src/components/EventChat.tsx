@@ -279,7 +279,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                                     <div className="flex-1 min-w-0">
                                         <div className="flex flex-wrap items-baseline gap-x-2 min-w-0">
                                             <span className="flex-1 min-w-[5rem] truncate text-sm font-bold text-nature-900 dark:text-white">{author}</span>
-                                            <span className="flex-shrink-0 text-[11px] text-nature-400">{formatTime(m.timestamp)}</span>
+                                            <span data-testid="event-chat-time" className="flex-shrink-0 text-[11px] text-nature-700 dark:text-nature-400">{formatTime(m.timestamp)}</span>
                                         </div>
                                         <p dir="auto" className={`m-0 mt-1 text-sm leading-relaxed whitespace-pre-wrap break-words select-text ${isRemoved ? 'italic text-nature-400 dark:text-nature-400' : 'text-nature-800 dark:text-nature-200'}`}>
                                             <FoldedChatText text={decodeEventChatText(m.ciphertext, m.type, m.metadata)} enabled={!isRemoved} display="block" links={copyWords !== null} />

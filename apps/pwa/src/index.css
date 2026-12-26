@@ -392,19 +392,18 @@ html, body, #root {
   }
 }
 
-/* Selection colour: the sage button's fill under its own words (white), as the own chat bubble is. */
+/* Selection colour: the sage button's fill under its own words (white). */
 ::selection {
   background: var(--bp-sage-fill);
   color: var(--bp-sage-on);
 }
 
-/* A member's own chat bubble is the same sage fill, so the selection above vanishes on it (fill on fill): their words
-   looked as if they could not be selected (Marty, 9 Nov). There the highlight is a darker shade of the bubble, under the same
-   white words (white on the sage fill is the bubble's own pair, and a darker ground only raises its contrast, in every look). */
+/* A member's own chat bubble is the library's `bubble` tint. A selection there is the bubble's pair turned round, its `meta`
+   under its tint (5.6:1 or more in every look), so the words stand out of the bubble as selected (Marty, 9 Nov). */
 .bp-bubble-mine ::selection,
 .bp-bubble-mine::selection {
-  background: rgba(0, 0, 0, 0.4);
-  color: #fff;
+  background: var(--bp-bubble-meta);
+  color: var(--bp-bubble-tint);
 }
 
 /* Focus visible for accessibility: the accent (accent.fill: Classic's sage in light, its pale sage in dark, Dark's blue). */
@@ -414,7 +413,7 @@ html, body, #root {
 }
 
 /* Dark: the deep sage ring was under 3:1 on the cards; the accent's dark value is the pale ring (#c0ccc0 in Classic), and
-   placeholders read at 4.5:1 on the dark fields. Stated again in dark so the Leaflet and chat-link rules below keep their order. */
+   placeholders read at 4.5:1 on the dark fields. Stated again in dark so the Leaflet rule below keeps its order. */
 :root.dark-theme :focus-visible {
   outline-color: var(--bp-accent-fill);
 }
@@ -435,15 +434,6 @@ html, body, #root {
 :root.dark-theme textarea::placeholder {
   color: rgb(var(--bp-n-400));
   opacity: 1;
-}
-
-/* A link in a chat message (components/ChatLinkedText.tsx). The page's focus ring is the accent colour, and the member's own
-   bubble is the sage fill: on a link there it would not show, so it is white (4.9:1 on the bubble in light and in Classic dark).
-   It sits AFTER the dark ring above and starts at :root, so it wins on specificity ((0,4,0) against (0,3,0)) and on order:
-   written before it, at the same specificity, the dark ring won and the link had #c0ccc0 on #809380, 2.0:1 (Opus review of
-   #2990, finding 2). */
-:root .bp-bubble-mine .bp-chat-link:focus-visible {
-  outline-color: #fff;
 }
 
 /* Dark Aura Glow for Typography Isolation */

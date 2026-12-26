@@ -43,6 +43,27 @@ describe('what counts as something to tap under the button', () => {
         expect(controlUnder(BOX, null)).toBe(counts);
     });
 
+    // elementsFromPoint gives what is over the button as well as what is under it (the deciding review of #3504).
+    it.each([
+        ['a dialog over the page', '<div style="position: fixed"><div role="dialog" aria-modal="true"><button data-hit>Clear</button></div></div>'],
+        ['a layer over the page that is no dialog (Settings, the tour\'s bar)', '<div style="position: fixed"><a href="/x" data-hit>Profile</a></div>'],
+        ['a control pinned to the window', '<button style="position: fixed" data-hit>Back</button>'],
+    ])('not %s', (_name, html) => {
+        under(page(html).querySelector('[data-hit]')!);
+        expect(controlUnder(BOX, null)).toBe(false);
+    });
+
+    it('a control under it still counts while a dialog is over both', () => {
+        under(page('<div style="position: fixed"><button data-hit>Clear</button></div>').querySelector('[data-hit]')!, page('<button data-hit>Vote</button>').querySelector('[data-hit]')!);
+        expect(controlUnder(BOX, null)).toBe(true);
+    });
+
+    it('a control beside it counts when the whole app is in a pinned layer', () => {
+        const app = page('<div style="position: fixed"><button data-self>+</button><button data-hit>Vote</button></div>');
+        under(app.querySelector('[data-hit]')!);
+        expect(controlUnder(BOX, app.querySelector('[data-self]'))).toBe(true);
+    });
+
     it('not the button itself', () => {
         const self = page('<button data-hit><span>+</span></button>').querySelector('button')!;
         under(self.firstElementChild!, self);
@@ -81,5 +102,20 @@ describe('AddButton', () => {
         fireEvent.scroll(document.body);
         await frame();
         expect(button.style.visibility).toBe('');
+    });
+
+    it('is still there after a list open over it is scrolled and closed (the bell\'s: nothing scrolls the page then)', async () => {
+        draw();
+        await frame();
+        const bell = page('<div style="position: fixed"><div role="dialog" aria-modal="true"><button data-hit>A notice</button></div></div>');
+        under(bell.querySelector('[data-hit]')!);
+        fireEvent.scroll(bell.querySelector('[role="dialog"]')!);
+        // Two: hiding draws the button again, and each draw looks once more.
+        await frame();
+        await frame();
+        bell.remove();
+        under();
+        await frame();
+        expect(screen.getByTestId('add').style.visibility).toBe('');
     });
 });

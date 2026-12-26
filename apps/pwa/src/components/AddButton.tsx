@@ -7,6 +7,17 @@ const CONTROL = 'a[href], button, input, select, textarea, summary, video, ifram
 const STEP_PX = 14;
 
 /**
+ * Whether this control is drawn over the page the button is on: in a layer pinned to the window that the button is not in (the bell's
+ * list, a sheet, a dialog, Settings). It is over the button, not under it, and nothing tells the button when it goes.
+ */
+function overThePage(control: Element, self: Element | null): boolean {
+    for (let at: Element | null = control; at && !at.contains(self); at = at.parentElement) {
+        if (getComputedStyle(at).position === 'fixed') return true;
+    }
+    return false;
+}
+
+/**
  * Whether something a member can tap rests under this box (design §3.4 rule 3). A feed's whole card does not count: it opens
  * wherever else it is tapped, and the Market's list is nothing but cards. Anything inside a card that does its own thing does.
  */
@@ -21,7 +32,7 @@ export function controlUnder(box: { left: number; top: number; right: number; bo
             for (const el of document.elementsFromPoint(x, y)) {
                 if (self?.contains(el)) continue;
                 const control = el.closest(CONTROL);
-                if (control && !control.hasAttribute('data-whole-card')) return true;
+                if (control && !control.hasAttribute('data-whole-card') && !overThePage(control, self)) return true;
             }
         }
     }

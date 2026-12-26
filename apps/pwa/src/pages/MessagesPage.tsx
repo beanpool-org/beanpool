@@ -4346,7 +4346,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     <p>{t('No conversations yet.')}</p>
                     <button type="button" onClick={() => onNavigate?.('marketplace')} style={{
                         marginTop: '0.75rem', minHeight: '44px', padding: '0.5rem 1.25rem', borderRadius: '10px', border: 'none',
-                        background: 'var(--bp-accent-fill)', color: 'var(--bp-accent-on)', fontWeight: 700, font: 'inherit', cursor: 'pointer',
+                        background: 'var(--bp-accent-fill)', color: 'var(--bp-accent-on)', font: 'inherit', fontWeight: 700, cursor: 'pointer',
                     }}>{t('Browse Market')}</button>
                 </div>
             ) : friendsWanted && !(friendKeys instanceof Set) ? (

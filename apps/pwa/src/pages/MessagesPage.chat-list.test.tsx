@@ -149,7 +149,10 @@ describe('search and Filter and sort', () => {
         expect(order()).toEqual(['Cy']);
         fireEvent.change(box, { target: { value: 'zzz' } });
         expect(screen.getByText('Nothing found')).toBeInTheDocument();
-        fireEvent.click(screen.getByRole('button', { name: 'Clear search' }));
+        const clear = screen.getByRole('button', { name: 'Clear search' });
+        // A target a thumb can hit, as the tool row's other buttons are.
+        expect(clear.style.width).toBe('44px');
+        fireEvent.click(clear);
         expect(order()).toEqual(['Bo', 'Cy', 'Di']);
     });
 
@@ -191,6 +194,8 @@ describe('an empty list', () => {
         const onNavigate = vi.fn();
         render(<MessagesPage identity={ME} onNavigate={onNavigate} />);
         expect(await screen.findByText('No conversations yet.')).toBeInTheDocument();
+        // The `font` shorthand, set after it, would take the weight away.
+        expect(screen.getByRole('button', { name: 'Browse Market' }).style.fontWeight).toBe('700');
         fireEvent.click(screen.getByRole('button', { name: 'Browse Market' }));
         expect(onNavigate).toHaveBeenCalledWith('marketplace');
     });
@@ -203,6 +208,9 @@ describe('a way in that names Groups', () => {
         render(<MessagesPage identity={ME} openPane="groups" onPaneOpened={taken} />);
         expect(await screen.findByText('Garden crew')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Groups' })).toHaveAttribute('aria-pressed', 'true');
+        // The picked pane is the bold one.
+        expect(screen.getByRole('button', { name: 'Groups' }).style.fontWeight).toBe('800');
+        expect(screen.getByRole('button', { name: 'Messages' }).style.fontWeight).toBe('600');
         expect(taken).toHaveBeenCalled();
     });
 });

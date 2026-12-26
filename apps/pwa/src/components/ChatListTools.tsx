@@ -26,7 +26,7 @@ export function ChatListPanes({ pane, onPane, groupsUnread }: { pane: ChatListPa
                             flex: '1 1 0', minWidth: 0, minHeight: '44px', padding: '0.25rem 0.5rem', border: 'none', borderRadius: '9px',
                             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', overflowWrap: 'anywhere',
                             background: active ? 'var(--bg-card)' : 'transparent', color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                            boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none', fontWeight: active ? 800 : 600, font: 'inherit', cursor: 'pointer',
+                            boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none', font: 'inherit', fontWeight: active ? 800 : 600, cursor: 'pointer',
                         }}
                     >
                         {name}
@@ -104,7 +104,7 @@ export function ChatListTools({ query, onQuery, filters, onFilters, sheetOpen, o
                         style={{ flex: 1, minWidth: 0, width: '100%', height: '100%', padding: '0 0.75rem', border: 'none', background: 'none', color: 'var(--text-primary)', font: 'inherit', fontSize: '0.95rem' }}
                     />
                     {query !== '' && (
-                        <button type="button" onClick={() => onQuery('')} aria-label={t('Clear search')} style={{ flexShrink: 0, width: '36px', height: '44px', border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>✕</button>
+                        <button type="button" onClick={() => onQuery('')} aria-label={t('Clear search')} style={{ flexShrink: 0, width: '44px', height: '44px', padding: 0, border: 'none', background: 'none', color: 'var(--text-muted)', cursor: 'pointer' }}>✕</button>
                     )}
                 </div>
                 <button type="button" data-testid="chat-filter-button" onClick={() => onSheet(!sheetOpen)} aria-label={t('Filter and sort')} aria-expanded={sheetOpen}

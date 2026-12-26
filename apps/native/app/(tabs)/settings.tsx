@@ -1087,8 +1087,9 @@ export default function SettingsScreen() {
     useEffect(() => {
         if (mode !== 'protection') putProtectionWordsAway();
         if (mode !== 'seed') putSeedWordsAway();
-        if (mode !== 'signOut') signOutTurnRef.current += 1;
     }, [mode, putProtectionWordsAway, putSeedWordsAway]);
+    // A Sign out counts only on the step it was tapped on: Go back, Cancel, Back or another page takes it back.
+    useEffect(() => { signOutTurnRef.current += 1; }, [mode, signOutStep]);
     useFocusEffect(
         React.useCallback(() => () => {
             putProtectionWordsAway();
@@ -1832,8 +1833,8 @@ export default function SettingsScreen() {
      * words, which the sheet shows, and `anyway` goes on without it. Then the account leaves the phone.
      */
     async function handleSignOut(anyway: boolean): Promise<NamesNote | null> {
-        // One at a time, and only for the sheet it was asked on: a second tap, or a pass that lands after the member closed
-        // the sheet or left the tab, signs nobody out.
+        // One at a time, and only for the step it was asked on: a second tap, or a pass that lands after the member went back
+        // to the sheet, closed it or left the tab, signs nobody out.
         if (signOutAskedRef.current) return null;
         signOutAskedRef.current = true;
         const turn = signOutTurnRef.current;
@@ -1842,6 +1843,7 @@ export default function SettingsScreen() {
             if (!success || turn !== signOutTurnRef.current) return null;
             setAdvancedLoading(true);
             const unconfirmed = anyway ? null : namesSignOutWords(await namesCopiesBeforeSignOut(identity));
+            if (turn !== signOutTurnRef.current) return null;
             if (unconfirmed) return unconfirmed;
             // Its push alerts stop (signed by its key, so before the wipe), its saved communities and
             // their cached copies go, then the key and the rest of its app storage.

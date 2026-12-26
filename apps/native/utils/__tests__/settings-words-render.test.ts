@@ -84,7 +84,7 @@ vi.mock('react-native', () => {
         DeviceEventEmitter: { addListener: listener, emit() {} },
         AppState: { currentState: 'active', addEventListener: () => ({ remove() {} }) },
         // Android's Back: an open Settings or Chat page listens for it (utils/use-in-screen-back.ts).
-        BackHandler: { addEventListener: () => ({ remove() {} }) },
+        BackHandler: { addEventListener: (_: string, on: () => boolean) => { androidBack.asks.push(on); return { remove() { androidBack.asks = androidBack.asks.filter((a) => a !== on); } }; } },
         AccessibilityInfo: { announceForAccessibility: () => {}, isScreenReaderEnabled: async () => false, addEventListener: () => ({ remove() {} }) },
         Keyboard: { addListener: listener, dismiss() {} },
         I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: () => {}, forceRTL: () => {} },
@@ -92,6 +92,7 @@ vi.mock('react-native', () => {
         useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
     };
 });
+const androidBack = vi.hoisted(() => ({ asks: [] as Array<() => boolean> }));
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
@@ -745,6 +746,42 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
             await act(async () => pass(true));
             await settle();
             expect(leaving.left).toBe(0);
+        });
+
+        it('a pass that lands after Go back signs nobody out: the member is on the sheet that warns', async () => {
+            await renderIn('en');
+            await click(row('Sign out of this phone', 'en'), 'the row');
+            await checked();
+            await click(row('Sign out without them', 'en'), 'Sign out without them');
+            let pass = (_: boolean) => {};
+            leaving.lock = () => new Promise((r) => { pass = r; });
+            await click(row('Sign out anyway', 'en'), 'Sign out anyway');
+            await click(row('Go back', 'en'), 'Go back');
+            await act(async () => pass(true));
+            await settle();
+            expect(leaving).toMatchObject({ asked: 1, left: 0 });
+            expect(host.textContent).toContain('Keep your 12 words first');
+            // And the way out still works: asked again, it signs out.
+            leaving.lock = async () => true;
+            await click(row('Sign out without them', 'en'), 'Sign out without them');
+            await click(row('Sign out anyway', 'en'), 'Sign out anyway');
+            expect(leaving).toMatchObject({ asked: 2, left: 1 });
+        });
+
+        it.each([['confirmed', []], ['not confirmed', [{ anchor: NODE, onlyKey: 2 }]]])("Android's Back while the names list's copies are saved (%s): nobody is signed out, and the sheet that warns gets no Sign out of its own", async (_, unconfirmed) => {
+            await renderIn('en');
+            await click(row('Sign out of this phone', 'en'), 'the row');
+            await checked();
+            await click(row('Sign out without them', 'en'), 'Sign out without them');
+            let saved = (_: unknown[]) => {};
+            leaving.unconfirmed = new Promise<unknown[]>((r) => { saved = r; }) as never;
+            await click(row('Sign out anyway', 'en'), 'Sign out anyway');
+            await act(async () => { androidBack.asks.at(-1)!(); });
+            await act(async () => saved(unconfirmed));
+            await settle();
+            expect(leaving).toMatchObject({ asked: 1, left: 0 });
+            expect(host.textContent).toContain('Keep your 12 words first');
+            expect(row('Sign out anyway', 'en')).toBeFalsy();
         });
 
         it("the names list's words stay in the sheet; Try again and Sign out anyway each ask the lock again", async () => {

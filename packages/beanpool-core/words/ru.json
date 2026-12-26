@@ -4292,5 +4292,43 @@
     "other": "осталось {n} дня"
   },
   "Block {name}": "Заблокировать {name}",
-  "Unblock {name}": "Разблокировать {name}"
+  "Unblock {name}": "Разблокировать {name}",
+  "Approve and hold in trust": "Подтвердить и удержать",
+  "Cancel deal": "Отменить сделку",
+  "{n} hour|{n} hours": {
+    "one": "{n} час",
+    "few": "{n} часа",
+    "many": "{n} часов",
+    "other": "{n} часа"
+  },
+  "{n} week|{n} weeks": {
+    "one": "{n} неделя",
+    "few": "{n} недели",
+    "many": "{n} недель",
+    "other": "{n} недели"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} месяц",
+    "few": "{n} месяца",
+    "many": "{n} месяцев",
+    "other": "{n} месяца"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} год",
+    "few": "{n} года",
+    "many": "{n} лет",
+    "other": "{n} года"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} кг",
+    "few": "{n} кг",
+    "many": "{n} кг",
+    "other": "{n} кг"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} сделка",
+    "few": "{n} сделки",
+    "many": "{n} сделок",
+    "other": "{n} сделки"
+  }
 }

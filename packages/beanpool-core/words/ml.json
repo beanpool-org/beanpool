@@ -3940,5 +3940,27 @@
     "other": "{n} ദിവസങ്ങൾ ബാക്കി"
   },
   "Block {name}": "{name}-നെ ബ്ലോക്ക് ചെയ്യുക",
-  "Unblock {name}": "{name}-നെ അൺബ്ലോക്ക് ചെയ്യുക"
+  "Unblock {name}": "{name}-നെ അൺബ്ലോക്ക് ചെയ്യുക",
+  "Approve and hold in trust": "അംഗീകരിച്ച് സുരക്ഷിതമായി സൂക്ഷിക്കുക",
+  "Cancel deal": "ഇടപാട് റദ്ദാക്കുക",
+  "{n} week|{n} weeks": {
+    "one": "{n} ആഴ്ച",
+    "other": "{n} ആഴ്ച"
+  },
+  "{n} month|{n} months": {
+    "one": "{n} മാസം",
+    "other": "{n} മാസം"
+  },
+  "{n} year|{n} years": {
+    "one": "{n} വർഷം",
+    "other": "{n} വർഷം"
+  },
+  "{n} kilo|{n} kilos": {
+    "one": "{n} കിലോ",
+    "other": "{n} കിലോ"
+  },
+  "{n} trade|{n} trades": {
+    "one": "{n} വ്യാപാരം",
+    "other": "{n} വ്യാപാരങ്ങൾ"
+  }
 }

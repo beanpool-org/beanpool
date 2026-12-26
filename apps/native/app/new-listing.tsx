@@ -38,7 +38,7 @@ import { router, useLocalSearchParams, useNavigation } from 'expo-router';
 import { StackActions, useRoute } from '@react-navigation/native';
 import {
     POST_TYPE_LINES, carryTotalToEach, feeOf, formatHundredths, parseHundredths, perItemCreateFields, perItemFeeLine, perItemLines,
-    isPriceUnit, priceUnitsOffered, t, upperCase, type PerItemField, type PriceUnit,
+    isPriceUnit, priceUnitsOffered, t, tn, upperCase, type PerItemField, type PriceUnit,
     giftCard, giftSpendSheet, type GiftCardThanks, type GiftSpendSheet, type StarterRow,
 } from '@beanpool/core';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -85,7 +85,7 @@ const PIN_MAP_START = { latitude: -28.5398, longitude: 153.4996, latitudeDelta: 
 export default function NewListingScreen() {
     const { theme, colors } = useTheme();
 
-    const styles = useStyles(({ theme, colors }) => StyleSheet.create({
+    const styles = useStyles(({ colors }) => StyleSheet.create({
         // Clear, like the map's own ground under the sheet: the screen that opened this one shows above the sheet.
         container: { flex: 1 },
         map: { width: '100%', height: '100%' },
@@ -145,7 +145,7 @@ export default function NewListingScreen() {
         categorySheetHeader: { padding: 16, borderBottomWidth: 1, borderBottomColor: colors.border.default },
         categorySheetTitle: { color: colors.text.heading, fontSize: 16, fontWeight: '700', textAlign: 'center' },
         categoryRow: { flexDirection: 'row', alignItems: 'center', padding: 14, borderBottomWidth: 1, borderBottomColor: colors.border.default, backgroundColor: 'transparent' },
-        categoryRowActive: { backgroundColor: theme === 'dark' ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.08)' },
+        categoryRowActive: { backgroundColor: colors.feedback.success.bg },
         categoryRowEmoji: { fontSize: 20, marginRight: 12 },
         categoryRowLabel: { color: colors.text.heading, fontSize: 15, fontWeight: '600' },
         categoryRowCheck: { marginLeft: 'auto', color: colors.brand.primary, fontWeight: '800' },
@@ -165,9 +165,9 @@ export default function NewListingScreen() {
             paddingHorizontal: 12,
             paddingVertical: 10,
             borderRadius: 12,
-            backgroundColor: theme === 'dark' ? 'rgba(16, 185, 129, 0.12)' : 'rgba(16, 185, 129, 0.06)',
+            backgroundColor: colors.feedback.success.bg,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? 'rgba(16, 185, 129, 0.25)' : 'rgba(16, 185, 129, 0.18)',
+            borderColor: colors.feedback.success.border,
             marginTop: 4,
             marginBottom: 12,
         },
@@ -193,7 +193,7 @@ export default function NewListingScreen() {
 
         priceTypeBtn: { minWidth: 72, backgroundColor: colors.surface.app, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 10, paddingVertical: 8, justifyContent: 'center', alignItems: 'center' },
         priceTypeBtnText: { color: colors.text.secondary, fontSize: 13, fontWeight: '700' },
-        freeChip: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 12, borderWidth: 2, borderColor: theme === 'dark' ? 'rgba(16,185,129,0.6)' : 'rgba(16,185,129,0.4)', backgroundColor: theme === 'dark' ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.08)' },
+        freeChip: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 12, borderWidth: 2, borderColor: colors.feedback.success.border, backgroundColor: colors.feedback.success.bg },
         freeChipActive: { backgroundColor: colors.brand.fill, borderColor: colors.brand.fill },
         freeChipText: { color: colors.brand.primary, fontSize: 13, fontWeight: '800' },
         freeChipTextActive: { color: '#fff' },
@@ -203,7 +203,7 @@ export default function NewListingScreen() {
         // Location (compact chips)
         locationRow: { flexDirection: 'row', gap: 8, marginBottom: 6, alignItems: 'center' },
         locationChip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12, borderWidth: 1, borderColor: colors.border.default, backgroundColor: colors.surface.app },
-        locationChipActive: { borderColor: colors.brand.primary, backgroundColor: theme === 'dark' ? 'rgba(16,185,129,0.15)' : 'rgba(16,185,129,0.1)' },
+        locationChipActive: { borderColor: colors.brand.primary, backgroundColor: colors.feedback.success.bg },
         locationChipIcon: { fontSize: 15 },
         locationChipLabel: { fontSize: 13, fontWeight: '700', color: colors.text.secondary },
         locationConfirmInline: { color: colors.brand.primary, fontSize: 13, fontWeight: '800' },
@@ -974,7 +974,7 @@ export default function NewListingScreen() {
                         </Pressable>
                         <Pressable
                             accessibilityRole="button"
-                            style={{ flex: 1, padding: 14, backgroundColor: postLat != null ? colors.brand.fill : (theme === 'dark' ? 'rgba(16,185,129,0.2)' : 'rgba(16,185,129,0.15)'), borderRadius: 12, marginLeft: 8, alignItems: 'center' }}
+                            style={{ flex: 1, padding: 14, backgroundColor: postLat != null ? colors.brand.fill : colors.feedback.success.bg, borderRadius: 12, marginLeft: 8, alignItems: 'center' }}
                             disabled={postLat == null}
                             onPress={() => setPinDropMode(false)}
                         >
@@ -1211,8 +1211,9 @@ export default function NewListingScreen() {
                                         // (core feeOf, truncated once): what reaches the one paid, exactly.
                                         const parsed = parseHundredths(postCredits);
                                         if (parsed.ok && parsed.value > 0) {
-                                            const net = formatHundredths(parsed.value - feeOf(parsed.value));
-                                            return postType === 'offer' ? t('1.5% fee: You will receive {amount} Beans.', { amount: net }) : t('1.5% fee: Fulfiller receives {amount} Beans.', { amount: net });
+                                            const paid = parsed.value - feeOf(parsed.value);
+                                            const net = formatHundredths(paid);
+                                            return postType === 'offer' ? tn(paid / 100, '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.', { amount: net }) : tn(paid / 100, '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.', { amount: net });
                                         }
                                         return t('1.5% transaction fee funds community projects & solvency.');
                                     })()}{' '}<Text style={{ color: colors.feedback.warning.fg, fontWeight: 'bold' }}>{t('Learn more ⓘ')}</Text>

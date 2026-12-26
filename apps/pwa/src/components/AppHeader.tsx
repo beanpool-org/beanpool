@@ -6,23 +6,25 @@
 import type { ReactNode } from 'react';
 import { t } from '@beanpool/core';
 import { SyncStatus } from './SyncStatus';
-import { HeaderControls, HeaderTitle, SidebarControls, useDotOnlyChip } from './HeaderControls';
+import { HeaderControls, HeaderTitle, HEADER_LOGO_OFFSET_PX, SidebarControls, useDotOnlyChip } from './HeaderControls';
 import { NeedsYouIcons } from './NeedsYouIcons';
 import { useWideScreen } from '../lib/useWideScreen';
 
 /**
  * The header's row: the sync chip, the tab's name with the bell beside it (HeaderTitle and its `end`), and the pill. On the
  * map (`title` null) the community's logo is drawn over the middle, and the bell stops short of it. One NeedsYouIcons for
- * every tab, so a change of tab never takes down what measures their room.
+ * every tab, so a change of tab never takes down what measures their room. On a narrow screen the bell is always there and
+ * the name gives way: the chip goes to its dot, then the name is cut; the map's logo moves aside, then shows the bean
+ * alone. The app's version is not here (it is in Settings, and the side bar).
  *
  * One set of controls per width (Marty, 9 Nov 2026: "I don't think we need the duplication"): from 768 px the side bar has
- * the "?", Invite, Settings and the bell beside the profile button, and the row draws neither the pill nor the bell's slot
- * (md:hidden on the slot); below it there is no side bar and the pill is the set, as on the phone. The row itself still shows
- * beside the side bar for its chip and the tab's name (its own `md:hidden` loses to its inline display), so the pill is left
- * out there, not hidden by a rule that can lose.
+ * the "?", Invite, Settings, the bell and the sync chip, and the row draws neither the pill nor the bell's slot (md:hidden
+ * on the slot); below it there is no side bar and the pill is the set, as on the phone. The row itself still shows beside
+ * the side bar for the tab's name (its own `md:hidden` loses to its inline display), so the pill is left out there, not
+ * hidden by a rule that can lose; its chip keeps its place unseen, so there is one "Online" on the screen.
  */
 export function MobileHeader({
-    activeTab, showSettings, title, isGuest, identityPubkey, displayVersion, communityStatus, onTitleClick,
+    activeTab, showSettings, title, isGuest, identityPubkey, communityStatus, onTitleClick,
     settingsSeen, setShowSettings, onOpenProfile, onNavigate,
 }: {
     activeTab: string;
@@ -32,7 +34,6 @@ export function MobileHeader({
     title: string | null;
     isGuest: boolean | null;
     identityPubkey?: string;
-    displayVersion: string;
     /** What opens under the title, or under the logo on the map (the community's status). */
     communityStatus: ReactNode;
     onTitleClick: () => void;
@@ -42,10 +43,11 @@ export function MobileHeader({
     onOpenProfile: (pubkey: string) => void;
     onNavigate: (tab: string, ctxId?: string, txId?: string) => void;
 }) {
-    // The sync chip as its dot alone where the title wouldn't fit beside the chip's words.
-    const [headerRef, chipDotOnly] = useDotOnlyChip(title);
     // The side bar's controls are the set from 768 px; the pill is drawn only where there is no side bar.
     const sideBarShows = useWideScreen();
+    // The sync chip as its dot alone where the title wouldn't fit beside the chip's words and the bell, and the map's logo's
+    // room. The bell is a member's, and the side bar's where that shows.
+    const [headerRef, chipDotOnly, logo] = useDotOnlyChip(title, { bell: !!identityPubkey && !sideBarShows, wide: sideBarShows });
     const overMap = activeTab === 'map' && !showSettings;
     return (
         <header ref={headerRef} className="relative shadow-md md:hidden" style={{
@@ -65,32 +67,32 @@ export function MobileHeader({
         }}>
             <div className="absolute inset-0 bg-black/10 dark:bg-black/50 pointer-events-none" />
 
-            <div className="relative z-10 shrink-0" style={{ marginTop: '12px' }}>
+            <div className="relative z-10 shrink-0" style={{ marginTop: '12px', visibility: sideBarShows ? 'hidden' : undefined }}>
                 <SyncStatus isMember={!isGuest} stacked dotOnly={chipDotOnly} />
             </div>
 
             {/* The tab's own name, as the lobby's, in the room between the chip and the pill (never under either), and the
-                needs-you icons in what it leaves. */}
+                bell beside it. */}
             <HeaderTitle
                 title={title}
                 onClick={onTitleClick}
-                end={<NeedsYouIcons identityPubkey={identityPubkey} onNavigate={onNavigate} activeTab={activeTab} besideLogo={title === null} />}
+                end={<NeedsYouIcons identityPubkey={identityPubkey} onNavigate={onNavigate} activeTab={activeTab} besideLogo={title === null} logoShift={logo.shift} />}
             >
                 {communityStatus}
             </HeaderTitle>
             {title === null && (
-                <div data-testid="header-logo" className="absolute left-1/2 -translate-x-1/2 flex justify-center items-center z-10">
+                <div data-testid="header-logo" className="absolute left-1/2 -translate-x-1/2 flex justify-center items-center z-10 pointer-events-none">
                     <div
                         className="relative flex items-center gap-1.5 pointer-events-auto cursor-pointer"
-                        style={{ transform: 'translateX(-12px) translateY(-2px)' }}
+                        style={{ transform: `translateX(${HEADER_LOGO_OFFSET_PX + logo.shift}px) translateY(-2px)` }}
                         onClick={onTitleClick}
                     >
                         <img src="/bean.png" alt={t('BeanPool Icon')} style={{ width: '40px', height: '40px', objectFit: 'contain' }} className="drop-shadow-sm" />
-                        <span className="font-extrabold text-[1.6rem] tracking-tight text-rainbow drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]">{t('BeanPool')}</span>
                         <span
-                            className="absolute -right-6 bottom-0.5 text-[10px] font-bold text-amber-500 tracking-wider whitespace-nowrap"
-                            aria-label={t('Version {version}', { version: displayVersion })}
-                        >{t('v{version}', { version: displayVersion })}</span>
+                            data-logo-word
+                            className="font-extrabold text-[1.6rem] tracking-tight text-rainbow drop-shadow-[0_2px_4px_rgba(0,0,0,0.9)]"
+                            style={logo.wordHidden ? { position: 'absolute', left: 0, top: 0, visibility: 'hidden', pointerEvents: 'none' } : undefined}
+                        >{t('BeanPool')}</span>
                     </div>
                     {communityStatus}
                 </div>

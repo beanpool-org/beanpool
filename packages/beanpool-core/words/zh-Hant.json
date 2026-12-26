@@ -3764,5 +3764,25 @@
     "other": "剩餘 {n} 天"
   },
   "Block {name}": "封鎖 {name}",
-  "Unblock {name}": "解除封鎖 {name}"
+  "Unblock {name}": "解除封鎖 {name}",
+  "Approve and hold in trust": "核准並託管",
+  "Cancel deal": "取消交易",
+  "{n} hour|{n} hours": {
+    "other": "{n} 小時"
+  },
+  "{n} week|{n} weeks": {
+    "other": "{n} 週"
+  },
+  "{n} month|{n} months": {
+    "other": "{n} 個月"
+  },
+  "{n} year|{n} years": {
+    "other": "{n} 年"
+  },
+  "{n} kilo|{n} kilos": {
+    "other": "{n} 公斤"
+  },
+  "{n} trade|{n} trades": {
+    "other": "{n} 筆交易"
+  }
 }

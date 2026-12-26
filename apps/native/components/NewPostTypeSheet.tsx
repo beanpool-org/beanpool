@@ -136,7 +136,7 @@ function ChoiceRows({ pick }: { pick: (type: ComposePostType) => void }) {
     );
 }
 
-const makeStyles = ({ theme, colors }: ThemeContextType) => StyleSheet.create({
+const makeStyles = ({ colors }: ThemeContextType) => StyleSheet.create({
     actionSheetBackdrop: {
         flex: 1,
         backgroundColor: 'rgba(0, 0, 0, 0.5)',
@@ -171,7 +171,7 @@ const makeStyles = ({ theme, colors }: ThemeContextType) => StyleSheet.create({
         alignItems: 'center',
         paddingVertical: 14,
         borderBottomWidth: 1,
-        borderBottomColor: theme === 'dark' ? '#374151' : '#f3f4f6',
+        borderBottomColor: colors.border.default,
         gap: 14,
     },
     actionSheetEmoji: {
@@ -205,7 +205,7 @@ const makeStyles = ({ theme, colors }: ThemeContextType) => StyleSheet.create({
     actionSheetCancel: {
         marginTop: 16,
         minHeight: 48,
-        backgroundColor: theme === 'dark' ? '#374151' : '#f3f4f6',
+        backgroundColor: colors.surface.subtle,
         borderRadius: 12,
         paddingVertical: 12,
         alignItems: 'center',

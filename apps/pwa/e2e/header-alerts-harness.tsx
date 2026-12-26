@@ -13,7 +13,7 @@ import { MobileHeader, SidebarStatus } from '../src/components/AppHeader';
 import { recordHomeAnswer } from '../src/lib/home-store';
 import type { NeedsItem } from '../src/lib/home-cards';
 import { showLanguage } from '../src/lib/language';
-import { t, word, type WordKey, type UiLang } from '@beanpool/core';
+import { t, word, KNOWLEDGE_NAMES, type WordKey, type UiLang } from '@beanpool/core';
 import '../src/index.css';
 
 const q = new URLSearchParams(location.search);
@@ -47,6 +47,7 @@ const TAB_KEYS: Record<string, WordKey> = {
 
 function getTabTitle(tab: string): string {
     if (tab === 'pulse') return t('The Pulse');
+    if (tab === 'learn') return t(KNOWLEDGE_NAMES.place);
     return TAB_KEYS[tab] ? t(TAB_KEYS[tab]) : '';
 }
 
@@ -98,7 +99,6 @@ function Harness() {
                     title={title}
                     isGuest={false}
                     identityPubkey={ME}
-                    displayVersion="1.2.82"
                     communityStatus={null}
                     onTitleClick={() => {}}
                     settingsSeen={state.settings}

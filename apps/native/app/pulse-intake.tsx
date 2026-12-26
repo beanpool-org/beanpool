@@ -79,7 +79,7 @@ export function safeDecodeURIComponent(value: string | string[] | undefined): st
 }
 
 export default function PulseIntakeScreen() {
-    const { colors, theme } = useTheme();
+    const { colors } = useTheme();
     const { identity } = useIdentity();
     const styles = useStyles(makeStyles);
     const params = useLocalSearchParams<{ url?: string | string[]; channelId?: string | string[] }>();
@@ -791,7 +791,7 @@ export const makeStyles = ({ colors, theme }: { colors: AppColors; theme: string
             fontWeight: '600',
         },
         errorBanner: {
-            backgroundColor: theme === 'dark' ? 'rgba(239, 68, 68, 0.2)' : colors.feedback.danger.bg,
+            backgroundColor: colors.feedback.danger.bg,
             padding: 12,
             borderRadius: 10,
             marginBottom: 14,
@@ -803,13 +803,13 @@ export const makeStyles = ({ colors, theme }: { colors: AppColors; theme: string
         successBanner: {
             flexDirection: 'row',
             alignItems: 'center',
-            backgroundColor: theme === 'dark' ? 'rgba(34, 197, 94, 0.2)' : '#dcfce7',
+            backgroundColor: colors.feedback.success.bg,
             padding: 12,
             borderRadius: 10,
             marginBottom: 14,
             gap: 8,
             borderWidth: 1,
-            borderColor: theme === 'dark' ? 'rgba(34, 197, 94, 0.4)' : '#86efac',
+            borderColor: colors.feedback.success.border,
         },
         successIcon: {
             fontSize: 16,
@@ -818,7 +818,7 @@ export const makeStyles = ({ colors, theme }: { colors: AppColors; theme: string
         },
         successText: {
             fontSize: 13,
-            color: theme === 'dark' ? '#4ade80' : '#15803d',
+            color: colors.feedback.success.fg,
             fontWeight: '600',
             flex: 1,
         },

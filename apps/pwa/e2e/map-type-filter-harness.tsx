@@ -32,7 +32,6 @@ function Harness() {
                     title={null}
                     isGuest={false}
                     identityPubkey={ME}
-                    displayVersion="1.2.82"
                     communityStatus={null}
                     onTitleClick={() => {}}
                     settingsSeen={false}

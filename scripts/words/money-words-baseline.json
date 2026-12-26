@@ -57,8 +57,6 @@
         "Receive credits",
         "Send credits after first trade (needs positive balance)",
         "This is a free listing (0 B). No credits transferred.",
-        "To ensure fairness, when you accept an offer or request a job, your credits are safely held in a temporary Trust Wallet. They are only released to the provider once you confirm delivery.",
-        "Use the **Ledger** tab to send credits to neighbors instantly.",
         "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.",
         "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.",
         "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).",
@@ -87,8 +85,7 @@
         "By proceeding, you commit {total} B ({duration}) to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).",
         "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).",
         "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
-        "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).",
-        "To ensure fairness, when you accept an offer or request a job, your credits are safely held in a temporary Trust Wallet. They are only released to the provider once you confirm delivery."
+        "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool)."
       ]
     },
     "trust hold": {
@@ -217,8 +214,7 @@
         "⚠️ In Deficit: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.",
         "⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.",
         "🫘 Beans only",
-        "🫘 Beans only ✓",
-        "🫘 How BeanPool works"
+        "🫘 Beans only ✓"
       ],
       "core": [
         "all {n} 🫘",
@@ -263,7 +259,6 @@
         "By proceeding, you commit {total} B to a Trust Wallet. When finalized, the provider will receive {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).",
         "Commons Pool",
         "Commons pool",
-        "Community Commons Pool",
         "Direct emergency support grant from Commons pool to a member",
         "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.",
         "Nothing is held until the lender says yes. Then {total} B go into a Trust Wallet, and once it is back the lender receives {net} B (net of 1.5% transaction fee {owned} to fund the Commons Pool).",
@@ -511,7 +506,6 @@
         "✅ You took this up on {date} · {n} Beans held in trust"
       ],
       "core": [
-        "**Confirmed members** can owe up to {amount} Beans (the known floor)",
         "Agree and pay {n} Beans",
         "Balance minus {owed} Beans, using {owed} of {line}",
         "Balance minus {owed} Beans, {over} more than their credit line",
@@ -658,8 +652,6 @@
         "You hold {held} Beans: you can pay the Commons only what you hold.",
         "You hold {room} Beans of credit line someone gave you, so you can’t give {amount}.",
         "Your community's owners changed how it works: a member can give another up to {max} Beans of the credit line someone gave them, at once.",
-        "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).",
-        "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.",
         "Your community's owners changed how it works: the budget for each voucher is now {budget} Beans.",
         "Your vouching budget was lowered to {level} Beans. You have {left} of it left to vouch with.",
         "Your vouching budget was raised to {level} Beans. You have {left} of it left to vouch with.",

@@ -1780,7 +1780,6 @@
   "Public key copied to clipboard.": "公開金鑰已複製到剪貼簿。",
   "ACCOUNT & IDENTITY": "帳號與身分",
   "Re-run Setup": "重新執行設定",
-  "Update your name & photo, and how BeanPool works": "更新你的姓名和相片，以及 BeanPool 的運作方式",
   "Account Protection": "帳號保護",
   "Manage how you get back into your account": "管理找回並登入帳號的方式",
   "The Pulse community feed": "Pulse 社群動態",
@@ -7289,5 +7288,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "你社群的伺服器沒有回應，所以這筆付款可能已經成功。再次付款之前，請先查看你的帳本。",
   "Couldn't load more posts.": "無法載入更多貼文。",
   "Phone or email": "電話或電子郵件",
-  "🔍 Search": "🔍 搜尋"
+  "🔍 Search": "🔍 搜尋",
+  "Update your name & photo": "更新你的名字和照片"
 }

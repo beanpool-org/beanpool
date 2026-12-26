@@ -881,9 +881,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: कोई भी सदस्य फिर से लोगों को आमंत्रित कर सकता है।",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: समुदाय के वोट बंद हैं; मॉडरेटर देखभाल करते हैं।",
   "Your community's owners changed how it works: community votes are on.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: समुदाय के वोट चालू हैं।",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: पुष्ट सदस्य अब {floor} फलियाँ तक का देना बाकी रख सकते हैं (तय निचली सीमा)।",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: पुष्ट सदस्यों की अब कोई तय निचली सीमा नहीं है, और वे अपने अर्जित क्रेडिट पर लौट जाते हैं।",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: पुष्ट सदस्यों की तय निचली सीमा अब {floor} फलियाँ है।",
   "Your community's owners changed how it works: every message now arrives straight away.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: अब हर संदेश तुरंत पहुँचता है।",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: नए खातों पर उनके पहले कुछ दिनों के लिए सीमाएँ हैं।",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: नए खातों पर अब उनके पहले कुछ दिनों के लिए सीमाएँ नहीं हैं।",
@@ -1582,5 +1579,14 @@
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} और {n} अन्य व्यक्ति ने आपको {beans} फलियों का क्रेडिट दिया",
     "other": "{name} और {n} अन्य लोगों ने आपको {beans} फलियों का क्रेडिट दिया"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: पुष्ट सदस्यों को अब {floor} फली की क्रेडिट लाइन मिलती है।",
+    "other": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: पुष्ट सदस्यों को अब {floor} फलियों की क्रेडिट लाइन मिलती है।"
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: पुष्ट सदस्यों की क्रेडिट लाइन अब {floor} फलियाँ है।",
+    "other": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: पुष्ट सदस्यों की क्रेडिट लाइन अब {floor} फलियाँ है।"
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "आपके समुदाय के मालिकों ने बदला कि यह कैसे काम करता है: पुष्ट सदस्यों को अब वह क्रेडिट लाइन नहीं मिलती, और वे अपने अर्जित क्रेडिट पर लौट जाते हैं।"
 }

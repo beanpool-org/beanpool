@@ -881,9 +881,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: هر عضوی دوباره می‌تواند افراد را دعوت کند.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: رأی‌گیری‌های جامعه خاموش‌اند؛ ناظران مراقب کارها هستند.",
   "Your community's owners changed how it works: community votes are on.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: رأی‌گیری‌های جامعه روشن‌اند.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: اعضای تأییدشده اکنون می‌توانند تا {floor} لوبیا بدهکار شوند (کف شناخته‌شده).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: اعضای تأییدشده دیگر کف شناخته‌شده ندارند و به اعتباری که کسب کرده‌اند برمی‌گردند.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: کف شناخته‌شدهٔ اعضای تأییدشده اکنون {floor} لوبیا است.",
   "Your community's owners changed how it works: every message now arrives straight away.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: اکنون هر پیام بلافاصله می‌رسد.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: حساب‌های تازه برای روزهای نخست محدودیت دارند.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: حساب‌های تازه دیگر برای روزهای نخست محدودیت ندارند.",
@@ -1582,5 +1579,14 @@
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند",
     "other": "{name} و {n} نفر دیگر اعتبار {beans} لوبیا به شما دادند"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: اعضای تأییدشده اکنون خط اعتباری {floor} لوبیا می‌گیرند.",
+    "other": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: اعضای تأییدشده اکنون خط اعتباری {floor} لوبیا می‌گیرند."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: خط اعتباری اعضای تأییدشده اکنون {floor} لوبیا است.",
+    "other": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: خط اعتباری اعضای تأییدشده اکنون {floor} لوبیا است."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "مالکان جامعه‌تان شیوهٔ کار آن را تغییر دادند: اعضای تأییدشده دیگر آن خط اعتباری را نمی‌گیرند و به اعتباری که کسب کرده‌اند برمی‌گردند."
 }

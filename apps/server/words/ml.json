@@ -881,9 +881,6 @@
   "Your community's owners changed how it works: any member can invite people again.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: ഏതൊരു അംഗത്തിനും വീണ്ടും ആളുകളെ ക്ഷണിക്കാം.",
   "Your community's owners changed how it works: community votes are off; the moderators look after things.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: കമ്മ്യൂണിറ്റി വോട്ടുകൾ ഓഫ് ആണ്; മോഡറേറ്റർമാർ കാര്യങ്ങൾ നോക്കുന്നു.",
   "Your community's owners changed how it works: community votes are on.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: കമ്മ്യൂണിറ്റി വോട്ടുകൾ ഓൺ ആണ്.",
-  "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: സ്ഥിരീകരിച്ച അംഗങ്ങൾക്ക് ഇപ്പോൾ {floor} പയർ വരെ കടം ഉണ്ടാകാം (അറിയപ്പെടുന്ന താഴ്ന്ന പരിധി).",
-  "Your community's owners changed how it works: confirmed members no longer have a known floor, and go back to the credit they have earned.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: സ്ഥിരീകരിച്ച അംഗങ്ങൾക്ക് ഇനി അറിയപ്പെടുന്ന താഴ്ന്ന പരിധി ഇല്ല, അവർ നേടിയ ക്രെഡിറ്റിലേക്ക് തിരികെ പോകുന്നു.",
-  "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: സ്ഥിരീകരിച്ച അംഗങ്ങളുടെ അറിയപ്പെടുന്ന താഴ്ന്ന പരിധി ഇപ്പോൾ {floor} പയർ ആണ്.",
   "Your community's owners changed how it works: every message now arrives straight away.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: ഓരോ സന്ദേശവും ഇപ്പോൾ ഉടൻ തന്നെ എത്തുന്നു.",
   "Your community's owners changed how it works: new accounts have limits for their first days.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: പുതിയ അക്കൗണ്ടുകൾക്ക് ആദ്യ ദിവസങ്ങളിൽ പരിധികൾ ഉണ്ട്.",
   "Your community's owners changed how it works: new accounts no longer have limits for their first days.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: പുതിയ അക്കൗണ്ടുകൾക്ക് ആദ്യ ദിവസങ്ങളിൽ ഇനി പരിധികൾ ഇല്ല.",
@@ -1582,5 +1579,14 @@
   "{name} and {n} other gave you {beans} Bean of credit|{name} and {n} others gave you {beans} Bean of credit": {
     "one": "{name}, മറ്റ് {n} ആൾ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി",
     "other": "{name}, മറ്റ് {n} പേർ എന്നിവർ നിങ്ങൾക്ക് {beans} പയർ ക്രെഡിറ്റ് നൽകി"
-  }
+  },
+  "Your community's owners changed how it works: confirmed members get a credit line of {floor} Bean now.|Your community's owners changed how it works: confirmed members get a credit line of {floor} Beans now.": {
+    "one": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: സ്ഥിരീകരിച്ച അംഗങ്ങൾക്ക് ഇപ്പോൾ {floor} പയറിന്റെ ക്രെഡിറ്റ് പരിധി ലഭിക്കും.",
+    "other": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: സ്ഥിരീകരിച്ച അംഗങ്ങൾക്ക് ഇപ്പോൾ {floor} പയറിന്റെ ക്രെഡിറ്റ് പരിധി ലഭിക്കും."
+  },
+  "Your community's owners changed how it works: confirmed members' credit line is now {floor} Bean.|Your community's owners changed how it works: confirmed members' credit line is now {floor} Beans.": {
+    "one": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: സ്ഥിരീകരിച്ച അംഗങ്ങളുടെ ക്രെഡിറ്റ് പരിധി ഇപ്പോൾ {floor} പയർ ആണ്.",
+    "other": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: സ്ഥിരീകരിച്ച അംഗങ്ങളുടെ ക്രെഡിറ്റ് പരിധി ഇപ്പോൾ {floor} പയർ ആണ്."
+  },
+  "Your community's owners changed how it works: confirmed members no longer get that credit line, and go back to the credit they have earned.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ഉടമകൾ അത് പ്രവർത്തിക്കുന്ന രീതി മാറ്റി: സ്ഥിരീകരിച്ച അംഗങ്ങൾക്ക് ഇനി ആ ക്രെഡിറ്റ് പരിധി ലഭിക്കില്ല, അവർ നേടിയ ക്രെഡിറ്റിലേക്ക് തിരികെ പോകുന്നു."
 }

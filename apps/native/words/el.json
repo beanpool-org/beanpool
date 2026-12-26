@@ -1869,7 +1869,6 @@
   "Public key copied to clipboard.": "Το δημόσιο κλειδί αντιγράφηκε στο πρόχειρο.",
   "ACCOUNT & IDENTITY": "ΛΟΓΑΡΙΑΣΜΟΣ & ΤΑΥΤΟΤΗΤΑ",
   "Re-run Setup": "Επανάληψη ρύθμισης",
-  "Update your name & photo, and how BeanPool works": "Ενημέρωσε το όνομα & τη φωτογραφία σου, και μάθε πώς λειτουργεί το BeanPool",
   "Account Protection": "Προστασία λογαριασμού",
   "Manage how you get back into your account": "Διαχείριση τρόπου ανάκτησης πρόσβασης στον λογαριασμό σου",
   "The Pulse community feed": "Η ροή της κοινότητας Pulse",
@@ -7573,5 +7572,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Ο διακομιστής της κοινότητάς σου δεν απάντησε, οπότε αυτή η πληρωμή μπορεί να έχει προχωρήσει. Έλεγξε το Καθολικό σου πριν πληρώσεις ξανά.",
   "Couldn't load more posts.": "Δεν ήταν δυνατή η φόρτωση περισσότερων αναρτήσεων.",
   "Phone or email": "Τηλέφωνο ή email",
-  "🔍 Search": "🔍 Αναζήτηση"
+  "🔍 Search": "🔍 Αναζήτηση",
+  "Update your name & photo": "Αλλάξτε όνομα και φωτογραφία"
 }

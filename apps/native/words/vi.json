@@ -1780,7 +1780,6 @@
   "Public key copied to clipboard.": "Khóa công khai đã được sao chép vào khay nhớ tạm.",
   "ACCOUNT & IDENTITY": "TÀI KHOẢN & DANH TÍNH",
   "Re-run Setup": "Chạy lại thiết lập",
-  "Update your name & photo, and how BeanPool works": "Cập nhật tên & ảnh của bạn, và cách BeanPool hoạt động",
   "Account Protection": "Bảo vệ tài khoản",
   "Manage how you get back into your account": "Quản lý cách bạn truy cập lại tài khoản của mình",
   "The Pulse community feed": "Bảng tin cộng đồng Pulse",
@@ -7289,5 +7288,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Máy chủ của cộng đồng bạn không phản hồi, nên khoản thanh toán này có thể đã được thực hiện. Hãy kiểm tra Sổ cái của bạn trước khi trả lại.",
   "Couldn't load more posts.": "Không thể tải thêm bài đăng.",
   "Phone or email": "Điện thoại hoặc email",
-  "🔍 Search": "🔍 Tìm kiếm"
+  "🔍 Search": "🔍 Tìm kiếm",
+  "Update your name & photo": "Cập nhật tên và ảnh"
 }

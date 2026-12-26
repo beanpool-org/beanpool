@@ -1870,7 +1870,6 @@
   "Public key copied to clipboard.": "Genel anahtar panoya kopyalandı.",
   "ACCOUNT & IDENTITY": "HESAP VE KİMLİK",
   "Re-run Setup": "Kurulumu Yeniden Çalıştır",
-  "Update your name & photo, and how BeanPool works": "Adınızı, fotoğrafınızı ve BeanPool'un nasıl çalıştığını güncelleyin",
   "Account Protection": "Hesap Koruması",
   "Manage how you get back into your account": "Hesabınıza nasıl geri döneceğinizi yönetin",
   "The Pulse community feed": "Pulse topluluk akışı",
@@ -7573,5 +7572,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Topluluğunun sunucusu yanıt vermedi, bu yüzden bu ödeme gerçekleşmiş olabilir. Yeniden ödemeden önce “Defter”ini kontrol et.",
   "Couldn't load more posts.": "Daha fazla gönderi yüklenemedi.",
   "Phone or email": "Telefon veya e-posta",
-  "🔍 Search": "🔍 Ara"
+  "🔍 Search": "🔍 Ara",
+  "Update your name & photo": "Adını ve fotoğrafını güncelle"
 }

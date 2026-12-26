@@ -1869,7 +1869,6 @@
   "Public key copied to clipboard.": "Chiave pubblica copiata negli appunti.",
   "ACCOUNT & IDENTITY": "ACCOUNT E IDENTITÀ",
   "Re-run Setup": "Riesegui configurazione",
-  "Update your name & photo, and how BeanPool works": "Aggiorna nome e foto, e scopri come funziona BeanPool",
   "Account Protection": "Protezione dell'account",
   "Manage how you get back into your account": "Gestisci come recuperare l'accesso al tuo account",
   "The Pulse community feed": "Feed della comunità The Pulse",
@@ -7576,5 +7575,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Il server della tua comunità non ha risposto, quindi questo pagamento potrebbe essere andato a buon fine. Controlla il tuo Mastro prima di pagare di nuovo.",
   "Couldn't load more posts.": "Impossibile caricare altri post.",
   "Phone or email": "Telefono o email",
-  "🔍 Search": "🔍 Cerca"
+  "🔍 Search": "🔍 Cerca",
+  "Update your name & photo": "Aggiorna nome e foto"
 }

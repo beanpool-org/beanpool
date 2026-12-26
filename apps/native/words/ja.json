@@ -1780,7 +1780,6 @@
   "Public key copied to clipboard.": "公開鍵をクリップボードにコピーしました。",
   "ACCOUNT & IDENTITY": "アカウントとID",
   "Re-run Setup": "初期設定を再実行",
-  "Update your name & photo, and how BeanPool works": "名前や写真、BeanPoolの仕組みの確認を更新",
   "Account Protection": "アカウント保護",
   "Manage how you get back into your account": "アカウントへのアクセス復元方法を管理",
   "The Pulse community feed": "コミュニティフィード The Pulse",
@@ -7289,5 +7288,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "コミュニティのサーバーが応答しなかったため、この支払いは通っている可能性があります。もう一度支払う前に、台帳を確認してください。",
   "Couldn't load more posts.": "続きの投稿を読み込めませんでした。",
   "Phone or email": "電話番号またはメール",
-  "🔍 Search": "🔍 検索"
+  "🔍 Search": "🔍 検索",
+  "Update your name & photo": "名前と写真を更新"
 }

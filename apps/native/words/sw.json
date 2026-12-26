@@ -1869,7 +1869,6 @@
   "Public key copied to clipboard.": "Ufunguo wa umma umenakiliwa kwenye ubao wa kunakili.",
   "ACCOUNT & IDENTITY": "AKAUNTI & KITAMBULISHO",
   "Re-run Setup": "Tekeleza Upya Mipangilio",
-  "Update your name & photo, and how BeanPool works": "Sasisha jina na picha yako, na jinsi BeanPool inavyofanya kazi",
   "Account Protection": "Ulinzi wa Akaunti",
   "Manage how you get back into your account": "Dhibiti jinsi unavyorudi kwenye akaunti yako",
   "The Pulse community feed": "Mlisho wa jumuiya wa Pulse",
@@ -7577,5 +7576,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Seva ya jumuiya yako haikujibu, kwa hivyo malipo haya huenda yalikamilika. Angalia Leja yako kabla ya kulipa tena.",
   "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi.",
   "Phone or email": "Simu au barua pepe",
-  "🔍 Search": "🔍 Tafuta"
+  "🔍 Search": "🔍 Tafuta",
+  "Update your name & photo": "Sasisha jina na picha yako"
 }

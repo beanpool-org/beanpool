@@ -2225,7 +2225,6 @@
   "Public key copied to clipboard.": "تم نسخ المفتاح العام إلى الحافظة.",
   "ACCOUNT & IDENTITY": "الحساب والهوية",
   "Re-run Setup": "إعادة تشغيل الإعداد",
-  "Update your name & photo, and how BeanPool works": "حدّث اسمك وصورتك، وكيفية عمل BeanPool",
   "Account Protection": "حماية الحساب",
   "Manage how you get back into your account": "إدارة كيفية استرداد حسابك",
   "The Pulse community feed": "موجز مجتمع النبض",
@@ -8713,5 +8712,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "لم يردّ خادم مجتمعك، لذا ربما تمت هذه الدفعة. تحقق من «السجل» قبل أن تدفع مجددًا.",
   "Couldn't load more posts.": "تعذر تحميل المزيد من المنشورات.",
   "Phone or email": "الهاتف أو البريد الإلكتروني",
-  "🔍 Search": "🔍 بحث"
+  "🔍 Search": "🔍 بحث",
+  "Update your name & photo": "حدّث اسمك وصورتك"
 }

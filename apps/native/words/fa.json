@@ -1870,7 +1870,6 @@
   "Public key copied to clipboard.": "کلید عمومی در کلیپ‌بورد کپی شد.",
   "ACCOUNT & IDENTITY": "حساب و هویت",
   "Re-run Setup": "اجرای مجدد راه‌اندازی",
-  "Update your name & photo, and how BeanPool works": "نام و عکس خود را به‌روزرسانی کنید و با نحوه کار BeanPool آشنا شوید",
   "Account Protection": "محافظت از حساب",
   "Manage how you get back into your account": "مدیریت نحوه بازگشت به حسابتان",
   "The Pulse community feed": "فید جامعه نبض",
@@ -7577,5 +7576,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "سرور جامعه‌تان پاسخ نداد، پس ممکن است این پرداخت انجام شده باشد. پیش از اینکه دوباره پرداخت کنید «دفتر کل» خود را بررسی کنید.",
   "Couldn't load more posts.": "بارگیری پست‌های بیشتر ممکن نشد.",
   "Phone or email": "تلفن یا ایمیل",
-  "🔍 Search": "🔍 جستجو"
+  "🔍 Search": "🔍 جستجو",
+  "Update your name & photo": "نام و عکس خود را به‌روز کنید"
 }

@@ -2047,7 +2047,6 @@
   "Public key copied to clipboard.": "Открытый ключ скопирован в буфер обмена.",
   "ACCOUNT & IDENTITY": "АККАУНТ И ЛИЧНОСТЬ",
   "Re-run Setup": "Пройти настройку заново",
-  "Update your name & photo, and how BeanPool works": "Обновите имя, фото и узнайте, как работает BeanPool",
   "Account Protection": "Защита аккаунта",
   "Manage how you get back into your account": "Управление способами восстановления доступа к аккаунту",
   "The Pulse community feed": "Лента сообщества Пульс",
@@ -8141,5 +8140,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Сервер вашего сообщества не ответил, поэтому этот платёж мог пройти. Проверьте ваш Реестр, прежде чем платить снова.",
   "Couldn't load more posts.": "Не удалось загрузить больше публикаций.",
   "Phone or email": "Телефон или эл. почта",
-  "🔍 Search": "🔍 Поиск"
+  "🔍 Search": "🔍 Поиск",
+  "Update your name & photo": "Обновить имя и фото"
 }

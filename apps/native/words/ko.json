@@ -1780,7 +1780,6 @@
   "Public key copied to clipboard.": "공개 키가 클립보드에 복사되었습니다.",
   "ACCOUNT & IDENTITY": "계정 및 신원",
   "Re-run Setup": "초기 설정 다시 실행",
-  "Update your name & photo, and how BeanPool works": "이름과 사진, BeanPool 작동 방식 업데이트",
   "Account Protection": "계정 보호",
   "Manage how you get back into your account": "계정 복구 방법 관리",
   "The Pulse community feed": "펄스 커뮤니티 피드",
@@ -7289,5 +7288,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "커뮤니티의 서버가 응답하지 않아서 이 결제가 처리되었을 수 있어요. 다시 결제하기 전에 장부를 확인하세요.",
   "Couldn't load more posts.": "게시물을 더 불러오지 못했어요.",
   "Phone or email": "전화번호 또는 이메일",
-  "🔍 Search": "🔍 검색"
+  "🔍 Search": "🔍 검색",
+  "Update your name & photo": "이름과 사진 바꾸기"
 }

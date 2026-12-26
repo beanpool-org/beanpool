@@ -1869,7 +1869,6 @@
   "Public key copied to clipboard.": "Clé publique copiée dans le presse-papiers.",
   "ACCOUNT & IDENTITY": "COMPTE ET IDENTITÉ",
   "Re-run Setup": "Relancer la configuration",
-  "Update your name & photo, and how BeanPool works": "Mettez à jour votre nom, photo et le fonctionnement de BeanPool",
   "Account Protection": "Protection du compte",
   "Manage how you get back into your account": "Gérer la façon de récupérer l'accès à votre compte",
   "The Pulse community feed": "Le fil communautaire Le Pouls",
@@ -7576,5 +7575,6 @@
   "Your community’s server didn’t answer, so this payment may have gone through. Check your Ledger before you pay again.": "Le serveur de votre communauté n’a pas répondu, donc ce paiement a peut-être abouti. Vérifiez votre Registre avant de payer à nouveau.",
   "Couldn't load more posts.": "Impossible de charger plus de publications.",
   "Phone or email": "Téléphone ou e-mail",
-  "🔍 Search": "🔍 Rechercher"
+  "🔍 Search": "🔍 Rechercher",
+  "Update your name & photo": "Modifiez votre nom et votre photo"
 }

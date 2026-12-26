@@ -205,7 +205,7 @@ export default function WelcomeScreen() {
     const barBottom = Platform.OS === 'android' ? insets.bottom : 0;
     const { styles, profileStyles } = useMemo(() => makeStyles(colors, dark, barTop, barBottom), [colors, dark, barTop, barBottom]);
     // Accent ink for text and spinners on the page; filled blue buttons keep blue600 under white text in both.
-    const accentInk = dark ? palette.blue400 : palette.blue600;
+    const accentInk = colors.text.link;
     const params = useGlobalSearchParams();
     const incomingUrl = Linking.useURL();
     // Only a link that carries an invite concerns this screen (utils/welcome-invite.ts). `useURL()` also changes on a
@@ -3306,7 +3306,7 @@ export default function WelcomeScreen() {
                         <Text style={styles.title} accessibilityRole="header">{t('Your invite')}</Text>
                         {/* The camera is asked for at this tap, never before (components/ScanCodeModal.tsx). */}
                         <Pressable style={styles.scanInviteBtn} onPress={() => { void openInviteScanner(); }} accessibilityRole="button" testID="join-scan-invite">
-                            <MaterialCommunityIcons name="qrcode-scan" size={20} color={dark ? palette.blue400 : palette.blue600} />
+                            <MaterialCommunityIcons name="qrcode-scan" size={20} color={colors.text.link} />
                             <Text style={styles.scanInviteBtnText}>{t('Scan a QR code')}</Text>
                         </Pressable>
                         <View style={styles.inviteBoxRow}>
@@ -3375,7 +3375,7 @@ export default function WelcomeScreen() {
                 <Text style={styles.error} accessibilityLiveRegion="polite" testID={testID}>{words}</Text>
                 {spent && (
                     <Pressable
-                        style={{ marginTop: 8, paddingVertical: 10, paddingHorizontal: 14, backgroundColor: dark ? colors.feedback.info.bg : (palette.blue50 || '#eff6ff'), borderRadius: 8, borderWidth: 1, borderColor: dark ? colors.feedback.info.border : (palette.blue200 || '#bfdbfe'), alignItems: 'center' }}
+                        style={{ marginTop: 8, paddingVertical: 10, paddingHorizontal: 14, backgroundColor: colors.feedback.info.bg, borderRadius: 8, borderWidth: 1, borderColor: dark ? colors.feedback.info.border : palette.blue200, alignItems: 'center' }}
                         onPress={() => leaveUnlessNextIsOut(nextOutRef, () => {
                             setError(null);
                             setMode('recover');
@@ -3383,7 +3383,7 @@ export default function WelcomeScreen() {
                         disabled={loading}
                         accessibilityRole="button"
                     >
-                        <Text style={{ color: dark ? palette.blue400 : (palette.blue600 || '#2563eb'), fontWeight: 'bold', fontSize: 13 }}>
+                        <Text style={{ color: colors.text.link, fontWeight: 'bold', fontSize: 13 }}>
                             {t('🔑 Recover an existing account with seed phrase →')}
                         </Text>
                     </Pressable>
@@ -3784,7 +3784,7 @@ export default function WelcomeScreen() {
                             dark={dark}
                             logos={(
                                 <>
-                                    {Platform.OS === 'ios' && <AppleLogo size={16} color={dark ? palette.blue400 : '#1D4ED8'} />}
+                                    {Platform.OS === 'ios' && <AppleLogo size={16} color={colors.text.link} />}
                                     <GoogleLogo size={16} />
                                     <FacebookLogo size={16} />
                                 </>
@@ -3799,7 +3799,7 @@ export default function WelcomeScreen() {
                         {/* Never a dead end (utils/first-question.ts): a person with no account here who can't get back in may
                             start new, told plainly that it makes a new account. The tap only opens the doors; a join there makes it. */}
                         {offersStartNew(!!accountOnPhone) && (
-                            <StartNewInstead colors={colors} dark={dark} onStartNew={() => { setError(null); setMode('home'); }} />
+                            <StartNewInstead colors={colors} onStartNew={() => { setError(null); setMode('home'); }} />
                         )}
 
                         <Pressable style={styles.backBtn} onPress={goBack} accessibilityRole="button" accessibilityLabel={t('Back to Home')}>
@@ -4419,7 +4419,7 @@ const styles = StyleSheet.create({
     headerTitle: { fontSize: 24, fontWeight: 'bold', color: colors.text.heading, textAlign: 'center', marginBottom: 8 },
     card: { width: '100%', backgroundColor: colors.surface.card, padding: 24, borderRadius: 16, borderWidth: 1, borderColor: colors.border.default, shadowColor: '#000', shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.06, shadowRadius: 10, elevation: 2 },
     tosText: { fontSize: 12, color: colors.text.secondary, textAlign: 'center', marginTop: 16, lineHeight: 17 },
-    tosLink: { color: dark ? palette.blue400 : palette.blue600, textDecorationLine: 'underline' },
+    tosLink: { color: colors.text.link, textDecorationLine: 'underline' },
     restoreSecondaryBtn: {
         marginTop: 20,
         paddingVertical: 14,
@@ -4439,7 +4439,7 @@ const styles = StyleSheet.create({
         elevation: 1,
     },
     restoreSecondaryBtnText: {
-        color: dark ? palette.blue400 : palette.blue600,
+        color: colors.text.link,
         fontSize: 15,
         fontWeight: '700',
     },
@@ -4450,7 +4450,7 @@ const styles = StyleSheet.create({
     input: { backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.strong, borderRadius: 12, padding: 14, color: colors.text.heading, fontSize: 16, marginBottom: 16 },
     fieldHint: { fontSize: 13, color: colors.text.secondary, marginTop: -8, marginBottom: 16, lineHeight: 18 },
     scanInviteBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 48, paddingVertical: 10, paddingHorizontal: 14, marginBottom: 12, borderRadius: 14, borderWidth: 1, borderColor: colors.border.strong, backgroundColor: 'transparent' },
-    scanInviteBtnText: { color: dark ? palette.blue400 : palette.blue600, fontSize: 16, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
+    scanInviteBtnText: { color: colors.text.link, fontSize: 16, fontWeight: '700', flexShrink: 1, textAlign: 'center' },
     // Your invite's box, and Apple's small icon button at its end on iOS 16+ (nothing drawn over it).
     inviteBoxRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
     inviteBoxInput: { flex: 1 },
@@ -4475,7 +4475,7 @@ const styles = StyleSheet.create({
 
     // Member sub-options
     recoverBtn: { width: '100%', padding: 16, borderRadius: 14, borderWidth: 1, borderColor: colors.onboarding.recoverBorder, backgroundColor: colors.onboarding.recoverBg, alignItems: 'center', marginBottom: 10 },
-    recoverBtnText: { color: dark ? palette.amber400 : palette.amber800, fontSize: 16, fontWeight: '700', textAlign: 'center' },
+    recoverBtnText: { color: colors.feedback.warning.fg, fontSize: 16, fontWeight: '700', textAlign: 'center' },
     socialRecoverBtn: { width: '100%', padding: 16, borderRadius: 14, borderWidth: 1, borderColor: colors.onboarding.socialRecoverBorder, backgroundColor: colors.onboarding.socialRecoverBg, alignItems: 'center', marginBottom: 10 },
     socialRecoverBtnText: { color: colors.brand.primary, fontSize: 16, fontWeight: '700' },
 
@@ -4483,7 +4483,7 @@ const styles = StyleSheet.create({
     primaryBtnText: { color: colors.text.inverse, fontSize: 16, fontWeight: 'bold' },
     // In a step's footer (components/welcome/StepFooter.tsx): the footer's own padding spaces it.
     footerBtn: { marginTop: 0 },
-    disabledBtn: { backgroundColor: dark ? palette.neutral700 : palette.slate300 },
+    disabledBtn: { backgroundColor: colors.border.strong },
     // Identity-overwrite guard (confirm-replace screen)
     emphasis: { fontWeight: '700', color: colors.text.heading },
     replaceWarnBox: { backgroundColor: colors.feedback.warning.bg, borderWidth: 1, borderColor: colors.feedback.warning.border, borderRadius: 12, padding: 14, marginBottom: 16 },

@@ -331,8 +331,8 @@ Computed by the library's own formula; "lowest" is across every ground of the se
 
 The words a page is mostly made of, and the edge of a text field: `BRAND_GREYS`, one set's with `brandGreys(set)`. They may
 differ in Dark by hue, as the grounds may, so they are not among the roles above. The two apps keep their own word greys
-(the phone's neutral, the web's sage). **No app reads them yet**: the web's `index.css` does from slice S1, the phone's
-`constants/colors.ts` from S5; neither gets a CSS variable or a Tailwind name before that. The test checks every row.
+(the phone's neutral, the web's sage). The phone reads them (`constants/colors.ts`: `text.*`, `border.field`, since slice
+S5); the web's `index.css` does from slice S1, and gets no CSS variable or Tailwind name before that. The test checks every row.
 
 | grey | Light (`light`) | Classic (`dark`) | Dark (`night`) |
 |---|---|---|---|

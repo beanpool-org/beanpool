@@ -433,7 +433,7 @@ export default function PublicProfileScreen() {
         roleBadgeReceiver: { backgroundColor: colors.profile.roleReceiverBg },
         roleText: { fontSize: 9, fontWeight: '800', letterSpacing: 0.3 },
         roleTextProvider: { color: colors.brand.primary },
-        roleTextReceiver: { color: theme === 'dark' ? palette.indigo300 : palette.indigo600 },
+        roleTextReceiver: { color: colors.card.indigo.ink },
         dateText: { fontSize: 10, fontWeight: '700', color: colors.text.muted, letterSpacing: 0.3, flexShrink: 0, marginLeft: 8 },
         commentText: {
             fontSize: 14, color: colors.text.body, fontStyle: 'italic', lineHeight: 20,

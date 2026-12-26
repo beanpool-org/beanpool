@@ -15,7 +15,8 @@
  * Classic trees, exactly as before (utils/__tests__/colour-sets.test.ts holds them to a snapshot of main).
  * Brand and status roles — the brand green, buttons, danger, gold, the FAB,
  * the accent — and the phone's grounds (page, card, sunken row, the own chat
- * bubble) come from @beanpool/core's brand-colours.ts, the one library
+ * bubble), the four word greys, the edge of a text field, the link blue and
+ * the trust levels come from @beanpool/core's brand-colours.ts, the one library
  * the phone, the web app and the manager share (docs/brand-colours.md).
  * CHANGE THOSE THERE, NEVER HERE OR IN A SCREEN.
  *
@@ -34,7 +35,7 @@
  *   gray     → text, surfaces, metadata      (the calm majority)
  */
 
-import { BRAND_SETS, brandColours, brandGrounds, brandScheme, rgbaOf, type BrandSet } from '@beanpool/core';
+import { BRAND_SETS, brandColours, brandGreys, brandGrounds, brandScheme, rgbaOf, type BrandSet } from '@beanpool/core';
 
 // ── 1. Primitive palette ──────────────────────────────────────────
 export const palette = {
@@ -183,24 +184,32 @@ export const palette = {
 } as const;
 
 // ── 2. Semantic tokens ────────────────────────────────────────────
+/** One trust level's chip from the library's gold (`tier.*`): words, ground, outline. */
+function level(chip: { ink: string; tint: string; border: string }) {
+    return { fg: chip.ink, bg: chip.tint, border: chip.border };
+}
+
 /** The light scheme's tree for `set` (today only `light`). */
 function lightTree(set: BrandSet) {
     const brandLight = brandColours(set);
     const ground = brandGrounds(set).phone;
+    const greys = brandGreys(set);
+    const quiet = brandLight.chip.quiet;
     // brand.onDark only: the brand green as words on a dark ground. ink.brand is the same in every dark set: only the
-    // library's 17 themed leaves (the accent family and the own bubble) carry a set value, and its test fails on an 18th.
+    // library's 19 themed leaves (the accent family and the own bubble, its two marks included) carry a set value, and its
+    // test fails on a 20th.
     const brandDark = brandColours('dark');
     return {
     // Text
     text: {
-        heading: '#1c1d1a',      // warm charcoal
-        body: '#2d2f2a',         // soft dark charcoal
-        // secondary and muted both reach 4.5:1 on every phone ground (card, page, sunken row, pattern, sage tint);
-        // muted stays a step quieter. Was #6b6d66 (4.56 on the sunken row) and #a0a29a (2.25 there).
-        secondary: '#55574f',    // warm gray: 7.34 on the card, 6.38 on the sunken row
-        muted: '#686a63',        // quieter warm gray: 5.48 on the card, 4.77 on the sunken row
+        // The phone's four word greys, the library's (BRAND_GREYS.text.phone): a warm charcoal for headings and body;
+        // secondary and muted both reach 4.5:1 on every phone ground, muted a step quieter.
+        heading: greys.text.phone.heading,
+        body: greys.text.phone.body,
+        secondary: greys.text.phone.secondary,
+        muted: greys.text.phone.muted,
         inverse: palette.white,
-        link: palette.indigo600,
+        link: brandLight.ink.info,   // the one link blue of both apps
         onBrand: brandLight.commit.on,   // words on brand.fill
         onAccent: brandLight.accent.on,  // words on accent.fill
         onDanger: brandLight.danger.on,  // words on feedback.danger.solid
@@ -214,10 +223,12 @@ function lightTree(set: BrandSet) {
         chrome: ground.page,     // bars and floating control blocks; the pattern's ground when it is on
         card: ground.card,
         subtle: ground.sunken,   // sunken warm off-white/gray
+        bar: rgbaOf(ground.card, 0.95), // a bar floating over content (the map's and Pulse's filter chips)
     },
     border: {
         default: '#ebebe6',
         strong: '#dfdfd9',
+        field: greys.edge.field, // the edge of a text field, or of a control only its edge marks: 3:1 on card, page and row
     },
 
     // Brand + accent
@@ -261,16 +272,15 @@ function lightTree(set: BrandSet) {
     // Card caption band tints and inks
     card: brandLight.card,
 
-    // Trust tiers — one warm "gold" family that deepens with tier; the
-    // intensity encodes the ranking. Newcomer stays neutral grey (no trust
-    // earned yet). Single source of truth for PostAuthorTrust, the Ledger,
-    // and the Trust info modal.
+    // Trust tiers — the library's one gold (`tier.*`), deepening with the level, the same on both apps. Newcomer has earned
+    // no gold yet and draws the quiet grey chip (`chip.quiet`), whose outline is its own ground. Single source of truth for
+    // PostAuthorTrust, the Ledger, and the Trust info modal.
     trust: {
-        newcomer: { fg: palette.gray600, bg: palette.gray100, border: palette.gray300 }, // fg 6.87:1 on bg (gray500 was 4.39)
-        parent: { fg: palette.amber700, bg: palette.amber50, border: palette.amber200 },
-        resident: { fg: palette.amber700, bg: palette.amber50, border: palette.amber200 },
-        steward: { fg: palette.amber700, bg: palette.amber100, border: palette.amber300 },
-        elder: { fg: palette.amber800, bg: palette.amber200, border: palette.amber500 },
+        newcomer: { fg: quiet.ink, bg: quiet.tint, border: quiet.tint },
+        parent: level(brandLight.tier.resident),
+        resident: level(brandLight.tier.resident),
+        steward: level(brandLight.tier.steward),
+        elder: level(brandLight.tier.elder),
         // A deeper gold that stays gold: 4.92:1 on the card, 4.68 on the page (amber-400 was 1.67). Stars and words, not a fill.
         star: palette.yellow700,
         founding: { fg: palette.green800, bg: 'rgba(34, 197, 94, 0.12)', border: 'rgba(34, 197, 94, 0.35)' }, // fg 6.15 on bg over the page (green700 was 4.33)
@@ -282,7 +292,7 @@ function lightTree(set: BrandSet) {
         warning: { fg: brandLight.ink.warning, bg: palette.amber50, border: palette.amber200, solid: brandLight.gold.fill },
         success: { fg: brandLight.ink.success, bg: palette.emerald50, border: palette.emerald200, solid: brandLight.commit.fill },
         // solid is core's info fill (blue-600) under white words, 5.17:1 (blue-500 was 3.68).
-        info: { fg: palette.blue600, bg: palette.blue50, border: palette.blue500, solid: brandLight.info.fill },
+        info: { fg: brandLight.ink.info, bg: palette.blue50, border: palette.blue500, solid: brandLight.info.fill },
     },
 
     // The event violet, from core's `event` fill role and `ink.event` (docs/brand-colours.md). `ink`: words and outlines (when,
@@ -295,6 +305,7 @@ function lightTree(set: BrandSet) {
     action: {
         fab: brandLight.action.fill,
         cta: brandLight.cta.fill,   // terracotta call to action (white words)
+        neutral: brandLight.neutral.fill, // a grey fill under white words: the Market's "All" type
     },
 
     // Translucent overlays on imagery (price / recurring badges over photos)
@@ -349,6 +360,14 @@ function lightTree(set: BrandSet) {
         releasedBg: rgbaOf(brandLight.deal.released.tint, 0.7),
         cancelledBg: rgbaOf(brandLight.deal.cancelled.tint, 0.7),
     },
+
+    // The outline of an event's violet note (`tile.event.tint` is its ground).
+    eventNote: { border: rgbaOf(brandLight.event.fill, 0.2) },
+
+    // A poll's card and form, still the event violet (core `tile.event`, `ink.event`); the move to the poll plum (`ink.poll`,
+    // `poll`, `chip.poll`) is made here, once. `ink`: words; `tint`: a note's ground and a result bar; `chosenTint`: the
+    // bar of your own answer; `border`: a violet outline.
+    pollCard: { ink: brandLight.ink.event, tint: brandLight.tile.event.tint, chosenTint: rgbaOf(brandLight.event.fill, 0.15), border: brandLight.tile.event.tint },
     } as const;
 }
 
@@ -356,15 +375,17 @@ function lightTree(set: BrandSet) {
 function darkTree(set: BrandSet) {
     const brandDark = brandColours(set);
     const ground = brandGrounds(set).phone;
+    const greys = brandGreys(set);
+    const quiet = brandDark.chip.quiet;
     return {
     // Text
     text: {
-        heading: palette.white,
-        body: palette.gray100,
-        secondary: palette.gray400,
-        muted: '#898f99',        // between gray-400 and gray-500: 4.63 on the lifted card (#222822, home look S4), 4.65 on the sunken row (gray-500 was 3.13)
+        heading: greys.text.phone.heading,
+        body: greys.text.phone.body,
+        secondary: greys.text.phone.secondary,
+        muted: greys.text.phone.muted,
         inverse: palette.white,
-        link: palette.blue400,
+        link: brandDark.ink.info,
         onBrand: brandDark.commit.on,
         onAccent: brandDark.accent.on,
         onDanger: brandDark.danger.on,
@@ -381,10 +402,12 @@ function darkTree(set: BrandSet) {
         // Marty's yes 2 Nov). Each dark set has its own card in the library, as light as Classic's.
         card: ground.card,
         subtle: ground.sunken,   // chips, sunken rows (dark neutral-800 in every dark set)
+        bar: rgbaOf(ground.card, 0.95),
     },
     border: {
         default: palette.neutral600, // 1.19:1 on the card (#262626 vanished on the lifted card, 1.01)
         strong: palette.neutral700,
+        field: greys.edge.field,
     },
 
     // Brand + accent
@@ -426,10 +449,10 @@ function darkTree(set: BrandSet) {
 
     // Trust tiers
     trust: {
-        newcomer: { fg: palette.gray400, bg: palette.neutral800, border: palette.neutral700 },
-        resident: { fg: palette.amber400, bg: palette.amber950, border: palette.amber900 },
-        steward: { fg: palette.amber300, bg: palette.amber950, border: palette.amber800 },
-        elder: { fg: palette.amber200, bg: palette.amber900, border: palette.amber600 },
+        newcomer: { fg: quiet.ink, bg: quiet.tint, border: quiet.tint },
+        resident: level(brandDark.tier.resident),
+        steward: level(brandDark.tier.steward),
+        elder: level(brandDark.tier.elder),
         star: palette.amber400,
         founding: { fg: palette.green500, bg: 'rgba(34, 197, 94, 0.12)', border: 'rgba(34, 197, 94, 0.35)' },
     },
@@ -439,7 +462,7 @@ function darkTree(set: BrandSet) {
         danger: { fg: brandDark.ink.danger, bg: palette.red950, border: palette.red800, solid: brandDark.danger.fill, disabled: 'rgba(239, 68, 68, 0.3)' },
         warning: { fg: brandDark.ink.warning, bg: palette.amber950, border: palette.amber900, solid: brandDark.gold.fill },
         success: { fg: brandDark.ink.success, bg: palette.emerald950, border: palette.emerald800, solid: brandDark.commit.fill },
-        info: { fg: palette.blue400, bg: palette.indigo950, border: palette.blue600, solid: brandDark.info.fill },
+        info: { fg: brandDark.ink.info, bg: palette.indigo950, border: palette.blue600, solid: brandDark.info.fill },
     },
 
     // violet-300 as words, 8.16:1 on the lifted card (the fill's violet-600 was 3.05 as words). The fill is the same deep violet-700
@@ -450,6 +473,7 @@ function darkTree(set: BrandSet) {
     action: {
         fab: brandDark.action.fill,
         cta: brandDark.cta.fill,
+        neutral: brandDark.neutral.fill,
     },
 
     // Translucent overlays on imagery
@@ -503,6 +527,10 @@ function darkTree(set: BrandSet) {
         releasedBg: rgbaOf(brandDark.deal.released.tint, 0.7),
         cancelledBg: rgbaOf(brandDark.deal.cancelled.tint, 0.7),
     },
+
+    eventNote: { border: brandDark.event.fill },
+
+    pollCard: { ink: brandDark.ink.event, tint: brandDark.tile.event.tint, chosenTint: rgbaOf(brandDark.event.fill, 0.45), border: brandDark.event.fill },
     } as const;
 }
 

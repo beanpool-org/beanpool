@@ -167,7 +167,11 @@ export default function LedgerScreen() {
         };
         return TIER_LEVELS.map(lvl => {
             const { tone, blurb, perks } = look[lvl.name];
+            // A level's own card is bigger than its chip and holds grey words. Newcomer's chip is the quiet one, whose
+            // dark ground is too light under those words (2.7:1): its card stands on the sunken row, with a plain edge.
+            const quiet = lvl.name === 'Newcomer';
             return { name: lvl.name, emoji: lvl.emoji, color: tone.fg, bg: tone.bg, border: tone.border,
+                ground: quiet ? colors.surface.subtle : tone.bg, edge: quiet ? colors.border.strong : tone.border,
                 min: lvl.minCredit, blurb, perks: perks.map(words => ({ words })) };
         });
     }, [colors]);
@@ -287,7 +291,7 @@ export default function LedgerScreen() {
 
     // Labels drawn in capitals are written in capitals in the words themselves (never textTransform, which upper-cases a
     // translation by the phone's rules, not its language's).
-    const styles = useStyles(({ theme, colors }) => StyleSheet.create({
+    const styles = useStyles(({ colors }) => StyleSheet.create({
         root: { flex: 1, backgroundColor: colors.surface.page },
 
         // Top bar
@@ -397,7 +401,7 @@ export default function LedgerScreen() {
         balanceCard: { flex: 1, backgroundColor: colors.surface.card, borderRadius: 16, padding: 16, alignItems: 'center', borderWidth: 1, borderColor: colors.border.default },
         balCardLabel: { fontSize: 12, fontWeight: '600', color: colors.text.secondary, marginBottom: 6 },
         balCardAmount: { fontSize: 22, fontWeight: '800' },
-        commonsAmt: { fontSize: 22, fontWeight: '800', color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg, flexShrink: 1 },
+        commonsAmt: { fontSize: 22, fontWeight: '800', color: colors.feedback.warning.fg, flexShrink: 1 },
         balCardSub: { fontSize: 11, color: colors.text.muted, marginTop: 4 },
         // Escrow / forecast / pledge
         infoCard: { backgroundColor: colors.feedback.warning.bg, borderRadius: 12, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: colors.feedback.warning.border },
@@ -417,7 +421,7 @@ export default function LedgerScreen() {
         // ── Wallet Hero ──
         walletHero: { borderRadius: 20, padding: 20, borderWidth: 1, marginBottom: 16 },
         walletBigBalance: { fontSize: 42, fontWeight: '900', letterSpacing: -2, marginVertical: 8 },
-        walletMetricRow: { flexDirection: 'row', backgroundColor: theme === 'dark' ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)', borderRadius: 14, overflow: 'hidden', marginTop: 16 },
+        walletMetricRow: { flexDirection: 'row', backgroundColor: colors.surface.subtle, borderRadius: 14, overflow: 'hidden', marginTop: 16 },
         walletMetric: { flex: 1, alignItems: 'center', minHeight: 44, paddingVertical: 10, gap: 3 },
         walletMetricDivider: { width: 1, backgroundColor: colors.border.default },
         walletMetricVal: { fontSize: 15, fontWeight: '800', color: colors.text.heading },
@@ -890,7 +894,7 @@ export default function LedgerScreen() {
         <View>
 
             {/* ── Standing hero ── */}
-            <View style={[styles.tierHero, standingUnread ? { borderColor: colors.border.default } : { backgroundColor: tier.bg, borderColor: tier.border }]} testID="ledger-trust-card">
+            <View style={[styles.tierHero, standingUnread ? { borderColor: colors.border.default } : { backgroundColor: tier.ground, borderColor: tier.edge }]} testID="ledger-trust-card">
                 <Pressable
                     accessibilityRole="button"
                     accessibilityLabel={t('How trust works')}
@@ -913,7 +917,7 @@ export default function LedgerScreen() {
                 {!standingUnread && <View style={styles.heroProgressRow}>
                     {nextTier
                         ? <Text style={styles.heroProgressText}>{richWords(tn(creditsToNext / 100, '**{n}** more trust to {emoji} {tier}', '**{n}** more trust to {emoji} {tier}', { n: formatHundredths(creditsToNext), emoji: nextTier.emoji, tier: t(TIER_WORDS[nextTier.name]) }), { fontWeight: '900', color: tier.color })}</Text>
-                        : <Text style={[styles.heroProgressText, { color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg, fontWeight: '800' }]}>{t('✨ Highest level reached')}</Text>
+                        : <Text style={[styles.heroProgressText, { color: colors.feedback.warning.fg, fontWeight: '800' }]}>{t('✨ Highest level reached')}</Text>
                     }
                 </View>}
 
@@ -966,7 +970,7 @@ export default function LedgerScreen() {
                             accessibilityRole="button"
                             accessibilityState={{ selected: isSel }}
                             onPress={() => setSelectedLevel(i)}
-                            style={[styles.shelfItem, !reached && !isSel && !standingUnread && { borderColor: lvl.border, borderStyle: 'dashed' }, isSel && { borderColor: lvl.color, backgroundColor: lvl.bg }]}
+                            style={[styles.shelfItem, !reached && !isSel && !standingUnread && { borderColor: lvl.edge, borderStyle: 'dashed' }, isSel && { borderColor: lvl.color, backgroundColor: lvl.ground }]}
                         >
                             <TrustBadge level={LEVEL_KEYS[i]} size={46} ahead={!reached && !standingUnread} />
                             <Text style={[styles.shelfName, { color: lvl.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t(TIER_WORDS[lvl.name])}</Text>
@@ -980,7 +984,7 @@ export default function LedgerScreen() {
             </View>
 
             {/* ── Selected-level detail ── */}
-            <View style={[styles.detailCard, { borderColor: sel.border }]} testID="level-detail">
+            <View style={[styles.detailCard, { borderColor: sel.edge }]} testID="level-detail">
                 <View style={styles.detailHeader}>
                     <TrustBadge level={LEVEL_KEYS[selLevel]} size={44} ahead={!selReached && !standingUnread} />
                     <View style={{ flex: 1 }}>
@@ -1078,9 +1082,9 @@ export default function LedgerScreen() {
             <View style={styles.achieveRow}>
                 {[
                     // Unread: a dash for each figure and an empty bar; the feet that are figures or claims say nothing.
-                    { icon: '💰', label: t('VALUE TRADED'), big: fromStanding(qualifiedValue), foot: standingUnread ? WALLET_NO_FIGURE : tn(earned / 100, '+{n} trust', '+{n} trust', { n: formatHundredths(earned) }), pct: standingUnread ? 0 : Math.min(1, qualifiedValue / valueForEarned(ELDER_MIN)), color: colors.brand.primary, trackBg: theme === 'dark' ? 'rgba(34,197,94,0.15)' : palette.green50 },
-                    { icon: '👥', label: t('PARTNERS'), big: standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners), foot: t('diverse = faster'), pct: standingUnread ? 0 : Math.min(1, uniquePartners / 20), color: palette.blue500, trackBg: theme === 'dark' ? 'rgba(59,130,246,0.15)' : palette.blue50 },
-                    { icon: '⭐', label: t('RATING'), big: !standingUnread && reviewCount > 0 ? formatNumber(avgRating, 1) : '—', foot: standingUnread ? WALLET_NO_FIGURE : reviewCount > 0 ? tn(reviewCount, '{n} review', '{n} reviews') : t('no reviews yet'), pct: standingUnread ? 0 : reviewCount > 0 ? avgRating / 5 : 1, color: colors.market.need.fg, trackBg: theme === 'dark' ? 'rgba(249,115,22,0.15)' : palette.orange50 },
+                    { icon: '💰', label: t('VALUE TRADED'), big: fromStanding(qualifiedValue), foot: standingUnread ? WALLET_NO_FIGURE : tn(earned / 100, '+{n} trust', '+{n} trust', { n: formatHundredths(earned) }), pct: standingUnread ? 0 : Math.min(1, qualifiedValue / valueForEarned(ELDER_MIN)), color: colors.brand.primary, trackBg: colors.feedback.success.bg },
+                    { icon: '👥', label: t('PARTNERS'), big: standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners), foot: t('diverse = faster'), pct: standingUnread ? 0 : Math.min(1, uniquePartners / 20), color: palette.blue500, trackBg: colors.feedback.info.bg },
+                    { icon: '⭐', label: t('RATING'), big: !standingUnread && reviewCount > 0 ? formatNumber(avgRating, 1) : '—', foot: standingUnread ? WALLET_NO_FIGURE : reviewCount > 0 ? tn(reviewCount, '{n} review', '{n} reviews') : t('no reviews yet'), pct: standingUnread ? 0 : reviewCount > 0 ? avgRating / 5 : 1, color: colors.market.need.fg, trackBg: colors.market.need.bg },
                 ].map(a => (
                     <Pressable
                         key={a.icon}
@@ -1124,17 +1128,12 @@ export default function LedgerScreen() {
         const nextRun = new Date(now.getFullYear(), now.getMonth() + 1, 1);
         const daysUntil = Math.ceil((nextRun.getTime() - now.getTime()) / 86400000);
         const isPositive = balanceState.balance_c >= 0;
-        const heroBg = isPositive
-            ? (theme === 'dark' ? 'rgba(16,185,129,0.1)' : 'rgba(16,185,129,0.06)')
-            : (theme === 'dark' ? 'rgba(239,68,68,0.1)' : 'rgba(239,68,68,0.06)');
-        const heroBorder = isPositive
-            ? (theme === 'dark' ? 'rgba(16,185,129,0.4)' : 'rgba(16,185,129,0.3)')
-            : (theme === 'dark' ? 'rgba(239,68,68,0.4)' : 'rgba(239,68,68,0.3)');
+        const hero = isPositive ? colors.feedback.success : colors.feedback.danger;
 
         return (
             <View>
                 {/* ── Balance Hero ── */}
-                <View style={[styles.walletHero, { backgroundColor: heroBg, borderColor: heroBorder }]}>
+                <View style={[styles.walletHero, { backgroundColor: hero.bg, borderColor: hero.border }]}>
                     <Pressable
                         testID="bean-sheet-open"
                         accessibilityRole="button"
@@ -1163,8 +1162,8 @@ export default function LedgerScreen() {
                     {/* Key metrics strip */}
                     <View style={styles.walletMetricRow}>
                         <Pressable style={styles.walletMetric} accessibilityRole="button" onPress={() => setShowCommonsInfo(true)}>
-                            <MaterialCommunityIcons name="sprout" size={14} color={theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg} />
-                            <CurrencyDisplay asView style={[styles.walletMetricVal, { color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg }]} amount={fromStanding(balanceState.commons_c)} />
+                            <MaterialCommunityIcons name="sprout" size={14} color={colors.feedback.warning.fg} />
+                            <CurrencyDisplay asView style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]} amount={fromStanding(balanceState.commons_c)} />
                             <Text style={styles.walletMetricLabel}>{t('COMMONS ⓘ')}</Text>
                         </Pressable>
                         <View style={styles.walletMetricDivider} />
@@ -1207,18 +1206,18 @@ export default function LedgerScreen() {
                     <Pressable style={[styles.circBox, amber && styles.circBoxAmber]} accessibilityRole="button" onPress={() => setShowCirculationInfo(true)}>
                         <View style={styles.circRow}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
-                                <MaterialCommunityIcons name="leaf" size={15} color={amber ? (theme === 'dark' ? palette.amber400 : palette.amber800) : colors.feedback.success.fg} />
-                                <Text style={[styles.circLabel, amber && { color: theme === 'dark' ? palette.amber400 : palette.amber800 }]}>{t('Community Circulation ⓘ')}</Text>
+                                <MaterialCommunityIcons name="leaf" size={15} color={amber ? colors.feedback.warning.fg : colors.feedback.success.fg} />
+                                <Text style={[styles.circLabel, amber && { color: colors.feedback.warning.fg }]}>{t('Community Circulation ⓘ')}</Text>
                             </View>
                             {monthly > 0 && (
                                 // Whole hundredths, written as every figure is: never below 0.01, never a zero that reads broken.
-                                <CurrencyDisplay style={[styles.circRate, amber && { color: theme === 'dark' ? palette.amber400 : palette.amber800 }]} amount={formatHundredths(monthly)} />
+                                <CurrencyDisplay style={[styles.circRate, amber && { color: colors.feedback.warning.fg }]} amount={formatHundredths(monthly)} />
                             )}
                         </View>
                         {monthly > 0 ? (
                             <View style={styles.circRow}>
                                 <Text style={{ fontSize: 11, fontWeight: '500', color: colors.text.muted, flexShrink: 1 }}>{t('per month → commons pool')}</Text>
-                                <Text style={[styles.circNextDate, { color: amber ? (theme === 'dark' ? palette.amber400 : palette.amber800) : colors.feedback.success.fg }]}>
+                                <Text style={[styles.circNextDate, { color: amber ? colors.feedback.warning.fg : colors.feedback.success.fg }]}>
                                     {tn(daysUntil, '{date} · {n}d', '{date} · {n}d', { date: formatDate(nextRun, 'day-month') })}
                                 </Text>
                             </View>
@@ -1229,7 +1228,7 @@ export default function LedgerScreen() {
                             </Text>
                         )}
                         {amber && (
-                            <Text style={{ color: theme === 'dark' ? palette.amber400 : colors.feedback.warning.fg, fontSize: 11, marginTop: 6, fontWeight: '600' }}>
+                            <Text style={{ color: colors.feedback.warning.fg, fontSize: 11, marginTop: 6, fontWeight: '600' }}>
                                 {t('⚠️ Balance above 1000 — consider spending!')}
                             </Text>
                         )}

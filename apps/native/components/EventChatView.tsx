@@ -430,13 +430,13 @@ export function EventChatView({ eventId, inPlace }: Props) {
     );
 }
 
-const makeStyles = ({ colors, theme }: ThemeContextType) =>
+const makeStyles = ({ colors }: ThemeContextType) =>
     StyleSheet.create({
         container: { flex: 1, backgroundColor: colors.surface.page },
         noteBox: {
             marginHorizontal: 12, marginTop: 10, padding: 12, borderRadius: 12, borderWidth: 1,
-            backgroundColor: theme === 'dark' ? 'rgba(124, 58, 237, 0.15)' : '#f5f3ff',
-            borderColor: theme === 'dark' ? '#6d28d9' : '#ddd6fe',
+            backgroundColor: colors.tile.event.tint,
+            borderColor: colors.eventNote.border,
         },
         noteLabel: { fontSize: 11, fontWeight: '800', letterSpacing: 0.5, color: colors.event.ink, marginBottom: 4 }, // EVENT_ACCENT was 2.6:1 on the dark tint
         noteText: { fontSize: 15, color: colors.text.body, lineHeight: 21 },

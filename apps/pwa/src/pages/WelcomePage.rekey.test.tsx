@@ -95,7 +95,7 @@ describe('An admin gave me a re-key code', () => {
     ])('"I’ve written my 12 words down" %s, then Continue: kept on the account for the new key only when ticked', async (_, taps, kept) => {
         localStorage.clear();
         const calls = stubNode({
-            '/api/member/re-enroll': () => json(200, { state: 'bound', callsign: 'MiaMember', communityName: 'Mullum', linkSignInAgain: false }),
+            '/api/member/re-enroll': () => json(200, { state: 'bound', callsign: 'MiaMember', communityName: 'Riverside', linkSignInAgain: false }),
         });
         window.history.replaceState(null, '', `/app?rekey=${CODE}`);
         render(<WelcomePage onComplete={vi.fn()} />);

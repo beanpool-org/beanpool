@@ -226,12 +226,13 @@ describe('a re-key code in the pseudo-locale', () => {
 // Deciding review of #3499, finding 1: the new key has new words, so nothing said of the old ones speaks for them, and the
 // tick beside them was read by nobody. Ticked, it is "I still have my 12 words" for the new key (utils/words-kept.ts).
 describe('the new key\'s 12 words: "I\'ve written my 12 words down"', () => {
-    const NODE = 'https://mullum.example';
+    const NODE = 'https://riverside.example';
     const theWords = async () => {
-        rekey.answer = { state: 'bound', callsign: 'Sally', communityName: 'Mullum', linkSignInAgain: false };
+        rekey.answer = { state: 'bound', callsign: 'Sally', communityName: 'Riverside', linkSignInAgain: false };
+        rekey.begin = async () => ({ community: NODE, code: 'RK-AB12-CD34', publicKey: NEW_KEY.publicKey, madeHere: true, startedAt: Date.now() });
         rekey.words = TWELVE;
         await renderIn('xx', RekeyCodeScreen);
-        await type(host.querySelectorAll('input')[0], 'mullum.example');
+        await type(host.querySelectorAll('input')[0], 'riverside.example');
         await type(host.querySelectorAll('input')[1], 'RK-AB12-CD34');
         await click(buttonWith('Continue'), 'Continue');
         expect(host.textContent).toContain(pseudoLocalise('These are the 12 words of your NEW key. Your old words no longer work. Write them down and keep them safe: they bring your account back if you lose this phone.'));

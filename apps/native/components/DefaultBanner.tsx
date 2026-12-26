@@ -12,7 +12,7 @@
 import React, { useState } from 'react';
 import { View, StyleSheet, type ViewStyle, type StyleProp, I18nManager } from 'react-native';
 import { Image } from 'expo-image';
-import { normalizeCategory, isBundledAvatar, bundledAvatarForPubkey, type ShopCategory } from '@beanpool/core';
+import { MARKET_CATEGORY_IDS, normalizeCategory, isBundledAvatar, bundledAvatarForPubkey, type ShopCategory } from '@beanpool/core';
 import { resolveBundledAvatar } from '../utils/bundled-avatars';
 import { useNodeUri } from '../utils/node-uri';
 import { useTheme } from '../app/ThemeContext';
@@ -27,11 +27,7 @@ export interface DefaultBannerProps {
     testID?: string;
 }
 
-const KNOWN_TILES = new Set([
-    'food', 'services', 'labour', 'tools', 'goods', 'garden', 'housing', 'transport',
-    'education', 'arts', 'health', 'care', 'animals', 'tech', 'energy', 'mindset',
-    'general', 'event', 'pulse',
-]);
+const KNOWN_TILES = new Set<string>([...MARKET_CATEGORY_IDS, 'event', 'pulse']);
 
 type TileKey = keyof AppColors['tile'];
 

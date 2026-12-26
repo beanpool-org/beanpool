@@ -4,29 +4,13 @@
  * screen and the market feed kept divergent lists (e.g. transport was 🚲 in one
  * place and 🚗 in the other, and 'garden'/'tech' were missing from the detail).
  */
-import { normalizeCategory, own, t, word, type WordKey } from '@beanpool/core';
+import { MARKET_CATEGORIES, normalizeCategory, own, t, word, type WordKey } from '@beanpool/core';
 export { normalizeCategory };
 
-/** Each category's emoji, and its name: shown through t() (categoryLabel). */
+/** The filter's "all" entry, then each category of core's one list: its emoji and short name (shown through t()). */
 export const CATEGORY_META: Record<string, { emoji: string; label: WordKey }> = {
     all: { emoji: '🏷️', label: word('All Categories') },
-    food: { emoji: '🥕', label: word('Food') },
-    services: { emoji: '🤝', label: word('Services') },
-    labour: { emoji: '👷', label: word('Labour') },
-    tools: { emoji: '🛠️', label: word('Tools') },
-    goods: { emoji: '📦', label: word('Goods') },
-    garden: { emoji: '🌻', label: word('Garden') },
-    housing: { emoji: '🏠', label: word('Housing') },
-    transport: { emoji: '🚲', label: word('Transport') },
-    education: { emoji: '📚', label: word('Education') },
-    arts: { emoji: '🎨', label: word('Arts') },
-    health: { emoji: '🌿', label: word('Health') },
-    care: { emoji: '❤️', label: word('Care') },
-    animals: { emoji: '🐾', label: word('Animals') },
-    tech: { emoji: '💻', label: word('Tech') },
-    energy: { emoji: '☀️', label: word('Energy') },
-    mindset: { emoji: '📜', label: word('Mindset') },
-    general: { emoji: '🌱', label: word('General') },
+    ...Object.fromEntries(MARKET_CATEGORIES.map((c) => [c.id, { emoji: c.emoji, label: c.short }])),
 };
 
 /** Categories selectable when creating/editing a post (everything except the 'all' filter). */

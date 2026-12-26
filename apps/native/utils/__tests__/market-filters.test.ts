@@ -199,7 +199,7 @@ describe("the feed's own filters still work", () => {
         });
         it('the folded panel\'s "Prioritizing:" names each star it can, themes too, in the order starred', () => {
             expect(forYouEmojis(['music', 'food', 'mindset', 'culture'])).toBe('🎵 🥕 📜 🗣️');
-            expect(forYouEmojis(['transport', 'a-newer-theme'])).toBe('🚗');
+            expect(forYouEmojis(['transport', 'a-newer-theme'])).toBe('🚲');
             expect(forYouEmojis([])).toBe('');
         });
     });

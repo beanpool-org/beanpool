@@ -93,7 +93,7 @@ const problems = [];
 /** `says`: [selector, exact text] pairs; `value`: [selector, the field's value]; `none`: selectors that must not be there. */
 const THANK = '[data-testid="learn-post-thank"]';
 const MEMO = 'input[placeholder="Memo (optional)"]';
-const AMOUNT = 'input[placeholder="Amount (B)"]';
+const AMOUNT = 'input[placeholder="Amount in Beans"]';
 const STATES = [
     { name: 'page-member', screen: 'page', ready: THANK, full: true,
         says: [['[data-testid="learn-post-writer-guide"]', '🗺️ Local guide'], [THANK, '🫘 Thank Ada']] },

@@ -8,6 +8,7 @@ import { View } from 'react-native';
 import { t } from '@beanpool/core';
 import { hasAnyAction, type ChatMessage, type MessageActions, type ChatKind } from '../../utils/chat-actions';
 import { ChatBubble, type ChatQuote, type BubbleAction } from './ChatBubble';
+import type { ChatMarkState } from './ChatTick';
 import { ChatMessageMenu, type ChatMenuHandlers } from './ChatMessageMenu';
 import { useCopyMessage } from './useCopyMessage';
 import type { ChatStyles } from './styles';
@@ -36,7 +37,11 @@ interface Props extends ChatMenuHandlers {
     /** The listing this message is about (ChatAbout.tsx). */
     about?: React.ReactNode;
     attachment?: React.ReactNode;
-    status?: React.ReactNode;
+    /** A line of mine: its state (ChatBubble draws it and says it). */
+    mark?: ChatMarkState | null;
+    /** What `about` and `footer` say, for the bubble's label (ChatBubble). */
+    aboutSaid?: string | null;
+    noteSaid?: string | null;
     footer?: React.ReactNode;
     /** The member is editing this message: its bubble shows it whole. */
     editing?: boolean;
@@ -45,7 +50,7 @@ interface Props extends ChatMenuHandlers {
 export function ChatMessageRow({
     item, isMe, styles, kind, actions, menuOpen, onPressBubble, onCloseMenu, menuAuthor, menuNote, bottomInset = 0,
     onReply, onEdit, onDelete, onRemove, onReport, onPickEmoji, onPressUrl,
-    authorLabel, quote, about, attachment, status, footer, editing,
+    authorLabel, quote, about, attachment, mark, aboutSaid, noteSaid, footer, editing,
 }: Props) {
     const { copy } = useCopyMessage(actions.copy ? item.text : undefined);
     // The same actions on the bubble itself, for a screen reader (design §5.3 point 7): the rows the menu would show.
@@ -77,7 +82,9 @@ export function ChatMessageRow({
                     onAction={(name) => readerActions.find(a => a.name === name)?.run()}
                     onPressUrl={onPressUrl}
                     attachment={attachment}
-                    status={status}
+                    mark={mark}
+                    aboutSaid={aboutSaid}
+                    noteSaid={noteSaid}
                     footer={footer}
                     editing={editing}
                 />

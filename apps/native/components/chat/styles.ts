@@ -28,18 +28,22 @@ export const makeChatStyles = ({ theme, colors }: ThemeContextType) => StyleShee
     messageRowMe: { alignItems: 'flex-end' },
     messageRowOther: { alignItems: 'flex-start' },
     messageBubble: { maxWidth: '80%', paddingVertical: 6, paddingHorizontal: 10, borderRadius: 12 },
-    messageMe: { backgroundColor: colors.chat.messageMeBg, alignSelf: 'flex-end', borderBottomRightRadius: 4 },
+    // Edged as the other person's is: the tint alone barely stands off the wallpaper or the plain card (1.00 to 1.19:1).
+    messageMe: { backgroundColor: colors.chat.messageMeBg, alignSelf: 'flex-end', borderBottomRightRadius: 4, borderWidth: 1, borderColor: colors.border.default },
     messageOther: { backgroundColor: colors.chat.messageOtherBg, alignSelf: 'flex-start', borderBottomLeftRadius: 4, borderWidth: 1, borderColor: colors.border.default },
     messageText: { fontSize: 16, lineHeight: 22 },
     messageTextMe: { color: colors.chat.messageTextMe },
     messageTextOther: { color: colors.chat.messageTextOther },
-    /** A deleted or removed message: italic, quieter, and nothing to tap. */
-    messageRemoved: { fontStyle: 'italic', opacity: 0.75 },
+    /**
+     * A deleted or removed message: italic, quieter, and nothing to tap. Quieter by its ink (ChatBubble draws its words in
+     * the time's), never by an opacity, which dimmed its time under 4.5:1 with it.
+     */
+    messageRemoved: { fontStyle: 'italic' },
     messageAuthor: { fontSize: 12, fontWeight: '800', color: colors.brand.primary, marginBottom: 2 },
     messageAuthorHint: { fontSize: 11, fontWeight: '600', color: colors.text.muted, marginTop: -1, marginBottom: 2 },
     linkMe: { color: colors.chat.messageTextMe, textDecorationLine: 'underline', fontWeight: '600' },
     linkOther: { color: colors.text.link, textDecorationLine: 'underline' },
-    messageTime: { fontSize: 10, marginTop: 4, alignSelf: 'flex-end' },
+    messageTime: { fontSize: 11, marginTop: 4, alignSelf: 'flex-end' },
     messageTimeMe: { color: colors.chat.messageTimeMe },
     messageTimeOther: { color: colors.text.muted },
     /** A long message's "…more" / "less" button (ChatFold.tsx), with the time on the same line. The button is 44dp tall. */
@@ -53,7 +57,7 @@ export const makeChatStyles = ({ theme, colors }: ThemeContextType) => StyleShee
     systemMessageContainer: { width: '100%', alignItems: 'center', marginVertical: 8 },
     systemMessageBubble: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingVertical: 8, borderRadius: 16 },
     systemMessageText: { fontSize: 13, color: theme === 'dark' ? colors.text.body : palette.gray600, fontWeight: '600' },
-    systemTimestamp: { fontSize: 10, color: colors.text.muted, marginTop: 4 },
+    systemTimestamp: { fontSize: 11, color: colors.text.muted, marginTop: 4 },
     systemActionBtn: { flexDirection: 'row', alignItems: 'center', marginTop: 8, backgroundColor: colors.surface.card, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, borderWidth: 1, borderColor: colors.brand.primary },
     systemActionText: { color: colors.brand.primary, fontWeight: '700', fontSize: 12 },
 

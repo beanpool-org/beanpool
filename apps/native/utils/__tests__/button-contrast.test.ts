@@ -1048,3 +1048,35 @@ describe('every colour set, Dark (night) included', () => {
         expect(r.findings.filter((f) => f.theme === 'night')).toHaveLength(1);
     });
 });
+
+describe('an icon\'s `color` prop is read (X18: the chat\'s cyan read tick, 1.05:1 in Light, went unread)', () => {
+    const ICONS = "import { MaterialCommunityIcons } from '@expo/vector-icons';\n";
+    const at = (body: string) => scanRaw(`${ICONS}function Fixture() { const { colors } = useTheme(); ${body}\n}`);
+    const bubble = (icon: string) => at(`return <View style={{ backgroundColor: colors.chat.messageMeBg }}>${icon}</View>;`);
+
+    it('a cyan tick on the own bubble fails in Light, at the graphical 3:1, naming the colour', () => {
+        const r = bubble('<MaterialCommunityIcons name="check-all" color={palette.cyan200} />');
+        expect(themes(r)).toEqual(['light']);
+        expect(r.findings[0]).toMatchObject({ min: 3, words: { expr: 'palette.cyan200' } });
+        expect(r.findings[0].ratio).toBeCloseTo(1.05, 1);
+    });
+
+    it('each arm of a choice is read, a string prop too, and the prop wins over the style', () => {
+        expect(themes(bubble('<MaterialCommunityIcons name="check" color={read ? palette.cyan200 : colors.chat.messageTextMe} />'))).toEqual(['light']);
+        expect(themes(bubble('<MaterialCommunityIcons name="check" color="#a5f3fc" />'))).toEqual(['light']);
+        expect(themes(bubble('<MaterialCommunityIcons name="check" style={{ color: palette.cyan200 }} />'))).toEqual(['light']);
+        expect(bubble('<MaterialCommunityIcons name="check" color={colors.chat.messageTextMe} style={{ color: palette.cyan200 }} />').findings).toEqual([]);
+    });
+
+    it('only an icon from @expo/vector-icons: another component\'s `color` prop is its own business', () => {
+        expect(bubble('<Spinner color={palette.cyan200} />').findings).toEqual([]);
+        expect(scan('<View style={{ backgroundColor: colors.chat.messageMeBg }}><MaterialCommunityIcons color={palette.cyan200} /></View>').findings).toEqual([]);
+    });
+
+    it('the chat\'s own tick colours pass on the own bubble in every set', () => {
+        const src = `${ICONS}function Fixture() { const { colors } = useTheme(); return <View style={{ backgroundColor: colors.chat.messageMeBg }}><MaterialCommunityIcons name="check-all" color={colors.chat.tickRead} /><MaterialCommunityIcons name="check" color={colors.chat.tickUnread} /></View>;\n}`;
+        const r = scanSource(FILE, src, [], {}, ALL_SETS);
+        expect(r.findings).toEqual([]);
+        expect(r.stats.checked).toEqual({ light: 2, dark: 2, night: 2 });
+    });
+});

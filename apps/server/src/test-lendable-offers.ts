@@ -604,7 +604,7 @@ async function main(): Promise<void> {
         `a loan asks the borrower whether it's back (${JSON.stringify(toAlice)})`);
     assert(toBob.length === 1 && toBob[0].body === 'Is Dave\'s "Bike trailer" back? Once it is, confirm the return to finish the loan and release the Beans held for it.',
         `with a fee held, it says the Beans go when they confirm (${JSON.stringify(toBob)})`);
-    assert(toCy.length === 1 && toCy[0].title === '⏳ Deal Awaiting Completion' && /has been in escrow for over 7 days/.test(toCy[0].body),
+    assert(toCy.length === 1 && toCy[0].title === '⏳ Deal Awaiting Completion' && toCy[0].body === '"Bob odd jobs" has been under way for over 7 days. Release the Beans to the seller, or cancel the deal.',
         `any other deal is nudged as before (${JSON.stringify(toCy)})`);
     await returned(alice, lingerFree);
     await returned(bob, lingerFee);

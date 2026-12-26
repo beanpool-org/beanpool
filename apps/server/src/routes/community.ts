@@ -1973,7 +1973,7 @@ router.post('/api/ledger/transfer', async (ctx) => {
         // visitors were refused one is past the send gate, and gets the words anyone gets.)
         ctx.body = { error: isLiveVisitor(from) && getMemberTrustProfile(from).earnedCredit <= 0
             ? word("Send failed — you can receive Beans before you join, and pass them on once you join this community.")
-            : word('Send failed — you can only send beans you currently hold, and only after your first completed trade.') };
+            : word('Send failed — you can only send Beans you currently hold, and only after your first completed trade.') };
         return;
     }
     ctx.body = { success: true, transaction: txn };

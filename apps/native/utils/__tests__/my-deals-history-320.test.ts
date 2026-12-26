@@ -65,6 +65,9 @@ const at = new Date('2026-10-14T09:00:00Z').toISOString();
 const TXS = [
     { id: 't-bought', postId: 'p1', postTitle: 'Fix the garden gate', status: 'completed', buyerPublicKey: ME, sellerPublicKey: 'n1', sellerCallsign: 'Robin', amount_c: 1200, createdAt: at, ratedByBuyer: true },
     { id: 't-sold', postId: 'p2', postTitle: 'Sourdough loaves', status: 'completed', buyerPublicKey: 'n2', buyerCallsign: 'Kim', sellerPublicKey: ME, amount_c: 48000, createdAt: at, ratedBySeller: false },
+    // Nothing moved on these two (sweep W19).
+    { id: 't-called-off', postId: 'p3', postTitle: 'Spare jars', status: 'cancelled', buyerPublicKey: ME, sellerPublicKey: 'n3', sellerCallsign: 'Vic', amount_c: 200, createdAt: at },
+    { id: 't-turned-down', postId: 'p4', postTitle: 'Old ladder', status: 'rejected', buyerPublicKey: 'n4', buyerCallsign: 'Bea', sellerPublicKey: ME, amount_c: 300, createdAt: at },
 ];
 vi.mock('../db', () => ({
     getPosts: async () => [], getMyPosts: async () => [], getMarketplaceTransactions: async () => TXS,
@@ -146,6 +149,27 @@ describe('Your deals History at 320 dp with the text at 1.3x, light and dark', (
                 const line = lines.find(l => l.kids.some(k => k === amount || k.contains(amount)))!;
                 expect(line, `${id}: the amount is on a line of its row`).toBeTruthy();
                 for (const l of lines) expect(l.width, `${id}: a line of ${l.kids.map(k => k.textContent).join(' | ')}`).toBeLessThanOrEqual(room);
+            }
+        });
+    }
+});
+
+describe('Your deals History: only a finished deal wears a sign and a colour (sweep W19)', () => {
+    for (const dark of [false, true]) {
+        it(`${dark ? 'dark' : 'light'}: a cancelled or turned-down deal's figure has no sign and the quiet ink`, async () => {
+            theme.dark = dark;
+            await render();
+            const { lightColors, darkColors } = await import('../../constants/colors');
+            const colors = dark ? darkColors : lightColors;
+            const figure = (id: string) => host.querySelector(`[data-testid="deal-amount-${id}"] span`)!;
+            for (const [id, words, ink] of [
+                ['t-bought', '- 12', colors.feedback.danger.fg],
+                ['t-sold', '+ 480', colors.brand.primary],
+                ['t-called-off', '2', colors.text.muted],
+                ['t-turned-down', '3', colors.text.muted],
+            ] as const) {
+                expect(figure(id).textContent, id).toBe(words);
+                expect(styleOf(figure(id)).color, id).toBe(ink);
             }
         });
     }

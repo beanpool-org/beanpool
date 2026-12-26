@@ -3,7 +3,7 @@ slug: a-deal-step-by-step
 title: Accordo passo dopo passo
 summary: Dalla richiesta al pagamento, sia per un'Offerta che per una Richiesta, fino alla recensione.
 related: my-deals, when-a-deal-goes-wrong, posting, how-it-works, standing-deals, selling-more-than-one
-source-hash: 35629e3ab015f6be
+source-hash: 2a2ee310136167e2
 ---
 
 ## Il principio di base
@@ -42,7 +42,7 @@ Un accordo ricorrente non vincola nulla, quindi niente di tutto questo vale per 
 Entrambi vedete un pulsante **Messaggio** per parlare, e **Annulla vincolo di garanzia** per annullare l'accordo. Nell'app web, il pulsante per annullare è **Annulla vincolo**.
 
 - Esegui il lavoro o consegna l'oggetto.
-- Chi paga tocca **Sblocca fagioli**, poi di nuovo **Sblocca fagioli** per confermare. Per il lavoro a tariffa oraria inserisce prima le ore effettivamente lavorate. Se sono state di meno, il resto torna a chi paga. Se sono state di più, la differenza viene prelevata dal suo conto. Ogni ora viene pagata alla tariffa concordata per l'accordo. Prima della conferma, l'app dice quanti fagioli verranno trasferiti e a chi, per esempio **Trasferimento di 100 B a Kofi**.
+- Chi paga tocca **Sblocca fagioli**, poi di nuovo **Sblocca fagioli** per confermare. Per il lavoro a tariffa oraria inserisce prima le ore effettivamente lavorate. Se sono state di meno, il resto torna a chi paga. Se sono state di più, la differenza viene prelevata dal suo conto. Ogni ora viene pagata alla tariffa concordata per l'accordo. Prima della conferma, l'app dice quanti fagioli verranno trasferiti e a chi, per esempio **Trasferimento di 100 fagioli a Kofi**.
 - Il venditore viene pagato immediatamente, meno la commissione di mercato dell'1,5%, che va ai Beni comuni della tua comunità.
 
 Solo la persona che paga può sbloccare i fagioli. Non ci sono limiti di tempo: i fagioli rimangono vincolati finché non vengono sbloccati o l'accordo non viene annullato. Dopo una settimana, e ogni settimana successiva, chi paga riceve un promemoria.

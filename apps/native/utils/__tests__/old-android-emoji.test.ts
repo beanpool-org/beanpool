@@ -281,6 +281,44 @@ describe('the Pricing Guide on a community that seeded it before', () => {
     });
 });
 
+/**
+ * BeansText's picture is hidden from a screen reader, so a Text round it must say the line in words or the price loses its
+ * unit (review of #3513: the Pricing Guide opened from Settings read a bare "5 /bag").
+ */
+describe('a line drawn with the bean picture is said in words', () => {
+    /** A file whose BeansText Text has no label of its own, and what says the unit instead. */
+    const SAID_ELSEWHERE: Record<string, string> = {
+        'ListingEachLine.tsx': "both cards that draw it draw the listing's ListingPrice too, whose label is the whole price",
+    };
+
+    /** Does a `<Text>` round this element carry an accessibilityLabel? */
+    function isLabelled(node: ts.Node): boolean {
+        for (let at: ts.Node | undefined = node.parent; at; at = at.parent) {
+            if (ts.isJsxElement(at) && at.openingElement.tagName.getText() === 'Text'
+                && at.openingElement.attributes.properties.some((a) => ts.isJsxAttribute(a) && a.name.getText() === 'accessibilityLabel')) return true;
+        }
+        return false;
+    }
+
+    it('on every screen that draws one', () => {
+        const unlabelled: string[] = [];
+        let drawn = 0;
+        for (const file of ['app', 'components'].flatMap((d) => sourceFiles(path.join(NATIVE, d)))) {
+            const sf = ts.createSourceFile(file, fs.readFileSync(file, 'utf8'), ts.ScriptTarget.Latest, true, ts.ScriptKind.TSX);
+            const visit = (n: ts.Node) => {
+                if (ts.isJsxSelfClosingElement(n) && n.tagName.getText() === 'BeansText') {
+                    drawn++;
+                    if (!isLabelled(n)) unlabelled.push(path.basename(file));
+                }
+                ts.forEachChild(n, visit);
+            };
+            visit(sf);
+        }
+        expect(drawn).toBeGreaterThan(3);
+        expect([...new Set(unlabelled)]).toEqual(Object.keys(SAID_ELSEWHERE));
+    });
+});
+
 describe('a button grows with its words', () => {
     it('the sign buttons take their width from the button, so the height fits every line ("Make a window sign (A4)")', () => {
         const source = fs.readFileSync(path.join(NATIVE, 'components', 'BeansSignButtons.tsx'), 'utf8');

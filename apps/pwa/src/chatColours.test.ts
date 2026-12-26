@@ -8,6 +8,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { BRAND_SETS, brandGrounds, contrastRatio, type RampStep } from '@beanpool/core/brand-colours';
 
 const read = (file: string) => readFileSync(resolve(__dirname, file), 'utf8');
 
@@ -49,10 +50,18 @@ describe('no raw colour in a chat bubble, its time or its ticks', () => {
         for (const part of threadOfMessagesPage()) expect(rawIn(part)).toEqual([]);
     });
 
-    it("an event chat's time is the muted ink, not a ramp step that fails on white", () => {
+    // An event chat has no bubble: its time sits on the page itself, where Light's muted ink (nature-600) is 4.43.
+    it("an event chat's time reads at 4.5 or more on the page and the doodle, in every look", () => {
         const line = read('components/EventChat.tsx').split('\n').find((l) => l.includes('formatTime(m.timestamp)'))!;
-        expect(line).toContain('text-[color:var(--text-muted)]');
-        expect(line).not.toMatch(/text-nature-\d/);
+        const steps = line.match(/text-nature-(\d+) dark:text-nature-(\d+)/)!;
+        expect(steps, line).toBeTruthy();
+        for (const set of BRAND_SETS) {
+            const g = brandGrounds(set);
+            const ink = g.web.ramp[(set === 'light' ? steps[1] : steps[2]) as RampStep];
+            for (const ground of [g.web.page, g.doodle.ground]) expect(contrastRatio(ink, ground), `${set} ${ground}`).toBeGreaterThanOrEqual(4.5);
+        }
+        // Can fail: the step it was, on Light's page.
+        expect(contrastRatio(brandGrounds('light').web.ramp['400'], brandGrounds('light').web.page)).toBeLessThan(4.5);
     });
 
     it('can fail: each of the colours this slice took out, and a comment is not one', () => {

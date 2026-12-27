@@ -50,7 +50,7 @@ export const WALLET_NO_FIGURE = '—';
  */
 export function walletFigure(balance_c: Hundredths | null | undefined): string {
     if (typeof balance_c !== 'number' || !Number.isFinite(balance_c)) return WALLET_NO_FIGURE;
-    return `${balance_c >= 0 ? '+' : ''}${formatHundredths(balance_c)}`;
+    return `${balance_c > 0 ? '+' : ''}${formatHundredths(balance_c)}`;
 }
 
 /**

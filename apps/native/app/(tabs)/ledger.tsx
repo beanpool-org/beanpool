@@ -29,7 +29,6 @@ import { MemberAvatar } from '../../components/MemberAvatar';
 import { BalanceInfoModal } from '../../components/info-content/BalanceInfoModal';
 import { CirculationInfoModal } from '../../components/info-content/CirculationInfoModal';
 import { CommonsInfoModal } from '../../components/CommonsInfoModal';
-import { TrustInfoModal } from '../../components/info-content/TrustInfoModal';
 import { CreditSheet } from '../../components/CreditSheet';
 import { TrustBadge, TrustLevel } from '../../components/TrustBadge';
 import { CreditBar } from '../../components/CreditBar';
@@ -38,15 +37,14 @@ import { useTheme, useStyles } from '../ThemeContext';
 import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
-    t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerNoteListing,
-    beansAmount,
+    t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type WordKey,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerNoteListing,
+    beansAmount, LEVEL_WORDS, LEVEL_NAME_WORDS, levelPlaceLine, trustPointsLine, trustPointsToGoLine, levelAboutLine, toReachLine, trustGrowsLine, moreToTradeLine, badgeWasGiven,
+    WALLET_WORDS, monthlyFeeLine, highBalanceLine, helpTimeWords, sendButtonWords, getsWords,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
 import { AskForMore } from '../../components/AskForMore';
 import { Modal } from 'react-native';
-import { TIER_WORDS } from '../../utils/trust-tier';
-import { richWords } from '../../components/info-content/rich-words';
 import { PageTitle, useCollapsingTitle, useTabRetapScrollTop } from '../../components/PageTitle';
 import { getBlockedUsers, BLOCKLIST_UPDATED_EVENT } from '../../utils/blocklist';
 import { ledgerItemNote } from '../../utils/ledger-note';
@@ -66,13 +64,12 @@ import { fetchCardByKey } from '../../utils/members-lookup';
 import { enterprisePrefill, sendPrefill, takeSendRequest, type SendPrefill, type SendRequest } from '../../utils/send-handoff';
 
 // ── Trust model constants (from @beanpool/core) ──
-// Earned trust is a SATURATING CURVE over qualified, diversity-capped trade VALUE (V):
+// Trust points come from a SATURATING CURVE over qualified, diversity-capped trade VALUE (V):
 //   earned = floor(CREDIT_MAX_EARNED × V / (V + TRUST_CURVE_K))
-// There is NO baked-in floor: floor = -(known + earned + granted), so it slides
-// continuously from 0 down to -2000. Tiers are recognition milestones (they don't set the floor).
+// Levels are recognition only: a level, and a badge an owner or admin gave, sets no floor.
 // Every money and credit figure on this screen is whole hundredths of a Bean (the node's `*_c` fields, db.ts getBalance),
 // trust included (the credit a tier is read from): each is written through core's formatHundredths, never converted.
-const { CREDIT_MAX_EARNED, TRUST_CURVE_K, REFERENCE_RATE } = PROTOCOL_CONSTANTS;
+const { CREDIT_MAX_EARNED, TRUST_CURVE_K } = PROTOCOL_CONSTANTS;
 const PER_COUNTERPARTY_CAP = PER_COUNTERPARTY_VOLUME_CAP;   // diversity: value with any ONE partner counts at most this much (canonical 500 from @beanpool/core)
 /** The balance before the member's own has been read. */
 const NO_BALANCE = {
@@ -81,8 +78,8 @@ const NO_BALANCE = {
     earnedCredit_c: 0, commons_c: 0, trustStats: null,
 };
 
-/** A balance with its sign, from whole hundredths: "+49.25", "−9.82", "+500" (a true minus, as formatHundredths writes it). */
-const signedBalance = (c: number) => `${c >= 0 ? '+' : ''}${formatHundredths(c)}`;
+/** A balance with its sign, from whole hundredths: "+49.25", "−9.82", "0" (a true minus, as formatHundredths writes it). */
+const signedBalance = (c: number) => `${c > 0 ? '+' : ''}${formatHundredths(c)}`;
 /** The transactions before the member's own have been read: null, never [], so nothing says "No transactions yet" (S5 = P33). */
 const NO_TXNS: any[] | null = null;
 
@@ -92,9 +89,6 @@ function valueForEarned(target: number): number {
     if (target >= CREDIT_MAX_EARNED) return Infinity;
     return Math.ceil((TRUST_CURVE_K * target) / (CREDIT_MAX_EARNED - target));
 }
-
-// The invite perk: not shown in preview, where inviting is off (global) and its Invites screen says so.
-const INVITE_PERK = word('Invite others to join');
 
 /** A row of this phone's copy, as utils/db.ts getTransactions hands it back. */
 interface TxnDeal { dealId: string; postId: string; status: string | null; title: string | null; name: string | null; buyer: boolean }
@@ -154,35 +148,15 @@ export default function LedgerScreen() {
     const loadGen = useRef(0);
     const [sheetOpen, setSheetOpen] = useState(false);
 
-    // Tiers are recognition milestones; where each starts comes from @beanpool/core TIER_LEVELS.
-    // `min` = the credit that earns the tier (what they did, never the known grant). Levels are merit badges, not
-    // tied to a floor. Only presentation lives here. The blurbs and perks are word() keys, put through t() where
-    // they are shown.
-    const TIERS = useMemo(() => {
-        const look: Record<TierName, { tone: { fg: string; bg: string; border: string }; blurb: WordKey; perks: WordKey[] }> = {
-            Newcomer: { tone: colors.trust.newcomer,
-                blurb: word("Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line."),
-                perks: [word('Browse & trade the marketplace'), word('Receive credits'), INVITE_PERK, word('Send credits after first trade (needs positive balance)')] },
-            Resident: { tone: colors.trust.resident,
-                blurb: word("Recognised by the community for the value you bring. A level is recognition only: it gives no credit."),
-                perks: [word('Recognised as a community Resident'), INVITE_PERK] },
-            Steward: { tone: colors.trust.steward,
-                blurb: word("A trusted trader with a broad circle of partners, recognised by the community. A level is recognition only: it gives no credit."),
-                perks: [word('Trusted-trader recognition')] },
-            Elder: { tone: colors.trust.elder,
-                blurb: word("A pillar of the commons, with the community's highest recognition. A level is recognition only: it gives no credit."),
-                perks: [word('Recognised as a community Elder')] },
-        };
-        return TIER_LEVELS.map(lvl => {
-            const { tone, blurb, perks } = look[lvl.name];
-            // A level's own card is bigger than its chip and holds grey words. Newcomer's chip is the quiet one, whose
-            // dark ground is too light under those words (2.7:1): its card stands on the sunken row, with a plain edge.
-            const quiet = lvl.name === 'Newcomer';
-            return { name: lvl.name, emoji: lvl.emoji, color: tone.fg, bg: tone.bg, border: tone.border,
-                ground: quiet ? colors.surface.subtle : tone.bg, edge: quiet ? colors.border.strong : tone.border,
-                min: lvl.minCredit, blurb, perks: perks.map(words => ({ words })) };
-        });
-    }, [colors]);
+    // Levels are merit badges; their names, starts and words are core's (money-words.ts). Only the colours live here.
+    const TIERS = useMemo(() => TIER_LEVELS.map(lvl => {
+        const tone = colors.trust[lvl.name.toLowerCase() as 'newcomer' | 'resident' | 'steward' | 'elder'];
+        // Newcomer's chip is the quiet one, whose dark ground is too light under grey words (2.7:1): its card stands on
+        // the sunken row, with a plain edge.
+        const quiet = lvl.name === 'Newcomer';
+        return { name: lvl.name, emoji: lvl.emoji, color: tone.fg, bg: tone.bg, border: tone.border,
+            ground: quiet ? colors.surface.subtle : tone.bg, edge: quiet ? colors.border.strong : tone.border };
+    }), [colors]);
 
     const [heldTxns, setTxns] = useState<any[] | null>(NO_TXNS);
     // The latest transactions read failed: the list keeps what it had and says so, with Try again (core walletListView).
@@ -230,7 +204,7 @@ export default function LedgerScreen() {
     // Your name and picture in this community (utils/use-own-profile.ts), as the header and My Profile draw them. Never
     // read while the mode is unknown or in preview, where the card is Example Valley's member and not yours.
     const own = useOwnProfile(beansMode !== undefined && !preview);
-    const [activeTab, setActiveTab] = useState<'trust' | 'financials'>('trust');
+    const [activeTab, setActiveTab] = useState<'trust' | 'financials'>('financials');
     // Where the list is and where the tab bar sits in it. Switching tab from below the tab bar (Send from Levels)
     // brings the tab bar to the top, so the other tab opens at its start; from above it, the list stays put.
     const scrollY = useRef(0);
@@ -244,7 +218,6 @@ export default function LedgerScreen() {
         if (firstTab.current) { firstTab.current = false; return; }
         if (scrollY.current > tabBarY.current) listRef.current?.scrollToOffset({ offset: tabBarY.current, animated: false });
     }, [activeTab]);
-    const [selectedLevel, setSelectedLevel] = useState<number | null>(null); // Levels shelf: null → follows current tier
     const [heldEscrow, setEscrowTotal] = useState(0);
     // The sample's In Escrow is held like its balance: never drawn as the member's own once the screen turns live.
     const escrowTotal = heldSample === preview ? heldEscrow : 0;
@@ -254,8 +227,6 @@ export default function LedgerScreen() {
     const [showBalanceInfo, setShowBalanceInfo] = useState(false);
     const [showCommonsInfo, setShowCommonsInfo] = useState(false);
     const [showCirculationInfo, setShowCirculationInfo] = useState(false);
-    const [showTrustInfo, setShowTrustInfo] = useState(false);
-    const [trustInfoTab, setTrustInfoTab] = useState<'levels' | 'perks'>('levels');
     // The sheet a tap on the credit card opens, "Your Beans and your credit line" (slice R2).
     const [showCreditSheet, setShowCreditSheet] = useState(false);
     const [myVouching, setMyVouching] = useState<MyVouching | null>(null);
@@ -348,79 +319,34 @@ export default function LedgerScreen() {
         tierHero: { borderRadius: 20, padding: 20, borderWidth: 1, marginBottom: 16 },
         tierHeroLabel: { fontSize: 10, fontWeight: '800', color: colors.text.secondary, letterSpacing: 1 },
         tierHeroName: { fontSize: 30, fontWeight: '900', letterSpacing: -0.5 },
-        levelBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, borderWidth: 1 },
-        levelBadgeText: { fontSize: 13, fontWeight: '800' },
-        progressBg: { height: 10, backgroundColor: colors.border.default, borderRadius: 5, overflow: 'hidden' },
-        progressFill: { height: '100%', borderRadius: 5 },
-        progressLabel: { fontSize: 11, color: colors.text.secondary, fontWeight: '600' },
-        // Journey-to-Elder bar
-        journeyTrack: { height: 10, backgroundColor: colors.border.default, borderRadius: 5, position: 'relative', marginTop: 6 },
-        journeyFill: { position: 'absolute', left: 0, top: 0, height: 10, borderRadius: 5 },
-        journeyTick: { position: 'absolute', top: -2, alignItems: 'center', width: 16, marginLeft: -8 },
-        journeyTickMark: { width: 2, height: 14, backgroundColor: colors.border.strong, borderRadius: 1 },
-        journeyTickEmoji: { fontSize: 12, marginTop: 2 },
-        perksRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
-        // A pill longer than the row (a longer language at 1.3x text) wraps its words inside it, never past the edge.
-        perkPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 10, borderWidth: 1, maxWidth: '100%' },
-        perkText: { fontSize: 12, fontWeight: '700', flexShrink: 1 },
 
         // Standing hero
         heroInfo: { position: 'absolute', top: 14, right: 14, zIndex: 2 },
         heroSub: { fontSize: 12, fontWeight: '600', color: colors.text.secondary, marginTop: 3 },
-        heroProgressRow: { marginTop: 16 },
-        heroProgressText: { fontSize: 13, color: colors.text.body, fontWeight: '600' },
 
-        // Medallion shelf — every level at a glance
-        shelf: { flexDirection: 'row', gap: 8, marginBottom: 18 },
-        shelfItem: { flex: 1, alignItems: 'center', paddingVertical: 12, paddingHorizontal: 2, borderRadius: 16, borderWidth: 1.5, borderColor: 'transparent', backgroundColor: colors.surface.card },
-        shelfName: { fontSize: 11, fontWeight: '800', marginTop: 6 },
-        shelfState: { fontSize: 9, fontWeight: '600', color: colors.text.muted, marginTop: 2 },
 
-        // Selected-level detail card
-        detailCard: { backgroundColor: colors.surface.card, borderRadius: 18, padding: 18, marginBottom: 20, borderWidth: 1, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
-        detailHeader: { flexDirection: 'row', alignItems: 'center', gap: 12, marginBottom: 14 },
-        detailName: { fontSize: 20, fontWeight: '900', letterSpacing: -0.3 },
-        detailStatePill: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 10, borderWidth: 1 },
-        detailStateText: { fontSize: 11, fontWeight: '800' },
-        detailBlurb: { fontSize: 13, color: colors.text.body, lineHeight: 19, marginBottom: 14 },
-        detailFloorRow: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surface.app, borderRadius: 12, padding: 12, marginBottom: 14, borderWidth: 1, borderColor: colors.border.default },
-        detailFloorLabel: { flex: 1, fontSize: 13, color: colors.text.secondary, fontWeight: '600' },
-        detailFloorVal: { fontSize: 20, fontWeight: '900', fontVariant: ['tabular-nums'] },
-        detailPerkRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginBottom: 7 },
-        detailPerkText: { flex: 1, fontSize: 13, color: colors.text.body, lineHeight: 18 },
-        detailNote: { fontSize: 11, color: colors.text.muted, fontStyle: 'italic', marginTop: 8, lineHeight: 16 },
 
-        pathCard: { backgroundColor: colors.surface.card, borderRadius: 16, padding: 16, marginBottom: 20, borderWidth: 1, borderColor: colors.border.default, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 4, elevation: 2 },
-        pathTitle: { fontSize: 13, fontWeight: '700', color: colors.text.heading, marginBottom: 14, flexShrink: 1 },
-        pathRow: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-evenly' },
-        pathOption: { alignItems: 'center', flex: 1, minWidth: 0 },
-        pathNumber: { fontSize: 32, fontWeight: '900', lineHeight: 36 },
-        pathLabel: { fontSize: 11, color: colors.text.secondary, fontWeight: '600', marginTop: 2, textAlign: 'center' },
-        pathOr: { fontSize: 11, color: colors.border.strong, fontWeight: '600' },
-        pathGap: { fontSize: 18, fontWeight: '900', color: colors.text.heading, marginTop: -6, marginBottom: 6 },
-        pathHint: { fontSize: 12, color: colors.text.secondary, lineHeight: 18, marginBottom: 14 },
-        pathLeverTag: { fontSize: 9, fontWeight: '800', letterSpacing: 0.5, marginTop: 2, textAlign: 'center' },
 
         sectionLabel: { fontSize: 11, fontWeight: '800', color: colors.text.muted, letterSpacing: 1, marginBottom: 10 },
 
-        achieveRow: { flexDirection: 'row', gap: 10, marginBottom: 24 },
-        achieveCard: { flex: 1, backgroundColor: colors.surface.card, borderRadius: 14, padding: 12, borderWidth: 1, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.04, shadowRadius: 3, elevation: 1 },
-        achieveCount: { fontSize: 24, fontWeight: '900', marginBottom: 1 },
-        achieveLabel: { fontSize: 9, fontWeight: '800', color: colors.text.secondary, letterSpacing: 0.5 },
-        achieveText: { fontSize: 12, fontWeight: '700' },
-        achieveBarBg: { height: 5, borderRadius: 3, overflow: 'hidden', marginBottom: 4 },
-        achieveBarFill: { height: '100%', borderRadius: 3 },
-        achieveFooter: { fontSize: 9, color: colors.text.muted, fontWeight: '600' },
 
-        ladder: { backgroundColor: colors.surface.card, borderRadius: 16, overflow: 'hidden', marginBottom: 12, borderWidth: 1, borderColor: colors.border.default },
-        ladderRow: { padding: 14, paddingLeft: 12, gap: 0, borderBottomWidth: 1, borderBottomColor: colors.surface.subtle, borderColor: 'transparent' },
-        ladderDot: { width: 10, height: 10, borderRadius: 5, borderWidth: 2, marginRight: 6 },
-        ladderName: { fontSize: 14, fontWeight: '800' },
-        ladderReq: { fontSize: 11, color: colors.text.muted, fontWeight: '500', marginBottom: 4 },
-        ladderDetail: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 2 },
-        ladderDetailText: { fontSize: 11, color: colors.text.secondary, fontWeight: '500', flex: 1 },
-        ladderBadge: { fontSize: 10, fontWeight: '700', borderWidth: 1, borderRadius: 8, paddingHorizontal: 7, paddingVertical: 2 },
-        formula: { fontSize: 11, color: colors.text.muted, fontStyle: 'italic', textAlign: 'center', paddingBottom: 4 },
+
+        levelText: { fontSize: 14, lineHeight: 20, fontWeight: '600', color: colors.text.body, marginTop: 2 },
+        levelRule: { marginTop: 12, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border.default },
+        levelList: { backgroundColor: colors.surface.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border.default, paddingHorizontal: 14, paddingVertical: 4, marginBottom: 16 },
+        levelRow: { flexDirection: 'row', gap: 10, paddingVertical: 10 },
+        levelEmoji: { fontSize: 18 },
+        levelName: { fontSize: 15, fontWeight: '800' },
+        levelAbout: { fontSize: 13, lineHeight: 19, color: colors.text.body },
+        levelHere: { fontSize: 12, fontWeight: '800', marginTop: 2 },
+        levelBlock: { backgroundColor: colors.surface.card, borderRadius: 16, borderWidth: 1, borderColor: colors.border.default, padding: 14, marginBottom: 16 },
+        levelBlockTitle: { fontSize: 14, fontWeight: '800', color: colors.text.heading, marginBottom: 8 },
+        builderRow: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', columnGap: 12, paddingVertical: 4 },
+        builderName: { fontSize: 13, color: colors.text.secondary },
+        builderFigure: { fontSize: 13, fontWeight: '800', color: colors.text.heading },
+        sendWhy: { fontSize: 13, lineHeight: 18, color: colors.text.secondary, textAlign: 'center', marginTop: -4, marginBottom: 12 },
+        giveBtn: { minHeight: 44, justifyContent: 'center', paddingHorizontal: 12, paddingVertical: 10, borderRadius: 14, borderWidth: 1, borderColor: colors.border.strong, marginBottom: 12 },
+        giveBtnText: { fontSize: 14, fontWeight: '800', color: colors.text.heading, textAlign: 'center' },
 
         // ── Activity Tab ──
         activityContent: { padding: 16, paddingBottom: 100 },
@@ -462,7 +388,6 @@ export default function LedgerScreen() {
         circBox: { backgroundColor: colors.feedback.success.bg, borderRadius: 12, padding: 14, marginBottom: 12, borderWidth: 1, borderColor: colors.feedback.success.border },
         circBoxAmber: { backgroundColor: colors.feedback.warning.bg, borderColor: colors.feedback.warning.border },
         circLabel: { fontSize: 13, fontWeight: '700', color: colors.feedback.success.fg, flexShrink: 1 } as any,
-        circRate: { fontSize: 13, fontWeight: '700', color: colors.feedback.success.fg, fontFamily: 'Courier' } as any,
         sendBtn: { paddingVertical: 16, borderRadius: 14, backgroundColor: colors.action.fab, alignItems: 'center', marginBottom: 12 },
         sendBtnOpen: { backgroundColor: colors.border.strong },
         // Cancel on the open button: white was 1.34:1 on the pale grey in light; text.heading is white in dark, as before.
@@ -762,27 +687,16 @@ export default function LedgerScreen() {
 
     // Open the Send flow from anywhere (Levels hero or Wallet). Surfaces the form in the Wallet tab. With Beans locked
     // and part of the credit line to give, it opens on the Credit line tab.
-    /** Why Beans can't go yet, in today's words: the first trade, else a positive balance. */
+    /** Why Beans can't go yet: the first trade, else none held (the line under a quiet Send). */
+    const cantSendWords = () => t(sendGate === 'needsTrade' ? WALLET_WORDS.sendAfterTrade : WALLET_WORDS.sendNoneHeld);
     const sayCantSendYet = () => {
         // No standing read: no reason is known, so none is given (the credit card says it is being read, or couldn't be).
         if (sendGate === 'unread') return;
-        if (sendGate === 'needsTrade') {
-            Alert.alert(
-                t('First trade required'),
-                t('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.'),
-                [{ text: t('OK') }]
-            );
-        } else {
-            Alert.alert(
-                t('Positive balance required'),
-                t('You can only send beans you currently hold — direct sends require a positive balance.'),
-                [{ text: t('OK') }]
-            );
-        }
+        Alert.alert(t('Send Beans'), cantSendWords(), [{ text: t('OK') }]);
     };
-    const openSend = async () => {
+    const openSend = async (kind: 'beans' | 'credit' = 'beans') => {
         if (preview) { setSheetOpen(true); return; }
-        if (!canSend && !giftOpen) {
+        if (kind === 'beans' && !canSend) {
             sayCantSendYet();
             return;
         }
@@ -794,7 +708,7 @@ export default function LedgerScreen() {
         loadMembers();
         setActiveTab('financials');
         setSendError(null); setSendSuccess(false);
-        setSendKind(canSend ? 'beans' : 'credit');
+        setSendKind(kind);
         setShowSend(true);
         readGiftOffer();
     };
@@ -852,7 +766,6 @@ export default function LedgerScreen() {
     // Levels card show one level. CREDIT_BASE_FLOOR − floor only from a node that sends no tierCredit.
     const level = memberLevel(balanceState);
     const totalCredit = level.credit;
-    const ec = totalCredit;                            // "trust" shown to the user
     const notEarned = Math.max(0, totalCredit - earned); // grants — fixed, not grown by trading
     const qualifiedValue = balanceState.qualifiedValue_c || 0;
     const avgRating = balanceState.avgRating || 0;
@@ -868,15 +781,11 @@ export default function LedgerScreen() {
     const toEnterprise = !!sendEnterprise && sendEnterprise.publicKey === sendTo;
     const giftTab = !preview && giftOffer?.offered === true && !toEnterprise;
     const giftOpen = giftTab && (giftOffer?.canGive ?? 0) > 0;
-    // The small Send pill's words (core walletSendPill, as on the web): part of the credit line open to give says so before
-    // an unread standing says "Send Beans", since its press opens the Credit line form (review of #3467).
-    const sendPill = walletSendPill(sendGate, giftOpen);
-    // The Wallet's Send: locked only when neither Beans nor part of the credit line can go, and never while the form is
-    // open, so a member who has just given all they could closes it with Cancel (round 2 of #2912, as on the web).
-    const sendLocked = !canSend && !giftOpen && !showSend;
-    const sendLabel = showSend ? t('Cancel')
-        : sendLocked ? (sendGate === 'unread' ? t('Send Beans') : sendGate === 'needsTrade' ? t('Send Beans (needs 1 completed trade)') : t('Send Beans (needs positive balance)'))
-        : canSend ? t('Send Beans') : t('Give part of your credit line');
+    // The Wallet's Send: quiet, with one line under it saying why, when Beans can't go; never while the form is open, so
+    // a member who has just given all they could closes it with Cancel (round 2 of #2912, as on the web). Giving part of
+    // the credit line is its own button under it (design §2.7).
+    const sendLocked = !canSend && !showSend;
+    const sendLabel = showSend ? t('Cancel') : t('Send Beans');
     // Closes Send. An enterprise chosen as the recipient goes with it (review of #3419): left behind, it keeps the Credit line
     // away after the form is gone, so a member whose Beans held ran out read a locked Send for the rest of the session.
     const closeSend = () => {
@@ -888,19 +797,16 @@ export default function LedgerScreen() {
     const uniquePartners = ts?.uniquePartners || 0;
 
     const tierIdx = level.index;
-    // The credit line the member actually has (the node's floor), shown beside the level: a level, and a badge an owner
-    // or admin gave above all, is recognition only and gives none (Marty, 12 Nov 2026: "tiers badge only").
+    // The credit line the member actually has (the node's floor), shown in the Wallet and never beside the level: a level
+    // is recognition only and gives none (Marty, 12 Nov 2026: "tiers badge only").
     const creditLine = creditLineOf(balanceState.floor_c) ?? 0;
     const tier = TIERS[tierIdx];
-    const nextTier = TIERS[tierIdx + 1] || null;
-    const ELDER_MIN = TIERS[TIERS.length - 1].min;
-    const journeyPct = ELDER_MIN > 0 ? Math.min(1, totalCredit / ELDER_MIN) : 1; // progress toward Elder
-    const creditsToNext = nextTier ? Math.max(0, nextTier.min - totalCredit) : 0;
+    const nextTier = TIER_LEVELS[tierIdx + 1] || null;
 
     // Value needed for the next tier: invert the curve for the earned credit that tier
     // requires (grants are fixed), minus the value already traded. Then translate
     // to a rough "new partners" count (value with any one partner is diversity-capped).
-    const targetEarned = nextTier ? Math.max(0, nextTier.min - notEarned) : 0;
+    const targetEarned = nextTier ? Math.max(0, nextTier.minCredit - notEarned) : 0;
     const valueToNext = nextTier ? Math.max(0, valueForEarned(targetEarned) - qualifiedValue) : 0;
     const partnersToNext = nextTier && Number.isFinite(valueToNext)
         ? Math.max(1, Math.ceil(valueToNext / PER_COUNTERPARTY_CAP)) : 0;
@@ -908,9 +814,6 @@ export default function LedgerScreen() {
     // Level → coin-badge key (for the new SVG TrustBadge medallions).
     const LEVEL_KEYS: TrustLevel[] = ['newcomer', 'resident', 'steward', 'elder'];
     const levelKey = LEVEL_KEYS[tierIdx] || 'newcomer';
-    // Which level the Levels shelf is inspecting (defaults to your current tier until you tap another).
-    const selLevel = selectedLevel ?? tierIdx;
-
     // ⚡ Bolt: Pre-compute Map to convert O(M) member lookups on render cycles into O(1) constant-time retrievals
     const membersMap = useMemo(() => new Map(members.map(m => [m.publicKey, m])), [members]);
     const selectedMember = sendTo ? membersMap.get(sendTo) : undefined;
@@ -924,232 +827,75 @@ export default function LedgerScreen() {
 
 
     // ─── Levels Tab ──────────────────────────────────────────────────────────
+    // A level and nothing else (design §2.7): no credit line, no Send, no lock. Every sentence is core's (money-words.ts).
+    const openLevelsGuide = () => router.push({ pathname: '/guide/[slug]', params: { slug: 'trust-badges' } });
     const renderTrustTab = () => {
-        const sel = TIERS[selLevel];
-        const selReached = !standingUnread && tierIdx >= selLevel;
-        const selCurrent = !standingUnread && tierIdx === selLevel;
-        const selNeeded = Math.max(0, sel.min - ec);
+        const builders: Array<[WordKey, string]> = [
+            [LEVEL_WORDS.traded, standingUnread ? WALLET_NO_FIGURE : beansAmount(qualifiedValue)],
+            [LEVEL_WORDS.partners, standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners)],
+            [LEVEL_WORDS.reviews, standingUnread ? WALLET_NO_FIGURE : reviewCount > 0
+                ? `${formatNumber(avgRating, 1)} ★ · ${tn(reviewCount, '{n} review', '{n} reviews')}` : t(LEVEL_WORDS.noReviews)],
+        ];
         return (
         <View>
-
-            {/* ── Standing hero ── */}
             <View style={[styles.tierHero, standingUnread ? { borderColor: colors.border.default } : { backgroundColor: tier.ground, borderColor: tier.edge }]} testID="ledger-trust-card">
-                <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={t('How trust works')}
-                    hitSlop={8}
-                    style={styles.heroInfo}
-                    onPress={() => { setTrustInfoTab('levels'); setShowTrustInfo(true); }}
-                >
+                <Pressable accessibilityRole="button" accessibilityLabel={t('How trust works')} hitSlop={12} style={styles.heroInfo} onPress={openLevelsGuide}>
                     <MaterialCommunityIcons name="information-outline" size={18} color={colors.text.muted} />
                 </Pressable>
-
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
-                    {!standingUnread && <TrustBadge level={levelKey} size={76} ring ringPct={journeyPct} />}
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.tierHeroLabel}>{t('YOUR TRUST LEVEL')}</Text>
-                        <Text testID="ledger-level-name" style={[styles.tierHeroName, { color: standingUnread ? colors.text.muted : tier.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{standingUnread ? WALLET_NO_FIGURE : t(TIER_WORDS[tier.name])}</Text>
-                        <Text testID="ledger-level-line" style={styles.heroSub}>{tn(standingUnread ? Number.NaN : creditLine / 100, 'Level {level} of {levels} · credit line {n} Bean', 'Level {level} of {levels} · credit line {n} Beans', { n: fromStanding(creditLine), level: standingUnread ? WALLET_NO_FIGURE : tierIdx + 1, levels: TIERS.length })}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 12 }}>
+                    {!standingUnread && <TrustBadge level={levelKey} size={60} />}
+                    <View style={{ flex: 1, paddingRight: 18 }}>
+                        <Text style={styles.tierHeroLabel}>{t(LEVEL_WORDS.yourLevel)}</Text>
+                        <Text testID="ledger-level-name" style={[styles.tierHeroName, { color: standingUnread ? colors.text.muted : tier.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{standingUnread ? WALLET_NO_FIGURE : t(LEVEL_NAME_WORDS[tier.name])}</Text>
+                        {!standingUnread && <Text testID="ledger-level-line" style={styles.heroSub}>{levelPlaceLine(tierIdx)}</Text>}
                     </View>
                 </View>
-
-                {!standingUnread && <View style={styles.heroProgressRow}>
-                    {nextTier
-                        ? <Text style={styles.heroProgressText}>{richWords(tn(creditsToNext / 100, '**{n}** more trust to {emoji} {tier}', '**{n}** more trust to {emoji} {tier}', { n: formatHundredths(creditsToNext), emoji: nextTier.emoji, tier: t(TIER_WORDS[nextTier.name]) }), { fontWeight: '900', color: tier.color })}</Text>
-                        : <Text style={[styles.heroProgressText, { color: colors.feedback.warning.fg, fontWeight: '800' }]}>{t('✨ Highest level reached')}</Text>
-                    }
-                </View>}
-
-                {/* Quick actions (in preview Send is the marker's action, as on the Wallet tab) */}
-                <View style={styles.perksRow}>
-                    {preview ? <LocalCommunityMark variant="action" feature="beans" label={t('Send Beans')} /> : <Pressable
-                        accessibilityRole="button"
-                        // Dark takes the success tint, as Invite Members beside it does: the green words were 1.84:1 on green50.
-                        style={[styles.perkPill, {
-                            borderColor: canSend || giftOpen ? (theme === 'dark' ? colors.feedback.success.border : palette.green200) : colors.border.default,
-                            backgroundColor: canSend || giftOpen ? (theme === 'dark' ? colors.feedback.success.bg : palette.green50) : colors.surface.app,
-                        }]}
-                        onPress={openSend}
-                    >
-                        <MaterialCommunityIcons name={canSend || giftOpen ? 'send' : 'lock-outline'} size={13} color={canSend || giftOpen ? colors.brand.primary : colors.text.muted} />
-                        <Text style={[styles.perkText, { color: canSend || giftOpen ? colors.brand.primary : colors.text.muted }]}>{sendPill === 'send' ? t('Send Beans') : sendPill === 'gift' ? t('Give part of your credit line') : sendPill === 'needsTrade' ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</Text>
-                    </Pressable>}
-                    {/* Not in preview: inviting is off on a node that previews Beans (global), and its Invites screen says so. */}
-                    {/* A button in a button's shape (sweep A10): it opens Invites, as the header's invite icon does. */}
-                    {!preview && <Pressable
-                        accessibilityRole="button"
-                        testID="ledger-invite-members"
-                        onPress={() => {
-                            DeviceEventEmitter.emit('set_people_view', { view: 'invites' });
-                            router.push({ pathname: '/(tabs)/people', params: { view: 'invites' } });
-                        }}
-                        style={[styles.perkPill, {
-                            borderColor: theme === 'dark' ? colors.feedback.success.border : palette.green200,
-                            backgroundColor: theme === 'dark' ? colors.feedback.success.bg : palette.green50,
-                        }]}
-                    >
-                        <MaterialCommunityIcons name="account-plus" size={13} color={colors.brand.primary} />
-                        <Text style={[styles.perkText, { color: theme === 'dark' ? colors.feedback.success.fg : colors.brand.dark }]}>{t('Invite Members')}</Text>
-                    </Pressable>}
-                </View>
+                {!standingUnread && badgeWasGiven(tierIdx, totalCredit) && <Text testID="ledger-badge-given" style={styles.levelText}>{t(LEVEL_WORDS.badgeGiven)}</Text>}
+                {!standingUnread && <>
+                    <Text testID="ledger-trust-points" style={styles.levelText}>{trustPointsLine(totalCredit)}</Text>
+                    <Text testID="ledger-trust-to-go" style={styles.levelText}>{trustPointsToGoLine(tierIdx, totalCredit)}</Text>
+                </>}
+                <Text style={[styles.levelText, styles.levelRule]}>{t(LEVEL_WORDS.recognition)}</Text>
             </View>
 
-            {/* ── Medallion shelf: every level at a glance, tap to inspect ── */}
-            {/* Levels are merit badges (#1838): one not reached yet keeps its own colours and a dashed edge, something to
-                grow into. Never a lock, never faded or greyed as if it were out of bounds. */}
-            <Text style={styles.sectionLabel}>{t('ALL LEVELS')}</Text>
-            <View style={styles.shelf} testID="levels-shelf">
-                {TIERS.map((lvl, i: number) => {
-                    // Unread: each level's threshold, and neither "You're here" nor "Reached" nor the dashed edge of one ahead.
-                    const reached = !standingUnread && tierIdx >= i;
-                    const isSel = selLevel === i;
-                    return (
-                        <Pressable
-                            key={lvl.name}
-                            accessibilityRole="button"
-                            accessibilityState={{ selected: isSel }}
-                            onPress={() => setSelectedLevel(i)}
-                            style={[styles.shelfItem, !reached && !isSel && !standingUnread && { borderColor: lvl.edge, borderStyle: 'dashed' }, isSel && { borderColor: lvl.color, backgroundColor: lvl.ground }]}
-                        >
-                            <TrustBadge level={LEVEL_KEYS[i]} size={46} ahead={!reached && !standingUnread} />
-                            <Text style={[styles.shelfName, { color: lvl.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{t(TIER_WORDS[lvl.name])}</Text>
-                            {/* A quarter of the row: a longer language's words take a second line and shrink, never cut short. */}
-                            <Text style={[styles.shelfState, { textAlign: 'center' }]} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                {!standingUnread && tierIdx === i ? t("You're here") : reached ? t('Reached') : tn(lvl.min / 100, '{n} trust', '{n} trust', { n: formatHundredths(lvl.min) })}
-                            </Text>
-                        </Pressable>
-                    );
-                })}
+            <Text style={styles.sectionLabel}>{t(LEVEL_WORDS.fourLevels)}</Text>
+            <View style={styles.levelList} testID="levels-list">
+                {TIERS.map((lvl, i) => (
+                    <View key={lvl.name} style={styles.levelRow} testID={`level-row-${lvl.name.toLowerCase()}`}>
+                        <Text style={styles.levelEmoji}>{lvl.emoji}</Text>
+                        <View style={{ flex: 1 }}>
+                            <Text style={[styles.levelName, { color: lvl.color }]}>{t(LEVEL_NAME_WORDS[lvl.name])}</Text>
+                            <Text style={styles.levelAbout}>{levelAboutLine(lvl.name)}</Text>
+                            {!standingUnread && tierIdx === i && <Text testID="level-here" style={[styles.levelHere, { color: lvl.color }]}>← {t(LEVEL_WORDS.youAreHere)}</Text>}
+                        </View>
+                    </View>
+                ))}
             </View>
 
-            {/* ── Selected-level detail ── */}
-            <View style={[styles.detailCard, { borderColor: sel.edge }]} testID="level-detail">
-                <View style={styles.detailHeader}>
-                    <TrustBadge level={LEVEL_KEYS[selLevel]} size={44} ahead={!selReached && !standingUnread} />
-                    <View style={{ flex: 1 }}>
-                        <Text style={[styles.detailName, { color: sel.color }]}>{t(TIER_WORDS[sel.name])}</Text>
-                        <Text style={styles.shelfState}>{t('Level {level} of {levels}', { level: selLevel + 1, levels: TIERS.length })}</Text>
-                    </View>
-                    {!standingUnread && <View style={[styles.detailStatePill, { borderColor: sel.border, borderStyle: selReached ? 'solid' : 'dashed', backgroundColor: sel.bg, flexShrink: 1 }]}>
-                        <Text style={[styles.detailStateText, { color: sel.color }]}>
-                            {selCurrent ? t("You're here") : selReached ? t('Reached ✓') : selLevel === tierIdx + 1 ? t('Next level') : t('Up ahead')}
-                        </Text>
-                    </View>}
-                </View>
-
-                <Text style={styles.detailBlurb}>{selCurrent && selLevel === 0 && balanceState.floor_c < 0
-                    // Your own Newcomer level with your credit line already open (a grant, or the admins' confirmation): not
-                    // the blurb's 'your first completed trade … opens your credit line' right above a floor below zero.
-                    ? t("Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.")
-                    : t(sel.blurb)}</Text>
-
-                {/* Your credit line (a figure, never below zero) when this is your tier; what earns it in trust otherwise */}
-                <View style={styles.detailFloorRow}>
-                    <MaterialCommunityIcons name={selCurrent ? 'scale-balance' : 'shield-star-outline'} size={18} color={sel.color} />
-                    <View style={{ flex: 1 }}>
-                        <Text style={styles.detailFloorLabel}>
-                            {selCurrent ? t('Your credit line') : tn(sel.min / 100, 'from {n} trust', 'from {n} trust', { n: formatHundredths(sel.min) })}
-                        </Text>
-                        {selCurrent && (
-                            <Text style={{ fontSize: 10, color: colors.text.muted, marginTop: 1 }}>
-                                {t('Grows as you trade more')}
-                            </Text>
-                        )}
-                    </View>
-                    {selCurrent && (
-                        <Text style={[styles.detailFloorVal, { color: sel.color }]}>
-                            {fromStanding(creditLine)}
-                        </Text>
+            {nextTier && !standingUnread && (
+                <View style={styles.levelBlock} testID="ledger-to-reach">
+                    <Text style={styles.levelBlockTitle}>{toReachLine(tierIdx + 1)}</Text>
+                    <Text style={styles.levelAbout}>{trustGrowsLine()}</Text>
+                    {Number.isFinite(valueToNext) && valueToNext > 0 && (
+                        <Text style={styles.levelText}>{moreToTradeLine(Math.ceil(valueToNext / 100) * 100, partnersToNext)}</Text>
                     )}
                 </View>
-
-                {sel.perks.filter(p => !(preview && p.words === INVITE_PERK)).map(p => (
-                    <View key={p.words} style={styles.detailPerkRow}>
-                        <MaterialCommunityIcons name={selReached ? 'check-circle' : 'circle-outline'} size={15} color={selReached ? colors.brand.primary : sel.color} />
-                        <Text style={styles.detailPerkText}>{t(p.words)}</Text>
-                    </View>
-                ))}
-
-                {!standingUnread && !selReached && selNeeded > 0 && (
-                    <Text style={styles.detailNote}>{t('Reach {min} trust ({left} to go) from the real value you trade.', { min: formatHundredths(sel.min), left: formatHundredths(selNeeded) })}</Text>
-                )}
-                <Text style={styles.detailNote}>{preview
-                    ? t("Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.")
-                    : t("Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.")}</Text>
-            </View>
-
-            {/* How to reach the next tier — leads with the highest-leverage lever. Not while the standing is unread. */}
-            {nextTier && !standingUnread && (
-                <Pressable
-                    style={styles.pathCard}
-                    accessibilityRole="button"
-                    onPress={() => {
-                        setTrustInfoTab('levels');
-                        setShowTrustInfo(true);
-                    }}
-                >
-                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 14, gap: 8 }}>
-                        <Text style={[styles.pathTitle, { marginBottom: 0 }]}>{t('🚀 Reach {emoji} {tier}', { emoji: nextTier.emoji, tier: t(TIER_WORDS[nextTier.name]) })}</Text>
-                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 1 }}>
-                            {/* The link ink: indigo-500 was 4.47:1 on the card in light, 3.90 in dark. */}
-                            <Text style={{ fontSize: 11, fontWeight: '700', color: colors.text.link, flexShrink: 1 }}>{t('Trust Manual')}</Text>
-                            <MaterialCommunityIcons name="information-outline" size={14} color={colors.text.link} />
-                        </View>
-                    </View>
-                    <Text style={styles.pathGap}>{tn(creditsToNext / 100, '{n} trust to go', '{n} trust to go', { n: formatHundredths(creditsToNext) })}</Text>
-                    <Text style={styles.pathHint}>
-                        {t('Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.')}
-                    </Text>
-                    <View style={styles.pathRow}>
-                        <View style={styles.pathOption}>
-                            <Text style={[styles.pathNumber, { color: colors.brand.primary }]}>{Number.isFinite(valueToNext) ? `~${formatHundredths(valueToNext)}` : '—'}</Text>
-                            <Text style={styles.pathLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{t('beans of value to trade')}</Text>
-                            <Text style={[styles.pathLeverTag, { color: colors.brand.primary }]}>{t('THE LEVER')}</Text>
-                        </View>
-                        <View style={styles.pathOption}>
-                            <Text style={[styles.pathNumber, { color: palette.blue500 }]}>{partnersToNext ? formatNumber(partnersToNext) : '—'}</Text>
-                            <Text style={styles.pathLabel} numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.75}>{t('new partners (roughly)')}</Text>
-                        </View>
-                    </View>
-                </Pressable>
             )}
 
-            {/* Achievement cards — the things that actually build trust: value traded, a diverse
-                circle of partners, and your reputation (which scales the earned score). A third of the row each: a
-                longer language's label takes a second line and shrinks, never cut short. */}
-            <Text style={styles.sectionLabel}>{t('WHAT BUILDS YOUR TRUST')}</Text>
-            <View style={styles.achieveRow}>
-                {[
-                    // Unread: a dash for each figure and an empty bar; the feet that are figures or claims say nothing.
-                    { icon: '💰', label: t('VALUE TRADED'), big: fromStanding(qualifiedValue), foot: standingUnread ? WALLET_NO_FIGURE : tn(earned / 100, '+{n} trust', '+{n} trust', { n: formatHundredths(earned) }), pct: standingUnread ? 0 : Math.min(1, qualifiedValue / valueForEarned(ELDER_MIN)), color: colors.brand.primary, trackBg: colors.feedback.success.bg },
-                    { icon: '👥', label: t('PARTNERS'), big: standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners), foot: t('diverse = faster'), pct: standingUnread ? 0 : Math.min(1, uniquePartners / 20), color: palette.blue500, trackBg: colors.feedback.info.bg },
-                    { icon: '⭐', label: t('RATING'), big: !standingUnread && reviewCount > 0 ? formatNumber(avgRating, 1) : '—', foot: standingUnread ? WALLET_NO_FIGURE : reviewCount > 0 ? tn(reviewCount, '{n} review', '{n} reviews') : t('no reviews yet'), pct: standingUnread ? 0 : reviewCount > 0 ? avgRating / 5 : 1, color: colors.market.need.fg, trackBg: colors.market.need.bg },
-                ].map(a => (
-                    <Pressable
-                        key={a.icon}
-                        style={[styles.achieveCard, { borderColor: a.color + '30' }]}
-                        accessibilityRole="button"
-                        onPress={() => {
-                            setTrustInfoTab('levels');
-                            setShowTrustInfo(true);
-                        }}
-                    >
-                        <Text style={{ fontSize: 22, marginBottom: 4 }}>{a.icon}</Text>
-                        <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.achieveCount, { color: a.color }]}>{a.big}</Text>
-                        <Text numberOfLines={2} adjustsFontSizeToFit minimumFontScale={0.7} style={styles.achieveLabel}>{a.label}</Text>
-                        <View style={[styles.achieveBarBg, { backgroundColor: a.trackBg }]}>
-                            <View style={[styles.achieveBarFill, { width: `${Math.min(100, a.pct * 100)}%`, backgroundColor: a.color }]} />
-                        </View>
-                        <Text style={styles.achieveFooter}>{a.foot}</Text>
-                    </Pressable>
+            <View style={styles.levelBlock} testID="ledger-trust-builders">
+                <Text style={styles.levelBlockTitle}>{t(LEVEL_WORDS.whatBuilds)}</Text>
+                {builders.map(([name, figure]) => (
+                    <View key={name} style={styles.builderRow}>
+                        <Text style={styles.builderName}>{t(name)}</Text>
+                        <Text style={styles.builderFigure}>{figure}</Text>
+                    </View>
                 ))}
+                <Text style={[styles.levelAbout, { marginTop: 8 }]}>{t(LEVEL_WORDS.grows)}</Text>
             </View>
-
-            <Text style={styles.formula}>{t("💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.")}</Text>
 
             {/* What a voucher reads about you, from the node, with the one sentence about who can see it (slice C6). */}
             {creditSeen && identity && vouchAnchor ? (
-                <View style={{ marginTop: 20 }}>
+                <View style={{ marginTop: 4 }}>
                     <CreditSeenByGivers anchorUrl={vouchAnchor} identity={identity} reread={balanceState.balance_c} />
                 </View>
             ) : null}
@@ -1162,6 +908,8 @@ export default function LedgerScreen() {
         // The ledger's own monthly demurrage: core's one copy of the brackets (circulation.ts), never a copy here.
         // Whole hundredths: the charge is truncated once (core circulationChargeOf), so it is 0 or at least one hundredth.
         const monthly = monthlyCirculation(balanceState.balance_c);
+        const highLine = highBalanceLine(balanceState.balance_c);
+        const sizeWords = creditUnread ? null : helpTimeWords(creditLine);
         const amber = balanceState.balance_c > beans(1000);
         const now = new Date();
         const nextRun = new Date(now.getFullYear(), now.getMonth() + 1, 1);
@@ -1191,26 +939,20 @@ export default function LedgerScreen() {
                         style={[styles.walletBigBalance, creditUnread ? { color: colors.text.muted } : isPositive ? styles.pos : styles.neg]}
                         amount={creditUnread ? walletFigure(null) : signedBalance(balanceState.balance_c)}
                     />
-                    {!creditUnread && (
-                        <Text style={styles.heroSub}>
-                            {/* Hours at the reference rate (40 Beans an hour, in hundredths): a count of hours, not money. */}
-                            {t('≈ {hours} hrs of value · Credit line {line}', { hours: formatNumber(Math.abs(balanceState.balance_c) / REFERENCE_RATE, 1), line: formatHundredths(creditLine) })}
-                        </Text>
-                    )}
-
                     {/* Key metrics strip */}
                     <View style={styles.walletMetricRow}>
                         <Pressable style={styles.walletMetric} accessibilityRole="button" onPress={() => setShowCommonsInfo(true)}>
                             <MaterialCommunityIcons name="sprout" size={14} color={colors.feedback.warning.fg} />
                             <CurrencyDisplay asView style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]} amount={fromStanding(balanceState.commons_c)} />
-                            <Text style={styles.walletMetricLabel}>{t('COMMONS ⓘ')}</Text>
+                            <Text style={styles.walletMetricLabel}>{t(WALLET_WORDS.commons)} ⓘ</Text>
                         </Pressable>
                         <View style={styles.walletMetricDivider} />
                         <View style={styles.walletMetric}>
                             <MaterialCommunityIcons name="scale-balance" size={14} color={colors.text.secondary} />
                             {/* One name everywhere (credit bar R4): the card's "credit line", as a figure: 500, not −500. */}
                             <Text testID="ledger-metric-credit-line" style={styles.walletMetricVal}>{fromStanding(creditLine)}</Text>
-                            <Text style={styles.walletMetricLabel}>{t('CREDIT LINE')}</Text>
+                            <Text style={styles.walletMetricLabel}>{t(WALLET_WORDS.creditLine)}</Text>
+                            {sizeWords && <Text testID="ledger-credit-size" style={styles.walletMetricLabel}>{sizeWords}</Text>}
                         </View>
                         {escrowTotal > 0 && (
                             <>
@@ -1229,7 +971,7 @@ export default function LedgerScreen() {
                                 >
                                     <MaterialCommunityIcons name="lock-clock" size={14} color={colors.feedback.warning.fg} />
                                     <Text style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]}>{formatHundredths(escrowTotal)}</Text>
-                                    <Text style={styles.walletMetricLabel}>{t('HELD IN TRUST')}</Text>
+                                    <Text style={styles.walletMetricLabel}>{t(WALLET_WORDS.heldInTrust)}</Text>
                                 </Pressable>
                             </>
                         )}
@@ -1246,30 +988,21 @@ export default function LedgerScreen() {
                         <View style={styles.circRow}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
                                 <MaterialCommunityIcons name="leaf" size={15} color={amber ? colors.feedback.warning.fg : colors.feedback.success.fg} />
-                                <Text style={[styles.circLabel, amber && { color: colors.feedback.warning.fg }]}>{t('Community Circulation ⓘ')}</Text>
+                                <Text style={[styles.circLabel, amber && { color: colors.feedback.warning.fg }]}>{t(WALLET_WORDS.monthlyFee)} ⓘ</Text>
                             </View>
-                            {monthly > 0 && (
-                                // Whole hundredths, written as every figure is: never below 0.01, never a zero that reads broken.
-                                <CurrencyDisplay style={[styles.circRate, amber && { color: colors.feedback.warning.fg }]} amount={formatHundredths(monthly)} />
-                            )}
                         </View>
-                        {monthly > 0 ? (
-                            <View style={styles.circRow}>
-                                <Text style={{ fontSize: 11, fontWeight: '500', color: colors.text.muted, flexShrink: 1 }}>{t('per month → commons pool')}</Text>
+                        <View style={styles.circRow}>
+                            <Text style={{ fontSize: 11, fontWeight: '500', color: colors.text.muted, flexShrink: 1 }} testID={monthly > 0 ? 'ledger-circulation-fee' : 'ledger-circulation-free'}>
+                                {monthlyFeeLine(balanceState.balance_c)}
+                            </Text>
+                            {monthly > 0 && (
                                 <Text style={[styles.circNextDate, { color: amber ? colors.feedback.warning.fg : colors.feedback.success.fg }]}>
                                     {tn(daysUntil, '{date} · {n}d', '{date} · {n}d', { date: formatDate(nextRun, 'day-month') })}
                                 </Text>
-                            </View>
-                        ) : (
-                            // At or under the fee-free line: say so in words, not "0.00 per month".
-                            <Text style={{ fontSize: 11, fontWeight: '500', color: colors.text.muted }} testID="ledger-circulation-free">
-                                {t('Nothing goes to the Commons while you hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS) })}
-                            </Text>
-                        )}
-                        {amber && (
-                            <Text style={{ color: colors.feedback.warning.fg, fontSize: 11, marginTop: 6, fontWeight: '600' }}>
-                                {t('⚠️ Balance above 1000 — consider spending!')}
-                            </Text>
+                            )}
+                        </View>
+                        {highLine && (
+                            <Text style={{ color: colors.feedback.warning.fg, fontSize: 11, marginTop: 6, fontWeight: '600' }}>{highLine}</Text>
                         )}
                     </Pressable>
                 )}
@@ -1295,20 +1028,29 @@ export default function LedgerScreen() {
 
                 {/* ── Send Beans ── (in preview the marker's action: it keeps its place and words, and opens the sheet) */}
                 {preview ? <LocalCommunityMark variant="action" feature="beans" label={t('Send Beans')} /> : <Pressable
+                    testID="ledger-send"
                     style={[styles.sendBtn, showSend && styles.sendBtnOpen, sendLocked && styles.sendBtnLocked]}
                     accessibilityRole="button"
-                    accessibilityLabel={sendLocked ? undefined : sendLabel}
-                    onPress={showSend ? closeSend : openSend}
+                    accessibilityLabel={sendLabel}
+                    accessibilityState={{ disabled: sendLocked }}
+                    disabled={sendLocked}
+                    onPress={showSend ? closeSend : () => openSend('beans')}
                 >
                     <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8 }}>
                         <MaterialCommunityIcons
-                            name={sendLocked ? 'lock-outline' : showSend ? 'close' : 'send'}
+                            name={showSend ? 'close' : 'send'}
                             size={17}
                             color={sendLocked ? colors.text.secondary : showSend ? colors.text.heading : colors.text.inverse}
                         />
                         <Text style={[styles.sendBtnText, showSend && styles.sendBtnTextOpen, sendLocked && { color: colors.text.secondary }]}>{sendLabel}</Text>
                     </View>
                 </Pressable>}
+                {!preview && sendLocked && sendGate !== 'unread' && <Text style={styles.sendWhy} testID="ledger-send-why">{cantSendWords()}</Text>}
+                {!preview && !showSend && giftOpen && (
+                    <Pressable testID="ledger-give-credit" style={styles.giveBtn} accessibilityRole="button" onPress={() => openSend('credit')}>
+                        <Text style={styles.giveBtnText}>{t('Give part of your credit line')}</Text>
+                    </Pressable>
+                )}
 
                 {showSend && !preview && (
                     <View style={styles.sendForm}>
@@ -1367,9 +1109,7 @@ export default function LedgerScreen() {
                             </>
                         ) : sendGate === 'unread' ? null : !canSend ? (
                             <Text style={styles.giftWords} testID="send-beans-locked">
-                                {sendGate === 'needsTrade'
-                                    ? t('Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.')
-                                    : t('You can only send beans you currently hold — direct sends require a positive balance.')}
+                                {cantSendWords()}
                             </Text>
                         ) : (
                             <>
@@ -1377,12 +1117,12 @@ export default function LedgerScreen() {
                                 <TextInput style={styles.sendInput} accessibilityLabel={t('Memo')} placeholder={t('Memo (optional)')} placeholderTextColor={colors.text.muted} value={sendMemo} onChangeText={setSendMemo} />
                                 {(() => {
                                     // A send is fee-free: the recipient receives the whole typed figure (whole hundredths).
-                                    if (sendRead.ok && sendRead.value > 0) {
+                                    if (sendRead.ok && sendRead.value > 0 && recipientName) {
                                         return (
                                             <View style={styles.taxBreakdown}>
                                                 <View style={styles.breakdownRow}>
-                                                    <Text style={styles.breakdownLabel}>{t('Recipient receives:')}</Text>
-                                                    <CurrencyDisplay amount={formatHundredths(sendRead.value)} style={styles.breakdownValue} asView />
+                                                    <Text style={styles.breakdownLabel}>{getsWords(recipientName)}</Text>
+                                                    <Text style={styles.breakdownValue}>{beansAmount(sendRead.value)}</Text>
                                                 </View>
                                             </View>
                                         );
@@ -1400,7 +1140,7 @@ export default function LedgerScreen() {
                             const off = sending || payHold.held || !sendTo || !sendAmount || (credit && (giftOffer?.canGive ?? 0) <= 0);
                             return (
                                 <Pressable testID="send-confirm" style={[styles.confirmBtn, off && styles.confirmBtnOff]} accessibilityRole="button" accessibilityState={{ disabled: off, busy: sending }} onPress={credit ? handleGift : handleSend} disabled={off}>
-                                    <Text style={[styles.confirmBtnText, off && styles.confirmBtnTextOff]}>{sending ? (credit ? t('Giving…') : t('Sending...')) : credit ? t('Give credit line') : t('Confirm Transfer')}</Text>
+                                    <Text style={[styles.confirmBtnText, off && styles.confirmBtnTextOff]}>{sending ? (credit ? t('Giving…') : t('Sending...')) : credit ? t('Give credit line') : sendButtonWords(sendRead.ok ? sendRead.value : 0)}</Text>
                                 </Pressable>
                             );
                         })()}
@@ -1526,7 +1266,7 @@ export default function LedgerScreen() {
                             time is never shown as a Newcomer above a trust card that reads the dash (the web hides its badge too). */}
                         {!standingUnread && <View testID="ledger-tier-chip" style={[styles.tierChip, { backgroundColor: tier.bg, borderColor: tier.border }]}>
                             <Text style={styles.tierChipEmoji}>{tier.emoji}</Text>
-                            <Text style={[styles.tierChipText, { color: tier.color }]}>{t(TIER_WORDS[tier.name])}</Text>
+                            <Text style={[styles.tierChipText, { color: tier.color }]}>{t(LEVEL_NAME_WORDS[tier.name])}</Text>
                         </View>}
                     </View>
                 </Pressable>
@@ -1578,16 +1318,31 @@ export default function LedgerScreen() {
                     accessibilityLabel={creditStandingCard(balanceState).spoken}
                     onPress={() => setShowCreditSheet(true)}
                     testID="credit-card"
-                    style={{ minHeight: 44, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}
+                    style={{ minHeight: 44, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 10, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}
                 >
-                    {/* The member's own card (DESIGN-credit-bar-amend-fable.md, slice R1): the two sentences, the rainbow with
-                        the strip of what the line is made of, one note and the parts line, all from core. A newcomer sees it
-                        too, the left half striped. The tap opens the sheet "Your Beans and your credit line" (slice R2). */}
-                    <CreditBar answer={balanceState} colors={colors} set={set} />
+                    <CreditBar part="bar" answer={balanceState} colors={colors} set={set} />
+                </Pressable>
+            )}
+
+            {/* ── Tab bar ── */}
+            <View style={styles.tabBar} onLayout={e => { tabBarY.current = e.nativeEvent.layout.y; }}>
+                <Pressable testID="ledger-wallet-tab" style={[styles.tab, activeTab === 'financials' && styles.tabActive]} accessibilityRole="button" accessibilityState={{ selected: activeTab === 'financials' }} onPress={() => setActiveTab('financials')}>
+                    <MaterialCommunityIcons name="swap-horizontal" size={15} color={activeTab === 'financials' ? colors.brand.primary : colors.text.muted} />
+                    <Text style={[styles.tabText, activeTab === 'financials' && { color: colors.brand.primary, fontWeight: '800' }]}>{t('Wallet')}</Text>
+                </Pressable>
+                <Pressable style={[styles.tab, activeTab === 'trust' && [styles.tabActive, { borderBottomColor: tier.color }]]} accessibilityRole="button" accessibilityState={{ selected: activeTab === 'trust' }} onPress={() => setActiveTab('trust')}>
+                    <MaterialCommunityIcons name="shield-star-outline" size={15} color={activeTab === 'trust' ? tier.color : colors.text.muted} />
+                    <Text style={[styles.tabText, activeTab === 'trust' && { color: tier.color, fontWeight: '800' }]}>{t('Levels')}</Text>
+                </Pressable>
+            </View>
+            {/* The card's own words, under the tabs so both are on a small first screen (design §2.7). */}
+            {activeTab === 'financials' && !creditUnread && creditLineCard(balanceState) !== 'frozen' && (
+                <View style={{ paddingHorizontal: 16, paddingTop: 10, paddingBottom: 12, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default }}>
+                    <CreditBar part="words" answer={balanceState} colors={colors} set={set} />
                     {knownFrozenPartNote(balanceState) && (
                         <Text style={{ fontSize: 12.5, color: colors.text.body, lineHeight: 17, marginTop: 8 }}>{knownFrozenPartNote(balanceState)}</Text>
                     )}
-                </Pressable>
+                </View>
             )}
 
             {/* Voucher budget button (V3) */}
@@ -1618,17 +1373,6 @@ export default function LedgerScreen() {
                 otherwise: Pay the Commons is a row in the Wallet (slice R3). */}
             {beansMode !== undefined && !preview && <RepaymentCard />}
 
-            {/* ── Tab bar ── */}
-            <View style={styles.tabBar} onLayout={e => { tabBarY.current = e.nativeEvent.layout.y; }}>
-                <Pressable style={[styles.tab, activeTab === 'trust' && [styles.tabActive, { borderBottomColor: tier.color }]]} accessibilityRole="button" accessibilityState={{ selected: activeTab === 'trust' }} onPress={() => setActiveTab('trust')}>
-                    <MaterialCommunityIcons name="shield-star-outline" size={15} color={activeTab === 'trust' ? tier.color : colors.text.muted} />
-                    <Text style={[styles.tabText, activeTab === 'trust' && { color: tier.color, fontWeight: '800' }]}>{t('Levels')}</Text>
-                </Pressable>
-                <Pressable testID="ledger-wallet-tab" style={[styles.tab, activeTab === 'financials' && styles.tabActive]} accessibilityRole="button" accessibilityState={{ selected: activeTab === 'financials' }} onPress={() => setActiveTab('financials')}>
-                    <MaterialCommunityIcons name="swap-horizontal" size={15} color={activeTab === 'financials' ? colors.brand.primary : colors.text.muted} />
-                    <Text style={[styles.tabText, activeTab === 'financials' && { color: colors.brand.primary, fontWeight: '800' }]}>{t('Wallet')}</Text>
-                </Pressable>
-            </View>
         </View>
     );
 
@@ -1670,7 +1414,6 @@ export default function LedgerScreen() {
             <BalanceInfoModal isOpen={showBalanceInfo} onClose={() => setShowBalanceInfo(false)} />
             <CommonsInfoModal isOpen={showCommonsInfo} onClose={() => setShowCommonsInfo(false)} commonsBalance={standingUnread ? undefined : balanceState.commons_c} />
             <CirculationInfoModal isOpen={showCirculationInfo} onClose={() => setShowCirculationInfo(false)} />
-            <TrustInfoModal isOpen={showTrustInfo} onClose={() => setShowTrustInfo(false)} initialTab={trustInfoTab} />
             <CreditSheet
                 visible={showCreditSheet}
                 answer={balanceState}

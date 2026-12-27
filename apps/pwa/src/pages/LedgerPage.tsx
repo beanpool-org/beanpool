@@ -14,7 +14,7 @@
  * through tn(); amounts in the language's digits and decimal mark (formatNumber). Members' names and notes are theirs.
  */
 
-import { Fragment, useState, useEffect, useCallback, useMemo, useRef } from 'react';
+import { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import { type BeanPoolIdentity } from '../lib/identity';
 import {
     getBalance, getTransactions, sendTransfer, request, saveHomePreferences, getMyVouching, getTreasury,
@@ -37,10 +37,10 @@ import { onSyncActivity } from '../lib/sync';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
 import { useMembersOnDemand, useMemberSearch, getMembersWhole, membersByKeys, MEMBERS_SEARCH_MIN_CHARS } from '../lib/members-on-demand';
 import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } from '../lib/credit-line-card';
-import { beansAmount } from '@beanpool/core';
+import { beansAmount, LEVEL_WORDS, LEVEL_NAME_WORDS, levelPlaceLine, trustPointsLine, trustPointsToGoLine, levelAboutLine, toReachLine, trustGrowsLine, moreToTradeLine, badgeWasGiven, WALLET_WORDS, monthlyFeeLine, highBalanceLine, helpTimeWords, sendButtonWords, getsWords } from '@beanpool/core';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, word, splitBold, monthlyCirculation, CIRCULATION_FREE_BEANS, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, type WordKey } from '@beanpool/core';
+import { t, tn, monthlyCirculation, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, type WordKey } from '@beanpool/core';
 import { useReadsOwn, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -81,41 +81,17 @@ const ESCROW_ACCOUNT = 'escrow_';
 /** A Ledger row of this page: the shared row view, its other account, and the listing a hold's deal is on when the page can tell. */
 type LedgerRow = LedgerRowView & { account?: string; dealPostId?: string | null };
 
-// Tiers are recognition milestones; where each starts comes from @beanpool/core TIER_LEVELS.
-// `min` = the credit that earns the tier (what they did, never the known grant). Levels are merit badges, not
-// tied to a floor. Only presentation lives here. The names, blurbs and perks are
-// word() keys (the phone's, apps/native/utils/trust-tier.ts and app/(tabs)/ledger.tsx), put through t() where shown.
-// The invite perk: not shown in preview, where inviting is off (global) and its Invites screen says so.
-const INVITE_PERK = word('Invite others to join');
-const TIER_WORDS: Readonly<Record<TierName, WordKey>> = {
-    Newcomer: word('Newcomer', 'trust tier'),
-    Resident: word('Resident', 'trust tier'),
-    Steward: word('Steward', 'trust tier'),
-    Elder: word('Elder', 'trust tier'),
-};
-const TIER_LOOK: Record<TierName, { color: string; bg: string; border: string; blurb: WordKey; perks: { words: WordKey }[] }> = {
-    Newcomer: { color: 'var(--bp-chip-quiet-ink)', bg: 'var(--bp-chip-quiet-tint)', border: 'rgb(var(--bp-n-500) / 0.35)',
-      blurb: word("Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line."),
-      perks: [{ words: word('Browse & trade the marketplace') }, { words: word('Receive credits') }, { words: INVITE_PERK }, { words: word('Send credits after first trade (needs positive balance)') }] },
-    Resident: { color: 'var(--bp-tier-resident-ink)', bg: 'var(--bp-tier-resident-tint)', border: 'var(--bp-tier-resident-border)',
-      blurb: word("Recognised by the community for the value you bring. A level is recognition only: it gives no credit."),
-      perks: [{ words: word('Recognised as a community Resident') }, { words: INVITE_PERK }] },
-    Steward:  { color: 'var(--bp-tier-steward-ink)', bg: 'var(--bp-tier-steward-tint)', border: 'var(--bp-tier-steward-border)',
-      blurb: word("A trusted trader with a broad circle of partners, recognised by the community. A level is recognition only: it gives no credit."),
-      perks: [{ words: word('Trusted-trader recognition') }] },
-    Elder:    { color: 'var(--bp-tier-elder-ink)', bg: 'var(--bp-tier-elder-tint)', border: 'var(--bp-tier-elder-border)',
-      blurb: word("A pillar of the commons, with the community's highest recognition. A level is recognition only: it gives no credit."),
-      perks: [{ words: word('Recognised as a community Elder') }] },
+// Levels are merit badges; their names, starts and words are core's (money-words.ts). Only the colours live here.
+const TIER_LOOK: Record<TierName, { color: string; bg: string; border: string }> = {
+    Newcomer: { color: 'var(--bp-chip-quiet-ink)', bg: 'var(--bp-chip-quiet-tint)', border: 'rgb(var(--bp-n-500) / 0.35)' },
+    Resident: { color: 'var(--bp-tier-resident-ink)', bg: 'var(--bp-tier-resident-tint)', border: 'var(--bp-tier-resident-border)' },
+    Steward:  { color: 'var(--bp-tier-steward-ink)', bg: 'var(--bp-tier-steward-tint)', border: 'var(--bp-tier-steward-border)' },
+    Elder:    { color: 'var(--bp-tier-elder-ink)', bg: 'var(--bp-tier-elder-tint)', border: 'var(--bp-tier-elder-border)' },
 };
 const { CREDIT_MAX_EARNED, TRUST_CURVE_K } = PROTOCOL_CONSTANTS;
 const TIERS = TIER_LEVELS.map(lvl => ({
-    name: lvl.name, emoji: lvl.emoji, ...TIER_LOOK[lvl.name], min: lvl.minCredit,
+    name: lvl.name, emoji: lvl.emoji, ...TIER_LOOK[lvl.name],
 }));
-
-/** A translated sentence with **bold** parts, each drawn as `bold` draws it (the phone's richWords). */
-function BoldIn({ text, bold }: { text: string; bold: (words: string) => React.ReactNode }) {
-    return <>{splitBold(text).map((s, i) => <Fragment key={i}>{s.bold ? bold(s.text) : s.text}</Fragment>)}</>;
-}
 
 // Trust curve (from @beanpool/core): earned trust is a saturating function of qualified,
 // diversity-capped trade VALUE. Floors slide continuously; gifts build no trust.
@@ -188,8 +164,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     // The member's latest balance read failed (core walletBalanceView): with none held, the credit card says so (with Try
     // again) in place of drawing from nothing; with one held, the figure says it couldn't be updated (review of #3456).
     const [balanceReadFailed, setBalanceReadFailed] = useState(false);
-    const [activeTab, setActiveTab] = useState<'trust' | 'financials'>('trust');
-    const [selectedLevel, setSelectedLevel] = useState<number | null>(null);
+    const [activeTab, setActiveTab] = useState<'trust' | 'financials'>('financials');
 
     // Send form
     const [showSend, setShowSend] = useState(false);
@@ -615,11 +590,11 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             .catch(() => { /* not read: no form, as for a key the list doesn't hold */ });
     }, [sendStart, ownBalanceInfo, preview, viewerIsMember]);
 
-    /** Opens Send: on Beans when they can go, else on the Credit line tab; the node's offer read again as it opens. */
-    function openSend() {
+    /** Opens Send on the tab the button names (Beans, or the Credit line); the node's offer read again as it opens. */
+    function openSend(kind: 'beans' | 'credit' = 'beans') {
         setSentNote(null);
         setActiveTab('financials');
-        setSendKind(canSend ? 'beans' : 'credit');
+        setSendKind(kind);
         setGiftNote(null);
         setPayNotThere(false);
         setShowSend(true);
@@ -635,10 +610,9 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     // Levels card show one level. CREDIT_BASE_FLOOR − floor only from a node that sends no tierCredit.
     const level = memberLevel(balanceInfo);
     const totalCredit = level.credit;
-    const ec = totalCredit;                            // "trust" shown to the user
     const notEarned = Math.max(0, totalCredit - earned); // grants — fixed, not grown by trading
-    // The credit line the member actually has (the node's floor), shown beside the level: a level, and a badge an owner
-    // or admin gave above all, is recognition only and gives none (Marty, 12 Nov 2026: "tiers badge only").
+    // The credit line the member actually has (the node's floor), shown in the Wallet and never beside the level: a level
+    // is recognition only and gives none (Marty, 12 Nov 2026: "tiers badge only").
     const creditLine = creditLineOf(balanceInfo?.floor_c) ?? 0;
     // The member's own standing unread (offline at open, say): every figure drawn from it is a dash (core standingFigure) and
     // no level is claimed, never 0 and never Newcomer for a member who may be a Steward (re-walk of 26 Dec 2026, Also seen 1).
@@ -660,12 +634,11 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     const toEnterprise = !!pickedCard?.enterprise && pickedCard.publicKey === sendTo;
     const giftTab = !preview && giftOffer?.offered === true && !toEnterprise;
     const giftOpen = giftTab && (giftOffer?.canGive ?? 0) > 0;
-    // The small Send pill's words (core walletSendPill, as on the phone): part of the credit line open to give says so before
-    // an unread standing says "Send Beans". The web holds no gift offer before a balance read, but the order keeps the two alike.
-    const sendPill = walletSendPill(sendGate, giftOpen);
-    // The Wallet's Send: locked when neither can go, never while the form is open (round 2 of #2912: after giving all
-    // they could, a member with no Beans had a lock where Cancel was, and no way to close the form).
-    const sendLocked = !canSend && !giftOpen && !showSend;
+    // The Wallet's Send: quiet, with one line under it saying why, when Beans can't go; never while the form is open, so a
+    // member who has just given all they could closes it with Cancel (round 2 of #2912). Giving part of the credit line is
+    // its own button under it (design §2.7).
+    const sendLocked = !canSend && !showSend;
+    const cantSendWords = sendGate === 'needsTrade' ? t(WALLET_WORDS.sendAfterTrade) : t(WALLET_WORDS.sendNoneHeld);
     /** Closes Send. An enterprise chosen as the recipient goes with it (review of #3419): left behind, it keeps the Credit line
      *  away after the form is gone, so a member with no Beans held but credit to give read a locked Send until they left. */
     function closeSend() {
@@ -678,26 +651,24 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
 
     const tierIdx = level.index;
     const tier = TIERS[tierIdx];
-    const nextTier = TIERS[tierIdx + 1] || null;
-    const ELDER_MIN = TIERS[TIERS.length - 1].min;
-    const journeyPct = Math.min(1, totalCredit / ELDER_MIN);
-    const creditsToNext = nextTier ? Math.max(0, nextTier.min - totalCredit) : 0;
+    const nextTier = TIER_LEVELS[tierIdx + 1] || null;
 
     // Value needed for the next tier: invert the curve for the earned credit it requires
     // (grants are fixed), minus value already traded → rough "new partners" count.
-    const targetEarned = nextTier ? Math.max(0, nextTier.min - notEarned) : 0;
+    const targetEarned = nextTier ? Math.max(0, nextTier.minCredit - notEarned) : 0;
     const valueToNext = nextTier ? Math.max(0, valueForEarned(targetEarned) - qualifiedValue) : 0;
     const partnersToNext = nextTier && Number.isFinite(valueToNext)
         ? Math.max(1, Math.ceil(valueToNext / PER_COUNTERPARTY_CAP)) : 0;
 
-    const selLevel = selectedLevel ?? tierIdx;
-    const sel = TIERS[selLevel];
-    const selReached = !standingUnread && tierIdx >= selLevel;
-    const selCurrent = !standingUnread && tierIdx === selLevel;
-    const selNeeded = Math.max(0, sel.min - ec);
-
-    // The hours the Credit line tile's own figure is worth, at 40 Beans an hour: never the balance's (W17).
-    const hoursEquivalent = creditLine / PROTOCOL_CONSTANTS.REFERENCE_RATE;
+    // What builds the trust points, a row each.
+    const builders: Array<[WordKey, string]> = [
+        [LEVEL_WORDS.traded, standingUnread ? WALLET_NO_FIGURE : beansAmount(qualifiedValue)],
+        [LEVEL_WORDS.partners, standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners)],
+        [LEVEL_WORDS.reviews, standingUnread ? WALLET_NO_FIGURE : reviewCount > 0
+            ? `${formatNumber(avgRating, 1)} ★ · ${tn(reviewCount, '{n} review', '{n} reviews')}` : t(LEVEL_WORDS.noReviews)],
+    ];
+    // "about 40 minutes of help", from the credit line, never the balance (W17).
+    const creditSize = standingUnread ? null : helpTimeWords(creditLine);
 
     // What is held in trust: the Beans of this member's deals under way as the payer, the figure the phone's Ledger shows as HELD IN TRUST.
     const inTrust = sample ? 0 : (deals ?? []).reduce((sum, d) => (d.status === 'pending' && d.buyerPublicKey === myKey ? sum + d.amount_c : sum), 0);
@@ -790,21 +761,21 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             {preview && <LocalCommunityStrip feature="beans" {...ways} />}
             {preview && <SampleHeader />}
             {/* Identity & Balance Overview */}
-            <div className="flex flex-col md:flex-row gap-4 items-center justify-between p-6 bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm mb-4">
+            <div className="flex flex-wrap gap-2 items-center justify-between p-3 md:p-6 bg-white dark:bg-nature-900 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm mb-2 md:mb-4">
                 <div className="flex items-center gap-3">
-                    <div className="w-14 h-14 shrink-0 rounded-full border-2 border-emerald-500 overflow-hidden bg-oat-50 dark:bg-nature-800 shadow-inner flex items-center justify-center">
+                    <div className="w-10 h-10 md:w-14 md:h-14 shrink-0 rounded-full border-2 border-emerald-500 overflow-hidden bg-oat-50 dark:bg-nature-800 shadow-inner flex items-center justify-center">
                         <img src="/assets/logo-192x192.png" className="w-[70%] h-[70%] object-contain" alt={t('Identity')} />
                     </div>
                     <div className="min-w-0">
                         <h2 className="text-lg font-bold text-nature-950 dark:text-white leading-tight">{sample ? sample.member : identity?.callsign}</h2>
                         {!standingUnread && <div className="mt-1 flex items-center gap-1.5 px-2 py-0.5 rounded-full text-[10px] font-bold bg-nature-100 dark:bg-nature-800 text-nature-600 dark:text-nature-300 border border-nature-200 dark:border-nature-700 w-fit" data-testid="ledger-level-badge">
                             <span>{tier.emoji}</span>
-                            <span>{t(TIER_WORDS[tier.name])}</span>
+                            <span>{t(LEVEL_NAME_WORDS[tier.name])}</span>
                         </div>}
                     </div>
                 </div>
 
-                <div className="text-right flex flex-col items-center md:items-end">
+                <div className="ml-auto text-right flex flex-col items-end">
                     {/* The balance last read, or a dash when none has been (core walletFigure): never a confident 0 for a balance
                         that couldn't be read; the credit card below says it is being read, or couldn't be, with Try again. */}
                     <span className={`text-2xl font-black font-mono ${!balanceInfo ? 'text-nature-400 dark:text-nature-300' : balance >= 0 ? 'text-emerald-500' : 'text-red-500 dark:text-red-400'}`} data-testid="ledger-balance">
@@ -851,12 +822,41 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                     </div>
                 </div>
             ) : (
-                <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl px-5 pt-3 pb-4 mb-4 shadow-sm">
-                    {/* The member's own card (DESIGN-credit-bar-amend-fable.md, slice R1): the two sentences, the rainbow with
-                        the strip of what the line is made of, one note and the parts line, all from core. One button: it
-                        opens the sheet "Your Beans and your credit line" (slice R2). A newcomer sees it too, the left half
-                        striped. */}
-                    <CreditBar answer={balanceInfo} onOpen={() => setShowCreditSheet(true)} />
+                <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl px-4 pt-2 pb-2 mb-2 shadow-sm">
+                    {/* The balance's bar, above both tabs (design §2.7). One button: it opens the sheet "Your Beans and your
+                        credit line" (slice R2). */}
+                    <CreditBar part="bar" answer={balanceInfo} onOpen={() => setShowCreditSheet(true)} />
+                </div>
+            )}
+
+            {/* Tab Bar */}
+            <div className="flex bg-white dark:bg-nature-900 border-b border-nature-200 dark:border-nature-800 rounded-t-2xl shadow-sm overflow-hidden">
+                <button
+                    className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
+                        activeTab === 'financials'
+                            ? 'border-indigo-500 text-indigo-600 dark:text-indigo-300 font-extrabold'
+                            : 'border-transparent text-text-muted hover:text-text-primary dark:hover:text-nature-200'
+                    }`}
+                    onClick={() => setActiveTab('financials')}
+                >
+                    {t('💸 Wallet')}
+                </button>
+                <button
+                    className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
+                        activeTab === 'trust'
+                            ? 'border-indigo-500 text-indigo-600 dark:text-indigo-300 font-extrabold'
+                            : 'border-transparent text-text-muted hover:text-text-primary dark:hover:text-nature-200'
+                    }`}
+                    onClick={() => setActiveTab('trust')}
+                >
+                    {t('🛡️ Levels')}
+                </button>
+            </div>
+
+            {/* The card's own words, under the tabs so both are on a small first screen. */}
+            {activeTab === 'financials' && balanceInfo && creditLineCard(balanceInfo) !== 'frozen' && (
+                <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl px-5 py-3 mt-3 mb-4 shadow-sm">
+                    <CreditBar part="words" answer={balanceInfo} />
                     {knownFrozenPartNote(balanceInfo) && (
                         <p className="text-xs text-nature-600 dark:text-nature-300 leading-relaxed mt-2">{knownFrozenPartNote(balanceInfo)}</p>
                     )}
@@ -890,237 +890,69 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                 the form here. Nothing about the Commons otherwise: Pay the Commons is a row in the Wallet (slice R3). */}
             {viewerIsMember && !preview && <RepaymentCard repayment={repayment} onPaid={afterCommonsPayment} />}
 
-            {/* Tab Bar */}
-            <div className="flex bg-white dark:bg-nature-900 border-b border-nature-200 dark:border-nature-800 rounded-t-2xl shadow-sm overflow-hidden">
-                <button
-                    className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
-                        activeTab === 'trust'
-                            ? 'border-indigo-500 text-indigo-600 dark:text-indigo-300 font-extrabold'
-                            : 'border-transparent text-text-muted hover:text-text-primary dark:hover:text-nature-200'
-                    }`}
-                    onClick={() => setActiveTab('trust')}
-                >
-                    {t('🛡️ Levels')}
-                </button>
-                <button
-                    className={`flex-1 py-3 text-center border-b-2 font-bold text-sm bg-transparent cursor-pointer transition-all flex items-center justify-center gap-1.5 ${
-                        activeTab === 'financials'
-                            ? 'border-indigo-500 text-indigo-600 dark:text-indigo-300 font-extrabold'
-                            : 'border-transparent text-text-muted hover:text-text-primary dark:hover:text-nature-200'
-                    }`}
-                    onClick={() => setActiveTab('financials')}
-                >
-                    {t('💸 Wallet')}
-                </button>
-            </div>
-
             {/* Tab Content */}
             {activeTab === 'trust' ? (
                 <div className="flex flex-col gap-4 mt-4 animate-in fade-in duration-300">
 
-                    {/* ── Standing hero ── */}
-                    <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm relative" style={standingUnread ? undefined : { borderColor: tier.border, backgroundColor: tier.bg }} data-testid="ledger-trust-card">
-                        {/* Wraps, the ring above the words, where the level's name would not fit whole beside it: a word is never
-                            broken ("Newcom / er" at 320 px with 1.3x text, re-walk of 26 Dec 2026). 11.5rem holds the widest
-                            level name of every language whole (Greek "Νεοεισερχόμενος", 229 px of the 239 at 1.3x text). */}
-                        <div className="flex flex-wrap items-center gap-4">
-                            {/* Circular progress ring around the emoji */}
-                            <div className="shrink-0">
-                                <svg width="80" height="80" viewBox="0 0 100 100">
-                                    <circle cx="50" cy="50" r="42" fill="none" style={{ stroke: 'rgb(var(--bp-n-500) / 0.35)' }} strokeWidth="6" />
-                                    {!standingUnread && <circle cx="50" cy="50" r="42" fill="none" style={{ stroke: tier.color }} strokeWidth="6"
-                                        strokeLinecap="round"
-                                        strokeDasharray={`${journeyPct * 263.9} 263.9`}
-                                        transform="rotate(-90 50 50)" />}
-                                    {!standingUnread && <text x="50" y="60" textAnchor="middle" fontSize="32">{tier.emoji}</text>}
-                                </svg>
+                    {/* A level and nothing else (design §2.7): no credit line, no Send, no lock. */}
+                    <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm" style={standingUnread ? undefined : { borderColor: tier.border, backgroundColor: tier.bg }} data-testid="ledger-trust-card">
+                        <div className="flex items-start gap-3">
+                            {!standingUnread && <span className="text-4xl leading-none shrink-0" aria-hidden="true">{tier.emoji}</span>}
+                            <div className="flex-1 min-w-0">
+                                <span className="block text-xs font-bold text-nature-700 dark:text-nature-300">{t(LEVEL_WORDS.yourLevel)}</span>
+                                <div className={`text-2xl font-black leading-tight [overflow-wrap:anywhere] ${standingUnread ? 'text-text-muted dark:text-nature-300' : ''}`} style={standingUnread ? undefined : { color: tier.color }} data-testid="ledger-level-name">{standingUnread ? WALLET_NO_FIGURE : t(LEVEL_NAME_WORDS[tier.name])}</div>
+                                {!standingUnread && <div className="text-xs font-semibold text-nature-700 dark:text-nature-300 mt-0.5" data-testid="ledger-level-line">{levelPlaceLine(tierIdx)}</div>}
                             </div>
-                            <div className="flex-1 basis-[11.5rem] min-w-0">
-                                <span className={`text-[10px] font-bold uppercase tracking-widest ${standingUnread ? 'text-text-muted dark:text-nature-300' : ''}`} style={standingUnread ? undefined : { color: tier.color }}>{t('YOUR TRUST LEVEL')}</span>
-                                <div className={`text-xl sm:text-2xl font-black leading-tight mt-0.5 ${standingUnread ? 'text-text-muted dark:text-nature-300' : ''}`} style={standingUnread ? undefined : { color: tier.color }} data-testid="ledger-level-name">{standingUnread ? WALLET_NO_FIGURE : t(TIER_WORDS[tier.name])}</div>
-                                <div className="text-xs font-semibold text-nature-700 dark:text-nature-300 mt-1" data-testid="ledger-level-line">{tn(standingUnread ? Number.NaN : creditLine / 100, 'Level {level} of {levels} · credit line {n} Bean', 'Level {level} of {levels} · credit line {n} Beans', { n: fromStanding(creditLine), level: standingUnread ? WALLET_NO_FIGURE : tierIdx + 1, levels: TIERS.length })}</div>
-                                {!standingUnread && <div className="text-xs font-semibold mt-2 text-nature-700 dark:text-nature-300">
-                                    {nextTier
-                                        ? <BoldIn text={tn(creditsToNext / 100, '**{n}** more trust to {emoji} {tier}', '**{n}** more trust to {emoji} {tier}', { n: formatHundredths(creditsToNext), emoji: nextTier.emoji, tier: t(TIER_WORDS[nextTier.name]) })} bold={(n) => <span className="font-black" style={{ color: tier.color }}>{n}</span>} />
-                                        : <span className="font-black" style={{ color: tier.color }}>{t('✨ Highest level reached')}</span>
-                                    }
-                                </div>}
-                            </div>
-                        </div>
-
-                        {/* Capability pills */}
-                        <div className="flex flex-wrap gap-2 mt-4 pt-4 border-t border-nature-100 dark:border-nature-800" style={{ borderColor: tier.border }}>
-                            {/* In preview Send is the marker's action, as on the Wallet tab: never a lock. */}
-                            {preview ? <LocalCommunityAction feature="beans" label={t('Send Beans')} className="text-xs" {...ways} /> : <button
-                                onClick={() => { if (canSend || giftOpen) openSend(); }}
-                                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all ${canSend || giftOpen ? 'bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-bp-ink-success hover:bg-emerald-100 dark:hover:bg-emerald-950/40' : 'bg-nature-100 dark:bg-nature-900 border-nature-200 dark:border-nature-700 text-text-muted dark:text-nature-300 cursor-default'}`}
-                                style={{ font: 'inherit' }}
-                            >
-                                <span>{canSend || giftOpen || sendGate === 'unread' ? '💸' : '🔒'}</span>
-                                <span>{sendPill === 'send' ? t('Send Beans') : sendPill === 'gift' ? t('Give part of your credit line') : sendPill === 'needsTrade' ? t('Send (needs 1st trade)') : t('Send (needs +ve balance)')}</span>
-                            </button>}
-                            {/* Not in preview: inviting is off on a node that previews Beans (global), and its Invites tab says so. */}
-                            {/* A button in a button's shape (sweep A10): it opens People's Invites, as Home's invite card does. */}
-                            {!preview && <button
-                                type="button"
-                                data-testid="ledger-invite-members"
-                                onClick={() => onNavigate?.('people-invites')}
-                                className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl border text-xs font-extrabold cursor-pointer transition-all bg-emerald-50 dark:bg-emerald-950/20 border-emerald-200 dark:border-emerald-800 text-bp-ink-success hover:bg-emerald-100 dark:hover:bg-emerald-950/40"
-                                style={{ font: 'inherit' }}
-                            >
-                                <span aria-hidden="true">➕</span>
-                                <span>{t('Invite Members')}</span>
-                            </button>}
-                        </div>
-                    </div>
-
-                    {/* ── Medallion shelf ── */}
-                    {/* Levels are merit badges (#1838): one not reached yet keeps its own colours and a dashed edge, something
-                        to grow into. Never a lock, never faded or greyed as if it were out of bounds. */}
-                    <div>
-                        <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest block mb-3">{t('ALL LEVELS')}</span>
-                        <div className="grid grid-cols-2 sm:grid-cols-4 gap-2" data-testid="levels-shelf">
-                            {TIERS.map((lvl, i) => {
-                                // Unread: each level's threshold, and neither "You're here" nor "Reached" nor the dashed edge of one
-                                // still ahead: nothing is known of where this member stands.
-                                const reached = !standingUnread && tierIdx >= i;
-                                const isSel = selLevel === i;
-                                return (
-                                    <button
-                                        key={lvl.name}
-                                        type="button"
-                                        aria-pressed={isSel}
-                                        aria-label={t('View {tier} level details', { tier: t(TIER_WORDS[lvl.name]) })}
-                                        onClick={() => setSelectedLevel(i)}
-                                        className="min-w-0 flex flex-col items-center py-3 px-1 rounded-xl border-2 transition-all cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 focus-visible:ring-offset-1"
-                                        style={{
-                                            background: isSel ? lvl.bg : 'var(--bg-card)',
-                                            borderColor: isSel ? lvl.color : 'var(--border-primary)',
-                                            borderStyle: reached || isSel || standingUnread ? 'solid' : 'dashed',
-                                            fontFamily: 'inherit',
-                                        }}
-                                    >
-                                        <span className="text-3xl leading-none">{lvl.emoji}</span>
-                                        {/* A quarter of a 320 px screen: a longer language's tier name breaks inside its tile. */}
-                                        <span className="w-full text-center text-[11px] font-black mt-2 leading-tight [overflow-wrap:anywhere]" style={{ color: lvl.color }}>{t(TIER_WORDS[lvl.name])}</span>
-                                        <span className={`text-[9px] font-semibold mt-1 leading-none ${isSel ? 'text-nature-700 dark:text-nature-200' : 'text-text-muted'}`}>
-                                            {!standingUnread && tierIdx === i ? t("You're here") : reached ? t('Reached') : tn(lvl.min / 100, '{n} trust', '{n} trust', { n: formatHundredths(lvl.min) })}
-                                        </span>
-                                    </button>
-                                );
-                            })}
-                        </div>
-                    </div>
-
-                    {/* ── Selected-level detail ── */}
-                    <div className="bg-white dark:bg-nature-900 border rounded-2xl p-5 shadow-sm" style={{ borderColor: sel.border }} data-testid="level-detail">
-                        {/* Wraps: at 320px with 1.3x text the level name and badge ran 22px past the card and
-                            dragged the whole Ledger page sideways. */}
-                        <div className="flex flex-wrap items-center gap-3 mb-4" data-testid="level-detail-heading">
-                            <span className="text-3xl leading-none">{sel.emoji}</span>
-                            {/* 11.5rem: the widest level name of every language, whole (as the trust card above); else it wraps. */}
-                            <div className="flex-1 min-w-[11.5rem]">
-                                <div className="text-xl font-black" style={{ color: sel.color }}>{t(TIER_WORDS[sel.name])}</div>
-                                <div className="text-xs text-text-muted font-semibold">{t('Level {level} of {levels}', { level: selLevel + 1, levels: TIERS.length })}</div>
-                            </div>
-                            {!standingUnread && <span className="text-xs font-bold px-3 py-1.5 rounded-xl border whitespace-nowrap" style={{ borderColor: sel.border, borderStyle: selReached ? 'solid' : 'dashed', backgroundColor: sel.bg, color: sel.color }}>
-                                {selCurrent ? t("You're here") : selReached ? t('Reached ✓') : selLevel === tierIdx + 1 ? t('Next level') : t('Up ahead')}
-                            </span>}
-                        </div>
-
-                        <p className="text-[13px] text-nature-700 dark:text-nature-300 leading-relaxed mb-4">{selCurrent && selLevel === 0 && floor < 0
-                            // Your own Newcomer level with your credit line already open (a grant, or the admins' confirmation): not
-                            // the blurb's 'your first completed trade … opens your credit line' right above a floor below zero.
-                            ? t("Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.")
-                            : t(sel.blurb)}</p>
-
-                        {/* Your credit line (a figure, never below zero) when viewing your own tier; what earns it in trust otherwise */}
-                        <div className="flex items-start gap-3 bg-nature-50 dark:bg-nature-800 border border-nature-200 dark:border-nature-700 rounded-xl p-3 mb-4">
-                            <span className="mt-0.5">{selCurrent ? '⚖️' : '🛡️'}</span>
-                            <div className="flex-1">
-                                <div className="text-[13px] text-nature-600 dark:text-nature-300 font-semibold">
-                                    {selCurrent ? t('Your credit line') : tn(sel.min / 100, 'from {n} trust', 'from {n} trust', { n: formatHundredths(sel.min) })}
-                                </div>
-                                {selCurrent && (
-                                    <div className="text-[10px] text-text-muted dark:text-nature-300 mt-0.5">{t('Grows as you trade more')}</div>
-                                )}
-                            </div>
-                            {selCurrent && (
-                                <span className="text-xl font-black font-mono" style={{ color: sel.color }}>
-                                    {fromStanding(creditLine)}
-                                </span>
+                            {onNavigate && (
+                                <button type="button" onClick={() => onNavigate('guide', 'trust-badges')} aria-label={t('How trust works')} className="shrink-0 min-w-[44px] min-h-[44px] -mt-2 -mr-2 bg-transparent border-0 cursor-pointer text-lg text-nature-600 dark:text-nature-300">ⓘ</button>
                             )}
                         </div>
-
-                        <div className="flex flex-col gap-2">
-                            {sel.perks.filter(p => !(preview && p.words === INVITE_PERK)).map(p => (
-                                <div key={p.words} className="flex items-start gap-2 text-[13px]">
-                                    <span className="mt-0.5 shrink-0" style={{ color: selReached ? 'var(--bp-ink-success)' : sel.color }}>{selReached ? '✓' : '○'}</span>
-                                    <span className="text-nature-700 dark:text-nature-300">{t(p.words)}</span>
-                                </div>
-                            ))}
-                        </div>
-
-                        {!standingUnread && !selReached && selNeeded > 0 && (
-                            <p className="text-[11px] text-text-muted italic mt-4">{t('Reach {min} trust ({left} to go) from the real value you trade.', { min: formatHundredths(sel.min), left: formatHundredths(selNeeded) })}</p>
+                        {!standingUnread && (
+                            <div className="mt-3 text-sm font-semibold text-nature-800 dark:text-nature-200">
+                                {badgeWasGiven(tierIdx, totalCredit) && <p className="m-0 mb-1" data-testid="ledger-badge-given">{t(LEVEL_WORDS.badgeGiven)}</p>}
+                                <p className="m-0" data-testid="ledger-trust-points">{trustPointsLine(totalCredit)}</p>
+                                <p className="m-0" data-testid="ledger-trust-to-go">{trustPointsToGoLine(tierIdx, totalCredit)}</p>
+                            </div>
                         )}
-                        <p className="text-[11px] text-text-muted italic mt-2">{preview
-                            ? t("Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.")
-                            : t("Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.")}</p>
+                        <p className="m-0 mt-3 pt-3 text-sm text-nature-700 dark:text-nature-300 border-0 border-t border-solid border-nature-200 dark:border-nature-700">{t(LEVEL_WORDS.recognition)}</p>
                     </div>
 
-                    {/* How to reach next tier: not while the standing is unread, when the next level isn't known */}
+                    <div>
+                        <h3 className="text-sm font-extrabold text-nature-950 dark:text-white mb-2">{t(LEVEL_WORDS.fourLevels)}</h3>
+                        <ul className="list-none m-0 bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl px-4 py-1" data-testid="levels-list">
+                            {TIERS.map((lvl, i) => (
+                                <li key={lvl.name} className="flex gap-3 py-2.5" data-testid={`level-row-${lvl.name.toLowerCase()}`}>
+                                    <span className="text-xl leading-none" aria-hidden="true">{lvl.emoji}</span>
+                                    <span className="min-w-0 [overflow-wrap:anywhere]">
+                                        <span className="block text-[15px] font-black" style={{ color: lvl.color }}>{t(LEVEL_NAME_WORDS[lvl.name])}</span>
+                                        <span className="block text-[13px] leading-snug text-nature-700 dark:text-nature-300">{levelAboutLine(lvl.name)}</span>
+                                        {!standingUnread && tierIdx === i && <span className="block text-xs font-extrabold mt-0.5" style={{ color: lvl.color }} data-testid="level-here">← {t(LEVEL_WORDS.youAreHere)}</span>}
+                                    </span>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+
                     {nextTier && !standingUnread && (
-                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm">
-                            <h3 className="font-extrabold text-[15px] text-nature-950 dark:text-white mb-2">{t('🚀 Reach {emoji} {tier}', { emoji: nextTier.emoji, tier: t(TIER_WORDS[nextTier.name]) })}</h3>
-                            <p className="text-sm font-black text-indigo-650 dark:text-indigo-300 mb-2">{tn(creditsToNext / 100, '{n} trust to go', '{n} trust to go', { n: formatHundredths(creditsToNext) })}</p>
-                            <p className="text-xs text-text-muted leading-relaxed mb-4">
-                                {t('Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.')}
-                            </p>
-                            <div className="grid grid-cols-2 gap-3 text-center">
-                                <div className="p-3 bg-emerald-50/50 dark:bg-emerald-950/20 border border-emerald-100 dark:border-emerald-900/40 rounded-xl relative">
-                                    <div className="text-2xl font-black text-emerald-600 dark:text-emerald-400">{Number.isFinite(valueToNext) ? `~${formatHundredths(valueToNext)}` : '—'}</div>
-                                    <div className="text-[9px] font-bold text-text-muted uppercase mt-1">{t('beans of value to trade')}</div>
-                                    <span className="absolute -top-2 left-1/2 -translate-x-1/2 px-1.5 py-0.5 rounded bg-bp-commit-fill text-bp-commit-on font-black text-[8px] uppercase tracking-wider">{t('the lever')}</span>
-                                </div>
-                                <div className="p-3 bg-indigo-50/50 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40 rounded-xl">
-                                    <div className="text-2xl font-black text-indigo-600 dark:text-indigo-400">{partnersToNext ? formatNumber(partnersToNext) : '—'}</div>
-                                    <div className="text-[9px] font-bold text-text-muted uppercase mt-1">{t('new partners (roughly)')}</div>
-                                </div>
-                            </div>
+                        <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 shadow-sm" data-testid="ledger-to-reach">
+                            <h3 className="m-0 mb-2 font-extrabold text-sm text-nature-950 dark:text-white">{toReachLine(tierIdx + 1)}</h3>
+                            <p className="m-0 text-[13px] leading-snug text-nature-700 dark:text-nature-300">{trustGrowsLine()}</p>
+                            {Number.isFinite(valueToNext) && valueToNext > 0 && (
+                                <p className="m-0 mt-2 text-sm font-bold text-nature-800 dark:text-nature-200">{moreToTradeLine(Math.ceil(valueToNext / 100) * 100, partnersToNext)}</p>
+                            )}
                         </div>
                     )}
 
-                    {/* What builds trust: value traded, a diverse circle of partners, and reputation */}
-                    <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 sm:p-5 shadow-sm">
-                        <span className="text-[10px] font-bold text-text-muted uppercase tracking-widest block mb-4">{t('WHAT BUILDS YOUR TRUST')}</span>
-                        <div className="grid grid-cols-3 gap-1.5 sm:gap-3" data-testid="trust-builders">
-                            {[
-                                // Unread: a dash for each figure and an empty bar; the feet that are figures or claims say nothing.
-                                { icon: '💰', label: t('VALUE TRADED'), big: fromStanding(qualifiedValue), foot: standingUnread ? WALLET_NO_FIGURE : tn(earned / 100, '+{n} trust', '+{n} trust', { n: formatHundredths(earned) }), pct: standingUnread ? 0 : Math.min(1, qualifiedValue / valueForEarned(ELDER_MIN)), color: '#10b981' },
-                                { icon: '👥', label: t('PARTNERS'), big: standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners), foot: t('diverse = faster'), pct: standingUnread ? 0 : Math.min(1, uniquePartners / 20), color: '#3b82f6' },
-                                { icon: '⭐', label: t('RATING'), big: !standingUnread && reviewCount > 0 ? formatNumber(avgRating, 1) : '—', foot: standingUnread ? WALLET_NO_FIGURE : reviewCount > 0 ? tn(reviewCount, '{n} review', '{n} reviews') : t('no reviews yet'), pct: standingUnread ? 0 : reviewCount > 0 ? avgRating / 5 : 1, color: '#f97316' },
-                            ].map(a => (
-                                <div key={a.label} className="min-w-0 px-1.5 py-2 sm:p-3 border border-nature-200 dark:border-nature-800 rounded-xl flex flex-col justify-between">
-                                    <div>
-                                        <span className="text-xl">{a.icon}</span>
-                                        <div className="text-lg font-black text-nature-950 dark:text-white mt-1 leading-none">{a.big}</div>
-                                        <div className="text-[9px] font-bold text-text-muted uppercase sm:tracking-wider mt-1 [overflow-wrap:anywhere]">{a.label}</div>
-                                    </div>
-                                    <div className="mt-3">
-                                        <div className="w-full h-1 bg-nature-100 dark:bg-nature-900 rounded-full overflow-hidden">
-                                            <div className="h-full rounded-full" style={{ width: `${Math.min(100, a.pct * 100)}%`, backgroundColor: a.color }} />
-                                        </div>
-                                        <span className="text-[8px] font-bold text-text-muted mt-1 block">{a.foot}</span>
-                                    </div>
-                                </div>
-                            ))}
-                        </div>
+                    <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 shadow-sm" data-testid="ledger-trust-builders">
+                        <h3 className="m-0 mb-2 font-extrabold text-sm text-nature-950 dark:text-white">{t(LEVEL_WORDS.whatBuilds)}</h3>
+                        {builders.map(([name, figure]) => (
+                            <div key={name} className="flex flex-wrap justify-between gap-x-3 py-1 text-[13px]">
+                                <span className="text-nature-700 dark:text-nature-300">{t(name)}</span>
+                                <span className="font-extrabold text-nature-950 dark:text-white">{figure}</span>
+                            </div>
+                        ))}
+                        <p className="m-0 mt-2 text-[13px] leading-snug text-nature-700 dark:text-nature-300">{t(LEVEL_WORDS.grows)}</p>
                     </div>
-
-                    <span className="text-[10px] font-medium text-text-muted text-center italic block">
-                        {t("💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.")}
-                    </span>
 
                     {/* What a voucher reads about you, from the node, with the one sentence about who can see it (slice C6). */}
                     {/* Once their own balance has been read, so it is read once at open and again only when the balance moves. */}
@@ -1132,15 +964,13 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         other: at 320 px with 1.3x text the pair pushed Commons Pool past the right edge. */}
                     <div className="flex flex-wrap gap-3" data-testid="ledger-wallet-tiles">
                         <div className="flex-1 basis-[9rem] min-w-0 bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 sm:p-5 text-center shadow-sm">
-                            <p className="text-nature-500 dark:text-nature-400 text-sm font-semibold mb-2">{t('Credit line')}</p>
+                            <p className="text-nature-500 dark:text-nature-400 text-sm font-semibold mb-2">{t(WALLET_WORDS.creditLine)}</p>
                             {/* One name everywhere (credit bar R4): the card's "credit line", as a figure: 500, not −500. */}
                             <p className="text-2xl font-black font-mono text-nature-950 dark:text-white flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]" data-testid="ledger-tile-credit-line">
                                 {fromStanding(creditLine)}
                                 <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
                             </p>
-                            <p className="text-nature-400 text-[10px] mt-1 font-semibold" data-testid="ledger-tile-hours">
-                                {t('≈ {hours} hrs capacity', { hours: standingUnread ? WALLET_NO_FIGURE : formatNumber(hoursEquivalent, 1) })}
-                            </p>
+                            {creditSize && <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold" data-testid="ledger-tile-hours">{creditSize}</p>}
                         </div>
 
                         <button
@@ -1148,14 +978,14 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                             className="flex-1 basis-[9rem] min-w-0 bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 sm:p-5 text-center shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 hover:border-nature-300 dark:hover:border-nature-700 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/30"
                         >
                             <p className="text-nature-500 dark:text-nature-300 text-sm font-semibold mb-2 flex items-center justify-center gap-1">
-                                {t('Commons Pool')} <span className="text-xs text-nature-400 dark:text-nature-300">ⓘ</span>
+                                {t(WALLET_WORDS.commons)} <span className="text-xs text-nature-400 dark:text-nature-300">ⓘ</span>
                             </p>
                             <p className="text-2xl font-black font-mono text-amber-500 flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]" data-testid="ledger-tile-commons">
                                 {fromStanding(balanceInfo?.commonsBalance_c ?? 0)}
                                 <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
                             </p>
                             <p className="text-nature-500 dark:text-nature-300 text-[10px] mt-1 font-semibold">
-                                {t('🌱 View Solvency & Tax')}
+                                {t(WALLET_WORDS.aboutCommons)}
                             </p>
                         </button>
 
@@ -1167,7 +997,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 data-testid="ledger-in-escrow"
                                 className="flex-1 basis-[9rem] min-w-0 min-h-[44px] bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-4 sm:p-5 text-center shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 hover:border-nature-300 dark:hover:border-nature-700 transition-all cursor-pointer focus:outline-none focus:ring-2 focus:ring-amber-500/30"
                             >
-                                <p className="text-nature-500 dark:text-nature-300 text-sm font-semibold mb-2">{t('Held in Trust')}</p>
+                                <p className="text-nature-500 dark:text-nature-300 text-sm font-semibold mb-2">{t(WALLET_WORDS.heldInTrust)}</p>
                                 <p className="text-2xl font-black font-mono text-amber-700 dark:text-amber-400 flex flex-wrap items-center justify-center gap-1 [overflow-wrap:anywhere]">
                                     {formatHundredths(inTrust)}
                                     <img src="/assets/bean.png" className="w-[18px] h-[18px]" alt={t('Beans')} />
@@ -1183,7 +1013,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         (credit bar amendment §7b, slice R3). A member working a debt off finds their own code filled in. */}
                     {viewerIsMember && !preview && <RepaymentCard place="wallet" repayment={repayment} onPaid={afterCommonsPayment} />}
 
-                    {/* Send credits */}
+                    {/* Send Beans */}
                     {/* In preview the marker's action: it keeps its place, and opens the sheet. */}
                     {preview ? (
                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm">
@@ -1191,29 +1021,30 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                     </div>
                     ) : (
                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm">
-                        {/* Locked only when neither Beans nor part of the credit line can go (the Credit line tab, G1), and never
-                            while the form is open: a member who has just given all they could closes it with Cancel. */}
-                        {sendLocked && sendGate !== 'unread' && (
-                            <div className="bg-nature-50 dark:bg-nature-900/50 border border-nature-200 dark:border-nature-800 rounded-xl p-3 mb-4 text-center">
-                                <p className="text-xs text-nature-500 dark:text-nature-400 font-medium">
-                                    {sendGate === 'needsTrade'
-                                        ? t('🔒 Direct sends unlock after your first completed trade on the Marketplace, and require a positive balance.')
-                                        : t('🔒 You can only send beans you currently hold — direct sends require a positive balance.')}
-                                </p>
-                            </div>
-                        )}
                         <button
-                            onClick={() => { if (showSend) closeSend(); else if (!sendLocked) openSend(); }}
+                            data-testid="ledger-send"
+                            onClick={() => { if (showSend) closeSend(); else openSend('beans'); }}
                             disabled={sendLocked}
                             className={`w-full p-4 rounded-xl text-sm sm:text-[15px] break-words font-bold border-none cursor-pointer transition-all shadow-md ${
-                                sendLocked ? 'bg-nature-100 dark:bg-nature-800 text-nature-500 cursor-not-allowed opacity-60' :
+                                sendLocked ? 'bg-nature-100 dark:bg-nature-800 text-nature-500 dark:text-nature-300 cursor-not-allowed opacity-60' :
                                 showSend ? 'bg-nature-800 text-white hover:bg-nature-900' : 'bg-bp-commit-fill text-bp-commit-on hover:bg-bp-commit-hover'
                             }`}
                         >
-                            {sendLocked
-                                ? (sendGate === 'unread' ? t('Send Beans') : sendGate === 'needsTrade' ? t('🔒 Send Beans (needs 1 completed trade)') : t('🔒 Send Beans (needs positive balance)'))
-                                : showSend ? t('✕ Cancel') : canSend ? <><span>💸</span> <span>{t('Send Beans')}</span></> : t('Give part of your credit line')}
+                            {showSend ? t('✕ Cancel') : t('Send Beans')}
                         </button>
+                        {sendLocked && sendGate !== 'unread' && (
+                            <p data-testid="ledger-send-why" className="m-0 mt-2 text-xs text-center text-nature-600 dark:text-nature-300 font-medium">{cantSendWords}</p>
+                        )}
+                        {!showSend && giftOpen && (
+                            <button
+                                type="button"
+                                data-testid="ledger-give-credit"
+                                onClick={() => openSend('credit')}
+                                className="w-full min-h-[44px] mt-3 px-3 py-2.5 rounded-xl border border-nature-300 dark:border-nature-700 bg-transparent text-nature-800 dark:text-nature-200 text-sm font-bold break-words cursor-pointer"
+                            >
+                                {t('Give part of your credit line')}
+                            </button>
+                        )}
 
                         {/* The node has taken a send: said here, where the form was, until Send opens again (S11). */}
                         {sentNote && !showSend && (
@@ -1339,9 +1170,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     );
                                 })() : sendGate === 'unread' ? null : !canSend ? (
                                     <p data-testid="send-beans-locked" className="text-xs text-nature-500 dark:text-nature-400 font-medium text-center">
-                                        {sendGate === 'needsTrade'
-                                            ? t('🔒 Direct sends unlock after your first completed trade on the Marketplace, and require a positive balance.')
-                                            : t('🔒 You can only send beans you currently hold — direct sends require a positive balance.')}
+                                        {cantSendWords}
                                     </p>
                                 ) : (<>
                                 {/* Text, not type="number": a number box reads "12,5" by the browser's language, not the member's,
@@ -1363,12 +1192,12 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                 />
                                 {(() => {
                                     const parsedAmount = sendRead.ok ? sendRead.value : NaN;
-                                    if (!isNaN(parsedAmount) && parsedAmount > 0) {
+                                    if (!isNaN(parsedAmount) && parsedAmount > 0 && selectedMember) {
                                         // Peer transfers are fee-free — recipient receives the full amount.
                                         return (
                                             <div className="bg-nature-100 dark:bg-nature-900 rounded-xl p-3 mb-4 text-xs space-y-1.5 border border-nature-200 dark:border-nature-800">
                                                 <div className="flex justify-between items-center text-nature-700 dark:text-nature-300">
-                                                    <span>{t('Recipient receives:')}</span>
+                                                    <span>{getsWords(selectedMember.callsign)}</span>
                                                     <span className="font-mono font-bold text-nature-950 dark:text-white">{beansAmount(parsedAmount)}</span>
                                                 </div>
                                             </div>
@@ -1386,7 +1215,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                             : 'bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on cursor-pointer'
                                     }`}
                                 >
-                                    {sending ? t('Sending...') : t('Confirm Transfer')}
+                                    {sending ? t('Sending...') : sendButtonWords(sendRead.ok ? sendRead.value : 0)}
                                 </button>
                                 </>)}
                             </div>
@@ -1400,13 +1229,11 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                     {balance > 0 && (() => {
                         const monthly = monthlyCirculation(balance);
                         const showAmber = balance > 100000; // above 1,000 Beans
-                        // The charge is whole hundredths (core circulationChargeOf, truncated once), written as every figure is.
-                        const twoDp = (n: number) => formatNumber(n, 2);
 
                         return (
                             <div className={`rounded-2xl p-4 shadow-sm border border-nature-200 dark:border-nature-800 ${showAmber ? 'bg-bp-chip-warn-tint text-bp-chip-warn-ink' : 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'}`} data-testid="ledger-circulation">
                                 <div className="flex justify-between items-center gap-2">
-                                    <span className="text-[13px] font-bold"><span aria-hidden="true">🌿 </span>{t('Community Circulation')}</span>
+                                    <span className="text-[13px] font-bold"><span aria-hidden="true">🌿 </span>{t(WALLET_WORDS.monthlyFee)}</span>
                                     {monthly > 0 && (
                                         <span className="text-[13px] font-bold font-mono flex items-center" data-testid="ledger-circulation-amount">
                                             −{formatHundredths(monthly)}
@@ -1414,11 +1241,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                         </span>
                                     )}
                                 </div>
-                                <p className="text-[11px] mt-2 font-medium">
-                                    {monthly > 0
-                                        ? t('Goes to the Commons each month: about {rate}% of your balance. It funds community projects.', { rate: twoDp((monthly / balance) * 100) })
-                                        : t('Nothing goes to the Commons while you hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS) })}
-                                </p>
+                                <p className="text-[11px] mt-2 font-medium">{monthlyFeeLine(balance)}</p>
+                                {highBalanceLine(balance) && <p className="text-[11px] mt-1 font-bold">{highBalanceLine(balance)}</p>}
                             </div>
                         );
                     })()}

@@ -7,7 +7,7 @@
  *
  * - **said kept**: the member's own word on their 12 words: said in this browser (lib/words-kept.ts), else the account's, as
  *   the community says it (Home's `me.wordsKept`).
- * - **sign-ins**: the copies this community lists for this key. A copy BeanPool's key vault keeps isn't counted: a browser can't
+ * - **sign-ins**: the copies this community lists for this key; where the list doesn't come but Home says there is none, none. A copy BeanPool's key vault keeps isn't counted: a browser can't
  *   bring the account back from there. Another community is never asked: the web app talks to its own.
  *
  * What gets no answer in {@link WAY_BACK_CHECK_MS} is null, "not known": nothing found is then `unknown`, never `nothing`, so
@@ -48,7 +48,7 @@ export async function readWayBack(identity: Pick<BeanPoolIdentity, 'publicKey'>)
                 const read = await getHome({ cards: ['safety'] });
                 return read.notModified ? null : wayBackAtHome(read.answer);
             } catch (e) {
-                return noAccountThere(e) ? { saidKept: false, canAddSignIn: false } : null;
+                return noAccountThere(e) ? { saidKept: false, signIn: false, canAddSignIn: false } : null;
             }
         }),
         inTime(getSignInRecovery),
@@ -56,7 +56,7 @@ export async function readWayBack(identity: Pick<BeanPoolIdentity, 'publicKey'>)
     const facts = {
         saidKept: wordsSaidHere(identity.publicKey) || (home?.saidKept ?? null),
         // Only a sign-in this app offers can bring the account back here.
-        signIns: listed && [...new Set(listed)].filter(isJoinProvider).map(providerLabel),
+        signIns: listed ? [...new Set(listed)].filter(isJoinProvider).map(providerLabel) : home?.signIn === false ? [] : null,
     };
     return { ...facts, kind: wayBackKind(facts), listed, canAddSignIn: !!home?.canAddSignIn };
 }

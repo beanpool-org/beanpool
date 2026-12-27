@@ -625,6 +625,8 @@ export interface WayBackOnHome {
 export interface WayBackAtHome {
     /** The member said they still have their 12 words: here, or by the account's word. null: the answer doesn't say. */
     saidKept: boolean | null;
+    /** A sign-in's copy is linked here, whichever it is. null: the answer doesn't say. */
+    signIn: boolean | null;
     kind: WayBackState['kind'];
     /** As {@link WayBackOnHome.canAddSignIn}. */
     canAddSignIn: boolean;
@@ -644,11 +646,11 @@ export function wayBackAtHome(answer: HomeAnswer, saidHere = false): WayBackAtHo
         : me.wordsKept === true || answer.cards.steps?.words === true ? true
             : me.wordsKept === false || door ? false : doorsOwn ? true : null;
     const saidKept = saidHere || account;
-    const covered = me?.wayBack === 'covered';
+    const signIn = me?.wayBack === 'covered' ? true : door || me?.wayBack === 'words' ? false : null;
     return {
-        saidKept,
-        kind: wayBackKept({ saidKept, signIn: covered }) ? 'kept' : wayBackKind({ saidKept, signIns: door || me?.wayBack === 'words' ? [] : null }),
-        canAddSignIn: doorsOwn && !covered,
+        saidKept, signIn,
+        kind: wayBackKept({ saidKept, signIn: signIn === true }) ? 'kept' : wayBackKind({ saidKept, signIns: signIn === false ? [] : null }),
+        canAddSignIn: doorsOwn && signIn !== true,
     };
 }
 

@@ -62,7 +62,8 @@ describe("sign-out and the card, by one answer", () => {
     it.each(ROWS)('no list of sign-ins: ready only where the words are said kept, %o', async (says) => {
         answers(says, null);
         const facts = await readSignOutFacts(ME);
-        expect(facts.signIns).toBeNull();
+        // Home's own answer says it where there is none; which sign-in a linked one is, only the list says.
+        expect(facts.signIns).toEqual(says.wayBack === 'words' ? [] : null);
         expect(signOutSheet(facts).kind === 'ready').toBe(facts.saidKept === true);
     });
 

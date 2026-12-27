@@ -41,7 +41,7 @@ describe('the report card', () => {
         expect(said.textContent).toContain(FAILED);
         expect(said.textContent).toContain(EMERGENCY);
         expect(document.body.textContent).not.toContain('Failed to fetch');
-        expect(document.activeElement).toBe(said);
+        await waitFor(() => expect(document.activeElement).toBe(said));
         expect(scrolled).toHaveBeenCalled();
     });
 
@@ -63,7 +63,7 @@ describe('the report card', () => {
         card();
         send(/^Spam or scam$/);
         const said = await screen.findByTestId('report-sent');
-        expect(document.activeElement).toBe(said);
+        await waitFor(() => expect(document.activeElement).toBe(said));
         expect(scrolled).toHaveBeenCalled();
         expect(screen.queryByRole('button', { name: 'Submit report' })).toBeNull();
     });
@@ -74,7 +74,7 @@ describe('the report card', () => {
         const said = await screen.findByTestId('report-sent');
         expect(said.textContent).toContain('so this one did not go');
         expect(said.textContent).toContain(EMERGENCY);
-        expect(document.activeElement).toBe(said);
+        await waitFor(() => expect(document.activeElement).toBe(said));
         expect(screen.queryByRole('button', { name: 'Submit report' })).toBeNull();
         expect(screen.getByRole('button', { name: 'Done' })).toBeTruthy();
     });

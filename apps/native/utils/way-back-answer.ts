@@ -13,7 +13,8 @@
  *
  * Each keeper is asked. A record marked `linked` never counts by itself (it is written for a sign-in with no copy too), nor
  * does a copy waiting to be removed. A keeper that gives no answer in {@link WAY_BACK_CHECK_MS} is "not known": nothing found
- * is then `unknown`, never `nothing`, so nobody warns, and nobody says it is kept.
+ * is then `unknown`, never `nothing`, so nobody warns, and nobody says it is kept. A community that says the key has no account
+ * there (deleted, say) has answered: it keeps none.
  *
  * How much is asked:
  * - `sign-out`: everyone, now. A miss there costs an account.
@@ -74,7 +75,7 @@ export async function readSaidKept(identity: BeanPoolIdentity, account: boolean 
 
 /** The sign-ins whose copy one community keeps for this key, without any waiting to be removed there. */
 async function copiesAt(url: string, identity: BeanPoolIdentity): Promise<SsoProvider[] | null> {
-    const [status, pending] = await Promise.all([communityCopyStatus(identity, url), pendingCommunityRemovals(identity)]);
+    const [status, pending] = await Promise.all([communityCopyStatus(identity, url, { noAccountIsNone: true }), pendingCommunityRemovals(identity)]);
     return status && status.providers.filter((p) => !pending.some((r) => r.provider === p && sameUrl(r.url, url)));
 }
 

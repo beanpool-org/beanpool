@@ -194,6 +194,8 @@ beforeEach(() => {
 afterEach(() => { act(() => root.unmount()); host.remove(); setLanguage('en'); });
 
 const settle = async (n = 8) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
+/** Until something is drawn: Home's card asks its keepers first, which takes a busy machine more turns than {@link settle} gives. */
+const drawn = async () => { for (let i = 0; i < 500 && !host.textContent; i++) await act(async () => { await new Promise((r) => setTimeout(r, 10)); }); };
 async function renderIn(lang: UiLang, element: unknown) {
     await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: lang }, element as any) as any); });
     await settle();
@@ -721,6 +723,7 @@ describe('the small ones in the pseudo-locale', () => {
         oneWay.record = { url: 'https://mullum.example', joinedAt: Date.now() - 86_400_000, done: null };
         globalThis.fetch = nothingKept as typeof fetch;
         await renderIn('xx', createElement(OneWayBackCard, { place: 'landing', colors: lightColors }));
+        await drawn();
         expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.body));
         expect(byLabel(xx(ONE_WAY_BACK_LINES.body))).not.toBeNull();
         expect(host.textContent).toContain(xx(ONE_WAY_BACK_LINES.addSignIn));
@@ -732,6 +735,7 @@ describe('the small ones in the pseudo-locale', () => {
         oneWay.record = { url: 'https://riverside.example', joinedAt: Date.now() - 5 * 86_400_000, dismissedAt: Date.now() - 4 * 86_400_000, beansAt: Date.now() - 60_000 };
         globalThis.fetch = nothingKept as typeof fetch;
         await renderIn('xx', createElement(OneWayBackCard, { place: 'landing', colors: lightColors, toLose: { balance_c: 4000, holds: false } }));
+        await drawn();
         const fact = xx(WAY_BACK_WORDS.beans).replace('{amount}', xx('{n} Beans').replace('{n}', '40'));
         expect(host.textContent).toContain(fact);
         expect(byLabel(fact)).not.toBeNull();

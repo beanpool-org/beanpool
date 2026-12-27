@@ -25,6 +25,8 @@ vi.mock('@react-native-async-storage/async-storage', () => ({
 const says = vi.hoisted(() => ({
     said: false as boolean | null, here: [] as string[] | null, away: [] as string[] | null,
     vault: [] as string[] | null, vaultNoted: false, inUse: 'https://riverside.example' as string | null, asked: [] as string[],
+    /** A community's refusal of the copies' status (its real answer, read by the real utils/vault-move.ts); null: it answers. */
+    refuses: null as { status: number; code?: string } | null,
 }));
 vi.mock('../node-post', () => ({
     anchorUrl: async () => says.inUse,
@@ -34,7 +36,10 @@ vi.mock('../node-post', () => ({
         const me = { standing: 'member', joinedAt: '2026-11-01T00:00:00Z', wayBack: 'words', wordsKept: says.said };
         return new Response(JSON.stringify({ generatedAt: '', profile: 'local', features: {}, cards: {}, layout: null, me }), { status: 200 });
     },
-    signedPost: async () => { throw new Error('offline'); },
+    signedPost: async (url: string) => {
+        if (!says.refuses || url !== 'https://castle.example') throw new Error('offline');
+        return new Response(JSON.stringify({ error: 'No.', code: says.refuses.code }), { status: says.refuses.status });
+    },
 }));
 vi.mock('../vault', () => ({
     hasVault: () => true,
@@ -42,9 +47,10 @@ vi.mock('../vault', () => ({
     vaultSignInCopyKnown: async () => says.vaultNoted,
     vaultStatus: async () => { says.asked.push('vault'); if (!says.vault) throw new Error('no answer'); return { providers: says.vault }; },
 }));
-vi.mock('../vault-move', () => ({
-    communityCopyStatus: async (_who: unknown, url: string) => {
+vi.mock('../vault-move', async (real) => ({
+    communityCopyStatus: async (who: never, url: string, options?: never) => {
         says.asked.push(url);
+        if (says.refuses && url === 'https://castle.example') return (await real<typeof import('../vault-move')>()).communityCopyStatus(who, url, options);
         const kept = url === 'https://riverside.example' ? says.here : says.away;
         return kept && { providers: kept, generation: 1 };
     },
@@ -66,7 +72,7 @@ const home = (over: Partial<HeardAtHome> = {}): HeardAtHome => ({ url: HERE, sai
 beforeEach(() => {
     store.map.clear();
     resetWayBackAnswersForTests();
-    Object.assign(says, { said: false, here: [], away: [], vault: [], vaultNoted: false, inUse: HERE, asked: [] });
+    Object.assign(says, { said: false, here: [], away: [], vault: [], vaultNoted: false, inUse: HERE, asked: [], refuses: null });
 });
 
 describe('a glance (Home, the bell) says what Settings and the sheet say', () => {
@@ -154,6 +160,26 @@ describe('what a glance asks', () => {
         says.away = null;
         resetWayBackAnswersForTests();
         expect(await glance(home())).toBe('unknown');
+    });
+
+    // Review of #3537, round 3: an account deleted at the reminder's community was read as "no answer", so nobody warned again.
+    it.each([
+        ['the account there was deleted or removed', 403, 'account_closed', 'nothing'],
+        ['the account there moved to a new key', 403, 'key_invalidated', 'nothing'],
+        ['only a visitor there', 403, 'not_a_member', 'nothing'],
+        ['a refusal that says nothing of the account', 403, undefined, 'unknown'],
+        ['another refusal', 403, 'members_only', 'unknown'],
+        ["a request it couldn't check", 401, 'account_closed', 'unknown'],
+        ["copies it can't open now", 503, undefined, 'unknown'],
+        ['asked too often', 429, 'rate_limited', 'unknown'],
+    ] as const)('the reminder\'s community answers: %s (%i %s) is %s', async (_what, status, code, expected) => {
+        about(AWAY);
+        says.refuses = { status, code };
+        expect(await glance(home())).toBe(expected);
+        for (const how of ['settings', 'sign-out'] as const) expect((await readWayBack(ME, how)).kind, how).toBe(expected);
+        // A way back kept elsewhere is one all the same.
+        says.vault = ['google'];
+        expect((await readWayBack(ME, 'settings')).kind).toBe('kept');
     });
 
     it('a tick taken back is over the account\'s word, and is told before any keeper is asked (`soFar`)', async () => {

@@ -104,16 +104,29 @@ export interface CommunityCopyStatus {
 }
 
 /**
+ * A community's 403 that says this key has no account there: deleted or removed, replaced by a new key, or only a visitor
+ * (apps/server https-server.ts, the signature gate). It keeps no copy for the key: nothing there brings the account back.
+ */
+const NO_ACCOUNT_THERE: ReadonlySet<string> = new Set(['account_closed', 'key_invalidated', 'not_a_member']);
+
+/**
  * The community's own answer about this key's copies, or null when it gave none in time: no answer, a refusal (not a
  * member there, a server that can't open its copies), or one that isn't a status. Null is "couldn't ask", never "none".
+ *
+ * `noAccountIsNone`: a refusal that says the key has no account there ({@link NO_ACCOUNT_THERE}) is an answer, no copies,
+ * for the one asking only whether something is kept (utils/way-back-answer.ts). Every other refusal stays null.
  */
-export async function communityCopyStatus(identity: BeanPoolIdentity, url: string): Promise<CommunityCopyStatus | null> {
+export async function communityCopyStatus(identity: BeanPoolIdentity, url: string, options: { noAccountIsNone?: boolean } = {}): Promise<CommunityCopyStatus | null> {
     try {
         const controller = new AbortController();
         const res = await within(signedPost(url, '/api/recovery/shares/status', {}, identity, controller.signal), COMMUNITY_TIMEOUT_MS);
         if (!res) {
             controller.abort();
             return null;
+        }
+        if (options.noAccountIsNone && res.status === 403) {
+            const refusal = await within(res.json().catch(() => null), COMMUNITY_TIMEOUT_MS) as { code?: unknown } | null;
+            return typeof refusal?.code === 'string' && NO_ACCOUNT_THERE.has(refusal.code) ? { providers: [], generation: null } : null;
         }
         if (!res.ok) return null;
         const body = await within(res.json().catch(() => null), COMMUNITY_TIMEOUT_MS) as {

@@ -119,8 +119,8 @@ export function SignInRecoveryLine({ enrolled, hasWords, phoneLater = [], keepsN
                 </div>
             )}
             {names && (
-                // nature-700, as the small lines beside it: this sits on the page's own colour, where 600 is 4.27:1
-                // (e2e/dark-class-check.mjs).
+                // nature-700, as the small lines beside it: 4.5:1 or more on the page's own colour too, where 600 is 4.27:1
+                // (e2e/dark-class-check.mjs measures it there; Settings draws a white sheet behind it).
                 <div data-testid="signin-recovery-openers" className="mt-1.5 text-xs font-normal text-nature-700 dark:text-nature-400">
                     {hasWords ? twoSentences(t(LINE_WORDS.openers), t(LINE_WORDS.wordsOnly)) : t(LINE_WORDS.openers)}
                 </div>

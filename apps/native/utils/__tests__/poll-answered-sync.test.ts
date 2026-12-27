@@ -49,7 +49,8 @@ vi.mock('../nodes', () => ({
 }));
 vi.mock('../canonical-profile', () => ({ getCanonicalProfile: vi.fn(async () => null), saveCanonicalProfile: vi.fn(async () => {}) }));
 
-import { getDb, getPosts } from '../db';
+import { POLL_BALLOT_SEALED } from '@beanpool/core';
+import { getDb, getPost, getPosts, refreshPost } from '../db';
 import { performSync, resetSyncFingerprints } from '../../services/pillar-sync';
 
 function poll(id: string, extra: Record<string, unknown> = {}) {
@@ -71,17 +72,21 @@ const fetchMock = vi.fn(async (url: string) => {
     return answer(404, '');
 });
 
-async function sync() {
+/** What the screens were told (DeviceEventEmitter.emit), from whatever runs inside `withNative`. */
+const told: string[] = [];
+async function withNative<T>(run: () => Promise<T>): Promise<T> {
     const nodeLoad = (Module as any)._load;
     (Module as any)._load = function (request: string, ...rest: unknown[]) {
-        return request === 'react-native' ? { DeviceEventEmitter: { emit: () => {} } } : nodeLoad.call(this, request, ...rest);
+        return request === 'react-native' ? { DeviceEventEmitter: { emit: (name: string) => { told.push(name); } } } : nodeLoad.call(this, request, ...rest);
     };
     try {
-        await performSync();
+        return await run();
     } finally {
         (Module as any)._load = nodeLoad;
     }
 }
+
+const sync = () => withNative(() => performSync());
 
 const answerOf = async (id: string) => ((await getPosts()) as any[]).find(p => p.id === id)?.userVotedOptionId;
 
@@ -134,5 +139,49 @@ describe('an open vote answered somewhere else', () => {
         node.posts = [poll('post-changed', { userVotedOptionId: 'opt_other' })];
         await sync();
         expect(await answerOf('post-changed')).toBe('opt_other');
+    });
+});
+
+// An earlier build kept the listing and dropped the vote, and the incremental sync doesn't send the poll again. Opening its
+// page reads it again (refreshCachedPost): when the vote is all that changed, the open page still has to be told to reload.
+describe('reading a poll again, when the vote is all that changed', () => {
+    const storeVote = (id: string, option: string | null) => {
+        sql.exec('DELETE FROM poll_votes');
+        if (option) sql.prepare('INSERT INTO poll_votes (post_id, voter_pubkey, option_id) VALUES (?, ?, ?)').run(id, ME, option);
+    };
+
+    it('the page asked for it shows the vote the second time: the first read has none, then the screens are told', async () => {
+        node.posts = [poll('post-before', { userVotedOptionId: 'opt_a' })];
+        await sync();
+        storeVote('post-before', null);
+        told.length = 0;
+        await withNative(async () => {
+            expect((await getPost('post-before'))?.userVotedOptionId).toBeUndefined();
+            await vi.waitFor(() => expect(told).toContain('sync_data_updated'));
+            expect((await getPost('post-before'))?.userVotedOptionId).toBe('opt_a');
+            // That second read's own refresh, with nothing changed, says nothing more (or the page would read forever).
+            await new Promise(r => setTimeout(r, 50));
+        });
+        expect(told).toEqual(['sync_data_updated']);
+    });
+
+    // What this phone had kept, what the node says of the member now, whether the screens are told and what is kept after.
+    it.each([
+        ['nothing kept, an open vote given elsewhere', null, { userVotedOptionId: 'opt_a' }, true, 'opt_a'],
+        ['the same answer', 'opt_a', { userVotedOptionId: 'opt_a' }, false, 'opt_a'],
+        ['an answer changed elsewhere', 'opt_a', { userVotedOptionId: 'opt_other' }, true, 'opt_other'],
+        ['nothing kept, a sealed poll answered elsewhere', null, { pollAnswered: true }, true, POLL_BALLOT_SEALED],
+        ['a sealed answer this phone gave', 'opt_other', { pollAnswered: true }, false, 'opt_other'],
+        ['a sealed answer already kept as given elsewhere', POLL_BALLOT_SEALED, { pollAnswered: true }, false, POLL_BALLOT_SEALED],
+        ['no vote on either side', null, {}, false, undefined],
+        ['a kept answer the node says nothing of', 'opt_a', {}, false, 'opt_a'],
+    ])('%s', async (_name, kept, says, tells, after) => {
+        node.posts = [poll('post-row', says)];
+        await sync();
+        storeVote('post-row', kept);
+        told.length = 0;
+        expect(await withNative(() => refreshPost('post-row'))).toBe(tells);
+        expect(told).toEqual(tells ? ['sync_data_updated'] : []);
+        expect(await answerOf('post-row')).toBe(after);
     });
 });

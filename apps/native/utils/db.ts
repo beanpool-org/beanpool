@@ -1725,18 +1725,26 @@ async function refreshCachedPost(database: SQLite.SQLiteDatabase, anchorUrl: str
     const before = await database.getFirstAsync<any>(
         'SELECT status, active, accepted_by, pending_transaction_id, completed_at, updated_at, photos, photo_focus, lendable, tags, free_tags, pinned_until, pinned_at FROM posts WHERE id = ?', [id]
     );
+    // The member's own vote is shown too, and can be all that changed (an earlier build kept the poll and dropped it).
+    const me = p.type === 'poll' ? (await loadIdentity())?.publicKey : undefined;
+    const myVote = async () => (me
+        ? (await database.getFirstAsync<{ option_id: string }>('SELECT option_id FROM poll_votes WHERE post_id = ? AND voter_pubkey = ?', [id, me]))?.option_id ?? null
+        : null);
+    let voteChanged = false;
     await acquireSyncLock();
     try {
         // Checked under the lock: a switch closes the database under the same lock (closeDB, getDb), so none lands
         // between this check and the write.
         if (db !== database || currentDbName !== getDatabaseFilenameForNode(anchorUrl)) return false;
+        const voteBefore = await myVote();
         // The sync's own row writer: a second copy of it here had already drifted, and put a group
         // listing back to 'public' every time someone opened it.
         await writeSyncedPost(database, { ...p, id: p.id ?? id });
+        voteChanged = (await myVote()) !== voteBefore;
     } finally {
         releaseSyncLock();
     }
-    const changed = !before ||
+    const changed = !before || voteChanged ||
         before.status !== (p.status || 'active') ||
         (before.active ? 1 : 0) !== (p.active !== undefined ? (p.active ? 1 : 0) : 1) ||
         (before.accepted_by || null) !== (p.accepted_by || p.acceptedBy || null) ||

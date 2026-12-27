@@ -10,10 +10,12 @@ import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../utils/switch-label';
  * underlined, the other reads in the quieter colour. Drawn by app/(tabs)/chats.tsx above Messages · Groups · People, and
  * above the Forum's pane (components/forum/ForumPane.tsx).
  *
- * **No height added.** The title it replaces is PAGE_TITLE_TOP + its 36 dp line + PAGE_TITLE_BOTTOM: 48 dp, 58.8 dp with
- * text at 1.3x (the line scales, capped there). This row is one 44 dp touch row plus FRAME_SWITCH_BOTTOM: 48 dp at any text
- * size, its words capped at 1.3x too and shrinking to fit their half rather than growing the row
- * (utils/__tests__/chat-frame-render.test.ts holds both at 320 x 569 x 1.3).
+ * **No height added** with today's words. The title it replaces is PAGE_TITLE_TOP + its 36 dp line + PAGE_TITLE_BOTTOM:
+ * 48 dp, 58.8 dp with text at 1.3x (the line scales, capped there). This row is one 44 dp touch row plus
+ * FRAME_SWITCH_BOTTOM: 48 dp at any text size while each name is on one line, its words capped at 1.3x too
+ * (utils/__tests__/chat-frame-render.test.ts holds both at 320 x 569 x 1.3). A name too long for its half that has a
+ * space wraps to two lines, and the row grows, before it shrinks by 15 % at most (utils/switch-label.ts); no language's
+ * name needs that today.
  */
 export const FRAME_SWITCH_ROW = 44;
 export const FRAME_SWITCH_BOTTOM = 4;

@@ -118,21 +118,76 @@ describe('the bottom bar\'s names (DESIGN-looks-colour-roles §5.2)', () => {
         expect(contrastRatio('#fefefe', `#${under}${under}${under}`)).toBeGreaterThanOrEqual(4.5);
     });
 
-    it('a name too long for its share even at the smallest widens its own tab, and is never drawn smaller than that', async () => {
+    /** Seven tabs, laid out by hand: each name's own width at full size, and the share of the row its tab starts with. */
+    const LAYOUT: Record<string, { words: number; share: number; fit: 'untouched' | 'shrunk' | 'widened' }> = {
+        Home: { words: 20.4, share: 40, fit: 'untouched' },
+        Market: { words: 40, share: 40, fit: 'untouched' },
+        Map: { words: 33.11, share: 32.59, fit: 'shrunk' },
+        Commons: { words: 46.23, share: 46, fit: 'shrunk' },
+        Chat: { words: 40.05, share: 40, fit: 'shrunk' },
+        People: { words: 60, share: 40, fit: 'widened' },
+        // Fits at the floor by 0.05px only: too close, so its tab gives it the spare.
+        Ledger: { words: 47, share: 40, fit: 'widened' },
+    };
+
+    /**
+     * jsdom lays nothing out: a name is as wide as `layout` says times its scale (and times `bold` while its tab is lit), a
+     * tab as wide as its share or what it was widened to, and its chip holds that inside its borders.
+     */
+    function layOut(layout: Record<string, { words: number; share: number }>, bold = 1) {
         vi.stubGlobal('ResizeObserver', class { observe() {} disconnect() {} });
-        // Each name's share is 40px, or what its tab was widened to; "Commons" needs 60px, the others 40.
-        const share = (el: Element) => parseFloat(el.closest('button')!.style.minWidth) || 40;
-        spies.push(vi.spyOn(HTMLElement.prototype, 'clientWidth', 'get').mockImplementation(function (this: HTMLElement) {
-            return this.closest('button') ? share(this) : 0;
+        const words = (label: HTMLElement) => layout[label.textContent!].words
+            * Number(label.style.getPropertyValue('--nav-label-scale') || 1) * (label.classList.contains('font-extrabold') ? bold : 1);
+        const tab = (button: HTMLElement) => Math.max(parseFloat(button.style.minWidth) || 0, layout[button.querySelector('[data-nav-label]')!.textContent!].share);
+        const borders = (el: Element) => (parseFloat(getComputedStyle(el).borderLeftWidth) || 0) + (parseFloat(getComputedStyle(el).borderRightWidth) || 0);
+        Object.defineProperty(Range.prototype, 'getBoundingClientRect', {
+            configurable: true,
+            value(this: Range) { return { width: words(this.commonAncestorContainer as HTMLElement) } as DOMRect; },
+        });
+        spies.push({ mockRestore: () => { delete (Range.prototype as Partial<Range>).getBoundingClientRect; } });
+        spies.push(vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+            const button = this.closest<HTMLElement>('[data-testid="mobile-bottom-nav"] button');
+            const width = !button ? 0 : this === button ? tab(button) : tab(button) + borders(this);
+            return { width, left: 0, right: width, top: 0, bottom: 0, height: 0 } as DOMRect;
         }));
-        spies.push(vi.spyOn(HTMLElement.prototype, 'scrollWidth', 'get').mockImplementation(function (this: HTMLElement) {
-            return this.textContent === 'Commons' ? 60 : 40;
-        }));
+        return (nav: HTMLElement, name: string) => {
+            const label = within(nav).getByText(name);
+            const button = label.closest('button')!;
+            return {
+                scale: label.style.getPropertyValue('--nav-label-scale'),
+                minWidth: button.style.minWidth,
+                need: words(label),
+                room: tab(button),
+            };
+        };
+    }
+
+    it('are fitted by fractions of a px: a name a hair too wide is drawn under its room, one that fits is left alone', async () => {
+        const read = layOut(LAYOUT);
         const nav = await openApp();
-        const label = within(nav).getByText('Commons');
-        expect(label.closest('button')!.style.minWidth).toBe('51px');
-        expect(label.style.getPropertyValue('--nav-label-scale')).toBe('0.85');
-        expect(within(nav).getByText('Market').closest('button')!.style.minWidth).toBe('0px');
-        expect(within(nav).getByText('Market').style.getPropertyValue('--nav-label-scale')).toBe('');
+        for (const [name, { fit }] of Object.entries(LAYOUT)) {
+            const { scale, minWidth, need, room } = read(nav, name);
+            expect(need, `${name} is not cut`).toBeLessThanOrEqual(room);
+            if (fit === 'untouched') {
+                expect({ scale, minWidth }, name).toEqual({ scale: '', minWidth: '0px' });
+                continue;
+            }
+            expect(Number(scale), `${name} is never under the floor`).toBeGreaterThanOrEqual(NAV_LABEL_MIN_SCALE);
+            expect(room - need, `${name} is left some room`).toBeGreaterThanOrEqual(0.4);
+            expect(parseFloat(minWidth) > 0, `${name}'s tab is widened`).toBe(fit === 'widened');
+        }
+    });
+
+    it('are fitted again when another tab is lit, whose name is then bolder and wider', async () => {
+        // Each name fits its tab by 0.5px until it is bold. Nothing tells the fit but the tab being lit.
+        const even = Object.fromEntries(Object.keys(LAYOUT).map((name) => [name, { words: 39.5, share: 40 }]));
+        const read = layOut(even, 1.05);
+        const nav = await openApp();
+        expect(read(nav, 'Market').scale).toBe('');
+        await act(async () => { fireEvent.click(within(nav).getByText('Market').closest('button')!); });
+        const lit = read(nav, 'Market');
+        expect(lit.scale).not.toBe('');
+        expect(lit.need).toBeLessThanOrEqual(lit.room);
+        expect(read(nav, 'Home').scale).toBe('');
     });
 });

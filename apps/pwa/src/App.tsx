@@ -112,13 +112,37 @@ export const NAV_LABEL_FONT_SIZE = 'clamp(11px, 3.4vw, 13px)';
 export const NAV_LABEL_MIN_SCALE = 0.85;
 
 /**
+ * The room, in px, a name drawn smaller is left beside it. Letters don't shrink exactly with their size and the browser
+ * lays boxes out in steps of 1/64 px: a name scaled to the exact room can still be a fraction over, and is then drawn
+ * with "…".
+ */
+const NAV_LABEL_SPARE = 0.5;
+
+/**
+ * A tab name's own width and the room inside its chip, both as fractions of a px. `scrollWidth` and `clientWidth` are
+ * whole numbers: a name a third of a pixel wider than its box reads as fitting by them, and is cut.
+ */
+function navLabelWidths(label: HTMLElement): { need: number; room: number } {
+    const words = document.createRange();
+    words.selectNodeContents(label);
+    const chip = label.parentElement!;
+    const { borderLeftWidth, borderRightWidth } = getComputedStyle(chip);
+    return {
+        // jsdom lays nothing out and has no Range rect: nothing there needs fitting.
+        need: words.getBoundingClientRect?.().width ?? 0,
+        room: chip.getBoundingClientRect().width - (parseFloat(borderLeftWidth) || 0) - (parseFloat(borderRightWidth) || 0),
+    };
+}
+
+/**
  * A tab's name that doesn't fit its share of the row is drawn smaller until it does, down to NAV_LABEL_MIN_SCALE, as
  * the phone's tab strip shrinks a word to fit (adjustsFontSizeToFit); a name that fits is never touched, so English
  * reads as it always did. A name too long even then widens its own tab to hold it at that size, out of the others' room
- * (pt "Comuns" and ml "ആളുകൾ" at 320px), so no word is cut. Fitted again whenever the row or a name changes size, and on
- * a language change. Returns the ref for the row (a callback: it mounts after loading).
+ * (pt "Comuns" and ml "ആളുകൾ" at 320px), so no word is cut. Fitted again whenever the row or a name changes size, when a
+ * font arrives, and when `drawn` changes: the language, the tabs on the row, or the tab that is lit (its name is bolder,
+ * so wider). Returns the ref for the row (a callback: it mounts after loading).
  */
-function useFitNavLabels(lang: string): (nav: HTMLElement | null) => void {
+function useFitNavLabels(drawn: string): (nav: HTMLElement | null) => void {
     const [nav, setNav] = useState<HTMLElement | null>(null);
     useLayoutEffect(() => {
         if (!nav || typeof ResizeObserver === 'undefined') return;
@@ -129,43 +153,54 @@ function useFitNavLabels(lang: string): (nav: HTMLElement | null) => void {
                 const button = label.closest('button');
                 if (button) button.style.minWidth = '0px';
             }
-            // First the widest words take the room they need at the smallest size (the button adds its own edge). That
-            // comes out of the others' room, which can put another word over, so look again (a tab is widened once)…
+            // First the widest words take the room they need at the smallest size, measured at that size (the button
+            // adds its own edge). That comes out of the others' room, which can put another word over, so look again
+            // (a tab is widened once)…
             for (let pass = 0; pass < labels.length; pass++) {
                 const wider = labels.flatMap((label) => {
                     const button = label.closest('button');
-                    const need = label.scrollWidth;
-                    const room = label.clientWidth;
-                    if (!button || button.style.minWidth !== '0px' || room <= 0 || need * NAV_LABEL_MIN_SCALE <= room) return [];
-                    return [{ button, width: Math.ceil(need * NAV_LABEL_MIN_SCALE) + button.clientWidth - room }];
+                    if (!button || button.style.minWidth !== '0px') return [];
+                    label.style.setProperty('--nav-label-scale', String(NAV_LABEL_MIN_SCALE));
+                    const { need, room } = navLabelWidths(label);
+                    label.style.removeProperty('--nav-label-scale');
+                    if (room <= 0 || need <= room - NAV_LABEL_SPARE) return [];
+                    return [{ button, width: Math.ceil(need + NAV_LABEL_SPARE + button.getBoundingClientRect().width - room) }];
                 });
                 if (wider.length === 0) break;
                 for (const { button, width } of wider) button.style.minWidth = `${width}px`;
             }
-            // …then each name is drawn to fit the share it ended with.
+            // …then each name is drawn to fit the share it ended with: a little under it, and a step smaller again
+            // while it is still over.
             for (const label of labels) {
-                const need = label.scrollWidth;
-                const room = label.clientWidth;
-                if (room > 0 && need > room + 0.5) label.style.setProperty('--nav-label-scale', String(Math.max(NAV_LABEL_MIN_SCALE, room / need)));
+                const { need, room } = navLabelWidths(label);
+                if (!(room > 0) || need <= room) continue;
+                for (let scale = (room - NAV_LABEL_SPARE) / need; ; scale -= 0.01) {
+                    label.style.setProperty('--nav-label-scale', String(Math.max(NAV_LABEL_MIN_SCALE, scale)));
+                    const now = navLabelWidths(label);
+                    if (scale <= NAV_LABEL_MIN_SCALE || now.need <= now.room) break;
+                }
             }
         };
         fit();
         // A frame later, not inside the observer: a label's own change of size would loop it.
         let frame = 0;
-        const observer = new ResizeObserver(() => {
+        const again = () => {
             cancelAnimationFrame(frame);
             frame = requestAnimationFrame(fit);
-        });
+        };
+        const observer = new ResizeObserver(again);
         observer.observe(nav);
         for (const label of nav.querySelectorAll('[data-nav-label]')) observer.observe(label);
         let live = true;
         document.fonts?.ready.then(() => live && fit());
+        document.fonts?.addEventListener?.('loadingdone', again);
         return () => {
             live = false;
             observer.disconnect();
+            document.fonts?.removeEventListener?.('loadingdone', again);
             cancelAnimationFrame(frame);
         };
-    }, [nav, lang]);
+    }, [nav, drawn]);
     return setNav;
 }
 
@@ -187,7 +222,6 @@ interface NodeHealthState {
 export function App() {
     // Every screen reads the new words the moment the language changes (lib/language.ts): App re-renders, and so does all of it.
     const [lang] = useLanguage();
-    const fitNavLabels = useFitNavLabels(lang);
     const [identity, setIdentity] = useState<BeanPoolIdentity | null>(null);
     const [loading, setLoading] = useState(true);
     /*
@@ -1280,6 +1314,8 @@ export function App() {
     // open from a link, and keep their header title (activeTabEntry). Before the node's info arrives, every tab is drawn.
     const hiddenTabs: readonly string[] = hiddenTabsFor(nodeInfo?.features);
     const STRIP_TABS = TABS.filter(tb => !hiddenTabs.includes(tb.id));
+    // The bottom bar's names are fitted again when the words change, the tabs on the row do, or another tab is lit.
+    const fitNavLabels = useFitNavLabels([lang, activeTab, showSettings, ...STRIP_TABS.map(tb => tb.id)].join(' '));
     // The side menu has its own Pulse, right after the Market (Marty's pick 2 of 14 Nov 2026, DESIGN-pulse-home-fable.md
     // question 2). The bottom bar has no Pulse: there the Pulse's door is the Market's, and the Market stays lit on it.
     const SIDE_TABS: { id: Tab; label: WordKey; emoji: string }[] = STRIP_TABS.flatMap(tb => (tb.id === 'marketplace'

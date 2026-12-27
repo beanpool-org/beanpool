@@ -1310,7 +1310,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
             await act(async () => { clickKind(panel, 'Event'); });
             return panel;
         };
-        const fillAndCreate = async (panel: HTMLElement) => {
+        const fillAndCreate = async (panel: HTMLElement, button = 'Create Event') => {
             fireEvent.change(within(panel).getByLabelText("What's happening"), { target: { value: 'Working bee' } });
             fireEvent.change(within(panel).getByLabelText('Starts'), { target: { value: '2030-09-28T09:00' } });
             fireEvent.change(within(panel).getByLabelText('Place name'), { target: { value: 'The hall' } });
@@ -1320,7 +1320,7 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
             const clickHandlers = map.on.mock.calls.filter((c: any[]) => c[0] === 'click').map((c: any[]) => c[1]);
             await act(async () => { clickHandlers.forEach((h: any) => h({ latlng: { lat: -28.55, lng: 153.5 } })); });
             await confirmPin();
-            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: 'Create Event' })); });
+            await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: button })); });
         };
 
         it("an enterprise host goes to the enterprise's own route, with the enterprise never in the body", async () => {
@@ -1356,23 +1356,23 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
 
         // #1054's leftover: an enterprise event aimed at a group was refused by the node, with a message
         // about signatures. The pair can no longer be chosen at all.
-        it('an enterprise host clears a group audience, and the Group button says why', async () => {
+        it('an enterprise host clears a group audience, and the row says why its groups are off', async () => {
             vi.spyOn(api, 'getGroups').mockResolvedValue([
                 { id: 'grp-1', name: 'Garden Crew', viewerRole: 'convenor', viewerStatus: 'active' },
             ] as any);
             const entCreate = vi.spyOn(api, 'treasuryPostEvent').mockResolvedValue({ success: true, post: { id: 'ev-ent' } } as any);
             const panel = await openAsKeeper();
-            await waitFor(() => expect(within(panel).getByRole('option', { name: 'Garden Crew' })).toBeInTheDocument());
+            const row = await waitFor(() => within(panel).getByLabelText('Who sees it') as HTMLSelectElement);
 
             // Aim it at the group first, then hand it to the enterprise.
-            fireEvent.click(within(panel).getByRole('button', { name: /Group \(/ }));
-            expect(within(panel).getByRole('button', { name: /Group \(/ })).toHaveAttribute('aria-pressed', 'true');
+            fireEvent.change(row, { target: { value: 'group:grp-1' } });
+            expect(row).toHaveDisplayValue('Garden Crew');
 
             await waitFor(() => expect(within(panel).getByRole('option', { name: 'Bindarrabi Hall' })).toBeInTheDocument());
             fireEvent.change(within(panel).getByLabelText('Post as'), { target: { value: `ent:${ENT}` } });
 
-            expect(within(panel).getByRole('button', { name: /Everyone \(Public\)/ })).toHaveAttribute('aria-pressed', 'true');
-            expect(within(panel).getByRole('button', { name: /Group \(/ })).toBeDisabled();
+            expect(row).toHaveDisplayValue('Everyone');
+            expect(within(row).getByRole('option', { name: 'Garden Crew' })).toBeDisabled();
             expect(within(panel).getByTestId('event-enterprise-audience-note').textContent)
                 .toBe('Bindarrabi Hall hosts for the whole community, so this event is not group-only.');
 
@@ -1390,9 +1390,10 @@ describe('MapPage: events (docs/events-on-the-map.md §3, slice 2)', () => {
             const entCreate = vi.spyOn(api, 'treasuryPostEvent').mockResolvedValue({ success: true, post: { id: 'ev-ent' } } as any);
             const create = vi.spyOn(api, 'createMarketplacePost').mockResolvedValue({ success: true, post: { id: 'ev-new' } } as any);
             const panel = await openAsKeeper();
-            await waitFor(() => expect(within(panel).getByRole('option', { name: 'Garden Crew' })).toBeInTheDocument());
+            await waitFor(() => expect(within(within(panel).getByLabelText('Post as')).getByRole('option', { name: 'Garden Crew' })).toBeInTheDocument());
             fireEvent.change(within(panel).getByLabelText('Post as'), { target: { value: 'group:grp-1' } });
-            await fillAndCreate(panel);
+            expect(within(panel).getByLabelText('Who sees it')).toHaveDisplayValue('Garden Crew');
+            await fillAndCreate(panel, 'Post to Garden Crew');
 
             await waitFor(() => expect(create).toHaveBeenCalledTimes(1));
             expect(entCreate).not.toHaveBeenCalled();
@@ -2500,8 +2501,8 @@ describe("the poll form's note for a placeless listing (S4)", () => {
 
 // A member starts one community poll a week (apps/server engine/poll-week.ts; @beanpool/core poll-week): the composer asks the node
 // when the Poll choice is open, and a member who can't start one yet reads the day in place of the fields and the Create button
-// while the audience is Everyone. A poll for one of their groups is not held to the week: the notice says so, and picking Group
-// gives the form back.
+// while the audience is Everyone. A poll for one of their groups is not held to the week: the notice says so, and picking the
+// group in Who sees it gives the form back.
 describe("the poll form when the node says the next poll can't start yet", () => {
     beforeEach(() => {
         vi.restoreAllMocks();
@@ -2522,7 +2523,7 @@ describe("the poll form when the node says the next poll can't start yet", () =>
 
     const DAY = 86_400_000;
     const SENTENCE = 'You can start one community poll a week. Your next one can start on';
-    const GROUP_NOTE = 'You can still start a poll for one of your groups. Choose Group above.';
+    const GROUP_NOTE = 'You can still start a poll for one of your groups. Pick the group above.';
     const withGroups = () => vi.spyOn(api, 'getGroups').mockResolvedValue([
         { id: 'grp-1', name: 'Garden Crew', viewerRole: 'member', viewerStatus: 'active' },
     ] as any);
@@ -2604,12 +2605,12 @@ describe("the poll form when the node says the next poll can't start yet", () =>
         withGroups();
         const at = Date.now() + 5 * DAY;
         const { panel } = await openPoll(at);
-        await waitFor(() => expect(within(panel).getByRole('button', { name: /Group \(1\)/ })).toBeTruthy());
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Group \(1\)/ })); });
+        const row = await waitFor(() => within(panel).getByLabelText('Who sees it'));
+        await act(async () => { fireEvent.change(row, { target: { value: 'group:grp-1' } }); });
         expect(within(panel).queryByTestId('poll-week-notice')).toBeNull();
         expect(within(panel).getByPlaceholderText('What should our community decide?')).toBeTruthy();
-        expect(within(panel).getByRole('button', { name: '🗳️ Create Poll' })).toBeTruthy();
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Everyone/ })); });
+        expect(within(panel).getByRole('button', { name: 'Post to Garden Crew' })).toBe(within(panel).getByTestId('new-post-submit'));
+        await act(async () => { fireEvent.change(row, { target: { value: 'everyone' } }); });
         expect(within(panel).getByTestId('poll-week-notice').textContent).toContain(`${SENTENCE} ${formatDate(new Date(at), 'weekday-day-month')}.`);
         expect(within(panel).queryByRole('button', { name: '🗳️ Create Poll' })).toBeNull();
     });
@@ -4145,8 +4146,8 @@ describe('sending a Need where Beans are off (review #1936 N3)', () => {
                 forumLinks.link = null;
             });
 
-            // A group's post is never the kept post: typing (and posting) in a group's form leaves the kept Need as it was, as the
-            // phone's group posts (their own screen, app/group-post.tsx) never touch its draft.
+            // Over a kept post, a group's post is never the kept one: typing (and posting) in a group's form leaves the kept Need as
+            // it was.
             it("a group's post typed over a kept Need leaves the Need kept", async () => {
                 vi.spyOn(api, 'getCommunityInfo').mockResolvedValue(info(false) as any);
                 vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 0, isBlockedFromTrading: false } as any);
@@ -4884,10 +4885,11 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         await act(async () => { view = render(<MapPage identity={mockIdentity} openNewPost />); });
         let panel = await view!.findByTestId('map-new-post-panel');
         await needFromChooser(panel);
-        await waitFor(() => expect(within(panel).getByRole('button', { name: /Group \(/ })).toBeInTheDocument());
         await act(async () => { clickKind(panel, '🟢 Offer'); });
-        await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Group \(/ })); });
-        expect(within(panel).getByRole('button', { name: /Group \(/ })).toHaveAttribute('aria-pressed', 'true');
+        const row = () => within(panel).getByLabelText('Who sees it');
+        await waitFor(() => expect(row()).toBeInTheDocument());
+        await act(async () => { fireEvent.change(row(), { target: { value: 'group:grp-1' } }); });
+        expect(row()).toHaveDisplayValue('Garden Crew');
         pickCategory(panel, 'housing');
         fireEvent.change(within(panel).getByDisplayValue('Total'), { target: { value: 'weekly' } });
         await act(async () => { fireEvent.click(within(panel).getByRole('button', { name: /Drop a pin/ })); });
@@ -4903,9 +4905,8 @@ describe("a tool's draft in the composer (openDraft, DESIGN-tool-template-fable.
         panel = await view!.findByTestId('map-new-post-panel');
         await needFromChooser(panel);
         expect(within(panel).getByRole('button', { name: '🟠 Need' })).toHaveAttribute('aria-pressed', 'true');
-        expect(within(panel).getByRole('button', { name: /Everyone \(Public\)/ })).toHaveAttribute('aria-pressed', 'true');
-        expect(within(panel).getByRole('button', { name: /Group \(/ })).toHaveAttribute('aria-pressed', 'false');
-        expect(within(panel).queryByRole('option', { name: 'Garden Crew' })).toBeNull();
+        expect(row()).toHaveDisplayValue('Everyone');
+        expect(within(row()).getByRole<HTMLOptionElement>('option', { name: 'Garden Crew' }).selected).toBe(false);
         // A draft that names no category starts with none, as the phone's does (draft.category ?? ''): it was General (P6).
         expect(within(panel).getByTestId('new-post-category')).toHaveAttribute('data-value', '');
         expect(within(panel).getByTestId('new-post-category')).toHaveAttribute('data-value', '');
@@ -5762,6 +5763,7 @@ describe('MapPage: New Post is a chooser, then a full-screen form (SM4)', () => 
     });
 
     it("lays an Offer out in the phone's order, with Back to the chooser", async () => {
+        vi.spyOn(api, 'getGroups').mockResolvedValue([{ id: 'grp-1', name: 'Garden Crew', viewerRole: 'member', viewerStatus: 'active' }] as any);
         const { panel } = await byPlus();
         await press(within(panel).getByRole('button', { name: '🟢 Offer' }));
         expect([...panel.querySelectorAll('[data-field]')].map(el => el.getAttribute('data-field')))

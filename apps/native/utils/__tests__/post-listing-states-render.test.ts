@@ -1152,7 +1152,8 @@ describe('what is held, and how much: never said where nothing is, never a figur
                 params.now = { id: 'p-1' };
                 await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(PostDetailScreen)) as any); });
                 await settle();
-                expect(host.textContent).toContain('⏳ Pending Release by Kofi');
+                // A free deal holds nothing, so nothing is released: it is marked done (walk of 27 Dec, also seen 4).
+                expect(host.textContent).toContain(price_c ? '⏳ Pending Release by Kofi' : 'Waiting on Kofi to mark it done');
                 const ask = 'Do what you agreed, then ask Kofi to release the Beans.';
                 const says = !price_c ? FREE
                     : read === 'loaded' && !whole ? `${ask} After the 1.5% market fee you get 118.20 Beans.`

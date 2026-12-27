@@ -41,6 +41,8 @@ import { notifyAskCardStyles } from '../../components/home/NotifyAskCard';
 import { notifyOnceWords } from '@beanpool/core';
 
 /** Every card's name as a member can see it: core's registry, and the worldwide community's words for the Market. */
+import { tabLabelSize } from '../tab-label';
+
 const CARD_NAMES = HOME_CARD_TYPES.flatMap(t => (t.globalName ? [t.name, t.globalName] : [t.name]));
 
 const SCREEN = 320;
@@ -582,13 +584,15 @@ describe('the tab strip: Home · Market · Map · Chat · Commons · Ledger', ()
         expect(layout).toMatch(/setDealsCount\(active\)/);
     });
 
-    it('"Home" is no wider than "Commons", the label measured to fit at 320dp under the strip\'s 1.1x cap', () => {
-        expect(layout).toMatch(/const LABEL_MAX_SCALE = 1\.1;/);
+    it('"Home" is no wider than "Commons", the label measured to fit at 320dp at the strip\'s 11', () => {
+        // Sized by the screen, not the text setting (utils/tab-label.ts): 11 dp at 320.
+        expect(layout).toMatch(/allowFontScaling=\{false\}/);
+        expect(tabLabelSize(320, 6)).toBe(11);
         const labels = onStrip.map(x => labelOf(x.body));
         expect(labels).toEqual(['Home', 'Market', 'Map', 'Chat', 'Commons', 'Ledger']);
         // The visitors' Forum tab draws the forum's own word (core FORUM_HOME_WORDS.name, "Forum").
         expect(screens.find(x => x.name === 'visitor-forum')!.body).toMatch(/<TabItem label=\{t\(FORUM_HOME_WORDS\.name\)\}/);
-        for (const l of [...labels, 'Forum']) expect(textWidth(l!, 10, { scale: 1.1 })).toBeLessThanOrEqual(textWidth('Commons', 10, { scale: 1.1 }));
+        for (const l of [...labels, 'Forum']) expect(textWidth(l!, 11, { scale: 1 })).toBeLessThanOrEqual(textWidth('Commons', 11, { scale: 1 }));
     });
 });
 

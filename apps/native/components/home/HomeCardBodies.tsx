@@ -18,7 +18,7 @@ import {
     type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeNeedItem, type HomeSearchCard, type StepLine,
 } from '../../utils/home-cards';
 import { LEARN_HOME_WORDS, learnFigureCount } from '@beanpool/core';
-import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, decisionShownTitle, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, t, tipText, tipsNextLabel, tn, communityShapeRow, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
+import { ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, decisionShownTitle, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, signedBeans, t, tipText, tipsNextLabel, tn, communityShapeRow, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
 import { useNotifyLine } from '../NotifyLine';
 import { TIER_WORDS } from '../../utils/trust-tier';
 import { getBundledGuide } from '../../utils/guide';
@@ -249,8 +249,8 @@ export function EnterpriseBody({ card, colors }: { card: NonNullable<HomeCards['
 
         let latestLine: string | null = null;
         if (card.latest && isHundredths(card.latest.amount_c)) {
-            const sign = card.latest.amount_c > 0 ? '+' : '';
-            const amountStr = `${sign}${beansAmount(card.latest.amount_c)}`;
+            // core's signedBeans puts a gain's "+" on the number wherever the language puts it (Korean "콩 +12개").
+            const amountStr = signedBeans(card.latest.amount_c);
             const when = timeAgoInWords(card.latest.at);
             const who = card.latest.who
                 ?? (card.latest.kind === 'commons' ? t('the Commons')

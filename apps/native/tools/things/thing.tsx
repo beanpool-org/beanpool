@@ -102,7 +102,7 @@ export function ThingScreen({ host, params }: ThingsScreenProps) {
     if (!thing) {
         return (
             <ToolScreen testID="thing-screen">
-                <ToolEmpty icon="🧰" text={t('This thing is no longer in your Tool shed.')} testID="thing-missing" />
+                <ToolEmpty icon="🛠️" text={t('This thing is no longer in your Tool shed.')} testID="thing-missing" />
             </ToolScreen>
         );
     }

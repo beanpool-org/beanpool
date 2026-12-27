@@ -2,7 +2,7 @@ import React from 'react';
 import { View, Text, Pressable, StyleSheet } from 'react-native';
 import { t, type ChatSide, type ChatSideEntry } from '@beanpool/core';
 import { useStyles } from '../app/ThemeContext';
-import { unbreakable } from '../utils/unbreakable';
+import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../utils/switch-label';
 
 /**
  * The Chat tab's top where this community's forum is on (slice T0; DESIGN-forums-messaging-joint-fable.md §2.1): Chats ·
@@ -10,10 +10,12 @@ import { unbreakable } from '../utils/unbreakable';
  * underlined, the other reads in the quieter colour. Drawn by app/(tabs)/chats.tsx above Messages · Groups · People, and
  * above the Forum's pane (components/forum/ForumPane.tsx).
  *
- * **No height added.** The title it replaces is PAGE_TITLE_TOP + its 36 dp line + PAGE_TITLE_BOTTOM: 48 dp, 58.8 dp with
- * text at 1.3x (the line scales, capped there). This row is one 44 dp touch row plus FRAME_SWITCH_BOTTOM: 48 dp at any text
- * size, its words capped at 1.3x too and shrinking to fit their half rather than growing the row
- * (utils/__tests__/chat-frame-render.test.ts holds both at 320 x 569 x 1.3).
+ * **No height added** with today's words. The title it replaces is PAGE_TITLE_TOP + its 36 dp line + PAGE_TITLE_BOTTOM:
+ * 48 dp, 58.8 dp with text at 1.3x (the line scales, capped there). This row is one 44 dp touch row plus
+ * FRAME_SWITCH_BOTTOM: 48 dp at any text size while each name is on one line, its words capped at 1.3x too
+ * (utils/__tests__/chat-frame-render.test.ts holds both at 320 x 569 x 1.3). A name too long for its half that has a
+ * space wraps to two lines, and the row grows, before it shrinks by 15 % at most (utils/switch-label.ts); no language's
+ * name needs that today.
  */
 export const FRAME_SWITCH_ROW = 44;
 export const FRAME_SWITCH_BOTTOM = 4;
@@ -60,16 +62,15 @@ export function ChatFrameSwitch({ sides, side, onChange, testID }: {
                         accessibilityState={{ selected: active }}
                         accessibilityLabel={t(entry.label)}
                     >
-                        {/* Half the row each: a longer name in another language shrinks to fit rather than being cut. Drawn with
-                            no-break spaces (utils/unbreakable.ts), so Vietnamese's "Diễn đàn" is never broken at its space and cut. */}
+                        {/* Half the row each: a longer name wraps to two lines, then shrinks 15 % at most (utils/switch-label.ts). */}
                         <Text
-                            style={[styles.label, active && styles.labelActive]}
-                            numberOfLines={1}
+                            style={[styles.label, active && styles.labelActive, { textAlign: 'center' }]}
+                            numberOfLines={switchLines(t(entry.label))}
                             adjustsFontSizeToFit
-                            minimumFontScale={0.7}
+                            minimumFontScale={SWITCH_LABEL_MIN_SCALE}
                             maxFontSizeMultiplier={1.3}
                         >
-                            {unbreakable(t(entry.label))}
+                            {t(entry.label)}
                         </Text>
                         {active && <View style={styles.underline} pointerEvents="none" />}
                     </Pressable>

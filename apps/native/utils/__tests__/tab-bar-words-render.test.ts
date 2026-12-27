@@ -5,9 +5,9 @@
  * and expo-router's Tabs drawing each screen's options as a button (its label, title and screen-reader label).
  *
  * In the pseudo-locale (`xx`: every sentence accented, padded ~35 % and bracketed) any label without the brackets
- * bypassed t(). At 320 dp with text at 1.3× (the label capped at 1.1×) six tabs share the strip; a longer word shrinks
- * to fit its tab (adjustsFontSizeToFit, down to 0.6) on its one line rather than being cut off, but a translated tab
- * word must fit at 0.8 (8.8 dp, still readable): the short `tab` word, never a full one that needs more shrink. Widths
+ * bypassed t(). A label is sized by the screen, never by the text setting (utils/tab-label.ts): 11 dp where six tabs
+ * share 320 dp. A longer word shrinks to fit its tab (adjustsFontSizeToFit) on its one line rather than being cut off, by
+ * 15 % at most (9.35 dp): a catalog gives the short `tab` word, never a full one that needs more shrink. Widths
  * are a model of the styles' own numbers, as language-switch-render.test.ts measures the welcome screen's buttons, except
  * in hi, bn, ta and ml, which the model counts far too narrow: there each tab word's width is measured as Android draws it
  * (tab-word-widths.json, from scripts/words/measure-tab-words.mjs).
@@ -24,9 +24,11 @@ import * as path from 'node:path';
 // The layout's JSX compiles to React.createElement here, and it imports only hooks from react.
 (globalThis as any).React = ReactAll;
 
+/** The screen's width as useWindowDimensions gives it. */
+const device = vi.hoisted(() => ({ width: 320 }));
 vi.mock('react-native', () => {
     const el = (tag: string) => (props: Record<string, any>) => {
-        const { children, testID, numberOfLines, adjustsFontSizeToFit, minimumFontScale, maxFontSizeMultiplier, style } = props;
+        const { children, testID, numberOfLines, adjustsFontSizeToFit, minimumFontScale, maxFontSizeMultiplier, style, allowFontScaling } = props;
         const attrs: Record<string, unknown> = {};
         if (testID) attrs['data-testid'] = testID;
         if (numberOfLines) attrs['data-lines'] = String(numberOfLines);
@@ -36,10 +38,13 @@ vi.mock('react-native', () => {
         const flat = Object.assign({}, ...[style].flat(3).filter((x) => x && typeof x === 'object'));
         if (typeof flat.fontSize === 'number') attrs['data-font'] = String(flat.fontSize);
         if (typeof flat.marginHorizontal === 'number') attrs['data-margin-x'] = String(flat.marginHorizontal);
+        if (allowFontScaling === false) attrs['data-fixed-size'] = 'true';
+        if (typeof flat.opacity === 'number') attrs['data-opacity'] = String(flat.opacity);
         return createElement(tag, attrs, children);
     };
     return {
         Platform: { OS: 'android' },
+        useWindowDimensions: () => ({ width: device.width, height: 640 }),
         View: el('div'), Text: el('span'),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {} },
         I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: vi.fn(), forceRTL: vi.fn() },
@@ -93,12 +98,13 @@ vi.mock('../../app/ThemeContext', async () => {
     return { useTheme: () => ({ colors: lightColors, theme: 'light' }) };
 });
 
-import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { BRAND_SETS, brandGrounds, contrastRatio, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider } from '../../components/LanguageProvider';
 import TabLayout from '../../app/(tabs)/_layout';
+import { COLOUR_SETS } from '../../constants/colors';
+import { TAB_LABEL_MIN_SCALE, tabLabelSize } from '../tab-label';
 
 const SOURCE = fs.readFileSync(path.resolve(__dirname, '../../app/(tabs)/_layout.tsx'), 'utf8');
-const num = (name: string) => Number(new RegExp(`const ${name} = ([\\d.]+);`).exec(SOURCE)![1]);
 const NATIVE_WORDS = path.resolve(__dirname, '../../words');
 const CATALOG_LANGS = fs.readdirSync(NATIVE_WORDS).filter((f) => /^[A-Za-z-]+\.json$/.test(f)).map((f) => f.slice(0, -5) as UiLang);
 const catalog = (lang: string): Record<string, unknown> => JSON.parse(fs.readFileSync(path.join(NATIVE_WORDS, `${lang}.json`), 'utf8'));
@@ -114,11 +120,6 @@ const FLOOR = 320;
 const CJK = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}\u3000-\u303f\uff00-\uffef]/u;
 const glyphEm = (c: string) => (/\p{M}/u.test(c) ? 0 : /[\uFE0F\u200C\u200D]/.test(c) ? 0 : /\p{Extended_Pictographic}/u.test(c) ? 1.25 : CJK.test(c) ? 1 : 0.62);
 const widthOf = (text: string, px: number) => Array.from(text).reduce((w, c) => w + glyphEm(c) * px, 0);
-/**
- * The smallest a translated tab word may be drawn: 0.8 of the 1.1× label, 8.8 dp (deciding review of #2152). The layout's
- * LABEL_MIN_SCALE (0.6) is only the safety net that keeps a label whole.
- */
-const READABLE_SCALE = 0.8;
 /**
  * Tab words in hi, bn, ta and ml, in em, shaped by HarfBuzz in Noto Sans <script> Bold (and its UI variant, the wider):
  * the model above counts these scripts 1.03–4.9× too narrow (a Tamil letter is near an em; ml "ഹോം" is one cluster three
@@ -136,7 +137,7 @@ const REMEASURE = 'node scripts/words/measure-tab-words.mjs';
 const tooWide = (words: Record<string, unknown>, scale: number, lang?: string, measured: Record<string, number> = MEASURED.widths[lang ?? ''] ?? {}) => STRIP.flatMap(([, english]) => {
     const translated = words[TAB_KEY(english)];
     if (typeof translated !== 'string') return [];
-    const px = num('LABEL_SIZE') * num('LABEL_MAX_SCALE') * scale;
+    const px = tabLabelSize(FLOOR, STRIP.length) * scale;
     if (lang && MEASURED_LANGS.includes(lang)) {
         const em = measured[translated];
         if (em === undefined) return [`"${translated}" (the ${english} tab) has no measured width: ${REMEASURE}`];
@@ -147,7 +148,7 @@ const tooWide = (words: Record<string, unknown>, scale: number, lang?: string, m
 
 let root: Root | null = null;
 let host: HTMLElement | null = null;
-beforeEach(() => { setLanguage('en'); });
+beforeEach(() => { setLanguage('en'); device.width = 320; });
 afterEach(() => { act(() => root?.unmount()); host?.remove(); root = null; host = null; setLanguage('en'); });
 
 async function renderTabs(lang: UiLang): Promise<HTMLElement> {
@@ -187,48 +188,74 @@ describe('the tab strip in the pseudo-locale at 320 dp with 1.3× text', () => {
         for (const leaf of leaves) expect(leaf.textContent, `"${leaf.textContent}" bypassed t()`).toMatch(/^\[.*\]$/s);
     });
 
-    it('a label is one line that shrinks to fit its tab, never cut off; the pseudo-locale\'s longest fits at the smallest', async () => {
+    it('a label is one line, sized by the screen and not by the text setting, shrinking 15 % at most', async () => {
         await renderTabs('xx');
-        const size = num('LABEL_SIZE');
-        const maxScale = num('LABEL_MAX_SCALE');
-        const minScale = num('LABEL_MIN_SCALE');
-        expect(minScale).toBe(0.6);
+        const size = tabLabelSize(FLOOR, STRIP.length);
+        expect(size).toBe(11);
+        expect(TAB_LABEL_MIN_SCALE).toBe(0.85);
         // Six tabs share the floor's width; the label's -5dp margins give it the tab's full width (TabItem).
         const tabWidth = FLOOR / STRIP.length;
         for (const [name, english] of STRIP) {
             const label = labelOf(name);
             expect(label.getAttribute('data-shrinks'), name).toBe('true');
-            expect(label.getAttribute('data-min-scale')).toBe(String(minScale));
-            expect(label.getAttribute('data-max-scale')).toBe(String(maxScale));
+            expect(label.getAttribute('data-min-scale')).toBe(String(TAB_LABEL_MIN_SCALE));
+            expect(label.getAttribute('data-fixed-size'), name).toBe('true');
+            expect(label.getAttribute('data-max-scale'), name).toBeNull();
             expect(label.getAttribute('data-font')).toBe(String(size));
             expect(label.getAttribute('data-margin-x')).toBe('-5');
-            // English needs no shrinking: each name fits its tab at the full 1.1× (the emulator-measured cap).
-            expect(widthOf(english, size * maxScale), english).toBeLessThanOrEqual(tabWidth);
-            // The pseudo-locale (+35 %, brackets) fits at its smallest, and so does its widest word.
-            expect(widthOf(label.textContent!, size * maxScale) * minScale, label.textContent!).toBeLessThanOrEqual(tabWidth);
+            // English needs no shrinking: each name fits its tab at its full size.
+            expect(widthOf(english, size), english).toBeLessThanOrEqual(tabWidth);
         }
     });
 
-    it('a translated tab name, in any catalog that has one, fits its tab at 8.8 dp (0.8), not only at the safety net', () => {
-        expect(READABLE_SCALE).toBeGreaterThan(num('LABEL_MIN_SCALE'));
-        expect(num('LABEL_SIZE') * num('LABEL_MAX_SCALE') * READABLE_SCALE).toBeCloseTo(8.8, 5);
-        for (const lang of CATALOG_LANGS) expect([lang, tooWide(catalog(lang), READABLE_SCALE, lang)]).toEqual([lang, []]);
+    it('the size is the tab\'s width over 4.9, from 11 to 13: 11 at 320, 12 at 360, 13 on wider phones', async () => {
+        for (const [width, dp] of [[320, 11], [360, 12.24], [393, 13], [412, 13], [280, 11]] as const) {
+            expect(tabLabelSize(width, 6), String(width)).toBeCloseTo(dp, 1);
+        }
+        // A community with Beans off hides two tabs: wider tabs, the same rule.
+        expect(tabLabelSize(320, 4)).toBe(13);
+        device.width = 412;
+        await renderTabs('en');
+        for (const [name] of STRIP) expect(labelOf(name).getAttribute('data-font'), name).toBe('13');
     });
 
-    it('a full word that fits only by shrinking below 0.8 fails: the catalog must give the short `tab` word', () => {
-        // pt's full "Bens comuns" for Commons: 75 dp at 1.1×, so it would be drawn near 7.8 dp in a 53 dp tab.
+    it('a tab you are not on has its name at full strength; only its emoji is dimmed', async () => {
+        await renderTabs('en');
+        for (const [name] of STRIP) {
+            for (let el: HTMLElement | null = labelOf(name); el && el !== tab(name); el = el.parentElement) {
+                expect(Number(el.getAttribute('data-opacity') ?? 1), name).toBe(1);
+            }
+            expect(tab(name).querySelectorAll('[data-opacity="0.6"]').length, name).toBe(1);
+        }
+    });
+
+    it('those words read at 4.5:1 or more on the bar and every phone ground, in Light, Classic and Dark', () => {
+        expect(SOURCE).toContain('tabBarInactiveTintColor: colors.text.secondary');
+        expect(SOURCE).toContain('backgroundColor: colors.surface.chrome');
+        for (const set of BRAND_SETS) {
+            const colours = COLOUR_SETS[set];
+            const grounds = [colours.surface.chrome, ...Object.values(brandGrounds(set).phone).filter((g): g is string => typeof g === 'string' && g.startsWith('#'))];
+            for (const ground of grounds) expect(contrastRatio(colours.text.secondary, ground), `${set} on ${ground}`).toBeGreaterThanOrEqual(4.5);
+        }
+    });
+
+    it('a translated tab name, in any catalog that has one, fits its tab at 9.35 dp (0.85)', () => {
+        expect(tabLabelSize(FLOOR, STRIP.length) * TAB_LABEL_MIN_SCALE).toBeCloseTo(9.35, 5);
+        for (const lang of CATALOG_LANGS) expect([lang, tooWide(catalog(lang), TAB_LABEL_MIN_SCALE, lang)]).toEqual([lang, []]);
+    });
+
+    it('a full word that needs more shrink than that fails: the catalog must give the short `tab` word', () => {
+        // pt's full "Bens comuns" for Commons: 75 dp at 11, so it would need 0.71 in a 53 dp tab.
         const full = { [TAB_KEY('Commons')]: 'Bens comuns', [TAB_KEY('Market')]: 'Mercado' };
-        expect(tooWide(full, READABLE_SCALE)).toEqual(['"Bens comuns" (the Commons tab)']);
-        // The old check, at the safety net, let it through.
-        expect(tooWide(full, num('LABEL_MIN_SCALE'))).toEqual([]);
+        expect(tooWide(full, TAB_LABEL_MIN_SCALE)).toEqual(['"Bens comuns" (the Commons tab)']);
         // The short word passes; so does a word in a context other than `tab` (the page's own title).
-        expect(tooWide({ [TAB_KEY('Commons')]: 'Comuns', 'Commons': 'Bens comuns' }, READABLE_SCALE)).toEqual([]);
+        expect(tooWide({ [TAB_KEY('Commons')]: 'Comuns', 'Commons': 'Bens comuns' }, TAB_LABEL_MIN_SCALE)).toEqual([]);
     });
 });
 
 describe('hi, bn, ta and ml at 320 dp with 1.3× text: each tab word as the font draws it (#2152 deciding review)', () => {
     const tabWidth = FLOOR / STRIP.length;
-    const labelPx = () => num('LABEL_SIZE') * num('LABEL_MAX_SCALE');
+    const labelPx = () => tabLabelSize(FLOOR, STRIP.length);
 
     it('every tab word in those catalogs has a measured width, and the table holds no word they no longer have', () => {
         expect(MEASURED_LANGS.sort()).toEqual(['bn', 'hi', 'ml', 'ta']);
@@ -239,28 +266,28 @@ describe('hi, bn, ta and ml at 320 dp with 1.3× text: each tab word as the font
         }
     });
 
-    it('each is drawn at 0.8 or larger, so at 8.8 dp or more, and none leans on the 0.6 net (Tamil Map is the tightest)', () => {
+    it('each is drawn at 0.85 or larger, so at 9.35 dp or more (Tamil Map is the tightest)', () => {
         const scales: Record<string, number> = {};
         for (const lang of MEASURED_LANGS) {
             for (const [word, em] of Object.entries(MEASURED.widths[lang])) scales[`${lang} ${word}`] = Math.min(1, tabWidth / (em * labelPx()));
         }
-        for (const [word, scale] of Object.entries(scales)) expect([word, scale >= READABLE_SCALE]).toEqual([word, true]);
+        for (const [word, scale] of Object.entries(scales)) expect([word, scale >= TAB_LABEL_MIN_SCALE]).toEqual([word, true]);
         expect(Math.min(...Object.values(scales))).toBeCloseTo(scales['ta வரைபடம்'], 10);
-        expect(scales['ta வரைபடம்']).toBeGreaterThan(0.85);
+        expect(scales['ta வரைபடம்']).toBeGreaterThan(TAB_LABEL_MIN_SCALE);
     });
 
-    it('the model counts these scripts too narrow: it passes words the font draws below 0.8, even below the 0.6 net, which the measured check refuses', () => {
+    it('the model counts these scripts too narrow: it passes words the font draws far below the floor, which the measured check refuses', () => {
         for (const [lang, probes] of Object.entries(MEASURED.probes)) {
             for (const [word, em] of Object.entries(probes)) {
                 const asLedger = { [TAB_KEY('Ledger')]: word };
-                // By the model it fits at 0.8 …
-                expect([lang, word, tooWide(asLedger, READABLE_SCALE)]).toEqual([lang, word, []]);
-                // … the font draws it below the 0.6 net: cut off on the phone.
-                expect(tabWidth / (em * labelPx())).toBeLessThan(num('LABEL_MIN_SCALE'));
-                expect(tooWide(asLedger, READABLE_SCALE, lang, { ...MEASURED.widths[lang], ...probes })).toEqual([`"${word}" (the Ledger tab)`]);
+                // By the model it fits at 0.85 …
+                expect([lang, word, tooWide(asLedger, TAB_LABEL_MIN_SCALE)]).toEqual([lang, word, []]);
+                // … the font draws it below 0.6: cut off on the phone.
+                expect(tabWidth / (em * labelPx())).toBeLessThan(0.6);
+                expect(tooWide(asLedger, TAB_LABEL_MIN_SCALE, lang, { ...MEASURED.widths[lang], ...probes })).toEqual([`"${word}" (the Ledger tab)`]);
             }
         }
         // A tab word changed in a catalog without being measured fails, saying how to measure it.
-        expect(tooWide({ [TAB_KEY('Map')]: 'நிலவரைபடம்' }, READABLE_SCALE, 'ta')).toEqual([`"நிலவரைபடம்" (the Map tab) has no measured width: ${REMEASURE}`]);
+        expect(tooWide({ [TAB_KEY('Map')]: 'நிலவரைபடம்' }, TAB_LABEL_MIN_SCALE, 'ta')).toEqual([`"நிலவரைபடம்" (the Map tab) has no measured width: ${REMEASURE}`]);
     });
 });

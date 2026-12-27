@@ -7,7 +7,7 @@
  * person, as on the phone, and the empty Friends line's "Community" opens Community.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { PeoplePage } from './PeoplePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
@@ -122,20 +122,21 @@ describe('Friends with nobody yet', () => {
     });
 });
 
-// Owed web walk, 25 Dec 2026 (Also seen 5): at 320 px with 130% text the friend row broke "Tess" as "Tes / s", squeezed by
-// 💬 and Remove, while the Community row wrapped its buttons and held. One layout for both rows: the row wraps, the
-// person's button grows from the name's own width (never flex-1's zero basis, which lets the buttons crush the name), and
-// the buttons sit right, under the name when there's no room.
-describe('a person\'s row keeps the name whole at 320 px: friend and Community rows laid out alike', () => {
+// Slice SM9 (23 Dec sweep N19, decided 27 Dec): a row is one line, at most 64 px at 320 px with 130% text; e2e/people-row-shots.mjs
+// measures that in a browser. The buttons sit beside the name, and a long name is cut with an ellipsis, never wrapped under
+// them and never broken mid-word ("Tes / s", owed web walk 25 Dec: the person's button grows from the name's own width).
+describe('a person\'s row is one line: friend and Community rows laid out alike', () => {
     for (const [which, testId] of [['Friends', 'friend-row'], ['Community', 'community-row']] as const) {
         it(which, async () => {
             render(<PeoplePage identity={identity} onNavigate={vi.fn()} />);
             if (which === 'Community') fireEvent.click(await screen.findByRole('tab', { name: /Community/ }));
             const row = (await screen.findAllByTestId(testId))[0];
-            expect(row).toHaveClass('flex', 'flex-wrap');
+            expect(row).toHaveClass('flex', 'items-center');
+            expect(row).not.toHaveClass('flex-wrap');
             const person = row.children[0] as HTMLElement;
             expect(person).toHaveClass('grow', 'min-w-0');
             expect(person).not.toHaveClass('flex-1');
+            expect(within(person).getByTestId('person-name')).toHaveClass('truncate');
             const buttons = row.children[1] as HTMLElement;
             expect(buttons).toHaveClass('shrink-0', 'ml-auto');
         });

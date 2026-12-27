@@ -18,6 +18,7 @@
  */
 
 import type { CircleCard, CircleDemand, PhotoFocus, ShownFromLine } from '@beanpool/core';
+import type { NodeNeedsLine } from '@beanpool/core';
 import { copyFromLine, dealChatLine, eventCopyOf, freePriceWords, formatHundredths, isPriceUnit } from '@beanpool/core';
 import { readSearchSettings, readSkySettings, skyPlaceFor, skyToday, type SkyToday } from '@beanpool/core';
 import { readTourRecord, tourEnded } from '@beanpool/core';
@@ -93,7 +94,7 @@ export type NeedsTarget =
  * lists them (S2). `bill`: a bill waiting on the member, amber and counted from someone they know, calm and listed from a
  * stranger (core needsYouCounts), only with lands=bills.
  */
-export interface NeedsItem { kind: 'admin' | 'knock' | 'ask' | 'learn' | 'deal' | 'bill' | 'vote' | 'invite' | 'message' | 'group'; count: number; accent: boolean; label: string; target: NeedsTarget; closesAt?: string }
+export interface NeedsItem extends Pick<NodeNeedsLine, 'queue' | 'decisions' | 'name' | 'lines'> { kind: 'admin' | 'knock' | 'ask' | 'learn' | 'deal' | 'bill' | 'vote' | 'invite' | 'message' | 'group'; count: number; accent: boolean; label: string; target: NeedsTarget; closesAt?: string }
 
 export interface HomeProbation {
     onProbation: boolean;

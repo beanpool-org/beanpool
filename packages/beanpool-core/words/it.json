@@ -3994,5 +3994,42 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Paghi {n} fagiolo. Resta trattenuto in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni.",
     "other": "Paghi {n} fagioli. Restano trattenuti in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni."
-  }
+  },
+  "{n} report to review|{n} reports to review": {
+    "one": "{n} segnalazione da esaminare",
+    "other": "{n} segnalazioni da esaminare"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} scambio bloccato in attesa di decisione",
+    "other": "{n} scambi bloccati in attesa di decisione"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} sospensione di emergenza nei suoi 7 giorni",
+    "other": "{n} sospensioni di emergenza nei loro 7 giorni"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} sospensione di emergenza in votazione nella comunità",
+    "other": "{n} sospensioni di emergenza in votazione nella comunità"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} rimozione nel periodo di tolleranza di 7 giorni",
+    "other": "{n} rimozioni nel periodo di tolleranza di 7 giorni"
+  },
+  "the node restarted after an unclean shutdown": "il nodo si è riavviato dopo un arresto anomalo",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} persona ha chiesto di unirsi",
+    "other": "{n} persone hanno chiesto di unirsi"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{n} nuovo messaggio in {name}",
+    "other": "{n} nuovi messaggi in {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "Nuovi messaggi in {n} dei tuoi gruppi",
+    "other": "Nuovi messaggi in {n} dei tuoi gruppi"
+  },
+  "{items} and {last}": "{items} e {last}",
+  "your standby server needs attention": "il tuo server di riserva richiede attenzione",
+  "this server has alerts: {n}": "questo server ha avvisi: {n}",
+  "suggestions from your AI assistant to approve: {n}": "suggerimenti del tuo assistente AI da approvare: {n}"
 }

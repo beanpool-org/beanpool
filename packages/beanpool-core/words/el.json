@@ -3994,5 +3994,42 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Πληρώνετε {n} φασόλι. Μένει σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά.",
     "other": "Πληρώνετε {n} φασόλια. Μένουν σε καταπίστευμα μέχρι να πείτε ότι η δουλειά έγινε. Τότε ο/η {name} λαμβάνει {net}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
-  }
+  },
+  "{n} report to review|{n} reports to review": {
+    "one": "{n} αναφορά προς εξέταση",
+    "other": "{n} αναφορές προς εξέταση"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} στάσιμη συναλλαγή αναμένει απόφαση",
+    "other": "{n} στάσιμες συναλλαγές αναμένουν απόφαση"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} έκτακτη αναστολή εντός των 7 ημερών της",
+    "other": "{n} έκτακτες αναστολές εντός των 7 ημερών τους"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} έκτακτη αναστολή την οποία ψηφίζει η κοινότητα",
+    "other": "{n} έκτακτες αναστολές τις οποίες ψηφίζει η κοινότητα"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} απομάκρυνση στην 7ήμερη περίοδο χάριτος",
+    "other": "{n} απομακρύνσεις στην 7ήμερη περίοδο χάριτος"
+  },
+  "the node restarted after an unclean shutdown": "ο κόμβος επανεκκινήθηκε μετά από μη ομαλό τερματισμό",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} άτομο ζήτησε να συμμετάσχει",
+    "other": "{n} άτομα ζήτησαν να συμμετάσχουν"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{n} νέα γραμμή στο {name}",
+    "other": "{n} νέες γραμμές στο {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "Νέες γραμμές σε {n} από τις ομάδες σας",
+    "other": "Νέες γραμμές σε {n} από τις ομάδες σας"
+  },
+  "{items} and {last}": "{items} και {last}",
+  "your standby server needs attention": "ο εφεδρικός διακομιστής σας χρειάζεται προσοχή",
+  "this server has alerts: {n}": "αυτός ο διακομιστής έχει ειδοποιήσεις: {n}",
+  "suggestions from your AI assistant to approve: {n}": "προτάσεις του βοηθού τεχνητής νοημοσύνης σας προς έγκριση: {n}"
 }

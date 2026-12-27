@@ -619,22 +619,6 @@
   "Meet somewhere public the first time.": "처음에는 공공장소에서 만나세요.",
   "Don't share your home address until you've met.": "직접 만나기 전까지는 집 주소를 알려주지 마세요.",
   "Tell a friend where and when you're meeting.": "언제 어디서 만나는지 지인에게 알려 두세요.",
-  "{n} report to review|{n} reports to review": {
-    "other": "검토할 신고 {n}건"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "other": "판결 대기 중인 중단 거래 {n}건"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "other": "7일 유예 기간 중인 긴급 정지 {n}건"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "other": "커뮤니티 투표 중인 긴급 정지 {n}건"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "other": "7일 유예 기간 중인 제명 {n}건"
-  },
-  "the node restarted after an unclean shutdown": "비정상 종료 후 노드가 다시 시작되었습니다",
   "{items} and {last}": "{items} 및 {last}",
   "closes within the hour": "1시간 이내 마감",
   "closes in {n} hour|closes in {n} hours": {
@@ -660,12 +644,6 @@
   },
   "Unread messages from {n} person|Unread messages from {n} people": {
     "other": "{n}명의 읽지 않은 메시지"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "other": "{name}의 새 메시지 {n}줄"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "other": "내 모임 {n}곳의 새 메시지"
   },
   "{n} more thing needs you|{n} more things need you": {
     "other": "내 손길이 필요한 일 {n}가지 더 있음"
@@ -6233,9 +6211,6 @@
   },
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "other": "올라와 있는 제공 중 {n}개가 아직 가게에 없어서 추천으로 설정할 수 없어요."
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "other": "{n}명이 가입을 신청했어요"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "other": "{n}명이 나에게 메시지를 보내고 싶어 해요"

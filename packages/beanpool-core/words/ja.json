@@ -3811,5 +3811,34 @@
   "This one is free. No Beans move.": "これは無料です。豆は動きません。",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
-  }
+  },
+  "{n} report to review|{n} reports to review": {
+    "other": "確認が必要な通報{n}件"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "other": "裁定待ちの停滞取引{n}件"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "other": "7日間の緊急停止措置中{n}件"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "other": "コミュニティで投票中の緊急停止措置{n}件"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "other": "7日間の猶予期間中の追放{n}件"
+  },
+  "the node restarted after an unclean shutdown": "異常終了後にノードが再起動しました",
+  "{n} person asked to join|{n} people asked to join": {
+    "other": "{n}人が参加を申請しました"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "other": "{name}に{n}件の新着メッセージ"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "other": "参加中グループのうち{n}件に新着メッセージ"
+  },
+  "{items} and {last}": "{items}および{last}",
+  "your standby server needs attention": "スタンバイサーバーの対応が必要です",
+  "this server has alerts: {n}": "このサーバーのアラート: {n}",
+  "suggestions from your AI assistant to approve: {n}": "承認待ちのAIアシスタントからの提案: {n}"
 }

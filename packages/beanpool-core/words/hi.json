@@ -3994,5 +3994,42 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "आप {n} फली देते हैं। यह सुरक्षित रखी जाती है, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
     "other": "आप {n} फलियाँ देते हैं। ये सुरक्षित रखी जाती हैं, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
-  }
+  },
+  "{n} report to review|{n} reports to review": {
+    "one": "समीक्षा के लिए {n} रिपोर्ट",
+    "other": "समीक्षा के लिए {n} रिपोर्टें"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} रुका हुआ व्यापार फैसले की प्रतीक्षा में",
+    "other": "{n} रुके हुए व्यापार फैसले की प्रतीक्षा में"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "अपने 7 दिनों में {n} आपातकालीन निलंबन",
+    "other": "अपने 7 दिनों में {n} आपातकालीन निलंबन"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} आपातकालीन निलंबन जिस पर समुदाय मतदान कर रहा है",
+    "other": "{n} आपातकालीन निलंबन जिस पर समुदाय मतदान कर रहा है"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "अपनी 7-दिवसीय छूट अवधि में {n} निष्कासन",
+    "other": "अपनी 7-दिवसीय छूट अवधि में {n} निष्कासन"
+  },
+  "the node restarted after an unclean shutdown": "असामान्य शटडाउन के बाद नोड पुनः आरंभ हुआ",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} व्यक्ति ने जुड़ने का अनुरोध किया",
+    "other": "{n} लोगों ने जुड़ने का अनुरोध किया"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{name} में {n} नया संदेश",
+    "other": "{name} में {n} नए संदेश"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "आपके {n} समूह में नए संदेश",
+    "other": "आपके {n} समूहों में नए संदेश"
+  },
+  "{items} and {last}": "{items} और {last}",
+  "your standby server needs attention": "आपके स्टैंडबाय सर्वर पर ध्यान देने की ज़रूरत है",
+  "this server has alerts: {n}": "इस सर्वर पर अलर्ट हैं: {n}",
+  "suggestions from your AI assistant to approve: {n}": "आपके AI सहायक के सुझाव, मंज़ूरी के लिए: {n}"
 }

@@ -28,13 +28,14 @@ import {
     skyToday, formatDate, type HomeAddRefusal, type HomeCardGroup, type HomeCardInstance, type HomeLayoutV2, type HomeSearchKind, type SkySettings,
     type SkyToday, featureModeFor, isNearKm, readTourRecord, resetHomeLayout, starterCards, t, tourEnded, type TourRecord, repeatCaption, type RepeatPattern,
     currentLanguage, formatCount, formatHundredths, isHundredths, tn, word, type TierName, type WordKey,
-    knockStillAnswerable, capitalFirst, inviteAskNeedsLine, freePriceWords, FORUM_VISITOR_WORDS, forumPublicOn,
+    knockStillAnswerable, freePriceWords, FORUM_VISITOR_WORDS, forumPublicOn,
     copyFromLine, eventCopyOf, type ShownFromLine, reorderIds, newInstanceId, readChatSettings, homeChatPicked,
     HOME_BELL_SETTLE_MS, crowdBellDelayMs, createHomeBellSettle, isCrowdDoorbell, type HomeBellTimers,
     FIRST_STEPS_WORDS, firstStepsCount, firstStepsLeft, firstStepsOver, welcomeShape, type WelcomeShape, welcomeFacts as coreWelcomeFacts, type WelcomeFacts,
-    readerMayInvite, arrivingCards, keepArrivedCard, knowledgeToCheckLine, learnHomeLines, type HomeLearnCard, type LearnHomeOpens,
+    readerMayInvite, arrivingCards, keepArrivedCard, learnHomeLines, type HomeLearnCard, type LearnHomeOpens,
     COMMUNITY_WELCOME_DISMISSED_KEY, isPriceUnit,
     interestsShown, starredFirst as coreStarredFirst, type Interest,
+    nodeNeedsWords, type NodeNeedsLine,
 } from '@beanpool/core';
 import { communityOrigin } from './community-origin';
 import { TIER_WORDS } from './trust-tier';
@@ -161,7 +162,7 @@ export function cardRowName(c: Pick<HomeCardInstance, 'type' | 'settings'>, prof
 
 // ── The answer, as GET /api/home sends it (apps/server routes/home-answer.ts HomeAnswer) ────────────────────────────
 
-export interface HomeNeedsItem extends NeedsYouEntry { closesAt?: string }
+export interface HomeNeedsItem extends NeedsYouEntry, Pick<NodeNeedsLine, 'queue' | 'decisions' | 'name' | 'lines'> { closesAt?: string }
 
 export interface HomeMarketItem {
     /** `price_c`: the price, whole hundredths of a Bean, only where Beans are on. */
@@ -1434,7 +1435,9 @@ export function mergeNeeds(
             kind: i.kind,
             count: i.count,
             accent: i.accent,
-            label: i.kind === 'ask' ? capitalFirst(inviteAskNeedsLine(i.count)) : i.kind === 'learn' ? knowledgeToCheckLine(i.count) : voteLabelHere(i, now),
+            // Worded here from the facts the node sends, in the member's language (core needs-you-words.ts); its English
+            // otherwise, with a vote's closing put in the phone's own time.
+            label: nodeNeedsWords(i) ?? voteLabelHere(i, now),
             target: i.target,
         }));
     const fromPhone = (local?.entries ?? []).map(e => {

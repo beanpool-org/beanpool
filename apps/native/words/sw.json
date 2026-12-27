@@ -650,27 +650,6 @@
   "Meet somewhere public the first time.": "Kutaneni mahali pa wazi kwa mara ya kwanza.",
   "Don't share your home address until you've met.": "Usishiriki anwani yako ya nyumbani hadi mtakapokutana.",
   "Tell a friend where and when you're meeting.": "Mwambie rafiki wapi na lini mnakutana.",
-  "{n} report to review|{n} reports to review": {
-    "one": "ripoti {n} ya kukagua",
-    "other": "ripoti {n} za kukagua"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "one": "biashara {n} iliyokwama inayongoja uamuzi",
-    "other": "biashara {n} zilizokwama zinazongoja uamuzi"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "one": "kusitishwa kwa dharura {n} katika siku zake 7",
-    "other": "kusitishwa kwa dharura {n} katika siku zake 7"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "one": "kusitishwa kwa dharura {n} ambayo jumuiya inapigia kura",
-    "other": "kusitishwa kwa dharura {n} ambazo jumuiya inazipigia kura"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "one": "uondoaji {n} katika kipindi chake cha neema cha siku 7",
-    "other": "uondoaji {n} katika vipindi vyao vya neema vya siku 7"
-  },
-  "the node restarted after an unclean shutdown": "nodi ilianzishwa tena baada ya kuzimwa isivyo sahihi",
   "{items} and {last}": "{items} na {last}",
   "closes within the hour": "inafungwa ndani ya saa moja",
   "closes in {n} hour|closes in {n} hours": {
@@ -702,14 +681,6 @@
   "Unread messages from {n} person|Unread messages from {n} people": {
     "one": "Jumbe ambazo hazijasomwa kutoka kwa mtu {n}",
     "other": "Jumbe ambazo hazijasomwa kutoka kwa watu {n}"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "one": "mstari mpya {n} katika {name}",
-    "other": "mistari mipya {n} katika {name}"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "one": "Mistari mipya katika kikundi {n} chako",
-    "other": "Mistari mipya katika vikundi {n} vyako"
   },
   "{n} more thing needs you|{n} more things need you": {
     "one": "jambo {n} zaidi linakuhitaji",
@@ -6468,10 +6439,6 @@
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "one": "Ofa {n} kati ya Ofa zake zilizo hai haiko kwenye duka lake bado, kwa hivyo haiwezi kuangaziwa.",
     "other": "Ofa {n} kati ya Ofa zake zilizo hai hazipo kwenye duka lake bado, kwa hivyo haziwezi kuangaziwa."
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "one": "Mtu {n} ameomba kujiunga",
-    "other": "Watu {n} wameomba kujiunga"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "one": "Mtu {n} anataka kukutumia ujumbe",

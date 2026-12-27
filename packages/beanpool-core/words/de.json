@@ -3994,5 +3994,42 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
     "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
-  }
+  },
+  "{n} report to review|{n} reports to review": {
+    "one": "{n} Meldung zu prüfen",
+    "other": "{n} Meldungen zu prüfen"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} festgefahrener Handel wartet auf Entscheidung",
+    "other": "{n} festgefahrene Handelsabschlüsse warten auf Entscheidung"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} Notfallsuspendierung in ihren 7 Tagen",
+    "other": "{n} Notfallsuspendierungen in ihren 7 Tagen"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} Notfallsuspendierung, über die die Community abstimmt",
+    "other": "{n} Notfallsuspendierungen, über die die Community abstimmt"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} Ausschluss in der 7-tägigen Nachfrist",
+    "other": "{n} Ausschlüsse in der 7-tägigen Nachfrist"
+  },
+  "the node restarted after an unclean shutdown": "der Knoten wurde nach einem unsauberen Herunterfahren neu gestartet",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} Person hat den Beitritt angefragt",
+    "other": "{n} Personen haben den Beitritt angefragt"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{n} neue Zeile in {name}",
+    "other": "{n} neue Zeilen in {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "Neue Zeilen in {n} deiner Gruppen",
+    "other": "Neue Zeilen in {n} deiner Gruppen"
+  },
+  "{items} and {last}": "{items} und {last}",
+  "your standby server needs attention": "dein Standby-Server braucht Aufmerksamkeit",
+  "this server has alerts: {n}": "dieser Server hat Warnungen: {n}",
+  "suggestions from your AI assistant to approve: {n}": "Vorschläge deines KI-Assistenten zum Genehmigen: {n}"
 }

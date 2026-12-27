@@ -651,27 +651,6 @@
   "Meet somewhere public the first time.": "முதல் முறை பொது இடத்தில் சந்திக்கவும்.",
   "Don't share your home address until you've met.": "சந்திக்கும் வரை உங்கள் வீட்டு முகவரியைப் பகிர வேண்டாம்.",
   "Tell a friend where and when you're meeting.": "எங்கே, எப்போது சந்திக்கிறீர்கள் என்பதை ஒரு நண்பரிடம் கூறுங்கள்.",
-  "{n} report to review|{n} reports to review": {
-    "one": "மதிப்பாய்வு செய்ய {n} புகார்",
-    "other": "மதிப்பாய்வு செய்ய {n} புகார்கள்"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "one": "{n} முடங்கிய பரிமாற்றம் தீர்ப்புக்காகக் காத்திருக்கிறது",
-    "other": "{n} முடங்கிய பரிமாற்றங்கள் தீர்ப்புக்காகக் காத்திருக்கின்றன"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "one": "அதன் 7 நாட்களில் {n} அவசர இடைநீக்கம்",
-    "other": "அவற்றின் 7 நாட்களில் {n} அவசர இடைநீக்கங்கள்"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "one": "சமூகம் வாக்களிக்கும் {n} அவசர இடைநீக்கம்",
-    "other": "சமூகம் வாக்களிக்கும் {n} அவசர இடைநீக்கங்கள்"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "one": "அதன் 7 நாள் சலுகைக் காலத்தில் {n} நீக்கம்",
-    "other": "அவற்றின் 7 நாள் சலுகைக் காலத்தில் {n} நீக்கங்கள்"
-  },
-  "the node restarted after an unclean shutdown": "முறையற்ற பணிநிறுத்தத்திற்குப் பிறகு முனை மீண்டும் தொடங்கப்பட்டது",
   "{items} and {last}": "{items} மற்றும் {last}",
   "closes within the hour": "ஒரு மணி நேரத்திற்குள் முடிவடைகிறது",
   "closes in {n} hour|closes in {n} hours": {
@@ -703,14 +682,6 @@
   "Unread messages from {n} person|Unread messages from {n} people": {
     "one": "{n} நபரிடமிருந்து படிக்காத செய்திகள்",
     "other": "{n} நபர்களிடமிருந்து படிக்காத செய்திகள்"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "one": "{name} இல் {n} புதிய வரி",
-    "other": "{name} இல் {n} புதிய வரிகள்"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "one": "உங்கள் {n} குழுவில் புதிய வரிகள்",
-    "other": "உங்கள் {n} குழுக்களில் புதிய வரிகள்"
   },
   "{n} more thing needs you|{n} more things need you": {
     "one": "மேலும் {n} விஷயத்திற்கு உங்கள் கவனம் தேவை",
@@ -6468,10 +6439,6 @@
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "one": "இதன் செயலில் உள்ள சலுகைகளில் {n} இன்னும் அதன் கடையில் இல்லை, எனவே அதைச் சிறப்பிக்க முடியாது.",
     "other": "இதன் செயலில் உள்ள சலுகைகளில் {n} இன்னும் அதன் கடையில் இல்லை, எனவே அவற்றைச் சிறப்பிக்க முடியாது."
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "one": "{n} நபர் சேரக் கேட்டுள்ளார்",
-    "other": "{n} பேர் சேரக் கேட்டுள்ளனர்"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "one": "{n} நபர் உங்களுக்குச் செய்தி அனுப்ப விரும்புகிறார்",

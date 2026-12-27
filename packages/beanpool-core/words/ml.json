@@ -3990,5 +3990,42 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
     "other": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അവ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
-  }
+  },
+  "{n} report to review|{n} reports to review": {
+    "one": "പരിശോധിക്കാൻ {n} റിപ്പോർട്ട്",
+    "other": "പരിശോധിക്കാൻ {n} റിപ്പോർട്ടുകൾ"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "തടസ്സപ്പെട്ട {n} ഇടപാട് വിധിക്കായി കാത്തിരിക്കുന്നു",
+    "other": "തടസ്സപ്പെട്ട {n} ഇടപാടുകൾ വിധിക്കായി കാത്തിരിക്കുന്നു"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "7 ദിവസത്തിനുള്ളിൽ {n} അടിയന്തര സസ്പെൻഷൻ",
+    "other": "7 ദിവസത്തിനുള്ളിൽ {n} അടിയന്തര സസ്പെൻഷനുകൾ"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "കമ്മ്യൂണിറ്റി വോട്ട് ചെയ്യുന്ന {n} അടിയന്തര സസ്പെൻഷൻ",
+    "other": "കമ്മ്യൂണിറ്റി വോട്ട് ചെയ്യുന്ന {n} അടിയന്തര സസ്പെൻഷനുകൾ"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡിലുള്ള {n} നീക്കം ചെയ്യൽ",
+    "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡിലുള്ള {n} നീക്കം ചെയ്യലുകൾ"
+  },
+  "the node restarted after an unclean shutdown": "പ്രതീക്ഷിക്കാത്ത തകരാറിന് ശേഷം നോഡ് പുനരാരംഭിച്ചു",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} വ്യക്തി ചേരാൻ അഭ്യർത്ഥിച്ചു",
+    "other": "{n} ആളുകൾ ചേരാൻ അഭ്യർത്ഥിച്ചു"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{name}-ൽ {n} പുതിയ വരി",
+    "other": "{name}-ൽ {n} പുതിയ വരികൾ"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "നിങ്ങളുടെ {n} ഗ്രൂപ്പിൽ പുതിയ വരികൾ",
+    "other": "നിങ്ങളുടെ {n} ഗ്രൂപ്പുകളിൽ പുതിയ വരികൾ"
+  },
+  "{items} and {last}": "{items}, {last} എന്നിവ",
+  "your standby server needs attention": "നിങ്ങളുടെ സ്റ്റാൻഡ്‌ബൈ സെർവറിന് ശ്രദ്ധ ആവശ്യമുണ്ട്",
+  "this server has alerts: {n}": "ഈ സെർവറിൽ മുന്നറിയിപ്പുകളുണ്ട്: {n}",
+  "suggestions from your AI assistant to approve: {n}": "അംഗീകരിക്കാനുള്ള നിങ്ങളുടെ AI അസിസ്റ്റന്റിന്റെ നിർദ്ദേശങ്ങൾ: {n}"
 }

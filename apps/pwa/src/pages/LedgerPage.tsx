@@ -31,7 +31,7 @@ import { CreditBarUnread } from '../components/CreditBarUnread';
 import { CreditSheet } from '../components/CreditSheet';
 import { RepaymentCard, useMyRepayment } from '../components/RepaymentCard';
 import { CreditSeenByGivers } from '../components/CreditSeenByGivers';
-import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, BLOCKED_BEANS_NOTE, billLedgerNote, ledgerLineNote, ledgerRowName, ledgerBudget, VOUCH_PRESET_WORDS, type TierName } from '@beanpool/core';
+import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, BLOCKED_BEANS_NOTE, billLedgerNote, ledgerLineNote, ledgerNoteListing, ledgerRowName, ledgerBudget, VOUCH_PRESET_WORDS, type TierName } from '@beanpool/core';
 import { withJitter } from '../lib/jitter';
 import { onSyncActivity } from '../lib/sync';
 import { getBlockedUsers, onBlocklistUpdated } from '../lib/blocklist';
@@ -77,10 +77,9 @@ interface Props extends LocalCommunityWays {
 export interface LedgerSendStart { to: string; note: string; enterprise?: boolean }
 
 const ESCROW_ACCOUNT = 'escrow_';
-const LISTING_ID = /[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/;
 
-/** A Ledger row of this page: the shared row view, and the listing a hold's deal is on when the page can tell. */
-type LedgerRow = LedgerRowView & { dealPostId?: string | null };
+/** A Ledger row of this page: the shared row view, its other account, and the listing a hold's deal is on when the page can tell. */
+type LedgerRow = LedgerRowView & { account?: string; dealPostId?: string | null };
 
 // Tiers are recognition milestones; where each starts comes from @beanpool/core TIER_LEVELS.
 // `min` = the credit that earns the tier (what they did, never the known grant). Levels are merit badges, not
@@ -250,23 +249,21 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
     useEffect(() => onBlocklistUpdated(() => setBlocklistVersion(v => v + 1)), []);
     const blockedSet = useMemo(() => new Set(getBlockedUsers()), [blocklistVersion]);
 
-    function renderMemoText(memo: string) {
-        const uuidRegex = /([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/;
-        const match = memo.match(uuidRegex);
-        if (match && onNavigate) {
-            const offerId = match[1];
-            const parts = memo.split(offerId);
+    // A note, with "View Offer" where it names a listing: core says whether it does, from the row's other account.
+    function renderMemoText(memo: string, account?: string) {
+        const listed = ledgerNoteListing({ account, memo });
+        if (listed && onNavigate) {
             return (
                 <span>
-                    {parts[0]}
+                    {listed.before}
                     <button
-                        onClick={() => onNavigate('marketplace', offerId)}
+                        onClick={() => onNavigate('marketplace', listed.id)}
                         className="text-emerald-600 dark:text-emerald-400 font-bold hover:underline"
                         style={{ background: 'none', border: 'none', padding: 0, cursor: 'pointer', verticalAlign: 'baseline', font: 'inherit' }}
                     >
                         {t('View Offer')}
                     </button>
-                    {parts[1]}
+                    {listed.after}
                 </span>
             );
         }
@@ -730,6 +727,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         return {
             id: tx.id,
             sent: isSent,
+            account: peer,
             title: named?.text,
             quiet: named?.quiet,
             note: named ? named.note : billNote ?? note,
@@ -739,7 +737,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
             // so a "+1 trust payout" that brought 0.99 reads +0.99, as the balance and Home's month line do.
             ...((moved) => ({ amount: moved.amount_c, fee: moved.fee_c }))(walletRowAmount(!isSent, tx.amount_c, tx.fee_c)),
             // The listing this hold's deal is on: from the member's deals, else the one the note names. None: just a row.
-            dealPostId: account ? (deal?.postId ?? tx.memo?.match(LISTING_ID)?.[0] ?? null) : null,
+            dealPostId: account ? (deal?.postId ?? ledgerNoteListing({ account, memo: tx.memo })?.id ?? null) : null,
         };
     });
 
@@ -1486,17 +1484,16 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         </div>
                     ) : listView.rows && (
                         <div className="flex flex-col gap-2.5">
-                            {rows.map(({ id, sent: isSent, note, when, amount, fee, dealPostId, title, quiet }) => {
+                            {rows.map(({ id, sent: isSent, account, note, when, amount, fee, dealPostId, title, quiet }) => {
                                 // Received less a fee: the fee, in small words under the figure (core walletRowFeeLine).
                                 const feeLine = walletRowFeeLine(fee ?? 0);
                                 // A cancelled deal's pair is drawn quiet: nothing was lost or gained.
                                 const heading = title ?? (isSent ? t('↑ Sent') : t('↓ Received'));
                                 const headingColour = quiet ? 'text-nature-500 dark:text-nature-400' : isSent ? 'text-nature-900 dark:text-white' : 'text-emerald-700 dark:text-emerald-400';
                                 const amountColour = quiet ? 'text-nature-500 dark:text-nature-400' : isSent ? 'text-red-500 dark:text-red-300' : 'text-emerald-500 dark:text-emerald-400';
-                                // A hold whose deal is known is one button to it (the listing, where the member's deal shows). Its note
-                                // loses the listing id and the "View Offer" link: a link inside a button is two doors for one tap.
+                                // A hold whose deal is known is one button to it (the listing, where the member's deal shows), with no
+                                // "View Offer" link inside it: core gives a deal's row no note.
                                 if (dealPostId && onNavigate) {
-                                    const heldNote = note.replace(LISTING_ID, '').replace(/\s+/g, ' ').trim();
                                     return (
                                         <button
                                             key={id}
@@ -1509,9 +1506,6 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 <span className={`block text-[14px] font-bold break-words ${headingColour}`}>
                                                     {heading}
                                                 </span>
-                                                {heldNote && (
-                                                    <span className="block text-[13px] text-nature-700 dark:text-nature-400 mt-1 leading-snug">{heldNote}</span>
-                                                )}
                                                 <span className="block text-[11px] font-bold text-nature-400 mt-1.5 uppercase tracking-wide">{when}</span>
                                                 <span className="sr-only">{t('Opens the deal')}</span>
                                             </span>
@@ -1540,7 +1534,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                                 </p>
                                             ) : note && (
                                                 <p className="text-[13px] text-nature-700 dark:text-nature-400 mt-1 leading-snug">
-                                                    {renderMemoText(note)}
+                                                    {renderMemoText(note, account)}
                                                 </p>
                                             )}
                                             <p className="text-[11px] font-bold text-nature-400 mt-1.5 uppercase tracking-wide">

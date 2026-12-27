@@ -232,6 +232,33 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(held.querySelectorAll('button')).toHaveLength(0);
     });
 
+    it('a hold whose deal this phone lacks opens the listing its note names; an id that is not a listing\'s is never a door or a link', async () => {
+        const KEY = '33333333-3333-4333-8333-333333333333';
+        const row = (id: string, type: 'debit' | 'credit', peerPubkey: string, memo: string) => ({ ...base, id, type, amount_c: 3000, peer: '', peerPubkey, memo, deal: null });
+        ledger.rows = [
+            row('n1', 'debit', 'escrow_gone', `Escrow hold for offer ${LISTING}`),
+            // A purchase in another community, and its Beans back: the id is the settlement's key.
+            row('n2', 'debit', `escrow_xn-${KEY}`, `Cross-community purchase hold (xn-${KEY})`),
+            row('n3', 'credit', `escrow_xn-${KEY}`, `Released cross-community hold (xn-${KEY})`),
+            row('n4', 'credit', 'bridge_peer', `Cross-community sale (xn-${KEY})`),
+            row('n5', 'credit', 'COMMONS_POOL', `Refunded cross-community fee (xn-${KEY})`),
+            // A backer's own words about a listing: their note, and no door to it from a pledge.
+            row('n6', 'debit', 'escrow_a-project', `Like ${LISTING}`),
+        ];
+        await openWallet();
+        expect(heldRows()).toHaveLength(1);
+        expect(heldRows()[0].textContent).toContain('Market deal');
+        for (const name of ['Purchase in another community', 'Sent back to you: Purchase in another community', 'Another community', 'The Commons', 'Pledge to a project']) {
+            const title = Array.from(host.querySelectorAll('span')).find((s) => s.textContent === name);
+            expect(title, name).toBeTruthy();
+            expect(title?.closest('button'), name).toBeNull();
+        }
+        expect(host.textContent).not.toContain('View Offer');
+        expect(host.textContent).not.toContain(KEY);
+        await click(heldRows()[0]);
+        expect(pushed).toEqual([{ pathname: '/post/[id]', params: { id: LISTING } }]);
+    });
+
     it('a hold with no deal known here, and every other row, stay plain rows (the View Offer link still works)', async () => {
         await openWallet();
         // The hold with no deal (h2) reads "Market deal", never "Held in trust", and sits in no button.

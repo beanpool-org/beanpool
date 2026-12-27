@@ -151,6 +151,24 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(screen.getByRole('button', { name: 'View Offer' })).toBeInTheDocument();
     });
 
+    it("an id in a note that is not a listing's is never a door or a link: another community's purchase, its Beans back, a sale to it, a pledge", async () => {
+        const KEY = '33333333-3333-4333-8333-333333333333';
+        vi.mocked(getTransactions).mockResolvedValue([
+            line('t1', ME, `escrow_xn-${KEY}`, `Cross-community purchase hold (xn-${KEY})`),
+            line('t2', `escrow_xn-${KEY}`, ME, `Released cross-community hold (xn-${KEY})`),
+            line('t3', 'bridge_peer', ME, `Cross-community sale (xn-${KEY})`),
+            line('t4', 'COMMONS_POOL', ME, `Refunded cross-community fee (xn-${KEY})`),
+            line('t5', ME, 'escrow_a-project', `Like ${LISTING}`),
+        ] as any);
+        await wallet([]);
+        for (const name of ['Purchase in another community', 'Sent back to you: Purchase in another community', 'Another community', 'The Commons', 'Pledge to a project']) {
+            expect((await screen.findByText(name)).closest('button'), name).toBeNull();
+        }
+        expect(screen.queryByTestId('ledger-held-row')).not.toBeInTheDocument();
+        expect(screen.queryByRole('button', { name: 'View Offer' })).not.toBeInTheDocument();
+        expect(document.body.textContent).not.toContain(KEY);
+    });
+
     it('a Ledger drawn without a way to navigate has no doors', async () => {
         vi.mocked(getTransactions).mockResolvedValue([line('t1', ME, 'escrow_d1', `Escrow hold for offer ${LISTING}`)] as any);
         render(<LedgerPage identity={identity} isMember={true} deals={[deal('d1', LISTING, 'pending', 3000)]} />);

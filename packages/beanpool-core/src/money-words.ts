@@ -431,6 +431,10 @@ const PLEDGE_SHORT_NOTE = /^Pledge returned: "([\s\S]*)" didn't reach its goal b
 const PLEDGE_LATE_NOTE = /^Pledge returned: "([\s\S]*)" had already reached its goal, so this pledge never reached it$/;
 /** A purchase from another community holds its Beans under the key this node made for it (`xn-…`, `xc-…`). */
 const OTHER_COMMUNITY_HOLD = /^escrow_x[nc]-/;
+/** An id in a note: a listing's, unless it is that key (`x[nc]-` before it). */
+const NOTE_ID = /(x[nc]-)?([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})/i;
+/** The key as the node ends its own note with it. */
+const NOTE_KEY_END = /\s*\(x[nc]-[0-9a-f-]{36}\)$/i;
 
 export interface LedgerRowFacts {
     /** The Beans came to the reader. */
@@ -452,20 +456,24 @@ export interface LedgerRowTitle extends LedgerRowName {
  * What core calls a Ledger row whose other side is the node's own account: a hold (a Market deal by its state, else a
  * pledge or a purchase from another community), the Commons or another community. Null for a row between two people, which
  * each app names by the person as before, with its note. Every row of a hold reads true with or without the deal, and none
- * repeats the node's English note about it.
+ * repeats the node's English note about it. A purchase in another community that was let go paid its whole hold back.
  */
 export function ledgerRowName(row: LedgerRowFacts): LedgerRowTitle | null {
     const account = row.account || '';
     const memo = row.memo || '';
     const named = (text: string, note = ''): LedgerRowTitle => ({ text, quiet: false, note });
-    if (account === 'COMMONS_POOL') return named(t('The Commons'), memo);
-    if (account.startsWith('bridge_')) return named(t('Another community'), memo);
+    // The node's own notes: a settlement's key at the end of one is not a word for the member.
+    if (account === 'COMMONS_POOL') return named(t('The Commons'), memo.replace(NOTE_KEY_END, ''));
+    if (account.startsWith('bridge_')) return named(t('Another community'), memo.replace(NOTE_KEY_END, ''));
     if (!account.startsWith('escrow_')) return null;
     if (row.deal) {
         const flow: LedgerDealFlow = !row.incoming ? 'into-trust' : row.deal.buyer ? 'back-to-you' : 'paid-to-you';
         return { ...ledgerDealRowName({ flow, status: row.deal.status, title: row.deal.title, name: row.deal.name }), note: '' };
     }
-    if (OTHER_COMMUNITY_HOLD.test(account)) return named(t('Purchase in another community'));
+    if (OTHER_COMMUNITY_HOLD.test(account)) {
+        const what = t('Purchase in another community');
+        return named(row.incoming ? t('Sent back to you: {title}', { title: what }) : what);
+    }
     if (memo === PLEDGE_CANCELLED_NOTE) return named(t('Pledge returned: the project was cancelled'));
     if (memo === PLEDGE_REACHED_NOTE) return named(t('Pledges to the project'));
     const short = PLEDGE_SHORT_NOTE.exec(memo);
@@ -475,6 +483,25 @@ export function ledgerRowName(row: LedgerRowFacts): LedgerRowTitle | null {
     // Beans into a hold under a note no deal writes: a pledge, in the member's own words or the node's stock ones.
     if (!row.incoming && memo && !DEAL_NOTE.test(memo)) return named(t('Pledge to a project'), PLEDGE_DEFAULT_NOTES.has(memo) ? '' : memo);
     return { ...ledgerDealRowName({ flow: row.incoming ? 'back-to-you' : 'into-trust' }), note: '' };
+}
+
+/** The listing a Ledger row's note names, and the note's words on either side of it. */
+export interface LedgerNoteListing { id: string; before: string; after: string }
+
+/**
+ * The listing a row's note names, or null. The one place an id is read out of a note: a Market deal's own note names its
+ * listing, and so may a note between two people. An id in any other note is something else's (a purchase in another
+ * community carries its settlement's key), and a door made of it opens a listing that doesn't exist.
+ */
+export function ledgerNoteListing(row: Pick<LedgerRowFacts, 'account' | 'memo'>): LedgerNoteListing | null {
+    const account = row.account || '';
+    const memo = row.memo || '';
+    if (account === 'COMMONS_POOL' || account.startsWith('bridge_')) return null;
+    if (account.startsWith('escrow_') && (OTHER_COMMUNITY_HOLD.test(account) || !DEAL_NOTE.test(memo))) return null;
+    const found = NOTE_ID.exec(memo);
+    if (!found || found[1]) return null;
+    const id = found[2]!;
+    return { id, before: memo.slice(0, found.index), after: memo.slice(found.index + id.length) };
 }
 
 // ── Home's month line (§2.9) ─────────────────────────────────────────────────────────────────────────────────────

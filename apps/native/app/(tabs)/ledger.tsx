@@ -39,7 +39,7 @@ import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
     t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type TierName, type WordKey,
-    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName,
+    ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletSendPill, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerNoteListing,
     beansAmount,
 } from '@beanpool/core';
 import { askMyVouching, type MyVouching } from '../../utils/vouchers';
@@ -113,17 +113,15 @@ function peerWords(item: TxnRow): string {
     return rowTitle(item)?.text ?? item.peer;
 }
 
-const LISTING_ID = /\s*[0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12}/;
-
 /**
  * The deal a hold's row opens: the one this phone has (its listing, at that transaction), else the listing the node's note
- * names, else null and the row is just a row.
+ * names (core ledgerNoteListing), else null and the row is just a row.
  */
 function dealOf(item: TxnRow): { dealId: string | null; postId: string } | null {
     if (item.deal?.postId) return { dealId: item.deal.dealId, postId: item.deal.postId };
     if (!item.peerPubkey?.startsWith('escrow_')) return null;
-    const listed = item.memo?.match(LISTING_ID)?.[0].trim();
-    return listed ? { dealId: null, postId: listed } : null;
+    const listed = ledgerNoteListing({ account: item.peerPubkey, memo: item.memo });
+    return listed ? { dealId: null, postId: listed.id } : null;
 }
 
 /** A day from the node's time ("3 Oct 2026"), in the member's language; null for a time that isn't one. */
@@ -1433,24 +1431,21 @@ export default function LedgerScreen() {
         );
     };
 
-    // `link` false: the row is itself a button to the deal, and a link inside a button is two doors for one tap.
-    const renderMemoText = (memo: string, link = true) => {
+    // A note, with "View Offer" where it names a listing: core says whether it does, from the row's other account.
+    const renderMemoText = (memo: string, account?: string | null) => {
         if (!memo) return null;
-        const uuidRegex = /([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{4}-[0-9a-fA-F]{12})/;
-        const match = link ? memo.match(uuidRegex) : null;
-        if (match) {
-            const offerId = match[1];
-            const parts = memo.split(offerId);
+        const listed = ledgerNoteListing({ account, memo });
+        if (listed) {
             return (
                 <Text style={styles.txnMemo}>
-                    {parts[0]}
+                    {listed.before}
                     <Text 
                         style={{ color: colors.accent.primary, fontWeight: '800', textDecorationLine: 'underline' }}
-                        onPress={() => router.push({ pathname: '/post/[id]', params: { id: offerId } })}
+                        onPress={() => router.push({ pathname: '/post/[id]', params: { id: listed.id } })}
                     >
                         {t('View Offer')}
                     </Text>
-                    {parts[1]}
+                    {listed.after}
                 </Text>
             );
         }
@@ -1470,7 +1465,7 @@ export default function LedgerScreen() {
         // A cancelled deal's pair is drawn quiet: nothing was lost or gained.
         const quiet = named?.quiet === true;
         // A hold whose deal is known opens that deal (the listing at that transaction, as Your deals does). The row is then
-        // the one button, so a note shows without its listing id and its own "View Offer" link: the deal opens the listing.
+        // the one button, with no "View Offer" link inside it: core gives a deal's row no note.
         const deal = dealOf(item);
         const body = (
             <>
@@ -1480,7 +1475,7 @@ export default function LedgerScreen() {
                 <View style={{ flex: 1, marginRight: 8 }}>
                     <Text style={[styles.txnPeer, quiet && styles.quiet]}>{peerWords(item)}</Text>
                     {/* The neutral line for Beans from someone blocked is core's BLOCKED_BEANS_NOTE, in the member's language. */}
-                    {note.fromBlocked ? <Text style={styles.txnMemoBlocked}>{t('Beans from a member you blocked')}</Text> : renderMemoText(deal ? note.text.replace(LISTING_ID, '') : note.text, !deal)}
+                    {note.fromBlocked ? <Text style={styles.txnMemoBlocked}>{t('Beans from a member you blocked')}</Text> : renderMemoText(note.text, item.peerPubkey)}
                     <Text style={styles.txnTime}>{rowWhen(item)}</Text>
                 </View>
                 <View style={{ flexDirection: 'row', alignItems: 'center' }}>

@@ -943,13 +943,119 @@ describe('a report the member was told is waiting is never lost', () => {
         expect(queued().map((r) => r.targetPubkey)).toEqual(expect.arrayContaining([HARASSER, ...waiting.map((r) => r.targetPubkey)]));
     });
 
-    it('a Child safety report the member is told of again waits 7 days from then', async () => {
+    it('a Child safety report the member is told of again is the one that waits, made again then', async () => {
         const app = await anasApp();
         mem.async.set(reportsKey(ana.publicKey), JSON.stringify([{ reporterPubkey: ana.publicKey, community: NODE, targetPubkey: HARASSER, reason: CHILD, timestamp: Date.now() - 6 * DAY }]));
         net.up = false;
         expect(await app.report(HARASSER, 'Other')).toBe('waiting');
         expect(queued()).toEqual([expect.objectContaining({ targetPubkey: HARASSER, reason: CHILD })]);
         expect(Date.now() - queued()[0].timestamp).toBeLessThan(DAY);
+    });
+
+    /** What the phone still has to tell Ana, as core words it. */
+    async function untold(app: Awaited<ReturnType<typeof anasApp>>) {
+        return (await app.notSentReports())?.reports.map(({ name, childSafety }) => ({ name, childSafety })) ?? [];
+    }
+    const saidNotSent = () => rn.emit.mock.calls.filter(([event]) => event === 'beanpool_reports_not_sent').length;
+    const old = (days: number, reason: string, more: Record<string, unknown> = {}) => ({ reporterPubkey: ana.publicKey, community: NODE, targetPubkey: HARASSER, name: 'Sam', reason, timestamp: Date.now() - days * DAY, ...more });
+
+    it('a Child safety report is tried until it is sent, however long the community was out of reach; any other for 7 days', async () => {
+        const app = await anasApp();
+        mem.async.set(reportsKey(ana.publicKey), JSON.stringify([old(30, CHILD), old(8, 'Other', { targetPubkey: SPAMMER, name: 'Kit' })]));
+        net.up = false;
+        net.sent = [];
+        await app.retryPendingReports();
+        expect(reportsSent().map((r) => r.reason)).toEqual([CHILD]);
+        expect(queued().map((r) => r.reason)).toEqual([CHILD]);
+        // The other is given up on: kept to be told, by name, with nothing of what the member wrote.
+        expect(await untold(app)).toEqual([{ name: 'Kit', childSafety: false }]);
+        net.up = true;
+        net.sent = [];
+        await app.retryPendingReports();
+        expect(reportsSent().map((r) => r.reason)).toEqual([CHILD]);
+        expect(reportsSent()[0]).not.toHaveProperty('name');
+        expect(queued()).toEqual([]);
+        expect(await untold(app)).toHaveLength(1);
+    });
+
+    it('a report the community refuses for good is told, whatever language it answers in and whatever it was about', async () => {
+        for (const [reason, answer] of [
+            [CHILD, { error: 'Échec : il faut être membre', code: 'report_refused' }],
+            ['Other', { error: 'Only members of this community can do this.', code: 'not_a_member' }],
+        ] as const) {
+            mem.async.clear();
+            mem.async.set(ANCHOR, NODE);
+            const app = await anasApp();
+            net.up = false;
+            expect((await app.blockAndReport(HARASSER, { reporterPubkey: ana.publicKey, reason, name: 'Sam' })).report).toBe('waiting');
+            expect(await untold(app)).toEqual([]);
+            net.up = true;
+            net.status = 403;
+            net.answer = answer;
+            await app.retryPendingReports();
+            expect(queued()).toEqual([]);
+            expect(await untold(app)).toEqual([{ name: 'Sam', childSafety: reason === CHILD }]);
+        }
+    });
+
+    it('said after every retry until the member has read it, then never again; one given up on meanwhile is still told', async () => {
+        const app = await anasApp();
+        await app.retryPendingReports();
+        expect(saidNotSent()).toBe(0);
+        mem.async.set(reportsKey(ana.publicKey), JSON.stringify([old(8, 'Other')]));
+        await app.retryPendingReports();
+        await app.retryPendingReports();
+        expect(saidNotSent()).toBe(2);
+        const first = (await app.notSentReports())!;
+        // Another is given up on while the member reads the first.
+        mem.async.set(reportsKey(ana.publicKey), JSON.stringify([old(9, 'Other', { name: 'Kit' })]));
+        await app.retryPendingReports();
+        await first.told();
+        await first.told();
+        expect(await untold(app)).toEqual([{ name: 'Kit', childSafety: false }]);
+        await (await app.notSentReports())!.told();
+        expect(await app.notSentReports()).toBeNull();
+        rn.emit.mockClear();
+        await app.retryPendingReports();
+        expect(saidNotSent()).toBe(0);
+        // Nothing of it is left on the phone.
+        expect([...mem.async.keys()].filter((key) => key.includes('not_sent'))).toEqual([]);
+    });
+
+    it("told to its own account only: the next one on the phone hears nothing, and it is there when Ana's comes back", async () => {
+        const app = await anasApp();
+        mem.async.set(reportsKey(ana.publicKey), JSON.stringify([old(8, 'Other')]));
+        await app.retryPendingReports();
+        await app.signOut(ana);
+        await app.restore(ben);
+        rn.emit.mockClear();
+        await app.retryPendingReports();
+        expect(saidNotSent()).toBe(0);
+        expect(await untold(app)).toEqual([]);
+        await app.signOut(ben);
+        await app.restore(ana);
+        expect(await untold(app)).toEqual([{ name: 'Sam', childSafety: false }]);
+    });
+
+    it('one past its time as the member reports the same person again is not told: the new report stands in its place', async () => {
+        const app = await anasApp();
+        mem.async.set(reportsKey(ana.publicKey), JSON.stringify([old(8, 'Other'), old(8, 'Other', { targetPubkey: SPAMMER, name: 'Kit' })]));
+        net.up = false;
+        expect(await app.report(HARASSER, 'Spam or scam')).toBe('waiting');
+        expect(queued().map((r) => r.reason)).toEqual(['Spam or scam']);
+        // The other one, which nothing replaces, is.
+        expect(await untold(app)).toEqual([{ name: 'Kit', childSafety: false }]);
+    });
+
+    it("Report on a request, which hears of the block alone: a report of the person that will not go is told", async () => {
+        const app = await anasApp();
+        net.status = 400;
+        net.answer = { error: 'x', code: 'report_refused' };
+        expect(await app.blockUser(HARASSER, ana.publicKey, CHILD, undefined, 'Sam')).toBe(true);
+        expect(await untold(app)).toEqual([{ name: 'Sam', childSafety: true }]);
+        // The Block sheet says it itself, so it isn't told twice.
+        expect(await app.report(SPAMMER, 'Other')).toBe('not sent');
+        expect(await untold(app)).toHaveLength(1);
     });
 
     it('is tried again as the app starts, every 5 minutes while it is open, as it comes back, and with the background sync before the mail', async () => {

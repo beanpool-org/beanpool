@@ -27,19 +27,26 @@ export function useCanAddToContacts(identity: BeanPoolIdentity, pubkey: string, 
     return on && !!here && !here.held;
 }
 
-/** The line that says they are a contact, else the sheet that adds them while `open`. */
-export function AddToContacts({ identity, pubkey, callsign, open, onClose }: { identity: BeanPoolIdentity; pubkey: string; callsign: string; open: boolean; onClose: () => void }): ReactNode {
+/**
+ * The line that says they are a contact, else the sheet that adds them while `open`. `focusBack`: where keyboard focus goes
+ * when the sheet closes, since the menu's row that opened it has gone by then: the page's ⋯ button, as MemberSheet's does.
+ */
+export function AddToContacts({ identity, pubkey, callsign, open, onClose, focusBack }: {
+    identity: BeanPoolIdentity; pubkey: string; callsign: string; open: boolean; onClose: () => void; focusBack?: () => HTMLElement | null | undefined;
+}): ReactNode {
     const key = pubkey.toLowerCase();
     const here = useContactFor(identity, key);
     if (!here) return null;
     const { contacts, held } = here;
     if (held) return <p data-testid="in-your-contacts" className="mt-3 text-xs text-nature-600 dark:text-nature-300 m-0">{t('In your contacts as {name}', { name: held.name })}</p>;
-    return open ? <AddSheet identity={identity} pubkey={key} callsign={callsign} contacts={contacts} onClose={onClose} /> : null;
+    return open ? <AddSheet identity={identity} pubkey={key} callsign={callsign} contacts={contacts} onClose={onClose} focusBack={focusBack} /> : null;
 }
 
-function AddSheet({ identity, pubkey, callsign, contacts, onClose }: { identity: BeanPoolIdentity; pubkey: string; callsign: string; contacts: Contact[]; onClose: () => void }) {
+function AddSheet({ identity, pubkey, callsign, contacts, onClose, focusBack }: {
+    identity: BeanPoolIdentity; pubkey: string; callsign: string; contacts: Contact[]; onClose: () => void; focusBack?: () => HTMLElement | null | undefined;
+}) {
     const ref = useRef<HTMLDivElement>(null);
-    useDialogFocus(ref, onClose);
+    useDialogFocus(ref, onClose, { fallback: focusBack });
     const [name, setName] = useState(callsign);
     const [same, setSame] = useState<Contact | null>(null);
     const [problem, setProblem] = useState<string | null>(null);
@@ -70,7 +77,7 @@ function AddSheet({ identity, pubkey, callsign, contacts, onClose }: { identity:
         <div className="fixed inset-0 z-[130] flex items-center justify-center p-4 bg-black/60" onClick={onClose}>
             <div ref={ref} role="dialog" aria-modal="true" aria-labelledby="add-contact-title" data-testid="add-to-contacts-sheet" onClick={(e) => e.stopPropagation()}
                 className="w-full max-w-md rounded-2xl p-5 bg-white dark:bg-nature-900 text-nature-900 dark:text-white border border-nature-200 dark:border-nature-700 text-left">
-                <h2 id="add-contact-title" className="text-base font-bold m-0 mb-3 break-words">{t('Add @{callsign} to your contacts', { callsign })}</h2>
+                <h2 id="add-contact-title" tabIndex={-1} className="text-base font-bold m-0 mb-3 break-words outline-none">{t('Add @{callsign} to your contacts', { callsign })}</h2>
                 {same ? (
                     <>
                         <p className="text-sm m-0 mb-4">{t('{name} is already in your list. Add @{callsign} to that person?', { name: same.name, callsign })}</p>

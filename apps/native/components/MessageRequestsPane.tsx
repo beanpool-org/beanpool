@@ -101,7 +101,7 @@ function RequestCard({ entry, myPubkey, onOpen, onAccepted, onChanged, community
     // Report: the line's report and a block of its sender (utils/request-report.ts). The sheet stays under the dialog until OK.
     const submitReport = async (reason: string) => {
         try {
-            const outcome = await reportRequestAndBlock(entry.id, preview.line ?? null, peer, reason, myPubkey, ...there);
+            const outcome = await reportRequestAndBlock(entry.id, preview.line ?? null, peer, reason, myPubkey, community, entry.peerCallsign || entry.name);
             const notSent = outcome === 'reported' ? null : requestReportNotSentWords(outcome);
             // A report that did not go whole still blocked them (each such sentence ends "They are blocked."): that is the title,
             // and the sentence is the message, since Android cuts a title at two lines.

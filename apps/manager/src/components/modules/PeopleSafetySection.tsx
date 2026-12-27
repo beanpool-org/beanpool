@@ -23,6 +23,7 @@ import { resolveNodeApiUrl, buildAdminHeaders, pruneInviteBranch, removeReported
 import { LoadMoreRow } from '../../lib/node-data-pages';
 import { bulkDeleteInBatches, sendBulkDeleteBatch, describeBulkDeleteOutcome } from '../../lib/bulk-delete-posts';
 import { nodeCredential } from '../../lib/profiles';
+import { blockedByLine } from '../../lib/blocked-by';
 import { ReportedGroupMessage } from './ReportedGroupMessage';
 import { ReportedDirectMessage } from './ReportedDirectMessage';
 import { ReportedComplaint } from './ReportedComplaint';
@@ -600,6 +601,9 @@ export function PeopleSafetySection({
                                                             return `Target: ${target ? `${target.slice(0, 16)}...` : 'Unknown'}`;
                                                         })()}
                                                     </span>
+                                                    {blockedByLine(report.blockedByCount) && (
+                                                        <span className="text-xs text-nature-200" data-testid="blocked-by">{blockedByLine(report.blockedByCount)}</span>
+                                                    )}
                                                 </div>
 
                                                 {hasPost && (

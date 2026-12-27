@@ -103,6 +103,21 @@ describe('moderator Settings (App)', () => {
         }
     });
 
+    it('says how many members blocked the member a report is about, never who (slice R3)', async () => {
+        const kept = REPORTS[2];
+        REPORTS[2] = { ...kept, blockedByCount: 1 };
+        try {
+            await renderAppAs(`#handoff=${TOKEN}`);
+            await waitFor(() => expect(screen.getAllByTestId('moderator-report')).toHaveLength(3));
+            const lines = screen.getAllByTestId('blocked-by');
+            expect(lines).toHaveLength(1);
+            expect(lines[0]).toHaveTextContent(/^Blocked by 1 member$/);
+            expect(within(screen.getAllByTestId('moderator-report')[2]).getByTestId('blocked-by')).toBe(lines[0]);
+        } finally {
+            REPORTS[2] = kept;
+        }
+    });
+
     it('signed in as a moderator, Settings shows only Reports, and the top bar says Moderator', async () => {
         await renderAppAs(`#handoff=${TOKEN}`);
         expect(screen.getByText('Moderator')).toBeInTheDocument();

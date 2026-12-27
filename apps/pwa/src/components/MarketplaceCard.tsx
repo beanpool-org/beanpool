@@ -356,7 +356,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
                     {floor ? (
                         // The name takes the line's room; a distance with no room beside it goes under it, never over it.
-                        <div data-testid="listing-list-who" className="flex flex-wrap items-center gap-x-2 gap-y-1 min-w-0">
+                        <div data-testid="listing-list-who" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 min-w-0">
                             <div className="flex-auto min-w-0 max-w-full">{author}</div>
                             {distance}
                         </div>

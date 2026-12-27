@@ -96,7 +96,7 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
 
     if (mode === 'floor') {
         return (
-            <div data-testid="author-floor" className={`flex items-center gap-1.5 min-w-0 ${className}`}>
+            <div data-testid="author-floor" className={`flex items-center gap-1 min-w-0 ${className}`}>
                 <MiniAvatar callsign={callsign} avatarUrl={avatarUrl} publicKey={publicKey} size={20} />
                 {showTier && (
                     <span data-testid="author-tier" role="img" aria-label={tierWords(tier.label)} title={tierWords(tier.label)} className={`w-[18px] h-[18px] shrink-0 rounded-full border flex items-center justify-center text-[10px] ${tier.bg} ${tier.border}`}>

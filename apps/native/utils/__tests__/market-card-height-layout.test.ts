@@ -1093,7 +1093,7 @@ describe('the list card at 320 x 1.3 (the floor): two title lines, a whole name,
                 const who = card.querySelector('[data-testid="card-who"]')!;
                 if (l.cut(name)) {
                     const badge = card.querySelector('[data-testid="author-tier"]')!;
-                    expect(l.width(name), `${post.title}: the name ${name.textContent} has the line`).toBeCloseTo(l.width(who) - l.width(badge) - 6 - l.box(badge).left, 0);
+                    expect(l.width(name), `${post.title}: the name ${name.textContent} has the line`).toBeCloseTo(l.width(who) - l.width(badge) - 4 - l.box(badge).left, 0);
                     expect(l.box(distance).top, `${post.title}: the distance is under the name`).toBeGreaterThanOrEqual(l.height(name) - 0.5);
                 }
                 // A short name, and the enterprise's, are whole.

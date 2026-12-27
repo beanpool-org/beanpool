@@ -167,7 +167,7 @@ const makeStyles = ({ colors }: ThemeContextType) => StyleSheet.create({
     floorContainer: {
         flexDirection: 'row',
         alignItems: 'center',
-        gap: 6,
+        gap: 4,
         minWidth: 0,
     },
     floorCallsign: {

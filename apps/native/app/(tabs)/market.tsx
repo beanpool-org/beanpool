@@ -212,7 +212,7 @@ export default function MarketScreen() {
         },
         // The small screen's who line: the poster, then how far on the same line where both fit, else under it. The name's box
         // may grow but not shrink: a shrinking box is squeezed beside the distance by the layout engine instead of wrapping it.
-        floorWho: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 8, rowGap: 2 },
+        floorWho: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2 },
         floorName: { flexGrow: 1, minWidth: 0, maxWidth: '100%' },
         compactTitle: {
             fontSize: 14,

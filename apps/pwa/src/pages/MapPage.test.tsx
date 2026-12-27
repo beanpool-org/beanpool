@@ -5765,7 +5765,7 @@ describe('MapPage: New Post is a chooser, then a full-screen form (SM4)', () => 
         const { panel } = await byPlus();
         await press(within(panel).getByRole('button', { name: '🟢 Offer' }));
         expect([...panel.querySelectorAll('[data-field]')].map(el => el.getAttribute('data-field')))
-            .toEqual(['title', 'category', 'description', 'photos', 'location', 'price']);
+            .toEqual(['title', 'category', 'description', 'photos', 'location', 'price', 'audience']);
         await press(within(panel).getByRole('button', { name: 'Back' }));
         expect(within(panel).getByTestId('new-post-type-line-offer')).toBeTruthy();
     });

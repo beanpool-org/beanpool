@@ -4922,6 +4922,7 @@
   "See all {n} ›": "Tazama zote {n} ›",
   "Written in {language}": "Imeandikwa kwa {language}",
   "This may be out of date.": "Hili huenda limepitwa na wakati.",
+  "This may have been written for a group only. Pick who can see it before you post.": "Huenda hii iliandikwa kwa ajili ya kikundi pekee. Chagua nani anaweza kuiona kabla hujachapisha.",
   "Marked {date}": "Imetiwa alama {date}",
   "Gathered with the assistant from the sources above. Checked by {name}.": "Yamekusanywa na msaidizi kutoka vyanzo vilivyo hapo juu. Yamekaguliwa na {name}.",
   "Written by": "Imeandikwa na",

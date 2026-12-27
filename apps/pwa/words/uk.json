@@ -5268,6 +5268,7 @@
   "See all {n} ›": "Переглянути всі ({n}) ›",
   "Written in {language}": "Мова: {language}",
   "This may be out of date.": "Це може бути застарілим.",
+  "This may have been written for a group only. Pick who can see it before you post.": "Можливо, це було написано лише для групи. Виберіть, хто зможе це бачити, перш ніж публікувати.",
   "Marked {date}": "Позначено {date}",
   "Gathered with the assistant from the sources above. Checked by {name}.": "Зібрано за допомогою асистента з наведених вище джерел. Перевірив(ла): {name}.",
   "Written by": "Автор",

@@ -4737,6 +4737,7 @@
   "See all {n} ›": "すべて見る（{n}）›",
   "Written in {language}": "{language}で書かれています",
   "This may be out of date.": "情報が古くなっている可能性があります。",
+  "This may have been written for a group only. Pick who can see it before you post.": "これはグループ限定で書かれたものかもしれません。投稿する前に、誰に公開するかを選んでください。",
   "Marked {date}": "{date}にマーク",
   "Gathered with the assistant from the sources above. Checked by {name}.": "上記の情報源をもとにアシスタントとまとめました。確認：{name}。",
   "Written by": "執筆者",

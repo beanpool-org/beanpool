@@ -4914,6 +4914,7 @@
   "See all {n} ›": "Tüm {n} öğeyi gör ›",
   "Written in {language}": "{language} dilinde yazıldı",
   "This may be out of date.": "Bu bilgi güncelliğini yitirmiş olabilir.",
+  "This may have been written for a group only. Pick who can see it before you post.": "Bu yalnızca bir grup için yazılmış olabilir. Paylaşmadan önce bunu kimlerin görebileceğini seç.",
   "Marked {date}": "{date} tarihinde işaretlendi",
   "Gathered with the assistant from the sources above. Checked by {name}.": "Yukarıdaki kaynaklardan asistan ile derlendi. {name} tarafından kontrol edildi.",
   "Written by": "Yazan",

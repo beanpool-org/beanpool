@@ -1101,7 +1101,8 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
             setPostError(amountRefusalWords(creditsRead.refusal));
             return;
         }
-        if (isNaN(creditsNum) || creditsNum <= 0) {
+        // 0 is a price: the enterprise gives it away, as on the member's own form, and the node takes it.
+        if (isNaN(creditsNum) || creditsNum < 0) {
             setPostError(t('Please enter a valid credit amount'));
             return;
         }
@@ -3067,12 +3068,6 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                             </button>
                         </div>
 
-                        {postError && (
-                            <div className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 rounded-xl text-xs font-semibold">
-                                {postError}
-                            </div>
-                        )}
-
                         <form onSubmit={handleCreatePost} className="space-y-4">
                             <div>
                                 <label className="block text-xs font-bold text-nature-600 dark:text-nature-400 uppercase tracking-wider mb-1">
@@ -3204,6 +3199,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         {t('Recurring listing (stays active after purchase)')}
                                     </span>
                                 </label>
+                            )}
+
+                            {/* Why it was not posted, right above the button: at the top of this form it was scrolled out of sight. */}
+                            {postError && (
+                                <div role="alert" className="p-3 bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 rounded-xl text-xs font-semibold">
+                                    {postError}
+                                </div>
                             )}
 
                             <div className="flex gap-3 pt-3">

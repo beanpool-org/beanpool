@@ -1,5 +1,5 @@
 /**
- * Settings → Account Deletion & Sign Out → Permanently Delete Account, by the phone's rule (Marty, 2026-09-29;
+ * Settings → Delete my account, by the phone's rule (Marty, 2026-09-29;
  * lib/delete-here.ts): the node deletes the account at the community the web app talks to, and this browser's copy of
  * the key goes only when no other community it serves keeps it.
  *
@@ -56,8 +56,7 @@ function pageNode(answer: 'member' | 'stranger' | 'down') {
 
 async function openDelete() {
     render(<SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}} />);
-    fireEvent.click(await screen.findByText('⚠️ Account Deletion & Sign Out'));
-    fireEvent.click(screen.getByRole('button', { name: 'Permanently Delete Account' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
     fireEvent.change(screen.getByLabelText(/Type callsign Kim or DELETE/), { target: { value: 'DELETE' } });
 }
 

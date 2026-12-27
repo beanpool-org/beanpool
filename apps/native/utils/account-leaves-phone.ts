@@ -458,7 +458,7 @@ async function forgetThisPhoneForMailBeforeLeaving(account: LeavingAccount | nul
 }
 
 /**
- * "Sign Out (Device Only)", and the phone's half of the self-delete purge at the member's last community on the phone
+ * "Sign out of this phone", and the phone's half of the self-delete purge at the member's last community on the phone
  * once the node has answered (settings.tsx, delete-here.ts `planDelete`):
  * the open community's tables are dropped, the account is released ({@link releaseAccountFromPhone}), then its key and
  * app storage go (identity.ts `wipeIdentity`).

@@ -1,7 +1,7 @@
 /**
  * Taking the account off the phone asks the phone's lock first, as Settings' Sign Out does (PR #1205 review 4112404471).
  *
- * Sign Out (Device Only) has always asked LocalAuth.authenticateUser before the key goes. Two other doors took it off with
+ * Sign out of this phone has always asked LocalAuth.authenticateUser before the key goes. Two other doors took it off with
  * no check:
  * - node-mismatch's "Delete this account from this phone". Since PR #1205 it asked the lock only for an account WITH 12
  *   words (the check before they are shown), leaving the account with no words, the one that can't come back, open.

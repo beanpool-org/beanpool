@@ -15,6 +15,9 @@ import * as api from '../lib/api';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { EXAMPLES_UNTIL, EXAMPLE_LISTINGS, EXAMPLES_HEADING, exampleLabel, showExampleListings } from '../lib/example-listings';
 import { ExampleListings } from '../components/ExampleListings';
+import { wideWindow } from '../wide-window.test-support';
+
+wideWindow();
 
 vi.mock('../lib/avatar', () => ({ resolveAvatarUrl: vi.fn((url) => url) }));
 vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
@@ -181,7 +184,7 @@ describe('a member\'s Market on the global community', () => {
         await act(async () => { fireEvent.change(search, { target: { value: '' } }); });
         await settle();
         expect(exampleCards()).toHaveLength(EXAMPLE_LISTINGS.length);
-        await act(async () => { screen.getByRole('button', { name: '🟢 Offers' }).click(); });
+        await act(async () => { screen.getByRole('button', { name: 'Offers' }).click(); });
         await settle();
         expect(exampleCards()).toHaveLength(0);
     });

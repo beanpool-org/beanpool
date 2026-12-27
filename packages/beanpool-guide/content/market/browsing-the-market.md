@@ -17,7 +17,7 @@ Tap **Market** in the row of tabs. You see what people in your community are off
 - **A line shows where you stopped.** **New since you last looked** sits above the first post that was already listed when you last left the Market on this phone or in this browser; it is not there the first time, when nothing is newer, or while you search or filter, and the phone's grid does not draw it.
 - **A post an owner has pinned** sits at the very top, under **Pinned**, whatever its age.
 
-In the list and compact views you see the day headings. The grid shows the same order without them. On the phone the Market opens as a list; in the web app it opens as cards. **For You** keeps its own order. Under **Events** the soonest comes first, with **Today**, **This weekend** and **Next 7 days**. A search shows the posts that best match your words. Pull the list down on the phone to refresh it.
+In the list and compact views you see the day headings. The grid shows the same order without them. The Market opens as a list on the phone, and in the web app on a small window; on a wider window the web app opens it as cards. Once you pick another look, it stays. **For You** keeps its own order. Under **Events** the soonest comes first, with **Today**, **This weekend** and **Next 7 days**. A search shows the posts that best match your words. Pull the list down on the phone to refresh it.
 
 On the global community, the Market shows the newest within 250 km of your area (the rough place you give the community when you join, or in **Settings**), each post with how far away it is. A line above the list says so: **Newest within 250 km of your area.** It is the same on the phone and in the web app, and on the phone it does not need you to let the app use your location. With a **Distance**, both apps show the newest within it. In the web app the line then says **Newest within 5 km of the place you picked.**, and each post shows how far away it is. In the web app, near your area the line has **Show everywhere** for the newest from everywhere. With a **Distance**, open **Distance** and tap **Reset** to go back to your area, then tap **Show everywhere**. When fewer than eight are near you, the newest from elsewhere come underneath under **Newest from elsewhere**, on the phone and the web app. They don't when you have picked a **Distance**, typed a search, or are looking at **Events**. See "Finding things near you".
 
@@ -48,11 +48,18 @@ The second row narrows it down. On the phone:
 - **Trust:** only posts by members who have not traded yet (**Founding**), by **Newcomers**, or by members with at least a certain trust badge.
 - **Beans only:** hides posts that also ask for some cash.
 
-In the web app the buttons are **Category**, **Distance**, **🌱 New members** (members who have not traded yet) and **🫘 Beans only**. There is no Trust filter.
+In the web app the second row has **Category**, **Distance** and **More**. **Category** opens the pictures under the row: tap one, or **All** for every category. **More** holds the rest, and each choice counts at once:
 
-If you belong to groups, a row of group buttons appears too. **All Groups & Public** shows everything; a group's button shows only posts for that group. In the web app the groups are in a dropdown instead of a row.
+- **Beans only:** hides listings that also need cash.
+- **New members:** only posts by people still waiting for a first trade.
+- **Everyone and my groups**, if you belong to a group: tap it to pick one group.
+- **Pricing Guide:** what things usually cost.
 
-On the phone, if nothing matches, tap **Clear All Filters**. In the web app an empty list says **No items found**, and there is no such button.
+There is no Trust filter in the web app. A **›** at the end of a row means there is more: slide the row sideways.
+
+On the phone, if you belong to groups, a row of group buttons appears too. **All Groups & Public** shows everything; a group's button shows only posts for that group.
+
+On the phone, if nothing matches, tap **Clear All Filters**. In the web app an empty list says **No items found**, with **Clear filters** under it. While a category, a distance or anything in **More** is on and there are posts to see, the web app says **Filters on** above the first one: tap **Clear** beside it to turn them off.
 
 On the phone, when you have scrolled down and a search or filter is on, a small chip at the top shows what it is. Tap the chip to change it. Tap **✕** on it to clear the search and every filter.
 

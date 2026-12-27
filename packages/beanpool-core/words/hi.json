@@ -3939,6 +3939,12 @@
     "one": "{n} दिन शेष",
     "other": "{n} दिन शेष"
   },
+  "Show my 12 words": "मेरे 12 शब्द दिखाएं",
+  "I still have my 12 words": "मेरे पास अभी भी मेरे 12 शब्द हैं",
+  "Add a sign-in": "साइन-इन जोड़ें",
+  "Connect a sign-in": "एक साइन-इन कनेक्ट करें",
+  "Sign out anyway": "वैसे भी साइन आउट करें",
+  "Go back": "वापस जाएँ",
   "Block {name}": "{name} को ब्लॉक करें",
   "Unblock {name}": "{name} को अनब्लॉक करें",
   "Approve and hold in trust": "स्वीकृत करें और सुरक्षित रखें",

@@ -250,6 +250,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                 <button
                     type="button"
                     data-testid="poll-compact-row"
+                    data-whole-card
                     onClick={onOpen}
                     disabled={!onOpen}
                     aria-label={[t('Open poll: {title}', { title: livePost.title }), status, rowMark].filter(Boolean).join(', ')}

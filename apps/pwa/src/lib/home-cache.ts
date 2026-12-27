@@ -145,7 +145,7 @@ const CLEAR_WAIT_MS = 2_000;
 
 /**
  * Every copy this file keeps, for every community and reader, gone: part of lib/device-prefs.ts `clearAccountStorage`
- * (Sign Out (Device Only), a delete at the last community: `'signed-out'`), of leaving a community the web app was
+ * (Sign out of this browser, a delete at the last community: `'signed-out'`), of leaving a community the web app was
  * pointed at, and of Force Clear & Re-Sync (`'cleared'`: the account stays).
  *
  * The epoch ends first (lib/account-epoch.ts), so no page, here or in another tab, writes back what it holds; Home

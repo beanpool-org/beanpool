@@ -16,6 +16,7 @@ import { ReviewModal } from '../components/ReviewModal';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
 import { clearWaitingArchetype, keepQuizResult, keepWaitingArchetype, onGuestVisit, removeWorkingStyle } from '../utils/working-style';
 import { parseArchetype, calculateSynergy, newestArchetype, publicArchetype, ARCHETYPES, type QuizResult, type PublicCreatorChannel } from '@beanpool/core';
+import { ListingPrice } from '../components/ListingPrice';
 import { ListPhoto } from '../components/ListPhoto';
 import { getCanonicalProfile } from '../utils/canonical-profile';
 import { ChannelChips } from '../components/ChannelChips';
@@ -33,7 +34,7 @@ import { cardNeedsFetch, fetchCardByKey } from '../utils/members-lookup';
 import { useShowcaseMode } from '../utils/use-reader-features';
 import { readsOwn } from '../utils/reads-own';
 import { LocalCommunityMark } from '../components/showcase/LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, formatDate, formatHundredths, formatNumber, freePriceWords, isHundredths, isLocalGuide, ledgerPeerName, t, tn, type TierName, vouchMaxFor, vouchFor, raiseVouchFor } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, LOCAL_GUIDE_WORDS, formatDate, formatHundredths, formatNumber, isHundredths, isLocalGuide, ledgerPeerName, t, tn, type TierName, vouchMaxFor, vouchFor, raiseVouchFor } from '@beanpool/core';
 import { beansOn, membersByKey } from '../utils/node-profile';
 import { enterprisesOn } from '../utils/commons-sections';
 import { meetingTips } from '../utils/market-global';
@@ -418,6 +419,8 @@ export default function PublicProfileScreen() {
         dealDateText: { fontSize: 12, fontWeight: '600', color: colors.text.muted },
         creditAmount: { fontWeight: '900', fontSize: 15, color: colors.accent.primary },
         beanIcon: { width: 14, height: 14, marginLeft: 2, resizeMode: 'contain' },
+        listingTop: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2, marginBottom: 4 },
+        listingPrice: { marginLeft: 'auto', flexShrink: 1, maxWidth: '100%' },
         typeBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 5 },
         badgeOffer: { backgroundColor: colors.brand.fill },
         badgeNeed: { backgroundColor: colors.action.fab },
@@ -1651,8 +1654,8 @@ export default function PublicProfileScreen() {
                         </View>
                         <View style={styles.trustRight}>
                             <View style={{ alignItems: 'flex-end' }}>
-                                {/* Whole hundredths (getBalance's balance_c): a true minus below zero, a plus at and above it. */}
-                                <Text style={styles.trustBalance}>{(balanceInfo.balance_c ?? 0) >= 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c ?? 0)}</Text>
+                                {/* Whole hundredths (getBalance's balance_c): a true minus below zero, a plus above it, zero with no sign. */}
+                                <Text style={styles.trustBalance}>{(balanceInfo.balance_c ?? 0) > 0 ? '+' : ''}{formatHundredths(balanceInfo.balance_c ?? 0)}</Text>
                                 <Text style={styles.trustSub}>{t('Beans')}</Text>
                             </View>
                             <MaterialCommunityIcons name="chevron-right" size={22} color={colors.text.secondary} />
@@ -1875,18 +1878,16 @@ export default function PublicProfileScreen() {
                                                             )}
                                                         />
                                                         <View style={{ flex: 1, justifyContent: 'center' }}>
-                                                            <View style={{ flexDirection: 'row', justifyContent: 'space-between', marginBottom: 4 }}>
+                                                            {/* The type and the price, wrapping: a price with no room beside the type takes its own line. */}
+                                                            <View style={styles.listingTop}>
                                                                 <View style={[styles.typeBadge, p.type === 'offer' ? styles.badgeOffer : styles.badgeNeed]}>
                                                                     <Text style={styles.typeBadgeText}>{p.type === 'offer' ? t('OFFER') : p.type === 'need' ? t('NEED') : p.type?.toUpperCase()}</Text>
                                                                 </View>
-                                                                {showsBeans && (
-                                                                <View style={{ flexDirection: 'row', alignItems: 'center' }}>
-                                                                    {/* Priced at 0 it reads Free, with no Beans sign (core listing-price.ts, as on every card). The price is
-                                                                        whole hundredths (the copy's price_c): formatHundredths, "—" for one that isn't. */}
-                                                                    {freePriceWords(p.price_c, p.type) ? <Text style={styles.creditAmount}>{freePriceWords(p.price_c, p.type)}</Text> : <>
-                                                                    <Text style={styles.creditAmount}>{formatHundredths(p.price_c)}</Text>
-                                                                    <Image accessibilityElementsHidden={true} importantForAccessibility="no-hide-descendants" source={require('../assets/images/bean.png')} style={styles.beanIcon} />
-                                                                    </>}
+                                                                {showsBeans && p.type !== 'poll' && (
+                                                                <View style={styles.listingPrice}>
+                                                                    {/* As on every card (ListingPrice): Free at 0, "each" where it is priced for one. The price is whole
+                                                                        hundredths (the copy's price_c), "—" for none. */}
+                                                                    <ListingPrice price_c={p.price_c ?? null} type={p.type} per={p.price_type ?? p.priceType} style={styles.creditAmount} listing={p} />
                                                                 </View>
                                                                 )}
                                                             </View>

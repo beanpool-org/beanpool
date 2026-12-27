@@ -151,7 +151,7 @@ export function PollGridTile({ post, onOpen, fontScale, informal = false, curren
             {/* A tile's height, drawn invisible: the row is one tile row tall, never the poll's own height. */}
             <View style={shell.gridCell} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
                 <View style={styles.ghost} testID="poll-grid-ghost">
-                    <View style={shell.gridImageWrapper} />
+                    <View style={shell.gridPhoto}><View style={shell.gridPhotoHeight} /></View>
                     <View style={{ height: gridTextBlockHeight(scale) }} testID="poll-grid-ghost-text" />
                 </View>
             </View>

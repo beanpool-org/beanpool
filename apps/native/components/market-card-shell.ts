@@ -119,6 +119,12 @@ export function makeCardShell(colors: Colors) {
         mark: { ...cardType(LIST.mark), color: colors.tile.event.ink },
         /** A listing's price at the end of its chip row: the amount (and its unit) 16/800. */
         price: { ...cardType(LIST.price), color: colors.text.body },
+        /**
+         * Its place, the last thing in a wrapping row of chips: at the row's end where it fits beside them, else on a line of its
+         * own at the same edge (money words §2.2). So a chip is never squeezed by a price, and a price wider than the whole row
+         * wraps between its words.
+         */
+        priceEnd: { marginLeft: 'auto', flexShrink: 1, maxWidth: '100%' },
         /** An Elder's card: the gold left border (§1.1 variants). */
         elder: { borderLeftWidth: SHELL.variant.elderBorderLeft, borderLeftColor: colors.trust.star },
         /**
@@ -205,18 +211,26 @@ export function makeCardShell(colors: Colors) {
         gridSecond: { fontSize: GRID.second.size, fontWeight: weightOf(GRID.second), lineHeight: GRID.second.line, color: colors.text.body },
         /**
          * The tile's photo and what sits on it, the same for every kind (slice P3': an event is a listing tile too). The
-         * picture is 4:3 at the tile's width, flush under its top corners (the card's own overflow rounds them); the photo
-         * fills that frame (no percentage height: it is laid over the frame, edge to edge).
+         * picture is 4:3 at the tile's width, flush under its top corners (the card's own overflow rounds them), and taller only
+         * where the words on it need the height (a long price in German), as on the web, or where the tile beside it is taller, so
+         * the two text blocks stay level. Its height is the taller of two things side by side: `gridPhotoHeight`, no wider than a
+         * line and 4:3 tall (a percentage padding is of the width), and `gridFace`, the words. The photo is laid over the frame,
+         * edge to edge (no percentage height).
          */
-        gridImageWrapper: { position: 'relative', width: '100%', aspectRatio: GRID_PHOTO.aspectWidth / GRID_PHOTO.aspectHeight },
+        gridPhoto: { flexDirection: 'row', width: '100%', flexGrow: 1 },
+        gridPhotoHeight: { width: 0, paddingTop: `${(100 * GRID_PHOTO.aspectHeight) / GRID_PHOTO.aspectWidth}%` },
         gridImage: { position: 'absolute', top: 0, right: 0, bottom: 0, left: 0 },
-        /** The type chip's place, the photo's top-left corner: OFFER / NEED, EVENT, as the one chip (CardChip). */
-        gridTypeSlot: { position: 'absolute', top: PILL.inset, left: PILL.inset },
+        /**
+         * What is on the photo: the type chip (OFFER / NEED, EVENT, the one CardChip) in its top-left corner, `gridBadgeRow` at
+         * its foot, each a line of its own, so nothing at the foot is ever drawn over the chip. The least between them is half the
+         * pills' own gap, so the two pills of a pinned event you go to still fit a 4:3 photo at 320 dp and 1.3x.
+         */
+        gridFace: { flex: 1, minWidth: 0, padding: PILL.inset, justifyContent: 'space-between', alignItems: 'flex-start', rowGap: PILL.gap / 2 },
         /**
          * The photo's foot: the pills at its start (a status, 📌 PINNED, a deal, an event's CANCELLED / UPDATED) and the loud
-         * thing at its end (a listing's price, your mark on an event). It wraps upwards when a language needs the room.
+         * thing at its end (a listing's price, your mark on an event). It wraps when a language needs the room.
          */
-        gridBadgeRow: { position: 'absolute', left: PILL.inset, right: PILL.inset, bottom: PILL.inset, flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: PILL.gap },
+        gridBadgeRow: { alignSelf: 'stretch', flexDirection: 'row', flexWrap: 'wrap', alignItems: 'flex-end', gap: PILL.gap },
         /** A pill on the photo: the scrim, its light edge, white words. */
         gridBadge: {
             backgroundColor: colors.overlay.scrim,

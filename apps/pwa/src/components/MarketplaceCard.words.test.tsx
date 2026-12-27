@@ -2,7 +2,7 @@
  * A Market card in the member's language (words S3, web sweep W1): in the grid (with and without a photo), list and
  * compact layouts, an Offer and a Need, and the paused / pending / recurring / founding / cash-too /
  * group-only / own-card marks, every word on it came through t() (the phone's market.tsx keys where the English is the
- * same), its price with the Beans sign. The title, description, names, group and community names are theirs.
+ * same), its price in words. The title, description, names, group and community names are theirs.
  *
  * The author chip is PostAuthorTrust's (another component, its own sweep): drawn here as the name alone.
  */
@@ -35,6 +35,9 @@ const others = ['Sourdough loaf', 'Baked this morning', 'Kofi', 'Garden club', '
 
 const LAYOUTS = ['grid', 'list', 'compact'] as const;
 
+/** The elements that read a whole price, figure and word together (BeansAmount draws the word smaller, inside one span). */
+const priced = (words: string) => screen.getAllByText((_, el) => !!el?.querySelector(':scope > [data-amount-word]') && el.textContent === words);
+
 afterEach(() => { cleanup(); backToEnglish(); });
 
 describe('a Market card in the pseudo-locale', () => {
@@ -49,7 +52,7 @@ describe('a Market card in the pseudo-locale', () => {
             </div>,
         );
         expect(screen.getAllByText('Sourdough loaf').length).toBeGreaterThan(0);
-        expect(screen.getAllByAltText(xx('Beans')).length).toBeGreaterThan(0);
+        expect(priced(xx('{n} Beans an hour').replace('{n}', '12')).length).toBeGreaterThan(0);
         expect(bracketed()).toBeGreaterThan(5);
         expect(bypassing(document.body, { others })).toEqual([]);
     });
@@ -76,7 +79,7 @@ describe('a Market card in the pseudo-locale', () => {
         expect(screen.getAllByText(xx('🔒 Only {group} can see this').replace('{group}', 'Garden club'), { selector: '.rounded-md' }).length).toBeGreaterThan(1);
         expect(screen.getByText(xx('{distance} km').replace('{distance}', '2.4'))).toBeInTheDocument();
         expect(screen.getByText(xx('Food'))).toBeInTheDocument();
-        expect(screen.getAllByText(xx('/hr')).length).toBeGreaterThan(0);
+        expect(priced(xx('{n} Beans an hour').replace('{n}', '12')).length).toBeGreaterThan(0);
         expect(screen.getByText(xx('👤 (You)')).parentElement!.textContent).toContain(xx('by {name} ⛰️ {you}').replace('{name}', 'Kofi').split('{you}')[0]);
         expect(bypassing(document.body, { others })).toEqual([]);
     });
@@ -106,14 +109,13 @@ describe('a Market card in the pseudo-locale', () => {
         expect(screen.getByText('420 m')).toBeInTheDocument();
         expect(screen.getByText('2.4 km')).toBeInTheDocument();
         // 250 hundredths, written as formatHundredths writes them: two decimals whenever there are cents.
-        expect(screen.getByText('2.50')).toBeInTheDocument();
-        expect(screen.getByText('/mo')).toBeInTheDocument();
-        expect(screen.getByText('/day')).toBeInTheDocument();
+        expect(priced('2.50 Beans a month')).toHaveLength(1);
+        expect(priced('12 Beans a day')).toHaveLength(1);
         // The compact row's type chip is the box's one chip now (C1), its capitals from core's upperCase() as the list card's and
         // the tile's (W2, G2), not the lowercase key under a CSS `uppercase` rule.
         expect(screen.getAllByText('OFFER').length).toBeGreaterThan(0);
         expect(screen.queryByText('offer')).toBeNull();
-        expect(screen.getAllByAltText('Beans').length).toBeGreaterThan(0);
+        expect(priced('12 Beans an hour').length).toBeGreaterThan(0);
         expect(screen.getByAltText('Sourdough loaf')).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /enlarged/ })).toBeNull();
     });

@@ -2306,15 +2306,6 @@
   },
   "All taken for now": "Semua sedang diambil",
   "Sold out": "Habis terjual",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "other": "{n} 🫘 per buah"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "other": "atau semua: {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "other": "semua {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "other": "SISA {n}"
   },
@@ -3852,6 +3843,15 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
   },
+  "or all for {n} Bean|or all for {n} Beans": {
+    "other": "atau semua: {n} Kacang"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "other": "semua {n} Kacang"
+  },
+  "This month: {trades} · {in} in · {out} out": "Bulan ini: {trades} · {in} masuk · {out} keluar",
+  "This month so far: {trades} · {in} in · {out} out": "Bulan ini (sebagian): {trades} · {in} masuk · {out} keluar",
+  "This month: no trades yet.": "Bulan ini: belum ada transaksi.",
   "An enterprise": "Sebuah usaha",
   "Someone": "Seseorang",
   "A member or an enterprise": "Seorang anggota atau sebuah usaha",

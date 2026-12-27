@@ -14,40 +14,15 @@ import { MARKETPLACE_CATEGORIES_BY_ID, POST_TYPE_COLORS, formatNodeName, typeWor
 import { PostAuthorTrust, isElder } from './PostAuthorTrust';
 import { copyPriceLine, eventCopyOf, formatNumber, freePriceWords, isPriceUnit, listingChipWords, perItemCard, pinLive, t, upperCase, type ListingChip, formatHundredths } from '@beanpool/core';
 import { Sentence } from './Sentence';
+import { BeansAmount } from './BeansAmount';
 import { BeansText } from './BeansText';
 import { CategoryTile } from './CategoryTile';
 import { styleUntilDrawn, useListPhotoSteps } from '../lib/use-list-photo-steps';
 import { cardObjectPosition } from '../lib/photo-focus';
-import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_TEXT, COMPACT_TITLE, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_BEAN_PX, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
+import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_TEXT, COMPACT_TITLE, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
 
 /** The grid's 4:3 frame anchors upright photos towards the top third (market-card-43). */
 const GRID_CROP: CSSProperties = { objectPosition: '50% 33%' };
-
-/** The unit after a price ("/hr"), as the web card always wrote it; nothing for a fixed price. */
-function priceUnit(priceType: string | undefined): string {
-    if (!isPriceUnit(priceType)) return '';
-    switch (priceType) {
-        case 'hourly': return t('/hr', undefined, 'price per hour');
-        case 'daily': return t('/day', undefined, 'price per day');
-        case 'weekly': return t('/wk', undefined, 'price per week');
-        case 'monthly': return t('/mo', undefined, 'price per month');
-        case 'yearly': return t('/yr', undefined, 'price per year');
-        case 'per_kg': return t('/kg', undefined, 'price per kilo');
-        case 'fixed':
-        case 'each':
-            return '';
-        default: {
-            const _exhaustive: never = priceType;
-            return _exhaustive;
-        }
-    }
-}
-
-/** The price on a card: the language's decimal mark, English as before; "?" when the listing has none. */
-function priceAmount(price_c: number | null | undefined): string {
-    if (price_c === undefined) return '?';
-    return typeof price_c === 'number' ? formatHundredths(price_c) : String(price_c ?? '');
-}
 
 /**
  * "2.4 km" / "800 m", in the member's language, with the phone's words (utils/events.ts formatDistance): the same
@@ -260,19 +235,13 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                 <div className={COMPACT_END}>
                     {/* Compact Price */}
                     {showPrice && (
-                        <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>
+                        <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm leading-tight text-right text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>
                             {freePrice ?? (each ? (<>
-                                <BeansText text={each.price!} />
+                                <BeansAmount amount_c={post.price_c} words={each.price!} />
                                 {each.allShort && (
-                                    <span data-testid="compact-each-all" className="text-[10px] font-medium text-nature-600 dark:text-nature-300"><BeansText text={each.allShort} px={10} /></span>
+                                    <span data-testid="compact-each-all" className="text-[10px] font-medium text-nature-600 dark:text-nature-300"><BeansAmount amount_c={post.lot?.price_c} words={each.allShort} /></span>
                                 )}
-                            </>) : (<>
-                                {priceAmount(post.price_c)}
-                                <img src="/assets/bean.png" className="mx-0.5" style={{ width: '12px', height: '12px', flexShrink: 0 }} alt={t('Beans')} />
-                                <span className="text-[9px] text-nature-500 font-normal">
-                                    {priceUnit(post.priceType)}
-                                </span>
-                            </>))}
+                            </>) : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />)}
                         </span>
                     )}
 
@@ -314,13 +283,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     <div data-testid="listing-list-head" className={`flow-root min-w-0 leading-none -mb-1${popUp ? ` ${POP_UP_CLOSE_ROOM}` : ''}`}>
                         {showPrice && (
                             <span data-testid="listing-list-price" className={`float-right rtl:float-left ms-2 mb-1 flex flex-row items-center flex-nowrap ${LIST_TYPE.price} ${CARD_INK.title}`}>
-                                {freePrice ?? (each ? <BeansText text={each.price!} px={LIST_BEAN_PX} /> : (<>
-                                    {priceAmount(post.price_c)}
-                                    <img src="/assets/bean.png" className="mx-0.5" style={{ width: `${LIST_BEAN_PX}px`, height: `${LIST_BEAN_PX}px`, flexShrink: 0 }} alt={t('Beans')} />
-                                    <span className={`${LIST_TYPE.priceUnit} ${CARD_INK.secondary}`}>
-                                        {priceUnit(post.priceType)}
-                                    </span>
-                                </>))}
+                                {freePrice ?? (each ? <BeansAmount amount_c={post.price_c} words={each.price!} /> : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />)}
                             </span>
                         )}
                         <span data-testid="listing-list-chips" className="[&>span]:me-1 [&>span]:mb-1 [&>span]:align-top">
@@ -362,7 +325,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
                     {each && (
                         <p data-testid="listing-list-each-line" className={`m-0 ${LIST_TYPE.distance} ${CARD_INK.secondary}`}>
                             <span className="inline-block whitespace-nowrap">{each.stock}</span>
-                            {each.orAll && <> · <span className="inline-block whitespace-nowrap"><BeansText text={each.orAll} /></span></>}
+                            {each.orAll && <> · <span className="inline-block"><BeansText text={each.orAll} /></span></>}
                         </p>
                     )}
 
@@ -419,62 +382,64 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
     return (
         <div data-testid="listing-grid-tile" className={`${gridTile({ elder: elderCard })} cursor-pointer transition-shadow duration-300 hover:shadow-md`}>
             {/* 4:3 Media Box at Card Top (edge to edge, radius 14) */}
-            <div className={GRID_PHOTO}>
-                {displayImage ? (
-                    cardPicture(<CategoryTile category={post.category} kind={tileKind} size="grid" />, focusCrop ?? GRID_CROP)
-                ) : (
-                    <CategoryTile category={post.category} kind={tileKind} size="grid" />
-                )}
-
-                {/* Top-leading: the type chip */}
-                <div className="absolute top-2 left-2">
-                    <span className={chip(post.type === 'offer' ? 'offer' : 'need')}>
-                        {upperCase(typeWords(post.type))}
-                    </span>
+            {/* It grows past 4:3 only when a long price needs the height (a box that may overflow keeps its content's height): the
+                picture lies behind and clips itself, the type chip and the foot row are in the flow, so a three-line "each" price
+                (German, Tamil) never covers the chip and is never cut. */}
+            <div className={GRID_PHOTO} style={{ overflow: 'visible' }}>
+                <div className="absolute inset-0 overflow-hidden">
+                    {displayImage ? (
+                        cardPicture(<CategoryTile category={post.category} kind={tileKind} size="grid" />, focusCrop ?? GRID_CROP)
+                    ) : (
+                        <CategoryTile category={post.category} kind={tileKind} size="grid" />
+                    )}
                 </div>
 
-                {/* Top-trailing: Remote node badge if any */}
-                {nodeBadge && (
-                    <div className="absolute top-2 right-2 font-bold bg-indigo-500/90 text-white backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
-                        🌐 {nodeBadge}
+                {/* In the flow, at least the photo's height: the box's height is this column's when the column is taller. */}
+                <div className="relative flex flex-col min-h-full">
+                    {/* Top-leading: the type chip */}
+                    <div className="relative self-start mt-2 ml-2">
+                        <span className={chip(post.type === 'offer' ? 'offer' : 'need')}>
+                            {upperCase(typeWords(post.type))}
+                        </span>
                     </div>
-                )}
 
-                {/* The foot row: the status chip and 📌 PINNED at the start, the price at the end; it wraps upward when a
-                    long language needs it. */}
-                <div data-testid="grid-badge-row" className="absolute left-2 right-2 bottom-2 flex flex-wrap items-end gap-1 pointer-events-none">
-                    {/* Status chip: at most ONE by precedence PENDING > YOU */}
-                    {statusChip && (
-                        <div className={`font-bold rounded-lg shadow-sm text-[0.6rem] px-2 py-1 pointer-events-auto ${statusChip.className}`}>
-                            {statusChip.text}
+                    {/* Top-trailing: Remote node badge if any */}
+                    {nodeBadge && (
+                        <div className="absolute top-2 right-2 font-bold bg-indigo-500/90 text-white backdrop-blur-sm rounded-lg shadow-sm text-[0.6rem] px-1.5 py-0.5">
+                            🌐 {nodeBadge}
                         </div>
                     )}
 
-                    {isPinned && (
-                        <span data-testid="card-pinned-chip" className={GRID_SCRIM_PILL}>{t('📌 PINNED')}</span>
-                    )}
+                    {/* The foot row: the status chip and 📌 PINNED at the start, the price at the end; it wraps upward when a
+                        long language needs it. */}
+                    <div data-testid="grid-badge-row" className="relative mt-auto mx-2 mb-2 pt-0.5 flex flex-wrap items-end gap-1 pointer-events-none">
+                        {/* Status chip: at most ONE by precedence PENDING > YOU */}
+                        {statusChip && (
+                            <div className={`font-bold rounded-lg shadow-sm text-[0.6rem] px-2 py-1 pointer-events-auto ${statusChip.className}`}>
+                                {statusChip.text}
+                            </div>
+                        )}
 
-                    {/* Price pill bottom-trailing */}
-                    {showPrice && (
-                        <div className={`ml-auto bg-nature-900/90 backdrop-blur-md text-white font-bold tracking-tight shadow-md bottom-2 ${each && !freePrice ? 'px-2' : 'px-2.5'} py-1 rounded-lg text-sm pointer-events-auto`}>
-                            {each && !freePrice ? (
-                                <span data-testid="grid-each-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
-                                    <BeansText text={each.price!} className="whitespace-nowrap" />
-                                    {each.allShort && <BeansText text={each.allShort} px={10} className="text-[10px] font-normal opacity-80 whitespace-nowrap leading-none" />}
-                                </span>
-                            ) : (
-                            <span style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
-                                {freePrice ? <span>{freePrice}</span> : (<>
-                                    <span>{priceAmount(post.price_c)}</span>
-                                    <span className="text-[10px] font-normal opacity-80 pl-0.5 flex items-center" style={{ flexShrink: 0 }}>
-                                        <img src="/assets/bean.png" style={{ width: '12px', height: '12px', marginLeft: '2px', marginRight: '2px', flexShrink: 0 }} alt={t('Beans')} />
-                                        {priceUnit(post.priceType)}
+                        {isPinned && (
+                            <span data-testid="card-pinned-chip" className={GRID_SCRIM_PILL}>{t('📌 PINNED')}</span>
+                        )}
+
+                        {/* Price pill bottom-trailing */}
+                        {showPrice && (
+                            <div className={`ml-auto bg-nature-900/90 backdrop-blur-md text-white font-bold tracking-tight shadow-md ${each && !freePrice ? 'px-1.5 py-0.5 text-xs' : 'px-2.5 py-1 text-sm'} rounded-lg leading-tight pointer-events-auto`}>
+                                {each && !freePrice ? (
+                                    <span data-testid="grid-each-price" style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-end' }}>
+                                        <BeansAmount amount_c={post.price_c} words={each.price!} className="text-right" />
+                                        {each.allShort && <BeansAmount amount_c={post.lot?.price_c} words={each.allShort} className="text-[10px] font-normal opacity-80 text-right leading-tight" />}
                                     </span>
-                                </>)}
-                            </span>
-                            )}
-                        </div>
-                    )}
+                                ) : (
+                                <span style={{ display: 'flex', flexDirection: 'row', alignItems: 'center', flexWrap: 'nowrap' }}>
+                                    {freePrice ? <span>{freePrice}</span> : <BeansAmount amount_c={post.price_c} per={post.priceType} unknown="?" />}
+                                </span>
+                                )}
+                            </div>
+                        )}
+                    </div>
                 </div>
             </div>
 

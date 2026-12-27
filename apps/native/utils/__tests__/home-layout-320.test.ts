@@ -102,7 +102,7 @@ describe('a card at 320dp × 1.3', () => {
         expect(room).toBeGreaterThan(longestWord('Neighbourhood', num(s.rowLine.fontSize)));
         // The second line: the badge, then the price or category, which gives way first.
         const badge = textWidth('OFFER', num(s.badgeText.fontSize), { scale: 1.2, caps: true, letterSpacing: num(s.badgeText.letterSpacing) }) + 2 * num(s.badge.paddingHorizontal);
-        expect(room - badge - num(s.subRow.gap)).toBeGreaterThan(longestWord('Education', num(s.rowSub.fontSize)));
+        expect(room - badge - num(s.subRow.columnGap)).toBeGreaterThan(longestWord('Education', num(s.rowSub.fontSize)));
         expect(s.subBeside.flexShrink).toBe(1);
         // The text takes what is left and may shrink rather than push anything out; it is cut to its lines.
         expect(s.rowText).toMatchObject({ flex: 1, minWidth: 0 });

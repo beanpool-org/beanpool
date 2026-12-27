@@ -34,8 +34,6 @@ import { AddressLine } from '../../components/AddressLine';
 import { CopiesRuleCard } from '../../components/CopiesRuleCard';
 import { BringListingsSheet } from '../../components/BringListingsSheet';
 import { takeListingAfterJoin } from '../../utils/listing-after-join';
-import { NewPollModal } from '../../components/NewPollModal';
-import { NewEventModal } from '../../components/NewEventModal';
 import { goToNeedsTarget } from '../../components/NeedsYouIcons';
 import { useManageNode } from '../../components/useManageNode';
 import { ArrangeBandRow, FabBandContext, HomeCard, HomeButton, HOME_CARD_PADDING_DP, HOME_GUTTER_DP, homeStyles, type ArrangeBand, type FabBand, type OnHold } from '../../components/home/HomeParts';
@@ -94,7 +92,6 @@ import { createConversationApi, fetchYourGroups, getConversations, getMarketplac
 import { ChatBody } from '../../components/home/ChatBody';
 import { chatCardFor, chatPickList, chatsOnHome, type ChatChoice } from '../../utils/home-chat';
 import type { HomeChatOpenDeps } from '../../utils/home-chat-open';
-import { composeTargetFor } from '../../utils/compose-options';
 import { askedPushOn, inviteAskNoticeHere, learnHomeLines, toolHomeCardType, readToolsSettings, shapeFeaturesOf } from '@beanpool/core';
 import { toolOfHomeCard } from '../../tools/index';
 import { ToolHomeBody } from '../../tools/frame';
@@ -262,8 +259,6 @@ export default function HomeScreen() {
     /** Moves at each of Home's own reads (a return, the app back, the poll, a pull): a card the phone reads itself reads again. */
     const [homeTurn, setHomeTurn] = useState(0);
     const [offlineNote, setOfflineNote] = useState(false);
-    const [pollModal, setPollModal] = useState(false);
-    const [eventModal, setEventModal] = useState(false);
     const [hint, setHint] = useState(false);
     // Why a search the Market saved isn't on Home (the same one there, five there, Home full, Home not answered): said,
     // and shown until closed, never a silent no.
@@ -2088,8 +2083,6 @@ export default function HomeScreen() {
                     onDone={onSettingsDone}
                     onClose={() => setSettingsFor(null)}
                 />
-                <NewPollModal visible={pollModal} onClose={() => setPollModal(false)} onSuccess={() => void refresh('again')} />
-                <NewEventModal visible={eventModal} onClose={() => setEventModal(false)} onSuccess={() => void refresh('again')} />
                 <CommunityShapeSheet
                     // The features, and who decides a removal, which a member's Home says beside them (removal jury J3).
                     features={shapeFeaturesOf(answer)}

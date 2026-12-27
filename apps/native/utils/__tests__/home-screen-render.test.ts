@@ -1556,7 +1556,7 @@ describe('links into Home, and the "one way back" card', () => {
     it('"+ ADD POST" opens the one New Post screen on its chooser, as the Market\'s does', async () => {
         await render();
         await act(async () => { byLabel('Add a post')!.click(); });
-        expect(nav.pushed).toEqual([{ pathname: '/new-listing', params: { newPost: 'true' } }]);
+        expect(nav.router.push.mock.calls).toEqual([[{ pathname: '/new-listing', params: { newPost: 'true' } }]]);
     });
 });
 

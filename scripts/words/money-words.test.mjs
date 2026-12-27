@@ -15,7 +15,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { ROOT, baselineAt, baselineBase, extractRepoOnce } from './words.mjs';
-import { minus, read, rows, ruleBreaks, says, sentences, shrinkAsked, shrinkList } from './word-rules.mjs';
+import { minus, rows, ruleBreaks, says, sentences, shrinkAsked, shrinkList } from './word-rules.mjs';
 import { countedBeansOneForm } from './counted-beans.test.mjs';
 
 export const MONEY_WORDS_BASELINE = 'scripts/words/money-words-baseline.json';

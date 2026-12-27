@@ -226,8 +226,6 @@ const NEXT = [
     ["packages/beanpool-core/src/vouch-presets.ts", "{amount} Beans"],
     ["packages/beanpool-core/src/vouchers-block.ts", "{who} is a voucher now, with a budget of {amount} Beans."],
     ["packages/beanpool-core/src/vouchers-block.ts", "Budget: {amount} Beans"],
-    ["packages/beanpool-core/src/wallet-truth.ts", "✓ Sent {amount} Beans"],
-    ["packages/beanpool-core/src/wallet-truth.ts", "✓ Sent {amount} Beans to {name}"],
 ];
 
 /** Every one-form counted-Beans call in the packages with catalogs, as [file, key] (the line moves; the file and key don't). */

@@ -20,7 +20,7 @@ import {
     seasonBanner, LEDGER_PERIODS, ledgerSince, ledgerLineLabels, signedBeans, plSummaryText, type LedgerPeriod
 } from '../utils/enterprise-season';
 import { approvedApplicantText } from '../utils/keeper-governance';
-import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered } from '@beanpool/core';
+import { deadlineDaysRemaining, formatDate, formatHundredths, formatNumber, groupKindLine, inCapitalsOf, isHundredths, keeperWords, t, tn, isSampleId, parseHundredths, amountRefusalWords, isAmbiguousAmount, enterpriseSendOffered, enterpriseRowName } from '@beanpool/core';
 import { beansAfterFigure, beansMoving } from '../utils/beans-words';
 import { handOverSend } from '../utils/send-handoff';
 import { loadIdentity } from '../utils/identity';
@@ -239,6 +239,7 @@ export default function TreasuryDetailScreen() {
         flowRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border.default },
         flowIcon: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', marginRight: 10 },
         flowMemo: { fontSize: 13, color: colors.text.body, fontWeight: '500' },
+        flowNote: { fontSize: 12, color: colors.text.secondary, marginTop: 1 },
         flowTime: { fontSize: 11, color: colors.text.muted, marginTop: 2 },
         flowAmount: { fontSize: 15, fontWeight: '800' },
 
@@ -1243,21 +1244,25 @@ export default function TreasuryDetailScreen() {
                         <Text style={styles.sectionLabel}>{inCapitalsOf(t('Recent activity'))}</Text>
                         {flow.length === 0 ? (
                             <Text style={styles.emptyNote}>{t('No transactions yet.')}</Text>
-                        ) : flow.map((f, i) => (
+                        ) : flow.map((f, i) => {
+                            const { text, note, quiet } = enterpriseRowName(f);
+                            return (
                             <View key={i} style={[styles.flowRow, i === flow.length - 1 && { borderBottomWidth: 0 }]}>
                                 <View style={[styles.flowIcon, { backgroundColor: f.incoming ? colors.brand.tint : colors.surface.subtle }]}>
                                     <MaterialCommunityIcons name={f.incoming ? 'arrow-down' : 'arrow-up'} size={16} color={f.incoming ? colors.brand.primary : colors.text.secondary} />
                                 </View>
                                 <View style={{ flex: 1, minWidth: 0 }}>
-                                    <Text style={styles.flowMemo} numberOfLines={1}>{f.memo || (f.incoming ? t('Received', undefined, 'Beans came in') : t('Sent', undefined, 'Beans went out'))}</Text>
+                                    <Text style={[styles.flowMemo, quiet && { color: colors.text.muted }]}>{text}</Text>
+                                    {!!note && <Text style={styles.flowNote}>{note}</Text>}
                                     <Text style={styles.flowTime}>{formatTime(f.timestamp)}</Text>
                                 </View>
-                                <Text style={[styles.flowAmount, { color: f.incoming ? colors.brand.primary : colors.feedback.warning.fg }]}>
+                                <Text style={[styles.flowAmount, { color: quiet ? colors.text.muted : f.incoming ? colors.brand.primary : colors.feedback.warning.fg }]}>
                                     {/* The line's amount_c, whole hundredths (routes/treasury.ts flow). */}
                                     {beansMoving(f.incoming ? '+' : '−', isHundredths(f.amount_c) ? Math.abs(f.amount_c) : null)}
                                 </Text>
                             </View>
-                        ))}
+                            );
+                        })}
 
                         {/* Enterprise Discussion Thread (Slice 6) */}
                         <View style={styles.threadCard}>

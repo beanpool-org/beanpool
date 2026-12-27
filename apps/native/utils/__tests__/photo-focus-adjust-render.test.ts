@@ -54,6 +54,7 @@ vi.mock('../../components/LightBarModal', async () => {
     const { createElement: h } = await import('react');
     return { LightBarModal: ({ visible, children }: { visible: boolean; children?: unknown }) => (visible ? h('div', { 'data-modal': 'light-bar' }, children as any) : null) };
 });
+vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 0, bottom: 0, left: 0, right: 0 }) }));
 const theme = vi.hoisted(() => ({ dark: false }));
 vi.mock('../../app/ThemeContext', async () => {
     const { colors, darkColors } = await import('../../constants/colors');

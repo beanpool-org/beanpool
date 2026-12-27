@@ -619,22 +619,6 @@
   "Meet somewhere public the first time.": "初次見面請選擇公共場所。",
   "Don't share your home address until you've met.": "在見面之前請勿分享住家地址。",
   "Tell a friend where and when you're meeting.": "告知朋友你見面的時間與地點。",
-  "{n} report to review|{n} reports to review": {
-    "other": "{n} 則檢舉待審核"
-  },
-  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
-    "other": "{n} 筆停滯交易等待裁決"
-  },
-  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
-    "other": "{n} 起緊急凍結處於7天觀察期內"
-  },
-  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
-    "other": "社群正在對 {n} 起緊急凍結進行投票"
-  },
-  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
-    "other": "{n} 起除名處於7天寬限期內"
-  },
-  "the node restarted after an unclean shutdown": "節點在非正常關閉後重新啟動",
   "{items} and {last}": "{items} 與 {last}",
   "closes within the hour": "1小時內截止",
   "closes in {n} hour|closes in {n} hours": {
@@ -660,12 +644,6 @@
   },
   "Unread messages from {n} person|Unread messages from {n} people": {
     "other": "來自 {n} 人的未讀訊息"
-  },
-  "{n} new line in {name}|{n} new lines in {name}": {
-    "other": "{name} 中有 {n} 則新發言"
-  },
-  "New lines in {n} of your groups|New lines in {n} of your groups": {
-    "other": "你的 {n} 個群組中有新發言"
   },
   "{n} more thing needs you|{n} more things need you": {
     "other": "還有 {n} 件事需要你處理"
@@ -3277,8 +3255,6 @@
   "Listings": "刊登項目",
   "No live listings yet.": "尚無進行中的刊登項目。",
   "Recent activity": "近期活動",
-  "Received\u0004Beans came in": "已收到",
-  "Sent\u0004Beans went out": "已支付",
   "Discussion": "討論區",
   "Public coordination for this project": "此專案的公開協調區",
   "Public coordination for this enterprise": "此事業的公開協調區",
@@ -3533,7 +3509,6 @@
   "Last 90 days": "過去 90 天",
   "1y": "1 年",
   "Last year": "過去 1 年",
-  "Transfer": "轉帳",
   "Came in is before fees: {amount} 🫘 in fees came off it.": "「收入」為手續費前金額：已從中扣除 {amount} 🫘 手續費。",
   "Members": "成員",
   "Join the group to see who is here": "加入群組以查看群組成員",
@@ -6096,9 +6071,6 @@
   },
   "{n} of its live Offers isn't in its shop yet, so it can't be featured.|{n} of its live Offers aren't in its shop yet, so they can't be featured.": {
     "other": "它正在發布的提供中有 {n} 個尚未放進它的小店，所以無法設為精選。"
-  },
-  "{n} person asked to join|{n} people asked to join": {
-    "other": "{n} 人申請加入"
   },
   "{n} person wants to message you|{n} people want to message you": {
     "other": "{n} 人想傳訊息給你"

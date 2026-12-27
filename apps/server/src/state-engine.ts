@@ -93,6 +93,7 @@ import { moneyRequestOf, priorAnswer, recordAnswer } from './engine/money-reques
 import { dropNamesListHoldOf, mayReadNamesList } from './engine/names-list.js';
 import { dropContactCopyOf, contactCopySeqOf } from './engine/contact-copies.js';
 import { keepsContactCopies } from './config/contact-copies.js';
+import { dealNotice } from './engine/deal-notice-words.js';
 import { enterpriseOnRow, ENTERPRISE_COLUMNS, ENTERPRISE_JOIN, type LedgerEnterprise } from './engine/ledger-enterprise.js';
 import { withholdsNote, keepWithheldNote, noteAsReadBy, dropWithheldNotesOf, WITHHELD_NOTE_COLUMN, WITHHELD_NOTE_JOIN } from './engine/withheld-notes.js';
 import { scrubPostsOf } from './engine/post-scrub.js';
@@ -1540,7 +1541,7 @@ export function runMarketplaceHygiene(): void {
             'SYSTEM',
             loan ? '⏳ Is it back?' : '⏳ Deal Awaiting Completion',
             loan ? loanNudgeBody(row.seller_callsign, row.post_title, Number(row.amount_c) > 0)
-                : `"${row.post_title || 'A deal'}" has been under way for over ${ESCROW_NUDGE_DAYS} days. Release the Beans to the seller, or cancel the deal.`,
+                : dealNotice.stillOpen(row.post_title, ESCROW_NUDGE_DAYS, Number(row.amount_c)),
             // The deal itself, so a recurring listing's tap lands on this one (DESIGN-deals-fable §2.2, slice S4).
             { screen: 'post', postId: row.post_id, txId: row.id },
             'marketplace',
@@ -11644,18 +11645,18 @@ export function sendPushNotification(postId: string, type: SystemMessageType, me
             data: { screen: 'post', postId }
         },
         [SystemMessageType.ESCROW_FUNDED]: {
-            title: '🤝 Beans Held in Trust',
-            body: `${formatHundredths(meta.amount_c, 'en')} Beans are held in trust for "${postTitle}"`,
+            title: meta.amount_c === 0 ? '🤝 Deal Under Way' : '🤝 Beans Held in Trust',
+            body: dealNotice.held(postTitle, meta.amount_c),
             data: { screen: 'post', postId }
         },
         [SystemMessageType.ESCROW_RELEASED]: {
-            title: '✅ Beans Released!',
-            body: `Payment of ${formatHundredths(meta.amount_c, 'en')} Beans released for "${postTitle}"`,
+            title: meta.amount_c === 0 ? '✅ Deal Completed!' : '✅ Beans Released!',
+            body: dealNotice.paidOut(postTitle, meta.amount_c),
             data: { screen: 'post', postId }
         },
         [SystemMessageType.ESCROW_CANCELLED]: {
             title: '❌ Deal Cancelled',
-            body: `Deal for "${postTitle}" was cancelled. Any Beans held in trust went back to the buyer.`,
+            body: dealNotice.cancelled(postTitle, meta.amount_c),
             data: { screen: 'post', postId }
         },
         [SystemMessageType.DISPUTE_OPENED]: {

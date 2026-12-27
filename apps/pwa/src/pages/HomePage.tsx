@@ -35,7 +35,7 @@
 import { Fragment, useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { createPortal } from 'react-dom';
 import { focusObjectPosition } from '../lib/photo-focus';
-import { HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord, restartTips, tipNow, tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsRecord, ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, readDecideSettings, readSearchSettings, readToolsSettings, type CardHue, SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings, capitalFirst, communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, inviteAskNeedsLine, inviteAskNoticeHere, knockStillAnswerable, t, tn, word, communityShapeRow, type CommunityShapeFeatures, starterSheet, type PricingGuideItem, type StarterRow, formatHundredths, decisionShownTitle } from '@beanpool/core';
+import { HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, TIPS_DONT_SHOW_LABEL, allTipsSeen, dismissTips, emptyTipsRecord, findGuidePage, localDay, nextTip, readTipsRecord, restartTips, tipNow, tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsRecord, ARRANGE_WORDS, arrangeMovedLine, homeCardHue, homeCardType, readDecideSettings, readSearchSettings, readToolsSettings, type CardHue, SAVE_SEARCH_NOT_NOW, saveSearchLine, saveSearchState, type HomeSearchSettings, communityAnswersLine, currentLanguage, FIND_COMMUNITY_WORDS, formatCount, formatDate, inviteAskNoticeHere, knockStillAnswerable, t, tn, word, communityShapeRow, type CommunityShapeFeatures, starterSheet, type PricingGuideItem, type StarterRow, formatHundredths, decisionShownTitle } from '@beanpool/core';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { billDoor } from '../lib/bill-door';
 import { KNOCK_MESSAGES, cancelKnock, communityOrigin, forgetKnock, markYesSeen, readKnockStatus, rememberedKnocks, yesMark, yesSeenMarks, type KnockStatusResult, type RememberedKnock } from '../lib/knock';
@@ -53,7 +53,7 @@ import { indexedDbGroupLockStore } from '../lib/group-chat-lock-store';
 import { groupIdKey, lockedGroupsOrNull } from '../lib/group-hold';
 import { isKnownDmConversation } from '../lib/dm-guard';
 import { ledgerPeerName, readChatSettings, homeChatPicked, createHomeBellSettle, HOME_BELL_SETTLE_MS } from '@beanpool/core';
-import { LEARN_HOME_WORDS, knowledgeToCheckLine, learnFigureCount, learnHomeLines, forumOn, forumPublicOn } from '@beanpool/core';
+import { LEARN_HOME_WORDS, nodeNeedsWords, learnFigureCount, learnHomeLines, forumOn, forumPublicOn } from '@beanpool/core';
 import type { ChatPickRow } from '../components/AddCardDialog';
 import { useCommunityInfo } from '../lib/features';
 import { onConversationRead } from '../lib/conversation-read';
@@ -2788,10 +2788,10 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
         : undefined;
 
     function needsLine(item: NeedsItem, i: number) {
-        // "Local knowledge to check: 3" (slice K4) in the member's language, as the bell says it.
-        const words = item.kind === 'ask' ? capitalFirst(inviteAskNeedsLine(item.count)) : item.kind === 'learn' ? knowledgeToCheckLine(item.count) : item.kind === 'vote' && item.closesAt && item.count === 1
+        // Worded here from the facts the node sends, in the member's language, as the bell says it (core needs-you-words.ts).
+        const words = nodeNeedsWords(item) ?? (item.kind === 'vote' && item.closesAt && item.count === 1
             ? item.label.replace(/closes (within the hour|in \d+ (hours?|days))/, closesWords(item.closesAt, now))
-            : item.label;
+            : item.label);
         const go = () => {
             const target = item.target;
             switch (target.to) {

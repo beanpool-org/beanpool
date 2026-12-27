@@ -3447,7 +3447,7 @@ export default function WelcomeScreen() {
                             {/* No maxLength: the box would cut a pasted invite link to 20 before it is read. The 20 is kept here. */}
                             <TextInput
                                 style={styles.callsignInput}
-                                placeholder={t('Your name or nickname')}
+                                placeholder={t('Your name')}
                                 placeholderTextColor={colors.text.muted}
                                 value={callsign}
                                 onChangeText={(text) => {
@@ -3676,7 +3676,7 @@ export default function WelcomeScreen() {
                                     <Text style={styles.callsignLabel}>{t('What should we call you?')}</Text>
                                     <TextInput
                                         style={styles.callsignInput}
-                                        placeholder={t('Your name or nickname')}
+                                        placeholder={t('Your name')}
                                         placeholderTextColor={colors.text.muted}
                                         value={callsign}
                                         onChangeText={(text) => { setCallsign(text); if (callsignSuggestions.length) setCallsignSuggestions([]); }}

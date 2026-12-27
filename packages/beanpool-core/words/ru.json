@@ -4416,8 +4416,60 @@
     "many": "Вы платите {n} бобов. Они будут удержаны в сделке, пока вы не скажете, что работа сделана. Затем {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты.",
     "other": "Вы платите {n} боба. Они будут удержаны в сделке, пока вы не скажете, что работа сделана. Затем {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты."
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "{n} жалоба на рассмотрении",
+    "few": "{n} жалобы на рассмотрении",
+    "many": "{n} жалоб на рассмотрении",
+    "other": "{n} жалобы на рассмотрении"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} приостановленная сделка ждёт решения",
+    "few": "{n} приостановленные сделки ждут решения",
+    "many": "{n} приостановленных сделок ждут решения",
+    "other": "{n} приостановленные сделки ждут решения"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} экстренная приостановка в пределах 7 дней",
+    "few": "{n} экстренные приостановки в пределах 7 дней",
+    "many": "{n} экстренных приостановок в пределах 7 дней",
+    "other": "{n} экстренные приостановки в пределах 7 дней"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} экстренная приостановка, по которой голосует сообщество",
+    "few": "{n} экстренные приостановки, по которым голосует сообщество",
+    "many": "{n} экстренных приостановок, по которым голосует сообщество",
+    "other": "{n} экстренные приостановки, по которым голосует сообщество"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} исключение в течение 7-дневного льготного периода",
+    "few": "{n} исключения в течение 7-дневного льготного периода",
+    "many": "{n} исключений в течение 7-дневного льготного периода",
+    "other": "{n} исключения в течение 7-дневного льготного периода"
+  },
+  "your community's server restarted after an unclean shutdown": "сервер вашего сообщества перезапустился после некорректного завершения работы",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} человек запросил вступление",
+    "few": "{n} человека запросили вступление",
+    "many": "{n} человек запросили вступление",
+    "other": "{n} человека запросили вступление"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{n} новое сообщение в {name}",
+    "few": "{n} новых сообщения в {name}",
+    "many": "{n} новых сообщений в {name}",
+    "other": "{n} новых сообщения в {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "Новые сообщения в {n} вашей группе",
+    "few": "Новые сообщения в {n} ваших группах",
+    "many": "Новые сообщения в {n} ваших группах",
+    "other": "Новые сообщения в {n} ваших группах"
+  },
   "Checking your other communities on this phone…": "Проверка других сообществ на этом телефоне…",
   "{items} and {last}": "{items} и {last}",
+  "your standby server needs attention": "ваш резервный сервер требует внимания",
+  "this server has alerts: {n}": "на этом сервере есть предупреждения: {n}",
+  "suggestions from your AI assistant to approve: {n}": "предложения вашего ИИ-ассистента на одобрение: {n}",
   "Holiday Mode": "Режим отпуска",
   "Not deleted": "Не удалено",
   "or all for {n} Bean|or all for {n} Beans": {
@@ -4492,5 +4544,25 @@
     "few": "Закрытие (осталось {n} дня)",
     "many": "Закрытие (осталось {n} дней)",
     "other": "Закрытие (осталось {n} дня)"
-  }
+  },
+  "{name} paid: {title}": "{name} платит: {title}",
+  "The buyer paid: {title}": "Покупатель заплатил: {title}",
+  "Sent back: {title}": "Возвращено: {title}",
+  "Surplus sent to the Commons": "Излишек, отправленный в Фонд общих проектов",
+  "What was left when it wound up": "Остаток при закрытии",
+  "Grant: {title}": "Грант: {title}",
+  "Debt written off: {title}": "Списанный долг: {title}",
+  "Pay that was waiting": "Оплата труда, которая ждала",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}: взято {count} из «{title}». Это бесплатно, бобы никуда не переходят.",
+  "Received from {name}": "Получено: {name}",
+  "Sent to {name}": "Отправлено: {name}",
+  "Received\u0004Beans came in": "Получено",
+  "Sent\u0004Beans went out": "Отправлено",
+  "Sale to another community": "Продажа в другое сообщество",
+  "To pay for a purchase in another community": "На оплату покупки в другом сообществе",
+  "Sent back: the purchase could not be completed": "Возвращено: покупку не удалось завершить",
+  "Sent back: the other community had reached its credit limit": "Возвращено: другое сообщество достигло своего кредитного лимита",
+  "Sent back: the other community did not complete the sale": "Возвращено: другое сообщество не завершило продажу",
+  "Sent back: the purchase could not be confirmed with the other community": "Возвращено: покупку не удалось подтвердить с другим сообществом",
+  "Fee sent back for a purchase in another community": "Возвращена комиссия за покупку в другом сообществе"
 }

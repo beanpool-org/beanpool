@@ -4034,8 +4034,44 @@
     "one": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider.",
     "other": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider."
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "incelenecek {n} şikayet",
+    "other": "incelenecek {n} şikayet"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "karar bekleyen {n} durmuş takas",
+    "other": "karar bekleyen {n} durmuş takas"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "7 günlük sürecindeki {n} acil askıya alma",
+    "other": "7 günlük süreçlerindeki {n} acil askıya alma"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "topluluğun oyladığı {n} acil askıya alma",
+    "other": "topluluğun oyladığı {n} acil askıya alma"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "7 günlük ek süresindeki {n} çıkarma",
+    "other": "7 günlük ek sürelerindeki {n} çıkarma"
+  },
+  "your community's server restarted after an unclean shutdown": "topluluğunun sunucusu düzensiz bir kapanmanın ardından yeniden başlatıldı",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} kişi katılmak istedi",
+    "other": "{n} kişi katılmak istedi"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{name} içinde {n} yeni satır",
+    "other": "{name} içinde {n} yeni satır"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "{n} grubunda yeni satırlar",
+    "other": "{n} grubunda yeni satırlar"
+  },
   "Checking your other communities on this phone…": "Bu telefondaki diğer topluluklarınız kontrol ediliyor…",
   "{items} and {last}": "{items} ve {last}",
+  "your standby server needs attention": "yedek sunucunun ilgilenilmesi gerekiyor",
+  "this server has alerts: {n}": "bu sunucuda uyarılar var: {n}",
+  "suggestions from your AI assistant to approve: {n}": "yapay zekâ asistanının onay bekleyen önerileri: {n}",
   "Holiday Mode": "Tatil Modu",
   "Not deleted": "Silinmedi",
   "or all for {n} Bean|or all for {n} Beans": {
@@ -4096,5 +4132,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Tasfiye ediliyor ({n} gün kaldı)",
     "other": "Tasfiye ediliyor ({n} gün kaldı)"
-  }
+  },
+  "{name} paid: {title}": "{name} ödeme yaptı: {title}",
+  "The buyer paid: {title}": "Alıcı ödeme yaptı: {title}",
+  "Sent back: {title}": "Geri gönderildi: {title}",
+  "Surplus sent to the Commons": "Ortak Alan’a gönderilen fazlalık",
+  "What was left when it wound up": "Tasfiyede kalan",
+  "Grant: {title}": "Hibe: {title}",
+  "Debt written off: {title}": "Silinen borç: {title}",
+  "Pay that was waiting": "Bekleyen ücret",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}, \"{title}\" ilanından {count} aldı. Ücretsiz, hiçbir fasulye hareket etmez.",
+  "Received from {name}": "Alınan: {name}",
+  "Sent to {name}": "Gönderilen: {name}",
+  "Received\u0004Beans came in": "Alınan",
+  "Sent\u0004Beans went out": "Gönderilen",
+  "Sale to another community": "Başka bir topluluğa satış",
+  "To pay for a purchase in another community": "Başka bir topluluktaki alışverişi ödemek için",
+  "Sent back: the purchase could not be completed": "Geri gönderildi: alışveriş tamamlanamadı",
+  "Sent back: the other community had reached its credit limit": "Geri gönderildi: diğer topluluk kredi sınırına ulaşmıştı",
+  "Sent back: the other community did not complete the sale": "Geri gönderildi: diğer topluluk satışı tamamlamadı",
+  "Sent back: the purchase could not be confirmed with the other community": "Geri gönderildi: alışveriş diğer toplulukla doğrulanamadı",
+  "Fee sent back for a purchase in another community": "Başka bir topluluktaki alışverişin ücreti geri gönderildi"
 }

@@ -3,7 +3,7 @@ slug: posting
 title: Memasang Penawaran atau Permintaan
 summary: Pasang sesuatu yang akan kamu berikan atau lakukan untuk orang lain, atau sesuatu yang kamu cari.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: b4d24ed47222396f
+source-hash: 2297dad8baa5be49
 ---
 
 ## Penawaran pertamamu
@@ -28,17 +28,17 @@ Di komunitas dengan Kacang kamu memerlukan nama dan foto profil. Di tempat yang 
 - **Harga:** sejumlah kacang. Ketuk tombol satuan untuk memilih **Total**, **Jam**, **Hari**, **Minggu**, atau **Bulan**. Ketuk **GRATIS** untuk memberikannya secara cuma-cuma. Listing dengan harga 0 tertulis **Gratis** di mana pun harganya ditampilkan, tanpa tanda Kacang, dan Permintaan dengan harga 0 tertulis **Dicari bantuan gratis** di halamannya sendiri. Postingan dengan harga di atas 0 per **Minggu** atau per **Bulan** menjadi kesepakatan tetap saat seseorang mengambilnya: setiap minggu atau bulan dibayar saat dimulai. Postingan gratis, atau barang yang kamu pinjamkan dengan biaya mingguan, tidak demikian. Lihat "Kesepakatan tetap". Pada Penawaran berisi beberapa barang yang sama, pilih **Satuan**: kamu menentukan harga untuk satu barang, menyebutkan berapa banyak yang kamu miliki, dan dapat menambahkan harga untuk semuanya. Lihat "Menjual lebih dari satu".
 - Ketuk **Pasang Penawaran** atau **Pasang Permintaan**.
 
-Sampai semua yang dibutuhkan terisi, tombol menyebutkan hal pertama yang masih kurang, dari atas formulir ke bawah: **Tambah judul**, **Pilih kategori**, **Tambah deskripsi**, **Tambah foto**, **Atur lokasi**, **Tentukan harga**. Di ponsel, mengetuknya akan membawamu ke sana.
+Sampai semua yang dibutuhkan terisi, tombol menyebutkan hal pertama yang masih kurang, dari atas formulir ke bawah: **Tambah judul**, **Pilih kategori**, **Tambah deskripsi**, **Tambah foto**, **Atur lokasi**, **Tentukan harga**. Mengetuknya akan membawamu ke sana.
 
 Di web app langkah-langkahnya sedikit berbeda:
 
 - Ketuk tombol **+** di Peta (bernama **Postingan Baru**), atau **+ TAMBAH POSTINGAN** di Pasar. Pada jendela kecil, tombol di Pasar berupa **+** bulat, dan Beranda juga memilikinya.
-- Formulir terbuka di Peta.
-- Untuk meletakkan pin, ketuk **Lokasiku**, atau ketuk **Pasang pin** lalu ketuk peta. Tidak ada tombol **Konfirmasi Pin**.
-- Harga berupa kotak angka dan daftar satuan (**Total**, **Jam**, **Hari**, **Minggu**, **Bulan**). Tidak ada tombol **GRATIS**: ketik 0 untuk memberikannya secara cuma-cuma.
+- Pilih apa yang kamu posting: **Penawaran**, **Permintaan**, **Jajak Pendapat**, atau **Acara**. Tombol **‹** di bagian atas membawamu kembali ke pilihan itu.
+- Formulirnya mengikuti urutan di ponsel: judul, kategori, tag, deskripsi, foto, tempat, harga. Pada jendela kecil, formulir memenuhi layar.
+- Untuk meletakkan pin, ketuk **Lokasiku**, atau ketuk **Pasang pin**, ketuk peta, lalu **Konfirmasi**.
+- Harga berupa kotak angka dan daftar satuan (**Total**, **Jam**, **Hari**, **Minggu**, **Bulan**). Ketuk **GRATIS** untuk memberikannya secara cuma-cuma.
 - Judul tidak memiliki batasan 50 karakter.
-- Tombol menyebutkan apa yang kurang dengan kata-kata yang sama seperti di ponsel. Tombol tetap abu-abu, dan tidak melakukan apa pun saat diketuk, sampai semuanya terisi.
-- Formulir tidak menyimpan draf.
+- Penawaran atau Permintaan yang belum selesai disimpan di browsermu, dan muncul lagi saat kamu memposting berikutnya.
 
 ## Di komunitas global
 

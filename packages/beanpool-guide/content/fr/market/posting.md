@@ -3,7 +3,7 @@ slug: posting
 title: Publier Offre ou Demande
 summary: Publiez ce que vous donnerez ou ferez pour les autres, ou ce que vous cherchez.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: b4d24ed47222396f
+source-hash: 2297dad8baa5be49
 ---
 
 ## Votre première Offre
@@ -28,17 +28,17 @@ Dans une communauté avec des haricots, vous avez besoin d'un nom et d'une photo
 - **Prix :** un nombre de haricots. Touchez le bouton d'unité pour choisir **Total**, **/ h**, **/ j**, **/ sem** ou **/ mois**. Touchez **GRATUIT** pour en faire don. Une annonce à 0 affiche **Gratuit** partout où son prix apparaît, sans signe des haricots, et une Demande à 0 affiche **Aide gratuite recherchée** sur sa propre page. Une publication à plus de 0 **/ sem** ou **/ mois** crée un accord récurrent quand quelqu'un l'accepte : chaque semaine ou chaque mois est payé à son début. Une publication gratuite, ou un objet que vous prêtez contre des frais hebdomadaires, n'en crée pas. Voir « Accords récurrents ». Sur une Offre de plusieurs exemplaires d'une même chose, choisissez **Pièce** : vous fixez le prix d'un exemplaire, indiquez combien vous en avez, et pouvez ajouter un prix pour l'ensemble. Voir « Vendre plusieurs exemplaires ».
 - Touchez **Publier une Offre** ou **Publier une Demande**.
 
-Tant que tous les champs obligatoires ne sont pas remplis, le bouton nomme la première chose qui manque encore, du haut du formulaire vers le bas : **Ajouter un titre**, **Sélectionner une catégorie**, **Ajouter une description**, **Ajouter une photo**, **Définir un lieu**, **Fixer un prix**. Sur le téléphone, le toucher vous y amène.
+Tant que tous les champs obligatoires ne sont pas remplis, le bouton nomme la première chose qui manque encore, du haut du formulaire vers le bas : **Ajouter un titre**, **Sélectionner une catégorie**, **Ajouter une description**, **Ajouter une photo**, **Définir un lieu**, **Fixer un prix**. Le toucher vous y amène.
 
 Dans l'application web, les étapes diffèrent légèrement :
 
 - Touchez le bouton **+** sur la Carte (intitulé **Nouvelle publication**), ou **+ PUBLIER** sur le Marché. Sur une petite fenêtre, celui du Marché est un **+** rond, et l'Accueil en a un aussi.
-- Le formulaire s'ouvre sur la Carte.
-- Pour placer votre repère, touchez **Ma position**, ou touchez **Placer un repère** puis touchez la carte. Il n'y a pas de bouton **Confirmer le repère**.
-- Le prix se compose d'un champ numérique et d'une liste d'unités (**Total**, **/ h**, **/ j**, **/ sem**, **/ mois**). Il n'y a pas de bouton **GRATUIT** : tapez 0 pour en faire don.
+- Choisissez ce que vous publiez : **Offre**, **Demande**, **Sondage** ou **Événement**. Le bouton **‹** en haut revient à ce choix.
+- Le formulaire suit l'ordre du téléphone : titre, catégorie, étiquettes, description, photos, lieu, prix. Sur une petite fenêtre, il remplit l'écran.
+- Pour placer votre repère, touchez **Ma position**, ou touchez **Placer un repère**, touchez la carte, puis **Confirmer**.
+- Le prix se compose d'un champ numérique et d'une liste d'unités (**Total**, **/ h**, **/ j**, **/ sem**, **/ mois**). Touchez **GRATUIT** pour en faire don.
 - Le titre n'a pas de limite de 50 caractères.
-- Le bouton nomme ce qui manque avec les mêmes mots que sur le téléphone. Il reste grisé, et ne fait rien quand on le touche, tant que tout n'est pas rempli.
-- Le formulaire ne conserve pas de brouillon.
+- Une Offre ou une Demande inachevée est gardée dans votre navigateur, et revient la prochaine fois que vous publiez.
 
 ## Sur la communauté globale
 

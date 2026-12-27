@@ -3,7 +3,7 @@ slug: posting
 title: Publicar Oferta ou Pedido
 summary: Publique algo que você vai dar ou fazer pelos outros, ou algo que está procurando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: b4d24ed47222396f
+source-hash: 2297dad8baa5be49
 ---
 
 ## Sua primeira Oferta
@@ -28,17 +28,17 @@ Em uma comunidade com feijões, você precisa de um nome e de uma foto de perfil
 - **Preço:** uma quantidade de feijões. Toque no botão de unidade para escolher **Total**, **/ h**, **/ dia**, **/ sem** ou **/ mês**. Toque em **GRÁTIS** para doar. Um anúncio com preço 0 aparece como **Grátis** onde quer que o preço seja mostrado, sem o sinal de feijões, e um Pedido com preço 0 aparece como **Procura-se ajuda gratuita** na própria página. Uma publicação com preço acima de 0 **/ sem** ou **/ mês** cria um acordo recorrente quando alguém a aceita: cada semana ou mês é pago quando começa. Uma publicação grátis, ou uma coisa que você empresta com uma taxa semanal, não cria. Consulte "Acordos recorrentes". Em uma Oferta de várias unidades da mesma coisa, escolha **Unidade**: você define o preço de uma, diz quantas tem e pode adicionar um preço por todas. Consulte "Vender mais de um".
 - Toque em **Publicar Oferta** ou **Publicar Pedido**.
 
-Até que tudo o que é necessário esteja preenchido, o botão diz a primeira coisa que ainda falta, de cima para baixo no formulário: **Adicionar um título**, **Selecione uma categoria**, **Adicionar uma descrição**, **Adicionar uma foto**, **Defina uma localização**, **Defina um preço**. No celular, tocar nele leva você até lá.
+Até que tudo o que é necessário esteja preenchido, o botão diz a primeira coisa que ainda falta, de cima para baixo no formulário: **Adicionar um título**, **Selecione uma categoria**, **Adicionar uma descrição**, **Adicionar uma foto**, **Defina uma localização**, **Defina um preço**. Tocar nele leva você até lá.
 
 No aplicativo web, os passos são um pouco diferentes:
 
 - Toque no botão **+** no Mapa (chamado **Nova publicação**) ou em **+ PUBLICAR** no Mercado. Em uma janela pequena, o do Mercado é um **+** redondo, e o Início também tem.
-- O formulário abre no Mapa.
-- Para posicionar seu marcador, toque em **Minha localização**, ou em **Fixar marcador** e depois no mapa. Não há **Confirmar marcador**.
-- O preço é um campo numérico e uma lista de unidades (**Total**, **/ h**, **/ dia**, **/ sem**, **/ mês**). Não há botão **GRÁTIS**: digite 0 para doar.
+- Escolha o que vai publicar: **Oferta**, **Pedido**, **Enquete** ou **Evento**. O botão **‹** no topo volta a essa escolha.
+- O formulário segue a ordem do celular: título, categoria, etiquetas, descrição, fotos, local, preço. Em uma janela pequena, ele ocupa a tela toda.
+- Para posicionar seu marcador, toque em **Minha localização**, ou toque em **Marcar um ponto**, toque no mapa e depois em **Confirmar**.
+- O preço é um campo numérico e uma lista de unidades (**Total**, **/ h**, **/ dia**, **/ sem**, **/ mês**). Toque em **GRÁTIS** para doar.
 - O título não tem limite de 50 caracteres.
-- O botão diz o que está faltando com as mesmas palavras do celular. Ele fica esmaecido, e não faz nada ao ser tocado, até que tudo esteja preenchido.
-- O formulário não salva rascunho.
+- Uma Oferta ou um Pedido inacabado fica guardado no seu navegador, e volta na próxima vez que você publicar.
 
 ## Na comunidade global
 

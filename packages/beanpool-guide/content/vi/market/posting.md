@@ -3,7 +3,7 @@ slug: posting
 title: Đăng Lời đề nghị hoặc Nhu cầu
 summary: Đăng thứ bạn sẽ trao hoặc làm cho người khác, hoặc thứ bạn đang tìm kiếm.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: b4d24ed47222396f
+source-hash: 2297dad8baa5be49
 ---
 
 ## Lời đề nghị đầu tiên của bạn
@@ -28,17 +28,17 @@ Trong một cộng đồng có sử dụng Đậu, bạn cần có tên và ản
 - **Giá:** số lượng đậu. Nhấn nút đơn vị để chọn **Tổng cộng**, **giờ**, **ngày**, **tuần** hoặc **tháng**. Nhấn **MIỄN PHÍ** để tặng miễn phí. Một tin đăng có giá 0 sẽ hiển thị là **Miễn phí** ở mọi nơi hiện giá của nó, không có ký hiệu Đậu, và một Nhu cầu có giá 0 sẽ hiển thị **Cần người giúp miễn phí** trên trang riêng của nó. Một bài đăng có giá trên 0 theo **tuần** hoặc **tháng** sẽ tạo ra một giao dịch định kỳ khi có người nhận: mỗi tuần hoặc mỗi tháng được thanh toán khi tuần hoặc tháng đó bắt đầu. Một bài đăng miễn phí, hoặc một món đồ bạn cho mượn với phí hằng tuần, thì không tạo ra giao dịch định kỳ. Xem "Giao dịch định kỳ". Với một Lời đề nghị gồm nhiều món giống nhau, hãy chọn **Mỗi cái**: bạn đặt giá cho một món, cho biết bạn có bao nhiêu món, và có thể thêm giá cho tất cả số món đó. Xem "Bán nhiều hơn một".
 - Nhấn **Đăng lời đề nghị** hoặc **Đăng nhu cầu**.
 
-Cho đến khi mọi thông tin cần thiết được điền đầy đủ, nút nêu mục đầu tiên còn thiếu, tính từ đầu biểu mẫu trở xuống: **Thêm tiêu đề**, **Chọn một danh mục**, **Thêm mô tả**, **Thêm ảnh**, **Đặt vị trí**, **Đặt giá**. Trên điện thoại, nhấn vào đó sẽ đưa bạn đến chỗ đó.
+Cho đến khi mọi thông tin cần thiết được điền đầy đủ, nút nêu mục đầu tiên còn thiếu, tính từ đầu biểu mẫu trở xuống: **Thêm tiêu đề**, **Chọn một danh mục**, **Thêm mô tả**, **Thêm ảnh**, **Đặt vị trí**, **Đặt giá**. Nhấn vào đó sẽ đưa bạn đến chỗ đó.
 
 Trong ứng dụng web, các bước có đôi chút khác biệt:
 
 - Nhấn nút **+** trên Bản đồ (có tên là **Bài đăng mới**), hoặc **+ ĐĂNG TIN** trên Chợ. Trên cửa sổ nhỏ, nút của Chợ là một nút **+** tròn, và Trang chủ cũng có.
-- Biểu mẫu mở trên Bản đồ.
-- Để đặt ghim của bạn, hãy nhấn **Vị trí của tôi**, hoặc nhấn **Thả ghim** rồi nhấn lên bản đồ. Ứng dụng web không có nút **Xác nhận ghim**.
-- Giá là một ô nhập số và danh sách đơn vị (**Tổng cộng**, **giờ**, **ngày**, **tuần**, **tháng**). Không có nút **MIỄN PHÍ**: hãy nhập 0 để tặng miễn phí.
+- Chọn thứ bạn muốn đăng: **Chia sẻ**, **Nhu cầu**, **Thăm dò** hoặc **Sự kiện**. Nút **‹** ở trên cùng đưa bạn trở lại lựa chọn đó.
+- Biểu mẫu theo thứ tự như trên điện thoại: tiêu đề, danh mục, thẻ, mô tả, ảnh, địa điểm, giá. Trên cửa sổ nhỏ, biểu mẫu chiếm toàn màn hình.
+- Để đặt ghim của bạn, hãy nhấn **Vị trí của tôi**, hoặc nhấn **Thả ghim**, nhấn lên bản đồ, rồi **Xác nhận**.
+- Giá là một ô nhập số và danh sách đơn vị (**Tổng cộng**, **giờ**, **ngày**, **tuần**, **tháng**). Nhấn **MIỄN PHÍ** để tặng miễn phí.
 - Tiêu đề không có giới hạn 50 ký tự.
-- Nút nêu mục còn thiếu bằng cùng những từ như trên điện thoại. Nút giữ màu xám, và nhấn vào không có tác dụng, cho đến khi mọi thứ được điền đầy đủ.
-- Biểu mẫu không lưu bản nháp.
+- Chia sẻ hoặc Nhu cầu chưa hoàn tất được giữ trong trình duyệt của bạn, và hiện lại vào lần đăng tiếp theo.
 
 ## Trên cộng đồng toàn cầu
 

@@ -3,7 +3,7 @@ slug: posting
 title: Teklif veya İhtiyaç paylaşma
 summary: Başkaları için vereceğiniz ya da yapacağınız bir şeyi veya aradığınız bir şeyi paylaşın.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: b4d24ed47222396f
+source-hash: 2297dad8baa5be49
 ---
 
 ## İlk Teklifiniz
@@ -28,17 +28,17 @@ Fasulyeli bir toplulukta bir ada ve bir profil fotoğrafına ihtiyacınız vard�
 - **Fiyat:** bir fasulye miktarı. **Toplam**, **saat**, **gün**, **hafta** veya **ay** seçmek için birim düğmesine dokunun. Karşılıksız vermek için **ÜCRETSİZ** seçeneğine dokunun. 0 fiyatlı bir ilan, fiyatının gösterildiği her yerde Fasulye işareti olmadan **Ücretsiz** olarak görünür; 0 fiyatlı bir İhtiyaç ise kendi sayfasında **Ücretsiz yardım aranıyor** olarak görünür. 0'ın üzerinde bir fiyatla **hafta** veya **ay** başına fiyatlandırılmış bir ilan, biri onu üstlendiğinde düzenli bir takas başlatır: her hafta veya ay başladığında ödenir. Ücretsiz bir ilan veya haftalık ücretle ödünç verdiğiniz bir eşya bunu yapmaz. "Düzenli takaslar" bölümüne bakın. Aynı şeyden birkaç tane olan bir Teklifte **Tanesi** seçeneğini seçin: bir tanesi için fiyat belirlersiniz, kaç taneniz olduğunu söylersiniz ve hepsi için bir fiyat ekleyebilirsiniz. "Birden fazla satmak" bölümüne bakın.
 - **Teklif Paylaş** veya **İhtiyaç Paylaş** seçeneğine dokunun.
 
-Gerekli her şey doldurulana kadar düğme, formun üstünden aşağıya doğru hâlâ eksik olan ilk şeyi söyler: **Başlık ekle**, **Bir kategori seçin**, **Açıklama ekle**, **Fotoğraf ekle**, **Bir konum belirleyin**, **Bir fiyat belirleyin**. Telefonda ona dokunmak sizi oraya götürür.
+Gerekli her şey doldurulana kadar düğme, formun üstünden aşağıya doğru hâlâ eksik olan ilk şeyi söyler: **Başlık ekle**, **Bir kategori seçin**, **Açıklama ekle**, **Fotoğraf ekle**, **Bir konum belirleyin**, **Bir fiyat belirleyin**. Ona dokunmak sizi oraya götürür.
 
 Web uygulamasında adımlar biraz farklıdır:
 
 - Harita'daki **+** düğmesine (**Yeni Gönderi** adlı) veya Pazar'daki **+ İLAN EKLE**'ye dokunun. Küçük bir pencerede Pazar'ınki yuvarlak bir **+** olur ve Ana Sayfa'da da vardır.
-- Form Harita üzerinde açılır.
-- İğnenizi yerleştirmek için **Konumum** seçeneğine veya **İğne bırak** seçeneğine ve ardından haritaya dokunun. **İğneyi Onayla** yoktur.
-- Fiyat bir sayı kutusu ve bir birim listesidir (**Toplam**, **saat**, **gün**, **hafta**, **ay**). **ÜCRETSİZ** düğmesi yoktur: karşılıksız vermek için 0 yazın.
+- Ne paylaşacağınızı seçin: **Teklif**, **İhtiyaç**, **Anket** veya **Etkinlik**. Üstteki **‹** düğmesi bu seçime geri döner.
+- Form telefondaki sırayı izler: başlık, kategori, etiketler, açıklama, fotoğraflar, yer, fiyat. Küçük bir pencerede ekranı doldurur.
+- İğnenizi yerleştirmek için **Konumum** seçeneğine dokunun veya **İğne bırak** seçeneğine, haritaya ve ardından **Onayla** düğmesine dokunun.
+- Fiyat bir sayı kutusu ve bir birim listesidir (**Toplam**, **saat**, **gün**, **hafta**, **ay**). Karşılıksız vermek için **ÜCRETSİZ** seçeneğine dokunun.
 - Başlıkta 50 karakter sınırı yoktur.
-- Düğme, eksik olanı telefondakiyle aynı sözlerle söyler. Her şey doldurulana kadar gri kalır ve dokunulduğunda bir şey yapmaz.
-- Form taslak tutmaz.
+- Yarım kalan bir Teklif veya İhtiyaç tarayıcınızda saklanır ve bir sonraki paylaşımınızda geri gelir.
 
 ## Küresel toplulukta
 

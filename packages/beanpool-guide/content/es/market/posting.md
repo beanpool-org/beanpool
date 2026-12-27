@@ -3,7 +3,7 @@ slug: posting
 title: Publicar Oferta o Necesidad
 summary: Publica algo que darás o harás por otros, o algo que estás buscando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: b4d24ed47222396f
+source-hash: 2297dad8baa5be49
 ---
 
 ## Tu primera Oferta
@@ -28,17 +28,17 @@ En una comunidad con frijoles necesitas un nombre y una foto de perfil. Donde no
 - **Precio:** una cantidad de frijoles. Toca el botón de unidad para elegir **Total**, **/ h**, **/ día**, **/ sem** o **/ mes**. Toca **GRATIS** para regalarlo. Una publicación con precio 0 dice **Gratis** dondequiera que se muestre su precio, sin el signo de frijoles, y una Necesidad a 0 dice **Se busca ayuda gratuita** en su propia página. Una publicación con un precio mayor que 0 **/ sem** o **/ mes** crea un trato periódico cuando alguien la acepta: cada semana o mes se paga cuando empieza. Una publicación gratuita, o una cosa que prestas con una tarifa semanal, no lo crea. Consulta "Tratos periódicos". En una Oferta de varias unidades de lo mismo, elige **Unidad**: pones un precio por una, indicas cuántas tienes y puedes añadir un precio por todas. Consulta "Vender más de uno".
 - Toca **Publicar Oferta** o **Publicar Necesidad**.
 
-Hasta que todo lo necesario esté completo, el botón nombra lo primero que aún falta, de arriba abajo del formulario: **Añadir un título**, **Selecciona una categoría**, **Añadir una descripción**, **Añadir una foto**, **Establece una ubicación**, **Establece un precio**. En el teléfono, al tocarlo te lleva allí.
+Hasta que todo lo necesario esté completo, el botón nombra lo primero que aún falta, de arriba abajo del formulario: **Añadir un título**, **Selecciona una categoría**, **Añadir una descripción**, **Añadir una foto**, **Establece una ubicación**, **Establece un precio**. Al tocarlo te lleva allí.
 
 En la app web los pasos son un poco diferentes:
 
 - Toca el botón **+** en el Mapa (llamado **Nueva publicación**), o **PUBLICAR** en el Mercado. En una ventana pequeña el del Mercado es un **+** redondo, y en Inicio también está.
-- El formulario se abre en el Mapa.
-- Para colocar tu pin, toca **Mi ubicación**, o toca **Poner un pin** y luego toca el mapa. No hay **Confirmar pin**.
-- El precio es un cuadro numérico y una lista de unidades (**Total**, **/ h**, **/ día**, **/ sem**, **/ mes**). No hay botón **GRATIS**: escribe 0 para regalarlo.
+- Elige qué vas a publicar: **Oferta**, **Necesidad**, **Encuesta** o **Evento**. El botón **‹** de arriba vuelve a esta elección.
+- El formulario sigue el orden del teléfono: título, categoría, etiquetas, descripción, fotos, lugar, precio. En una ventana pequeña ocupa toda la pantalla.
+- Para colocar tu pin, toca **Mi ubicación**, o toca **Colocar un pin**, toca el mapa y luego **Confirmar**.
+- El precio es un cuadro numérico y una lista de unidades (**Total**, **/ h**, **/ día**, **/ sem**, **/ mes**). Toca **GRATIS** para regalarlo.
 - El título no tiene un límite de 50 caracteres.
-- El botón nombra lo que falta con las mismas palabras que en el teléfono. Permanece gris, y no hace nada al tocarlo, hasta que todo esté completo.
-- El formulario no guarda borradores.
+- Una Oferta o una Necesidad sin terminar se guarda en tu navegador, y vuelve la próxima vez que publiques.
 
 ## En la comunidad global
 

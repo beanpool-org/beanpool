@@ -3,7 +3,7 @@ slug: posting
 title: Pag-post ng Alok o Kahilingan
 summary: Maglagay ng bagay na ibibigay o gagawin mo para sa iba, o bagay na hinahanap mo.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: b4d24ed47222396f
+source-hash: 2297dad8baa5be49
 ---
 
 ## Ang iyong unang Alok
@@ -28,17 +28,17 @@ Sa isang komunidad na may Munggo kailangan mo ng isang pangalan at larawan sa pr
 - **Presyo:** bilang ng mga munggo. I-tap ang button ng unit upang pumili ng **Kabuuan**, **/ Oras**, **/ Araw**, **/ Linggo** o **/ Buwan**. I-tap ang **LIBRE** upang ipamigay ito. Ang listing na may presyong 0 ay nagbabasang **Libre** saanman ipinapakita ang presyo nito, nang walang tanda ng Munggo, at ang Kahilingan na 0 ay nagbabasang **Naghahanap ng libreng tulong** sa sarili nitong pahina. Ang post na may presyong higit sa 0 **/ Linggo** o **/ Buwan** ay gumagawa ng tuloy-tuloy na kasunduan kapag may kumuha nito: binabayaran ang bawat linggo o buwan pagsisimula nito. Hindi ito ginagawa ng libreng post, o ng bagay na ipinahihiram mo na may lingguhang bayad. Tingnan ang "Kasunduang regular". Sa Alok ng ilang magkakaparehong bagay, piliin ang **Bawat isa**: magtatakda ka ng presyo para sa isa, sasabihin kung ilan ang mayroon ka, at maaaring magdagdag ng presyo para sa lahat ng mga ito. Tingnan ang "Pagbebenta ng higit sa isa".
 - I-tap ang **Mag-post ng Alok** o **Mag-post ng Kahilingan**.
 
-Hanggang sa mapunan ang lahat ng kailangan, pinapangalanan ng button ang unang bagay na kulang pa, mula sa itaas ng form pababa: **Magdagdag ng pamagat**, **Pumili ng kategorya**, **Magdagdag ng paglalarawan**, **Magdagdag ng larawan**, **Magtakda ng lokasyon**, **Magtakda ng presyo**. Sa telepono, dadalhin ka roon kapag na-tap mo ito.
+Hanggang sa mapunan ang lahat ng kailangan, pinapangalanan ng button ang unang bagay na kulang pa, mula sa itaas ng form pababa: **Magdagdag ng pamagat**, **Pumili ng kategorya**, **Magdagdag ng paglalarawan**, **Magdagdag ng larawan**, **Magtakda ng lokasyon**, **Magtakda ng presyo**. Dadalhin ka roon kapag na-tap mo ito.
 
 Sa web app ang mga hakbang ay bahagyang naiiba:
 
 - I-tap ang button na **+** sa Mapa (pinangalanang **Bagong Post**), o **+ MAGDAGDAG NG POST** sa Merkado. Sa maliit na window, bilog na **+** ang sa Merkado, at mayroon din nito ang Home.
-- Bubukas ang form sa Mapa.
-- Upang ilagay ang iyong pin, i-tap ang **Aking lokasyon**, o i-tap ang **Maglagay ng pin** at pagkatapos ay i-tap ang mapa. Walang **Kumpirmahin ang Pin**.
-- Ang presyo ay isang number box at isang listahan ng unit (**Kabuuan**, **/ Oras**, **/ Araw**, **/ Linggo**, **/ Buwan**). Walang button na **LIBRE**: mag-type ng 0 upang ipamigay ito.
+- Piliin kung ano ang ipo-post mo: **Alok**, **Kahilingan**, **Botohan** o **Event**. Ibinabalik ka ng button na **‹** sa itaas sa pagpiling iyon.
+- Ang form ay nasa pagkakasunod-sunod ng sa telepono: pamagat, kategorya, mga tag, paglalarawan, mga larawan, saan, presyo. Sa maliit na window, sinasakop nito ang buong screen.
+- Upang ilagay ang iyong pin, i-tap ang **Aking lokasyon**, o i-tap ang **Maglagay ng pin**, i-tap ang mapa, pagkatapos ay **Kumpirmahin**.
+- Ang presyo ay isang number box at isang listahan ng unit (**Kabuuan**, **/ Oras**, **/ Araw**, **/ Linggo**, **/ Buwan**). I-tap ang **LIBRE** upang ipamigay ito.
 - Ang pamagat ay walang limitasyon na 50-character.
-- Pinapangalanan ng button ang kulang gamit ang parehong mga salita gaya ng sa telepono. Nananatili itong kulay abo, at walang ginagawa kapag na-tap, hanggang sa mapunan ang lahat.
-- Ang form ay hindi nagtatabi ng draft.
+- Ang hindi pa tapos na Alok o Kahilingan ay itinatabi sa iyong browser, at bumabalik sa susunod na mag-post ka.
 
 ## Sa pandaigdigang komunidad
 

@@ -3,7 +3,7 @@ slug: posting
 title: Pubblicare un'offerta o richiesta
 summary: Pubblica qualcosa che darai o farai per gli altri, oppure qualcosa che stai cercando.
 related: a-deal-step-by-step, my-deals, standing-deals, selling-more-than-one, map-pins, credit-line
-source-hash: b4d24ed47222396f
+source-hash: 2297dad8baa5be49
 ---
 
 ## La tua prima Offerta
@@ -28,17 +28,17 @@ In una comunità con i fagioli hai bisogno di un nome e di una foto profilo. Dov
 - **Prezzo:** un numero di fagioli. Tocca il pulsante dell'unità per scegliere **Totale**, **/ Ora**, **/ Giorno**, **/ Settimana** o **/ Mese**. Tocca **GRATIS** per regalarlo. Un annuncio con prezzo 0 riporta **Gratuito** ovunque compaia il suo prezzo, senza il simbolo dei fagioli, e una Richiesta a 0 riporta **Cercasi aiuto gratuito** nella sua pagina. Un post con un prezzo sopra 0 **/ Settimana** o **/ Mese** crea un accordo ricorrente quando qualcuno lo accetta: ogni settimana o mese viene pagato quando inizia. Un post gratuito, o una cosa che presti con una tariffa settimanale, no. Vedi "Accordi ricorrenti". In un'Offerta di più esemplari della stessa cosa, scegli **Cadauno**: imposti un prezzo per uno, dici quanti ne hai, e puoi aggiungere un prezzo per tutti. Vedi "Vendere più di uno".
 - Tocca **Pubblica Offerta** o **Pubblica Richiesta**.
 
-Finché non è stato compilato tutto il necessario, il pulsante nomina la prima cosa che manca, dall'alto del modulo in giù: **Aggiungi un titolo**, **Seleziona una categoria**, **Aggiungi una descrizione**, **Aggiungi una foto**, **Imposta una posizione**, **Imposta un prezzo**. Sul telefono, toccandolo ti porta lì.
+Finché non è stato compilato tutto il necessario, il pulsante nomina la prima cosa che manca, dall'alto del modulo in giù: **Aggiungi un titolo**, **Seleziona una categoria**, **Aggiungi una descrizione**, **Aggiungi una foto**, **Imposta una posizione**, **Imposta un prezzo**. Toccandolo ti porta lì.
 
 Nell'app web i passaggi sono leggermente diversi:
 
 - Tocca il pulsante **+** sulla Mappa (chiamato **Nuovo post**), o **+ PUBBLICA** nel Mercato. In una finestra piccola quello del Mercato è un **+** rotondo, e anche la Home lo ha.
-- Il modulo si apre sulla Mappa.
-- Per posizionare il pin, tocca **La mia posizione**, oppure tocca **Inserisci un segnaposto** e poi tocca la mappa. Non è presente **Conferma segnaposto**.
-- Il prezzo è una casella numerica con un elenco di unità (**Totale**, **/ Ora**, **/ Giorno**, **/ Settimana**, **/ Mese**). Non è presente il pulsante **GRATIS**: digita 0 per regalarlo.
+- Scegli che cosa pubblicare: **Offerta**, **Richiesta**, **Sondaggio** o **Evento**. Il pulsante **‹** in alto torna a questa scelta.
+- Il modulo segue l'ordine del telefono: titolo, categoria, etichette, descrizione, foto, luogo, prezzo. In una finestra piccola riempie lo schermo.
+- Per posizionare il pin, tocca **La mia posizione**, oppure tocca **Metti un segnaposto**, tocca la mappa e poi **Conferma**.
+- Il prezzo è una casella numerica con un elenco di unità (**Totale**, **/ Ora**, **/ Giorno**, **/ Settimana**, **/ Mese**). Tocca **GRATIS** per regalarlo.
 - Il titolo non ha il limite di 50 caratteri.
-- Il pulsante nomina ciò che manca con le stesse parole del telefono. Resta grigio, e toccandolo non succede nulla, finché non è tutto compilato.
-- Il modulo non salva bozze.
+- Un'Offerta o una Richiesta non finita resta nel tuo browser, e ritorna la prossima volta che pubblichi.
 
 ## Sulla comunità globale
 

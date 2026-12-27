@@ -23,7 +23,8 @@
  * of this screen until its own presentation has finished (iOS refuses a Modal asked for mid-presentation, and React Native
  * never asks again), and a Modal that was asked for and never reports `onShow` sends the member back. Only Poll and Event
  * are Modals: the chooser, the form and the category tiles are views here, which also keeps Android's bar in the look's
- * colour (components/ScreenSheet.tsx).
+ * colour (components/ScreenSheet.tsx). The chooser, a view, is drawn as the screen opens and fades in with it; what a row
+ * picked in that moment opens still waits for the screen to be up.
  */
 import React, { useEffect, useState, useRef, useCallback } from 'react';
 import { StyleSheet, View, Text, ScrollView, TextInput, Pressable, Dimensions, Image as RNImage, Keyboard, Linking, Platform, DeviceEventEmitter } from 'react-native';
@@ -77,7 +78,7 @@ import { useNodeProfile } from '../utils/use-node-profile';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
 import { getCachedNodeProfile } from '../utils/node-profile';
 import {
-    marketShowsBeans, postFormPrice_c, postFormPriceType, postFormPriceMissing, postFormPriceInvalid, postFormButton, postFormRules, composerNeedsProfilePhoto,
+    marketShowsBeans, postFormPrice_c, postFormPriceType, postFormPriceInvalid, postFormButton, postFormRules, composerNeedsProfilePhoto,
     NO_BEANS_EDIT_NOTE,
 } from '../utils/market-global';
 import { twoParagraphs } from '../utils/alert-words';
@@ -388,6 +389,11 @@ export default function NewListingScreen() {
      * left in, it would draw nothing and still take every tap, a transparent full-window screen over the opener.
      */
     const left = useRef(false);
+    /** Gone without `leave`: the navigator's own Back, or a swipe, took this screen. */
+    const gone = useRef(false);
+    useEffect(() => { gone.current = false; return () => { gone.current = true; }; }, []);
+    /** The member has left this screen: after a wait, nothing here may ask them something, open over them or move them. */
+    const hasLeft = () => left.current || gone.current;
     const leave = () => {
         if (left.current) return;
         left.current = true;
@@ -397,8 +403,8 @@ export default function NewListingScreen() {
     };
 
     /**
-     * The empty screen is the failure: a Modal this screen asked for (the chooser, a poll, an event) that the platform
-     * refused leaves nothing drawn and every tap swallowed. Each Modal reports `onShow` when it is up; one that has not
+     * The empty screen is the failure: a Modal this screen asked for (a poll, an event) that the platform refused
+     * leaves nothing drawn and every tap swallowed. Each Modal reports `onShow` when it is up; one that has not
      * within MODAL_SHOW_GUARD_MS sends the member back to where they were.
      */
     const pollShown = useModalShowGuard(showNewPollModal, leave);
@@ -504,7 +510,7 @@ export default function NewListingScreen() {
         const readCachedProfile = async () => getCachedNodeProfile(await AsyncStorage.getItem('beanpool_anchor_url'));
         const avatarOk = !(await composerNeedsProfilePhoto(nodeFeatures, readCachedProfile)) || await hasUsableAvatar();
         // Cancelled on the chooser while this was read: nothing more to open, and nothing to ask.
-        if (left.current) return;
+        if (hasLeft()) return;
         if (!nameOk || !avatarOk) {
             const need = (!nameOk && !avatarOk) ? t("Your community likes to know who they're dealing with, so you need a name and a photo before you can post. It only takes a moment.")
                 : !nameOk ? t("Your community likes to know who they're dealing with, so you need a name before you can post. It only takes a moment.")
@@ -526,7 +532,7 @@ export default function NewListingScreen() {
             // A Need set aside at the Need door and not yet back in the form (§2.7): the form was closed, or the app shut,
             // while its Offer was being written (utils/need-aside.ts).
             const aside = await readNeedAside(anchorUrl);
-            if (left.current) return;
+            if (hasLeft()) return;
             const d = raw ? JSON.parse(raw) : null;
             const decision = d ? decideDraftOpen(d, anchorUrl) : 'start-fresh';
             if (decision === 'open-tool') {
@@ -550,6 +556,8 @@ export default function NewListingScreen() {
             // its way there. Read only when it decides something: never for a tool's draft (above), nor with no Offer to weigh.
             const offerFirst = !!aside && decision !== 'start-fresh' && d?.postType !== 'need'
                 && !(await needAsideComesBack(aside, identity?.publicKey));
+            // Up to 3 s (the node's balance answer): asked after the member left, Continue would lose the Need set aside.
+            if (hasLeft()) return;
             if (aside || decision === 'ask-unfinished') {
                 Alert.alert(
                     t('Unfinished post'),
@@ -586,10 +594,17 @@ export default function NewListingScreen() {
     /** The form is waiting behind the chooser as it was: the next Offer or Need shows it again, asking nothing. */
     const formHeld = useRef(false);
     const picking = useRef(false);
+    /** A row picked while this screen was still coming up, waiting for it: run by the `presented` effect below. */
+    const whenPresented = useRef<(() => void) | null>(null);
     const pickKind = async (type: ComposePostType) => {
         if (picking.current) return;
         picking.current = true;
         try {
+            // What a pick opens (a Modal, an alert) waits for the screen, as a link's does: iOS refuses one asked for before.
+            if (!presented) {
+                await new Promise<void>((resolve) => { whenPresented.current = resolve; });
+                if (hasLeft()) return;
+            }
             if (composeTargetFor(type) !== 'offer-need-form') { setShowChooser(false); await startCompose(type); return; }
             fromChooser.current = true;
             if (formHeld.current) { setPostType(type === 'need' ? 'need' : 'offer'); setItemRefusal(null); showForm(); return; }
@@ -653,6 +668,7 @@ export default function NewListingScreen() {
         }
         if (target === 'event-modal') {
             setEventInitialPin(composeCarriesPin(type) ? await resolveDroppedPin() : null);
+            if (hasLeft()) return;
             setShowNewEventModal(true);
             return;
         }
@@ -669,6 +685,7 @@ export default function NewListingScreen() {
 
     const useMyLocation = async () => {
         const { status: initStatus, canAskAgain } = await Location.getForegroundPermissionsAsync();
+        if (hasLeft()) return;
         let status = initStatus;
         if (status !== 'granted') {
             if (canAskAgain) {
@@ -685,6 +702,7 @@ export default function NewListingScreen() {
         if (status !== 'granted') return;
         // Also on a phone without Google Play services, where expo-location alone finds nothing (utils/device-position.ts).
         const here = await readDevicePosition(Location);
+        if (hasLeft()) return;
         if (!here) { Alert.alert(t("Error"), t("Could not get your location. Try 'Drop a pin' instead.")); return; }
         const lat = Math.round(here.latitude * 10000) / 10000;
         const lng = Math.round(here.longitude * 10000) / 10000;
@@ -708,12 +726,15 @@ export default function NewListingScreen() {
         setValidationErrors(prev => { const n = new Set(prev); n.delete('location'); return n; });
     };
 
+    /** Required fields just filled, by whichever route: their red marks go. */
+    const filled = (...fields: string[]) => setValidationErrors(prev => { const n = new Set(prev); for (const f of fields) n.delete(f); return n; });
+
     const pickPhoto = async () => {
         if (postPhotos.length >= 5) return;
         // The shared sheet: Camera, Gallery, and Browse files on Android, closed by Back (utils/post-photo). Gallery and Browse
         // files pick up to the room left in one go, each photo handed over in the order picked.
         // The photos this pick added open Adjust by themselves, one after another (Marty, 28 Nov 2026).
-        askForPostPhotos(5 - postPhotos.length, (photo) => setPostPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev)), undefined, photoFocus.added);
+        askForPostPhotos(5 - postPhotos.length, (photo) => { setPostPhotos(prev => (prev.length < 5 ? [...prev, photo] : prev)); filled('photos'); }, undefined, photoFocus.added);
     };
 
     const showPricingGuide = () => {
@@ -812,6 +833,9 @@ export default function NewListingScreen() {
             const aside = needAside.current;
             if (aside) {
                 noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
+                // Closed while it was sending: the Offer stands, and the Need stays kept on the phone for the next time. Put
+                // back now, it would be dropped from the phone and put into a form that has gone.
+                if (hasLeft()) return;
                 putNeedBack(aside);
                 setPosting(false);
                 // "See my Offer" opens the Offer just posted, by its id, over this form; Back from it is the Need again.
@@ -834,10 +858,13 @@ export default function NewListingScreen() {
             }
             // Its named line, "Hear when someone answers." (slice N2a), is on Your deals, where the post lands.
             noteNotifyMoment(LISTING_MOMENT, { kind: 'listing' });
+            // Closed while it was sending: posted, and the member stays where they went.
+            if (hasLeft()) return;
             thank(made?.post?.id ?? newId, params.after === 'back'
                 // Opened from the middle of something (the spending sheet on a listing, §2.7): back there.
                 ? () => { resetNewPost(); setShowNewPost(false); setPosting(false); leave(); }
                 : () => setTimeout(() => {
+                    if (hasLeft()) return;
                     resetNewPost();
                     setShowNewPost(false);
                     setPosting(false);
@@ -852,8 +879,8 @@ export default function NewListingScreen() {
             console.error(e);
             setPosting(false);
             // The Need door (§2.7): the node's refusal draws the gift's sheet (GIFT_WAITING, OFFER_FIRST), never "Error";
-            // what was typed stays in the form.
-            const sheet = giftSpendSheet(e, community);
+            // what was typed stays in the form. A member who closed the form meanwhile is only told why it did not post.
+            const sheet = hasLeft() ? null : giftSpendSheet(e, community);
             if (sheet) { setDoorGift(e?.gift ?? null); setGiftSheet(sheet); return; }
             Alert.alert(e?.code === 'GIFT_WAITING' || e?.code === 'OFFER_FIRST' ? '' : t("Error"), e.message || t("Could not publish post."));
         }
@@ -944,6 +971,8 @@ export default function NewListingScreen() {
     const opened = useRef(false);
     /** This copy is the one that opens what the link asked for (not a second tap's copy, which went at once). */
     const isTheCopy = useRef(false);
+    /** What the link asked for has been opened. */
+    const asked = useRef(false);
     useEffect(() => {
         if (opened.current) return;
         opened.current = true;
@@ -951,18 +980,22 @@ export default function NewListingScreen() {
         const at = routes.findIndex((r) => r.key === route.key);
         if (at > 0 && routes[at - 1].name === route.name) { left.current = true; removeThisCopy(); return; }
         isTheCopy.current = true;
+        // The chooser is a view of this screen: drawn now, it fades in with it.
+        if ((parseNewPostParam(params.newPost) ?? 'chooser') === 'chooser') { asked.current = true; setShowChooser(true); }
     }, []);
 
-    // ...and it is asked for once the screen is up, not as it mounts: a Modal (the chooser, a poll, an event) asked for
-    // while this screen is still being presented is refused by iOS and never shown, which left this screen empty on top
-    // (see the header). The form is a view in this screen, and the alerts before it are windows of their own, so they wait too.
-    const asked = useRef(false);
+    // ...and anything else is asked for once the screen is up, not as it mounts: a Modal (a poll, an event) asked for while
+    // this screen is still being presented is refused by iOS and never shown, which left this screen empty on top (see the
+    // header). The form is a view in this screen, and the alerts before it are windows of their own, so they wait too. A
+    // chooser row picked before then waits here as well (`whenPresented`).
     useEffect(() => {
-        if (!presented || !isTheCopy.current || asked.current) return;
+        if (!presented) return;
+        whenPresented.current?.();
+        whenPresented.current = null;
+        if (!isTheCopy.current || asked.current) return;
         asked.current = true;
-        const wanted = parseNewPostParam(params.newPost) ?? 'chooser';
-        if (wanted === 'chooser') setShowChooser(true);
-        else startCompose(wanted);
+        const wanted = parseNewPostParam(params.newPost);
+        if (wanted && wanted !== 'chooser') void startCompose(wanted);
     }, [presented]);
 
     return (
@@ -1040,6 +1073,7 @@ export default function NewListingScreen() {
                     behavior="padding"
                     keyboardVerticalOffset={-insets.bottom}
                     importantForAccessibility={showCategoryModal ? 'no-hide-descendants' : 'auto'}
+                    accessibilityElementsHidden={showCategoryModal}
                 >
                     <View style={[styles.sheet, styles.composerSheet, { paddingBottom: 16 + insets.bottom }]}>
                         <View style={styles.sheetHandle} />
@@ -1306,6 +1340,7 @@ export default function NewListingScreen() {
                     setPostTitle(item.name);
                     setPostDescription(item.description);
                     setPostCredits(String(effectivePrice));
+                    filled('category', 'title', 'description', 'credits');
                     setShowNewPost(true);
                 }}
             />

@@ -77,6 +77,15 @@ export interface Said { said: string[]; buttons: Array<{ text?: string; onPress?
 const roles: Record<string, string> = { header: 'heading', button: 'button', link: 'link', checkbox: 'checkbox', alert: 'alert', switch: 'switch', radio: 'radio', imagebutton: 'button', list: 'list' };
 const flat = (style: unknown): Record<string, any> => Object.assign({}, ...[style].flat(8).filter((x) => x && typeof x === 'object'));
 
+/** The props that take a view out of a screen reader's reach (VoiceOver's two, TalkBack's one), as the drawn tree keeps them. */
+export function a11yAttrs(props: Record<string, any>): Record<string, string> {
+    return {
+        ...(props.accessibilityViewIsModal ? { 'data-ios-modal': 'true' } : {}),
+        ...(props.accessibilityElementsHidden ? { 'data-ios-hidden': 'true' } : {}),
+        ...(props.importantForAccessibility === 'no-hide-descendants' ? { 'data-android-hidden': 'true' } : {}),
+    };
+}
+
 /** react-native, as plain tags. `said` collects every Alert's words. */
 export function nativeMock(said: Said) {
     const el = (tag: string) => function Host(props: Record<string, any>) {
@@ -103,6 +112,8 @@ export function nativeMock(said: Said) {
         if (typeof s.fontSize === 'number') attrs['data-font'] = String(s.fontSize);
         if (typeof s.width === 'number') attrs['data-width'] = String(s.width);
         if (s.textTransform) attrs['data-transform'] = s.textTransform;
+        if (typeof s.borderColor === 'string') attrs['data-border-color'] = s.borderColor;
+        Object.assign(attrs, a11yAttrs(props));
         return createElement(tag, attrs, typeof children === 'function' ? children({ pressed: false }) : children);
     };
     const listener = () => ({ remove() {} });

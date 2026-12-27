@@ -418,7 +418,7 @@ describe("Android's Back on a sheet (A3): every phone <Modal> has onRequestClose
     });
 
     // New Post's chooser and category tiles are sheets drawn in the screen, not Modals (components/ScreenSheet.tsx): Back
-    // reaches them through the screen's own listener. new-post-one-screen-render.test.ts presses it.
+    // reaches them through the screen's own listener. map-words-render.test.ts presses it ("New Post: one screen, two steps").
     it('New Post\'s own sheets answer Back through useInScreenBack', () => {
         expect(read('components/ScreenSheet.tsx')).toContain('useInScreenBack(onClose);');
         expect(ALL_MODALS.filter((m) => m.where.startsWith('app/new-listing.tsx:'))).toEqual([]);

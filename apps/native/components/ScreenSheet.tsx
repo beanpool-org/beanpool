@@ -24,10 +24,12 @@ export function ScreenSheet({ onClose, closeLabel, testID, children }: {
     const styles = useStyles(makeStyles);
     const insets = useSafeAreaInsets();
     useInScreenBack(onClose);
+    // `accessibilityViewIsModal` on the cover, not the sheet: VoiceOver ignores the siblings of the view it is set on, so the
+    // screen behind is out of its reach and the tap outside (the sheet's sibling) is not.
     return (
-        <View style={[styles.cover, { paddingTop: insets.top + SHEET_TOP_GAP }]}>
+        <View style={[styles.cover, { paddingTop: insets.top + SHEET_TOP_GAP }]} accessibilityViewIsModal>
             <Pressable style={styles.backdrop} accessibilityRole="button" accessibilityLabel={closeLabel} onPress={onClose} />
-            <View style={[styles.sheet, { paddingBottom: Math.max(20, insets.bottom + SHEET_FOOTER_GAP) }]} accessibilityViewIsModal testID={testID}>
+            <View style={[styles.sheet, { paddingBottom: Math.max(20, insets.bottom + SHEET_FOOTER_GAP) }]} testID={testID}>
                 {children}
             </View>
         </View>

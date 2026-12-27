@@ -86,12 +86,13 @@ describe('the Commons page in the pseudo-locale', () => {
         expect(await screen.findByText(xx('Nothing of yours yet. Start something with +, or find one below.'))).toBeInTheDocument();
         // Under All, ONE empty card speaks for groups and enterprises (P42, 23 Dec sweep B4; this test drew both before).
         expect(await screen.findByText(xx('No others yet'))).toBeInTheDocument();
-        expect(screen.queryByText(xx('No groups found'))).toBeNull();
+        expect(screen.queryByText(xx('No other groups to join'))).toBeNull();
+        expect(screen.getAllByTestId('commons-find-empty')).toHaveLength(1);
         expect(bypassing()).toEqual([]);
         // The chat groups' own card, on their chip.
         fireEvent.click(within(screen.getByTestId('group-filter-chips')).getByRole('button', { name: xx('👥 Chat groups') }));
-        expect(await screen.findByText(xx('No groups found'))).toBeInTheDocument();
-        expect(screen.getByText(xx('Start a working group, guild, or team to coordinate discussions.'))).toBeInTheDocument();
+        expect(await screen.findByText(xx('No other groups to join'))).toBeInTheDocument();
+        expect(screen.getByText(xx('Start one: a social circle, a working group, a guild.'))).toBeInTheDocument();
         expect(bypassing()).toEqual([]);
     });
 
@@ -232,5 +233,21 @@ describe('the Commons page in English', () => {
         expect(within(cards[2]).getByText('1 member')).toBeInTheDocument();
         expect(within(cards[2]).getByText('Pending')).toBeInTheDocument();
         expect(screen.queryByText(/A group is a place for some people/)).toBeNull();
+    });
+});
+
+describe('the Commons list and its loading line (design §4.3)', () => {
+    it('lists projects first, however the node ordered them: the phone\'s order (core\'s sortCommonsEnterprises)', async () => {
+        vi.mocked(getTreasuries).mockResolvedValue({ treasuries: [...TREASURIES].reverse() } as never);
+        render(<ProjectsPage identity={ME} />);
+        const project = await screen.findByText('Garden Solar Pumps');
+        expect(project.compareDocumentPosition(screen.getByText('Bread Oven')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('draws a grey bar for the Voice credits line until it is read, never a first guess at it', async () => {
+        vi.mocked(getDecisions).mockReturnValue(new Promise(() => {}) as never);
+        const { container } = render(<ProjectsPage identity={ME} />);
+        expect(await screen.findByTestId('voice-credits-loading')).toBeInTheDocument();
+        expect(container.textContent).not.toContain('For money votes');
     });
 });

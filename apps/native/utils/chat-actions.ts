@@ -10,7 +10,7 @@
  * No React and no device modules here on purpose: utils/__tests__ runs in plain node.
  */
 import {
-    decisionFailureWords, formatDate, isCollapsedRun, isLockedAwayLine, isSystemLine, isTombstone, lockedAwayLineText, removedLineRuns, removedRunText, t, word,
+    chatDayLabel, decisionFailureWords, formatDate, isCollapsedRun, isLockedAwayLine, isSystemLine, isTombstone, lockedAwayLineText, removedLineRuns, removedRunText, t, word,
     type ActionMessage, type ChatAbout, type ChatKind, type ChatViewer, type RemovedLineKind, type WordKey,
 } from '@beanpool/core';
 import { dmQuoteLabel, type DmQuoteFrom } from './e2e-crypto';
@@ -175,13 +175,8 @@ export function tombstoneWords(m: { senderId?: string; metadata?: any } | null |
     return chatWords(tombstoneText(m, kind));
 }
 
-/** WhatsApp-style day label: Today / Yesterday / "Mon 12 May" (core's date, in the member's language). */
-export function formatDayLabel(d: Date, now: Date = new Date()): string {
-    const yesterday = new Date(now.getTime() - 24 * 60 * 60 * 1000);
-    if (d.toDateString() === now.toDateString()) return t('Today');
-    if (d.toDateString() === yesterday.toDateString()) return t('Yesterday');
-    return formatDate(d, 'weekday-day-month');
-}
+/** WhatsApp-style day label: Today / Yesterday / "Mon 12 May", core's, as the web's pills say it. */
+export const formatDayLabel: (d: Date, now?: Date) => string = chatDayLabel;
 
 export interface ChatDaySeparator {
     id: string;

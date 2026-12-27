@@ -1,7 +1,11 @@
 import { describe, expect, it } from 'vitest';
-import { findEmptyTitle } from './commons-sections';
+import { commonsFindEmpty } from '@beanpool/core';
+import { enterprisesOn, type GroupKind } from './commons-sections';
 
-// The web twin of the phone's commonsGroupsEmpty titles (apps/native/utils/commons-sections.ts): same words on both apps.
+const findEmptyTitle = (kind: GroupKind, features: { beans?: boolean; enterprises?: boolean } | null | undefined) =>
+    commonsFindEmpty(kind, enterprisesOn(features)).title;
+
+// The empty Find list's title is core's commonsFindEmpty, as the phone's commonsGroupsEmpty: same words on both apps.
 describe('findEmptyTitle: the title over the empty Find list, by chip', () => {
     const LOCAL = { beans: true, enterprises: true };
 

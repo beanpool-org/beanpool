@@ -271,7 +271,6 @@
   "Background pattern": "背景パターン",
   "Backing pledge: {amount}": "裏付けプレッジ：{amount}",
   "Bad Debt Payouts:": "未払い負債の補填：",
-  "Balance": "残高",
   "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "残高は非公開です：この決定に投票できるメンバーにのみ、{name}の残高と負債が表示されます。コモンズプールは{n}豆を保有しています。"
   },
@@ -428,7 +427,6 @@
   "Close this tip": "このヒントを閉じる",
   "Closed\u0004a group": "閉鎖済み",
   "Closed\u0004a listing": "終了",
-  "Closed\u0004an enterprise": "解散",
   "Closes {date} — {time}.": "{date} — {time}に終了。",
   "Closing poll...": "投票を締め切り中...",
   "Closing...": "締め切り中...",
@@ -458,7 +456,6 @@
   "Community activity is for members": "コミュニティのアクティビティはメンバー専用です",
   "Community address": "コミュニティのアドレス",
   "Community address change alert": "コミュニティのアドレス変更のお知らせ",
-  "Community enterprise": "コミュニティ事業体",
   "Community estimates based on local marketplace trades and seasonal averages.": "地元の取引や季節平均に基づくコミュニティの目安です。",
   "Community fund growing from all community and circulation fee contributions": "すべてのコミュニティ手数料や循環手数料の拠出金によって育つコミュニティ基金",
   "Community name": "コミュニティ名",
@@ -468,7 +465,6 @@
   "Completed": "完了",
   "Completed\u0004enterprise state": "完了",
   "Completed or cancelled deals will show up here.": "完了またはキャンセルされた取引はここに表示されます。",
-  "Completed · Closed": "完了 · 終了",
   "Completed · Wound up": "完了 · 解散済み",
   "Confidence: {n} listing|Confidence: {n} listings": {
     "other": "信頼度: {n}件の掲載"
@@ -633,7 +629,6 @@
   "ESTIMATED UNITS": "予定ユニット数",
   "ESTIMATED WEEKS": "予定週数",
   "Earned Surplus": "余剰金",
-  "Earned Surplus: {amount} 🫘": "獲得余剰金：{amount} 🫘",
   "Edit": "編集",
   "Edit\u0004button: edit a message": "編集",
   "Edit Your Review": "レビューを編集",
@@ -825,7 +820,6 @@
   "Goal Amount (🫘 Beans)": "目標額（🫘 豆）",
   "Goes to the Commons each month: about {rate}% of your balance. It funds community projects.": "毎月コモンズに配分される額：残高の約{rate}%。コミュニティプロジェクトの資金になります。",
   "Going": "参加する",
-  "Got an idea that needs Beans? Start a project.": "豆が必要なアイデアがありますか？プロジェクトを立ち上げましょう。",
   "Grant Amount (Beans)": "支援金額（豆）",
   "Grant Enterprise": "事業体への助成",
   "Grant Hardship": "困窮支援の助成",
@@ -1191,7 +1185,6 @@
   "No conversations yet.": "会話はまだありません。",
   "No deals in progress": "進行中の取引はありません",
   "No friends yet": "友達はまだいません",
-  "No groups found": "グループが見つかりません",
   "No groups yet": "グループはまだありません",
   "No history records found": "履歴レコードが見つかりません",
   "No history yet": "履歴はまだありません",
@@ -1213,7 +1206,6 @@
   "No page has all of those words. Try one word, like \"gift\" or \"vote\".": "すべての単語を含むページは見つかりませんでした。「ギフト」や「投票」のように、単語を1つだけ試してみてください。",
   "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.": "ペンが手元にありませんか？ このまま進めて大丈夫です。あとからいつでも、設定 → 復元フレーズで確認できます。",
   "No posts in this category yet": "このカテゴリーにはまだ投稿がありません",
-  "No projects to back yet": "応援できるプロジェクトはまだありません",
   "No ratings yet": "評価はまだありません",
   "No recent activity.": "最近の活動はありません。",
   "No reviews yet.": "まだレビューはありません。",
@@ -1362,7 +1354,6 @@
   "Pause": "一時停止",
   "Pause for Season": "シーズン休止にする",
   "Pause for season": "シーズン休止",
-  "Paused for season": "季節休止中",
   "Paused for the season": "シーズン休止中",
   "Paused for the season — posting new listings is disabled.": "シーズン休止中 — 新しい出品の投稿は無効化されています。",
   "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
@@ -1443,7 +1434,6 @@
   "Please say a few words about yourself.": "自己紹介を一言入力してください。",
   "Please select which of your channels this post belongs to.": "この投稿が属するチャンネルを選択してください。",
   "Pledge": "プレッジする",
-  "Pledge Beans": "豆をプレッジする",
   "Pledge Beans 🌱": "豆をプレッジする 🌱",
   "Pledging…": "プレッジ中…",
   "Point camera at this screen": "カメラをこの画面に向けてください",
@@ -1806,7 +1796,6 @@
   "Someone": "誰か",
   "Someone here is already called {name}. You can keep it (we'll add a number) or choose another.": "この地域にはすでに「{name}」という名前の人がいます。そのまま使用する（番号が付加されます）か、別の名前を選んでください。",
   "Someone is recovering your account": "誰かがあなたのアカウントを復元しようとしています",
-  "Something that keeps going and trades? Start an enterprise.": "継続して取引を行う活動ですか？事業体を立ち上げましょう。",
   "Something went wrong on this page before we could finish. Your join is kept on this device: reload the page and it will check whether you're in.": "完了する前にこのページで問題が発生しました。参加情報は端末に保持されています。ページを再読み込みすると、参加が完了しているか確認されます。",
   "Something went wrong on this page, so the sign-in didn't start. Try again.": "このページで問題が発生したため、サインインを開始できませんでした。もう一度お試しください。",
   "Something went wrong on this page. Reload it to try again.": "このページで問題が発生しました。再読み込みしてもう一度お試しください。",
@@ -1816,15 +1805,12 @@
   "Specific Action / Effect": "具体的なアクション / 効果",
   "Specific Action or Effect": "具体的なアクションまたは効果",
   "Sprout": "芽",
-  "Square — nothing owed either way": "精算済み — 双方に貸し借りなし",
   "Start": "開始",
   "Start Enterprise Wind-Up": "事業体の解散を開始",
   "Start Project Wind-Up": "プロジェクトの解散を開始",
   "Start Wind-Up": "解散を開始",
   "Start a community": "コミュニティを始める",
-  "Start a working group, guild, or team to coordinate discussions.": "ディスカッションを調整するための作業部会、ギルド、チームを立ち上げましょう。",
   "Start again": "最初からやり直す",
-  "Start one with +: a chat group, a project or an enterprise.": "「+」でグループを立ち上げましょう：チャットグループ、プロジェクト、または事業体。",
   "Start wind-up": "解散手続きを開始",
   "Starting Wind-Up…": "解散を開始中…",
   "Starting balance: {amount}": "期首残高：{amount}",
@@ -2072,9 +2058,6 @@
   "These take-over keys were not locked by your community's server, so this browser will not open them for {host}.": "これらの引き継ぎ鍵はコミュニティのサーバーによって暗号化されていないため、このブラウザは{host}用に開くことを拒否しました。",
   "These translations are new.": "これらの翻訳は新しいものです。",
   "They bring your identity back if you lose this device.": "この端末をなくしても、IDを取り戻せます。",
-  "They owe us {n} bean of work|They owe us {n} beans of work": {
-    "other": "相手がこちらに{n}豆相当の作業を負っています"
-  },
   "They type it on their screen. Check the address above is your community's. Your old phone stops working for good.": "管理者が画面に番号を入力します。上記のアドレスがあなたのコミュニティのものであることを確認してください。古い端末は完全に機能しなくなります。",
   "Things you can do on your own, that make your community stronger.": "一人でできて、コミュニティをより強くすること。",
   "Things you like": "好きなもの",
@@ -2349,9 +2332,6 @@
   "We can't tell yet whether you joined as {name}. Your account is kept on this device. Check your connection, then try again.": "{name}としての参加が完了したかまだ確認できません。アカウントは端末に保持されています。通信環境を確認して、もう一度お試しください。",
   "We can't tell yet whether you joined. Your account is kept on this device. Check your connection, then try again.": "参加が完了したかまだ確認できません。アカウントは端末に保持されています。通信環境を確認して、もう一度お試しください。",
   "We keep only a scrambled reference to your sign-in, never your email or name from there. It also locks a copy of your account, so the sign-in can bring it back. The people who run this community's server can open that copy.": "サインインに関する暗号化された参照情報のみを保持し、メールアドレスやお名前を保持することはありません。またアカウントの複製が暗号化保護され、このサインインによって復元できるようになります。コミュニティのサーバー運営者はその複製を開くことができます。",
-  "We owe them {n} bean of work|We owe them {n} beans of work": {
-    "other": "こちらが相手に{n}豆相当の作業を負っています"
-  },
   "Welcome to BeanPool": "BeanPoolへようこそ",
   "Welcome to the Community": "コミュニティへようこそ",
   "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.": "ようこそ。初日から閲覧、取引、クレジットの受け取り、他の人の招待ができます — 信用枠はすでに開設されています。",
@@ -2402,7 +2382,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "解散が完了しました。{amount} 🫘をコモンズに移転し、運営者を解放しました。",
   "Wind-up initiated. 7-day grace period has begun.": "解散手続きを開始しました。7日間の猶予期間が始まりました。",
   "Winding Up": "解散手続き中",
-  "Winding up": "清算中",
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "解散すると{amount}豆がコモンズに返還され、{n}名の協力者が解放され、{name}は完全に終了します。協力者は今後7日間いつでもこれを停止できます。"
   },
@@ -2649,7 +2628,6 @@
   "in about {n} day|in about {n} days": {
     "other": "約{n}日後"
   },
-  "in deficit (keepers eat last)": "赤字（管理者の取り分は最後）",
   "install icon": "インストールアイコン",
   "invite only\u0004join policy": "招待のみ",
   "just now": "たった今",
@@ -2713,7 +2691,6 @@
   "{actor} traded with {target}": "{actor}さんが{target}さんと取引しました",
   "{actor} traded with {target}: {title}": "{actor}が{target}と取引しました: {title}",
   "{amount} Beans from the pool: {what}.": "プールから{amount}豆：{what}。",
-  "{amount} raised of {goal} 🫘": "目標 {goal} 🫘中、{amount}を調達",
   "{amount} · held in trust": "{amount} · エスクロー中",
   "{amount} 🫘 held in trust": "エスクロー預かり中：{amount} 🫘",
   "{amount} 🫘 {raised}": "{amount} 🫘 {raised}",
@@ -2848,9 +2825,6 @@
   },
   "{n} keeper|{n} keepers": {
     "other": "{n}人の運営者"
-  },
-  "{n} live offer|{n} live offers": {
-    "other": "公開中の出品{n}件"
   },
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "{n}人のメンバーが見つかりました（先頭の{limit}人を表示中：絞り込むには名前をさらに入力してください）"
@@ -3049,7 +3023,6 @@
   "🌳 Community Tree": "🌳 コミュニティツリー",
   "🌳 Tree": "🌳 ツリー",
   "🌴 Holiday mode is on — turn it off in Settings before trading.": "🌴 お休みモードがオンになっています — 取引前に設定でオフにしてください。",
-  "🎉 Funded": "🎉 目標達成",
   "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 この事業体は目標資金を達成しました！集まった資金は事業体のアカウントに安全に保管されています。",
   "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 このプロジェクトは目標資金を達成しました！集まった資金はプロジェクトのアカウントに安全に保管されています。",
   "🎟️ Invite Someone": "🎟️ 誰かを招待する",
@@ -3249,7 +3222,6 @@
   "Backed by its collaborators": "協力者が支えています",
   "Backed by its keepers": "運営者が支えています",
   "Badges show what each person has done here. They gate nothing.": "バッジは、それぞれの人がここで何をしたかを示します。何かを制限することはありません。",
-  "Balance {amount} 🫘 · {offers}": "残高 {amount} 🫘 · {offers}",
   "Balance {balance}": "残高 {balance}",
   "Balance {balance} · {keepers}": "残高 {balance} · {keepers}",
   "Banner photo": "バナー写真",
@@ -3502,14 +3474,11 @@
   "No Google Play? Download the app": "Google Playがない場合は、アプリをダウンロード",
   "No category chosen yet": "カテゴリがまだ選ばれていません",
   "No date": "日付なし",
-  "No enterprises yet": "まだ事業体がありません",
   "No groups of yours yet. Start one with +, or join one below.": "あなたのグループはまだありません。+で始めるか、下から参加してください。",
   "No listings right now": "現在投稿はありません",
   "No listings within {km} km right now": "現在{km} km以内に投稿はありません",
   "No live listings yet.": "有効な出品はまだありません。",
   "No matches. Try a street and town, or drop a pin.": "一致するものがありません。通りと町を試すか、ピンを置いてください。",
-  "No other groups to join": "他に参加できるグループがまだありません",
-  "No others yet": "まだほかにいません",
   "No requests. A first message from someone you haven't added or talked to arrives here.": "リクエストはありません。追加したことも話したこともない人からの最初のメッセージは、ここに届きます。",
   "No tags found": "タグが見つかりません",
   "No {words} right now": "現在「{words}」はありません",
@@ -4019,7 +3988,6 @@
   "{n}+ polls open": "進行中のアンケート{n}+件",
   "{open} · waiting on you: {title}": "{open} · あなたの対応待ち：{title}",
   "{provider} is added, and your new-account limits are now the usual ones. This community keeps no copies of members' accounts, so your 12 words are still your way back.": "{provider}を追加しました。新しいアカウントの制限が通常のものになりました。このコミュニティはメンバーのアカウントのコピーを保管しないので、12個の単語は引き続きあなたの戻る道です。",
-  "{raised} of {goal} 🫘 raised": "{goal} 🫘のうち{raised}達成",
   "{shop}: {state}. Opens your shop.": "{shop}：{state}。タップするとお店が開きます。",
   "{title} · with {name}": "{title} · {name}さんと",
   "{title} · {status}. Opens Commons.": "{title} · {status}。コモンズを開く。",

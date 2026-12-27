@@ -22,7 +22,6 @@ const NOT_DONE = [
     'components/DecideSection.tsx',
     'components/MarketplaceCard.tsx',
     'components/MyDealsModal.tsx',
-    'components/NewPostComposer.tsx',
     'components/PostAuthorTrust.tsx',
     'components/RadiusPickerPage.tsx',
     'pages/ChannelsPage.tsx',
@@ -37,7 +36,7 @@ const NOT_DONE = [
 ];
 
 /** Named above and not written yet: an open pull request adds it. Once it is there it is held like the others. */
-const NOT_WRITTEN_YET = ['components/NewPostComposer.tsx'];
+const NOT_WRITTEN_YET: string[] = [];
 
 /** A typed hex that stays, each on a ground that is the same in every look: [file, a piece of its line, why]. */
 const FIXED_GROUND: [string, string, string][] = [

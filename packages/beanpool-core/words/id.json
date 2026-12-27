@@ -3713,6 +3713,7 @@
   "Checking your Ledger…": "Memeriksa Buku kasmu…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Pembayaran ini tidak ada di Buku kasmu, jadi pembayaran itu tidak terjadi. Kamu bisa membayar lagi sekarang.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Server komunitasmu tidak menjawab, jadi tidak ada yang terkirim. Coba lagi saat kamu ada sinyal.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Server komunitasmu tidak menjawab, jadi perubahanmu pada acara mungkin sudah tersimpan, mungkin juga belum. Buka acaranya untuk memeriksa.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Server komunitasmu tidak menjawab, jadi mereka mungkin sudah dihapus dari temanmu. Hapus lagi untuk memastikannya.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Server komunitasmu tidak menjawab, jadi kamu mungkin sudah bergabung. Coba lagi untuk memastikannya: kamu tidak pernah bergabung dua kali.",
   "{fee} fee to the Commons": "Biaya {fee} untuk Sarana Bersama",

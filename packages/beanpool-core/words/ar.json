@@ -4558,6 +4558,7 @@
   "Checking your Ledger…": "جارٍ التحقق من «السجل»…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "لا يُظهر «السجل» هذه الدفعة، لذا لم تتم. يمكنك الدفع مجددًا الآن.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "لم يرد خادم مجتمعك، لذا لم يُرسَل شيء. حاول مجددًا عندما تتوفر لديك تغطية.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "لم يرد خادم مجتمعك، لذا ربما حُفظت تغييراتك على الفعالية وربما لم تُحفظ. افتح الفعالية لتتحقق.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "لم يرد خادم مجتمعك، لذا ربما أُزيل هذا الشخص من أصدقائك بالفعل. اضغط إزالة مرة أخرى لتتحقق.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "لم يرد خادم مجتمعك، لذا ربما تكون قد انضممت بالفعل. حاول مرة أخرى لتتحقق: لن تنضم مرتين أبدًا.",
   "{fee} fee to the Commons": "رسوم {fee} إلى المشاع",

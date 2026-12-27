@@ -20,6 +20,11 @@ export const LOST_ANSWER_WORDS = {
      */
     join: word('Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.'),
     /**
+     * An event's edit (POST /api/marketplace/posts/update): said wherever the host is by then, so it sends them to the
+     * event, which shows what was saved.
+     */
+    eventEdit: word('Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.'),
+    /**
      * Accept (POST /api/marketplace/posts/accept) and Ask (…/request): the node refuses a second deal by the same member on
      * the listing (`deal_open`, apps/server engine/escrow.ts) and answers a waiting request with itself, so pressing again
      * never makes a second one.

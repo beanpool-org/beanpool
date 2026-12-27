@@ -78,6 +78,13 @@ describe('every sentence the key and line code writes is in the table', () => {
         expect(db).toContain('`${beansStr} held in trust.`');
         expect(db).toContain('`Payment of ${beansStr} released to you.`');
         expect(db).toContain('`Payment of ${beansStr} released to the provider.`');
+        // A free deal's start and end are core's sentences, never "Payment of Beans released" (walk of 28 Dec), and known here,
+        // so the label before one ("Notice: …") is in the member's language too.
+        for (const type of ['ESCROW_FUNDED', 'ESCROW_RELEASED']) {
+            const said = dealChatLine(type, { amount_c: 0 })!;
+            expect(db, type).toContain(`if (meta?.amount_c === 0) return '${said}';`);
+            expect(known(said), type).toBe(true);
+        }
         // A cancelled deal's line is drawn from its data (core dealChatLine), already in the member's language: not matched back.
         expect(db).toContain("return dealChatLine('ESCROW_CANCELLED', meta, myPubkey) as string;");
         for (const s of ['5 Beans held in trust.', 'Beans held in trust.', 'Payment of 12.5 Beans released to you.', 'Payment of Beans released to the provider.']) {

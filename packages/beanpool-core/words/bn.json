@@ -3882,6 +3882,7 @@
   "Checking your Ledger…": "আপনার খতিয়ান যাচাই করা হচ্ছে…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "আপনার খতিয়ানে এই পরিশোধ দেখা যাচ্ছে না, তাই এটি হয়নি। আপনি এখন আবার পরিশোধ করতে পারেন।",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "আপনার কমিউনিটির সার্ভার সাড়া দেয়নি, তাই কিছুই পাঠানো হয়নি। নেটওয়ার্ক পেলে আবার চেষ্টা করুন।",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "আপনার কমিউনিটির সার্ভার সাড়া দেয়নি, তাই ইভেন্টে আপনার পরিবর্তনগুলো সংরক্ষিত হয়ে থাকতে পারে, আবার নাও হতে পারে। দেখতে ইভেন্টটি খুলুন।",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "আপনার কমিউনিটির সার্ভার সাড়া দেয়নি, তাই তাঁদের হয়তো আপনার বন্ধু তালিকা থেকে সরানো হয়ে গেছে। জানতে তাঁদের আবার সরান।",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "আপনার কমিউনিটির সার্ভার সাড়া দেয়নি, তাই আপনি হয়তো ইতিমধ্যেই যোগ দিয়েছেন। জানতে আবার চেষ্টা করুন: আপনি কখনোই দুবার যোগ দেন না।",
   "{fee} fee to the Commons": "যৌথ তহবিলে {fee} ফি",

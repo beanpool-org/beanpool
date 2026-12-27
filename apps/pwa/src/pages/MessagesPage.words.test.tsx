@@ -375,6 +375,7 @@ describe('a deal\'s line names its listing', () => {
             system('f', 'ESCROW_DISPUTE_RESOLVED', { transactionId: 'tx-a', postId: 'post-tx-a' }),
             system('g', 'ESCROW_CANCELLED', { transactionId: 'tx-gone', postId: 'post-gone', amount_c: 500, buyerPubkey: 'my-pubkey' }),
             system('h', 'ESCROW_FUNDED', { transactionId: 'tx-b', postId: 'post-tx-b', amount_c: 0 }),
+            system('i', 'ESCROW_RELEASED', { transactionId: 'tx-b', postId: 'post-tx-b', amount_c: 0, sellerPubkey: 'my-pubkey' }),
         ] };
         render(<MessagesPage identity={me} openConversationId="conv-1" />);
         await screen.findByText(/Solar Panels: Deal cancelled\./);
@@ -387,6 +388,7 @@ describe('a deal\'s line names its listing', () => {
             'Solar Panels: An admin settled the dispute.',
             'Deal cancelled. The Beans went back to you.',
             'Lemons: This one is free. No Beans move.',
+            'Lemons: That deal is done.',
         ]) expect(Array.from(document.querySelectorAll('div')).map((d) => d.textContent!.replace(/^[^A-Za-z]+/, '')), words).toContain(words);
     });
 });

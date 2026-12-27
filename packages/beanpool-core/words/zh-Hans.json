@@ -3713,6 +3713,7 @@
   "Checking your Ledger…": "正在检查你的账本…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "你的账本里没有这笔付款，所以付款没有成功。你现在可以再次付款。",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "你所在社区的服务器没有应答，因此什么都没有发送。请在有信号时重试。",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "你所在社区的服务器没有应答，因此你对活动的更改可能已保存，也可能没有保存。请打开活动查看。",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "你所在社区的服务器没有应答，因此对方可能已从你的好友中移除。请再次点击“移除”查看结果。",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "你所在社区的服务器没有应答，因此你可能已经加入。请重试查看结果：你绝不会被重复加入。",
   "{fee} fee to the Commons": "交给公共资金池的费用 {fee}",

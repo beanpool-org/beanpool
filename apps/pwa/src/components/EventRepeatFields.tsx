@@ -71,7 +71,8 @@ export function EventRepeatFields({ start, end = '', repeat, until, onRepeatChan
     const untilProblem = repeat !== 'never' && (offered || !!keptWords) ? repeatUntilProblem(until, firstDate) : null;
     return (
         <div data-testid="event-repeat-fields" className="flex flex-col gap-3 min-w-0">
-            <div className="min-w-0">
+            {/* `data-field`: where a refused press takes the member (NewPostComposer goToFirstError), the box that is wrong. */}
+            <div data-field={asks || lengthProblem || !untilProblem ? 'event_repeat' : undefined} className="min-w-0 scroll-mt-2">
                 <label htmlFor="event-repeat" className={LABEL}>{t('Repeats')}</label>
                 <select
                     id="event-repeat"
@@ -89,7 +90,7 @@ export function EventRepeatFields({ start, end = '', repeat, until, onRepeatChan
                 {lengthProblem && <p data-testid="event-repeat-length-problem" role="alert" className={PROBLEM}>{lengthProblem}</p>}
             </div>
             {repeat !== 'never' && (
-                <div className="min-w-0">
+                <div data-field={untilProblem ? 'event_repeat' : undefined} className="min-w-0 scroll-mt-2">
                     <label htmlFor="event-repeat-until" className={LABEL}>{t('Until (optional)')}</label>
                     <input
                         id="event-repeat-until"

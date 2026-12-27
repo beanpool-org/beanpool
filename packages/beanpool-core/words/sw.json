@@ -3882,6 +3882,7 @@
   "Checking your Ledger…": "Inaangalia Leja yako…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Leja yako haionyeshi malipo haya, kwa hivyo hayakufanyika. Unaweza kulipa tena sasa.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Seva ya jumuiya yako haikujibu, kwa hivyo hakuna kilichotumwa. Jaribu tena unapokuwa na mawasiliano.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Seva ya jumuiya yako haikujibu, kwa hivyo huenda mabadiliko yako kwenye tukio yamehifadhiwa au hayajahifadhiwa. Fungua tukio ili kuangalia.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Seva ya jumuiya yako haikujibu, kwa hivyo huenda tayari wameondolewa kwenye marafiki zako. Bonyeza Ondoa tena ili kujua.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Seva ya jumuiya yako haikujibu, kwa hivyo huenda tayari umejiunga. Jaribu tena ili kujua: hujiungi mara mbili kamwe.",
   "{fee} fee to the Commons": "Ada ya {fee} kwa Mali za Pamoja",

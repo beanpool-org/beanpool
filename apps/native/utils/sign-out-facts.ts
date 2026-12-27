@@ -11,6 +11,10 @@
  *   remembered at the vault may have been removed on another device. A copy waiting to be removed is not counted.
  *
  * What isn't answered in {@link SIGN_OUT_CHECK_MS} is null, never "none". Nothing here is a gate: the sheet always lets go.
+ *
+ * Settings' "Your way back in" row reads the same answer for its state line (slice AS4), so the two can't disagree. It is read
+ * whenever Settings is opened, and the key vault is off the everyday path (utils/vault.ts `vaultCopyKnowledge`): `everyday`
+ * leaves the vault alone while the phone knows it keeps no copy, as Settings' recovery banner does.
  */
 import type { SignOutFacts } from '@beanpool/core';
 import { copiesAtFor } from './copies-rule';
@@ -18,7 +22,7 @@ import { hasMnemonic, type BeanPoolIdentity } from './identity';
 import { anchorUrl, signedGet } from './node-post';
 import { getSavedNodes } from './nodes';
 import { offeredProviders, SSO_PROVIDER_NAMES, type SsoProvider } from './sso-providers';
-import { hasVault, vaultStatus } from './vault';
+import { hasVault, vaultCopyKnowledge, vaultStatus } from './vault';
 import { communityCopyStatus, pendingCommunityRemovals } from './vault-move';
 import { wordsWrittenDown, wordsTakenBack } from './ways-back';
 import { sameCommunity } from './ways-back-state';
@@ -50,14 +54,20 @@ async function copiesAt(url: string, identity: BeanPoolIdentity): Promise<SsoPro
     return status && status.providers.filter((p) => !pending.some((r) => r.provider === p && sameCommunity(r.url, url)));
 }
 
-export async function readSignOutFacts(identity: BeanPoolIdentity): Promise<SignOutFacts> {
+/** The sign-ins whose copy the key vault lists: none in a build without one, or (`everyday`) where the phone knows of none. */
+async function copiesAtVault(identity: BeanPoolIdentity, everyday: boolean): Promise<SsoProvider[]> {
+    if (!hasVault() || (everyday && (await vaultCopyKnowledge(identity.publicKey)) === 'none')) return [];
+    return (await vaultStatus(identity, SIGN_OUT_CHECK_MS)).providers;
+}
+
+export async function readSignOutFacts(identity: BeanPoolIdentity, everyday = false): Promise<SignOutFacts> {
     const key = identity.publicKey;
     const url = await inTime(anchorUrl);
     const [here, takenBack, there, vault, community, at, saved] = await Promise.all([
         inTime(() => wordsWrittenDown(key)),
         inTime(() => wordsTakenBack(key)),
         url ? inTime(() => saidAt(url, identity)) : null,
-        hasVault() ? inTime(() => vaultStatus(identity, SIGN_OUT_CHECK_MS).then((s) => s.providers)) : [],
+        inTime(() => copiesAtVault(identity, everyday)),
         url ? inTime(() => copiesAt(url, identity)) : null,
         url ? inTime(() => copiesAtFor(url)) : null,
         inTime(getSavedNodes),

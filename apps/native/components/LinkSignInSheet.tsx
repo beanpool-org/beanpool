@@ -93,7 +93,7 @@ export function linkedNoticeWords(answer: Extract<LinkAnswer, { kind: 'linked' }
                 ? t("Your {provider} sign-in is added: your account now has the usual new-account limits. {community} keeps no copies of members' accounts, so your 12 words are still your way back.", { provider, community })
                 : t("Your {provider} sign-in is added: your account now has the usual new-account limits. The global community keeps no copies of members' accounts, so your 12 words are still your way back.", { provider });
         }
-        return t("Your {provider} sign-in is added: your account now has the usual new-account limits. It couldn't keep a copy of your account right now, so for getting back in, your 12 words are still the way: Account Protection in Settings can link it again.", { provider });
+        return t("Your {provider} sign-in is added: your account now has the usual new-account limits. It couldn't keep a copy of your account right now, so for getting back in, your 12 words are still the way. To link it again: Settings → Your way back in.", { provider });
     }
     if (linkedAtVault(answer)) {
         return t('Your {provider} sign-in is added: your account now has the usual new-account limits. If you lose this phone, sign in with {provider} to get back in.', { provider });

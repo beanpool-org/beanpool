@@ -4,7 +4,7 @@
  * - `way-back`: where a member with words is told the words are how they get back in.
  * - `before-wipe`: before anything that takes the account off this phone.
  *
- * `action` goes to Account Protection, so the notice is never a dead end on a screen that can reach it.
+ * `action` goes to "Your way back in", so the notice is never a dead end on a screen that can reach it.
  * Nothing is fixed-width: at 320dp and 1.3x font the line and the button both wrap.
  */
 import React from 'react';

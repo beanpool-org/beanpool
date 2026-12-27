@@ -61,7 +61,7 @@ export function SsoEnrolSheet({
     onCopiesChanged?: () => void;
     /**
      * The member chose, in the flow that opened the sheet, to keep their list of communities in the copy (vault rethink
-     * VR5): true only from Account Protection's Protect with or Connect again, with the tick beside them on screen and left
+     * VR5): true only from "Your way back in"'s Protect with or Connect again, with the tick beside them on screen and left
      * on (components/KeeperProtectionPanel.tsx). Absent or false: no list, whatever the stored tick says, so an opener that
      * draws no tick (Settings' move card, welcome's claim-flow Add a sign-in) never sends one.
      */

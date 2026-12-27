@@ -1779,7 +1779,6 @@ export default function WelcomeScreen() {
             }
 
             await clearPendingOnboarding();
-            await AsyncStorage.setItem('beanpool_identity_backed_up', 'true');
             // The 12-words reminder (DESIGN-home-default-fable.md §2.5). "Later" on the way back is true to its word (onboarding
             // S4, design §3.1 E): Home's "Your way back in" card shows from the first landing, over a record marked done that the
             // phone does not count as a way back (a sign-in added with no copy). Only a way back kept (a sign-in's copy, the tick,
@@ -2245,7 +2244,7 @@ export default function WelcomeScreen() {
             const key = await joinKeyForThisPhone(globalKey);
             setGlobalKey(key);
             // The phone's own account (a key this door didn't make): the join carries its recovery copy sealed to this
-            // sign-in, so the phone's lock first, as Account Protection's connect asks it. A check that doesn't pass starts
+            // sign-in, so the phone's lock first, as "Your way back in"'s connect asks it. A check that doesn't pass starts
             // nothing (PR #1205 review 4112404429).
             if (!key.createdHere && !(await authenticateUser(t('Confirm authentication to link a sign-in to your account.')))) return;
             const result = await signInAtDoor(provider, GLOBAL_NODE_URL, key.identity);
@@ -3051,7 +3050,7 @@ export default function WelcomeScreen() {
                           are the ones with no pen to hand, not the ones who do not care.
                         */}
                         <Text style={{ color: colors.text.secondary, fontSize: 13, marginBottom: 16, lineHeight: 18 }}>
-                            {t('No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.')}
+                            {t('No pen handy? Carry on — you can come back to these any time under Settings → Your way back in.')}
                         </Text>
                         <View style={styles.seedGrid}>
                             {/*

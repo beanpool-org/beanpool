@@ -4,7 +4,7 @@
  * keeps (Home asks nothing more of the community), looked at again when the tab strip's fresh answer at the app's start is
  * kept. Said once, at the next app open: what a sign-in linked here does now, and that a copy the member already has
  * stays where it is (nothing moves by itself). Where a move is possible and the phone knows there is a copy to move (a
- * sign-in's at BeanPool's key vault, the community now keeping them itself), "Move mine" opens Account Protection, where the move
+ * sign-in's at BeanPool's key vault, the community now keeping them itself), "Move mine" opens "Your way back in", where the move
  * card makes it (components/VaultMoveCard.tsx). "See where my copies are" opens "Where your account can be brought back
  * from"; "OK" puts the card away. Drawn by components/CopiesRuleCardView.tsx.
  */

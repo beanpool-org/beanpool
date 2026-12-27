@@ -1,5 +1,5 @@
 /**
- * Settings → Account Protection → "My key code" (DESIGN-dm-peer-key-pin §3.5, slice 2): the same 20 digits the other
+ * Settings → "My key code" (DESIGN-dm-peer-key-pin §3.5, slice 2): the same 20 digits the other
  * person's phone shows on a "key changed" banner, for the two of them to compare in person. Worked out from the key each
  * time (utils/key-code.ts); nothing is stored or sent.
  */

@@ -7,7 +7,7 @@ import { type AppColors } from '../constants/colors';
 /**
  * The bell sheet's quiet last line about the way back (DESIGN-notify-and-backup-asks-fable.md §5.2 "After ×", amend2 slice
  * B1): "No way back in yet. Keep one ›", once Home's "Your way back in" card has been put away, until a way back is kept
- * (core way-back-schedule.ts `bell`). A standing line, never an ask: Keep one opens Settings' Account Protection, where the
+ * (core way-back-schedule.ts `bell`). A standing line, never an ask: Keep one opens Settings' "Your way back in", where the
  * card's own section lives. Nothing where the account has no reminder, or keeps a way back (a sign-in added, the words
  * said written down, a sign-in's copy at the key vault). Read each time the sheet opens.
  *

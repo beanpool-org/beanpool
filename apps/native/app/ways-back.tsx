@@ -1,5 +1,5 @@
 /**
- * Settings → Account Protection → "Where your account can be brought back from" (vault rethink VR1,
+ * Settings → "Your way back in" → "Where your account can be brought back from" (vault rethink VR1,
  * DESIGN-vault-rethink-fable.md §5.1). Lists every place a copy of this account's key is kept, as far as this phone can
  * ask (utils/ways-back.ts), with since when, Remove beside each copy and Remove everything under them; drawn by
  * components/WaysBackList.tsx.

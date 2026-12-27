@@ -1132,7 +1132,7 @@ export default function HomeScreen() {
         else if (step === 'saidHello') router.push({ pathname: '/(tabs)/people', params: { view: 'community' } });
         else if (step === 'watch') router.push('/find-community');
         else if (step === 'name') { /* already done */ }
-        // Keep your 12 words safe: Account Protection, behind the phone's lock (DESIGN-home-default-fable.md §2.4).
+        // Keep your 12 words safe: "Your way back in", behind the phone's lock (DESIGN-home-default-fable.md §2.4).
         else if (step === 'words') router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } });
         // Hear when someone answers you: the line is the reason, the tap brings the phone's own question (§2.4, §2.5).
         else if (step === 'notify') {

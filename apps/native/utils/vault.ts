@@ -586,7 +586,7 @@ export async function vaultSignInCopyKnown(publicKey: string): Promise<boolean> 
 
 /**
  * Remember what the phone has just learnt: a deposit here, a restore from the vault, or a status read (the app-open
- * check, Account Protection), which is how a phone learns of a copy another of the member's devices made. `true` is a
+ * check, "Your way back in"), which is how a phone learns of a copy another of the member's devices made. `true` is a
  * sign-in's copy, `'community'` community copies only (a status read lists every copy, so it may say a sign-in's copy is
  * gone). "None" is dated, and believed for {@link VAULT_NONE_KEPT_MS}.
  */

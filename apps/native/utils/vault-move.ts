@@ -204,7 +204,7 @@ export async function removeAdminsCopy(identity: BeanPoolIdentity, url: string):
  * copies from BeanPool's key vault to itself, and this phone knows the vault keeps a sign-in's copy for the account, the
  * only kind the move card moves ({@link vaultMoveOffer} reads the sign-ins in `vaultStatus().providers`). The half the vault
  * keeps for a community's admins is no sign-in's copy (utils/vault.ts `vaultSignInCopyKnown`): offered Move mine for it,
- * the member found nothing to move in Account Protection (review of #3330, round 2).
+ * the member found nothing to move in "Your way back in" (review of #3330, round 2).
  */
 export async function moveMineOffered(publicKey: string, change: { from: string; to: string }): Promise<boolean> {
     return change.to === 'community' && change.from === 'vault' && await vaultSignInCopyKnown(publicKey);

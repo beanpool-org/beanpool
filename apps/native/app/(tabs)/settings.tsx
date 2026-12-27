@@ -63,13 +63,8 @@ import { CommunityAdminsRow } from '../../components/CommunityAdminsRow';
 import { BeansSignButtons } from '../../components/BeansSignButtons';
 import { NoWordsNotice } from '../../components/NoWordsNotice';
 import { AddWordsForm } from '../../components/AddWordsForm';
-import { CopyClearsNote, NoScreenCapture, NoScreenLockNote } from '../../components/WordsOnScreen';
-import { RecoveryKitButtons } from '../../components/RecoveryKitButtons';
 import { copyWordsForAMinute } from '../../utils/words-clipboard';
-import { ADD_WORDS_COPY, viewWordsOpens } from '../../utils/add-words';
-import {
-    NO_WORDS_CONNECT, NO_WORDS_MENU, NO_WORDS_VIEW_LINE, VIEW_WORDS_MENU,
-} from '../../utils/no-words-copy';
+import { NO_WORDS_CONNECT } from '../../utils/no-words-copy';
 import { RecoveryAlertBanner } from '../../components/RecoveryAlertBanner';
 import { SsoEnrolSheet } from '../../components/SsoEnrolSheet';
 import { protectionFrom } from '../../utils/protection-state';
@@ -79,7 +74,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteAskNotDone, type DeleteSaid } from '@beanpool/core';
+import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, ledgerPeerName, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteAskNotDone, type DeleteSaid, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackState, type SignOutFacts } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -92,6 +87,7 @@ import { UseOnComputerRow } from '../../components/UseOnComputerRow';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
 import { SignOutSheet, type NamesNote } from '../../components/settings/SignOutSheet';
 import { DeleteAccountPage } from '../../components/settings/DeleteAccountPage';
+import { WayBackScreen } from '../../components/settings/WayBackScreen';
 import { howThisCommunityWorksLabelWords, howThisCommunityWorksSubtitleWords } from '../../components/settings/settings-lines';
 import { askNodeRole, canManageNode } from '../../utils/node-admin';
 import { MyKeyCodeCard } from '../../components/MyKeyCodeCard';
@@ -103,6 +99,8 @@ import { useGlobalEntry } from '../../utils/use-global-entry';
 import { useGlobalGuestVisit } from '../../utils/use-global-guest-visit';
 import { isGlobalInUse } from '../../utils/one-way-back';
 import { keepWords } from '../../utils/words-kept';
+import { noteWordsWrittenDown } from '../../utils/ways-back';
+import { readSignOutFacts } from '../../utils/sign-out-facts';
 import { OwnerWordsCard } from '../../components/OwnerWordsCard';
 import { OneWayBackCard } from '../../components/OneWayBackCard';
 import { BlockedFriendRemove } from '../../components/BlockedFriendRemove';
@@ -279,11 +277,6 @@ export default function SettingsScreen() {
         infoText: { fontSize: 14, color: colors.text.secondary, marginBottom: 16, lineHeight: 20 },
         errorText: { color: colors.feedback.danger.fg, marginBottom: 16, textAlign: 'center' },
         
-        // Seed UI
-        seedGrid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', marginTop: 16 },
-        seedWord: { width: '48%', backgroundColor: colors.surface.subtle, padding: 12, borderRadius: 8, marginBottom: 12, flexDirection: 'row', alignItems: 'center' },
-        seedWordNum: { color: colors.text.muted, fontSize: 12, marginRight: 8, width: 20, textAlign: 'right' },
-        seedWordText: { fontSize: 16, fontWeight: '600', color: colors.text.body },
         uriBox: {
             backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.slate100,
             padding: 12, borderRadius: 8, borderWidth: 1,
@@ -342,10 +335,14 @@ export default function SettingsScreen() {
     const [listTickShown, setListTickShown] = useState(false);
     /** The tick was on when Protect with or Connect again was tapped: the copy carries the list of communities. */
     const [ssoListCommunities, setSsoListCommunities] = useState(false);
-    const [revealWords, setRevealWords] = useState(false);
-    const [revealLoading, setRevealLoading] = useState(false);
-    const [mnemonicWords, setMnemonicWords] = useState<string | null>(null);
+    /** The 12 words on the screen, read only once the phone's lock has passed; null while they are put away. */
+    const [shownWords, setShownWords] = useState<string[] | null>(null);
+    const [askingLock, setAskingLock] = useState(false);
     const [copiedWords, setCopiedWords] = useState(false);
+    // The add form (a phone with no copy of the words) just saved them: the screen says so once.
+    const [wordsJustAdded, setWordsJustAdded] = useState(false);
+    /** What is kept as a way back, for the row's line, the card above the list and the screen; null until it is first read. */
+    const [wayBack, setWayBack] = useState<Pick<SignOutFacts, 'saidKept' | 'signIns'> | null>(null);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
     // Whether this member holds a role, as NodeAdminEntry's ask of the node answered it. 'unknown' until it answers (or the
     // ask fails): a role holder's "How this community works" row sits in the Community admin group, so the plain COMMUNITY
@@ -371,51 +368,73 @@ export default function SettingsScreen() {
     );
 
     /**
-     * Account Protection's words, put away: Hide, a second tap, or the member leaving the section or the tab (the tab
-     * stays mounted, so its state would otherwise stay). The turn moves on, so a check still answering shows nothing, and
-     * the next Show asks the phone's lock again (PR #1205 review 4112404314).
+     * The 12 words, put away: Hide, or the member leaving "Your way back in" or the tab (the tab stays mounted, so its state
+     * would otherwise stay). The turn moves on, so a check still answering shows nothing, and the next Show asks the
+     * phone's lock again (PR #1205 review 4112404314).
      */
-    const protectionWordsTurnRef = React.useRef(0);
-    const putProtectionWordsAway = React.useCallback(() => {
-        protectionWordsTurnRef.current += 1;
-        setRevealWords(false);
-        setMnemonicWords(null);
+    const wordsTurnRef = React.useRef(0);
+    const putWordsAway = React.useCallback(() => {
+        wordsTurnRef.current += 1;
+        setShownWords(null);
     }, []);
 
-    const handleRevealWords = async () => {
-        if (revealWords) {
-            putProtectionWordsAway();
-            return;
-        }
-        if (!hasMnemonic(identity)) {
-            Alert.alert(t("No recovery words found"), t("Your account key was generated without local passphrase words."));
-            return;
-        }
-        const turn = protectionWordsTurnRef.current;
-        setRevealLoading(true);
+    /**
+     * Show my 12 words, the one door to them in Settings: the screen's own button, and the sign-out sheet's and the delete
+     * page's. The phone's lock first; once it has passed, the screen they are drawn on. A check that doesn't pass shows
+     * nothing, nor does one that answers after the member left.
+     */
+    const handleShowWords = async () => {
+        const turn = wordsTurnRef.current;
+        setAskingLock(true);
         try {
-            // The phone's lock first, as View Recovery Phrase asks it: a check that does not pass shows nothing.
-            const words = await readWordsBehindLock(identity, t('Confirm your security to view your recovery phrase.'));
-            // Put away while the check was up (the member left): nothing is shown.
-            if (turn !== protectionWordsTurnRef.current) return;
-            if (words && Array.isArray(words)) {
-                setMnemonicWords(words.join(' '));
-                setRevealWords(true);
-            }
-        } catch (e) {
-            Alert.alert(t("Error reading recovery words"), (e as Error).message);
+            const words = await readWordsBehindLock(identity, t("Confirm it's you to show your 12 words."));
+            if (!words || turn !== wordsTurnRef.current) return;
+            setShownWords(words);
+            setMode('protection');
+        } catch {
+            Alert.alert(t("Couldn't show your 12 words"), t('Please try again.'));
         } finally {
-            setRevealLoading(false);
+            setAskingLock(false);
         }
     };
 
-    // Cleared from the clipboard a minute later, if it still holds them (utils/words-clipboard.ts).
+    // Drawn only while the words are shown: it copies what the phone's lock let through, and it is cleared from the clipboard
+    // a minute later, if it still holds them (utils/words-clipboard.ts).
     const handleCopyWords = async () => {
-        if (!mnemonicWords) return;
-        await copyWordsForAMinute(mnemonicWords);
+        if (!shownWords) return;
+        await copyWordsForAMinute(shownWords.join(' '));
         hapticTick();
         setCopiedWords(true);
         setTimeout(() => setCopiedWords(false), 2000);
+    };
+
+    /**
+     * What is kept as a way back, read again: as Settings comes into view, and after anything that may change it. The sign-out
+     * sheet's own answer (utils/sign-out-facts.ts), without asking the key vault where the phone knows it keeps no copy.
+     */
+    const wayBackTurnRef = React.useRef(0);
+    const checkWayBack = React.useCallback(() => {
+        const turn = ++wayBackTurnRef.current;
+        if (!identity) { setWayBack(null); return; }
+        void readSignOutFacts(identity, true).then((found) => { if (turn === wayBackTurnRef.current) setWayBack(found); });
+    }, [identity]);
+    useFocusEffect(checkWayBack);
+
+    /**
+     * The member's own word that the 12 words are kept safe: the tick under them, "I still have my 12 words", or their Yes
+     * after the recovery kit (the kit alone never counts). Kept on the account (DESIGN-home-default-fable.md §2.5), at `url` or
+     * the community in use. Taking the tick off is kept on this phone, as Ways back's tick is. One after another, so a tick on
+     * and off again ends off.
+     */
+    const lastSaidRef = React.useRef<Promise<void>>(Promise.resolve());
+    const sayKept = (kept: boolean, url: string | null = null) => {
+        const who = identity;
+        if (!who) return;
+        wayBackTurnRef.current += 1; // an answer already on its way was asked before this
+        setWayBack((known) => ({ saidKept: kept, signIns: known?.signIns ?? null }));
+        lastSaidRef.current = lastSaidRef.current
+            .then(async () => (kept ? keepWords(url ?? await getAnchorUrl().catch(() => null), who) : noteWordsWrittenDown(who.publicKey, false)))
+            .then(checkWayBack, checkWayBack);
     };
 
     // Resolves a human label for the node we are actually anchored to, preferring the
@@ -439,6 +458,9 @@ export default function SettingsScreen() {
     }, []);
 
     const fetchProtectionStatus = async () => {
+        try { await askProtectionStatus(); } finally { checkWayBack(); }
+    };
+    const askProtectionStatus = async () => {
         // Where a copy made here goes: the community's rule (vault rethink VR2, utils/copies-rule.ts), else this build's
         // place. A community that keeps none shows its sentence and offers nothing; one that keeps them itself, or a build
         // without a key vault, lists the community's copies, as before the vault.
@@ -517,7 +539,7 @@ export default function SettingsScreen() {
         if (!identity) return;
         const provName = SSO_PROVIDER_NAMES[provider];
         let message: string;
-        // The copies Account Protection listed: the key vault's, or (a build without one, or a community that keeps them
+        // The copies "Your way back in" listed: the key vault's, or (a build without one, or a community that keeps them
         // itself) the community's.
         const at = copiesAt === 'vault' ? 'vault' : 'community';
         if (at === 'vault') {
@@ -611,7 +633,7 @@ export default function SettingsScreen() {
     //
     // An SSO enrolment leaves the app entirely — Custom Tab, the Google sheet, or the Facebook app
     // takes the foreground and hands it back — so this screen re-focuses partway through the flow
-    // and the reset threw the member out of Account Protection just as their provider connected.
+    // and the reset threw the member out of "Your way back in" just as their provider connected.
     // A ref rather than reading sheet state directly, because focus can arrive after the sheet has
     // already closed.
     useFocusEffect(
@@ -1064,73 +1086,20 @@ export default function SettingsScreen() {
         setSignOutStep('delete');
         askDeletePlan();
     };
-    const [seedConfirm, setSeedConfirm] = useState('');
-    const [seedVisible, setSeedVisible] = useState(false);
-    const [seedCopied, setSeedCopied] = useState(false);
-    // "Add your 12 words to this phone" (a phone that has none) just saved them: the seed screen says so once.
-    const [wordsJustAdded, setWordsJustAdded] = useState(false);
-    // Loaded at the moment of reveal, not when the screen mounts — the words should only be
-    // read once the user has typed CONFIRM and passed the biometric check, which is also
-    // exactly where the vault read belongs once there is a vault to read from.
-    const [seedWords, setSeedWords] = useState<string[] | null>(null);
-
-    /** View Recovery Phrase's words, put away when the member leaves its section or the tab, as Account Protection's are. */
-    const seedWordsTurnRef = React.useRef(0);
-    const putSeedWordsAway = React.useCallback(() => {
-        seedWordsTurnRef.current += 1;
-        setSeedVisible(false);
-        setSeedWords(null);
-    }, []);
-
-    // Both reveals' words go when the member leaves their section (Back, another section) or the Settings tab, so each
-    // Show asks the phone's lock again.
+    // The words go when the member leaves "Your way back in" (Back, another page) or the Settings tab, so each Show asks the
+    // phone's lock again.
     useEffect(() => {
-        if (mode !== 'protection') putProtectionWordsAway();
-        if (mode !== 'seed') putSeedWordsAway();
+        if (mode !== 'protection') { putWordsAway(); setWordsJustAdded(false); }
         // And the sign-out sheet or the delete page closes on any page it doesn't open: the card's Edit, tapped while it shows.
         setSignOutStep((step) => signOutStepOn(mode, step));
-    }, [mode, putProtectionWordsAway, putSeedWordsAway]);
+    }, [mode, putWordsAway]);
     // A Sign out, or a Delete my account, counts only on the step it was tapped on: Go back, Cancel, Back or another page takes it back.
     useEffect(() => { signOutTurnRef.current += 1; }, [mode, signOutStep]);
-    useFocusEffect(
-        React.useCallback(() => () => {
-            putProtectionWordsAway();
-            putSeedWordsAway();
-        }, [putProtectionWordsAway, putSeedWordsAway])
-    );
+    useFocusEffect(React.useCallback(() => putWordsAway, [putWordsAway]));
     useFocusEffect(React.useCallback(() => () => { signOutTurnRef.current += 1; }, []));
     // And when the member comes back to the app after 15 seconds or more away, App Lock on or off.
-    usePutAwayAfterLeave(revealWords, putProtectionWordsAway);
-    usePutAwayAfterLeave(seedWords !== null, putSeedWordsAway);
+    usePutAwayAfterLeave(shownWords !== null, putWordsAway);
 
-    // "I still have my 12 words", kept on the account (DESIGN-home-default-fable.md §2.5): said on the sign-out sheet, or by the
-    // member's Yes after the recovery kit (RecoveryKitButtons asks it; the kit alone never counts).
-    const keptFromKit = () => {
-        const who = identity;
-        if (who) void getAnchorUrl().catch(() => null).then(u => keepWords(u, who));
-    };
-
-    const handleShowSeedWords = async () => {
-        const turn = seedWordsTurnRef.current;
-        const words = await readWordsBehindLock(identity, t('Confirm your security to view your recovery phrase.'));
-        // A check that did not pass shows nothing. Nor does one that answers after the member left.
-        if (!words || turn !== seedWordsTurnRef.current) return;
-        setSeedWords(words);
-        setSeedVisible(true);
-        // From the sign-out sheet's Show my 12 words: the page they are drawn on, once the lock has passed.
-        setMode('seed');
-        await AsyncStorage.setItem('beanpool_identity_backed_up', 'true');
-    };
-
-    // View Recovery Phrase, from the menu and from Account Protection on a phone without words. The seed screen
-    // shows the words, or on a phone with no copy opens "Add your 12 words" under one plain line (Marty, 2026-09-25).
-    const openViewWords = () => {
-        setSeedConfirm('');
-        setSeedVisible(false);
-        setWordsJustAdded(false);
-        setMode('seed');
-    };
-    const viewWordsRow = hasMnemonic(identity) ? VIEW_WORDS_MENU : NO_WORDS_MENU;
     const [advancedLoading, setAdvancedLoading] = useState(false);
     const [resyncing, setResyncing] = useState(false);
     const [resyncModalVisible, setResyncModalVisible] = useState(false);
@@ -1239,15 +1208,6 @@ export default function SettingsScreen() {
         }
     };
 
-    // Copy Words is drawn only once the words are shown: it copies what the phone's lock let through, for a minute.
-    const handleCopySeed = async () => {
-        const words = seedWords;
-        if (!words) return;
-        await copyWordsForAMinute(words.join(' '));
-        hapticTick();
-        setSeedCopied(true);
-        setTimeout(() => setSeedCopied(false), 2000);
-    };
     const [savedNodes, setSavedNodes] = useState<(SavedNode & { status: 'pinging' | 'online' | 'offline', sizeBytes: number })[]>([]);
     const [newNodeAlias, setNewNodeAlias] = useState('');
     const [redeemInviteCode, setRedeemInviteCode] = useState('');
@@ -1938,10 +1898,11 @@ export default function SettingsScreen() {
         }
     }
 
-    // Account Protection's ways back (vault rethink VR0, design §4.5), in a build with BeanPool's key vault: the 12 words
-    // first, then the sign-in row, which names the vault before Protect with is tapped. A build without a vault draws
-    // the panel above the words, exactly as before.
+    // The sign-in block of "Your way back in". In a build with BeanPool's key vault it is the sign-in row alone, which names the
+    // vault before Protect with is tapped (vault rethink VR0, design §4.5).
     const waysBack = hasVault();
+    const wayBackNow = wayBack && wayBackState(wayBack);
+    const wayBackLineNow = wayBackNow ? wayBackNow.line : t('Checking…');
     const protectionPanel = (
         <KeeperProtectionPanel
             colors={colors}
@@ -2059,6 +2020,10 @@ export default function SettingsScreen() {
                     screen. An active recovery against this account must be visible
                     without first navigating into a sub-screen. */}
                 <RecoveryAlertBanner onStopSuccess={fetchProtectionStatus} />
+                {/* Home's "Your way back in" card, here while nothing is kept; after that the row below says what is (design §2.2). */}
+                {wayBackNow?.kind === 'nothing' && (
+                    <OneWayBackCard place="settings" colors={colors} onShowWords={() => setMode('protection')} onStillHave={(url) => sayKept(true, url)} onLinked={checkWayBack} />
+                )}
                 {/* A sign-in copy a community still keeps, moved to BeanPool's key vault with one sign-in (utils/vault-move.ts). */}
                 <VaultMoveCard onMoved={() => { void fetchProtectionStatus(); }} />
                 {/* Owners and admins only — the node answers the role; see components/NodeAdminEntry.tsx. */}
@@ -2107,11 +2072,33 @@ export default function SettingsScreen() {
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
 
-                    <Pressable style={styles.menuBtn} onPress={() => { setMode('protection'); }} accessibilityRole="button">
-                        <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🛡️</Text></View>
+                    {/* The one place for the 12 words, a sign-in and every kept copy; its line is what is kept now (core wayBackState). */}
+                    <Pressable
+                        style={styles.menuBtn}
+                        onPress={() => setMode('protection')}
+                        accessibilityRole="button"
+                        accessibilityLabel={[t(WAY_BACK_SCREEN_WORDS.title), wayBackLineNow].filter(Boolean).join('. ')}
+                        testID="settings-way-back"
+                    >
+                        <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔑</Text></View>
                         <View style={{ flex: 1 }}>
-                            <Text style={styles.menuText}>{t("Account Protection")}</Text>
-                            <Text style={styles.menuSub}>{t("Manage how you get back into your account")}</Text>
+                            <Text style={styles.menuText}>{t(WAY_BACK_SCREEN_WORDS.title)}</Text>
+                            {wayBackLineNow && (
+                                <Text style={styles.menuSub}>
+                                    {wayBackNow?.kind === 'nothing' && <Text style={{ color: colors.feedback.warning.solid }}>{DOT} </Text>}
+                                    {wayBackLineNow}
+                                </Text>
+                            )}
+                        </View>
+                        <Text style={styles.menuChevron}>›</Text>
+                    </Pressable>
+
+                    {/* The code a chat partner checks when their phone says the key behind your name changed. */}
+                    <Pressable style={styles.menuBtn} onPress={() => setMode('keyCode')} accessibilityRole="button" testID="settings-my-key-code">
+                        <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔢</Text></View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={styles.menuText}>{t(MY_KEY_CODE_ROW_WORDS.title)}</Text>
+                            <Text style={styles.menuSub}>{t(MY_KEY_CODE_ROW_WORDS.line)}</Text>
                         </View>
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
@@ -2169,22 +2156,12 @@ export default function SettingsScreen() {
                     {/* For every member, owners too: BeanPool on a computer is the web app at this community's address (there is no desktop app). Above Link a device, which brings the account across. Not the owners' "Manage this community from a computer" (NodeAdminEntry). */}
                     <UseOnComputerRow />
 
-                    <Pressable style={styles.menuBtn} onPress={() => router.push('/pair-device')} accessibilityRole="button" accessibilityLabel={t('Link a device')} accessibilityHint={t('Copies your own account to a browser, to use BeanPool there as you')}>
+                    <Pressable style={[styles.menuBtn, styles.menuBtnLast]} onPress={() => router.push('/pair-device')} accessibilityRole="button" accessibilityLabel={t('Link a device')} accessibilityHint={t('Copies your own account to a browser, to use BeanPool there as you')}>
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📲</Text></View>
                         {/* Not "Manage this community from a computer" (NodeAdminEntry), which signs a browser into the community's Settings. Older apps: "Use your account on another device", before it "Link Another Device" (Marty, 16 Oct: renamed). */}
                         <View style={{ flex: 1 }}>
                             <Text style={styles.menuText}>{t('Link a device')}</Text>
                             <Text style={styles.menuSub}>{t('Copies your own account to a browser, to use BeanPool there as you')}</Text>
-                        </View>
-                        <Text style={styles.menuChevron}>›</Text>
-                    </Pressable>
-
-                    <Pressable style={[styles.menuBtn, styles.menuBtnLast]} onPress={openViewWords} accessibilityRole="button">
-                        <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🔑</Text></View>
-                        {/* On every phone. With no copy of the words here, the line under it says so and the row opens the add form. */}
-                        <View style={{ flex: 1 }}>
-                            <Text style={styles.menuText}>{settingsLineWords(viewWordsRow.title)}</Text>
-                            <Text style={styles.menuSub}>{settingsLineWords(viewWordsRow.sub)}</Text>
                         </View>
                         <Text style={styles.menuChevron}>›</Text>
                     </Pressable>
@@ -2483,155 +2460,98 @@ export default function SettingsScreen() {
 
             {mode === 'protection' && (
                 <View style={styles.card}>
-                    <Text style={styles.sectionTitle}>{t("🛡️ Account Protection")}</Text>
-                    <Text style={styles.infoText}>
-                        {t("This is how you get back into your account if you lose your phone.")}
-                    </Text>
+                    <WayBackScreen
+                        colors={colors}
+                        wordsHere={hasMnemonic(identity)}
+                        kept={wayBack?.saidKept === true}
+                        signedIn={wayBack?.signIns ? wayBack.signIns.length > 0 : null}
+                        words={shownWords}
+                        asking={askingLock}
+                        copied={copiedWords}
+                        justAdded={wordsJustAdded}
+                        onShow={() => void handleShowWords()}
+                        onHide={putWordsAway}
+                        onCopy={() => void handleCopyWords()}
+                        onKept={sayKept}
+                        onAddWords={() => setMode('addWords')}
+                        alert={<RecoveryAlertBanner onStopSuccess={fetchProtectionStatus} />}
+                        // Only this part waits for its answer (the key vault's, up to 20 s, or the community's): the 12 words
+                        // never wait behind it (PR #1336 review finding 9).
+                        signIn={protectionLoading ? (
+                            <ActivityIndicator color={colors.brand.primary} style={{ marginVertical: 20 }} accessibilityLabel={t("Checking your sign-in accounts")} />
+                        ) : (
+                            <>
+                                <VaultMoveCard onMoved={() => { void fetchProtectionStatus(); }} />
+                                {protectionNote && (
+                                    <Text style={[styles.infoText, { marginBottom: 12 }]} accessibilityLiveRegion="polite">{settingsLineWords(protectionNote)}</Text>
+                                )}
+                                {protectionPanel}
+                                {/* A 12-words account: a sign-in lifts its limits too, where the community takes one (two-doors §2.5). */}
+                                <OneWayBackCard place="screen" colors={colors} onLinked={checkWayBack} />
+                            </>
+                        )}
+                    >
+                        <View>
+                            {/* The third way back (vault rethink VR3): your community's admins, where the community keeps copies itself,
+                                never in the global community; or wherever it already keeps this member's copy. */}
+                            <CommunityAdminsRow communityName={protectionNodeLabel || undefined} />
 
-                    {/* The code a chat partner checks when their phone says the key behind your name changed. Worked out
-                        from this phone's key alone, so it never waits behind the sign-in answer below (#1873 review, finding 9):
-                        an in-person check works with a slow network or none. */}
-                    <MyKeyCodeCard publicKey={identity?.publicKey} />
+                            {/* Every place a copy of this key is kept, as far as this phone can ask, since when, and removing
+                                them (vault rethink VR1, design §5.1): app/ways-back.tsx. In every build: a community's copies
+                                are listed there too. */}
+                            <Pressable style={[styles.menuBtn, { borderBottomWidth: 0, minHeight: 48 }]} onPress={() => router.push('/ways-back')} accessibilityRole="button">
+                                <View style={{ flex: 1 }}>
+                                    <Text style={styles.menuText}>{t('Where your account can be brought back from')}</Text>
+                                    <Text style={styles.menuSub}>{t('Every copy, since when, and removing them')}</Text>
+                                </View>
+                                <Text style={styles.menuChevron} accessibilityElementsHidden importantForAccessibility="no">›</Text>
+                            </Pressable>
 
-                    {/* Only the sign-in part waits for its answer (the key vault's, up to 20 s, or the community's): the
-                        12 words below never wait behind it (PR #1336 review finding 9). */}
-                    {protectionLoading ? (
-                        <ActivityIndicator color={colors.brand.primary} style={{ marginVertical: 20 }} accessibilityLabel={t("Checking your sign-in accounts")} />
-                    ) : (
-                        <>
-                            <RecoveryAlertBanner onStopSuccess={fetchProtectionStatus} />
-                            {/* In by 12 words with no sign-in: one way back, said plainly, with the sign-in offered (two-doors §2.5). */}
-                            <OneWayBackCard place="settings" colors={colors} />
-                            <VaultMoveCard onMoved={() => { void fetchProtectionStatus(); }} />
-                            {protectionNote && (
-                                <Text style={[styles.infoText, { marginBottom: 12 }]} accessibilityLiveRegion="polite">{settingsLineWords(protectionNote)}</Text>
-                            )}
-                            {!waysBack && protectionPanel}
-                        </>
-                    )}
-
-                    <>
-                        {/* On every phone. With the words it shows them here; on a phone with no copy (restored with a
-                            sign-in) it says so in one line and opens "Add your 12 words" (openViewWords). With a key vault
-                            it is the first way back, and the sign-in row follows it (waysBack). */}
-                        <View style={waysBack
-                            ? { marginTop: 12, marginBottom: 16 }
-                            : { marginTop: 24, paddingTop: 20, borderTopWidth: 1, borderTopColor: colors.border.default }}>
-                            <Text style={{ color: colors.text.heading, fontSize: 16, fontWeight: 'bold', marginBottom: 8 }} accessibilityRole={waysBack ? 'header' : undefined}>
-                                {waysBack ? t('🔑 Your 12 words') : t("🔑 12 Recovery Words")}
-                            </Text>
-                            <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18, marginBottom: 12 }}>
-                                {waysBack && <><Text>{t('Always work, anywhere.')}</Text>{' '}</>}
-                                {hasMnemonic(identity)
-                                    ? (waysBack
-                                        ? t('On this phone: keep them private and never share them with anyone.')
-                                        : t('Your 12 recovery words can restore your account on any device. Keep them private and never share them with anyone.'))
-                                    : settingsLineWords(NO_WORDS_VIEW_LINE)}
-                            </Text>
-
-                            {!(hasMnemonic(identity) && revealWords) ? (
-                                <Pressable
-                                    style={{
-                                        backgroundColor: colors.surface.card,
-                                        borderColor: colors.border.default,
-                                        borderWidth: 1,
-                                        borderRadius: 12,
-                                        padding: 14,
-                                        alignItems: 'center',
-                                    }}
-                                    onPress={hasMnemonic(identity) ? handleRevealWords : openViewWords}
-                                    disabled={revealLoading}
-                                    accessibilityRole="button"
-                                    // The visible words, one key for both, the emoji outside it (WCAG 2.5.3).
-                                    accessibilityLabel={t("Show My 12 Recovery Words")}
-                                    accessibilityHint={hasMnemonic(identity) ? undefined : settingsLineWords(NO_WORDS_MENU.sub)}
-                                >
-                                    <Text style={{ color: colors.text.heading, fontWeight: '600', fontSize: 15 }}>
-                                        <Text>👁️</Text> {t("Show My 12 Recovery Words")}
+                            {Platform.OS === 'web' && (
+                                <View style={{ backgroundColor: colors.feedback.info.bg, borderColor: colors.feedback.info.border, borderWidth: 1, borderRadius: 12, padding: 16, marginTop: 8 }}>
+                                    <Text style={{ color: colors.text.body, fontSize: 14, lineHeight: 20 }}>
+                                        {t("The web version of BeanPool runs inside your hub's server, which means it can't safely manage recovery keys. Your 12 words are the only way back on the web.")}
                                     </Text>
-                                </Pressable>
-                            ) : (
-                                <View style={{ backgroundColor: colors.surface.subtle, borderWidth: 1, borderColor: colors.border.default, borderRadius: 12, padding: 16 }}>
-                                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 }}>
-                                        <NoScreenCapture>
-                                        {mnemonicWords?.split(' ').map((word, idx) => (
-                                            <View
-                                                key={`${word}-${idx}`}
-                                                accessible={true}
-                                                accessibilityLabel={t('Word {n}: {word}', { n: idx + 1, word })}
-                                                style={{ backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 6, flexDirection: 'row', alignItems: 'center' }}
-                                            >
-                                                <Text style={{ color: colors.text.muted, fontSize: 11, marginRight: 6 }}>{idx + 1}.</Text>
-                                                <Text style={{ color: colors.text.heading, fontWeight: '600', fontSize: 14 }}>{word}</Text>
-                                            </View>
-                                        ))}
-                                        </NoScreenCapture>
-                                    </View>
-
-                                    <View style={{ flexDirection: 'row', gap: 10 }}>
-                                        <Pressable
-                                            style={{ flex: 1, backgroundColor: colors.brand.fill, borderRadius: 10, paddingVertical: 12, alignItems: 'center' }}
-                                            onPress={handleCopyWords}
-                                            accessibilityRole="button"
-                                            accessibilityLabel={copiedWords ? t("Recovery words copied to clipboard") : t("Copy 12 recovery words to clipboard")}
-                                        >
-                                            <Text style={{ color: colors.text.inverse, fontWeight: 'bold', fontSize: 14 }}>
-                                                {copiedWords ? t('✅ Copied!') : t('📋 Copy Words')}
-                                            </Text>
-                                        </Pressable>
-                                        <Pressable
-                                            style={{ backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default, borderRadius: 10, paddingHorizontal: 16, paddingVertical: 12, alignItems: 'center' }}
-                                            onPress={putProtectionWordsAway}
-                                            accessibilityRole="button"
-                                            accessibilityLabel={t("Hide 12 recovery words")}
-                                        >
-                                            <Text style={{ color: colors.text.body, fontWeight: '600', fontSize: 14 }}>{t("Hide")}</Text>
-                                        </Pressable>
-                                    </View>
-                                    <View style={{ marginTop: 10 }}>
-                                        <RecoveryKitButtons words={mnemonicWords ? mnemonicWords.split(' ') : null} colors={colors} onKept={keptFromKit} />
-                                    </View>
-                                    <CopyClearsNote style={{ color: colors.text.secondary, fontSize: 12, lineHeight: 17, marginTop: 10 }} />
-                                    <NoScreenLockNote style={{ color: colors.text.secondary, fontSize: 12, lineHeight: 17, marginTop: 8 }} />
+                                    <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18, marginTop: 8 }}>
+                                        {t("For sign-in account recovery (Apple, Google), use the BeanPool app on your phone.")}
+                                    </Text>
                                 </View>
                             )}
                         </View>
+                    </WayBackScreen>
+                    <Pressable style={styles.backBtn} onPress={goBack} accessibilityRole="button">
+                        <Text style={styles.backBtnText}>{t("← Back")}</Text>
+                    </Pressable>
+                </View>
+            )}
 
-                        {/* The sign-in row, second, once the key vault has answered (the words above never wait for it). */}
-                        {waysBack && !protectionLoading && protectionPanel}
+            {/* A phone with no copy of the 12 words: they are typed in, checked on the phone against this account, sent nowhere. */}
+            {mode === 'addWords' && (
+                <View style={styles.card}>
+                    <AddWordsForm
+                        colors={colors}
+                        onCancel={goBack}
+                        onAdded={(updated) => {
+                            setIdentity(updated);
+                            setWordsJustAdded(true);
+                            setMode('protection');
+                        }}
+                    />
+                    {/* For a member without them on paper: the way back is a connected sign-in. */}
+                    <View style={{ marginTop: 16 }}>
+                        <NoWordsNotice kind="way-back" colors={colors} action={{ label: settingsLineWords(NO_WORDS_CONNECT), onPress: goBack }} />
+                    </View>
+                    <Pressable style={styles.backBtn} onPress={goBack} accessibilityRole="button">
+                        <Text style={styles.backBtnText}>{t("← Back")}</Text>
+                    </Pressable>
+                </View>
+            )}
 
-                        {/* The third way back (vault rethink VR3): your community's admins, where the community keeps copies itself,
-                            never in the global community; or wherever it already keeps this member's copy. */}
-                        <CommunityAdminsRow communityName={protectionNodeLabel || undefined} />
-
-                        {/* Every place a copy of this key is kept, as far as this phone can ask, since when, and removing
-                            them (vault rethink VR1, design §5.1): app/ways-back.tsx. In every build: a community's copies
-                            are listed there too. */}
-                        <Pressable style={[styles.menuBtn, { borderBottomWidth: 0, minHeight: 48 }]} onPress={() => router.push('/ways-back')} accessibilityRole="button">
-                            <View style={{ flex: 1 }}>
-                                <Text style={styles.menuText}>{t('Where your account can be brought back from')}</Text>
-                                <Text style={styles.menuSub}>{t('Every copy, since when, and removing them')}</Text>
-                            </View>
-                            <Text style={styles.menuChevron} accessibilityElementsHidden importantForAccessibility="no">›</Text>
-                        </Pressable>
-
-                        {Platform.OS === 'web' && (
-                            <View style={{ backgroundColor: colors.feedback.info.bg, borderColor: colors.feedback.info.border, borderWidth: 1, borderRadius: 12, padding: 16, marginTop: 8 }}>
-                                <Text style={{ color: colors.text.body, fontSize: 14, lineHeight: 20 }}>
-                                    {t("The web version of BeanPool runs inside your hub's server, which means it can't safely manage recovery keys. Your 12 words are the only way back on the web.")}
-                                </Text>
-                                <Text style={{ color: colors.text.secondary, fontSize: 13, lineHeight: 18, marginTop: 8 }}>
-                                    {t("For sign-in account recovery (Apple, Google), use the BeanPool app on your phone.")}
-                                </Text>
-                            </View>
-                        )}
-                    </>
-
-                    <Pressable
-                        style={[styles.backBtn, { marginTop: 16 }]}
-                        onPress={goBack}
-                        accessibilityRole="button"
-                    >
+            {/* Worked out from this phone's key alone, so an in-person check works with a slow network or none (#1873 review, finding 9). */}
+            {mode === 'keyCode' && (
+                <View style={styles.card}>
+                    <MyKeyCodeCard publicKey={identity?.publicKey} />
+                    <Pressable style={styles.backBtn} onPress={goBack} accessibilityRole="button">
                         <Text style={styles.backBtnText}>{t("← Back")}</Text>
                     </Pressable>
                 </View>
@@ -2652,6 +2572,7 @@ export default function SettingsScreen() {
                     if (result.keptAt === 'community' || !hasVault()) {
                         setCopiesAt('community');
                         setProtectionResult(result);
+                        checkWayBack();
                         return;
                     }
                     // The sign-in just linked, beside what was linked already; then the vault's own word on all of them.
@@ -3272,115 +3193,6 @@ export default function SettingsScreen() {
                 </View>
             )}
 
-            {mode === 'seed' && (
-                <View style={styles.card}>
-                    <Text style={styles.sectionTitle}>{t("🔑 Recovery Phrase")}</Text>
-                    {viewWordsOpens(identity) === 'add-words' ? (
-                        <>
-                            {/* No copy on this phone: the form, open, under the one plain line (its intro,
-                                NO_WORDS_VIEW_LINE). Checked on the phone against this account, sent nowhere. */}
-                            <AddWordsForm
-                                colors={colors}
-                                onCancel={goBack}
-                                onAdded={(updated) => {
-                                    setIdentity(updated);
-                                    setWordsJustAdded(true);
-                                }}
-                            />
-                            {/* For a member without them on paper: the way back is a connected sign-in. */}
-                            <View style={{ marginTop: 16 }}>
-                                <NoWordsNotice
-                                    kind="way-back"
-                                    colors={colors}
-                                    action={{ label: settingsLineWords(NO_WORDS_CONNECT), onPress: () => setMode('protection') }}
-                                />
-                            </View>
-                        </>
-                    ) : (
-                        <>
-                            {wordsJustAdded && (
-                                <View style={{ backgroundColor: colors.feedback.success.bg, borderColor: colors.feedback.success.border, borderWidth: 1, borderRadius: 12, padding: 12, marginBottom: 16 }}>
-                                    <Text style={{ color: colors.feedback.success.fg, fontSize: 13, lineHeight: 18, fontWeight: '600' }} accessibilityLiveRegion="polite">
-                                        ✅ {settingsLineWords(ADD_WORDS_COPY.done)}
-                                    </Text>
-                                </View>
-                            )}
-                            {!seedVisible ? (
-                                <>
-                                    <Text style={styles.infoText}>
-                                        {t("Your 12-word recovery phrase allows you to restore your identity on any device. Anyone with these words can control your account.")}
-                                    </Text>
-                                    <Text style={styles.label}>{t("TYPE '{word}' TO VIEW SEED", { word: 'CONFIRM' })}</Text>
-                                    <TextInput
-                                        style={[styles.input, { textAlign: 'center', fontWeight: 'bold' }]}
-                                        value={seedConfirm}
-                                        onChangeText={setSeedConfirm}
-                                        placeholder="CONFIRM"
-                                        placeholderTextColor={colors.text.secondary}
-                                        autoCapitalize="characters"
-                                        autoCorrect={false}
-                                        accessibilityLabel={t('Type {word} to view recovery phrase', { word: 'CONFIRM' })}
-                                    />
-                                    <Pressable
-                                        style={[styles.primaryBtn, seedConfirm !== 'CONFIRM' && { opacity: 0.5 }]}
-                                        onPress={handleShowSeedWords}
-                                        disabled={seedConfirm !== 'CONFIRM'}
-                                        accessibilityRole="button"
-                                    >
-                                        <Text style={styles.primaryBtnText}>{t("Show Recovery Phrase")}</Text>
-                                    </Pressable>
-                                </>
-                            ) : (
-                                <>
-                                    <Text style={[styles.infoText, { color: colors.feedback.danger.fg, fontWeight: 'bold' }]}>
-                                        {t("Never share this phrase with anyone. Write it down on paper and keep it secure.")}
-                                    </Text>
-                                    <View style={styles.seedGrid}>
-                                        {/*
-                                          One accessibility node per cell. As two separate
-                                          Texts a screen reader stops on "1." and then on
-                                          "apple", so hearing twelve words in order takes
-                                          twenty-four stops and leaves the listener to pair
-                                          the numbers with the words themselves.
-                                        */}
-                                        <NoScreenCapture>
-                                        {seedWords?.map((word, i) => (
-                                            <View
-                                                key={i}
-                                                style={styles.seedWord}
-                                                accessible={true}
-                                                accessibilityLabel={t('Word {n}: {word}', { n: i + 1, word })}
-                                            >
-                                                <Text style={styles.seedWordNum}>{i + 1}.</Text>
-                                                <Text style={styles.seedWordText}>{word}</Text>
-                                            </View>
-                                        ))}
-                                        </NoScreenCapture>
-                                    </View>
-                                    <Pressable
-                                        style={[styles.primaryBtn, { backgroundColor: colors.brand.fill, marginTop: 16 }]}
-                                        onPress={handleCopySeed}
-                                        accessibilityRole="button"
-                                    >
-                                        <Text style={styles.primaryBtnText}>
-                                            {seedCopied ? t('✅ Copied!') : t('📋 Copy Words')}
-                                        </Text>
-                                    </Pressable>
-                                    <View style={{ marginTop: 12 }}>
-                                        <RecoveryKitButtons words={seedWords} colors={colors} onKept={keptFromKit} />
-                                    </View>
-                                    <CopyClearsNote style={[styles.infoText, { marginTop: 10, marginBottom: 0 }]} />
-                                    <NoScreenLockNote style={[styles.infoText, { marginTop: 8, marginBottom: 0 }]} />
-                                </>
-                            )}
-                        </>
-                    )}
-                    <Pressable style={[styles.backBtn, { marginTop: 24 }]} onPress={goBack} accessibilityRole="button">
-                        <Text style={styles.backBtnText}>{t("← Back")}</Text>
-                    </Pressable>
-                </View>
-            )}
-
             {mode === 'signOut' && identity && (
                 <View style={styles.card}>
                     <SignOutSheet
@@ -3389,8 +3201,8 @@ export default function SettingsScreen() {
                         question={signOutStep === 'question'}
                         busy={advancedLoading}
                         onQuestion={(up) => setSignOutStep(up ? 'question' : 'sheet')}
-                        onShowWords={() => void handleShowSeedWords()}
-                        onStillHave={keptFromKit}
+                        onShowWords={() => void handleShowWords()}
+                        onStillHave={() => sayKept(true)}
                         onAddSignIn={() => setMode('protection')}
                         onSignOut={handleSignOut}
                         onSavePdf={() => router.push('/names-list')}
@@ -3414,7 +3226,7 @@ export default function SettingsScreen() {
                         busy={advancedLoading}
                         onType={setPurgeConfirm}
                         onAskAgain={askDeletePlan}
-                        onShowWords={() => void handleShowSeedWords()}
+                        onShowWords={() => void handleShowWords()}
                         onWaysBack={() => setMode('protection')}
                         onSignOut={openSignOut}
                         onHoliday={() => { settingsScroll.landHomeAt(holidayAt.current.group + holidayAt.current.row - 80); setMode('menu'); }}

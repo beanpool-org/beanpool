@@ -3967,6 +3967,45 @@
   "Steward\u0004trust tier": "Quản lý",
   "Elder\u0004trust tier": "Trưởng bối",
   "Send Beans": "Gửi đậu",
+  "CLOSED": "ĐÃ ĐÓNG",
+  "⏳ WINDING UP": "⏳ ĐANG THANH LÝ",
+  "⏸️ PAUSED": "⏸️ TẠM DỪNG",
+  "🎉 FUNDED": "🎉 ĐÃ GÂY QUỸ ĐỦ",
+  "🌱 PROJECT": "🌱 DỰ ÁN",
+  "🏛️ ENTERPRISE": "🏛️ DỰ ÁN CỘNG ĐỒNG",
+  "Completed · Closed": "Đã hoàn thành · Đã đóng",
+  "Winding up": "Đang giải thể",
+  "Paused for season": "Tạm dừng theo mùa",
+  "{n} live offer|{n} live offers": {
+    "other": "{n} bài chia sẻ đang mở"
+  },
+  "{n} keeper|{n} keepers": {
+    "other": "{n} người quản lý"
+  },
+  "No stated purpose yet.": "Chưa có mục đích nêu rõ.",
+  "Balance": "Số dư",
+  "in deficit (keepers eat last)": "thâm hụt (người quản lý nhận sau cùng)",
+  "Expired": "Đã hết hạn",
+  "Ends today": "Kết thúc hôm nay",
+  "Pledge Beans": "Cam kết góp đậu",
+  "No other groups to join": "Không có nhóm nào khác để tham gia",
+  "Start one: a social circle, a working group, a guild.": "Bắt đầu một nhóm: nhóm giao lưu, nhóm làm việc, hội nghề.",
+  "No projects to back yet": "Chưa có dự án nào để ủng hộ",
+  "Got an idea that needs Beans? Start a project.": "Có ý tưởng cần Đậu? Hãy bắt đầu một dự án.",
+  "No enterprises yet": "Chưa có doanh nghiệp",
+  "Something that keeps going and trades? Start an enterprise.": "Dự định duy trì lâu dài và trao đổi? Hãy bắt đầu một doanh nghiệp.",
+  "No others yet": "Chưa có người nào khác",
+  "Start one with +: a chat group, a project or an enterprise.": "Bắt đầu với dấu +: một nhóm chat, một dự án hoặc một doanh nghiệp.",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "other": "Chúng ta nợ họ {n} đậu ngày công"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "other": "Họ nợ chúng ta {n} đậu ngày công"
+  },
+  "Earned Surplus: {amount}": "Thặng dư kiếm được: {amount}",
+  "{amount} raised of {goal}": "Đã gây quỹ {amount} trên {goal}",
+  "Balance {amount}": "Số dư {amount}",
+  "Polls open: {n}": "Bình chọn đang mở: {n}",
   "Add a title": "Thêm tiêu đề",
   "Add a description": "Thêm mô tả",
   "Pick a category": "Chọn một danh mục",

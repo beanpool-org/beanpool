@@ -218,6 +218,9 @@ export * from './deal-step.js';
 export * from './not-seen.js';
 export * from './standing-deal.js';
 export * from './enterprise-pledge.js';
+
+// What an enterprise's card on the Commons says, its list's order and its empty card, for both apps.
+export * from './enterprise-card.js';
 export * from './project-form.js';
 export * from './needs-you.js';
 export * from './needs-you-words.js';

@@ -3967,6 +3967,45 @@
   "Steward\u0004trust tier": "世話人",
   "Elder\u0004trust tier": "長老",
   "Send Beans": "豆を送る",
+  "CLOSED": "閉鎖",
+  "⏳ WINDING UP": "⏳ 解散手続き中",
+  "⏸️ PAUSED": "⏸️ 休止中",
+  "🎉 FUNDED": "🎉 資金調達完了",
+  "🌱 PROJECT": "🌱 プロジェクト",
+  "🏛️ ENTERPRISE": "🏛️ 事業体",
+  "Completed · Closed": "完了 · 終了",
+  "Winding up": "清算中",
+  "Paused for season": "季節休止中",
+  "{n} live offer|{n} live offers": {
+    "other": "公開中の出品{n}件"
+  },
+  "{n} keeper|{n} keepers": {
+    "other": "{n}人の運営者"
+  },
+  "No stated purpose yet.": "目的はまだ記載されていません。",
+  "Balance": "残高",
+  "in deficit (keepers eat last)": "赤字（管理者の取り分は最後）",
+  "Expired": "期限切れ",
+  "Ends today": "本日終了",
+  "Pledge Beans": "豆をプレッジする",
+  "No other groups to join": "他に参加できるグループがまだありません",
+  "Start one: a social circle, a working group, a guild.": "新しく立ち上げましょう：交流サークル、作業グループ、ギルドなど。",
+  "No projects to back yet": "応援できるプロジェクトはまだありません",
+  "Got an idea that needs Beans? Start a project.": "豆が必要なアイデアがありますか？プロジェクトを立ち上げましょう。",
+  "No enterprises yet": "まだ事業体がありません",
+  "Something that keeps going and trades? Start an enterprise.": "継続して取引を行う活動ですか？事業体を立ち上げましょう。",
+  "No others yet": "まだほかにいません",
+  "Start one with +: a chat group, a project or an enterprise.": "「+」でグループを立ち上げましょう：チャットグループ、プロジェクト、または事業体。",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "other": "こちらが相手に{n}豆相当の作業を負っています"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "other": "相手がこちらに{n}豆相当の作業を負っています"
+  },
+  "Earned Surplus: {amount}": "獲得余剰金：{amount}",
+  "{amount} raised of {goal}": "目標 {goal}中、{amount}を調達",
+  "Balance {amount}": "残高 {amount}",
+  "Polls open: {n}": "受付中の投票: {n}",
   "Add a title": "タイトルを追加",
   "Add a description": "説明を追加",
   "Pick a category": "カテゴリを選択",

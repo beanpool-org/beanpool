@@ -630,3 +630,39 @@ describe('DecideSection in preview mode', () => {
         expect(castDecisionVote).not.toHaveBeenCalled();
     });
 });
+
+describe('DecideSection: the one row to the polls', () => {
+    const withPolls = (polls: { count: number; more: boolean } | null, onOpenPolls = vi.fn()) => {
+        render(
+            <DecideSection
+                decisions={[]}
+                myPoolVoting={null}
+                identity={{ publicKey: 'viewer', privateKey: 'k', callsign: 'Visitor', createdAt: '2026-09-17T00:00:00.000Z' }}
+                commonsBalance={0}
+                onRefresh={async () => {}}
+                onOpenPropose={() => {}}
+                canPropose={false}
+                hasOpenDecision={false}
+                activeView="open"
+                onChangeView={() => {}}
+                polls={polls}
+                onOpenPolls={onOpenPolls}
+            />
+        );
+        return onOpenPolls;
+    };
+
+    it('says how many are open and opens them', () => {
+        const open = withPolls({ count: 2, more: false });
+        const row = screen.getByTestId('decide-polls');
+        expect(row).toHaveTextContent('Polls open: 2');
+        fireEvent.click(row);
+        expect(open).toHaveBeenCalledTimes(1);
+    });
+
+    it('draws no row when none is open, or the count is not known', () => {
+        withPolls({ count: 0, more: false });
+        withPolls(null);
+        expect(screen.queryByTestId('decide-polls')).toBeNull();
+    });
+});

@@ -3967,6 +3967,45 @@
   "Steward\u0004trust tier": "Pengelola",
   "Elder\u0004trust tier": "Tetua",
   "Send Beans": "Kirim Kacang",
+  "CLOSED": "DITUTUP",
+  "⏳ WINDING UP": "⏳ PROSES PENUTUPAN",
+  "⏸️ PAUSED": "⏸️ DIJEDA",
+  "🎉 FUNDED": "🎉 TENDANAI",
+  "🌱 PROJECT": "🌱 PROYEK",
+  "🏛️ ENTERPRISE": "🏛️ USAHA",
+  "Completed · Closed": "Selesai · Ditutup",
+  "Winding up": "Tahap penutupan",
+  "Paused for season": "Dijeda untuk musim",
+  "{n} live offer|{n} live offers": {
+    "other": "{n} penawaran aktif"
+  },
+  "{n} keeper|{n} keepers": {
+    "other": "{n} pengurus"
+  },
+  "No stated purpose yet.": "Belum ada tujuan yang dinyatakan.",
+  "Balance": "Saldo",
+  "in deficit (keepers eat last)": "defisit (pengelola makan paling akhir)",
+  "Expired": "Kedaluwarsa",
+  "Ends today": "Berakhir hari ini",
+  "Pledge Beans": "Komitmenkan Kacang",
+  "No other groups to join": "Tidak ada grup lain untuk diikuti",
+  "Start one: a social circle, a working group, a guild.": "Mulai satu: lingkaran sosial, kelompok kerja, serikat.",
+  "No projects to back yet": "Belum ada proyek untuk didukung",
+  "Got an idea that needs Beans? Start a project.": "Punya ide yang butuh kacang? Mulai proyek.",
+  "No enterprises yet": "Belum ada usaha",
+  "Something that keeps going and trades? Start an enterprise.": "Sesuatu yang terus berjalan dan bertransaksi? Mulai sebuah usaha.",
+  "No others yet": "Belum ada yang lain",
+  "Start one with +: a chat group, a project or an enterprise.": "Mulai satu dengan +: grup obrolan, proyek, atau usaha.",
+  "We owe them {n} Bean of work|We owe them {n} Beans of work": {
+    "other": "Kita berhutang {n} kacang pekerjaan kepada mereka"
+  },
+  "They owe us {n} Bean of work|They owe us {n} Beans of work": {
+    "other": "Mereka berhutang {n} kacang pekerjaan kepada kita"
+  },
+  "Earned Surplus: {amount}": "Surplus yang Diperoleh: {amount}",
+  "{amount} raised of {goal}": "{amount} terkumpul dari {goal}",
+  "Balance {amount}": "Saldo {amount}",
+  "Polls open: {n}": "Jajak pendapat terbuka: {n}",
   "Add a title": "Tambah judul",
   "Add a description": "Tambah deskripsi",
   "Pick a category": "Pilih kategori",

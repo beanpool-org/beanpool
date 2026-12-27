@@ -13,7 +13,7 @@
  * was.
  */
 
-import { word, type WordKey } from '@beanpool/core';
+import { commonsFindEmpty, isEnterpriseProject, word, type CommonsFindEmpty, type WordKey } from '@beanpool/core';
 import { decisionsOn, hiddenTabsFor, type NodeFeatures } from './node-profile';
 import { groupsYouCouldJoin, type YourChat } from './your-groups';
 import type { GroupItem, TreasurySummary } from './db';
@@ -109,8 +109,8 @@ export interface CommonsEnterprise {
     goalAmount_c?: number | null;
 }
 
-/** Whether a project or enterprise is a project (the card's 🌱), by the rule the old Projects filter used. */
-export const isProject = (e: CommonsEnterprise): boolean => e.lifecycle === 'bounded' || (e.goalAmount_c != null && e.goalAmount_c > 0);
+/** Whether a project or enterprise is a project (the card's 🌱), by core's one rule. */
+export const isProject = (e: CommonsEnterprise): boolean => isEnterpriseProject(e);
 
 export type CommonsGroupRow<E extends CommonsEnterprise = CommonsEnterprise> =
     | { kind: 'enterprise'; key: string; item: E }
@@ -170,14 +170,9 @@ export function commonsGroupRows<E extends CommonsEnterprise>(
     return rows;
 }
 
-/** What the empty list says for a chip: word() keys, shown through t(). */
-export function commonsGroupsEmpty(kind: GroupKind, features: NodeFeatures | null | undefined): { title: WordKey; desc: WordKey; action: 'group' | 'project' | 'enterprise' | null } {
-    if (!enterprisesOn(features) || kind === 'chat') {
-        return { title: word('No other groups to join'), desc: word('Start one: a social circle, a working group, a guild.'), action: 'group' };
-    }
-    if (kind === 'projects') return { title: word('No projects to back yet'), desc: word('Got an idea that needs Beans? Start a project.'), action: 'project' };
-    if (kind === 'enterprises') return { title: word('No enterprises yet'), desc: word('Something that keeps going and trades? Start an enterprise.'), action: 'enterprise' };
-    return { title: word('No others yet'), desc: word('Start one with +: a chat group, a project or an enterprise.'), action: null };
+/** What the empty list says for a chip (core's, the one empty card on both apps). */
+export function commonsGroupsEmpty(kind: GroupKind, features: NodeFeatures | null | undefined): CommonsFindEmpty {
+    return commonsFindEmpty(kind, enterprisesOn(features));
 }
 
 /** Whether Talk's Groups view offers "Find groups": only where the Commons tab, which has them, is hidden. */

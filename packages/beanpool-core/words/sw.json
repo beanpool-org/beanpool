@@ -4132,5 +4132,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Inafungwa (siku {n} imebaki)",
     "other": "Inafungwa (siku {n} zimebaki)"
-  }
+  },
+  "{name} paid: {title}": "{name} amelipa: {title}",
+  "The buyer paid: {title}": "Mnunuzi amelipa: {title}",
+  "Sent back: {title}": "Imerudishwa: {title}",
+  "Surplus sent to the Commons": "Ziada iliyotumwa kwa Mali za Pamoja",
+  "What was left when it wound up": "Kilichobaki ilipofungwa",
+  "Grant: {title}": "Ruzuku: {title}",
+  "Debt written off: {title}": "Deni lililofutwa: {title}",
+  "Pay that was waiting": "Malipo ya kazi yaliyokuwa yakisubiri",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} amechukua {count} kati ya \"{title}\". Ni bure, kwa hivyo hakuna maharagwe yanayohamishwa.",
+  "Received from {name}": "Zilizopokewa kutoka kwa {name}",
+  "Sent to {name}": "Zilizotumwa kwa {name}",
+  "Received\u0004Beans came in": "Yaliyopokelewa",
+  "Sent\u0004Beans went out": "Yaliyotumwa",
+  "Sale to another community": "Mauzo kwa jumuiya nyingine",
+  "To pay for a purchase in another community": "Kulipia ununuzi katika jumuiya nyingine",
+  "Sent back: the purchase could not be completed": "Imerudishwa: ununuzi haukuweza kukamilika",
+  "Sent back: the other community had reached its credit limit": "Imerudishwa: jumuiya nyingine ilikuwa imefikia kikomo chake cha mkopo",
+  "Sent back: the other community did not complete the sale": "Imerudishwa: jumuiya nyingine haikukamilisha mauzo",
+  "Sent back: the purchase could not be confirmed with the other community": "Imerudishwa: ununuzi haukuweza kuthibitishwa na jumuiya nyingine",
+  "Fee sent back for a purchase in another community": "Ada iliyorudishwa ya ununuzi katika jumuiya nyingine"
 }

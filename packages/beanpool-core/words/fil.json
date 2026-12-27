@@ -4132,5 +4132,25 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Nagsasara ({n} araw ang natitira)",
     "other": "Nagsasara ({n} araw ang natitira)"
-  }
+  },
+  "{name} paid: {title}": "Nagbayad si {name}: {title}",
+  "The buyer paid: {title}": "Nagbayad ang bumili: {title}",
+  "Sent back: {title}": "Ibinalik: {title}",
+  "Surplus sent to the Commons": "Labis na ipinadala sa Komun",
+  "What was left when it wound up": "Ang natira nang isara ito",
+  "Grant: {title}": "Kaloob: {title}",
+  "Debt written off: {title}": "Utang na na-write off: {title}",
+  "Pay that was waiting": "Sahod na naghihintay",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "Tinanggap ni {name} ang {count} ng \"{title}\". Libre ito, kaya walang munggong lilipat.",
+  "Received from {name}": "Natanggap mula kay {name}",
+  "Sent to {name}": "Naipadala kay {name}",
+  "Received\u0004Beans came in": "Natanggap",
+  "Sent\u0004Beans went out": "Naipadala",
+  "Sale to another community": "Benta sa ibang komunidad",
+  "To pay for a purchase in another community": "Pambayad sa pagbili sa ibang komunidad",
+  "Sent back: the purchase could not be completed": "Ibinalik: hindi natapos ang pagbili",
+  "Sent back: the other community had reached its credit limit": "Ibinalik: naabot na ng kabilang komunidad ang limitasyon nito sa credit",
+  "Sent back: the other community did not complete the sale": "Ibinalik: hindi tinapos ng kabilang komunidad ang benta",
+  "Sent back: the purchase could not be confirmed with the other community": "Ibinalik: hindi nakumpirma ang pagbili sa kabilang komunidad",
+  "Fee sent back for a purchase in another community": "Ibinalik na bayad sa transaksyon para sa pagbili sa ibang komunidad"
 }

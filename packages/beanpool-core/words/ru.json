@@ -4544,5 +4544,25 @@
     "few": "Закрытие (осталось {n} дня)",
     "many": "Закрытие (осталось {n} дней)",
     "other": "Закрытие (осталось {n} дня)"
-  }
+  },
+  "{name} paid: {title}": "{name} платит: {title}",
+  "The buyer paid: {title}": "Покупатель заплатил: {title}",
+  "Sent back: {title}": "Возвращено: {title}",
+  "Surplus sent to the Commons": "Излишек, отправленный в Фонд общих проектов",
+  "What was left when it wound up": "Остаток при закрытии",
+  "Grant: {title}": "Грант: {title}",
+  "Debt written off: {title}": "Списанный долг: {title}",
+  "Pay that was waiting": "Оплата труда, которая ждала",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}: взято {count} из «{title}». Это бесплатно, бобы никуда не переходят.",
+  "Received from {name}": "Получено: {name}",
+  "Sent to {name}": "Отправлено: {name}",
+  "Received\u0004Beans came in": "Получено",
+  "Sent\u0004Beans went out": "Отправлено",
+  "Sale to another community": "Продажа в другое сообщество",
+  "To pay for a purchase in another community": "На оплату покупки в другом сообществе",
+  "Sent back: the purchase could not be completed": "Возвращено: покупку не удалось завершить",
+  "Sent back: the other community had reached its credit limit": "Возвращено: другое сообщество достигло своего кредитного лимита",
+  "Sent back: the other community did not complete the sale": "Возвращено: другое сообщество не завершило продажу",
+  "Sent back: the purchase could not be confirmed with the other community": "Возвращено: покупку не удалось подтвердить с другим сообществом",
+  "Fee sent back for a purchase in another community": "Возвращена комиссия за покупку в другом сообществе"
 }

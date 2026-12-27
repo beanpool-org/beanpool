@@ -3926,5 +3926,25 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "解散手続き中（残り{n}日）"
-  }
+  },
+  "{name} paid: {title}": "{name}が支払いました: {title}",
+  "The buyer paid: {title}": "購入者が支払いました: {title}",
+  "Sent back: {title}": "戻りました: {title}",
+  "Surplus sent to the Commons": "コモンズに送った余剰分",
+  "What was left when it wound up": "解散時に残っていた分",
+  "Grant: {title}": "助成: {title}",
+  "Debt written off: {title}": "帳消しになった借り: {title}",
+  "Pay that was waiting": "保留されていた賃金",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}さんが「{title}」を{count}つ引き受けました。無料なので豆は動きません。",
+  "Received from {name}": "{name}から受取",
+  "Sent to {name}": "{name}に送金",
+  "Received\u0004Beans came in": "受取",
+  "Sent\u0004Beans went out": "送金",
+  "Sale to another community": "別のコミュニティへの販売",
+  "To pay for a purchase in another community": "別のコミュニティでの購入の支払いのため",
+  "Sent back: the purchase could not be completed": "戻りました: 購入を完了できませんでした",
+  "Sent back: the other community had reached its credit limit": "戻りました: 相手のコミュニティが信用枠の上限に達していました",
+  "Sent back: the other community did not complete the sale": "戻りました: 相手のコミュニティが販売を完了しませんでした",
+  "Sent back: the purchase could not be confirmed with the other community": "戻りました: 相手のコミュニティと購入を確認できませんでした",
+  "Fee sent back for a purchase in another community": "別のコミュニティでの購入の手数料が戻りました"
 }

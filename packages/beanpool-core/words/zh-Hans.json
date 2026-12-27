@@ -3926,5 +3926,25 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "清算中（剩余 {n} 天）"
-  }
+  },
+  "{name} paid: {title}": "{name} 已付：{title}",
+  "The buyer paid: {title}": "买家已付：{title}",
+  "Sent back: {title}": "已退回：{title}",
+  "Surplus sent to the Commons": "转入公共资金池的盈余",
+  "What was left when it wound up": "清算时剩余的豆子",
+  "Grant: {title}": "资助：{title}",
+  "Debt written off: {title}": "已核销的欠款：{title}",
+  "Pay that was waiting": "此前待付的工资",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} 承接了“{title}”的 {count} 个。它是免费的，不会转移任何豆子。",
+  "Received from {name}": "已收到 {name} 的付款",
+  "Sent to {name}": "已发给 {name}",
+  "Received\u0004Beans came in": "已接收",
+  "Sent\u0004Beans went out": "已发出",
+  "Sale to another community": "向另一个社区的销售",
+  "To pay for a purchase in another community": "用于支付在另一个社区的购买",
+  "Sent back: the purchase could not be completed": "已退回：购买未能完成",
+  "Sent back: the other community had reached its credit limit": "已退回：对方社区已达到其信用额度上限",
+  "Sent back: the other community did not complete the sale": "已退回：对方社区未完成这笔销售",
+  "Sent back: the purchase could not be confirmed with the other community": "已退回：未能与对方社区确认这笔购买",
+  "Fee sent back for a purchase in another community": "在另一个社区购买的费用已退回"
 }

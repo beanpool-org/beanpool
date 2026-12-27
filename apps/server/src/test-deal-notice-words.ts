@@ -7,8 +7,8 @@
  * deal through each way it can go, over real HTTPS through the signature middleware with Expo stubbed (nothing leaves this
  * machine), and reads what each person is told where they read it, their bell (GET /api/notices/push), beside the chat line.
  *
- *   1. The table: each step of a deal, who is told, the exact title and body, and the exact chat line. A free deal too, whose
- *      cancel must not say Beans went back when none were held.
+ *   1. The table: each step of a deal, who is told, the exact title and body, and the exact chat line, for a deal in Beans and
+ *      again for a free one, of which no line may say Beans are held, paid or sent back (engine/deal-notice-words.ts).
  *   2. The ledger's memos for those same deals are not reworded: they are records, which readers of old rows know.
  *   3. The deal push no route calls today (state-engine.ts sendPushNotification), kind by kind.
  *   4. Delete account with a deal under way, or with only a request waiting: refused in those words, and in the reader's
@@ -152,12 +152,6 @@ async function main(): Promise<void> {
                 chat: [HELD, CANCELLED],
             },
             {
-                step: 'a free one, cancelled: nothing was held, and it says nothing false', title: 'Old chairs', beans: 0, act: txId => cancel(sid, txId),
-                bea: ['🚫 Deal Cancelled | Deal for "Old chairs" was cancelled. Any Beans held in trust went back to the buyer.'],
-                sid: ['🛒 Offer Accepted | Bea accepted "Old chairs". 0 Beans are held in trust.'],
-                chat: ['0 Beans held in trust.', CANCELLED],
-            },
-            {
                 step: 'a dispute settled for the seller', title: 'Fence', act: txId => se.resolveEscrowDispute(txId, 'release_to_seller', 'owner:password'),
                 bea: ['⚖️ Dispute Resolved | Dispute arbitrated by a community admin: Beans released to the seller for "Fence"'],
                 sid: ['🛒 Offer Accepted | Bea accepted "Fence". 15 Beans are held in trust.', '⚖️ Dispute Resolved | Dispute arbitrated by a community admin: Beans released to the seller for "Fence"'],
@@ -186,7 +180,51 @@ async function main(): Promise<void> {
                 chat: [HELD],
             },
         ];
+        // The same ways again for a deal that is free (sweep 23 Dec, row D): no Beans were held, so none is said to be held,
+        // released or sent back, in the bell, the push or the chat's copy.
+        const FREE = 'This one is free. No Beans move.';
+        const FREE_CANCELLED = 'Deal cancelled. It was free, so no Beans moved.';
+        const took = (title: string) => `🛒 Offer Accepted | Bea accepted "${title}". It is free, so no Beans move.`;
+        const freeCancelled = (title: string) => `🚫 Deal Cancelled | Deal for "${title}" was cancelled. It was free, so no Beans moved.`;
+        const freeRuled = (by: string, title: string, end: string) => `⚖️ Dispute Resolved | Dispute arbitrated by ${by}: the deal for "${title}" is ${end}. It was free, so no Beans moved.`;
+        const freeSteps: typeof steps = [
+            {
+                step: 'accepted, then done', title: 'Old chairs',
+                act: txId => call('POST', bea, '/api/marketplace/transactions/complete', { transactionId: txId, confirmerPublicKey: bea.pk }),
+                bea: [], sid: [took('Old chairs'), '🎉 Deal Completed! | The deal for "Old chairs" is done. It was free, so no Beans moved.'],
+                chat: [FREE, 'The deal is done.'],
+            },
+            { step: 'cancelled by the buyer', title: 'Jars', act: txId => cancel(bea, txId), bea: [], sid: [took('Jars'), freeCancelled('Jars')], chat: [FREE, FREE_CANCELLED] },
+            { step: 'cancelled by the seller', title: 'Pots', act: txId => cancel(sid, txId), bea: [freeCancelled('Pots')], sid: [took('Pots')], chat: [FREE, FREE_CANCELLED] },
+            {
+                step: 'a dispute settled for the seller', title: 'Bricks', act: txId => se.resolveEscrowDispute(txId, 'release_to_seller', 'owner:password'),
+                bea: [freeRuled('a community admin', 'Bricks', 'done')], sid: [took('Bricks'), freeRuled('a community admin', 'Bricks', 'done')],
+                chat: [FREE, 'Dispute arbitrated by a community admin: the deal is done, and it was free, so no Beans moved.'],
+            },
+            {
+                step: 'a dispute settled for the buyer, with a reason', title: 'Tiles', act: txId => se.resolveEscrowDispute(txId, 'refund_to_buyer', olive.pk, { reason: 'It never came' }),
+                bea: [freeRuled('Olive', 'Tiles', 'cancelled')], sid: [took('Tiles'), freeRuled('Olive', 'Tiles', 'cancelled')],
+                chat: [FREE, 'Dispute arbitrated by Olive: the deal is cancelled, and it was free, so no Beans moved — It never came.'],
+            },
+            {
+                step: 'a dispute split', title: 'Planks', act: txId => se.resolveEscrowDispute(txId, 'split', 'owner:password'),
+                bea: [freeRuled('a community admin', 'Planks', 'done')], sid: [took('Planks'), freeRuled('a community admin', 'Planks', 'done')],
+                chat: [FREE, 'Dispute arbitrated by a community admin: the deal is done, and it was free, so no Beans moved.'],
+            },
+            {
+                step: 'left open for 8 days: the buyer is nudged', title: 'Seedlings',
+                act: txId => {
+                    db.prepare("UPDATE marketplace_transactions SET created_at = strftime('%Y-%m-%dT%H:%M:%fZ', 'now', '-8 days') WHERE id = ?").run(txId);
+                    se.runMarketplaceHygiene();
+                },
+                bea: ['⏳ Deal Awaiting Completion | "Seedlings" has been under way for over 7 days. Say it is done, or cancel the deal.'],
+                sid: [took('Seedlings')], chat: [FREE],
+            },
+        ];
+        assert(steps.length === freeSteps.length, `every way a deal can go is told free and paid (${steps.length} paid, ${freeSteps.length} free)`);
+        steps.push(...freeSteps.map(s => ({ ...s, step: `free: ${s.step}`, beans: 0 })));
         await told(bea); await told(sid);
+        const freeTold: string[] = [];
         const deals = new Map<string, string>();
         const same = (a: string[], b: string[]) => JSON.stringify(a) === JSON.stringify(b);
         for (const s of steps) {
@@ -198,7 +236,19 @@ async function main(): Promise<void> {
             assert(same(toBea, s.bea), `${s.step}: the buyer reads ${JSON.stringify(s.bea)} (${JSON.stringify(toBea)})`);
             assert(same(toSid, s.sid), `${s.step}: the seller reads ${JSON.stringify(s.sid)} (${JSON.stringify(toSid)})`);
             assert(same(chat, s.chat), `${s.step}: the chat keeps ${JSON.stringify(s.chat)} (${JSON.stringify(chat)})`);
+            if (s.beans === 0) freeTold.push(...toBea, ...toSid, ...chat);
         }
+        // Some of several, each free (core perItemLines.pushTook).
+        const pots = createPost('offer', 'goods', 'Seed trays', 'Each one free', 0, 'each', sid.pk, -28.55, 153.5, [], true, undefined, undefined, { unitsLeft: 8 } as any)!.id;
+        const some = await call('POST', bea, '/api/marketplace/posts/accept', { postId: pots, buyerPublicKey: bea.pk, hours: 3, itemOption: 'each', expect_c: 0 });
+        await flush();
+        const toldSome = await told(sid);
+        assert(some.status === 200 && same(toldSome, ['🛒 Offer Accepted | Bea took 3 of "Seed trays". It is free, so no Beans move.']),
+            `free: three of several (${some.status} ${JSON.stringify(some.status === 200 ? toldSome : some.body)})`);
+        freeTold.push(...toldSome, ...chatOf(some.body?.transaction?.id));
+        const HELD_OR_MOVED = /held|released|payment|sent back|went back|split|\b0 Beans/i;
+        const wrong = freeTold.filter(t => HELD_OR_MOVED.test(t));
+        assert(freeTold.length >= 25 && wrong.length === 0, `${freeTold.length} notices and chat lines of free deals read, and none says Beans are held, paid or sent back (${JSON.stringify(wrong)})`);
 
         // ── 2. The memos ────────────────────────────────────────────────────────────────────────────────────────────
         console.log('\n--- 2. The ledger\'s memos are records, not reworded here ---');
@@ -228,6 +278,16 @@ async function main(): Promise<void> {
             se.sendPushNotification(jam, kind as any, { amount_c: hc(15), actorPubkey: sid.pk } as any, [bea.pk]);
             const now = await told(bea);
             assert(same(now, [says]), `${kind}: ${says} (${JSON.stringify(now)})`);
+        }
+        const free: [string, string][] = [
+            [SystemMessageType.ESCROW_FUNDED, '🤝 Deal Under Way | The deal for "Jam" is under way. It is free, so no Beans move.'],
+            [SystemMessageType.ESCROW_RELEASED, '✅ Deal Completed! | The deal for "Jam" is done.'],
+            [SystemMessageType.ESCROW_CANCELLED, '❌ Deal Cancelled | Deal for "Jam" was cancelled. It was free, so no Beans moved.'],
+        ];
+        for (const [kind, says] of free) {
+            se.sendPushNotification(jam, kind as any, { amount_c: 0, actorPubkey: sid.pk } as any, [bea.pk]);
+            const now = await told(bea);
+            assert(same(now, [says]), `${kind}, free: ${says} (${JSON.stringify(now)})`);
         }
 
         // ── 4. Delete account ───────────────────────────────────────────────────────────────────────────────────────

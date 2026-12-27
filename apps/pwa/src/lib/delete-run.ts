@@ -4,21 +4,26 @@
  * over the whole app (components/DeleteRunDialog.tsx), "Deleting…" with nothing to press, then what came of it.
  *
  * - One at a time: while one is up, a second delete or a Sign out doesn't start.
- * - This browser is touched only on the community's yes (lib/delete-here.ts purgeHere, lib/leave-browser.ts leaveAfterDelete).
+ * - It acts on the account it is about, and no other: signed by that one, sent and cleared only while this browser still holds
+ *   it (lib/delete-here.ts purgeHere, lib/leave-browser.ts leaveAfterDelete).
+ * - This browser is touched only on the community's yes.
+ * - Once an ask had no clear answer, only a yes or the delete route's own no settles it (@beanpool/core afterEarlierAsk),
+ *   however the member asks again. This tab keeps which are unclear ({@link noteUnclear}).
  * - The browser's Back stays in this page while it is up: the ask puts one step of its own on the history for Back to take,
  *   and a Back puts it on again ({@link holdBack}).
  * - A page loaded again before the answer came (a refresh, a second Back) can't be told the answer: the ask is noted in this tab
  *   (sessionStorage) until there is a clear one, and {@link resumeDelete} says so: no answer, so we can't tell, try again.
  */
 import { useSyncExternalStore } from 'react';
-import type { DeleteNotDone } from '@beanpool/core';
+import { afterEarlierAsk, deleteUnclear, type DeleteNotDone } from '@beanpool/core';
 import { purgeHere, stillAt, type WebDeletePlan } from './delete-here';
-import type { BeanPoolIdentity } from './identity';
+import type { AccountHeld, BeanPoolIdentity } from './identity';
 import { leaveAfterDelete } from './leave-browser';
 
 /** What came of it, kept as it is and worded as it is drawn, so a change of language redraws it. */
 export type DeleteOutcome =
-    | { kind: 'deleted' }
+    /** `held`: whose account this browser held by then. Only that one's ('same') was cleared. */
+    | { kind: 'deleted'; held: AccountHeld }
     | { kind: 'not-done'; why: DeleteNotDone }
     /** The community deleted the account, and this browser couldn't finish. */
     | { kind: 'deleted-but'; reason: string };
@@ -32,7 +37,7 @@ export interface DeleteRun {
 }
 
 /** We don't know whether it was deleted: asking again is what finds out. */
-export const cantTell = (outcome: DeleteOutcome | null) => outcome?.kind === 'not-done' && (outcome.why.kind === 'no-answer' || outcome.why.kind === 'unreadable');
+export const cantTell = (outcome: DeleteOutcome | null) => outcome?.kind === 'not-done' && deleteUnclear(outcome.why);
 
 let current: DeleteRun | null = null;
 const listeners = new Set<() => void>();
@@ -68,24 +73,26 @@ export function closeDeleteRun(): void {
 }
 
 async function send(identity: BeanPoolIdentity, plan: WebDeletePlan): Promise<void> {
-    noteAsk({ publicKey: identity.publicKey, plan });
+    const ask = { publicKey: identity.publicKey, plan };
+    const earlierUnclear = cantTell(current?.outcome ?? null) || unclearAsks().includes(askName(ask));
+    noteAsk(ask);
+    noteUnclear(ask, true);
     holdBack();
     set({ identity, plan, outcome: null });
-    const outcome = await outcomeOf(identity, plan);
+    const outcome = await outcomeOf(identity, plan, earlierUnclear);
     // One that can't tell keeps the note until it is put away: a page being loaded again cancels its own request, and hears that
     // as no answer on its way out.
-    if (!cantTell(outcome)) noteAsk(null);
+    if (!cantTell(outcome)) { noteAsk(null); noteUnclear(ask, false); }
     set({ identity, plan, outcome });
     if (outcome.kind === 'deleted') setTimeout(() => window.location.reload(), 1500);
 }
 
-async function outcomeOf(identity: BeanPoolIdentity, plan: WebDeletePlan): Promise<DeleteOutcome> {
+async function outcomeOf(identity: BeanPoolIdentity, plan: WebDeletePlan, earlierUnclear: boolean): Promise<DeleteOutcome> {
     // purgeHere says every failure itself; one it didn't foresee is no answer, never a delete, nor a dialog with no way out.
-    const answer = await purgeHere(plan).catch(() => ({ kind: 'no-answer' as const }));
-    if (answer.kind !== 'deleted') return { kind: 'not-done', why: answer };
+    const answer = await purgeHere(identity, plan).catch(() => ({ kind: 'no-answer' as const }));
+    if (answer.kind !== 'deleted') return { kind: 'not-done', why: afterEarlierAsk(answer, earlierUnclear) };
     try {
-        await leaveAfterDelete(identity, plan);
-        return { kind: 'deleted' };
+        return { kind: 'deleted', held: await leaveAfterDelete(identity, plan) };
     } catch (e) {
         return { kind: 'deleted-but', reason: e instanceof Error ? e.message : String(e) };
     }
@@ -130,6 +137,31 @@ function notedAsk(): Ask | null {
     } catch {
         return null;
     }
+}
+
+// ── The asks with no clear answer yet ───────────────────────────────────────────────────────────────────────────
+
+const UNCLEAR_KEY = 'bp_delete_unclear';
+const askName = ({ publicKey, plan }: Ask) => `${publicKey} ${plan.here}`;
+
+function unclearAsks(): string[] {
+    try {
+        const kept: unknown = JSON.parse(sessionStorage.getItem(UNCLEAR_KEY) ?? '[]');
+        return Array.isArray(kept) ? kept : [];
+    } catch {
+        return [];
+    }
+}
+
+/**
+ * Kept from the moment an ask goes until one is settled: beside the note above, which goes when the member puts the answer away,
+ * so Delete my account pressed again still knows. In this tab, as the note is.
+ */
+function noteUnclear(ask: Ask, unclear: boolean): void {
+    try {
+        const others = unclearAsks().filter((name) => name !== askName(ask));
+        sessionStorage.setItem(UNCLEAR_KEY, JSON.stringify(unclear ? [...others, askName(ask)] : others));
+    } catch { /* no storage: Try again still knows, from the answer it is pressed on */ }
 }
 
 /**

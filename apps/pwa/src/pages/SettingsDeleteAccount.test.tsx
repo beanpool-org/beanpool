@@ -37,7 +37,8 @@ vi.mock('../lib/identity', async () => {
     const actual = await vi.importActual('../lib/identity');
     // The membership probe reads the stored key to sign with (lib/api.ts fetchMembershipAt): none here, so it goes
     // unsigned, and the stub node below answers it all the same.
-    return { ...actual, wipeIdentity: vi.fn(async () => {}), loadIdentity: vi.fn(async () => null) };
+    // The delete asks whose account the store holds before it goes (lib/delete-here.ts accountHere): Kim's.
+    return { ...actual, wipeIdentity: vi.fn(async () => 'same'), loadIdentity: vi.fn(async () => null), loadIdentityStrict: vi.fn(async () => ({ publicKey: 'me-pk' })) };
 });
 
 const WORDS = ['abandon', 'ability', 'able', 'about', 'above', 'absent', 'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident'];
@@ -93,7 +94,7 @@ afterEach(() => {
     vi.useRealTimers();
     vi.unstubAllGlobals();
     vi.mocked(api.purgeAccountApi).mockReset().mockResolvedValue({ kind: 'deleted' });
-    vi.mocked(identityLib.wipeIdentity).mockReset().mockResolvedValue(undefined);
+    vi.mocked(identityLib.wipeIdentity).mockReset().mockResolvedValue('same');
 });
 
 describe('Settings: Delete my account', () => {
@@ -230,7 +231,7 @@ describe("anything but the community's yes: the member is told what is known, an
         localStorage.setItem('bp_node_url', CASTLEMAINE);
         localStorage.setItem('beanpool-theme-mode', 'dark');
         pageNode('stranger');
-        vi.mocked(api.purgeAccountApi).mockImplementation((signal?: AbortSignal) => new Promise((_resolve, reject) => {
+        vi.mocked(api.purgeAccountApi).mockImplementation((_me, signal?: AbortSignal) => new Promise((_resolve, reject) => {
             signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
         }));
         await openDelete();

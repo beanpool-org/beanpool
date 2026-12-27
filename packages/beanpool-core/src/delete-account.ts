@@ -4,12 +4,13 @@
  *
  * What is deleted, and the order, are each app's (apps/native/utils/delete-here.ts, apps/pwa/src/lib/delete-here.ts) and
  * the community's (server `purgeMemberSelf`): the community first, and this device's own copy only after its yes. This
- * file holds the two rules both apps must share:
+ * file holds the three rules both apps must share:
  *
  * - {@link readDeleteAnswer}: what an answer means. Only `deleted` lets an app touch its own copy. A no with the
  *   community's own words is a refusal. Everything else (no answer, a gateway's page, a fault after the delete may
  *   have been written) is "can't tell": nothing here changes, and {@link notDoneWords} says so, never that it was
  *   deleted and never that it wasn't.
+ * - {@link afterEarlierAsk}: once one ask had no clear answer, only a yes or the delete route's own no settles it.
  * - {@link typedToDelete}: the typed check, the member's name or DELETE.
  *
  * Pure: no I/O.
@@ -84,6 +85,10 @@ export const DELETE_ACCOUNT_WORDS = {
         phone: word('This phone is on a different community now. Open Delete my account again.'),
         browser: word('This web app is on a different community now. Open Delete my account again.'),
     } satisfies Both,
+    otherAccount: word('Another account is signed in here now, so nothing was sent. To delete the one you asked about, sign in to it again.'),
+    signedOut: word('This account is signed out here now, so nothing was sent. To delete it, sign in to it again.'),
+    stillCantTell: word("An earlier try had no clear answer, so we still can't tell whether your account in {community} was deleted."),
+    otherAccountKept: word('Another account is signed in here now. It was left as it is.'),
 } as const;
 const W = DELETE_ACCOUNT_WORDS;
 
@@ -93,41 +98,69 @@ const W = DELETE_ACCOUNT_WORDS;
 export type DeleteAnswer =
     /** It said yes (`{ ok: true }`), a retry of a delete already done included. */
     | { kind: 'deleted' }
-    /** It said no, in its own words: the account is still there. */
+    /** The delete route said no, in its own words: the account is still there. */
     | { kind: 'refused'; reason: string }
+    /** Turned away before the delete route (a busy network, a limit, a signature): this ask deleted nothing. Of an earlier one it says nothing. */
+    | { kind: 'turned-away'; reason: string }
     /** Nothing came back in time, or at all. The account may or may not be deleted. */
     | { kind: 'no-answer' }
     /** Something came back that is neither: a gateway's page, a fault on the server, a yes with no `ok`, a no to a second copy. The same. */
     | { kind: 'unreadable' };
 
-/** Why this device's copy was left alone: the answer, or why nothing was sent (`moved`, `not-sent`). */
-export type DeleteNotDone =
+/** Why one ask left this device's copy alone: the answer, or why nothing was sent (every kind from `moved` on). */
+export type DeleteAskNotDone =
     | Exclude<DeleteAnswer, { kind: 'deleted' }>
     /** The app is on another community than the one the screen named, so nothing was sent. */
     | { kind: 'moved' }
     /** The app sent nothing, for its own reason (a server too old to talk to, an address it won't sign for). */
-    | { kind: 'not-sent'; reason: string };
+    | { kind: 'not-sent'; reason: string }
+    /** Another account is signed in here than the one the screen is about, or none is, so nothing was sent. */
+    | { kind: 'other-account' }
+    | { kind: 'signed-out' };
+
+/** Why this device's copy was left alone, with the asks before it counted ({@link afterEarlierAsk}). */
+export type DeleteNotDone =
+    | DeleteAskNotDone
+    /** An earlier ask had no clear answer, and `now` doesn't settle it. */
+    | { kind: 'still-unclear'; now: DeleteAskNotDone };
 
 /**
  * What an answer to `POST /api/member/purge` means: its HTTP status (null: none came, or the wait ran out) and its JSON
  * body, if it had one.
  *
  * - A 2xx is a yes only with `ok: true`: a captive portal or a proxy answers 200 with a page of its own (#1303).
- * - A 4xx with a sentence of the community's is a no. One without is not the route's, so it is not taken for one.
+ * - A 4xx with a sentence of the community's is a no. One without is not the route's, so it is not taken for one. The delete
+ *   route's own no is a 400 with an `error` and no `code` (routes/community.ts): `refused`. Any other was answered before the
+ *   route: `turned-away`.
  * - But for one: "nonce already used" (server engine/member-signature.ts) says this very request got there before. A network
  *   layer sends a POST again by itself when the connection drops, and the first copy may have deleted the account: can't tell.
- * - A busy network's 429 never reached the community, so it is a no in our own words (busy-answer.ts).
+ * - A busy network's 429 never reached the community, so it is turned away too, in our own words (busy-answer.ts).
  * - A 5xx is never a no, whatever it says: the delete may have been written before the fault, or behind the gateway.
  */
 export function readDeleteAnswer(status: number | null, body?: unknown): DeleteAnswer {
     if (status === null) return { kind: 'no-answer' };
-    const json = (body && typeof body === 'object' ? body : {}) as { ok?: unknown; error?: unknown; message?: unknown };
+    const json = (body && typeof body === 'object' ? body : {}) as { ok?: unknown; error?: unknown; message?: unknown; code?: unknown };
     if (status >= 200 && status < 300) return json.ok === true ? { kind: 'deleted' } : { kind: 'unreadable' };
     if (status < 400 || status >= 500) return { kind: 'unreadable' };
     const said = [json.error, json.message].find((v): v is string => typeof v === 'string' && v.trim() !== '');
     if (said && /nonce already used/i.test(said)) return { kind: 'unreadable' };
-    if (said) return { kind: 'refused', reason: said };
-    return isBusyAnswer(status, body) ? { kind: 'refused', reason: busyWords() } : { kind: 'unreadable' };
+    if (said) return { kind: status === 400 && said === json.error && json.code === undefined ? 'refused' : 'turned-away', reason: said };
+    return isBusyAnswer(status, body) ? { kind: 'turned-away', reason: busyWords() } : { kind: 'unreadable' };
+}
+
+/** We can't tell whether the account was deleted: asking again is what finds out. */
+export function deleteUnclear(why: DeleteNotDone): boolean {
+    return why.kind === 'no-answer' || why.kind === 'unreadable' || why.kind === 'still-unclear';
+}
+
+/**
+ * What an ask that wasn't a yes comes to, given the asks before it for the same account in the same community. Once one of
+ * them had no clear answer (`earlierUnclear`), the account may be gone, and only a yes or the delete route's own no settles
+ * it. An ask that never reached the route says nothing of the one that may have: still no clear answer, with this one's
+ * reason beside it. Each app remembers which asks are unclear until one settles them ({@link deleteUnclear}).
+ */
+export function afterEarlierAsk(now: DeleteAskNotDone, earlierUnclear: boolean): DeleteNotDone {
+    return earlierUnclear && now.kind !== 'refused' && !deleteUnclear(now) ? { kind: 'still-unclear', now } : now;
 }
 
 /** A title and its lines, one under another. */
@@ -138,10 +171,21 @@ export function notDoneWords(on: WayBackOn, community: string, why: DeleteNotDon
     const nothing = t(W.nothingChanged[on]);
     switch (why.kind) {
         case 'refused':
+        case 'turned-away':
         case 'not-sent':
             return { title: t(W.notDeletedTitle), lines: [why.reason, nothing] };
         case 'moved':
             return { title: t(W.notDeletedTitle), lines: [t(W.moved[on]), nothing] };
+        case 'other-account':
+            return { title: t(W.notDeletedTitle), lines: [t(W.otherAccount), nothing] };
+        case 'signed-out':
+            return { title: t(W.notDeletedTitle), lines: [t(W.signedOut), nothing] };
+        case 'still-unclear': {
+            const [reason] = notDoneWords(on, community, why.now).lines;
+            // Moved, or another account here: its own line says what to do first, and trying again before that finds out nothing.
+            const again = why.now.kind === 'turned-away' || why.now.kind === 'not-sent' ? [t(W.tryAgain[on])] : [];
+            return { title: t(W.cantTellTitle), lines: [reason, t(W.stillCantTell, { community }), nothing, ...again] };
+        }
         case 'no-answer':
         case 'unreadable':
             return {
@@ -151,10 +195,13 @@ export function notDoneWords(on: WayBackOn, community: string, why: DeleteNotDon
     }
 }
 
-/** What the member reads once the community deleted the account; `others`: the communities still signed in here. */
-export function deletedWords(community: string, others: readonly string[] = []): DeleteSaid {
+/**
+ * What the member reads once the community deleted the account; `others`: the communities still signed in here.
+ * `otherAccountHere`: another account is signed in here by now, and nothing of it was touched.
+ */
+export function deletedWords(community: string, others: readonly string[] = [], otherAccountHere = false): DeleteSaid {
     const line = others.length > 0 ? t(W.doneOthers, { community, communities: listed(others) }) : t(W.done, { community });
-    return { title: t(W.doneTitle), lines: [line] };
+    return { title: t(W.doneTitle), lines: otherAccountHere ? [line, t(W.otherAccountKept)] : [line] };
 }
 
 /** The community deleted the account, but this device couldn't finish: `signedIn` says whether the account is still on it. */

@@ -11,7 +11,7 @@
  */
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { readDeleteAnswer, type DeleteAnswer, type DeleteNotDone } from '@beanpool/core';
+import { readDeleteAnswer, type DeleteAnswer, type DeleteAskNotDone } from '@beanpool/core';
 import { buildSignedHeaders } from './crypto';
 import type { BeanPoolIdentity } from './identity';
 import { isNodeTooOldError } from './node-version-gate';
@@ -115,7 +115,7 @@ export const PURGE_TIMEOUT_MS = 20_000;
  */
 export async function purgeAccountOnNode(
     identity: BeanPoolIdentity, timeoutMs: number = PURGE_TIMEOUT_MS,
-): Promise<DeleteAnswer | Extract<DeleteNotDone, { kind: 'not-sent' | 'moved' }>> {
+): Promise<DeleteAnswer | Extract<DeleteAskNotDone, { kind: 'not-sent' | 'moved' }>> {
     const nodeUrl = await anchorUrl();
     if (!nodeUrl) return { kind: 'moved' };
     const controller = new AbortController();

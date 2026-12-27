@@ -79,7 +79,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteSaid } from '@beanpool/core';
+import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, deletedButWords, deletedWords, notDoneWords, typedToDelete, type DeleteAskNotDone, type DeleteSaid } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -1863,9 +1863,11 @@ export default function SettingsScreen() {
     const say = ({ title, lines }: DeleteSaid) => Alert.alert(title, lines.join('\n\n'));
 
     function showDeleteOutcome(plan: DeletePlan, outcome: DeleteOutcome) {
+        // The phone's own reason comes in English from its utils (settings-lines.ts); a community's own words stay as given.
+        const inWords = (why: DeleteAskNotDone): DeleteAskNotDone => (why.kind === 'not-sent' ? { ...why, reason: settingsLineWords(why.reason) } : why);
         switch (outcome.kind) {
             case 'not-deleted':
-                say(notDoneWords('phone', plan.hereName, outcome.why.kind === 'not-sent' ? { kind: 'not-sent', reason: settingsLineWords(outcome.why.reason) } : outcome.why));
+                say(notDoneWords('phone', plan.hereName, outcome.why.kind === 'still-unclear' ? { ...outcome.why, now: inWords(outcome.why.now) } : inWords(outcome.why)));
                 return;
             case 'left-unfinished':
                 say(deletedButWords('phone', plan.hereName, outcome.reason, true));

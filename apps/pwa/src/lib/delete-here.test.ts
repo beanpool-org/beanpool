@@ -11,8 +11,11 @@ import { ed25519 } from '@noble/curves/ed25519.js';
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js';
 import { busyWords, signedRequestBytes, signedRequestText } from '@beanpool/core';
 
-// The purge goes through api.ts `request`, which signs with the browser's key: none here (no IndexedDB in the tests).
-vi.mock('./identity', async () => ({ ...(await vi.importActual('./identity')), loadIdentity: vi.fn(async () => null) }));
+// The probe signs with the browser's key: none here (no IndexedDB in the tests). The delete signs with the key it is given, and
+// asks first whose account the store holds: Kim's (delete-run.account.test.tsx has every other).
+vi.mock('./identity', async () => ({
+    ...(await vi.importActual('./identity')), loadIdentity: vi.fn(async () => null), loadIdentityStrict: vi.fn(async () => ({ publicKey: 'a'.repeat(64) })),
+}));
 import {
     PURGE_TIMEOUT_MS, leaveThisCommunity, membershipAt, otherCommunityOfThisBrowser, planWebDelete, purgeHere, WEB_VAULT_COPY_LINE,
 } from './delete-here';
@@ -21,6 +24,7 @@ import { hearNodeVersionForTests, resetNodeVersionGateForTests } from './node-ve
 
 const KEY = 'a'.repeat(64);
 const CASTLEMAINE = 'https://castlemaine.beanpool.org';
+const KIM = { publicKey: KEY, privateKey: '05'.repeat(32), callsign: 'Kim' } as BeanPoolIdentity;
 
 type Answer = 'member' | 'stranger' | 'recovering' | 'down' | 'refused' | 'not-json' | 'odd' | 'silent';
 
@@ -188,7 +192,7 @@ const ANSWERS: [string, (signal?: AbortSignal | null) => Response | Promise<Resp
     ['a deal under way', json(400, { error: 'You have a deal under way.' }), { kind: 'refused', reason: 'You have a deal under way.' }],
     ['a payment between communities', json(400, { error: 'A payment between communities is still going through.' }), { kind: 'refused', reason: 'A payment between communities is still going through.' }],
     ['the only owner', json(400, { error: "You are this community's only owner." }), { kind: 'refused', reason: "You are this community's only owner." }],
-    ['a signature refused', json(401, { error: 'Sign in again.' }), { kind: 'refused', reason: 'Sign in again.' }],
+    ['a signature refused', json(401, { error: 'Sign in again.' }), { kind: 'turned-away', reason: 'Sign in again.' }],
     // 4128110186: a captive portal or proxy answers 200 with its own page.
     ["a 200 that is a page, not JSON", page(200), { kind: 'unreadable' }],
     ['a 200 with nothing in it', json(200, {}), { kind: 'unreadable' }],
@@ -221,7 +225,7 @@ describe('the delete itself (PR #1303): only the community\'s yes is a delete', 
     it.each(ANSWERS)('%s', async (_name, answer, means) => {
         localStorage.setItem('bp_node_url', CASTLEMAINE);
         const sent = purgeAnswers(answer);
-        expect(await purgeHere({ kind: 'last', here: CASTLEMAINE }, 50)).toEqual(means);
+        expect(await purgeHere(KIM, { kind: 'last', here: CASTLEMAINE }, 50)).toEqual(means);
         // Asked once: a delete whose answer was lost is never sent again by itself.
         expect(sent).toEqual([`${CASTLEMAINE}/api/member/purge`]);
     });
@@ -229,8 +233,8 @@ describe('the delete itself (PR #1303): only the community\'s yes is a delete', 
     it("a busy network's page, which never reached the community, is a no in our own words", async () => {
         localStorage.setItem('bp_node_url', CASTLEMAINE);
         purgeAnswers(page(429));
-        const means = await purgeHere({ kind: 'last', here: CASTLEMAINE });
-        expect(means).toEqual({ kind: 'refused', reason: busyWords() });
+        const means = await purgeHere(KIM, { kind: 'last', here: CASTLEMAINE });
+        expect(means).toEqual({ kind: 'turned-away', reason: busyWords() });
     });
 
     it('it waits 20 seconds for an answer, as the phone does', () => expect(PURGE_TIMEOUT_MS).toBe(20_000));
@@ -239,9 +243,9 @@ describe('the delete itself (PR #1303): only the community\'s yes is a delete', 
     it('the web app now talks to another node than the panel named: nothing is sent', async () => {
         const sent = purgeAnswers(ANSWERS[0][1]);
         localStorage.setItem('bp_node_url', 'https://byron.beanpool.org');
-        expect(await purgeHere({ kind: 'last', here: CASTLEMAINE })).toEqual({ kind: 'moved' });
+        expect(await purgeHere(KIM, { kind: 'last', here: CASTLEMAINE })).toEqual({ kind: 'moved' });
         localStorage.removeItem('bp_node_url');
-        expect(await purgeHere({ kind: 'this-one', here: CASTLEMAINE, keeps: { url: window.location.origin, membership: 'member' } })).toEqual({ kind: 'moved' });
+        expect(await purgeHere(KIM, { kind: 'this-one', here: CASTLEMAINE, keeps: { url: window.location.origin, membership: 'member' } })).toEqual({ kind: 'moved' });
         expect(sent).toEqual([]);
     });
 });

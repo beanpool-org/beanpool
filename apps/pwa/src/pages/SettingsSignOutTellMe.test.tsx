@@ -39,7 +39,8 @@ vi.mock('../lib/api', async () => {
 });
 vi.mock('../lib/identity', async () => {
     const actual = await vi.importActual('../lib/identity');
-    return { ...actual, wipeIdentity: vi.fn(async () => {}), loadIdentity: vi.fn(async () => null) };
+    // The delete asks whose account the store holds before it goes (lib/delete-here.ts accountHere): Kim's.
+    return { ...actual, wipeIdentity: vi.fn(async () => 'same'), loadIdentity: vi.fn(async () => null), loadIdentityStrict: vi.fn(async () => ({ publicKey: 'me-pk' })) };
 });
 
 const WORDS = ['abandon', 'ability', 'able', 'about', 'above', 'absent', 'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident'];
@@ -112,7 +113,7 @@ beforeEach(() => {
     vi.mocked(api.sendSignedAt).mockReset();
     vi.mocked(api.sendSignedAt).mockImplementation(async (method, origin) => { order.push(`${method} ${new URL(origin).hostname.split('.')[0]}`); });
     vi.mocked(wipeIdentity).mockReset();
-    vi.mocked(wipeIdentity).mockImplementation(async () => { order.push('wipe key'); });
+    vi.mocked(wipeIdentity).mockImplementation(async () => { order.push('wipe key'); return 'same'; });
     tellMeKept();
 });
 afterEach(() => {

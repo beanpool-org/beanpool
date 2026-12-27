@@ -44,6 +44,10 @@ vi.mock('../lib/api', async () => {
         getFriends: vi.fn(async () => [{ publicKey: 'blocked-pk-0000000000000000' }]),
     };
 });
+// The delete asks whose account the store holds before it goes (lib/delete-here.ts accountHere): the member's here.
+vi.mock('../lib/identity', async () => ({
+    ...(await vi.importActual('../lib/identity')), loadIdentityStrict: vi.fn(async () => ({ publicKey: 'me-pk' })),
+}));
 vi.mock('../lib/blocklist', async () => {
     const actual = await vi.importActual('../lib/blocklist');
     return { ...actual, loadBlocklist: vi.fn(async () => ['blocked-pk-0000000000000000']) };
@@ -55,7 +59,7 @@ vi.mock('../lib/member-area', async () => {
 });
 
 const WORDS = ['abandon', 'ability', 'able', 'about', 'above', 'absent', 'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident'];
-const identity: any = { publicKey: 'me-pk', privateKey: 'priv-key-hex', callsign: 'Kim', mnemonic: WORDS };
+const identity: any = { publicKey: 'me-pk', privateKey: '11'.repeat(32), callsign: 'Kim', mnemonic: WORDS };
 const RU = ruWords as Record<string, unknown>;
 const ARCHETYPE = JSON.stringify({ primary: 'weaver', secondary: 'connector', mode: 'quick', updatedAt: '2026-10-01T00:00:00Z' });
 

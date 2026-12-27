@@ -41,7 +41,8 @@ vi.mock('./lib/sync', async (actual) => ({
 vi.mock('./lib/identity', async (actual) => ({
     ...(await actual<typeof import('./lib/identity')>()),
     loadIdentity: vi.fn(async () => ({ publicKey: h.me, privateKey: '11'.repeat(32), callsign: 'Kim' })),
-    wipeIdentity: vi.fn(async () => {}),
+    loadIdentityStrict: vi.fn(async () => ({ publicKey: h.me, privateKey: '11'.repeat(32), callsign: 'Kim' })),
+    wipeIdentity: vi.fn(async () => 'same'),
 }));
 vi.mock('./lib/api', async (actual) => ({
     ...(await actual<typeof import('./lib/api')>()),
@@ -75,7 +76,7 @@ beforeEach(() => {
     vi.mocked(api.purgeAccountApi).mockReset().mockImplementation(() => new Promise((resolve, reject) => {
         answerWith = async (says) => { await act(async () => { try { resolve(says() as never); } catch (e) { reject(e); } }); };
     }));
-    vi.mocked(identityLib.wipeIdentity).mockReset().mockResolvedValue(undefined);
+    vi.mocked(identityLib.wipeIdentity).mockReset().mockResolvedValue('same');
     // The history as a browser has it: a page from before the app, then the app.
     window.history.pushState({ at: 'before the app' }, '');
     window.history.pushState({ at: 'the app' }, '');
@@ -274,6 +275,49 @@ describe('the page is loaded again before the answer came', () => {
         await answerWith(() => ({ kind: 'deleted' }));
         await dialog('Account deleted');
         expect(identityLib.wipeIdentity).toHaveBeenCalledTimes(1);
+    });
+
+    it('THE RULE: once an ask had no clear answer, only the delete route settles it, through Try again, Close and a reload', async () => {
+        const STILL = `An earlier try had no clear answer, so we still can't tell whether your account in ${HERE} was deleted.`;
+        const BUSY = 'Busy right now. Try again in a moment.';
+        const busy = () => ({ kind: 'turned-away', reason: BUSY });
+        const stillUnclear = async () => {
+            const box = await dialog('No clear answer');
+            expect(said(box)).toEqual(['No clear answer', BUSY, STILL, NOTHING, TRY_AGAIN]);
+            expect(buttons(box)).toEqual(['Try again', 'Close']);
+            expect(sessionStorage.getItem('bp_delete_asked')).not.toBeNull();
+            return box;
+        };
+        const press = async (name: string) => tap(within(screen.getByRole('dialog')).getByRole('button', { name }));
+
+        await askForDelete();
+        await answerWith(() => { throw new TypeError('Failed to fetch'); });
+        await dialog('No clear answer');
+        await press('Try again');
+        await answerWith(busy);
+        await stillUnclear();
+        // Put away, and Delete my account pressed again: as unclear as it was.
+        await press('Close');
+        await tap(screen.getByTestId('delete-button'));
+        await answerWith(busy);
+        await stillUnclear();
+        // The page loaded again: still said, and still unclear when it is asked again.
+        loadAgain();
+        expect(said(await dialog('No clear answer'))).toEqual(NO_ANSWER);
+        await press('Try again');
+        await answerWith(busy);
+        await stillUnclear();
+        // The delete route's own no settles it: the next one that never reaches the route is a plain no again.
+        await press('Try again');
+        await answerWith(() => ({ kind: 'refused', reason: 'You have a deal under way.' }));
+        expect(said(await dialog('Not deleted'))).toEqual(['Not deleted', 'You have a deal under way.', NOTHING]);
+        expect(sessionStorage.getItem('bp_delete_asked')).toBeNull();
+        await press('Close');
+        await typeNameInSettings();
+        await tap(screen.getByTestId('delete-button'));
+        await answerWith(busy);
+        expect(said(await dialog('Not deleted'))).toEqual(['Not deleted', BUSY, NOTHING]);
+        expect(identityLib.wipeIdentity).not.toHaveBeenCalled();
     });
 
     it('put away, it is said once', async () => {

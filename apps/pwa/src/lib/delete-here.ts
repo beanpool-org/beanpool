@@ -19,9 +19,10 @@
  * A copy the phone app put there belongs to the phone's key, which a delete here leaves, so the panel says where to
  * remove it ({@link WEB_VAULT_COPY_LINE}); the phone app removes it at its own last community (native delete-here.ts).
  */
-import type { DeleteNotDone } from '@beanpool/core';
+import type { DeleteAskNotDone } from '@beanpool/core';
 import { fetchMembershipAt, getNodeApiUrl, purgeAccountApi, setNodeApiUrl } from './api';
 import { clearHomeCache } from './home-cache';
+import { heldAs, loadIdentityStrict, STORE_WOULD_NOT_OPEN_SENTENCE, type AccountHeld, type BeanPoolIdentity } from './identity';
 import { isNodeTooOldError } from './node-version-gate';
 import { clearOutsideChatsAt } from './outside-chat-store';
 
@@ -125,29 +126,50 @@ export function stillAt(plan: WebDeletePlan): boolean {
     return (originOf(now) ?? now) === (originOf(plan.here) ?? plan.here);
 }
 
+/** Whose account this browser holds now, read at the call, never from what a page loaded. Throws when the store won't open. */
+export async function accountHere(publicKey: string): Promise<AccountHeld> {
+    return heldAs(await loadIdentityStrict(), publicKey);
+}
+
+/** Nothing was sent, and `why`. */
+class NotAsked extends Error {
+    constructor(readonly why: DeleteAskNotDone) { super(why.kind); }
+}
+
+/** The dialog is about one account in one community: throws NotAsked unless this browser still holds that one and talks to it. */
+async function stillAsked(identity: BeanPoolIdentity, plan: WebDeletePlan): Promise<void> {
+    // A store that won't open may hold another account: nothing is sent on a guess.
+    const held = await accountHere(identity.publicKey).catch(() => { throw new NotAsked({ kind: 'not-sent', reason: STORE_WOULD_NOT_OPEN_SENTENCE }); });
+    if (held !== 'same') throw new NotAsked({ kind: held === 'none' ? 'signed-out' : 'other-account' });
+    if (!stillAt(plan)) throw new NotAsked({ kind: 'moved' });
+}
+
 /** How long the node has to answer Delete account before the web app stops waiting, as the phone (node-post.ts). */
 export const PURGE_TIMEOUT_MS = 20_000;
 
 /**
- * The delete at {@link WebDeletePlan} `here`, as the panel named it, and what its answer means (@beanpool/core
- * readDeleteAnswer, the phone's reading too). Only `deleted` lets anything in this browser change; otherwise core's
- * notDoneWords says what is known (PR #1303):
- * - the web app now talks to another node than `plan.here` (api.ts reads `bp_node_url` when it sends, and another tab
- *   can change it): nothing is sent (4128122372), as the phone checks (native delete-here.ts `deleteAccountHere`);
+ * The delete of `identity`'s account at {@link WebDeletePlan} `here`, as the panel named it, and what its answer means
+ * (@beanpool/core readDeleteAnswer, the phone's reading too). Only `deleted` lets anything in this browser change; otherwise
+ * core's notDoneWords says what is known (PR #1303):
+ * - this browser holds another account by now, or none, or the web app talks to another node than `plan.here` (another tab
+ *   can change each; 4128122372): nothing is sent. Asked first, and again as the request goes, after every other wait.
+ *   Whatever slips past that, the request is signed by `identity`, so no other account can be deleted;
  * - a server this app won't talk to (lib/node-version-gate.ts) is sent nothing either;
  * - no answer within `timeoutMs`, or a request that failed on the way, is no answer (4128119830): it may have arrived.
  */
 export async function purgeHere(
-    plan: WebDeletePlan, timeoutMs: number = PURGE_TIMEOUT_MS,
-): Promise<{ kind: 'deleted' } | DeleteNotDone> {
-    if (!stillAt(plan)) return { kind: 'moved' };
+    identity: BeanPoolIdentity, plan: WebDeletePlan, timeoutMs: number = PURGE_TIMEOUT_MS,
+): Promise<{ kind: 'deleted' } | DeleteAskNotDone> {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), timeoutMs);
     try {
-        const answer = await purgeAccountApi(controller.signal);
+        const check = () => stillAsked(identity, plan);
+        await check();
+        const answer = await purgeAccountApi(identity, controller.signal, check);
         // A wait that ran out while the body was read is no answer.
         return answer.kind === 'unreadable' && controller.signal.aborted ? { kind: 'no-answer' } : answer;
     } catch (e) {
+        if (e instanceof NotAsked) return e.why;
         return isNodeTooOldError(e) ? { kind: 'not-sent', reason: e.message } : { kind: 'no-answer' };
     } finally {
         clearTimeout(timer);

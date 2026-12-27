@@ -479,13 +479,15 @@ async function currentSubscription(): Promise<PushSubscription | null> {
  * Turn off (Settings), and sign-out or delete-everything (before the key goes): the node lets go of this browser, signed
  * while the key is still here, and the browser's own subscription ends, so nothing more can arrive. At most
  * STOP_WAIT_MS: a sign-out never waits long on a slow node (which lets the row go itself once the key is no member).
- * Never throws.
+ * `stillOurs`, asked after the wait on the node: false, and the browser's subscription is another account's by now, so it
+ * stays. Never throws.
  */
 const STOP_WAIT_MS = 5_000;
-export async function turnOffWebPush(origin: string, identity: BeanPoolIdentity): Promise<void> {
+export async function turnOffWebPush(origin: string, identity: BeanPoolIdentity, stillOurs?: () => Promise<boolean>): Promise<void> {
     const pin = readWebPushPin(origin, identity.publicKey);
     const work = (async () => {
         if (pin) await signedFetchAt('DELETE', origin, WEB_PUSH_PATH, JSON.stringify({ subId: pin.subId }), identity).catch(() => null);
+        if (stillOurs && !(await stillOurs())) return;
         const subscription = await currentSubscription();
         await subscription?.unsubscribe().catch(() => false);
     })();

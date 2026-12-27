@@ -7,20 +7,24 @@
  * answer away but does nothing while the delete is out. App holds the node's alerts until it is done (SystemAlerts `held`).
  */
 import { useEffect, useId, useRef } from 'react';
-import { DELETE_ACCOUNT_WORDS, deletedButWords, deletedWords, notDoneWords, t, type DeleteSaid } from '@beanpool/core';
+import { DELETE_ACCOUNT_WORDS, deletedButWords, deletedWords, notDoneWords, t, type DeleteAskNotDone, type DeleteSaid } from '@beanpool/core';
 import { hostOf } from '../lib/delete-here';
 import { cantTell, closeDeleteRun, holdBack, tryDeleteAgain, useDeleteRun, type DeleteRun } from '../lib/delete-run';
 import { useLanguage } from '../lib/useLanguage';
+import { keyLineWords } from './key-lines';
 import { SheetButton } from './SignOutSheet';
+
+/** This browser's own reason comes in English from its lib files (key-lines.ts); a community's own words stay as given. */
+const inWords = (why: DeleteAskNotDone): DeleteAskNotDone => (why.kind === 'not-sent' ? { ...why, reason: keyLineWords(why.reason) } : why);
 
 /** What came of it, in core's words. */
 function saidOf({ plan, outcome }: DeleteRun): DeleteSaid {
     const here = hostOf(plan.here);
     switch (outcome?.kind) {
         case undefined: return { title: t(DELETE_ACCOUNT_WORDS.working), lines: [] };
-        case 'deleted': return deletedWords(here, plan.kind === 'this-one' ? [hostOf(plan.keeps.url)] : []);
-        case 'deleted-but': return deletedButWords('browser', here, outcome.reason, plan.kind === 'this-one');
-        case 'not-done': return notDoneWords('browser', here, outcome.why);
+        case 'deleted': return deletedWords(here, plan.kind === 'this-one' && outcome.held === 'same' ? [hostOf(plan.keeps.url)] : [], outcome.held === 'another');
+        case 'deleted-but': return deletedButWords('browser', here, keyLineWords(outcome.reason), plan.kind === 'this-one');
+        case 'not-done': return notDoneWords('browser', here, outcome.why.kind === 'still-unclear' ? { ...outcome.why, now: inWords(outcome.why.now) } : inWords(outcome.why));
     }
 }
 

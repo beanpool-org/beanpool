@@ -25,7 +25,7 @@
  * switches to one.
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import type { DeleteNotDone } from '@beanpool/core';
+import { afterEarlierAsk, deleteUnclear, type DeleteAskNotDone, type DeleteNotDone } from '@beanpool/core';
 import { signOutOfThisPhone } from './account-leaves-phone';
 import { communityName } from './community-name';
 import { communitySwitched } from './community-switch';
@@ -442,12 +442,21 @@ export async function finishLastDelete(identity: BeanPoolIdentity, choice: Vault
     return choice === 'try-again' ? removeVaultCopiesThenWipe(identity) : wipeAtLast(identity);
 }
 
+/** The asks with no clear answer yet, by account and community, while the app runs: the web's twin is lib/delete-run.ts noteUnclear. */
+const unclearAsks = new Set<string>();
+
+/** Tests only: the app started afresh. */
+export function resetUnclearAsksForTest(): void {
+    unclearAsks.clear();
+}
+
 /**
  * Settings' Delete my account, once the member confirmed `plan` ({@link planDelete}): the node deletes the account here
  * (node-post.ts `purgeAccountOnNode`), and only once it has answered `{ ok: true }` within `purgeTimeoutMs`, the phone does
  * what the plan says. Other communities keep the key: {@link leaveThisCommunity}, then the next one's copy is opened. The last
  * one: the vault's copies of the key go ({@link removeVaultCopies}), then account-leaves-phone.ts `signOutOfThisPhone`.
- * Never throws.
+ * Never throws. Once an ask had no clear answer, only a yes or the delete route's own no settles it, when the member taps
+ * Delete my account again too (@beanpool/core `afterEarlierAsk`).
  *
  * The phone must still be set to the community the plan was made for: purgeAccountOnNode deletes at the one it is set
  * to.
@@ -455,15 +464,22 @@ export async function finishLastDelete(identity: BeanPoolIdentity, choice: Vault
 export async function deleteAccountHere(
     identity: BeanPoolIdentity, plan: DeletePlan, purgeTimeoutMs: number = PURGE_TIMEOUT_MS,
 ): Promise<DeleteOutcome> {
+    const ask = `${identity.publicKey} ${communityAddress(plan.here)}`;
+    const notDeleted = (now: DeleteAskNotDone): DeleteOutcome => {
+        const why = afterEarlierAsk(now, unclearAsks.has(ask));
+        if (deleteUnclear(why)) unclearAsks.add(ask); else unclearAsks.delete(ask);
+        return { kind: 'not-deleted', why };
+    };
     try {
-        if (communityAddress(await anchorUrl()) !== communityAddress(plan.here)) return { kind: 'not-deleted', why: { kind: 'moved' } };
+        if (communityAddress(await anchorUrl()) !== communityAddress(plan.here)) return notDeleted({ kind: 'moved' });
         // Only the node's `{ ok: true }` goes on from here: a no, a lost answer and an odd one each leave the phone as it was.
         const answer = await purgeAccountOnNode(identity, purgeTimeoutMs);
-        if (answer.kind !== 'deleted') return { kind: 'not-deleted', why: answer };
+        if (answer.kind !== 'deleted') return notDeleted(answer);
     } catch (e) {
         // The phone's own storage, before anything was sent.
-        return { kind: 'not-deleted', why: { kind: 'not-sent', reason: reasonOf(e) } };
+        return notDeleted({ kind: 'not-sent', reason: reasonOf(e) });
     }
+    unclearAsks.delete(ask);
 
     if (plan.kind === 'this-one') {
         try {

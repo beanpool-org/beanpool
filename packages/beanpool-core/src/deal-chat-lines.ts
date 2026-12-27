@@ -68,7 +68,8 @@ const textOf = (v: unknown): string | null => (typeof v === 'string' && v.trim()
 export function disputeRulingLine(metadata: unknown): string {
     const meta = metaOf(metadata);
     const name = textOf(meta.resolvedByName);
-    const ruling = own(RULED_BY_NAME, meta.resolution) ? meta.resolution as DisputeRuling : null;
+    // A free deal (amount_c 0) held nothing, so a ruling on it moved no Beans: only who settled it.
+    const ruling = meta.amount_c !== 0 && own(RULED_BY_NAME, meta.resolution) ? meta.resolution as DisputeRuling : null;
     const line = ruling
         ? (name ? t(RULED_BY_NAME[ruling], { name }) : t(RULED_BY_AN_ADMIN[ruling]))
         : (name ? t(RULING_WORDS.unknownByName, { name }) : t(RULING_WORDS.unknownByAnAdmin));

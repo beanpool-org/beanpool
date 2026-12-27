@@ -64,6 +64,10 @@ describe('a deal line in its chat is drawn from its type and data (T5)', () => {
             'An admin settled the dispute: the Beans went back to the buyer. Their reason: Nothing was delivered', ['Nothing was delivered']],
         ['split by a named admin, with a reason', 'ESCROW_DISPUTE_RESOLVED', { resolution: 'split', resolvedByName: 'Ada', reason: 'Half the job done' }, ME, null,
             'Ada settled the dispute: the Beans were split half and half. Their reason: Half the job done', ['Ada', 'Half the job done']],
+        ...(['release_to_seller', 'split', 'refund_to_buyer'] as const).flatMap((resolution): Array<[string, string, unknown, string | null, string | null, string, string[]]> => [
+            [`a free deal ruled ${resolution}, named: no Beans went anywhere`, 'ESCROW_DISPUTE_RESOLVED', { resolution, resolvedByName: 'Ada', amount_c: 0 }, ME, null, 'Ada settled the dispute.', ['Ada']],
+            [`a free deal ruled ${resolution}, no name, with a reason`, 'ESCROW_DISPUTE_RESOLVED', { resolution, amount_c: 0, reason: 'Both agreed' }, ME, null, 'An admin settled the dispute. Their reason: Both agreed', ['Both agreed']],
+        ]),
         ['a ruling this build does not know, named', 'ESCROW_DISPUTE_RESOLVED', { resolution: 'something_new', resolvedByName: 'Ada' }, ME, null,
             'Ada settled the dispute.', ['Ada']],
         ['a ruling with no data at all', 'ESCROW_DISPUTE_RESOLVED', 'not json', ME, null, 'An admin settled the dispute.', []],

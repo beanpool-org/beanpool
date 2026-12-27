@@ -63,6 +63,7 @@ function beans(n: unknown): string {
 
 /** A listing's price on My posts, as every card says it: Free at 0, "each" where it is priced for one (the phone's ListingPrice). */
 function PostPrice({ item }: { item: MarketplacePost }) {
+    if (item.type === 'poll') return null; // a poll has no price
     const free = freePriceWords(item.price_c, item.type);
     if (free) return <>{free}</>;
     return <BeansAmount amount_c={item.price_c} per={item.priceType} words={perItemCard(item)?.price ?? undefined} unknown={beans(item.price_c ?? '?')} />;

@@ -1878,7 +1878,7 @@ export default function PublicProfileScreen() {
                                                                 <View style={[styles.typeBadge, p.type === 'offer' ? styles.badgeOffer : styles.badgeNeed]}>
                                                                     <Text style={styles.typeBadgeText}>{p.type === 'offer' ? t('OFFER') : p.type === 'need' ? t('NEED') : p.type?.toUpperCase()}</Text>
                                                                 </View>
-                                                                {showsBeans && (
+                                                                {showsBeans && p.type !== 'poll' && (
                                                                 <View style={styles.listingPrice}>
                                                                     {/* As on every card (ListingPrice): Free at 0, "each" where it is priced for one. The price is whole
                                                                         hundredths (the copy's price_c), "—" for none. */}

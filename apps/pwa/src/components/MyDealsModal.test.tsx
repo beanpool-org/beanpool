@@ -580,4 +580,11 @@ describe("My Posts says a listing's price as its card does (#3519 r2)", () => {
         render(<MyDealsModal visible identity={{ publicKey: ME }} onClose={vi.fn()} initialTab="active" posts={[mine]} transactions={[]} />);
         expect(screen.getByTestId('deal-card-p-mine').textContent).toContain(`offer${says}`);
     });
+
+    it('a poll has no price, so it never reads Free', () => {
+        const mine = { id: 'p-mine', type: 'poll', title: 'Solar panels', authorPublicKey: ME, authorCallsign: 'Bea', status: 'active', photos: [], createdAt: '2026-10-10T00:00:00Z', category: 'services', description: '', active: true, repeatable: false, price_c: 0, priceType: 'fixed' } as unknown as MarketplacePost;
+        render(<MyDealsModal visible identity={{ publicKey: ME }} onClose={vi.fn()} initialTab="active" posts={[mine]} transactions={[]} />);
+        expect(screen.getByTestId('deal-card-p-mine').textContent).toContain('Solar panels');
+        expect(screen.getByTestId('deal-card-p-mine').textContent).not.toMatch(/Free|Beans/);
+    });
 });

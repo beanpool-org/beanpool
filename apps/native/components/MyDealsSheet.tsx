@@ -758,8 +758,8 @@ export function MyDealsSheet({ visible, identity: ownIdentity, onClose, preview 
                             {item.status === 'paused' && (
                                 <View style={styles.pausedBadge}><Text style={styles.pausedBadgeText}>{t('⏸ PAUSED')}</Text></View>
                             )}
-                            {/* The listing's price as every card reads it (ListingPrice): Free at 0, "each" where it is priced for one, "?" for none sent. */}
-                            {showsBeans && (
+                            {/* The listing's price as every card reads it (ListingPrice): Free at 0, "each" where it is priced for one, "?" for none sent. A poll has no price. */}
+                            {showsBeans && item.type !== 'poll' && (
                             <View style={styles.postPrice}>
                                 <ListingPrice price_c={item.price_c} type={item.type} per={item.price_type} style={styles.creditAmount} listing={item} />
                             </View>

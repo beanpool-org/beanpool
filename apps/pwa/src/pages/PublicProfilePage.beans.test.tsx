@@ -99,6 +99,13 @@ describe('a listing\'s price on a profile says how it is priced, as its card doe
         expect(await screen.findByText('Pottery lessons on Sundays')).toBeInTheDocument();
         expect(screen.getByTestId('profile-listing-price').textContent).toBe(says);
     });
+
+    it('a poll has no price, so it never reads Free', async () => {
+        Object.assign(listing, { type: 'poll', price_c: 0 });
+        renderKofi();
+        expect(await screen.findByText('Pottery lessons on Sundays')).toBeInTheDocument();
+        expect(screen.queryByTestId('profile-listing-price')).toBeNull();
+    });
 });
 
 describe('a profile reads nothing of the reader\'s where Beans are in preview (global previews audit, P3)', () => {

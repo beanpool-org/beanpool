@@ -14,7 +14,8 @@
  *
  *  1. A main server: Anna (owner), Rex, Sue, Tom, Bea and Cat, whom Rex invited. Rex, Sue and Tom each have a post, an
  *     RSVP, friends, a rating, a group, a chat, an open-door record and a recovery copy, and keep another member's; another
- *     member addressed a post to each of them alone and gave each a task.
+ *     member addressed a post to each of them alone and gave each a task. Each said "I still have my 12 words" and turned
+ *     one push off: a re-key moves the second and leaves the first, on both servers.
  *  2. Its standby copies it (a force-resync) and holds the take-over keys. Members trade, and a delta brings the trades:
  *     the standby holds every balance the main server does. (Trades come after the standby's first copy: a first copy
  *     leaves every balance made before it at 0 on the standby, since the import stamps each new member's account with its
@@ -89,6 +90,7 @@ const KEY_COLUMNS: [string, string][] = [
     ['ratings', 'target_pubkey'], ['ratings', 'rater_pubkey'], ['groups', 'created_by'], ['group_members', 'member_pubkey'],
     ['conversations', 'created_by'], ['conversation_participants', 'public_key'], ['messages', 'author_pubkey'],
     ['open_joins', 'member_pubkey'], ['recovery_shares', 'owner_pubkey'], ['recovery_shares', 'holder_ref'],
+    ['member_preferences', 'public_key'],
 ];
 
 // ── The node processes' commands ───────────────────────────────────────────────────────────
@@ -157,6 +159,8 @@ async function child(): Promise<void> {
             db.prepare('INSERT INTO conversation_participants (conversation_id, public_key, last_read_at) VALUES (?, ?, ?), (?, ?, ?)').run(`conv-${t}`, a.pk, now, `conv-${t}`, a.peer, now);
             db.prepare(`INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, timestamp) VALUES (?, ?, ?, 'c', 'n', 'text', ?)`).run(`msg-${t}`, `conv-${t}`, a.pk, now);
             db.prepare('INSERT INTO open_joins (member_pubkey, provider, join_hash, joined_at, updated_at) VALUES (?, ?, ?, ?, ?)').run(a.pk, 'google', `hash-${t}`, now, now);
+            // Their settings: one a re-key moves, and what they said of their 12 words, which it leaves (engine/rekey-preferences.ts).
+            db.prepare("INSERT INTO member_preferences (public_key, pref_key, pref_value) VALUES (?, 'notify_chat', 'false'), (?, 'words_kept', 'true')").run(a.pk, a.pk);
             // A recovery copy of theirs, wrapped as this server stores one, and a keeper copy of the peer's that they hold.
             const insertShare = db.prepare(`INSERT INTO recovery_shares (owner_pubkey, holder_type, holder_ref, share_index, encrypted_share, share_iv, share_tag, kdf_params, generation, created_at, updated_at)
                                             VALUES (?, ?, ?, ?, ?, ?, ?, ?, 1, ?, ?)`);
@@ -174,6 +178,12 @@ async function child(): Promise<void> {
             const { issueRekeyCode, completeRekey } = await import('./engine/member-wizards.js');
             const { code } = issueRekeyCode(a.oldPk, a.operator);
             return completeRekey(a.oldPk, a.newPk, code, a.operator).success;
+        },
+        // A member's settings, by key.
+        prefs: async (a: { pk: string }) => {
+            const { db } = await import('./db/db.js');
+            return Object.fromEntries((db.prepare('SELECT pref_key, pref_value FROM member_preferences WHERE public_key = ? ORDER BY pref_key').all(a.pk) as { pref_key: string; pref_value: string }[])
+                .map((p) => [p.pref_key, p.pref_value]));
         },
         'set-bio': async (a: { pk: string; bio: string }) => {
             const { db } = await import('./db/db.js');
@@ -459,6 +469,9 @@ async function main(): Promise<void> {
         assert(Object.values(s.keyRows[oldId.pk] as Record<string, number>).every((n) => n === 0), `and none names the old key (${JSON.stringify(s.keyRows[oldId.pk])})`);
         assert(same(heldBy(s.accounts, m.accounts), m.accounts) && s.sum === m.sum && m.accounts.some((a: any) => a.public_key === newId_.pk && a.balance !== 0),
             `every balance is the main server's, ${who}'s under the new key: no Beans moved, none made (sum ${s.sum} / ${m.sum})`);
+        const [mp, sp] = [await main.send('prefs', { pk: newId_.pk }), await standby.send('prefs', { pk: newId_.pk })];
+        assert(same(mp, { notify_chat: 'false' }) && same(sp, mp),
+            `${who}'s settings are the new key's on both, but "I still have my 12 words", said of the old key's (${JSON.stringify(mp)} / ${JSON.stringify(sp)})`);
         return { m, s };
     };
 

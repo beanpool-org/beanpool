@@ -287,8 +287,9 @@ export async function oneWayBackFromNode(
         await write(publicKey, done);
         return done;
     }
-    // "I still have my 12 words" said on another device, or Yes after the kit there (kept on the account): done here too.
-    if (standing.kept && record?.done !== 'linked') {
+    // "I still have my 12 words" said on another device, or Yes after the kit there (kept on the account): done here too, also
+    // over a sign-in this phone marked linked that the node keeps no copy for (the card asked once more, against sign-out: AS2).
+    if (standing.kept) {
         if (record?.done === 'checked') return record;
         const checked: OneWayBack = { ...(record ?? (standing.door === false ? putAwayRecord(url, standing.joinedAt ?? now) : { url, joinedAt: standing.joinedAt ?? now })), done: 'checked' };
         await write(publicKey, checked);

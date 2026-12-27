@@ -1,12 +1,13 @@
 // A member's key replaced by a re-key (engine/member-wizards.ts completeRekey): every row that names the old key names the
 // new one, on the main server when the re-key completes, and on its standby when the copy that carries it arrives.
 //
-// A leaf module (the database and the listing pushes' area map, nothing else), so the standby's import (engine/sync.ts)
-// and the re-key share one list.
+// A leaf module (the database, the listing pushes' area map and the table of preferences, nothing else), so the standby's
+// import (engine/sync.ts) and the re-key share one list.
 
 import { UNNAMED_COPY_SQL } from '@beanpool/engine';
 import { db, deletePlainRows } from '../db/db.js';
 import { refreshMemberAreas } from './member-area.js';
+import { rekeyedPreference } from './rekey-preferences.js';
 
 // ── both ─────────────────────────────────────────────────────────────────────────────────────────────────────────
 
@@ -162,8 +163,15 @@ export function moveMemberKeyRows(oldKey: string, newKey: string, at: string, op
     // Its browsers too (engine/web-push-subscriptions.ts, this server's own): the new key's web app subscribes again.
     db.prepare('DELETE FROM web_push_subscriptions WHERE public_key = ?').run(oldKey);
 
-    // (o) member_preferences
-    move('member_preferences', 'public_key');
+    // (o) member_preferences: each as engine/rekey-preferences.ts says. What was said of the old key's 12 words stays behind,
+    // so the account asks about the new ones. They carry no stamp of their own: they travel in the member's row, stamped above.
+    const preferences = db.prepare('SELECT pref_key, pref_value FROM member_preferences WHERE public_key = ?').all(oldKey) as { pref_key: string; pref_value: string }[];
+    db.prepare('DELETE FROM member_preferences WHERE public_key = ?').run(oldKey);
+    const keepPreference = db.prepare('INSERT INTO member_preferences (public_key, pref_key, pref_value) VALUES (?, ?, ?)');
+    for (const p of preferences) {
+        const value = rekeyedPreference(p.pref_key, p.pref_value);
+        if (value !== null) keepPreference.run(newKey, p.pref_key, value);
+    }
     move('chat_mutes', 'member_pubkey');
     // Their asks that an admin invite someone (engine/invite-asks.ts), still theirs to read and take back.
     move('invite_asks', 'asker_pubkey');

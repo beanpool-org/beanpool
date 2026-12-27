@@ -19,6 +19,12 @@
  *   7. `me.wordsKept` (review of #3114, finding 2): the account's "I still have my 12 words" on every answer of the
  *      member's own, false until said and true after, with no `steps` asked, once First steps' days are up (a global
  *      joiner on day 15) and once its last line is done: the 12-words card ends on it, not on First steps' line.
+ *   8. A re-key (deciding review of #3499, finding 1): the new key has 12 new words, so "I still have my 12 words", said of
+ *      the old ones, stays behind, and so does the card's last put-away. The account asks again by itself (`wordsKept`
+ *      false, the card due, signing out warns, on a phone and in a browser) and every other setting moves. The same on a
+ *      standby that follows the re-key. An account whose key stays its own keeps what was said.
+ *   9. Every preference the server keeps is in the re-key's table (engine/rekey-preferences.ts), each with why it moves or
+ *      stays, and no file writes preferences that this list doesn't know.
  *
  * Run:
  *   BEANPOOL_DATA_DIR=$(mktemp -d) pnpm exec tsx apps/server/src/test-home-way-back.ts
@@ -29,10 +35,23 @@ delete process.env.NODE_PROFILE_ALLOW_CHANGE_FROM;
 delete process.env.NODE_PROFILE;
 
 import crypto from 'node:crypto';
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { signOutSheet, wayBackSchedule, type WayBackOn } from '@beanpool/core';
 import { initTls } from './services/tls.js';
-import { initStateEngine, setMemberPreferences } from './state-engine.js';
+import { initStateEngine, setMemberPreferences, PUSH_PREFERENCE_KEYS, SHOW_AS_CONNECTION_PREF } from './state-engine.js';
 import { startHttpsServer } from './https-server.js';
 import { db } from './db/db.js';
+import { issueRekeyCode, completeRekey } from './engine/member-wizards.js';
+import { moveMemberKeyRows } from './engine/key-move.js';
+import { retireEmptyDuplicate } from './engine/retire-duplicate.js';
+import { REKEYED_PREFERENCES, rekeyedPreference } from './engine/rekey-preferences.js';
+import { HOME_PREFERENCE_KEYS, INTERESTS_STAMP_PREF_KEY } from './engine/home-preferences.js';
+import { EVENT_REMINDER_PREF_KEY } from './engine/event-reminders.js';
+import { ASKED_PUSH_STAMP_KEY } from './engine/asked-push.js';
+import { NEW_EVENT_PUSH_STAMP_KEY } from './engine/event-new-push.js';
+import { FIND_BY_NAME_PREF } from './engine/find-by-name.js';
 import { PROBATION, probationRuleSet } from './engine/probation.js';
 import { setMemberPhoto } from '@beanpool/engine';
 import { signRequest, SIGNED_FOR_HEADER, signedForHost } from './signed-request-test-helper.js';
@@ -93,6 +112,122 @@ function linkSignIn(pk: string, generation = 1): void {
 /** A join through the open door with 12 words alone: its open-joins row says `words` (engine/open-join.ts). */
 function wordsJoin(pk: string): void {
     db.prepare("INSERT INTO open_joins (member_pubkey, provider, join_hash, joined_at) VALUES (?, 'words', ?, ?)").run(pk, `words:${crypto.randomUUID()}`, new Date().toISOString());
+}
+
+/** Sections 8 and 9: a re-key, and the preferences it moves. `owner` is made an owner here, to retire a duplicate. */
+async function rekeyKeepsNothingSaidOfOldWords(owner: Id): Promise<void> {
+    // ── 8. A re-key: what was said of the old key's 12 words stays with the old key ─────────────────────────────────
+    console.log("\n── 8. a re-key: the new key's 12 words are asked about again, and nothing else is lost ──");
+    const ago = (days: number) => new Date(Date.now() - days * DAY).toISOString();
+    /** A new key for `was`, by the real steps: a code made, and completed by the new key. */
+    const rekey = (was: Id): Id => {
+        const { publicKey, privateKey } = crypto.generateKeyPairSync('ed25519');
+        const pk = (publicKey.export({ type: 'spki', format: 'der' }) as Buffer).subarray(-32).toString('hex');
+        completeRekey(was.pk, pk, issueRekeyCode(was.pk, 'owner:password').code, 'owner:password');
+        return { pk, privateKey, callsign: was.callsign };
+    };
+    /** The sheet each app draws from this answer, with the 12 words held there. */
+    const sheet = (answer: any, on: WayBackOn) => signOutSheet({ on, wordsHere: true, saidKept: answer?.me?.wordsKept, signIns: answer?.me?.wayBack === 'covered' ? ['Google'] : [] });
+    /** Whether Home's "Your way back in" is due from this answer, for an account with no Beans: core's own rule. */
+    const due = (answer: any, joinedAt: string) => {
+        const away = answer?.layout?.dismissed?.safety;
+        return wayBackSchedule({
+            joinedAt: Date.parse(joinedAt), now: Date.now(), putAwayAt: away ? Date.parse(away) : null,
+            kept: answer?.me?.wordsKept === true || answer?.me?.wayBack === 'covered',
+        }).show;
+    };
+    const rowsOf = (pk: string) => Object.fromEntries((db.prepare('SELECT pref_key AS k, pref_value AS v FROM member_preferences WHERE public_key = ? ORDER BY pref_key').all(pk) as { k: string; v: string }[]).map((r) => [r.k, r.v]));
+
+    const kayJoined = ago(400);
+    const kay = makeMember('WayBackKay', { joinedAt: kayJoined });
+    const lou = makeMember('WayBackLou', { joinedAt: kayJoined });
+    wordsJoin(kay.pk);
+    const kept = { v: 2, cards: [{ id: 'needs', type: 'needs' }, { id: 'safety', type: 'safety' }, { id: 'market', type: 'market' }], dismissed: { safety: ago(5), tips: ago(3) }, updatedAt: ago(2) };
+    const saved = await savePrefs(kay, { words_kept: true, 'home.layout': kept, interests: ['food'], notify_chat: false, [SHOW_AS_CONNECTION_PREF]: false });
+    await savePrefs(lou, { words_kept: true });
+    const k0 = (await home(kay, 'safety')).json;
+    assert(saved.json?.success === true && k0?.me?.wordsKept === true && sheet(k0, 'phone').kind === 'ready' && !due(k0, kayJoined),
+        `setup: Kay said she has her 12 words, so signing out is ready and no card is due (${k0?.me?.wordsKept}, ${sheet(k0, 'phone').kind})`);
+    const before = rowsOf(kay.pk);
+    const kay2 = rekey(kay);
+    const k1 = (await home(kay2, 'safety')).json;
+    assert(k1?.me?.wordsKept === false && k1?.me?.wayBack === 'words', `re-keyed, nobody has said anything of her new 12 words: wordsKept false (${k1?.me?.wordsKept}, ${k1?.me?.wayBack})`);
+    for (const on of ['phone', 'browser'] as const) {
+        const s = sheet(k1, on);
+        assert(s.kind === 'keep-words' && s.lines[0].includes("you haven't said you've kept them") && s.buttons[0].action === 'show-words',
+            `signing out of this ${on} asks her to keep her 12 words first (${s.kind}: ${s.lines[0]})`);
+    }
+    assert(k1?.cards?.safety?.words === true && due(k1, kayJoined), `Home's card asks again by itself: sent, and due, though its last put-away was 5 days ago (${JSON.stringify(k1?.cards?.safety)}, ${JSON.stringify(k1?.layout?.dismissed)})`);
+    assert(JSON.stringify(k1?.layout?.cards) === JSON.stringify(k0?.layout?.cards) && k1?.layout?.updatedAt === k0?.layout?.updatedAt,
+        `the cards on her Home, and when she arranged them, are as they were (${JSON.stringify(k1?.layout?.cards)})`);
+    const after = rowsOf(kay2.pk);
+    const { words_kept: _said, 'home.layout': layoutBefore, ...othersBefore } = before;
+    const { 'home.layout': layoutAfter, ...othersAfter } = after;
+    assert(JSON.stringify(othersAfter) === JSON.stringify(othersBefore) && Object.keys(othersAfter).length >= 4,
+        `every other setting moved as it was (${Object.keys(othersAfter).join(', ')})`);
+    const { safety: _away, ...otherDismissals } = JSON.parse(layoutBefore).dismissed;
+    assert(JSON.stringify(JSON.parse(layoutAfter)) === JSON.stringify({ ...JSON.parse(layoutBefore), dismissed: otherDismissals }) && !!otherDismissals.tips,
+        `and her layout but for that one put-away (${layoutAfter})`);
+    assert(Object.keys(rowsOf(kay.pk)).length === 0, 'the old key keeps no settings');
+    assert((await home(lou)).json?.me?.wordsKept === true, 'control: a member with no re-key still has theirs kept');
+    // Said of the new words, it is kept as any member's is; a second re-key starts again.
+    await savePrefs(kay2, { words_kept: true });
+    const k2 = (await home(kay2, 'safety')).json;
+    assert(k2?.me?.wordsKept === true && sheet(k2, 'phone').kind === 'ready' && k2?.cards?.safety === undefined, `she says it of her new words: kept, and no card (${k2?.me?.wordsKept}, ${sheet(k2, 'phone').kind})`);
+    const kay3 = rekey(kay2);
+    assert((await home(kay3)).json?.me?.wordsKept === false, 'and a second new phone asks again');
+    // A standby follows the re-key with the same move (its stamps kept), whether or not the member's row comes after it.
+    const mia = makeMember('WayBackMia', { joinedAt: kayJoined });
+    await savePrefs(mia, { words_kept: true, notify_chat: false });
+    const mia2 = crypto.randomBytes(32).toString('hex');
+    const foreignKeys = db.pragma('foreign_keys', { simple: true });
+    db.pragma('foreign_keys = OFF'); // as the import that follows a re-key runs it (engine/sync.ts)
+    db.transaction(() => moveMemberKeyRows(mia.pk, mia2, new Date().toISOString(), { keepStamps: true }))();
+    db.pragma(`foreign_keys = ${foreignKeys}`);
+    assert(JSON.stringify(rowsOf(mia2)) === JSON.stringify({ notify_chat: 'false' }), `a standby that follows a re-key leaves it behind too (${JSON.stringify(rowsOf(mia2))})`);
+    // An empty duplicate retired moves nothing to the account that stays: each account's say-so is its own.
+    const twin = makeMember('WayBackTwin');
+    await savePrefs(twin, { words_kept: true });
+    db.prepare("INSERT OR REPLACE INTO node_roles (member_pubkey, role, granted_by) VALUES (?, 'owner', 'genesis')").run(owner.pk);
+    const retired = retireEmptyDuplicate(owner.pk, twin.pk);
+    assert(retired === null && (await home(owner)).json?.me?.wordsKept === false && rowsOf(twin.pk).words_kept === 'true',
+        `a retired duplicate's say-so stays on the duplicate (${JSON.stringify(retired)})`);
+
+    // ── 9. The re-key's table of preferences ────────────────────────────────────────────────────────────────────────
+    console.log('\n── 9. every preference the server keeps is in the re-key’s table ──');
+    const here = path.dirname(fileURLToPath(import.meta.url));
+    const homeAnswer = fs.readFileSync(path.join(here, 'routes/home-answer.ts'), 'utf-8');
+    const stepKeys = [...new Set([...homeAnswer.matchAll(/toSave\.push\('(step_[a-z]+)'\)/g)].map((m) => m[1]))];
+    const kinds = [
+        ...PUSH_PREFERENCE_KEYS.map((k) => (k === 'eventReminderOffsets' ? EVENT_REMINDER_PREF_KEY : k)), ...HOME_PREFERENCE_KEYS, INTERESTS_STAMP_PREF_KEY,
+        SHOW_AS_CONNECTION_PREF, 'holiday_mode', FIND_BY_NAME_PREF, ASKED_PUSH_STAMP_KEY, NEW_EVENT_PUSH_STAMP_KEY, ...stepKeys,
+    ];
+    const listed = Object.keys(REKEYED_PREFERENCES);
+    assert(stepKeys.length === 6 && kinds.filter((k) => !listed.includes(k)).length === 0 && listed.filter((k) => !kinds.includes(k)).length === 0,
+        `the table has each of the ${kinds.length} preferences the server keeps, and no other (missing: ${kinds.filter((k) => !listed.includes(k)).join(', ') || 'none'}; extra: ${listed.filter((k) => !kinds.includes(k)).join(', ') || 'none'})`);
+    // A new writer of preferences comes through here: its keys go in the table first.
+    const WRITERS = ['engine/asked-push.ts', 'engine/event-new-push.ts', 'engine/event-reminders.ts', 'engine/find-by-name.ts', 'engine/key-move.ts', 'engine/sync.ts', 'routes/home-answer.ts', 'state-engine.ts'];
+    const sources = (fs.readdirSync(here, { recursive: true }) as string[]).filter((f) => f.endsWith('.ts') && !/(^|\/)(test-|bench-)|\.d\.ts$|test-harness\.ts$|\.test\.ts$|node_modules/.test(f));
+    const writers = sources.filter((f) => /(?:INTO|UPDATE)\s+member_preferences\b/.test(fs.readFileSync(path.join(here, f), 'utf-8'))).sort();
+    assert(sources.length > 100 && JSON.stringify(writers) === JSON.stringify(WRITERS), `the files that write preferences are the ones whose keys are listed (${writers.join(', ')})`);
+    const left = listed.filter((k) => REKEYED_PREFERENCES[k].moves !== 'whole').sort();
+    assert(JSON.stringify(left) === JSON.stringify(['home.layout', 'words_kept']) && listed.every((k) => REKEYED_PREFERENCES[k].why.length > 20),
+        `the two that spoke of the old key's words are the two that don't move whole, and each line says why (${left.join(', ')})`);
+    const v1 = { v: 1, order: ['market'], hidden: ['tips'], dismissed: { safety: ago(5) }, updatedAt: ago(9) };
+    const table: [string, string, string | null][] = [
+        ['words_kept', 'true', null],
+        ['home.layout', JSON.stringify(v1), JSON.stringify({ ...v1, dismissed: {} })],
+        ['home.layout', JSON.stringify({ ...v1, dismissed: {} }), JSON.stringify({ ...v1, dismissed: {} })],
+        ['home.layout', '{ "v": 2,  "cards": [] }', '{ "v": 2,  "cards": [] }'],
+        ['home.layout', 'not json', 'not json'],
+        ['home.layout', 'null', 'null'],
+        ['home.layout', '{"dismissed":"safety"}', '{"dismissed":"safety"}'],
+        ...listed.filter((k) => !left.includes(k)).map((k): [string, string, string | null] => [k, 'x', 'x']),
+        ['a_key_nobody_reads', 'x', 'x'],
+        ['constructor', 'x', 'x'],
+    ];
+    const wrong = table.filter(([k, v, want]) => rekeyedPreference(k, v) !== want);
+    assert(wrong.length === 0, `what each becomes under the new key, ${table.length} cases (wrong: ${wrong.map(([k, v]) => `${k} ${v} → ${rekeyedPreference(k, v)}`).join('; ') || 'none'})`);
 }
 
 async function main() {
@@ -295,6 +430,8 @@ async function main() {
     // Nobody else's: Dev's answer says his own, not Kim's.
     const dev2 = await home(dev);
     assert(dev2.json?.me?.wordsKept === false, `another member's say-so is not in Dev's answer (${dev2.json?.me?.wordsKept})`);
+
+    await rekeyKeepsNothingSaidOfOldWords(ana);
 
     console.log(`\n${passed}/${run} checks passed.`);
     if (passed !== run) throw new Error(`${run - passed} check(s) failed`);

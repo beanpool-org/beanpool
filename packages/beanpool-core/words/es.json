@@ -3939,6 +3939,12 @@
     "one": "queda {n} día",
     "other": "quedan {n} días"
   },
+  "Show my 12 words": "Mostrar mis 12 palabras",
+  "I still have my 12 words": "Aún tengo mis 12 palabras",
+  "Add a sign-in": "Añadir un inicio de sesión",
+  "Connect a sign-in": "Conectar un inicio de sesión",
+  "Sign out anyway": "Cerrar sesión de todos modos",
+  "Go back": "Volver",
   "Block {name}": "Bloquear a {name}",
   "Unblock {name}": "Desbloquear a {name}",
   "Approve and hold in trust": "Aprobar y retener en custodia",

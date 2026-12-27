@@ -224,6 +224,11 @@ export async function wordsWrittenDown(publicKey: string): Promise<boolean> {
     return (await readOneWayBack(publicKey))?.done === 'checked';
 }
 
+/** Whether the member's last word on it here was that they are not written down (Ways back's tick taken off). */
+export async function wordsTakenBack(publicKey: string): Promise<boolean> {
+    return (await AsyncStorage.getItem(wordsWrittenDownStoreKey(publicKey)).catch(() => null)) === '0';
+}
+
 export async function noteWordsWrittenDown(publicKey: string, writtenDown: boolean): Promise<void> {
     await AsyncStorage.setItem(wordsWrittenDownStoreKey(publicKey), writtenDown ? '1' : '0').catch(() => {});
 }

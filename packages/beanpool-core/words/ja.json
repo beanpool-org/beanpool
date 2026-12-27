@@ -3763,6 +3763,12 @@
   "{n} day left|{n} days left": {
     "other": "残り{n}日"
   },
+  "Show my 12 words": "自分の12個の単語を表示",
+  "I still have my 12 words": "12個の単語を手元に保管しています",
+  "Add a sign-in": "サインイン方法を追加",
+  "Connect a sign-in": "サインインを連携",
+  "Sign out anyway": "それでもサインアウト",
+  "Go back": "戻る",
   "Block {name}": "{name}をブロック",
   "Unblock {name}": "{name}のブロックを解除",
   "Approve and hold in trust": "承認して預かり保管する",

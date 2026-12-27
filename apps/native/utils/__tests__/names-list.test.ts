@@ -2910,14 +2910,18 @@ describe('§8 23. Sign Out saves the copy first; what it says when the node didn
     });
 
     it('Settings asks, and never blocks: "Sign out anyway" signs out with the copies already tried', () => {
-        const src = fs.readFileSync(path.join(__dirname, '../../app/(tabs)/settings.tsx'), 'utf8');
-        const after = src.slice(src.indexOf('async function signOutAfterNamesCopies'));
-        expect(after).toContain('namesSignOutWords(await namesCopiesBeforeSignOut(identity))');
-        expect(after).toMatch(/if \(!words\) return signOutNow\(\);/);
-        expect(after).toMatch(/text: settingsLineWords\(NAMES_COPY\.signOutAnyway\), style: 'destructive' as const, onPress: \(\) => void signOutNow\(\)/);
-        expect(after).toMatch(/text: settingsLineWords\(NAMES_COPY\.tryAgain\), onPress: \(\) => void signOutAfterNamesCopies\(\)/);
-        expect(after).toMatch(/words\.pdf \? \[\{ text: settingsLineWords\(NAMES_COPY\.savePdf\)/);
+        const read = (rel: string) => fs.readFileSync(path.join(__dirname, '../..', rel), 'utf8');
+        const src = read('app/(tabs)/settings.tsx');
+        const after = src.slice(src.indexOf('async function handleSignOut(anyway: boolean)'));
+        expect(after).toContain('anyway ? null : namesSignOutWords(await namesCopiesBeforeSignOut(identity))');
+        expect(after).toMatch(/if \(unconfirmed\) return unconfirmed;/);
         expect(src).toContain('await signOutOfThisPhone(identity, { namesCopiesSaved: true });');
+        // The words stay in the sign-out sheet, with their three choices (settings-words-render.test.ts presses them).
+        const sheet = read('components/settings/SignOutSheet.tsx');
+        expect(sheet).toMatch(/settingsLineWords\(NAMES_COPY\.signOutAnyway\), look: 'danger' \}[^\n]*onPress=\{\(\) => signOut\(true\)\}/);
+        expect(sheet).toMatch(/settingsLineWords\(NAMES_COPY\.tryAgain\)[^\n]*onPress=\{\(\) => signOut\(false\)\}/);
+        expect(sheet).toMatch(/note\.pdf && <SheetButton button=\{\{[^\n]*settingsLineWords\(NAMES_COPY\.savePdf\)/);
+        expect(src).toContain("onSavePdf={() => router.push('/names-list')}");
     });
 });
 

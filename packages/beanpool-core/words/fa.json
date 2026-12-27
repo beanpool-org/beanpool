@@ -3939,6 +3939,12 @@
     "one": "{n} روز باقی‌مانده",
     "other": "{n} روز باقی‌مانده"
   },
+  "Show my 12 words": "نمایش ۱۲ کلمه من",
+  "I still have my 12 words": "هنوز ۱۲ کلمه خود را دارم",
+  "Add a sign-in": "افزودن یک ورود",
+  "Connect a sign-in": "اتصال یک ورود",
+  "Sign out anyway": "در هر صورت خارج شو",
+  "Go back": "بازگشت",
   "Block {name}": "مسدود کردن {name}",
   "Unblock {name}": "رفع مسدودیت {name}",
   "Approve and hold in trust": "تأیید و نگهداری در امانت",

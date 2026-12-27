@@ -183,7 +183,7 @@ export function listNames(names: readonly string[]): string {
 
 // ── What the app says ───────────────────────────────────────────────────────────────────────────────────────────
 
-/** Settings' Permanently Delete Account card, before the other communities are asked. */
+/** Settings' Delete my account, before the other communities are asked. */
 export const DELETE_CARD_LINE =
     'Permanently deletes your account at this community. Cancels your posts there, clears its push alerts, and settles ' +
     'your balance with its Commons Pool. If this phone has other communities you are a member of, it keeps your key ' +
@@ -193,7 +193,7 @@ export const DELETE_CARD_LINE =
 export const DELETE_CHECKING_LINE = 'Checking your other communities on this phone…';
 
 /** The way to take the key off the phone without deleting anything, which stays where it was. */
-export const SIGN_OUT_INSTEAD_LINE = 'To take BeanPool off this phone altogether, use Sign Out (Device Only).';
+export const SIGN_OUT_INSTEAD_LINE = 'To take BeanPool off this phone altogether, use Sign out of this phone.';
 
 /** The asking failed (Settings, and the not-recognised screen): nothing has been deleted. */
 export function deletePlanFailedLine(reason: string): string {
@@ -240,7 +240,7 @@ export const NO_OTHER_COMMUNITY_LINE =
 
 /** Under {@link stillKeptLine}: the way to take the key off the phone anyway, which stays in Settings. */
 export const SIGN_OUT_FROM_SETTINGS_LINE =
-    'To take BeanPool off this phone altogether, switch, then use Settings → Account Deletion & Sign Out → Sign Out (Device Only).';
+    'To take BeanPool off this phone altogether, switch, then use Settings → Sign out of this phone.';
 
 /**
  * In a build with BeanPool's key vault, under {@link lastCommunityLine}: the key's copies there go first, every one of them
@@ -323,8 +323,8 @@ export function deletedButLine(hereName: string, reason: string, keyStays: boole
     return keyStays
         ? `Your account at ${hereName} was deleted, but this phone couldn't finish moving on (${reason}). ` +
           `${keyAnd(hasWords)} ${hasWords ? 'are' : 'is'} still on it.`
-        : `Your account at ${hereName} was deleted, but this phone couldn't be cleared (${reason}). Use Sign Out ` +
-          '(Device Only) to finish.';
+        : `Your account at ${hereName} was deleted, but this phone couldn't be cleared (${reason}). Use Sign ` +
+          'out of this phone to finish.';
 }
 
 /** The node did not delete the account: nothing on the phone changed. */

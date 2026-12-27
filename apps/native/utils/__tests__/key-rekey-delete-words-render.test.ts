@@ -73,7 +73,19 @@ vi.mock('../community-switch', () => ({ communitySwitched: () => {} }));
 vi.mock('../../services/pillar-sync', () => ({ requestSync: async () => {} }));
 
 // ── A re-key: what the node answers, by the test ─────────────────────────────────────────────────────────────────
-const rekey = vi.hoisted(() => ({ begin: null as null | (() => Promise<unknown>), answer: null as any }));
+const rekey = vi.hoisted(() => ({ begin: null as null | (() => Promise<unknown>), answer: null as any, words: null as string[] | null, madeHere: true }));
+const NEW_KEY = vi.hoisted(() => ({ publicKey: 'c'.repeat(64), privateKey: 'd'.repeat(64), callsign: 'Sally' }));
+/** The signed posts the screens make, by the test: whom each is for, and what the node answers. */
+const posts = vi.hoisted(() => ({ sent: [] as { url: string; path: string; body: any; by: string }[], ok: true }));
+vi.mock('../node-post', async (importOriginal) => ({
+    ...(await importOriginal<typeof import('../node-post')>()),
+    signedPost: async (url: string, path: string, body: any, identity: { publicKey: string }) => {
+        posts.sent.push({ url, path, body, by: identity.publicKey });
+        return new Response('{}', { status: posts.ok ? 200 : 503 });
+    },
+}));
+vi.mock('../community-move-lock', async (importOriginal) => ({ ...(await importOriginal<typeof import('../community-move-lock')>()), moveCommunityAddress: async () => {} }));
+vi.mock('../key-succession', () => ({ attestJustCompletedRekey: async () => {} }));
 vi.mock('../rekey-redeem', async (importOriginal) => {
     const real = await importOriginal<typeof import('../rekey-redeem')>();
     return {
@@ -83,6 +95,7 @@ vi.mock('../rekey-redeem', async (importOriginal) => {
         askRekey: async () => rekey.answer,
         pollRekey: async () => ({ state: 'waiting', match: '42', expiresAt: new Date(Date.now() + 3 * 3600_000).toISOString() }),
         abandonRekey: async () => {},
+        finishRekey: async () => ({ identity: NEW_KEY, newWords: rekey.madeHere }),
     };
 });
 
@@ -95,7 +108,7 @@ vi.mock('../LocalAuth', () => ({ authenticateUser: async () => true }));
 vi.mock('../account-leaves-phone', () => ({ deleteAccountFromThisPhone: async () => {}, signOutOfThisPhone: async () => {} }));
 vi.mock('../identity', () => ({
     hasMnemonic: () => true, loadIdentity: async () => null, draftIdentity: async () => null, importIdentity: async () => {},
-    getMnemonic: async () => null, StoredKeyUnreadableError: class extends Error {},
+    getMnemonic: async () => rekey.words, StoredKeyUnreadableError: class extends Error {},
 }));
 vi.mock('../delete-here', async (importOriginal) => ({
     ...(await importOriginal<typeof import('../delete-here')>()),
@@ -120,6 +133,7 @@ import RekeyCodeScreen from '../../app/rekey-code';
 import NodeMismatchScreen from '../../app/node-mismatch';
 import { REKEY_TEXT, RekeyHeldError } from '../rekey-redeem';
 import { NO_OTHER_COMMUNITY_LINE } from '../delete-here';
+import { oneWayBackStoreKey, wordsKeptOwedStoreKey } from '../storage-keys';
 import { bypassing, unfit } from './key-words-harness';
 
 const TWELVE = ['abandon', 'ability', 'able', 'about', 'above', 'absent', 'absorb', 'abstract', 'absurd', 'abuse', 'access', 'accident'];
@@ -135,7 +149,8 @@ beforeEach(() => {
     alerts.said.length = 0;
     nav.params = {};
     store.map.clear();
-    rekey.begin = null;
+    Object.assign(rekey, { begin: null, words: null, madeHere: true });
+    Object.assign(posts, { sent: [], ok: true });
     wipe.keeping = [];
     wipe.words = null;
     globalThis.fetch = (async (input: unknown) => { throw new TypeError(`Network request failed: ${String(input)}`); }) as typeof fetch;
@@ -205,6 +220,59 @@ describe('a re-key code in the pseudo-locale', () => {
         expect(alerts.said[0]).toBe(pseudoLocalise('Re-key code'));
         expect(alerts.said[1]).toContain(`${pseudoLocalise('Forget the re-key at {host}?').replace('{host}', 'mullum.example')}\n\n`);
         expect(clean()).toEqual([]);
+    });
+});
+
+// Deciding review of #3499, finding 1: the new key has new words, so nothing said of the old ones speaks for them, and the
+// tick beside them was read by nobody. Ticked, it is "I still have my 12 words" for the new key (utils/words-kept.ts).
+describe('the new key\'s 12 words: "I\'ve written my 12 words down"', () => {
+    const NODE = 'https://riverside.example';
+    const theWords = async () => {
+        rekey.answer = { state: 'bound', callsign: 'Sally', communityName: 'Riverside', linkSignInAgain: false };
+        rekey.begin = async () => ({ community: NODE, code: 'RK-AB12-CD34', publicKey: NEW_KEY.publicKey, madeHere: true, startedAt: Date.now() });
+        rekey.words = TWELVE;
+        await renderIn('xx', RekeyCodeScreen);
+        await type(host.querySelectorAll('input')[0], 'riverside.example');
+        await type(host.querySelectorAll('input')[1], 'RK-AB12-CD34');
+        await click(buttonWith('Continue'), 'Continue');
+        expect(host.textContent).toContain(pseudoLocalise('These are the 12 words of your NEW key. Your old words no longer work. Write them down and keep them safe: they bring your account back if you lose this phone.'));
+        for (const w of TWELVE) expect(host.textContent).toContain(w);
+        expect(clean()).toEqual([]);
+        expect(posts.sent).toEqual([]);
+    };
+    const tick = () => click(buttonWith('I’ve written my 12 words down'), 'the tick');
+    const done = () => expect(host.textContent).toContain(pseudoLocalise('This phone now holds your account: your Beans, your name and your history.'));
+
+    it('ticked, then Continue: kept once on the account, by the new key, at its community, and on this phone', async () => {
+        await theWords();
+        await tick();
+        // The tick only ticks: a member who takes it off again has said nothing.
+        expect(posts.sent).toEqual([]);
+        await click(buttonWith('Continue'), 'Continue');
+        done();
+        expect(posts.sent).toEqual([{ url: NODE, path: '/api/members/preferences', body: { publicKey: NEW_KEY.publicKey, preferences: { words_kept: true } }, by: NEW_KEY.publicKey }]);
+        expect(JSON.parse(store.map.get(oneWayBackStoreKey(NEW_KEY.publicKey))!)).toMatchObject({ done: 'checked' });
+        expect(store.map.has(wordsKeptOwedStoreKey(NEW_KEY.publicKey))).toBe(false);
+    });
+
+    it('ticked, and the community doesn\'t take it now: on all the same, and it is owed for Home to send', async () => {
+        posts.ok = false;
+        await theWords();
+        await tick();
+        await click(buttonWith('Continue'), 'Continue');
+        done();
+        expect(posts.sent).toHaveLength(1);
+        expect(store.map.get(wordsKeptOwedStoreKey(NEW_KEY.publicKey))).toBeTruthy();
+    });
+
+    it.each([['never ticked', 0], ['ticked and taken off again', 2]])('%s: Continue goes on, and nothing is said or kept', async (_, taps) => {
+        await theWords();
+        for (let i = 0; i < taps; i++) await tick();
+        await click(buttonWith('Continue'), 'Continue');
+        done();
+        expect(posts.sent).toEqual([]);
+        expect(store.map.has(oneWayBackStoreKey(NEW_KEY.publicKey))).toBe(false);
+        expect(store.map.has(wordsKeptOwedStoreKey(NEW_KEY.publicKey))).toBe(false);
     });
 });
 

@@ -5,6 +5,7 @@
  * answers, Close Poll and the voters are on that page and never reachable from the row. And the poll's card is on the style
  * box (the table's Poll row): corners 14, padding 12, the box's chips, the status quiet.
  */
+import { formatDate } from '@beanpool/core';
 import { render, screen, fireEvent, within, cleanup } from '@testing-library/react';
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { PollCard } from './PollCard';
@@ -28,6 +29,8 @@ const poll: any = {
     ],
     pollClosesAt: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 11, 12).toISOString(), totalVotes: 5, userVotedOptionId: null, pollOpenVote: false,
 };
+/** The day the poll closes, as its status says it on the row and the card. */
+const CLOSES = `Closes ${formatDate(new Date(poll.pollClosesAt), 'day-month')}`;
 const withOther = [...poll.pollOptions, { id: 'o', text: 'Other', other: true, votes: 1, percentage: 10 }];
 const me: any = { publicKey: 'me-pk', privateKey: 'k', callsign: 'Me' };
 const pinnedAt = { pinnedAt: new Date().toISOString(), pinnedUntil: new Date(Date.now() + 3 * DAY).toISOString() };
@@ -78,7 +81,7 @@ describe('the poll\'s compact row (C1)', () => {
     it('line two: 📌 PINNED in the accent ink, then the quiet status', () => {
         renderRow({ ...poll, ...pinnedAt });
         const line = screen.getByTestId('poll-compact-line');
-        expect(line.textContent).toBe('📌 PINNED · Closes in 11d');
+        expect(line.textContent).toBe(`📌 PINNED · ${CLOSES}`);
         expect(has(line, CARD_INK.secondary)).toBe(true);
         expect(within(line).getByTestId('poll-pinned-chip').className).toBe(COMPACT_WORD.pinned);
         cleanup();
@@ -90,7 +93,7 @@ describe('the poll\'s compact row (C1)', () => {
         renderRow({ ...poll, userVotedOptionId: 'a' });
         expect(screen.getByTestId('poll-mark').textContent).toBe('Better matches between offers and needs ✓');
         expect(screen.getByTestId('poll-compact-row').getAttribute('aria-label'))
-            .toBe(`Open poll: ${poll.title}, Closes in 11d, Better matches between offers and needs ✓`);
+            .toBe(`Open poll: ${poll.title}, ${CLOSES}, Better matches between offers and needs ✓`);
         cleanup();
         renderRow({ ...poll, pollOptions: withOther, pollOpenVote: true, userVotedOptionId: 'o' });
         expect(screen.getByTestId('poll-mark').textContent).toBe('Other ✓');
@@ -103,7 +106,7 @@ describe('the poll\'s compact row (C1)', () => {
         // Sealed: the node cannot say which answer was theirs, so the row names none (the page says they answered).
         renderRow({ ...poll, pollOptions: withOther, pollOpenVote: false, pollAnswered: true, userVotedOptionId: 'a' });
         expect(screen.queryByTestId('poll-mark')).toBeNull();
-        expect(screen.getByTestId('poll-compact-row').getAttribute('aria-label')).toBe(`Open poll: ${poll.title}, Closes in 11d`);
+        expect(screen.getByTestId('poll-compact-row').getAttribute('aria-label')).toBe(`Open poll: ${poll.title}, ${CLOSES}`);
     });
 
     it('no vote control is reachable from the row: no answer, no Other, no Close Poll, no voters; one button, which opens the poll', () => {
@@ -142,7 +145,7 @@ describe('the poll card on the style box (C1, the table\'s Poll row)', () => {
         expect(screen.getByTestId('poll-badge').className).toBe(chip('poll'));
         const status = screen.getByTestId('poll-status');
         expect(status.className).toBe(chip('quiet'));
-        expect(status.textContent).toBe('Closes in 11d');
+        expect(status.textContent).toBe(CLOSES);
         const chips = status.parentElement!;
         expect(Array.from(chips.children).map(c => c.getAttribute('data-testid'))).toEqual(['poll-pinned-chip', 'poll-badge', 'poll-status']);
     });

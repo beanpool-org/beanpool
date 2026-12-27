@@ -2139,6 +2139,7 @@
   "See results ›": "دیدن نتایج ›",
   "You answered ✓": "پاسخ دادید ✓",
   "Tap to vote ›": "رأی دهید ›",
+  "Vote ›": "رأی دهید ›",
   "{n} answer|{n} answers": {
     "one": "{n} پاسخ",
     "other": "{n} پاسخ"
@@ -2198,6 +2199,7 @@
   "−{amount} budget stopped": "−{amount} بودجه متوقف شد",
   "Tap an answer to vote": "برای رأی دادن روی یک پاسخ بزنید",
   "Open poll ›": "باز کردن نظرسنجی ›",
+  "Vote: {answer}": "رأی دهید: {answer}",
   "Vote: {answer}, {rate}%": "رأی دهید: {answer}، {rate}%",
   "Open poll: {title}": "باز کردن نظرسنجی: {title}",
   "Someone in your community asked for something you're into.": "کسی در جامعه شما چیزی خواسته که به آن علاقه دارید.",
@@ -3879,8 +3881,7 @@
   "Loading…": "در حال بارگیری…",
   "Closed\u0004poll": "بسته شده",
   "Active\u0004poll": "فعال",
-  "Closes in {n}h": "در {n} ساعت بسته می‌شود",
-  "Closes in {n}d": "در {n} روز بسته می‌شود",
+  "Closes {date}": "{date} بسته می‌شود",
   "Closing now": "در حال پایان",
   "{n}m left|{n}m left": {
     "one": "{n} دقیقه باقی‌مانده",

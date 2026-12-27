@@ -11,7 +11,7 @@
  * the number of days once it says days. A clock change between today and that day doesn't move it: a day is a date here,
  * never 24 hours.
  */
-import { t, tn } from './words.js';
+import { formatDate, t, tn } from './words.js';
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -32,18 +32,16 @@ export function closingDaysAway(closesAt: string | number | Date, now: number = 
 }
 
 /**
- * A poll's quiet status on its card, its grid tile and its page, on both apps: Closed, Active (no end), "Closes in 5h" under a
- * day, then "Closes in 49d" in calendar days (closingDaysAway), as Home says them. At least 1 past a day: a day with a clock
- * change can hold 24 hours. `isClosed` is the card's own reading (a completed poll, or one past its close).
+ * A poll's quiet status on its card, its grid tile, its page and Home's poll line, on both apps, in one date style: "Closes
+ * 12 Feb", the day on the member's calendar (Marty, 27 Dec 2026, DESIGN-market-small-screens-2612 §3.3). Closed once it has
+ * closed, Active with no end. `isClosed` is the card's own reading (a completed poll, or one past its close).
  */
 export function pollClosesWords(closesAt: string | null | undefined, isClosed: boolean, now: number = Date.now()): string {
     if (isClosed) return t('Closed', undefined, 'poll');
-    if (!closesAt) return t('Active', undefined, 'poll');
-    const diffMs = new Date(closesAt).getTime() - now;
-    if (diffMs <= 0) return t('Closed', undefined, 'poll');
-    const diffHours = Math.floor(diffMs / (1000 * 60 * 60));
-    if (diffHours < 24) return t('Closes in {n}h', { n: diffHours });
-    return t('Closes in {n}d', { n: Math.max(1, closingDaysAway(closesAt, now)) });
+    const at = closesAt ? new Date(closesAt) : null;
+    if (!at || !Number.isFinite(at.getTime())) return t('Active', undefined, 'poll');
+    if (at.getTime() <= now) return t('Closed', undefined, 'poll');
+    return t('Closes {date}', { date: formatDate(at, 'day-month') });
 }
 
 /**

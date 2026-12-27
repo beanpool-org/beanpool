@@ -2070,6 +2070,7 @@
   "See results ›": "結果を見る ›",
   "You answered ✓": "回答済み ✓",
   "Tap to vote ›": "投票する ›",
+  "Vote ›": "投票する ›",
   "{n} answer|{n} answers": {
     "other": "{n}件の回答"
   },
@@ -2127,6 +2128,7 @@
   "−{amount} vouched for @{name}": "−{amount} @{name}を保証",
   "Tap an answer to vote": "回答をタップして投票",
   "Open poll ›": "投票を開く ›",
+  "Vote: {answer}": "投票する: {answer}",
   "Vote: {answer}, {rate}%": "投票する: {answer}、{rate}%",
   "Open poll: {title}": "投票を開く: {title}",
   "Someone in your community asked for something you're into.": "コミュニティの誰かが、あなたの興味のあるものを求めています。",
@@ -3708,8 +3710,7 @@
   "Loading…": "読み込み中…",
   "Closed\u0004poll": "終了",
   "Active\u0004poll": "受付中",
-  "Closes in {n}h": "あと{n}時間で終了",
-  "Closes in {n}d": "あと{n}日で終了",
+  "Closes {date}": "{date}に締め切り",
   "Closing now": "まもなく終了",
   "{n}m left|{n}m left": {
     "other": "残り{n}分"

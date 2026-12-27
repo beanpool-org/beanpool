@@ -82,11 +82,17 @@ describe('PollCard: where the votes came from', () => {
         // Its own close button, or its time: either way the card is open now. Even a count that came with it (an older node,
         // an old cached copy) says nothing, so re-reading after each vote can't say each vote's kind.
         for (const extra of [OPEN, { status: 'active', pollClosesAt: undefined }]) {
-            const view = render(<PollCard post={poll(extra)} identity={identity} informal />);
+            // Before the member's vote there is no count of any kind.
+            const unvoted = render(<PollCard post={poll(extra)} identity={identity} informal />);
+            expect(screen.queryByText('(7)')).toBeNull();
+            expect(screen.queryByRole('progressbar')).toBeNull();
+            expect(screen.queryAllByTestId('poll-option-origins')).toHaveLength(0);
+            unvoted.unmount();
+            const view = render(<PollCard post={poll({ ...extra, userVotedOptionId: 'opt_yes' })} identity={identity} informal />);
             expect(screen.queryByTestId('poll-vote-origins')).toBeNull();
             expect(screen.queryAllByTestId('poll-option-origins')).toHaveLength(0);
             expect(document.body.textContent).not.toMatch(/12-word|new account|came from/);
-            // Every vote still shows.
+            // Every vote still shows, once the member has voted.
             expect(screen.getByText('(7)')).toBeInTheDocument();
             view.unmount();
         }
@@ -127,10 +133,15 @@ describe('PollCard: where the votes came from', () => {
         expect(screen.queryAllByTestId('poll-option-origins')).toHaveLength(0);
     });
 
-    it('fits a 320px screen at 1.3x text: the lines wrap, in the list and in the grid', () => {
+    it('fits a 320px screen at 1.3x text: the lines wrap, on the poll\'s page and in the grid; the short list card carries none', () => {
         Object.defineProperty(window, 'innerWidth', { value: 320, configurable: true, writable: true });
         document.documentElement.style.fontSize = '130%';
-        for (const viewMode of ['list', 'grid'] as const) {
+        // The Market's list card at this width is the short one (question, date, "See results ›"): the lines are on the page it opens.
+        const short = render(<PollCard post={poll()} identity={identity} informal viewMode="list" />);
+        expect(screen.getByTestId('poll-short-action').textContent).toBe('See results ›');
+        expect(screen.queryByTestId('poll-vote-origins')).toBeNull();
+        short.unmount();
+        for (const viewMode of [undefined, 'grid'] as const) {
             const view = render(<div style={{ width: 320 }}><PollCard post={poll()} identity={identity} informal viewMode={viewMode} /></div>);
             const lines = [screen.getByTestId('poll-vote-origins'), ...screen.getAllByTestId('poll-option-origins')];
             expect(lines.length).toBeGreaterThan(1);

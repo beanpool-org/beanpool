@@ -6,6 +6,9 @@
  * - Options list with live progress bars, vote counts, and percentages.
  * - Tap-to-vote: one member, one vote; re-voting overwrites choice.
  * - Turnout tally & close date or "Closed" badge.
+ * - No running result before the member's own vote: the bars, counts and voter list show once they have answered or the poll
+ *   has closed (core pollResultShown; Marty, 27 Dec 2026).
+ * - On a small screen the Market's list card is short (the question, "Closes 12 Feb", "Vote ›") and opens the poll's page.
  * - Anonymous by default (Marty, 2026-09-28): everyone sees the counts. On a poll its creator made an open vote
  *   (`pollOpenVote`, `poll_open_vote` in the phone's cache), members also get a collapsible list of who voted for what.
  *   The card says which.
@@ -27,7 +30,9 @@ import {
     Pressable,
     ActivityIndicator,
     TextInput,
+    useWindowDimensions,
 } from 'react-native';
+import { isSmallScreen } from '../utils/small-screen';
 import { Alert } from '../utils/keyboard-alert';
 import { MemberAvatar } from './MemberAvatar';
 import { useTheme, useStyles, type ThemeContextType } from '../app/ThemeContext';
@@ -36,7 +41,7 @@ import { isPostPinned, pinnedDetailLine, showPinMenu, pinFailureText } from '../
 import { usePinRole } from '../utils/use-pin-role';
 import { PinSheet } from './PinSheet';
 import { INFORMAL_POLL_NOTE } from '../utils/node-profile';
-import { pollClosesWords, pollVoteOriginsLine, pollOptionOriginsLine, pollOriginsShown, pollIsSealed, pollOtherLines, pollOtherOption, POLL_OTHER_WORDS_MAX, LOCAL_COMMUNITY_LINES, t, tn } from '@beanpool/core';
+import { pollClosesWords, pollResultShown, pollShortCardWords, pollVoteOriginsLine, pollOptionOriginsLine, pollOriginsShown, pollIsSealed, pollOtherLines, pollOtherOption, POLL_OTHER_WORDS_MAX, LOCAL_COMMUNITY_LINES, t, tn } from '@beanpool/core';
 import { PollOtherAnswers } from './PollOtherAnswers';
 import { LocalCommunityMark } from './showcase/LocalCommunityMark';
 import { signedRequestWords } from './signed-request-lines';
@@ -217,6 +222,9 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
     const styles = useStyles(makeStyles);
     // The style box (components/market-card-shell.ts): the card's shell, its chips and the compact row.
     const shell = useCardShell();
+    const { width: winW, fontScale } = useWindowDimensions();
+    // The Market's list on a small screen (DESIGN-market-small-screens-2612 §3.3).
+    const shortCard = viewMode === 'list' && isSmallScreen(winW, fontScale);
 
     const [livePost, setLivePost] = useState(post);
     const [isClosing, setIsClosing] = useState(false);
@@ -241,6 +249,8 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
     const { isClosed, authorName, avatarUrl, options, totalVotes, userVotedOptionId, votesList, openVote, sealed, answered } = pollFacts(livePost);
     // Where its votes came from: only once an anonymous poll has closed. While it is open the card says nothing about it,
     // not even that it will (the node sends nothing then either: @beanpool/engine pollOriginsMayShow).
+    const hasAnswered = answered || Boolean(userVotedOptionId);
+    const resultShown = pollResultShown({ closed: isClosed, answered: hasAnswered });
     const showOrigins = pollOriginsShown(isClosed, openVote);
     const originsLine = showOrigins ? pollVoteOriginsLine(totalVotes, livePost.pollNewOrWordsVotes ?? livePost.poll_new_or_words_votes) : null;
 
@@ -249,7 +259,8 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
 
     const offersOther = pollOtherOption(options) !== null;
     // Only a card with words to offer asks; a member's card asks nothing. The node decides who reads.
-    const asksRole = offersOther && !isAuthor && Boolean(currentPubkey);
+    // The compact row and the short card show no answers' words, so they ask nothing.
+    const asksRole = offersOther && !isAuthor && Boolean(currentPubkey) && viewMode !== 'compact' && !shortCard;
     React.useEffect(() => {
         if (!asksRole) return;
         let cancelled = false;
@@ -387,6 +398,47 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
         );
     }
 
+    if (shortCard) {
+        // The whole card is one press that opens the poll's page, where its answers are (a small card opens its item, Marty
+        // 4 Nov): no answer, no Close Poll and no ··· here.
+        const status = formatTimeRemaining();
+        const action = pollShortCardWords({ closed: isClosed, answered: hasAnswered });
+        // The 🏘️ line is a button of its own, so it is drawn under the card's button, never in it (VoiceOver reads the card
+        // as one and could not reach it there), as the web app draws it.
+        const marked = informal && decisionsPreview;
+        return (
+            <View testID="poll-card" style={marked && styles.shortMarked}>
+                <Pressable
+                    style={[shell.card, styles.card, marked && styles.shortOverLine]}
+                    onPress={onOpen}
+                    accessibilityRole="button"
+                    accessibilityLabel={[t('Poll: {title}', { title: livePost.title }), status, action].filter(Boolean).join(', ')}
+                    testID="poll-short-card"
+                >
+                    <View style={shell.chipRow}>
+                        {pinned && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
+                        <CardChip shell={shell} role="poll" label={t('🗳️ POLL')} testID="poll-badge" />
+                    </View>
+                    <Text testID="poll-short-question" style={[shell.loud, styles.shortQuestion]} numberOfLines={2}>{livePost.title}</Text>
+                    {informal && (
+                        <Text style={styles.informalNote} testID="poll-informal-note">
+                            {t('💬 {note}', { note: t(LINES.informal) })}
+                        </Text>
+                    )}
+                    <View style={styles.shortFoot}>
+                        <Text testID="poll-status" style={shell.distance}>{status}</Text>
+                        <Text testID="poll-short-action" style={[shell.mark, styles.shortAction]}>{action}</Text>
+                    </View>
+                </Pressable>
+                {marked && (
+                    <View style={styles.shortLine}>
+                        <LocalCommunityMark variant="line" feature="decisions" text={t(LOCAL_COMMUNITY_LINES.poll)} />
+                    </View>
+                )}
+            </View>
+        );
+    }
+
     // The author: on the page a press opens their profile; on the Market's card it is words only.
     const author = (
         <>
@@ -483,7 +535,7 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                     const optionText = opt.other ? pollOtherLines.other() : opt.text;
                     // One sentence for a screen reader, in the member's language: the option, its share, its votes, then
                     // where they came from and whether it is the member's own, each said after the last.
-                    let optionLabel = tn(count, '{option}, {pct} percent, {n} vote', '{option}, {pct} percent, {n} votes', { option: optionText, pct });
+                    let optionLabel = resultShown ? tn(count, '{option}, {pct} percent, {n} vote', '{option}, {pct} percent, {n} votes', { option: optionText, pct }) : optionText;
                     if (optionOrigins) optionLabel = t('{label}, {origins}', { label: optionLabel, origins: optionOrigins });
                     if (isVoted) optionLabel = t('{label}, your vote', { label: optionLabel });
 
@@ -501,13 +553,14 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                             accessibilityLabel={optionLabel}
                         >
                             {/* Background percentage fill bar */}
-                            <View
+                            {resultShown && <View
+                                testID="poll-option-bar"
                                 style={[
                                     styles.progressBarFill,
                                     { width: `${pct}%` },
                                     isVoted ? styles.progressBarFillVoted : styles.progressBarFillNormal,
                                 ]}
-                            />
+                            />}
 
                             <View style={styles.optionContent}>
                                 <View style={styles.optionLeft}>
@@ -523,7 +576,8 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                                         {optionText}
                                     </Text>
                                 </View>
-                                <View style={styles.optionRight}>
+                                {resultShown && (
+                                <View style={styles.optionRight} testID="poll-option-result">
                                     <Text style={[styles.optionPct, isVoted && styles.optionPctVoted]}>
                                         {pct}%
                                     </Text>
@@ -531,6 +585,7 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                                         {tn(count, '({n} vote)', '({n} votes)')}
                                     </Text>
                                 </View>
+                                )}
                             </View>
                             {optionOrigins && (
                                 <Text style={styles.optionOrigins} testID="poll-option-origins">
@@ -609,7 +664,7 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                 <Text style={styles.turnoutText}>
                     {tn(totalVotes, '📊 {n} total vote cast', '📊 {n} total votes cast')}
                 </Text>
-                {openVote && votesList.length > 0 && (
+                {resultShown && openVote && votesList.length > 0 && (
                     <Pressable
                         onPress={() => setShowVoters(prev => !prev)}
                         style={styles.votersToggleBtn}
@@ -625,7 +680,7 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
             </View>
 
             {/* An open vote's collapsible voter list */}
-            {openVote && showVoters && votesList.length > 0 && (
+            {resultShown && openVote && showVoters && votesList.length > 0 && (
                 <View style={styles.votersSection}>
                     <Text style={styles.votersNotice}>
                         {t('This is an open vote: its creator chose to let members see who chose what.')}
@@ -755,6 +810,14 @@ const makeStyles = ({ colors }: ThemeContextType) =>
             color: colors.text.secondary,
         },
         title: { marginBottom: 6 },
+        shortQuestion: { marginTop: 6 },
+        // Wraps: in a longer language the door's words go under the date, at the end.
+        shortFoot: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: 12, rowGap: 4, marginTop: 6 },
+        shortAction: { marginLeft: 'auto', color: colors.pollCard.ink },
+        // With the 🏘️ line under the card, the gap to the next card goes under the line, so it reads as this card's.
+        shortMarked: { marginBottom: MARKET_CARD_SHELL.gap.list },
+        shortOverLine: { marginBottom: 0 },
+        shortLine: { paddingHorizontal: MARKET_CARD_SHELL.textPadding },
         description: {
             fontSize: 13,
             color: colors.text.secondary,

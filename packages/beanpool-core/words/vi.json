@@ -2070,6 +2070,7 @@
   "See results ›": "Xem kết quả ›",
   "You answered ✓": "Bạn đã trả lời ✓",
   "Tap to vote ›": "Biểu quyết ›",
+  "Vote ›": "Biểu quyết ›",
   "{n} answer|{n} answers": {
     "other": "{n} câu trả lời"
   },
@@ -2127,6 +2128,7 @@
   "−{amount} vouched for @{name}": "−{amount} đã bảo lãnh cho @{name}",
   "Tap an answer to vote": "Chạm vào một câu trả lời để biểu quyết",
   "Open poll ›": "Mở bình chọn ›",
+  "Vote: {answer}": "Biểu quyết: {answer}",
   "Vote: {answer}, {rate}%": "Biểu quyết: {answer}, {rate}%",
   "Open poll: {title}": "Mở bình chọn: {title}",
   "Someone in your community asked for something you're into.": "Có người trong cộng đồng của bạn đang nhờ một thứ bạn quan tâm.",
@@ -3708,8 +3710,7 @@
   "Loading…": "Đang tải…",
   "Closed\u0004poll": "Đã đóng",
   "Active\u0004poll": "Đang mở",
-  "Closes in {n}h": "Đóng sau {n} giờ",
-  "Closes in {n}d": "Đóng sau {n} ngày",
+  "Closes {date}": "Đóng {date}",
   "Closing now": "Sắp đóng",
   "{n}m left|{n}m left": {
     "other": "còn {n} phút"

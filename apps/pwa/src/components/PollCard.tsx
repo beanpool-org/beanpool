@@ -6,6 +6,9 @@
  * - Options list with live progress bars, vote counts, and percentages.
  * - Tap-to-vote: one member, one vote; re-voting overwrites choice.
  * - Total turnout count & close date.
+ * - No running result before the member's own vote: the bars, counts and voter list show once they have answered or the poll
+ *   has closed (core pollResultShown; Marty, 27 Dec 2026). A visitor, who has no vote, reads the counts.
+ * - On a small screen the Market's list card is short (the question, "Closes 12 Feb", "Vote ›") and opens the poll's page.
  * - Anonymous by default (Marty, 2026-09-28): everyone sees the counts. On a poll its creator made an open vote
  *   (`pollOpenVote`), members also get a collapsible list of who voted for what. The card says which.
  * - Author "Close Poll" action for early closure.
@@ -27,7 +30,8 @@ import { resolveAvatarUrl } from '../lib/avatar';
 import { MemberAvatar } from './MemberAvatar';
 import { marked, useFeatureMode } from '../lib/features';
 import { LocalCommunityLine, type LocalCommunityWays } from './LocalCommunityMark';
-import { LOCAL_COMMUNITY_LINES, pinLive, pollClosesWords, t, tn } from '@beanpool/core';
+import { LOCAL_COMMUNITY_LINES, pinLive, pollClosesWords, pollResultShown, pollShortCardWords, t, tn } from '@beanpool/core';
+import { useSmallScreen } from '../lib/useSmallScreen';
 import { pollVoteOriginsLine, pollOptionOriginsLine, pollOriginsShown, pollIsSealed, pollOtherLines, pollOtherOption, POLL_OTHER_WORDS_MAX } from '@beanpool/core';
 import { PollOtherAnswers } from './PollOtherAnswers';
 import {
@@ -162,6 +166,7 @@ export function usePollVote(
 
 export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMode, onOpen, visitor = false, informal = false, localWays }: PollCardProps) {
     const decisionsMarked = marked(useFeatureMode('decisions'));
+    const small = useSmallScreen();
     const [livePost, setLivePost] = useState<MarketplacePost>(post);
     const [isClosing, setIsClosing] = useState(false);
     const [showVoters, setShowVoters] = useState(false);
@@ -192,14 +197,18 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
     const originsLine = showOrigins ? pollVoteOriginsLine(totalVotes, livePost.pollNewOrWordsVotes) : null;
     const userVotedOptionId = livePost.userVotedOptionId;
     const votesList: PollVoteRecord[] = livePost.pollVotes || [];
+    const hasAnswered = answered || Boolean(userVotedOptionId);
+    const resultShown = visitor || pollResultShown({ closed: isClosed, answered: hasAnswered });
+    // The Market's list on a small screen (DESIGN-market-small-screens-2612 §3.3).
+    const shortCard = small && viewMode === 'list' && !visitor;
 
     // ⚡ Bolt: O(1) Map lookup for poll option metadata in open ballot voter list instead of O(O) .find() scans
     const optionsById = useMemo(() => new Map(options.map(o => [o.id, o])), [options]);
 
     const offersOther = pollOtherOption(options) !== null;
     // Only a card with words to offer asks; a member's card asks nothing. The node decides who reads.
-    // The compact row shows no answers' words, so a row asks nothing either.
-    const asksRole = offersOther && !visitor && !isAuthor && Boolean(identity) && viewMode !== 'compact';
+    // The compact row and the short card show no answers' words, so they ask nothing either.
+    const asksRole = offersOther && !visitor && !isAuthor && Boolean(identity) && viewMode !== 'compact' && !shortCard;
     useEffect(() => {
         if (!asksRole) return;
         let cancelled = false;
@@ -280,6 +289,48 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                         <span data-testid="poll-badge" className={chip('poll')}><span aria-hidden="true">🗳️ </span>{t('POLL')}</span>
                     </span>
                 </button>
+            </div>
+        );
+    }
+
+    if (shortCard) {
+        // The whole card is one button that opens the poll's page, where its answers are (a small card opens its item,
+        // Marty 4 Nov): no answer, no Close Poll and no voter list here.
+        const status = formatTimeRemaining();
+        const action = pollShortCardWords({ closed: isClosed, answered: hasAnswered });
+        return (
+            <div data-testid="poll-card" className="w-full min-w-0">
+                <button
+                    type="button"
+                    data-testid="poll-short-card"
+                    data-whole-card
+                    onClick={onOpen}
+                    disabled={!onOpen}
+                    aria-label={[t('Open poll: {title}', { title: livePost.title }), status, action].filter(Boolean).join(', ')}
+                    className={`${POLL_CARD} gap-1 text-start cursor-pointer disabled:cursor-default focus:outline-none focus-visible:ring-2 focus-visible:ring-nature-500`}
+                >
+                    <span className="flex items-center gap-1 flex-wrap min-w-0">
+                        {pinned && <span data-testid="poll-pinned-chip" className={chip('pinned')}>{t('📌 PINNED')}</span>}
+                        <span data-testid="poll-badge" className={chip('poll')}><span aria-hidden="true">🗳️ </span>{t('POLL')}</span>
+                    </span>
+                    <span dir="auto" data-testid="poll-short-question" className={`break-words line-clamp-2 ${LIST_TYPE.loud} ${CARD_INK.title}`}>
+                        {livePost.title}
+                    </span>
+                    {informal && (
+                        <span data-testid="poll-informal-note" className="text-[11px] font-semibold text-bp-ink-poll break-words">
+                            <span aria-hidden="true">💬 </span>{t('An informal poll; it decides nothing')}
+                        </span>
+                    )}
+                    <span className="flex items-center justify-between flex-wrap gap-x-3 gap-y-1 min-w-0">
+                        <span data-testid="poll-status" className={`${LIST_TYPE.distance} ${CARD_INK.secondary}`}>{status}</span>
+                        <span data-testid="poll-short-action" className={`ms-auto text-bp-ink-poll ${LIST_TYPE.mark}`}>{action}</span>
+                    </span>
+                </button>
+                {decisionsMarked && (
+                    <div className="mt-1" data-testid="poll-decision-line">
+                        <LocalCommunityLine feature="decisions" text={t(LOCAL_COMMUNITY_LINES.poll)} {...localWays} />
+                    </div>
+                )}
             </div>
         );
     }
@@ -372,7 +423,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                     const row = (
                         <>
                             {/* Live Progress Bar Fill */}
-                            <div
+                            {resultShown && <div
                                 role="progressbar"
                                 aria-valuenow={pct}
                                 aria-valuemin={0}
@@ -384,7 +435,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                                         : 'bg-bp-chip-poll-tint'
                                 }`}
                                 style={{ width: `${pct}%` }}
-                            />
+                            />}
 
                             {/* Option Row Content */}
                             {/* The answer keeps at least three-fifths of the row; a percentage a longer language writes wider than
@@ -406,14 +457,18 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                                     </span>
                                 </div>
 
+                                {(resultShown || isVotingThis) && (
                                 <div className="flex items-center gap-2 flex-shrink-0 ml-auto text-right">
-                                    <span className="font-black text-nature-700 dark:text-nature-300">
+                                    <span data-testid="poll-option-result" className="font-black text-nature-700 dark:text-nature-300">
                                         {isVotingThis ? t('Voting...') : t('{rate}%', { rate: pct })}
                                     </span>
+                                    {resultShown && (
                                     <span className="text-[10px] text-text-secondary">
                                         ({count})
                                     </span>
+                                    )}
                                 </div>
+                                )}
                             </div>
                             {optionOrigins && (
                             <span className="relative z-10 mt-1 pl-6 block text-[0.625rem] font-semibold text-text-secondary break-words" data-testid="poll-option-origins">
@@ -542,7 +597,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                     <span aria-hidden="true">📊 </span>{tn(totalVotes, '{n} vote cast', '{n} votes cast')}
                 </span>
 
-                {!visitor && openVote && votesList.length > 0 && (
+                {!visitor && resultShown && openVote && votesList.length > 0 && (
                     <button
                         type="button"
                         onClick={() => setShowVoters(v => !v)}
@@ -556,7 +611,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
             </div>
 
             {/* Collapsible Open Ballot Public Voter List */}
-            {!visitor && openVote && showVoters && votesList.length > 0 && (
+            {!visitor && resultShown && openVote && showVoters && votesList.length > 0 && (
                 <div id="poll-voters-list" className="mt-2.5 pt-2 border-t border-bp-chip-poll-tint max-h-36 overflow-y-auto space-y-1 text-xs">
                     <p className="text-[10px] uppercase tracking-wider font-extrabold text-text-muted mb-1">
                         {t('Open vote')}

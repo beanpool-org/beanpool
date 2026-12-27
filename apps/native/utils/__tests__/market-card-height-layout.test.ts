@@ -120,6 +120,13 @@ vi.mock('expo-location', () => ({
     getForegroundPermissionsAsync: async () => ({ status: 'denied', canAskAgain: false }), getLastKnownPositionAsync: async () => null,
     requestForegroundPermissionsAsync: async () => ({ status: 'denied' }), getCurrentPositionAsync: async () => null,
 }));
+// The worldwide community's circle, the one place the phone's cards say how far (utils/market-global.ts): on where a test
+// asks for it, with the screen's own rules otherwise.
+const where = vi.hoisted(() => ({ at: null as null | { lat: number; lng: number } }));
+vi.mock('../market-global', async (importOriginal) => {
+    const real = await importOriginal<typeof import('../market-global')>();
+    return { ...real, nearbyCircle: (...args: Parameters<typeof real.nearbyCircle>) => (where.at ? { area: where.at, radiusKm: 250 } : real.nearbyCircle(...args)) };
+});
 vi.mock('react-native-maps', () => ({ default: () => null, Marker: () => null, Circle: () => null, PROVIDER_DEFAULT: 'default' }));
 vi.mock('@react-native-community/slider', () => ({ default: () => createElement('input', { type: 'range' }) }));
 vi.mock('react-native-safe-area-context', () => ({ useSafeAreaInsets: () => ({ top: 24, bottom: 0, left: 0, right: 0 }) }));
@@ -186,6 +193,8 @@ function community(posts: unknown[]): (name: string, args: unknown[]) => Promise
         getBalance: { isBlockedFromTrading: true }, fetchGroups: [], getMemberRatings: { average: 0, count: 0 },
         signedGet: { status: 200, ok: true, json: async () => ({ feed: [] }) },
     };
+    // The circle is worked out only once the phone knows which listings it may never cut (market.tsx).
+    if (where.at) answers.getNearbyKeptPostIds = new Set<string>();
     return (name) => (name in answers ? Promise.resolve(answers[name]) : undefined);
 }
 
@@ -203,14 +212,14 @@ beforeEach(() => {
     store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: true, escrow: true, showcase: false, exampleListings: true }, checkedAt: new Date().toISOString() } }));
     globalThis.fetch = vi.fn(async () => new Response('{}', { status: 404 })) as typeof fetch;
 });
-afterEach(() => { act(() => root.unmount()); host.remove(); setLanguage('en'); });
+afterEach(() => { act(() => root.unmount()); host.remove(); setLanguage('en'); where.at = null; });
 
 const settle = async (n = 8) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
-async function show(posts: unknown[], view: 'list' | 'grid' | 'compact' = 'list') {
+async function show(posts: unknown[], view: 'list' | 'grid' | 'compact' = 'list', lang: 'en' | 'de' | 'ml' = 'en') {
     net.answer = community(posts);
     // The view is remembered on the phone (utils/market-remember.ts): each show here starts in the list, as a new phone does.
     store.map.delete('beanpool_market_remembered');
-    await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(MarketScreen) as any) as any); });
+    await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: lang }, createElement(MarketScreen) as any) as any); });
     await settle();
     // The Market opens in list view; its view button goes list → grid → compact.
     for (let i = 0; i < (view === 'list' ? 0 : view === 'grid' ? 1 : 2); i++) {
@@ -379,9 +388,11 @@ describe('an event in the list is the Offer card, and its own height', () => {
         expect(new Set(heightsAcross(card)).size).toBe(1);
         const l = lay(569);
         console.log(`event card ${l.height(card)} dp, Offer card ${l.height(offer)} dp at 320 x 1.3`);
-        expect(l.height(card)).toBeLessThanOrEqual(210);
-        // No more than two of its loud lines (20 dp at 1x) taller than the Offer card beside it.
-        expect(l.height(card) - l.height(offer)).toBeLessThanOrEqual(2 * 20 * 1.3);
+        // Its own height, which SM3 left alone: 202.5 dp (the bound was 210).
+        expect(l.height(card)).toBeLessThanOrEqual(203);
+        // No more than three of its loud lines (20 dp at 1x) taller than the Offer card beside it: it was two, and at the floor
+        // the Offer's card is now the short one (no category chip, no stars, the badge a picture), so it is the Offer that shrank.
+        expect(l.height(card) - l.height(offer)).toBeLessThanOrEqual(3 * 20 * 1.3);
     });
 
     it('nothing on the card is wider than the card, and no button but the card itself', async () => {
@@ -1017,5 +1028,116 @@ describe('the layout check sees the fault it is here for', () => {
             expect(l.height(tile)).toBeGreaterThan(300);
             expect(l.height(slot)).toBeGreaterThan(300);
         }
+    });
+});
+
+// Small screens (DESIGN-market-small-screens-2612 §3.3, slice SM3): at 320 dp and 1.3x text a list card says the kind, You and
+// the price; the title on up to two lines; the poster's photo and name, then how far. The category, the stars and the badge's
+// word are on the listing's page. Words are measured here (yoga-dom-layout.ts `words`), so a lost line or a squeezed name shows.
+describe('the list card at 320 x 1.3 (the floor): two title lines, a whole name, nothing over anything', () => {
+    const floorLay = () => layOut(list(), { width: WIDTH, height: 569 }, { fontScale: 1.3, words: true });
+    type Lay = ReturnType<typeof floorLay>;
+    const near = { lat: -28.65, lng: 153.6 };
+    const area = { lat: -28.643, lng: 153.612 };
+    const base = { ...LONE, category: 'labour', repeatable: 0, ...near, author_energy_cycled: 0, authorFoundingNeeded: false };
+    const NEED = { ...base, id: 'f-need', type: 'need', title: 'Help moving a bookcase up the front stairs', author_callsign: 'Vic', price_c: 1000 };
+    const FREE = { ...base, id: 'f-free', type: 'offer', title: 'A box of lemons', author_callsign: 'Marianne Featherstone', price_c: 0 };
+    const MINE = { ...base, id: 'f-mine', type: 'offer', title: 'Bicycle repairs on Saturday mornings at the hall', author_pubkey: ME.publicKey, author_callsign: 'Ana', price_c: 25000 };
+    const SHOP = { ...WITH_BANNER, id: 'f-shop', title: 'Sourdough from the bakery', repeatable: 0, ...near };
+    const POSTS = [NEED, FREE, MINE, SHOP];
+
+    /** The card's laid-out leaves: each Text, picture and icon in it, with its box in the list's own coordinates. */
+    function leaves(l: Lay, root: Element): Array<{ el: Element; left: number; top: number; right: number; bottom: number }> {
+        const out: Array<{ el: Element; left: number; top: number; right: number; bottom: number }> = [];
+        const walk = (el: Element) => {
+            if (el.tagName !== 'SPAN' && el.children.length > 0) { Array.from(el.children).forEach(walk); return; }
+            let left = 0, top = 0;
+            for (let e: Element | null = el; e && e !== list(); e = e.parentElement) { const b = l.box(e); left += b.left; top += b.top; }
+            const b = l.box(el);
+            if (b.width > 0 && b.height > 0) out.push({ el, left, top, right: left + b.width, bottom: top + b.height });
+        };
+        walk(root);
+        return out;
+    }
+    function overlaps(l: Lay, root: Element): string[] {
+        const all = leaves(l, root);
+        const found: string[] = [];
+        for (let i = 0; i < all.length; i++) {
+            for (let j = i + 1; j < all.length; j++) {
+                const a = all[i], b = all[j];
+                if (a.left < b.right - 0.5 && b.left < a.right - 0.5 && a.top < b.bottom - 0.5 && b.top < a.bottom - 0.5) {
+                    found.push(`"${a.el.textContent}" over "${b.el.textContent}"`);
+                }
+            }
+        }
+        return found;
+    }
+
+    for (const lang of ['en', 'de', 'ml'] as const) {
+        it(`${lang}: no-photo Need, free Offer with a long name, my own, an enterprise's`, async () => {
+            where.at = area;
+            await show(POSTS, 'list', lang);
+            const l = floorLay();
+            for (const post of POSTS) {
+                const card = cardOf(post.title);
+                const text = card.firstElementChild!.lastElementChild!;
+                const title = card.querySelector('[data-testid="card-title"]')!;
+                expect(title.getAttribute('data-lines'), post.title).toBe('2');
+                expect(card.querySelector('[data-testid="card-category-chip"]'), post.title).toBeNull();
+                expect(card.querySelector('[data-testid="author-tier"]')?.textContent, `${post.title}: the badge is a picture only`).toBe('🌱');
+                expect(card.querySelector('[data-testid="card-distance"]'), `${post.title}: how far`).not.toBeNull();
+                // The name wins the line: whole where the line can hold it, else across the whole line (cut with "…"), and the
+                // distance goes under it, never taking its room.
+                const name = card.querySelector('[data-testid="author-name"]')!;
+                const distance = card.querySelector('[data-testid="card-distance"]')!;
+                const who = card.querySelector('[data-testid="card-who"]')!;
+                if (l.cut(name)) {
+                    const badge = card.querySelector('[data-testid="author-tier"]')!;
+                    expect(l.width(name), `${post.title}: the name ${name.textContent} has the line`).toBeCloseTo(l.width(who) - l.width(badge) - 4 - l.box(badge).left, 0);
+                    expect(l.box(distance).top, `${post.title}: the distance is under the name`).toBeGreaterThanOrEqual(l.height(name) - 0.5);
+                }
+                // A short name, and the enterprise's, are whole.
+                if (post === NEED || post === MINE) expect(l.cut(name), `${post.title}: ${name.textContent}`).toBe(false);
+                expect(overlaps(l, text), post.title).toEqual([]);
+                // Nothing past the card's right edge.
+                const right = leaves(l, card)[0] && Math.max(...leaves(l, text).map(x => x.right));
+                expect(right, post.title).toBeLessThanOrEqual(WIDTH - 16 - 1 + 0.5);
+            }
+            // A title longer than a line takes two.
+            const long = cardOf(NEED.title).querySelector('[data-testid="card-title"]')!;
+            expect(l.height(long)).toBeGreaterThan(30);
+        });
+    }
+
+    it('a free one says Free, a priced one its number, and mine says You', async () => {
+        await show(POSTS);
+        expect(cardOf(FREE.title).textContent).toContain('Free');
+        expect(cardOf(NEED.title).textContent).toContain('10');
+        expect(cardOf(MINE.title).textContent).toContain('👤 YOU');
+    });
+
+    it('a poll is its question on two lines, its date and "Vote ›": one press, no answers and no running result', async () => {
+        const POLL_POST = {
+            id: 'f-poll', type: 'poll', status: 'active', title: 'What would make trading here easier for you this month?', category: 'community',
+            author_pubkey: 'damo-key', author_callsign: 'Damo', created_at: iso(now - 30_000), totalVotes: 5,
+            poll_closes_at: new Date(new Date().getFullYear(), new Date().getMonth(), new Date().getDate() + 9, 12).toISOString(),
+            pollOptions: [{ id: 'a', text: 'Better matches', votes: 3 }, { id: 'b', text: 'More events', votes: 2 }],
+        };
+        for (const lang of ['en', 'de', 'ml'] as const) {
+            await show([POLL_POST], 'list', lang);
+            const card = host.querySelector('[data-testid="poll-short-card"]')!;
+            expect(card, lang).not.toBeNull();
+            expect(card.querySelector('[data-testid="poll-short-question"]')!.getAttribute('data-lines')).toBe('2');
+            expect(card.textContent, lang).not.toContain('More events');
+            // With its date set aside, not one figure: no count, no share (neither the question nor the other words holds one).
+            expect(card.textContent!.replace(card.querySelector('[data-testid="poll-status"]')!.textContent!, ''), lang).not.toMatch(/\d|%/);
+            expect(card.querySelectorAll('button')).toHaveLength(0);
+            expect(overlaps(floorLay(), card), lang).toEqual([]);
+            act(() => root.unmount());
+            root = createRoot(host);
+        }
+        await show([POLL_POST]);
+        expect(host.querySelector('[data-testid="poll-short-action"]')!.textContent).toBe('Vote ›');
+        expect(host.querySelector('[data-testid="poll-status"]')!.textContent).toMatch(/^Closes \d+ \w{3,4}$/);
     });
 });

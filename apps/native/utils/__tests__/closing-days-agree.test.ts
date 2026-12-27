@@ -13,7 +13,7 @@
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { closingDaysAway, decisionTimeLeft, pollClosesWords, scopedClosesWords, setLanguage } from '@beanpool/core';
+import { closingDaysAway, decisionTimeLeft, formatDate, pollClosesWords, scopedClosesWords, setLanguage } from '@beanpool/core';
 import { closesInWords } from '../needs-you';
 
 const savedTz = process.env.TZ;
@@ -43,18 +43,21 @@ describe('Home, the poll card, Decide and a group vote count the same days', () 
             const iso = new Date(local(closes)).toISOString();
             expect(closingDaysAway(iso, n)).toBe(days);
             expect(closesInWords(iso, n), "Home's poll and vote lines").toBe(`closes in ${days} days`);
-            expect(pollClosesWords(iso, false, n), "the poll's card, grid tile and page").toBe(`Closes in ${days}d`);
+            // The card names the day itself (one date style, "Closes 12 Feb"): the day `days` days on, the one Home counts to.
+            const from = new Date(n);
+            expect(pollClosesWords(iso, false, n), "the poll's card, grid tile and page")
+                .toBe(`Closes ${formatDate(new Date(from.getFullYear(), from.getMonth(), from.getDate() + days), 'day-month')}`);
             expect(decisionTimeLeft(iso, n), "Commons' Decide").toBe(`${days} days left`);
             expect(scopedClosesWords(iso, n), "a group's or an enterprise's vote").toBe(`closes in ${days} days`);
         });
     }
 
-    it('tomorrow is tomorrow on Home and 1 day on the card', () => {
+    it('tomorrow is tomorrow on Home and the next day on the card', () => {
         process.env.TZ = 'Australia/Sydney';
         const n = local([2026, 12, 25, 10, 0]);
         const iso = new Date(local([2026, 12, 26, 13, 0])).toISOString();
         expect(closesInWords(iso, n)).toBe('closes tomorrow');
-        expect(pollClosesWords(iso, false, n)).toBe('Closes in 1d');
+        expect(pollClosesWords(iso, false, n)).toBe('Closes 26 Dec');
     });
 });
 
@@ -70,6 +73,9 @@ describe('each screen says it through core, with no day count of its own', () =>
         const decide = src('components/DecideSection.tsx');
         expect(decide).toMatch(/decisionTimeLeft\(item\.closesAt\)/);
         expect(decide).not.toMatch(/Math\.ceil\(diffMs/);
+    });
+    it("Home's poll line is the card's own words", () => {
+        expect(src('components/home/HomeCardBodies.tsx')).toMatch(/sub=\{pollClosesWords\(card\.poll\.closesAt, false, now\)\}/);
     });
     it("Home's lines", () => {
         expect(src('utils/needs-you.ts')).toMatch(/const days = closingDaysAway\(closes, now\)/);

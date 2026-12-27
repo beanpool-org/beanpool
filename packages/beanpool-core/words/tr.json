@@ -2139,6 +2139,7 @@
   "See results ›": "Sonuçları gör ›",
   "You answered ✓": "Yanıtladınız ✓",
   "Tap to vote ›": "Oy ver ›",
+  "Vote ›": "Oy ver ›",
   "{n} answer|{n} answers": {
     "one": "{n} yanıt",
     "other": "{n} yanıt"
@@ -2198,6 +2199,7 @@
   "−{amount} vouched for @{name}": "−{amount} @{name} için kefil olundu",
   "Tap an answer to vote": "Oy vermek için bir yanıta dokunun",
   "Open poll ›": "Anketi aç ›",
+  "Vote: {answer}": "Oy ver: {answer}",
   "Vote: {answer}, {rate}%": "Oy ver: {answer}, %{rate}",
   "Open poll: {title}": "Anketi aç: {title}",
   "Someone in your community asked for something you're into.": "Topluluğundan biri ilgilendiğin bir şey istedi.",
@@ -3879,8 +3881,7 @@
   "Loading…": "Yükleniyor…",
   "Closed\u0004poll": "Kapandı",
   "Active\u0004poll": "Aktif",
-  "Closes in {n}h": "{n}sa içinde kapanıyor",
-  "Closes in {n}d": "{n}g içinde kapanıyor",
+  "Closes {date}": "{date} tarihinde kapanıyor",
   "Closing now": "Şimdi kapanıyor",
   "{n}m left|{n}m left": {
     "one": "{n} dk kaldı",

@@ -617,7 +617,9 @@ describe('the Market in the pseudo-locale: every word on it came through t() (wo
         expect(host.textContent).toContain('🔒 Only Garden club can see this');
         expect(host.textContent).not.toContain('One step to unlock trading');
         expect(host.textContent).toContain('1 fresh listing posted today!');
-        expect(host.textContent).toContain('📊 4 total votes cast');
+        // This phone is 320 dp at 1.3x text: the poll's card is the short one, its door words and no turnout.
+        expect(host.textContent).toContain('Vote ›');
+        expect(host.textContent).not.toContain('total votes cast');
         expect(host.textContent).toContain('2 going · 1 interested');
         expect(byLabel('Your deals, 1 pending')).not.toBeNull();
     });

@@ -1725,18 +1725,26 @@ async function refreshCachedPost(database: SQLite.SQLiteDatabase, anchorUrl: str
     const before = await database.getFirstAsync<any>(
         'SELECT status, active, accepted_by, pending_transaction_id, completed_at, updated_at, photos, photo_focus, lendable, tags, free_tags, pinned_until, pinned_at FROM posts WHERE id = ?', [id]
     );
+    // The member's own vote is shown too, and can be all that changed (an earlier build kept the poll and dropped it).
+    const me = p.type === 'poll' ? (await loadIdentity())?.publicKey : undefined;
+    const myVote = async () => (me
+        ? (await database.getFirstAsync<{ option_id: string }>('SELECT option_id FROM poll_votes WHERE post_id = ? AND voter_pubkey = ?', [id, me]))?.option_id ?? null
+        : null);
+    let voteChanged = false;
     await acquireSyncLock();
     try {
         // Checked under the lock: a switch closes the database under the same lock (closeDB, getDb), so none lands
         // between this check and the write.
         if (db !== database || currentDbName !== getDatabaseFilenameForNode(anchorUrl)) return false;
+        const voteBefore = await myVote();
         // The sync's own row writer: a second copy of it here had already drifted, and put a group
         // listing back to 'public' every time someone opened it.
         await writeSyncedPost(database, { ...p, id: p.id ?? id });
+        voteChanged = (await myVote()) !== voteBefore;
     } finally {
         releaseSyncLock();
     }
-    const changed = !before ||
+    const changed = !before || voteChanged ||
         before.status !== (p.status || 'active') ||
         (before.active ? 1 : 0) !== (p.active !== undefined ? (p.active ? 1 : 0) : 1) ||
         (before.accepted_by || null) !== (p.accepted_by || p.acceptedBy || null) ||
@@ -5812,15 +5820,17 @@ function syncedPhotosColumn(p: any): string | null {
 }
 
 /**
- * The node says this member has answered a sealed poll, perhaps on the web or before a reinstall, and that is all it can say
- * (@beanpool/core poll-other). Kept as this phone keeps its own votes, so the card says so with no answer ticked: no answer
- * has this id. An answer this phone gave stays as it is.
+ * The member's own vote as the node says it, perhaps cast on the web or before a reinstall: the card shows no result before
+ * their vote (@beanpool/core pollResultShown), so this phone has to know it. An open vote's answer replaces what this phone
+ * had. A sealed poll (@beanpool/core poll-other) says only that they answered: kept with no answer ticked (no answer has this
+ * id), and an answer this phone gave stays as it is.
  */
-async function noteSealedAnswer(txn: SQLite.SQLiteDatabase, p: any): Promise<void> {
-    if (p?.pollAnswered !== true) return;
+async function noteOwnAnswer(txn: SQLite.SQLiteDatabase, p: any): Promise<void> {
+    const chosen = typeof p?.userVotedOptionId === 'string' && p.userVotedOptionId ? p.userVotedOptionId : null;
+    if (!chosen && p?.pollAnswered !== true) return;
     const me = (await loadIdentity())?.publicKey;
     if (!me) return;
-    await txn.runAsync('INSERT OR IGNORE INTO poll_votes (post_id, voter_pubkey, option_id, signature) VALUES (?, ?, ?, ?)', [p.id, me, POLL_BALLOT_SEALED, '']);
+    await txn.runAsync(`INSERT OR ${chosen ? 'REPLACE' : 'IGNORE'} INTO poll_votes (post_id, voter_pubkey, option_id, signature) VALUES (?, ?, ?, ?)`, [p.id, me, chosen ?? POLL_BALLOT_SEALED, '']);
 }
 
 /**
@@ -5881,7 +5891,7 @@ export async function getKnowledgePost(id: string): Promise<any | null> {
 async function writeSyncedPost(txn: SQLite.SQLiteDatabase, p: any): Promise<void> {
     // A page of Local knowledge goes to its own table and never into `posts` (writeKnowledgePost).
     if (p?.type === 'knowledge') return writeKnowledgePost(txn, p);
-    await noteSealedAnswer(txn, p);
+    await noteOwnAnswer(txn, p);
     const reach = p.reach || 'local';
     await txn.runAsync(
         'INSERT OR REPLACE INTO posts (id, type, category, title, description, price_c, author_pubkey, lat, lng, photos, price_type, repeatable, cash_also_needed, lendable, status, active, accepted_by, accepted_by_callsign, accepted_at, completed_at, pending_transaction_id, created_at, updated_at, origin_node, author_energy_cycled, author_founding_needed, reach, reach_peers, poll_options, poll_closes_at, poll_open_vote, poll_new_or_words_votes, audience_scope, target_group_id, target_pubkey, assigned_to, tags, free_tags, event_start_at, event_end_at, event_place_name, event_state, event_going_count, event_interested_count, event_start_local, event_end_local, event_tz, event_online, event_repeat, event_repeat_until, event_repeat_skips, shown_from, carried_callsign, carried_avatar, carried_banner, pinned_until, pinned_at, units_left, lot_price_c, lot_units, photo_focus) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, COALESCE(?, (SELECT carried_callsign FROM posts WHERE id = ?)), CASE WHEN ? THEN ? ELSE (SELECT carried_avatar FROM posts WHERE id = ?) END, ?, ?, ?, ?, ?, ?, ?)',

@@ -17,7 +17,7 @@ import {
     askedFacts, communitiesListed, decideOnNode, interestChips, timeAgoInWords, withPin,
     type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeNeedItem, type HomeSearchCard, type StepLine,
 } from '../../utils/home-cards';
-import { LEARN_HOME_WORDS, learnFigureCount } from '@beanpool/core';
+import { LEARN_HOME_WORDS, learnFigureCount, pollClosesWords } from '@beanpool/core';
 import { monthLine, ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, decisionShownTitle, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, signedBeans, t, tipText, tipsNextLabel, tn, communityShapeRow, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
 import { useNotifyLine } from '../NotifyLine';
 import { TIER_WORDS } from '../../utils/trust-tier';
@@ -542,10 +542,10 @@ export function DecideBody({ card, features, colors, now }: { card: NonNullable<
                     <HomeRow
                         colors={colors}
                         text={withPin(t('Poll: {title}', { title: card.poll.title }), card.poll)}
-                        sub={closesInWords(card.poll.closesAt, now)}
+                        sub={pollClosesWords(card.poll.closesAt, false, now)}
                         a11y={t('Poll: {title} {closes} Opens the poll.', {
                             title: sentence(card.poll.title),
-                            closes: sentence(closesInWords(card.poll.closesAt, now)),
+                            closes: sentence(pollClosesWords(card.poll.closesAt, false, now)),
                         })}
                         onPress={() => router.push({ pathname: '/post/[id]', params: { id: card.poll!.id } })}
                         testID="home-decide-poll"

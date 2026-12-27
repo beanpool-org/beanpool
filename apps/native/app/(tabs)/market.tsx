@@ -210,6 +210,10 @@ export default function MarketScreen() {
         compactEmoji: {
             fontSize: 20,
         },
+        // The small screen's who line: the poster, then how far on the same line where both fit, else under it. The name's box
+        // may grow but not shrink: a shrinking box is squeezed beside the distance by the layout engine instead of wrapping it.
+        floorWho: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 2 },
+        floorName: { flexGrow: 1, minWidth: 0, maxWidth: '100%' },
         compactTitle: {
             fontSize: 14,
             fontWeight: '800',
@@ -1803,7 +1807,11 @@ export default function MarketScreen() {
             );
         }
 
-        // List View
+        // List View. At the floor (DESIGN-market-small-screens-2612 §3.3, slice SM3): the kind, You and the price; the title on
+        // two lines; the poster's photo and name, then how far. The category, the stars and the badge's word are on the
+        // listing's page. From 360 up the card is as it was.
+        const floor = isSmallScreen(winW, fontScale);
+        const who = copy ? <ListingCopyLine copy={copy} /> : <PostAuthorTrust pubkey={item.author_pubkey} callsign={cardAuthor} energyCycled={item.author_energy_cycled} avatarUrl={item.author_avatar} mode={floor ? 'floor' : 'full'} isFounding={showsBeans && item.authorFoundingNeeded} showTier={showsBeans} navigable={false} />;
         return (
             <Pressable
                 accessibilityRole="button"
@@ -1834,7 +1842,7 @@ export default function MarketScreen() {
                             {isOwn && <CardChip shell={shell} role="info" label={t('👤 YOU')} />}
                             {isPostPinned(item, Date.now()) && <CardChip shell={shell} role="pinned" label={t('📌 PINNED')} testID="pinned-chip" />}
                             {dealChip && <CardChip shell={shell} role={dealChip === 'in-trust' ? 'ok' : 'warn'} label={listingChipWords(dealChip)} testID="card-deal-chip" />}
-                            <CardChip shell={shell} role="quiet" label={catEmoji + ' ' + catLabel} />
+                            {!floor && <CardChip shell={shell} role="quiet" label={catEmoji + ' ' + catLabel} testID="card-category-chip" />}
                             {!!item.repeatable && <CardChip shell={shell} role="quiet" label={t('↻ RECURRING')} />}
                             {/* #108: on the card, not just the detail view */}
                             {item.cash_also_needed === 1 && <CardChip shell={shell} role="warn" label={t('💸 CASH TOO')} />}
@@ -1846,13 +1854,21 @@ export default function MarketScreen() {
                             )}
                         </View>
 
-                        <Text style={{ fontSize: 16, fontWeight: '900', color: colors.text.body, marginBottom: 4 }} numberOfLines={1}>
+                        <Text testID="card-title" style={{ fontSize: 16, fontWeight: '900', color: colors.text.body, marginBottom: 4 }} numberOfLines={floor ? 2 : 1}>
                             {item.title}
                         </Text>
                         {eachCard && <View style={{ marginBottom: 4 }}><ListingEachLine listing={item} /></View>}
 
-                        {copy ? <ListingCopyLine copy={copy} /> : <PostAuthorTrust pubkey={item.author_pubkey} callsign={cardAuthor} energyCycled={item.author_energy_cycled} avatarUrl={item.author_avatar} mode="full" isFounding={showsBeans && item.authorFoundingNeeded} showTier={showsBeans} navigable={false} />}
-                        {distanceLine(item)}
+                        {floor ? (
+                            // The name takes the line's room; a distance with no room beside it goes under it, never over it.
+                            <View style={styles.floorWho} testID="card-who">
+                                <View style={styles.floorName}>{who}</View>
+                                {distanceLine(item)}
+                            </View>
+                        ) : (<>
+                            {who}
+                            {distanceLine(item)}
+                        </>)}
                     </View>
                 </View>
             </Pressable>

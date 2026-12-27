@@ -2139,6 +2139,7 @@
   "See results ›": "ഫലം കാണുക ›",
   "You answered ✓": "നിങ്ങൾ മറുപടി നൽകി ✓",
   "Tap to vote ›": "വോട്ട് ചെയ്യുക ›",
+  "Vote ›": "വോട്ട് ചെയ്യുക ›",
   "{n} answer|{n} answers": {
     "one": "{n} ഉത്തരം",
     "other": "{n} ഉത്തരങ്ങൾ"
@@ -2198,6 +2199,7 @@
   "−{amount} vouched for @{name}": "@{name}-ന് −{amount} ഉറപ്പുനൽകി",
   "Tap an answer to vote": "വോട്ട് ചെയ്യാൻ ഒരു ഉത്തരത്തിൽ ടാപ്പ് ചെയ്യുക",
   "Open poll ›": "വോട്ടെടുപ്പ് തുറക്കുക ›",
+  "Vote: {answer}": "വോട്ട് ചെയ്യുക: {answer}",
   "Vote: {answer}, {rate}%": "വോട്ട് ചെയ്യുക: {answer}, {rate}%",
   "Open poll: {title}": "വോട്ടെടുപ്പ് തുറക്കുക: {title}",
   "Someone in your community asked for something you're into.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയിലെ ഒരാൾ നിങ്ങൾക്ക് താൽപ്പര്യമുള്ള ഒന്ന് ആവശ്യപ്പെട്ടു.",
@@ -3879,8 +3881,7 @@
   "Loading…": "ലോഡ് ചെയ്യുന്നു…",
   "Closed\u0004poll": "അവസാനിച്ചു",
   "Active\u0004poll": "സജീവം",
-  "Closes in {n}h": "{n} മണിക്കൂറിൽ അവസാനിക്കും",
-  "Closes in {n}d": "{n} ദിവസത്തിൽ അവസാനിക്കും",
+  "Closes {date}": "{date}-ന് അടയ്ക്കും",
   "Closing now": "ഇപ്പോൾ അവസാനിക്കുന്നു",
   "{n}m left|{n}m left": {
     "one": "{n} മിനിറ്റ് ബാക്കി",

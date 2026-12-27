@@ -16,8 +16,11 @@ interface PostAuthorTrustProps {
     callsign: string;
     energyCycled?: number;
     avatarUrl?: string | null;
-    /** 'compact' = grid cards, 'full' = list cards */
-    mode?: 'compact' | 'full';
+    /**
+     * 'compact' = grid cards, 'full' = list cards, 'floor' = the list card on a small screen: the badge is its picture only
+     * (its word is read out), no stars, and the name has the rest of the line (DESIGN-market-small-screens-2612 §3.3).
+     */
+    mode?: 'compact' | 'full' | 'floor';
     /**
      * Whether a tap on the chip opens the author's profile. Off by default: a chip sits on a small card, and a tap anywhere
      * on a small card opens the ITEM, never its owner (Marty, 4 Nov). The profile opens from the item's own screen.
@@ -60,6 +63,23 @@ export function PostAuthorTrust({ pubkey, callsign, energyCycled = 0, avatarUrl,
     };
 
     const Wrapper = canOpen ? Pressable : View;
+
+    if (mode === 'floor') {
+        return (
+            <Wrapper style={styles.floorContainer} testID="author-floor">
+                <MemberAvatar avatarUrl={avatarUrl} pubkey={pubkey} callsign={callsign} size={20} />
+                {showTier && (
+                    <View testID="author-tier" accessible accessibilityRole="image" accessibilityLabel={t(TIER_WORDS[tier.label])} style={[styles.tierBadgeCompact, { backgroundColor: tierColors.bg, borderColor: tierColors.border }]}>
+                        <Text style={styles.tierEmojiCompact}>{tier.emoji}</Text>
+                    </View>
+                )}
+                <Text testID="author-name" style={styles.floorCallsign} numberOfLines={1}>{callsign}</Text>
+                {isFounding && !(ratingInfo && ratingInfo.count > 0) && (
+                    <Text testID="author-founding" accessibilityLabel={t('Founding')} style={{ fontSize: 11 }}>🔑</Text>
+                )}
+            </Wrapper>
+        );
+    }
 
     if (mode === 'compact') {
         return (
@@ -143,6 +163,19 @@ export function PostAuthorTrust({ pubkey, callsign, energyCycled = 0, avatarUrl,
 }
 
 const makeStyles = ({ colors }: ThemeContextType) => StyleSheet.create({
+    // The list card on a small screen: one line, the name giving way only once it has the whole of it.
+    floorContainer: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        gap: 4,
+        minWidth: 0,
+    },
+    floorCallsign: {
+        flexShrink: 1,
+        fontSize: 13,
+        color: colors.market.author,
+        fontWeight: '600',
+    },
     // Compact mode (grid cards)
     compactContainer: {
         flexDirection: 'row',

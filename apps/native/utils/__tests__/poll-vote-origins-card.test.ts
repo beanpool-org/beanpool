@@ -28,6 +28,7 @@ vi.mock('react-native', () => {
         }, children);
     };
     return {
+        useWindowDimensions: () => ({ width: 400, height: 800, scale: 2, fontScale: 1 }),
         View: el('div'), Text: el('span'), Pressable: el('button'), ActivityIndicator: () => null,
         Alert: { alert: vi.fn() }, StyleSheet: { create: <T,>(s: T) => s },
     };
@@ -119,7 +120,11 @@ describe('the phone\'s poll card: where the votes came from', () => {
 
     it('while the poll is open, nothing about where the votes came from, whatever the cache holds: no line, no placeholder', async () => {
         for (const extra of [OPEN, { status: 'active', poll_closes_at: null }, { ...OPEN, pollNewOrWordsVotes: undefined, poll_new_or_words_votes: 5 }]) {
+            // Before the member's vote there is no count of any kind.
             await draw(poll(extra));
+            expect(answer('Yes').getAttribute('aria-label')).toBe('Yes');
+            expect(container.textContent).not.toMatch(/\(7 votes\)|12-word|came from/);
+            await draw(poll({ ...extra, userVotedOptionId: 'opt_no' }));
             expect(byId('poll-vote-origins')).toHaveLength(0);
             expect(byId('poll-option-origins')).toHaveLength(0);
             expect(container.textContent).not.toMatch(/12-word|new account|came from/);

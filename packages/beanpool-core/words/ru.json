@@ -2277,6 +2277,7 @@
   "See results ›": "Смотреть итоги ›",
   "You answered ✓": "Вы ответили ✓",
   "Tap to vote ›": "Голосовать ›",
+  "Vote ›": "Голосовать ›",
   "{n} answer|{n} answers": {
     "one": "{n} ответ",
     "few": "{n} ответа",
@@ -2340,6 +2341,7 @@
   "−{amount} vouched for @{name}": "−{amount} поручительство за @{name}",
   "Tap an answer to vote": "Нажмите на ответ, чтобы проголосовать",
   "Open poll ›": "Открыть опрос ›",
+  "Vote: {answer}": "Голосовать: {answer}",
   "Vote: {answer}, {rate}%": "Голосовать: {answer}, {rate}%",
   "Open poll: {title}": "Открыть опрос: {title}",
   "Someone in your community asked for something you're into.": "Кто-то в вашем сообществе попросил то, что вам интересно.",
@@ -4221,8 +4223,7 @@
   "Loading…": "Загрузка…",
   "Closed\u0004poll": "Закрыт",
   "Active\u0004poll": "Активен",
-  "Closes in {n}h": "Закрывается через {n} ч",
-  "Closes in {n}d": "Закрывается через {n} дн",
+  "Closes {date}": "Закрывается {date}",
   "Closing now": "Закрывается сейчас",
   "{n}m left|{n}m left": {
     "one": "осталась {n} мин",

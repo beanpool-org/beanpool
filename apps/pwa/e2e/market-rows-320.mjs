@@ -3,9 +3,7 @@
  * The web Market's first screen on a small phone (DESIGN-market-small-screens-2612-fable.md §3.2's eight stop conditions, slice
  * SM1), in headless Chromium: the real page under the real header, Classic and Light, in English, German and Malayalam.
  *   1. the feed (its first label or card) starts at or above 240 px at 320 x 545 with 1.3x text;
- *   2. one whole card sits above the bottom bar, and none of its words or pictures are under the add button. Held at normal
- *      text; at 1.3x the list card itself is about 212 px tall, and the three-line card (slice SM3) is what makes it fit, so
- *      there it is printed as waiting, and SM3 takes CARD_WAITS away;
+ *   2. one whole card sits above the bottom bar, and none of its words or pictures are under the add button;
  *   3. search is 120 px wide or more and its word is whole;
  *   4. the kinds and the filters are one line each, and a "›" shows where something is cut;
  *   5. no control on the first screen, in More or in the category panel is under 44 x 44 px;
@@ -16,6 +14,8 @@
  * Escape; the add button is back once the bell's list has been scrolled and closed; More's last button is on the screen, above
  * everything. And on Home and the Pulse the same round add button sits above the bottom bar, and wherever the page is scrolled it is
  * never over a control.
+ * And the small screen's list cards (§3.3, slice SM3), one of each kind at 320 px with 1.3x text, in the three languages:
+ * the title on two lines at most, the poster's name never squeezed, nothing over anything or past the card.
  *
  * Run from the repo root: node apps/pwa/e2e/market-rows-320.mjs [--shots <dir>]
  * Run by the pwa_wide_pages check (package.json wide-pages-check).
@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
 import { TEXT_SCALE_CSS, textSizeFromTheStart } from './harness.mjs';
-import { mockResponse } from './fixtures.mjs';
+import { IDENTITY, mockResponse } from './fixtures.mjs';
 
 const PWA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(PWA_DIR);
@@ -36,8 +36,6 @@ if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 setTimeout(() => { console.error('\nStopped after 240 s, not finished.'); process.exit(2); }, 240_000).unref();
 
 const FEED_AT_MOST = 240;
-/** Slice SM3 (the three-line list card at the floor) takes this away: condition 2 then holds at 1.3x text too. */
-const CARD_WAITS = (scale) => scale > 1;
 const NO_ANSWER = { status: 404, json: { error: 'Not Found' } };
 const DAY = 86_400_000;
 // Listings only, none from today (the "fresh today" line has its own say on the day it shows), each with its photo.
@@ -73,14 +71,17 @@ const browser = await chromium.launch();
 let failed = 0;
 const need = (ok, at, words) => { if (!ok) { failed++; console.error(`  ✗ ${at}: ${words}`); } };
 
-async function open({ lang, dark, width, height, scale, page: which = 'market' }) {
+async function open({ lang, dark, width, height, scale, page: which = 'market', posts = POSTS, area = null }) {
     const context = await browser.newContext({ viewport: { width, height }, reducedMotion: 'reduce' });
     // The text size is there before the page draws, so nothing here depends on a resize.
     await context.addInitScript((mode) => { try { localStorage.setItem('beanpool-theme-mode', mode); } catch { /* the default look then */ } }, dark ? 'dark' : 'light');
     if (scale !== 1) await context.addInitScript(textSizeFromTheStart, TEXT_SCALE_CSS(scale));
     await context.route('**/api/**', (route) => {
         const url = new URL(route.request().url());
-        const body = url.pathname === '/api/groups' ? [{ id: 'g-1', name: 'Gardeners', viewerStatus: 'active' }] : url.pathname === '/api/home' ? HOME : url.pathname === '/api/notices/push' ? { notices: NOTICES } : mockResponse(url.pathname, url.search, POSTS);
+        // A community that lists what is near the member's area: the one where a list card says how far.
+        if (area && url.pathname === '/api/community/info') return route.fulfill({ json: { profile: 'global', features: { beans: true, nearbyListings: { radiusKm: 250, max: 500 } } } });
+        if (area && url.pathname === '/api/community/me') return route.fulfill({ json: { publicKey: IDENTITY.publicKey, area } });
+        const body = url.pathname === '/api/groups' ? [{ id: 'g-1', name: 'Gardeners', viewerStatus: 'active' }] : url.pathname === '/api/home' ? HOME : url.pathname === '/api/notices/push' ? { notices: NOTICES } : mockResponse(url.pathname, url.search, posts);
         return route.fulfill(body === undefined ? NO_ANSWER : { json: body });
     });
     await context.route('**/ws**', (route) => route.abort());
@@ -150,8 +151,7 @@ async function run({ lang, dark, width, height, scale }) {
         m.card.bottom > m.bar && `the first card ends at ${Math.round(m.card.bottom)} px, under the bottom bar (${Math.round(m.bar)})`,
         m.under.length > 0 && `under the add button: ${m.under.join(', ')}`,
     ].filter(Boolean).join('; ');
-    if (card && CARD_WAITS(scale)) console.log(`    waits for SM3's card: ${card}`);
-    else need(!card, name, card);
+    need(!card, name, card);
     need(m.search >= 120, name, `search is ${Math.round(m.search)} px wide`);
     need(m.searchWord <= m.searchRoom + 0.5, name, `the search word needs ${Math.round(m.searchWord)} px and has ${Math.round(m.searchRoom)}`);
     for (const [row, r] of [['the kinds', m.kinds], ['the filters', m.filters]]) {
@@ -242,6 +242,82 @@ async function afterwards({ lang, width, height, scale }) {
     await page.context().close();
 }
 
+// One of each card the small screen draws, newest first: a Need with no photo, a free Offer by a long name, my own, an
+// enterprise's with its banner, an event, a poll.
+const SOON = new Date(Date.now() + 9 * DAY);
+const HERE = { lat: -28.643, lng: 153.612 };
+const FLOOR = [
+    listing(0, { type: 'need', photos: [], title: 'Help moving a bookcase up the front stairs on Saturday', authorCallsign: 'Vic' }),
+    listing(1, { price_c: 0, title: 'A box of lemons', authorCallsign: 'Marianne Featherstonehaugh-Wetherby', repeatable: true }),
+    listing(2, { price_c: 25000, authorPublicKey: IDENTITY.publicKey, authorCallsign: 'Ana', authorFoundingNeeded: true }),
+    listing(3, { photos: [], authorBannerUrl: '/assets/header-bg.png', authorCallsign: "Damo's Sourdough Enterprise", title: 'Sourdough' }),
+    listing(4, { id: 'r-event', type: 'event', category: 'events', price_c: 0, title: 'Riverside Twilight Market - Every Saturday', eventStartAt: SOON.toISOString(), eventEndAt: new Date(SOON.getTime() + 2 * 3_600_000).toISOString(), eventState: 'scheduled', eventPlaceName: 'Railway Park, Jonson Street', goingCount: 4, interestedCount: 2 }),
+    listing(5, { id: 'r-poll', type: 'poll', category: 'community', price_c: 0, photos: [], title: 'What would make trading here easier for you this month?', pollClosesAt: SOON.toISOString(), totalVotes: 5, pollOptions: [{ id: 'a', text: 'Better matches', votes: 3, percentage: 60 }, { id: 'b', text: 'More events', votes: 2, percentage: 40 }] }),
+].map((p) => ({ ...p, lat: HERE.lat + 0.011, lng: HERE.lng }));
+
+/** Each card's words and pictures, as drawn: none over another, none past the card, and what each card's parts say. */
+async function floorCards({ lang, dark }) {
+    const name = `floor-${lang}-${dark ? 'classic' : 'light'}-320-1.3`;
+    const page = await open({ lang, dark, width: 320, height: 1800, scale: 1.3, posts: FLOOR, area: HERE });
+    await page.waitForSelector('[data-testid="poll-short-card"]', { timeout: 10_000 });
+    const cards = await page.evaluate(() => [...document.querySelectorAll('[data-whole-card]')].map((card) => {
+        const edge = card.getBoundingClientRect();
+        // One box for each line of each run of words, and one for each picture.
+        const boxes = [];
+        const walk = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
+        for (let n = walk.nextNode(); n; n = walk.nextNode()) {
+            const holder = n.parentElement;
+            if (!n.data.trim() || getComputedStyle(holder).visibility === 'hidden') continue;
+            const range = document.createRange();
+            range.selectNodeContents(n);
+            // Words cut with "…" or clamped are only as big as the box that clips them.
+            const clip = (holder.closest('.truncate, [class*="line-clamp"]') ?? holder.closest('[data-whole-card]')).getBoundingClientRect();
+            for (const r of range.getClientRects()) {
+                const b = { left: Math.max(r.left, clip.left), right: Math.min(r.right, clip.right), top: Math.max(r.top, clip.top), bottom: Math.min(r.bottom, clip.bottom) };
+                if (b.right > b.left && b.bottom - b.top > 2) boxes.push({ ...b, holder, what: n.data.trim().slice(0, 24) });
+            }
+        }
+        for (const img of card.querySelectorAll('img')) { const r = img.getBoundingClientRect(); if (r.width > 0) boxes.push({ left: r.left, right: r.right, top: r.top, bottom: r.bottom, holder: img, what: 'picture' }); }
+        const over = [];
+        for (let i = 0; i < boxes.length; i++) {
+            for (let j = i + 1; j < boxes.length; j++) {
+                const a = boxes[i], b = boxes[j];
+                if (a.holder === b.holder) continue;
+                // Line boxes of neighbouring lines share a few px of leading: an overlap is more than that, both ways.
+                if (Math.min(a.right, b.right) - Math.max(a.left, b.left) > 1.5 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 5) over.push(`"${a.what}" over "${b.what}"`);
+            }
+        }
+        const title = card.querySelector('h3, h4, [data-testid="poll-short-question"]');
+        const who = card.querySelector('[data-testid="listing-list-who"]');
+        const nameEl = card.querySelector('[data-testid="author-name"]');
+        const distanceEl = card.querySelector('[data-testid="card-distance"]');
+        const middle = (el) => { const r = el.getBoundingClientRect(); return (r.top + r.bottom) / 2; };
+        return {
+            beside: !!(nameEl && distanceEl) && Math.abs(middle(nameEl) - middle(distanceEl)) < 6,
+            title: title?.textContent ?? '', titleLines: title ? Math.round(title.getBoundingClientRect().height / parseFloat(getComputedStyle(title).lineHeight)) : 0,
+            over, past: boxes.filter((b) => b.right > edge.right + 0.5 || b.left < edge.left - 0.5).map((b) => b.what),
+            category: !!card.querySelector('[data-testid="card-category-chip"]'), distance: !!card.querySelector('[data-testid="card-distance"]'),
+            name: nameEl && { words: nameEl.textContent, cut: nameEl.scrollWidth - nameEl.clientWidth > 1, width: nameEl.getBoundingClientRect().width, line: who?.getBoundingClientRect().width ?? 0 },
+        };
+    }));
+    console.log(`  ${name}: ${cards.length} cards, title lines ${cards.map((c) => c.titleLines).join(' ')}`);
+    need(cards.length === FLOOR.length, name, `${cards.length} cards drawn, not ${FLOOR.length}`);
+    for (const c of cards) {
+        const at = `${name} "${c.title.slice(0, 24)}"`;
+        need(c.over.length === 0, at, c.over.join(', '));
+        need(c.past.length === 0, at, `past the card: ${c.past.join(', ')}`);
+        need(!c.category, at, 'the category chip is drawn');
+        need(c.titleLines <= 2, at, `the title takes ${c.titleLines} lines`);
+        need(!c.name || c.distance, at, 'no distance beside the poster');
+        // A short name leaves the line room for how far; in English, whose distance is the shortest written.
+        if (lang === 'en' && c.name?.words === 'Vic') need(c.beside, at, 'the distance is not beside a short name');
+        // Whole, or across the whole line beside the photo and the badge: never squeezed by what is after it.
+        if (c.name) need(!c.name.cut || c.name.width >= c.name.line - 56, at, `the name "${c.name.words}" is cut at ${Math.round(c.name.width)} px of a ${Math.round(c.name.line)} px line`);
+    }
+    await shoot(page, name);
+    await page.context().close();
+}
+
 /** Home and the Pulse: the round button, whole above the bar, and at every scroll either clear of the controls or out of the way. */
 async function addButton({ which, lang, dark }) {
     const name = `${which}-${lang}-${dark ? 'classic' : 'light'}-320x545-1.3`;
@@ -287,6 +363,7 @@ try {
     // Two at a time: this Mac is shared.
     await Promise.all([0, 1].map(async (n) => { for (let i = n; i < jobs.length; i += 2) await run(jobs[i]); }));
     await Promise.all([afterwards({ lang: 'en', width: 360, height: 640, scale: 1 }), afterwards({ lang: 'ml', width: 320, height: 640, scale: 1.3 })]);
+    for (const dark of [true, false]) for (const lang of ['en', 'de', 'ml']) await floorCards({ lang, dark });
     await Promise.all(['home', 'pulse'].map(async (which) => { for (const [lang, dark] of [['en', true], ['ml', false]]) await addButton({ which, lang, dark }); }));
 } finally {
     await browser.close();

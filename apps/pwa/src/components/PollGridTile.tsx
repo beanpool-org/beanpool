@@ -23,7 +23,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react';
 import {
-    POLL_GRID_TILE, pinLive, pollOtherLines, pollOtherOption, pollTileAction, pollTileAnswerLabel, pollTileAnswers, pollTileLabel, pollTileMore,
+    POLL_GRID_TILE, pinLive, pollOtherLines, pollOtherOption, pollTileAction, pollTileAnswerLabel, pollResultShown, pollTileAnswers, pollTileLabel, pollTileMore,
     pollTileOpenLabel, pollTilePressesFit, pollTileQuestionLines, pollTileRowGrow, pollTileRowsThatFit, pollTileSummary, pollTileVoteBlock, t,
     POLL_TILE_PRESS, type PollTileVoteBlock,
 } from '@beanpool/core';
@@ -117,7 +117,9 @@ export function PollGridTile({ post, onOpen, testId, informal = false, identity 
     const heldFit = useRef(room.fit);
     if (!holding) heldFit.current = room.fit;
     const fit = holding ? heldFit.current : room.fit;
-    const { answers, more } = pollTileAnswers(options, { totalVotes, userVotedOptionId: livePost.userVotedOptionId, sealed, fit });
+    // No running result before the member's own vote (core pollResultShown): no bar, no percentage, the card's order.
+    const resultShown = pollResultShown({ closed: isClosed, answered: answered || Boolean(livePost.userVotedOptionId) });
+    const { answers, more } = pollTileAnswers(options, { totalVotes, userVotedOptionId: livePost.userVotedOptionId, sealed, fit, resultShown });
     const live = pollTileVoteBlock({
         closed: isClosed,
         canVote: Boolean(identity) && member,
@@ -205,10 +207,11 @@ export function PollGridTile({ post, onOpen, testId, informal = false, identity 
                         const optionId = a.option.id;
                         const inner = (
                             <>
-                                <span aria-hidden="true" className={GRID_POLL_BAR} style={{ width: `${a.pct}%` }} />
+                                {resultShown && <span aria-hidden="true" data-testid="poll-grid-bar" className={GRID_POLL_BAR} style={{ width: `${a.pct}%` }} />}
                                 <span dir="auto" data-testid="poll-grid-answer-words" className={`${GRID_POLL_ANSWER} ${CARD_INK.title}`}>{words}</span>
+                                {/* The room of "100% ✓" stays before a vote too, so a vote never changes the words' measure. */}
                                 <span data-testid="poll-grid-pct" data-room={pctRoom} className={GRID_POLL_PCT}>
-                                    <span className={GRID_POLL_PCT_SHOWN}>{t('{rate}%', { rate: a.pct })}{a.chosen && <span data-testid="poll-grid-chosen"> ✓</span>}</span>
+                                    {resultShown && <span className={GRID_POLL_PCT_SHOWN}>{t('{rate}%', { rate: a.pct })}{a.chosen && <span data-testid="poll-grid-chosen"> ✓</span>}</span>}
                                 </span>
                             </>
                         );
@@ -220,7 +223,7 @@ export function PollGridTile({ post, onOpen, testId, informal = false, identity 
                                     type="button"
                                     data-testid="poll-grid-answer"
                                     data-chosen={a.chosen ? 'true' : undefined}
-                                    aria-label={pollTileAnswerLabel(words ?? '', a.pct)}
+                                    aria-label={pollTileAnswerLabel(words ?? '', resultShown ? a.pct : null)}
                                     aria-pressed={a.chosen}
                                     aria-busy={votingOptionId === optionId}
                                     aria-disabled={votingOptionId ? true : undefined}

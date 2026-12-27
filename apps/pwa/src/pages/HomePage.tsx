@@ -53,7 +53,7 @@ import { indexedDbGroupLockStore } from '../lib/group-chat-lock-store';
 import { groupIdKey, lockedGroupsOrNull } from '../lib/group-hold';
 import { isKnownDmConversation } from '../lib/dm-guard';
 import { ledgerPeerName, readChatSettings, homeChatPicked, createHomeBellSettle, HOME_BELL_SETTLE_MS } from '@beanpool/core';
-import { LEARN_HOME_WORDS, nodeNeedsWords, learnFigureCount, learnHomeLines, forumOn, forumPublicOn } from '@beanpool/core';
+import { LEARN_HOME_WORDS, nodeNeedsWords, learnFigureCount, learnHomeLines, forumOn, forumPublicOn, pollClosesWords } from '@beanpool/core';
 import type { ChatPickRow } from '../components/AddCardDialog';
 import { useCommunityInfo } from '../lib/features';
 import { onConversationRead } from '../lib/conversation-read';
@@ -946,7 +946,8 @@ function DecideBody({
                 );
             })}
             {d.poll && (() => {
-                const pollCloses = closesIn(d.poll.closesAt, now);
+                // The poll's own date style, as its card says it (core pollClosesWords): "Closes 12 Feb".
+                const pollCloses = pollClosesWords(d.poll.closesAt, false, now);
                 const pollHeading = t('Poll: {title}', { title: d.poll.title });
                 const pollLabel = pollCloses
                     ? t('{title} · {status}. Opens the Market.', { title: pollHeading, status: pollCloses })

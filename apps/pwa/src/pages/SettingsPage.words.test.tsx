@@ -14,10 +14,9 @@
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { AREA_STEP_WORDS, AREA_TOWN_SEARCH_WORDS, NOMINATIM_SEARCH_URL, t } from '@beanpool/core';
+import { AREA_STEP_WORDS, AREA_TOWN_SEARCH_WORDS, NOMINATIM_SEARCH_URL, notDoneWords, t } from '@beanpool/core';
 import { SettingsPage } from './SettingsPage';
 import { NO_WORDS_HERE } from '../components/SignInRecoveryLine';
-import { WEB_PURGE_NOT_CONFIRMED, webDeleteFailedLine } from '../lib/delete-here';
 import { KIT_WEB_LABEL } from '../lib/recovery-kit';
 import * as api from '../lib/api';
 import { readMyArea, useNearbyLimits } from '../lib/member-area';
@@ -228,7 +227,7 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         }
     });
 
-    it('Leaving: the sign-out sheet, its question and the purge, words only', async () => {
+    it('Leaving: the sign-out sheet, its question and the delete panel, words only', async () => {
         await showIn('xx');
         renderSettings();
         expect(await screen.findByText(xx('Leaving'))).toBeInTheDocument();
@@ -244,31 +243,30 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(unwrapped()).toEqual([]);
         await tap('Cancel');
         await tap('Delete my account');
-        expect((await screen.findByTestId('delete-card-line')).textContent?.startsWith('[')).toBe(true);
-        const box = await screen.findByLabelText(xx('Type callsign {name} or {word} to confirm permanent deletion').replace('{name}', 'Kim').replace('{word}', 'DELETE'));
-        expect(box).toHaveAttribute('placeholder', xx('Type "{name}" or "{word}"').replace('{name}', 'Kim').replace('{word}', 'DELETE'));
-        expect(unwrapped()).toEqual([]);
+        // The name typed is the member's own, so it is in the sentence as written; DELETE is what the code compares.
+        const box = await screen.findByLabelText(xx('Type your name, {name}, to delete your account').replace('{name}', 'Kim'));
+        expect(box).toHaveAccessibleDescription(xx('Or type {word}.').replace('{word}', 'DELETE'));
         // What leaves this browser, and the key vault's copy: the page's own node is the only one, so the key goes.
         await screen.findByTestId('delete-vault-copy');
         expect(unwrapped()).toEqual([]);
     });
 
-    it('Permanently Delete Account refused by the node: the reason and what stays, in the member\'s language, redrawn on a switch', async () => {
+    it('Delete my account, answered by something that is no yes: what is known, in the member\'s language, redrawn on a switch', async () => {
         // The node answers the purge with a 2xx that isn't { ok: true }: nothing in this browser changes.
         vi.stubGlobal('fetch', vi.fn(async (url: unknown) => new Response('{}', { status: String(url).includes('/api/member/purge') ? 200 : 404 })));
         await showIn('xx');
         renderSettings();
         await tap('Delete my account');
-        const box = await screen.findByLabelText(xx('Type callsign {name} or {word} to confirm permanent deletion').replace('{name}', 'Kim').replace('{word}', 'DELETE'));
+        const box = await screen.findByLabelText(xx('Type your name, {name}, to delete your account').replace('{name}', 'Kim'));
         fireEvent.change(box, { target: { value: 'DELETE' } });
         await screen.findByTestId('delete-vault-copy');
-        await tap('🔥 Purge Account');
-        const alert = await waitFor(() => { const el = document.getElementById('purge-error-alert'); expect(el).not.toBeNull(); return el!; });
-        expect(alert.textContent?.startsWith('[')).toBe(true);
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
+        const alert = await screen.findByTestId('delete-not-done');
         expect(unwrapped()).toEqual([]);
-        // Switched to English while it is shown: the lib file's sentence, exactly.
+        // Switched to English while it is shown: core's words, exactly.
         await showIn('en');
-        expect(alert.textContent).toBe(webDeleteFailedLine(WEB_PURGE_NOT_CONFIRMED));
+        const said = notDoneWords('browser', window.location.host, { kind: 'unreadable' });
+        expect([...alert.querySelectorAll('p')].map((p) => p.textContent)).toEqual([said.title, ...said.lines]);
         expect(bracketed()).toBe(0);
     });
 

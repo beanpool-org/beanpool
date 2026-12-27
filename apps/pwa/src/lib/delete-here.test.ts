@@ -9,14 +9,12 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { ed25519 } from '@noble/curves/ed25519.js';
 import { bytesToHex, hexToBytes } from '@noble/hashes/utils.js';
-import { signedRequestBytes, signedRequestText } from '@beanpool/core';
+import { busyWords, signedRequestBytes, signedRequestText } from '@beanpool/core';
 
 // The purge goes through api.ts `request`, which signs with the browser's key: none here (no IndexedDB in the tests).
 vi.mock('./identity', async () => ({ ...(await vi.importActual('./identity')), loadIdentity: vi.fn(async () => null) }));
 import {
-    PURGE_TIMEOUT_MS, WEB_COMMUNITY_CHANGED, WEB_PURGE_NOT_CONFIRMED, WEB_PURGE_NO_ANSWER, leaveThisCommunity,
-    membershipAt, otherCommunityOfThisBrowser, planWebDelete, purgeHere, webDeleteFailedLine, webKeepsKeyLine,
-    webLastCommunityLine, WEB_VAULT_COPY_LINE,
+    PURGE_TIMEOUT_MS, leaveThisCommunity, membershipAt, otherCommunityOfThisBrowser, planWebDelete, purgeHere, WEB_VAULT_COPY_LINE,
 } from './delete-here';
 import { loadIdentity, type BeanPoolIdentity } from './identity';
 import { hearNodeVersionForTests, resetNodeVersionGateForTests } from './node-version-gate';
@@ -87,11 +85,6 @@ describe('the plan', () => {
 
         expect(plan).toEqual({ kind: 'this-one', here: CASTLEMAINE, keeps: { url: window.location.origin, membership: 'member' } });
         expect(asked).toEqual([`${window.location.origin}/api/community/membership/${KEY}`]);
-        if (plan.kind !== 'this-one') return;
-        const home = window.location.host;
-        expect(webKeepsKeyLine(plan, true)).toBe(
-            `Your key and 12 words stay in this browser, for ${home}, the community this web address belongs to. ` +
-            `After the delete at castlemaine.beanpool.org, the web app goes back to ${home}.`);
     });
 
     it('the page\'s own node says the key is no member there: the last community', async () => {
@@ -108,7 +101,6 @@ describe('the plan', () => {
             const plan = await planWebDelete(KEY, 50);
 
             expect(plan).toEqual({ kind: 'this-one', here: CASTLEMAINE, keeps: { url: window.location.origin, membership: 'unreachable' } });
-            if (plan.kind === 'this-one') expect(webKeepsKeyLine(plan, false)).toContain('couldn\'t be reached, so it counts as a community you are still in.');
         });
     }
 
@@ -178,97 +170,77 @@ describe('leaving the community the web app was pointed at', () => {
 });
 
 describe('what the web app says', () => {
-    it('at the last community: the key leaves this browser only; other copies stay', () => {
-        expect(webLastCommunityLine(true)).toBe(
-            "Your key and 12 words leave this browser, for this web address. The phone app, and other communities' web " +
-            'addresses, keep their own copy. Write your 12 words down first if you use them anywhere else.');
-        expect(webLastCommunityLine(false)).toBe(
-            "Your key leaves this browser, for this web address. The phone app, and other communities' web addresses, " +
-            'keep their own copy.');
-    });
-
     it('at the last community: a copy the phone app put in the key vault stays, and the line says where to remove it', () => {
         expect(WEB_VAULT_COPY_LINE).toBe(
             "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here " +
             "doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be " +
             'brought back from → Remove.');
     });
-
-    it('a delete the node refused says the key is still here', () => {
-        expect(webDeleteFailedLine('You have a deal under way.')).toBe(
-            'You have a deal under way. Nothing was removed from this browser: your key is still here.');
-    });
 });
 
-/** The purge route's answer, through api.ts as the page sends it; every other request fails the test. */
-type PurgeAnswer = 'ok' | 'already' | 'refused' | 'not-json' | 'odd' | 'not-ok' | 'silent';
+/** Every answer the purge route, or what stands in front of it, can give; and what it means (the phone's table is the same). */
+const json = (status: number, body: unknown) => () => new Response(JSON.stringify(body), { status });
+const page = (status: number) => () => new Response('<html>Sign in to the Wi-Fi</html>', { status });
+type Meaning = Awaited<ReturnType<typeof purgeHere>>;
+const ANSWERS: [string, (signal?: AbortSignal | null) => Response | Promise<Response>, Meaning][] = [
+    ['a yes', json(200, { ok: true, message: 'Account successfully purged from node.' }), { kind: 'deleted' }],
+    ['a yes to a retry', json(200, { ok: true, message: 'Account is already pruned' }), { kind: 'deleted' }],
+    ['a deal under way', json(400, { error: 'You have a deal under way.' }), { kind: 'refused', reason: 'You have a deal under way.' }],
+    ['a payment between communities', json(400, { error: 'A payment between communities is still going through.' }), { kind: 'refused', reason: 'A payment between communities is still going through.' }],
+    ['the only owner', json(400, { error: "You are this community's only owner." }), { kind: 'refused', reason: "You are this community's only owner." }],
+    ['a signature refused', json(401, { error: 'Sign in again.' }), { kind: 'refused', reason: 'Sign in again.' }],
+    // 4128110186: a captive portal or proxy answers 200 with its own page.
+    ["a 200 that is a page, not JSON", page(200), { kind: 'unreadable' }],
+    ['a 200 with nothing in it', json(200, {}), { kind: 'unreadable' }],
+    ['a 200 that says not ok', json(200, { ok: false, message: 'Account purged' }), { kind: 'unreadable' }],
+    ['a refusal with no words', json(400, {}), { kind: 'unreadable' }],
+    ["a proxy's 403 page", page(403), { kind: 'unreadable' }],
+    ["a fault on the server", json(500, { error: 'Something went wrong on the server.' }), { kind: 'unreadable' }],
+    ["a gateway's page", page(502), { kind: 'unreadable' }],
+    ['a request that failed on the way', () => { throw new TypeError('Failed to fetch'); }, { kind: 'no-answer' }],
+    // 4128119830: a node that accepts the connection and never answers.
+    ['silence', (signal) => new Promise((_resolve, reject) => { signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError'))); }), { kind: 'no-answer' }],
+];
 
-function purgeAnswers(answer: PurgeAnswer) {
+function purgeAnswers(answer: (signal?: AbortSignal | null) => Response | Promise<Response>) {
     const sent: string[] = [];
     // Castlemaine has said it runs 1.4.0 (lib/node-version-gate.ts): the purge is all this stub answers.
     hearNodeVersionForTests(CASTLEMAINE);
     vi.stubGlobal('fetch', vi.fn(async (input: RequestInfo | URL, init?: RequestInit) => {
         const url = String(input);
         if (init?.method !== 'POST' || !url.endsWith('/api/member/purge')) throw new Error(`No request expected: ${url}`);
+        expect(init.body).toBe('{"action":"purge_account"}');
         sent.push(url);
-        if (answer === 'silent') {
-            return new Promise<Response>((_resolve, reject) => {
-                init?.signal?.addEventListener('abort', () => reject(new DOMException('Aborted', 'AbortError')));
-            });
-        }
-        if (answer === 'refused') return new Response(JSON.stringify({ error: 'You have a deal under way.' }), { status: 400 });
-        if (answer === 'not-json') return new Response('<html>Sign in to the Wi-Fi</html>', { status: 200 });
-        if (answer === 'odd') return new Response('{}', { status: 200 });
-        if (answer === 'not-ok') return new Response(JSON.stringify({ ok: false, message: 'Account purged' }), { status: 200 });
-        return new Response(JSON.stringify({ ok: true, message: answer === 'already' ? 'Account is already pruned' : 'Account successfully purged from node.' }), { status: 200 });
+        return answer(init.signal);
     }));
     return sent;
 }
 
-describe('the delete itself (PR #1303)', () => {
-    it('{ ok: true } is a delete, and so is a retry\'s "Account is already pruned"', async () => {
+describe('the delete itself (PR #1303): only the community\'s yes is a delete', () => {
+    it.each(ANSWERS)('%s', async (_name, answer, means) => {
         localStorage.setItem('bp_node_url', CASTLEMAINE);
-        for (const answer of ['ok', 'already'] as const) {
-            const sent = purgeAnswers(answer);
-            expect(await purgeHere({ kind: 'last', here: CASTLEMAINE })).toEqual({ ok: true });
-            expect(sent).toEqual([`${CASTLEMAINE}/api/member/purge`]);
-        }
+        const sent = purgeAnswers(answer);
+        expect(await purgeHere({ kind: 'last', here: CASTLEMAINE }, 50)).toEqual(means);
+        // Asked once: a delete whose answer was lost is never sent again by itself.
+        expect(sent).toEqual([`${CASTLEMAINE}/api/member/purge`]);
     });
 
-    // 4128110186: a captive portal or proxy answers 200 with its own page.
-    for (const answer of ['not-json', 'odd', 'not-ok'] as const) {
-        it(`a 2xx that isn't { ok: true } (${answer}) is not a delete, and says so`, async () => {
-            localStorage.setItem('bp_node_url', CASTLEMAINE);
-            purgeAnswers(answer);
-            expect(await purgeHere({ kind: 'last', here: CASTLEMAINE })).toEqual({ ok: false, reason: WEB_PURGE_NOT_CONFIRMED });
-        });
-    }
-
-    it('a refusal is not a delete, in the node\'s words', async () => {
+    it("a busy network's page, which never reached the community, is a no in our own words", async () => {
         localStorage.setItem('bp_node_url', CASTLEMAINE);
-        purgeAnswers('refused');
-        expect(await purgeHere({ kind: 'last', here: CASTLEMAINE })).toEqual({ ok: false, reason: 'You have a deal under way.' });
+        purgeAnswers(page(429));
+        const means = await purgeHere({ kind: 'last', here: CASTLEMAINE });
+        expect(means).toEqual({ kind: 'refused', reason: busyWords() });
     });
 
-    // 4128119830: a node that accepts the connection and never answers.
-    it('a node that never answers: the web app stops waiting, and says try again', async () => {
-        localStorage.setItem('bp_node_url', CASTLEMAINE);
-        purgeAnswers('silent');
-        expect(await purgeHere({ kind: 'last', here: CASTLEMAINE }, 50)).toEqual({ ok: false, reason: WEB_PURGE_NO_ANSWER });
-        expect(webDeleteFailedLine(WEB_PURGE_NO_ANSWER)).toBe(
-            "The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes " +
-            'the delete in this browser. Nothing was removed from this browser: your key is still here.');
-        expect(PURGE_TIMEOUT_MS).toBe(20_000);
-    });
+    it('it waits 20 seconds for an answer, as the phone does', () => expect(PURGE_TIMEOUT_MS).toBe(20_000));
 
     // 4128122372: another tab changed Sovereign Node Connection after the panel was opened.
     it('the web app now talks to another node than the panel named: nothing is sent', async () => {
-        const sent = purgeAnswers('ok');
+        const sent = purgeAnswers(ANSWERS[0][1]);
         localStorage.setItem('bp_node_url', 'https://byron.beanpool.org');
-        expect(await purgeHere({ kind: 'last', here: CASTLEMAINE })).toEqual({ ok: false, reason: WEB_COMMUNITY_CHANGED });
+        expect(await purgeHere({ kind: 'last', here: CASTLEMAINE })).toEqual({ kind: 'moved' });
         localStorage.removeItem('bp_node_url');
-        expect(await purgeHere({ kind: 'this-one', here: CASTLEMAINE, keeps: { url: window.location.origin, membership: 'member' } }))
-            .toEqual({ ok: false, reason: WEB_COMMUNITY_CHANGED });
+        expect(await purgeHere({ kind: 'this-one', here: CASTLEMAINE, keeps: { url: window.location.origin, membership: 'member' } })).toEqual({ kind: 'moved' });
         expect(sent).toEqual([]);
     });
 });

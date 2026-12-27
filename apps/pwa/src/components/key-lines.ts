@@ -17,7 +17,7 @@
  * Anything else (a community's own words, a sign-in provider's own error, a member's name) is shown exactly as given.
  * The 12 words, codes and keys are never looked up: a name or a number is only put into a sentence.
  */
-import { formatDate, SIGN_IN_REFRESH_WORDS, SIGN_OUT_WORDS, t, tn, word, type WordKey } from '@beanpool/core';
+import { formatDate, SIGN_IN_REFRESH_WORDS, t, tn, word, type WordKey } from '@beanpool/core';
 
 /** Whole sentences, by their English. */
 const FIXED: Readonly<Record<string, WordKey>> = {
@@ -92,17 +92,8 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'The recovery kit couldn’t be made in this browser. Write the 12 words down instead.': word('The recovery kit couldn’t be made in this browser. Write the 12 words down instead.'),
     // lib/web-restore.ts: a restore with a sign-in.
     'Too many tries from this network. Please try again later.': word('Too many tries from this network. Please try again later.'),
-    // lib/delete-here.ts: Settings' Permanently Delete Account, and whether this browser's key stays.
-    "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.": word("Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy."),
-    'Checking whether this browser still needs your key…': word('Checking whether this browser still needs your key…'),
-    "Your key and 12 words leave this browser, for this web address. The phone app, and other communities' web addresses, keep their own copy. Write your 12 words down first if you use them anywhere else.": word("Your key and 12 words leave this browser, for this web address. The phone app, and other communities' web addresses, keep their own copy. Write your 12 words down first if you use them anywhere else."),
-    "Your key leaves this browser, for this web address. The phone app, and other communities' web addresses, keep their own copy.": word("Your key leaves this browser, for this web address. The phone app, and other communities' web addresses, keep their own copy."),
+    // lib/delete-here.ts: Settings' Delete my account, the key vault's copy.
     "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be brought back from → Remove.": word("If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be brought back from → Remove."),
-    // lib/delete-here.ts purgeHere: why the node's delete didn't happen (before webDeleteFailedLine's sentence: see FILLED).
-    "The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes the delete in this browser.": word("The community didn't answer. You can try again: if it deleted your account meanwhile, trying again finishes the delete in this browser."),
-    "The community's answer didn't confirm the delete. Try again.": word("The community's answer didn't confirm the delete. Try again."),
-    'This web app now talks to a different community. Open Delete account again.': word('This web app now talks to a different community. Open Delete account again.'),
-    'Failed to purge account from node. Active deals holding Beans in trust may need to be resolved first.': word('Failed to purge account from node. Active deals holding Beans in trust may need to be resolved first.'),
     // lib/words-clipboard.ts: under Copy All Words.
     'If you stay on this screen, the copy clears from your clipboard after a minute. On an iPhone or iPad, in Safari or in Firefox, it clears at your first tap or key press after that minute. If you leave this screen or switch to another app or tab first, it stays: copy something else over it.': word('If you stay on this screen, the copy clears from your clipboard after a minute. On an iPhone or iPad, in Safari or in Firefox, it clears at your first tap or key press after that minute. If you leave this screen or switch to another app or tab first, it stays: copy something else over it.'),
 };
@@ -245,28 +236,6 @@ const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => s
     {
         pattern: new RegExp(`^Couldn't refresh ${PROVIDER}, so nothing changed\\. Try again in a minute\\.$`),
         words: (m) => t(SIGN_IN_REFRESH_WORDS.failed, { provider: m[1] }),
-    },
-    // lib/delete-here.ts webKeepsKeyLine: the page's own community keeps the key, by its address and the one deleted at.
-    {
-        pattern: /^(Your key and 12 words stay|Your key stays) in this browser, for (\S+), the community this web address belongs to\. After the delete at (\S+), the web app goes back to (\S+)\.(?: (\S+) couldn't be reached, so it counts as a community you are still in\.)?$/,
-        words: (m) => {
-            const stays = m[1] === 'Your key stays'
-                ? t('Your key stays in this browser, for {home}, the community this web address belongs to.', { home: m[2] })
-                : t('Your key and 12 words stay in this browser, for {home}, the community this web address belongs to.', { home: m[2] });
-            const back = twoSentences(stays, t('After the delete at {here}, the web app goes back to {home}.', { here: m[3], home: m[4] }));
-            return m[5] ? twoSentences(back, t("{home} couldn't be reached, so it counts as a community you are still in.", { home: m[5] })) : back;
-        },
-    },
-    // lib/delete-here.ts webDeletedButLine: the browser's own error, shown as it came (the phone's says it of a phone).
-    {
-        pattern: /^Your account was deleted, but this browser couldn't be cleared \(([\s\S]*)\)\. Use Sign out of this browser to finish\.$/,
-        words: (m) => t("Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.", { reason: m[1], signOut: t(SIGN_OUT_WORDS.row.browser) }),
-    },
-    // lib/delete-here.ts webDeleteFailedLine: purgeHere's reason (one of the sentences above, or the community's own
-    // words, shown as they came), then that nothing here changed.
-    {
-        pattern: /^([\s\S]+?) Nothing was removed from this browser: your key is still here\.$/,
-        words: (m) => twoSentences(keyLineWords(m[1]), t('Nothing was removed from this browser: your key is still here.')),
     },
 ];
 

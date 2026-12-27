@@ -10,6 +10,7 @@ import type { RepeatPattern, ScopedDecisionList, ScopedEffect, GroupEffect, Tour
 import { POLL_NEXT_START_PATH, isPersonAccount, pollNextStartMs, readCommunityCard, readKnockForum, readKnockVia, signInsToRefresh, t, type DmLineDisclosure, type KnockForum, type KnockVia } from '@beanpool/core';
 import { readGroupInvitations, type GroupInvitations } from '@beanpool/core';
 import { PULSE_KNOWLEDGE_WITH, type PulseKnowledgeCard } from '@beanpool/core';
+import { readDeleteAnswer, type DeleteAnswer } from '@beanpool/core';
 import { busyError, isBusyAnswer, isBusyError, waitBeforeRetry, unseenBellNotices, type BellNotice } from '@beanpool/core';
 import { communityTagsOf, libraryTagOf, type CommunityTag, type LibraryLabel } from '@beanpool/core';
 import { hexToBytes } from '@noble/hashes/utils.js';
@@ -4215,13 +4216,13 @@ export async function getActivityFeedApi(limit: number = 50, offset: number = 0)
 // ===================== ACCOUNT DELETION & PURGE (#99) =====================
 
 /**
- * Settings' Delete account: the node the web app talks to deletes the account. Callers go through lib/delete-here.ts
- * `purgeHere`, which gives up after a timeout (`signal`) and counts only `{ ok: true }` as a delete.
+ * Settings' Delete my account: the node the web app talks to deletes the account. What its answer means is core's
+ * readDeleteAnswer, as on the phone; a request that failed on the way throws. Callers go through lib/delete-here.ts
+ * `purgeHere`, which gives up after a timeout (`signal`), and only `deleted` lets it touch this browser.
  */
-export async function purgeAccountApi(signal?: AbortSignal): Promise<{ ok: boolean; message: string }> {
-    return request<{ ok: boolean; message: string }>('POST', '/api/member/purge', {
-        action: 'purge_account',
-    }, signal);
+export async function purgeAccountApi(signal?: AbortSignal): Promise<DeleteAnswer> {
+    const res = await signedFetch('POST', '/api/member/purge', { action: 'purge_account' }, signal);
+    return readDeleteAnswer(res.status, await res.json().catch(() => undefined));
 }
 
 

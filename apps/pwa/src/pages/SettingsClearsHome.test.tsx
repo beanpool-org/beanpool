@@ -32,7 +32,7 @@ vi.mock('../lib/api', async () => {
         getNodeStats: vi.fn(async () => null),
         getCommunityHealth: vi.fn(async () => ({})),
         getSignInRecovery: vi.fn(async () => null),
-        purgeAccountApi: vi.fn(async () => ({ ok: true, message: 'Account purged' })),
+        purgeAccountApi: vi.fn(async () => ({ kind: 'deleted' })),
         getHome: vi.fn(),
     };
 });
@@ -95,7 +95,7 @@ function openSettings() {
 async function openDelete() {
     openSettings();
     fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
-    fireEvent.change(screen.getByLabelText(/Type callsign Kim or DELETE/), { target: { value: 'DELETE' } });
+    fireEvent.change(screen.getByLabelText('Type your name, Kim, to delete your account'), { target: { value: 'DELETE' } });
 }
 
 beforeEach(() => {
@@ -131,8 +131,8 @@ describe("every path that clears this browser's account storage takes the cached
         pageNode('member');
         const key = await keepKimsHome();
         await openDelete();
-        await waitFor(() => expect(screen.getByTestId('delete-key-plan')).toHaveTextContent('Your key and 12 words leave this browser'));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await waitFor(() => expect(screen.getByTestId('delete-stays')).toHaveTextContent('This is your only community in this browser, so the app signs out too.'));
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         expect(api.purgeAccountApi).toHaveBeenCalledTimes(1);
         await expectNoHomeLeft(key);
     });
@@ -143,8 +143,8 @@ describe("every path that clears this browser's account storage takes the cached
         const key = await keepKimsHome();
         expect(key).toBe(`${CASTLEMAINE}|me-pk`);
         await openDelete();
-        await screen.findByText(/Your key and 12 words stay in this browser/);
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await screen.findByText(/^You stay signed in on this browser for /);
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         expect(localStorage.getItem('bp_node_url')).toBeNull();
         await expectNoHomeLeft(key);
     });
@@ -224,8 +224,8 @@ describe('a Home still open when each path runs (another tab of this browser) dr
         const key = homeCacheKey(identity.publicKey);
         await homeOpen(key);
         await openDelete();
-        await waitFor(() => expect(screen.getByTestId('delete-key-plan')).toHaveTextContent('Your key and 12 words leave this browser'));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await waitFor(() => expect(screen.getByTestId('delete-stays')).toHaveTextContent('This is your only community in this browser, so the app signs out too.'));
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         await expectHomeSignedOut();
         await expectNoHomeLeft(key);
     });
@@ -237,8 +237,8 @@ describe('a Home still open when each path runs (another tab of this browser) dr
         expect(key).toBe(`${CASTLEMAINE}|me-pk`);
         await homeOpen(key);
         await openDelete();
-        await screen.findByText(/Your key and 12 words stay in this browser/);
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /Purge Account/ })); });
+        await screen.findByText(/^You stay signed in on this browser for /);
+        await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
         await expectHomeReadAfresh();
         await act(async () => { await new Promise(r => setTimeout(r, 30)); });
         expect(idb.peek('beanpool-home', 'answers', key)).toBeUndefined();

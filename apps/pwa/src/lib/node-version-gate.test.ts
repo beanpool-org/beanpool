@@ -328,7 +328,7 @@ describe('Delete account (lib/delete-here.ts)', () => {
         localStorage.setItem('bp_node_url', OLD);
         const reached = communities({ [OLD]: '1.2.37' });
         const out = await purgeHere({ kind: 'last', here: OLD });
-        expect(out).toEqual({ ok: false, reason: LINE_OLD });
+        expect(out).toEqual({ kind: 'not-sent', reason: LINE_OLD });
         expect(reached).toEqual([`${OLD}/api/community/health`]);
     });
 });

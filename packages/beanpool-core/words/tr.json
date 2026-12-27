@@ -3882,6 +3882,7 @@
   "Checking your Ledger…": "Defterin kontrol ediliyor…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Defterin bu ödemeyi göstermiyor, yani ödeme gerçekleşmedi. Şimdi yeniden ödeyebilirsin.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Topluluğunun sunucusu yanıt vermedi, bu yüzden hiçbir şey gönderilmedi. Sinyalin olduğunda tekrar dene.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Topluluğunun sunucusu yanıt vermedi, bu yüzden etkinlikte yaptığın değişiklikler kaydedilmiş de olabilir, kaydedilmemiş de. Kontrol etmek için etkinliği aç.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Topluluğunun sunucusu yanıt vermedi, bu yüzden bu kişi arkadaşlarından zaten kaldırılmış olabilir. Öğrenmek için tekrar Kaldır'a bas.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Topluluğunun sunucusu yanıt vermedi, bu yüzden zaten katılmış olabilirsin. Öğrenmek için tekrar dene: asla iki kez katılmış olmazsın.",
   "{fee} fee to the Commons": "Ortak'a {fee} ücret",

@@ -77,7 +77,7 @@ const readPanel = (page) => page.evaluate(() => {
     const left = box.left + panel.clientLeft;
     const right = left + panel.clientWidth;
     const clipped = (el) => {
-        for (let a = el.parentElement; a && a !== panel; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true;
+        for (let a = el.parentElement; a && a !== panel && a.getAttribute('data-testid') !== 'new-post-body'; a = a.parentElement) if (getComputedStyle(a).overflowX !== 'visible') return true;
         return false;
     };
     const name = (el) => `${el.tagName.toLowerCase()}${el.getAttribute('data-testid') ? `[${el.getAttribute('data-testid')}]` : ''}.${String(el.className).split(/\s+/).slice(0, 3).join('.')} "${(el.textContent || el.getAttribute('placeholder') || '').trim().slice(0, 28)}"`;
@@ -90,20 +90,11 @@ const readPanel = (page) => page.evaluate(() => {
     }
     const price = panel.querySelector('input[inputmode="decimal"]');
     const pr = price ? price.getBoundingClientRect() : null;
-    const category = Array.from(panel.querySelectorAll('select')).find((s) => s.querySelector('option[value="food"]'));
-    let categoryRoom = null;
-    if (category) {
-        const cs = getComputedStyle(category);
-        const ctx = document.createElement('canvas').getContext('2d');
-        ctx.font = cs.font;
-        const words = category.selectedOptions[0]?.textContent || '';
-        categoryRoom = { words, need: ctx.measureText(words).width, box: category.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) };
-    }
+    const body = panel.querySelector('[data-testid="new-post-body"]');
     return {
-        left, right, scrollWidth: panel.scrollWidth, clientWidth: panel.clientWidth, past,
+        left, right, scrollWidth: Math.max(panel.scrollWidth, body.scrollWidth - body.clientWidth + panel.clientWidth), clientWidth: panel.clientWidth, past,
         price: pr ? { left: pr.left, right: pr.right, width: pr.width } : null,
         pageSideways: document.documentElement.scrollWidth - document.documentElement.clientWidth,
-        categoryRoom,
     };
 });
 
@@ -177,15 +168,7 @@ try {
             };
             const shot = async (name) => {
                 if (!SHOTS) return;
-                const panel = page.locator('[data-testid="map-new-post-panel"]');
-                if (await panel.count()) {
-                    // The whole panel, scrolled through: its full height in one picture.
-                    await panel.evaluate((el) => { el.style.maxHeight = 'none'; el.style.top = '0'; el.style.bottom = 'auto'; el.style.position = 'absolute'; });
-                    await panel.screenshot({ path: path.join(SHOTS, `${name}-${view.name}-${dark ? 'dark' : 'light'}.png`) });
-                    await panel.evaluate((el) => { el.style.maxHeight = ''; el.style.top = ''; el.style.bottom = 'calc(var(--bottom-nav-offset) + 0.5rem)'; el.style.position = ''; });
-                } else {
-                    await page.screenshot({ path: path.join(SHOTS, `${name}-${view.name}-${dark ? 'dark' : 'light'}.png`) });
-                }
+                await page.screenshot({ path: path.join(SHOTS, `${name}-${view.name}-${dark ? 'dark' : 'light'}.png`) });
             };
             const judgePanel = async (what, wantsPrice) => {
                 await page.waitForSelector('[data-testid="map-new-post-panel"]', { timeout: 20_000 });
@@ -199,7 +182,6 @@ try {
                         `${tag} ${what}: the price box is inside the panel${read.price ? ` (${px(read.price.left)}..${px(read.price.right)}, ${px(read.price.width)} wide)` : ' (no price box)'}`);
                 }
                 check(read.pageSideways <= 0, `${tag} ${what}: the page does not scroll sideways`);
-                if (read.categoryRoom) console.log(`    category box: "${read.categoryRoom.words}" ${px(read.categoryRoom.need)} of words in ${px(read.categoryRoom.box)} (less the select's arrow)`);
                 await shot(what.replace(/\W+/g, '-'));
             };
             const panel = page.locator('[data-testid="map-new-post-panel"]');
@@ -217,10 +199,14 @@ try {
             }
 
             // 3. An Event, from the same panel.
+            const back = panel.getByRole('button', { name: 'Back' });
+            await back.click();
+            await judgePanel('chooser', false);
             await panel.locator('button[aria-describedby="new-post-type-line-event"]').click();
             await judgePanel('event', false);
 
             // 4. A Poll with four options, each with its remove button.
+            await back.click();
             await panel.locator('button[aria-describedby="new-post-type-line-poll"]').click();
             for (let i = 0; i < 2; i++) await panel.getByRole('button', { name: '+ Add option' }).click();
             check(await panel.getByRole('button', { name: /^Remove option/ }).count() === 4, `${tag}: the poll shows four options, each with Remove`);
@@ -229,6 +215,9 @@ try {
             // 5. A Need.
             await open('view=need');
             await judgePanel('need', true);
+            // Design SM4: the title box starts at or above 140 px.
+            const titleTop = await panel.locator('[data-field="title"] input').evaluate((el) => el.getBoundingClientRect().top);
+            check(titleTop <= 140, `${tag} need: the title box starts at ${px(titleTop)}, at or above 140px`);
 
             // 6. Your deals: In Progress (with its count), My Posts, History; then with Bills as the fourth.
             for (const bills of [false, true]) {

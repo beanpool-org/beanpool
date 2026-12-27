@@ -3882,6 +3882,7 @@
   "Checking your Ledger…": "Comprobando tu Registro…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Tu Registro no muestra este pago, así que no se hizo. Ya puedes volver a pagar.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "El servidor de tu comunidad no respondió, así que no se envió nada. Inténtalo de nuevo cuando tengas señal.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "El servidor de tu comunidad no respondió, así que puede que tus cambios en el evento se hayan guardado o puede que no. Abre el evento para comprobarlo.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "El servidor de tu comunidad no respondió, así que es posible que esa persona ya no esté entre tus amigos. Presiona Quitar de nuevo para saberlo.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "El servidor de tu comunidad no respondió, así que es posible que ya te hayas unido. Inténtalo de nuevo para saberlo: nunca te unes dos veces.",
   "{fee} fee to the Commons": "{fee} de comisión para los Bienes comunes",

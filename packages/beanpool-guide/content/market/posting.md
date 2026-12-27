@@ -27,17 +27,17 @@ In a community with Beans you need a name and a profile photo. Where there are n
 - **Price:** a number of beans. Tap the unit button to choose **Total**, **/ Hr**, **/ Dy**, **/ Wk** or **/ Mo**. Tap **FREE** to give it away. A listing priced at 0 reads **Free** wherever its price is shown, with no Beans sign, and a Need at 0 reads **Free help wanted** on its own page. A post priced above 0 **/ Wk** or **/ Mo** makes a standing deal when someone takes it up: each week or month is paid when it starts. A free post, or a thing you lend with a weekly fee, does not. See "Standing deals". On an Offer of several of the same thing, choose **Each**: you set a price for one, say how many you have, and can add a price for all of them. See "Selling more than one".
 - Tap **Post Offer** or **Post Need**.
 
-Until everything needed is filled in, the button names the first thing still missing, from the top of the form down: **Add a title**, **Pick a category**, **Add a description**, **Add a photo**, **Say where**, **Set a price**. On the phone, tapping it takes you there.
+Until everything needed is filled in, the button names the first thing still missing, from the top of the form down: **Add a title**, **Pick a category**, **Add a description**, **Add a photo**, **Say where**, **Set a price**. Tapping it takes you there.
 
 In the web app the steps are a little different:
 
 - Tap the **+** button on the Map (named **New Post**), or **+ ADD POST** on the Market. On a small window the Market's is a round **+**, and Home has it too.
-- The form opens on the Map.
-- To place your pin, tap **My location**, or tap **Drop a pin** and then tap the map. There is no **Confirm Pin**.
-- The price is a number box and a unit list (**Total**, **/ Hr**, **/ Dy**, **/ Wk**, **/ Mo**). There is no **FREE** button: type 0 to give it away.
+- Pick what you are posting: **Offer**, **Need**, **Poll** or **Event**. The **‹** button at the top comes back to that choice.
+- The form is in the phone's order: title, category, tags, description, photos, where, price. On a small window it fills the screen.
+- To place your pin, tap **My location**, or tap **Drop a pin**, tap the map, then **Confirm**.
+- The price is a number box and a unit list (**Total**, **/ Hr**, **/ Dy**, **/ Wk**, **/ Mo**). Tap **FREE** to give it away.
 - The title has no 50-character limit.
-- The button names what is missing in the same words as on the phone. It stays grey, and does nothing when tapped, until everything is filled in.
-- The form keeps no draft.
+- An unfinished Offer or Need is kept in your browser, and comes back the next time you post.
 
 ## On the global community
 

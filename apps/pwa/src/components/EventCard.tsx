@@ -47,6 +47,7 @@ import { PostTagChips } from './PostTagChips';
 import { ListPhoto } from './ListPhoto';
 import { ImageLightbox } from './ImageLightbox';
 import { ReportModal } from './ReportModal';
+import { BlockAuthorButton } from './BlockAuthorButton';
 import {
     BOX_LABEL, CARD_INK, COMPACT_EVENT_BODY, COMPACT_EVENT_HEAD, COMPACT_EVENT_MARK, COMPACT_EVENT_TEXT, COMPACT_LEAD, COMPACT_LINES, COMPACT_MARK,
     COMPACT_MARK_GIVES, COMPACT_PIECE, COMPACT_PICTURE, COMPACT_ROW, COMPACT_TITLE_GIVES, COMPACT_WORD,
@@ -760,6 +761,8 @@ interface EventDetailProps {
     onChange?: (post: MarketplacePost) => void;
     /** After a cancel, with the event as it reads now (CANCELLED), or null when it could not be re-read. */
     onCancelled?: (post: MarketplacePost | null) => void;
+    /** The member blocked the host from here: the page leaves the event. Absent where they can't (not a member here), and then no Block is offered. */
+    onBlocked?: () => void;
     /**
      * Host only: open the create form in edit mode, filled from this event (events round 2, decision 29).
      * The node refuses edits to an ended or cancelled event, so the page says why instead of offering it.
@@ -799,7 +802,7 @@ function useEventChatNew(publicKey: string | null | undefined, postId: string): 
     return n;
 }
 
-export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenProfile, onOpenTag, onOpenFreeTag, onChange, onCancelled, onEdit, onOpenChat, onCopyToNewDate, onChangeThisDateOnly }: EventDetailProps) {
+export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenProfile, onOpenTag, onOpenFreeTag, onChange, onCancelled, onBlocked, onEdit, onOpenChat, onCopyToNewDate, onChangeThisDateOnly }: EventDetailProps) {
     // The named line a Going or an Interested may bring under the answer (slice N5b, the phone's N2b: core's rule decides,
     // once per kind), offered once their reminder choice is read; leaving the page is its no.
     const notify = useNotifyLine(identity?.publicKey, true, identity);
@@ -1205,17 +1208,21 @@ export function EventDetail({ post, identity, distanceKm, onShowOnMap, onOpenPro
                     </div>
                 )}
 
-                {/* 14. Report, last and small, as the listing's page has it: the web's event page had none (DW1). */}
+                {/* 14. Report, and Block beside it, last and small, as the listing's page has them. A copy from another community
+                    shows no host, so it names nobody to block. */}
                 {canReport && (
                     <>
-                        <button
-                            type="button"
-                            data-testid="event-report"
-                            onClick={() => setReporting(true)}
-                            className={`self-start inline-flex items-center min-h-[48px] px-0 bg-transparent border-0 cursor-pointer hover:underline ${PAGE_TYPE.report} ${PAGE_INK.danger} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded`}
-                        >
-                            {t('🚩 Report')}
-                        </button>
+                        <div className="flex flex-wrap items-center gap-x-6 min-w-0">
+                            <button
+                                type="button"
+                                data-testid="event-report"
+                                onClick={() => setReporting(true)}
+                                className={`self-start inline-flex items-center min-h-[48px] px-0 bg-transparent border-0 cursor-pointer hover:underline ${PAGE_TYPE.report} ${PAGE_INK.danger} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded`}
+                            >
+                                {t('🚩 Report')}
+                            </button>
+                            {!copy && onBlocked && <BlockAuthorButton me={identity!.publicKey} authorPubkey={p.authorPublicKey} name={p.authorCallsign} onBlocked={onBlocked} />}
+                        </div>
                         <ReportModal
                             isOpen={reporting}
                             onClose={() => setReporting(false)}

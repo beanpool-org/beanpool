@@ -11,12 +11,16 @@
  */
 import { render, screen, waitFor, within } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { seriesDateLabel } from '@beanpool/core';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { pickedChildSafety, seriesDateLabel } from '@beanpool/core';
 import { EventDetail } from './EventCard';
 import { eventRepeatCaption } from '../lib/events';
 import { BOX_LABEL, EVENT_ANSWER, PAGE_BOX, PAGE_BUTTON, chip } from './market-card-shell';
 import * as api from '../lib/api';
+import { blockUser } from '../lib/blocklist';
+import { childSafetyGoesAtOnce } from '../member-sheet.test-support';
+
+vi.mock('../lib/blocklist', async (orig) => ({ ...(await orig<typeof import('../lib/blocklist')>()), blockUser: vi.fn(async () => true) }));
 
 vi.mock('../lib/api', async () => {
     const actual = await vi.importActual('../lib/api');
@@ -72,7 +76,7 @@ const before = (a: Element, b: Element) => !!(a.compareDocumentPosition(b) & Nod
 /** Every class on the page and in what it opened (the lightbox and the report form are portals on the body). */
 const allClasses = () => Array.from(document.body.querySelectorAll('[class]')).map(el => el.getAttribute('class')).join(' ');
 
-beforeEach(() => { vi.mocked(api.reportAbuse).mockClear(); });
+beforeEach(() => { vi.mocked(api.reportAbuse).mockClear(); vi.mocked(blockUser).mockClear(); });
 afterEach(() => { document.documentElement.style.fontSize = ''; });
 
 describe('the event page at 320 px, 130% text: the parts in the design\'s order', () => {
@@ -349,6 +353,36 @@ describe('🚩 Report, at the foot (the web\'s event page had none)', () => {
         await userEvent.click(report);
         const form = await screen.findByRole('dialog');
         expect(form.textContent).toContain(`Report ${market.title}`);
+    });
+
+    it.each(['report', 'block'] as const)('Child safety from its %s reaches the owners at once', async (door) => {
+        renderAt320(<EventDetail post={market} identity={identity} onBlocked={() => {}} />);
+        await userEvent.click(screen.getByTestId(door === 'report' ? 'event-report' : 'block-author'));
+        if (door === 'block') { await childSafetyGoesAtOnce('block', 'host-pk', vi.mocked(api.reportAbuse) as unknown as Mock, vi.mocked(blockUser) as unknown as Mock); return; }
+        await userEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: /^Child safety$/ }));
+        await userEvent.click(screen.getByRole('button', { name: 'Submit report' }));
+        await waitFor(() => expect(pickedChildSafety(vi.mocked(api.reportAbuse).mock.calls[0]?.[2])).toBe(true));
+    });
+
+    it('Block beside it names the host, sends no report, and the page is told once Done is tapped; a copy, whose host is hidden, has none', async () => {
+        const onBlocked = vi.fn();
+        const { unmount } = renderAt320(<EventDetail post={market} identity={identity} onBlocked={onBlocked} />);
+        expect(screen.getByTestId('block-author').textContent).toBe('Block Damo');
+        // Report, then Block: nothing to press after them.
+        expect(within(screen.getByTestId('event-detail')).getAllByRole('button').slice(-2)).toEqual([screen.getByTestId('event-report'), screen.getByTestId('block-author')]);
+        await userEvent.click(screen.getByTestId('block-author'));
+        await userEvent.click(screen.getByTestId('member-sheet-go'));
+        await screen.findByTestId('member-sheet-done');
+        expect(vi.mocked(blockUser).mock.calls).toEqual([['host-pk']]);
+        expect(api.reportAbuse).not.toHaveBeenCalled();
+        expect(onBlocked).not.toHaveBeenCalled();
+        await userEvent.click(screen.getByRole('button', { name: 'Done' }));
+        expect(onBlocked).toHaveBeenCalledTimes(1);
+        unmount();
+        const from = { host: 'riverside.example', postId: 'home-1', name: 'Riverside', url: 'https://riverside.example', door: 'ask' };
+        renderAt320(<EventDetail post={{ ...market, shownCopy: true, shownFrom: from }} identity={identity} onBlocked={onBlocked} />);
+        expect(screen.getByTestId('event-report')).toBeInTheDocument();
+        expect(screen.queryByTestId('block-author')).toBeNull();
     });
 
     it('sends the report about this event and its host', async () => {

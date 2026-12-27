@@ -19,6 +19,8 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
+// The Report and Block sheet is drawn in report-block-sheet-render.test.ts; here it only has to be a component.
+vi.mock('../../components/ReportBlockSheet', () => ({ ReportBlockSheet: () => null }));
 vi.mock('react-native', async () => (await import('./profile-events-words-harness')).nativeMock(alerts));
 
 const nav = vi.hoisted(() => ({ params: {} as Record<string, string> }));
@@ -197,7 +199,7 @@ describe("another member's profile: each way its trust read ends (row D)", () =>
         });
     }
 
-    it('a key with no card whose read got no answer shows only Try again and the key: no name line, no Block', async () => {
+    it('a key with no card whose read got no answer shows only Try again and the key: no name line, no ⋯ menu', async () => {
         trustRead.next = () => Promise.reject(new TypeError('Network request failed'));
         await open(STRANGER);
         expect(byTestId('profile-key-unread')).toBeTruthy();
@@ -212,7 +214,7 @@ describe("another member's profile: each way its trust read ends (row D)", () =>
         await settle();
         expect(byTestId('profile-key-unread')).toBeNull();
         expect(button('+ Add friend'), 'the actions, once the node has answered').toBeTruthy();
-        expect(button('Block'), 'Block, once the node has answered').toBeTruthy();
+        expect(byTestId('profile-more'), 'the ⋯ menu (Report, Block), once the node has answered').toBeTruthy();
     });
 
     // What names a key with no card on this phone, when its read got no answer (or is still out). Only a key nothing names
@@ -239,7 +241,7 @@ describe("another member's profile: each way its trust read ends (row D)", () =>
                 expect(!!byTestId('profile-key-unread'), 'the Try-again-only screen').toBe(want.unread);
                 expect(!!button('+ Add friend'), '+ Add friend').toBe(!want.unread);
                 expect(!!button('Message'), 'Message').toBe(!want.unread);
-                expect(!!button('Block'), 'Block').toBe(!want.unread);
+                expect(!!byTestId('profile-more'), 'the ⋯ menu').toBe(!want.unread);
                 if (want.name) expect(text()).toContain(want.name);
                 expect(!!tick(), 'no tick: neither a card nor the node vouches for the key').toBe(false);
                 expect(text()).not.toContain('Network request failed');
@@ -247,14 +249,14 @@ describe("another member's profile: each way its trust read ends (row D)", () =>
         }
     });
 
-    it('enterprises off: while a key with no card is read it is drawn as a member, with no Message, + Add friend or Block', async () => {
+    it('enterprises off: while a key with no card is read it is drawn as a member, with no Message, + Add friend or ⋯ menu', async () => {
         nodeFeatures.value = { beans: true, enterprises: false };
         trustRead.next = () => new Promise(() => {});
         await open(STRANGER);
         expect(text()).toContain(SPINNER);
         expect(button('+ Add friend')).toBeFalsy();
         expect(button('Message')).toBeFalsy();
-        expect(button('Block')).toBeFalsy();
+        expect(byTestId('profile-more')).toBeFalsy();
     });
 
     it('enterprises off: a key with a card keeps its actions while the node is read', async () => {
@@ -262,7 +264,7 @@ describe("another member's profile: each way its trust read ends (row D)", () =>
         trustRead.next = () => new Promise(() => {});
         await open(KOFI);
         expect(button('+ Add friend')).toBeTruthy();
-        expect(button('Block')).toBeTruthy();
+        expect(byTestId('profile-more')).toBeTruthy();
     });
 
     it('a ratings read still out when the profile read got no answer draws no blank card with a spinner ("Also seen" 1)', async () => {

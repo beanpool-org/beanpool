@@ -18,6 +18,7 @@ import { MembersOnlyListings, isMembersOnlyRefusal } from '../components/Members
 import { PollCard } from '../components/PollCard';
 import { PollGridTile } from '../components/PollGridTile';
 import { EventCard, EventDetail } from '../components/EventCard';
+import { BlockAuthorButton } from '../components/BlockAuthorButton';
 import { PostTagChips } from '../components/PostTagChips';
 import { SharePostButtons } from '../components/SharePost';
 import { ShowOnGlobalHostRow } from '../components/ShowOnGlobalRow';
@@ -700,6 +701,8 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         const handleKeyDown = (e: globalThis.KeyboardEvent) => {
             if (e.key === 'Escape') {
                 if (lightboxState?.isOpen || showDealsModal) return;
+                // A sheet over the listing or the event (Block, Report) has Escape first, and has closed by now if it was asked first.
+                if (e.defaultPrevented || document.querySelector('[aria-modal="true"]')) return;
                 e.preventDefault();
                 e.stopPropagation();
                 setSelectedPost(null);
@@ -1781,6 +1784,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
         </>
     );
     if (selectedPost) {
+        // Block beside Report, on a listing and an event alike: for a member (the node names no author to anyone else), and never
+        // an enterprise they keep, as its own page and the phone have it.
+        const mayBlockAuthor = !!identity && !isVisitor && isMember !== false && isMember !== null && !keeperOf.includes(selectedPost.authorPublicKey);
         if (selectedPost.type === 'event') {
             return (
                 <div className="p-4 sm:p-6 w-full max-w-3xl mx-auto pb-24" style={{ paddingBottom: 'calc(var(--bottom-nav-offset) + 4rem)' }}>
@@ -1817,6 +1823,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                         onOpenFreeTag={openFree}
                         onChange={(p) => { setSelectedPost(p); setYourEventsKey(k => k + 1); refresh().catch(() => {}); }}
                         onCancelled={(p) => { if (p) setSelectedPost(p); setYourEventsKey(k => k + 1); refresh().catch(() => {}); }}
+                        onBlocked={mayBlockAuthor ? () => { setSelectedPost(null); setSelectedTxId(null); backOut?.onBack(); } : undefined}
                     />
                     {forumHere && <div className="mt-4"><ForumLinkedTopics kind="event" id={selectedPost.id} heading={t(LINK_WORDS.talkedAbout)} onOpenTopic={(id) => onNavigate?.('forum-topic', id)} /></div>}
                 </div>
@@ -4036,18 +4043,34 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                             </div>
                         )}
 
-                        {/* 13. Report, last and small, as the event page has it: for anyone but its author. */}
+                        {/* 13. Report, and Block beside it for a member, last and small, as the event page has them: for anyone but its author. */}
                         {!isOwnPost && (
                             <div className="flex flex-col gap-2 min-w-0">
-                                <button
-                                    type="button"
-                                    data-testid="listing-report"
-                                    onClick={() => { setShowReportForm(!showReportForm); setReportNote(null); }}
-                                    aria-expanded={showReportForm}
-                                    className={`self-start inline-flex items-center min-h-[48px] px-0 bg-transparent border-0 cursor-pointer hover:underline ${PAGE_TYPE.report} ${PAGE_INK.danger} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded`}
-                                >
-                                    {t('🚩 Report')}
-                                </button>
+                                <div className="flex flex-wrap items-center gap-x-6 min-w-0">
+                                    <button
+                                        type="button"
+                                        data-testid="listing-report"
+                                        onClick={() => { setShowReportForm(!showReportForm); setReportNote(null); }}
+                                        aria-expanded={showReportForm}
+                                        className={`self-start inline-flex items-center min-h-[48px] px-0 bg-transparent border-0 cursor-pointer hover:underline ${PAGE_TYPE.report} ${PAGE_INK.danger} focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500 rounded`}
+                                    >
+                                        {t('🚩 Report')}
+                                    </button>
+                                    {mayBlockAuthor && (
+                                        <BlockAuthorButton
+                                            me={identity!.publicKey}
+                                            authorPubkey={selectedPost.authorPublicKey}
+                                            name={selectedPost.authorCallsign}
+                                            onBlocked={() => {
+                                                setSelectedPost(null);
+                                                setSelectedTxId(null);
+                                                setEditMode(false);
+                                                setEditPhotos([]);
+                                                backOut?.onBack();
+                                            }}
+                                        />
+                                    )}
+                                </div>
 
                                 {showReportForm && (
                                     <div className="bg-red-50 dark:bg-red-950/40 border border-red-100 dark:border-red-900 rounded-xl p-4 shadow-inner">

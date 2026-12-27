@@ -578,7 +578,7 @@ async function screens(ctx, dark) {
     await page.goto(`${local.origin}/app?post=${post.id}`, { waitUntil: 'load' });
     await page.addStyleTag({ content: `html { font-size: ${TEXT_SCALE * 100}% !important; }` });
     await page.getByRole('button', { name: /Back|←/ }).first().click({ timeout: 5000 }).catch(() => {});
-    await page.getByRole('button', { name: 'ADD POST' }).last().click({ timeout: 15000 });
+    await page.getByTestId('market-add-post').click({ timeout: 15000 });
     await page.getByTestId('map-new-post-panel').waitFor({ timeout: 15000 });
     const panel = page.getByTestId('map-new-post-panel');
     await panel.getByRole('button', { name: /Offer/ }).first().click();
@@ -607,7 +607,9 @@ async function screens(ctx, dark) {
         check(!(await doorTick.locator('input').isChecked()), 'unticked and ticked again, the door is off: it is never found on');
         await page.getByTestId('show-on-global-tick').locator('input').click();
     }
-    await panel.getByRole('button', { name: /^Event$/ }).first().click();
+    // Back to the chooser, where the kinds are.
+    await panel.getByRole('button', { name: 'Back' }).click();
+    await panel.getByRole('button', { name: /^Event$/ }).click();
     const eventTick = await page.getByTestId('show-on-global-tick').waitFor({ timeout: 15000 }).then(() => true, () => false);
     check(eventTick, 'the event composer has the tick');
     if (eventTick) {

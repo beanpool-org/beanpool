@@ -11,7 +11,7 @@
 
 import { offerNeedButton } from '../lib/offer-need-submit';
 import { CategoryField, NewPostFrame, PinStepBar, PostFieldBox, goToFirstError, goToPostField, useCategorySheet } from '../components/NewPostComposer';
-import { formDrawn, keptWords, postGoesOut, sameWords, stillSending, watchSends, type PostWords } from '../lib/composer-sends';
+import { keptWords, postGoesOut, sameWords, stillSending, watchSends, type PostWords } from '../lib/composer-sends';
 import { failedAwayWords, writeAnswerLost } from '../lib/lost-answer';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
 import { POST_TYPE_LINES, own, upperCase, parseHundredths, helperGetsLine, marketFeeLine, youGetLine } from '@beanpool/core';
@@ -80,7 +80,7 @@ import { AddressSearch } from '../components/AddressSearch';
 import { NewAccountCard } from '../components/NewAccountCard';
 import { nodeRefusal, PROBATION_LIMIT, type NodeRefusal } from '../lib/node-refusal';
 import { giftSheetFor, giftThanksFor } from '../lib/gift-moment';
-import { dropComposerPost, keepComposerPost, keptPostClosed, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost } from '../lib/composer-draft';
+import { dropComposerPost, EVERYONE, keepComposerPost, keptPostClosed, keptPostHasWords, keptPostPrint, readComposerPost, type KeptPost, type PostAudience } from '../lib/composer-draft';
 import { composerVisitorNote, visitorsSeeListings } from '../lib/visitor-lobby';
 import { communityInfoOnce } from '../lib/visitor-lobby-gate';
 import { ShowOnGlobalTick, TakeQuestionsTick, showEventOnGlobal, useTakeQuestionsTick } from '../components/ShowOnGlobalRow';
@@ -214,11 +214,14 @@ function visibleMapFrame(map: L.Map): MapFrame {
     return { width: x, height: y - nav };
 }
 
+/** Who the form's post is for. `kept`: words put away or kept came back with it, so its group is confirmed before they can go. */
+interface Audience extends PostAudience { kept?: boolean }
+
 /** A Need as the member typed it, kept while an Offer is written in its place (the Need door, DESIGN-credit-unlock-offer-fable.md §2.7). */
 interface NeedAside {
     title: string; description: string; category: string; tags: string[]; freeTags: string[]; credits: string; priceType: PriceUnit;
     repeatable: boolean; cashAlsoNeeded: boolean; reach: PostReach; reachPeers: string[]; photos: string[]; focus: unknown;
-    audienceScope: 'public' | 'group'; targetGroupId: string; topic: string | null;
+    audience: Audience; topic: string | null;
     lat: number | null; lng: number | null; approximate: boolean; exact: { lat: number; lng: number } | null;
 }
 
@@ -320,8 +323,18 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [posts, setPosts] = useState<MarketplacePost[]>([]);
     const [showNewPost, setShowNewPost] = useState(false);
     const [userGroups, setUserGroups] = useState<Group[]>([]);
-    const [audienceScope, setAudienceScope] = useState<'public' | 'group'>('public');
-    const [targetGroupId, setTargetGroupId] = useState<string>('');
+    const [groupsFailed, setGroupsFailed] = useState(false);
+    // THE AUDIENCE. Words written while the post was for a group never stand in a form set to Everyone unless the member set it
+    // so there. So only the member's own choices call `setAudience` (renderAudience, and an event's Post as): the page's own
+    // changes go through `audienceBecomes`, which empties a form written for one group before it is for anyone else. Put away
+    // or kept in this browser, the words keep their audience, and come back with it.
+    // It fails closed (`audienceHeld`): a group that came back with the words and isn't one the member can post to now (they
+    // left it, it closed, the list hasn't loaded or couldn't be read), or that can't be named, keeps the words and can't be
+    // posted until the member picks who sees it.
+    const [audience, setAudience] = useState<Audience>(EVERYONE);
+    const { scope: audienceScope, groupId: targetGroupId } = audience;
+    const audienceNow = useRef(audience);
+    audienceNow.current = audience;
     const [profileGateMsg, setProfileGateMsg] = useState<string | null>(null);
     const [showCommonsInfo, setShowCommonsInfo] = useState(false);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
@@ -600,6 +613,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     function putKeptIn(kept: KeptPost) {
         keptAside.current = false;
         formKept.current = kept.type;
+        audienceBecomes({ ...kept.audience, kept: true });
         setNewPostType(kept.type); setKindPicked(true);
         setNewPostTitle(kept.title); setNewPostDescription(kept.description); setNewPostCategory(kept.category);
         setNewPostTags(kept.tags); setNewPostFreeTags(kept.freeTags); setNewPostCredits(kept.credits);
@@ -777,11 +791,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             topic: draftTopicRef.current,
             // As it would be sent: an Approximate pin rounded, never the exact spot behind it (exactPinRef).
             pin: postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate } : null,
+            audience: { scope: audienceScope, groupId: targetGroupId },
         };
         // A kept post waiting outside the form (A) stays as it is while the form holds nothing of the member's; an Offer or a
         // Need they write there takes its place, as the one kept post.
         if (keptAside.current) {
-            // A group's post never takes the kept post's place (the phone's group posts are their own screen).
+            // A group's post never takes the place of one waiting (the phone's group posts are their own screen).
             if (!keptPostHasWords(post) || audienceScope === 'group') return;
             keptAside.current = false;
         }
@@ -794,7 +809,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         keptPending.current = { author, post };
         const timer = setTimeout(() => { keptPending.current = null; keepComposerPost(author, post); }, 300);
         return () => clearTimeout(timer);
-    }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, audienceScope, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
+    }, [showNewPost, identity?.publicKey, eventEdit, eventIsCopy, audienceScope, targetGroupId, newPostType, newPostTitle, newPostDescription, newPostCategory, newPostTags,
         newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus, postLat, postLng,
         postApproximate]);
     useEffect(() => () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); }, []);
@@ -844,13 +859,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         drawSends(n => n + 1);
     };
     useEffect(() => watchSends((author, landed) => onSend.current(author, landed)), []);
-    // Whether the form, open or put away, still has the words of a post sent from it; never once the page has gone. A post that
-    // failed after the form was left is silent only while it does, or while this browser keeps it (lib/composer-sends.ts).
-    const formHolds = useRef<(words: PostWords) => boolean>(() => false);
-    formHolds.current = words => !eventEdit && sameWords(words, formWords());
-    useEffect(() => { formDrawn(showNewPost && kindPicked && !eventEdit && !pollWeekHolds ? formWords() : null); });
-    // Below the effect that writes the kept post as the page goes: what is kept is kept before anything is said to be lost.
-    useEffect(() => () => { formHolds.current = () => false; formDrawn(null); }, []);
     /**
      * The form held the post that went up: empty, at the chooser. An Offer or a Need takes the kept post with it; a kept post
      * behind a poll or an event wasn't the one sent, and waits outside the form (A). What a door was asking about is up, so
@@ -868,7 +876,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const asked = kindAskRef.current;
         setKindAsk(null);
         resetEventForm();
-        setPollOptions(['', '']); setPollDurationDays(POLL_DAYS_DEFAULT); setPollOpenVote(false); setPollOther(false);
+        resetPoll();
         cancelDraftShopRef.current?.(); setComposerShop({ kind: 'hidden' }); setComposerInShop(false);
         setAlsoOnGlobal(false);
         setKindPicked(!!asked || !!replaceAsk);
@@ -883,7 +891,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setPosting(true);
         const session = composerSession.current;
         const left = () => session !== composerSession.current;
-        const send = postGoesOut(identity?.publicKey ?? '', formWords(), words => formHolds.current(words));
+        const send = postGoesOut(identity?.publicKey ?? '', formWords());
         return {
             left, landed: send.landed,
             failed: (e: any, what: string) => { if (left()) send.failed(() => alert(failedAwayWords(e, what))); else showPostError(e, what); },
@@ -1045,8 +1053,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // ⚡ Bolt: O(1) Map lookup for user groups by ID instead of O(G) .find() scans on render
     const userGroupsById = useMemo(() => new Map(userGroups.map(g => [g.id, g])), [userGroups]);
     const convenorGroups = userGroups.filter(g => g.viewerRole === 'convenor');
+    const audienceHeld = !eventEdit && !!audience.kept && audienceScope === 'group' && !userGroupsById.has(targetGroupId);
+    // The host the form stands by: an enterprise hosts for everyone, a group for itself, so a host left from another audience
+    // is Me. Else an event written for a group went out to everyone, the enterprise's, under "Only {group} can see this".
+    const hostNow = eventHost.startsWith(audienceScope === 'group' ? 'ent:' : 'group:') ? 'me' : eventHost;
     // An enterprise is hosting this event, so its audience is the whole community and nothing else (#1054).
-    const enterpriseHostsEvent = newPostType === 'event' && !eventEdit && eventHost.startsWith('ent:');
+    const enterpriseHostsEvent = newPostType === 'event' && !eventEdit && hostNow.startsWith('ent:');
 
     // #143 step 4 — which communities a listing could be aimed at. Fetched once; failure is silent and
     // leaves the list empty, which hides the reach chooser. That is the right failure: a member should not be
@@ -1088,19 +1100,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setShowNewPost(true);
     }, [identity]);
 
-    // Fetch user groups for audience scoping (Item 10)
-    useEffect(() => {
-        if (identity?.publicKey) {
-            getGroups().then(groups => {
-                const active = groups.filter(g => g.viewerStatus === 'active');
-                setUserGroups(active);
-                if (initialGroupId && active.some(g => g.id === initialGroupId)) {
-                    setAudienceScope('group');
-                    setTargetGroupId(initialGroupId);
-                }
-            }).catch(console.error);
-        }
-    }, [identity, initialGroupId]);
+    // The member's own groups, for who sees a post: asked for as theirs, not found among the first page of everyone's. A closed
+    // one takes nothing new.
+    const loadGroups = useCallback(() => {
+        if (!identity?.publicKey) return;
+        setGroupsFailed(false);
+        getGroups({ member: identity.publicKey })
+            .then(groups => setUserGroups(groups.filter(g => g.viewerStatus === 'active' && !g.closedAt)))
+            .catch(e => { console.error(e); setGroupsFailed(true); });
+    }, [identity]);
+    useEffect(loadGroups, [loadGroups]);
 
     // Auto-open post form when navigated from marketplace or groups
     useEffect(() => {
@@ -1118,10 +1127,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 needAsideRef.current = null;
                 asks = doorMeetsKeptPost(initialPostType, initialGroupId);
             }
-            if (initialGroupId) {
-                setAudienceScope('group');
-                setTargetGroupId(initialGroupId);
-            }
+            if (initialGroupId) audienceBecomes({ scope: 'group', groupId: initialGroupId });
             if (initialPostType && !asks) setNewPostType(initialPostType);
             setKindPicked(!!initialPostType || !!formKept.current);
             setNewPostPhotoHint(null);
@@ -1164,6 +1170,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const aside = needAsideRef.current;
         const overNeed = !!aside && openDraft.type === 'offer';
         if (aside && overNeed) aside.offering = true; else needAsideRef.current = null;
+        audienceBecomes(EVERYONE);
         resetEventForm();
         setNewPostType(openDraft.type); setKindPicked(true);
         setNewPostTitle(openDraft.title);
@@ -1184,8 +1191,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostPhotoHint(openDraft.photoHint ?? null);
         notePhotosLeftOut(0, 0); // a list put in whole is no pick: no 'left out' line (review of #3391)
         resetNewPostFocus(openDraft.photos ?? []); // and no focus: a tool's photos carry none (review of #3390)
-        setAudienceScope('public');
-        setTargetGroupId('');
         if (!overNeed) takeKeptPinOff();
         setValidationErrors(new Set());
         // A newer draft drops the older draft's shop read; App clearing openDraft (onDraftOpened) must not, or the shop
@@ -1667,8 +1672,37 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         return errors.size > 0;
     }
 
+    /**
+     * The page's own change of who the form is for, never the member's (THE AUDIENCE): what was written for a group, under any
+     * kind, goes first. Called before the form's new words are put in.
+     */
+    function audienceBecomes(next: Audience) {
+        const now = audienceNow.current;
+        if (now.scope === 'group' && !(next.scope === 'group' && next.groupId === now.groupId)) {
+            blankListing();
+            resetEventWords();
+            resetPoll();
+        }
+        audienceNow.current = next; // before the next draw, for a door that changes it twice
+        setAudience(next);
+    }
+
+    /** Whether the member has written anything in the form, under any kind: a group's audience stays with it. */
+    const written = () => newPostPhotos.length > 0 || newPostTags.length + newPostFreeTags.length + eventTags.length + eventFreeTags.length > 0
+        || [newPostTitle, newPostDescription, eventPlaceName, eventNote, eventJoinLink, ...pollOptions].some(w => w.trim());
+
+    function resetPoll() {
+        setPollOptions(['', '']); setPollDurationDays(POLL_DAYS_DEFAULT); setPollOpenVote(false); setPollOther(false);
+    }
+
     // Create a new post from the map
     function resetEventForm() {
+        resetEventWords();
+        setPostApproximate(false);
+    }
+
+    /** The event form's own fields; its pin stays as it is. */
+    function resetEventWords() {
         setEventStart('');
         setEventEnd('');
         setEventRepeat('never');
@@ -1677,7 +1711,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setEventNote('');
         setEventHostLetsIn(null);
         setEventHost('me');
-        setPostApproximate(false);
         setEventIsCopy(false);
         setEventEdit(null);
         setEventTags([]);
@@ -1715,8 +1748,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostDescription('');
         setNewPostPhotos([]);
         resetEventForm();
-        setAudienceScope('public');
-        setTargetGroupId('');
+        audienceBecomes(EVERYONE);
         setPostLat(null);
         setPostLng(null);
         setPinDropMode(false);
@@ -1810,7 +1842,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (newPostPhotos.length < 1) errors.add('photos');
         if (refused(errors)) return;
 
-        const hostEnterprise = eventHost.startsWith('ent:') ? eventHost.slice(4) : null;
+        const hostEnterprise = hostNow.startsWith('ent:') ? hostNow.slice(4) : null;
         const send = sendForm();
         try {
             // The event as the node takes it, minus who is hosting — the two routes below differ only in
@@ -1876,6 +1908,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             await handleSaveEvent();
             return;
         }
+        // THE AUDIENCE fails closed, whatever the kind: nothing goes until the member has picked who sees it.
+        if (audienceHeld) { refused(new Set(['audience'])); return; }
         if (newPostType === 'event') {
             await handleCreateEvent();
             return;
@@ -2046,17 +2080,23 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             title: newPostTitle, description: newPostDescription, category: newPostCategory, tags: newPostTags, freeTags: newPostFreeTags,
             credits: newPostCredits, priceType: newPostPriceType, repeatable: newPostRepeatable, cashAlsoNeeded: newPostCashAlsoNeeded,
             reach: newPostReach, reachPeers: newPostReachPeers, photos: newPostPhotos, focus: newPostFocus.forPhotos(newPostPhotos),
-            audienceScope, targetGroupId, topic: draftTopicRef.current,
+            audience, topic: draftTopicRef.current,
             lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current,
         };
     }
 
     /** The fields a blank Offer starts with, over a Need set aside: the pin stays, it is the member's place. */
     function blankOverNeed() {
+        blankListing();
+        audienceBecomes(EVERYONE);
+    }
+
+    /** An Offer's or a Need's fields, and the title, words and photos every kind has. */
+    function blankListing() {
         setNewPostTitle(''); setNewPostDescription(''); setNewPostCategory(''); setNewPostTags([]); setNewPostFreeTags([]);
         setNewPostCredits(''); setNewPostPriceType('fixed'); setNewPostItemCount(''); setNewPostItemLot(''); setItemRefusal(null);
         setNewPostRepeatable(false); setNewPostCashAlsoNeeded(false); setNewPostReach('local'); setNewPostReachPeers([]);
-        setNewPostPhotos([]); notePhotosLeftOut(0, 0); resetNewPostFocus([]); setAudienceScope('public'); setTargetGroupId('');
+        setNewPostPhotos([]); notePhotosLeftOut(0, 0); resetNewPostFocus([]);
         setValidationErrors(new Set());
         // What was open over a field goes with what it was for, or it is still up over the next post.
         categorySheet.hide(); setShowPricingGuide(false);
@@ -2064,12 +2104,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
     /** The Need set aside, back in the composer as it was typed, once the Offer written in its place has posted. */
     function putNeedBack(n: NeedAside) {
+        audienceBecomes(n.audience);
         setNewPostType('need'); setKindPicked(true);
         setNewPostTitle(n.title); setNewPostDescription(n.description); setNewPostCategory(n.category); setNewPostTags(n.tags);
         setNewPostFreeTags(n.freeTags); setNewPostCredits(n.credits); setNewPostPriceType(n.priceType); setNewPostRepeatable(n.repeatable);
         setNewPostCashAlsoNeeded(n.cashAlsoNeeded); setNewPostReach(n.reach); setNewPostReachPeers(n.reachPeers);
         setNewPostPhotos(n.photos); notePhotosLeftOut(0, 0); resetNewPostFocus(n.photos, n.focus); setNewPostPhotoHint(null);
-        setAudienceScope(n.audienceScope); setTargetGroupId(n.targetGroupId);
         draftTopicRef.current = n.topic;
         setPostLat(n.lat); setPostLng(n.lng); setPostApproximate(n.approximate);
         exactPinRef.current = n.exact;
@@ -2552,6 +2592,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             }
             const copy = buildEventCopy(source, identity?.publicKey);
             doorMeetsKeptPost('event', undefined, true); // a Copy brings its event's own place, or none
+            audienceBecomes(copy.groupId ? { scope: 'group', groupId: copy.groupId } : EVERYONE);
             setNewPostType('event');
             setNewPostTitle(copy.title);
             setNewPostDescription(moved ? withMovedFromLine(seriesMovedFromLine(source.eventRepeat), copy.description) : copy.description);
@@ -2566,8 +2607,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventPlaceName(copy.placeName);
             setEventNote(copy.privateNote);
             setEventHost(copy.enterprisePubkey ? `ent:${copy.enterprisePubkey}` : copy.groupId ? `group:${copy.groupId}` : 'me');
-            setAudienceScope(copy.groupId ? 'group' : 'public');
-            setTargetGroupId(copy.groupId ?? '');
             setPostLat(copy.lat);
             setPostLng(copy.lng);
             setPostApproximate(false);
@@ -2626,6 +2665,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             }
             const form = eventEditForm(source);
             doorMeetsKeptPost('event', undefined, true); // an Edit brings its event's own place, or none
+            audienceBecomes(source.audienceScope === 'group' ? { scope: 'group', groupId: source.targetGroupId ?? '' } : EVERYONE);
             setNewPostType('event'); setKindPicked(true);
             setEventIsCopy(false);
             setNewPostTitle(form.title);
@@ -2644,8 +2684,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setEventPlaceName(form.placeName);
             setEventNote(form.privateNote);
             setEventHostLetsIn(form.hostLetsIn);
-            setAudienceScope(source.audienceScope === 'group' ? 'group' : 'public');
-            setTargetGroupId(source.audienceScope === 'group' ? (source.targetGroupId ?? '') : '');
             setPostLat(form.lat);
             setPostLng(form.lng);
             setPostApproximate(false);
@@ -2904,15 +2942,18 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
     const eventPhotoMissing = eventEdit ? (eventEdit.before.photos && eventEdit.before.photos.length > 0 && newPostPhotos.length === 0) : newPostPhotos.length === 0;
     // An Offer's or a Need's button: core's words, and the first thing missing, where a press takes the member.
-    const offerNeed = newPostType === 'offer' || newPostType === 'need'
+    const listingButton = newPostType === 'offer' || newPostType === 'need'
         ? offerNeedButton({ type: newPostType, category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting: posting || waiting })
         : null;
-    const submitDisabled = newPostType === 'event'
+    // Who sees it is the form's last question, so it is what is missing once nothing else is.
+    const offerNeed = listingButton && audienceHeld && !listingButton.missing && !posting && !waiting
+        ? { disabled: true, label: t('Who can see this?'), missing: 'audience' as const } : listingButton;
+    const submitDisabled = audienceHeld || (newPostType === 'event'
         // An online event has no pin (DESIGN-event-times §9).
         ? (posting || waiting || !newPostTitle.trim() || !eventStart || (!eventOnline && postLat == null) || eventPhotoMissing)
         : newPostType === 'poll'
             ? (posting || waiting || !newPostTitle.trim() || pollOptions.filter(o => o.trim()).length < 2)
-            : !!offerNeed?.disabled;
+            : !!offerNeed?.disabled);
 
 
     /** A kind picked in the chooser, or on the Offer / Need switch. */
@@ -2973,7 +3014,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     function renderAudience() {
         if (eventEdit) return null;
         return (
-            <div className="mb-4">
+            <div data-field="audience" className="mb-4 scroll-mt-2">
                 <label className="block text-xs font-bold text-nature-700 dark:text-nature-300 uppercase tracking-wider mb-1.5">
                     {t('Audience Scope')}
                 </label>
@@ -2981,7 +3022,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     <button
                         type="button"
                         aria-pressed={audienceScope === 'public'}
-                        onClick={() => { setAudienceScope('public'); setTargetGroupId(''); if (eventHost.startsWith('group:')) setEventHost('me'); }}
+                        onClick={() => { setAudience(EVERYONE); if (eventHost.startsWith('group:')) setEventHost('me'); }}
                         className={`flex-1 py-2 px-3 rounded-xl border text-xs font-bold transition-all ${
                             audienceScope === 'public'
                                 ? 'bg-nature-900 dark:bg-white text-white dark:text-nature-950 border-nature-900 shadow-sm'
@@ -2993,17 +3034,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     {userGroups.length > 0 && (
                         <button
                             type="button"
-                            aria-pressed={audienceScope === 'group'}
+                            aria-pressed={audienceScope === 'group' && !audienceHeld}
                             disabled={enterpriseHostsEvent}
                             title={enterpriseHostsEvent ? t('An enterprise hosts for the whole community.') : undefined}
-                            onClick={() => {
-                                setAudienceScope('group');
-                                if (!targetGroupId && userGroups[0]) {
-                                    setTargetGroupId(userGroups[0].id);
-                                }
-                            }}
+                            onClick={() => setAudience({ scope: 'group', groupId: (!audienceHeld && targetGroupId) || userGroups[0].id })}
                             className={`flex-1 py-2 px-3 rounded-xl border text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                                audienceScope === 'group'
+                                audienceScope === 'group' && !audienceHeld
                                     ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-sm'
                                     : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
                             }`}
@@ -3015,15 +3051,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 {/* Said plainly rather than left as a greyed-out button nobody can explain. */}
                 {enterpriseHostsEvent && (
                     <p data-testid="event-enterprise-audience-note" className="m-0 mb-2 text-xs font-semibold text-nature-700 dark:text-nature-400">
-                        {t('{host} hosts for the whole community, so this event is not group-only.', { host: keeperNames[eventHost.slice(4)] || t('The enterprise') })}
+                        {t('{host} hosts for the whole community, so this event is not group-only.', { host: keeperNames[hostNow.slice(4)] || t('The enterprise') })}
                     </p>
                 )}
 
-                {audienceScope === 'group' && userGroups.length > 0 && (
+                {audienceScope === 'group' && !audienceHeld && userGroups.length > 0 && (
                     <div className="mb-2">
                         <select
                             value={targetGroupId}
-                            onChange={(e) => setTargetGroupId(e.target.value)}
+                            onChange={(e) => setAudience({ scope: 'group', groupId: e.target.value })}
                             className="w-full py-2 px-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400"
                         >
                             {userGroups.map((g) => (
@@ -3036,7 +3072,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 )}
 
                 {/* Unmistakable Scope Notice */}
-                {audienceScope === 'public' ? (
+                {audienceHeld ? (
+                    <div data-testid="audience-held" data-field-start tabIndex={-1} role="status" className="p-3 rounded-xl border border-amber-300 dark:border-amber-800 bg-amber-50 dark:bg-amber-950/30 text-sm text-amber-900 dark:text-amber-200 leading-relaxed break-words">
+                        <p className="m-0">{t('This may have been written for a group only. Pick who can see it before you post.')}</p>
+                        {groupsFailed && (
+                            <button type="button" onClick={loadGroups}
+                                className="min-h-[44px] p-0 bg-transparent border-none cursor-pointer text-sm font-bold text-amber-900 dark:text-amber-200 underline">{t('Try again')}</button>
+                        )}
+                    </div>
+                ) : audienceScope === 'public' ? (
                     <div className="p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl text-xs text-blue-900 dark:text-blue-200">
                         <p className="font-bold flex items-center gap-1.5 mb-0.5">
                             <span>🌍</span>
@@ -3099,6 +3143,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         >
             {posting ? t('Posting...') :
              waiting ? t('Still sending…') :
+             audienceHeld && !offerNeed ? t('Who can see this?') :
              newPostType === 'event' ? (!eventOnline && postLat == null ? t('📍 Map location required') : !newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : t('Create Event')) :
              newPostType === 'poll' ? t('🗳️ Create Poll') :
              offerNeed?.label}
@@ -3111,9 +3156,10 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 draftTopicRef.current = null;
                 setShowNewPost(false);
                 setShowPricingGuide(false);
+                // What is written keeps who it is for, put away as open; an edit's or a copy's words are the event's, and go.
+                if (audienceScope === 'group' && (eventEdit || eventIsCopy || !written())) audienceBecomes(EVERYONE);
+                else setAudience({ ...audience, kept: true });
                 setPostApproximate(false);
-                setAudienceScope('public');
-                setTargetGroupId('');
                 setPinDropMode(false);
                 setPostLat(null);
                 setPostLng(null);
@@ -3682,22 +3728,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 <label htmlFor="event-host" className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1">{t('Post as')}</label>
                                 <select
                                     id="event-host"
-                                    value={eventHost}
+                                    value={hostNow}
                                     onChange={e => {
                                         const v = e.target.value;
                                         setEventHost(v);
-                                        if (v.startsWith('group:')) {
-                                            setAudienceScope('group');
-                                            setTargetGroupId(v.slice(6));
-                                        }
+                                        if (v.startsWith('group:')) setAudience({ scope: 'group', groupId: v.slice(6) });
                                         // An enterprise hosts for the whole community: the node refuses an
                                         // enterprise event aimed at a group, and it used to do so with a
                                         // message about signatures (#1054). Clear the audience instead of
                                         // letting the pair be chosen at all.
-                                        if (v.startsWith('ent:')) {
-                                            setAudienceScope('public');
-                                            setTargetGroupId('');
-                                        }
+                                        if (v.startsWith('ent:')) setAudience(EVERYONE);
                                     }}
                                     className="w-full py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-violet-300 shadow-sm transition-all border-nature-200 dark:border-nature-700 appearance-auto cursor-pointer"
                                 >

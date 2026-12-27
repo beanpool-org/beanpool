@@ -3791,6 +3791,23 @@
   "{n} trade|{n} trades": {
     "other": "거래 {n}건"
   },
+  "Market deal: {title}": "장터 거래: {title}",
+  "Market deal": "장터 거래",
+  "Sent back to you: {title}": "회원님에게 돌아옴: {title}",
+  "{name} paid you: {title}": "{name}님이 회원님에게 지급: {title}",
+  "The buyer paid you: {title}": "구매자가 회원님에게 지급: {title}",
+  "Held in trust: {title} (for {name})": "안전 보관 중: {title} ({name}님 몫)",
+  "Paid {name}: {title}": "{name}님에게 지급: {title}",
+  "Held, then sent back: {title}": "보관 후 돌려받음: {title}",
+  "the seller": "판매자",
+  "The Commons": "공유지",
+  "Another community": "다른 커뮤니티",
+  "Purchase in another community": "다른 커뮤니티에서의 구매",
+  "Pledge returned: the project was cancelled": "후원 약정 반환: 프로젝트가 취소되었습니다",
+  "Pledges to the project": "프로젝트 후원 약정",
+  "Pledge returned: {title} didn't reach its goal": "후원 약정 반환: {title}이(가) 목표에 이르지 못했습니다",
+  "Pledge returned: {title} had already reached its goal": "후원 약정 반환: {title}은(는) 이미 목표를 달성했습니다",
+  "Pledge to a project": "프로젝트 후원 약정",
   "This one is free. No Beans move.": "이건 무료예요. 콩은 오가지 않아요.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "콩 {n}개를 내요. 일이 끝났다고 말할 때까지 안전 보관돼요. 그다음 {name}님이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."

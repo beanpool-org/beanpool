@@ -3791,6 +3791,23 @@
   "{n} trade|{n} trades": {
     "other": "{n} transaksi"
   },
+  "Market deal: {title}": "Kesepakatan di Pasar: {title}",
+  "Market deal": "Kesepakatan di Pasar",
+  "Sent back to you: {title}": "Dikembalikan kepada Anda: {title}",
+  "{name} paid you: {title}": "{name} membayar Anda: {title}",
+  "The buyer paid you: {title}": "Pembeli membayar Anda: {title}",
+  "Held in trust: {title} (for {name})": "Ditahan dalam jaminan: {title} (untuk {name})",
+  "Paid {name}: {title}": "Dibayarkan ke {name}: {title}",
+  "Held, then sent back: {title}": "Ditahan, lalu dikembalikan: {title}",
+  "the seller": "penjual",
+  "The Commons": "Sarana Bersama",
+  "Another community": "Komunitas lain",
+  "Purchase in another community": "Pembelian di komunitas lain",
+  "Pledge returned: the project was cancelled": "Janji dana dikembalikan: proyek dibatalkan",
+  "Pledges to the project": "Janji dana untuk proyek",
+  "Pledge returned: {title} didn't reach its goal": "Janji dana dikembalikan: {title} tidak mencapai targetnya",
+  "Pledge returned: {title} had already reached its goal": "Janji dana dikembalikan: {title} sudah lebih dulu mencapai targetnya",
+  "Pledge to a project": "Janji dana untuk sebuah proyek",
   "This one is free. No Beans move.": "Ini gratis. Tidak ada Kacang yang berpindah.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."

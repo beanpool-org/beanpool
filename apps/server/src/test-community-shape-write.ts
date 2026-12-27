@@ -386,7 +386,7 @@ async function main(): Promise<void> {
     const beansBack = await change({ beans: true, knownFloor: { floor_c: hc(1300) } });
     assert(beansBack.status === 200 && np.getNodeFeatures().beans && knownFloorSettings().knownFloor_c === hc(1300) && knownFloorSettings().confirmation,
         `Beans on and the known floor moved in one request: the lock it lifts doesn't refuse it (${show(beansBack)})`);
-    assert(isDeepStrictEqual(toldEach(nMark), [[SENT('Beans are on.'), SENT('confirmed members can owe up to 1,300 Beans now (the known floor).')].join('\n')]),
+    assert(isDeepStrictEqual(toldEach(nMark), [[SENT('Beans are on.'), SENT('confirmed members get a credit line of 1,300 Beans now.')].join('\n')]),
         `members are told both: with Beans back, the dial that read off without them is on again (${JSON.stringify(toldEach(nMark))})`);
     await refusedClean('Beans off and the known floor moved in one request (beans_off)', () => change({ beans: false, knownFloor: { floor_c: hc(1400) } }), 409, 'beans_off');
     assert(np.getNodeFeatures().beans, 'and Beans stayed on: nothing of it was written');
@@ -482,15 +482,15 @@ async function main(): Promise<void> {
     const dialOff = await change({ knownFloor: { on: false } });
     assert(dialOff.status === 200 && knownFloorSettings().confirmation === false && dialOff.body.shape.settings.knownFloor.value.on === false,
         `the dial off (${show(dialOff)})`);
-    assert(isDeepStrictEqual(toldEach(nMark), [SENT('confirmed members no longer have a known floor, and go back to the credit they have earned.')]), 'members are told');
+    assert(isDeepStrictEqual(toldEach(nMark), [SENT('confirmed members no longer get that credit line, and go back to the credit they have earned.')]), 'members are told');
     nMark = noticeMark();
     const dialOn = await change({ knownFloor: { on: true, floor_c: hc(1500) } }, 'Welcome, neighbours');
     lines = linesSince(mark);
     assert(dialOn.status === 200 && knownFloorSettings().confirmation && knownFloorSettings().knownFloor_c === hc(1500), `the dial on and the floor moved (${show(dialOn)})`);
     assert(isDeepStrictEqual(lines.map((l) => `${l.setting}:${l.old_value}>${l.new_value}`), ['knownFloor.on:on>off', 'knownFloor.on:off>on', `knownFloor.floor:${hc(1300)}>${hc(1500)}`]),
         `a line for each part that changed (${JSON.stringify(lines.map((l) => l.setting))})`);
-    assert(isDeepStrictEqual(toldEach(nMark), [`${SENT('confirmed members can owe up to 1,500 Beans now (the known floor).')}\n\nFrom the owners: “Welcome, neighbours”`]),
-        'members are told the floor they can owe up to, with the note');
+    assert(isDeepStrictEqual(toldEach(nMark), [`${SENT('confirmed members get a credit line of 1,500 Beans now.')}\n\nFrom the owners: “Welcome, neighbours”`]),
+        'members are told the credit line, with the note');
     const floorLines = db.prepare(`SELECT action, old_value, new_value, at, actor_pubkey FROM known_floor_log
                                    WHERE member_pubkey IS NULL AND rowid > ? ORDER BY rowid`).all(floorLogMark) as any[];
     assert(isDeepStrictEqual(floorLines.map((l) => `${l.action}:${l.old_value}>${l.new_value}`), ['confirmation:on>off', 'confirmation:off>on', `known_floor:${hc(1300)}>${hc(1500)}`])

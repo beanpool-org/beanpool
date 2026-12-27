@@ -323,7 +323,7 @@ describe('Arrange at 320dp × 1.3 (DESIGN-home-layout-fable.md §3.2)', () => {
         expect(num(a.reset.minHeight)).toBeGreaterThanOrEqual(HOME_TARGET_DP);
         expect(textWidth('＋ Add a card', num(a.wordText.fontSize))).toBeLessThan(inner);
         expect(textWidth('Reset to defaults', num(a.resetText.fontSize))).toBeLessThan(inner);
-        expect(home).toMatch(/style=\{\[st\.fab, \{ backgroundColor: colors\.action\.fab \}\]\} onPress=\{endArrange\} testID="home-arrange-done"/);
+        expect(home).toMatch(/style=\{\[st\.fab, \{ backgroundColor: colors\.action\.fab, bottom: fabBottomDp\(insets\.bottom\) \}\]\} onPress=\{endArrange\} testID="home-arrange-done"/);
         expect(home).toMatch(/\{arrangeOn \? \(\s*\/\/ Done takes the floating button's place/);
         expect(parts).toMatch(/style=\{\(\{ pressed \}\) => \[s\.menuButton, dir === 'up' && s\.arrowFirst/);
     });
@@ -731,6 +731,12 @@ describe('the welcome tile at 320dp × 1.3 (S5)', () => {
         const title = words(WELCOME_TILE_WORDS.title).toUpperCase();
         expect(w.title.textTransform).toBe('uppercase');
         expect(longestWord(title, num(w.title.fontSize), { scale: MAX_FONT_SCALE, caps: true })).toBeLessThanOrEqual(TILE_INNER);
+    });
+
+    it('the line that opens How Beans work is a full target, whatever its words take', () => {
+        expect(w.factDoor.minHeight).toBe(HOME_TARGET_DP);
+        const src = read('components/home/WelcomeTile.tsx');
+        expect(src).toContain('[welcomeTileStyles.fact, welcomeTileStyles.factDoor, pressed &&');
     });
 
     it('every fact line keeps its longest word beside its badge, for Beans on, Beans off and the global community', () => {

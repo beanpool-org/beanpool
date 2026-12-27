@@ -39,19 +39,20 @@ describe('the card badge', () => {
     });
 });
 
-describe('the Market trust filter', () => {
+// The Market's Trust-level filter is gone (DESIGN-market-small-screens-2612, Marty's pick 2): tiers are merit badges and
+// narrow nothing. More's "New members" is the one filter about who posted.
+describe('no tier filters the Market', () => {
     const at = (credit: number) => ({ id: `c${credit}`, type: 'offer', category: 'food', status: 'active', author_pubkey: `pk${credit}`, author_energy_cycled: credit });
     const feed = BOUNDARIES.map(at);
     const ctx = { blockedUsers: [] as string[], favCategories: [], nowMs: Date.now() };
-    const shown = (trust: string) => feed.filter(p => feedPostVisible(p, { ...DEFAULT_MARKET_FILTERS, trust }, ctx)).map(p => p.author_energy_cycled);
-    const rank = (credit: number) => TIER_LEVELS.findIndex(t => t.name === tierForCredit(credit).name);
 
-    it('"Newcomers" is exactly the Newcomer tier', () => {
-        expect(shown('new')).toEqual(BOUNDARIES.filter(c => coreTier(c) === 'Newcomer'));
+    it('every tier shows, with the default filters', () => {
+        expect(feed.filter(p => feedPostVisible(p, DEFAULT_MARKET_FILTERS, ctx))).toHaveLength(BOUNDARIES.length);
     });
 
-    it.each([['resident', 1], ['steward', 2], ['elder', 3]] as const)('"%s" is that tier and above', (trust, min) => {
-        expect(shown(trust)).toEqual(BOUNDARIES.filter(c => rank(c) >= min));
+    it('New members keeps the posts of members still to make a first trade, whatever their tier', () => {
+        const mixed = [...feed, { ...at(0), id: 'first', authorFoundingNeeded: true }];
+        expect(mixed.filter(p => feedPostVisible(p, { ...DEFAULT_MARKET_FILTERS, newMembers: true }, ctx)).map(p => p.id)).toEqual(['first']);
     });
 });
 

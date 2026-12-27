@@ -3311,7 +3311,7 @@ describe('Home\'s "How this community works": the floor and the rule, from what 
         expect(summary).toBeTruthy();
         await act(async () => { summary.click(); });
         expect(document.querySelector('[data-testid="community-shape-sheet"]')?.textContent)
-            .toContain("(the known floor)People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded. The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.");
+            .toContain("get a credit line of 10 Beans.People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded. The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for 60 days.");
     });
 
     it('who decides a removal, from beside the features a member\'s Home says (removal jury J3)', async () => {
@@ -5063,7 +5063,8 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
         expect(document.querySelector('[data-testid="home-start-words"]')!.textContent).toBe("You're in Mullumbimby.");
         expect(Array.from(document.querySelectorAll('[data-testid^="home-welcome-fact-"]')).map(e => e.textContent)).toEqual([
             'Offer something first. Then ask for anything.',
-            "Beans keep score: about 40 for an hour's help.",
+            // The door to How Beans work: its "›" is joined by a no-break space, never on a line of its own.
+            "Beans keep score: about 40 for an hour's help.\u00a0›",
             'Zero is a good balance: you give as much as you get.',
         ]);
         expect(document.body.textContent).not.toContain(START_CARD_WORDS);
@@ -5101,7 +5102,25 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
         // The tile's two actions, each its own 48 dp target (home-layout-320.test.ts measures them).
         const welcome = document.querySelector('[data-testid="home-card-start"]')!;
         expect(Array.from(welcome.querySelectorAll('[role="button"]')).map(b => b.getAttribute('data-testid')).filter(Boolean))
-            .toEqual(['home-start-look', 'home-start-skip']);
+            .toEqual(['home-welcome-fact-scale', 'home-start-look', 'home-start-skip']);
+    });
+
+    // DESIGN-money-words §2.5: the Beans line is the door to How Beans work; nothing opens it by itself, and it writes nothing.
+    it('the Beans line opens How Beans work, six short lines, and Got it shuts it', async () => {
+        await render();
+        expect(document.querySelector('[data-testid="how-beans-sheet"]')).toBeNull();
+        const door = document.querySelector('[data-testid="home-welcome-fact-scale"]') as HTMLElement;
+        expect(door.getAttribute('role')).toBe('button');
+        for (const other of ['swap', 'zero']) expect(document.querySelector(`[data-testid="home-welcome-fact-${other}"]`)!.getAttribute('role')).toBeNull();
+        await act(async () => { door.click(); });
+        const sheet = () => document.querySelector('[data-testid="how-beans-sheet"]');
+        expect(sheet()!.textContent).toContain('How Beans work');
+        expect(Array.from(sheet()!.querySelectorAll('[data-testid="how-beans-lines"] > [data-testid]')).map(e => e.getAttribute('data-testid')))
+            .toEqual(['how-beans-record', 'how-beans-hour', 'how-beans-held', 'how-beans-below', 'how-beans-offer', 'how-beans-commons']);
+        expect(sheet()!.textContent).toContain("About 40 Beans for an hour's help.");
+        await act(async () => { (document.querySelector('[data-testid="how-beans-got-it"]') as HTMLElement).click(); });
+        expect(sheet()).toBeNull();
+        expect(tourStore.currentTour()).toBeNull();
     });
 
     it('Look around starts the tour for this account at step 1 and sends nothing; the bar is the tab layout\'s, Home stays live', async () => {

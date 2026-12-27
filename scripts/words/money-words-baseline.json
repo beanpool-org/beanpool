@@ -29,8 +29,6 @@
         "How Credits Are Earned",
         "Receive credits",
         "Send credits after first trade (needs positive balance)",
-        "To ensure fairness, when you accept an offer or request a job, your credits are safely held in a temporary Trust Wallet. They are only released to the provider once you confirm delivery.",
-        "Use the **Ledger** tab to send credits to neighbors instantly.",
         "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.",
         "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.",
         "{n} credits"
@@ -41,20 +39,12 @@
         "BeanPool uses a **Trust Wallet** system to protect both buyers and sellers during a transaction.",
         "The **1.5% fee** is only applied when credits are successfully released to the recipient. Trust wallet deposits and cancellations (refunds) are completely fee-exempt.",
         "The {currency} credits are **locked in a Trust Wallet** (they leave the buyer's account but aren't given to the seller yet)."
-      ],
-      "web": [
-        "To ensure fairness, when you accept an offer or request a job, your credits are safely held in a temporary Trust Wallet. They are only released to the provider once you confirm delivery."
       ]
     },
     "trust hold": {
       "phone": [
         "Your deals & Trust Hold"
       ]
-    },
-    "B as the unit": {
-      "phone": [],
-      "web": [],
-      "core": []
     },
     "bean emoji": {
       "phone": [
@@ -99,9 +89,7 @@
         "{raised} of {goal} 🫘 raised",
         "{raised} of {goal} 🫘 raised · {days}",
         "⚠️ OPERATOR EATS LAST: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.",
-        "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.",
-        "🫘 Beans only",
-        "🫘 Beans only ✓"
+        "⚠️ OPERATOR EATS LAST: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit."
       ],
       "web": [
         "Amount (🫘)",
@@ -146,8 +134,7 @@
         "{n} 🫘 available",
         "{raised} of {goal} 🫘 raised",
         "⚠️ In Deficit: This enterprise is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but keepers can only be paid from profit. Keepers cannot be paid while the enterprise is in deficit.",
-        "⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit.",
-        "🫘 How BeanPool works"
+        "⚠️ In Deficit: This project is currently in deficit ({amount} 🫘). Credit buys inputs and supplies, but collaborators can only be paid from profit. Collaborators cannot be paid while the project is in deficit."
       ],
       "core": [
         "all {n} 🫘",
@@ -187,7 +174,6 @@
         "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.",
         "Commons Pool",
         "Commons pool",
-        "Community Commons Pool",
         "Direct emergency support grant from Commons pool to a member",
         "Passed initiatives funded automatically from the Commons Pool",
         "Pay Beans from the Commons pool straight into a project's or enterprise's account",
@@ -375,7 +361,6 @@
         "✅ You took this up on {date} · {n} Beans held in trust"
       ],
       "core": [
-        "**Confirmed members** can owe up to {amount} Beans (the known floor)",
         "Agree and pay {n} Beans",
         "Balance minus {owed} Beans, using {owed} of {line}",
         "Balance minus {owed} Beans, {over} more than their credit line",
@@ -522,8 +507,6 @@
         "You hold {held} Beans: you can pay the Commons only what you hold.",
         "You hold {room} Beans of credit line someone gave you, so you can’t give {amount}.",
         "Your community's owners changed how it works: a member can give another up to {max} Beans of the credit line someone gave them, at once.",
-        "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor).",
-        "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans.",
         "Your community's owners changed how it works: the budget for each voucher is now {budget} Beans.",
         "Your vouching budget was lowered to {level} Beans. You have {left} of it left to vouch with.",
         "Your vouching budget was raised to {level} Beans. You have {left} of it left to vouch with.",

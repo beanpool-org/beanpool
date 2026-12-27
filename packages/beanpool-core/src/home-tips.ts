@@ -15,6 +15,7 @@
  */
 
 import { t, word, type WordKey } from './words.js';
+import { MONEY_TIP_WORDS, PRICE_TIP_WORDS, priceTip } from './money-words.js';
 
 /** What a tip's rule reads: the Home answer's profile and features, and the reader's role on the node. */
 export interface TipsNode {
@@ -32,6 +33,8 @@ export interface HomeTip {
      * it in place of `text`. An app that cannot drag yet never says so.
      */
     dragText?: WordKey;
+    /** A tip with a figure in it, read from the code: `tipText` writes this in place of `text`. */
+    say?: () => string;
     /** The bundled guide page Read more opens; absent: no Read more. */
     guide?: string;
     when: (node: TipsNode, role: TipsRole) => boolean;
@@ -46,7 +49,8 @@ const decideHere = (n: TipsNode) => n.features.decisions !== false && beansOn(n)
 const always = () => true;
 
 /**
- * Every tip, in the order a member meets them (design §3; wording approved by the founder 8 Oct 2026, word for word). The two
+ * Every tip, in the order a member meets them (design §3; wording approved by the founder 8 Oct 2026, word for word; the
+ * credit, private and deal tips since 27 Dec 2026, money-words.ts `MONEY_TIP_WORDS`, DESIGN-money-words §2.6). The two
  * Offer tips start "In the Market," since 23 Dec 2026 (W5 of that day's bug + UX sweep): the web's Home has no + ADD POST, so
  * a bare "Tap + ADD POST" named a button that wasn't there; the Market has it on both apps.
  */
@@ -62,7 +66,7 @@ export const HOME_TIPS: readonly HomeTip[] = [
     { id: 'no-beans', when: n => !beansOn(n), guide: 'posting',
         text: word("There are no Beans on the global community. Say in your post what you'd like in return: free, a swap, or ask.") },
     { id: 'price', when: beansOn, guide: 'posting',
-        text: word('A rough guide: 40 Beans is about an hour of someone\'s time. You and the other person agree the real price.') },
+        text: PRICE_TIP_WORDS.other, say: priceTip },
     { id: 'words', when: always, guide: 'your-12-words',
         text: word('Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.') },
     { id: 'map', when: always, guide: 'map-pins',
@@ -70,9 +74,9 @@ export const HOME_TIPS: readonly HomeTip[] = [
     { id: 'messages', when: always, guide: 'messages',
         text: word("A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.") },
     { id: 'deal', when: n => beansOn(n) && n.features.escrow !== false, guide: 'a-deal-step-by-step',
-        text: word("When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.") },
+        text: MONEY_TIP_WORDS.deal },
     { id: 'credit', when: beansOn, guide: 'credit-line',
-        text: word('You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.') },
+        text: MONEY_TIP_WORDS.credit },
     { id: 'levels', when: beansOn, guide: 'trust-badges',
         text: word('Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.') },
     { id: 'find-community', when: n => n.profile === 'global', guide: 'finding-a-community',
@@ -86,7 +90,7 @@ export const HOME_TIPS: readonly HomeTip[] = [
     { id: 'polls', when: n => !decideHere(n), guide: 'polls',
         text: word('Polls ask what people think and change nothing by themselves. Find them in the Market under Polls.') },
     { id: 'private', when: beansOn, guide: 'privacy',
-        text: word("Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.") },
+        text: MONEY_TIP_WORDS.private },
     { id: 'visitors', when: n => !beansOn(n), guide: 'privacy',
         text: word("People who haven't joined can see what's on offer and roughly where, never your name, your face or the exact spot.") },
     { id: 'guide', when: always, guide: 'the-bean',
@@ -95,7 +99,7 @@ export const HOME_TIPS: readonly HomeTip[] = [
 ];
 
 /** A tip's sentence as an app says it: through t(), the drag sentence where that app's cards can be dragged. */
-export const tipText = (tip: HomeTip, drag = false): string => (drag && tip.dragText ? t(tip.dragText) : t(tip.text));
+export const tipText = (tip: HomeTip, drag = false): string => (tip.say ? tip.say() : drag && tip.dragText ? t(tip.dragText) : t(tip.text));
 
 /** The tips this node shows this reader, in order. */
 export function tipsFor(node: TipsNode, role: TipsRole): HomeTip[] {

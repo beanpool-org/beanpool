@@ -3960,31 +3960,14 @@
     "one": "{n} takas",
     "other": "{n} takas"
   },
-  "This one is free. No Beans move.": "Bu ücretsiz. Hiç fasulye el değiştirmez.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider.",
-    "other": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider."
-  },
-  "{rate}%": "%{rate}",
-  "The Beans are held in trust when you confirm.": "Onayladığınızda fasulyeler güvencede tutulur.",
-  "The Beans are held in trust when {name} says yes.": "{name} evet dediğinde fasulyeler güvencede tutulur.",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} evet diyene kadar hiçbir şey tutulmaz. Sonra ücret, geri döndükten sonra siz serbest bırakana kadar güvencede tutulur. {rate} pazar ücreti Ortak Alan’a gider.",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "{name} evet diyene kadar hiçbir şey tutulmaz. Sonra {n} fasulye güvencede tutulur. Geri döndüğünde serbest bırakırsınız ve {name} {net} alır. {rate} pazar ücreti Ortak Alan’a gider.",
-    "other": "{name} evet diyene kadar hiçbir şey tutulmaz. Sonra {n} fasulye güvencede tutulur. Geri döndüğünde serbest bırakırsınız ve {name} {net} alır. {rate} pazar ücreti Ortak Alan’a gider."
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Anlaştığınız işi yapın, sonra {name} adlı kişiden fasulyeleri serbest bırakmasını isteyin. {rate} pazar ücretinden sonra {net} alırsınız.",
-  "Do what you agreed, then ask {name} to release the Beans.": "Anlaştığınız işi yapın, sonra {name} adlı kişiden fasulyeleri serbest bırakmasını isteyin.",
-  "{title}: {text}": "{title}: {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Ödünç alması ücretsizdir. Hiçbir şey tutulmaz: önce ödünç veren evet der.",
-  "If this post still shows here, you have not had your Beans yet.": "Bu gönderi hâlâ burada görünüyorsa fasulyelerinizi henüz almadınız.",
-  "Cancel this deal? It is free, so no Beans move.": "Bu takas iptal edilsin mi? Ücretsiz, hiçbir fasulye hareket etmez.",
-  "Deal cancelled. It was free, so no Beans moved.": "Takas iptal edildi. Ücretsizdi, hiçbir fasulye hareket etmedi.",
-  "Cancel this deal? The Beans held in trust go back to you.": "Bu takas iptal edilsin mi? Güvencedeki fasulyeler size geri döner.",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "Bu takas iptal edilsin mi? Güvencedeki fasulyeler {name} adlı kişiye geri döner.",
-  "Deal cancelled. The Beans went back to you.": "Takas iptal edildi. Fasulyeler size geri döndü.",
-  "Deal cancelled. The Beans went back to {name}.": "Takas iptal edildi. Fasulyeler {name} adlı kişiye geri döndü.",
-  "the buyer": "alıcı",
+  "Market deal: {title}": "Pazar anlaşması: {title}",
+  "Market deal": "Pazar anlaşması",
+  "Sent back to you: {title}": "Sana geri gönderildi: {title}",
+  "{name} paid you: {title}": "{name} sana ödeme yaptı: {title}",
+  "The buyer paid you: {title}": "Alıcı sana ödeme yaptı: {title}",
+  "Held in trust: {title} (for {name})": "Güvencede tutuluyor: {title} ({name} için)",
+  "Paid {name}: {title}": "{name} kişisine ödendi: {title}",
+  "Held, then sent back: {title}": "Güvencede tutuldu, sonra geri gönderildi: {title}",
   "the seller": "satıcı",
   "🤝 Held in trust": "🤝 Güvencede",
   "When Beans are held in trust, released or sent back": "Fasulyeler güvenceye alındığında, serbest bırakıldığında veya iade edildiğinde",
@@ -4033,5 +4016,38 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "{rate} pazar ücretinden sonra her biri için {n} fasulye veya tümü için {all} fasulye alırsınız.",
     "other": "{rate} pazar ücretinden sonra her biri için {n} fasulye veya tümü için {all} fasulye alırsınız."
-  }
+  },
+  "The Commons": "Ortak Alan",
+  "Another community": "Başka bir topluluk",
+  "Purchase in another community": "Başka bir toplulukta alışveriş",
+  "Pledge returned: the project was cancelled": "Taahhüt geri döndü: proje iptal edildi",
+  "Pledges to the project": "Projeye verilen taahhütler",
+  "Pledge returned: {title} didn't reach its goal": "Taahhüt geri döndü: {title} hedefine ulaşmadı",
+  "Pledge returned: {title} had already reached its goal": "Taahhüt geri döndü: {title} hedefine zaten ulaşmıştı",
+  "Pledge to a project": "Bir projeye taahhüt",
+  "This one is free. No Beans move.": "Bu ücretsiz. Hiç fasulye el değiştirmez.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider.",
+    "other": "{n} fasulye ödersin. İş bitti diyene kadar güvencede tutulur. Sonra {name} {net} alır. {rate} pazar ücreti Ortak'a gider."
+  },
+  "{rate}%": "%{rate}",
+  "The Beans are held in trust when you confirm.": "Onayladığınızda fasulyeler güvencede tutulur.",
+  "The Beans are held in trust when {name} says yes.": "{name} evet dediğinde fasulyeler güvencede tutulur.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} evet diyene kadar hiçbir şey tutulmaz. Sonra ücret, geri döndükten sonra siz serbest bırakana kadar güvencede tutulur. {rate} pazar ücreti Ortak Alan’a gider.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} evet diyene kadar hiçbir şey tutulmaz. Sonra {n} fasulye güvencede tutulur. Geri döndüğünde serbest bırakırsınız ve {name} {net} alır. {rate} pazar ücreti Ortak Alan’a gider.",
+    "other": "{name} evet diyene kadar hiçbir şey tutulmaz. Sonra {n} fasulye güvencede tutulur. Geri döndüğünde serbest bırakırsınız ve {name} {net} alır. {rate} pazar ücreti Ortak Alan’a gider."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Anlaştığınız işi yapın, sonra {name} adlı kişiden fasulyeleri serbest bırakmasını isteyin. {rate} pazar ücretinden sonra {net} alırsınız.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Anlaştığınız işi yapın, sonra {name} adlı kişiden fasulyeleri serbest bırakmasını isteyin.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Ödünç alması ücretsizdir. Hiçbir şey tutulmaz: önce ödünç veren evet der.",
+  "If this post still shows here, you have not had your Beans yet.": "Bu gönderi hâlâ burada görünüyorsa fasulyelerinizi henüz almadınız.",
+  "Cancel this deal? It is free, so no Beans move.": "Bu takas iptal edilsin mi? Ücretsiz, hiçbir fasulye hareket etmez.",
+  "Deal cancelled. It was free, so no Beans moved.": "Takas iptal edildi. Ücretsizdi, hiçbir fasulye hareket etmedi.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Bu takas iptal edilsin mi? Güvencedeki fasulyeler size geri döner.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Bu takas iptal edilsin mi? Güvencedeki fasulyeler {name} adlı kişiye geri döner.",
+  "Deal cancelled. The Beans went back to you.": "Takas iptal edildi. Fasulyeler size geri döndü.",
+  "Deal cancelled. The Beans went back to {name}.": "Takas iptal edildi. Fasulyeler {name} adlı kişiye geri döndü.",
+  "the buyer": "alıcı"
 }

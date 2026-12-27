@@ -6,8 +6,10 @@
  * Ledger (app/(tabs)/ledger.tsx), its Wallet tab, through react-native-web in headless Chromium, as e2e/peek-320.mjs
  * draws its screens.
  *
- * What is drawn: the Wallet with beans held in trust (the HELD IN TRUST total and a Held in Trust row whose deal the phone
- * has, beside a hold it has no deal for and Beans from a member), and the Wallet with nothing held (no total).
+ * What is drawn: the Wallet with beans held in trust (the HELD IN TRUST total; a hold whose deal the phone has, under its
+ * long name; a cancelled deal's quiet pair; a hold it has no deal for; a purchase in another community sent back; Beans from
+ * a member), and the Wallet with nothing held (no total). The rows are db.ts getTransactions' own shape, and each one's name
+ * is waited for, so a row that lost its deal fails here instead of passing under a shorter name.
  *
  * Text at 1.3× is Android's font scale: every Text's fontSize and lineHeight times 1.3, layout in dp as is. Each state
  * fails on: the page scrolling sideways; any text past the 320 edge or clipped in its box; the HELD IN TRUST total or a hold's
@@ -36,6 +38,12 @@ const SCALE = 1.3;
 const WIDTH = 320;
 const shotsAt = process.argv.indexOf('--shots');
 const SHOTS = shotsAt > 0 ? path.resolve(process.argv[shotsAt + 1]) : null;
+
+// What core calls the rows below (ledgerRowName), the longest first.
+const ROW_NAMES = [
+    'Held in trust: Sourdough baking course (for Damo)', 'Held, then sent back: Sourdough baking course', 'Sent back to you: Sourdough baking course',
+    'Sent back to you: Purchase in another community', 'Market deal',
+];
 
 const work = fs.mkdtempSync(path.join(os.tmpdir(), 'ledger-doors-320-'));
 
@@ -106,6 +114,8 @@ const STUBS = {
     'CommonsInfoModal': `export const CommonsInfoModal = () => null;`,
     'MemberAvatar': `export const MemberAvatar = () => null;`,
     'TrustBadge': `export const TrustBadge = () => null;`,
+    'members-lookup': `export const fetchCardByKey = async () => 'none';`,
+    'pillar-sync': `export const requestSync = () => {};`,
     'LocalCommunityMark': `export const LocalCommunityMark = () => null; export const LocalCommunitySheet = () => null; export const ExampleHeader = () => null;`,
     // The node's answers, from the page: a Resident with beans held in trust.
     'db': `
@@ -116,6 +126,9 @@ const STUBS = {
         export const sendTransfer = async () => ({});
         export const getPledgeHistory = async () => [];
         export const getEscrowTotal = async () => globalThis.__escrow;
+        export const getTreasuryDetail = async () => null;
+        export const readNodeTransactions = async () => [];
+        export const sentTransactionIds = async () => [];
         export const refreshBalanceFromServer = async () => null;
         // GET /api/credit/gift: no tab here (the Credit line tab is ledger-credit-gift-320.mjs's).
         export const signedGet = async () => new Response(JSON.stringify({ offered: false, max: 0, room: 0, canGive: 0, why: null }), { status: 200 });
@@ -124,7 +137,7 @@ const STUBS = {
 };
 /** Import specifiers (bare, or a relative path's last part) that resolve to a stub. */
 const BY_NAME = ['ThemeContext', 'IdentityContext', 'haptics', 'blocklist', 'use-reader-features', 'CreditBar', 'RepaymentCard', 'CommonsInfoModal',
-    'MemberAvatar', 'TrustBadge', 'LocalCommunityMark', 'db'];
+    'MemberAvatar', 'TrustBadge', 'LocalCommunityMark', 'members-lookup', 'pillar-sync', 'db'];
 const stubFor = (spec) => {
     if (STUBS[spec]) return spec;
     if (!spec.startsWith('.')) return null;
@@ -149,6 +162,7 @@ globalThis.__pushed = [];
 const LISTING = '123e4567-e89b-12d3-a456-426614174000';
 const DAY = Date.UTC(2026, 9, 3, 12);
 const base = { projectWallet: false, timestamp: '03/10/2026', at: DAY };
+const deal = (dealId, status) => ({ dealId, postId: LISTING, status, title: 'Sourdough baking course', name: 'Damo', buyer: true });
 // db.ts getBalance's answer: every figure whole hundredths of a Bean (the *_c fields); the header holds a wide balance (1,234.56).
 globalThis.__balance = {
     balance_c: 123456, floor_c: -20000, usableFloor_c: -20000, liveOffers: 1, activated: true, frozen: false, creditFrozen: false, knownFrozen: false,
@@ -159,12 +173,14 @@ const held = q.get('held') !== '0';
 // db.ts getEscrowTotal and getTransactions: the copy's amount_c, whole hundredths.
 globalThis.__escrow = held ? 5000 : 0;
 globalThis.__rows = held ? [
-    { ...base, id: 'h1', type: 'debit', amount_c: 4500, peer: 'Held in Trust: Sourdough baking course (to Damo)', peerPubkey: 'escrow_deal-1', memo: 'Held in trust for offer ' + LISTING,
-        held: { title: 'Sourdough baking course', counterparty: 'Damo', toCounterparty: true, dealId: 'deal-1', postId: LISTING } },
-    { ...base, id: 'h2', type: 'debit', amount_c: 500, peer: 'Held in Trust', peerPubkey: 'escrow_unknown', memo: '', held: { title: null, counterparty: null, toCounterparty: false } },
-    { ...base, id: 'p1', type: 'credit', amount_c: 4000, peer: 'Mia', peerPubkey: 'mia-key', memo: 'Paid for ' + LISTING + ' thanks', held: null },
+    { ...base, id: 'h1', type: 'debit', amount_c: 4500, peer: 'ESCROW_D', peerPubkey: 'escrow_deal-1', memo: 'Escrow hold for offer ' + LISTING, deal: deal('deal-1', 'pending') },
+    { ...base, id: 'c1', type: 'debit', amount_c: 4500, peer: 'ESCROW_D', peerPubkey: 'escrow_deal-2', memo: 'Escrow hold for offer ' + LISTING, deal: deal('deal-2', 'cancelled') },
+    { ...base, id: 'c2', type: 'credit', amount_c: 4500, peer: 'ESCROW_D', peerPubkey: 'escrow_deal-2', memo: 'Escrow refund for cancelled post ' + LISTING, deal: deal('deal-2', 'cancelled') },
+    { ...base, id: 'h2', type: 'debit', amount_c: 500, peer: 'ESCROW_U', peerPubkey: 'escrow_unknown', memo: 'Adjust escrow for 3 hours', deal: null },
+    { ...base, id: 'x1', type: 'credit', amount_c: 3000, peer: 'ESCROW_X', peerPubkey: 'escrow_xn-' + LISTING, memo: 'Released cross-community hold (xn-' + LISTING + ')', deal: null },
+    { ...base, id: 'p1', type: 'credit', amount_c: 4000, peer: 'Mia', peerPubkey: 'mia-key', memo: 'Paid for ' + LISTING + ' thanks', deal: null },
 ] : [
-    { ...base, id: 'p1', type: 'credit', amount_c: 4925, peer: 'Mia', peerPubkey: 'mia-key', memo: 'Fresh eggs', held: null },
+    { ...base, id: 'p1', type: 'credit', amount_c: 4925, peer: 'Mia', peerPubkey: 'mia-key', memo: 'Fresh eggs', deal: null },
 ];
 createRoot(document.getElementById('root')).render(<View style={{ minHeight: '100vh', backgroundColor: colors.surface.app }}><LedgerScreen /></View>);
 `);
@@ -179,7 +195,7 @@ const result = await build({
     resolveExtensions: ['.web.tsx', '.web.ts', '.web.js', '.tsx', '.ts', '.js', '.mjs', '.json'],
     nodePaths: [path.join(ROOT, 'node_modules'), path.join(NATIVE, 'node_modules')],
     define: { 'process.env.NODE_ENV': '"production"', __DEV__: 'false', 'process.env.EXPO_OS': '"web"' },
-    banner: { js: 'globalThis.process = globalThis.process || { env: {} };' },
+    banner: { js: 'globalThis.process = globalThis.process || { env: {} }; globalThis.global = globalThis;' },
     logLevel: 'error',
     plugins: [{
         name: 'stubs',
@@ -212,14 +228,16 @@ let states = 0;
 try {
     const context = await browser.newContext({ viewport: { width: WIDTH, height: 640 }, deviceScaleFactor: 1 });
     await context.route('**/*', (route) => (route.request().url().startsWith(base) || route.request().url().startsWith('data:') ? route.continue() : route.abort()));
+    context.setDefaultTimeout(8000);
     const page = await context.newPage();
     const errors = [];
-    page.on('pageerror', (e) => errors.push(String(e)));
+    // Said as it happens: a screen that never draws fails a wait below, and this is why.
+    page.on('pageerror', (e) => { errors.push(String(e)); console.log(`page error: ${e}`); });
 
-    /** One state's checks, run in the page. */
-    const measure = async (label, { total, heldRow }) => {
+    /** One state's checks, run in the page. `heldRows`: how many rows open a deal. */
+    const measure = async (label, { total, heldRows }) => {
         states++;
-        const found = await page.evaluate(({ WIDTH, total, heldRow }) => {
+        const found = await page.evaluate(({ WIDTH, total, heldRows }) => {
             const out = [];
             const rgb = (s) => { const m = /rgba?\(([^)]+)\)/.exec(s); if (!m) return null; const p = m[1].split(',').map((x) => parseFloat(x)); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
             const lum = ({ r, g, b }) => { const f = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4; }; return 0.2126 * f(r) + 0.7152 * f(g) + 0.0722 * f(b); };
@@ -256,8 +274,7 @@ try {
             }
             const door = (testId, what, want) => {
                 const els = [...document.querySelectorAll('[data-testid="' + testId + '"]')];
-                if (want && els.length !== 1) { out.push(what + ': expected one, found ' + els.length); return; }
-                if (!want && els.length) { out.push(what + ' is drawn but should not be'); return; }
+                if (els.length !== want) { out.push(what + ': expected ' + want + ', found ' + els.length); return; }
                 for (const el of els) {
                     const r = el.getBoundingClientRect();
                     if (el.getAttribute('role') !== 'button') out.push(what + ' has no button role');
@@ -275,10 +292,10 @@ try {
                 if (tops.length && Math.max(...tops) - Math.min(...tops) > 1) out.push('the wallet strip metrics do not start together: part ' + (i + 1) + ' of each sits ' + (Math.max(...tops) - Math.min(...tops)).toFixed(1) + 'px apart');
             }
             door('ledger-in-escrow', 'the HELD IN TRUST total', total);
-            door('ledger-held-row', 'a Held in Trust row with a deal', heldRow);
+            door('ledger-held-row', 'a row that opens its deal', heldRows);
             const shrunk = [...document.querySelectorAll('[data-shrunk]')].map((el) => '"' + el.textContent.trim() + '" at ' + el.dataset.shrunk + '× (' + getComputedStyle(el).fontSize + ')');
             return { out, shrunk };
-        }, { WIDTH, total, heldRow }).then(({ out, shrunk }) => { for (const s of shrunk) console.log(`  ${label}: shrunk to fit, as adjustsFontSizeToFit does on the phone: ${s}`); return out; });
+        }, { WIDTH, total, heldRows }).then(({ out, shrunk }) => { for (const s of shrunk) console.log(`  ${label}: shrunk to fit, as adjustsFontSizeToFit does on the phone: ${s}`); return out; });
         for (const p of found) problems.push(`${label}: ${p}`);
         if (SHOTS) {
             fs.mkdirSync(SHOTS, { recursive: true });
@@ -297,12 +314,15 @@ try {
         await page.locator('[data-testid="ledger-wallet-tab"]').first().waitFor();
         await wallet();
         await page.locator('[data-testid="ledger-in-escrow"]').waitFor();
-        await measure(`${scheme} · Wallet: beans held in trust`, { total: true, heldRow: true });
+        for (const name of ROW_NAMES) {
+            await page.getByText(name, { exact: true }).waitFor({ timeout: 5000 }).catch(() => problems.push(`${scheme}: no row is named "${name}"`));
+        }
+        await measure(`${scheme} · Wallet: beans held in trust`, { total: 1, heldRows: 3 });
         await open(`scheme=${scheme}&held=0`);
         await page.locator('[data-testid="ledger-wallet-tab"]').first().waitFor();
         await wallet();
         await page.getByText('Fresh eggs').waitFor();
-        await measure(`${scheme} · Wallet: nothing held`, { total: false, heldRow: false });
+        await measure(`${scheme} · Wallet: nothing held`, { total: 0, heldRows: 0 });
     }
     for (const e of errors) problems.push(`page error: ${e}`);
 } finally {

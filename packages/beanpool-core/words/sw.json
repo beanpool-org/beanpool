@@ -3960,31 +3960,14 @@
     "one": "Biashara {n}",
     "other": "Biashara {n}"
   },
-  "This one is free. No Beans move.": "Hiki ni bure. Hakuna maharagwe yanayohamishwa.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
-    "other": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
-  },
-  "{rate}%": "{rate}%",
-  "The Beans are held in trust when you confirm.": "Maharagwe yanashikiliwa kwa amana unapothibitisha.",
-  "The Beans are held in trust when {name} says yes.": "Maharagwe yanashikiliwa kwa amana {name} anapokubali.",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha ada inashikiliwa kwa amana hadi uiachilie, baada ya kurudishwa. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha Maharagwe {n} yanashikiliwa kwa amana. Baada ya kurudishwa, unayaachilia na {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
-    "other": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha Maharagwe {n} yanashikiliwa kwa amana. Baada ya kurudishwa, unayaachilia na {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja."
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Fanya mlichokubaliana, kisha mwombe {name} aachilie maharagwe. Baada ya ada ya soko ya {rate} unapata {net}.",
-  "Do what you agreed, then ask {name} to release the Beans.": "Fanya mlichokubaliana, kisha mwombe {name} aachilie maharagwe.",
-  "{title}: {text}": "{title}: {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Bure kuazima. Hakuna kinachozuiliwa: mkopeshaji anakubali kwanza.",
-  "If this post still shows here, you have not had your Beans yet.": "Ikiwa chapisho hili bado linaonekana hapa, bado hujapata maharagwe yako.",
-  "Cancel this deal? It is free, so no Beans move.": "Ghairi makubaliano haya? Ni bure, kwa hivyo hakuna maharagwe yanayohamishwa.",
-  "Deal cancelled. It was free, so no Beans moved.": "Makubaliano yameghairiwa. Yalikuwa ya bure, kwa hivyo hakuna maharagwe yaliyohamishwa.",
-  "Cancel this deal? The Beans held in trust go back to you.": "Ghairi makubaliano haya? Maharagwe yaliyoshikiliwa kwa amana yanarudi kwako.",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "Ghairi makubaliano haya? Maharagwe yaliyoshikiliwa kwa amana yanarudi kwa {name}.",
-  "Deal cancelled. The Beans went back to you.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwako.",
-  "Deal cancelled. The Beans went back to {name}.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwa {name}.",
-  "the buyer": "mnunuzi",
+  "Market deal: {title}": "Makubaliano ya Sokoni: {title}",
+  "Market deal": "Makubaliano ya Sokoni",
+  "Sent back to you: {title}": "Imerudishwa kwako: {title}",
+  "{name} paid you: {title}": "{name} amekulipa: {title}",
+  "The buyer paid you: {title}": "Mnunuzi amekulipa: {title}",
+  "Held in trust: {title} (for {name})": "Imeshikiliwa kwa amana: {title} (kwa {name})",
+  "Paid {name}: {title}": "Umemlipa {name}: {title}",
+  "Held, then sent back: {title}": "Ilishikiliwa, kisha ikarudishwa: {title}",
   "the seller": "muuzaji",
   "🤝 Held in trust": "🤝 Imeshikiliwa kwa amana",
   "When Beans are held in trust, released or sent back": "Maharagwe yanaposhikiliwa kwa amana, yanapoachiliwa au kurudishwa",
@@ -4033,5 +4016,38 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "Baada ya ada ya soko ya {rate} unapata Maharagwe {n} kwa kila moja, au Maharagwe {all} kwa zote.",
     "other": "Baada ya ada ya soko ya {rate} unapata Maharagwe {n} kwa kila moja, au Maharagwe {all} kwa zote."
-  }
+  },
+  "The Commons": "Mali za Pamoja",
+  "Another community": "Jumuiya nyingine",
+  "Purchase in another community": "Ununuzi katika jumuiya nyingine",
+  "Pledge returned: the project was cancelled": "Ahadi imerudishwa: mradi umefutwa",
+  "Pledges to the project": "Ahadi kwa mradi",
+  "Pledge returned: {title} didn't reach its goal": "Ahadi imerudishwa: {title} haukufikia lengo lake",
+  "Pledge returned: {title} had already reached its goal": "Ahadi imerudishwa: {title} ulikuwa umeshafikia lengo lake",
+  "Pledge to a project": "Ahadi kwa mradi fulani",
+  "This one is free. No Beans move.": "Hiki ni bure. Hakuna maharagwe yanayohamishwa.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
+    "other": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Maharagwe yanashikiliwa kwa amana unapothibitisha.",
+  "The Beans are held in trust when {name} says yes.": "Maharagwe yanashikiliwa kwa amana {name} anapokubali.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha ada inashikiliwa kwa amana hadi uiachilie, baada ya kurudishwa. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha Maharagwe {n} yanashikiliwa kwa amana. Baada ya kurudishwa, unayaachilia na {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja.",
+    "other": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha Maharagwe {n} yanashikiliwa kwa amana. Baada ya kurudishwa, unayaachilia na {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Fanya mlichokubaliana, kisha mwombe {name} aachilie maharagwe. Baada ya ada ya soko ya {rate} unapata {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Fanya mlichokubaliana, kisha mwombe {name} aachilie maharagwe.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Bure kuazima. Hakuna kinachozuiliwa: mkopeshaji anakubali kwanza.",
+  "If this post still shows here, you have not had your Beans yet.": "Ikiwa chapisho hili bado linaonekana hapa, bado hujapata maharagwe yako.",
+  "Cancel this deal? It is free, so no Beans move.": "Ghairi makubaliano haya? Ni bure, kwa hivyo hakuna maharagwe yanayohamishwa.",
+  "Deal cancelled. It was free, so no Beans moved.": "Makubaliano yameghairiwa. Yalikuwa ya bure, kwa hivyo hakuna maharagwe yaliyohamishwa.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Ghairi makubaliano haya? Maharagwe yaliyoshikiliwa kwa amana yanarudi kwako.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Ghairi makubaliano haya? Maharagwe yaliyoshikiliwa kwa amana yanarudi kwa {name}.",
+  "Deal cancelled. The Beans went back to you.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwako.",
+  "Deal cancelled. The Beans went back to {name}.": "Makubaliano yameghairiwa. Maharagwe yamerudi kwa {name}.",
+  "the buyer": "mnunuzi"
 }

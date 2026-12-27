@@ -3960,31 +3960,14 @@
     "one": "{n}টি লেনদেন",
     "other": "{n}টি লেনদেন"
   },
-  "This one is free. No Beans move.": "এটি বিনামূল্যে। কোনো শিম লেনদেন হয় না।",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
-    "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
-  },
-  "{rate}%": "{rate}%",
-  "The Beans are held in trust when you confirm.": "আপনি নিশ্চিত করলে শিম আস্থায় রাখা হবে।",
-  "The Beans are held in trust when {name} says yes.": "{name} সম্মতি দিলে শিম আস্থায় রাখা হবে।",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর জিনিস ফেরত আসার পর আপনি ছাড়া পর্যন্ত ফি আস্থায় থাকে। {rate} বাজার ফি যৌথ তহবিলে যায়।",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আস্থায় রাখা হয়। ফেরত এলে আপনি ছাড়েন এবং {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।",
-    "other": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আস্থায় রাখা হয়। ফেরত এলে আপনি ছাড়েন এবং {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।"
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "যা ঠিক হয়েছিল তা করুন, তারপর {name}-কে শিম ছাড়তে বলুন। {rate} বাজার ফি বাদে আপনি পাবেন {net}।",
-  "Do what you agreed, then ask {name} to release the Beans.": "যা ঠিক হয়েছিল তা করুন, তারপর {name}-কে শিম ছাড়তে বলুন।",
-  "{title}: {text}": "{title}: {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "ধার নেওয়া বিনামূল্যে। কিছুই আটকে রাখা হয় না: ধারদাতা প্রথমে সম্মতি দেন।",
-  "If this post still shows here, you have not had your Beans yet.": "এই পোস্টটি যদি এখনও এখানে দেখা যায়, তবে আপনি এখনও আপনার শিম পাননি।",
-  "Cancel this deal? It is free, so no Beans move.": "এই চুক্তি বাতিল করবেন? এটি বিনামূল্যে, তাই কোনো শিম সরবে না।",
-  "Deal cancelled. It was free, so no Beans moved.": "চুক্তি বাতিল হয়েছে। এটি বিনামূল্যে ছিল, তাই কোনো শিম সরেনি।",
-  "Cancel this deal? The Beans held in trust go back to you.": "এই চুক্তি বাতিল করবেন? আস্থায় রাখা শিম আপনার কাছে ফিরে আসবে।",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "এই চুক্তি বাতিল করবেন? আস্থায় রাখা শিম {name}-এর কাছে ফিরে যাবে।",
-  "Deal cancelled. The Beans went back to you.": "চুক্তি বাতিল হয়েছে। শিম আপনার কাছে ফিরে এসেছে।",
-  "Deal cancelled. The Beans went back to {name}.": "চুক্তি বাতিল হয়েছে। শিম {name}-এর কাছে ফিরে গেছে।",
-  "the buyer": "ক্রেতা",
+  "Market deal: {title}": "বাজারের লেনদেন: {title}",
+  "Market deal": "বাজারের লেনদেন",
+  "Sent back to you: {title}": "আপনাকে ফেরত দেওয়া হয়েছে: {title}",
+  "{name} paid you: {title}": "{name} আপনাকে পরিশোধ করেছেন: {title}",
+  "The buyer paid you: {title}": "ক্রেতা আপনাকে পরিশোধ করেছেন: {title}",
+  "Held in trust: {title} (for {name})": "আমানতে রাখা: {title} ({name}-এর জন্য)",
+  "Paid {name}: {title}": "{name}-কে পরিশোধ: {title}",
+  "Held, then sent back: {title}": "আমানতে রাখা হয়েছিল, পরে ফেরত: {title}",
   "the seller": "বিক্রেতা",
   "🤝 Held in trust": "🤝 আস্থায় রাখা হয়েছে",
   "When Beans are held in trust, released or sent back": "যখন শিম আস্থায় রাখা, ছাড়া বা ফেরত পাঠানো হয়",
@@ -4033,5 +4016,38 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "{rate} বাজার ফি বাদে আপনি প্রতিটির জন্য {n}টি শিম, বা সবগুলোর জন্য {all}টি শিম পাবেন।",
     "other": "{rate} বাজার ফি বাদে আপনি প্রতিটির জন্য {n}টি শিম, বা সবগুলোর জন্য {all}টি শিম পাবেন।"
-  }
+  },
+  "The Commons": "যৌথ তহবিল",
+  "Another community": "অন্য একটি কমিউনিটি",
+  "Purchase in another community": "অন্য কমিউনিটিতে কেনাকাটা",
+  "Pledge returned: the project was cancelled": "প্রতিশ্রুতি ফেরত: প্রকল্পটি বাতিল হয়েছে",
+  "Pledges to the project": "প্রকল্পের জন্য প্রতিশ্রুতি",
+  "Pledge returned: {title} didn't reach its goal": "প্রতিশ্রুতি ফেরত: {title} লক্ষ্যে পৌঁছায়নি",
+  "Pledge returned: {title} had already reached its goal": "প্রতিশ্রুতি ফেরত: {title} আগেই লক্ষ্যে পৌঁছেছিল",
+  "Pledge to a project": "একটি প্রকল্পে প্রতিশ্রুতি",
+  "This one is free. No Beans move.": "এটি বিনামূল্যে। কোনো শিম লেনদেন হয় না।",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
+    "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "আপনি নিশ্চিত করলে শিম আস্থায় রাখা হবে।",
+  "The Beans are held in trust when {name} says yes.": "{name} সম্মতি দিলে শিম আস্থায় রাখা হবে।",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর জিনিস ফেরত আসার পর আপনি ছাড়া পর্যন্ত ফি আস্থায় থাকে। {rate} বাজার ফি যৌথ তহবিলে যায়।",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আস্থায় রাখা হয়। ফেরত এলে আপনি ছাড়েন এবং {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।",
+    "other": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আস্থায় রাখা হয়। ফেরত এলে আপনি ছাড়েন এবং {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।"
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "যা ঠিক হয়েছিল তা করুন, তারপর {name}-কে শিম ছাড়তে বলুন। {rate} বাজার ফি বাদে আপনি পাবেন {net}।",
+  "Do what you agreed, then ask {name} to release the Beans.": "যা ঠিক হয়েছিল তা করুন, তারপর {name}-কে শিম ছাড়তে বলুন।",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "ধার নেওয়া বিনামূল্যে। কিছুই আটকে রাখা হয় না: ধারদাতা প্রথমে সম্মতি দেন।",
+  "If this post still shows here, you have not had your Beans yet.": "এই পোস্টটি যদি এখনও এখানে দেখা যায়, তবে আপনি এখনও আপনার শিম পাননি।",
+  "Cancel this deal? It is free, so no Beans move.": "এই চুক্তি বাতিল করবেন? এটি বিনামূল্যে, তাই কোনো শিম সরবে না।",
+  "Deal cancelled. It was free, so no Beans moved.": "চুক্তি বাতিল হয়েছে। এটি বিনামূল্যে ছিল, তাই কোনো শিম সরেনি।",
+  "Cancel this deal? The Beans held in trust go back to you.": "এই চুক্তি বাতিল করবেন? আস্থায় রাখা শিম আপনার কাছে ফিরে আসবে।",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "এই চুক্তি বাতিল করবেন? আস্থায় রাখা শিম {name}-এর কাছে ফিরে যাবে।",
+  "Deal cancelled. The Beans went back to you.": "চুক্তি বাতিল হয়েছে। শিম আপনার কাছে ফিরে এসেছে।",
+  "Deal cancelled. The Beans went back to {name}.": "চুক্তি বাতিল হয়েছে। শিম {name}-এর কাছে ফিরে গেছে।",
+  "the buyer": "ক্রেতা"
 }

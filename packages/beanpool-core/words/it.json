@@ -3960,31 +3960,14 @@
     "one": "{n} scambio",
     "other": "{n} scambi"
   },
-  "This one is free. No Beans move.": "Questo è gratuito. Non si sposta nessun fagiolo.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Paghi {n} fagiolo. Resta trattenuto in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni.",
-    "other": "Paghi {n} fagioli. Restano trattenuti in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni."
-  },
-  "{rate}%": "{rate}%",
-  "The Beans are held in trust when you confirm.": "I fagioli restano in garanzia quando confermi.",
-  "The Beans are held in trust when {name} says yes.": "I fagioli restano in garanzia quando {name} dice di sì.",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Non viene trattenuto nulla finché {name} non dice di sì. Poi la tariffa resta in garanzia finché non la sblocchi, dopo la restituzione. La tariffa di mercato del {rate} va ai Beni comuni.",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Non viene trattenuto nulla finché {name} non dice di sì. Poi {n} fagiolo resta in garanzia. Dopo la restituzione lo sblocchi e {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni.",
-    "other": "Non viene trattenuto nulla finché {name} non dice di sì. Poi {n} fagioli restano in garanzia. Dopo la restituzione li sblocchi e {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni."
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Fai quanto concordato, poi chiedi a {name} di sbloccare i fagioli. Dopo la tariffa di mercato del {rate} ricevi {net}.",
-  "Do what you agreed, then ask {name} to release the Beans.": "Fai quanto concordato, poi chiedi a {name} di sbloccare i fagioli.",
-  "{title}: {text}": "{title}: {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Prestito gratuito. Non viene trattenuto nulla: prima chi presta deve accettare.",
-  "If this post still shows here, you have not had your Beans yet.": "Se questo annuncio è ancora qui, non hai ancora ricevuto i tuoi fagioli.",
-  "Cancel this deal? It is free, so no Beans move.": "Annullare questo accordo? È gratuito, quindi nessun fagiolo si sposta.",
-  "Deal cancelled. It was free, so no Beans moved.": "Accordo annullato. Era gratuito, quindi nessun fagiolo si è spostato.",
-  "Cancel this deal? The Beans held in trust go back to you.": "Annullare questo accordo? I fagioli in garanzia tornano a te.",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "Annullare questo accordo? I fagioli in garanzia tornano a {name}.",
-  "Deal cancelled. The Beans went back to you.": "Accordo annullato. I fagioli sono tornati a te.",
-  "Deal cancelled. The Beans went back to {name}.": "Accordo annullato. I fagioli sono tornati a {name}.",
-  "the buyer": "chi compra",
+  "Market deal: {title}": "Accordo del Mercato: {title}",
+  "Market deal": "Accordo del Mercato",
+  "Sent back to you: {title}": "Restituito a te: {title}",
+  "{name} paid you: {title}": "{name} ti ha pagato: {title}",
+  "The buyer paid you: {title}": "Chi ha comprato ti ha pagato: {title}",
+  "Held in trust: {title} (for {name})": "Trattenuto in garanzia: {title} (per {name})",
+  "Paid {name}: {title}": "Pagato a {name}: {title}",
+  "Held, then sent back: {title}": "Trattenuto, poi restituito: {title}",
   "the seller": "chi vende",
   "🤝 Held in trust": "🤝 In garanzia",
   "When Beans are held in trust, released or sent back": "Quando i fagioli vanno in garanzia, vengono sbloccati o restituiti",
@@ -4033,5 +4016,38 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "Dopo la tariffa di mercato del {rate} ricevi {n} fagiolo per ciascuno, o {all} fagioli per tutti.",
     "other": "Dopo la tariffa di mercato del {rate} ricevi {n} fagioli per ciascuno, o {all} fagioli per tutti."
-  }
+  },
+  "The Commons": "I Beni comuni",
+  "Another community": "Un’altra comunità",
+  "Purchase in another community": "Acquisto in un’altra comunità",
+  "Pledge returned: the project was cancelled": "Impegno restituito: il progetto è stato annullato",
+  "Pledges to the project": "Impegni per il progetto",
+  "Pledge returned: {title} didn't reach its goal": "Impegno restituito: {title} non ha raggiunto l’obiettivo",
+  "Pledge returned: {title} had already reached its goal": "Impegno restituito: {title} aveva già raggiunto l’obiettivo",
+  "Pledge to a project": "Impegno per un progetto",
+  "This one is free. No Beans move.": "Questo è gratuito. Non si sposta nessun fagiolo.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Paghi {n} fagiolo. Resta trattenuto in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni.",
+    "other": "Paghi {n} fagioli. Restano trattenuti in garanzia finché non dici che il lavoro è fatto. Poi {name} riceve {net}. La commissione di mercato del {rate} va ai Beni comuni."
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "I fagioli restano in garanzia quando confermi.",
+  "The Beans are held in trust when {name} says yes.": "I fagioli restano in garanzia quando {name} dice di sì.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Non viene trattenuto nulla finché {name} non dice di sì. Poi la tariffa resta in garanzia finché non la sblocchi, dopo la restituzione. La tariffa di mercato del {rate} va ai Beni comuni.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Non viene trattenuto nulla finché {name} non dice di sì. Poi {n} fagiolo resta in garanzia. Dopo la restituzione lo sblocchi e {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni.",
+    "other": "Non viene trattenuto nulla finché {name} non dice di sì. Poi {n} fagioli restano in garanzia. Dopo la restituzione li sblocchi e {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Fai quanto concordato, poi chiedi a {name} di sbloccare i fagioli. Dopo la tariffa di mercato del {rate} ricevi {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Fai quanto concordato, poi chiedi a {name} di sbloccare i fagioli.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Prestito gratuito. Non viene trattenuto nulla: prima chi presta deve accettare.",
+  "If this post still shows here, you have not had your Beans yet.": "Se questo annuncio è ancora qui, non hai ancora ricevuto i tuoi fagioli.",
+  "Cancel this deal? It is free, so no Beans move.": "Annullare questo accordo? È gratuito, quindi nessun fagiolo si sposta.",
+  "Deal cancelled. It was free, so no Beans moved.": "Accordo annullato. Era gratuito, quindi nessun fagiolo si è spostato.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Annullare questo accordo? I fagioli in garanzia tornano a te.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Annullare questo accordo? I fagioli in garanzia tornano a {name}.",
+  "Deal cancelled. The Beans went back to you.": "Accordo annullato. I fagioli sono tornati a te.",
+  "Deal cancelled. The Beans went back to {name}.": "Accordo annullato. I fagioli sono tornati a {name}.",
+  "the buyer": "chi compra"
 }

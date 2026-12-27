@@ -3959,31 +3959,14 @@
     "one": "{n} échange",
     "other": "{n} échanges"
   },
-  "This one is free. No Beans move.": "Celui-ci est gratuit. Aucun haricot n'est transféré.",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Vous payez {n} haricot. Il est retenu en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
-    "other": "Vous payez {n} haricots. Ils sont retenus en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
-  },
-  "{rate}%": "{rate} %",
-  "The Beans are held in trust when you confirm.": "Les haricots sont gardés en fiducie quand vous confirmez.",
-  "The Beans are held in trust when {name} says yes.": "Les haricots sont gardés en fiducie quand {name} dit oui.",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite le prix reste en fiducie jusqu’à ce que vous le débloquiez, après le retour. Les frais de marché de {rate} vont aux Communs.",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricot est gardé en fiducie. Au retour, vous le débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
-    "other": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricots sont gardés en fiducie. Au retour, vous les débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots. Après les frais de marché de {rate}, vous recevez {net}.",
-  "Do what you agreed, then ask {name} to release the Beans.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots.",
-  "{title}: {text}": "{title} : {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Gratuit à l'emprunt. Rien n'est retenu : la personne qui prête doit d'abord accepter.",
-  "If this post still shows here, you have not had your Beans yet.": "Si cette annonce est encore ici, vous n’avez pas encore reçu vos haricots.",
-  "Cancel this deal? It is free, so no Beans move.": "Annuler cet accord ? Il est gratuit : aucun haricot ne bouge.",
-  "Deal cancelled. It was free, so no Beans moved.": "Accord annulé. Il était gratuit : aucun haricot n’a bougé.",
-  "Cancel this deal? The Beans held in trust go back to you.": "Annuler cet accord ? Les haricots en fiducie vous reviennent.",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "Annuler cet accord ? Les haricots en fiducie retournent à {name}.",
-  "Deal cancelled. The Beans went back to you.": "Accord annulé. Les haricots vous sont revenus.",
-  "Deal cancelled. The Beans went back to {name}.": "Accord annulé. Les haricots sont retournés à {name}.",
-  "the buyer": "la personne qui achète",
+  "Market deal: {title}": "Accord du Marché : {title}",
+  "Market deal": "Accord du Marché",
+  "Sent back to you: {title}": "Retour vers vous : {title}",
+  "{name} paid you: {title}": "{name} vous a payé : {title}",
+  "The buyer paid you: {title}": "La personne qui achète vous a payé : {title}",
+  "Held in trust: {title} (for {name})": "Retenu en fiducie : {title} (pour {name})",
+  "Paid {name}: {title}": "Payé à {name} : {title}",
+  "Held, then sent back: {title}": "Retenu, puis rendu : {title}",
   "the seller": "la personne qui vend",
   "🤝 Held in trust": "🤝 En fiducie",
   "When Beans are held in trust, released or sent back": "Quand des haricots sont gardés en fiducie, débloqués ou rendus",
@@ -4032,5 +4015,38 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "Après les frais de marché de {rate}, vous recevez {n} haricot pour chacun, ou {all} haricots pour le tout.",
     "other": "Après les frais de marché de {rate}, vous recevez {n} haricots pour chacun, ou {all} haricots pour le tout."
-  }
+  },
+  "The Commons": "Les Communs",
+  "Another community": "Une autre communauté",
+  "Purchase in another community": "Achat dans une autre communauté",
+  "Pledge returned: the project was cancelled": "Promesse rendue : le projet a été annulé",
+  "Pledges to the project": "Promesses pour le projet",
+  "Pledge returned: {title} didn't reach its goal": "Promesse rendue : {title} n’a pas atteint son objectif",
+  "Pledge returned: {title} had already reached its goal": "Promesse rendue : {title} avait déjà atteint son objectif",
+  "Pledge to a project": "Promesse pour un projet",
+  "This one is free. No Beans move.": "Celui-ci est gratuit. Aucun haricot n'est transféré.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Vous payez {n} haricot. Il est retenu en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
+    "other": "Vous payez {n} haricots. Ils sont retenus en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
+  },
+  "{rate}%": "{rate} %",
+  "The Beans are held in trust when you confirm.": "Les haricots sont gardés en fiducie quand vous confirmez.",
+  "The Beans are held in trust when {name} says yes.": "Les haricots sont gardés en fiducie quand {name} dit oui.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite le prix reste en fiducie jusqu’à ce que vous le débloquiez, après le retour. Les frais de marché de {rate} vont aux Communs.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricot est gardé en fiducie. Au retour, vous le débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
+    "other": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricots sont gardés en fiducie. Au retour, vous les débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots. Après les frais de marché de {rate}, vous recevez {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots.",
+  "{title}: {text}": "{title} : {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Gratuit à l'emprunt. Rien n'est retenu : la personne qui prête doit d'abord accepter.",
+  "If this post still shows here, you have not had your Beans yet.": "Si cette annonce est encore ici, vous n’avez pas encore reçu vos haricots.",
+  "Cancel this deal? It is free, so no Beans move.": "Annuler cet accord ? Il est gratuit : aucun haricot ne bouge.",
+  "Deal cancelled. It was free, so no Beans moved.": "Accord annulé. Il était gratuit : aucun haricot n’a bougé.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Annuler cet accord ? Les haricots en fiducie vous reviennent.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Annuler cet accord ? Les haricots en fiducie retournent à {name}.",
+  "Deal cancelled. The Beans went back to you.": "Accord annulé. Les haricots vous sont revenus.",
+  "Deal cancelled. The Beans went back to {name}.": "Accord annulé. Les haricots sont retournés à {name}.",
+  "the buyer": "la personne qui achète"
 }

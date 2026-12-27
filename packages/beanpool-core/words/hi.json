@@ -3960,31 +3960,14 @@
     "one": "{n} लेनदेन",
     "other": "{n} लेनदेन"
   },
-  "This one is free. No Beans move.": "यह मुफ़्त है। कोई फली इधर-उधर नहीं होती।",
-  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "आप {n} फली देते हैं। यह सुरक्षित रखी जाती है, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
-    "other": "आप {n} फलियाँ देते हैं। ये सुरक्षित रखी जाती हैं, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
-  },
-  "{rate}%": "{rate}%",
-  "The Beans are held in trust when you confirm.": "आपके पुष्टि करने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
-  "The Beans are held in trust when {name} says yes.": "{name} के हाँ कहने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
-  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर शुल्क तब तक ट्रस्ट में रहता है जब तक चीज़ लौटने पर आप उसे जारी न करें। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
-  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर {n} फली ट्रस्ट में रखी जाती है। चीज़ लौटने पर आप उसे जारी करते हैं और {name} को {net} मिलती है। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
-    "other": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर {n} फलियाँ ट्रस्ट में रखी जाती हैं। चीज़ लौटने पर आप उन्हें जारी करते हैं और {name} को {net} मिलती हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
-  },
-  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "जो तय हुआ वह करें, फिर {name} से फलियाँ जारी करने को कहें। {rate} बाज़ार शुल्क के बाद आपको {net} मिलती हैं।",
-  "Do what you agreed, then ask {name} to release the Beans.": "जो तय हुआ वह करें, फिर {name} से फलियाँ जारी करने को कहें।",
-  "{title}: {text}": "{title}: {text}",
-  "Free to borrow. Nothing is held: the lender says yes first.": "उधार लेने के लिए मुफ़्त। कुछ भी रोका नहीं जाता: पहले उधार देने वाला हाँ कहता है।",
-  "If this post still shows here, you have not had your Beans yet.": "अगर यह पोस्ट अब भी यहाँ दिख रही है, तो आपको अपनी फलियाँ अभी नहीं मिली हैं।",
-  "Cancel this deal? It is free, so no Beans move.": "यह सौदा रद्द करें? यह मुफ़्त है, इसलिए कोई फली नहीं हिलती।",
-  "Deal cancelled. It was free, so no Beans moved.": "सौदा रद्द हो गया। यह मुफ़्त था, इसलिए कोई फली नहीं हिली।",
-  "Cancel this deal? The Beans held in trust go back to you.": "यह सौदा रद्द करें? ट्रस्ट में रखी फलियाँ आपको वापस मिलेंगी।",
-  "Cancel this deal? The Beans held in trust go back to {name}.": "यह सौदा रद्द करें? ट्रस्ट में रखी फलियाँ {name} को वापस जाएँगी।",
-  "Deal cancelled. The Beans went back to you.": "सौदा रद्द हो गया। फलियाँ आपको वापस मिल गईं।",
-  "Deal cancelled. The Beans went back to {name}.": "सौदा रद्द हो गया। फलियाँ {name} को वापस चली गईं।",
-  "the buyer": "खरीदार",
+  "Market deal: {title}": "बाज़ार का सौदा: {title}",
+  "Market deal": "बाज़ार का सौदा",
+  "Sent back to you: {title}": "आपको वापस भेजा गया: {title}",
+  "{name} paid you: {title}": "{name} ने आपको भुगतान किया: {title}",
+  "The buyer paid you: {title}": "खरीदार ने आपको भुगतान किया: {title}",
+  "Held in trust: {title} (for {name})": "सुरक्षित रखा गया: {title} ({name} के लिए)",
+  "Paid {name}: {title}": "{name} को भुगतान किया: {title}",
+  "Held, then sent back: {title}": "सुरक्षित रखा गया, फिर वापस भेजा गया: {title}",
   "the seller": "विक्रेता",
   "🤝 Held in trust": "🤝 ट्रस्ट में सुरक्षित",
   "When Beans are held in trust, released or sent back": "जब फलियाँ ट्रस्ट में रखी, जारी या वापस भेजी जाती हैं",
@@ -4033,5 +4016,38 @@
   "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
     "one": "{rate} बाज़ार शुल्क के बाद आपको हर एक के लिए {n} फली, या सब के लिए {all} फलियाँ मिलती हैं।",
     "other": "{rate} बाज़ार शुल्क के बाद आपको हर एक के लिए {n} फलियाँ, या सब के लिए {all} फलियाँ मिलती हैं।"
-  }
+  },
+  "The Commons": "साझा कोष",
+  "Another community": "एक दूसरा समुदाय",
+  "Purchase in another community": "दूसरे समुदाय में खरीदारी",
+  "Pledge returned: the project was cancelled": "वादा वापस: परियोजना रद्द कर दी गई",
+  "Pledges to the project": "परियोजना के लिए वादे",
+  "Pledge returned: {title} didn't reach its goal": "वादा वापस: {title} अपने लक्ष्य तक नहीं पहुँचा",
+  "Pledge returned: {title} had already reached its goal": "वादा वापस: {title} पहले ही अपने लक्ष्य तक पहुँच चुका था",
+  "Pledge to a project": "एक परियोजना के लिए वादा",
+  "This one is free. No Beans move.": "यह मुफ़्त है। कोई फली इधर-उधर नहीं होती।",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "आप {n} फली देते हैं। यह सुरक्षित रखी जाती है, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+    "other": "आप {n} फलियाँ देते हैं। ये सुरक्षित रखी जाती हैं, जब तक आप न कहें कि काम हो गया। फिर {name} को {net} मिलते हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "आपके पुष्टि करने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
+  "The Beans are held in trust when {name} says yes.": "{name} के हाँ कहने पर फलियाँ ट्रस्ट में रखी जाएँगी।",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर शुल्क तब तक ट्रस्ट में रहता है जब तक चीज़ लौटने पर आप उसे जारी न करें। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर {n} फली ट्रस्ट में रखी जाती है। चीज़ लौटने पर आप उसे जारी करते हैं और {name} को {net} मिलती है। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।",
+    "other": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर {n} फलियाँ ट्रस्ट में रखी जाती हैं। चीज़ लौटने पर आप उन्हें जारी करते हैं और {name} को {net} मिलती हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "जो तय हुआ वह करें, फिर {name} से फलियाँ जारी करने को कहें। {rate} बाज़ार शुल्क के बाद आपको {net} मिलती हैं।",
+  "Do what you agreed, then ask {name} to release the Beans.": "जो तय हुआ वह करें, फिर {name} से फलियाँ जारी करने को कहें।",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "उधार लेने के लिए मुफ़्त। कुछ भी रोका नहीं जाता: पहले उधार देने वाला हाँ कहता है।",
+  "If this post still shows here, you have not had your Beans yet.": "अगर यह पोस्ट अब भी यहाँ दिख रही है, तो आपको अपनी फलियाँ अभी नहीं मिली हैं।",
+  "Cancel this deal? It is free, so no Beans move.": "यह सौदा रद्द करें? यह मुफ़्त है, इसलिए कोई फली नहीं हिलती।",
+  "Deal cancelled. It was free, so no Beans moved.": "सौदा रद्द हो गया। यह मुफ़्त था, इसलिए कोई फली नहीं हिली।",
+  "Cancel this deal? The Beans held in trust go back to you.": "यह सौदा रद्द करें? ट्रस्ट में रखी फलियाँ आपको वापस मिलेंगी।",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "यह सौदा रद्द करें? ट्रस्ट में रखी फलियाँ {name} को वापस जाएँगी।",
+  "Deal cancelled. The Beans went back to you.": "सौदा रद्द हो गया। फलियाँ आपको वापस मिल गईं।",
+  "Deal cancelled. The Beans went back to {name}.": "सौदा रद्द हो गया। फलियाँ {name} को वापस चली गईं।",
+  "the buyer": "खरीदार"
 }

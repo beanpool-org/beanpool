@@ -80,6 +80,8 @@ describe("S5: the tile's lines", () => {
     it('Beans on: the three facts, the rate from the protocol (40), 39 words with the title, place and buttons', () => {
         const lines = welcomeTileLines({ profile: 'local', beans: true });
         expect(lines.map((l) => l.icon)).toEqual(['swap', 'scale', 'zero']);
+        // The Beans line, and only it, is the door to How Beans work (DESIGN-money-words §2.5).
+        expect(lines.map((l) => !!l.opensHowBeans)).toEqual([false, true, false]);
         expect(lines.map((l) => l.text)).toEqual([
             'Offer something first. Then ask for anything.',
             "Beans keep score: about 40 for an hour's help.",

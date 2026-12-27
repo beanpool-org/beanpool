@@ -8,6 +8,7 @@ import { fileURLToPath } from 'node:url';
 import { afterEach, describe, expect, it } from 'vitest';
 import { COMMUNITY_SHAPE_CARD_WORDS, communityShapeLines, joinRuleLines, knownRuleLine, waitingLineSentences } from '../community-shape-card.js';
 import { HOME_TIPS } from '../home-tips.js';
+import { CREDIT_SIGHT_WORDS } from '../credit-sight.js';
 import { readKnownRule, ruleStartsLine, type KnownRule } from '../known-rule.js';
 import { pseudoLocalise, setLanguage } from '../words.js';
 
@@ -51,20 +52,20 @@ describe('the rule line', () => {
 
     it('sits right under the floor line on "How this community works", and only with the floor', () => {
         const lines = communityShapeLines({ beans: true, door: 'members', knownFloor: 100000, debtLinePct: 50, quietDays: 60 });
-        const floor = lines.findIndex(l => l.includes('(the known floor)'));
+        const floor = lines.findIndex(l => l.startsWith('**Confirmed members** get a credit line'));
         expect(lines[floor + 1]).toBe(`${TOLD} ${HALF}`);
         expect(communityShapeLines({ beans: true, door: 'members', debtLinePct: 50, quietDays: 60 }).filter(l => /admins also keep a list/.test(l))).toEqual([]);
     });
 
     it('the join screen draws the floor and the rule together, or nothing', () => {
-        expect(joinRuleLines(RULE)).toEqual(['**Confirmed members** can owe up to 1,000 Beans (the known floor)', HALF]);
+        expect(joinRuleLines(RULE)).toEqual(['**Confirmed members** get a credit line of 1,000 Beans.', HALF]);
         expect(joinRuleLines(null)).toEqual([]);
         expect(joinRuleLines({ knownFloor: 100000 })).toEqual([]);
         expect(joinRuleLines({ debtLinePct: 50, quietDays: 60 })).toEqual([]);
     });
 
     it('the floor is whole hundredths: 100050 reads 1,000.50, and a floor that is not whole hundredths is no rule', () => {
-        expect(joinRuleLines({ ...RULE, knownFloor: 100050 })[0]).toBe('**Confirmed members** can owe up to 1,000.50 Beans (the known floor)');
+        expect(joinRuleLines({ ...RULE, knownFloor: 100050 })[0]).toBe('**Confirmed members** get a credit line of 1,000.50 Beans.');
         expect(readKnownRule({ known: true, knownFloor: 1000.5, debtLinePct: 50, quietDays: 60 })).toBeNull();
     });
 
@@ -208,27 +209,23 @@ describe('no sentence left that contradicts the rule (review of #2746)', () => {
     const said = everything();
     const saying = (test: (text: string) => boolean) => [...new Set(said.filter(s => test(s.text)).map(s => s.where))].sort();
 
-    it('Home\'s tip says private, and sends the exception to the rules page by the page\'s own name', () => {
-        expect(String(tip().text)).toMatch(/^Your balance and your trades are private\./);
-        expect(String(tip().text)).toContain(String(COMMUNITY_SHAPE_CARD_WORDS.title));
+    it('Home\'s tip says trades are private, and who sees a balance, in the join screen\'s own sentence', () => {
+        expect(String(tip().text)).toMatch(/^Your trades are private\. /);
+        expect(String(tip().text)).toContain(CREDIT_SIGHT_WORDS.told);
+        expect(String(tip().text)).not.toMatch(/Your balance and your trades are private/);
     });
 
-    it('the tip is true with the rule on and with it off: it only says where a rule would be, and never says the reader has one', () => {
-        expect(String(tip().text)).toMatch(/\bIf your community has a rule\b/);
-        expect(String(tip().text)).not.toMatch(/\?/);
-        expect(String(tip().text)).not.toMatch(/\byou (are|owe|have been)\b/i);
-    });
-
-    it('in every language the tip names the page by the title the page draws, and the old sentence has gone', () => {
-        const old = 'Only you can see your balance and your trades. Other members see your name, photo, level and reviews.';
+    it('in every language the tip is translated, and the sentences it replaced have gone', () => {
+        const old = [
+            'Only you can see your balance and your trades. Other members see your name, photo, level and reviews.',
+            "Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.",
+        ];
         const catalogs = readdirSync(join(ROOT, 'packages/beanpool-core/words')).filter(f => f.endsWith('.json'));
         expect(catalogs.length).toBe(24);
         for (const file of catalogs) {
             const catalog = JSON.parse(readFileSync(join(ROOT, 'packages/beanpool-core/words', file), 'utf8')) as Record<string, string>;
-            const title = catalog[String(COMMUNITY_SHAPE_CARD_WORDS.title)];
-            expect(title, `${file}: the rules page's title`).toBeTruthy();
-            expect(catalog[String(tip().text)], `${file}: the tip`).toContain(title);
-            expect(catalog, file).not.toHaveProperty(old);
+            expect(catalog[String(tip().text)], `${file}: the tip`).toBeTruthy();
+            for (const gone of old) expect(catalog, file).not.toHaveProperty([gone]);
         }
     });
 
@@ -304,20 +301,20 @@ describe('no sentence left that contradicts the rule (review of #2746)', () => {
     });
 
     // The web's join FAQ left with the long page (onboarding W1, as the phone's join has none): "Is my data private?" is
-    // answered by Home's own tip, in the same words and in every language by the rules page's title, and a known rule is
-    // stated on Your name in the community's numbers (WelcomePage.rule.test.tsx).
-    it('the privacy answer is Home\'s tip, in every language by the rules page\'s title; the join page keeps no FAQ copy of it', () => {
+    // answered by Home's own tip, which says who can see a balance in the join screen's sentence (DESIGN-money-words §2.6),
+    // in every language, and a known rule is stated on Your name in the community's numbers (WelcomePage.rule.test.tsx).
+    it('the privacy answer is Home\'s tip, in every language with the join screen\'s own sentence; the join page keeps no FAQ copy of it', () => {
         const START = 'Your identity is an Ed25519 key made on your device.';
         const source = readFileSync(join(ROOT, 'apps/pwa/src/pages/WelcomePage.tsx'), 'utf8');
         expect(source).not.toContain(START);
         expect(source).toContain('data-testid="join-rule"');
-        expect(String(tip().text)).toContain('How this community works');
+        expect(String(tip().text)).toContain(CREDIT_SIGHT_WORDS.told);
         for (const file of coreCatalogs()) {
             const core = read('packages/beanpool-core/words', file);
-            const title = core[String(COMMUNITY_SHAPE_CARD_WORDS.title)];
+            const told = core[String(CREDIT_SIGHT_WORDS.told)]!;
             const said = core[String(tip().text)];
-            expect(said, `${file}: the tip`).toBeTruthy();
-            expect(said, `${file}: the rules page's title`).toContain(title);
+            expect(told, `${file}: the join screen's sentence`).toBeTruthy();
+            expect(said, `${file}: the tip`).toContain(told);
             expect(Object.keys(read('apps/pwa/words', file)).filter(k => k.startsWith(START)), `${file}: no FAQ copy left`).toEqual([]);
         }
     });

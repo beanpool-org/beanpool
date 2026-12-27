@@ -14,7 +14,6 @@
  */
 
 import { beansOn, type NodeFeatures, type NodeProfile } from './node-profile';
-import type { MarketExtraFilter } from './market-filters';
 import { sectionsOfOrdered, type FeedSection } from './feed-sections';
 import { formatDistance } from './events';
 import { LOCAL_COMMUNITY_LINES, marketOrder, parseHundredths, postRulesFor, t, word } from '@beanpool/core';
@@ -22,11 +21,6 @@ import { LOCAL_COMMUNITY_LINES, marketOrder, parseHundredths, postRulesFor, t, w
 /** Whether the Market shows Beans: a price on each card and the "Beans only" filter. */
 export function marketShowsBeans(features: NodeFeatures | null | undefined): boolean {
     return beansOn(features);
-}
-
-/** The second row's filters, without "Beans only" where there are no Beans. */
-export function marketExtras(extras: readonly MarketExtraFilter[], features: NodeFeatures | null | undefined): MarketExtraFilter[] {
-    return marketShowsBeans(features) ? [...extras] : extras.filter(e => e !== 'beans');
 }
 
 /** Where a price was, on a post's own page, on a node with Beans off: word() keys, shown through t(). */

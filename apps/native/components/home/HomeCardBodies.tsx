@@ -18,7 +18,7 @@ import {
     type HomeAnswer, type HomeCards, type HomeMarketItem, type HomeNeedItem, type HomeSearchCard, type StepLine,
 } from '../../utils/home-cards';
 import { LEARN_HOME_WORDS, learnFigureCount } from '@beanpool/core';
-import { monthLine, ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, decisionShownTitle, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, signedBeans, t, tipText, tipsNextLabel, tn, communityShapeSummary, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
+import { monthLine, ARRANGE_WORDS, ASKED_PUSH_WORDS, HOME_DECIDE_ROWS_MAX, TIPS_DONT_SHOW, decisionShownTitle, TIPS_DONT_SHOW_LABEL, copyFromLine, eventCopyOf, formatCount, inviteAskNoticeHere, isHundredths, notifyInterestsPromise, readSearchSettings, signedBeans, t, tipText, tipsNextLabel, tn, communityShapeRow, type CommunityShapeFeatures, type Interest, type NotifyPhone, type SkyToday, type TipsView } from '@beanpool/core';
 import { useNotifyLine } from '../NotifyLine';
 import { TIER_WORDS } from '../../utils/trust-tier';
 import { getBundledGuide } from '../../utils/guide';
@@ -776,7 +776,7 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
      */
     welcomeAgain?: React.ReactNode;
 }) {
-    const shapeSummary = communityShapeSummary(features);
+    const shapeRow = communityShapeRow(features);
     const isFirstMember = profile !== 'global' && (card?.members ?? 0) <= 1;
     const hasNarrowSlice = !isFirstMember && card && (card.joined7d !== undefined || card.commonsPot_c !== undefined || card.eventsSoon !== undefined || (profile === 'global' && card.listings !== undefined));
     if (hasNarrowSlice) {
@@ -818,7 +818,7 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
                 {row3Text && <HomeRow colors={colors} text={row3Text} a11y={row3Text} lines={2} testID="home-community-row-listings" />}
                 {welcomeAgain}
                 <LearnFigure n={card.knowledge} colors={colors} onLearn={onLearn} />
-                {shapeSummary && <HomeRow colors={colors} text={`${shapeSummary} ›`} a11y={shapeSummary} lines={4} onPress={onOpenShape} testID="home-community-shape-summary" />}
+                {shapeRow && <HomeRow colors={colors} text={`${shapeRow.title} ›`} sub={shapeRow.sub} a11y={`${shapeRow.title}. ${shapeRow.sub}`} lines={4} strong onPress={onOpenShape} testID="home-community-shape-summary" />}
                 {(onAdd || onArrange) && (
                     <View style={communityLinksStyle}>
                         {onAdd && <HomeLink id="community:add" colors={colors} text={t('Add a card')} a11y={t('Add a card to Home')} onPress={onAdd} testID="home-add-card" />}
@@ -834,7 +834,7 @@ export function CommunityBody({ card, profile, invitesOn, features, colors, onOp
             {!!line && <HomeRow colors={colors} text={line} a11y={line} lines={3} testID="home-community-line" />}
             {welcomeAgain}
             <LearnFigure n={card?.knowledge} colors={colors} onLearn={onLearn} />
-            {shapeSummary && <HomeRow colors={colors} text={`${shapeSummary} ›`} a11y={shapeSummary} lines={4} onPress={onOpenShape} testID="home-community-shape-summary" />}
+            {shapeRow && <HomeRow colors={colors} text={`${shapeRow.title} ›`} sub={shapeRow.sub} a11y={`${shapeRow.title}. ${shapeRow.sub}`} lines={4} strong onPress={onOpenShape} testID="home-community-shape-summary" />}
             {(onAdd || onArrange) && (
                 <View style={communityLinksStyle}>
                     {onAdd && <HomeLink id="community:add" colors={colors} text={t('Add a card')} a11y={t('Add a card to Home')} onPress={onAdd} testID="home-add-card" />}

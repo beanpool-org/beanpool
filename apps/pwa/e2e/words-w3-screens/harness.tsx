@@ -23,7 +23,6 @@ import { NewAccountCard } from '../../src/components/NewAccountCard';
 import { StartCommunityScreen } from '../../src/components/StartCommunityScreen';
 import { SuggestChangeForm } from '../../src/components/SuggestChangeForm';
 import { RadiusPickerPage } from '../../src/components/RadiusPickerPage';
-import { OnboardingGuide } from '../../src/components/OnboardingGuide';
 import { cardLine, cardName, pickerGroups } from '../../src/lib/home-layout';
 import { App } from '../../src/App';
 
@@ -58,7 +57,6 @@ const SCREENS: Record<string, () => ReactNode> = {
     'profile-self': () => <PublicProfilePage identity={ME} pubkey={ME.publicKey} onBack={noop} onMessage={noop} onNavigatePost={noop} onEditProfile={noop} onNavigateTab={noop} />,
     'profile-edit': () => <Page><ProfilePage identity={ME} onBack={noop} /></Page>,
     'profile-setup': () => <ProfileSetup identity={{ ...ME, callsign: 'A' }} onDone={noop} />,
-    'onboarding-guide': () => <Page><div className="p-6"><OnboardingGuide /></div></Page>,
     'quiz': () => <Quiz />,
     'add-card': () => <AddCardDialog groups={pickerGroups(LOCAL, LAYOUT, 'admin').groups} full={false} onAdd={noop} onClose={noop} />,
     'card-settings': () => <CardSettingsDialog type="search" name={cardName('search')} mode="add" hasPoint onSubmit={noop} onClose={noop} />,

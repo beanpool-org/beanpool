@@ -5,6 +5,7 @@ import {
     HOME_TIPS, allTipsSeen, dismissTips, emptyTipsRecord, localDay, nextTip, readTipsRecord, restartTips, tipNow,
     tipOnLanding, tipText, tipsCaption, tipsFor, tipsNextLabel, type TipsNode, type TipsRecord,
 } from '../home-tips.js';
+import { MONEY_TIP_WORDS, priceTip } from '../money-words.js';
 
 const LOCAL: TipsNode = { profile: 'local', features: { beans: true, escrow: true, enterprises: true, invites: true, decisions: true } };
 const ADMINS_ONLY: TipsNode = { profile: 'local', features: { ...LOCAL.features, door: 'admins' } };
@@ -53,7 +54,7 @@ describe('home tips: which tips each node shows (design §3)', () => {
     });
 });
 
-describe('home tips: the wording (approved 8 Oct 2026, word for word)', () => {
+describe('home tips: the wording (approved 8 Oct 2026, word for word; credit, private and deal since 27 Dec 2026)', () => {
     const guide = JSON.parse(readFileSync(fileURLToPath(new URL('../../../beanpool-guide/generated/guide.json', import.meta.url)), 'utf8'));
     const slugs = new Set<string>(guide.sections.flatMap((s: { slugs: string[] }) => s.slugs));
 
@@ -64,10 +65,12 @@ describe('home tips: the wording (approved 8 Oct 2026, word for word)', () => {
 
     it('every tip is one or two sentences and at most 180 characters', () => {
         for (const t of HOME_TIPS) {
-            expect(t.text.length, t.id).toBeLessThanOrEqual(180);
+            // The credit tip is the founder's three sentences (DESIGN-money-words §2.6, 27 Dec 2026), two characters over.
+            const [longest, most] = t.id === 'credit' ? [182, 3] : [180, 2];
+            expect(t.text.length, t.id).toBeLessThanOrEqual(longest);
             const sentences = t.text.split(/(?<=[.?!])\s+/).filter(Boolean);
             expect(sentences.length, t.id).toBeGreaterThanOrEqual(1);
-            expect(sentences.length, t.id).toBeLessThanOrEqual(2);
+            expect(sentences.length, t.id).toBeLessThanOrEqual(most);
             expect(t.text, t.id).toMatch(/[.?!]$/);
         }
     });
@@ -76,7 +79,8 @@ describe('home tips: the wording (approved 8 Oct 2026, word for word)', () => {
         for (const t of HOME_TIPS) {
             // "locked end to end" is the one use of the word: a chat's encryption, never access (design §3, tip 7).
             const text = t.id === 'messages' ? t.text.replace(/locked end to end|are not locked/g, '') : t.text;
-            expect(text, t.id).not.toMatch(/lock|\bearn|tier|Ʀ/i);
+            // The credit tip says how more credit is earned (by trading), which is the rule itself (§2.6).
+            expect(t.id === 'credit' ? text.replace('you earn more by trading', '') : text, t.id).not.toMatch(/lock|\bearn|tier|Ʀ/i);
             expect(t.text, t.id).not.toMatch(/\bbeans\b/);
         }
     });
@@ -95,6 +99,16 @@ describe('home tips: the wording (approved 8 Oct 2026, word for word)', () => {
         expect(text('what-this-is')).toBe('BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.');
         expect(text('words')).toBe('Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.');
         expect(text('guide')).toBe("That's the last tip. The whole guide is in Settings under Help & how it works, and it works with no connection; Arrange, at the bottom, moves your cards.");
+    });
+
+    it('the credit, private and deal tips are the money words, and the price tip reads its figure from the protocol', () => {
+        const tip = (id: string) => HOME_TIPS.find(t => t.id === id)!;
+        expect(tipText(tip('credit'))).toBe(MONEY_TIP_WORDS.credit);
+        expect(tipText(tip('private'))).toBe(MONEY_TIP_WORDS.private);
+        expect(tipText(tip('deal'))).toBe(MONEY_TIP_WORDS.deal);
+        expect(tip('price').say).toBe(priceTip);
+        expect(tipText(tip('price'))).toBe("A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.");
+        expect(tipText(tip('price'), true)).toBe(tipText(tip('price')));
     });
 
     it('the last tip says "hold one to drag it" only where the app can drag (the web); an app that cannot drag keeps the arrows-only sentence', () => {

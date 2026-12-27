@@ -13,7 +13,7 @@
  * reads (protocol, circulation, hundredths): none is typed into a sentence. A screen takes its sentence from here and
  * composes none. Pure: no I/O, no Node built-ins (the barrel is bundled for the phone).
  */
-import { formatCount, formatNumber, t, tn, word, type WordKey } from './words.js';
+import { formatCount, formatNumber, t, tn, word, wordn, type WordKey } from './words.js';
 import { FEE_DEN, FEE_NUM, feeOf, formatHundredths, isHundredths, isMoveAmount, type Hundredths } from './hundredths.js';
 import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, type TierName } from './protocol.js';
 import { CIRCULATION_FREE_BEANS } from './circulation.js';
@@ -141,10 +141,7 @@ export function howBeansCard(node: { beans: boolean; deals: boolean }): HowBeans
 
 // ── The tips (§2.6) ──────────────────────────────────────────────────────────────────────────────────────────────
 
-/**
- * The new words of three of Home's tips, by the tip's id (home-tips.ts). Slice MW4 puts them on the card; until then the
- * card keeps the words approved on 8 Oct.
- */
+/** The words of three of Home's tips, by the tip's id (home-tips.ts draws them). */
 export const MONEY_TIP_WORDS: Readonly<Record<'credit' | 'private' | 'deal', WordKey>> = {
     credit: word('You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.'),
     // The second sentence is the one the join screen shows (credit-sight CREDIT_SIGHT_WORDS.told).
@@ -152,13 +149,16 @@ export const MONEY_TIP_WORDS: Readonly<Record<'credit' | 'private' | 'deal', Wor
     deal: word("When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in."),
 };
 
+/** The "price" tip's two forms; {@link priceTip} fills the figure in. */
+export const PRICE_TIP_WORDS = wordn(
+    "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.",
+    "A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.",
+);
+
 /** The "price" tip with the hour's rate read from the protocol, never typed. */
 export function priceTip(): string {
     const hour = hourBeans();
-    return tn(hour,
-        "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.",
-        "A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.",
-        { n: formatCount(hour) });
+    return tn(hour, PRICE_TIP_WORDS.one, PRICE_TIP_WORDS.other, { n: formatCount(hour) });
 }
 
 // ── Levels (§2.7) ────────────────────────────────────────────────────────────────────────────────────────────────

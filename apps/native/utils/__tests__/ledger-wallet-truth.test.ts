@@ -49,12 +49,13 @@ vi.mock('react-native', () => {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
         Image: el('img'),
         Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
-        FlatList: ({ data, renderItem, keyExtractor, ListHeaderComponent, ListEmptyComponent, refreshControl }: Record<string, any>) => createElement('div', null,
+        FlatList: ({ data, renderItem, keyExtractor, ListHeaderComponent, ListEmptyComponent, ListFooterComponent, refreshControl }: Record<string, any>) => createElement('div', null,
             refreshControl,
             ListHeaderComponent,
             data.length
                 ? data.map((item: unknown, index: number) => createElement(Fragment, { key: keyExtractor(item) }, renderItem({ item, index })))
-                : ListEmptyComponent),
+                : ListEmptyComponent,
+            ListFooterComponent),
         View: el('div'), Text: el('span'), Pressable: el('button'), ScrollView: el('div'), TextInput: el('input'),
         TouchableOpacity: el('button'), TouchableWithoutFeedback: el('button'), SafeAreaView: el('div'),
         // The pull: pressed as the member's finger would, and whether its spinner turns.
@@ -770,4 +771,18 @@ describe('the pull on the Wallet (slice P1, S10): its spinner turns until every 
             expect(node.sends).toHaveLength(1);
         });
     }
+});
+
+describe('How Beans work at the foot of the phone\'s Wallet (DESIGN-money-words §2.5)', () => {
+    it('is a quiet door under the list, shut until tapped: the six short lines, and Got it shuts them', async () => {
+        await openWallet();
+        const door = byTestId('ledger-how-beans');
+        expect(door?.textContent).toBe('How Beans work ›');
+        expect(byTestId('how-beans-sheet')).toBeNull();
+        await click(door, 'How Beans work');
+        expect(byTestId('how-beans-sheet')?.textContent).toContain('Beans are a record of help.');
+        expect(byTestId('how-beans-held')).not.toBeNull();
+        await click(byTestId('how-beans-got-it'), 'Got it');
+        expect(byTestId('how-beans-sheet')).toBeNull();
+    });
 });

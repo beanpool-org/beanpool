@@ -208,6 +208,8 @@ afterEach(() => { act(() => root.unmount()); host.remove(); setLanguage('en'); }
 const settle = async (n = 8) => { for (let i = 0; i < n; i++) await act(async () => { await new Promise((r) => setTimeout(r, 0)); }); };
 async function show(posts: unknown[], view: 'list' | 'grid' | 'compact' = 'list') {
     net.answer = community(posts);
+    // The view is remembered on the phone (utils/market-remember.ts): each show here starts in the list, as a new phone does.
+    store.map.delete('beanpool_market_remembered');
     await act(async () => { root.render(createElement(LanguageProvider as any, { deviceTags: ['en-US'], initial: 'en' }, createElement(MarketScreen) as any) as any); });
     await settle();
     // The Market opens in list view; its view button goes list → grid → compact.

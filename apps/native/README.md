@@ -47,7 +47,8 @@ apps/native/
 │   ├── CategoryPickerSheet.tsx  # Bottom sheet for marketplace category selection
 │   ├── MyDealsSheet.tsx         # Bottom sheet for viewing active deals (offers/needs in escrow)
 │   ├── PostAuthorTrust.tsx      # Trust badge display for post authors (ratings, join date)
-│   ├── TrustPickerSheet.tsx     # Bottom sheet for the market's trust-level filter
+│   ├── MarketMoreSheet.tsx      # The market's More: Beans only, New members, my groups, the Pricing Guide
+│   ├── FloatingAddButton.tsx    # The round (or worded) + on Market, Home, Pulse and Commons
 │   ├── PhotoCarousel.tsx        # Carousel element for viewing post photos
 │   ├── InfoModal.tsx            # Generic info popover gate component
 │   └── info-content/            # 10 dedicated text templates for info modals (Balance, Circulation, Trust, etc.)

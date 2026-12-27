@@ -1,6 +1,12 @@
 import React, { useState, useEffect, useRef, useReducer, useCallback, useMemo } from 'react';
 import { StyleSheet, View, Text, FlatList, Animated, Pressable, useWindowDimensions, Platform, TextInput, ScrollView, DeviceEventEmitter, ActivityIndicator, RefreshControl, LayoutAnimation, AppState } from 'react-native';
 import { fabClearanceDp } from '../../utils/fab-band';
+import { isSmallScreen } from '../../utils/small-screen';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { FloatingAddButton } from '../../components/FloatingAddButton';
+import { MarketMoreSheet } from '../../components/MarketMoreSheet';
+import { PricingGuideModal } from '../../components/PricingGuideModal';
+import { readMarketRemembered, rememberMarket, type MarketView } from '../../utils/market-remember';
 import { MaterialCommunityIcons } from '@expo/vector-icons';
 import { keyboardAwareList } from '../../components/keyboardAwareList';
 import * as SecureStore from 'expo-secure-store';
@@ -22,7 +28,6 @@ import { MyDealsSheet, usePendingDealsCount, type DealsTab } from '../../compone
 import { BillsGiftTab } from '../../components/BillsGift';
 import { PostAuthorTrust, isElder } from '../../components/PostAuthorTrust';
 import { ListingCopyLine } from '../../components/ListingCopyLine';
-import { TrustPickerSheet, TRUST_FILTERS } from '../../components/TrustPickerSheet';
 import { ListingPrice } from '../../components/ListingPrice';
 import { ListingEachLine } from '../../components/ListingEachLine';
 import { ActivityWaterfall } from '../../components/ActivityWaterfall';
@@ -48,9 +53,10 @@ import { EVENT_TYPES_QUERY, type EventWindow } from '../../utils/events';
 import { myEventAsPost, type MyEvent } from '../../utils/event-extras';
 import { FilterChipRow, FilterChipBar } from '../../components/FilterChipRow';
 import { FilterChipButton, FilterChipPanel } from '../../components/FilterChipPicker';
-import { CATEGORY_FILTER_CHIPS, categoryChipLabel, categoryPanelReducer } from '../../utils/map-filters';
+import { CATEGORY_FILTER_CHIPS, categoryPanelReducer } from '../../utils/map-filters';
 import {
-    MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, forYouEmojis, marketFiltersActive, marketFilterSet, marketFilterSummary, marketFeedQuery, distanceChipLabel, trustChipLabel, beansChipLabel,
+    MARKET_TYPE_PILLS, marketFilterFromLink, marketSearchFromLink, marketSecondRow, feedPostVisible, forYouEmojis, marketFiltersActive, marketFilterSet, marketFilterSummary, marketFeedQuery, distanceChipLabel,
+    marketMoreRows, marketMoreCount, moreChipLabel, marketNarrowedPastType, marketCategoryChipLabel,
     type MarketTypeFilter, type MarketFilterState,
     marketSearchQuery, marketAnswerStands, marketSearchMatches, marketSearchToSave, saveSearchParam,
 } from '../../utils/market-filters';
@@ -58,7 +64,7 @@ import { SaveSearchButton } from '../../components/SaveSearchButton';
 import { localDaysAgo, sectionsOfOrdered } from '../../utils/feed-sections';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { useReaderFeatures } from '../../utils/use-reader-features';
-import { marketShowsBeans, marketExtras, marketSearchDistanceParams, marketStream, nearbyCircle, newestWithinLine, distancesFrom } from '../../utils/market-global';
+import { marketShowsBeans, marketSearchDistanceParams, marketStream, nearbyCircle, newestWithinLine, distancesFrom } from '../../utils/market-global';
 import { formatDistance } from '../../utils/events';
 import { readPhoneInterests, saveInterests } from '../../utils/home-store';
 import { interestChips } from '../../utils/home-cards';
@@ -104,8 +110,9 @@ export default function MarketScreen() {
     const { theme, colors } = useTheme();
     // At 320dp with large text the field has room for one word; the long placeholder wrapped or was cut.
     const { width: winW, fontScale } = useWindowDimensions();
-    const searchPlaceholder = winW / Math.min(fontScale, 1.3) < 360 ? t('Search') : t('Search marketplace...');
+    const searchPlaceholder = isSmallScreen(winW, fontScale) ? t('Search') : t('Search marketplace...');
     const { identity } = useIdentity();
+    const insets = useSafeAreaInsets();
     // The members-only page's way to the global community: in this app, as a guest first (utils/global-guest-visit.ts).
     const guestVisit = useGlobalGuestVisit();
     const lookingAround = useLookingAround();
@@ -172,7 +179,6 @@ export default function MarketScreen() {
         dealBadgeText: { color: colors.text.inverse, fontSize: 9, fontWeight: '900' },
 
         // Horizontal filter chips
-        chipScrollContainer: { flexGrow: 1, justifyContent: 'center', flexDirection: 'row', gap: 4, paddingHorizontal: 16, paddingVertical: 4 },
         foundingChip: {
             alignSelf: 'center', marginTop: 8, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 14, borderWidth: 1,
             borderColor: theme === 'dark' ? colors.trust.founding.border : 'rgba(34,197,94,0.4)',
@@ -184,45 +190,6 @@ export default function MarketScreen() {
         },
         foundingChipText: { fontSize: 12, fontWeight: '800', color: theme === 'dark' ? colors.trust.founding.fg : palette.green700 },
         foundingChipTextActive: { color: theme === 'dark' ? colors.trust.founding.fg : palette.green800 },
-        chip: {
-            flexDirection: 'row',
-            alignItems: 'center',
-            paddingVertical: 8,
-            paddingHorizontal: 10,
-            borderRadius: 20,
-            borderWidth: 1,
-            borderColor: colors.border.default,
-            backgroundColor: colors.surface.card,
-            shadowColor: '#000',
-            shadowOffset: { width: 0, height: 1 },
-            shadowOpacity: 0.03,
-            shadowRadius: 2,
-            elevation: 1,
-        },
-        chipText: { fontSize: 13, fontWeight: '700', color: colors.text.secondary },
-        chipTextActive: { color: colors.text.inverse },
-        chipTextOnAccent: { color: colors.text.onAccent },
-        chipAllActive: {
-            backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.gray800,
-            borderColor: theme === 'dark' ? colors.border.strong : palette.gray800
-        },
-        chipOfferActive: {
-            backgroundColor: colors.market.offer.bg,
-            borderColor: colors.market.offer.fg
-        },
-        chipNeedActive: {
-            backgroundColor: colors.market.need.bg,
-            borderColor: colors.market.need.fg
-        },
-        chipActive: {
-            backgroundColor: colors.accent.fill,
-            borderColor: colors.accent.primary
-        },
-        chipDistanceActive: {
-            backgroundColor: colors.feedback.warning.bg,
-            borderColor: colors.feedback.warning.border
-        },
-        chipDivider: { width: 1, height: 24, backgroundColor: colors.border.default, alignSelf: 'center' },
 
         // Cards: the shell is the style box's (shell.card); these are the variants the screen lays over it.
         elderCard: {
@@ -238,7 +205,6 @@ export default function MarketScreen() {
         // colour everywhere and is never mistaken for the amber Your deals beside the search. 44 dp, no badge, no count.
         pulseDoor: { minHeight: 44, flexShrink: 1, maxWidth: '45%', marginLeft: 8, paddingHorizontal: 12, borderRadius: 22, justifyContent: 'center', alignItems: 'center', backgroundColor: colors.card.blue.tint },
         pulseDoorText: { fontSize: 14, fontWeight: '800', color: colors.card.blue.ink },
-        fab: { position: 'absolute', bottom: 32, right: 24, backgroundColor: colors.action.fab, paddingVertical: 14, paddingHorizontal: 20, borderRadius: 28, shadowColor: '#000', shadowOffset: { width: 0, height: 4 }, shadowOpacity: 0.2, shadowRadius: 6, elevation: 8, zIndex: 100 },
         elderCompactRow: {
             borderLeftWidth: 3,
             borderLeftColor: colors.trust.star,
@@ -405,16 +371,25 @@ export default function MarketScreen() {
             fontWeight: '900',
             color: colors.accent.primary,
         },
+        filtersOn: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 4, paddingHorizontal: 4 },
+        filtersOnText: { fontSize: 12, fontWeight: '700', color: colors.text.secondary },
+        filtersOnClear: { minHeight: 44, minWidth: 44, justifyContent: 'center', alignItems: 'center' },
+        filtersOnClearText: { fontSize: 13, fontWeight: '800', color: colors.text.link },
         filterRow: { marginBottom: 4, borderWidth: 1, borderColor: colors.border.default, borderRadius: 26, overflow: 'hidden' },
         filterGrow: { flexGrow: 1 },
         typePill: { paddingHorizontal: 8 },
         calendarButton: { minWidth: 44, minHeight: 44, paddingHorizontal: 10, borderRadius: 22, alignItems: 'center', justifyContent: 'center' },
     }));
 
-    const [trustFilter, setTrustFilter] = useState<string>('all');
-    const [beansOnly, setBeansOnly] = useState(false);  // #108: hide listings that also need cash
-    const [showTrustPicker, setShowTrustPicker] = useState(false);
-    const [viewMode, setViewMode] = useState<'list' | 'grid' | 'compact'>('list');
+    const [newMembersPicked, setNewMembers] = useState(false);
+    const [beansPicked, setBeansOnly] = useState(false);  // #108: hide listings that also need cash
+    // A filter the member cannot see never hides a post: where there are no Beans a remembered Beans only does nothing, nor
+    // does a New members picked in another community (no one there has a first trade, so it would be everyone).
+    const beansOnly = beansPicked && showsBeans;
+    const newMembers = newMembersPicked && showsBeans;
+    const [showMore, setShowMore] = useState(false);
+    const [showPricingGuide, setShowPricingGuide] = useState(false);
+    const [viewMode, setViewMode] = useState<MarketView>('list');
     const [favCategories, setFavCategories] = useState<string[]>([]);
     const [isCustomizerExpanded, setIsCustomizerExpanded] = useState(true);
     // The clock of the Market's order (a live pin ends by it, an event comes back by it): every draw reads the time itself, and the
@@ -611,6 +586,40 @@ export default function MarketScreen() {
     const [radiusKm, setRadiusKm] = useState<number | null>(null);
     const [locationCenter, setLocationCenter] = useState<{lat: number, lng: number} | null>(null);
     const [showRadiusPicker, setShowRadiusPicker] = useState(false);
+    // The view, the distance and Beans only as this member left them (utils/market-remember.ts). Each is written where it
+    // is picked, never from an effect, and a pick made before the read lands is kept over what was read.
+    const pickedHere = useRef(new Set<'view' | 'distance' | 'beansOnly'>());
+    useEffect(() => {
+        let live = true;
+        readMarketRemembered().then(kept => {
+            if (!live) return;
+            const mine = pickedHere.current;
+            if (kept.view && !mine.has('view')) setViewMode(kept.view);
+            if (kept.distance && !mine.has('distance')) {
+                setRadiusKm(kept.distance.radiusKm);
+                setLocationCenter({ lat: kept.distance.lat, lng: kept.distance.lng });
+            }
+            if (kept.beansOnly !== undefined && !mine.has('beansOnly')) setBeansOnly(kept.beansOnly);
+        });
+        return () => { live = false; };
+    }, []);
+    const cycleView = () => {
+        const next: MarketView = viewMode === 'list' ? 'grid' : viewMode === 'grid' ? 'compact' : 'list';
+        pickedHere.current.add('view');
+        setViewMode(next);
+        void rememberMarket({ view: next });
+    };
+    const pickDistance = (to: { radiusKm: number; lat: number; lng: number } | null) => {
+        pickedHere.current.add('distance');
+        setRadiusKm(to?.radiusKm ?? null);
+        setLocationCenter(to ? { lat: to.lat, lng: to.lng } : null);
+        void rememberMarket({ distance: to });
+    };
+    const pickBeansOnly = (on: boolean) => {
+        pickedHere.current.add('beansOnly');
+        setBeansOnly(on);
+        void rememberMarket({ beansOnly: on });
+    };
     
     // Deals Sheet
     const [showDealsSheet, setShowDealsSheet] = useState(false);
@@ -955,11 +964,9 @@ export default function MarketScreen() {
     const basePosts = searchResults !== null ? searchResults : posts;
 
     const filterState: MarketFilterState = {
-        type: filter, category: categoryFilter, eventWindow, trust: trustFilter, beansOnly, radiusKm, center: locationCenter, groupId: groupFilter,
+        type: filter, category: categoryFilter, eventWindow, newMembers, beansOnly, radiusKm, center: locationCenter, groupId: groupFilter,
     };
     const secondRow = marketSecondRow(filter);
-    // "Beans only" is not offered where there are no Beans.
-    const rowExtras = secondRow.kind === 'filters' ? marketExtras(secondRow.extras, nodeProfile?.features) : [];
     // The second row's chips fill with the type's colour, as the map's category chip does.
     // Fill for the selected type pill, each carrying white text (docs/brand-colours.md: deep fills, 4.5:1 or more),
     // except For You's sage accent, which carries text.onAccent (charcoal on the light sage in dark).
@@ -984,11 +991,11 @@ export default function MarketScreen() {
     const market = useMemo(() => {
         const nowMs = Date.now();
         const state: MarketFilterState = {
-            type: filter, category: categoryFilter, eventWindow, trust: trustFilter, beansOnly, radiusKm, center: locationCenter, groupId: groupFilter,
+            type: filter, category: categoryFilter, eventWindow, newMembers, beansOnly, radiusKm, center: locationCenter, groupId: groupFilter,
         };
         const ctx = { blockedUsers, favCategories, nowMs };
         const passing = basePosts.filter(p => {
-            // Type pills, the category chip, the date chips, Distance, Trust, Beans only, groups (utils/market-filters.ts)
+            // Type pills, the category chip, the date chips, Distance, New members, Beans only, groups (utils/market-filters.ts)
             if (!feedPostVisible(p, state, ctx)) return false;
 
             // Goods search isolation: searching marketplace keywords must not return polls unless explicitly filtered
@@ -1031,7 +1038,7 @@ export default function MarketScreen() {
         // nothing, and the fill may bring it back under Newest from elsewhere.
         const drawn = circle ? [...stream, ...pinsRead.pinned] : pinsRead.allMatching;
         return { pinned: pinsRead.pinned, stream, allMatching: drawn, realMatchingCount: drawn.length, circle, distances };
-    }, [basePosts, filter, categoryFilter, eventWindow, trustFilter, beansOnly, radiusKm, locationCenter, groupFilter, blockedUsers, favCategories,
+    }, [basePosts, filter, categoryFilter, eventWindow, newMembers, beansOnly, radiusKm, locationCenter, groupFilter, blockedUsers, favCategories,
         searchQuery, answerStands, selectedTag, selectedFree, isSearching, searchResults, nodeProfile, memberArea, identity?.publicKey, keptIds, nowTick, nowMinute]);
     const pinnedPosts = market.pinned;
     const filteredPosts = market.stream;
@@ -1076,7 +1083,6 @@ export default function MarketScreen() {
         ? elsewhereFill(allMatchingPosts, elsewhereRead.filter(p => feedPostVisible(p, filterState, filterCtx)))
         : [];
 
-    const selectedTrustFilter = TRUST_FILTERS.find(f => f.id === trustFilter);
     const hasActiveFilters = marketFiltersActive(filterState) || searchQuery.trim().length > 0 || !!selectedTag || !!selectedFree;
     // A filter the member set, as the web counts one (Events and For You are not): what an empty list's "Try adjusting your
     // filters" and Clear All Filters answer to (utils/market-filters.ts marketFilterSet).
@@ -1117,8 +1123,23 @@ export default function MarketScreen() {
         } catch (e) {}
     };
 
-    // The block that rides over the top of the feed (components/QuickReturn): search row, type pills, filter row
-    // and group pills. Everything else above the listings is the list's own header and scrolls with it.
+    // More (§3.1): everything that is not Category or Distance. Not drawn where it would hold nothing.
+    const moreRows = marketMoreRows(filter, { showsBeans, inGroup: userGroups.length > 0 });
+    const moreOn = marketMoreCount(filterState);
+    const moreButton = moreRows.length > 0 ? (
+        <FilterChipButton
+            variant="flat"
+            label={moreChipLabel(moreOn)}
+            active={moreOn > 0}
+            activeColor={filterColor}
+            onPress={() => { closeCategoryPanel(); setShowMore(true); }}
+            accessibilityLabel={moreOn > 0 ? tn(moreOn, 'More filters, {n} on', 'More filters, {n} on') : t('More filters')}
+            style={styles.filterGrow}
+        />
+    ) : null;
+
+    // The block that rides over the top of the feed (components/QuickReturn): search row, type pills and filter
+    // row. Everything else above the listings is the list's own header and scrolls with it.
     const controls = (
         <View style={{ paddingBottom: 2 }}>
             {/* Top row: Search + Your deals + View Toggle. The field is 40dp to look at, inside a 48dp target
@@ -1166,7 +1187,7 @@ export default function MarketScreen() {
                     )}
                 </Pressable>}
                 <Pressable
-                    onPress={() => setViewMode(v => v === 'list' ? 'grid' : (v === 'grid' ? 'compact' : 'list'))}
+                    onPress={cycleView}
                     style={styles.iconBtn}
                     accessibilityRole="button"
                     accessibilityLabel={viewMode === 'list' ? t('Grid view') : (viewMode === 'grid' ? t('Compact view') : t('List view'))}
@@ -1246,15 +1267,18 @@ export default function MarketScreen() {
                         style={styles.filterRow}
                         accessibilityLabel={t('Filter events by date')}
                         trailing={
-                            <Pressable
-                                accessibilityRole="button"
-                                accessibilityLabel={t('Calendar')}
-                                testID="market-calendar-button"
-                                style={styles.calendarButton}
-                                onPress={() => router.push('/calendar')}
-                            >
-                                <MaterialCommunityIcons name="calendar-month" size={20} color={colors.text.secondary} />
-                            </Pressable>
+                            <>
+                                <Pressable
+                                    accessibilityRole="button"
+                                    accessibilityLabel={t('Calendar')}
+                                    testID="market-calendar-button"
+                                    style={styles.calendarButton}
+                                    onPress={() => router.push('/calendar')}
+                                >
+                                    <MaterialCommunityIcons name="calendar-month" size={20} color={colors.text.secondary} />
+                                </Pressable>
+                                {moreButton}
+                            </>
                         }
                     />
                 ) : (
@@ -1262,7 +1286,7 @@ export default function MarketScreen() {
                         {secondRow.category && (
                             <FilterChipButton
                                 variant="flat"
-                                label={categoryChipLabel(categoryFilter, categoryPanel.open)}
+                                label={marketCategoryChipLabel(categoryFilter, categoryPanel.open)}
                                 active={categoryFilter !== 'all'}
                                 activeColor={filterColor}
                                 expanded={categoryPanel.open}
@@ -1271,7 +1295,7 @@ export default function MarketScreen() {
                                 style={styles.filterGrow}
                             />
                         )}
-                        {rowExtras.includes('distance') && (
+                        {secondRow.extras.includes('distance') && (
                             <FilterChipButton
                                 variant="flat"
                                 label={distanceChipLabel(radiusKm)}
@@ -1282,74 +1306,10 @@ export default function MarketScreen() {
                                 style={styles.filterGrow}
                             />
                         )}
-                        {rowExtras.includes('trust') && (
-                            <FilterChipButton
-                                variant="flat"
-                                label={trustChipLabel(selectedTrustFilter)}
-                                active={trustFilter !== 'all'}
-                                activeColor={filterColor}
-                                onPress={() => { closeCategoryPanel(); setShowTrustPicker(true); }}
-                                accessibilityLabel={t('Filter by trust level')}
-                                style={styles.filterGrow}
-                            />
-                        )}
-                        {/* #108 Beans-only filter — a toggle, not a picker, so it needs no sheet. */}
-                        {rowExtras.includes('beans') && (
-                            <FilterChipButton
-                                variant="flat"
-                                label={beansChipLabel(beansOnly)}
-                                active={beansOnly}
-                                selected={beansOnly}
-                                activeColor={filterColor}
-                                onPress={() => { closeCategoryPanel(); setBeansOnly(!beansOnly); }}
-                                accessibilityLabel={t('Show only listings that need no cash')}
-                                style={styles.filterGrow}
-                            />
-                        )}
+                        {moreButton}
                     </FilterChipBar>
                 )}
                 </View>
-
-                {/* Row 4: Group Filter Chips (Item 10) */}
-                {userGroups.length > 0 && (
-                    <ScrollView
-                        horizontal
-                        showsHorizontalScrollIndicator={false}
-                        contentContainerStyle={{ gap: 8, paddingVertical: 6 }}
-                    >
-                        <Pressable
-                            onPress={() => setGroupFilter('all')}
-                            style={[styles.chip, groupFilter === 'all' && styles.chipActive]}
-                            accessibilityRole="button"
-                            accessibilityState={{ selected: groupFilter === 'all' }}
-                            hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-                        >
-                            <Text style={[styles.chipText, groupFilter === 'all' && styles.chipTextOnAccent]}>
-                                {t('👥 All Groups & Public')}
-                            </Text>
-                        </Pressable>
-                        {userGroups.map((g) => {
-                            const isSelected = groupFilter === g.id;
-                            return (
-                                <Pressable
-                                    key={g.id}
-                                    onPress={() => setGroupFilter(isSelected ? 'all' : g.id)}
-                                    style={[
-                                        styles.chip,
-                                        isSelected && { backgroundColor: colors.brand.fill, borderColor: colors.brand.primary }
-                                    ]}
-                                    accessibilityRole="button"
-                                    accessibilityState={{ selected: isSelected }}
-                                    hitSlop={{ top: 4, bottom: 4, left: 4, right: 4 }}
-                                >
-                                    <Text style={[styles.chipText, isSelected && styles.chipTextActive]}>
-                                        👥 {g.name}
-                                    </Text>
-                                </Pressable>
-                            );
-                        })}
-                    </ScrollView>
-                )}
             </View>
 
         </View>
@@ -1374,10 +1334,6 @@ export default function MarketScreen() {
     );
 
     const filterSummary = marketFilterSummary(filterState, searchQuery, {
-        trustLabel: id => {
-            const trust = TRUST_FILTERS.find(f => f.id === id);
-            return trust ? t(trust.label) : undefined;
-        },
         groupName: id => userGroupsById.get(id)?.name,
     });
     // "Save this search to Home" (Marty, 7 Oct): a member's search, Offers and Needs only, handed to Home, which opens the
@@ -1390,10 +1346,18 @@ export default function MarketScreen() {
         setFilter('all');
         dispatchCategoryPanel({ kind: 'pick', category: 'all' });
         setEventWindow('all');
-        setRadiusKm(null);
-        setLocationCenter(null);
-        setTrustFilter('all');
-        setBeansOnly(false);
+        pickDistance(null);
+        setNewMembers(false);
+        pickBeansOnly(false);
+        setGroupFilter('all');
+    };
+    // "Filters on · Clear" (§3.1), above the first card: everything past the type pills off, the pill left as it is.
+    const clearFiltersPastType = () => {
+        dispatchCategoryPanel({ kind: 'pick', category: 'all' });
+        setEventWindow('all');
+        pickDistance(null);
+        setNewMembers(false);
+        pickBeansOnly(false);
         setGroupFilter('all');
     };
     const showControls = () => {
@@ -1951,6 +1915,16 @@ export default function MarketScreen() {
         </View>
     ) : null;
 
+    // A filter past the type pills is said above the first card, so a remembered one never hides posts without a word.
+    const filtersOnLine = marketNarrowedPastType(filterState) && !categoryPanel.open ? (
+        <View style={styles.filtersOn} testID="market-filters-on">
+            <Text style={styles.filtersOnText}>{t('Filters on')}</Text>
+            <Pressable accessibilityRole="button" accessibilityLabel={t('Clear All Filters')} onPress={clearFiltersPastType} style={styles.filtersOnClear} testID="market-filters-clear">
+                <Text style={styles.filtersOnClearText}>{t('Clear')}</Text>
+            </Pressable>
+        </View>
+    ) : null;
+
     // With no listing to show: a refusal is said as one, and "Having trouble connecting" only when no answer came.
     const emptyState = marketEmptyState({ refusal, hasActiveFilters, firstSyncDone, syncTimedOut });
     const refusedLines = emptyState.kind === 'refused' && emptyState.refusal.code !== 'members_only' ? refusalLines(emptyState.refusal) : null;
@@ -1985,14 +1959,14 @@ export default function MarketScreen() {
                 renderItem={renderItem}
                 // A poll card's "Other" line is typed mid-feed: the library's scroll view keeps it above the keyboard.
                 renderScrollComponent={keyboardAwareList}
-                ListHeaderComponent={<>{ListHeader}{pinnedCards}{newestLine}</>}
+                ListHeaderComponent={<>{ListHeader}{filtersOnLine}{pinnedCards}{newestLine}</>}
                 ListFooterComponent={fillFooter || (showExamples && realMatchingCount > 0) ? (
                     <>
                         {fillFooter}
                         {showExamples && realMatchingCount + fillRows.length > 0 ? <ExampleListings /> : null}
                     </>
                 ) : null}
-                contentContainerStyle={[styles.listContent, { paddingTop: qr.listInset, paddingBottom: fabClearanceDp(fontScale) }]}
+                contentContainerStyle={[styles.listContent, { paddingTop: qr.listInset, paddingBottom: fabClearanceDp(fontScale, insets.bottom) }]}
                 showsVerticalScrollIndicator={false}
                 {...qr.listProps}
                 keyboardShouldPersistTaps="handled"
@@ -2136,7 +2110,7 @@ export default function MarketScreen() {
                                 <Pressable
                                     accessibilityRole="button"
                                     style={{ backgroundColor: colors.surface.subtle, paddingHorizontal: 20, paddingVertical: 10, borderRadius: 12, marginBottom: 12 }}
-                                    onPress={() => { setFilter('all'); dispatchCategoryPanel({ kind: 'pick', category: 'all' }); setEventWindow('all'); setRadiusKm(null); setLocationCenter(null); setTrustFilter('all'); setBeansOnly(false); setGroupFilter('all'); }}
+                                    onPress={() => { setFilter('all'); clearFiltersPastType(); }}
                                 >
                                     <Text style={{ fontWeight: '700', color: theme === 'dark' ? colors.text.secondary : palette.gray600, fontSize: 14 }}>{t('Clear All Filters')}</Text>
                                 </Pressable>
@@ -2170,12 +2144,12 @@ export default function MarketScreen() {
             {/* Hidden while the panel is open, as the map's buttons are: it would cover the strip of feed left. A visitor with no
                 account (slice S12): the door, where the key is made, in place of the chooser. */}
             {!categoryPanel.open && (
-            <Pressable accessibilityRole="button" style={styles.fab} onPress={() => (identity ? setShowNewPostTypePicker(true) : openLookDoor())} testID="market-add-post">
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                    <Text style={{ color: colors.text.inverse, fontSize: 20, fontWeight: '400', marginTop: -2 }}>+</Text>
-                    <Text style={{ color: colors.text.inverse, fontSize: 13, fontWeight: '800', letterSpacing: 0.5 }}>{identity ? t('ADD POST') : t('Join to post')}</Text>
-                </View>
-            </Pressable>
+                <FloatingAddButton
+                    label={identity ? t('Add a post') : t('Join to post')}
+                    words={identity ? t('ADD POST') : t('Join to post')}
+                    onPress={() => (identity ? setShowNewPostTypePicker(true) : openLookDoor())}
+                    testID="market-add-post"
+                />
             )}
 
             <RadiusPickerModal
@@ -2184,24 +2158,31 @@ export default function MarketScreen() {
                 initialLat={locationCenter?.lat}
                 initialLng={locationCenter?.lng}
                 onApply={(r, lat, lng) => {
-                    setRadiusKm(r);
-                    setLocationCenter({ lat, lng });
+                    pickDistance(r === null ? null : { radiusKm: r, lat, lng });
                     setShowRadiusPicker(false);
                 }}
                 onReset={() => {
-                    setRadiusKm(null);
-                    setLocationCenter(null);
+                    pickDistance(null);
                     setShowRadiusPicker(false);
                 }}
                 onCancel={() => setShowRadiusPicker(false)}
             />
 
-            <TrustPickerSheet
-                visible={showTrustPicker}
-                selected={trustFilter}
-                onSelect={setTrustFilter}
-                onClose={() => setShowTrustPicker(false)}
+            <MarketMoreSheet
+                visible={showMore}
+                rows={moreRows}
+                beansOnly={beansOnly}
+                newMembers={newMembers}
+                groupId={groupFilter}
+                groups={userGroups}
+                onBeansOnly={pickBeansOnly}
+                onNewMembers={setNewMembers}
+                onGroup={setGroupFilter}
+                onPricingGuide={() => setShowPricingGuide(true)}
+                onClearAll={() => { pickBeansOnly(false); setNewMembers(false); setGroupFilter('all'); }}
+                onClose={() => setShowMore(false)}
             />
+            {showPricingGuide && <PricingGuideModal isOpen onClose={() => setShowPricingGuide(false)} />}
 
             <MyDealsSheet
                 visible={showDealsSheet && escrowMode !== undefined}

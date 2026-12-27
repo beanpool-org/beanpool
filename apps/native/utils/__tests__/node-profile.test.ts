@@ -300,7 +300,7 @@ describe('the floor and the rule\'s two lines, from a member\'s read to "How thi
     it('through both, the page draws the floor and then the rule, the same lines as the node\'s own answer draws', () => {
         const node = readNodeProfile({ features: { beans: true, escrow: true } })!.features;
         const lines = communityShapeLines(effectiveFeatures(node, readNodeProfile({ features: WIRE })!.features));
-        const floor = lines.findIndex(l => l.includes('(the known floor)'));
+        const floor = lines.findIndex(l => l.startsWith('**Confirmed members** get a credit line'));
         expect(floor).toBeGreaterThanOrEqual(0);
         expect(lines[floor + 1]).toMatch(RULE);
         expect(lines).toEqual(communityShapeLines(WIRE as Parameters<typeof communityShapeLines>[0]));
@@ -309,7 +309,7 @@ describe('the floor and the rule\'s two lines, from a member\'s read to "How thi
     it('a node older than the rule says the floor and no lines: the floor alone, as ever', () => {
         const { debtLinePct: _p, quietDays: _q, ...older } = WIRE;
         const lines = communityShapeLines(effectiveFeatures({ beans: true }, readNodeProfile({ features: older })!.features));
-        expect(lines.some(l => l.includes('(the known floor)'))).toBe(true);
+        expect(lines.some(l => l.startsWith('**Confirmed members** get a credit line'))).toBe(true);
         expect(lines.filter(l => RULE.test(l))).toEqual([]);
     });
 });

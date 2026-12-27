@@ -653,6 +653,11 @@ export function App() {
             if (contextId) setOpenTreasuryPubkey(contextId);
             return;
         }
+        // A bell row about a member (components/NeedsYouIcons.tsx goToNoticeTarget): their profile, over the page they are on.
+        if (tab === 'member-profile') {
+            if (contextId) setOpenProfilePubkey(contextId);
+            return;
+        }
         if (tab === 'shop-mine') {
             setOpenYourShop(true);
             return;

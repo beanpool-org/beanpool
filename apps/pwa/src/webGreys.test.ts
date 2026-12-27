@@ -22,6 +22,7 @@ const NOT_DONE = [
     'components/DecideSection.tsx',
     'components/MarketplaceCard.tsx',
     'components/MyDealsModal.tsx',
+    'components/NewPostComposer.tsx',
     'components/PostAuthorTrust.tsx',
     'components/RadiusPickerPage.tsx',
     'pages/ChannelsPage.tsx',
@@ -34,6 +35,9 @@ const NOT_DONE = [
     'pages/ProjectsPage.tsx',
     'pages/SettingsPage.tsx',
 ];
+
+/** Named above and not written yet: an open pull request adds it. Once it is there it is held like the others. */
+const NOT_WRITTEN_YET = ['components/NewPostComposer.tsx'];
 
 /** A typed hex that stays, each on a ground that is the same in every look: [file, a piece of its line, why]. */
 const FIXED_GROUND: [string, string, string][] = [
@@ -91,7 +95,7 @@ describe("the web's screens name a colour role for quiet words and states", () =
     it('every file named as not done is there and still has something to fix: delete its name when it has none', () => {
         const clean = NOT_DONE.filter((rel) => {
             const source = SOURCES.find((s) => s.rel === rel);
-            return !source || found(source.rel, source.text).length === 0;
+            return source ? found(source.rel, source.text).length === 0 : !NOT_WRITTEN_YET.includes(rel);
         });
         expect(clean).toEqual([]);
     });

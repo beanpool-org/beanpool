@@ -121,3 +121,20 @@ Marty, 27 Dec 2026 (DESIGN-money-words-2612-fable.md §2.2). `money-words.test.m
 10. A fee's rate is never typed into a sentence: "{rate}" comes from the number the node uses.
 11. The bean picture is decoration: never the unit on its own, and a screen reader skips it.
 12. Never in any sentence: B, Ʀ, the bean emoji, "credits".
+
+---
+
+## 6. Plain words on member screens (English)
+
+A member screen is any screen a member can reach without an owner, admin or moderator role
+(DESIGN-account-safety-words-2612-fable.md §3, decided 27 Dec 2026).
+
+1. **A title says what happened.** Never "Error", "Success", "Warning" or "Failed" alone. The line under it says what to
+   do next ("Not shared", "Photo not added").
+2. **One spelling.** Australian: neighbours, cancelled, recognised, centre.
+3. **Sentence case in the English.** No ALL CAPITALS sentences. Small section headings are sentence case too, set small
+   and bold. Capitals make Russian and Greek about a fifth wider, mean nothing in scripts without capitals, and the
+   machine drafts copy the shouting.
+
+Words members should not have to read (node, callsign, public key, purge, ticket and the rest) are listed in
+`plain-words.mjs`, each with what to write instead. `words:lint` fails on a new one.

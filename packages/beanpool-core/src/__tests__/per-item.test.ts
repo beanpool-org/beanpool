@@ -137,6 +137,8 @@ describe('the words, in English', () => {
         expect(perItemLines.dealTitle('each', 3, 'Solar Panels')).toBe('3 × Solar Panels');
         expect(perItemLines.dealTitle('lot', 20, 'Solar Panels')).toBe('All 20 × Solar Panels');
         expect(perItemLines.pushTook('each', 'Dana', 3, 'Solar Panels', c(900))).toBe('Dana took 3 of "Solar Panels". 900 Beans are held in trust.');
+        // Each one free: nothing is held, so nothing is said to be.
+        expect(perItemLines.pushTook('each', 'Dana', 3, 'Seed trays', c(0))).toBe('Dana took 3 of "Seed trays". It is free, so no Beans move.');
         expect(perItemLines.youTookUp('lot', 20, '11 Nov', c(5500))).toBe('✅ You took up all 20 on 11 Nov · 5,500 Beans held in trust');
     });
     it('one and many read differently where English does (red if tn is given the wrong count)', () => {

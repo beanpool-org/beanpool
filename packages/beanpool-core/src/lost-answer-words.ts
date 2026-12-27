@@ -19,6 +19,11 @@ export const LOST_ANSWER_WORDS = {
      * the same key as a member already (apps/server engine/invites.ts `alreadyMember`), and spends no second invite.
      */
     join: word('Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.'),
+    /**
+     * An event's edit (POST /api/marketplace/posts/update): said wherever the host is by then, so it sends them to the
+     * event, which shows what was saved.
+     */
+    eventEdit: word('Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.'),
 } as const;
 
 /**

@@ -2,9 +2,12 @@
  * The Map's New Post, as tables (review of #3536):
  * - SENDS: a post that landed is never offered back, whichever way the member left, and the same words never go twice while
  *   one is still out (lib/composer-sends.ts). Every kind x way of leaving x answer x words.
+ * - TOLD OR KEPT: a post, or an event's edit, that failed is told to the member or its words are kept, never neither. Every
+ *   kind, and an edit, x way of leaving x answer, and the ways its words can go afterwards.
  * - PINS: one way into the pin step. Every way in x Cancel or Confirm x the pins there were before; and a late answer from My
  *   location after each thing that can happen to the pin first.
  * - PRESSES: a live button whose press is refused goes to the first field that is wrong.
+ * - QUESTIONS and SHEETS: a door's question answered on the chooser shows the form; a form emptied closes what was open over it.
  */
 import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -15,6 +18,8 @@ import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { readComposerPost } from '../lib/composer-draft';
+import { linkForumThing } from '../lib/forum';
+import { LOST_ANSWER_WORDS } from '@beanpool/core';
 
 vi.mock('leaflet.markercluster', () => ({}));
 /** A map that keeps its listeners, so a tap and a location answer reach them as Leaflet's would. */
@@ -45,6 +50,7 @@ vi.mock('leaflet', () => {
         },
     };
 });
+vi.mock('../lib/forum', async (orig) => ({ ...(await orig<Record<string, unknown>>()), linkForumThing: vi.fn(async () => ({})) }));
 vi.mock('../lib/geo', () => ({ haversineDistance: vi.fn(() => 0), loadRadiusSettings: vi.fn(() => null) }));
 vi.mock('../lib/profile-status', () => ({ getProfileStatus: vi.fn(async () => ({ complete: true })), describeMissing: vi.fn(() => '') }));
 // A photo, without the file and the canvas: they have their own tests.
@@ -52,6 +58,9 @@ vi.mock('../components/PostPhotoPicker', async (orig) => ({ ...(await orig<Recor
 
 const ME: BeanPoolIdentity = { publicKey: 'a'.repeat(64), privateKey: 'k', callsign: 'Wren', createdAt: '2026-09-17T00:00:00.000Z' };
 type Kind = 'offer' | 'need' | 'poll' | 'event';
+/** What the app says of each that failed, to a member who has left its form; the node's reason goes under it. */
+const FAILED: Record<Kind, string> = { offer: 'Failed to create post. Are you offline?', need: 'Failed to create post. Are you offline?', poll: 'Failed to create poll.', event: 'Failed to create the event.' };
+const REASON = 'Muted until Friday';
 const KIND_BUTTON: Record<Kind, string> = { offer: '🟢 Offer', need: '🟠 Need', poll: '🗳️ Poll', event: 'Event' };
 const POST_BUTTON: Record<Kind, string> = { offer: 'Post Offer', need: 'Post Need', poll: '🗳️ Create Poll', event: 'Create Event' };
 const TITLE_BOX: Record<Kind, string> = { offer: 'What do you need/offer?', need: 'What do you need/offer?', poll: 'What should our community decide?', event: 'Working bee at the hall' };
@@ -135,17 +144,18 @@ function heldSends() {
         sends.push({
             title: post.title,
             answer: async (how) => {
-                await act(async () => {
-                    if (how === 'landed') resolve({ success: true, post: { id: `p${sends.length}` } } as any);
-                    else if (how === 'refused') reject(Object.assign(new Error('Muted until Friday'), { status: 403, code: 'moderation_muted' }));
-                    else reject(new TypeError('Failed to fetch'));
-                });
+                await act(async () => { answerWith(how, () => resolve({ success: true, post: { id: `p${sends.length}` } } as any), reject); });
             },
         });
     }));
     return sends;
 }
 type Answer = 'landed' | 'refused' | 'lost';
+const toldOf = (kind: Kind, answer: Answer) => (answer === 'refused' ? `${FAILED[kind]}\n\n${REASON}` : FAILED[kind]);
+const answerWith = (how: Answer, resolve: () => void, reject: (e: Error) => void) => {
+    if (how === 'landed') resolve();
+    else reject(how === 'refused' ? Object.assign(new Error(REASON), { status: 403, code: 'moderation_muted' }) : new TypeError('Failed to fetch'));
+};
 
 const KINDS: Kind[] = ['offer', 'need', 'poll', 'event'];
 const WAYS = ['stayed', '✕ and + again', "another tab's door"] as const;
@@ -194,7 +204,10 @@ describe('SENDS: what the form holds after a send, and what a second press sends
         await sends[0].answer(answer);
         if (way !== 'stayed') {
             expect(onNavigate, 'left: nothing opens').not.toHaveBeenCalled();
-            expect(window.alert, 'left: nothing is said').not.toHaveBeenCalled();
+            // Silent only where the words sent are kept: in this browser (an Offer, a Need), or by the page they were sent from.
+            const kept = words === 'same' && (way === '✕ and + again' || kind === 'offer' || kind === 'need');
+            if (answer === 'landed' || kept) expect(window.alert, 'landed, or kept: nothing is said').not.toHaveBeenCalled();
+            else expect(vi.mocked(window.alert).mock.calls, 'kept nowhere: told, once').toEqual([[toldOf(kind, answer)]]);
         }
 
         // What the form holds now.
@@ -300,6 +313,162 @@ describe('SENDS: what the form holds after a send, and what a second press sends
     });
 });
 
+/** An event ME hosts, as the node answers it to its host. */
+const HOSTED = {
+    id: 'ev-open', type: 'event', category: 'community', title: 'Working bee', description: 'Clearing the back garden', price_c: 0, priceType: 'fixed',
+    authorPublicKey: ME.publicKey, authorCallsign: 'Wren', createdAt: '2026-09-01T00:00:00.000Z', active: true, status: 'active', repeatable: false,
+    lat: -28.55, lng: 153.5, eventStartAt: '2090-01-01T00:00:00.000Z', eventEndAt: '2090-01-01T03:00:00.000Z', eventPlaceName: 'The hall', eventPrivateNote: '',
+    eventState: 'scheduled', audienceScope: 'public', photos: ['https://node.example/p/0'], eventRsvps: [],
+};
+const CLOSE = () => press(within(form()).getByRole('button', { name: 'Close new post' }));
+const said = () => vi.mocked(window.alert).mock.calls.map(c => c[0]);
+
+describe('TOLD OR KEPT: a send that fails is said, or its words are still there; never neither', () => {
+    /** `Lemons` sent, or the hosted event's title changed to it and saved. Its answer, when the test says. */
+    async function sent(what: Kind | 'edit', fromDoor: boolean) {
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [HOSTED] : []) as any);
+        const sends = heldSends();
+        let editAnswer!: (how: Answer) => Promise<void>;
+        vi.spyOn(api, 'updateMarketplacePost').mockImplementation(() => new Promise((resolve, reject) => {
+            unanswered.add(reject);
+            editAnswer = async how => { await act(async () => { answerWith(how, () => resolve({ success: true, post: HOSTED } as any), reject); }); };
+        }));
+        let page!: ReturnType<typeof render>;
+        const door = what === 'edit' ? { editEventPostId: HOSTED.id, onEditEventHandled: () => {} } : fromDoor ? { openNewPost: true, initialPostType: what } : {};
+        await act(async () => { page = render(<MapPage identity={ME} onNavigate={vi.fn()} {...door} />); });
+        if (what === 'edit') {
+            await screen.findByTestId('map-new-post-panel');
+            type(box(TITLE_BOX.event)!, 'Lemons');
+            await press(within(form()).getByRole('button', { name: 'Save changes' }));
+            expect(api.updateMarketplacePost).toHaveBeenCalledTimes(1);
+            return { page, answer: editAnswer };
+        }
+        if (!fromDoor) await plus();
+        await fill(what, 'Lemons');
+        await press(submit()!);
+        expect(sends).toHaveLength(1);
+        return { page, answer: sends[0].answer };
+    }
+    /** Whether the member finds the words sent: in the form that is open, in the one the next + opens, or kept in this browser. */
+    async function kept(what: Kind | 'edit') {
+        if (readComposerPost(ME.publicKey)?.title === 'Lemons') return true;
+        if (!screen.queryByRole('button', { name: 'New Post' }) && !screen.queryByTestId('map-new-post-panel')) return false;
+        if (!screen.queryByTestId('map-new-post-panel')) await plus();
+        const kind = what === 'edit' ? 'event' : what;
+        await pick(kind);
+        return box(TITLE_BOX[kind])!.value === 'Lemons';
+    }
+
+    const LEAVES = ['stayed', '✕', 'another tab'] as const;
+    const rows = ([...KINDS, 'edit'] as const).flatMap(what => LEAVES.flatMap(way => ANSWERS.map(answer => ({ what, way, answer }))));
+    it.each(rows)('$what, $way, $answer', async ({ what, way, answer }) => {
+        const { page, answer: answers } = await sent(what, way === 'another tab');
+        if (way === '✕') await CLOSE();
+        if (way === 'another tab') page.unmount();
+        await answers(answer);
+        const told = said();
+        const inForm = screen.queryByTestId('post-refusal')?.textContent === REASON;
+        if (answer === 'landed') { expect(told, 'landed: nothing to say').toEqual([]); return; }
+
+        // Which it is, row by row.
+        const lostEdit = what === 'edit' && answer === 'lost';
+        if (lostEdit) expect(told, 'saved or not: neither is claimed').toEqual([LOST_ANSWER_WORDS.eventEdit]);
+        else if (way === 'stayed') expect(inForm || told.length === 1, 'in the form').toBe(true);
+        else if (what === 'edit') expect(told).toEqual([answer === 'refused' ? `The event could not be saved.\n\n${REASON}` : 'The event could not be saved.']);
+        else if (way === 'another tab' && (what === 'poll' || what === 'event')) expect(told).toEqual([toldOf(what, answer)]);
+        else expect(told, 'kept: silent').toEqual([]);
+        const isTold = inForm || told.length > 0;
+        const isKept = await kept(what);
+        expect(isTold || isKept, 'told, or kept').toBe(true);
+        if (way === 'stayed') expect(isKept, 'the form still has it').toBe(true);
+
+        // The browser's own words for a lost answer are never what a member who left is told.
+        if (way !== 'stayed') told.forEach(line => expect(line).not.toMatch(/fetch/i));
+    });
+
+    it('the sentence for an edit whose answer was lost claims neither', () => {
+        expect(LOST_ANSWER_WORDS.eventEdit).toMatch(/may or may not have been saved/);
+    });
+
+    it.each(['poll', 'event'] as const)('a %s that failed while its page still had it: said as the member goes to another tab, and only then', async (what) => {
+        const { page, answer } = await sent(what, false);
+        await CLOSE();
+        await answer('refused');
+        expect(said()).toEqual([]);
+        // The chooser shows none of its words: they have not been seen.
+        await plus();
+        expect(submit()).toBeNull();
+        await CLOSE();
+        page.unmount();
+        expect(said()).toEqual([toldOf(what, 'refused')]);
+    });
+
+    it.each(['poll', 'event'] as const)('a %s that failed and was seen again in the form: the member has it, and is not told as they go', async (what) => {
+        const { page, answer } = await sent(what, false);
+        await CLOSE();
+        await answer('lost');
+        await plus();
+        await pick(what);
+        expect(box(TITLE_BOX[what])!.value).toBe('Lemons');
+        page.unmount();
+        expect(said()).toEqual([]);
+    });
+
+    it.each(['offer', 'need'] as const)('an %s that failed is kept past its page: not told as the member goes, and there on the next visit', async (what) => {
+        const { page, answer } = await sent(what, false);
+        await CLOSE();
+        await answer('refused');
+        page.unmount();
+        expect(said()).toEqual([]);
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        expect(box(TITLE_BOX[what])!.value).toBe('Lemons');
+    });
+
+    it("an Offer this browser couldn't keep is told once its page has gone", async () => {
+        vi.spyOn(localStorage, 'setItem').mockImplementation(() => { throw new DOMException('full', 'QuotaExceededError'); });
+        const { page, answer } = await sent('offer', false);
+        page.unmount();
+        await answer('lost');
+        expect(said()).toEqual([toldOf('offer', 'lost')]);
+    });
+
+    it("a copy of an event, which ✕ empties, is told while the page is still up", async () => {
+        vi.spyOn(api, 'getMarketplacePosts').mockImplementation(async (filter?: any) => (filter?.id === HOSTED.id ? [HOSTED] : []) as any);
+        const sends = heldSends();
+        await act(async () => { render(<MapPage identity={ME} copyEventPostId={HOSTED.id} onCopyEventHandled={() => {}} />); });
+        await screen.findByTestId('map-new-post-panel');
+        await fill('event', 'Lemons');
+        await press(submit()!);
+        await CLOSE();
+        await sends[0].answer('refused');
+        expect(said()).toEqual([toldOf('event', 'refused')]);
+    });
+
+    it('a poll that failed unseen, its words then replaced by a door on the same page, is told there and then', async () => {
+        const { page, answer } = await sent('poll', false);
+        await CLOSE();
+        await answer('lost');
+        expect(said()).toEqual([]);
+        await act(async () => { page.rerender(<MapPage identity={ME} onNavigate={vi.fn()} copyEventPostId={HOSTED.id} onCopyEventHandled={() => {}} />); });
+        await waitFor(() => expect(box(TITLE_BOX.event)!.value).toBe('Working bee'));
+        expect(said()).toEqual([toldOf('poll', 'lost')]);
+    });
+
+    it("a Need that landed after the member left, its topic's link refused: told, as nothing holds the link", async () => {
+        const sends = heldSends();
+        vi.mocked(linkForumThing).mockRejectedValueOnce(new Error('A topic can link at most 3 things.'));
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage identity={ME} openDraft={{ type: 'need', title: 'Lemons', description: 'From a tree', category: 'food', credits: 2, priceType: 'fixed', repeatable: false, cashAlsoNeeded: false, forumTopicId: 'ft-7' }} />); });
+        await screen.findByTestId('map-new-post-panel');
+        await fill('need', 'Lemons');
+        await press(submit()!);
+        page.unmount();
+        await sends[0].answer('landed');
+        expect(said()).toEqual(['Your Need is posted, but it couldn’t be linked to the topic.']);
+    });
+});
+
 const B = [-28.51, 153.51], C = [-28.52, 153.52], D = [-28.53, 153.53];
 const LOCATE = async (how: 'found' | 'fails', [lat, lng] = D) => { await act(async () => { maps.at(-1)!.fire(how === 'found' ? 'locationfound' : 'locationerror', { latlng: { lat, lng } }); }); };
 const askLocation = () => press(within(form()).getByRole('button', { name: /My location/ }));
@@ -393,6 +562,58 @@ describe('PINS: one way into the pin step, and what each way out leaves', () => 
         expect(await pinSent()).toEqual(pin);
     });
 
+    // The form has moved on to something My location was not asked for. The late answer opens no pin step and places no pin.
+    const chooser = () => press(within(form()).getByRole('button', { name: 'Back' }));
+    const to = (kind: Kind) => press(within(form()).getByRole('button', { name: KIND_BUTTON[kind] }));
+    const on: Array<[string, Kind, () => Promise<void>, () => void]> = [
+        ['back on the chooser', 'offer', chooser, () => expect(submit(), 'the chooser').toBeNull()],
+        ['the chooser, and the same kind again', 'offer', async () => { await chooser(); await to('offer'); }, () => expect(box(TITLE_BOX.offer)).toBeVisible()],
+        ['an Offer turned into a poll', 'offer', async () => { await chooser(); await to('poll'); type(box(TITLE_BOX.poll)!, 'Which day?'); }, () => expect(box(TITLE_BOX.poll)!.value).toBe('Which day?')],
+        ['an Offer turned into an event', 'offer', async () => { await chooser(); await to('event'); }, () => expect(box(TITLE_BOX.event)).toBeVisible()],
+        ['an Offer turned into a Need', 'offer', () => to('need'), () => expect(within(form()).getByRole('button', { name: KIND_BUTTON.need })).toHaveAttribute('aria-pressed', 'true')],
+        ['an event gone online', 'event', async () => { await press(await within(form()).findByRole('radio', { name: /Online/ })); }, () => expect(within(form()).getByRole('radio', { name: /Online/ })).toBeChecked()],
+        ['an event gone online and back', 'event', async () => { const [here, online] = await within(form()).findAllByRole('radio'); await press(online); await press(here); }, () => expect(within(form()).getAllByRole('radio')[0]).toBeChecked()],
+    ];
+    it.each(on.flatMap(([what, kind, happens, there]) => (['found', 'fails'] as const).map(how => ({ what, kind, happens, there, how }))))('a location that $how after $what does nothing', async ({ kind, happens, there, how }) => {
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick(kind);
+        await askLocation();
+        await happens();
+        await LOCATE(how);
+        expect(step(), 'no pin step').toBeNull();
+        expect(form(), 'the form stays in view').toBeVisible();
+        there();
+        // And no pin went in behind it.
+        if (submit()) await chooser();
+        await to('offer');
+        expect(within(form()).queryByText('✓ Location set')).toBeNull();
+    });
+
+    // The form emptied, or another's words put in it, with no pin there to take away: the answer was for the form as it was.
+    const draft = { type: 'offer' as const, title: 'Seed swap', description: 'A box', category: 'food', credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false };
+    it.each((['found', 'fails'] as const).flatMap(how => (['Start fresh', "a tool's draft, Go on"] as const).map(what => ({ how, what }))))('a location that $how after $what does nothing', async ({ how, what }) => {
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('offer');
+        type(box(TITLE_BOX.offer)!, 'Lemons');
+        cleanup();
+        let page!: ReturnType<typeof render>;
+        await act(async () => { page = render(<MapPage identity={ME} />); });
+        await plus();
+        expect(box(TITLE_BOX.offer)!.value).toBe('Lemons');
+        await askLocation();
+        if (what === 'Start fresh') await press(within(form()).getByRole('button', { name: 'Start fresh' }));
+        else {
+            await act(async () => { page.rerender(<MapPage identity={ME} openDraft={draft} />); });
+            await press(within(form()).getByRole('button', { name: 'Go on' }));
+        }
+        await LOCATE(how);
+        expect(step()).toBeNull();
+        expect(box(TITLE_BOX.offer)!.value).toBe(what === 'Start fresh' ? '' : 'Seed swap');
+        expect(within(form()).queryByText('✓ Location set')).toBeNull();
+    });
+
     it.each(['found', 'fails'] as const)('a location that %s after the form was closed: the next + is the form as it was left, not the pin step', async (how) => {
         await act(async () => { render(<MapPage identity={ME} />); });
         await plus();
@@ -423,6 +644,56 @@ describe('PINS: one way into the pin step, and what each way out leaves', () => 
         await inStep('Cancel');
         await theRest();
         expect(await pinSent()).toEqual(B);
+    });
+});
+
+describe("QUESTIONS: a door's question answered on the chooser shows the form", () => {
+    const draft = { type: 'offer' as const, title: 'Seed swap', description: 'A box', category: 'food', credits: null, priceType: null, repeatable: false, cashAlsoNeeded: false };
+    /** An unfinished Offer kept, then the door over it, its question showing; then ‹. */
+    async function onChooser(door: object, ask: string) {
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await pick('offer');
+        type(box(TITLE_BOX.offer)!, 'Lemons');
+        cleanup();
+        await act(async () => { render(<MapPage identity={ME} {...door} />); });
+        expect(await screen.findByTestId(ask)).toBeTruthy();
+        await press(within(form()).getByRole('button', { name: 'Back' }));
+        expect(submit(), 'the chooser').toBeNull();
+        expect(screen.getByTestId(ask)).toBeTruthy();
+    }
+    it.each([
+        ["a tool's draft, Go on", { openDraft: draft }, 'composer-replace-ask', 'Go on', 'offer', 'Seed swap'],
+        ['a door for a Need, Start fresh', { openNewPost: true, initialPostType: 'need' }, 'composer-kind-ask', 'Start fresh', 'need', ''],
+        ['a door for a Need, Continue', { openNewPost: true, initialPostType: 'need' }, 'composer-kind-ask', 'Continue', 'offer', 'Lemons'],
+    ] as const)('%s', async (_what, door, ask, answer, kind, title) => {
+        await onChooser(door, ask);
+        await press(within(screen.getByTestId(ask)).getByRole('button', { name: answer }));
+        expect(screen.queryByTestId(ask)).toBeNull();
+        expect(submit(), 'the form').not.toBeNull();
+        expect(within(form()).getByRole('button', { name: KIND_BUTTON[kind] })).toHaveAttribute('aria-pressed', 'true');
+        expect(box(TITLE_BOX[kind])!.value).toBe(title);
+    });
+});
+
+describe('SHEETS: a form emptied closes what was open over it', () => {
+    it.each([
+        ['the category tiles', async () => press(within(form()).getByTestId('new-post-category')), () => screen.queryByTestId('new-post-category-sheet')],
+        ['the pricing guide', async () => press(within(form()).getByRole('button', { name: /pricing guide/i })), () => screen.queryByRole('dialog', { name: /pricing/i })],
+    ])('%s, open as the earlier send lands: closed, and not up over the next post', async (_what, open, sheet) => {
+        const sends = heldSends();
+        await act(async () => { render(<MapPage identity={ME} />); });
+        await plus();
+        await fill('offer', 'Lemons');
+        await press(submit()!);
+        await CLOSE();
+        await plus();
+        await open();
+        expect(sheet()).not.toBeNull();
+        await sends[0].answer('landed');
+        expect(sheet()).toBeNull();
+        await pick('offer');
+        expect(sheet()).toBeNull();
     });
 });
 

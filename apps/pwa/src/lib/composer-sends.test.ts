@@ -1,6 +1,6 @@
 /** The one rule for a post on its way (composer-sends.ts): which words are the same post, and what each end of a send lets go of. */
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { postGoesOut, sameWords, stillSending, watchSends, type PostWords } from './composer-sends';
+import { formDrawn, postGoesOut as goesOut, sameWords, stillSending, watchSends, type PostWords } from './composer-sends';
 import { keepComposerPost, readComposerPost, type KeptPost } from './composer-draft';
 
 const offer = (title: string, description = 'From my tree'): PostWords => ({ kind: 'offer', title, description, own: [] });
@@ -10,6 +10,9 @@ const kept = (title: string, description = 'From my tree'): KeptPost => ({
     type: 'offer', title, description, category: 'food', tags: [], freeTags: [], credits: '2', priceType: 'fixed', repeatable: false,
     cashAlsoNeeded: false, photos: [], focus: null, door: false, topic: null, pin: null,
 });
+
+/** A send whose page keeps its words in the form, unless the test says otherwise. */
+const postGoesOut = (author: string, words: PostWords, held: () => boolean = () => true) => goesOut(author, words, held);
 
 describe('sameWords', () => {
     it.each<[string, PostWords, PostWords, boolean]>([
@@ -61,5 +64,56 @@ describe('a send', () => {
         stop();
         postGoesOut('wren', offer('Limes')).over();
         expect(page).toHaveBeenCalledTimes(2);
+    });
+});
+
+describe('a post that failed after its form was left', () => {
+    beforeEach(() => localStorage.clear());
+
+    // [what, sent, kept in this browser, the page's form has it, told]
+    it.each<[string, PostWords, string | null, boolean, boolean]>([
+        ['an Offer kept in this browser, its page gone', offer('Lemons'), 'Lemons', false, false],
+        ['an Offer not kept there yet, its page up', offer('Lemons'), null, true, false],
+        ['an Offer kept nowhere', offer('Lemons'), null, false, true],
+        ['an Offer whose kept words have changed', offer('Lemons'), 'Limes', false, true],
+        ['a poll its page has', poll('Which day?'), null, true, false],
+        ['a poll whose page has gone', poll('Which day?'), null, false, true],
+        ["a poll whose page has gone, its question kept as an Offer's title: its options are not", poll('Lemons', undefined, 'From my tree'), 'Lemons', false, true],
+        ['an event whose page has gone', event('Working bee'), null, false, true],
+    ])('%s', (_what, words, title, held, told) => {
+        if (title) keepComposerPost('wren', kept(title));
+        const say = vi.fn();
+        const send = postGoesOut('wren', words, () => held);
+        send.failed(say);
+        send.over();
+        expect(say).toHaveBeenCalledTimes(told ? 1 : 0);
+        expect(stillSending('wren', words)).toBe(false);
+        formDrawn(null);
+        expect(say, 'once').toHaveBeenCalledTimes(told ? 1 : 0);
+        formDrawn(words); // nothing is left behind for the next test
+    });
+
+    it.each<[string, PostWords | null, boolean]>([
+        ['seen again in the form', poll('Which day?'), false],
+        ['only its question seen, as the title of an Offer', offer('Which day?', ''), true],
+        ['never seen again', null, true],
+    ])('a poll its page had, %s: told as the page goes: %#', (_what, shown, told) => {
+        const say = vi.fn();
+        let held = true;
+        postGoesOut('wren', poll('Which day?'), () => held).failed(say);
+        formDrawn(shown);
+        expect(say, 'the page still has it').not.toHaveBeenCalled();
+        held = false;
+        formDrawn(null);
+        formDrawn(null);
+        expect(say).toHaveBeenCalledTimes(told ? 1 : 0);
+    });
+
+    it('one that landed is never said to have failed', () => {
+        const say = vi.fn();
+        const send = postGoesOut('wren', poll('Which day?'), () => false);
+        send.landed();
+        send.failed(say);
+        expect(say).not.toHaveBeenCalled();
     });
 });

@@ -14,7 +14,7 @@ import { afterEach, describe, expect, it } from 'vitest';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { LOST_ANSWER_WORDS, PAY_UNANSWERED, busyError, pseudoLocalise, setLanguage } from '@beanpool/core';
-import { FRIEND_REMOVAL_WORDS, friendNotRemovedWords, joinLostWords, paymentFailedWords, writeAnswerLost } from './lost-answer';
+import { failedAwayWords, FRIEND_REMOVAL_WORDS, friendNotRemovedWords, joinLostWords, paymentFailedWords, writeAnswerLost } from './lost-answer';
 import { PAY_WORDS } from './debts';
 import { NodeTooOldError } from './node-version-gate';
 
@@ -96,6 +96,16 @@ describe("a friend's removal: what each ending says (a second removal is harmles
     });
 });
 
+describe('a post, or an event\'s edit, that failed after its form was left: what each ending says', () => {
+    it.each(ENDINGS)('%s', (_how, thrown, lost) => {
+        const said = failedAwayWords(thrown, 'Failed to create poll.');
+        const e = thrown as { message?: string; unsaid?: boolean; code?: string };
+        const why = !lost && e.message && (!e.unsaid || e.code === 'busy') ? e.message : null;
+        expect(said).toBe(why ? `Failed to create poll.\n\n${why}` : 'Failed to create poll.');
+        expect(said).not.toMatch(/fetch|gateway|<!DOCTYPE/i);
+    });
+});
+
 /** Every .ts/.tsx under src outside tests, as a path from src. */
 function sourceFiles(dir = ''): string[] {
     return fs.readdirSync(path.join(SRC, dir), { withFileTypes: true }).flatMap((d) => {
@@ -116,6 +126,8 @@ describe('each screen this slice words reads its catch through lib/lost-answer.t
         ['pages/SettingsPage.tsx', 'removeFriendApi', 'friendNotRemovedWords(e)', '} finally'],
         // The invite join's first redeem (step 1); a lost answer, for a yes to a request or for any invite.
         ['pages/WelcomePage.tsx', 'redeemInvite', 'joinLostWords()', 'taken = true;'],
+        // An event's edit: saved or not, neither is claimed.
+        ['pages/MapPage.tsx', 'updateMarketplacePost', 't(LOST_ANSWER_WORDS.eventEdit)', 'if (!left()) setPosting(false);'],
     ];
     /** The writes worded here: a new screen that awaits one fails the first test until it is added above and worded. */
     const WORDED = ['sendTransfer', 'giveCreditLine', 'treasuryPledge', 'treasurySweep', 'removeFriendApi'];

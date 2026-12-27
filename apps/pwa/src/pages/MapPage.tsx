@@ -11,7 +11,8 @@
 
 import { offerNeedButton } from '../lib/offer-need-submit';
 import { CategoryField, NewPostFrame, PinStepBar, PostFieldBox, goToFirstError, goToPostField, useCategorySheet } from '../components/NewPostComposer';
-import { postGoesOut, sameWords, stillSending, watchSends, type PostWords } from '../lib/composer-sends';
+import { formDrawn, keptWords, postGoesOut, sameWords, stillSending, watchSends, type PostWords } from '../lib/composer-sends';
+import { failedAwayWords, writeAnswerLost } from '../lib/lost-answer';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
 import { POST_TYPE_LINES, own, upperCase, parseHundredths, helperGetsLine, marketFeeLine, youGetLine } from '@beanpool/core';
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
@@ -42,7 +43,7 @@ import {
     approxInstantMs, deviceZone, deviceZoneId, eventAdjustedWords, eventClockBody, eventLinkProblem, eventZoneLine, zoneOptions,
     type EventZoneSource,
 } from '../lib/event-zone';
-import { formatNumber, offsetMinutesOf, repeatRefusalText, seriesMovedFromLine, t, tn, zoneLabelFor, amountRefusalWords, ANY_DECIMALS, isAmbiguousAmount, parseAmount, type RepeatChoiceKey } from '@beanpool/core';
+import { formatNumber, LOST_ANSWER_WORDS, offsetMinutesOf, repeatRefusalText, seriesMovedFromLine, t, tn, zoneLabelFor, amountRefusalWords, ANY_DECIMALS, isAmbiguousAmount, parseAmount, type RepeatChoiceKey } from '@beanpool/core';
 import { EventRepeatFields, eventRepeatProblem } from '../components/EventRepeatFields';
 import { ShopToggle } from '../components/shop/ShopToggle';
 import { changeMyShop, readMyShop, shopTakesOffers, shopToggleState, type ShopToggleState } from '../lib/shop';
@@ -359,7 +360,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     // The spot a new pin was placed at, kept while the pin shows Approximate, so the member can still choose it.
     const exactPinRef = useRef<{ lat: number; lng: number } | null>(null);
     // Whose turn the pin is: My location answers late, and its answer counts only while nothing has happened to the pin since it
-    // was asked, by whichever way (another choice, the pin step, a door's own pin, the form closed or sent).
+    // was asked, by whichever way (another choice, the pin step, a door's own pin, the form closed or sent), and the form is
+    // still the one it was asked in (another kind, the chooser, an event gone online, a form emptied or a door's).
     const pinTurn = useRef(0);
     // Where and when (DESIGN-event-times §3): at a place or online, the link to join, and the zone the typed times are in
     // with where it came from. The picker's list is the node's, read the first time Change is tapped.
@@ -669,6 +671,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
      */
     function doorMeetsKeptPost(kind?: 'offer' | 'need' | 'event' | 'poll', group?: string, ownPin = false): boolean {
         setKindAsk(null);
+        pinTurn.current += 1;
         const listing = group ? null : kind === 'offer' ? 'offer' : kind === 'need' ? 'need' : null;
         keptBack(listing ? undefined : kind, group);
         const held = formKept.current;
@@ -682,7 +685,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     function startFreshAs(kind: 'offer' | 'need') {
         setKindAsk(null);
         startFresh();
-        setNewPostType(kind);
+        setNewPostType(kind); setKindPicked(true);
     }
     /**
      * Start fresh (the resumed banner's, and under a door's question): the kept post goes and the form empties, its pin with
@@ -693,8 +696,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         letKeptPostGo(); needAsideRef.current = null; blankOverNeed(); setNewPostPhotoHint(null);
         takeKeptPinOff();
     }
-    /** The kept post's pin out of the form and off the map, as the ✕ takes a pin off; one put back but not yet drawn too. */
+    /** The form's pin (the kept post's) out of it and off the map, as the ✕ takes a pin off; one put back but not yet drawn too. */
     function takeKeptPinOff() {
+        pinTurn.current += 1; // even with no pin there yet: My location was asked for the form as it was
         keptPinToDraw.current = null;
         setPostLat(null); setPostLng(null); setPostApproximate(false); setPinDropMode(false);
         exactPinRef.current = null;
@@ -813,7 +817,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }
     // This opening's own send is out. One left behind is the words' (stillSending), not the next form's.
     const [posting, setPosting] = useState(false);
-    useLayoutEffect(() => { pinTurn.current += 1; }, [showNewPost, posting, pinDropMode, postLat, postLng, postApproximate]);
+    useLayoutEffect(() => { pinTurn.current += 1; }, [showNewPost, posting, pinDropMode, postLat, postLng, postApproximate, newPostType, kindPicked, eventOnline]);
     /** The form's words as they stand, in the shape two posts are compared by (lib/composer-sends.ts). */
     function formWords(): PostWords {
         return {
@@ -831,13 +835,22 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     onSend.current = (author, landed) => {
         if (author !== identity?.publicKey) return;
         const pending = keptPending.current?.post;
-        if (landed && pending && sameWords(landed, { kind: pending.type, title: pending.title, description: pending.description, own: [] })) keptPending.current = null;
+        // What is still waiting to be written is written first: whether a post that failed is kept is read from this browser.
+        if (!landed && pending) keepComposerPost(author, pending);
+        if (landed && pending && sameWords(landed, keptWords(pending))) keptPending.current = null;
         if (landed && !eventEdit && sameWords(landed, formWords())) emptySentForm(author);
         // The kept post was the one that went up, and the form has gone on to another kind: it holds no kept post any more.
         else if (landed && formKept.current && !keptPending.current && !readComposerPost(author)) { formKept.current = null; setResumed(false); }
         drawSends(n => n + 1);
     };
     useEffect(() => watchSends((author, landed) => onSend.current(author, landed)), []);
+    // Whether the form, open or put away, still has the words of a post sent from it; never once the page has gone. A post that
+    // failed after the form was left is silent only while it does, or while this browser keeps it (lib/composer-sends.ts).
+    const formHolds = useRef<(words: PostWords) => boolean>(() => false);
+    formHolds.current = words => !eventEdit && sameWords(words, formWords());
+    useEffect(() => { formDrawn(showNewPost && kindPicked && !eventEdit && !pollWeekHolds ? formWords() : null); });
+    // Below the effect that writes the kept post as the page goes: what is kept is kept before anything is said to be lost.
+    useEffect(() => () => { formHolds.current = () => false; formDrawn(null); }, []);
     /**
      * The form held the post that went up: empty, at the chooser. An Offer or a Need takes the kept post with it; a kept post
      * behind a poll or an event wasn't the one sent, and waits outside the form (A). What a door was asking about is up, so
@@ -862,13 +875,20 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (asked) setNewPostType(asked);
         if (replaceAsk) putDraftIn(replaceAsk);
     }
-    /** A post goes out with the form's words. `left`: the member has closed this opening of the form, or the page has gone. */
+    /**
+     * A post goes out with the form's words. `left`: the member has closed this opening of the form, or the page has gone.
+     * `failed`: said in the form while they are in it; after that, wherever they are, unless its words are kept.
+     */
     function sendForm() {
         setPosting(true);
         const session = composerSession.current;
         const left = () => session !== composerSession.current;
-        const send = postGoesOut(identity?.publicKey ?? '', formWords());
-        return { left, landed: send.landed, over: () => { send.over(); if (!left()) setPosting(false); } };
+        const send = postGoesOut(identity?.publicKey ?? '', formWords(), words => formHolds.current(words));
+        return {
+            left, landed: send.landed,
+            failed: (e: any, what: string) => { if (left()) send.failed(() => alert(failedAwayWords(e, what))); else showPostError(e, what); },
+            over: () => { send.over(); if (!left()) setPosting(false); },
+        };
     }
     // The node refused the post for a new account's limit or a moderation pause (G3): its own words, shown in the
     // form above the button, and the limits card for a limit. Cleared when the form closes.
@@ -1145,7 +1165,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         const overNeed = !!aside && openDraft.type === 'offer';
         if (aside && overNeed) aside.offering = true; else needAsideRef.current = null;
         resetEventForm();
-        setNewPostType(openDraft.type);
+        setNewPostType(openDraft.type); setKindPicked(true);
         setNewPostTitle(openDraft.title);
         setNewPostDescription(openDraft.description);
         setNewPostCategory(openDraft.category ?? '');
@@ -1166,16 +1186,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         resetNewPostFocus(openDraft.photos ?? []); // and no focus: a tool's photos carry none (review of #3390)
         setAudienceScope('public');
         setTargetGroupId('');
-        if (!overNeed) {
-            setPostLat(null);
-            setPostLng(null);
-            setPinDropMode(false);
-            exactPinRef.current = null;
-            if (pinDropMarkerRef.current) {
-                pinDropMarkerRef.current.remove();
-                pinDropMarkerRef.current = null;
-            }
-        }
+        if (!overNeed) takeKeptPinOff();
         setValidationErrors(new Set());
         // A newer draft drops the older draft's shop read; App clearing openDraft (onDraftOpened) must not, or the shop
         // read never lands and "Put this in your shop" never shows (deciding review on 32d23da1).
@@ -1762,7 +1773,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 showSavedEvent(id);
             }
         } catch (e: any) {
-            if (!left()) showPostError(e, t('The event could not be saved.'));
+            // An edit's words are kept nowhere once its form is left, so it is said wherever the host is. No answer: the node may
+            // have it, so neither "saved" nor "not saved".
+            if (writeAnswerLost(e)) alert(t(LOST_ANSWER_WORDS.eventEdit));
+            else if (left()) alert(failedAwayWords(e, t('The event could not be saved.')));
+            else showPostError(e, t('The event could not be saved.'));
         }
         if (!left()) setPosting(false);
     }
@@ -1849,7 +1864,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             tellAdjusted(res?.eventTimeAdjusted, res?.post);
             if (onNavigate) onNavigate('marketplace', res?.post?.id);
         } catch (e: any) {
-            if (!send.left()) showPostError(e, t('Failed to create the event.'));
+            send.failed(e, t('Failed to create the event.'));
         } finally {
             send.over();
         }
@@ -1908,7 +1923,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 setShowPricingGuide(false);
                 if (onNavigate) onNavigate('marketplace');
             } catch (e: any) {
-                if (!send.left()) showPostError(e, t('Failed to create poll.'));
+                send.failed(e, t('Failed to create poll.'));
             } finally {
                 send.over();
             }
@@ -1952,7 +1967,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     const opened = await changeMyShop({}, { timeoutMs: 5000 });
                     shopId = opened.shop.id;
                 } catch (err: any) {
-                    if (!left()) showPostError(err, t("Couldn't open your shop. Try again."));
+                    send.failed(err, t("Couldn't open your shop. Try again."));
                     send.over();
                     return;
                 }
@@ -1991,7 +2006,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             else draftTopicRef.current = null;
             if (fromTopic && made?.post?.id) {
                 // Said aloud, not in the composer's refusal row: the composer closes below, and that row closes with it.
-                const linked = await linkForumThing(fromTopic, 'listing', made.post.id).then(() => true, () => { if (!left()) alert(t('Your Need is posted, but it couldn’t be linked to the topic.')); return false; });
+                const linked = await linkForumThing(fromTopic, 'listing', made.post.id).then(() => true, () => { alert(t('Your Need is posted, but it couldn’t be linked to the topic.')); return false; });
                 if (linked) afterPost = () => onNavigate?.('forum-topic', fromTopic);
             }
             // §5: a send that answers after the member left the form asks, opens and loses nothing. The post that went up is let
@@ -2019,7 +2034,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             }
         } catch (e: any) {
             // No rollback, as on the phone: closing "the shop" here could delete one the member opened elsewhere meanwhile.
-            if (!left()) showPostError(e, t('Failed to create post. Are you offline?'));
+            send.failed(e, t('Failed to create post. Are you offline?'));
         } finally {
             send.over();
         }
@@ -2043,6 +2058,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setNewPostRepeatable(false); setNewPostCashAlsoNeeded(false); setNewPostReach('local'); setNewPostReachPeers([]);
         setNewPostPhotos([]); notePhotosLeftOut(0, 0); resetNewPostFocus([]); setAudienceScope('public'); setTargetGroupId('');
         setValidationErrors(new Set());
+        // What was open over a field goes with what it was for, or it is still up over the next post.
+        categorySheet.hide(); setShowPricingGuide(false);
     }
 
     /** The Need set aside, back in the composer as it was typed, once the Offer written in its place has posted. */
@@ -3597,7 +3614,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                         <div className="flex flex-wrap justify-end gap-2 mt-1">
                             <button type="button" onClick={() => startFreshAs(kindAsk)}
                                 className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-text-secondary">{t('Start fresh')}</button>
-                            <button type="button" onClick={() => setKindAsk(null)}
+                            <button type="button" onClick={() => { setKindAsk(null); setKindPicked(true); }}
                                 className="min-h-[44px] px-3 bg-transparent border-none cursor-pointer text-sm font-bold text-link underline">{t('Continue')}</button>
                         </div>
                     </div>

@@ -259,7 +259,7 @@ describe('the Ledger in English', () => {
             tier: { name: 'Newcomer' }, callsign: 'Visitor',
         });
         // Their line is said once, in the Wallet, by the name the card gives it: a figure, never below zero, thousands grouped.
-        expect(screen.getByTestId('ledger-tile-credit-line').textContent).toBe('1,000');
+        expect(screen.getByTestId('ledger-tile-credit-line').textContent).toBe('1,000 Beans');
         expect(within(screen.getByTestId('ledger-wallet')).queryByText('−1,000')).toBeNull();
         expect(screen.queryByText(/opens your credit line|Floor starts at|Floor from this tier/)).toBeNull();
 

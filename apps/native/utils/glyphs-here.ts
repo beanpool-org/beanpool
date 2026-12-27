@@ -1,15 +1,15 @@
 /**
- * Words drawn without the emoji this phone's font has no picture for (walk-s6, 23 Nov 2026: on Android 8 "🫘 Thank Ben"
- * began with a missing-glyph box). 🫘 is Emoji 14 (2021): Android draws it from Android 13 (API 33); before that, and the app
- * carries no emoji font of its own, it is a box. The words are the same without it.
+ * What this phone is, for the words its font can draw (utils/beans-words.ts has the rule): the language provider hands
+ * `thisPhone()` to the words layer, and a line written outside it asks `withGlyphsThisPhoneHas`.
  */
 import * as ReactNative from 'react-native';
+import { BEANS_SIGN } from '@beanpool/core';
+import { BEANS_EMOJI_API, lacksBeans, withoutBeansSign, type PhoneFont } from './beans-words';
 
-/** The first Android that draws 🫘. */
-export const BEANS_EMOJI_API = 33;
+export { BEANS_EMOJI_API };
 
 /** This phone's system and Android version; none known (a test's stand-in without them): nothing is taken out. */
-function thisPhone(): { os: string; api: number } {
+export function thisPhone(): PhoneFont {
     try {
         return { os: ReactNative.Platform.OS, api: Number(ReactNative.Platform.Version) };
     } catch {
@@ -17,7 +17,7 @@ function thisPhone(): { os: string; api: number } {
     }
 }
 
-export function withGlyphsThisPhoneHas(words: string, phone: { os: string; api: number } = thisPhone()): string {
-    if (phone.os !== 'android' || !(phone.api < BEANS_EMOJI_API) || !words.includes('🫘')) return words;
-    return words.split('🫘').join('').replace(/\s{2,}/g, ' ').trim();
+export function withGlyphsThisPhoneHas(words: string, phone: PhoneFont = thisPhone()): string {
+    if (!lacksBeans(phone) || !words.includes(BEANS_SIGN)) return words;
+    return withoutBeansSign(words);
 }

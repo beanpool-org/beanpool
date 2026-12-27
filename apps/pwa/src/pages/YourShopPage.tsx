@@ -300,7 +300,7 @@ export function YourShopPage({
 
                         <ToolSection testId="shop-as-members">
                             <ToolRow
-                                icon="🪟"
+                                icon="👀"
                                 title={t('See it as members do')}
                                 state={t('Your shopfront, as members here see it')}
                                 onClick={() => onOpenShop?.(shop.id)}
@@ -421,7 +421,7 @@ export function YourShopPage({
 
                         <ToolSection title={t('Tools')}>
                             <ToolRow
-                                icon="🧰"
+                                icon="🛠️"
                                 title={t('Tools')}
                                 state={t('Things you can do on your own')}
                                 onClick={() => onOpenTools?.()}

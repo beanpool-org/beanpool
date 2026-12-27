@@ -40,7 +40,7 @@ export function Main({ host }: ThingsScreenProps) {
                 {/* A standing line, not news: no tone, so no live region (a refusal is said where it happens). */}
                 <ToolNote text={room > 0 ? shedRoomLine(room) : shedFullLine()} testID="things-room" />
                 {things.length === 0 ? (
-                    <ToolEmpty icon="🧰" text={t("Nothing here yet. Add the first thing you'd lend: a drill, a ladder, a tent.")} testID="things-empty" />
+                    <ToolEmpty icon="🛠️" text={t("Nothing here yet. Add the first thing you'd lend: a drill, a ladder, a tent.")} testID="things-empty" />
                 ) : (
                     <>
                         <ToolChips label={t('Show')} options={filters} value={filter} onPick={setFilter} testID="things-filter" />

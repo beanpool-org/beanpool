@@ -333,7 +333,7 @@ export default function NodeMismatchScreen() {
         : plan.page === 'preview' ? t('This community is in a private preview. Ask its owner for an invite.')
         : asked ? t("Your account is fine, but that community doesn't have you as a member. This usually means the address is wrong, or you haven't joined it yet.")
         : t("Your account is fine, but the community you're connected to doesn't have you as a member. This usually means the address is wrong, or you haven't joined it yet.");
-    const emoji = plan.page === 'open' ? '🌍' : plan.page === 'closed' ? '🔒' : '🧭';
+    const emoji = plan.page === 'open' ? '🌍' : plan.page === 'closed' ? '🔒' : '❓';
     // Another open-door community's Join says whose door it is (§A row 13: "Join {their name} with this account").
     const joinLabel = pageIsGlobal ? t('Join with this account') : t('Join {name} with this account', { name: pageName });
 

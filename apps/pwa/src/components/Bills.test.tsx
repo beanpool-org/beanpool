@@ -77,7 +77,7 @@ const EXPIRED = 'Kim · Power, October · 60 Beans · expired, not paid';
 /** state → the copy each side's node sends (the payer's lists only bills waiting on them), and what each reader sees. */
 const TABLE: Array<{ state: string; payerList: BillView[]; senderList: BillView[]; payer: Awaited<ReturnType<typeof seen>>; sender: Awaited<ReturnType<typeof seen>> }> = [
     { state: 'sent', payerList: [bill('to-pay')], senderList: [bill('sent')],
-        payer: { toPay: ['🧾 Bill from Rob: Power, October · 60 Beans'], sheet: ['pay', 'decline', 'message'], sent: [] },
+        payer: { toPay: ['📃 Bill from Rob: Power, October · 60 Beans'], sheet: ['pay', 'decline', 'message'], sent: [] },
         sender: { toPay: [], sheet: null, sent: [`${NOT_PAID}Withdraw`] } },
     { state: 'paid', payerList: [], senderList: [bill('sent', { state: 'paid', paidAt: '2026-11-14T09:00:00.000Z' })],
         payer: { toPay: [], sheet: null, sent: [] },
@@ -108,7 +108,7 @@ describe('bill states x readers, through the real panel and sheet', () => {
     it("a sender the payer hasn't dealt with: the warning, with Block and Report beside Decline", async () => {
         const zed = bill('to-pay', { known: false, billerName: 'Zed' });
         const got = await seen(KIM, [zed], []);
-        expect(got.toPay).toEqual(["🧾 Bill from Zed, who you haven't dealt with: Power, October · 60 Beans"]);
+        expect(got.toPay).toEqual(["📃 Bill from Zed, who you haven't dealt with: Power, October · 60 Beans"]);
         expect(got.sheet).toEqual(['pay', 'decline', 'message', 'block', 'report']);
     });
 });
@@ -125,7 +125,7 @@ describe('the sheet', () => {
     it('reads every line of the design, and Pay asks once before anything goes', async () => {
         await open(bill('to-pay'));
         const sheet = screen.getByTestId('bill-sheet-bill-0001');
-        expect(sheet.textContent).toContain('🧾 Bill from Rob');
+        expect(sheet.textContent).toContain('📃 Bill from Rob');
         expect(sheet.textContent).toContain('Power, October');
         expect(screen.getByTestId('bill-amount').textContent).toBe('60 Beans');
         expect(sheet.textContent).toContain('Sent 12 Nov · waits until');

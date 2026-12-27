@@ -63,7 +63,7 @@ export function CommunityShapeSheet({
             <View style={s.sheet} testID="community-shape-sheet">
                 <View style={s.header}>
                     <Text style={s.title} accessibilityRole="header">
-                        {'🧭 '}<Text>{t(COMMUNITY_SHAPE_CARD_WORDS.title)}</Text>
+                        {'📜 '}<Text>{t(COMMUNITY_SHAPE_CARD_WORDS.title)}</Text>
                     </Text>
                     <Pressable
                         style={s.closeBtn}

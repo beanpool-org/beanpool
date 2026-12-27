@@ -387,16 +387,11 @@ test('the operator manual has no concept-guide section; the members\' guide stil
 });
 
 test('check() reports a stray file in the website folder, including any operator page that is not published', () => {
-    const existed = fs.existsSync(OPERATORS_WEBSITE_DIR);
-    fs.mkdirSync(OPERATORS_WEBSITE_DIR, { recursive: true });
+    // Named, not written: core's category test reads every page in that folder while this one runs.
     const stray = path.join(OPERATORS_WEBSITE_DIR, 'signing-in.html');
-    fs.writeFileSync(stray, 'x');
-    try {
-        assert.ok(check().some(p => p.includes('operators/signing-in.html')));
-    } finally {
-        fs.rmSync(stray);
-        if (!existed) fs.rmSync(OPERATORS_WEBSITE_DIR, { recursive: true });
-    }
+    const problems = check({ websiteFiles: [...Object.keys(expectedOutputs().out), stray] });
+    assert.deepEqual(problems.filter(p => p.includes('is not generated from the published copy')),
+        ['apps/website/guide/operators/signing-in.html is not generated from the published copy; remove it']);
 });
 
 test('parser: inline images and linked images', () => {

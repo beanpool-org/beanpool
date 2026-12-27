@@ -15,7 +15,7 @@ import { CHAT_CARD_WORDS, chatCardFor, chatLineText, chatLinesShown } from './ho
 import { dateWords as frDates } from '@beanpool/core/words-dates/fr';
 import {
     HOME_CARD_IDS, SKY_NO_PLACE_LINE, beansLines, cardTitle, closesWords, communityFacts, communityLine, dealTitleLine, decideLine, enterpriseLatestLine, findBody, findListed, findOffersStart, joinedLine, monthSummaryLine, probationSentence, searchCardFor, shownFrame, skyOf,
-    askedFacts, starredFirst, stepLines, stepsSaySomething, toggleInterest, usePhoneAppCardDue, wayBackOf, type HomeAnswer, type HomeCards, type HomeMe, type ShownOptions,
+    askedFacts, starredFirst, stepLines, stepsSaySomething, toggleInterest, usePhoneAppCardDue, wayBackAtHome, wayBackOf, type HomeAnswer, type HomeCards, type HomeMe, type ShownOptions,
     homeEventWhere,
 } from './home-cards';
 import { cardsToAsk, type HomeLayoutV2 } from './home-layout';
@@ -320,7 +320,7 @@ describe('Your way back in on Home, from the answer alone (slice D3, review of #
     const INVITE_ONLY = { ...LOCAL_FEATURES, wordsDoor: false };
 
     it('finding 1: an invited member on an invite-only local node (wordsDoor false), no sign-in: the card is on the frame', () => {
-        const invited = answer({ community }, { features: INVITE_ONLY, me: me({ wayBack: 'words', joinedAt: daysAgo(20) }) });
+        const invited = answer({ community }, { features: INVITE_ONLY, me: me({ wayBack: 'words', wordsKept: false, joinedAt: daysAgo(20) }) });
         expect(wayBackOf(invited).forThem).toBe(true);
         expect(shown(invited, { now: NOW })).toContain('safety');
         // A sign-in's copy linked here: not for them, door shut or not.
@@ -337,9 +337,11 @@ describe('Your way back in on Home, from the answer alone (slice D3, review of #
         });
         expect(wayBackOf(day15(true)).forThem).toBe(false);
         expect(shown(day15(true), { now: NOW })).not.toContain('safety');
-        // Not said: the card is for them (its schedule then decides), as on a node from before the field.
+        // The node says not: the card is for them (its schedule then decides).
         expect(wayBackOf(day15(false)).forThem).toBe(true);
-        expect(wayBackOf(day15(undefined)).forThem).toBe(true);
+        // It doesn't say (every node with `wayBack` does, routes/home-answer.ts): not known, so nobody warns (slice AS5).
+        expect(wayBackAtHome(day15(undefined)).kind).toBe('unknown');
+        expect(wayBackOf(day15(undefined)).forThem).toBe(false);
     });
 
     it('finding 2, local: an invited member who said it at sign-up and finished every other line on day 2 (no steps sent): the card is not drawn', () => {

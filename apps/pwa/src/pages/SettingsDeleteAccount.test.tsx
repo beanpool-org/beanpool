@@ -317,7 +317,7 @@ describe('the screen (§2.5)', () => {
         for (const w of ['abandon', 'accident']) expect(screen.getByTestId('delete-account')).not.toHaveTextContent(w);
         fireEvent.click(screen.getByRole('button', { name: 'Show my 12 words' }));
         expect(screen.queryByTestId('delete-account')).toBeNull();
-        expect(await screen.findByText('🔑 Recovery Phrase')).toBeInTheDocument();
+        expect(await within(screen.getByTestId('way-back-words')).findByText('abandon')).toBeInTheDocument();
         cleanup();
         const { mnemonic: _none, ...without } = identity;
         await openDelete(without);

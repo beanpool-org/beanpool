@@ -8,7 +8,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '@beanpool/core';
 import {
     completePendingJoin, importIdentity, loadIdentity, loadPendingJoin, markPendingJoinSent, releaseSentPendingJoin, IdentityHeldError,
-    PendingJoinHeldError, seedViewedKey, type BeanPoolIdentity,
+    PendingJoinHeldError, type BeanPoolIdentity,
 } from '../lib/identity';
 import { signReEnrollAsk, signedFetchWithKey } from '../lib/api';
 import {
@@ -137,7 +137,6 @@ export function WebRekey({ initialCode, onBound, onBack, deps = defaultDeps }: P
      */
     const onFromNewWords = () => {
         if (wroteThemDown && member) {
-            try { localStorage.setItem(seedViewedKey(member.publicKey), 'true'); } catch { /* storage off: Settings asks once */ }
             keepWordsOnAccount(member.publicKey, 'Re-key');
         }
         setPhase('linkAgain');

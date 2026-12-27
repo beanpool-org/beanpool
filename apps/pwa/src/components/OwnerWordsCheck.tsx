@@ -21,7 +21,7 @@ export function OwnerWordsCheck({ identity, startOpen = false, hasWords = true }
     identity: { publicKey: string; privateKey: string } | null;
     /** Opened from the home prompt's "Check now". */
     startOpen?: boolean;
-    /** Whether this browser holds the 12 words: without them, "View Recovery Phrase shows them" would send the owner nowhere. */
+    /** Whether this browser holds the 12 words: without them, "Your way back in shows them" would send the owner nowhere. */
     hasWords?: boolean;
 }) {
     const [status, setStatus] = useState<OwnerWordsStatus | null>(null);

@@ -10,6 +10,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { signOutQuestion, signOutSheet, t, type SignOutAction, type SignOutButton, type SignOutFacts } from '@beanpool/core';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { readSignOutFacts } from '../lib/sign-out-facts';
+import type { WayBackAnswer } from '../lib/way-back-answer';
 import { ContactsSignOutNote } from './ContactsSignOutNote';
 import { AddSignIn } from './OneWayBack';
 
@@ -36,11 +37,13 @@ export function SheetButton({ look, testid, disabled, onClick, children }: {
     );
 }
 
-export function SignOutSheet({ identity, busy, keepsNoCopies, onShowWords, onStillHave, onSignOut, onClose }: {
+export function SignOutSheet({ identity, busy, keepsNoCopies, ask, onShowWords, onStillHave, onSignOut, onClose }: {
     identity: BeanPoolIdentity;
     busy: boolean;
     /** The community keeps no copies of members' accounts, so a sign-in is not offered as a way back. */
     keepsNoCopies: boolean;
+    /** Asks for the one answer now, for Settings' row and card too, so what they say above is what this goes by. */
+    ask?: () => Promise<WayBackAnswer>;
     onShowWords: () => void;
     onStillHave: () => void;
     onSignOut: () => void;
@@ -51,7 +54,7 @@ export function SignOutSheet({ identity, busy, keepsNoCopies, onShowWords, onSti
     useEffect(() => {
         let gone = false;
         setFacts(null);
-        void readSignOutFacts(identity, keepsNoCopies).then((found) => { if (!gone) setFacts(found); });
+        void readSignOutFacts(identity, keepsNoCopies, ask).then((found) => { if (!gone) setFacts(found); });
         return () => { gone = true; };
     }, [identity, keepsNoCopies]);
 

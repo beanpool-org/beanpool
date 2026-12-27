@@ -11,7 +11,8 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import React from 'react';
 import { ProfileSetup } from './ProfileSetup';
 import * as api from '../lib/api';
-import { generateIdentity, importIdentity, loadIdentity, type BeanPoolIdentity } from '../lib/identity';
+import { generateIdentity, importIdentity, type BeanPoolIdentity } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { resolveAvatarUrl } from '../lib/avatar';
 
@@ -38,6 +39,13 @@ afterEach(() => {
     vi.unstubAllGlobals();
 });
 
+/** The account as the app is handed it: that it has its 12 words, never the words. The browser's own copy keeps them. */
+function handedOn() {
+    const { mnemonic, ...account } = saved;
+    expect(mnemonic).toHaveLength(12);
+    return { ...account, hasWords: true };
+}
+
 /** The name `name`, then Next and Done. */
 async function setName(name: string, onIdentityUpdated: (i: BeanPoolIdentity) => void) {
     render(<ProfileSetup identity={saved} onDone={vi.fn()} onIdentityUpdated={onIdentityUpdated} />);
@@ -58,8 +66,8 @@ describe("ProfileSetup's name is the one the node keeps", () => {
         expect(api.updateMemberProfile).toHaveBeenCalledTimes(1);
         expect(api.updateMemberProfile).toHaveBeenCalledWith(saved.publicKey, { callsign: 'Sam' });
         expect(api.registerMember).not.toHaveBeenCalled();
-        expect(onIdentityUpdated.mock.calls[0][0]).toEqual({ ...saved, callsign: 'Sam B' });
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Sam B' });
+        expect(onIdentityUpdated.mock.calls[0][0]).toEqual({ ...handedOn(), callsign: 'Sam B' });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: 'Sam B' });
     });
 
     it('a name someone took meanwhile (409): back on the name step in the community\'s words, and this browser keeps its name', async () => {
@@ -71,7 +79,7 @@ describe("ProfileSetup's name is the one the node keeps", () => {
         expect(await screen.findByText('That name is already taken on this community. Try another.')).toBeInTheDocument();
         expect(screen.getByLabelText('Your name')).toBeInTheDocument();
         expect(onIdentityUpdated).not.toHaveBeenCalled();
-        expect(await loadIdentity()).toEqual(saved);
+        expect(await storedAccount()).toEqual(saved);
     });
 
     it('an answer about another key changes nothing: this browser keeps the name it sent', async () => {
@@ -80,8 +88,8 @@ describe("ProfileSetup's name is the one the node keeps", () => {
         await setName('Sam', onIdentityUpdated);
 
         await waitFor(() => expect(onIdentityUpdated).toHaveBeenCalledTimes(1));
-        expect(onIdentityUpdated.mock.calls[0][0]).toEqual({ ...saved, callsign: 'Sam' });
-        expect(await loadIdentity()).toEqual({ ...saved, callsign: 'Sam' });
+        expect(onIdentityUpdated.mock.calls[0][0]).toEqual({ ...handedOn(), callsign: 'Sam' });
+        expect(await storedAccount()).toEqual({ ...saved, callsign: 'Sam' });
     });
 
     it('Done is NOT disabled on the avatar step when no picture is picked (§4.5 non-blocking)', async () => {

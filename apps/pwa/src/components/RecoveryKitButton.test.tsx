@@ -253,19 +253,20 @@ describe('the kit’s web steps match the web app’s screens (review 4170915901
 
 describe('where the button is', () => {
     const welcome = readFileSync(resolve(__dirname, '../pages/WelcomePage.tsx'), 'utf8');
-    const settings = readFileSync(resolve(__dirname, '../pages/SettingsPage.tsx'), 'utf8');
+    const wayBack = readFileSync(resolve(__dirname, './WayBackScreen.tsx'), 'utf8');
     const lib = readFileSync(resolve(__dirname, '../lib/recovery-kit.ts'), 'utf8');
     const button = readFileSync(resolve(__dirname, './RecoveryKitButton.tsx'), 'utf8');
 
-    it('sits by the joining step’s words and by Settings’ Recovery Phrase', () => {
+    it('sits by the joining step’s words and by the 12 words on Settings’ Your way back in', () => {
         const grid = welcome.indexOf('data-testid="backup-words"');
         const kit = welcome.indexOf('<RecoveryKitButton words={pendingWords');
         expect(kit).toBeGreaterThan(grid);
         expect(kit).toBeLessThan(welcome.indexOf('I\'ve written these words down somewhere safe'));
-        const seed = settings.indexOf("mode === 'seed'");
-        const sKit = settings.indexOf('<RecoveryKitButton words={seedWords');
-        expect(sKit).toBeGreaterThan(seed);
-        expect(sKit).toBeLessThan(settings.indexOf('Copy All Words'));
+        const shown = wayBack.indexOf('data-testid="seed-words"');
+        const sKit = wayBack.indexOf('<RecoveryKitButton words={drawn}');
+        expect(shown).toBeGreaterThan(-1);
+        expect(sKit).toBeGreaterThan(shown);
+        expect(sKit).toBeLessThan(wayBack.indexOf('data-testid="way-back-sign-in"'));
     });
 
     it('never gates joining: Next is disabled only while loading and does not mention the kit', () => {

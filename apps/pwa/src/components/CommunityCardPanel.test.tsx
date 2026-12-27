@@ -14,6 +14,7 @@ vi.mock('../lib/api', async (orig) => ({ ...(await orig<typeof import('../lib/ap
 import { CommunityCardPanel } from './CommunityCardPanel';
 import { askDoor, lookAroundUrl, setAccountHint, takeWelcomeDoor, ACCOUNT_HINT_COOKIE } from '../lib/community-card';
 import { loadIdentity } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { KNOCK_KEY_STORE } from '../lib/knock-key';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 import { hearNodeVersionForTests, resetNodeVersionGateForTests } from '../lib/node-version-gate';
@@ -121,13 +122,13 @@ describe('Ask to join from the browser', () => {
         fireEvent.change(screen.getByTestId('community-card-ask-form-message'), { target: { value: 'I read the ladder listing.' } });
         // Open and typed in: nothing in this browser yet, nothing sent.
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBeNull();
         expect(calls.filter(c => c.url.includes('/api/join/knock'))).toHaveLength(0);
 
         fireEvent.click(screen.getByTestId('community-card-ask-form-send'));
         await waitFor(() => expect(onAsked).toHaveBeenCalledTimes(1));
-        const stored = await loadIdentity();
+        const stored = await storedAccount();
         expect(stored?.callsign).toBe('Sam');
         expect(stored?.mnemonic).toHaveLength(12);
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBe(stored!.publicKey);
@@ -147,7 +148,7 @@ describe('Ask to join from the browser', () => {
         fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
         expect(screen.queryByTestId('community-card-ask-form-form')).toBeNull();
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
     });
 
     it("a Send that didn't go through, then Cancel and Ask to join again: the same key signs, never a second one (review 4508428755)", async () => {
@@ -169,7 +170,7 @@ describe('Ask to join from the browser', () => {
         fireEvent.click(screen.getByTestId('community-card-ask-form-send'));
         await screen.findByTestId('community-card-ask-form-problem');
         // Saved and marked at Send, and kept: the knock may be sent again with it.
-        const kept = (await loadIdentity())!;
+        const kept = (await storedAccount())!;
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBe(kept.publicKey);
 
         fireEvent.click(screen.getByRole('button', { name: 'Cancel' }));
@@ -184,7 +185,7 @@ describe('Ask to join from the browser', () => {
         const knocks = calls.filter(c => c.url.endsWith('/api/join/knock'));
         expect(knocks).toHaveLength(2);
         expect(knocks.map(k => (k.init.headers as Record<string, string>)['X-Public-Key'])).toEqual([kept.publicKey, kept.publicKey]);
-        expect((await loadIdentity())?.publicKey).toBe(kept.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(kept.publicKey);
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBe(kept.publicKey);
     });
 

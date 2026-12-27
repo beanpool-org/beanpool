@@ -5,8 +5,9 @@
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
-    checkIdentitySave, generateIdentity, importIdentity, loadIdentity, markInviteSent, IdentityHeldError, type BeanPoolIdentity,
+    checkIdentitySave, generateIdentity, importIdentity, markInviteSent, IdentityHeldError, type BeanPoolIdentity,
 } from './identity';
+import { storedAccount } from './stored-account.test-support';
 import {
     commitKnockKey, draftKnockKey, forgetKnockKey, forgetKnockMark, isKnockKey, knockWaitingKey, KnockKeyHeldError, KNOCK_KEY_STORE,
     isEstablishedKey, waitWithRestoredKey,
@@ -23,7 +24,7 @@ describe("the knock's key in a browser", () => {
     it('a draft writes nothing: no account, no mark, until Send', async () => {
         const draft = await draftKnockKey();
         expect(draft.mnemonic).toHaveLength(12);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBeNull();
         expect(await knockWaitingKey()).toBeNull();
     });
@@ -32,8 +33,8 @@ describe("the knock's key in a browser", () => {
         const draft = await draftKnockKey();
         const held = await commitKnockKey(draft, '  Sam   Rivers ');
         expect(held).toMatchObject({ publicKey: draft.publicKey, callsign: 'Sam Rivers' });
-        expect((await loadIdentity())?.publicKey).toBe(draft.publicKey);
-        expect((await loadIdentity())?.mnemonic).toEqual(draft.mnemonic);
+        expect((await storedAccount())?.publicKey).toBe(draft.publicKey);
+        expect((await storedAccount())?.mnemonic).toEqual(draft.mnemonic);
         expect(isKnockKey(held)).toBe(true);
         expect((await knockWaitingKey())?.publicKey).toBe(draft.publicKey);
         // Send again (the knock didn't go): the same key, written again, no error.
@@ -44,7 +45,7 @@ describe("the knock's key in a browser", () => {
         const first = await commitKnockKey(await draftKnockKey(), 'Sam');
         const second = await draftKnockKey();
         await expect(commitKnockKey(second, 'Sam')).rejects.toBeInstanceOf(IdentityHeldError);
-        expect((await loadIdentity())?.publicKey).toBe(first.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(first.publicKey);
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBe(first.publicKey);
     });
 
@@ -54,7 +55,7 @@ describe("the knock's key in a browser", () => {
         const draft = await draftKnockKey();
         await expect(checkIdentitySave(draft)).rejects.toBeInstanceOf(IdentityHeldError);
         await expect(commitKnockKey(draft, 'Sam')).rejects.toBeInstanceOf(IdentityHeldError);
-        expect((await loadIdentity())?.publicKey).toBe(member.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(member.publicKey);
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBeNull();
         expect(isKnockKey(member)).toBe(false);
     });
@@ -63,7 +64,7 @@ describe("the knock's key in a browser", () => {
         const sent = await generateIdentity('Rowan');
         await markInviteSent(sent, 'hash', Date.now());
         await expect(commitKnockKey(await draftKnockKey(), 'Sam')).rejects.toBeInstanceOf(KnockKeyHeldError);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBeNull();
     });
 
@@ -74,28 +75,28 @@ describe("the knock's key in a browser", () => {
         forgetKnockMark(held.publicKey);
         expect(isKnockKey(held)).toBe(false);
         expect(await knockWaitingKey()).toBeNull();
-        expect((await loadIdentity())?.publicKey).toBe(held.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(held.publicKey);
     });
 
     it("Forget this request wipes a key no community accepted, and only that one", async () => {
         const held = await commitKnockKey(await draftKnockKey(), 'Sam');
         expect(await forgetKnockKey('e'.repeat(64))).toBe(false);
         expect(await forgetKnockKey(held.publicKey)).toBe(true);
-        expect(await loadIdentity()).toBeNull();
+        expect(await storedAccount()).toBeNull();
         expect(localStorage.getItem(KNOCK_KEY_STORE)).toBeNull();
 
         // A member's key (no mark) is never wiped by it.
         const member: BeanPoolIdentity = await generateIdentity('Member');
         await importIdentity(member);
         expect(await forgetKnockKey(member.publicKey)).toBe(false);
-        expect((await loadIdentity())?.publicKey).toBe(member.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(member.publicKey);
     });
 
     it('a yes being redeemed (its key sent with the invite) is never wiped by Forget', async () => {
         const held = await commitKnockKey(await draftKnockKey(), 'Sam');
         await markInviteSent(held, 'hash', Date.now());
         expect(await forgetKnockKey(held.publicKey)).toBe(false);
-        expect((await loadIdentity())?.publicKey).toBe(held.publicKey);
+        expect((await storedAccount())?.publicKey).toBe(held.publicKey);
     });
 });
 

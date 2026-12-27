@@ -3,13 +3,13 @@
  * database diagnostics, notification preferences, and subsystem controls.
  */
 
-import { DEAL_WORDS, ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, formatNumber, isLang, knockSwitchShown, ledgerPeerName, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
+import { DEAL_WORDS, ASKED_PUSH_WORDS, AREA_STEP_WORDS, addressBreakPoints, addressToOpenOnAComputer, addressToShow, askedPushOn, COMMUNITY_SHAPE_CARD_WORDS, FORUM_PUSH_WORDS, forumNoticesOn, forumPublicOn, LANGS, describeArea, MY_KEY_CODE_ROW_WORDS, WAY_BACK_SCREEN_WORDS, wayBackState, formatNumber, isLang, knockSwitchShown, ledgerPeerName, NEW_EVENT_PUSH_WORDS, newEventPushOn, settingSaver, shapeFeaturesOf, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine, t, tn, USE_ON_COMPUTER_WORDS, type ReadState } from '@beanpool/core';
 import { copyChatText } from '../lib/copy-chat-text';
 import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { AreaStep, areaFailureWords } from '../components/AreaStep';
 import { readMyArea, recallAreaPlace, rememberAreaPlace, senderForMe, useNearbyLimits, writeArea, type MemberArea } from '../lib/member-area';
 import { Fragment, useState, useEffect, useRef } from 'react';
-import { type BeanPoolIdentity, getMnemonic, hasMnemonic, seedViewedKey } from '../lib/identity';
+import { type BeanPoolIdentity, hasMnemonic } from '../lib/identity';
 import { letGoOfWebPushAt, webPushOrigin } from '../lib/web-push';
 import { WebPushRow } from '../components/WebPushRow';
 import { ForumLabelRow } from '../components/ForumLabelRow';
@@ -20,8 +20,9 @@ import {
     getMemberProfile, redeemInvite, getMemberPreferences, setHolidayModeApi, getProfilePrivacy, setProfilePrivacy, type MemberProfile,
     getFriends, removeFriendApi,
     getNodeApiUrl, getStoredNodeApiUrl, setNodeApiUrl, testNodeConnection, getNotificationPreferences,
-    updateNotificationPreferences, getNodeStats, getSignInRecovery, getSignInsToRefresh, request, getCommunityMe,
+    updateNotificationPreferences, getNodeStats, getSignInsToRefresh, request, getCommunityMe,
 } from '../lib/api';
+import { readWayBack, withWordsKept, type WayBackAnswer } from '../lib/way-back-answer';
 import { keepWordsOnAccount } from '../lib/words-kept';
 import { signInNames } from '../lib/join-recovery';
 import { useCommunityInfo, useReaderFeatures } from '../lib/features';
@@ -32,8 +33,8 @@ import { BringToPhone } from '../components/BringToPhone';
 import { SharedOutsideSection } from '../components/SharedOutsideSection';
 import { BeansSignButtons } from '../components/BeansSignButtons';
 import { webAppAddress, webAppHost } from '../lib/former-address';
-import { RecoveryKitButton } from '../components/RecoveryKitButton';
-import { SignInRecoveryLine, waysBackWithoutWords } from '../components/SignInRecoveryLine';
+import { SignInRecoveryLine } from '../components/SignInRecoveryLine';
+import { WayBackScreen } from '../components/WayBackScreen';
 import { WaysBackSection } from '../components/WaysBackSection';
 import { CommunityAdminsSection } from '../components/CommunityAdminsSection';
 import { webCommunityCopyStatus, type WebCommunityCopyStatus } from '../lib/community-copy';
@@ -56,8 +57,7 @@ import { CreditLooksSection } from '../components/CreditLooksSection';
 import { OwnerWordsCheck } from '../components/OwnerWordsCheck';
 import { OwnerUnlockCard } from '../components/OwnerUnlockCard';
 import { NewAccountCard } from '../components/NewAccountCard';
-import { OneWayBackCard } from '../components/OneWayBack';
-import { keyLineWords } from '../components/key-lines';
+import { AddSignIn, OneWayBackCard, wayBackInSettings } from '../components/OneWayBack';
 import type { LinkResult } from '../lib/link-signin';
 import { ModerationPauseCard } from '../components/ModerationPauseCard';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
@@ -70,7 +70,7 @@ import { BoldWords } from '../components/BoldWords';
 import { Sentence } from '../components/Sentence';
 import { loadBlocklist, unblockUser, clearBlocklist, onBlocklistUpdated } from '../lib/blocklist';
 import { clearSyncCursor } from '../lib/sync';
-import { WEB_COPY_CLEARS_LINE, anotherCopyMade, copyWordsForAMinute, leftTheWordsScreen } from '../lib/words-clipboard';
+import { anotherCopyMade } from '../lib/words-clipboard';
 import { SignOutSheet } from '../components/SignOutSheet';
 import { DeleteAccountPanel } from '../components/DeleteAccountPanel';
 import { beansOn } from '../lib/visitor-lobby';
@@ -86,7 +86,7 @@ interface Props {
     onBack: () => void;
     themePreference: ThemePreference;
     onThemePreferenceChange: (preference: ThemePreference) => void;
-    initialMode?: 'menu' | 'profile' | 'advanced' | 'seed' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area';
+    initialMode?: 'menu' | 'profile' | 'advanced' | 'way-back' | 'key-code' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area';
     /** With initialMode 'guide': the guide page to open at (Home's Tips card, Read more); absent: its front page. */
     initialGuidePage?: string | null;
     onReRunSetup?: () => void;
@@ -96,6 +96,8 @@ interface Props {
     openOwnerWordsCheck?: boolean;
     /** A sign-in that came back to be added to this account (App.tsx, lib/link-signin.ts): what came of it. */
     linkResult?: LinkResult | null;
+    /** Another page is drawn over Settings (App.tsx): the 12 words are put away. */
+    covered?: boolean;
 }
 
 /** One reminder offset as the tick row says it: the phone's words (components/settings/settings-lines.ts reminderBeforeWords). */
@@ -190,8 +192,8 @@ function LanguageRow() {
 }
 
 
-export function SettingsPage({ identity, onIdentityUpdated, onBack, themePreference, onThemePreferenceChange, initialMode, initialGuidePage, onReRunSetup, nodeVersion, openOwnerWordsCheck, linkResult }: Props) {
-    const [mode, setMode] = useState<'menu' | 'profile' | 'advanced' | 'seed' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area'>(initialMode || 'menu');
+export function SettingsPage({ identity, onIdentityUpdated, onBack, themePreference, onThemePreferenceChange, initialMode, initialGuidePage, onReRunSetup, nodeVersion, openOwnerWordsCheck, linkResult, covered = false }: Props) {
+    const [mode, setMode] = useState<'menu' | 'profile' | 'advanced' | 'way-back' | 'key-code' | 'diagnostics' | 'notifications' | 'blocked-users' | 'suggest' | 'guide' | 'area'>(initialMode || 'menu');
     const [guidePage, setGuidePage] = useState<string | null>(initialGuidePage ?? null);
     // A subpage opens at its top, and Back puts the list where the member left it (lib/opens-at-top, sweep W31 = N13).
     const pageTop = useOpensAtTop<HTMLDivElement, typeof mode>(mode, 'menu');
@@ -243,31 +245,42 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         localStorage.setItem('beanpool_modern_markers', String(next));
     };
 
-    // Track whether the member has ever viewed their 12 words in Settings.
-    // This is deliberately stored in localStorage, not on the server — the server
-    // cannot see a PWA member's phrase and should not know whether they've saved it.
-    const [seedViewed, setSeedViewed] = useState(() => {
-        return localStorage.getItem(seedViewedKey(identity.publicKey)) === 'true';
-    });
-
-    // Whether a sign-in also brings this account back (G11-c): the node's list, asked once. Undefined while asking,
-    // null when it could not be asked; neither is drawn as "connected" or "not connected".
-    const [signInRecovery, setSignInRecovery] = useState<string[] | null | undefined>(undefined);
+    // Whether a way back is kept, and what brings this account back: the one answer (lib/way-back-answer.ts) the row, the card,
+    // the screen and the sign-out sheet are drawn from. undefined while asking. Asked as Settings opens and after anything that
+    // may change it; the last one asked is the one that counts.
+    const [wayBack, setWayBack] = useState<WayBackAnswer | undefined>(undefined);
+    const wayBackTurn = useRef(0);
     // Recovery S4: which of those sign-ins' copies the server can't find from the sign-in alone yet, each offered a Refresh.
     // Asked only once the node names a sign-in.
     const [signInsToRefresh, setSignInsToRefresh] = useState<string[]>([]);
-    const readSignInRecovery = (alive: () => boolean = () => true) => getSignInRecovery().then((r) => {
-        if (!alive()) return;
-        setSignInRecovery(r);
-        if (!r?.length) { setSignInsToRefresh([]); return; }
-        getSignInsToRefresh().then((list) => { if (alive()) setSignInsToRefresh(list); });
-    });
+    const checkWayBack = async (): Promise<WayBackAnswer> => {
+        const turn = ++wayBackTurn.current;
+        const found = await readWayBack(identity);
+        if (turn !== wayBackTurn.current) return found;
+        setWayBack(found);
+        const refresh = found.listed?.length ? await getSignInsToRefresh() : [];
+        if (turn === wayBackTurn.current) setSignInsToRefresh(refresh);
+        return found;
+    };
     useEffect(() => {
-        let cancelled = false;
-        void readSignInRecovery(() => !cancelled);
-        return () => { cancelled = true; };
-    }, [identity.publicKey]);
+        setWayBack(undefined);
+        void checkWayBack();
+        return () => { wayBackTurn.current += 1; };
+    }, [identity.publicKey, linkResult?.kind]);
+    /** The member's word that the 12 words are kept: the tick under them, "I still have my 12 words", or Yes after the kit. */
+    const sayKept = () => {
+        keepWordsOnAccount(identity.publicKey, 'Settings');
+        setWayBack(withWordsKept);
+    };
+    const signInRecovery = wayBack?.listed;
     const signInRecoveryNames = signInRecovery ? signInNames(signInRecovery) : null;
+    // While asking, the row says so; what couldn't be checked says nothing, never a guess.
+    const wayBackNow = wayBack && wayBackState(wayBack);
+    const wayBackLineNow = wayBackNow ? wayBackNow.line : t('Checking…');
+    // Every "Show my 12 words" in Settings opens the one screen they are on, with them shown: that tap is the one they are read
+    // at. The row opens it with them put away.
+    const [showWordsNow, setShowWordsNow] = useState(0);
+    const showWords = () => { setShowWordsNow(n => n + 1); setMode('way-back'); };
     // The copy this server keeps for its admins to bring the member back from (vault rethink VR3), asked once and after
     // each change: "Your community's admins" turns it on and off, and "Where your account can be brought back from"
     // lists and removes it, so both say the same, wherever it was turned on. Undefined while asking, null when it couldn't
@@ -641,56 +654,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         }
     };
 
-    // Seed phrase copy
-    const [seedCopied, setSeedCopied] = useState(false);
-
-    // Read through the accessor rather than off the identity, so the vault (Phase C) — which
-    // is also what gets these words out of plaintext IndexedDB — lands without touching this
-    // screen. Held in state because that read is asynchronous and a render cannot await.
-    const [seedWords, setSeedWords] = useState<string[] | null>(null);
-    useEffect(() => {
-        // Gated on being ON the recovery screen, not merely on Settings existing.
-        //
-        // Reading on mount works today, and would be wrong the moment there is a vault:
-        // opening Settings for any reason at all — to change a notification toggle — would
-        // fire a password or biometric prompt for words the user never asked to see. It
-        // also kept them decrypted in component state for as long as Settings stayed open.
-        // Native gets this for free by loading at the reveal; the PWA has no reveal step,
-        // so entering the screen is the equivalent moment.
-        if (mode !== 'seed') {
-            setSeedWords(null);
-            return;
-        }
-        let cancelled = false;
-        getMnemonic(identity).then(w => {
-            if (cancelled) return;
-            setSeedWords(w);
-            // Mark as viewed HERE — when the words are actually on screen — rather than on
-            // the button that navigates here. A mis-tap that bounces straight back out
-            // would otherwise permanently clear the one warning standing between the member
-            // and silent browser eviction.
-            if (w && w.length > 0) {
-                localStorage.setItem(seedViewedKey(identity.publicKey), 'true');
-                setSeedViewed(true);
-            }
-        });
-        return () => { cancelled = true; };
-    }, [identity, mode]);
-
-    // On the clipboard for a minute, then cleared if nothing else can have been copied since (lib/words-clipboard.ts).
-    const handleCopySeed = async () => {
-        const words = await getMnemonic(identity);
-        if (!words) return;
-        if (!(await copyWordsForAMinute(words.join(' ')))) return;
-        setSeedCopied(true);
-        setTimeout(() => setSeedCopied(false), 2000);
-    };
-    // Leaving the words screen, the page can no longer vouch that nothing else was copied since.
-    useEffect(() => {
-        if (mode !== 'seed') return;
-        return leftTheWordsScreen;
-    }, [mode]);
-
     // Redeem invite & Node settings
     const [redeemInviteCode, setRedeemInviteCode] = useState('');
     const [redeemLoading, setRedeemLoading] = useState(false);
@@ -843,13 +806,16 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         return <MemberGuide onBack={() => { setGuidePage(null); setMode('menu'); }} onSuggest={() => setMode('suggest')} initialPage={guidePage ?? undefined} />;
     }
 
+    // These open at their own heading: the photo, the key and the versions stay on the pages about them.
+    const ownHeading = mode === 'way-back' || mode === 'key-code';
+
     return (
         <div ref={pageTop} className="flex justify-center p-4 min-h-screen page-surface transition-colors">
             <div className="max-w-3xl w-full mt-2 pb-32">
                 {/* Header */}
                 <div className="flex items-center mb-6">
                     <button
-                        onClick={onBack}
+                        onClick={ownHeading && initialMode !== mode ? () => setMode('menu') : onBack}
                         className="text-nature-600 dark:text-nature-400 font-semibold text-sm cursor-pointer border-none bg-transparent hover:text-nature-900 dark:hover:text-white"
                     >
                         {t('← Back')}
@@ -861,7 +827,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                 </div>
 
                 {/* Identity Card */}
-                <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 mb-6 shadow-soft border border-nature-200 dark:border-nature-800 transition-colors relative">
+                {!ownHeading && <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 mb-6 shadow-soft border border-nature-200 dark:border-nature-800 transition-colors relative">
                     {/* In the card's flow, above the photo: a longer language's words (ru "Редактировать профиль") ran over the
                         photo when it sat in the corner (e2e/words-w3-screens-check.mjs). */}
                     <div className="flex justify-end -mt-2 -mr-2 mb-1">
@@ -904,18 +870,17 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                         <span className="min-w-0 break-words"><Sentence text={t('Node: {address}')} parts={{ address: <code className="font-mono text-nature-700 dark:text-nature-300 break-all">{window.location.host}</code> }} />{nodeVersion && <span className="font-mono ml-1">{t('v{version}', { version: nodeVersion })}</span>}</span>
                         <span className="whitespace-nowrap" aria-label={t('App version {version}', { version: __APP_VERSION__ })}>{t('App v{version}', { version: __APP_VERSION__ })}</span>
                     </div>
-                </div>
+                </div>}
 
                 {mode === 'menu' && (
                     <div className="space-y-6">
                         <RecoveryAlertBanner identity={identity} />
                         {/* A paused member only, until a moderator lifts it (G3). */}
                         <ModerationPauseCard />
-                        {/* Every account whose 12 words are its only way back, however it joined, until a sign-in is added or
-                            the member says they still have them (DESIGN-home-default-fable.md §2.5: "then Settings only"), with
-                            a sign-in to add where the node takes one. With the result of one that just came back. */}
-                        <OneWayBackCard identity={identity} placement="settings" onSeeWords={() => setMode('seed')} result={linkResult} keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
-                            onKept={() => keepWordsOnAccount(identity.publicKey, 'Settings')} />
+                        {/* Home's card, here too only while nothing is known to be kept (DESIGN-account-safety-words-2612-fable.md §2.2),
+                            with a sign-in to add where the node takes one. With the result of one that just came back. */}
+                        <OneWayBackCard identity={identity} placement="settings" home={wayBackInSettings(wayBack)} onSeeWords={showWords} result={linkResult}
+                            keepsNoCopies={communityInfo?.recoveryCopies === 'none'} onKept={sayKept} />
                         {/* A new account only, until the node says its limits are over (G11-e). */}
                         <NewAccountCard />
                         {/* Owners and admins only — the node answers the role. */}
@@ -1052,26 +1017,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             </div>
                             <div className="space-y-2.5">
 
-                                {/* Sovereignty banner — shown until the member has viewed their 12 words, when this browser has them */}
-                                {!seedViewed && hasWords && (
-                                    <div role="alert" className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-700 space-y-2">
-                                        <p className="text-sm font-bold text-amber-900 dark:text-amber-300">
-                                            <span aria-hidden="true">⚠️</span> {t("You haven't saved your recovery phrase yet")}
-                                        </p>
-                                        <p className="text-xs text-amber-800 dark:text-amber-400 leading-relaxed">
-                                            {signInRecoveryNames
-                                                ? <>{t('Your 12 words bring your account back on any device, and so does signing in with {names}.', { names: signInRecoveryNames })}</>
-                                                : <BoldWords text={t('Your 12 words are the **only** way to recover your account.')} />}
-                                            {' '}<>{t('Browsers can clear site data without warning — Safari does it after 7 days of inactivity.')}</>
-                                        </p>
-                                        <button
-                                            onClick={() => setMode('seed')}
-                                            className="mt-1 min-h-[44px] px-4 py-2.5 rounded-xl text-xs font-bold bg-bp-gold-fill hover:bg-bp-gold-hover text-bp-gold-on border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-amber-500"
-                                        >
-                                            {t('View & Save Recovery Phrase')}
-                                        </button>
-                                    </div>
-                                )}
                                 {onReRunSetup && (
                                     <button
                                         onClick={onReRunSetup}
@@ -1088,46 +1033,37 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 {/* Copy on request (Profile S4): the photo this browser kept from another community, into this one, only on the tap. */}
                                 <CopyPhotoHere publicKey={identity.publicKey} />
 
-                                {/* My key code (DESIGN-dm-key-signal-model §5, S3): the phone's card from Settings → Account
-                                    Protection, at the head of the same things here (the ways back below). Worked out from this
-                                    browser's own key, so it never waits on the community; nothing is stored. */}
-                                <MyKeyCodeCard publicKey={identity.publicKey} />
-
+                                {/* The one place for the 12 words, a sign-in and every kept copy; its line is what is kept now. */}
                                 <button
-                                    onClick={() => setMode('seed')}
+                                    data-testid="settings-way-back"
+                                    onClick={() => { setShowWordsNow(0); setMode('way-back'); }}
+                                    aria-label={[t(WAY_BACK_SCREEN_WORDS.title), wayBackLineNow].filter(Boolean).join('. ')}
                                     className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
                                 >
-                                    <span className="text-xl">🔑</span>
-                                    <div className="flex-1">
-                                        <div className="text-[15px] font-bold">{t('View Recovery Phrase')}</div>
-                                        <div className="text-xs font-normal text-nature-500 dark:text-nature-300">
-                                            {hasWords ? t('View your 12-word backup seed') : t('Not saved in this browser')}
-                                        </div>
-                                    </div>
-                                    <span className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                    <span className="text-xl" aria-hidden="true">🔑</span>
+                                    <span className="flex-1 min-w-0">
+                                        <span className="block text-[15px] font-bold break-words">{t(WAY_BACK_SCREEN_WORDS.title)}</span>
+                                        {wayBackLineNow && (
+                                            <span data-testid="settings-way-back-line" className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">
+                                                {wayBackNow?.kind === 'nothing' && <span aria-hidden="true" className="text-bp-ink-warning">● </span>}{wayBackLineNow}
+                                            </span>
+                                        )}
+                                    </span>
+                                    <span aria-hidden="true" className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
                                 </button>
-                                <SignInRecoveryLine enrolled={signInRecovery} hasWords={hasWords} phoneLater={phoneLater} keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
-                                    refresh={signInsToRefresh} identity={identity} />
-                                {/* Where a copy of this account is kept, as far as this browser can ask, and removing this
-                                    server's (vault rethink VR1). After a removal the server's list is read again, so the
-                                    line above says what it keeps now. */}
-                                <WaysBackSection
-                                    enrolled={signInRecovery}
-                                    adminsCopy={communityCopy?.kept && !communityCopy.shared ? { since: communityCopy.since } : null}
-                                    adminsCopyUnopenable={communityCopy?.unopenable ?? null}
-                                    adminsHalf={communityCopy?.shared ? { since: communityCopy.since } : null}
-                                    hasWords={hasWords}
-                                    onShowWords={() => setMode('seed')}
-                                    onChanged={() => { void readSignInRecovery(); void readCommunityCopy(); }}
-                                />
-                                {/* The third way back (vault rethink VR3): your community's admins, where this community keeps
-                                    copies itself and is not the global community, or where it already keeps this member's. */}
-                                <CommunityAdminsSection
-                                    identity={identity}
-                                    offeredHere={communityInfo?.recoveryCopies === 'server' && !isAppsGlobal(communityInfo, pageHost)}
-                                    status={communityCopy}
-                                    onChanged={readCommunityCopy}
-                                />
+                                {/* The code a chat partner checks when their app says the key behind this name changed. */}
+                                <button
+                                    data-testid="settings-my-key-code"
+                                    onClick={() => setMode('key-code')}
+                                    className="w-full p-4 rounded-2xl bg-white dark:bg-nature-900 text-nature-900 dark:text-white font-bold border border-nature-200 dark:border-nature-800 shadow-sm hover:bg-nature-50 dark:hover:bg-nature-800 transition-colors text-left flex items-center gap-3 group cursor-pointer"
+                                >
+                                    <span className="text-xl" aria-hidden="true">🔢</span>
+                                    <span className="flex-1 min-w-0">
+                                        <span className="block text-[15px] font-bold break-words">{t(MY_KEY_CODE_ROW_WORDS.title)}</span>
+                                        <span className="block text-xs font-normal text-nature-600 dark:text-nature-300 break-words">{t(MY_KEY_CODE_ROW_WORDS.line)}</span>
+                                    </span>
+                                    <span aria-hidden="true" className="text-nature-400 dark:text-nature-300 group-hover:translate-x-1 transition-transform">→</span>
+                                </button>
                             </div>
                         </div>
 
@@ -1400,8 +1336,9 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     identity={identity}
                                     busy={isSigningOut}
                                     keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
-                                    onShowWords={() => setMode('seed')}
-                                    onStillHave={() => keepWordsOnAccount(identity.publicKey, 'Settings')}
+                                    ask={checkWayBack}
+                                    onShowWords={showWords}
+                                    onStillHave={sayKept}
                                     onSignOut={signOutOfThisBrowser}
                                     onClose={() => setDeletionMode('none')}
                                 />
@@ -1421,7 +1358,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                     names={[profile?.callsign, identity.callsign]}
                                     beans={beansOn(communityInfo)}
                                     wordsHere={hasWords}
-                                    onShowWords={() => setMode('seed')}
+                                    onShowWords={showWords}
                                     onSignOut={() => setDeletionMode('sign_out')}
                                     onHoliday={() => {
                                         setDeletionMode('none');
@@ -1435,80 +1372,50 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                     </div>
                 )}
 
-                {/* ─── MODE: VIEW RECOVERY PHRASE (SEED) ─── */}
-                {mode === 'seed' && (
-                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-6 shadow-soft border border-nature-200 dark:border-nature-800">
-                        <h3 className="text-lg font-bold text-nature-950 dark:text-white mb-2">{t('🔑 Recovery Phrase')}</h3>
-                        <p className="text-xs text-nature-500 dark:text-nature-400 mb-3 leading-relaxed">
-                            {t('Your 12-word recovery phrase allows you to restore your identity on any device. Anyone with these words can control your account. Keep them secret and offline.')}
-                        </p>
-
-                        {/* Browser eviction warning: to write down the words shown below, so only when there are some */}
-                        {hasWords && <div className="bg-amber-50 dark:bg-amber-950/30 p-3 rounded-xl border border-amber-200 dark:border-amber-800 mb-5">
-                            <p className="text-xs font-semibold text-amber-800 dark:text-amber-300 mb-1">
-                                {t('⚠️ Browser storage is not permanent')}
-                            </p>
-                            <p className="text-[11px] text-amber-700 dark:text-amber-400 leading-relaxed">
-                                <BoldWords text={t("Safari clears site data after **7 days of inactivity**, and clearing browsing data wipes your local keys. Write these words on paper — it's the only offline backup that can't be wiped by your browser.")} />
-                            </p>
-                        </div>}
-
-                        {hasWords ? (
-                            <>
-                                {/*
-                                  The grid holds its height while the words load. They arrive a
-                                  tick after this screen opens, and without the placeholder the
-                                  panel drew as an empty box and then jumped as twelve cells
-                                  appeared underneath the buttons. The words are English in every
-                                  language, so the browser's page translation may not rewrite them
-                                  (translate="no" + notranslate; #1947 confirmation N-B).
-                                */}
-                                <div data-testid="seed-words" translate="no" className="notranslate grid grid-cols-3 gap-2 mb-6 min-h-[7.5rem]">
-                                    {seedWords ? seedWords.map((word, i) => (
-                                        <div key={i} className="bg-oat-50 dark:bg-nature-950/60 border border-nature-200 dark:border-nature-800 rounded-xl p-2.5 text-center">
-                                            <span className="text-[10px] text-nature-400 block font-mono mb-0.5">{i + 1}.</span>
-                                            <span className="text-sm font-bold font-mono text-nature-900 dark:text-white">{word}</span>
-                                        </div>
-                                    )) : (
-                                        <div className="col-span-3 flex items-center justify-center text-xs text-nature-400 animate-pulse">
-                                            {t('Reading your recovery phrase…')}
-                                        </div>
-                                    )}
-                                </div>
-
-                                {/* Yes to the kit's one question counts as "I still have my 12 words", on the account (lib/words-kept.ts). */}
-                                <RecoveryKitButton words={seedWords} onKept={() => keepWordsOnAccount(identity.publicKey, 'Settings')} />
-
-                                <button
-                                    onClick={handleCopySeed}
-                                    className="w-full py-3 mb-2 rounded-xl font-bold bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on border-none cursor-pointer transition-colors text-sm shadow-sm"
-                                >
-                                    {seedCopied ? t('✅ Copied to Clipboard!') : t('📋 Copy All Words')}
-                                </button>
-                                <p data-testid="seed-copy-clears" className="text-[11px] text-nature-500 dark:text-nature-400 leading-relaxed mb-4">
-                                    {keyLineWords(WEB_COPY_CLEARS_LINE)}{' '}
-                                    <span>{t("A keyboard's clipboard history or a clipboard shared with your other devices may keep a copy BeanPool can't clear.")}</span>
-                                </p>
-                            </>
-                        ) : (
-                            // Not "generated without seed phrase storage": most often it was brought back from a sign-in copy
-                            // that did not carry them (web-restore.ts). What brings it back if this browser is cleared.
-                            <div data-testid="seed-not-here" className="bg-amber-50 dark:bg-amber-950/30 p-4 rounded-xl text-xs leading-relaxed text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-800 mb-6 space-y-1.5">
-                                <p className="font-bold m-0">{t("Your 12 words aren't saved in this browser, so they can't be shown here.")}</p>
-                                <p className="m-0">{waysBackWithoutWords(signInRecovery)}</p>
-                                <p className="m-0">{t('Browsers can clear saved data without warning: Safari does it after 7 days without a visit.')}</p>
-                            </div>
+                {ownHeading && (
+                    <div className="bg-white dark:bg-nature-900 rounded-2xl p-5 shadow-soft border border-nature-200 dark:border-nature-800 space-y-6">
+                        {mode === 'key-code' ? <MyKeyCodeCard publicKey={identity.publicKey} /> : (
+                            <WayBackScreen
+                                identity={identity} answer={wayBack} showNow={showWordsNow} covered={covered} onKept={sayKept}
+                                alert={<RecoveryAlertBanner identity={identity} />}
+                                signIn={(
+                                    <>
+                                        <SignInRecoveryLine enrolled={signInRecovery} hasWords={hasWords} phoneLater={phoneLater} keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
+                                            refresh={signInsToRefresh} identity={identity} />
+                                        {/* A 12-words account: a sign-in lifts its limits too, where the community takes one (two-doors §2.5). */}
+                                        {wayBack?.canAddSignIn && <AddSignIn identity={identity} keepsNoCopies={communityInfo?.recoveryCopies === 'none'} />}
+                                    </>
+                                )}
+                            >
+                                {/* The third way back (vault rethink VR3): your community's admins, where this community keeps
+                                    copies itself and is not the global community, or where it already keeps this member's. */}
+                                <CommunityAdminsSection
+                                    identity={identity}
+                                    offeredHere={communityInfo?.recoveryCopies === 'server' && !isAppsGlobal(communityInfo, pageHost)}
+                                    status={communityCopy}
+                                    onChanged={readCommunityCopy}
+                                />
+                                {/* Where a copy of this account is kept, as far as this browser can ask, and removing this
+                                    server's (vault rethink VR1). After a removal the one answer is asked again. */}
+                                <WaysBackSection
+                                    enrolled={signInRecovery}
+                                    adminsCopy={communityCopy?.kept && !communityCopy.shared ? { since: communityCopy.since } : null}
+                                    adminsCopyUnopenable={communityCopy?.unopenable ?? null}
+                                    adminsHalf={communityCopy?.shared ? { since: communityCopy.since } : null}
+                                    hasWords={hasWords}
+                                    onShowWords={showWords}
+                                    onChanged={() => { void checkWayBack(); void readCommunityCopy(); }}
+                                />
+                            </WayBackScreen>
                         )}
-
                         <button
                             onClick={() => setMode('menu')}
-                            className="w-full py-3 rounded-xl font-semibold bg-oat-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 border-none cursor-pointer hover:bg-oat-200 dark:hover:bg-nature-700 dark:hover:text-nature-200 transition-colors text-sm"
+                            className="w-full py-3 min-h-[44px] rounded-xl font-semibold bg-oat-100 dark:bg-nature-800 text-nature-700 dark:text-nature-300 border-none cursor-pointer hover:bg-oat-200 dark:hover:bg-nature-700 dark:hover:text-nature-200 transition-colors text-sm"
                         >
                             {t('← Back to Settings')}
                         </button>
                     </div>
                 )}
-
 
 
                 {/* ─── MODE: DATABASE DIAGNOSTICS & HEALTH ─── */}

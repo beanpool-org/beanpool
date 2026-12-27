@@ -24,7 +24,8 @@ vi.mock('../lib/identity', async (original) => {
 
 import { createPairInKey, openPairingPayloadOnPhone } from '@beanpool/core';
 import { BringToPhone } from './BringToPhone';
-import { createIdentity, loadIdentity } from '../lib/identity';
+import { createIdentity } from '../lib/identity';
+import { storedAccount } from '../lib/stored-account.test-support';
 import { memoryIndexedDB } from '../lib/memory-indexeddb';
 
 function json(status: number, body: unknown): Response {
@@ -108,7 +109,7 @@ describe('Put your account on your phone', () => {
         const sends = calls.filter((x) => x.path === '/api/pair/send');
         expect(sends).toHaveLength(1);
         const opened = openPairingPayloadOnPhone<any>(sends[0].body.ciphertextHex, sends[0].body.nonceHex, init.body.desktopPubHex, phone.privateKeyHex, init.body.sessionId);
-        const stored = (await loadIdentity())!;
+        const stored = (await storedAccount())!;
         expect(opened).toEqual({ version: 1, publicKey: stored.publicKey, mnemonic: stored.mnemonic, callsign: 'Ana' });
         expect(JSON.stringify(opened)).not.toContain(stored.privateKey);
 
@@ -122,7 +123,7 @@ describe('Put your account on your phone', () => {
         phoneSaved = true;
         await screen.findByText('Your phone has saved your account.', {}, WAIT);
         expect(screen.getByText('Your account is now on this browser and your phone. You can keep both, or remove it from this browser.')).toBeTruthy();
-        expect(await loadIdentity()).not.toBeNull();
+        expect(await storedAccount()).not.toBeNull();
         fireEvent.click(screen.getByRole('button', { name: 'Remove from this browser' }));
         expect(onRemoveHere).toHaveBeenCalledTimes(1);
     }, 20_000);
@@ -155,7 +156,7 @@ describe('Put your account on your phone', () => {
         expect(screen.queryByText('Your phone has saved your account.')).toBeNull();
         expect(screen.getByRole('button', { name: 'Make a new code' })).toBeTruthy();
         expect(onRemoveHere).not.toHaveBeenCalled();
-        expect(await loadIdentity()).not.toBeNull();
+        expect(await storedAccount()).not.toBeNull();
     }, 20_000);
 
     it('a phone that never says (the session and its word gone): the account stays here, no Remove', async () => {

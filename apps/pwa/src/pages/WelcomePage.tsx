@@ -21,7 +21,7 @@ import React, { useState, useRef, useEffect, useId, useMemo } from 'react';
 import {
     checkIdentitySave, clearUnsentPendingJoin, completeInviteSent, createIdentityFromMnemonic, generateIdentity, identityFromMnemonic,
     importIdentity, loadInviteSent, markInviteSent, releaseInviteSent, settleRefusedInviteSend, updateCallsign, getMnemonic, hasMnemonic,
-    loadPendingJoin, loadPendingRestore, pendingJoinSent, seedViewedKey, IdentityHeldError, InviteSentHeldError, SentJoinWaitingError,
+    loadPendingJoin, loadPendingRestore, pendingJoinSent, IdentityHeldError, InviteSentHeldError, SentJoinWaitingError,
     INVITE_SEND_CAN_LAND_MS, IdentityStoreUnavailableError, type BeanPoolIdentity, type JoinProvider, type SaveIdentityOptions,
 } from '../lib/identity';
 import { validateMnemonic } from '../lib/mnemonic';
@@ -527,12 +527,8 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
     function enterAsInvited(member: BeanPoolIdentity, asked: string, earlier = false) {
         inviteKey.current = null;
         // An account restored here that joined after a yes (slice Y0): its words are the ones it came back with, so the
-        // Safety Backup step is left out, and Settings doesn't ask for them as unsaved.
-        const known = isEstablishedKey(member.publicKey);
-        setWordsKnown(known);
-        if (known) {
-            try { localStorage.setItem(seedViewedKey(member.publicKey), 'true'); } catch { /* storage off: Settings asks once */ }
-        }
+        // Safety Backup step is left out.
+        setWordsKnown(isEstablishedKey(member.publicKey));
         // A key a request to join made is a member now: never read as waiting again (lib/knock-key.ts).
         forgetKnockMark(member.publicKey);
         // Handed over by the page that holds it in this browser (lib/handoff.ts, slice Y1): that page hears it joined, and
@@ -549,8 +545,8 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
         setError(null);
     }
 
-    // The words for the backup step. Read through the accessor and held in state, because
-    // that read becomes a vault read in Phase C and a render cannot await.
+    // The words for the backup step, which shows them as it opens. Read through the accessor and held in state: a render
+    // cannot await.
     //
     // Note the three guards on this page use hasMnemonic() rather than this: they ask "is
     // there an identity mid-onboarding", not "what are the words". Routing them through the
@@ -558,7 +554,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
     const [pendingWords, setPendingWords] = useState<string[] | null>(null);
     useEffect(() => {
         let cancelled = false;
-        getMnemonic(pendingIdentity).then(w => { if (!cancelled) setPendingWords(w); });
+        getMnemonic(pendingIdentity).then(w => { if (!cancelled) setPendingWords(w); }, () => {});
         return () => { cancelled = true; };
     }, [pendingIdentity]);
     const [seedConfirmed, setSeedConfirmed] = useState(false);
@@ -1225,7 +1221,6 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
             startWayBackShown(pendingIdentity.publicKey);
             return;
         }
-        try { localStorage.setItem(seedViewedKey(pendingIdentity.publicKey), 'true'); } catch { /* storage off: Settings asks once */ }
         keepWordsOnAccount(pendingIdentity.publicKey, 'Welcome');
     }
 
@@ -2092,7 +2087,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                               care.
                             */}
                             <p style={{ color: 'var(--text-muted)', fontSize: '0.75rem', marginBottom: '1rem', lineHeight: 1.5 }}>
-                                <>{t('No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.')}</> <BoldWords text={t("But **don't leave it too long** — your browser could clear this data without asking.")} />
+                                <>{t('No pen handy? Carry on — you can come back to these any time under Settings → Your way back in.')}</> <BoldWords text={t("But **don't leave it too long** — your browser could clear this data without asking.")} />
                             </p>
 
                             <label htmlFor="seedConfirmed" style={{

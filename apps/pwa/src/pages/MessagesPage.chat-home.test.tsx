@@ -149,6 +149,9 @@ vi.mock('../lib/api', () => ({
     getPublicChannels: vi.fn(async () => ({ channels: [] })),
     groupKeysNet: { get: vi.fn(), post: vi.fn() },
     getMyVouching: vi.fn(async () => null),
+    // What Contacts asks of this community (lib/contacts-store.ts): nothing kept there.
+    nodeAddress: () => 'https://riverside.example',
+    signedFetchWithKey: vi.fn(async () => new Response('{}', { status: 404 })),
 }));
 
 type Props = { open: string | null; home: number; pane?: ConversationTab | null };
@@ -320,8 +323,9 @@ describe('a way in that names the list closes what is open over it', () => {
             await screen.findByTestId(over.shown);
             await show({ open: null, home: nonce });
             await show({ open: 'dm-kofi', home: nonce });
-            expect(await screen.findByTestId('chat-back')).toBeInTheDocument();
-            expect(screen.getByRole('button', { name: 'Kofi' })).toBeInTheDocument();
+            // A DM's own menu: Kofi's is the only DM here.
+            expect(await screen.findByTestId('dm-chat-menu-toggle')).toBeInTheDocument();
+            if (over.shown !== 'chat-back') expect(screen.queryByTestId(over.shown)).toBeNull();
         });
     }
 

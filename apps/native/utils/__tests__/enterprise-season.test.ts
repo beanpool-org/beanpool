@@ -170,7 +170,7 @@ describe('plain words before the tap', () => {
         // A figure below zero is written with the true minus (formatHundredths), never a hyphen.
         expect(windUpDeficitText(enterprise({ balance_c: -4000 }))).toBe('Cannot wind up an enterprise in deficit (−40 🫘). Debt must be resolved or written off first.');
         expect(windUpDeficitText(enterprise({ balance_c: -982 }))).toBe('Cannot wind up an enterprise in deficit (−9.82 🫘). Debt must be resolved or written off first.');
-        expect(windUpConfirmText(enterprise({ balance_c: -4000 }), 'X')).toContain('returns 0 beans');
+        expect(windUpConfirmText(enterprise({ balance_c: -4000 }), 'X')).toContain('returns 0 Beans');
     });
 
     it('pause names the floor it holds', () => {

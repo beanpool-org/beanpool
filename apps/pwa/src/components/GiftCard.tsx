@@ -23,6 +23,7 @@ import { composerDraft, type ComposerDraft } from '../tools/builder';
 import { MemberAvatar } from './MemberAvatar';
 import { CardBody, PackedBlock } from './HomeCard';
 import { useDialogFocus } from './dialog-focus';
+import { useOverChat } from '../lib/chat-back';
 
 const AMBER: CSSProperties = { backgroundColor: 'var(--bp-card-amber-tint)' };
 const AMBER_INK: CSSProperties = { color: 'var(--bp-card-amber-ink)' };
@@ -197,6 +198,8 @@ function Thanks({ card, titleId, onSeeOffer, onDone, testId, inSheet = false }: 
 function Sheet({ testId, titleId, onClose, children }: { testId: string; titleId: string; onClose: () => void; children: ReactNode }) {
     const dialog = useRef<HTMLDivElement | null>(null);
     useDialogFocus(dialog, onClose);
+    // A refused Release opens it over a chat: Back closes it, not the chat under it.
+    useOverChat(true, onClose);
     return (
         <div className="fixed inset-0 flex items-end sm:items-center justify-center" style={{ zIndex: 1100, background: 'rgba(0,0,0,0.45)' }}
             onMouseDown={(e) => { if (e.target === e.currentTarget) onClose(); }}>

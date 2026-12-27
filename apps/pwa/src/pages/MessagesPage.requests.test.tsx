@@ -667,6 +667,55 @@ describe('a request card', () => {
         expect(decideMessageRequest).not.toHaveBeenCalled();
     });
 
+    it('Back puts a report away as its own button does: once sent, from the request\'s chat to the requests', async () => {
+        node.list = annListWith([requestEntry(bo, CONV)]);
+        node.reads[CONV] = readOf(pending(), [line(bo, 'Hello')]);
+        // Over the hourly limit: it blocks, and the card stays up to say so.
+        vi.mocked(reportDmLineApi).mockRejectedValueOnce(Object.assign(new Error('You have sent a lot of reports recently.'), { status: 429 }));
+        render(<MessagesPage identity={idOf(ann)} />);
+        fireEvent.click(within(await openRequests()).getByTestId('request-card-open'));
+        fireEvent.click(within(await screen.findByTestId('request-mode')).getByRole('button', { name: 'Report' }));
+        const card = await screen.findByRole('dialog');
+        fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
+        await waitFor(() => expect(blockUser).toHaveBeenCalledWith(bo.publicKey));
+        await act(async () => { window.history.back(); await new Promise((r) => setTimeout(r, 50)); });
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(screen.queryByTestId('request-mode')).toBeNull();
+        expect(await screen.findByTestId('message-requests')).toBeInTheDocument();
+    });
+
+    it('Back while a report is still sending puts only the card away, and the next Back over another chat is that chat\'s own', async () => {
+        const back = () => act(async () => { window.history.back(); await new Promise((r) => setTimeout(r, 50)); });
+        const cy = person('Cy');
+        const OTHER_CONV = '5d95f86b-1e4a-4b1f-80a2-ee0efd3d2a0d';
+        let sent: (v: unknown) => void = () => {};
+        const { request: _, addedYou: __, ...accepted } = requestEntry(cy, OTHER_CONV) as unknown as Record<string, unknown>;
+        node.list = { ...annListWith([requestEntry(bo, CONV)]), conversations: [accepted] } as typeof node.list;
+        node.reads[CONV] = readOf(pending(), [line(bo, 'Hello')]);
+        const other = readOf(undefined, []);
+        node.reads[OTHER_CONV] = { ...other, conversation: { ...other.conversation, id: OTHER_CONV, createdBy: cy.publicKey, participants: [ann.publicKey, cy.publicKey], readCursors: [] } };
+        vi.mocked(reportDmLineApi).mockImplementationOnce(() => new Promise((r) => { sent = r as typeof sent; }) as never);
+        const { rerender } = render(<MessagesPage identity={idOf(ann)} />);
+        fireEvent.click(within(await openRequests()).getByTestId('request-card-open'));
+        fireEvent.click(within(await screen.findByTestId('request-mode')).getByRole('button', { name: 'Report' }));
+        const card = await screen.findByRole('dialog');
+        fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
+        await back();
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(screen.getByTestId('request-mode'), 'still in the request\'s chat').toBeInTheDocument();
+        await act(async () => { sent({ success: true }); await new Promise((r) => setTimeout(r, 50)); });
+        rerender(<MessagesPage identity={idOf(ann)} openConversationId={OTHER_CONV} onConversationOpened={() => {}} />);
+        await waitFor(() => expect(screen.queryByTestId('request-mode')).toBeNull());
+        fireEvent.click(await screen.findByTestId('dm-chat-menu-toggle'));
+        await act(async () => { await new Promise((r) => setTimeout(r, 50)); });
+        await back();
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(screen.getByTestId('chat-back'), 'the other chat stays').toBeInTheDocument();
+        expect(screen.queryByTestId('message-requests')).toBeNull();
+    });
+
     it('a report the node did not take blocks nobody, and says so', async () => {
         node.list = annListWith([requestEntry(bo, CONV)]);
         node.reads[CONV] = readOf(pending(), [line(bo, 'Hello')]);

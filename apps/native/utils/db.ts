@@ -3970,12 +3970,12 @@ export async function createPost(post: any) {
         if (e?.gift && typeof e.gift === 'object') err.gift = e.gift;
         throw err;
     }
-    // In the shop: the sheet's choice has had its Offer. Up outside it while the choice waited here: the member is told, now
-    // that it is up, and the choice is forgotten (the composer's one draft has gone with this post).
+    // In the shop: the sheet's choice has had its Offer. Up outside it, or for a group, while the choice waited here: the member is
+    // told, now that it is up, and the choice is forgotten (the composer's one draft has gone with this post).
     if (shopId) await clearShopChoice();
-    else if (shopChoice === 'say') {
+    else if (shopChoice === 'say' || shopChoice === 'group') {
         await clearShopChoice();
-        sayOutsideShop(String(post.title ?? ''));
+        sayOutsideShop(String(post.title ?? ''), shopChoice === 'group');
     }
 
     // 2. Local Database Confirmation

@@ -22,13 +22,11 @@ vi.mock('react-native', async () => {
     const el = (tag: string) => function Host(props: Record<string, any>) {
         const { children, onPress, accessibilityLabel, testID, numberOfLines, onLayout, onContentSizeChange } = props;
         // The sheet's scroll: told its room, then each height its content takes as lines give way.
+        // The room's event before the content's, the order that could mislead.
         useEffect(() => {
-            if (!onContentSizeChange || !measured.room) return;
-            onLayout?.({ nativeEvent: { layout: { height: measured.room } } });
-        }, []);
-        useEffect(() => {
-            if (!onContentSizeChange || !measured.content.length) return;
-            onContentSizeChange(280, measured.content.shift());
+            if (!onContentSizeChange) return;
+            if (measured.rooms.length) onLayout?.({ nativeEvent: { layout: { height: measured.rooms.shift() } } });
+            if (measured.content.length) onContentSizeChange(280, measured.content.shift());
         });
         const attrs: Record<string, unknown> = {};
         if (testID) attrs['data-testid'] = testID;
@@ -59,7 +57,7 @@ import { modalControl } from './profile-events-words-harness';
 
 let host: HTMLDivElement;
 let root: Root;
-beforeEach(() => { host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host); sent.identity = true; sent.picked.length = 0; sent.closed = 0; sent.learn = 'hidden'; measured.room = 0; measured.content = []; });
+beforeEach(() => { host = document.createElement('div'); document.body.appendChild(host); root = createRoot(host); sent.identity = true; sent.picked.length = 0; sent.closed = 0; sent.learn = 'hidden'; measured.rooms = []; measured.content = []; });
 afterEach(() => { modalControl.reset(); act(() => root.unmount()); host.remove(); setLanguage('en'); });
 
 const show = async () => { await act(async () => { root.render(createElement(NewPostChooser as any, { onClose: () => { sent.closed++; }, onPick: (t: string) => { sent.picked.push(t); } }) as any); }); };
@@ -164,27 +162,38 @@ describe('the fifth row, 📖 Local knowledge (slice K4): only where Learn is li
 });
 
 /** The chooser's sheet measures what it holds against the room it has: here, told both. */
-const measured = vi.hoisted(() => ({ room: 0, content: [] as number[] }));
+const measured = vi.hoisted(() => ({ rooms: [] as number[], content: [] as number[] }));
+/** Shows the chooser and lets it compare its sizes, a frame after each step. */
+const settle = async () => {
+    await show();
+    for (let i = 0; i < 3; i++) await act(async () => { await new Promise((r) => setTimeout(r, 40)); });
+};
 
 describe('at 320 dp with 1.3x text every choice and Cancel show: the lines give way a step at a time (A12)', () => {
     const lines = () => rows().map((r) => r.textContent!.includes('Something') || /Ask a question|A gathering/.test(r.textContent!));
 
     it('with room for all of it, every line shows', async () => {
-        measured.room = 400; measured.content = [380];
-        await show();
+        measured.rooms = [400]; measured.content = [380];
+        await settle();
         expect(lines()).toEqual([true, true, true, true]);
     });
 
     it('too tall: Poll\'s and Event\'s lines give way first; Offer\'s and Need\'s stay', async () => {
-        measured.room = 300; measured.content = [380, 290];
-        await show();
+        measured.rooms = [300]; measured.content = [380, 290];
+        await settle();
         expect(lines()).toEqual([true, true, false, false]);
         expect(rows()[2].getAttribute('aria-label'), 'a screen reader still hears it').toBe('Community Poll: Ask a question with 2–4 options in the feed');
     });
 
+    it('the sheet shrinking with its list is not a second step: its new height can arrive before the list\'s', async () => {
+        measured.rooms = [300, 290]; measured.content = [380, 290];
+        await settle();
+        expect(lines()).toEqual([true, true, false, false]);
+    });
+
     it('still too tall: every line goes, and every name is still there', async () => {
-        measured.room = 200; measured.content = [380, 290, 190];
-        await show();
+        measured.rooms = [200]; measured.content = [380, 290, 190];
+        await settle();
         expect(lines()).toEqual([false, false, false, false]);
         expect(rows()).toHaveLength(4);
         expect(host.querySelector('[aria-label="Cancel"]')).not.toBeNull();

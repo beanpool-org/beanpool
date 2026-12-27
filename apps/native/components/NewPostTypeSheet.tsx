@@ -13,7 +13,7 @@
  * and offers **Join to post**, the door, where the key is made.
  */
 
-import React, { useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { t } from '@beanpool/core';
 import { useStyles, type ThemeContextType } from '../app/ThemeContext';
@@ -34,7 +34,17 @@ export function NewPostChooser({ onPick, onClose }: {
     const [trim, setTrim] = useState(0);
     const room = useRef(0);
     const needs = useRef(0);
-    const fit = () => { if (room.current > 0 && needs.current > room.current + 1) setTrim((n) => Math.min(2, n + 1)); };
+    const frame = useRef<number | null>(null);
+    const stop = () => { if (frame.current !== null) cancelAnimationFrame(frame.current); };
+    // The room and what it must hold are told by separate events, in either order, and the room shrinks with the list: they
+    // are compared a frame on, when both are of the same drawing, so a line never gives way that didn't have to.
+    const fit = () => {
+        stop();
+        frame.current = requestAnimationFrame(() => {
+            if (room.current > 0 && needs.current > room.current + 1) setTrim((n) => Math.min(2, n + 1));
+        });
+    };
+    useEffect(() => stop, []);
 
     return (
         <ScreenSheet onClose={onClose} closeLabel={t('Close create post sheet')} testID="new-post-type-sheet">

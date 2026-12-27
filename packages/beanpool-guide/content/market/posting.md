@@ -32,6 +32,7 @@ Until everything needed is filled in, the button names the first thing still mis
 In the web app the steps are a little different:
 
 - Tap the **+** button on the Map (named **New Post**), or **+ ADD POST** on the Market. On a small window the Market's is a round **+**, and Home has it too.
+- The form opens on the Map.
 - To place your pin, tap **My location**, or tap **Drop a pin** and then tap the map. There is no **Confirm Pin**.
 - The price is a number box and a unit list (**Total**, **/ Hr**, **/ Dy**, **/ Wk**, **/ Mo**). There is no **FREE** button: type 0 to give it away.
 - The title has no 50-character limit.

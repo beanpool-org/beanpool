@@ -59,6 +59,8 @@ import { PeoplePage } from './pages/PeoplePage';
 import type { CreditStart } from './components/CreditPeoplePanel';
 import type { CreditFilter } from './lib/credit-sight';
 import { ChatTabPage } from './pages/ChatTabPage';
+import { useOverChat } from './lib/chat-back';
+import { useWideScreen } from './lib/useWideScreen';
 import { onConversationRead } from './lib/conversation-read';
 import { ProjectsPage } from './pages/ProjectsPage';
 import { PulsePage } from './pages/PulsePage';
@@ -397,6 +399,8 @@ function AppScreens() {
     // The Chat list's pane a way in names (`messages-groups`: the "your groups" rows; `messages-requests`: a request notice;
     // `messages`: the unread row), taken once by MessagesPage.
     const [openChatPane, setOpenChatPane] = useState<ConversationTab | null>(null);
+    // Whether a chat is on the Chat tab's screen (MessagesPage onChatPage).
+    const [chatOpen, setChatOpen] = useState(false);
     useEffect(() => { if (activeTab !== 'messages') setOpenChatPane(null); }, [activeTab]);
     // Learn's "🫘 Thank {name}" (K8), and an enterprise's Send Beans (stall slice 3): the Ledger's Send form opens with the
     // recipient and the note filled in, taken once.
@@ -494,8 +498,13 @@ function AppScreens() {
     }, []);
     // A member's profile, an enterprise's page, their shop or a tool: each drawn over the tabs, and over Settings (z-[110] to its 100).
     // On md+ the sidebar stays beside it, so its tabs and its cog can be tapped with one open.
-    const pageOver = !!openProfilePubkey || !!openTreasuryPubkey || !!openTool || (openYourShop && !!identity) || !!openShopId;
-    const isBottomNavVisible = !pageOver;
+    const otherPageOver = !!openTreasuryPubkey || !!openTool || (openYourShop && !!identity) || !!openShopId;
+    const pageOver = !!openProfilePubkey || otherPageOver;
+    // Below 768 px an open chat is the whole screen (slice CH3, the phone's own page): no app header, no bottom nav. From
+    // 768 px the side bar stays beside it, as beside every page.
+    const wideScreen = useWideScreen();
+    const chatFullPage = chatOpen && !wideScreen && activeTab === 'messages' && !showSettings;
+    const isBottomNavVisible = !pageOver && !chatFullPage;
     // A tab, from the sidebar or the bottom nav, is shown with nothing over it.
     const closePagesOver = () => {
         setOpenProfilePubkey(null);
@@ -506,6 +515,12 @@ function AppScreens() {
         setOpenShopId(null);
         setShopFromYourShop(false);
     };
+    // Opened from a chat's header and drawn over it: Back closes it first, and the chat is under it (lib/chat-back.ts).
+    // A profile is on top of any other page, so the first Back is the profile's, whichever opened last.
+    useOverChat(otherPageOver, () => (openProfilePubkey ? setOpenProfilePubkey(null) : closePagesOver()));
+    useOverChat(!!openProfilePubkey, () => setOpenProfilePubkey(null));
+    useOverChat(!!openGroup, () => setOpenGroup(null));
+    useOverChat(!!openGroupVotes, () => setOpenGroupVotes(null));
     // The cog's, the sidebar's and the pill's: Settings as the member sees it. Opened, it closes a page over the tabs as a
     // tab does, or it opened under that page and nothing seemed to happen (tester, 23 Oct: from My profile the cog didn't
     // work, from Home it did); pressed only while Settings is what is on screen, so its tap closes only what is seen.
@@ -1675,6 +1690,7 @@ function AppScreens() {
 
                 {/* Header with Premium Dynamic AI Banner (Mobile only) */}
                 <MobileHeader
+                    hidden={chatFullPage}
                     activeTab={activeTab}
                     showSettings={showSettings}
                     title={headerTitle}
@@ -1738,7 +1754,8 @@ function AppScreens() {
                     {!showSettings && (
                         <>
                             {activeTab !== 'map' && (
-                                <div className="max-w-xl mx-auto px-4 pt-2">
+                                // With nothing to say it takes no room from a chat that is the whole screen.
+                                <div className={`max-w-xl mx-auto px-4 pt-2${chatFullPage ? ' empty:hidden' : ''}`}>
                                     <RecoveryAlertBanner identity={identity} />
                                     <OwnerWordsPrompt
                                         publicKey={identity?.publicKey}
@@ -1858,6 +1875,7 @@ function AppScreens() {
                                     onComposer={openComposerFromTool}
                                     onForumOpened={() => { setOpenChatForum(false); setOpenForumTopic(null); setForumDoor(null); }}
                                     onConversationOpened={() => setOpenConversationId(null)}
+                                    onChatPage={setChatOpen}
                                     openPane={openChatPane}
                                     onPaneOpened={() => setOpenChatPane(null)}
                                     onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}

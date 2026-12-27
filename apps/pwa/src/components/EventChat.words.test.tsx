@@ -96,13 +96,14 @@ describe('an event chat in the pseudo-locale', () => {
 });
 
 describe('an event chat in English', () => {
-    it('in English nothing is bracketed, and the words are as they were; the time reads "28 Sep, 9:05"', async () => {
+    it('in English nothing is bracketed, and the words are as they were; the day is the pill, the time reads "9:05"', async () => {
         vi.mocked(api.getEventChat).mockResolvedValue(view());
         render(<EventChat postId="ev-1" identity={identity} refreshMs={0} onBack={vi.fn()} onOpenEvent={vi.fn()} />);
         expect(await screen.findByText('Bringing a thermos')).toBeInTheDocument();
         expect(bracketed()).toBe(0);
         expect(screen.getByTestId('event-chat-pinned-note').querySelector('p')!.textContent).toBe('📌 Note for people who are going');
-        expect(screen.getAllByText('28 Sep, 9:05')).toHaveLength(2);
+        expect(screen.getAllByTestId('chat-day').map((d) => d.textContent)).toEqual(['Sat 28 Sep']);
+        expect(screen.getAllByTestId('event-chat-time').map((d) => d.textContent)).toEqual(['9:05', '9:05']);
         expect(screen.getByText('removed by the host')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'Remove message from Goer' }).textContent).toBe('Remove');
         expect(screen.getByPlaceholderText('Message everyone going…')).toBeInTheDocument();

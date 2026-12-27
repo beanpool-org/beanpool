@@ -3,7 +3,7 @@
 // Extracted from apps/server/src/state-engine.ts.
 
 import type Database from 'better-sqlite3';
-import { avatarUrlOf, groupPictureUrlOf } from '@beanpool/core';
+import { avatarUrlOf, DEAL_LINE_FIELDS, DEAL_LINE_TYPES, groupPictureUrlOf } from '@beanpool/core';
 import { authorsOnly, postPhotoUrl, type OffListingPhotoShown } from './photo-url.js';
 import { preparedShape } from './statements.js';
 
@@ -83,6 +83,12 @@ export interface Conversation {
     postPhoto?: string | null;
     lastMsgType?: string;
     lastSysType?: string;
+    /**
+     * A deal's newest line's data, as far as core's dealChatLine reads it (the figure, the two sides' keys, a ruling), so a
+     * list says of it what the chat says: a free deal's line carries amount_c 0. Absent when the newest line is no deal's.
+     * Set by the list (getConversationsByMember) only.
+     */
+    lastSysData?: Record<string, unknown>;
     name?: string | null;
     createdBy: string;
     createdAt: string;
@@ -119,6 +125,16 @@ function selectInChunks<T = any>(db: Db, ids: string[], queryBuilder: (placehold
     return results;
 }
 
+/** The fields of a deal line's data a list's words read (core DEAL_LINE_FIELDS, and who a cancel went back to). */
+function dealLineData(metadata: string): Record<string, unknown> {
+    try {
+        const all = JSON.parse(metadata) as Record<string, unknown>;
+        return Object.fromEntries([...DEAL_LINE_FIELDS, 'buyerPubkey'].filter(key => all?.[key] !== undefined).map(key => [key, all[key]]));
+    } catch {
+        return {};
+    }
+}
+
 export function getConversationsByMember(db: Db, pubkey: string, offPhotoShown: OffListingPhotoShown = authorsOnly(pubkey)): Conversation[] {
     const rows = preparedShape(db, `
         SELECT c.*,
@@ -133,6 +149,7 @@ export function getConversationsByMember(db: Db, pubkey: string, offPhotoShown: 
             CASE WHEN c.post_id IS NOT NULL THEN 'cancelled' ELSE 'active' END
         ) as post_status,
         m.type as last_msg_type, m.system_type as last_sys_type, m.timestamp as last_msg_time,
+        CASE WHEN m.system_type IN (${DEAL_LINE_TYPES.map(type => `'${type}'`).join(', ')}) THEN m.metadata END as last_deal_data,
         g.id as group_row_id, g.avatar_ref as group_avatar_ref, g.category as group_category, g.kind as group_kind
         FROM conversations c
         JOIN conversation_participants cp ON c.id = cp.conversation_id
@@ -228,6 +245,7 @@ export function getConversationsByMember(db: Db, pubkey: string, offPhotoShown: 
             postPhoto,
             lastMsgType: r.last_msg_type,
             lastSysType: r.last_sys_type,
+            ...(r.last_deal_data ? { lastSysData: dealLineData(r.last_deal_data) } : {}),
             name: r.name,
             createdBy: r.created_by,
             createdAt: r.created_at,

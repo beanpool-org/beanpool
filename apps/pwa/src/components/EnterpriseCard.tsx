@@ -31,7 +31,7 @@ export function EnterpriseCard({ treasury, onOpen, sample = false }: { treasury:
     // Avatar URLs that failed to load; the card shows the no-avatar placeholder instead of alt text.
     const [failedAvatars, setFailedAvatars] = useState<ReadonlySet<string>>(() => new Set());
     // What the card says, and in what order, is core's (enterpriseCardView), the same as the phone's card. This draws it.
-    const { badges, lines, progress } = enterpriseCardView(treasury);
+    const { badges, lines, progress, funded } = enterpriseCardView(treasury);
     const resolvedAvatar = resolveAvatarUrl(treasury.avatar || treasury.avatarUrl, treasury.publicKey);
     const fallbackAvatar = resolveAvatarUrl(null, treasury.publicKey);
     const avatarSrc = (resolvedAvatar && !failedAvatars.has(resolvedAvatar))
@@ -116,7 +116,7 @@ export function EnterpriseCard({ treasury, onOpen, sample = false }: { treasury:
                 {lines.filter((l, i) => l.id !== 'meta' && (bar < 0 || i <= bar)).map(line)}
                 {progress !== null && (
                     <div className="w-full bg-nature-200 dark:bg-nature-800 h-2 rounded-full overflow-hidden">
-                        <div className="h-full rounded-full transition-all bg-bp-commit-fill dark:bg-emerald-600" style={{ width: `${progress}%` }} />
+                        <div className={`h-full rounded-full transition-all ${funded ? 'bg-bp-commit-fill dark:bg-emerald-500' : 'bg-bp-commit-fill dark:bg-emerald-600'}`} style={{ width: `${progress}%` }} />
                     </div>
                 )}
                 {bar >= 0 && lines.slice(bar + 1).map(line)}

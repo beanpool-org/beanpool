@@ -49,4 +49,13 @@ describe('The web Commons card draws core\'s lines and no others', () => {
         const words = [treasury.name, ...view.badges.map(b => b.text), meta.text, ...rest.map(l => (l.label ?? '') + l.text)];
         expect(read(card)).toBe(words.join('').replace(/\s+/g, ''));
     });
+
+    // Design §4.3 keeps the colours: in the two dark looks a reached goal's bar is the lighter green.
+    it.each([['funded', 'dark:bg-emerald-500'], ['raising', 'dark:bg-emerald-600']])('%s: the bar is %s in the dark looks', (name, shade) => {
+        const treasury = CASES.find(c => c[0] === name)![1];
+        const { getByRole } = render(<EnterpriseCard treasury={treasury} />);
+        const bar = getByRole('button').querySelector<HTMLElement>('[style*="width"]')!;
+        expect([...bar.classList].filter(c => c.startsWith('dark:bg-'))).toEqual([shade]);
+        expect(bar.classList).toContain('bg-bp-commit-fill');
+    });
 });

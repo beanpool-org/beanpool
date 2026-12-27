@@ -21,7 +21,7 @@ export interface TalkRowTimes {
     /** When the chat was made. */
     createdAt?: string | null;
     unread?: number;
-    postPrice_c?: number | null;
+    /** What its two people hold in trust between them (utils/db.ts getConversations). */
     pendingAmount_c?: number | null;
 }
 
@@ -30,8 +30,8 @@ export function talkRowMovedAt(row: TalkRowTimes): number {
     return chatMovedAt(row.rawTimestamp, row.createdAt);
 }
 
-/** Whole hundredths of a Bean a row is about: its listing's price, else what its deal holds. */
-const beansOf = (row: TalkRowTimes) => row.postPrice_c || row.pendingAmount_c || 0;
+/** Whole hundredths of a Bean a row is about: what its deals hold. */
+const beansOf = (row: TalkRowTimes) => row.pendingAmount_c ?? 0;
 
 /** The rows in the order Talk → Messages draws them under `sortBy` (core sortChatRows). Never sorts `rows` itself. */
 export function orderTalkRows<T extends TalkRowTimes>(rows: readonly T[], sortBy: TalkSort): T[] {

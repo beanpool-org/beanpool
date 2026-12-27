@@ -26,6 +26,7 @@ import { KNOCK_ROW_EVENT } from './lib/yes-bell';
 import { goToNoticeTarget } from './components/NeedsYouIcons';
 import { TELL_ME_WORDS } from './lib/web-push';
 import { setTitleUnread } from './lib/page-words';
+import type { ConversationTab } from './lib/conversation-tabs';
 import { useOwnAvatar } from './lib/useOwnAvatar';
 import { WelcomePage } from './pages/WelcomePage';
 import { GuestLobby } from './pages/GuestLobby';
@@ -330,9 +331,9 @@ export function App() {
     // with the flag, as openForumTopic is (ChatTabPage keeps it only while that Forum stays picked).
     const [forumDoor, setForumDoor] = useState<ForumDoor | null>(null);
     useEffect(() => { if (activeTab !== 'messages') { setOpenChatForum(false); setOpenForumTopic(null); setForumDoor(null); } }, [activeTab]);
-    // The Chat list's pane a way in names (`messages-groups`: the "your groups" rows; `messages`: the unread and requests
-    // rows), taken once by MessagesPage.
-    const [openChatPane, setOpenChatPane] = useState<'messages' | 'groups' | null>(null);
+    // The Chat list's pane a way in names (`messages-groups`: the "your groups" rows; `messages-requests`: a request notice;
+    // `messages`: the unread row), taken once by MessagesPage.
+    const [openChatPane, setOpenChatPane] = useState<ConversationTab | null>(null);
     useEffect(() => { if (activeTab !== 'messages') setOpenChatPane(null); }, [activeTab]);
     // Learn's "🫘 Thank {name}" (K8), and an enterprise's Send Beans (stall slice 3): the Ledger's Send form opens with the
     // recipient and the note filled in, taken once.
@@ -746,11 +747,11 @@ export function App() {
             setOpenChatForum(true);
             return;
         }
-        // The Chat tab on its Groups pane (the "your groups" rows).
-        if (tab === 'messages-groups') {
+        // The Chat tab on its Groups pane (the "your groups" rows), or on its requests (a request notice).
+        if (tab === 'messages-groups' || tab === 'messages-requests') {
             setActiveTab('messages');
             setChatNavNonce(n => n + 1);
-            setOpenChatPane('groups');
+            setOpenChatPane(tab === 'messages-groups' ? 'groups' : 'requests');
             return;
         }
         setActiveTab(tab as Tab);

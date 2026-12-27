@@ -110,6 +110,8 @@ export default function ChatsScreen() {
         if (view !== 'people' && view !== 'groups' && view !== 'messages') return;
         setTalkView(view);
         setPickedSide('chats');
+        // Named Messages (the header's unread icon): its chats, not the requests that may show there. The web's openPane too.
+        if (view === 'messages') setMessagesFilter('all');
         router.setParams({ view: '' });
     }, [talkParams.view]);
 
@@ -566,7 +568,7 @@ export default function ChatsScreen() {
 
         // Search, "Unread only" and "Friends only" (core chat-list-view.ts, the web's rule too).
         const filters = { unreadOnly: readFilter === 'unread', friendsOnly: peopleFilter === 'friends' };
-        list = list.filter(c => chatListMatches(searchQuery, [c.peer, c.postTitle, c.lastMessage])
+        list = list.filter(c => chatListMatches(searchQuery, [c.peer, c.postTitle, c.lastMessage, ...(c.dealTitles ?? [])])
             && chatListKeeps({ unread: c.unread, peerKey: c.peerPubkey }, filters, friendPubkeys));
 
         // Action Required is now per-DEAL (release / answer / review), derived from

@@ -90,7 +90,7 @@ export function goToNoticeTarget(kind: string, data: Record<string, unknown>, on
     if (!onNavigate) return;
     const id = (v: unknown) => (typeof v === 'string' && v.length > 0 && v.length <= 200 ? v : undefined);
     switch (data.screen) {
-        case 'requests': return onNavigate('messages');
+        case 'requests': return onNavigate('messages-requests');
         case 'post': if (id(data.postId)) return onNavigate('marketplace', id(data.postId), id(data.txId)); break;
         case 'chat': if (id(data.conversationId)) return onNavigate('messages', id(data.conversationId)); break;
         case 'enterprise': if (id(data.publicKey)) return onNavigate('enterprise', id(data.publicKey)); break;

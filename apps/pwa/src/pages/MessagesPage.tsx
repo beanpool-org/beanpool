@@ -44,7 +44,7 @@ import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, seal
 import { holdConversation, lockedGroupsOrNull, sendRouteOf, groupIdKey, startedDm, GROUP_HOLD_STARTED_DM_TEXT, GROUP_HOLD_UNREAD_TEXT, GROUP_HOLD_UNREAD_OPEN_TEXT, GROUP_CHAT_IS_DM_TEXT } from '../lib/group-hold';
 import { encodePlaintext } from '../lib/e2e-crypto';
 import { groupKeyring, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_WAITING_TEXT, type GroupKeyring } from '../lib/group-chat-keys';
-import { chatListKeeps, chatListMatches, chatListSortAllowed, NO_CHAT_LIST_FILTERS, rowTime, sortChatRows, type ChatListFilters, type ChatListPane } from '@beanpool/core';
+import { chatListKeeps, chatListMatches, chatListSortAllowed, heldDealsByPeer, NO_CHAT_LIST_FILTERS, rowTime, sortChatRows, type ChatListFilters } from '@beanpool/core';
 import { indexedDbGroupLockStore } from '../lib/group-chat-lock-store';
 import {
     chatIsLocked, groupChatNotice, groupChatSendPlan, heldGroupRefusal, sendSealedGroupLine, editSealedGroupLine, openGroupThread,
@@ -177,12 +177,12 @@ interface Props {
     frame?: ReactNode;
     /**
      * Changes each time the member chooses Chat in the menu while Chat already shows (App's chatHomeNonce): the list again,
-     * whatever was open over it (a chat, an outside chat, the address cards, Message requests, New DM, Contacts), with the
+     * whatever was open over it (a chat, an outside or guest chat, the address cards, Message requests, New DM, Contacts), with the
      * pane the member picked. A chat's unsent words wait in its box for the next time it opens (lib/chat-drafts.ts).
      */
     homeNonce?: number;
-    /** A way in that names a pane ("your groups", unread messages, a request notice): taken once. */
-    openPane?: ChatListPane | null;
+    /** A way in that names a pane ("your groups", unread messages, a request notice): taken once, over whatever is open. */
+    openPane?: ConversationTab | null;
     onPaneOpened?: () => void;
 }
 
@@ -331,18 +331,25 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const guestChats = useGuestChats(identity.publicKey);
     const guestInvites = guestChats.filter((c) => c.state === 'invited');
     const [openGuest, setOpenGuest] = useState<string | null>(null);
-    // A way in that names a conversation (a notice, a profile's Message) is never held behind an outside chat or the cards.
-    useEffect(() => { if (openConversationId) { setOpenOutside(null); setShowCard(false); setOpenGuest(null); } }, [openConversationId]);
+    // The pages drawn before an open chat: an outside or a guest chat, the address cards, New message and Contacts.
+    const closePagesOver = () => { setOpenOutside(null); setOpenGuest(null); setShowCard(false); setShowNewDm(false); setShowContacts(null); };
+    // A way in that names a conversation (a notice, a profile's Message) is never held behind one of them.
+    useEffect(() => { if (openConversationId) closePagesOver(); }, [openConversationId]);
     // Chat chosen in the menu while Chat shows (homeNonce): back to the list. Counted, so a chat a way in was still finding
     // when the member chose Chat (the effect below, after its reads) does not open over the list they asked for.
     const homeSeenRef = useRef(homeNonce);
     const homeCountRef = useRef(0);
-    const [activeTab, setActiveTab] = useState<ConversationTab>(openPane ?? 'messages');
-    // A way in that names a pane, while Chat already shows. Message requests is part of Messages, so it stays for that one.
+    // `requests` (a request notice): Messages, whose top row opens them, or Message requests as it is where that shows.
+    const [activeTab, setActiveTab] = useState<ConversationTab>(openPane === 'groups' ? 'groups' : 'messages');
+    // A way in that names a pane (the bell's rows): while Chat already shows, it closes what is open over the list first.
+    const shownRef = useRef(false);
     useEffect(() => {
-        if (!openPane) return;
-        setActiveTab((tab) => (tab === 'requests' && openPane === 'messages' ? tab : openPane));
-        onPaneOpened?.();
+        if (openPane) {
+            if (shownRef.current) backToList();
+            setActiveTab((tab) => (openPane !== 'requests' ? openPane : tab === 'requests' ? tab : 'messages'));
+            onPaneOpened?.();
+        }
+        shownRef.current = true;
     }, [openPane]);
     // Requests turned off while the member is on them: the row goes, so the list goes back to Messages.
     useEffect(() => { if (!requests && !onGlobal && !outsideRequests.length && !guestInvites.length && activeTab === 'requests') setActiveTab('messages'); }, [requests, onGlobal, outsideRequests.length, guestInvites.length, activeTab]);
@@ -797,6 +804,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         }
         return byPeer;
     }, [userTransactions, identity.publicKey]);
+    // What we hold in trust, by the other person (core, the phone's rule too): the list's Beans sorts and its search by
+    // listing title. Never by the chat's listing: the node lists every chat on none.
+    const heldByPeer = useMemo(() => heldDealsByPeer(userTransactions, identity.publicKey), [userTransactions, identity.publicKey]);
 
     // The composer grows with the draft up to five lines and is one line again after a send; a scrollbar
     // only past five (lib/use-growing-composer.ts). It is fitted the moment a chat opens, too.
@@ -1034,17 +1044,19 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         } catch { /* offline */ }
     }
 
+    /** The list, with nothing open over it nor opening late; words typed in a chat's box are kept, as its Back keeps them. */
+    function backToList() {
+        homeCountRef.current += 1;
+        setActiveConv(null);
+        closePagesOver();
+        void loadConversations();
+    }
+
     useEffect(() => {
         if (homeNonce === homeSeenRef.current) return;
         homeSeenRef.current = homeNonce;
-        homeCountRef.current += 1;
-        setActiveConv(null);
-        setOpenOutside(null);
-        setShowCard(false);
-        setShowNewDm(false);
-        setShowContacts(null);
+        backToList();
         setActiveTab((tab) => (tab === 'requests' ? 'messages' : tab));
-        void loadConversations();
     }, [homeNonce]);
 
     // Auto-open conversation when navigating from Market "Message" button or profile chat
@@ -4144,11 +4156,11 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         ...guestChats.filter(guestChatListed).map(guestChatAsListed),
     ];
     const paneRows = orderChatList(listedConversations, outsideShown, activeTab, chatListSends);
-    // Search, "Filter and sort" (core chat-list-view.ts): Messages only, as the phone's. A sort by Beans reads what a
-    // listing's deal holds; the node's list carries no listing price.
+    // Search, "Filter and sort" (core chat-list-view.ts): Messages only, as the phone's.
+    const heldWith = (conv: Conversation) => heldByPeer.get(conv.participants?.find((p) => p !== identity.publicKey) ?? '');
     const friendsWanted = activeTab === 'messages' && listFilters.friendsOnly;
     const shownRows = activeTab !== 'messages' ? paneRows : sortChatRows(paneRows.filter((row) => {
-        const words = row.kind === 'chat' ? [getConversationTitle(row.conv), row.conv.postTitle] : [row.chat.peerName, row.chat.lastText];
+        const words = row.kind === 'chat' ? [getConversationTitle(row.conv), row.conv.postTitle, ...(heldWith(row.conv)?.titles ?? [])] : [row.chat.peerName, row.chat.lastText];
         const kept = row.kind === 'chat'
             ? { unread: row.conv.unreadCount, peerKey: row.conv.participants?.find((p) => p !== identity.publicKey) }
             : { unread: 0, peerKey: row.chat.peerKey };
@@ -4156,9 +4168,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     }), chatListSortAllowed(listFilters.sort, beansOn), {
         movedAt: (row) => chatListRowMovedAt(row, chatListSends),
         unread: (row) => (row.kind === 'chat' ? row.conv.unreadCount ?? 0 : 0),
-        beans: (row) => (row.kind === 'chat' && row.conv.postId
-            ? userTransactions.find((tx) => tx.postId === row.conv.postId && tx.status === 'pending')?.amount_c ?? 0
-            : 0),
+        beans: (row) => (row.kind === 'chat' ? heldWith(row.conv)?.beans_c ?? 0 : 0),
     });
     // When a person joined, on a request card, where this page holds their card.
     const joinedWordsOf = (pubkey: string): string | null => {

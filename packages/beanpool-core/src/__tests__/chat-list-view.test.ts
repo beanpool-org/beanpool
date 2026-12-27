@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import {
-    CHAT_LIST_PANES, chatListFiltersOn, chatListKeeps, chatListMatches, chatListSortAllowed, NO_CHAT_LIST_FILTERS, rowTime, sortChatRows,
+    CHAT_LIST_PANES, chatListFiltersOn, chatListKeeps, chatListMatches, chatListSortAllowed, heldDealsByPeer, NO_CHAT_LIST_FILTERS, rowTime, sortChatRows,
 } from '../chat-list-view.js';
 
 describe('rowTime', () => {
@@ -59,5 +59,33 @@ describe('Filter and sort', () => {
 
     it('has the two panes in order', () => {
         expect(CHAT_LIST_PANES.map((p) => p.id)).toEqual(['messages', 'groups']);
+    });
+});
+
+describe('heldDealsByPeer: what a chat holds in trust, by the other person (a chat names no listing)', () => {
+    const deal = (peer: string, amount_c: number, extra: Record<string, unknown> = {}) => ({
+        buyerPublicKey: 'me', sellerPublicKey: peer, status: 'pending', amount_c, postTitle: `${peer} ${amount_c}`, ...extra,
+    });
+
+    it('adds up every pending deal of a pair, whichever side I am on, and lists each title', () => {
+        const held = heldDealsByPeer([deal('ana', 300), deal('bo', 500), deal('ana', 250, { buyerPublicKey: 'ana', sellerPublicKey: 'me' })], 'me');
+        expect(held.get('ana')).toEqual({ beans_c: 550, titles: ['ana 300', 'ana 250'] });
+        expect(held.get('bo')).toEqual({ beans_c: 500, titles: ['bo 500'] });
+    });
+
+    it.each([
+        ['asked for, nothing held yet', { status: 'requested' }],
+        ['finished', { status: 'completed' }],
+        ['cancelled', { status: 'cancelled' }],
+        ['a period of a standing deal: paid at its start, never held (deal-step.ts)', { standingId: 'sd-1' }],
+        ["other people's", { buyerPublicKey: 'cy' }],
+        ['with myself', { sellerPublicKey: 'me' }],
+    ])('leaves out a deal that is %s', (_what, extra) => {
+        expect(heldDealsByPeer([deal('ana', 300, extra)], 'me').size).toBe(0);
+    });
+
+    it('a gift holds 0 and is still found by its title; a missing figure or title is none', () => {
+        expect(heldDealsByPeer([deal('ana', 0)], 'me').get('ana')).toEqual({ beans_c: 0, titles: ['ana 0'] });
+        expect(heldDealsByPeer([deal('ana', 0, { amount_c: null, postTitle: null })], 'me').get('ana')).toEqual({ beans_c: 0, titles: [] });
     });
 });

@@ -7,15 +7,17 @@
  *      DM is not, and the top offers Find groups and New group. New group opens the Commons form; the group she makes
  *      there opens straight into its chat, and back on Groups both her groups are listed. Find groups opens Commons.
  *   2. Ben, in no group, sees the empty Groups view: what a group is, New group, and Find a group to join.
- *   3. Both at 320 px with 1.3x text and at 1280 px, light and dark: no sideways scroll, both panes on screen.
- *   4. Messages at 320 x 569 with 1.3x text, a message request waiting (slice CH2): the tool row is one line, the first
- *      chat is above the tab bar, and nothing scrolls sideways.
+ *   3. Both at 320 px with 1.3x text and at 1280 px, in Light, Classic and Dark: no sideways scroll, both panes on screen.
+ *   4. Messages at 320 x 569 with 1.3x text, a message request waiting (slice CH2), in the three looks: the tool row is one
+ *      line, the first chat is above the tab bar, and nothing scrolls sideways. The Beans sorts and the search by listing
+ *      title find the deals with a person, on chats the node lists on no listing.
+ *   5. The bell's unread row, tapped on Message requests and over an open chat, lands on Messages; the chat keeps its draft.
  *
  * Run: node e2e/groups-tab-check.mjs (from apps/pwa). GT_TMP sets where the build and the node's data go (os.tmpdir());
  * GT_SHOTS a folder for screenshots. Needs Chromium for Playwright once:
  * pnpm --filter @beanpool/pwa exec playwright install --only-shell chromium
  */
-/* global URL, console, process, setTimeout, document, localStorage -- Node, and the page's side of evaluate() */
+/* global URL, console, process, setTimeout, document, localStorage, indexedDB -- Node, and the page's side of evaluate() */
 import { build } from 'vite';
 import { chromium } from 'playwright';
 import { spawn } from 'node:child_process';
@@ -35,6 +37,14 @@ const SIZES = [
     { name: '320', viewport: { width: 320, height: 720 }, textScale: 1.3 },
     { name: '1280', viewport: { width: 1280, height: 800 }, textScale: 1 },
 ];
+
+/** The three looks (lib/useTheme.ts): the stored choice, whose 'dark' is Classic, and Dark is 'night'. */
+const LOOKS = [
+    { name: 'Light', stored: 'light', dark: false },
+    { name: 'Classic', stored: 'dark', dark: true },
+    { name: 'Dark', stored: 'night', dark: true },
+];
+const SMALL = { name: '320x569', viewport: { width: 320, height: 569 }, textScale: 1.3 };
 
 const failures = [];
 function check(ok, what) {
@@ -92,15 +102,15 @@ async function startNode(root, members) {
     return { ask, log, stop, origin: `https://localhost:${port}` };
 }
 
-/** A signed-in member's browser at one size and theme: the key put where the app keeps it, then the app reloaded. */
-async function openAs(browser, node, identity, size, theme) {
-    const context = await browser.newContext({ viewport: size.viewport, ignoreHTTPSErrors: true, reducedMotion: 'reduce', colorScheme: theme });
+/** A signed-in member's browser at one size and look: the key put where the app keeps it, then the app reloaded. */
+async function openAs(browser, node, identity, size, look) {
+    const context = await browser.newContext({ viewport: size.viewport, ignoreHTTPSErrors: true, reducedMotion: 'reduce', colorScheme: look.dark ? 'dark' : 'light' });
     await context.addInitScript((mode) => {
         try {
             localStorage.setItem('beanpool-theme-mode', mode);
             localStorage.setItem('beanpool-install-dismissed-forever', '1');
         } catch { /* none */ }
-    }, theme);
+    }, look.stored);
     const otherHosts = new Set();
     await context.route((url) => url.hostname !== 'localhost', (route) => {
         otherHosts.add(new URL(route.request().url()).hostname);
@@ -148,6 +158,12 @@ async function fits(page, where, wide) {
         `${where}: both panes on screen (${JSON.stringify(m.chips)}${m.offScreen.length ? `, off screen ${JSON.stringify(m.offScreen)}` : ''})`);
 }
 
+/** The page is drawn in the look asked for: the .dark class, and Dark's own set beside Classic's. */
+async function inLook(page, look, where) {
+    const drawn = await page.evaluate(() => ({ dark: document.documentElement.classList.contains('dark'), set: document.documentElement.getAttribute('data-bp-theme') }));
+    check(drawn.dark === look.dark && (drawn.set === 'night') === (look.stored === 'night'), `${where}: drawn in ${look.name} (${JSON.stringify(drawn)})`);
+}
+
 async function shot(page, name) {
     if (!SHOTS) return;
     await page.screenshot({ path: path.join(SHOTS, `${name}.png`) }).catch((e) => console.error('shot', name, e?.message));
@@ -170,7 +186,7 @@ async function main() {
 
         console.log('1. Ana: Groups lists her group, New group makes a second, Find groups opens Commons');
         {
-            const { context, page, otherHosts } = await openAs(browser, node, ana, SIZES[0], 'light');
+            const { context, page, otherHosts } = await openAs(browser, node, ana, SIZES[0], LOOKS[0]);
             await page.getByRole('button', { name: /Chat/ }).first().click({ timeout: 30_000 });
             await page.getByText('Kofi').first().waitFor({ timeout: 30_000 });
             check(await page.getByText('Kofi').first().isVisible(), 'Messages lists Kofi\'s DM');
@@ -206,17 +222,18 @@ async function main() {
             await context.close();
         }
 
-        console.log('2 + 3. Ana (2 groups) and Ben (none) at 320 px with 1.3x text and at 1280 px, light and dark');
-        for (const theme of ['light', 'dark']) {
+        console.log('2 + 3. Ana (2 groups) and Ben (none) at 320 px with 1.3x text and at 1280 px, in the three looks');
+        // The looks side by side, each in its own browser context.
+        await Promise.all(LOOKS.map(async (look) => {
             for (const size of SIZES) {
                 for (const [who, identity] of [['ana', ana], ['ben', ben]]) {
-                    const { context, page } = await openAs(browser, node, identity, size, theme);
+                    const { context, page } = await openAs(browser, node, identity, size, look);
                     await openGroups(page);
                     if (who === 'ana') {
                         await page.getByText('Street choir', { exact: true }).first().waitFor({ timeout: 30_000 });
                     } else {
                         await page.getByTestId('groups-empty').waitFor({ timeout: 30_000 });
-                        if (theme === 'light' && size.name === '320') {
+                        if (!look.dark && size.name === '320') {
                             const empty = page.getByTestId('groups-empty');
                             check(await empty.getByText('No groups yet').isVisible(), 'Ben: "No groups yet"');
                             check(await empty.getByText(/A group is a chat for some people/).isVisible(), 'Ben: says what a group is');
@@ -224,14 +241,13 @@ async function main() {
                                 && await empty.getByRole('button', { name: 'Find a group to join →' }).isVisible(), 'Ben: offers New group and Find a group to join');
                         }
                     }
-                    const isDark = await page.evaluate(() => document.documentElement.classList.contains('dark'));
-                    check(isDark === (theme === 'dark'), `${who} ${size.name} ${theme}: the page is in ${theme}`);
-                    await fits(page, `${who} ${size.name} ${theme}`, size.name !== '320');
-                    await shot(page, `${who}-${size.name}-${theme}-groups`);
+                    await inLook(page, look, `${who} ${size.name}`);
+                    await fits(page, `${who} ${size.name} ${look.name}`, size.name !== '320');
+                    await shot(page, `${who}-${size.name}-${look.name}-groups`);
                     await context.close();
                 }
             }
-        }
+        }));
 
         console.log('4. Ana: Messages at 320 x 569 with 1.3x text and a request waiting');
         {
@@ -245,13 +261,29 @@ async function main() {
             for (const who of [stranger, ana.publicKey]) await sql("INSERT INTO conversation_participants (conversation_id, public_key) VALUES ('conv-request', ?)", [who]);
             await sql("INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, timestamp) VALUES ('msg-request', 'conv-request', ?, 'x', 'x', 'text', ?)", [stranger, at]);
             await sql("INSERT INTO dm_requests (conversation_id, from_pubkey, to_pubkey, state, requested_at) VALUES ('conv-request', ?, ?, 'pending', ?)", [stranger, ana.publicKey, at]);
-            for (const theme of ['light', 'dark']) {
-                const size = { name: '320x569', viewport: { width: 320, height: 569 }, textScale: 1.3 };
-                const { context, page } = await openAs(browser, node, ana, size, theme);
+            // Two more chats, older than Kofi's: with Mia one deal of 5.00 held, with Lee two, one each way, 5.50 together.
+            const posts = await node.ask({ op: 'sql', sql: "SELECT id, title FROM posts WHERE type IN ('offer', 'need') ORDER BY id LIMIT 2", all: true });
+            for (const [name, ago, deals] of [['Mia', 5, [[500, 0, true]]], ['Lee', 6, [[300, 0, true], [250, 1, false]]]]) {
+                const key = crypto.randomBytes(32).toString('hex');
+                const then = new Date(Date.now() - ago * 86_400_000).toISOString();
+                await sql("INSERT INTO members (public_key, callsign, status, joined_at, invited_by, invite_code) VALUES (?, ?, 'active', ?, ?, ?)", [key, name, then, ana.publicKey, `INV-${name}`]);
+                await sql("INSERT INTO conversations (id, type, created_by, created_at) VALUES (?, 'dm', ?, ?)", [`conv-${name}`, key, then]);
+                for (const who of [key, ana.publicKey]) await sql('INSERT INTO conversation_participants (conversation_id, public_key) VALUES (?, ?)', [`conv-${name}`, who]);
+                await sql("INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, timestamp) VALUES (?, ?, ?, 'x', 'x', 'text', ?)", [`msg-${name}`, `conv-${name}`, key, then]);
+                for (const [amount, post, anaPays] of deals) {
+                    await sql("INSERT INTO marketplace_transactions (id, post_id, buyer_pubkey, seller_pubkey, amount_c, status, created_at) VALUES (?, ?, ?, ?, ?, 'pending', ?)",
+                        [`deal-${name}-${amount}`, posts[post].id, anaPays ? ana.publicKey : key, anaPays ? key : ana.publicKey, amount, then]);
+                }
+            }
+            const NAMES = ['Kofi', 'Mia', 'Lee'];
+            await Promise.all(LOOKS.map(async (look) => {
+                const theme = look.name;
+                const { context, page } = await openAs(browser, node, ana, SMALL, look);
                 await page.getByRole('button', { name: /Chat/ }).first().click({ timeout: 30_000 });
                 await page.getByTestId('message-requests-row').waitFor({ timeout: 30_000 });
                 await page.getByTestId('chat-list').waitFor({ timeout: 30_000 });
                 await page.evaluate(() => document.fonts?.ready);
+                await inLook(page, look, 'Messages');
                 const m = await page.evaluate(() => {
                     const box = (el) => el.getBoundingClientRect();
                     const tools = document.querySelector('[data-testid="chat-list-tools"]');
@@ -274,8 +306,51 @@ async function main() {
                 await page.getByTestId('chat-filter-sheet').waitFor();
                 check(await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth) <= 1, `${theme}: no sideways scroll with Filter and sort open`);
                 await shot(page, `ana-320x569-${theme}-filter`);
+
+                const order = () => page.evaluate((names) => Array.from(document.querySelector('[data-testid="chat-list"]')?.children ?? [])
+                    .map((row) => names.find((n) => row.textContent.includes(n))).filter(Boolean).join(', '), NAMES);
+                /** The order once it is `want`, or what it stays at: the deals come after the list does. */
+                const settles = async (want) => {
+                    for (let i = 0; i < 40 && await order() !== want; i++) await new Promise((done) => setTimeout(done, 100));
+                    return order();
+                };
+                const sheet = page.getByTestId('chat-filter-sheet');
+                for (const [chip, want] of [['Beans: High', 'Lee, Mia, Kofi'], ['Beans: Low', 'Kofi, Mia, Lee']]) {
+                    await sheet.getByRole('button', { name: chip }).click();
+                    const got = await settles(want);
+                    check(got === want, `${theme}: ${chip} is ${want} (${got})`);
+                }
+                await sheet.getByRole('button', { name: 'Reset Defaults' }).click();
+                await sheet.getByRole('button', { name: '✕ Close' }).click();
+                await page.getByRole('textbox', { name: 'Search chats, posts, partners' }).fill(posts[1].title);
+                const found = await settles('Lee');
+                check(found === 'Lee', `${theme}: a search for the listing "${posts[1].title}" finds Lee (${found})`);
+                await shot(page, `ana-320x569-${theme}-search`);
                 await context.close();
-            }
+            }));
+        }
+
+        console.log("5. Ana: the bell's unread row, on Message requests and over an open chat");
+        {
+            const { context, page } = await openAs(browser, node, ana, SMALL, LOOKS[0]);
+            const unread = async () => {
+                await page.getByTestId('header-bell').click();
+                await page.getByTestId('needs-sheet-needs').getByRole('button', { name: /unread/i }).click();
+                await page.getByTestId('chat-list').waitFor({ timeout: 10_000 });
+            };
+            await page.getByRole('button', { name: /Chat/ }).first().click({ timeout: 30_000 });
+            await page.getByTestId('message-requests-row').click({ timeout: 30_000 });
+            await page.getByTestId('message-requests').waitFor();
+            await unread();
+            check(await page.getByTestId('message-requests').count() === 0, 'from Message requests: Messages');
+            await page.getByTestId('chat-list').getByText('Lee').click();
+            await page.getByPlaceholder('Message...').fill('half a thought');
+            await unread();
+            check(await page.getByTestId('chat-back').count() === 0, 'over an open chat: the list');
+            await shot(page, 'ana-320x569-bell-over-a-chat');
+            await page.getByTestId('chat-list').getByText('Lee').click();
+            check(await page.getByPlaceholder('Message...').inputValue() === 'half a thought', 'the chat opened again has the words typed');
+            await context.close();
         }
     } finally {
         await browser?.close();

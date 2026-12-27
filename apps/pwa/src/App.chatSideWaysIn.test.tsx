@@ -163,6 +163,8 @@ describe('every way into the Chat tab from elsewhere lands on Chats, from the Fo
         fireEvent.click(within(screen.getByTestId('bell-read')).getByTestId('bell-read-open'));
         await settle();
         landedOnChats('request notice');
+        // Its own door: it leaves Message requests as it is, where the unread row leaves it for Messages.
+        expect(screen.getByTestId('messages-page')).toHaveAttribute('data-pane', 'requests');
     });
 
     it('the needs-you rows that name no conversation: unread messages, your groups', async () => {

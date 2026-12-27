@@ -5,6 +5,7 @@
  * Pure: no screen, no storage.
  */
 import { newestChatsFirst } from './chat-list-order.js';
+import type { DealRow } from './deal-step.js';
 import { formatDate, word, type WordKey } from './words.js';
 
 export type ChatListPane = 'messages' | 'groups';
@@ -60,6 +61,34 @@ export function chatListKeeps(
 export function chatListMatches(query: string, words: ReadonlyArray<string | null | undefined>): boolean {
     const q = query.toLowerCase().trim();
     return q === '' || words.some((w) => (w || '').toLowerCase().includes(q));
+}
+
+/** What two people hold in trust between them: whole hundredths of a Bean, and the titles of the listings it is for. */
+export interface HeldDeals {
+    beans_c: number;
+    titles: string[];
+}
+
+/**
+ * What I hold in trust with each other person, by their key: every pending deal of the pair, whichever side I am on, for
+ * the Beans sorts and the search by listing title. By person, never by a chat's listing: a chat is one per pair and the
+ * node names no listing on it. A standing deal's row holds nothing, whatever its status says (deal-step.ts dealMoves).
+ */
+export function heldDealsByPeer(
+    deals: ReadonlyArray<Pick<DealRow, 'buyerPublicKey' | 'sellerPublicKey' | 'status' | 'standingId' | 'amount_c' | 'postTitle'>>,
+    me: string,
+): Map<string, HeldDeals> {
+    const byPeer = new Map<string, HeldDeals>();
+    for (const tx of deals) {
+        if (tx.status !== 'pending' || tx.standingId) continue;
+        const peer = tx.buyerPublicKey === me ? tx.sellerPublicKey : tx.sellerPublicKey === me ? tx.buyerPublicKey : null;
+        if (!peer || peer === me) continue;
+        const held = byPeer.get(peer) ?? { beans_c: 0, titles: [] };
+        held.beans_c += tx.amount_c ?? 0;
+        if (tx.postTitle) held.titles.push(tx.postTitle);
+        byPeer.set(peer, held);
+    }
+    return byPeer;
 }
 
 /** What the order reads of a row. */

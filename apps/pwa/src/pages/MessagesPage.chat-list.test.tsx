@@ -43,7 +43,9 @@ const LINE_AT = new Date(Date.now() - 40 * 86_400_000).toISOString();
 const MADE_AT = '2026-01-02T00:00:00.000Z';
 const dm = (name: string, extra: Partial<Conversation> = {}): Conversation => ({
     id: `conv-${name}`, type: 'dm', name: null, participants: [ME.publicKey, `key-${name}`], createdBy: ME.publicKey,
-    createdAt: MADE_AT, peerCallsign: name, unreadCount: 0, lastMessageAt: LINE_AT, lastMsgType: 'text', ...extra,
+    createdAt: MADE_AT, peerCallsign: name, unreadCount: 0, lastMessageAt: LINE_AT, lastMsgType: 'text',
+    // As the node sends every chat: one per pair, on no listing (engine/messaging.ts createConversation).
+    postId: null as unknown as undefined, ...extra,
 });
 const names = () => Array.from(screen.getByTestId('chat-list').children).map((row) => row.textContent ?? '');
 const row = (name: string) => screen.getByText(name).closest('[data-testid="chat-list"] > *') as HTMLElement;
@@ -135,16 +137,32 @@ describe('search and Filter and sort', () => {
         state.conversations = [
             dm('Bo', { lastMessageAt: '2026-11-03T00:00:00Z' }),
             dm('Cy', { unreadCount: 1, lastMessageAt: '2026-11-02T00:00:00Z' }),
-            dm('Di', { postId: 'post-1', postTitle: 'Lemons', lastMessageAt: '2026-11-01T00:00:00Z' }),
+            dm('Di', { lastMessageAt: '2026-11-01T00:00:00Z' }),
         ];
+        // Di and I hold two deals, one each way (5.50 together); Cy one of 5.00, on the same listing as Di's first; Bo none held.
+        state.txs = [
+            deal('Di', 300, { postId: 'post-1', postTitle: 'Lemons' }),
+            deal('Cy', 500, { postId: 'post-1', postTitle: 'Lemons' }),
+            deal('Di', 250, { postId: 'post-2', postTitle: 'Bike repair', buyerPublicKey: 'key-Di', sellerPublicKey: ME.publicKey }),
+            deal('Bo', 900, { postTitle: 'Old ladder', status: 'completed', completedAt: MADE_AT, ratedByBuyer: true }),
+            deal('Bo', 900, { postTitle: 'Tent', status: 'requested', postAuthorPublicKey: 'key-Bo' }),
+        ];
+    });
+    let dealNo = 0;
+    const deal = (name: string, amount_c: number, extra: Record<string, unknown> = {}) => ({
+        id: `tx-${++dealNo}`, postId: 'post-9', postTitle: 'Something', status: 'pending', amount_c, createdAt: MADE_AT,
+        buyerPublicKey: ME.publicKey, sellerPublicKey: `key-${name}`, ratedByBuyer: false, ratedBySeller: false, ...extra,
     });
     const order = () => names().map((text) => ['Bo', 'Cy', 'Di'].find((n) => text.includes(n)));
 
     it('search narrows by name and by listing title, and Clear shows all again', async () => {
         await open();
         const box = screen.getByRole('textbox', { name: 'Search chats, posts, partners' });
-        fireEvent.change(box, { target: { value: 'lemo' } });
-        expect(order()).toEqual(['Di']);
+        // The deals come after the list does.
+        for (const [typed, found] of [['lemo', ['Cy', 'Di']], ['BIKE', ['Di']]] as const) {
+            fireEvent.change(box, { target: { value: typed } });
+            await waitFor(() => expect(order(), typed).toEqual(found));
+        }
         fireEvent.change(box, { target: { value: 'cy' } });
         expect(order()).toEqual(['Cy']);
         fireEvent.change(box, { target: { value: 'zzz' } });
@@ -177,14 +195,16 @@ describe('search and Filter and sort', () => {
         await waitFor(() => expect(order()).toEqual(['Di']));
     });
 
-    it("Beans: High puts the chat whose listing's deal holds Beans first", async () => {
-        state.txs = [{ id: 'tx-1', postId: 'post-1', status: 'pending', amount_c: 500, buyerPublicKey: 'x', sellerPublicKey: 'y' }];
+    it.each([
+        ['Beans: High', ['Di', 'Cy', 'Bo']],
+        ['Beans: Low', ['Bo', 'Cy', 'Di']],
+    ])('%s orders by all the Beans held between the two of us, on chats that name no listing', async (sort, expected) => {
         await open();
+        // Di's two deals are read: the one I pay asks me to release it.
+        await within(row('Di')).findByTestId('deal-action-chip');
         openSheet();
-        await waitFor(() => {
-            fireEvent.click(within(sheet()).getByRole('button', { name: 'Beans: High' }));
-            expect(order()).toEqual(['Di', 'Bo', 'Cy']);
-        });
+        fireEvent.click(within(sheet()).getByRole('button', { name: sort }));
+        expect(order()).toEqual(expected);
     });
 });
 

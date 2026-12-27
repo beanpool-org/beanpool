@@ -347,7 +347,7 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
                 {/* Step labels */}
                 <div style={{
                     display: 'flex', justifyContent: 'space-between',
-                    fontSize: '0.65rem', color: 'var(--text-faint)',
+                    fontSize: '0.65rem', color: 'var(--text-muted)',
                     marginBottom: '1rem',
                     paddingLeft: '0.2rem', paddingRight: '0.2rem',
                 }}>
@@ -359,7 +359,7 @@ export function RadiusPickerPage({ initial, defaultRadius = 20, nodeCenter, onAp
 
                 {/* Tap hint */}
                 <p style={{
-                    textAlign: 'center', fontSize: '0.75rem', color: picked ? 'var(--text-faint)' : 'var(--text-muted)',
+                    textAlign: 'center', fontSize: '0.75rem', color: 'var(--text-muted)',
                     marginBottom: '0.75rem',
                 }}>
                     {picked

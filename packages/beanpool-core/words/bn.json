@@ -3925,6 +3925,12 @@
     "one": "{n} দিন বাকি",
     "other": "{n} দিন বাকি"
   },
+  "Show my 12 words": "আমার 12টি শব্দ দেখান",
+  "I still have my 12 words": "আমার 12টি শব্দ এখনও আছে",
+  "Add a sign-in": "একটি সাইন-ইন যোগ করুন",
+  "Connect a sign-in": "একটি সাইন-ইন সংযুক্ত করুন",
+  "Sign out anyway": "যেকোনোভাবেই সাইন আউট করুন",
+  "Go back": "ফিরে যান",
   "Block {name}": "{name}-কে ব্লক করুন",
   "Unblock {name}": "{name}-কে আনব্লক করুন",
   "Approve and hold in trust": "অনুমোদন করুন এবং আমানতে রাখুন",

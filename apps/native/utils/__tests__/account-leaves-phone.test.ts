@@ -192,7 +192,7 @@ function identityRemovedAt(): number {
     return vi.mocked(SecureStore.deleteItemAsync).mock.invocationCallOrder[i];
 }
 
-describe('Sign Out (Device Only)', () => {
+describe('Sign out of this phone', () => {
     it('unregisters the phone\'s push token where the phone registered it, signed by Kim\'s key while the phone still holds it; a community that never had the token is never sent it', async () => {
         await kimsPhone();
         const sent = nodes();

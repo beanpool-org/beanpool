@@ -299,3 +299,5 @@ export * from './contacts-former-words.js';
 export * from './pulse-knowledge-card.js';
 // Several photos picked in one go: the first that fit the room left, in the order picked, and how many were left out (both apps).
 export * from './photos-that-fit.js';
+// Signing out: one question (is a way back kept?), the three sheets and their words, both apps (account safety slice AS2).
+export * from './sign-out-sheet.js';

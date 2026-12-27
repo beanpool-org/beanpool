@@ -3925,6 +3925,12 @@
     "one": "{n} gün kaldı",
     "other": "{n} gün kaldı"
   },
+  "Show my 12 words": "12 kelimemi göster",
+  "I still have my 12 words": "12 kelimem hâlâ duruyor",
+  "Add a sign-in": "Oturum açma yöntemi ekle",
+  "Connect a sign-in": "Bir giriş bağlayın",
+  "Sign out anyway": "Yine de çıkış yap",
+  "Go back": "Geri dön",
   "Block {name}": "{name} adlı kişiyi engelle",
   "Unblock {name}": "{name} engelini kaldır",
   "Approve and hold in trust": "Onayla ve güvencede tut",

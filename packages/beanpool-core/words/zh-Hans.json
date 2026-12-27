@@ -3752,6 +3752,12 @@
   "{n} day left|{n} days left": {
     "other": "剩余 {n} 天"
   },
+  "Show my 12 words": "显示我的 12 个助记词",
+  "I still have my 12 words": "我仍保留着我的 12 个助记词",
+  "Add a sign-in": "添加登录方式",
+  "Connect a sign-in": "连接登录方式",
+  "Sign out anyway": "仍要退出登录",
+  "Go back": "返回",
   "Block {name}": "屏蔽 {name}",
   "Unblock {name}": "取消屏蔽 {name}",
   "Approve and hold in trust": "批准并暂管",

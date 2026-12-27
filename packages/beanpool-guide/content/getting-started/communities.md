@@ -102,7 +102,7 @@ A community can answer at more than one address, and its owners choose which one
 
 Neither deletes your account there, and your other communities are not affected.
 
-To delete your account in one community, open it and use **Permanently Delete Account** in Settings. The phone keeps your key for your other communities. See "Leaving or deleting your account".
+To delete your account in one community, open it and use **Delete my account** in Settings. The phone keeps your key for your other communities. See "Leaving or deleting your account".
 
 ## Visiting as a guest
 

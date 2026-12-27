@@ -10,7 +10,7 @@ related: the-bean, reporting, faq, blocking, the-top-bar
 - **The ? at the top:** on every tab, tap **?** for a short note on the screen you are on. From there, **Read the guide page** opens the page about it, **Search the guide** opens this guide's search, and **Take the tour again** shows you round the tabs once more.
 - **This guide:** search it for a word, like "gift" or "photo".
 - **The ⓘ buttons:** many screens have a small ⓘ. Tap it for a short explanation of that screen. The Ledger has several.
-- **The pricing guide:** on the phone, in **Settings**, under **Community Pricing Guide**, tap **Browse 500+ Item Estimates** to see what things usually cost in Beans. In the web app, tap **💡 Pricing Guide** in the Market. On the phone it is there only where your community uses Beans; the web app hides it on the global community.
+- **The pricing guide:** on the phone, in **Settings**, under **Community Pricing Guide**, tap **Browse 500+ Item Estimates** to see what things usually cost in Beans. In the web app, tap **More** in the Market, then **Pricing Guide**. On the phone it is there only where your community uses Beans; the web app hides it on the global community.
 
 ## Ask a person
 

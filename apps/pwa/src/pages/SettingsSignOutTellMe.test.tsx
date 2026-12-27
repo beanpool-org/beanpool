@@ -83,8 +83,7 @@ function openSettings() {
 
 async function openDelete() {
     openSettings();
-    fireEvent.click(await screen.findByText('⚠️ Account Deletion & Sign Out'));
-    fireEvent.click(screen.getByRole('button', { name: 'Permanently Delete Account' }));
+    fireEvent.click(await screen.findByRole('button', { name: /Delete my account/ }));
     fireEvent.change(screen.getByLabelText(/Type callsign Kim or DELETE/), { target: { value: 'DELETE' } });
 }
 
@@ -124,11 +123,12 @@ afterEach(() => {
 });
 
 describe("every path that takes the key from this browser lets go of Home's Tell me first", () => {
-    it('Sign Out (Device Only)', async () => {
+    it('Sign out of this browser', async () => {
         openSettings();
-        fireEvent.click(await screen.findByText('⚠️ Account Deletion & Sign Out'));
-        fireEvent.click(screen.getByRole('button', { name: 'Sign Out (Device Only)' }));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Sign Out' })); });
+        // Nothing kept that this test's community says: the sheet warns, and the quiet link still lets go.
+        fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });
         await waitFor(() => expect(wipeIdentity).toHaveBeenCalledTimes(1));
         expectRiversideLetGo();
         expect(localStorage.getItem('beanpool_web_push')).toBeNull();
@@ -164,9 +164,10 @@ describe('Sign Out: the community forgets this browser for mail from other commu
 
     async function signOut() {
         openSettings();
-        fireEvent.click(await screen.findByText('⚠️ Account Deletion & Sign Out'));
-        fireEvent.click(screen.getByRole('button', { name: 'Sign Out (Device Only)' }));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Confirm Sign Out' })); });
+        // Nothing kept that this test's community says: the sheet warns, and the quiet link still lets go.
+        fireEvent.click(await screen.findByRole('button', { name: /Sign out of this browser/ }));
+        fireEvent.click(await screen.findByRole('button', { name: 'Sign out without them' }));
+        await act(async () => { fireEvent.click(screen.getByRole('button', { name: 'Sign out anyway' })); });
     }
 
     beforeEach(async () => {

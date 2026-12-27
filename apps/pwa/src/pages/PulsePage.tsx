@@ -35,6 +35,7 @@ import { isOfficialSource } from '../lib/pulse';
 import { PulseFeedCard } from '../components/PulseFeedCard';
 import { PulseKnowledgeCard } from '../components/PulseKnowledgeCard';
 import { PulseNudges } from '../components/PulseNudges';
+import { AddButton } from '../components/AddButton';
 import { ChannelsPage } from './ChannelsPage';
 import { PulseIntakePage } from './PulseIntakePage';
 import { useOpensAtTop } from '../lib/opens-at-top';
@@ -550,20 +551,11 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                 </div>
             )}
 
-            {/* The one add button, the Market's ADD POST in shape and place (§3.2). On a quiet week it is in the middle of the
-                page instead, so there is still one. z-40, under the cards' own Hide, Delete and reflection dialogs (fixed
-                z-50 in PulseFeedCard, earlier in the page): an open dialog dims it and its backdrop takes the tap. At z-50 it
-                came later in the page, so it drew bright over the backdrop and could take a tap meant for the dialog. */}
+            {/* The one add button, the Market's (components/AddButton.tsx: round on a small screen, under the cards' own dialogs, and
+                never over a card's button or its video). On a quiet week it is in the middle of the page instead, so there is
+                still one. */}
             {addsHere && !quiet && (
-                <button
-                    type="button"
-                    data-testid="pulse-add"
-                    onClick={() => openIntakeWithParam()}
-                    className="fixed md:bottom-6 right-4 z-40 min-h-[44px] max-w-[calc(100%-2rem)] flex items-center justify-center gap-1.5 px-4 py-3 bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on font-bold rounded-full shadow-lg transition-all hover:-translate-y-1 text-sm cursor-pointer"
-                    style={{ bottom: 'calc(var(--bottom-nav-offset) + 1.25rem)' }}
-                >
-                    {t(PULSE_PAGE_WORDS.add)}
-                </button>
+                <AddButton testId="pulse-add" words={t(PULSE_PAGE_WORDS.add)} name={t(PULSE_PAGE_WORDS.add)} onAdd={() => openIntakeWithParam()} />
             )}
         </div>
     );

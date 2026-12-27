@@ -70,10 +70,14 @@ describe('Settings: Permanently Delete Account follows the plan', () => {
         expect(purge()).toContain('lastCommunityWords(plan, words, hasVault())');
         expect(s).toContain('const purgeBlocked = advancedLoading || !isPurgeInputValid || !deletePlan;');
         expect(s).toContain('disabled={purgeBlocked}');
-        // The plan is asked as the member opens the delete (its button; the closed page's way in opens it the same way,
-        // closed-account-reaches-delete.test.ts).
-        const open = slice(s, "setPurgeConfirm('');\n                                        setWipeType('purge');", '}}');
+        // The plan is asked as the member opens the delete (the Delete my account row; the closed page's way in opens it the
+        // same way, closed-account-reaches-delete.test.ts). Nothing else opens the page.
+        const open = slice(s, 'const openDelete = () => {', '\n    };');
+        expect(open).toContain("setPurgeConfirm('');");
+        expect(open).toContain("setMode('delete');");
         expect(open).toContain('askDeletePlan();');
+        expect(s.split("setMode('delete')").length - 1).toBe(1);
+        expect(s).toMatch(/<Pressable [^>]*onPress=\{openDelete\}[^>]*>[\s\S]{0,400}?SIGN_OUT_WORDS\.deleteRow\)/);
     });
 });
 

@@ -236,5 +236,5 @@ export function webDeleteFailedLine(reason: string): string {
 
 /** The node deleted the account, but this browser could not be cleared. */
 export function webDeletedButLine(reason: string): string {
-    return `Your account was deleted, but this browser couldn't be cleared (${reason}). Use Sign Out (Device Only) to finish.`;
+    return `Your account was deleted, but this browser couldn't be cleared (${reason}). Use Sign out of this browser to finish.`;
 }

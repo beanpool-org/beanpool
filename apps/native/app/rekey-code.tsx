@@ -46,6 +46,7 @@ import {
     type PendingCommunityRestore,
 } from '../utils/community-recovery';
 import { attestJustCompletedRekey } from '../utils/key-succession';
+import { keepWords } from '../utils/words-kept';
 import {
     abandonRekey, askRekey, beginRekey, cleanRekeyCode, endsRekey, finishRekey, isBringBackCode, openBringBack, parseRekeyLink, pollRekey,
     rekeyCommunityUrl, resumeRekey, REKEY_POLL_MS, REKEY_TEXT, RekeyHeldError, type RekeyAnswer, type RekeyDeps, type RekeySlot,
@@ -152,6 +153,8 @@ export default function RekeyCodeScreen() {
     // The node removed sign-in copies of the old key in the move: only then is the member asked to link one again.
     const [linkSignInAgain, setLinkSignInAgain] = useState(false);
     const [wroteThemDown, setWroteThemDown] = useState(false);
+    /** The key `newWords` are of, and its community: whom the tick speaks for. */
+    const newKey = useRef<{ community: string; identity: BeanPoolIdentity } | null>(null);
     /** A bring-back (vault rethink VR3) gave the 12 words back with the account. */
     const [wordsCameBack, setWordsCameBack] = useState(false);
     /** A shared bring-back waiting at the key vault (vault rethink VR4), when it goes through, and what the vault last said. */
@@ -184,6 +187,7 @@ export default function RekeyCodeScreen() {
             // sign-in instead (app/_layout.tsx).
             attestJustCompletedRekey(s.community, done.identity as BeanPoolIdentity).catch(() => {});
             if (done.newWords) {
+                newKey.current = { community: s.community, identity: done.identity as BeanPoolIdentity };
                 setNewWords(await getMnemonic(done.identity));
                 setPhase('words');
             } else {
@@ -198,6 +202,17 @@ export default function RekeyCodeScreen() {
             setPhase('ended');
         }
     }, [setIdentity, t]);
+
+    /**
+     * On from the new words. Ticked: the member has them, kept on the account as "I still have my 12 words" is
+     * (utils/words-kept.ts; it never throws, and one that doesn't land is sent again from Home). Not ticked: nothing is
+     * said, and Home and signing out ask, since the node keeps nothing said of the old key's words
+     * (engine/rekey-preferences.ts).
+     */
+    const onFromNewWords = () => {
+        if (wroteThemDown && newKey.current) void keepWords(newKey.current.community, newKey.current.identity);
+        setPhase('linkAgain');
+    };
 
     /**
      * "Replace this phone's account?" (restore-account.ts clearToRestore): only when this phone holds another account,
@@ -514,7 +529,7 @@ export default function RekeyCodeScreen() {
                     <MaterialCommunityIcons name={wroteThemDown ? 'checkbox-marked' : 'checkbox-blank-outline'} size={28} color={colors.brand.primary} />
                     <Text style={styles.tickText}>{t('I’ve written my 12 words down')}</Text>
                 </Pressable>
-                <Pressable style={styles.primary} onPress={() => setPhase('linkAgain')} accessibilityRole="button">
+                <Pressable style={styles.primary} onPress={onFromNewWords} accessibilityRole="button">
                     <Text style={styles.primaryText}>{t('Continue')}</Text>
                 </Pressable>
             </View>

@@ -14,7 +14,7 @@ import { updateCallsign, hasMnemonic } from '../../utils/identity';
 import { useNameAvailability } from '../../utils/use-name-availability';
 import { forgetCommunityPush, namesCopiesBeforeSignOut, signOutOfThisPhone } from '../../utils/account-leaves-phone';
 import { sameCommunity } from '../../utils/push-pins';
-import { NAMES_COPY, namesSignOutWords } from '../../utils/names-list';
+import { namesSignOutWords } from '../../utils/names-list';
 import {
     DELETE_CARD_LINE, DELETE_CHECKING_LINE, SIGN_OUT_INSTEAD_LINE, deleteAccountHere, finishLastDelete, planDelete,
     type DeleteOutcome, type DeletePlan, type VaultCopyChoice,
@@ -46,7 +46,7 @@ import * as FileSystem from 'expo-file-system/legacy';
 import { databaseFileUris, storageSizeWords } from '../../utils/database-file-size';
 import * as Location from 'expo-location';
 import { router, useLocalSearchParams, useFocusEffect } from 'expo-router';
-import { settingsBack, type SettingsMode, type WipeStep } from '../../utils/in-screen-back';
+import { settingsBack, signOutStepOn, type SettingsMode, type SignOutStep } from '../../utils/in-screen-back';
 import { useInScreenBack } from '../../utils/use-in-screen-back';
 import { useSubpageAtTop } from '../../utils/subpage-at-top';
 import { communitySwitched } from '../../utils/community-switch';
@@ -71,8 +71,7 @@ import { RecoveryKitButtons } from '../../components/RecoveryKitButtons';
 import { copyWordsForAMinute } from '../../utils/words-clipboard';
 import { ADD_WORDS_COPY, viewWordsOpens } from '../../utils/add-words';
 import {
-    NO_WORDS_CHECK_FIRST, NO_WORDS_CONNECT, NO_WORDS_MENU, NO_WORDS_SIGN_OUT_ALERT, NO_WORDS_VIEW_LINE, VIEW_WORDS_MENU,
-    noWordsBeforeWipe,
+    NO_WORDS_CHECK_FIRST, NO_WORDS_CONNECT, NO_WORDS_MENU, NO_WORDS_VIEW_LINE, VIEW_WORDS_MENU,
 } from '../../utils/no-words-copy';
 import { RecoveryAlertBanner } from '../../components/RecoveryAlertBanner';
 import { SsoEnrolSheet } from '../../components/SsoEnrolSheet';
@@ -83,7 +82,7 @@ import { copiesRuleForScreen } from '../../utils/copies-rule';
 import { VaultMoveCard } from '../../components/VaultMoveCard';
 import { SSO_PROVIDER_NAMES, type SsoProvider } from '../../utils/sso-providers';
 import { signedPost, anchorUrl as getAnchorUrl } from '../../utils/node-post';
-import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords } from '@beanpool/core';
+import { DEAL_WORDS, ASKED_PUSH_WORDS, FEEDBACK_LIVE, FORUM_PUSH_WORDS, NEW_EVENT_PUSH_WORDS, askedPushOn, forumNoticesOn, forumPublicOn, newEventPushOn, beanPoolSettingsEntries, CONTACT_VALUE_LIMIT, knockSwitchShown, MEMBER_NAME_MAX, memberNameLine, NAME_BOX_WORDS, notANameIn, PEEK_WORDS, signInsToRefresh, settingSaver, t, word, formatNumber, type QuizResult, type ReadState, showInviterSwitchWords, SIGN_OUT_WORDS, deleteRowLine } from '@beanpool/core';
 import { openBeanPoolWebsite } from '../../utils/beanpool-links';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
 import { useNodeProfile } from '../../utils/use-node-profile';
@@ -94,6 +93,7 @@ import { useReaderFeatures } from '../../utils/use-reader-features';
 import { NodeAdminEntry } from '../../components/NodeAdminEntry';
 import { UseOnComputerRow } from '../../components/UseOnComputerRow';
 import { CommunityShapeSheet } from '../../components/CommunityShapeSheet';
+import { SignOutSheet, type NamesNote } from '../../components/settings/SignOutSheet';
 import { howThisCommunityWorksLabelWords, howThisCommunityWorksSubtitleWords } from '../../components/settings/settings-lines';
 import { askNodeRole, canManageNode } from '../../utils/node-admin';
 import { MyKeyCodeCard } from '../../components/MyKeyCodeCard';
@@ -248,12 +248,6 @@ export default function SettingsScreen() {
             borderBottomWidth: 1, borderBottomColor: colors.surface.subtle,
         },
         appearanceHeader: { flexDirection: 'row', alignItems: 'center' },
-
-        // ─── Danger Zone ───
-        dangerGroup: {
-            backgroundColor: colors.surface.card, borderRadius: 16, overflow: 'hidden',
-            borderWidth: 1, borderColor: colors.feedback.danger.border,
-        },
 
         // ─── Version ───
         versionText: {
@@ -628,6 +622,9 @@ export default function SettingsScreen() {
                 skipNextFocusResetRef.current = false;
                 return;
             }
+            setSignOutStep('closed');
+            // The name under Delete my account.
+            void resolveCommunityLabel().then(setProtectionNodeLabel);
             if (params.section === 'advanced') {
                 setMode('advanced');
             } else if (params.section === 'profile') {
@@ -640,11 +637,8 @@ export default function SettingsScreen() {
             } else if (params.section === 'delete') {
                 // The not-recognised screen's closed page sends a member here whose account the community closed: Delete
                 // account is the one request it still takes from their key (utils/mismatch-plan.ts CLOSED_ACCOUNT_DELETE).
-                // Opened as its Permanently Delete Account button opens it.
-                setMode('wipe');
-                setPurgeConfirm('');
-                setWipeType('purge');
-                askDeletePlan();
+                // Opened as the Delete my account row opens it.
+                openDelete();
             } else {
                 setMode('menu');
             }
@@ -1039,12 +1033,15 @@ export default function SettingsScreen() {
     // "Add a community by address" on a server with no owner yet: its card, instead of the server saved as a community.
     const [ownerless, setOwnerless] = useState<OwnerlessServer | null>(null);
     const [changeConfirm, setChangeConfirm] = useState('');
-    const [wipeConfirm, setWipeConfirm] = useState('');
-    const [wipeType, setWipeType] = useState<WipeStep>('options');
-    // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or from
-    // a delete or sign-out confirmation its two choices (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
-    const backStep = settingsBack({ mode, wipeType });
-    useInScreenBack(backStep ? () => { setMode(backStep.mode); setWipeType(backStep.wipeType); } : null);
+    // The sign-out sheet (utils/in-screen-back.ts SignOutStep). It stays open under the 12 words or a sign-in opened from it.
+    const [signOutStep, setSignOutStep] = useState<SignOutStep>('closed');
+    // Android's Back on a page opened from the list goes where that page's own Back or Cancel button goes: the list, or the
+    // sign-out sheet it was opened from (utils/in-screen-back.ts). It used to leave the app (sweep 23 Dec, A2).
+    const backStep = settingsBack({ mode, signOutStep });
+    const signOutAskedRef = React.useRef(false);
+    const signOutTurnRef = React.useRef(0);
+    const goBack = () => { if (backStep) { setMode(backStep.mode); setSignOutStep(backStep.signOutStep); } };
+    useInScreenBack(backStep ? goBack : null);
     const [purgeConfirm, setPurgeConfirm] = useState('');
     // What Permanently Delete Account does on this phone (delete-here.ts): the other saved communities are asked as the
     // member opens it, so the screen and its confirmation say whether the key stays. Null while they are asked.
@@ -1061,6 +1058,11 @@ export default function SettingsScreen() {
             .catch((e: unknown) => {
                 if (turn === deletePlanTurnRef.current) setDeletePlanError(e instanceof Error ? e.message : String(e));
             });
+    };
+    const openDelete = () => {
+        setPurgeConfirm('');
+        setMode('delete');
+        askDeletePlan();
     };
     const [seedConfirm, setSeedConfirm] = useState('');
     const [seedVisible, setSeedVisible] = useState(false);
@@ -1085,19 +1087,24 @@ export default function SettingsScreen() {
     useEffect(() => {
         if (mode !== 'protection') putProtectionWordsAway();
         if (mode !== 'seed') putSeedWordsAway();
+        // And the sign-out sheet closes on any page it doesn't open: the card's Edit, tapped while it shows.
+        setSignOutStep((step) => signOutStepOn(mode, step));
     }, [mode, putProtectionWordsAway, putSeedWordsAway]);
+    // A Sign out counts only on the step it was tapped on: Go back, Cancel, Back or another page takes it back.
+    useEffect(() => { signOutTurnRef.current += 1; }, [mode, signOutStep]);
     useFocusEffect(
         React.useCallback(() => () => {
             putProtectionWordsAway();
             putSeedWordsAway();
         }, [putProtectionWordsAway, putSeedWordsAway])
     );
+    useFocusEffect(React.useCallback(() => () => { signOutTurnRef.current += 1; }, []));
     // And when the member comes back to the app after 15 seconds or more away, App Lock on or off.
     usePutAwayAfterLeave(revealWords, putProtectionWordsAway);
     usePutAwayAfterLeave(seedWords !== null, putSeedWordsAway);
 
-    // The member's Yes after the recovery kit (RecoveryKitButtons asks it; the kit alone never counts) is "I still have my 12
-    // words", kept on the account (DESIGN-home-default-fable.md §2.5).
+    // "I still have my 12 words", kept on the account (DESIGN-home-default-fable.md §2.5): said on the sign-out sheet, or by the
+    // member's Yes after the recovery kit (RecoveryKitButtons asks it; the kit alone never counts).
     const keptFromKit = () => {
         const who = identity;
         if (who) void getAnchorUrl().catch(() => null).then(u => keepWords(u, who));
@@ -1110,6 +1117,8 @@ export default function SettingsScreen() {
         if (!words || turn !== seedWordsTurnRef.current) return;
         setSeedWords(words);
         setSeedVisible(true);
+        // From the sign-out sheet's Show my 12 words: the page they are drawn on, once the lock has passed.
+        setMode('seed');
         await AsyncStorage.setItem('beanpool_identity_backed_up', 'true');
     };
 
@@ -1820,63 +1829,36 @@ export default function SettingsScreen() {
         }
     }
 
-    async function handleLocalWipe() {
-        if (wipeConfirm !== 'WIPE') {
-            Alert.alert(t("Warning"), t("You must type exactly '{word}' to remove your account from this device.", { word: 'WIPE' }));
-            return;
-        }
-        const success = await authenticateUser(t('Confirm authentication to sign out of this device.'));
-        if (!success) return;
-
-        async function signOutNow() {
+    /**
+     * Sign out of this phone (components/settings/SignOutSheet.tsx), on every path and every try: the phone's lock first. Then
+     * the names list's locked copies are saved and confirmed (design §5); one the server didn't confirm answers with its
+     * words, which the sheet shows, and `anyway` goes on without it. Then the account leaves the phone.
+     */
+    async function handleSignOut(anyway: boolean): Promise<NamesNote | null> {
+        // One at a time, and only for the step it was asked on: a second tap, or a pass that lands after the member went back
+        // to the sheet, closed it or left the tab, signs nobody out.
+        if (signOutAskedRef.current) return null;
+        signOutAskedRef.current = true;
+        const turn = signOutTurnRef.current;
+        try {
+            const success = await authenticateUser(t("Confirm it's you to sign out of this phone."));
+            if (!success || turn !== signOutTurnRef.current) return null;
             setAdvancedLoading(true);
-            try {
-                // Its push alerts stop (signed by its key, so before the wipe), its saved communities and
-                // their cached copies go, then the key and the rest of its app storage.
-                await signOutOfThisPhone(identity, { namesCopiesSaved: true });
-                setIdentity(null);
-            } catch (e: any) {
-                Alert.alert(t("Sign Out Failed"), e.message || t("Failed to sign out."));
-            } finally {
-                setAdvancedLoading(false);
-            }
+            const unconfirmed = anyway ? null : namesSignOutWords(await namesCopiesBeforeSignOut(identity));
+            if (turn !== signOutTurnRef.current) return null;
+            if (unconfirmed) return unconfirmed;
+            // Its push alerts stop (signed by its key, so before the wipe), its saved communities and
+            // their cached copies go, then the key and the rest of its app storage.
+            await signOutOfThisPhone(identity, { namesCopiesSaved: true });
+            setIdentity(null);
+            Alert.alert(t(SIGN_OUT_WORDS.doneTitle), t(SIGN_OUT_WORDS.done));
+        } catch (e: any) {
+            Alert.alert(t("Sign Out Failed"), e.message || t("Failed to sign out."));
+        } finally {
+            signOutAskedRef.current = false;
+            setAdvancedLoading(false);
         }
-
-        /**
-         * The names list's locked copies are saved and confirmed before the wipe (design §5). One the server didn't confirm
-         * gets the words first, and nothing is blocked: "Sign out anyway" always signs out.
-         */
-        async function signOutAfterNamesCopies() {
-            setAdvancedLoading(true);
-            let words: ReturnType<typeof namesSignOutWords> = null;
-            try {
-                words = namesSignOutWords(await namesCopiesBeforeSignOut(identity));
-            } finally {
-                setAdvancedLoading(false);
-            }
-            if (!words) return signOutNow();
-            Alert.alert(settingsLineWords(NAMES_COPY.title), settingsLineWords(words.text), [
-                { text: settingsLineWords(NAMES_COPY.tryAgain), onPress: () => void signOutAfterNamesCopies() },
-                // The names list's own "Export as PDF" (names-list.tsx).
-                ...(words.pdf ? [{ text: settingsLineWords(NAMES_COPY.savePdf), onPress: () => router.push('/names-list') }] : []),
-                { text: settingsLineWords(NAMES_COPY.signOutAnyway), style: 'destructive' as const, onPress: () => void signOutNow() },
-            ]);
-        }
-
-        Alert.alert(
-            t("Sign Out (Device Only)"),
-            hasMnemonic(identity)
-                ? t("This removes your private key and local database from this phone. Your account remains safely stored on the community node and can be restored anytime with your 12-word recovery phrase.")
-                : settingsLineWords(NO_WORDS_SIGN_OUT_ALERT),
-            [
-                { text: t("Cancel"), style: "cancel" },
-                {
-                    text: t("Sign Out"),
-                    style: "destructive",
-                    onPress: () => void signOutAfterNamesCopies()
-                }
-            ]
-        );
+        return null;
     }
 
     async function handleNodePurge() {
@@ -2503,25 +2485,25 @@ export default function SettingsScreen() {
                     </Pressable>
                 </View>
 
-                {/* ─── Danger Zone ─── */}
-                <View style={{ marginTop: 24 }}>
-                    <View style={styles.dangerGroup}>
-                        <Pressable 
-                            style={[styles.menuBtn, styles.menuBtnLast]} 
-                            onPress={() => { 
-                                setMode('wipe'); 
-                                setWipeType('options'); 
-                                setWipeConfirm(''); 
-                                setPurgeConfirm(''); 
-                            }} 
-                            accessibilityRole="button" 
-                            accessibilityHint={t("Choose to remove account from device or permanently delete from node")}
-                        >
-                            <View style={[styles.menuIconWrap, { backgroundColor: theme === 'dark' ? colors.feedback.danger.bg : palette.red50 }]}><Text style={styles.menuIcon}>⚠️</Text></View>
-                            <Text style={[styles.menuText, { flex: 1, color: colors.feedback.danger.fg }]}>{t("Account Deletion & Sign Out")}</Text>
-                            <Text style={[styles.menuChevron, { color: palette.red300 }]}>›</Text>
-                        </Pressable>
-                    </View>
+                {/* ─── Leaving ─── */}
+                <Text style={styles.sectionHeader}>{t(SIGN_OUT_WORDS.leaving)}</Text>
+                <View style={styles.menuGroup}>
+                    <Pressable style={styles.menuBtn} onPress={() => { setSignOutStep('sheet'); setMode('signOut'); }} accessibilityRole="button">
+                        <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🚪</Text></View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={styles.menuText}>{t(SIGN_OUT_WORDS.row.phone)}</Text>
+                            <Text style={styles.menuSub}>{t(SIGN_OUT_WORDS.rowLine)}</Text>
+                        </View>
+                        <Text style={styles.menuChevron}>›</Text>
+                    </Pressable>
+                    <Pressable style={[styles.menuBtn, styles.menuBtnLast]} onPress={openDelete} accessibilityRole="button">
+                        <View style={[styles.menuIconWrap, { backgroundColor: colors.feedback.danger.bg }]}><Text style={styles.menuIcon}>🗑️</Text></View>
+                        <View style={{ flex: 1 }}>
+                            <Text style={[styles.menuText, { color: colors.feedback.danger.fg }]}>{t(SIGN_OUT_WORDS.deleteRow)}</Text>
+                            <Text style={styles.menuSub}>{deleteRowLine(protectionNodeLabel)}</Text>
+                        </View>
+                        <Text style={styles.menuChevron}>›</Text>
+                    </Pressable>
                 </View>
 
                 {/* ─── Version Footer ─── */}
@@ -2679,7 +2661,7 @@ export default function SettingsScreen() {
 
                     <Pressable
                         style={[styles.backBtn, { marginTop: 16 }]}
-                        onPress={() => setMode('menu')}
+                        onPress={goBack}
                         accessibilityRole="button"
                     >
                         <Text style={styles.backBtnText}>{t("← Back")}</Text>
@@ -3331,7 +3313,7 @@ export default function SettingsScreen() {
                                 NO_WORDS_VIEW_LINE). Checked on the phone against this account, sent nowhere. */}
                             <AddWordsForm
                                 colors={colors}
-                                onCancel={() => setMode('menu')}
+                                onCancel={goBack}
                                 onAdded={(updated) => {
                                     setIdentity(updated);
                                     setWordsJustAdded(true);
@@ -3425,182 +3407,37 @@ export default function SettingsScreen() {
                             )}
                         </>
                     )}
-                    <Pressable style={[styles.backBtn, { marginTop: 24 }]} onPress={() => setMode('menu')} accessibilityRole="button">
+                    <Pressable style={[styles.backBtn, { marginTop: 24 }]} onPress={goBack} accessibilityRole="button">
                         <Text style={styles.backBtnText}>{t("← Back")}</Text>
                     </Pressable>
                 </View>
             )}
 
-            {mode === 'wipe' && (
+            {mode === 'signOut' && identity && (
+                <View style={styles.card}>
+                    <SignOutSheet
+                        identity={identity}
+                        colors={colors}
+                        question={signOutStep === 'question'}
+                        busy={advancedLoading}
+                        onQuestion={(up) => setSignOutStep(up ? 'question' : 'sheet')}
+                        onShowWords={() => void handleShowSeedWords()}
+                        onStillHave={keptFromKit}
+                        onAddSignIn={() => setMode('protection')}
+                        onSignOut={handleSignOut}
+                        onSavePdf={() => router.push('/names-list')}
+                        onClose={() => { setMode('menu'); setSignOutStep('closed'); }}
+                    />
+                </View>
+            )}
+
+            {mode === 'delete' && (
                 <View style={styles.card}>
                     <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.feedback.danger.fg, marginBottom: 8 }}>
-                        {t('Account Deletion & Sign Out')}
+                        {t(SIGN_OUT_WORDS.deleteRow)}
                     </Text>
 
-                    {wipeType === 'options' && (
-                        <View style={{ gap: 14, marginTop: 4 }}>
-                            <Text style={styles.infoText}>
-                                {t("Choose whether to sign out of this device or permanently purge your account from the community node.")}
-                            </Text>
-
-                            {/* Option 1: Device Sign Out */}
-                            <View style={{ backgroundColor: theme === 'dark' ? colors.surface.subtle : '#f8fafc', padding: 16, borderRadius: 14, borderWidth: 1, borderColor: colors.border.default, gap: 8 }}>
-                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                    <Text style={{ fontSize: 18 }}>🚪</Text>
-                                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: colors.text.heading }}>
-                                        {t("Remove from This Device Only")}
-                                    </Text>
-                                </View>
-                                <Text style={{ fontSize: 13, color: colors.text.secondary, lineHeight: 18 }}>
-                                    {hasMnemonic(identity)
-                                        ? t('Clears your private key and local database from this phone. Your account and listings remain active on the community node and can be restored anytime with your 12-word recovery phrase.')
-                                        : t('{sentence} {next}', { sentence: t('Clears your private key and local database from this phone. Your account and listings remain active on the community node.'), next: settingsLineWords(noWordsBeforeWipe()) })}
-                                </Text>
-                                <Pressable
-                                    style={{
-                                        backgroundColor: colors.surface.card,
-                                        borderWidth: 1,
-                                        borderColor: colors.border.default,
-                                        minHeight: 44,
-                                        paddingVertical: 12,
-                                        paddingHorizontal: 14,
-                                        borderRadius: 10,
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        marginTop: 4,
-                                    }}
-                                    onPress={() => {
-                                        setWipeConfirm('');
-                                        setWipeType('local');
-                                    }}
-                                    accessibilityRole="button"
-                                    // The visible words, one key for both, the arrow outside it (WCAG 2.5.3).
-                                    accessibilityLabel={t("Sign Out (Device Only)")}
-                                    accessibilityHint={t("Opens the confirmation to sign out of this device")}
-                                >
-                                    <Text style={{ color: colors.text.heading, fontSize: 13, fontWeight: 'bold' }}>
-                                        {t("Sign Out (Device Only)")} <Text>→</Text>
-                                    </Text>
-                                </Pressable>
-                            </View>
-
-                            {/* Option 2: Permanent Node Purge */}
-                            <View style={{ backgroundColor: colors.feedback.danger.bg, padding: 16, borderRadius: 14, borderWidth: 1, borderColor: colors.feedback.danger.border, gap: 8 }}>
-                                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
-                                    <Text style={{ fontSize: 18 }}>🗑️</Text>
-                                    <Text style={{ fontSize: 15, fontWeight: 'bold', color: colors.feedback.danger.fg }}>
-                                        {t("Permanently Delete Account & Node Data")}
-                                    </Text>
-                                </View>
-                                <Text style={{ fontSize: 13, color: colors.feedback.danger.fg, lineHeight: 18 }}>
-                                    {settingsLineWords(DELETE_CARD_LINE)} <Text style={{ fontWeight: 'bold' }}>{hasMnemonic(identity) ? t('Cannot be undone, even with your 12-word phrase.') : t('Cannot be undone.')}</Text>
-                                </Text>
-                                <Pressable
-                                    style={{
-                                        backgroundColor: colors.feedback.danger.solid,
-                                        minHeight: 44,
-                                        paddingVertical: 12,
-                                        paddingHorizontal: 14,
-                                        borderRadius: 10,
-                                        alignItems: 'center',
-                                        justifyContent: 'center',
-                                        marginTop: 4,
-                                    }}
-                                    onPress={() => {
-                                        setPurgeConfirm('');
-                                        setWipeType('purge');
-                                        askDeletePlan();
-                                    }}
-                                    accessibilityRole="button"
-                                    // The visible words, one key for both, the arrow outside it (WCAG 2.5.3); the rest in the hint.
-                                    accessibilityLabel={t("Permanently Delete Account")}
-                                    accessibilityHint={t("Opens the confirmation to delete your account and node data")}
-                                >
-                                    <Text style={{ color: '#ffffff', fontSize: 13, fontWeight: 'bold' }}>
-                                        {t("Permanently Delete Account")} <Text>→</Text>
-                                    </Text>
-                                </Pressable>
-                            </View>
-
-                            <Pressable style={styles.backBtn} onPress={() => setMode('menu')} accessibilityRole="button" accessibilityLabel={t("Back to Settings")}>
-                                <Text style={styles.backBtnText}><Text>←</Text> {t("Back to Settings")}</Text>
-                            </Pressable>
-                        </View>
-                    )}
-
-                    {wipeType === 'local' && (
-                        <View style={{ gap: 12, marginTop: 4 }}>
-                            <Text style={styles.infoText}>
-                                {hasMnemonic(identity)
-                                    ? t('This will remove your private key and local database from this phone. You will need your 12-word recovery phrase to restore access later.')
-                                    : t('This will remove your private key and local database from this phone.')}
-                            </Text>
-
-                            {hasMnemonic(identity) ? (
-                                <View style={{ backgroundColor: colors.feedback.warning.bg, borderWidth: 1, borderColor: colors.feedback.warning.border, borderRadius: 12, padding: 12, gap: 8 }}>
-                                    <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, lineHeight: 18 }}>
-                                        {t("Have you backed up your 12 words? They are your primary way back into your account.")}
-                                    </Text>
-                                    <Pressable
-                                        style={{ backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.feedback.warning.border, padding: 10, borderRadius: 8, alignItems: 'center', minHeight: 44, justifyContent: 'center' }}
-                                        onPress={() => { setSeedConfirm(''); setSeedVisible(false); setMode('seed'); }}
-                                        accessibilityRole="button"
-                                        accessibilityLabel={t("View Recovery Words First")}
-                                    >
-                                        <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, fontWeight: '700' }}><Text>🔑</Text> {t("View Recovery Words First")}</Text>
-                                    </Pressable>
-                                </View>
-                            ) : (
-                                <NoWordsNotice
-                                    kind="before-wipe"
-                                    colors={colors}
-                                    action={{ label: settingsLineWords(NO_WORDS_CHECK_FIRST), onPress: () => setMode('protection') }}
-                                />
-                            )}
-
-                            <Text style={styles.label}>{t("TYPE '{word}' TO CONFIRM DEVICE SIGN OUT", { word: 'WIPE' })}</Text>
-                            <TextInput
-                                style={[styles.input, { textAlign: 'center', fontWeight: 'bold', color: colors.text.heading, borderColor: colors.border.default }]}
-                                value={wipeConfirm}
-                                onChangeText={setWipeConfirm}
-                                placeholder="WIPE"
-                                placeholderTextColor={colors.text.secondary}
-                                autoCapitalize="characters"
-                                autoCorrect={false}
-                                accessibilityLabel={t('Type {word} to confirm sign out', { word: 'WIPE' })}
-                            />
-
-                            <Pressable 
-                                style={[
-                                    styles.dangerBtn, 
-                                    { 
-                                        backgroundColor: colors.brand.fill,
-                                        borderColor: colors.border.default,
-                                        minHeight: 48,
-                                        justifyContent: 'center',
-                                    }, 
-                                    (advancedLoading || wipeConfirm !== 'WIPE') && { opacity: 0.5 }
-                                ]} 
-                                onPress={handleLocalWipe} 
-                                disabled={advancedLoading || wipeConfirm !== 'WIPE'} 
-                                accessibilityRole="button"
-                                // The visible words, one key for both, the emoji outside it (WCAG 2.5.3); the rest in the hint.
-                                accessibilityLabel={advancedLoading ? t('Signing Out...') : t('Confirm Sign Out')}
-                                accessibilityHint={t('Signs you out of this device')}
-                                accessibilityState={{ disabled: advancedLoading || wipeConfirm !== 'WIPE' }}
-                            >
-                                <Text style={[styles.dangerBtnText, { color: colors.text.onBrand }]}>
-                                    {advancedLoading ? t('Signing Out...') : <><Text>🚪</Text> {t('Confirm Sign Out')}</>}
-                                </Text>
-                            </Pressable>
-
-                            <Pressable style={styles.backBtn} onPress={() => setWipeType('options')} accessibilityRole="button" accessibilityLabel={t("Choose Another Option")}>
-                                <Text style={styles.backBtnText}><Text>←</Text> {t("Choose Another Option")}</Text>
-                            </Pressable>
-                        </View>
-                    )}
-
-                    {wipeType === 'purge' && (() => {
+                    {(() => {
                         const purgeNames = [nodeCallsign, identity?.callsign]
                             .filter((c): c is string => typeof c === 'string' && c.trim().length > 0)
                             .map(c => c.trim().toLowerCase());
@@ -3620,6 +3457,9 @@ export default function SettingsScreen() {
                                         {deletePlan
                                             ? t('This will permanently delete your profile, listings, and messages at {here}.', { here: deletePlan.hereName })
                                             : t('This will permanently delete your profile, listings, and messages at this community.')}
+                                    </Text>
+                                    <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, lineHeight: 18, marginTop: 4 }}>
+                                        {settingsLineWords(DELETE_CARD_LINE)} <Text style={{ fontWeight: 'bold' }}>{words ? t('Cannot be undone, even with your 12-word phrase.') : t('Cannot be undone.')}</Text>
                                     </Text>
                                 </View>
 
@@ -3706,8 +3546,8 @@ export default function SettingsScreen() {
                                     </Text>
                                 </Pressable>
 
-                                <Pressable style={styles.backBtn} onPress={() => setWipeType('options')} accessibilityRole="button" accessibilityLabel={t("Choose Another Option")}>
-                                    <Text style={styles.backBtnText}><Text>←</Text> {t("Choose Another Option")}</Text>
+                                <Pressable style={styles.backBtn} onPress={goBack} accessibilityRole="button" accessibilityLabel={t("Back to Settings")}>
+                                    <Text style={styles.backBtnText}><Text>←</Text> {t("Back to Settings")}</Text>
                                 </Pressable>
                             </View>
                         );

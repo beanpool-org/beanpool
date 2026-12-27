@@ -2888,12 +2888,12 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     display: 'flex', flexDirection: 'column', gap: '0.3rem',
                 }}>
                     {messages.length === 0 && pendingHere.length === 0 && (
-                        <p style={{ textAlign: 'center', color: 'var(--text-faint)', marginTop: '2rem' }}>
+                        <p style={{ textAlign: 'center', color: 'var(--text-muted)', marginTop: '2rem' }}>
                             {t('No messages yet. Say hello! 👋')}
                         </p>
                     )}
                     {chatSearch?.trim() && searchedMessages.length === 0 && (
-                        <p data-testid="group-chat-search-none" style={{ textAlign: 'center', color: 'var(--text-faint)', marginTop: '1rem' }}>
+                        <p data-testid="group-chat-search-none" style={{ textAlign: 'center', color: 'var(--text-muted)', marginTop: '1rem' }}>
                             {t('No messages in this chat match.')}
                         </p>
                     )}
@@ -4197,7 +4197,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     aria-hidden="true"
                                     data-testid={`conversation-filter-count-${chip.id}`}
                                     style={{
-                                        background: 'var(--danger)', color: 'var(--on-danger)', fontSize: '0.7rem', fontWeight: 800,
+                                        background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.7rem', fontWeight: 800,
                                         minWidth: '18px', height: '18px', borderRadius: '9px', display: 'inline-flex', alignItems: 'center',
                                         justifyContent: 'center', padding: '0 5px', lineHeight: 1,
                                     }}
@@ -4227,7 +4227,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         ✉️
                         {requestsUnseenNow && <span data-testid="message-requests-dot" style={{
                             position: 'absolute', top: 0, right: 0, width: '10px', height: '10px', borderRadius: '5px',
-                            background: 'var(--danger)', border: '1.5px solid var(--bg-card)',
+                            background: 'var(--bp-ink-danger)', border: '1.5px solid var(--bg-card)',
                         }} />}
                     </span>
                     <span style={{ flex: 1, minWidth: 0, overflowWrap: 'anywhere' }}>{t('Message requests')}</span>
@@ -4324,7 +4324,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     </div>
                 </div>
             ) : conversations.length === 0 && outsideShown.length === 0 ? (
-                <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-faint)' }}>
+                <div style={{ textAlign: 'center', padding: '3rem 1rem', color: 'var(--text-muted)' }}>
                     <p style={{ fontSize: '2rem', marginBottom: '0.5rem' }}>💬</p>
                     <p>{t('No conversations yet.')}</p>
                     <p style={{ fontSize: '0.85rem' }}>{t('Start by sending a DM or creating a group.')}</p>
@@ -4385,9 +4385,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         {(conv.unreadCount || 0) > 0 && (
                                             <span style={{
                                                 position: 'absolute', top: '-4px', left: '-4px',
-                                                background: 'var(--danger)', color: 'var(--on-danger, #fff)', fontSize: '0.6rem', fontWeight: 700,
+                                                background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.6rem', fontWeight: 700,
                                                 minWidth: '16px', height: '16px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--danger)',
+                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--bp-danger-fill)',
                                             }}>{conv.unreadCount! > 99 ? '99+' : conv.unreadCount}</span>
                                         )}
                                     </div>
@@ -4399,9 +4399,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         {(conv.unreadCount || 0) > 0 && (
                                             <span style={{
                                                 position: 'absolute', top: '-4px', right: '-4px',
-                                                background: 'var(--danger)', color: 'var(--on-danger, #fff)', fontSize: '0.6rem', fontWeight: 700,
+                                                background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)', fontSize: '0.6rem', fontWeight: 700,
                                                 minWidth: '16px', height: '16px', borderRadius: '8px', display: 'flex', alignItems: 'center', justifyContent: 'center',
-                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--danger)',
+                                                padding: '0 3px', lineHeight: 1, boxShadow: '0 0 6px var(--bp-danger-fill)',
                                             }}>{conv.unreadCount! > 99 ? '99+' : conv.unreadCount}</span>
                                         )}
                                     </div>

@@ -24,6 +24,10 @@ import { EVENT_WINDOWS } from '../lib/events';
 import { NO_BEANS_TERMS_TEXT, VISITOR_LIST_NOTE } from '../lib/visitor-lobby';
 import { DEAL_ACTION_LABEL } from '../components/LocalCommunityMark';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-xx.test-support';
+import { wideWindow } from '../wide-window.test-support';
+
+wideWindow();
+const escapeRegExp = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 vi.mock('../lib/avatar', () => ({ resolveAvatarUrl: vi.fn((url) => url) }));
 vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
@@ -163,9 +167,18 @@ describe('the Market in the pseudo-locale', () => {
         allThroughT(15);
 
         // List View: the day headings.
+        fireEvent.click(screen.getByRole('button', { name: xx('Switch to Compact View') }));
         fireEvent.click(screen.getByRole('button', { name: xx('Switch to List View') }));
         expect(screen.getByText(xx('Today'))).toBeInTheDocument();
         allThroughT(15);
+
+        // More: its rows, and the line above the cards once one is on.
+        fireEvent.click(screen.getByTestId('market-more-chip'));
+        fireEvent.click(screen.getByRole('switch', { name: new RegExp(escapeRegExp(xx('Beans only'))) }));
+        allThroughT(20);
+        fireEvent.click(screen.getByTestId('market-more-done'));
+        expect(screen.getByText(xx('Filters on'))).toBeInTheDocument();
+        fireEvent.click(screen.getByTestId('market-filters-clear'));
 
         // ★ For You: the interests, each chip's short word (core interests.ts, #3408: "Food", as on Home), then folded.
         fireEvent.click(screen.getByRole('button', { name: xx('★ For You') }));
@@ -525,7 +538,7 @@ describe('the Market in English', () => {
         await settle();
         expect(bracketed()).toBe(0);
         expect(Array.from(screen.getByTestId('feed-type-filter').querySelectorAll('button')).map(b => b.textContent))
-            .toEqual(['All', '★ For You', '🟢 Offers', '🟠 Needs', 'Events', '🗳️ Polls']);
+            .toEqual(['All', '★ For You', 'Offers', 'Needs', 'Events', 'Polls']);
         expect(screen.getByText('🔥').parentElement!.textContent).toContain('1 fresh listing posted today!');
         expect(screen.getByTestId('market-near-line')).toHaveTextContent('Newest within 250 km of your area.');
         // The date chips are lib/events.ts EVENT_WINDOWS' words, shown here through t().

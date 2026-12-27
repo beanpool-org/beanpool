@@ -1309,6 +1309,36 @@ describe('nothing is asked, opened or lost after the member has left the listing
         expect(nav.pushed).toEqual(['back']);
     });
 
+    /** Back in a form that has the chooser behind it. While the Post sends it is the navigator's, which takes the screen away. */
+    it('Back while an Offer from the chooser is sending leaves the screen: the Need stays, and nothing else is opened', async () => {
+        const sending = held();
+        backs.length = 0;
+        const back = () => { let taken = false; for (let i = backs.length - 1; i >= 0 && !taken; i--) taken = backs[i](); return taken; };
+        net.answer = community({
+            createPost: sending.promise, getBalance: { isBlockedFromTrading: false },
+            getMemberProfile: { avatar_url: 'https://riverside.example/a.jpg' }, refreshBalanceFromServer: { gift: { open: false }, balance_c: 0 },
+        });
+        keepNeed();
+        store.map.set('beanpool_offer_draft', JSON.stringify(OFFER));
+        params.now = { newPost: 'true' };
+        await renderIn('en', listing());
+        await click(host.querySelector('[data-testid="new-post-type-sheet"] [aria-label^="Offer:"]'), 'Offer');
+        await settle();
+        await pressAlert('Continue');
+        alerts.said.length = 0;
+        await click(host.querySelector('[data-testid="post-submit-words"]')!.parentElement, 'Post');
+        expect(net.calls).toContain('db.createPost');
+        let taken = true;
+        await act(async () => { taken = back(); });
+        expect(taken, 'Back is the navigator\'s').toBe(false);
+        expect(host.querySelector('[data-testid="new-post-type-sheet"]'), 'not the chooser').toBeNull();
+        await removeScreen();
+        await answered(() => sending.answer({ post: { id: 'new' } }));
+        expect(store.map.has('beanpool_need_aside'), 'the Need still waits').toBe(true);
+        expect(said()).toEqual([]);
+        expect(nav.pushed).toEqual([]);
+    });
+
     it('a Post that fails after the form was closed is still told: the member is not left thinking it went', async () => {
         const sending = await closedWhileSending();
         await answered(() => sending.fail(new Error('No connection.')));

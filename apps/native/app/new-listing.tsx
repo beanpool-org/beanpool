@@ -620,8 +620,9 @@ export default function NewListingScreen() {
         setShowChooser(true);
     };
     const cancelPinDrop = () => { setPinDropMode(false); setPostLat(null); setPostLng(null); };
-    // Android's Back: out of "Drop a pin" first, then from the form to the chooser it came from. Otherwise it is the stack's.
-    useInScreenBack(showNewPost && pinDropMode ? cancelPinDrop : showNewPost && fromChooser.current ? backToChooser : null);
+    // Android's Back: out of "Drop a pin" first, then from the form to the chooser it came from. Otherwise it is the stack's, and so
+    // it is while a Post is sending: that Back leaves the screen, so what answers after it knows the member has gone (`hasLeft`).
+    useInScreenBack(showNewPost && pinDropMode ? cancelPinDrop : showNewPost && fromChooser.current && !posting ? backToChooser : null);
 
     /** A fresh form: the type asked for, with the topic's title and words when Make this a Need opened it. */
     const freshForm = (type?: 'offer' | 'need') => {

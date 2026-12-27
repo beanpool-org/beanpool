@@ -4954,7 +4954,6 @@
   "A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.": "로그인은 두 번째 복구 수단이 될 수 있으며, 새로운 12개 단어 계정에 적용되는 한도를 해제해 줘요.",
   "Says you checked you still have your 12 words written down": "12개 단어를 종이에 적어 안전하게 보관하고 있음을 확인합니다",
   "Select {name} for 🫘 {price}": "🫘 {price}에 {name} 선택",
-  "Offer →": "제공 →",
   "Report price estimate for {name}": "{name} 예상 가격 신고",
   "💡 Community Pricing Guide": "💡 커뮤니티 가격 가이드",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -6968,7 +6967,6 @@
   "Photo with the card frame over it": "카드 프레임이 덮인 사진",
   "Drag or tap to move the frame": "드래그하거나 탭하여 프레임 이동",
   "On the card": "카드에 표시",
-  "All Items": "전체 품목",
   "This item": "이 항목",
   "Untitled": "제목 없음",
   "Tags used here": "여기서 사용된 태그",

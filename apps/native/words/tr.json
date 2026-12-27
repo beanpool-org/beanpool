@@ -5159,7 +5159,6 @@
   "A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.": "Bir oturum açma yöntemi ikinci bir geri dönüş yolu olabilir ve yeni 12 kelimeli hesaplardaki limitleri kaldırır.",
   "Says you checked you still have your 12 words written down": "12 kelimenizin hâlâ kâğıtta yazılı olduğunu kontrol ettiğinizi belirtir",
   "Select {name} for 🫘 {price}": "🫘 {price} karşılığında {name} seç",
-  "Offer →": "Teklif →",
   "Report price estimate for {name}": "{name} için fiyat tahminini bildir",
   "💡 Community Pricing Guide": "💡 Topluluk Fiyatlandırma Rehberi",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -7231,7 +7230,6 @@
   "Photo with the card frame over it": "Üzerinde kart çerçevesi bulunan fotoğraf",
   "Drag or tap to move the frame": "Çerçeveyi taşımak için sürükle veya dokun",
   "On the card": "Kartta",
-  "All Items": "Tüm Ürünler",
   "This item": "Bu öğe",
   "Untitled": "Başlıksız",
   "Tags used here": "Burada kullanılan etiketler",

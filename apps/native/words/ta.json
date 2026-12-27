@@ -5159,7 +5159,6 @@
   "A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.": "உள்நுழைவு என்பது இரண்டாவது மீட்பு வழியாக இருக்கும், மேலும் இது புதிய 12 சொற்கள் கணக்குகளுக்கான வரம்புகளை நீக்குகிறது.",
   "Says you checked you still have your 12 words written down": "உங்கள் 12 சொற்கள் உங்களிடம் எழுதி வைக்கப்பட்டுள்ளதைச் சரிபார்த்ததாகக் குறிக்கிறது",
   "Select {name} for 🫘 {price}": "🫘 {price}-க்கு {name}-ஐத் தேர்ந்தெடு",
-  "Offer →": "சலுகை →",
   "Report price estimate for {name}": "{name}-க்கான விலை மதிப்பீட்டைப் புகாரளி",
   "💡 Community Pricing Guide": "💡 சமூக விலைக் கையேடு",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -7231,7 +7230,6 @@
   "Photo with the card frame over it": "அட்டைச் சட்டத்துடன் கூடிய புகைப்படம்",
   "Drag or tap to move the frame": "சட்டத்தை நகர்த்த இழுக்கவும் அல்லது தட்டவும்",
   "On the card": "அட்டையில்",
-  "All Items": "அனைத்துப் பொருட்கள்",
   "This item": "இந்த உருப்படி",
   "Untitled": "தலைப்பில்லாதது",
   "Tags used here": "இங்கே பயன்படுத்தப்பட்ட குறிச்சொற்கள்",

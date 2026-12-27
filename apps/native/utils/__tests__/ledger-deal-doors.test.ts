@@ -190,7 +190,7 @@ describe('the Ledger opens the deals behind what is held in trust (deals S6)', (
         expect(total?.getAttribute('role')).toBe('button');
         // Its name is what it shows, and the hint says where it goes.
         // 15 Beans held (1500 hundredths), written as every figure is ("15.0" before).
-        expect(total?.textContent).toBe('15HELD IN TRUST');
+        expect(total?.textContent).toBe('15 BeansHELD IN TRUST');
         expect(total?.textContent).toContain('HELD IN TRUST');
         expect(total?.getAttribute('data-hint')).toBe('Opens your deals in progress');
         expect(styleOf(total).minHeight).toBeGreaterThanOrEqual(44);

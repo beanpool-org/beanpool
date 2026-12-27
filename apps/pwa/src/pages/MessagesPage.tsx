@@ -1073,7 +1073,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const overChat = !!viewerUri || !!memberSheet || !!reportingLine || !!reportingRequest || chatMenuOpen || muteDialogOpen
         || !!confirmDeleteMsg || !!confirmRemoveMsg || !!activeEmojiPickerId;
     useOverChat(chatOnScreen && overChat, () => {
-        setViewerUri(null); setMemberSheet(null); setReportingLine(null); setReportingRequest(null); setChatMenuOpen(false);
+        setViewerUri(null); setMemberSheet(null); setReportingLine(null); closeRequestReport(); setChatMenuOpen(false);
         setMuteDialogOpen(false); setConfirmDeleteMsg(null); setConfirmRemoveMsg(null); setActiveEmojiPickerId(null);
     });
 
@@ -1500,20 +1500,23 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         );
     }
 
+    /** The report on a request put away, by its own button or by Back: to the requests if it was sent, else to where it was opened. */
+    function closeRequestReport() {
+        setReportingRequest(null);
+        if (!requestReported.current) return;
+        requestReported.current = false;
+        setActiveConv(null);
+        setActiveTab('requests');
+        void loadConversations();
+    }
+
     /** Report on a request, from its card or its chat: back to the requests once it is done, whichever it was from. */
     function requestReportCard() {
         if (!reportingRequest) return null;
         return (
             <ReportModal
                 isOpen
-                onClose={() => {
-                    setReportingRequest(null);
-                    if (!requestReported.current) return;
-                    requestReported.current = false;
-                    setActiveConv(null);
-                    setActiveTab('requests');
-                    void loadConversations();
-                }}
+                onClose={closeRequestReport}
                 reporterPubkey={identity.publicKey}
                 targetPubkey={reportingRequest.request.from}
                 targetName=""

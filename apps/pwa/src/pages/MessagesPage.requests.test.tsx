@@ -667,6 +667,24 @@ describe('a request card', () => {
         expect(decideMessageRequest).not.toHaveBeenCalled();
     });
 
+    it('Back puts a report away as its own button does: once sent, from the request\'s chat to the requests', async () => {
+        node.list = annListWith([requestEntry(bo, CONV)]);
+        node.reads[CONV] = readOf(pending(), [line(bo, 'Hello')]);
+        // Over the hourly limit: it blocks, and the card stays up to say so.
+        vi.mocked(reportDmLineApi).mockRejectedValueOnce(Object.assign(new Error('You have sent a lot of reports recently.'), { status: 429 }));
+        render(<MessagesPage identity={idOf(ann)} />);
+        fireEvent.click(within(await openRequests()).getByTestId('request-card-open'));
+        fireEvent.click(within(await screen.findByTestId('request-mode')).getByRole('button', { name: 'Report' }));
+        const card = await screen.findByRole('dialog');
+        fireEvent.click(within(card).getByRole('button', { name: 'Spam or scam' }));
+        await act(async () => { fireEvent.click(within(card).getByRole('button', { name: 'Submit report' })); });
+        await waitFor(() => expect(blockUser).toHaveBeenCalledWith(bo.publicKey));
+        await act(async () => { window.history.back(); await new Promise((r) => setTimeout(r, 50)); });
+        expect(screen.queryByRole('dialog')).toBeNull();
+        expect(screen.queryByTestId('request-mode')).toBeNull();
+        expect(await screen.findByTestId('message-requests')).toBeInTheDocument();
+    });
+
     it('a report the node did not take blocks nobody, and says so', async () => {
         node.list = annListWith([requestEntry(bo, CONV)]);
         node.reads[CONV] = readOf(pending(), [line(bo, 'Hello')]);

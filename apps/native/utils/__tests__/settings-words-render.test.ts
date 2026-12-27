@@ -54,6 +54,7 @@ vi.mock('react-native', () => {
         const s = flat(props.style);
         if (s.flexWrap) attrs['data-wrap'] = s.flexWrap;
         if (s.flex !== undefined) attrs['data-flex'] = String(s.flex);
+        if (s.position) attrs['data-position'] = s.position;
         if (typeof s.minHeight === 'number') attrs['data-min-height'] = String(s.minHeight);
         if (typeof s.fontSize === 'number') attrs['data-font'] = String(s.fontSize);
         if (s.textTransform) attrs['data-transform'] = s.textTransform;
@@ -347,7 +348,7 @@ vi.mock('../use-global-guest-visit', () => ({
     useGlobalGuestVisit: () => ({ visit: async () => { visits.n++; return { kind: 'guest' }; }, get visiting() { return visits.visiting; } }),
 }));
 
-import { pseudoLocalise, setLanguage, type DeleteAnswer, type DeleteNotDone, type UiLang } from '@beanpool/core';
+import { pseudoLocalise, setLanguage, t, type DeleteAnswer, type DeleteNotDone, type UiLang } from '@beanpool/core';
 import { resetUnclearAsksForTest } from '../delete-here';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
 import { ownerRowWords } from '../../components/OwnerWordsCard';
@@ -2342,5 +2343,18 @@ describe("Edit Profile's name: the node's length, and whether it is free as the 
             expect(alerts.said).toContain(TAKEN);
             expect(sentProfiles.map((p) => p.callsign)).toEqual(['Sam']);
         }
+    });
+});
+
+describe("the profile card's Edit button at 320 dp × 1.3 (walk of 1.4.11)", () => {
+    // German "✏️ Bearbeiten" and Hindi "✏️ संपादित करें" reach across the middle of the card: drawn absolutely in the top
+    // corner it covered the avatar. In the card's own flow it takes its own row above the picture and can't overlap it.
+    it.each(['de', 'hi'] as const)('%s: takes its own place in the card, above the picture, never floating over it', async (lang) => {
+        await renderIn(lang);
+        const edit = Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('✏️'));
+        expect(edit, 'the Edit button').toBeTruthy();
+        expect(edit!.getAttribute('data-position')).toBeNull();
+        const picture = byLabel(t('Edit profile'))!;
+        expect(edit!.compareDocumentPosition(picture) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 });

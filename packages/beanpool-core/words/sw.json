@@ -4032,8 +4032,44 @@
     "one": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja.",
     "other": "Unalipa maharagwe {n}. Yanashikiliwa kwa amana hadi useme kazi imekamilika. Kisha {name} anapokea {net}. Ada ya soko ya {rate} huenda kwenye Mali za Pamoja."
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "ripoti {n} ya kukagua",
+    "other": "ripoti {n} za kukagua"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "biashara {n} iliyokwama inayongoja uamuzi",
+    "other": "biashara {n} zilizokwama zinazongoja uamuzi"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "kusitishwa kwa dharura {n} katika siku zake 7",
+    "other": "kusitishwa kwa dharura {n} katika siku zake 7"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "kusitishwa kwa dharura {n} ambayo jumuiya inapigia kura",
+    "other": "kusitishwa kwa dharura {n} ambazo jumuiya inazipigia kura"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "uondoaji {n} katika kipindi chake cha neema cha siku 7",
+    "other": "uondoaji {n} katika vipindi vyao vya neema vya siku 7"
+  },
+  "your community's server restarted after an unclean shutdown": "seva ya jumuiya yako ilianzishwa tena baada ya kuzimwa isivyo sahihi",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "Mtu {n} ameomba kujiunga",
+    "other": "Watu {n} wameomba kujiunga"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "mstari mpya {n} katika {name}",
+    "other": "mistari mipya {n} katika {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "Mistari mipya katika kikundi {n} chako",
+    "other": "Mistari mipya katika vikundi {n} vyako"
+  },
   "Checking your other communities on this phone…": "Inakagua jumuiya zako zingine kwenye simu hii…",
   "{items} and {last}": "{items} na {last}",
+  "your standby server needs attention": "seva yako ya akiba inahitaji uangalizi",
+  "this server has alerts: {n}": "seva hii ina arifa: {n}",
+  "suggestions from your AI assistant to approve: {n}": "mapendekezo ya msaidizi wako wa AI ya kuidhinisha: {n}",
   "Holiday Mode": "Hali ya Likizo",
   "Not deleted": "Haijafutwa",
   "or all for {n} Bean|or all for {n} Beans": {

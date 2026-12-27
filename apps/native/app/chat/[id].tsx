@@ -14,7 +14,7 @@ import { PUSH_RECEIVED_EVENT } from '../../utils/app-events';
 
 export { ErrorBoundary };
 import { MaterialCommunityIcons } from '@expo/vector-icons';
-import { StatusBar } from 'expo-status-bar';
+import { ChatStatusBar } from '../../components/ChatStatusBar';
 import * as ImagePicker from 'expo-image-picker';
 import { chatPhotoDataUri } from '../../utils/chat-photo';
 import { useIdentity } from '../IdentityContext';
@@ -199,7 +199,7 @@ export default function ChatRoute() {
  * openNoticeIn). Any other: only that the chat can't be opened.
  */
 function ChatNotInPlace({ id, where }: { id: string; where: ChatInPlaceRoute }) {
-    const { colors } = useTheme();
+    const { colors, theme } = useTheme();
     const { identity } = useIdentity();
     const { recheck } = useNodeStatus();
     const [moving, setMoving] = useState(false);
@@ -230,6 +230,7 @@ function ChatNotInPlace({ id, where }: { id: string; where: ChatInPlaceRoute }) 
     };
     return (
         <SafeAreaView style={styles.page} edges={['top', 'bottom']}>
+            <ChatStatusBar dark={theme === 'dark'} />
             <View style={styles.header}>
                 <Pressable accessibilityRole="button" accessibilityLabel={t('Back')} onPress={() => leaveScreen(router, 'chat/[id]')} style={styles.back}>
                     <MaterialCommunityIcons name="arrow-left" size={28} color={colors.text.body} />
@@ -1959,7 +1960,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
 
     return (
         <SafeAreaView style={styles.container} edges={['top']} onLayout={screenKeyboard.onScreenLayout}>
-            <StatusBar style={theme === 'dark' ? 'light' : 'dark'} />
+            <ChatStatusBar dark={theme === 'dark'} />
             
             {/* Header */}
             <View style={styles.header} onLayout={measuredEdge('header')}>

@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { View, Text, Pressable, ScrollView, StyleSheet, Image as RNImage, type LayoutChangeEvent, type GestureResponderEvent } from 'react-native';
 import { Image } from 'expo-image';
 import { DEFAULT_PHOTO_FOCUS, MARKET_CARD_SHELL, photoFocusToward, photoFocusWindow, t, type PhotoFocus } from '@beanpool/core';
+import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useStyles } from '../app/ThemeContext';
 import { palette } from '../constants/colors';
 import { focusContentPosition } from '../utils/photo-focus';
@@ -50,6 +51,8 @@ export function PhotoFocusAdjust({ visible, uri, focus, step, onDone, onSkip, on
     const [aspect, setAspect] = useState<number | null>(null);
     const [box, setBox] = useState<{ w: number; h: number } | null>(null);
     const [picked, setPicked] = useState<PhotoFocus | null>(focus);
+    // The Modal is drawn under the status and navigation bars (Android edge to edge): the sheet keeps clear of both.
+    const insets = useSafeAreaInsets();
 
     useEffect(() => {
         setPicked(focus);
@@ -61,7 +64,7 @@ export function PhotoFocusAdjust({ visible, uri, focus, step, onDone, onSkip, on
     }, [uri, focus]);
 
     const styles = useStyles(({ colors }) => StyleSheet.create({
-        overlay: { flex: 1, backgroundColor: colors.overlay.scrim, justifyContent: 'center', paddingHorizontal: 16, paddingVertical: 24 },
+        overlay: { flex: 1, backgroundColor: colors.overlay.scrim, justifyContent: 'center', paddingHorizontal: 16 },
         sheet: { backgroundColor: colors.surface.card, borderRadius: 20, maxHeight: '100%' },
         body: { padding: 16 },
         title: { fontSize: 18, fontWeight: '900', color: colors.text.heading, marginBottom: 4 },
@@ -96,7 +99,7 @@ export function PhotoFocusAdjust({ visible, uri, focus, step, onDone, onSkip, on
 
     return (
         <LightBarModal visible={visible} transparent animationType="fade" onRequestClose={onCancel}>
-            <View style={styles.overlay}>
+            <View style={[styles.overlay, { paddingTop: Math.max(24, insets.top), paddingBottom: 24 + insets.bottom }]}>
                 <View style={styles.sheet}>
                     <ScrollView contentContainerStyle={styles.body} keyboardShouldPersistTaps="handled">
                         <Text style={styles.title} accessibilityRole="header">{t('Choose what the card shows')}</Text>

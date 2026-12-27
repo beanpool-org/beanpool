@@ -3841,8 +3841,36 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
   },
+  "{n} report to review|{n} reports to review": {
+    "other": "{n} laporan untuk ditinjau"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "other": "{n} transaksi terhambat menunggu keputusan"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "other": "{n} penangguhan darurat dalam 7 hari"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "other": "{n} penangguhan darurat yang sedang divoting komunitas"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "other": "{n} penghapusan dalam masa tenggang 7 hari"
+  },
+  "your community's server restarted after an unclean shutdown": "server komunitasmu dimulai ulang setelah penutupan tidak wajar",
+  "{n} person asked to join|{n} people asked to join": {
+    "other": "{n} orang meminta bergabung"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "other": "{n} pesan baru di {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "other": "Pesan baru di {n} grup Anda"
+  },
   "Checking your other communities on this phone…": "Memeriksa komunitasmu yang lain di ponsel ini…",
   "{items} and {last}": "{items} dan {last}",
+  "your standby server needs attention": "server siagamu perlu diperhatikan",
+  "this server has alerts: {n}": "server ini punya peringatan: {n}",
+  "suggestions from your AI assistant to approve: {n}": "saran dari asisten AI-mu untuk disetujui: {n}",
   "Holiday Mode": "Mode Liburan",
   "Not deleted": "Tidak dihapus",
   "or all for {n} Bean|or all for {n} Beans": {

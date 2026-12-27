@@ -324,7 +324,9 @@ export default function LedgerScreen() {
         root: { flex: 1, backgroundColor: colors.surface.page },
 
         // Top bar
-        topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
+        // Wraps: at 320 dp and 1.3x text the name with its level chip and the balance don't fit side by side, and the figure
+        // drew over the chip. The balance takes its own line then, still against the right edge.
+        topBar: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8, alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
         // The figure couldn't be updated: its line goes on under it as one card, at its right, the words and the button side
         // by side or, in a longer language or at large text, one under the other.
         topBarOverStale: { paddingBottom: 4, borderBottomWidth: 0 },
@@ -334,7 +336,9 @@ export default function LedgerScreen() {
         howBeansDoor: { minHeight: 48, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 12, marginTop: 8 },
         howBeansDoorText: { fontSize: 14, fontWeight: '600', color: colors.text.secondary, textAlign: 'center' },
         balanceStaleRetryText: { fontSize: 13, fontWeight: '800', color: colors.feedback.info.fg, textDecorationLine: 'underline' },
-        profileChunk: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
+        // Shrinks and never grows: Yoga gives a row's one child that does both a starting width of 0, and the row never wraps.
+        profileChunk: { flexDirection: 'row', alignItems: 'center', gap: 10, flexShrink: 1 },
+        profileText: { flexShrink: 1 },
         avatarRing: { width: 56, height: 56, borderRadius: 28, borderWidth: 2.5, borderColor: colors.brand.primary, overflow: 'hidden', shadowColor: colors.brand.primary, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 3 },
         profileName: { fontSize: 17, fontWeight: '800', color: colors.text.heading, marginBottom: 3 },
         tierChip: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, borderWidth: 1, alignSelf: 'flex-start' },
@@ -342,7 +346,7 @@ export default function LedgerScreen() {
         tierChipText: { fontSize: 11, fontWeight: '700' },
 
         // Big balance — the whole point of this page
-        balanceChunk: { alignItems: 'flex-end', paddingLeft: 8 },
+        balanceChunk: { alignItems: 'flex-end', paddingLeft: 8, marginLeft: 'auto' },
         bigBalance: { fontSize: 34, fontWeight: '900', letterSpacing: -1 },
         balanceWord: { fontSize: 10, fontWeight: '800', color: colors.text.muted, letterSpacing: 1.5, marginTop: 0 },
 
@@ -1532,7 +1536,7 @@ export default function LedgerScreen() {
                     <View style={styles.avatarRing}>
                         <MemberAvatar avatarUrl={preview ? null : own.avatarUrl} updatedAt={preview ? undefined : own.updatedAt} pubkey={preview ? '' : identity?.publicKey || ''} callsign={preview ? SAMPLE_MEMBER : own.callsign || identity?.callsign || 'G'} size={48} />
                     </View>
-                    <View>
+                    <View style={styles.profileText}>
                         <Text style={styles.profileName}>{preview ? SAMPLE_MEMBER : own.callsign || identity?.callsign || t('GUEST')}</Text>
                         {/* No level is claimed while the standing is unread: a Steward opening the app offline for the first
                             time is never shown as a Newcomer above a trust card that reads the dash (the web hides its badge too). */}

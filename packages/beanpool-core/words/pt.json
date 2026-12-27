@@ -4032,8 +4032,44 @@
     "one": "Você paga {n} feijão. Ele fica retido em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns.",
     "other": "Você paga {n} feijões. Eles ficam retidos em custódia até você dizer que o trabalho foi feito. Depois {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns."
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "{n} denúncia para analisar",
+    "other": "{n} denúncias para analisar"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} negociação travada aguardando decisão",
+    "other": "{n} negociações travadas aguardando decisão"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} suspensão de emergência nos seus 7 dias",
+    "other": "{n} suspensões de emergência nos seus 7 dias"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} suspensão de emergência em votação pela comunidade",
+    "other": "{n} suspensões de emergência em votação pela comunidade"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} remoção no período de tolerância de 7 dias",
+    "other": "{n} remoções no período de tolerância de 7 dias"
+  },
+  "your community's server restarted after an unclean shutdown": "o servidor da sua comunidade reiniciou após um desligamento inesperado",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} pessoa pediu para entrar",
+    "other": "{n} pessoas pediram para entrar"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{n} nova mensagem em {name}",
+    "other": "{n} novas mensagens em {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "Novas mensagens em {n} dos seus grupos",
+    "other": "Novas mensagens em {n} dos seus grupos"
+  },
   "Checking your other communities on this phone…": "Verificando suas outras comunidades neste celular…",
   "{items} and {last}": "{items} e {last}",
+  "your standby server needs attention": "seu servidor reserva precisa de atenção",
+  "this server has alerts: {n}": "este servidor tem alertas: {n}",
+  "suggestions from your AI assistant to approve: {n}": "sugestões do seu assistente de IA para aprovar: {n}",
   "Holiday Mode": "Modo férias",
   "Not deleted": "Não excluído",
   "or all for {n} Bean|or all for {n} Beans": {

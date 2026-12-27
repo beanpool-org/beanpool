@@ -4032,8 +4032,44 @@
     "one": "آپ {n} پھلی دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہے جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔",
     "other": "آپ {n} پھلیاں دیتے ہیں۔ یہ امانت میں محفوظ رہتی ہیں جب تک آپ نہ کہیں کہ کام ہو گیا۔ پھر {name} کو {net} ملتی ہیں۔ {rate} مارکیٹ فیس کامنز میں جاتی ہے۔"
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "جائزے کے لیے {n} رپورٹ",
+    "other": "جائزے کے لیے {n} رپورٹس"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} رکا ہوا تبادلہ فیصلے کا منتظر ہے",
+    "other": "{n} رکے ہوئے تبادلے فیصلے کے منتظر ہیں"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} ہنگامی معطلی اپنے 7 دنوں میں",
+    "other": "{n} ہنگامی معطلیاں اپنے 7 دنوں میں"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} ہنگامی معطلی جس پر کمیونٹی ووٹ دے رہی ہے",
+    "other": "{n} ہنگامی معطلیاں جن پر کمیونٹی ووٹ دے رہی ہے"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} برطرفی اپنی 7 روزہ رعایتی مدت میں",
+    "other": "{n} برطرفیاں اپنی 7 روزہ رعایتی مدت میں"
+  },
+  "your community's server restarted after an unclean shutdown": "غیر متوقع بندش کے بعد آپ کی کمیونٹی کا سرور دوبارہ شروع ہوا",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} شخص نے شامل ہونے کی درخواست کی",
+    "other": "{n} لوگوں نے شامل ہونے کی درخواست کی"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{name} میں {n} نئی سطر",
+    "other": "{name} میں {n} نئی سطریں"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "آپ کے {n} گروپ میں نئی سطریں",
+    "other": "آپ کے {n} گروپس میں نئی سطریں"
+  },
   "Checking your other communities on this phone…": "اس فون پر آپ کی دیگر کمیونٹیز کی جانچ ہو رہی ہے…",
   "{items} and {last}": "{items} اور {last}",
+  "your standby server needs attention": "آپ کے اسٹینڈ بائی سرور کو توجہ درکار ہے",
+  "this server has alerts: {n}": "اس سرور پر الرٹس ہیں: {n}",
+  "suggestions from your AI assistant to approve: {n}": "منظوری کے لیے آپ کے AI معاون کی تجاویز: {n}",
   "Holiday Mode": "تعطیلاتی موڈ",
   "Not deleted": "حذف نہیں کیا گیا",
   "or all for {n} Bean|or all for {n} Beans": {

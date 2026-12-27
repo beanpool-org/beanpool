@@ -1292,7 +1292,6 @@
     "other": "向服务方释放 {n} 个豆子？此操作为最终决定。"
   },
   "Could not cancel.": "无法取消。",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "查看帖子",
   "Notice\u0004alert title": "提示",
   "Transaction details not found locally. Please try viewing the post.": "本地未找到交易详情。请尝试查看帖子。",
@@ -5134,7 +5133,6 @@
   "Books: how it's going": "账目：经营情况",
   "Fee": "费用",
   "Free": "免费",
-  "Free to borrow. Nothing is held: the lender says yes first.": "免费借用。无需暂扣任何费用：出借方须先同意。",
   "Go on": "继续",
   "Go on to post": "继续发布",
   "Go straight in and add what you keep.": "直接进入并添加你保管的物品。",
@@ -6214,6 +6212,7 @@
   "…more\u0004shows the rest of a long message": "…更多",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆子关闭后，你在这里无法完成交易，所以也无法发起提议。节点管理员可以。",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了这一笔 · {n} 颗豆子托管中",
+  "✅ You took this up on {date}": "✅ 你在 {date} 承接了这一笔",
   "👥 Your community's admins": "👥 你社区的管理员",
   "💻 Scan from a browser": "💻 从浏览器扫描",
   "📋 Copy": "📋 复制",

@@ -1362,7 +1362,6 @@
     "other": "I-release ang {n} munggo sa provider? Pinal na ang aksyong ito."
   },
   "Could not cancel.": "Hindi makansela.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Tingnan ang Post",
   "Notice\u0004alert title": "Paalala",
   "Transaction details not found locally. Please try viewing the post.": "Hindi nahanap sa lokal ang mga detalye ng transaksyon. Pakisubukang tingnan ang post.",
@@ -5338,7 +5337,6 @@
   "Books: how it's going": "Mga aklat: kumusta na ito",
   "Fee": "Bayad",
   "Free": "Libre",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Libreng hiramin. Walang hinahawakan: kailangang pumayag muna ang nagpapahiram.",
   "Go on": "Magpatuloy",
   "Go on to post": "Magpatuloy sa pag-post",
   "Go straight in and add what you keep.": "Pumunta agad at idagdag ang iyong itinatago.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…higit pa",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Kapag naka-off ang Munggo, hindi ka makakakumpleto ng palitan dito, kaya hindi ka makapagmumungkahi. Magagawa ito ng mga admin ng server.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Tinanggap mo ito noong {date} · {n} Munggo ang hawak sa tiwala",
+  "✅ You took this up on {date}": "✅ Tinanggap mo ito noong {date}",
   "👥 Your community's admins": "👥 Ang mga admin ng iyong komunidad",
   "💻 Scan from a browser": "💻 I-scan mula sa browser",
   "📋 Copy": "📋 Kopyahin",

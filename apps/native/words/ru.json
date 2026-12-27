@@ -1502,7 +1502,6 @@
     "other": "Передать {n} боба исполнителю? Это действие окончательное."
   },
   "Could not cancel.": "Не удалось отменить.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Открыть объявление",
   "Notice\u0004alert title": "Уведомление",
   "Transaction details not found locally. Please try viewing the post.": "Детали сделки не найдены локально. Попробуйте открыть объявление.",
@@ -5746,7 +5745,6 @@
   "Books: how it's going": "Учёт: как идут дела",
   "Fee": "Плата",
   "Free": "Бесплатно",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Бесплатно. Ничего не удерживается: сначала владелец соглашается.",
   "Go on": "Продолжить",
   "Go on to post": "Перейти к публикации",
   "Go straight in and add what you keep.": "Перейдите сразу к добавлению своих записей.",
@@ -6904,6 +6902,7 @@
   "…more\u0004shows the rest of a long message": "…ещё",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Когда бобы выключены, здесь нельзя совершать сделки, поэтому вы не можете предлагать. Администраторы узла могут.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Вы взялись за это {date} · {n} бобов удержано в сделке",
+  "✅ You took this up on {date}": "✅ Вы взялись за это {date}",
   "👥 Your community's admins": "👥 Администраторы вашего сообщества",
   "💻 Scan from a browser": "💻 Сканировать из браузера",
   "📋 Copy": "📋 Копировать",

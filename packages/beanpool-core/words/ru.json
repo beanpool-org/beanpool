@@ -4280,6 +4280,7 @@
   "Block {name}": "Заблокировать {name}",
   "Unblock {name}": "Разблокировать {name}",
   "Approve and hold in trust": "Подтвердить и удержать",
+  "Approve": "Подтвердить",
   "Cancel deal": "Отменить сделку",
   "{n} hour|{n} hours": {
     "one": "{n} час",
@@ -4335,6 +4336,9 @@
     "other": "Ничего не удерживается, пока {name} не согласится. Затем на удержании будет {n} боба. После возврата вы переводите их, и {name} получает {net}. Плата за рынок {rate} идёт в Общие проекты."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Сделайте, что договорились, и попросите {name} перевести бобы. Плата за рынок {rate} вычитается, вы получите {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Сделайте, что договорились, и попросите {name} перевести бобы.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Бесплатно. Ничего не удерживается: сначала владелец соглашается.",
   "If this post still shows here, you have not had your Beans yet.": "Если это объявление всё ещё здесь, вы пока не получили свои бобы.",
   "Cancel this deal? It is free, so no Beans move.": "Отменить эту сделку? Она бесплатная, бобы никуда не переходят.",
   "Deal cancelled. It was free, so no Beans moved.": "Сделка отменена. Она была бесплатной, бобы никуда не переходили.",
@@ -4361,10 +4365,10 @@
     "other": "🤝 {n} боба на удержании"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} боб удержан на {units}.",
-    "few": "{n} боба удержаны на {units}.",
-    "many": "{n} бобов удержано на {units}.",
-    "other": "{n} боба удержано на {units}."
+    "one": "{n} боб на удержании как плата за {units}.",
+    "few": "{n} боба на удержании как плата за {units}.",
+    "many": "{n} бобов на удержании как плата за {units}.",
+    "other": "{n} боба на удержании как плата за {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} боб на удержании.",

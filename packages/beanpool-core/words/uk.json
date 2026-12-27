@@ -4280,6 +4280,7 @@
   "Block {name}": "Заблокувати {name}",
   "Unblock {name}": "Розблокувати {name}",
   "Approve and hold in trust": "Схвалити та передати на довірче утримання",
+  "Approve": "Схвалити",
   "Cancel deal": "Скасувати обмін",
   "{n} hour|{n} hours": {
     "one": "{n} година",
@@ -4335,6 +4336,9 @@
     "other": "Нічого не утримується, доки {name} не погодиться. Потім утримується {n} боба. Після повернення ви виплачуєте їх, і {name} отримує {net}. Ринковий збір {rate} іде до «Спільного»."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Зробіть домовлене, а потім попросіть {name} виплатити боби. Після ринкового збору {rate} ви отримаєте {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Зробіть домовлене, а потім попросіть {name} виплатити боби.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Позичання безкоштовне. Нічого не утримується: позикодавець спершу має погодитися.",
   "If this post still shows here, you have not had your Beans yet.": "Якщо ця публікація ще тут, ви ще не отримали свої боби.",
   "Cancel this deal? It is free, so no Beans move.": "Скасувати цей обмін? Він безкоштовний, тож боби не переходять.",
   "Deal cancelled. It was free, so no Beans moved.": "Обмін скасовано. Він був безкоштовний, тож боби не переходили.",
@@ -4361,10 +4365,10 @@
     "other": "🤝 {n} боба в трасті"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} біб утримується за {units}.",
-    "few": "{n} боби утримуються за {units}.",
-    "many": "{n} бобів утримується за {units}.",
-    "other": "{n} боба утримується за {units}."
+    "one": "{n} біб утримується як плата за {units}.",
+    "few": "{n} боби утримуються як плата за {units}.",
+    "many": "{n} бобів утримується як плата за {units}.",
+    "other": "{n} боба утримується як плата за {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} біб у трасті.",

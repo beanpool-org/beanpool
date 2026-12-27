@@ -3934,6 +3934,7 @@
   "Block {name}": "Blocca {name}",
   "Unblock {name}": "Sblocca {name}",
   "Approve and hold in trust": "Approva e trattiene in garanzia",
+  "Approve": "Approva",
   "Cancel deal": "Annulla accordo",
   "{n} hour|{n} hours": {
     "one": "{n} ora",
@@ -3973,6 +3974,9 @@
     "other": "Non viene trattenuto nulla finché {name} non dice di sì. Poi {n} fagioli restano in garanzia. Dopo la restituzione li sblocchi e {name} riceve {net}. La tariffa di mercato del {rate} va ai Beni comuni."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Fai quanto concordato, poi chiedi a {name} di sbloccare i fagioli. Dopo la tariffa di mercato del {rate} ricevi {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Fai quanto concordato, poi chiedi a {name} di sbloccare i fagioli.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Prestito gratuito. Non viene trattenuto nulla: prima chi presta deve accettare.",
   "If this post still shows here, you have not had your Beans yet.": "Se questo annuncio è ancora qui, non hai ancora ricevuto i tuoi fagioli.",
   "Cancel this deal? It is free, so no Beans move.": "Annullare questo accordo? È gratuito, quindi nessun fagiolo si sposta.",
   "Deal cancelled. It was free, so no Beans moved.": "Accordo annullato. Era gratuito, quindi nessun fagiolo si è spostato.",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} fagioli in garanzia"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} fagiolo è in garanzia per {units}.",
-    "other": "{n} fagioli sono in garanzia per {units}."
+    "one": "{n} fagiolo è in garanzia come pagamento di {units}.",
+    "other": "{n} fagioli sono in garanzia come pagamento di {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} fagiolo è in garanzia.",

@@ -3934,6 +3934,7 @@
   "Block {name}": "Bloquear {name}",
   "Unblock {name}": "Desbloquear {name}",
   "Approve and hold in trust": "Aprovar e reter em custódia",
+  "Approve": "Aprovar",
   "Cancel deal": "Cancelar acordo",
   "{n} hour|{n} hours": {
     "one": "{n} hora",
@@ -3973,6 +3974,9 @@
     "other": "Nada fica retido até que {name} diga que sim. Depois {n} feijões ficam em custódia. Quando o item for devolvido, você libera os feijões e {name} recebe {net}. A taxa de mercado de {rate} vai para os Bens comuns."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Faça o que foi combinado e peça a {name} que libere os feijões. Depois da taxa de mercado de {rate} você recebe {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Faça o que foi combinado e peça a {name} que libere os feijões.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Grátis para pegar emprestado. Nada fica retido: quem empresta diz sim primeiro.",
   "If this post still shows here, you have not had your Beans yet.": "Se esta publicação ainda aparece aqui, você ainda não recebeu seus feijões.",
   "Cancel this deal? It is free, so no Beans move.": "Cancelar este acordo? É grátis, então nenhum feijão se move.",
   "Deal cancelled. It was free, so no Beans moved.": "Acordo cancelado. Era grátis, então nenhum feijão se moveu.",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} feijões em custódia"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} feijão está em custódia por {units}.",
-    "other": "{n} feijões estão em custódia por {units}."
+    "one": "{n} feijão está em custódia como pagamento de {units}.",
+    "other": "{n} feijões estão em custódia como pagamento de {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} feijão está em custódia.",

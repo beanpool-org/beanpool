@@ -3761,6 +3761,7 @@
   "Block {name}": "屏蔽 {name}",
   "Unblock {name}": "取消屏蔽 {name}",
   "Approve and hold in trust": "批准并暂管",
+  "Approve": "批准",
   "Cancel deal": "取消交易",
   "{n} hour|{n} hours": {
     "other": "{n} 小时"
@@ -3792,6 +3793,9 @@
     "other": "在 {name} 同意之前不会扣留任何款项。之后 {n} 颗豆子将被托管。物品归还后你放款，{name} 得到 {net}。{rate} 市场手续费归公共资金池。"
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "按约定完成后，请 {name} 放款。扣除 {rate} 市场手续费后，你得到 {net}。",
+  "Do what you agreed, then ask {name} to release the Beans.": "按约定完成后，请 {name} 放款。",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "免费借用。无需暂扣任何费用：出借方须先同意。",
   "If this post still shows here, you have not had your Beans yet.": "如果这条帖子仍在这里，说明你还没有收到豆子。",
   "Cancel this deal? It is free, so no Beans move.": "取消这笔交易吗？它是免费的，不会转移任何豆子。",
   "Deal cancelled. It was free, so no Beans moved.": "交易已取消。它是免费的，没有豆子转移。",

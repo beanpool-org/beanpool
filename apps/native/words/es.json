@@ -1362,7 +1362,6 @@
     "other": "¿Liberar {n} frijoles al proveedor? Esta acción es definitiva."
   },
   "Could not cancel.": "No se pudo cancelar.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Ver publicación",
   "Notice\u0004alert title": "Aviso",
   "Transaction details not found locally. Please try viewing the post.": "Los detalles de la transacción no se encontraron localmente. Prueba a ver la publicación.",
@@ -5338,7 +5337,6 @@
   "Books: how it's going": "Cuentas: cómo va todo",
   "Fee": "Tarifa",
   "Free": "Gratis",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Gratis para pedir prestado. No se retiene nada: quien presta dice que sí primero.",
   "Go on": "Continuar",
   "Go on to post": "Continuar para publicar",
   "Go straight in and add what you keep.": "Entra directamente y agrega lo que guardas.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…más",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Con los frijoles desactivados, aquí no puedes completar un intercambio, así que no puedes proponer. Los administradores del nodo sí pueden.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Tomaste esto el {date} · {n} frijoles retenidos en custodia",
+  "✅ You took this up on {date}": "✅ Tomaste esto el {date}",
   "👥 Your community's admins": "👥 Los administradores de tu comunidad",
   "💻 Scan from a browser": "💻 Escanear desde un navegador",
   "📋 Copy": "📋 Copiar",

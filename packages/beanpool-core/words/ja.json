@@ -3761,6 +3761,7 @@
   "Block {name}": "{name}をブロック",
   "Unblock {name}": "{name}のブロックを解除",
   "Approve and hold in trust": "承認して預かり保管する",
+  "Approve": "承認する",
   "Cancel deal": "取引をキャンセル",
   "{n} hour|{n} hours": {
     "other": "{n}時間"
@@ -3792,6 +3793,9 @@
     "other": "{name}さんが承諾するまで何も預かりません。その後、{n}豆が預かりになります。返却されたらあなたが支払い、{name}さんは{net}を受け取ります。{rate}の市場手数料はコモンズに入ります。"
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "約束したことを行ってから、{name}さんに豆の支払いを依頼してください。{rate}の市場手数料を引いて{net}を受け取ります。",
+  "Do what you agreed, then ask {name} to release the Beans.": "約束したことを行ってから、{name}さんに豆の支払いを依頼してください。",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "無料で借りられます。何も保留されません。まず貸し手が同意します。",
   "If this post still shows here, you have not had your Beans yet.": "この投稿がまだ表示されている場合、豆はまだ受け取っていません。",
   "Cancel this deal? It is free, so no Beans move.": "この取引をキャンセルしますか？無料なので豆は動きません。",
   "Deal cancelled. It was free, so no Beans moved.": "取引はキャンセルされました。無料だったため豆は動いていません。",

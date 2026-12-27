@@ -3934,6 +3934,7 @@
   "Block {name}": "{name} को ब्लॉक करें",
   "Unblock {name}": "{name} को अनब्लॉक करें",
   "Approve and hold in trust": "स्वीकृत करें और सुरक्षित रखें",
+  "Approve": "स्वीकृत करें",
   "Cancel deal": "सौदा रद्द करें",
   "{n} hour|{n} hours": {
     "one": "{n} घंटा",
@@ -3973,6 +3974,9 @@
     "other": "{name} के हाँ कहने तक कुछ भी रोका नहीं जाता। फिर {n} फलियाँ ट्रस्ट में रखी जाती हैं। चीज़ लौटने पर आप उन्हें जारी करते हैं और {name} को {net} मिलती हैं। {rate} बाज़ार शुल्क साझा संसाधन में जाता है।"
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "जो तय हुआ वह करें, फिर {name} से फलियाँ जारी करने को कहें। {rate} बाज़ार शुल्क के बाद आपको {net} मिलती हैं।",
+  "Do what you agreed, then ask {name} to release the Beans.": "जो तय हुआ वह करें, फिर {name} से फलियाँ जारी करने को कहें।",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "उधार लेने के लिए मुफ़्त। कुछ भी रोका नहीं जाता: पहले उधार देने वाला हाँ कहता है।",
   "If this post still shows here, you have not had your Beans yet.": "अगर यह पोस्ट अब भी यहाँ दिख रही है, तो आपको अपनी फलियाँ अभी नहीं मिली हैं।",
   "Cancel this deal? It is free, so no Beans move.": "यह सौदा रद्द करें? यह मुफ़्त है, इसलिए कोई फली नहीं हिलती।",
   "Deal cancelled. It was free, so no Beans moved.": "सौदा रद्द हो गया। यह मुफ़्त था, इसलिए कोई फली नहीं हिली।",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} फलियाँ ट्रस्ट में"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{units} के लिए {n} फली ट्रस्ट में रखी है।",
-    "other": "{units} के लिए {n} फलियाँ ट्रस्ट में रखी हैं।"
+    "one": "{units} के बदले {n} फली ट्रस्ट में रखी है।",
+    "other": "{units} के बदले {n} फलियाँ ट्रस्ट में रखी हैं।"
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} फली ट्रस्ट में रखी है।",

@@ -3761,6 +3761,7 @@
   "Block {name}": "Chặn {name}",
   "Unblock {name}": "Bỏ chặn {name}",
   "Approve and hold in trust": "Duyệt và giữ an toàn",
+  "Approve": "Duyệt",
   "Cancel deal": "Hủy giao dịch",
   "{n} hour|{n} hours": {
     "other": "{n} giờ"
@@ -3792,6 +3793,9 @@
     "other": "Không có gì bị giữ cho đến khi {name} đồng ý. Sau đó {n} đậu được giữ uỷ thác. Khi món đồ được trả lại, bạn giải phóng và {name} nhận {net}. Phí chợ {rate} vào Commons."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Làm đúng như đã thoả thuận, rồi nhờ {name} giải phóng đậu. Sau phí chợ {rate} bạn nhận {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Làm đúng như đã thoả thuận, rồi nhờ {name} giải phóng đậu.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Mượn miễn phí. Không có khoản nào bị giữ: người cho mượn đồng ý trước.",
   "If this post still shows here, you have not had your Beans yet.": "Nếu bài đăng này vẫn còn ở đây, bạn chưa nhận được đậu của mình.",
   "Cancel this deal? It is free, so no Beans move.": "Hủy giao dịch này? Giao dịch miễn phí nên không có đậu nào được chuyển.",
   "Deal cancelled. It was free, so no Beans moved.": "Đã hủy giao dịch. Giao dịch miễn phí nên không có đậu nào được chuyển.",
@@ -3812,7 +3816,7 @@
     "other": "🤝 {n} đậu đang giữ uỷ thác"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "other": "{n} đậu được giữ uỷ thác cho {units}."
+    "other": "{n} đậu được giữ uỷ thác để trả cho {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "other": "{n} đậu được giữ uỷ thác."

@@ -3934,6 +3934,7 @@
   "Block {name}": "مسدود کردن {name}",
   "Unblock {name}": "رفع مسدودیت {name}",
   "Approve and hold in trust": "تأیید و نگهداری در امانت",
+  "Approve": "تأیید",
   "Cancel deal": "لغو معامله",
   "{n} hour|{n} hours": {
     "one": "{n} ساعت",
@@ -3973,6 +3974,9 @@
     "other": "تا زمانی که {name} موافقت نکند، چیزی نگه داشته نمی‌شود. سپس {n} لوبیا در امانت می‌ماند. پس از بازگشت آن‌ها را آزاد می‌کنید و {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "کار توافق‌شده را انجام دهید و سپس از {name} بخواهید لوبیا را آزاد کند. پس از کارمزد بازار {rate}، {net} دریافت می‌کنید.",
+  "Do what you agreed, then ask {name} to release the Beans.": "کار توافق‌شده را انجام دهید و سپس از {name} بخواهید لوبیا را آزاد کند.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "امانت گرفتن رایگان است. چیزی کسر نمی‌شود: ابتدا امانت‌دهنده موافقت می‌کند.",
   "If this post still shows here, you have not had your Beans yet.": "اگر این آگهی هنوز اینجا دیده می‌شود، هنوز لوبیای خود را دریافت نکرده‌اید.",
   "Cancel this deal? It is free, so no Beans move.": "این معامله لغو شود؟ رایگان است، پس هیچ لوبیایی جابه‌جا نمی‌شود.",
   "Deal cancelled. It was free, so no Beans moved.": "معامله لغو شد. رایگان بود، پس هیچ لوبیایی جابه‌جا نشد.",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} لوبیا در امانت"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} لوبیا برای {units} در امانت است.",
-    "other": "{n} لوبیا برای {units} در امانت است."
+    "one": "{n} لوبیا بابت {units} در امانت است.",
+    "other": "{n} لوبیا بابت {units} در امانت است."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} لوبیا در امانت است.",

@@ -1857,6 +1857,8 @@ function formatSystemMessage(
     const beansStr = amount ? `${amount} Beans` : 'Beans';
 
     if (systemType === 'ESCROW_FUNDED') {
+        // The node writes this line for a free deal too: nothing is held, in core's words (already the member's language).
+        if (meta?.amount_c === 0) return dealChatLine('ESCROW_FUNDED', meta, myPubkey) as string;
         return `${beansStr} held in trust.`;
     }
     if (systemType === 'ESCROW_RELEASED') {

@@ -1362,7 +1362,6 @@
     "other": "Liberar {n} feijões para o prestador? Esta ação é definitiva."
   },
   "Could not cancel.": "Não foi possível cancelar.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Ver anúncio",
   "Notice\u0004alert title": "Aviso",
   "Transaction details not found locally. Please try viewing the post.": "Detalhes da transação não encontrados localmente. Tente visualizar o anúncio.",
@@ -5338,7 +5337,6 @@
   "Books: how it's going": "Contabilidade: como vão as coisas",
   "Fee": "Taxa",
   "Free": "Grátis",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Grátis para pegar emprestado. Nada fica retido: quem empresta diz sim primeiro.",
   "Go on": "Continuar",
   "Go on to post": "Continuar para publicar",
   "Go straight in and add what you keep.": "Entre direto e adicione o que você guarda.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…mais",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Com os feijões desativados, você não pode concluir uma troca aqui, então não pode propor. Os administradores do nó podem.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia",
+  "✅ You took this up on {date}": "✅ Você aceitou isto em {date}",
   "👥 Your community's admins": "👥 Administração da sua comunidade",
   "💻 Scan from a browser": "💻 Escanear de um navegador",
   "📋 Copy": "📋 Copiar",

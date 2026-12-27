@@ -3934,6 +3934,7 @@
   "Block {name}": "{name} کو بلاک کریں",
   "Unblock {name}": "{name} کو ان بلاک کریں",
   "Approve and hold in trust": "منظور کریں اور امانت میں رکھیں",
+  "Approve": "منظور کریں",
   "Cancel deal": "سودا منسوخ کریں",
   "{n} hour|{n} hours": {
     "one": "{n} گھنٹہ",
@@ -3973,6 +3974,9 @@
     "other": "{name} کے ہاں کہنے تک کچھ بھی روکا نہیں جاتا۔ پھر {n} پھلیاں امانت میں رکھی جاتی ہیں۔ واپسی پر آپ انہیں جاری کرتے ہیں اور {name} کو {net} ملتی ہیں۔ {rate} بازار فیس مشترکہ سیکشن میں جاتی ہے۔"
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "جو طے ہوا وہ کریں، پھر {name} سے پھلیاں جاری کرنے کو کہیں۔ {rate} بازار فیس کے بعد آپ کو {net} ملتی ہیں۔",
+  "Do what you agreed, then ask {name} to release the Beans.": "جو طے ہوا وہ کریں، پھر {name} سے پھلیاں جاری کرنے کو کہیں۔",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "ادھار لینا مفت ہے۔ کچھ بھی روکا نہیں جاتا: ادھار دینے والا پہلے ہاں کہتا ہے۔",
   "If this post still shows here, you have not had your Beans yet.": "اگر یہ پوسٹ ابھی تک یہاں نظر آ رہی ہے تو آپ کو اپنی پھلیاں ابھی نہیں ملیں۔",
   "Cancel this deal? It is free, so no Beans move.": "یہ سودا منسوخ کریں؟ یہ مفت ہے، اس لیے کوئی پھلی منتقل نہیں ہوتی۔",
   "Deal cancelled. It was free, so no Beans moved.": "سودا منسوخ ہو گیا۔ یہ مفت تھا، اس لیے کوئی پھلی منتقل نہیں ہوئی۔",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} پھلیاں امانت میں"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{units} کے لیے {n} پھلی امانت میں محفوظ ہے۔",
-    "other": "{units} کے لیے {n} پھلیاں امانت میں محفوظ ہیں۔"
+    "one": "{units} کے بدلے {n} پھلی امانت میں محفوظ ہے۔",
+    "other": "{units} کے بدلے {n} پھلیاں امانت میں محفوظ ہیں۔"
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} پھلی امانت میں محفوظ ہے۔",

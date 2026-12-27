@@ -3934,6 +3934,7 @@
   "Block {name}": "{name}-ஐத் தடு",
   "Unblock {name}": "{name}-இன் தடையை நீக்கு",
   "Approve and hold in trust": "ஒப்புதல் அளித்து நம்பிக்கையுடன் வைக்கவும்",
+  "Approve": "ஒப்புதல் அளிக்கவும்",
   "Cancel deal": "ஒப்பந்தத்தை ரத்து செய்",
   "{n} week|{n} weeks": {
     "one": "{n} வாரம்",
@@ -3969,6 +3970,9 @@
     "other": "{name} ஒப்புக்கொள்ளும் வரை எதுவும் நிறுத்தி வைக்கப்படாது. பின்னர் {n} பயறுகள் பொறுப்பில் வைக்கப்படும். திரும்ப வந்ததும் நீங்கள் விடுவிக்கிறீர்கள், {name} {net} பெறுகிறார். {rate} சந்தைக் கட்டணம் பொது நிதிக்குச் செல்கிறது."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "ஒப்புக்கொண்டதைச் செய்து, பயறுகளை விடுவிக்க {name} இடம் கேளுங்கள். {rate} சந்தைக் கட்டணத்திற்குப் பிறகு நீங்கள் {net} பெறுவீர்கள்.",
+  "Do what you agreed, then ask {name} to release the Beans.": "ஒப்புக்கொண்டதைச் செய்து, பயறுகளை விடுவிக்க {name} இடம் கேளுங்கள்.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "இரவல் பெற இலவசம். எதுவும் நிறுத்தி வைக்கப்படாது: முதலில் இரவல் தருபவர் ஒப்புக்கொள்ள வேண்டும்.",
   "If this post still shows here, you have not had your Beans yet.": "இந்தப் பதிவு இன்னும் இங்கே தெரிந்தால், உங்கள் பயறுகள் இன்னும் கிடைக்கவில்லை.",
   "Cancel this deal? It is free, so no Beans move.": "இந்த ஒப்பந்தத்தை ரத்து செய்யவா? இது இலவசம், எனவே பயறுகள் எதுவும் நகராது.",
   "Deal cancelled. It was free, so no Beans moved.": "ஒப்பந்தம் ரத்து செய்யப்பட்டது. அது இலவசம், எனவே பயறுகள் நகரவில்லை.",
@@ -3991,8 +3995,8 @@
     "other": "🤝 {n} பயறுகள் பொறுப்பில்"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{units} க்கு {n} பயறு பொறுப்பில் உள்ளது.",
-    "other": "{units} க்கு {n} பயறுகள் பொறுப்பில் உள்ளன."
+    "one": "{units} என்பதற்கான விலையாக {n} பயறு பொறுப்பில் உள்ளது.",
+    "other": "{units} என்பதற்கான விலையாக {n} பயறுகள் பொறுப்பில் உள்ளன."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} பயறு பொறுப்பில் உள்ளது.",

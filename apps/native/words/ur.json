@@ -1362,7 +1362,6 @@
     "other": "فراہم کنندہ کو {n} پھلیاں جاری کریں؟ یہ عمل حتمی ہے۔"
   },
   "Could not cancel.": "منسوخ نہیں کیا جا سکا۔",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "پوسٹ دیکھیں",
   "Notice\u0004alert title": "اطلاع",
   "Transaction details not found locally. Please try viewing the post.": "لین دین کی تفصیلات مقامی طور پر نہیں ملیں۔ براہ کرم پوسٹ دیکھ کر کوشش کریں۔",
@@ -5338,7 +5337,6 @@
   "Books: how it's going": "کھاتہ: کیسا چل رہا ہے",
   "Fee": "فیس",
   "Free": "مفت",
-  "Free to borrow. Nothing is held: the lender says yes first.": "ادھار لینا مفت ہے۔ کچھ بھی روکا نہیں جاتا: ادھار دینے والا پہلے ہاں کہتا ہے۔",
   "Go on": "جاری رکھیں",
   "Go on to post": "پوسٹ کرنے کے لیے آگے بڑھیں",
   "Go straight in and add what you keep.": "سیدھے اندر جائیں اور جو آپ کے پاس ہے اسے شامل کریں۔",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…مزید",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ پھلیاں بند ہونے کی صورت میں آپ یہاں تبادلہ مکمل نہیں کر سکتے، اس لیے تجویز نہیں دے سکتے۔ نوڈ کے ایڈمنز دے سکتے ہیں۔",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ آپ نے یہ {date} کو لیا · {n} پھلیاں امانت میں محفوظ",
+  "✅ You took this up on {date}": "✅ آپ نے یہ {date} کو لیا",
   "👥 Your community's admins": "👥 آپ کی کمیونٹی کے ایڈمنز",
   "💻 Scan from a browser": "💻 براؤزر سے اسکین کریں",
   "📋 Copy": "📋 کاپی",

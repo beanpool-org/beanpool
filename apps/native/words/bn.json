@@ -1362,7 +1362,6 @@
     "other": "সেবাদাতাকে {n}টি শিম রিলিজ করবেন? এই সিদ্ধান্তটি চূড়ান্ত।"
   },
   "Could not cancel.": "বাতিল করা যায়নি।",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "পোস্ট দেখুন",
   "Notice\u0004alert title": "বিজ্ঞপ্তি",
   "Transaction details not found locally. Please try viewing the post.": "লেনদেনের বিবরণ স্থানীয়ভাবে পাওয়া যায়নি। অনুগ্রহ করে পোস্টটি দেখার চেষ্টা করুন।",
@@ -5337,7 +5336,6 @@
   "Books: how it's going": "হিসাব-নিকাশ: কেমন চলছে",
   "Fee": "ফি",
   "Free": "বিনামূল্যে",
-  "Free to borrow. Nothing is held: the lender says yes first.": "ধার নেওয়া বিনামূল্যে। কিছুই আটকে রাখা হয় না: ধারদাতা প্রথমে সম্মতি দেন।",
   "Go on": "এগিয়ে যান",
   "Go on to post": "পোস্ট করতে এগিয়ে যান",
   "Go straight in and add what you keep.": "সরাসরি ভেতরে যান এবং আপনার সংরক্ষিত বিষয়গুলো যোগ করুন।",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…আরও",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ শিম বন্ধ থাকায় আপনি এখানে লেনদেন সম্পন্ন করতে পারবেন না, তাই আপনি উত্থাপন করতে পারবেন না। নোড অ্যাডমিনরা পারেন।",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ আপনি {date} তারিখে এটি নিয়েছেন · {n}টি শিম আস্থায় রাখা আছে",
+  "✅ You took this up on {date}": "✅ আপনি {date} তারিখে এটি নিয়েছেন",
   "👥 Your community's admins": "👥 আপনার কমিউনিটির অ্যাডমিনরা",
   "💻 Scan from a browser": "💻 ব্রাউজার থেকে স্ক্যান করুন",
   "📋 Copy": "📋 কপি করুন",

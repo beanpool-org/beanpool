@@ -1362,7 +1362,6 @@
     "other": "Débloquer {n} haricots pour le prestataire ? Cette action est définitive."
   },
   "Could not cancel.": "Impossible d'annuler.",
-  "{title}: {text}": "{title} : {text}",
   "View Post": "Voir l'annonce",
   "Notice\u0004alert title": "Avis",
   "Transaction details not found locally. Please try viewing the post.": "Détails de la transaction introuvables localement. Essayez de consulter l'annonce.",
@@ -5338,7 +5337,6 @@
   "Books: how it's going": "Comptes : où vous en êtes",
   "Fee": "Frais",
   "Free": "Gratuit",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Gratuit à l'emprunt. Rien n'est retenu : la personne qui prête doit d'abord accepter.",
   "Go on": "Continuer",
   "Go on to post": "Continuer pour publier",
   "Go straight in and add what you keep.": "Commencez directement et ajoutez ce que vous conservez.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…plus",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Les haricots étant désactivés, vous ne pouvez pas conclure d’échange ici, donc vous ne pouvez pas faire de proposition. Les administrateurs du nœud, eux, le peuvent.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Vous avez accepté ceci le {date} · {n} haricots retenus en fiducie",
+  "✅ You took this up on {date}": "✅ Vous avez accepté ceci le {date}",
   "👥 Your community's admins": "👥 Les administrateurs de votre communauté",
   "💻 Scan from a browser": "💻 Scanner depuis un navigateur",
   "📋 Copy": "📋 Copier",

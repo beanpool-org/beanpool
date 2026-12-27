@@ -1502,7 +1502,6 @@
     "other": "Виплатити {n} боба виконавцю? Ця дія остаточна."
   },
   "Could not cancel.": "Не вдалося скасувати.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Переглянути оголошення",
   "Notice\u0004alert title": "Повідомлення",
   "Transaction details not found locally. Please try viewing the post.": "Деталі обміну не знайдено локально. Спробуйте переглянути оголошення.",
@@ -5745,7 +5744,6 @@
   "Books: how it's going": "Облік: як ідуть справи",
   "Fee": "Плата",
   "Free": "Безкоштовно",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Позичання безкоштовне. Нічого не утримується: позикодавець спершу має погодитися.",
   "Go on": "Продовжити",
   "Go on to post": "Перейти до публікації",
   "Go straight in and add what you keep.": "Перейдіть одразу та додайте те, що ви зберігаєте.",
@@ -6904,6 +6902,7 @@
   "…more\u0004shows the rest of a long message": "…ще",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Коли боби вимкнено, тут не можна завершувати обміни, тому ви не можете пропонувати. Адміністратори вузла можуть.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ви взялися за це {date} · {n} бобів на довірчому утриманні",
+  "✅ You took this up on {date}": "✅ Ви взялися за це {date}",
   "👥 Your community's admins": "👥 Адміністратори вашої спільноти",
   "💻 Scan from a browser": "💻 Сканувати з браузера",
   "📋 Copy": "📋 Копіювати",

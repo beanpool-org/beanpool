@@ -4626,6 +4626,7 @@
   "Block {name}": "حظر {name}",
   "Unblock {name}": "إلغاء حظر {name}",
   "Approve and hold in trust": "الموافقة والحفظ في الأمانة",
+  "Approve": "الموافقة",
   "Cancel deal": "إلغاء الصفقة",
   "{n} week|{n} weeks": {
     "zero": "{n} أسبوع",
@@ -4689,6 +4690,9 @@
     "other": "لا يُحجز أي شيء حتى يوافق {name}. ثم تُحجز {n} فاصوليا في الضمان. وبعد الإرجاع تحررها فيحصل {name} على {net}. رسوم السوق {rate} تذهب إلى المشاع."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "نفّذ ما اتفقتما عليه ثم اطلب من {name} تحرير الفاصوليا. بعد رسوم السوق {rate} تحصل على {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "نفّذ ما اتفقتما عليه ثم اطلب من {name} تحرير الفاصوليا.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "استعارة مجانية. لا يُحجز أي شيء: يوافق المُقرض أولًا.",
   "If this post still shows here, you have not had your Beans yet.": "إذا كان هذا المنشور لا يزال ظاهرًا هنا، فأنت لم تحصل على الفاصوليا بعد.",
   "Cancel this deal? It is free, so no Beans move.": "إلغاء هذه الصفقة؟ إنها مجانية، فلا تنتقل أي فاصوليا.",
   "Deal cancelled. It was free, so no Beans moved.": "أُلغيت الصفقة. كانت مجانية، فلم تنتقل أي فاصوليا.",
@@ -4719,12 +4723,12 @@
     "other": "🤝 {n} فاصوليا محجوزة في الضمان"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "zero": "{n} فاصوليا محجوزة في الضمان لمدة {units}.",
-    "one": "{n} فاصوليا محجوزة في الضمان لمدة {units}.",
-    "two": "{n} فاصوليا محجوزة في الضمان لمدة {units}.",
-    "few": "{n} فاصوليا محجوزة في الضمان لمدة {units}.",
-    "many": "{n} فاصوليا محجوزة في الضمان لمدة {units}.",
-    "other": "{n} فاصوليا محجوزة في الضمان لمدة {units}."
+    "zero": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "one": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "two": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "few": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "many": "{n} فاصوليا محجوزة في الضمان مقابل {units}.",
+    "other": "{n} فاصوليا محجوزة في الضمان مقابل {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "zero": "{n} فاصوليا محجوزة في الضمان.",

@@ -12,7 +12,7 @@
  * admin"), and carries the admin's reason as they typed it: their words, shown as written.
  */
 import { formatHundredths, isHundredths } from './hundredths.js';
-import { dealCancelledLine } from './money-words.js';
+import { DEAL_WORDS, dealCancelledLine } from './money-words.js';
 import { t, tn, word, type WordKey } from './words.js';
 
 /** The deal line types this file draws; any other type is the caller's to show. */
@@ -90,6 +90,8 @@ export function dealChatLine(systemType: string | null | undefined, metadata: un
     const sum = isHundredths(c) && c > 0 ? { n: c / 100, values: { n: formatHundredths(c) } } : null;
     switch (systemType as DealLineType) {
         case 'ESCROW_FUNDED':
+            // The node writes this line for a free deal too (amount_c 0): nothing is held. A figure that isn't there is not free.
+            if (c === 0) return t(DEAL_WORDS.free);
             return sum ? tn(sum.n, '{n} Bean held in trust.', '{n} Beans held in trust.', sum.values) : t('Beans held in trust.');
         case 'ESCROW_RELEASED': {
             const provider = textOf(meta.sellerPubkey) ?? textOf(seller);

@@ -3934,6 +3934,7 @@
   "Block {name}": "{name}-কে ব্লক করুন",
   "Unblock {name}": "{name}-কে আনব্লক করুন",
   "Approve and hold in trust": "অনুমোদন করুন এবং আমানতে রাখুন",
+  "Approve": "অনুমোদন করুন",
   "Cancel deal": "চুক্তি বাতিল করুন",
   "{n} hour|{n} hours": {
     "one": "{n} ঘণ্টা",
@@ -3973,6 +3974,9 @@
     "other": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আস্থায় রাখা হয়। ফেরত এলে আপনি ছাড়েন এবং {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।"
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "যা ঠিক হয়েছিল তা করুন, তারপর {name}-কে শিম ছাড়তে বলুন। {rate} বাজার ফি বাদে আপনি পাবেন {net}।",
+  "Do what you agreed, then ask {name} to release the Beans.": "যা ঠিক হয়েছিল তা করুন, তারপর {name}-কে শিম ছাড়তে বলুন।",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "ধার নেওয়া বিনামূল্যে। কিছুই আটকে রাখা হয় না: ধারদাতা প্রথমে সম্মতি দেন।",
   "If this post still shows here, you have not had your Beans yet.": "এই পোস্টটি যদি এখনও এখানে দেখা যায়, তবে আপনি এখনও আপনার শিম পাননি।",
   "Cancel this deal? It is free, so no Beans move.": "এই চুক্তি বাতিল করবেন? এটি বিনামূল্যে, তাই কোনো শিম সরবে না।",
   "Deal cancelled. It was free, so no Beans moved.": "চুক্তি বাতিল হয়েছে। এটি বিনামূল্যে ছিল, তাই কোনো শিম সরেনি।",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n}টি শিম আস্থায়"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{units}-এর জন্য {n}টি শিম আস্থায় রাখা হয়েছে।",
-    "other": "{units}-এর জন্য {n}টি শিম আস্থায় রাখা হয়েছে।"
+    "one": "{units} বাবদ {n}টি শিম আস্থায় রাখা হয়েছে।",
+    "other": "{units} বাবদ {n}টি শিম আস্থায় রাখা হয়েছে।"
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n}টি শিম আস্থায় রাখা হয়েছে।",

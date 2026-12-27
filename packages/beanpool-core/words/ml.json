@@ -3934,6 +3934,7 @@
   "Block {name}": "{name}-നെ ബ്ലോക്ക് ചെയ്യുക",
   "Unblock {name}": "{name}-നെ അൺബ്ലോക്ക് ചെയ്യുക",
   "Approve and hold in trust": "അംഗീകരിച്ച് സുരക്ഷിതമായി സൂക്ഷിക്കുക",
+  "Approve": "അംഗീകരിക്കുക",
   "Cancel deal": "ഇടപാട് റദ്ദാക്കുക",
   "{n} week|{n} weeks": {
     "one": "{n} ആഴ്ച",
@@ -3969,6 +3970,9 @@
     "other": "{name} സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തിരികെ കിട്ടുമ്പോൾ നിങ്ങൾ വിട്ടുകൊടുക്കും, {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "ധാരണയായ കാര്യം ചെയ്യുക, തുടർന്ന് പയർ വിട്ടുതരാൻ {name} നോട് ആവശ്യപ്പെടുക. {rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {net} ലഭിക്കും.",
+  "Do what you agreed, then ask {name} to release the Beans.": "ധാരണയായ കാര്യം ചെയ്യുക, തുടർന്ന് പയർ വിട്ടുതരാൻ {name} നോട് ആവശ്യപ്പെടുക.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "സൗജന്യമായി കടം വാങ്ങാം. ഒന്നും തടഞ്ഞുവെക്കില്ല: നൽകുന്നയാൾ ആദ്യം സമ്മതിക്കണം.",
   "If this post still shows here, you have not had your Beans yet.": "ഈ പോസ്റ്റ് ഇപ്പോഴും ഇവിടെ കാണുന്നുണ്ടെങ്കിൽ, നിങ്ങൾക്ക് പയർ ഇതുവരെ ലഭിച്ചിട്ടില്ല.",
   "Cancel this deal? It is free, so no Beans move.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ഇത് സൗജന്യമാണ്, അതിനാൽ പയർ കൈമാറില്ല.",
   "Deal cancelled. It was free, so no Beans moved.": "ഇടപാട് റദ്ദാക്കി. ഇത് സൗജന്യമായിരുന്നു, അതിനാൽ പയർ കൈമാറിയില്ല.",
@@ -3991,8 +3995,8 @@
     "other": "🤝 {n} പയർ ട്രസ്റ്റിൽ"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{units} ന് {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
-    "other": "{units} ന് {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
+    "one": "{units} എന്നതിനുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
+    "other": "{units} എന്നതിനുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",

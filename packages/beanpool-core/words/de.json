@@ -3934,6 +3934,7 @@
   "Block {name}": "{name} blockieren",
   "Unblock {name}": "{name} freigeben",
   "Approve and hold in trust": "Bestätigen und treuhänderisch verwahren",
+  "Approve": "Bestätigen",
   "Cancel deal": "Deal abbrechen",
   "{n} hour|{n} hours": {
     "one": "{n} Stunde",
@@ -3964,7 +3965,7 @@
     "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
     "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
   },
-  "{rate}%": "{rate}%",
+  "{rate}%": "{rate} %",
   "The Beans are held in trust when you confirm.": "Die Bohnen werden treuhänderisch verwahrt, wenn du bestätigst.",
   "The Beans are held in trust when {name} says yes.": "Die Bohnen werden treuhänderisch verwahrt, wenn {name} Ja sagt.",
   "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Nichts wird einbehalten, bis {name} Ja sagt. Dann wird die Gebühr treuhänderisch verwahrt, bis du sie nach der Rückgabe freigibst. Die Marktgebühr von {rate} geht an das Gemeingut.",
@@ -3973,6 +3974,9 @@
     "other": "Nichts wird einbehalten, bis {name} Ja sagt. Dann werden {n} Bohnen treuhänderisch verwahrt. Nach der Rückgabe gibst du sie frei und {name} erhält {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Tu, was vereinbart ist, und bitte dann {name}, die Bohnen freizugeben. Nach der Marktgebühr von {rate} erhältst du {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Tu, was vereinbart ist, und bitte dann {name}, die Bohnen freizugeben.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Kostenlos auszuleihen. Nichts wird einbehalten: Wer verleiht, stimmt zuerst zu.",
   "If this post still shows here, you have not had your Beans yet.": "Wenn dieser Beitrag noch hier steht, hast du deine Bohnen noch nicht erhalten.",
   "Cancel this deal? It is free, so no Beans move.": "Diesen Deal abbrechen? Er ist kostenlos, es bewegen sich keine Bohnen.",
   "Deal cancelled. It was free, so no Beans moved.": "Deal abgebrochen. Er war kostenlos, es haben sich keine Bohnen bewegt.",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} Bohnen verwahrt"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} Bohne wird für {units} verwahrt.",
-    "other": "{n} Bohnen werden für {units} verwahrt."
+    "one": "{n} Bohne wird als Bezahlung für {units} verwahrt.",
+    "other": "{n} Bohnen werden als Bezahlung für {units} verwahrt."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} Bohne wird treuhänderisch verwahrt.",

@@ -3934,6 +3934,7 @@
   "Block {name}": "Mzuie {name}",
   "Unblock {name}": "Ondoa kizuizi kwa {name}",
   "Approve and hold in trust": "Idhinisha na ushikilie kwa amana",
+  "Approve": "Idhinisha",
   "Cancel deal": "Ghairi makubaliano",
   "{n} hour|{n} hours": {
     "one": "saa {n}",
@@ -3973,6 +3974,9 @@
     "other": "Hakuna kinachoshikiliwa hadi {name} akubali. Kisha Maharagwe {n} yanashikiliwa kwa amana. Baada ya kurudishwa, unayaachilia na {name} anapata {net}. Ada ya soko ya {rate} inaenda kwenye Mali za Pamoja."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Fanya mlichokubaliana, kisha mwombe {name} aachilie maharagwe. Baada ya ada ya soko ya {rate} unapata {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Fanya mlichokubaliana, kisha mwombe {name} aachilie maharagwe.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Bure kuazima. Hakuna kinachozuiliwa: mkopeshaji anakubali kwanza.",
   "If this post still shows here, you have not had your Beans yet.": "Ikiwa chapisho hili bado linaonekana hapa, bado hujapata maharagwe yako.",
   "Cancel this deal? It is free, so no Beans move.": "Ghairi makubaliano haya? Ni bure, kwa hivyo hakuna maharagwe yanayohamishwa.",
   "Deal cancelled. It was free, so no Beans moved.": "Makubaliano yameghairiwa. Yalikuwa ya bure, kwa hivyo hakuna maharagwe yaliyohamishwa.",
@@ -3995,8 +3999,8 @@
     "other": "🤝 Maharagwe {n} yameshikiliwa kwa amana"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "Maharagwe {n} yameshikiliwa kwa amana kwa {units}.",
-    "other": "Maharagwe {n} yameshikiliwa kwa amana kwa {units}."
+    "one": "Maharagwe {n} yameshikiliwa kwa amana kama malipo ya {units}.",
+    "other": "Maharagwe {n} yameshikiliwa kwa amana kama malipo ya {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "Maharagwe {n} yameshikiliwa kwa amana.",

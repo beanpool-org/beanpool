@@ -3934,6 +3934,7 @@
   "Block {name}": "Αποκλεισμός: {name}",
   "Unblock {name}": "Ξεμπλοκάρισμα {name}",
   "Approve and hold in trust": "Έγκριση και κράτηση σε καταπίστευμα",
+  "Approve": "Έγκριση",
   "Cancel deal": "Ακύρωση συμφωνίας",
   "{n} hour|{n} hours": {
     "one": "{n} ώρα",
@@ -3973,6 +3974,9 @@
     "other": "Δεν δεσμεύεται τίποτα μέχρι να πει ναι: {name}. Μετά {n} φασόλια μπαίνουν σε καταπίστευμα. Όταν επιστραφεί, τα αποδεσμεύετε και παίρνει {net}: {name}. Το τέλος αγοράς {rate} πηγαίνει στα Κοινά."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Κάντε ό,τι συμφωνήσατε και ζητήστε την αποδέσμευση των φασολιών από: {name}. Μετά το τέλος αγοράς {rate} παίρνετε {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Κάντε ό,τι συμφωνήσατε και ζητήστε την αποδέσμευση των φασολιών από: {name}.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Δωρεάν για δανεισμό. Δεν δεσμεύεται τίποτα: πρώτα συμφωνεί ο δανειστής.",
   "If this post still shows here, you have not had your Beans yet.": "Αν αυτή η δημοσίευση φαίνεται ακόμη εδώ, δεν έχετε πάρει ακόμη τα φασόλια σας.",
   "Cancel this deal? It is free, so no Beans move.": "Ακύρωση αυτής της συμφωνίας; Είναι δωρεάν, άρα δεν μετακινούνται φασόλια.",
   "Deal cancelled. It was free, so no Beans moved.": "Η συμφωνία ακυρώθηκε. Ήταν δωρεάν, άρα δεν μετακινήθηκαν φασόλια.",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} φασόλια σε καταπίστευμα"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} φασόλι σε καταπίστευμα για {units}.",
-    "other": "{n} φασόλια σε καταπίστευμα για {units}."
+    "one": "{n} φασόλι σε καταπίστευμα ως πληρωμή για {units}.",
+    "other": "{n} φασόλια σε καταπίστευμα ως πληρωμή για {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} φασόλι σε καταπίστευμα.",

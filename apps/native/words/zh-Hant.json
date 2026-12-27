@@ -1292,7 +1292,6 @@
     "other": "要撥付 {n} 顆豆子給提供者嗎？此操作將無法變更。"
   },
   "Could not cancel.": "無法取消。",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "查看貼文",
   "Notice\u0004alert title": "通知",
   "Transaction details not found locally. Please try viewing the post.": "本機找不到交易詳細資訊。請嘗試查看貼文。",
@@ -5134,7 +5133,6 @@
   "Books: how it's going": "帳目：營運狀況",
   "Fee": "費用",
   "Free": "免費",
-  "Free to borrow. Nothing is held: the lender says yes first.": "免費借用。不扣留任何款項：須由出借人先同意。",
   "Go on": "繼續",
   "Go on to post": "繼續發布",
   "Go straight in and add what you keep.": "直接進入並新增你保存的物品。",
@@ -6214,6 +6212,7 @@
   "…more\u0004shows the rest of a long message": "…更多",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆子關閉後，你在這裡無法完成交易，所以也無法提出提案。伺服器管理員可以。",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了這一筆 · {n} 顆豆子代管中",
+  "✅ You took this up on {date}": "✅ 你在 {date} 承接了這一筆",
   "👥 Your community's admins": "👥 你社群的管理員",
   "💻 Scan from a browser": "💻 從瀏覽器掃描",
   "📋 Copy": "📋 複製",

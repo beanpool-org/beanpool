@@ -40,7 +40,7 @@ import {
 } from '../lib/e2e-crypto';
 import { chatAuthorWords, chatLineWords } from '../lib/chat-line-words';
 import { dmKeyContext, dmListedPeer, lockForDm, lineMetadata, payloadForChat, isDmNotLocked, DmNotLockedError, dmNotLockedLine, isNodeReadableChat, type DmLineSeal, type LockedLine } from '../lib/dm-lock';
-import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, dealChatLine, cancelDealQuestion, dealCancelledLine, heldChipLine } from '@beanpool/core';
+import { chatAboutDrafts, chatAboutOfLine, hasChatAbout, metadataWithAbout, sealChatAbout, type ChatAbout, formatHundredths, dealChatLine, titledDealLine, cancelDealQuestion, dealCancelledLine, heldChipLine } from '@beanpool/core';
 import { holdConversation, lockedGroupsOrNull, sendRouteOf, groupIdKey, startedDm, GROUP_HOLD_STARTED_DM_TEXT, GROUP_HOLD_UNREAD_TEXT, GROUP_HOLD_UNREAD_OPEN_TEXT, GROUP_CHAT_IS_DM_TEXT } from '../lib/group-hold';
 import { encodePlaintext } from '../lib/e2e-crypto';
 import { groupKeyring, GroupChatKeyError, GroupKeysRequestError, GROUP_KEY_WAITING_TEXT, type GroupKeyring } from '../lib/group-chat-keys';
@@ -188,13 +188,11 @@ function formatSystemMessage(msg: any, myPubkey: string, userTransactions: any[]
         if (msg.metadata) metaObj = JSON.parse(msg.metadata);
     } catch {}
 
-    const getSellerPublicKey = (postId?: string) => {
+    const dealOnPost = (postId?: string): MarketplaceTransaction | undefined => {
         if (!postId) return undefined;
-        if (userTransactions instanceof Map) {
-            return userTransactions.get(postId)?.sellerPublicKey;
-        }
-        return (userTransactions as any[]).find(t => t.postId === postId)?.sellerPublicKey;
+        return userTransactions instanceof Map ? userTransactions.get(postId) : (userTransactions as any[]).find(t => t.postId === postId);
     };
+    const getSellerPublicKey = (postId?: string) => dealOnPost(postId)?.sellerPublicKey;
 
     if (msg.systemType === 'ESCROW_FUNDED') {
         // A per-item deal's trust line carries how many, as its push does (DESIGN-per-item-price-fable.md §2.3): 'Dana took 3 of
@@ -206,10 +204,10 @@ function formatSystemMessage(msg: any, myPubkey: string, userTransactions: any[]
 
     // A deal's line (held in trust, released, cancelled, a settled dispute): from its type and data, in the member's
     // language (core deal-chat-lines.ts), never the node's English copy. The provider's key from the deal when the line
-    // doesn't carry it.
-    const paidBy = typeof metaObj?.transactionId === 'string' ? dealsById?.get(metaObj.transactionId)?.buyerCallsign : undefined;
-    const dealLine = dealChatLine(msg.systemType, metaObj, myPubkey, metaObj?.sellerPubkey ? null : getSellerPublicKey(metaObj?.postId), paidBy);
-    if (dealLine !== null) return dealLine;
+    // doesn't carry it. With the listing's title in front, as the phone's chat has it: one chat carries every deal the two have.
+    const lineDeal = typeof metaObj?.transactionId === 'string' ? dealsById?.get(metaObj.transactionId) : undefined;
+    const dealLine = dealChatLine(msg.systemType, metaObj, myPubkey, metaObj?.sellerPubkey ? null : getSellerPublicKey(metaObj?.postId), lineDeal?.buyerCallsign);
+    if (dealLine !== null) return titledDealLine(dealLine, (lineDeal ?? dealOnPost(metaObj?.postId))?.postTitle);
 
     // Fallback: clean up Ʀ or R in the ciphertext
     let txt = msg.ciphertext || '';

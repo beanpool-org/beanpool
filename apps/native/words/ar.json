@@ -1642,7 +1642,6 @@
     "other": "هل تريد تحرير {n} فاصوليا لمقدّم الخدمة؟ هذا الإجراء نهائي."
   },
   "Could not cancel.": "تعذر الإلغاء.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "عرض المنشور",
   "Notice\u0004alert title": "إشعار",
   "Transaction details not found locally. Please try viewing the post.": "تفاصيل المعاملة غير موجودة محليًا. يُرجى محاولة عرض المنشور.",
@@ -6154,7 +6153,6 @@
   "Books: how it's going": "الحسابات: كيف تسير الأمور",
   "Fee": "الرسوم",
   "Free": "مجاني",
-  "Free to borrow. Nothing is held: the lender says yes first.": "استعارة مجانية. لا يُحجز أي شيء: يوافق المُقرض أولًا.",
   "Go on": "المتابعة",
   "Go on to post": "المتابعة للنشر",
   "Go straight in and add what you keep.": "ابدأ مباشرة وأضف ما تحتفظ به.",
@@ -7364,6 +7362,7 @@
   "…more\u0004shows the rest of a long message": "…المزيد",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ مع إيقاف الفاصوليا، لا يمكنك إتمام عملية تداول هنا، لذا لا يمكنك الاقتراح. يستطيع مسؤولو الخادم ذلك.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ قبلت هذا في {date} · {n} فاصوليا محفوظة بالأمانة",
+  "✅ You took this up on {date}": "✅ قبلت هذا في {date}",
   "👥 Your community's admins": "👥 مسؤولو مجتمعك",
   "💻 Scan from a browser": "💻 امسح من متصفح",
   "📋 Copy": "📋 نسخ",

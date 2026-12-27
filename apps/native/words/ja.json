@@ -1292,7 +1292,6 @@
     "other": "提供者に{n}豆を支払いますか？この決定は変更できません。"
   },
   "Could not cancel.": "キャンセルできませんでした。",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "投稿を見る",
   "Notice\u0004alert title": "お知らせ",
   "Transaction details not found locally. Please try viewing the post.": "端末内に取引の詳細が見つかりません。投稿を表示してみてください。",
@@ -5134,7 +5133,6 @@
   "Books: how it's going": "帳簿: 活動の状況",
   "Fee": "利用料",
   "Free": "無料",
-  "Free to borrow. Nothing is held: the lender says yes first.": "無料で借りられます。何も保留されません。まず貸し手が同意します。",
   "Go on": "進む",
   "Go on to post": "投稿へ進む",
   "Go straight in and add what you keep.": "すぐに始めて、管理するものを追加しましょう。",
@@ -6214,6 +6212,7 @@
   "…more\u0004shows the rest of a long message": "…もっと見る",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆がオフのため、ここでは取引を完了できず、提案もできません。ノード管理者は提案できます。",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ {date}に引き受けました · {n}豆が預かり中",
+  "✅ You took this up on {date}": "✅ {date}に引き受けました",
   "👥 Your community's admins": "👥 コミュニティの管理者",
   "💻 Scan from a browser": "💻 ブラウザからスキャン",
   "📋 Copy": "📋 コピー",

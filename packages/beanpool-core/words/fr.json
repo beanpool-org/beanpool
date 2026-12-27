@@ -3934,6 +3934,7 @@
   "Block {name}": "Bloquer {name}",
   "Unblock {name}": "Débloquer {name}",
   "Approve and hold in trust": "Approuver et retenir en fiducie",
+  "Approve": "Approuver",
   "{n} hour|{n} hours": {
     "one": "{n} heure",
     "other": "{n} heures"
@@ -3972,6 +3973,9 @@
     "other": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricots sont gardés en fiducie. Au retour, vous les débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots. Après les frais de marché de {rate}, vous recevez {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots.",
+  "{title}: {text}": "{title} : {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Gratuit à l'emprunt. Rien n'est retenu : la personne qui prête doit d'abord accepter.",
   "If this post still shows here, you have not had your Beans yet.": "Si cette annonce est encore ici, vous n’avez pas encore reçu vos haricots.",
   "Cancel this deal? It is free, so no Beans move.": "Annuler cet accord ? Il est gratuit : aucun haricot ne bouge.",
   "Deal cancelled. It was free, so no Beans moved.": "Accord annulé. Il était gratuit : aucun haricot n’a bougé.",
@@ -3994,8 +3998,8 @@
     "other": "🤝 {n} haricots en fiducie"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} haricot est en fiducie pour {units}.",
-    "other": "{n} haricots sont en fiducie pour {units}."
+    "one": "{n} haricot est en fiducie, en paiement de {units}.",
+    "other": "{n} haricots sont en fiducie, en paiement de {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} haricot est en fiducie.",

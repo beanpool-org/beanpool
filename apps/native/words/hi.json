@@ -1364,7 +1364,6 @@
     "other": "प्रदाता को {n} फलियाँ जारी करें? यह कार्रवाई अंतिम है।"
   },
   "Could not cancel.": "रद्द नहीं किया जा सका।",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "पोस्ट देखें",
   "Notice\u0004alert title": "सूचना",
   "Transaction details not found locally. Please try viewing the post.": "लेनदेन का विवरण स्थानीय रूप से नहीं मिला। कृपया पोस्ट देखने का प्रयास करें।",
@@ -5352,7 +5351,6 @@
   "Books: how it's going": "बहीखाता: काम कैसा चल रहा है",
   "Fee": "शुल्क",
   "Free": "मुफ़्त",
-  "Free to borrow. Nothing is held: the lender says yes first.": "उधार लेने के लिए मुफ़्त। कुछ भी रोका नहीं जाता: पहले उधार देने वाला हाँ कहता है।",
   "Go on": "आगे बढ़ें",
   "Go on to post": "पोस्ट करने के लिए आगे बढ़ें",
   "Go straight in and add what you keep.": "सीधे अंदर जाएं और जो आपके पास है उसे जोड़ें।",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…और",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ फलियाँ बंद होने पर आप यहाँ लेनदेन पूरा नहीं कर सकते, इसलिए प्रस्ताव नहीं रख सकते। नोड एडमिन रख सकते हैं।",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ आपने इसे {date} को लिया · {n} फलियाँ ट्रस्ट में रखी गईं",
+  "✅ You took this up on {date}": "✅ आपने इसे {date} को लिया",
   "👥 Your community's admins": "👥 आपके समुदाय के एडमिन",
   "💻 Scan from a browser": "💻 ब्राउज़र से स्कैन करें",
   "📋 Copy": "📋 कॉपी करें",

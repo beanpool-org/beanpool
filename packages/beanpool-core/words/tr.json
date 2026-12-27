@@ -3934,6 +3934,7 @@
   "Block {name}": "{name} adlı kişiyi engelle",
   "Unblock {name}": "{name} engelini kaldır",
   "Approve and hold in trust": "Onayla ve güvencede tut",
+  "Approve": "Onayla",
   "Cancel deal": "Takası iptal et",
   "{n} hour|{n} hours": {
     "one": "{n} saat",
@@ -3973,6 +3974,9 @@
     "other": "{name} evet diyene kadar hiçbir şey tutulmaz. Sonra {n} fasulye güvencede tutulur. Geri döndüğünde serbest bırakırsınız ve {name} {net} alır. {rate} pazar ücreti Ortak Alan’a gider."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Anlaştığınız işi yapın, sonra {name} adlı kişiden fasulyeleri serbest bırakmasını isteyin. {rate} pazar ücretinden sonra {net} alırsınız.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Anlaştığınız işi yapın, sonra {name} adlı kişiden fasulyeleri serbest bırakmasını isteyin.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Ödünç alması ücretsizdir. Hiçbir şey tutulmaz: önce ödünç veren evet der.",
   "If this post still shows here, you have not had your Beans yet.": "Bu gönderi hâlâ burada görünüyorsa fasulyelerinizi henüz almadınız.",
   "Cancel this deal? It is free, so no Beans move.": "Bu takas iptal edilsin mi? Ücretsiz, hiçbir fasulye hareket etmez.",
   "Deal cancelled. It was free, so no Beans moved.": "Takas iptal edildi. Ücretsizdi, hiçbir fasulye hareket etmedi.",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} fasulye güvencede"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{units} için {n} fasulye güvencede tutuluyor.",
-    "other": "{units} için {n} fasulye güvencede tutuluyor."
+    "one": "{units} karşılığında {n} fasulye güvencede tutuluyor.",
+    "other": "{units} karşılığında {n} fasulye güvencede tutuluyor."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} fasulye güvencede tutuluyor.",

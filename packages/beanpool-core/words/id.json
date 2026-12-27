@@ -3761,6 +3761,7 @@
   "Block {name}": "Blokir {name}",
   "Unblock {name}": "Buka blokir {name}",
   "Approve and hold in trust": "Setujui dan tahan dalam jaminan",
+  "Approve": "Setujui",
   "Cancel deal": "Batalkan kesepakatan",
   "{n} hour|{n} hours": {
     "other": "{n} jam"
@@ -3792,6 +3793,9 @@
     "other": "Tidak ada yang ditahan sampai {name} setuju. Lalu {n} kacang disimpan dalam jaminan. Setelah barang kembali, Anda melepaskannya dan {name} menerima {net}. Biaya pasar {rate} masuk ke Sarana Bersama."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Lakukan yang disepakati, lalu minta {name} melepaskan kacang. Setelah biaya pasar {rate} Anda menerima {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Lakukan yang disepakati, lalu minta {name} melepaskan kacang.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Gratis dipinjam. Tidak ada yang ditahan: pemberi pinjaman harus setuju terlebih dahulu.",
   "If this post still shows here, you have not had your Beans yet.": "Jika postingan ini masih muncul di sini, Anda belum menerima kacang Anda.",
   "Cancel this deal? It is free, so no Beans move.": "Batalkan kesepakatan ini? Ini gratis, jadi tidak ada kacang yang berpindah.",
   "Deal cancelled. It was free, so no Beans moved.": "Kesepakatan dibatalkan. Itu gratis, jadi tidak ada kacang yang berpindah.",
@@ -3812,7 +3816,7 @@
     "other": "🤝 {n} kacang dalam jaminan"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "other": "{n} kacang disimpan dalam jaminan untuk {units}."
+    "other": "{n} kacang disimpan dalam jaminan sebagai pembayaran untuk {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "other": "{n} kacang disimpan dalam jaminan."

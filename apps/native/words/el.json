@@ -1362,7 +1362,6 @@
     "other": "Αποδέσμευση {n} φασολιών στον πάροχο; Αυτή η ενέργεια είναι οριστική."
   },
   "Could not cancel.": "Δεν ήταν δυνατή η ακύρωση.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Προβολή ανάρτησης",
   "Notice\u0004alert title": "Ειδοποίηση",
   "Transaction details not found locally. Please try viewing the post.": "Τα στοιχεία της συναλλαγής δεν βρέθηκαν τοπικά. Παρακαλούμε δοκιμάστε να δείτε την ανάρτηση.",
@@ -5338,7 +5337,6 @@
   "Books: how it's going": "Βιβλία: πώς πάει",
   "Fee": "Χρέωση",
   "Free": "Δωρεάν",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Δωρεάν για δανεισμό. Δεν δεσμεύεται τίποτα: πρώτα συμφωνεί ο δανειστής.",
   "Go on": "Συνέχεια",
   "Go on to post": "Συνέχεια για δημοσίευση",
   "Go straight in and add what you keep.": "Μπες απευθείας και πρόσθεσε ό,τι κρατάς.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…περισσότερα",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Με απενεργοποιημένα τα φασόλια, δεν μπορείς να ολοκληρώσεις συναλλαγή εδώ, οπότε δεν μπορείς να προτείνεις. Μπορούν οι διαχειριστές του διακομιστή.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Το ανέλαβες στις {date} · {n} φασόλια σε καταπίστευμα",
+  "✅ You took this up on {date}": "✅ Το ανέλαβες στις {date}",
   "👥 Your community's admins": "👥 Οι διαχειριστές της κοινότητάς σου",
   "💻 Scan from a browser": "💻 Σάρωση από πρόγραμμα περιήγησης",
   "📋 Copy": "📋 Αντιγραφή",

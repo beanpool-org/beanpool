@@ -1293,7 +1293,6 @@
     "other": "Lepaskan {n} kacang ke penyedia? Tindakan ini bersifat final."
   },
   "Could not cancel.": "Tidak dapat membatalkan.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Lihat Postingan",
   "Notice\u0004alert title": "Pemberitahuan",
   "Transaction details not found locally. Please try viewing the post.": "Detail transaksi tidak ditemukan secara lokal. Silakan coba lihat postingan.",
@@ -5145,7 +5144,6 @@
   "Books: how it's going": "Pembukuan: perkembangannya",
   "Fee": "Biaya",
   "Free": "Gratis",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Gratis dipinjam. Tidak ada yang ditahan: pemberi pinjaman harus setuju terlebih dahulu.",
   "Go on": "Lanjutkan",
   "Go on to post": "Lanjut memasang",
   "Go straight in and add what you keep.": "Langsung masuk dan tambahkan apa yang kamu simpan.",
@@ -6214,6 +6212,7 @@
   "…more\u0004shows the rest of a long message": "…selengkapnya",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Dengan Kacang dinonaktifkan, kamu tidak bisa menyelesaikan transaksi di sini, jadi kamu tidak bisa mengusulkan. Admin node bisa.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Kamu mengambil ini pada {date} · {n} Kacang disimpan dalam jaminan",
+  "✅ You took this up on {date}": "✅ Kamu mengambil ini pada {date}",
   "👥 Your community's admins": "👥 Admin komunitasmu",
   "💻 Scan from a browser": "💻 Pindai dari browser",
   "📋 Copy": "📋 Salin",

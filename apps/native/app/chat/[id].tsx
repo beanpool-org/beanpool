@@ -5,7 +5,7 @@ import { LightBarModal } from '../../components/LightBarModal';
 import { Alert } from '../../utils/keyboard-alert';
 import { KeyboardAvoidingView, KeyboardController, useKeyboardState } from 'react-native-keyboard-controller';
 import { withJitter } from '../../utils/jitter';
-import { dealStateWords, dealStep, formatHundredths, freePriceWords, isLiveStanding, isPriceUnit, itemDealTitle, itemTrustLine, normaliseTappedUrl, t, tn, requestModeOf, requestTakesPhoto, requestAfterOwnLine, requestReportNotSentWords, chatAboutDrafts, type RequestReportOutcome, DEAL_WORDS, cancelDealQuestion, dealCancelledLine, dealChatLine } from '@beanpool/core';
+import { dealStateWords, dealStep, formatHundredths, freePriceWords, isLiveStanding, isPriceUnit, itemDealTitle, itemTrustLine, titledDealLine, normaliseTappedUrl, t, tn, requestModeOf, requestTakesPhoto, requestAfterOwnLine, requestReportNotSentWords, chatAboutDrafts, type RequestReportOutcome, DEAL_WORDS, cancelDealQuestion, dealCancelledLine, dealChatLine } from '@beanpool/core';
 import { localDealRow, localDealMoves, isChatStripDeal } from '../../utils/deal-rows';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useLocalSearchParams, router, useFocusEffect, Stack, ErrorBoundary } from 'expo-router';
@@ -1682,10 +1682,13 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                             // 'Dana took 3 of "Solar Panels". 900 Beans are held in trust.', from the line's own metadata.
                             const buyerKey = item.metadata?.buyerPubkey;
                             const buyer = buyerKey && buyerKey === identity?.publicKey ? identity?.callsign : buyerKey && buyerKey === peerPubkey ? peerName : null;
-                            const counted = item.systemType === 'ESCROW_FUNDED' ? itemTrustLine(item.metadata, buyer, title)
-                                // A cancelled deal's line names who the Beans went back to, where the chat holds the name.
-                                : item.systemType === 'ESCROW_CANCELLED' ? dealChatLine('ESCROW_CANCELLED', item.metadata, identity?.publicKey, null, buyer) : null;
-                            return counted ?? (title ? t('{title}: {text}', { title, text: chatLineWords(item.text) }) : chatLineWords(item.text));
+                            // It names its listing itself, so it is the one line that takes no title.
+                            const counted = item.systemType === 'ESCROW_FUNDED' ? itemTrustLine(item.metadata, buyer, title) : null;
+                            if (counted) return counted;
+                            // A cancelled deal's line names who the Beans went back to, where the chat holds the name.
+                            const cancelled = item.systemType === 'ESCROW_CANCELLED' ? dealChatLine('ESCROW_CANCELLED', item.metadata, identity?.publicKey, null, buyer) : null;
+                            // Which deal it is: this chat carries every deal the two have (core titledDealLine, as on the web).
+                            return titledDealLine(cancelled ?? chatLineWords(item.text), title);
                         })()}
                     </Text>
                 </View>
@@ -2047,9 +2050,9 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
                             >
                                 {/* A per-item deal says how many, as Your deals does: "3 × Solar Panels". */}
                                 <Text style={styles.dealCardTitle} numberOfLines={1}>{d.postTitle ? itemDealTitle(d, d.postTitle) : t('Deal')}</Text>
-                                {d.status === 'requested' ? (
-                                    // Nothing is held yet, so never "held in trust": whose step it is, in core's words. Approve and Deny
-                                    // live on the listing, which the card opens at this deal.
+                                {d.status === 'requested' || d.amount_c === 0 ? (
+                                    // Nothing is held (yet, or ever on a free deal), so never "held in trust": whose step it is, in core's
+                                    // words, as the web's strip. Approve and Deny live on the listing, which the card opens at this deal.
                                     <Text style={styles.dealCardMeta} numberOfLines={1}>{dealStateWords(dealStep(localDealRow(d, identity!.publicKey), identity!.publicKey), null)}</Text>
                                 ) : (
                                     <Text style={styles.dealCardMeta} numberOfLines={1}>

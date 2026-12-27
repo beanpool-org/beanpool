@@ -1292,7 +1292,6 @@
     "other": "제공자에게 {n} 콩을 지급할까요? 완료 후에는 취소할 수 없어요."
   },
   "Could not cancel.": "취소하지 못했어요.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "게시물 보기",
   "Notice\u0004alert title": "알림",
   "Transaction details not found locally. Please try viewing the post.": "기기에서 거래 내역을 찾을 수 없어요. 게시물을 확인해 보세요.",
@@ -5134,7 +5133,6 @@
   "Books: how it's going": "장부: 진행 상황",
   "Fee": "이용료",
   "Free": "무료",
-  "Free to borrow. Nothing is held: the lender says yes first.": "무료 대여예요. 아무것도 예치되지 않으며, 빌려주는 사람이 먼저 수락해야 해요.",
   "Go on": "계속 진행",
   "Go on to post": "게시글 작성으로 이동",
   "Go straight in and add what you keep.": "바로 시작해서 관리하는 항목을 추가하세요.",
@@ -6214,6 +6212,7 @@
   "…more\u0004shows the rest of a long message": "…더 보기",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 콩이 꺼져 있어서 여기서는 거래를 마칠 수 없으므로 제안할 수 없어요. 노드 관리자는 할 수 있어요.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ {date}에 맡았어요 · {n} 콩 신뢰 보관 중",
+  "✅ You took this up on {date}": "✅ {date}에 맡았어요",
   "👥 Your community's admins": "👥 내 커뮤니티의 관리자",
   "💻 Scan from a browser": "💻 브라우저에서 스캔",
   "📋 Copy": "📋 복사",

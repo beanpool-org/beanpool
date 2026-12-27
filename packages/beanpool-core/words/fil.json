@@ -3934,6 +3934,7 @@
   "Block {name}": "I-block si {name}",
   "Unblock {name}": "I-unblock si {name}",
   "Approve and hold in trust": "Aprubahan at hawakan sa tiwala",
+  "Approve": "Aprubahan",
   "Cancel deal": "Kanselahin ang deal",
   "{n} hour|{n} hours": {
     "one": "{n} oras",
@@ -3973,6 +3974,9 @@
     "other": "Walang hinahawakan hangga’t hindi pumapayag si {name}. Pagkatapos, {n} munggo ang hahawakan sa tiwala. Pagkabalik ng gamit, ire-release mo ang mga ito at makukuha ni {name} ang {net}. Ang {rate} bayad sa pamilihan ay napupunta sa Komun."
   },
   "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Gawin ang napagkasunduan, pagkatapos ay hilingin kay {name} na i-release ang munggo. Pagkatapos ng {rate} bayad sa pamilihan, makukuha mo ang {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Gawin ang napagkasunduan, pagkatapos ay hilingin kay {name} na i-release ang munggo.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Libreng hiramin. Walang hinahawakan: kailangang pumayag muna ang nagpapahiram.",
   "If this post still shows here, you have not had your Beans yet.": "Kung narito pa ang post na ito, hindi mo pa natatanggap ang iyong munggo.",
   "Cancel this deal? It is free, so no Beans move.": "Kanselahin ang deal na ito? Libre ito, kaya walang munggong lilipat.",
   "Deal cancelled. It was free, so no Beans moved.": "Nakansela ang deal. Libre ito, kaya walang munggong lumipat.",
@@ -3995,8 +3999,8 @@
     "other": "🤝 {n} munggo na hawak sa tiwala"
   },
   "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
-    "one": "{n} munggo ang hawak sa tiwala para sa {units}.",
-    "other": "{n} munggo ang hawak sa tiwala para sa {units}."
+    "one": "{n} munggo ang hawak sa tiwala bilang bayad sa {units}.",
+    "other": "{n} munggo ang hawak sa tiwala bilang bayad sa {units}."
   },
   "{n} Bean is held in trust.|{n} Beans are held in trust.": {
     "one": "{n} munggo ang hawak sa tiwala.",

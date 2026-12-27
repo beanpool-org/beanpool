@@ -1363,7 +1363,6 @@
     "other": "Sağlayıcıya {n} fasulye aktarılsın mı? Bu işlem kesindir."
   },
   "Could not cancel.": "İptal edilemedi.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "İlanı Görüntüle",
   "Notice\u0004alert title": "Bildirim",
   "Transaction details not found locally. Please try viewing the post.": "İşlem ayrıntıları yerel olarak bulunamadı. Lütfen ilanı görüntülemeyi dene.",
@@ -5351,7 +5350,6 @@
   "Books: how it's going": "Defter: gidişat",
   "Fee": "Ücret",
   "Free": "Ücretsiz",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Ödünç alması ücretsizdir. Hiçbir şey tutulmaz: önce ödünç veren evet der.",
   "Go on": "Devam et",
   "Go on to post": "Paylaşmaya devam et",
   "Go straight in and add what you keep.": "Doğrudan gir ve tuttuklarını ekle.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…daha fazla",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Fasulye kapalıyken burada bir takas tamamlayamazsın, bu yüzden öneri sunamazsın. Sunucu yöneticileri sunabilir.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Bunu {date} tarihinde üstlendin · {n} Fasulye güvencede tutuluyor",
+  "✅ You took this up on {date}": "✅ Bunu {date} tarihinde üstlendin",
   "👥 Your community's admins": "👥 Topluluğunun yöneticileri",
   "💻 Scan from a browser": "💻 Tarayıcıdan tara",
   "📋 Copy": "📋 Kopyala",

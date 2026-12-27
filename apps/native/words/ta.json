@@ -1364,7 +1364,6 @@
     "other": "வழங்குபவருக்கு {n} பயறு விடுவிக்கவா? இந்த முடிவு இறுதியானது."
   },
   "Could not cancel.": "ரத்து செய்ய முடியவில்லை.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "பதிவைக் காண்க",
   "Notice\u0004alert title": "அறிவிப்பு",
   "Transaction details not found locally. Please try viewing the post.": "பரிவர்த்தனை விவரங்கள் உள்ளூரில் கிடைக்கவில்லை. பதிவைப் பார்க்க முயற்சிக்கவும்.",
@@ -5351,7 +5350,6 @@
   "Books: how it's going": "கணக்குகள்: எவ்வாறு போகிறது",
   "Fee": "கட்டணம்",
   "Free": "இலவசம்",
-  "Free to borrow. Nothing is held: the lender says yes first.": "இரவல் பெற இலவசம். எதுவும் நிறுத்தி வைக்கப்படாது: முதலில் இரவல் தருபவர் ஒப்புக்கொள்ள வேண்டும்.",
   "Go on": "தொடரவும்",
   "Go on to post": "பதிவிடத் தொடரவும்",
   "Go straight in and add what you keep.": "நேரடியாகச் சென்று நீங்கள் வைத்திருப்பவற்றைச் சேர்க்கவும்.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…மேலும்",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ பயறுகள் அணைக்கப்பட்டுள்ளதால், இங்கே உங்களால் வர்த்தகத்தை முடிக்க முடியாது, எனவே முன்மொழிய முடியாது. முனை நிர்வாகிகளால் முடியும்.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள் · {n} பயறுகள் நம்பிக்கைப் பொறுப்பில் வைக்கப்பட்டுள்ளன",
+  "✅ You took this up on {date}": "✅ நீங்கள் இதை {date} அன்று எடுத்துக்கொண்டீர்கள்",
   "👥 Your community's admins": "👥 உங்கள் சமூகத்தின் நிர்வாகிகள்",
   "💻 Scan from a browser": "💻 உலாவியிலிருந்து ஸ்கேன் செய்யவும்",
   "📋 Copy": "📋 நகலெடு",

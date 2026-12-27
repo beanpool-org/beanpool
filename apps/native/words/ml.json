@@ -1362,7 +1362,6 @@
     "other": "നൽകുന്നയാൾക്ക് {n} പയർ നൽകണോ? ഈ നടപടി അവസാനത്തേതാണ്."
   },
   "Could not cancel.": "റദ്ദാക്കാനായില്ല.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "പോസ്റ്റ് കാണുക",
   "Notice\u0004alert title": "അറിയിപ്പ്",
   "Transaction details not found locally. Please try viewing the post.": "ഇടപാട് വിവരങ്ങൾ ഉപകരണത്തിൽ കാണാനില്ല. ദയവായി പോസ്റ്റ് കണ്ടുകൊണ്ട് ശ്രമിക്കുക.",
@@ -5337,7 +5336,6 @@
   "Books: how it's going": "കണക്കുകൾ: കാര്യങ്ങളുടെ പുരോഗതി",
   "Fee": "ഫീസ്",
   "Free": "സൗജന്യം",
-  "Free to borrow. Nothing is held: the lender says yes first.": "സൗജന്യമായി കടം വാങ്ങാം. ഒന്നും തടഞ്ഞുവെക്കില്ല: നൽകുന്നയാൾ ആദ്യം സമ്മതിക്കണം.",
   "Go on": "തുടരുക",
   "Go on to post": "പോസ്റ്റിലേക്ക് തുടരുക",
   "Go straight in and add what you keep.": "നേരിട്ട് പ്രവേശിച്ച് നിങ്ങൾ സൂക്ഷിക്കുന്നവ ചേർക്കുക.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…കൂടുതൽ",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ പയർ ഓഫ് ചെയ്തിരിക്കുന്നതിനാൽ നിങ്ങൾക്ക് ഇവിടെ ഒരു വ്യാപാരം പൂർത്തിയാക്കാൻ കഴിയില്ല, അതിനാൽ നിർദ്ദേശിക്കാനും കഴിയില്ല. നോഡ് അഡ്മിൻമാർക്ക് കഴിയും.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+  "✅ You took this up on {date}": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു",
   "👥 Your community's admins": "👥 നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ അഡ്മിൻമാർ",
   "💻 Scan from a browser": "💻 ബ്രൗസറിൽ നിന്ന് സ്കാൻ ചെയ്യുക",
   "📋 Copy": "📋 പകർത്തുക",

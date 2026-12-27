@@ -1362,7 +1362,6 @@
     "other": "Sbloccare {n} fagioli al fornitore? Questa azione è definitiva."
   },
   "Could not cancel.": "Impossibile annullare.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Visualizza annuncio",
   "Notice\u0004alert title": "Avviso",
   "Transaction details not found locally. Please try viewing the post.": "Dettagli della transazione non trovati localmente. Prova a visualizzare l'annuncio.",
@@ -5338,7 +5337,6 @@
   "Books: how it's going": "Contabilità: come sta andando",
   "Fee": "Tariffa",
   "Free": "Gratuito",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Prestito gratuito. Non viene trattenuto nulla: prima chi presta deve accettare.",
   "Go on": "Continua",
   "Go on to post": "Continua per pubblicare",
   "Go straight in and add what you keep.": "Entra subito e aggiungi quello che conservi.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…altro",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Con i fagioli disattivati qui non puoi concludere uno scambio, quindi non puoi proporre. Gli amministratori del nodo possono.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Hai accettato l'annuncio il {date} · {n} fagioli vincolati in garanzia",
+  "✅ You took this up on {date}": "✅ Hai accettato l'annuncio il {date}",
   "👥 Your community's admins": "👥 Gli amministratori della tua comunità",
   "💻 Scan from a browser": "💻 Scansiona da un browser",
   "📋 Copy": "📋 Copia",

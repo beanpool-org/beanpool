@@ -1363,7 +1363,6 @@
     "other": "{n} Bohnen an den Anbieter freigeben? Diese Aktion ist endgültig."
   },
   "Could not cancel.": "Konnte nicht abgebrochen werden.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Beitrag ansehen",
   "Notice\u0004alert title": "Hinweis",
   "Transaction details not found locally. Please try viewing the post.": "Transaktionsdetails lokal nicht gefunden. Bitte versuche, den Beitrag anzusehen.",
@@ -5351,7 +5350,6 @@
   "Books: how it's going": "Buchhaltung: Wie es läuft",
   "Fee": "Gebühr",
   "Free": "Kostenlos",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Kostenlos auszuleihen. Nichts wird einbehalten: Wer verleiht, stimmt zuerst zu.",
   "Go on": "Fortfahren",
   "Go on to post": "Weiter zum Beitrag",
   "Go straight in and add what you keep.": "Direkt einsteigen und erfassen, was du verwaltest.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…mehr",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Bei abgeschalteten Bohnen kannst du hier keinen Tausch abschließen, daher kannst du nichts vorschlagen. Server-Admins können es.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Du hast das am {date} übernommen · {n} Bohnen treuhänderisch verwahrt",
+  "✅ You took this up on {date}": "✅ Du hast das am {date} übernommen",
   "👥 Your community's admins": "👥 Die Admins deiner Community",
   "💻 Scan from a browser": "💻 Aus einem Browser scannen",
   "📋 Copy": "📋 Kopieren",

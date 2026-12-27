@@ -1363,7 +1363,6 @@
     "other": "{n} لوبیا به ارائه‌دهنده آزاد شود؟ این اقدام نهایی است."
   },
   "Could not cancel.": "امکان لغو وجود نداشت.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "مشاهده پست",
   "Notice\u0004alert title": "توجه",
   "Transaction details not found locally. Please try viewing the post.": "جزئیات معامله به صورت محلی یافت نشد. لطفاً پست را مشاهده کنید.",
@@ -5352,7 +5351,6 @@
   "Books: how it's going": "دفتر حساب: اوضاع چطور پیش می‌رود",
   "Fee": "کارمزد",
   "Free": "رایگان",
-  "Free to borrow. Nothing is held: the lender says yes first.": "امانت گرفتن رایگان است. چیزی کسر نمی‌شود: ابتدا امانت‌دهنده موافقت می‌کند.",
   "Go on": "ادامه",
   "Go on to post": "ادامه برای ارسال",
   "Go straight in and add what you keep.": "مستقیماً وارد شوید و آنچه نگه می‌دارید را اضافه کنید.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…بیشتر",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ با خاموش بودن لوبیا، نمی‌توانید اینجا معامله‌ای را کامل کنید، پس نمی‌توانید پیشنهاد دهید. مدیران سرور می‌توانند.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ شما این را در {date} پذیرفتید · {n} لوبیا در امانت نگه داشته شده",
+  "✅ You took this up on {date}": "✅ شما این را در {date} پذیرفتید",
   "👥 Your community's admins": "👥 مدیران جامعه شما",
   "💻 Scan from a browser": "💻 از یک مرورگر اسکن کنید",
   "📋 Copy": "📋 رونوشت",

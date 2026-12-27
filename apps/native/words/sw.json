@@ -1362,7 +1362,6 @@
     "other": "Toa maharagwe {n} kwa mtoa huduma? Hatua hii ni ya mwisho."
   },
   "Could not cancel.": "Haikuweza kughairi.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Tazama Chapisho",
   "Notice\u0004alert title": "Taarifa",
   "Transaction details not found locally. Please try viewing the post.": "Maelezo ya muamala hayajapatikana ndani ya kifaa. Tafadhali jaribu kutazama chapisho.",
@@ -5337,7 +5336,6 @@
   "Books: how it's going": "Hesabu: jinsi mambo yanavyoenda",
   "Fee": "Ada",
   "Free": "Bure",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Bure kuazima. Hakuna kinachozuiliwa: mkopeshaji anakubali kwanza.",
   "Go on": "Endelea",
   "Go on to post": "Endelea ili kuchapisha",
   "Go straight in and add what you keep.": "Ingia moja kwa moja na uongeze unachoweka.",
@@ -6444,6 +6442,7 @@
   "…more\u0004shows the rest of a long message": "…zaidi",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Maharagwe yakiwa yamezimwa, huwezi kukamilisha biashara hapa, kwa hivyo huwezi kupendekeza. Wasimamizi wa seva wanaweza.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ulichukua hili tarehe {date} · Maharagwe {n} yameshikiliwa kwa amana",
+  "✅ You took this up on {date}": "✅ Ulichukua hili tarehe {date}",
   "👥 Your community's admins": "👥 Wasimamizi wa jumuiya yako",
   "💻 Scan from a browser": "💻 Changanua kutoka kivinjari",
   "📋 Copy": "📋 Nakili",

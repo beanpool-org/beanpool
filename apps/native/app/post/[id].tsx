@@ -79,7 +79,7 @@ import { readsOwn } from '../../utils/reads-own';
 import { pollsInformal, showcaseMode } from '../../utils/node-profile';
 import { PollCard } from '../../components/PollCard';
 import { LocalCommunityMark } from '../../components/showcase/LocalCommunityMark';
-import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, memberMenu, formatHundredths, isHundredths, parseHundredths, weightTakeUpLine, DEAL_WORDS, askedToEarnLine, cancelDealQuestion, heldForLine, heldWhenYesLine, heldWhenConfirmLine, helperGetsLine, helperWaitingLine, loanAskLine, marketFeeLine, payNowLine, payOnYesLine, youGetLine } from '@beanpool/core';
+import { eventCopyOf, LOCAL_COMMUNITY_LINES, LOCAL_COMMUNITY_EMOJI, placeShownRoughly, PLACE_WORDS, formatDate, formatNumber, t, tn, parseAmount, amountRefusalWords, ANY_DECIMALS, dealQuantityUnit, listingDeals, listingDealLines, dealSideOf, dealMoves, releaseLine, type DealMoves, type DealRow, editedTagsOver, FREE_TAGS_MAX, listingFreeTags, postTagsOf, storedFreeTags, storedPostTags, MARKET_CARD_SHELL as SHELL, MARKET_CARD_TYPE, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel, perItemCard, upperCase, standingFieldsFor, standingRoomOf, standingUnitForListing, aboutOfPost, chatAboutDrafts, memberMenu, formatHundredths, parseHundredths, weightTakeUpLine, DEAL_WORDS, askedToEarnLine, cancelDealQuestion, approveWords, heldFigure, heldForLine, helperGetsLine, helperWaitingLine, marketFeeLine, needStepNote, offerStepWords, payOnYesLine, takeUpFigure, youGetLine } from '@beanpool/core';
 import { dealAmountOrNull, priceAsTyped } from '../../utils/listing-money';
 import { confirmWorkedLabel, priceUnitWords, requestQuantityWords, trustCommitmentCopy } from '../../utils/price-unit-words';
 import { TagPicker } from '../../components/TagPicker';
@@ -1059,10 +1059,13 @@ function PostDetailModal() {
     // A quantity of 0 is no usable quantity (as the web's acceptHoursValue > 0): it would read "for free" on a priced Need.
     // In whole hundredths: the price times the quantity as the node holds it (core dealAmountFor). A price the phone holds
     // no figure for gives no sentence, never "for free".
-    const needTotal = !isHundredths(post.price_c) ? null
-        : needQuantity === null ? post.price_c
-        : needQuantity.ok && needQuantity.value > 0 ? dealAmountOrNull(post.price_c, needQuantity.value) : null;
+    // One rule for every sentence here and on the web (core money-words.ts): 0 is free, null a figure not known, which is never named.
+    const dealListing = { price_c: post.price_c, priceType: post.price_type, lendable: post.lendable };
+    const needTotal = takeUpFigure(dealListing, needQuantity);
+    /** What the reader's own deal holds: the deal's amount, never the price of one unit while it is loading or didn't load. */
+    const held_c = heldFigure(activeTx?.amount_c, dealListing);
     const needAnswerWords = !isOffer && needTotal !== null ? needAnswerLine(needTotal, post.author_callsign) : null;
+    const offerWords = offerStepWords(dealListing, needQuantity, post.author_callsign);
     // Every deal on it the reader stands on (DESIGN-deals-fable §3.2, slice S4), by core's one rule, as on the web: its own
     // people (its author, or a keeper of the enterprise that wrote it) see a row for each deal under way, the one a door
     // named first; anyone else sees their own deal, or nothing of anyone else's.
@@ -1601,7 +1604,7 @@ function PostDetailModal() {
             hapticSuccess();
             // A keeper's requests are the enterprise's, in their own list.
             const held = [...requests, ...keptRequests].find(r => r.id === transactionId);
-            Alert.alert(t('Approved'), held ? heldForLine(held.amount_c, dealQuantityUnit(post.price_type), held.hours) : t('Beans held in trust.'));
+            Alert.alert(t('Approved'), heldForLine(heldFigure(held?.amount_c, dealListing), dealQuantityUnit(post.price_type), held?.hours));
             const req = requests.find(r => r.id === transactionId);
             
             // Route to chat with requester
@@ -1922,10 +1925,10 @@ function PostDetailModal() {
                                     <Text testID="taker-line" style={{ color: colors.brand.primary, fontSize: 13, fontWeight: '700', textAlign: 'center', marginBottom: 4 }}>
                                         {/* A per-item deal says how many it is for (§2.3): "✅ You took up 3 on 11 Nov · 900 Beans held in trust". */}
                                         {itemDealTakenLine(activeTx, formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month'))
-                                            ?? t('✅ You took this up on {date} · {n} Beans held in trust', {
+                                            ?? (held_c ? t('✅ You took this up on {date} · {n} Beans held in trust', {
                                                 date: formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month'),
-                                                n: formatHundredths(activeTx.amount_c ?? post.price_c),
-                                            })}
+                                                n: formatHundredths(held_c),
+                                            }) : t('✅ You took this up on {date}', { date: formatDate(new Date(activeTx.created_at || activeTx.createdAt), 'day-month') }))}
                                     </Text>
                                 )}
                                 <Text style={{ color: colors.text.secondary, fontSize: 11, textAlign: 'center', marginBottom: post.type === 'offer' && !!post.repeatable ? 4 : 12, paddingHorizontal: 16 }}>
@@ -1989,9 +1992,9 @@ function PostDetailModal() {
                         ) : (
                             <>
                                 {/* The helper's line (design §3.2): the Beans are held for them, with the deal's own amount (none on a free Need). */}
-                                {!isOwnPost && !!activeTx && (
+                                {!isOwnPost && !!activeTx && held_c !== null && (
                                     <Text style={{ color: colors.brand.primary, fontSize: 13, fontWeight: '700', textAlign: 'center', marginTop: 8 }}>
-                                        {listingDealLines.helping(activeTx.amount_c ?? 0)}
+                                        {listingDealLines.helping(held_c)}
                                     </Text>
                                 )}
                                 <Text style={{ color: colors.feedback.warning.fg, fontSize: 13, fontWeight: '700', textAlign: 'center', marginTop: 8, marginBottom: 8 }}>
@@ -1999,9 +2002,9 @@ function PostDetailModal() {
                                 </Text>
                                 <View style={{ paddingHorizontal: 16, marginBottom: 16, gap: 8 }}>
                                     <Text style={{ color: colors.text.body, fontSize: 14, textAlign: 'center', fontWeight: '600', lineHeight: 20 }}>
-                                        {helperWaitingLine(activeTx?.amount_c ?? post.price_c, targetPeerCallsign)}
+                                        {helperWaitingLine(held_c, targetPeerCallsign)}
                                     </Text>
-                                    {(activeTx?.amount_c ?? post.price_c) !== 0 && (
+                                    {held_c !== 0 && (
                                         <View style={{ backgroundColor: colors.feedback.danger.bg, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.feedback.danger.border }}>
                                             <Text style={{ color: colors.feedback.danger.fg, fontSize: 13, textAlign: 'center', fontWeight: '700' }}>
                                                 {t(DEAL_WORDS.notPaidYet)}
@@ -2038,7 +2041,7 @@ function PostDetailModal() {
                                     return;
                                 }
                                 const buyer = activeTx?.buyer_pubkey === identity?.publicKey ? { you: true as const } : { name: activeTx?.buyer_callsign };
-                                Alert.alert(t(DEAL_WORDS.cancel), cancelDealQuestion(activeTx?.amount_c, buyer), [
+                                Alert.alert(t(DEAL_WORDS.cancel), cancelDealQuestion(held_c, buyer), [
                                     { text: t('Keep'), style: 'cancel' },
                                     { text: t(DEAL_WORDS.cancel), style: 'destructive', onPress: async () => {
                                         if(!identity) return;
@@ -2448,17 +2451,13 @@ function PostDetailModal() {
                             <View style={styles.confirmBox}>
                                 <Text style={styles.confirmBoxTitle}>{isLoan ? t('Ask to borrow this?') : isOffer ? t('Accept this Offer?') : t(NEED_ANSWER_WORDS.title)}</Text>
 
-                                {isOffer ? (
+                                {/* Core says what is held, and when (offerStepWords, the web's too): a free one holds nothing, so its box has no
+                                    "Held in trust" heading, whatever the quantity box says. */}
+                                {isOffer ? offerWords.line !== null && (
                                 <View style={{ backgroundColor: colors.feedback.warning.bg, padding: 12, borderRadius: 8, borderColor: colors.feedback.warning.border, borderWidth: 1, marginBottom: 16 }}>
-                                    <Text style={{ color: theme === 'dark' ? colors.feedback.warning.fg : palette.orange700, fontSize: 12, fontWeight: 'bold', marginBottom: 4 }}>{t(DEAL_WORDS.heldTitle)}</Text>
+                                    {offerWords.heading !== null && <Text testID="accept-hold-title" style={{ color: theme === 'dark' ? colors.feedback.warning.fg : palette.orange700, fontSize: 12, fontWeight: 'bold', marginBottom: 4 }}>{offerWords.heading}</Text>}
                                     <Text testID="accept-hold-line" style={{ color: theme === 'dark' ? colors.text.secondary : palette.gray600, fontSize: 12, lineHeight: 18 }}>
-                                        {isLoan
-                                            ? (post.price_c
-                                                ? loanAskLine(needTotal, post.author_callsign)
-                                                : t('Free to borrow. Nothing is held: the lender says yes first.'))
-                                            : needTotal !== null
-                                                ? payNowLine(needTotal, post.author_callsign)
-                                                : heldWhenConfirmLine()}
+                                        {offerWords.line}
                                     </Text>
                                 </View>
                                 ) : needAnswerWords !== null && (
@@ -2474,8 +2473,8 @@ function PostDetailModal() {
                                             <Text style={styles.confirmBoxLabel}>{commitmentCopy.label}</Text>
                                             <TextInput accessibilityLabel={commitmentCopy.accessibilityLabel} style={styles.confirmBoxInput} value={acceptHours} onChangeText={setAcceptHours} placeholder={commitmentCopy.placeholder} placeholderTextColor={colors.text.muted} keyboardType="numeric" editable={asksTime} />
                                             {/* A Need's author pays, on their yes. On an Offer the line above says it. */}
-                                            {!isOffer && post.price_c !== 0 && (
-                                                <Text style={{ color: colors.text.muted, fontSize: 10, textAlign: 'center', marginTop: 4 }}>{heldWhenYesLine(post.author_callsign)}</Text>
+                                            {!isOffer && needStepNote(dealListing, post.author_callsign) !== null && (
+                                                <Text style={{ color: colors.text.muted, fontSize: 10, textAlign: 'center', marginTop: 4 }}>{needStepNote(dealListing, post.author_callsign)}</Text>
                                             )}
                                             {/* Per kilo: the kilos and what they come to, as the node will hold it (core weightTakeUpLine), as on the web. */}
                                             {post.price_type === 'per_kg' && (() => {
@@ -2669,7 +2668,8 @@ function PostDetailModal() {
                                         </Pressable>
                                         <Pressable accessibilityRole="button" style={[styles.approveBtn, accepting && {opacity: 0.5}, { flex: 2, alignItems: 'center' }]} disabled={accepting}
                                             onPress={() => (standingNeed && !isOperatorOfAuthor ? setApprovingStanding(req.id) : handleApprove(req.id))}>
-                                            <Text style={styles.approveBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t(DEAL_WORDS.approve)}</Text>
+                                            {/* Wraps, never shrunk or cut: "Approve and hold in trust" is long in most languages. */}
+                                            <Text style={styles.approveBtnText}>{approveWords(req.amount_c)}</Text>
                                         </Pressable>
                                     </View>
                                     {/* A standing Need: its author pays, and agrees to the run on the payer's screen first (§4). */}

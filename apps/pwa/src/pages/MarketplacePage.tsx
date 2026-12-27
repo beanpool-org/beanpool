@@ -45,8 +45,8 @@ import {
     tagIndex, freshBanner, recordFreshBannerDismissal, PINS_MAX, pinLive, upperCase,
     MARKET_SEEN_KEY, NEW_SINCE_LINE, newestListed, newSinceIndex, parseSeenListed, NEED_ANSWER_WORDS, needAnswerLine, freePriceWords, freePriceLabel,
     standingFieldsFor, standingUnitForListing, weightTakeUpLine,
-    DEAL_WORDS, askedToEarnLine, cancelDealQuestion, heldWhenConfirmLine, heldWhenYesLine, helperGetsLine, helperWaitingLine,
-    loanAskLine, marketFeeLine, payNowLine, payOnYesLine, youGetLine,
+    DEAL_WORDS, approveWords, askedToEarnLine, cancelDealQuestion, heldFigure, helperGetsLine, helperWaitingLine,
+    marketFeeLine, needStepNote, offerStepWords, payOnYesLine, takeUpFigure, youGetLine,
 } from '@beanpool/core';
 import type { ComposerDraft } from '../tools/builder';
 import { TagPicker } from '../components/TagPicker';
@@ -136,19 +136,6 @@ import { REPORT_REASONS, REPORT_WORDS } from '../lib/reportReasons';
 import { ShopToggle, type ShopToggleState } from '../components/shop/ShopToggle';
 import { PhotosLeftOut, pickedPostPhotos, usePhotosLeftOut } from '../components/PostPhotoPicker';
 import { readListingShopId, readMyShop, shopIdForEdit, shopToggleState } from '../lib/shop';
-
-/**
- * core's dealAmountFor for a figure drawn while the member types: null where core refuses one (a price that isn't whole
- * hundredths, from a peer's listing made before them; a quantity whose total passes what a deal can hold), so a render
- * never throws. The Accept press computes it again inside its own try and says why.
- */
-function dealAmountOrNull(perUnit: unknown, quantity: number): number | null {
-    try {
-        return dealAmountFor(perUnit as number, quantity);
-    } catch {
-        return null;
-    }
-}
 
 /**
  * The Market as a visitor to the global lobby sees it (design G9a §7, G9b): no identity at all, the node's guest view
@@ -1917,6 +1904,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
             ?? myTransactions.find(t => t.postId === selectedPost.id && t.status === 'pending' && (!isOwnPost ? (t.buyerPublicKey === identity?.publicKey || t.sellerPublicKey === identity?.publicKey) : true));
             
         // --- Escrow Roles ---
+        // One rule for every sentence about its Beans, as on the phone (core money-words.ts): what the reader's own deal holds, 0 on
+        // a free one, null while the deal isn't read and the price is of one unit. A figure not known is never named.
+        const held_c = heldFigure(activeTx?.amount_c, selectedPost);
         const isAcceptedByMe = activeTx 
             ? (activeTx.buyerPublicKey === identity?.publicKey || activeTx.sellerPublicKey === identity?.publicKey) && !isOwnPost
             : (identity?.publicKey === (selectedPost as any).acceptedBy);
@@ -2463,10 +2453,10 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                      <p data-testid="taker-line" className="text-emerald-600 dark:text-emerald-400 text-sm font-bold text-center mb-1">
                                          {/* A per-item deal says how many it is for (§2.3): "✅ You took up 3 on 11 Nov · 900 Beans held in trust". */}
                                          {itemDealTakenLine(activeTx, formatDate(new Date(activeTx.createdAt), 'day-month'))
-                                             ?? t('✅ You took this up on {date} · {n} Beans held in trust', {
+                                             ?? (held_c ? t('✅ You took this up on {date} · {n} Beans held in trust', {
                                                  date: formatDate(new Date(activeTx.createdAt), 'day-month'),
-                                                 n: formatHundredths(activeTx.amount_c ?? selectedPost.price_c),
-                                             })}
+                                                 n: formatHundredths(held_c),
+                                             }) : t('✅ You took this up on {date}', { date: formatDate(new Date(activeTx.createdAt), 'day-month') }))}
                                      </p>
                                  )}
                                  <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
@@ -2581,16 +2571,16 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                          ) : (
                              <>
                                  {/* The helper's line (design §3.2): the Beans are held for them, with the deal's own amount (none on a free Need). */}
-                                 {!isOwnPost && activeTx && (
+                                 {!isOwnPost && activeTx && held_c !== null && (
                                      <p className="text-emerald-700 dark:text-emerald-400 text-sm font-bold text-center mt-2">
-                                         {listingDealLines.helping(activeTx.amount_c)}
+                                         {listingDealLines.helping(held_c)}
                                      </p>
                                  )}
                                  <p className="text-amber-700 dark:text-amber-400 text-sm font-semibold text-center mt-2 mb-2">
                                      {t('⏳ Pending Release by {name}', { name: targetPeerCallsign })}
                                  </p>
                                  <p className="text-xs text-nature-500 text-center mb-2 px-4 shadow-sm">
-                                     {helperWaitingLine(activeTx?.amount_c ?? selectedPost.price_c, targetPeerCallsign)}
+                                     {helperWaitingLine(held_c, targetPeerCallsign)}
                                  </p>
                              </>
                          )}
@@ -2600,7 +2590,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                  const txToCancel = activeTx?.id || selectedPost.pendingTransactionId;
                                  if (!identity || !txToCancel) return;
                                  const buyer = activeTx?.buyerPublicKey === me ? { you: true as const } : { name: activeTx?.buyerCallsign };
-                                 if (!confirm(cancelDealQuestion(activeTx?.amount_c, buyer))) return;
+                                 if (!confirm(cancelDealQuestion(held_c, buyer))) return;
                                  setAccepting(true);
                                  try {
                                      await cancelMarketplaceTransaction(txToCancel, identity.publicKey);
@@ -2735,7 +2725,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             disabled={accepting}
                                             className="flex-1 py-1.5 rounded-md bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on font-bold text-xs shadow-sm transition-colors"
                                         >
-                                            {t(DEAL_WORDS.approve)}
+                                            {approveWords(req.amount_c)}
                                         </button>
                                     </div>
                                     {approvingStanding === req.id && standingUnit && (
@@ -2877,9 +2867,9 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                             className="w-full bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-lg px-3 py-2 text-nature-900 dark:text-white font-mono text-center focus:ring-2 focus:ring-amber-400 focus:outline-none"
                                         />
                                         {/* A Need's author pays, on their yes. On an Offer the box below says it. */}
-                                        {selectedPost.type === 'need' && selectedPost.price_c !== 0 && (
+                                        {selectedPost.type === 'need' && needStepNote(selectedPost, selectedPost.authorCallsign) !== null && (
                                             <p className="text-[10px] text-nature-500 mt-1 text-center">
-                                                {heldWhenYesLine(selectedPost.authorCallsign)}
+                                                {needStepNote(selectedPost, selectedPost.authorCallsign)}
                                             </p>
                                         )}
                                         {/* Per kilo: the kilos and what they come to, as the node will hold it (core weightTakeUpLine), as on the phone. */}
@@ -2890,38 +2880,26 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     </div>
                                 )}
 
-                                {/* A Need with no usable quantity yet has no sentence: no empty box either (as the phone). An ambiguous
-                                    quantity still shows its refusal words in the box. */}
-                                {!(selectedPost.type === 'need' && asksTime && !standingNeed && !(acceptHoursValue > 0)
-                                    && (acceptHoursRead.ok || !isAmbiguousAmount(acceptHoursRead.refusal))) && (
-                                <div className="text-center mb-4 text-xs font-medium text-nature-700 dark:text-nature-300 bg-white dark:bg-nature-900 py-3 px-2 rounded-lg border border-nature-100 dark:border-nature-800">
-                                    {(() => {
-                                        if (asksTime && !standingNeed && !acceptHoursRead.ok && isAmbiguousAmount(acceptHoursRead.refusal)) return amountRefusalWords(acceptHoursRead.refusal);
-                                        const hrs = standingNeed ? 1 : (acceptHoursValue || 0);
-                                        // The node's own figure (core dealAmountFor: whole hundredths, truncated once).
-                                        const tot = asksTime ? (hrs > 0 ? dealAmountOrNull(selectedPost.price_c, hrs) : 0) : selectedPost.price_c;
-                                        // A figure core can't make (a price that isn't whole hundredths, a quantity past what a deal can
-                                        // hold) is no sentence, never a throw mid-render: the Accept press says why (its own try).
-                                        if (!isHundredths(tot)) return null;
-                                        // A loan is free by its price, not by the days typed so far: a fee per day with no days yet is
-                                        // not free (as the phone's post/[id].tsx).
-                                        if (isLoan && !selectedPost.price_c) return t('Free to borrow. Nothing is held: the lender says yes first.');
+                                {/* What Confirm will do, by core's one rule (offerStepWords, takeUpFigure: the phone's too): a free one is free
+                                    whatever the quantity box says, a quantity still to be typed names no figure, and a figure core can't make
+                                    (a price that isn't whole hundredths, a quantity past what a deal can hold) is no sentence and no empty
+                                    box: the Accept press says why. A quantity that could mean two numbers shows its refusal words. */}
+                                {(() => {
+                                    const quantity = !asksTime ? null : standingNeed ? { ok: true as const, value: 1 } : acceptHoursRead;
+                                    const need_c = selectedPost.type === 'need' ? takeUpFigure(selectedPost, quantity) : null;
+                                    const line = quantity && !quantity.ok && isAmbiguousAmount(quantity.refusal) ? amountRefusalWords(quantity.refusal)
+                                        // An Offer is made at once on Confirm; a thing lent waits for the lender's yes.
+                                        : selectedPost.type !== 'need' ? offerStepWords(selectedPost, quantity, selectedPost.authorCallsign).line
                                         // A Need says the plain thing (cold start N4): what they'd be paid and who has to agree, with the deal's own
-                                        // total and the name the Need shows. No usable quantity yet: no sentence, and never an amount that isn't one.
-                                        // The 1.5% fee is on the deal itself (the request card and the Payee's line), not here.
-                                        if (selectedPost.type === 'need') {
-                                            if (asksTime && !standingNeed && !(acceptHoursValue > 0)) return null;
-                                            return needAnswerLine(tot, selectedPost.authorCallsign);
-                                        }
-                                        // Free by its price, not by hours not yet typed (the figure is 0 until they are).
-                                        if (!isLoan && !selectedPost.price_c) return t(DEAL_WORDS.free);
-                                        if (isLoan) return loanAskLine(tot === 0 ? null : tot, selectedPost.authorCallsign);
-                                        // An Offer (a loan and a Need returned above): the deal is made at once on Confirm.
-                                        if (tot === 0) return heldWhenConfirmLine();
-                                        return payNowLine(tot, selectedPost.authorCallsign);
-                                    })()}
-                                </div>
-                                )}
+                                        // total and the name the Need shows. The 1.5% fee is on the deal itself (the request card and the Payee's
+                                        // line), not here.
+                                        : need_c !== null ? needAnswerLine(need_c, selectedPost.authorCallsign) : null;
+                                    return line && (
+                                        <div data-testid="accept-hold-line" className="text-center mb-4 text-xs font-medium text-nature-700 dark:text-nature-300 bg-white dark:bg-nature-900 py-3 px-2 rounded-lg border border-nature-100 dark:border-nature-800">
+                                            {line}
+                                        </div>
+                                    );
+                                })()}
 
                                 <div className="flex gap-2">
                                     <button

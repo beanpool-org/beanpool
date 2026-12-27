@@ -288,7 +288,8 @@ export interface HomeMe {
      */
     wayBack: WayBack;
     /**
-     * Whether they said "I still have my 12 words" (engine/home-preferences.ts `words_kept`, one way), on any device: the
+     * Whether they said "I still have my 12 words" of the key they hold (engine/home-preferences.ts `words_kept`, one way
+     * until a re-key gives them new words: engine/rekey-preferences.ts), on any device: the
      * 12-words card on Home ends with it on both apps (DESIGN-home-default-fable.md §2.5 "kept on the account, so the phone
      * and the web agree"). Sent on every answer of their own, so it outlives First steps' `words` line, which goes with
      * that card's days or its last line (review of #3114, finding 2).

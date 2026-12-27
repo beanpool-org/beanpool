@@ -49,8 +49,10 @@ export const SAW_LEDGER_PREF_KEY = 'saw_ledger';
 /**
  * "I still have my 12 words", kept on the account (DESIGN-home-default-fable.md §2.5, slice D1), so the phone and the web
  * agree: said in Account Protection or on the 12-words card, or written by saving or printing the recovery kit. One way,
- * as `saw_ledger`: a true is kept and nothing un-sets it (a done step never un-ticks). It ends the safety card and ticks
- * First steps' `words` line; it is no way back, so `me.wayBack` never reads it.
+ * as `saw_ledger`: a true is kept and nothing the member or an app sends un-sets it (a done step never un-ticks). It is said
+ * of the words of the key that said it: a re-key leaves it with the old key, and the new key's words are asked about afresh
+ * (engine/rekey-preferences.ts). It ends the safety card and ticks First steps' `words` line; it is no way back, so
+ * `me.wayBack` never reads it.
  */
 export const WORDS_KEPT_PREF_KEY = 'words_kept';
 /** When the interests last changed, stamped by the node beside them. Not a key an app may send. */

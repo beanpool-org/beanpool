@@ -4619,6 +4619,12 @@
     "many": "بقي {n} يومًا",
     "other": "بقي {n} يوم"
   },
+  "Show my 12 words": "إظهار كلماتي الـ 12",
+  "I still have my 12 words": "ما زلت أحتفظ بكلماتي الـ 12",
+  "Add a sign-in": "إضافة تسجيل دخول",
+  "Connect a sign-in": "ربط تسجيل دخول",
+  "Sign out anyway": "تسجيل الخروج على أي حال",
+  "Go back": "رجوع",
   "Block {name}": "حظر {name}",
   "Unblock {name}": "إلغاء حظر {name}",
   "Approve and hold in trust": "الموافقة والحفظ في الأمانة",

@@ -3754,6 +3754,12 @@
   "{n} day left|{n} days left": {
     "other": "còn {n} ngày"
   },
+  "Show my 12 words": "Hiện 12 từ của tôi",
+  "I still have my 12 words": "Tôi vẫn còn 12 từ của mình",
+  "Add a sign-in": "Thêm đăng nhập",
+  "Connect a sign-in": "Kết nối một đăng nhập",
+  "Sign out anyway": "Vẫn đăng xuất",
+  "Go back": "Quay lại",
   "Block {name}": "Chặn {name}",
   "Unblock {name}": "Bỏ chặn {name}",
   "Approve and hold in trust": "Duyệt và giữ an toàn",

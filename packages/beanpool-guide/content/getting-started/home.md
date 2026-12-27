@@ -153,7 +153,7 @@ On the global community's website, before you join or sign in, a visitor sees a 
 
 ## Privacy and signing out
 
-- When you sign out of a device (in the web app, **Sign Out (Device Only)**, also labelled **Remove from This Device Only**), the copies of your Home that device kept are removed from it: its last answer, your layout and your stars. In the web app, **Force Clear & Re-Sync** and deleting your account clear the same copies.
+- When you sign out of a phone or a browser (**Sign out of this phone** or **Sign out of this browser**, in Settings), the copies of your Home it kept are removed from it: its last answer, your layout and your stars. In the web app, **Force Clear & Re-Sync** and deleting your account clear the same copies.
 - Your layout and what you starred are also saved on your account at your community. Sign in again, on this device or another, and you get them back. A different account starts with its own layout and stars.
 - In the web app, signing out in another tab clears Home immediately from the browser.
 - If you put **A chat** on Home, your community's server keeps which chats you pinned (at most three), never what they say. It already knows which chats you are in. A chat between two people, or a locked group's chat, comes still locked, and only your phone or browser opens it. An event's or an enterprise's chat, or a group's chat on a server that can't lock group chats yet, is readable by the server, as it is in **Chat**. The copy of Home a device keeps holds the locked ones locked, never opened.

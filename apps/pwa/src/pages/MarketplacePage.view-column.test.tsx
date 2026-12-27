@@ -13,6 +13,9 @@ import { act, cleanup, fireEvent, render, screen, within } from '@testing-librar
 import { MarketplacePage } from './MarketplacePage';
 import type { BeanPoolIdentity } from '../lib/identity';
 import * as api from '../lib/api';
+import { wideWindow } from '../wide-window.test-support';
+
+wideWindow();
 
 vi.mock('../lib/avatar', () => ({ resolveAvatarUrl: vi.fn((url) => url) }));
 vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
@@ -130,7 +133,7 @@ describe('the web Market: the grid uses the width, the list and the compact view
         expect(col.parentElement?.children.length).toBe(1);
     });
 
-    it('the view button changes the column: grid, list, compact, back to grid', async () => {
+    it('the view button changes the column: grid, compact, list, back to grid', async () => {
         renderMarket();
         await screen.findByText('Pottery course');
         const toggle = () => screen.getByRole('button', { name: /^Switch to (List|Compact|Card) View$/ });

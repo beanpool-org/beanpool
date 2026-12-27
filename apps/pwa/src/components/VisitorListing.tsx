@@ -23,6 +23,16 @@ function typeLabel(post: MarketplacePost): string {
         : post.type === 'event' ? t('Event', undefined, 'listing type') : t('Poll', undefined, 'listing type');
 }
 
+/** The listing type's word takes the role's ink (the library's, AA in every look). A type this build doesn't know: the card's quiet grey. */
+const TYPE_INK: Record<MarketplacePost['type'], string> = {
+    offer: 'var(--bp-chip-ok-ink)',
+    need: 'var(--bp-chip-need-ink)',
+    poll: 'var(--bp-ink-poll)',
+    event: 'var(--bp-ink-event)',
+};
+// Own keys only: the node's type "constructor" takes the grey, never Object.prototype's function as a colour.
+export const typeInk = (type: MarketplacePost['type']): string => own(TYPE_INK, type) || 'var(--text-muted)';
+
 /** The detail sheet's one button: who is behind the listing is what joining shows. */
 export function joinToSeeLabel(post: MarketplacePost): string {
     switch (post.type) {
@@ -59,8 +69,6 @@ export function visitorCardName(post: MarketplacePost, beans: boolean, distanceK
 export function VisitorCard({ post, beans, distanceKm, onOpen }: CardProps) {
     const cat = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
     const photo = post.photos && post.photos.length > 0 ? post.photos[0] : null;
-    // The node's type: own keys only, so "constructor" takes the grey, never Object.prototype's function as a colour.
-    const typeColor = own(POST_TYPE_COLORS, post.type) || '#888';
     const copy = eventCopyOf(post);
     // A member's copy of an Offer or a Need says its price at home, and where (@beanpool/core copyPriceLine): never "Free, a swap, or ask".
     const listingCopy = post.type !== 'event' ? copy : null;
@@ -86,7 +94,7 @@ export function VisitorCard({ post, beans, distanceKm, onOpen }: CardProps) {
                     {listingCopy ? copyPriceLine(listingCopy) : visitorPriceText(post, beans)}
                 </span>
                 <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-                    <span className="text-xs font-black uppercase tracking-wide" style={{ color: `var(--post-type-${post.type}, ${typeColor})` }}>{typeLabel(post)}</span>
+                    <span className="text-xs font-black uppercase tracking-wide" style={{ color: typeInk(post.type) }}>{typeLabel(post)}</span>
                     <span data-testid="visitor-card-category" className="text-xs font-bold px-2 py-0.5 rounded-full bg-nature-100 dark:bg-nature-800 text-nature-700 dark:text-nature-200 break-words">
                         {cat ? <><span>{cat.emoji}</span> <span>{t(cat.label)}</span></> : post.category}
                     </span>
@@ -127,6 +135,7 @@ interface DetailProps {
  */
 export function VisitorPostDetail({ post, beans, distanceKm, onBack, backLabel, onJoin, pollsInformal = false, footer, header }: DetailProps) {
     const cat = MARKETPLACE_CATEGORIES_BY_ID.get(post.category);
+    // The header's faint wash, by type: a ground behind the role's ink, not words.
     const typeColor = own(POST_TYPE_COLORS, post.type) || '#888';
     const photos = post.photos ?? [];
     // Opened from a card far down the list, the sheet starts at its own top, not at the list's scroll.
@@ -151,7 +160,7 @@ export function VisitorPostDetail({ post, beans, distanceKm, onBack, backLabel, 
             ) : (
                 <div className="bg-white dark:bg-nature-950 rounded-2xl border border-nature-200 dark:border-nature-800 shadow-sm overflow-hidden mb-4">
                     <div className="flex flex-wrap items-center gap-2 px-4 py-3 border-b" style={{ backgroundColor: `${typeColor}15`, borderBottomColor: `${typeColor}30` }}>
-                        <span className="text-xs font-black uppercase tracking-wider" style={{ color: typeColor }}>{typeLabel(post)}</span>
+                        <span className="text-xs font-black uppercase tracking-wider" style={{ color: typeInk(post.type) }}>{typeLabel(post)}</span>
                         {post.type !== 'event' && (
                             <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-white/70 dark:bg-nature-900 text-nature-700 dark:text-nature-200">
                                 {cat ? <><span>{cat.emoji}</span> <span>{t(cat.label)}</span></> : post.category}

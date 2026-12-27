@@ -24,7 +24,7 @@ picks Light or Classic. What measures them:
 | app | Light | Classic | Dark | check |
 |---|---|---|---|---|
 | phone | gated | gated | gated | `native_dark_contrast` |
-| web | from slice S1 | gated | from slice S1 | `pwa_dark_classes` |
+| web | no more than its recorded count | gated | no more than its recorded count | `pwa_dark_classes` |
 | the library itself | gated | gated | gated | `brand-colours.test.ts` |
 
 So `dark` in code is Classic's dark column, exactly as before; the look a member calls **Dark** is `night`.
@@ -332,7 +332,7 @@ Computed by the library's own formula; "lowest" is across every ground of the se
 The words a page is mostly made of, and the edge of a text field: `BRAND_GREYS`, one set's with `brandGreys(set)`. They may
 differ in Dark by hue, as the grounds may, so they are not among the roles above. The two apps keep their own word greys
 (the phone's neutral, the web's sage). The phone reads them (`constants/colors.ts`: `text.*`, `border.field`, since slice
-S5); the web's `index.css` does from slice S1, and gets no CSS variable or Tailwind name before that. The test checks every row.
+S5); so does the web's `index.css`, since slice S1. The test checks every row.
 
 | grey | Light (`light`) | Classic (`dark`) | Dark (`night`) |
 |---|---|---|---|
@@ -402,8 +402,8 @@ derived from them (`brandInkGrounds(set)`, `brandWebInkGrounds(set)`), and the m
   `pattern-night-2x.webp`, each no bigger than Classic dark's (163,606 and 428,476 bytes against 166,654 and 444,336).
   The phone picks a tile by colour set (`PatternBackground`); the web's `:root.dark-theme[data-bp-theme="night"]` swaps
   `--pattern-image`, so a browser in Classic or Light never fetches them.
-- **`web.hover`** is a row under the pointer, or a pill: `--bg-hover`'s values, which `index.css` still declares itself until
-  slice S1 points it here. It is not one of `INK_GROUNDS`; see "The bar".
+- **`web.hover`** is a row under the pointer, or a pill: `--bg-hover`'s values, which `index.css` reads from here since
+  slice S1. It is not one of `INK_GROUNDS`; see "The bar".
 - **`web.banner`** is the ground of the leafy header banner (`--header-bg`) and the browser bar's colour that runs on
   from it. Classic dark's is the olive charcoal `#1d231d`; Dark's is its own charcoal page `#202126` (0.26 % darker).
   The banner picture itself (`neon-vines-banner`) has a near-black ground of its own, `#01080e`, under a black scrim.

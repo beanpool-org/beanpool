@@ -12,21 +12,33 @@ import type { TalkView } from './talk-views';
 
 /** Settings' pages (app/(tabs)/settings.tsx `mode`): 'menu' is the list, each other one a page opened from it. */
 export type SettingsMode =
-    | 'menu' | 'profile' | 'seed' | 'advanced' | 'wipe' | 'notifications' | 'diagnostics' | 'protection' | 'chatMemory' | 'copyProfile';
-
-/** Account Deletion & Sign Out's steps (settings.tsx `wipeType`): the two choices, then the confirmation of one. */
-export type WipeStep = 'options' | 'local' | 'purge';
-
-export type SettingsPlace = { mode: SettingsMode; wipeType: WipeStep };
+    | 'menu' | 'profile' | 'seed' | 'advanced' | 'signOut' | 'delete' | 'notifications' | 'diagnostics' | 'protection' | 'chatMemory' | 'copyProfile';
 
 /**
- * One step back inside Settings, as its buttons go: a confirmation ("← Choose Another Option") to the two choices, any
- * other page ("← Back", "Cancel", "← Back to Settings") to the list. The list itself: null.
+ * The sign-out sheet (settings.tsx `signOutStep`): not open, the sheet, or the question behind its quiet link. It stays open
+ * under a page opened from it (the 12 words, a sign-in), so Back from there comes back to it.
  */
-export function settingsBack(place: SettingsPlace): SettingsPlace | null {
-    if (place.mode === 'menu') return null;
-    if (place.mode === 'wipe' && place.wipeType !== 'options') return { mode: 'wipe', wipeType: 'options' };
-    return { mode: 'menu', wipeType: place.wipeType };
+export type SignOutStep = 'closed' | 'sheet' | 'question';
+
+export type SettingsPlace = { mode: SettingsMode; signOutStep: SignOutStep };
+
+/**
+ * One step back inside Settings, as its buttons go: the question to the sheet, the sheet to the list, a page opened from the
+ * sheet to the sheet, any other page ("← Back", "Cancel", "← Back to Settings") to the list. The list itself: null.
+ */
+export function settingsBack({ mode, signOutStep }: SettingsPlace): SettingsPlace | null {
+    if (mode === 'menu') return null;
+    const toSheet = mode === 'signOut' ? signOutStep === 'question' : signOutStep !== 'closed';
+    return toSheet ? { mode: 'signOut', signOutStep: 'sheet' } : { mode: 'menu', signOutStep: 'closed' };
+}
+
+/**
+ * The sign-out step once `mode` shows: kept on the sheet's own page and the two it opens (the 12 words, a sign-in), closed by
+ * any other. The profile card is drawn above every page, so its Edit or photo leaves the sheet without its Cancel: left open,
+ * Back from the next page went to the sheet and not to the list (deciding review of #3499).
+ */
+export function signOutStepOn(mode: SettingsMode, step: SignOutStep): SignOutStep {
+    return mode === 'signOut' || mode === 'seed' || mode === 'protection' ? step : 'closed';
 }
 
 /** Chat's Messages (app/(tabs)/chats.tsx `messagesFilter`): every chat, or the Message requests page opened from its row. */

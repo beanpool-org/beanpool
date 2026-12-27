@@ -83,10 +83,11 @@ function markSeen(ids: string[]): void {
     }
 }
 
-/** Each severity's heading and border, and its button: index.css, a pair per theme that passes WCAG AA on the dialog. */
+/** Each severity's heading and border, and its button with its words: index.css, from the library, AA in every look. */
 const SEVERITIES = new Set(['info', 'warning', 'critical']);
 const ink = (severity: string) => `var(--alert-${SEVERITIES.has(severity) ? severity : 'info'}-ink)`;
 const fill = (severity: string) => `var(--alert-${SEVERITIES.has(severity) ? severity : 'info'}-fill)`;
+const on = (severity: string) => `var(--alert-${SEVERITIES.has(severity) ? severity : 'info'}-on)`;
 const ICONS: Record<string, string> = { critical: '🚨 ', warning: '⚠️ ' };
 
 /** A key that types a character (not Space, Enter or Tab, which work the buttons): the member is typing, not pressing. */
@@ -331,7 +332,7 @@ export function SystemAlerts({ memberPubkey, isGuest, onShown, rereadGapMs = RER
                         style={{
                             width: '100%', padding: '0.8rem',
                             background: fill(head.severity),
-                            color: '#fff', border: 'none', borderRadius: '8px',
+                            color: on(head.severity), border: 'none', borderRadius: '8px',
                             fontSize: '1.1rem', fontWeight: 600, cursor: 'pointer'
                         }}
                     >

@@ -17,10 +17,12 @@ type Mode = 'menu' | 'notifications' | 'advanced';
 const scrolls: number[] = [];
 const view = { scrollTo: ({ y }: { y: number }) => { scrolls.push(y); } };
 let onScroll: (e: { nativeEvent: { contentOffset: { y: number } } }) => void = () => {};
+let landHomeAt: (y: number) => void = () => {};
 function Probe({ mode }: { mode: Mode }) {
     const s = useSubpageAtTop<typeof view, Mode>(mode, 'menu');
     s.ref.current = view;
     onScroll = s.onScroll;
+    landHomeAt = s.landHomeAt;
     return null;
 }
 let root: Root;
@@ -47,6 +49,21 @@ describe('phone Settings: a subpage opens at its top; Back puts the list back (W
         await show('menu');
         await frame();
         expect(scrolls).toEqual([0, 1800, 1800]);
+    });
+
+    it("a page's link to a row of the list (the delete page's Holiday Mode): the list opens there, not where it was left", async () => {
+        await show('menu');
+        scrolledTo(1800);
+        await show('advanced');
+        landHomeAt(640);
+        await show('menu');
+        await frame();
+        expect(scrolls).toEqual([0, 640, 640]);
+        await show('advanced');
+        landHomeAt(-80);
+        await show('menu');
+        await frame();
+        expect(scrolls.at(-1)).toBe(0);
     });
 
     it('one subpage to another opens the next at its top too', async () => {

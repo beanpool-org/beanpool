@@ -6,7 +6,7 @@
  * The facts are read as the sheet opens, and again when the member comes back to it from the 12 words (Settings draws it
  * afresh). "I still have my 12 words" counts at once here, and is kept on the account.
  */
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { signOutQuestion, signOutSheet, t, type SignOutAction, type SignOutButton, type SignOutFacts } from '@beanpool/core';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { readSignOutFacts } from '../lib/sign-out-facts';
@@ -19,6 +19,22 @@ const LOOKS: Record<SignOutButton['look'], string> = {
     plain: 'bg-transparent text-nature-900 dark:text-white border-nature-300 dark:border-nature-700',
     quiet: 'bg-transparent text-nature-700 dark:text-nature-200 border-transparent underline',
 };
+
+/** One of the Leaving sheets' buttons (this one's and DeleteAccountPanel's): the full width, one under another. */
+export function SheetButton({ look, testid, disabled, onClick, children }: {
+    look: SignOutButton['look'];
+    testid?: string;
+    disabled?: boolean;
+    onClick: () => void;
+    children: ReactNode;
+}) {
+    return (
+        <button type="button" data-testid={testid} disabled={disabled} onClick={onClick}
+            className={`w-full min-h-[48px] px-4 py-3 rounded-xl text-sm font-bold border cursor-pointer break-words disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${LOOKS[look]}`}>
+            {children}
+        </button>
+    );
+}
 
 export function SignOutSheet({ identity, busy, keepsNoCopies, onShowWords, onStillHave, onSignOut, onClose }: {
     identity: BeanPoolIdentity;
@@ -56,10 +72,9 @@ export function SignOutSheet({ identity, busy, keepsNoCopies, onShowWords, onSti
     const drawn = (b: SignOutButton) => (b.action === 'add-sign-in'
         ? <AddSignIn key={b.action} identity={identity} label={b.label} />
         : (
-            <button key={b.action} type="button" data-testid={`sign-out-${b.action}`} disabled={busy} onClick={act[b.action]}
-                className={`w-full min-h-[48px] px-4 py-3 rounded-xl text-sm font-bold border cursor-pointer break-words disabled:opacity-50 disabled:cursor-not-allowed focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${LOOKS[b.look]}`}>
+            <SheetButton key={b.action} testid={`sign-out-${b.action}`} look={b.look} disabled={busy} onClick={act[b.action]}>
                 {busy && b.action === 'sign-out' ? t('Signing Out...') : b.label}
-            </button>
+            </SheetButton>
         ));
 
     return (

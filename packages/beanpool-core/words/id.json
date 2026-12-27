@@ -3843,6 +3843,10 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
   },
+  "Checking your other communities on this phone…": "Memeriksa komunitasmu yang lain di ponsel ini…",
+  "{items} and {last}": "{items} dan {last}",
+  "Holiday Mode": "Mode Liburan",
+  "Not deleted": "Tidak dihapus",
   "or all for {n} Bean|or all for {n} Beans": {
     "other": "atau semua: {n} Kacang"
   },

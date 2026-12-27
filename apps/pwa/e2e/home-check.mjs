@@ -1095,12 +1095,12 @@ async function twoTabs(browser, root) {
         check(dHeldStatus === 200, `a read held across the delete, her whole answer (${dHeldStatus})`);
         await d.page.getByRole('button', { name: 'Settings' }).first().click();
         await d.page.getByRole('button', { name: /Delete my account/ }).click();
-        await d.page.getByLabel(/Type callsign Bea or DELETE/).fill('DELETE');
-        await d.page.getByTestId('delete-key-plan').getByText(/Your key (and 12 words )?leaves? this browser/).waitFor({ timeout: 15_000 });
+        await d.page.getByLabel('Type your name, Bea, to delete your account').fill('DELETE');
+        await d.page.getByTestId('delete-stays').getByText(/This is your only community in this browser/).waitFor({ timeout: 15_000 });
         const dReloaded = d.page.waitForEvent('load', { timeout: 30_000 });
         await node.ask({ op: 'resetLimits' });
         const purged = Date.now();
-        await d.page.getByRole('button', { name: /Purge Account/ }).click();
+        await d.page.getByTestId('delete-button').click();
         const dGone = await dHears.page.getByTestId('home-signed-out').waitFor({ timeout: 25_000 }).then(() => Date.now() - purged, () => null);
         check(dGone !== null, `the tab that hears it drops her Home (${dGone === null ? 'it stayed' : `${(dGone / 1000).toFixed(1)} s after Purge, the node's answer included`})`);
         dHeld.release();
@@ -1199,12 +1199,12 @@ async function pointedAtAnother(browser, root) {
         // Settings → Delete my account, at X: the panel says the key stays, for P.
         await ctx.page.getByRole('button', { name: 'Settings' }).first().click();
         await ctx.page.getByRole('button', { name: /Delete my account/ }).click();
-        await ctx.page.getByLabel(/Type callsign Ana or DELETE/).fill('DELETE');
-        await ctx.page.getByTestId('delete-key-plan').getByText(/stays? in this browser/).waitFor({ timeout: 15_000 });
+        await ctx.page.getByLabel('Type your name, Ana, to delete your account').fill('DELETE');
+        await ctx.page.getByTestId('delete-stays').getByText(/You stay signed in on this browser/).waitFor({ timeout: 15_000 });
         const reloaded = ctx.page.waitForEvent('load', { timeout: 30_000 });
         await x.ask({ op: 'resetLimits' });
         const purged = Date.now();
-        await ctx.page.getByRole('button', { name: /Purge Account/ }).click();
+        await ctx.page.getByTestId('delete-button').click();
         await reloaded;
         await scaleText(ctx.page);
         await ctx.page.getByTestId('home-card-community').waitFor({ timeout: 30_000 });

@@ -49,14 +49,15 @@ vi.mock('../community-cache', () => ({ removeCommunityCaches: vi.fn(async () => 
 vi.mock('../../services/pillar-sync', () => ({ resetSyncFingerprints: vi.fn() }));
 
 import AsyncStorage from '@react-native-async-storage/async-storage';
+import { notDoneWords, type DeleteNotDone } from '@beanpool/core';
 import { removeCommunityCaches } from '../community-cache';
 import { clearDB, initDB } from '../db';
 import {
-    deleteAccountHere, deleteFailedLine, keepsKeyLine, lastCommunityLine, leaveThisCommunity, membershipAt,
-    otherCommunitiesKeeping, planDelete, stillKeptLine, type DeletePlan,
+    deleteAccountHere, leaveThisCommunity, membershipAt, otherCommunitiesKeeping, planDelete, stillKeptLine,
 } from '../delete-here';
 import { draftIdentity, importIdentity, loadIdentity, type BeanPoolIdentity } from '../identity';
-import { PURGE_NOT_CONFIRMED, PURGE_NO_ANSWER, PURGE_TIMEOUT_MS } from '../node-post';
+import { PURGE_TIMEOUT_MS } from '../node-post';
+import { NodeTooOldError } from '../node-version-gate';
 import { boundSignatureValid } from './server-signature-check';
 import { PUSH_ALERTS_OFF_STORE_KEY, PUSH_REGISTERED_AT_STORE_KEY, PUSH_TOKEN_STORE_KEY, SAVED_NODES_STORE_KEY } from '../storage-keys';
 
@@ -70,8 +71,8 @@ const ESCROW_REFUSAL = 'You have an escrow deal under way. Finish or cancel it f
 
 /** A community's answer to the membership probe. */
 type Probe = 'member' | 'stranger' | 'down' | 'refused' | 'silent' | 'not-json' | 'odd';
-/** Its answer to the purge. */
-type Purge = 'ok' | 'already' | 'refused' | 'down' | 'silent' | 'not-json' | 'odd' | 'not-ok';
+/** Its answer to the purge, or a Response of the case's own, or an error the phone's fetch throws. */
+type Purge = 'ok' | 'already' | 'refused' | 'down' | 'silent' | 'not-json' | 'odd' | 'not-ok' | (() => Response);
 
 interface Sent { url: string; method: string; headers: Record<string, string>; body: string }
 
@@ -105,6 +106,7 @@ function nodes(probe: Record<string, Probe>, purge: Purge = 'ok'): Sent[] {
                 : { isMember: false, callsign: null, isRecovering: false, recoveryStatus: null }), { status: 200 });
         }
         if (method === 'POST' && u.pathname === '/api/member/purge') {
+            if (typeof purge === 'function') return purge();
             if (purge === 'down') throw new TypeError('Network request failed');
             if (purge === 'refused') return new Response(JSON.stringify({ error: ESCROW_REFUSAL }), { status: 400 });
             if (purge === 'silent') {
@@ -274,19 +276,6 @@ describe('Delete account with another saved community where Kim is a member', ()
             unsub();
         }
     });
-
-    it('the confirmation names what stays and where the phone goes', async () => {
-        await kimsPhone([{ url: BYRON, alias: 'Byron' }]);
-        nodes({ [BELLINGEN]: 'member', [BYRON]: 'member' });
-
-        const plan = await planDelete(kim.publicKey);
-        if (plan.kind !== 'this-one') throw new Error(`expected this-one, got ${plan.kind}`);
-
-        expect(keepsKeyLine(plan, true)).toBe(
-            'Your key and 12 words stay on this phone, for Bellingen and Byron. Mullum goes from this phone\'s list, ' +
-            'with its copy on this phone, and the app opens Bellingen.');
-        expect(keepsKeyLine(plan, false)).toMatch(/^Your key stays on this phone, for Bellingen and Byron\./);
-    });
 });
 
 describe('a community that could not be asked counts as one Kim is still in: a poor connection never costs the key', () => {
@@ -301,8 +290,6 @@ describe('a community that could not be asked counts as one Kim is still in: a p
                 keeps: [{ url: BELLINGEN, membership: 'unreachable' }],
                 next: { url: BELLINGEN },
             });
-            if (plan.kind !== 'this-one') return;
-            expect(keepsKeyLine(plan, true)).toContain('Bellingen couldn\'t be reached, so it counts as a community you are still in.');
 
             expect(await deleteAccountHere(kim, plan)).toEqual({ kind: 'left' });
             expect(purges(sent)).toHaveLength(1);
@@ -367,64 +354,73 @@ describe('Delete account at Kim\'s last community', () => {
         expect(await deleteAccountHere(kim, plan)).toEqual({ kind: 'wiped' });
         expect(await loadIdentity()).toBeNull();
     });
-
-    it('the warning says the key and 12 words go, and to write the words down first', () => {
-        const plan: DeletePlan = { kind: 'last', here: MULLUM, hereName: 'Mullum' };
-        expect(lastCommunityLine(plan, true)).toBe(
-            'Mullum is the last community on this phone where you are a member, so this phone\'s key and 12 words go ' +
-            'too. Only go ahead if you have written your 12 words down: they are the way back into any other community ' +
-            'you belong to.');
-        expect(lastCommunityLine(plan, false)).toBe(
-            'Mullum is the last community on this phone where you are a member, so this phone\'s key goes too.');
-    });
 });
 
-describe('the node does not delete: nothing on the phone changes, and the screen says the key wasn\'t touched', () => {
-    for (const purge of ['refused', 'down'] as const) {
-        it(`the purge is ${purge}, with another community keeping the key`, async () => {
+/**
+ * Every answer the community can give that is not a yes (AS3): what the phone reads it as, and what it says. Typed out by
+ * hand; the yes, a retry's included, is above and below. Whatever it is, nothing on the phone changes.
+ */
+const json = (status: number, body: unknown) => () => new Response(JSON.stringify(body), { status });
+const page = (status: number) => () => new Response('<html>Bad gateway</html>', { status });
+const NOTHING = 'Nothing on this phone changed.';
+const AGAIN = 'Try again. If it was deleted, that finishes it on this phone.';
+const refusedWith = (reason: string): [DeleteNotDone, string, string[]] => [{ kind: 'refused', reason }, 'Not deleted', [reason, NOTHING]];
+/** Turned away before the delete route: the same words on a first ask, but it settles nothing of an earlier one (below). */
+const turnedAwayWith = (reason: string): [DeleteNotDone, string, string[]] => [{ kind: 'turned-away', reason }, 'Not deleted', [reason, NOTHING]];
+const NO_ANSWER: [DeleteNotDone, string, string[]] =
+    [{ kind: 'no-answer' }, 'No clear answer', ["Mullum didn't answer, so we can't tell whether your account there was deleted.", NOTHING, AGAIN]];
+const UNREADABLE: [DeleteNotDone, string, string[]] =
+    [{ kind: 'unreadable' }, 'No clear answer', ["We couldn't read the answer from Mullum, so we can't tell whether your account there was deleted.", NOTHING, AGAIN]];
+const TOO_OLD = new NodeTooOldError('1.3.0').message;
+const PAYMENT = 'A payment between communities is still going through. Try again when it has finished.';
+const ONLY_OWNER = "You are this community's only owner. Make someone else an owner first.";
+const NOT_A_YES: Array<[string, Purge, [DeleteNotDone, string, string[]]]> = [
+    ['refused: a deal under way', 'refused', refusedWith(ESCROW_REFUSAL)],
+    ['refused: a payment between communities on its way', json(400, { error: PAYMENT }), refusedWith(PAYMENT)],
+    ['refused: the only owner', json(400, { error: ONLY_OWNER }), refusedWith(ONLY_OWNER)],
+    ['refused: the signature', json(401, { error: 'Sign in again.' }), turnedAwayWith('Sign in again.')],
+    ['busy, before it reached the community', page(429), turnedAwayWith('Busy right now. Try again in a moment.')],
+    ['no answer: the connection dropped', 'down', NO_ANSWER],
+    ['no answer in time', 'silent', NO_ANSWER],
+    ['a Wi-Fi sign-in page, 200', 'not-json', UNREADABLE],
+    ['a 200 with no ok', 'odd', UNREADABLE],
+    ['a 200 with ok false', 'not-ok', UNREADABLE],
+    ['a 400 with no words', json(400, {}), UNREADABLE],
+    ['a 404 page', page(404), UNREADABLE],
+    ['a fault on the server, which may have come after the delete', json(500, { error: 'Something went wrong on the server. Please try again.' }), UNREADABLE],
+    ['a gateway in the way', page(502), UNREADABLE],
+    ['a copy sent again on the way: the community had the first', json(403, { error: 'Replay detected: nonce already used' }), UNREADABLE],
+    ['a server too old: nothing was sent', () => { throw new NodeTooOldError('1.3.0'); }, [{ kind: 'not-sent', reason: TOO_OLD }, 'Not deleted', [TOO_OLD, NOTHING]]],
+];
+
+describe('any answer but a yes: nothing on the phone changes, and what is known is said', () => {
+    for (const other of ['member', 'stranger'] as const) {
+        it.each(NOT_A_YES)(`%s (${other === 'member' ? 'another community stays' : 'the last community'})`, async (_what, purge, [why, title, lines]) => {
             await kimsPhone();
-            const sent = nodes({ [BELLINGEN]: 'member' }, purge);
+            const sent = nodes({ [BELLINGEN]: other }, purge);
             const plan = await planDelete(kim.publicKey);
+            expect(plan.kind).toBe(other === 'member' ? 'this-one' : 'last');
 
-            const outcome = await deleteAccountHere(kim, plan);
+            expect(await deleteAccountHere(kim, plan, 50)).toEqual({ kind: 'not-deleted', why });
 
-            expect(outcome).toEqual({ kind: 'not-deleted', reason: purge === 'refused' ? ESCROW_REFUSAL : 'Network request failed' });
+            expect(notDoneWords('phone', plan.hereName, why)).toEqual({ title, lines });
             expect(purges(sent)).toHaveLength(1);
-            await untouched();
-        });
-
-        it(`the purge is ${purge}, at the last community: the key is not wiped`, async () => {
-            await kimsPhone();
-            const sent = nodes({ [BELLINGEN]: 'stranger' }, purge);
-            const plan = await planDelete(kim.publicKey);
-            expect(plan.kind).toBe('last');
-
-            const outcome = await deleteAccountHere(kim, plan);
-
-            expect(outcome.kind).toBe('not-deleted');
             expect(sent.filter((s) => s.method === 'DELETE')).toEqual([]);
             await untouched();
         });
     }
 
-    // #1303 4128110186: only the purge route's `{ ok: true }` is a delete. A 2xx page from a captive portal is not.
-    for (const purge of ['not-json', 'odd', 'not-ok'] as const) {
-        it(`a 2xx that isn't { ok: true } (${purge}) is not a delete, at another community or the last`, async () => {
-            for (const other of ['member', 'stranger'] as const) {
-                await kimsPhone();
-                const sent = nodes({ [BELLINGEN]: other }, purge);
-                const plan = await planDelete(kim.publicKey);
-                expect(plan.kind).toBe(other === 'member' ? 'this-one' : 'last');
-
-                const outcome = await deleteAccountHere(kim, plan);
-
-                expect(outcome).toEqual({ kind: 'not-deleted', reason: PURGE_NOT_CONFIRMED });
-                expect(purges(sent)).toHaveLength(1);
-                expect(sent.filter((s) => s.method === 'DELETE')).toEqual([]);
-                await untouched();
-            }
-        });
-    }
+    it("the phone's own storage fails before anything is sent: said as not sent, with why", async () => {
+        await kimsPhone();
+        const sent = nodes({ [BELLINGEN]: 'member' });
+        const plan = await planDelete(kim.publicKey);
+        const read = vi.spyOn(AsyncStorage, 'getItem').mockRejectedValueOnce(new Error('disk full'));
+        try {
+            expect(await deleteAccountHere(kim, plan)).toEqual({ kind: 'not-deleted', why: { kind: 'not-sent', reason: 'disk full' } });
+        } finally { read.mockRestore(); }
+        expect(purges(sent)).toEqual([]);
+        await untouched();
+    });
 
     it('"Account is already pruned" (a retry after a lost reply) is a delete', async () => {
         await kimsPhone();
@@ -435,31 +431,8 @@ describe('the node does not delete: nothing on the phone changes, and the screen
         expect(mem.async.get(ANCHOR)).toBe(BELLINGEN);
     });
 
-    // #1303 4128119830: a node that accepts the connection and never answers ends as not-deleted, with a message.
-    it('a community that never answers: the phone stops waiting, nothing changes, and it says try again', async () => {
-        for (const other of ['member', 'stranger'] as const) {
-            await kimsPhone();
-            const sent = nodes({ [BELLINGEN]: other }, 'silent');
-            const plan = await planDelete(kim.publicKey);
-
-            const outcome = await deleteAccountHere(kim, plan, 50);
-
-            expect(outcome).toEqual({ kind: 'not-deleted', reason: PURGE_NO_ANSWER });
-            expect(purges(sent)).toHaveLength(1);
-            await untouched();
-        }
-        expect(deleteFailedLine(PURGE_NO_ANSWER, true)).toBe(
-            "The community didn't answer. You can try again: if it deleted your account meanwhile, trying again " +
-            "finishes the delete on this phone.\n\nThis phone's key and 12 words were not touched.");
-    });
-
     it('the purge waits 20 seconds by default', () => {
         expect(PURGE_TIMEOUT_MS).toBe(20_000);
-    });
-
-    it('the message says the key was not touched', () => {
-        expect(deleteFailedLine(ESCROW_REFUSAL, true)).toBe(`${ESCROW_REFUSAL}\n\nThis phone's key and 12 words were not touched.`);
-        expect(deleteFailedLine(ESCROW_REFUSAL, false)).toBe(`${ESCROW_REFUSAL}\n\nThis phone's key was not touched.`);
     });
 
     it('the phone was switched to another community after the plan: nothing is deleted anywhere', async () => {
@@ -470,9 +443,54 @@ describe('the node does not delete: nothing on the phone changes, and the screen
 
         const outcome = await deleteAccountHere(kim, plan);
 
-        expect(outcome.kind).toBe('not-deleted');
+        expect(outcome).toEqual({ kind: 'not-deleted', why: { kind: 'moved' } });
         expect(purges(sent)).toEqual([]);
         expect((await loadIdentity())?.publicKey).toBe(kim.publicKey);
+    });
+});
+
+/** Review of #3520: the rule is core's (delete-account.ts afterEarlierAsk); here, Delete my account tapped again on the phone. */
+describe('once an ask had no clear answer, only a yes or the delete route\'s own no settles it', () => {
+    const STILL = "An earlier try had no clear answer, so we still can't tell whether your account in Mullum was deleted.";
+    const THE_ROUTES_OWN = ['refused: a deal under way', 'refused: a payment between communities on its way', 'refused: the only owner'];
+    const BUSY = turnedAwayWith('Busy right now. Try again in a moment.');
+    async function asked(purge: Purge) {
+        nodes({ [BELLINGEN]: 'stranger' }, purge);
+        const plan = await planDelete(kim.publicKey);
+        const outcome = await deleteAccountHere(kim, plan, 50);
+        return outcome.kind === 'not-deleted' ? notDoneWords('phone', plan.hereName, outcome.why) : outcome;
+    }
+
+    it.each(NOT_A_YES)('then: %s', async (what, purge, [, title, lines]) => {
+        await kimsPhone();
+        expect(await asked('down')).toEqual({ title: NO_ANSWER[1], lines: NO_ANSWER[2] });
+        const settled = THE_ROUTES_OWN.includes(what);
+        const unclear = settled || title === 'No clear answer' ? lines : [lines[0], STILL, NOTHING, AGAIN];
+        expect(await asked(purge)).toEqual({ title: settled ? 'Not deleted' : 'No clear answer', lines: unclear });
+        // And so for every ask after that, until one is settled.
+        expect(await asked(page(429))).toEqual({ title: settled ? 'Not deleted' : 'No clear answer', lines: settled ? BUSY[2] : [BUSY[2][0], STILL, NOTHING, AGAIN] });
+        await untouched();
+        expect(await asked('already')).toEqual({ kind: 'wiped' });
+    });
+
+    it('the phone set to another community since: nothing is sent, and the first ask is still unclear', async () => {
+        await kimsPhone();
+        await asked('down');
+        const plan = await planDelete(kim.publicKey);
+        mem.async.set(ANCHOR, BELLINGEN);
+        expect(await deleteAccountHere(kim, plan)).toEqual({ kind: 'not-deleted', why: { kind: 'still-unclear', now: { kind: 'moved' } } });
+    });
+
+    it('it is that account in that community, and no other', async () => {
+        await kimsPhone();
+        await asked('down');
+        mem.async.set(ANCHOR, BELLINGEN);
+        nodes({ [MULLUM]: 'stranger' }, page(429));
+        expect(await deleteAccountHere(kim, await planDelete(kim.publicKey))).toEqual({ kind: 'not-deleted', why: BUSY[0] });
+        mem.async.set(ANCHOR, MULLUM);
+        nodes({ [BELLINGEN]: 'stranger' }, page(429));
+        const ana = await draftIdentity('Ana');
+        expect(await deleteAccountHere(ana, await planDelete(ana.publicKey))).toEqual({ kind: 'not-deleted', why: BUSY[0] });
     });
 });
 

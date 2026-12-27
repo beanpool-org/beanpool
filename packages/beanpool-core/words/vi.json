@@ -3843,6 +3843,10 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Bạn trả {n} Đậu. Số này được giữ uỷ thác cho đến khi bạn nói công việc đã xong. Sau đó {name} nhận {net}. Phí chợ {rate} chuyển vào Commons."
   },
+  "Checking your other communities on this phone…": "Đang kiểm tra các cộng đồng khác của bạn trên điện thoại này…",
+  "{items} and {last}": "{items} và {last}",
+  "Holiday Mode": "Chế độ nghỉ lễ",
+  "Not deleted": "Chưa xóa",
   "or all for {n} Bean|or all for {n} Beans": {
     "other": "hoặc tất cả {n} Đậu"
   },

@@ -4034,6 +4034,10 @@
     "one": "Pagas {n} frijol. Queda retenido en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes.",
     "other": "Pagas {n} frijoles. Quedan retenidos en custodia hasta que digas que el trabajo está hecho. Entonces {name} recibe {net}. La cuota de mercado del {rate} va a Bienes comunes."
   },
+  "Checking your other communities on this phone…": "Comprobando tus otras comunidades en este teléfono…",
+  "{items} and {last}": "{items} y {last}",
+  "Holiday Mode": "Modo vacaciones",
+  "Not deleted": "No se eliminó",
   "or all for {n} Bean|or all for {n} Beans": {
     "one": "o todos por {n} frijol",
     "other": "o todos por {n} frijoles"

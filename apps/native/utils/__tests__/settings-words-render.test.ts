@@ -97,7 +97,7 @@ const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
     return {
-        router: { push: (to: unknown) => { visits.pushed.push(to); }, navigate() {}, replace() {}, back() {}, setParams() {}, canGoBack: () => true },
+        router: { push: (to: unknown) => { visits.pushed.push(to); }, navigate() {}, replace: (to: unknown) => { visits.replaced.push(to); }, back() {}, setParams() {}, canGoBack: () => true },
         useFocusEffect: (cb: () => void | (() => void)) => effect(() => cb(), [cb]),
         useLocalSearchParams: () => params.now,
     };
@@ -162,8 +162,8 @@ vi.mock('../../app/ThemeContext', async () => {
 
 const WORDS = 'apple banana cherry delta eagle fabric garden hollow island jungle kettle lemon';
 const KEY = 'ab12cd34ef56ab12cd34ef56ab12cd34ef56ab12cd34ef56ab12cd34ef56ab12';
-const who = vi.hoisted(() => ({ identity: null as any }));
-vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: who.identity, setIdentity() {} }) }));
+const who = vi.hoisted(() => ({ identity: null as any, set: [] as unknown[] }));
+vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: who.identity, setIdentity: (to: unknown) => { who.set.push(to); } }) }));
 
 // Shared with other screens: drawn as stand-ins (see the note above). NoWordsNotice's draws the label Settings hands it.
 vi.mock('../../components/AvatarPickerSheet', () => ({ AvatarPickerSheet: () => null }));
@@ -252,24 +252,27 @@ vi.mock('../callsign-suggest', async (importOriginal) => ({
     checkCallsignAvailable: (name: string, url?: string, opts?: unknown) => nameCheck.answer(name, url, opts),
 }));
 vi.mock('../node-post', async (importOriginal) => {
-    const { PURGE_NO_ANSWER, PURGE_TIMEOUT_MS } = await importOriginal<typeof import('../node-post')>();
+    const { PURGE_TIMEOUT_MS } = await importOriginal<typeof import('../node-post')>();
     return {
         signedPost: async () => new Response(JSON.stringify({ keepers: [], enrolledSso: [], threshold: 1, recoverable: false, total: 0 }), { status: 200 }),
         signedGet: async (_url: string, route: string) => (route === '/api/community/me' && node.me
             ? new Response(JSON.stringify({ features: node.me, ...node.meBeside }), { status: 200 })
             : new Response('{}', { status: 404 })),
         anchorUrl: async () => store.map.get('beanpool_anchor_url') ?? null,
-        // The node doesn't answer the delete in time: what purgeAccountOnNode throws then.
-        purgeAccountOnNode: async () => { throw new Error(PURGE_NO_ANSWER); },
-        PURGE_NO_ANSWER, PURGE_TIMEOUT_MS,
+        purgeAccountOnNode: async () => { deleting.asked += 1; return deleting.answer; },
+        PURGE_TIMEOUT_MS,
     };
 });
+/** The community the phone is on, by name. */
+const HERE_NAME = vi.hoisted(() => 'Mullum Commons');
+/** Deleting: what the community's answer means (utils/node-post.ts purgeAccountOnNode), and how often it was asked. */
+const deleting = vi.hoisted(() => ({ answer: { kind: 'no-answer' } as DeleteAnswer | DeleteNotDone, asked: 0 }));
 vi.mock('../membership-probe', () => ({ fetchMembership: async () => ({ ok: true, json: async () => ({ isMember: true }) }) }));
 vi.mock('../node-admin', () => {
     // As the real pair: askNodeRole is null when the node gave no answer, and fetchMyNodeRole makes that "no role".
     const askNodeRole = async () => {
         if (node.hold) await node.hold;
-        return node.heard ? { role: node.role, communityName: 'Mullum Commons', ...(node.core ? { coreSettings: node.core } : {}) } : null;
+        return node.heard ? { role: node.role, communityName: HERE_NAME, ...(node.core ? { coreSettings: node.core } : {}) } : null;
     };
     return {
         askNodeRole,
@@ -324,8 +327,8 @@ vi.mock('../vault-move', () => ({ vaultMoveOffer: async () => vault.offer, finis
 vi.mock('../delete-here', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
     planDelete: async () => (node.lastPlan
-        ? { kind: 'last', here: NODE, hereName: 'Mullum Commons' }
-        : { kind: 'this-one', here: NODE, hereName: 'Mullum Commons', keeps: [{ url: 'https://castle.example', name: 'Castlemaine', membership: 'member' }, { url: 'https://hills.example', name: 'Hills', membership: 'unreachable' }], next: { url: 'https://castle.example', name: 'Castlemaine', membership: 'member' } }),
+        ? { kind: 'last', here: NODE, hereName: HERE_NAME }
+        : { kind: 'this-one', here: NODE, hereName: HERE_NAME, keeps: [{ url: 'https://castle.example', name: 'Castlemaine', membership: 'member' }, { url: 'https://hills.example', name: 'Hills', membership: 'unreachable' }], next: { url: 'https://castle.example', name: 'Castlemaine', membership: 'member' } }),
 }));
 vi.mock('../../services/pillar-sync', () => ({
     requestSync: async () => {}, isPillarSyncActive: () => false, syncLandedOnThisCopy: async () => false, PILLAR_SYNC_ENDED: 'pillar_sync_ended',
@@ -339,12 +342,13 @@ vi.mock('../nodes', async (importOriginal) => {
     return { ...real, addSavedNode: vi.fn(real.addSavedNode), markGuestNode: vi.fn(real.markGuestNode), clearGuestNode: vi.fn(real.clearGuestNode) };
 });
 // The guest visit (utils/use-global-guest-visit.ts): what Saved communities' global button starts, recorded.
-const visits = vi.hoisted(() => ({ n: 0, pushed: [] as unknown[], visiting: false }));
+const visits = vi.hoisted(() => ({ n: 0, pushed: [] as unknown[], replaced: [] as unknown[], visiting: false }));
 vi.mock('../use-global-guest-visit', () => ({
     useGlobalGuestVisit: () => ({ visit: async () => { visits.n++; return { kind: 'guest' }; }, get visiting() { return visits.visiting; } }),
 }));
 
-import { pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { pseudoLocalise, setLanguage, type DeleteAnswer, type DeleteNotDone, type UiLang } from '@beanpool/core';
+import { resetUnclearAsksForTest } from '../delete-here';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
 import { ownerRowWords } from '../../components/OwnerWordsCard';
 import { holdEndsWords } from '../../components/RecoveryAlertBanner';
@@ -373,6 +377,7 @@ const OTHERS = [
 let host: HTMLDivElement;
 let root: Root;
 beforeEach(() => {
+    resetUnclearAsksForTest();
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
@@ -383,6 +388,7 @@ beforeEach(() => {
     sent.copied.length = 0;
     visits.n = 0;
     visits.pushed.length = 0;
+    visits.replaced.length = 0;
     visits.visiting = false;
     store.map.clear();
     store.map.set('beanpool_anchor_url', NODE);
@@ -406,6 +412,8 @@ beforeEach(() => {
     node.prefsSaveHeld = null;
     node.shareCounts = true;
     Object.assign(leaving, { lock: async () => true, asked: 0, unconfirmed: [], left: 0 });
+    Object.assign(deleting, { answer: { kind: 'no-answer' }, asked: 0 });
+    who.set.length = 0;
     look.theme = 'light';
     readerFeaturesHeld.clear();
     sheet.props = null;
@@ -821,36 +829,218 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         });
     });
 
-    it('Delete my account: the permanent delete with what this phone keeps', async () => {
-        await renderIn('xx');
-        await click(row('Delete my account'), 'Delete my account');
+    /** The page, once the other communities have answered. */
+    const openDelete = async (lang: UiLang = 'en') => {
+        await renderIn(lang);
+        await click(row('Delete my account', lang), 'Delete my account');
         await settle();
-        expect(host.textContent).toContain(pseudoLocalise("{here} goes from this phone's list, with its copy on this phone, and the app opens {next}.").replace('{here}', 'Mullum Commons').replace('{next}', 'Castlemaine'));
-        await type(host.querySelector('input'), 'DELETE');
-        namedByItsWords('Permanently Purge Account', 'Back to Settings');
-        await click(row('Permanently Purge Account'), 'Permanently Purge Account');
-        expect(alerts.said).toContain(pseudoLocalise('Permanent Node Purge'));
-        expect(bypassing(), 'delete').toEqual([]);
+    };
+    /** The page's own red button: the list's row has more words than these. */
+    const deleteButton = () => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Delete my account')!;
 
-        // The community doesn't answer in time: the purge's own sentence is in the member's language too, whole.
-        const purge = alerts.buttons.find((b) => b.text === pseudoLocalise('Permanently Purge'));
-        expect(purge).toBeTruthy();
-        await act(async () => { await purge!.onPress?.(); });
-        await settle();
-        const { PURGE_NO_ANSWER } = await vi.importActual<typeof import('../node-post')>('../node-post');
-        expect(alerts.said).toContain(pseudoLocalise('Purge Failed'));
-        expect(alerts.said).toContain(pseudoLocalise("{reason}\n\nThis phone's key and 12 words were not touched.").replace('{reason}', pseudoLocalise(PURGE_NO_ANSWER)));
-        expect(bypassing(), 'purge timed out').toEqual([]);
+    it('Delete my account: one screen, section 2.5, with what this phone keeps; every word through t()', async () => {
+        await openDelete('xx');
+        for (const [english, values] of [
+            ['Delete your account in {community}?', { community: HERE_NAME }],
+            ['Your name, photo, posts and messages there are deleted.', {}],
+            ["Your Beans there go to the community's Commons.", {}],
+            ["It can't be undone. Your 12 words won't bring it back.", {}],
+            ["You can't join {community} again with this account.", { community: HERE_NAME }],
+            ["{names} couldn't be reached, so it counts as one you are still in.", { names: 'Hills' }],
+            ['Type your name, {name}, to delete your account', { name: 'Ana' }],
+            ['Or type {word}.', { word: 'DELETE' }],
+        ] as Array<[string, Record<string, string>]>) {
+            const drawn = Object.entries(values).reduce((text, [k, v]) => text.replace(`{${k}}`, v), pseudoLocalise(english));
+            expect(host.textContent, english).toContain(drawn);
+        }
+        expect(host.textContent).not.toContain(pseudoLocalise('Show my 12 words'));
+        namedByItsWords('Delete my account', 'Back to Settings');
+        expect(bypassing()).toEqual([]);
+        await type(host.querySelector('input'), 'ana');
+        await click(row('Delete my account'), 'Delete my account');
+        expect(alerts.said).toContain(pseudoLocalise('No clear answer'));
+        expect(bypassing(), 'no answer').toEqual([]);
     });
 
-    it('the permanent delete at the last community on the phone: View Recovery Words First is named by its words', async () => {
+    it('Delete my account at the last community: the app signs out too, and Show my 12 words comes back to the page', async () => {
         node.lastPlan = true;
-        await renderIn('xx');
-        await click(row('Delete my account'), 'Delete my account');
-        await settle();
-        expect(host.textContent).toContain(pseudoLocalise("{here} is the last community on this phone where you are a member, so this phone's key and 12 words go too. Only go ahead if you have written your 12 words down: they are the way back into any other community you belong to.").replace('{here}', 'Mullum Commons'));
-        namedByItsWords('View Recovery Words First', 'Permanently Purge Account', 'Back to Settings');
+        await openDelete('xx');
+        expect(host.textContent).toContain(pseudoLocalise('This is your only community on this phone, so the app signs out too.'));
+        expect(host.textContent).toContain(pseudoLocalise('If you use this account anywhere else, keep your 12 words first.'));
+        // A build without the key vault says nothing of one.
+        expect(host.textContent).not.toContain(pseudoLocalise("If BeanPool's key vault"));
+        namedByItsWords('Show my 12 words', 'Delete my account', 'Back to Settings');
         expect(bypassing()).toEqual([]);
+        await type(host.querySelector('input'), 'Ana');
+        await click(row('Show my 12 words'), 'Show my 12 words');
+        expect(host.textContent).toContain('apple');
+        // Android's Back twice: the delete page with what was typed, then the list.
+        await act(async () => { androidBack.asks.at(-1)!(); });
+        await settle();
+        expect(host.textContent).not.toContain('apple');
+        expect((host.querySelector('input') as HTMLInputElement).value).toBe('Ana');
+        await act(async () => { androidBack.asks.at(-1)!(); });
+        await settle();
+        expect(row('Sign out of this phone')).toBeTruthy();
+        expect(deleting.asked).toBe(0);
+    });
+
+    it('at the last community in a build with the key vault: its line is there, and with no 12 words here the way to Account Protection', async () => {
+        node.lastPlan = true;
+        vault.on = true;
+        who.identity = { publicKey: KEY, privateKey: 'me-priv', callsign: 'Ana' };
+        await openDelete('xx');
+        expect(host.textContent).toContain(pseudoLocalise("If BeanPool's key vault keeps half of a locked copy of your key for your community's admins, or a copy from a sign-in you linked, it is removed first."));
+        expect(host.textContent).not.toContain(pseudoLocalise('Show my 12 words'));
+        expect(host.querySelector('[data-later-sweep="NoWordsNotice"]')?.textContent).toBe(pseudoLocalise('Check Account Protection first'));
+        expect(bypassing()).toEqual([]);
+    });
+
+    it('Sign out instead opens the sign-out sheet; Holiday Mode goes to the list', async () => {
+        await openDelete();
+        await click(row('Sign out instead', 'en'), 'Sign out instead');
+        await checked();
+        expect(host.textContent).toContain('Keep your 12 words first');
+        await click(row('Cancel', 'en'), 'Cancel');
+        await click(row('Delete my account', 'en'), 'the row');
+        await click(row('Holiday Mode', 'en'), 'Holiday Mode');
+        expect(byLabel('Toggle Holiday Mode')).not.toBeNull();
+        expect(deleting.asked + leaving.asked).toBe(0);
+    });
+
+    it('a community without Beans says nothing of them', async () => {
+        store.map.set('beanpool_node_profiles', JSON.stringify({ [NODE]: { profile: 'local', features: { beans: false }, checkedAt: new Date().toISOString() } }));
+        await openDelete();
+        expect(host.textContent).toContain('Your name, photo, posts and messages there are deleted.');
+        expect(host.textContent).not.toContain('Your Beans there');
+    });
+
+    // The anchor (AS3): the community first, and the phone's own copy only after its yes. Over every answer it can give, at the
+    // last community and at one of several: what the phone says, and what is still on it. Which answer is which:
+    // delete-leaves-one-community.test.ts.
+    describe('Delete my account, over every answer the community can give', () => {
+        const NOTHING = 'Nothing on this phone changed.';
+        const AGAIN = 'Try again. If it was deleted, that finishes it on this phone.';
+        const DEAL = 'You have a deal under way. Finish or cancel it first.';
+        const TOO_OLD = "This community's server runs BeanPool 1.3.0. This app needs 1.4.0 or newer. Its operator must update.";
+        const NOT_YES: Array<[string, DeleteNotDone, title: string, said: string]> = [
+            ['refused', { kind: 'refused', reason: DEAL }, 'Not deleted', `${DEAL}\n\n${NOTHING}`],
+            ['nothing sent', { kind: 'not-sent', reason: TOO_OLD }, 'Not deleted', `${TOO_OLD}\n\n${NOTHING}`],
+            ['the phone moved', { kind: 'moved' }, 'Not deleted', `This phone is on a different community now. Open Delete my account again.\n\n${NOTHING}`],
+            ['no answer', { kind: 'no-answer' }, 'No clear answer', `${HERE_NAME} didn't answer, so we can't tell whether your account there was deleted.\n\n${NOTHING}\n\n${AGAIN}`],
+            ['unreadable', { kind: 'unreadable' }, 'No clear answer', `We couldn't read the answer from ${HERE_NAME}, so we can't tell whether your account there was deleted.\n\n${NOTHING}\n\n${AGAIN}`],
+        ];
+        const run = async (answer: typeof deleting.answer, last: boolean) => {
+            node.lastPlan = last;
+            deleting.answer = answer;
+            await openDelete();
+            await type(host.querySelector('input'), 'Ana');
+            await click(deleteButton(), 'Delete my account');
+            await settle();
+        };
+        for (const last of [true, false]) {
+            it.each(NOT_YES)(`%s, at ${last ? 'the last community' : 'one of several'}: what is known is said, and the account stays on the phone`, async (_, answer, title, said) => {
+                await run(answer, last);
+                expect(deleting.asked).toBe(1);
+                expect(alerts.said).toEqual([title, said]);
+                expect(leaving.left).toBe(0);
+                expect(who.set).toEqual([]);
+                expect(visits.replaced).toEqual([]);
+                expect(store.map.get('beanpool_anchor_url')).toBe(NODE);
+                // Still on the page, ready to try again.
+                expect(deleteButton().getAttribute('aria-disabled')).toBe('false');
+            });
+        }
+
+        // Review of #3520: the rule is core's (delete-account.ts afterEarlierAsk), over every answer in delete-leaves-one-community.test.ts.
+        it("Delete my account tapped again after No clear answer: one that never reached the community's delete settles nothing", async () => {
+            const BUSY = 'Busy right now. Try again in a moment.';
+            const STILL = `An earlier try had no clear answer, so we still can't tell whether your account in ${HERE_NAME} was deleted.`;
+            const again = async (answer: typeof deleting.answer) => {
+                alerts.said.length = 0;
+                deleting.answer = answer;
+                await click(deleteButton(), 'Delete my account');
+                await settle();
+                return [...alerts.said];
+            };
+            await run({ kind: 'no-answer' }, true);
+            expect(await again({ kind: 'turned-away', reason: BUSY })).toEqual(['No clear answer', `${BUSY}\n\n${STILL}\n\n${NOTHING}\n\n${AGAIN}`]);
+            expect(await again({ kind: 'not-sent', reason: TOO_OLD })).toEqual(['No clear answer', `${TOO_OLD}\n\n${STILL}\n\n${NOTHING}\n\n${AGAIN}`]);
+            expect(await again({ kind: 'refused', reason: DEAL })).toEqual(['Not deleted', `${DEAL}\n\n${NOTHING}`]);
+            expect(await again({ kind: 'turned-away', reason: BUSY })).toEqual(['Not deleted', `${BUSY}\n\n${NOTHING}`]);
+            expect(leaving.left).toBe(0);
+        });
+
+        it('yes, at the last community: the account comes off the phone, and it says so', async () => {
+            await run({ kind: 'deleted' }, true);
+            expect(alerts.said).toEqual(['Account deleted', `Your account in ${HERE_NAME} is deleted.`]);
+            expect(leaving.left).toBe(1);
+            expect(who.set).toEqual([null]);
+        });
+
+        it('yes, at one of several: the phone goes to the next, still signed in, and it says which', async () => {
+            await run({ kind: 'deleted' }, false);
+            await vi.waitFor(() => expect(alerts.said).not.toEqual([]));
+            expect(alerts.said).toEqual(['Account deleted', `Your account in ${HERE_NAME} is deleted. You are still signed in for Castlemaine and Hills.`]);
+            expect(leaving.left).toBe(0);
+            expect(who.set).toEqual([]);
+            expect(store.map.get('beanpool_anchor_url')).toBe('https://castle.example');
+            expect(visits.replaced).toEqual(['/welcome']);
+        });
+    });
+
+    describe("Delete my account asks the typed name, then the phone's lock, and nothing after it", () => {
+        it('the button waits for the name or DELETE; an almost name asks nothing', async () => {
+            await openDelete();
+            for (const typed of ['An', 'DELET', 'Anna', ' ']) {
+                await type(host.querySelector('input'), typed);
+                expect(deleteButton().getAttribute('aria-disabled'), typed).toBe('true');
+                await click(deleteButton(), 'Delete my account');
+            }
+            expect(leaving.asked + deleting.asked).toBe(0);
+            for (const typed of ['Ana', ' ana ', 'DELETE']) {
+                await type(host.querySelector('input'), typed);
+                expect(deleteButton().getAttribute('aria-disabled'), typed).toBe('false');
+            }
+        });
+
+        it('a check that does not pass asks the community nothing', async () => {
+            leaving.lock = async () => false;
+            await openDelete();
+            await type(host.querySelector('input'), 'DELETE');
+            await click(deleteButton(), 'Delete my account');
+            expect(leaving.asked).toBe(1);
+            expect(deleting.asked).toBe(0);
+            expect(alerts.said).toEqual([]);
+        });
+
+        it('a pass deletes once, however often it is tapped, with no pop-up between', async () => {
+            let pass = (_: boolean) => {};
+            leaving.lock = () => new Promise((r) => { pass = r; });
+            await openDelete();
+            await type(host.querySelector('input'), 'Ana');
+            await click(deleteButton(), 'Delete my account');
+            await click(deleteButton(), 'Delete my account again');
+            expect(leaving.asked).toBe(1);
+            expect(alerts.said).toEqual([]);
+            await act(async () => pass(true));
+            await settle();
+            expect(deleting.asked).toBe(1);
+        });
+
+        it.each([['Back', 'Back to Settings'], ["Android's Back", null], ['Sign out instead', 'Sign out instead']])('a pass that lands after %s deletes nothing', async (_, button) => {
+            let pass = (_: boolean) => {};
+            leaving.lock = () => new Promise((r) => { pass = r; });
+            await openDelete();
+            await type(host.querySelector('input'), 'Ana');
+            await click(deleteButton(), 'Delete my account');
+            if (button) await click(row(button, 'en'), button);
+            else await act(async () => { androidBack.asks.at(-1)!(); });
+            await act(async () => pass(true));
+            await settle();
+            expect(deleting.asked).toBe(0);
+            expect(leaving.left).toBe(0);
+        });
     });
 
     it('Manage Blocked Members: a blocked friend, "Also remove from friends" and its question', async () => {

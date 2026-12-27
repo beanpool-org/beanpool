@@ -3843,6 +3843,10 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "콩 {n}개를 내요. 일이 끝났다고 말할 때까지 안전 보관돼요. 그다음 {name}님이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
   },
+  "Checking your other communities on this phone…": "이 휴대폰의 다른 커뮤니티를 확인하는 중…",
+  "{items} and {last}": "{items} 및 {last}",
+  "Holiday Mode": "휴가 모드",
+  "Not deleted": "삭제되지 않음",
   "or all for {n} Bean|or all for {n} Beans": {
     "other": "또는 전부 콩 {n}개"
   },

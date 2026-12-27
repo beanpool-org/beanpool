@@ -12,8 +12,8 @@
  * On the enterprise page, Block sits under a "…" menu at the foot (a member may hide a shop; not a header action), and
  * a keeper of the enterprise has none.
  */
-import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react';
+import { afterEach, beforeEach, describe, expect, it, vi, type Mock } from 'vitest';
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import fs from 'node:fs';
 import path from 'node:path';
 import { PublicProfilePage } from './PublicProfilePage';
@@ -22,6 +22,7 @@ import { PostAuthorTrust } from '../components/PostAuthorTrust';
 import { PulseFeedCard } from '../components/PulseFeedCard';
 import * as api from '../lib/api';
 import * as blocklist from '../lib/blocklist';
+import { childSafetyGoesAtOnce } from '../member-sheet.test-support';
 
 vi.mock('../lib/sync', () => ({ onSyncActivity: vi.fn(() => () => {}) }));
 vi.mock('../components/EnterpriseDecisions', () => ({ EnterpriseDecisions: () => null }));
@@ -61,7 +62,7 @@ const TRUST_PROFILE_WORDS = ['Trust Profile', 'Reciprocity', 'Vouch', 'Collabora
 function expectNoTrustProfile(when: string) {
     const page = document.body.textContent ?? '';
     for (const w of TRUST_PROFILE_WORDS) expect(page, `${w} (${when})`).not.toContain(w);
-    expect(screen.queryByRole('button', { name: /Block|Report/ }), when).toBeNull();
+    expect(screen.queryByRole('button', { name: /Block|Report|More options/ }), when).toBeNull();
 }
 
 /** The profile read, held until the test lets it through: the moment before the node has said what the key is. */
@@ -114,7 +115,7 @@ describe('PublicProfilePage: an enterprise key opens the enterprise page', () =>
         await act(async () => { releaseProfile!(); });
         await waitFor(() => expect(screen.getByText('I fix bikes', { exact: false })).toBeTruthy());
         expect(document.body.textContent).toContain('Kofi');
-        expect(screen.getByRole('button', { name: /Block user Kofi/ })).toBeTruthy();
+        expect(screen.getByRole('button', { name: 'More options' })).toBeTruthy();
         expect(onOpenTreasury).not.toHaveBeenCalled();
     });
 
@@ -320,19 +321,34 @@ describe('TreasuryDetailPage: Block under the "…" menu at the foot', () => {
         const confirm = vi.spyOn(window, 'confirm').mockReturnValue(true);
         const alert = vi.spyOn(window, 'alert').mockImplementation(() => {});
         await act(async () => { fireEvent.click(block); });
-        expect(confirm).toHaveBeenCalledWith(`Block ${NAME}?\n\nThis will instantly hide all posts, offers, and messages from ${NAME}, and notify moderation.`);
-        expect(blocklist.blockUser).toHaveBeenCalledTimes(1);
-        expect(vi.mocked(blocklist.blockUser).mock.calls[0][0]).toBe(ENT);
-        expect(vi.mocked(blocklist.blockUser).mock.calls[0][1]).toBe(ME.publicKey);
-        expect(alert).toHaveBeenCalledWith(`${NAME} has been blocked and removed from your feed.\n\n${BLOCKED_HERE}`);
+        const sheet = screen.getByTestId('member-sheet-block');
+        expect(sheet.textContent).toContain(`Block ${NAME}?`);
+        expect(blocklist.blockUser).not.toHaveBeenCalled();
+        await act(async () => { fireEvent.click(within(sheet).getByTestId('member-sheet-go')); });
+        // The enterprise's key alone: no report goes with it, and where the block holds is said on the sheet.
+        expect(vi.mocked(blocklist.blockUser).mock.calls).toEqual([[ENT]]);
+        await waitFor(() => expect(screen.getByTestId('member-sheet-done').textContent).toContain(BLOCKED_HERE));
+        expect(screen.getByTestId('member-sheet-done').textContent).toContain(NAME);
+        expect(confirm).not.toHaveBeenCalled();
+        expect(alert).not.toHaveBeenCalled();
+    });
+
+    it('Child safety from its Block sheet reaches the owners at once', async () => {
+        node(enterprise());
+        await page();
+        fireEvent.click(screen.getByRole('button', { name: 'More options' }));
+        fireEvent.click(screen.getByRole('menuitem', { name: `Block ${NAME}` }));
+        const reports = vi.spyOn(api, 'reportAbuse').mockResolvedValue({ success: true } as any);
+        await childSafetyGoesAtOnce('block', ENT, reports as unknown as Mock, vi.mocked(blocklist.blockUser) as unknown as Mock);
     });
 
     it('declining the question blocks nothing', async () => {
         node(enterprise());
         await page();
         fireEvent.click(screen.getByRole('button', { name: 'More options' }));
-        vi.spyOn(window, 'confirm').mockReturnValue(false);
         await act(async () => { fireEvent.click(screen.getByRole('menuitem', { name: `Block ${NAME}` })); });
+        fireEvent.click(within(screen.getByTestId('member-sheet-block')).getByRole('button', { name: 'Cancel' }));
+        expect(screen.queryByTestId('member-sheet-block')).toBeNull();
         expect(blocklist.blockUser).not.toHaveBeenCalled();
     });
 
@@ -342,9 +358,8 @@ describe('TreasuryDetailPage: Block under the "…" menu at the foot', () => {
         await page();
         fireEvent.click(screen.getByRole('button', { name: 'More options' }));
         expect(screen.queryByRole('menuitem', { name: `Block ${NAME}` })).toBeNull();
-        vi.spyOn(window, 'confirm').mockReturnValue(true);
-        vi.spyOn(window, 'alert').mockImplementation(() => {});
         await act(async () => { fireEvent.click(screen.getByRole('menuitem', { name: `Unblock ${NAME}` })); });
+        await act(async () => { fireEvent.click(within(screen.getByTestId('member-sheet-unblock')).getByTestId('member-sheet-go')); });
         expect(blocklist.unblockUser).toHaveBeenCalledWith(ENT);
     });
 

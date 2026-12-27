@@ -1,6 +1,7 @@
 import { render, screen, fireEvent, waitFor, within } from '@testing-library/react';
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
+import { pickedChildSafety } from '@beanpool/core';
 import { ReportModal } from './ReportModal';
 import { reportAbuse } from '../lib/api';
 
@@ -137,6 +138,22 @@ describe('ReportModal Component', () => {
         fireEvent.change(screen.getByLabelText(/Additional details/i), { target: { value: 'messages to my daughter' } });
         fireEvent.click(screen.getByRole('button', { name: /Submit report/i }));
         await waitFor(() => expect(reportAbuse).toHaveBeenCalledWith('pubkey_123', 'target_456', 'Child safety: messages to my daughter', 'post_9', undefined));
+    });
+
+    // Every door that keeps this card (R2 moved only a person's profile and chat to MemberSheet): the ones that send
+    // reportAbuse themselves, and the ones that hand the reason to a call of their own. Its reasons moved to ReportReasons.tsx.
+    it.each([
+        ['an event, an enterprise, a listing\'s copy, a Learn page', {}],
+        ['a Pulse post', { targetPostId: undefined, targetPulseItemId: 'pulse_1' }],
+        ['a bill, a forum post, a line of a chat, a request, a chat with another community', { onSubmitReason: vi.fn(async () => {}) }],
+    ])('Child safety from %s reaches the owners at once: core\'s rule, which the server reads', async (_door, more: Partial<React.ComponentProps<typeof ReportModal>>) => {
+        vi.mocked(reportAbuse).mockClear();
+        render(<ReportModal {...props} {...more} />);
+        fireEvent.click(screen.getByRole('button', { name: /^Child safety$/ }));
+        fireEvent.click(screen.getByRole('button', { name: /Submit report/i }));
+        const own = more.onSubmitReason as ReturnType<typeof vi.fn> | undefined;
+        await waitFor(() => expect(own ?? reportAbuse).toHaveBeenCalledTimes(1));
+        expect(pickedChildSafety(own ? own.mock.calls[0][0] : vi.mocked(reportAbuse).mock.calls[0][2])).toBe(true);
     });
 
     it('keeps Cancel and Submit at the foot of the card while it scrolls, in light and dark (review of #1895, finding 6)', () => {

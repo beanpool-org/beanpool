@@ -866,7 +866,7 @@
   "Taken up by someone else for now.": "Зараз це взяв хтось інший.",
   "You've had this before · done {date}": "У вас це вже було · завершено {date}",
   "⭐ Review": "⭐ Відгук",
-  "Transferring {n} B to {name}": "Переказ {n} бобів користувачеві {name}",
+  "Transferring {amount} to {name}": "Переказ {amount} користувачеві {name}",
   "That deal is done.": "Ця угода завершена.",
   "That request was declined.": "Цей запит відхилено.",
   "That deal was cancelled.": "Цю угоду скасовано.",
@@ -4291,6 +4291,8 @@
     "many": "залишилося {n} днів",
     "other": "залишилося {n} дня"
   },
+  "Block {name}": "Заблокувати {name}",
+  "Unblock {name}": "Розблокувати {name}",
   "Approve and hold in trust": "Схвалити та передати на довірче утримання",
   "Cancel deal": "Скасувати обмін",
   "{n} hour|{n} hours": {
@@ -4328,5 +4330,12 @@
     "few": "{n} угоди",
     "many": "{n} угод",
     "other": "{n} угоди"
+  },
+  "This one is free. No Beans move.": "Це безкоштовно. Боби не переказуються.",
+  "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Ви платите {n} біб. Він перебуває під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "few": "Ви платите {n} боби. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "many": "Ви платите {n} бобів. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного.",
+    "other": "Ви платите {n} боба. Вони перебувають під захистом, доки ви не скажете, що роботу виконано. Потім {name} отримує {net}. Ринкова комісія {rate} іде до Спільного."
   }
 }

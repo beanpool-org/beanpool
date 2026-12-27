@@ -426,7 +426,7 @@ describe('proposing a Decision in the pseudo-locale', () => {
 
         // Removal by vote S3: no removal is proposed (a pause opens that vote); the form says how a member asks for one.
         expect(radio('Remove Member')).toBeUndefined();
-        expect(screen.getByTestId('removal-follows-a-pause').textContent).toBe(xx('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report Member on their profile.'));
+        expect(screen.getByTestId('removal-follows-a-pause').textContent).toBe(xx('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.'));
         fireEvent.change(screen.getByPlaceholderText(xx('Enter member callsign or pubkey...')), { target: { value: 'Mia' } });
         expect(bypassing(document.body, { others: ['Mia'] })).toEqual([]);
 
@@ -472,7 +472,7 @@ describe('proposing a Decision in English', () => {
         // Removal by vote S3: a removal is never proposed (a pause opens that vote), so no radio and no debt line for one.
         expect(screen.getAllByRole('radio').some((r) => r.textContent?.includes('Remove Member'))).toBe(false);
         expect(screen.queryByTestId('removal-debt-write-off-line')).toBeNull();
-        expect(screen.getByTestId('removal-follows-a-pause').textContent).toBe('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report Member on their profile.');
+        expect(screen.getByTestId('removal-follows-a-pause').textContent).toBe('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report on their profile.');
         fireEvent.click(screen.getAllByRole('radio').find((r) => r.textContent?.includes('Suspend Member'))!);
         expect(screen.getByText(/No bond required\./).parentElement!.textContent).toBe('No bond required. Open to members who have completed a trade, and to node admins. Open for 7 days, executing automatically on pass.');
         fireEvent.change(screen.getByPlaceholderText('e.g. Grant 200 beans to the Tool Library'), { target: { value: 'Mia away' } });

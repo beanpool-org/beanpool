@@ -166,6 +166,8 @@ export * from './home-frame.js';
 export * from './home-place.js';
 export * from './tools/index.js';
 export * from './home-save-search.js';
+// What Home shows at first: the 30-day cut of Asked near you and the eight interest chips (slice SM7).
+export * from './home-shows.js';
 export * from './sample-community.js';
 export * from './features.js';
 export * from './main-tabs.js';

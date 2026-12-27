@@ -30,7 +30,6 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Beans held in trust.': word('Beans held in trust.'),
     'Payment of Beans released to you.': word('Payment of Beans released to you.'),
     'Payment of Beans released to the provider.': word('Payment of Beans released to the provider.'),
-    'Trust hold cancelled and funds refunded.': word('Trust hold cancelled and funds refunded.'),
     // core dm-crypto.ts: what stands in for a DM line, the one line under a marked one, and who a quote is from.
     [DM_LINE_NOT_VERIFIED_TEXT]: word("🔒 This message couldn't be verified, so it isn't shown."),
     [DM_LINE_NOT_ENCRYPTED_TEXT]: word("⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown."),

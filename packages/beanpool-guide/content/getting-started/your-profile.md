@@ -19,7 +19,7 @@ In the web app, tap **Edit Profile**, change the photo with **Camera**, **Galler
 
 On the phone, your card shows your name in the active community, such as "Your name in Sydney". Pull down to refresh your profile from the community if your name was changed on another device.
 
-You can also tap **Re-run Setup** in Settings. It walks you through your name and photo again, roughly where you are (on the global community, in the phone app), and the short tour of how BeanPool works. In a web browser, set your area in **Settings**, under **Your area**.
+You can also tap **Re-run Setup** in Settings. It walks you through your name and photo again, and, on the global community in the phone app, roughly where you are. In a web browser, set your area in **Settings**, under **Your area**.
 
 ## Before you post
 

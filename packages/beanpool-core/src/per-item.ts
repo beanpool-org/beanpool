@@ -14,6 +14,7 @@
 import { formatCount, t, tn, upperCase, word, wordn, type Words } from './words.js';
 import { dealAmountFor, feeOf, formatHundredths, isHundredths, type Hundredths } from './hundredths.js';
 import { FREE_PRICE_WORDS } from './listing-price.js';
+import { marketFeeRate } from './money-words.js';
 
 /** The price unit (posts.price_type) of a listing priced for each one. */
 export const EACH = 'each' as const;
@@ -167,8 +168,8 @@ export const PER_ITEM_WORDS = {
     allCountFor: wordn('All {count} for {n} Bean', 'All {count} for {n} Beans'),
     lessOneByOne: wordn('{n} less than one by one', '{n} less than one by one'),
     timesEquals: wordn('{count} × {price} = {n} Bean', '{count} × {price} = {n} Beans'),
-    intoTrust: wordn('{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).',
-        '{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).'),
+    intoTrust: wordn('{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.',
+        '{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.'),
     onlyLeft: wordn('Only {n} left now. Choose {n} or fewer.', 'Only {n} left now. Choose {n} or fewer.'),
     allTakenUp: word('They have all been taken up.'),
     lotGone: word('One has just been taken, so the price for all of them is off. You can still take what is left one by one.'),
@@ -197,9 +198,9 @@ export const PER_ITEM_WORDS = {
     lotGood: wordn('All {count} for {n} Bean. One by one they come to {total}.', 'All {count} for {n} Beans. One by one they come to {total}.'),
     lotMore: wordn('One by one, {count} come to {n} Bean. A price for all of them can\'t be more than that.',
         'One by one, {count} come to {n} Beans. A price for all of them can\'t be more than that.'),
-    feeLine: wordn('1.5% goes to the community. You receive {n} Bean for each one.', '1.5% goes to the community. You receive {n} Beans for each one.'),
-    feeLineLot: wordn('1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.',
-        '1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.'),
+    feeLine: wordn('After the {rate} market fee you get {n} Bean for each one.', 'After the {rate} market fee you get {n} Beans for each one.'),
+    feeLineLot: wordn('After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.',
+        'After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.'),
     // {max} is written by perItemRefusalText with formatCount, so 9,999 never reads as a decimal in the languages that write 1,5.
     unitsRefused: word('Say how many you have: a whole number from 1 to {max}.'),
     lotNeedsTwo: word('A price for all of them needs 2 or more.'),
@@ -244,7 +245,7 @@ export const perItemLines = {
         return tn(beansOf(total), W.timesEquals.one, W.timesEquals.other, { n: fig(total), count, price: fig(price_c) });
     },
     intoTrust: (amount_c: Hundredths, name: string) =>
-        tn(beansOf(amount_c), W.intoTrust.one, W.intoTrust.other, { n: fig(amount_c), name, net: fig(sellerReceives(amount_c)) }),
+        tn(beansOf(amount_c), W.intoTrust.one, W.intoTrust.other, { n: fig(amount_c), name, net: fig(sellerReceives(amount_c)), rate: marketFeeRate() }),
     onlyLeft: (n: number) => tn(n, W.onlyLeft.one, W.onlyLeft.other),
     allTakenUp: () => t(W.allTakenUp),
     lotGone: () => t(W.lotGone),
@@ -279,8 +280,8 @@ export const perItemLines = {
         return tn(beansOf(total), W.lotMore.one, W.lotMore.other, { n: fig(total), count });
     },
     feeLine: (price_c: Hundredths, lot_c: Hundredths | null) => (lot_c === null
-        ? tn(beansOf(price_c), W.feeLine.one, W.feeLine.other, { n: fig(sellerReceives(price_c)) })
-        : tn(beansOf(price_c), W.feeLineLot.one, W.feeLineLot.other, { n: fig(sellerReceives(price_c)), all: fig(sellerReceives(lot_c)) })),
+        ? tn(beansOf(price_c), W.feeLine.one, W.feeLine.other, { n: fig(sellerReceives(price_c)), rate: marketFeeRate() })
+        : tn(beansOf(price_c), W.feeLineLot.one, W.feeLineLot.other, { n: fig(sellerReceives(price_c)), all: fig(sellerReceives(lot_c)), rate: marketFeeRate() })),
     // §2.5
     howManyLeft: () => t(W.howManyLeft),
     heldNotCounted: (n: number) => tn(n, W.heldNotCounted.one, W.heldNotCounted.other),

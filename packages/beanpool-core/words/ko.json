@@ -212,12 +212,9 @@
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool은 이웃끼리 서로 돕는 곳이에요. 내가 할 수 있거나 나눌 수 있는 것을 제공하고, 필요한 것을 요청해 보세요.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "콩은 주고받은 도움을 세는 단위예요. 누구나 0에서 시작하며, 0은 받은 만큼 베풀었다는 뜻이기도 해요.",
-  "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "대략적인 기준: 콩 40개는 한 시간 정도의 도움이에요. 실제 가격은 상대방과 직접 상의해 정해요.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "12개 단어가 내 계정의 열쇠이며, 비밀번호는 따로 없어요. 종이에 적어 안전하게 보관하세요. 아무도 대신 찾아줄 수 없어요.",
   "The Map shows what's near you: green pins are Offers, orange are Needs, purple are events. Your own pin can sit near your home rather than on it.": "지도에서 내 주변 소식을 확인하세요. 초록 핀은 제공, 주황은 요청, 보라는 이벤트예요. 내 핀은 집 정확한 위치가 아니라 대략적인 근처에 표시돼요.",
   "A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.": "1:1 대화는 종단간 암호화되어 커뮤니티 서버에서도 읽을 수 없어요. 모임, 이벤트, 사업 대화는 암호화되지 않아요.",
-  "When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "거래가 성사되면 일이 끝나고 확인할 때까지 구매자의 콩이 안전하게 보관돼요. 문제가 생기면 관리자가 중재할 수 있어요.",
-  "You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.": "잔액이 0 아래로 내려갈 수도 있어요. 첫 거래를 마치면 신용 한도가 생기고 거래가 늘수록 커져요. 마이너스가 되어도 수수료는 없어요.",
   "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "등급은 거래를 통해 쌓은 신뢰 배지예요: 신입, 주민, 운영자, 원로. 등급은 인정의 의미일 뿐 권한 제한이 아니므로, 모든 멤버가 글쓰기, 거래, 투표를 할 수 있어요.",
   "Neighbours trade in a local community, with its own Beans. Find one near you on Home and ask to join: any member there can let you in.": "이웃들은 자체 콩을 쓰는 로컬 커뮤니티에서 거래해요. 홈에서 근처 커뮤니티를 찾아 가입을 요청하세요. 그곳의 어떤 멤버든 수락해 줄 수 있어요.",
   "Know someone who'd fit in? Invite them from Chat, People, Invites: an invite works once and lasts 30 days.": "함께하면 좋은 이웃이 있나요? 대화, 사람, 초대 메뉴에서 초대해 보세요. 초대장은 한 번 사용 가능하며 30일 동안 유효해요.",
@@ -755,7 +752,6 @@
   "Taken up by someone else for now.": "지금은 다른 사람이 맡았어요.",
   "You've had this before · done {date}": "전에 이용한 적이 있어요 · {date} 완료",
   "⭐ Review": "⭐ 후기 남기기",
-  "Transferring {amount} to {name}": "{name}님에게 {amount} 전송 중",
   "That deal is done.": "그 거래는 완료됐어요.",
   "That request was declined.": "그 신청은 거절됐어요.",
   "That deal was cancelled.": "그 거래는 취소됐어요.",
@@ -845,9 +841,7 @@
   "A figure is held back when fewer than {n} people are behind it, or fewer than {n} people separate the two columns.": "해당 인원이 {n}명 미만이거나 두 열의 차이가 {n}명 미만이면 그 수치는 표시되지 않습니다.",
   "First trades go up in steps of {n}, so the number never points at one person.": "첫 거래는 {n}건 단위로 늘어나서 숫자가 한 사람을 가리키는 일은 없어요.",
   "{n} at this spot": "이 장소에 {n}개",
-  "Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.": "내 잔액과 거래 내역은 비공개예요. 관리자가 언제 잔액을 볼 수 있는지 커뮤니티에 규칙이 있다면 '이 커뮤니티의 운영 방식'에서 확인할 수 있어요.",
   "How this community works": "이 커뮤니티의 운영 방식",
-  "**Confirmed members** can owe up to {amount} Beans (the known floor)": "**확인된 멤버**는 최대 {amount} 콩까지 빚질 수 있습니다(알려진 하한)",
   "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for {days}.": "관리자는 신용 한도의 절반을 넘게 빚지고 있거나, 잔액이 마이너스이고 {days} 동안 판매가 없는 확인된 멤버의 목록도 관리합니다.",
   "The admins also keep a list of confirmed members who owe more than {pct}% of their credit line, or are in debit and haven't made a sale for {days}.": "관리자는 신용 한도의 {pct}%를 넘게 빚지고 있거나, 잔액이 마이너스이고 {days} 동안 판매가 없는 확인된 멤버의 목록도 관리합니다.",
   "The line of {pct}% applies from {date}.": "{pct}% 기준은 {date}부터 적용됩니다.",
@@ -975,8 +969,6 @@
   "The first time, Android asks you to let your browser install apps. Allow it in the settings that open, then go back.": "처음에는 Android가 브라우저에 앱 설치를 허용하라고 요청합니다. 열리는 설정에서 허용한 뒤 돌아오세요.",
   "Confirm the install. If BeanPool is already on your phone, Android calls it an update. Then open BeanPool.": "설치를 확인하세요. 휴대폰에 BeanPool이 이미 있으면 Android는 이를 업데이트라고 부릅니다. 그런 다음 BeanPool을 여세요.",
   "This file is signed with the same key as BeanPool on Google Play. The SHA-256 fingerprint of its certificate is:": "이 파일은 Google Play의 BeanPool과 같은 키로 서명되었습니다. 인증서의 SHA-256 지문은 다음과 같습니다.",
-  "**Beans:** off — no prices, no credit here": "**콩:** 꺼짐 — 여기에는 가격도 신용도 없어요",
-  "**Beans:** on — trades, credit and the Commons": "**콩:** 켜짐 — 거래, 신용, 공유지",
   "**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose": "**의사결정:** 멤버가 투표해요. 거래를 마친 사람과 관리자가 제안할 수 있어요",
   "**Decisions:** off — the moderators look after this community": "**의사결정:** 꺼짐 — 중재자가 이 커뮤니티를 돌봐요",
   "**Joining:** any member can invite someone; nobody can ask to join": "**가입:** 멤버는 누구나 다른 사람을 초대할 수 있어요. 가입을 신청할 수는 없어요",
@@ -1055,8 +1047,6 @@
   "Basil\u0004tag": "바질",
   "Baskets\u0004tag": "바구니",
   "Batteries\u0004tag": "건전지",
-  "Beans off": "콩 꺼짐",
-  "Beans on": "콩 켜짐",
   "Bedding and linen\u0004tag": "침구와 린넨",
   "Beds\u0004tag": "침대",
   "Beds and growing\u0004tag": "묘상과 재배",
@@ -1331,7 +1321,6 @@
   "Horses\u0004tag": "말",
   "Hot water\u0004tag": "온수",
   "House sitting\u0004tag": "집 봐주기",
-  "How it works: {join} · {beans} · {votes} · {knocks}": "이렇게 돼요: {join} · {beans} · {votes} · {knocks}",
   "How to get back in": "다시 들어오는 방법",
   "I asked to be told when a community started here.": "여기서 커뮤니티가 시작되면 알려 달라고 했어요.",
   "I have an invite": "초대를 받았어요",
@@ -1857,17 +1846,9 @@
   "Your tools": "내 도구",
   "Zucchini": "주키니",
   "Zucchini\u0004tag": "주키니",
-  "any member invites": "멤버 누구나 초대",
-  "anyone joins": "누구나 가입",
   "from {community}": "{community}에서",
   "northern hemisphere": "북반구",
-  "only admins invite": "관리자만 초대",
-  "paused": "일시 중지됨",
-  "requests to join off": "가입 신청: 꺼짐",
-  "requests to join on": "가입 신청: 켜짐",
   "southern hemisphere": "남반구",
-  "votes off": "투표: 꺼짐",
-  "votes on": "투표: 켜짐",
   "{area}, within about {km} km": "{area}, 약 {km}km 이내",
   "{from} to {to} weeks": "{from}~{to}주",
   "{from} · {door}": "{from} · {door}",
@@ -2351,9 +2332,6 @@
   "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n} 콩"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "other": "{n} 콩이 지금 안전 보관돼요. 콩을 지급하면 {name}님이 {net}을(를) 받아요 (1.5%는 커뮤니티로 가요)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "other": "지금은 {n}개만 남았어요. {n}개 이하로 골라 주세요."
   },
@@ -2402,12 +2380,6 @@
   },
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "하나씩 하면 {count}개에 {n} 콩이에요. 전부 묶음 가격은 이보다 높을 수 없어요."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "other": "1.5%는 커뮤니티로 가요. 개당 {n} 콩을 받아요."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "other": "1.5%는 커뮤니티로 가요. 개당 {n} 콩, 전부 함께라면 {all} 콩을 받아요."
   },
   "Say how many you have: a whole number from 1 to {max}.": "몇 개 있는지 알려 주세요. 1에서 {max} 사이의 정수예요.",
   "A price for all of them needs 2 or more.": "전부 묶음 가격은 2개 이상일 때 정할 수 있어요.",
@@ -2945,7 +2917,6 @@
   "Beans held in trust.": "콩이 안전하게 보관되었어요.",
   "Payment of Beans released to the provider.": "제공자에게 콩 대금이 지급되었어요.",
   "Payment of Beans released to you.": "콩 대금이 나에게 지급되었어요.",
-  "Trust hold cancelled and funds refunded.": "신뢰 보관이 취소되고 환불되었어요.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "콩 {n}개가 안전하게 보관되었어요."
   },
@@ -3772,6 +3743,7 @@
   "Block {name}": "{name}님 차단",
   "Unblock {name}": "{name}님 차단 해제",
   "Approve and hold in trust": "승인하고 안전 보관하기",
+  "Approve": "승인",
   "Cancel deal": "거래 취소",
   "{n} hour|{n} hours": {
     "other": "{n}시간"
@@ -3791,6 +3763,35 @@
   "{n} trade|{n} trades": {
     "other": "거래 {n}건"
   },
+  "How Beans work": "콩은 이렇게 쓰여요",
+  "More in the guide ›": "안내서에서 더 보기 ›",
+  "How Beans work ›": "콩은 이렇게 쓰여요 ›",
+  "Beans are a record of help.": "콩은 도움의 기록이에요.",
+  "You earn Beans when you help someone. You spend them when someone helps you. They are not money from a bank, and everyone starts at zero.": "누군가를 도우면 콩을 받아요. 누군가 나를 도우면 콩을 써요. 은행 돈이 아니고, 모두 0에서 시작해요.",
+  "That is a rough guide. The two of you agree the price.": "대략적인 기준이에요. 가격은 두 사람이 정해요.",
+  "Held in trust.": "보관.",
+  "In a deal, the buyer's Beans are held in trust until the job is done. Then they go to the seller.": "거래에서는 일이 끝날 때까지 구매자의 콩을 보관해요. 그다음 판매자에게 가요.",
+  "Below zero is fine.": "0보다 낮아도 괜찮아요.",
+  "A credit line lets you spend before you earn. Owing costs nothing: there is no interest.": "신용 한도가 있으면 벌기 전에 쓸 수 있어요. 빚져도 비용이 없어요. 이자가 없어요.",
+  "Share one Offer.": "도움 제안 하나를 올려 보세요.",
+  "Someone here can give you credit. It is yours to use once you have shared one Offer. You earn more credit by trading.": "여기 누군가 신용을 줄 수 있어요. 도움 제안을 하나 올리면 쓸 수 있어요. 거래할수록 신용이 늘어요.",
+  "The Commons.": "공유지.",
+  "A small fee on each sale, and a monthly fee on Beans held above {free}, go to the Commons: the pool your community shares.": "판매마다 작은 수수료와 {free}개를 넘는 콩에 대한 월 수수료는 공유지로 가요. 커뮤니티가 함께 쓰는 기금이에요.",
+  "You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.": "잔액이 0 아래로 내려갈 수 있어요. 그게 신용 한도예요. 받은 신용은 도움 제안을 하나 올리면 쓸 수 있고, 거래하면 더 늘어요. 비용은 없어요.",
+  "When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "거래가 성사되면 일이 끝나고 확인할 때까지 구매자의 콩을 보관해요. 문제가 생기면 관리자가 중재할 수 있어요.",
+  "**Beans:** people here trade in Beans. There is credit, and a Commons.": "**콩:** 여기서는 콩으로 거래해요. 신용과 공유지가 있어요.",
+  "**Beans:** not used here. No prices and no credit.": "**콩:** 여기서는 쓰지 않아요. 가격도 신용도 없어요.",
+  "Who can join, Beans, decisions": "가입 자격, 콩, 결정",
+  "About {n} Bean for an hour's help.|About {n} Beans for an hour's help.": {
+    "other": "한 시간 도움에 콩 {n}개 정도."
+  },
+  "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.|A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.": {
+    "other": "대략적인 기준: 콩 {n}개는 한 시간 정도의 도움이에요. 실제 가격은 상대방과 직접 상의해 정해요."
+  },
+  "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
+    "other": "**확인된 멤버**는 콩 {amount}개의 신용 한도를 받아요."
+  },
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "회원님의 거래는 비공개예요. 이곳에서 신용을 주는 사람(소유자, 관리자, 보증인)은 내 잔액과 신용 한도를 볼 수 있으며, 볼 때마다 기록됩니다.",
   "Market deal: {title}": "장터 거래: {title}",
   "Market deal": "장터 거래",
   "Sent back to you: {title}": "회원님에게 돌아옴: {title}",
@@ -3800,6 +3801,43 @@
   "Paid {name}: {title}": "{name}님에게 지급: {title}",
   "Held, then sent back: {title}": "보관 후 돌려받음: {title}",
   "the seller": "판매자",
+  "🤝 Held in trust": "🤝 신뢰 보관 중",
+  "When Beans are held in trust, released or sent back": "콩이 신뢰 보관되거나, 지급되거나, 돌려받을 때",
+  "Beans held in trust, released or in dispute": "신뢰 보관, 지급 또는 분쟁 중인 콩",
+  "The {rate} market fee goes to the Commons.": "{rate} 마켓 수수료는 공유 공간으로 가요.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "{name}님이 수락하면, 일이 끝났다고 알려 줄 때까지 내 콩 {n}개가 신뢰 보관돼요. 그 뒤 {name}님이 {net}를 받아요. {rate} 마켓 수수료는 공유 공간으로 가요."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "other": "🤝 콩 {n}개 신뢰 보관 중"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "other": "{units}분의 콩 {n}개가 신뢰 보관돼요."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "other": "콩 {n}개가 신뢰 보관돼요."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "other": "콩 {n}개를 요청했어요. {rate} 마켓 수수료를 뺀 {net}를 받아요."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "other": "{name}님에게 콩 {n}개를 지급해요"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "other": "{rate} 마켓 수수료를 뺀 콩 {n}개를 받아요."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "other": "{rate} 마켓 수수료를 뺀 콩 {n}개를 도와주는 분이 받아요."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "other": "지금 콩 {n}개가 신뢰 보관돼요. 지급하면 {name}님이 {net}를 받아요. {rate} 마켓 수수료는 공유 공간으로 가요."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "other": "{rate} 마켓 수수료를 뺀 콩 {n}개를 하나당 받아요."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "other": "{rate} 마켓 수수료를 뺀 콩 {n}개를 하나당, 전부는 콩 {all}개를 받아요."
+  },
   "The Commons": "공유지",
   "Another community": "다른 커뮤니티",
   "Purchase in another community": "다른 커뮤니티에서의 구매",
@@ -3811,5 +3849,24 @@
   "This one is free. No Beans move.": "이건 무료예요. 콩은 오가지 않아요.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "콩 {n}개를 내요. 일이 끝났다고 말할 때까지 안전 보관돼요. 그다음 {name}님이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "확인하면 콩이 신뢰 보관돼요.",
+  "The Beans are held in trust when {name} says yes.": "{name}님이 수락하면 콩이 신뢰 보관돼요.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name}님이 수락할 때까지는 아무것도 보관되지 않아요. 그 뒤에는 돌려받은 후 지급할 때까지 요금이 신뢰 보관돼요. {rate} 마켓 수수료는 공유 공간으로 가요.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "{name}님이 수락할 때까지는 아무것도 보관되지 않아요. 그 뒤에 콩 {n}개가 신뢰 보관돼요. 돌려받은 후 지급하면 {name}님이 {net}를 받아요. {rate} 마켓 수수료는 공유 공간으로 가요."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "약속한 일을 한 뒤 {name}님에게 콩을 지급해 달라고 하세요. {rate} 마켓 수수료를 뺀 {net}를 받아요.",
+  "Do what you agreed, then ask {name} to release the Beans.": "약속한 일을 한 뒤 {name}님에게 콩을 지급해 달라고 하세요.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "무료 대여예요. 아무것도 예치되지 않으며, 빌려주는 사람이 먼저 수락해야 해요.",
+  "If this post still shows here, you have not had your Beans yet.": "이 게시물이 아직 보인다면, 콩을 아직 받지 못한 거예요.",
+  "Cancel this deal? It is free, so no Beans move.": "이 거래를 취소할까요? 무료라서 콩은 움직이지 않아요.",
+  "Deal cancelled. It was free, so no Beans moved.": "거래가 취소됐어요. 무료였기 때문에 콩은 움직이지 않았어요.",
+  "Cancel this deal? The Beans held in trust go back to you.": "이 거래를 취소할까요? 신뢰 보관 중인 콩은 나에게 돌아와요.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "이 거래를 취소할까요? 신뢰 보관 중인 콩은 {name}님에게 돌아가요.",
+  "Deal cancelled. The Beans went back to you.": "거래가 취소됐어요. 콩이 나에게 돌아왔어요.",
+  "Deal cancelled. The Beans went back to {name}.": "거래가 취소됐어요. 콩이 {name}님에게 돌아갔어요.",
+  "the buyer": "구매자"
 }

@@ -229,12 +229,9 @@
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool হলো প্রতিবেশীদের পারস্পরিক সাহায্য। আপনার যা করার বা দেওয়ার সামর্থ্য আছে তা পেশ করুন, এবং যা প্রয়োজন তা চান।",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "শিম দেওয়া ও নেওয়া সাহায্যের হিসাব রাখে। সবাই শূন্য থেকে শুরু করে, এবং শূন্য একটি ভালো স্থান: এর অর্থ আপনি যতটা পেয়েছেন ততটাই দিয়েছেন।",
-  "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "একটি সাধারণ ধারণা: ৪০টি শিম হলো কারও প্রায় এক ঘণ্টার সময়। আপনি এবং অপর ব্যক্তি আসল মূল্য নির্ধারণ করেন।",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "আপনার ১২টি শব্দ হলো আপনার অ্যাকাউন্টের চাবি, এবং কোনো পাসওয়ার্ড নেই। এগুলো কাগজে লিখে নিরাপদে রাখুন: কেউ এগুলো রিসেট করতে পারবে না।",
   "The Map shows what's near you: green pins are Offers, orange are Needs, purple are events. Your own pin can sit near your home rather than on it.": "মানচিত্র দেখায় আপনার কাছাকাছি কী আছে: সবুজ পিন হলো প্রস্তাব, কমলা হলো প্রয়োজন, বেগুনি হলো ইভেন্ট। আপনার নিজস্ব পিনটি আপনার ঘরের ঠিক ওপরে না রেখে আশেপাশে রাখা যায়।",
   "A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.": "একক চ্যাট সম্পূর্ণ নিরাপদ (end-to-end), তাই সম্প্রদায়ের সার্ভার এটি পড়তে পারে না। দলীয়, ইভেন্ট এবং উদ্যোগের চ্যাট লক করা থাকে না।",
-  "When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "চুক্তি চূড়ান্ত হলে, কাজ শেষ এবং নিশ্চিত না হওয়া পর্যন্ত ক্রেতার শিম আটকে রাখা হয়। সমস্যা হলে অ্যাডমিন হস্তক্ষেপ করতে পারেন।",
-  "You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.": "আপনি শূন্যের নিচে যেতে পারেন: প্রথম সফল বাণিজ্যে আপনার ক্রেডিট লাইন খোলে এবং মানুষের সাথে লেনদেন বাড়ার সাথে সাথে বৃদ্ধি পায়। শূন্যের নিচে থাকলে কোনো খরচ হয় না।",
   "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "লেভেল হলো বাণিজ্যের মাধ্যমে অর্জিত বিশ্বাসের ব্যাজ: নবাগত, বাসিন্দা, অভিভাবক, প্রবীণ। লেভেল হলো স্বীকৃতি, অনুমতি নয়: প্রতিটি সদস্য পোস্ট, বাণিজ্য এবং ভোট দিতে পারেন।",
   "Neighbours trade in a local community, with its own Beans. Find one near you on Home and ask to join: any member there can let you in.": "প্রতিবেশীরা নিজস্ব শিম নিয়ে একটি স্থানীয় সম্প্রদায়ে লেনদেন করে। হোমে আপনার কাছাকাছি একটি খুঁজুন এবং যুক্ত হতে বলুন: যেকোনো সদস্য আপনাকে গ্রহণ করতে পারেন।",
   "Know someone who'd fit in? Invite them from Chat, People, Invites: an invite works once and lasts 30 days.": "কাউকে চেনেন যিনি মানানসই? আলাপ, সদস্য, আমন্ত্রণ থেকে আমন্ত্রণ জানান: একটি আমন্ত্রণ একবার কাজ করে এবং ৩০ দিন মেয়াদ থাকে।",
@@ -792,7 +789,6 @@
   "Taken up by someone else for now.": "এখন অন্য কেউ এটি নিয়েছেন।",
   "You've had this before · done {date}": "আপনি আগে এটি নিয়েছেন · {date} সম্পন্ন",
   "⭐ Review": "⭐ রিভিউ",
-  "Transferring {amount} to {name}": "{name}-কে {amount} স্থানান্তর করা হচ্ছে",
   "That deal is done.": "সেই লেনদেন সম্পন্ন হয়েছে।",
   "That request was declined.": "সেই অনুরোধ প্রত্যাখ্যান করা হয়েছে।",
   "That deal was cancelled.": "সেই লেনদেন বাতিল করা হয়েছে।",
@@ -884,9 +880,7 @@
   "A figure is held back when fewer than {n} people are behind it, or fewer than {n} people separate the two columns.": "কোনো সংখ্যার পেছনে {n} জনের কম মানুষ থাকলে, অথবা দুই কলামের মধ্যে পার্থক্য {n} জনের কম হলে, সেটি আটকে রাখা হয়।",
   "First trades go up in steps of {n}, so the number never points at one person.": "প্রথম লেনদেন {n}-এর ধাপে বাড়ে, তাই সংখ্যাটি কখনও একজন মানুষকে চিহ্নিত করে না।",
   "{n} at this spot": "এই জায়গায় {n}টি",
-  "Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.": "আপনার ব্যালেন্স এবং বাণিজ্য ব্যক্তিগত। অ্যাডমিনরা কখন ব্যালেন্স দেখতে পারেন, সে বিষয়ে আপনার সম্প্রদায়ের কোনো নিয়ম থাকলে তা \"এই সম্প্রদায় কীভাবে চলে\"-তে আছে।",
   "How this community works": "এই সম্প্রদায় কীভাবে চলে",
-  "**Confirmed members** can owe up to {amount} Beans (the known floor)": "**নিশ্চিত সদস্যরা** {amount} শিম পর্যন্ত দেনা করতে পারেন (জানা সীমা)",
   "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for {days}.": "অ্যাডমিনরা সেই নিশ্চিত সদস্যদের একটি তালিকাও রাখেন, যাঁদের দেনা ক্রেডিট লাইনের অর্ধেকের বেশি, অথবা যাঁরা দেনায় আছেন এবং {days} ধরে কোনো বিক্রি করেননি।",
   "The admins also keep a list of confirmed members who owe more than {pct}% of their credit line, or are in debit and haven't made a sale for {days}.": "অ্যাডমিনরা সেই নিশ্চিত সদস্যদের একটি তালিকাও রাখেন, যাঁদের দেনা ক্রেডিট লাইনের {pct}%-এর বেশি, অথবা যাঁরা দেনায় আছেন এবং {days} ধরে কোনো বিক্রি করেননি।",
   "The line of {pct}% applies from {date}.": "{pct}% সীমা {date} থেকে প্রযোজ্য।",
@@ -1016,8 +1010,6 @@
   "The first time, Android asks you to let your browser install apps. Allow it in the settings that open, then go back.": "প্রথমবার, Android আপনার ব্রাউজারকে অ্যাপ ইনস্টল করার অনুমতি দিতে বলে। যে সেটিংস খোলে সেখানে অনুমতি দিন, তারপর ফিরে যান।",
   "Confirm the install. If BeanPool is already on your phone, Android calls it an update. Then open BeanPool.": "ইনস্টল নিশ্চিত করুন। BeanPool যদি আগে থেকেই আপনার ফোনে থাকে, Android একে আপডেট বলে। তারপর BeanPool খুলুন।",
   "This file is signed with the same key as BeanPool on Google Play. The SHA-256 fingerprint of its certificate is:": "এই ফাইলটি Google Play-এর BeanPool-এর মতো একই কী দিয়ে সাইন করা। এর সার্টিফিকেটের SHA-256 ফিঙ্গারপ্রিন্ট হলো:",
-  "**Beans:** off — no prices, no credit here": "**শিম:** বন্ধ — এখানে কোনো দাম নেই, কোনো ক্রেডিট নেই",
-  "**Beans:** on — trades, credit and the Commons": "**শিম:** চালু — লেনদেন, ক্রেডিট এবং যৌথ তহবিল",
   "**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose": "**সিদ্ধান্ত:** সদস্যরা ভোট দেন; যাঁরা কোনো লেনদেন সম্পন্ন করেছেন তাঁরা এবং অ্যাডমিনরা প্রস্তাব দিতে পারেন",
   "**Decisions:** off — the moderators look after this community": "**সিদ্ধান্ত:** বন্ধ — মডারেটররা এই কমিউনিটির দেখাশোনা করেন",
   "**Joining:** any member can invite someone; nobody can ask to join": "**যোগদান:** যেকোনো সদস্য কাউকে আমন্ত্রণ জানাতে পারেন; কেউ যোগ দেওয়ার অনুরোধ করতে পারে না",
@@ -1096,8 +1088,6 @@
   "Basil\u0004tag": "বেসিল",
   "Baskets\u0004tag": "ঝুড়ি",
   "Batteries\u0004tag": "ব্যাটারি",
-  "Beans off": "শিম বন্ধ",
-  "Beans on": "শিম চালু",
   "Bedding and linen\u0004tag": "বিছানার চাদর ও কাপড়",
   "Beds\u0004tag": "খাট",
   "Beds and growing\u0004tag": "বাগানের বেড ও চাষ",
@@ -1372,7 +1362,6 @@
   "Horses\u0004tag": "ঘোড়া",
   "Hot water\u0004tag": "গরম পানি",
   "House sitting\u0004tag": "বাড়ি দেখাশোনা",
-  "How it works: {join} · {beans} · {votes} · {knocks}": "কীভাবে কাজ করে: {join} · {beans} · {votes} · {knocks}",
   "How to get back in": "আবার ভেতরে ঢোকার উপায়",
   "I asked to be told when a community started here.": "এখানে কমিউনিটি শুরু হলে জানানোর জন্য আমি অনুরোধ করেছি।",
   "I have an invite": "আমার কাছে আমন্ত্রণ আছে",
@@ -1903,17 +1892,9 @@
   "Your tools": "আপনার সরঞ্জাম",
   "Zucchini": "জুকিনি",
   "Zucchini\u0004tag": "জুকিনি",
-  "any member invites": "যেকোনো সদস্য আমন্ত্রণ জানান",
-  "anyone joins": "যে কেউ যোগ দেন",
   "from {community}": "{community} থেকে",
   "northern hemisphere": "উত্তর গোলার্ধ",
-  "only admins invite": "শুধু অ্যাডমিনরা আমন্ত্রণ জানান",
-  "paused": "বিরতিতে",
-  "requests to join off": "যোগ দেওয়ার অনুরোধ বন্ধ",
-  "requests to join on": "যোগ দেওয়ার অনুরোধ চালু",
   "southern hemisphere": "দক্ষিণ গোলার্ধ",
-  "votes off": "ভোট বন্ধ",
-  "votes on": "ভোট চালু",
   "{area}, within about {km} km": "{area}, প্রায় {km} কিমি-র মধ্যে",
   "{from} to {to} weeks": "{from} থেকে {to} সপ্তাহ",
   "{from} · {door}": "{from} · {door}",
@@ -2440,10 +2421,6 @@
     "one": "{count} × {price} = {n}টি শিম",
     "other": "{count} × {price} = {n}টি শিম"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n}টি শিম এখন আস্থায় রাখা হবে। আপনি ছেড়ে দিলে {name} পাবেন {net} (1.5% কমিউনিটিতে যায়)।",
-    "other": "{n}টি শিম এখন আস্থায় রাখা হবে। আপনি ছেড়ে দিলে {name} পাবেন {net} (1.5% কমিউনিটিতে যায়)।"
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "এখন মাত্র {n}টি বাকি। {n}টি বা তার কম বেছে নিন।",
     "other": "এখন মাত্র {n}টি বাকি। {n}টি বা তার কম বেছে নিন।"
@@ -2505,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "একটা একটা করে {count}টির দাম {n}টি শিম। সবগুলোর দাম এর চেয়ে বেশি হতে পারবে না।",
     "other": "একটা একটা করে {count}টির দাম {n}টি শিম। সবগুলোর দাম এর চেয়ে বেশি হতে পারবে না।"
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% কমিউনিটিতে যায়। প্রতিটির জন্য আপনি পাবেন {n}টি শিম।",
-    "other": "1.5% কমিউনিটিতে যায়। প্রতিটির জন্য আপনি পাবেন {n}টি শিম।"
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% কমিউনিটিতে যায়। প্রতিটির জন্য আপনি পাবেন {n}টি শিম, বা সবগুলোর জন্য {all}টি শিম।",
-    "other": "1.5% কমিউনিটিতে যায়। প্রতিটির জন্য আপনি পাবেন {n}টি শিম, বা সবগুলোর জন্য {all}টি শিম।"
   },
   "Say how many you have: a whole number from 1 to {max}.": "কয়টি আছে তা লিখুন: 1 থেকে {max}-এর মধ্যে একটি পূর্ণসংখ্যা।",
   "A price for all of them needs 2 or more.": "সবগুলোর দাম দিতে 2 বা তার বেশি লাগে।",
@@ -3088,7 +3057,6 @@
   "Beans held in trust.": "শিম আস্থায় রাখা হয়েছে।",
   "Payment of Beans released to the provider.": "শিমের পেমেন্ট সেবাদাতাকে রিলিজ করা হয়েছে।",
   "Payment of Beans released to you.": "শিমের পেমেন্ট আপনাকে রিলিজ করা হয়েছে।",
-  "Trust hold cancelled and funds refunded.": "আস্থার হেফাজত বাতিল করা হয়েছে এবং অর্থ ফেরত দেওয়া হয়েছে।",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n}টি শিম আস্থায় রাখা হয়েছে।",
     "other": "{n}টি শিম আস্থায় রাখা হয়েছে।"
@@ -3948,6 +3916,7 @@
   "Block {name}": "{name}-কে ব্লক করুন",
   "Unblock {name}": "{name}-কে আনব্লক করুন",
   "Approve and hold in trust": "অনুমোদন করুন এবং আমানতে রাখুন",
+  "Approve": "অনুমোদন করুন",
   "Cancel deal": "চুক্তি বাতিল করুন",
   "{n} hour|{n} hours": {
     "one": "{n} ঘণ্টা",
@@ -3973,6 +3942,38 @@
     "one": "{n}টি লেনদেন",
     "other": "{n}টি লেনদেন"
   },
+  "How Beans work": "শিম কীভাবে কাজ করে",
+  "More in the guide ›": "গাইডে আরও ›",
+  "How Beans work ›": "শিম কীভাবে কাজ করে ›",
+  "Beans are a record of help.": "শিম হলো সাহায্যের হিসাব।",
+  "You earn Beans when you help someone. You spend them when someone helps you. They are not money from a bank, and everyone starts at zero.": "কাউকে সাহায্য করলে আপনি শিম পান। কেউ আপনাকে সাহায্য করলে আপনি তা খরচ করেন। এটি ব্যাংকের টাকা নয়, আর সবাই শূন্য থেকে শুরু করে।",
+  "That is a rough guide. The two of you agree the price.": "এটি একটি সাধারণ ধারণা। দাম আপনারা দুজন ঠিক করেন।",
+  "Held in trust.": "জিম্মায় রাখা।",
+  "In a deal, the buyer's Beans are held in trust until the job is done. Then they go to the seller.": "চুক্তিতে কাজ শেষ না হওয়া পর্যন্ত ক্রেতার শিম জিম্মায় রাখা হয়। তারপর তা বিক্রেতার কাছে যায়।",
+  "Below zero is fine.": "শূন্যের নিচে থাকা ঠিক আছে।",
+  "A credit line lets you spend before you earn. Owing costs nothing: there is no interest.": "ক্রেডিট লাইন আপনাকে আয়ের আগেই খরচ করতে দেয়। দেনা থাকলে কোনো খরচ নেই: কোনো সুদ নেই।",
+  "Share one Offer.": "একটি সাহায্যের প্রস্তাব শেয়ার করুন।",
+  "Someone here can give you credit. It is yours to use once you have shared one Offer. You earn more credit by trading.": "এখানে কেউ আপনাকে ক্রেডিট দিতে পারেন। একটি সাহায্যের প্রস্তাব শেয়ার করলে আপনি তা ব্যবহার করতে পারবেন। লেনদেন করে আরও ক্রেডিট পান।",
+  "The Commons.": "যৌথ তহবিল।",
+  "A small fee on each sale, and a monthly fee on Beans held above {free}, go to the Commons: the pool your community shares.": "প্রতিটি বিক্রিতে সামান্য ফি, আর {free}-এর বেশি শিমের ওপর মাসিক ফি যৌথ তহবিলে যায়: যে তহবিল আপনার কমিউনিটি ভাগ করে নেয়।",
+  "You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.": "আপনি শূন্যের নিচে যেতে পারেন: এটি আপনার ক্রেডিট লাইন। দেওয়া ক্রেডিট একটি প্রস্তাব শেয়ার করলে ব্যবহার করা যায়, লেনদেনে আরও বাড়ে। কোনো খরচ নেই।",
+  "When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "চুক্তি চূড়ান্ত হলে, কাজ শেষ ও নিশ্চিত না হওয়া পর্যন্ত ক্রেতার শিম জিম্মায় রাখা হয়। সমস্যা হলে অ্যাডমিন হস্তক্ষেপ করতে পারেন।",
+  "**Beans:** people here trade in Beans. There is credit, and a Commons.": "**শিম:** এখানে মানুষ শিমে লেনদেন করেন। ক্রেডিট আছে, আর যৌথ তহবিল আছে।",
+  "**Beans:** not used here. No prices and no credit.": "**শিম:** এখানে ব্যবহার হয় না। কোনো দাম নেই, কোনো ক্রেডিট নেই।",
+  "Who can join, Beans, decisions": "কারা যোগ দিতে পারেন, শিম, সিদ্ধান্ত",
+  "About {n} Bean for an hour's help.|About {n} Beans for an hour's help.": {
+    "one": "এক ঘণ্টার সাহায্যের জন্য প্রায় {n}টি শিম।",
+    "other": "এক ঘণ্টার সাহায্যের জন্য প্রায় {n}টি শিম।"
+  },
+  "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.|A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.": {
+    "one": "একটি সাধারণ ধারণা: {n}টি শিম হলো কারও প্রায় এক ঘণ্টার সময়। আপনি এবং অপর ব্যক্তি আসল মূল্য নির্ধারণ করেন।",
+    "other": "একটি সাধারণ ধারণা: {n}টি শিম হলো কারও প্রায় এক ঘণ্টার সময়। আপনি এবং অপর ব্যক্তি আসল মূল্য নির্ধারণ করেন।"
+  },
+  "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
+    "one": "**নিশ্চিত সদস্যরা** {amount}টি শিমের ক্রেডিট লাইন পান।",
+    "other": "**নিশ্চিত সদস্যরা** {amount}টি শিমের ক্রেডিট লাইন পান।"
+  },
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "আপনার লেনদেন ব্যক্তিগত। এখানে যাঁরা ক্রেডিট দেন (মালিক, অ্যাডমিন এবং জামিনদাররা) তাঁরা আপনার ব্যালান্স ও ক্রেডিট লাইন দেখতে পারেন, এবং প্রতিবার দেখা লিপিবদ্ধ হয়।",
   "Market deal: {title}": "বাজারের লেনদেন: {title}",
   "Market deal": "বাজারের লেনদেন",
   "Sent back to you: {title}": "আপনাকে ফেরত দেওয়া হয়েছে: {title}",
@@ -3982,6 +3983,54 @@
   "Paid {name}: {title}": "{name}-কে পরিশোধ: {title}",
   "Held, then sent back: {title}": "আমানতে রাখা হয়েছিল, পরে ফেরত: {title}",
   "the seller": "বিক্রেতা",
+  "🤝 Held in trust": "🤝 আস্থায় রাখা হয়েছে",
+  "When Beans are held in trust, released or sent back": "যখন শিম আস্থায় রাখা, ছাড়া বা ফেরত পাঠানো হয়",
+  "Beans held in trust, released or in dispute": "আস্থায় রাখা, ছাড়া বা বিরোধে থাকা শিম",
+  "The {rate} market fee goes to the Commons.": "{rate} বাজার ফি যৌথ তহবিলে যায়।",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} সম্মতি দিলে, কাজ হয়ে গেছে বলা পর্যন্ত আপনার {n}টি শিম আস্থায় থাকে। তারপর {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।",
+    "other": "{name} সম্মতি দিলে, কাজ হয়ে গেছে বলা পর্যন্ত আপনার {n}টি শিম আস্থায় থাকে। তারপর {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।"
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n}টি শিম আস্থায়",
+    "other": "🤝 {n}টি শিম আস্থায়"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{units} বাবদ {n}টি শিম আস্থায় রাখা হয়েছে।",
+    "other": "{units} বাবদ {n}টি শিম আস্থায় রাখা হয়েছে।"
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n}টি শিম আস্থায় রাখা হয়েছে।",
+    "other": "{n}টি শিম আস্থায় রাখা হয়েছে।"
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "আপনি {n}টি শিম চেয়েছেন। {rate} বাজার ফি বাদে আপনি পাবেন {net}।",
+    "other": "আপনি {n}টি শিম চেয়েছেন। {rate} বাজার ফি বাদে আপনি পাবেন {net}।"
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "{name}-কে {n}টি শিম ছাড়া হচ্ছে",
+    "other": "{name}-কে {n}টি শিম ছাড়া হচ্ছে"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "{rate} বাজার ফি বাদে আপনি পাবেন {n}টি শিম।",
+    "other": "{rate} বাজার ফি বাদে আপনি পাবেন {n}টি শিম।"
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "{rate} বাজার ফি বাদে আপনাকে যিনি সাহায্য করেন তিনি পাবেন {n}টি শিম।",
+    "other": "{rate} বাজার ফি বাদে আপনাকে যিনি সাহায্য করেন তিনি পাবেন {n}টি শিম।"
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "এখন {n}টি শিম আস্থায় রাখা হচ্ছে। আপনি ছাড়লে {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।",
+    "other": "এখন {n}টি শিম আস্থায় রাখা হচ্ছে। আপনি ছাড়লে {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।"
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "{rate} বাজার ফি বাদে আপনি প্রতিটির জন্য {n}টি শিম পাবেন।",
+    "other": "{rate} বাজার ফি বাদে আপনি প্রতিটির জন্য {n}টি শিম পাবেন।"
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "{rate} বাজার ফি বাদে আপনি প্রতিটির জন্য {n}টি শিম, বা সবগুলোর জন্য {all}টি শিম পাবেন।",
+    "other": "{rate} বাজার ফি বাদে আপনি প্রতিটির জন্য {n}টি শিম, বা সবগুলোর জন্য {all}টি শিম পাবেন।"
+  },
   "The Commons": "যৌথ তহবিল",
   "Another community": "অন্য একটি কমিউনিটি",
   "Purchase in another community": "অন্য কমিউনিটিতে কেনাকাটা",
@@ -3994,5 +4043,25 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "আপনি {n}টি শিম দেন। এটি আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।",
     "other": "আপনি {n}টি শিম দেন। এগুলো আমানতে রাখা হয় যতক্ষণ না আপনি বলেন কাজটি শেষ। তারপর {name} পান {net}। {rate} বাজার ফি কমনসে যায়।"
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "আপনি নিশ্চিত করলে শিম আস্থায় রাখা হবে।",
+  "The Beans are held in trust when {name} says yes.": "{name} সম্মতি দিলে শিম আস্থায় রাখা হবে।",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর জিনিস ফেরত আসার পর আপনি ছাড়া পর্যন্ত ফি আস্থায় থাকে। {rate} বাজার ফি যৌথ তহবিলে যায়।",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আস্থায় রাখা হয়। ফেরত এলে আপনি ছাড়েন এবং {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।",
+    "other": "{name} সম্মতি না দেওয়া পর্যন্ত কিছুই আটকে রাখা হয় না। তারপর {n}টি শিম আস্থায় রাখা হয়। ফেরত এলে আপনি ছাড়েন এবং {name} পান {net}। {rate} বাজার ফি যৌথ তহবিলে যায়।"
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "যা ঠিক হয়েছিল তা করুন, তারপর {name}-কে শিম ছাড়তে বলুন। {rate} বাজার ফি বাদে আপনি পাবেন {net}।",
+  "Do what you agreed, then ask {name} to release the Beans.": "যা ঠিক হয়েছিল তা করুন, তারপর {name}-কে শিম ছাড়তে বলুন।",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "ধার নেওয়া বিনামূল্যে। কিছুই আটকে রাখা হয় না: ধারদাতা প্রথমে সম্মতি দেন।",
+  "If this post still shows here, you have not had your Beans yet.": "এই পোস্টটি যদি এখনও এখানে দেখা যায়, তবে আপনি এখনও আপনার শিম পাননি।",
+  "Cancel this deal? It is free, so no Beans move.": "এই চুক্তি বাতিল করবেন? এটি বিনামূল্যে, তাই কোনো শিম সরবে না।",
+  "Deal cancelled. It was free, so no Beans moved.": "চুক্তি বাতিল হয়েছে। এটি বিনামূল্যে ছিল, তাই কোনো শিম সরেনি।",
+  "Cancel this deal? The Beans held in trust go back to you.": "এই চুক্তি বাতিল করবেন? আস্থায় রাখা শিম আপনার কাছে ফিরে আসবে।",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "এই চুক্তি বাতিল করবেন? আস্থায় রাখা শিম {name}-এর কাছে ফিরে যাবে।",
+  "Deal cancelled. The Beans went back to you.": "চুক্তি বাতিল হয়েছে। শিম আপনার কাছে ফিরে এসেছে।",
+  "Deal cancelled. The Beans went back to {name}.": "চুক্তি বাতিল হয়েছে। শিম {name}-এর কাছে ফিরে গেছে।",
+  "the buyer": "ক্রেতা"
 }

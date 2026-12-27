@@ -368,7 +368,7 @@ describe('a one-price listing made Each (§2.4)', () => {
 
 // 101 hundredths less the node's 1.5% is exactly one Bean.
 describe('the edit form\'s fee line at one Bean', () => {
-    it.each([['offer', '1.5% fee: You will receive 1 Bean.'], ['need', '1.5% fee: Helper receives 1 Bean.']] as const)('the %s form priced 1.01 says one Bean', async (type, line) => {
+    it.each([['offer', 'After the 1.5% market fee you get 1 Bean.'], ['need', 'After the 1.5% market fee, the person who helps you gets 1 Bean.']] as const)('the %s form priced 1.01 says one Bean', async (type, line) => {
         stubNode({ ...stool, type, price_c: 101 });
         await openEdit();
         expect(screen.getByText(line)).toBeInTheDocument();

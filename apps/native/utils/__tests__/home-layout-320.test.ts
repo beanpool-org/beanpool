@@ -733,6 +733,12 @@ describe('the welcome tile at 320dp × 1.3 (S5)', () => {
         expect(longestWord(title, num(w.title.fontSize), { scale: MAX_FONT_SCALE, caps: true })).toBeLessThanOrEqual(TILE_INNER);
     });
 
+    it('the line that opens How Beans work is a full target, whatever its words take', () => {
+        expect(w.factDoor.minHeight).toBe(HOME_TARGET_DP);
+        const src = read('components/home/WelcomeTile.tsx');
+        expect(src).toContain('[welcomeTileStyles.fact, welcomeTileStyles.factDoor, pressed &&');
+    });
+
     it('every fact line keeps its longest word beside its badge, for Beans on, Beans off and the global community', () => {
         const room = TILE_INNER - num(w.badge.width) - num(w.fact.columnGap);
         const all = [

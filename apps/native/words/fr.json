@@ -842,7 +842,6 @@
   "Delete": "Supprimer",
   "Failed to delete post": "Échec de la suppression de l'annonce",
   "Approved": "Approuvé",
-  "Funds locked in trust successfully.": "Fonds retenus en fiducie avec succès.",
   "The chat could not be opened.": "Impossible d'ouvrir la discussion.",
   "Offer declined": "Offre déclinée",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Votre message n'a pas été envoyé. Il est dans la discussion, prêt à être renvoyé.",
@@ -876,25 +875,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "CONFIRMER LES UNITÉS RÉELLES TRAVAILLÉES",
   "Actual time worked": "Temps réel travaillé",
   "e.g. {amount}": "ex. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Ajustez le temps final à la hausse ou à la baisse si la portée a changé. Les crédits finaux débloqués seront calculés automatiquement.",
   "Loading": "Chargement",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Les détails de la transaction en fiducie sont en cours de chargement. Veuillez patienter un instant et réessayer.",
   "Processing...": "Traitement en cours...",
   "Release Beans": "Débloquer les haricots",
   "✅ Release Beans": "✅ Débloquer les haricots",
   "⏳ Pending Release by {name}": "⏳ En attente de déblocage par {name}",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Vous êtes le Bénéficiaire. Remplissez les conditions convenues, puis demandez au Payeur de débloquer vos crédits. Vous recevrez le montant net moins des frais de transaction de 1,5 % {owned} (retenus pour équilibrer le fonds).",
   "(100% community owned)": "(100 % propriété de la communauté)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Remarque : Si cette annonce est encore visible ici, vous n'avez pas encore reçu vos crédits.",
   "💬 Message {name}": "💬 Écrire à {name}",
   "Cancels the transaction and returns the post to the market": "Annule la transaction et replace l'annonce sur le marché",
-  "Cancel Transaction": "Annuler la transaction",
-  "Return post to the market?": "Replacer l'annonce sur le marché ?",
   "No": "Non",
-  "Yes, Cancel": "Oui, annuler",
   "Already Updated": "Déjà mis à jour",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Cette transaction a déjà été annulée ou finalisée sur un autre appareil. Votre fil va s'actualiser automatiquement.",
-  "❌ Cancel Trust Hold": "❌ Annuler la retenue en fiducie",
   "✅ Deal Completed": "✅ Accord conclu",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Cet accord s'est conclu avec succès et les crédits ont été enregistrés sur le Registre.",
   "✏️ Edit Post": "✏️ Modifier l'annonce",
@@ -919,20 +911,12 @@
   "Activating…": "Activation…",
   "▶️ Activate Offer": "▶️ Activer l'Offre",
   "Deal Established": "Accord établi",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Vous avez engagé {credits} crédits ({hours} heures) dans un Portefeuille de confiance pour cette offre.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Vous avez engagé {credits} crédits dans un Portefeuille de confiance pour cette offre.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Vous avez demandé à gagner {credits} crédits ({hours} heures) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Vous avez demandé à gagner {credits} crédits ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande.",
   "Withdrawing...": "Retrait en cours...",
   "Withdraw Request": "Retirer la demande",
   "Accept this Offer?": "Accepter cette Offre ?",
-  "🔒 Trust Wallet Protocol": "🔒 Protocole du portefeuille de confiance",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "En continuant, vous engagez {credits} crédits dans un Portefeuille de confiance temporaire. Une fois terminée, le prestataire reçoit les crédits nets déduits des frais de 1,5 % {owned} pour financer le Fonds des Communs.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "En continuant, vous engagez vos crédits autorisés dans un Portefeuille de confiance temporaire. Une fois terminée, le prestataire reçoit les crédits nets déduits des frais de 1,5 % {owned} pour financer le Fonds des Communs.",
   "TRUST COMMITMENT (HOURS)": "ENGAGEMENT EN FIDUCIE (HEURES)",
   "Trust commitment in hours": "Engagement en fiducie en heures",
   "Hours": "Heures",
-  "Credits will be required upon approval.": "Les crédits seront requis dès approbation.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Cette annonce a déjà été acceptée ou modifiée ailleurs. Actualisation de l'écran...",
   "Confirm": "Confirmer",
   "Finish your profile first": "Complétez votre profil d'abord",
@@ -951,7 +935,6 @@
   "Offered to fulfill": "A proposé ses services",
   "💬 Message": "💬 Message",
   "Deny": "Refuser",
-  "Approve & Commit": "Approuver et engager",
   "★ Edit rating for {name}": "★ Modifier l'évaluation de {name}",
   "★ Rate {name}": "★ Évaluer {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1365,9 +1348,7 @@
     "one": "Débloquer {n} haricot pour le prestataire ? Cette action est définitive.",
     "other": "Débloquer {n} haricots pour le prestataire ? Cette action est définitive."
   },
-  "Cancel Deal": "Annuler l'accord",
   "Could not cancel.": "Impossible d'annuler.",
-  "{title}: {text}": "{title} : {text}",
   "View Post": "Voir l'annonce",
   "Notice\u0004alert title": "Avis",
   "Transaction details not found locally. Please try viewing the post.": "Détails de la transaction introuvables localement. Essayez de consulter l'annonce.",
@@ -1597,7 +1578,6 @@
   "Beans held in trust.": "Haricots retenus en fiducie.",
   "Payment of Beans released to you.": "Paiement en haricots débloqué en votre faveur.",
   "Payment of Beans released to the provider.": "Paiement en haricots débloqué pour le prestataire.",
-  "Trust hold cancelled and funds refunded.": "Retenue en fiducie annulée et fonds remboursés.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Ce message n'a pas pu être vérifié, il n'est donc pas affiché.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Ce message n'était pas chiffré, BeanPool ne peut donc pas confirmer son auteur. Il n'est pas affiché.",
   "Shown out of the order it was written in.": "Affiché dans le désordre par rapport à son écriture.",
@@ -1842,7 +1822,6 @@
   "Public key copied to clipboard.": "Clé publique copiée dans le presse-papiers.",
   "ACCOUNT & IDENTITY": "COMPTE ET IDENTITÉ",
   "Re-run Setup": "Relancer la configuration",
-  "Update your name & photo, and how BeanPool works": "Mettez à jour votre nom, photo et le fonctionnement de BeanPool",
   "Account Protection": "Protection du compte",
   "Manage how you get back into your account": "Gérer la façon de récupérer l'accès à votre compte",
   "The Pulse community feed": "Le fil communautaire Le Pouls",
@@ -1938,7 +1917,6 @@
   "Requests, approvals & rejections": "Demandes, validations et refus",
   "Marketplace activity notifications": "Notifications d'activité du marché",
   "Held in Trust & System": "En fiducie et système",
-  "Credits held in trust, released, or disputed": "Crédits en fiducie, libérés ou contestés",
   "Held in trust and system notifications": "Notifications de fiducie et système",
   "Event reminders": "Rappels d'événements",
   "Before an event you are going to, or interested in, starts": "Avant qu'un événement auquel vous participez ou qui vous intéresse ne débute",
@@ -4744,15 +4722,6 @@
   "Price": "Prix",
   "FREE": "GRATUIT",
   "Not sure what to charge? View the Community Pricing Guide": "Vous hésitez sur le prix ? Consultez le guide des prix de la communauté",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Frais de 1,5 % : Vous recevrez {amount} haricot.",
-    "other": "Frais de 1,5 % : Vous recevrez {amount} haricots."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Frais de 1,5 % : Le prestataire reçoit {amount} haricot.",
-    "other": "Frais de 1,5 % : Le prestataire reçoit {amount} haricots."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Les frais de transaction de 1,5 % financent les projets communautaires et la solvabilité.",
   "Learn more ⓘ": "En savoir plus ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Répétable — garder l'annonce active pour des réservations récurrentes",
   "💸 Cash also needed — for fuel or materials": "💸 Espèces aussi nécessaires — pour le carburant ou le matériel",
@@ -5350,7 +5319,6 @@
   "Books: how it's going": "Comptes : où vous en êtes",
   "Fee": "Frais",
   "Free": "Gratuit",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Gratuit à l'emprunt. Rien n'est retenu : la personne qui prête doit d'abord accepter.",
   "Go on": "Continuer",
   "Go on to post": "Continuer pour publier",
   "Go straight in and add what you keep.": "Commencez directement et ajoutez ce que vous conservez.",
@@ -5368,7 +5336,6 @@
   "No thanks": "Non merci",
   "No tools here yet. They come with updates of the app.": "Pas encore d'outils ici. Ils arriveront avec les mises à jour de l'application.",
   "Nothing is held until the lender says yes.": "Rien n'est retenu tant que la personne qui prête n'a pas accepté.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Rien n'est retenu tant que la personne qui prête n'a pas accepté. Les frais sont ensuite placés dans un Portefeuille de confiance temporaire, et une fois l'objet rendu, la personne qui prête les reçoit nets déduits des frais de transaction de 1,5 % {owned} pour financer le Fonds des Communs.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "Les notifications sont désactivées pour BeanPool sur ce téléphone, les rappels ne peuvent donc pas s'afficher.",
   "Open {tool}": "Ouvrir {tool}",
   "Options for {tool}": "Options pour {tool}",
@@ -5394,30 +5361,6 @@
   "Update": "Mettre à jour",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "Mettez à jour BeanPool pour l'utiliser. Votre version est affichée au bas des Paramètres.",
   "You have an unfinished post on the map. Going on replaces it.": "Vous avez une publication non finalisée sur la carte. Continuer la remplacera.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "Vous avez engagé {credits} crédits ({n} jour) dans un Portefeuille de confiance pour cette offre.",
-    "other": "Vous avez engagé {credits} crédits ({n} jours) dans un Portefeuille de confiance pour cette offre."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "Vous avez engagé {credits} crédits ({n} mois) dans un Portefeuille de confiance pour cette offre.",
-    "other": "Vous avez engagé {credits} crédits ({n} mois) dans un Portefeuille de confiance pour cette offre."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "Vous avez engagé {credits} crédits ({n} semaine) dans un Portefeuille de confiance pour cette offre.",
-    "other": "Vous avez engagé {credits} crédits ({n} semaines) dans un Portefeuille de confiance pour cette offre."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Vous avez demandé à gagner {credits} crédits ({n} jour) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande.",
-    "other": "Vous avez demandé à gagner {credits} crédits ({n} jours) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Vous avez demandé à gagner {credits} crédits ({n} mois) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande.",
-    "other": "Vous avez demandé à gagner {credits} crédits ({n} mois) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Vous avez demandé à gagner {credits} crédits ({n} semaine) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande.",
-    "other": "Vous avez demandé à gagner {credits} crédits ({n} semaines) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande."
-  },
   "Your community asks for a profile photo before you post.": "Votre communauté demande une photo de profil avant de publier.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "Le serveur de votre communauté ne peut pas encore en conserver une copie, donc pour l'instant cela reste uniquement sur ce téléphone.",
   "for {n} day|for {n} days": {
@@ -5649,11 +5592,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "L'objectif déclaré est le critère sur lequel la communauté évalue le projet ou l'entreprise.",
   "Newest from elsewhere": "Les plus récents d'ailleurs",
   "{amount} · held in trust": "{amount} · en fiducie",
-  "Cancel Hold": "Annuler la fiducie",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Voulez-vous vraiment annuler cette fiducie ? Les crédits seront remboursés.",
-  "The hold has been cancelled and the Beans refunded.": "La fiducie a été annulée et les crédits remboursés.",
-  "Could not cancel the hold.": "Impossible d'annuler la fiducie.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Annuler cet accord ? La fiducie sera remboursée.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "Impossible de purger le compte du nœud. Les échanges en fiducie actifs doivent peut-être être finalisés ou annulés d'abord.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "En cas de désaccord sur un échange, les administrateurs de la communauté assurent un arbitrage transparent pour les séquestres bloqués depuis plus de 7 jours.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**Paiement au vendeur :** verse les crédits sous séquestre au vendeur (frais communautaires standard appliqués).",
@@ -5807,7 +5745,6 @@
   "Add {tool} to Your tools": "Ajouter {tool} à Vos outils",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Après cela, aucune copie que ce téléphone connaît ne peut plus restaurer votre compte. Seuls vos 12 mots le peuvent, alors notez-les d'abord.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Après cela, aucune copie que ce téléphone connaît ne peut plus restaurer votre compte. Si vous n'avez pas noté vos 12 mots, perdre ce téléphone vous fait perdre votre compte : un administrateur peut seulement transférer vos haricots et votre nom vers une nouvelle clé.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Alertes sur les événements de confiance (crédits verrouillés, libérés, annulés)",
   "All crops": "Toutes les cultures",
   "All deals": "Tous les accords",
   "All deals, in the Market": "Tous les accords, dans le Marché",
@@ -6487,6 +6424,7 @@
   "…more\u0004shows the rest of a long message": "…plus",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Les haricots étant désactivés, vous ne pouvez pas conclure d’échange ici, donc vous ne pouvez pas faire de proposition. Les administrateurs du nœud, eux, le peuvent.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Vous avez accepté ceci le {date} · {n} haricots retenus en fiducie",
+  "✅ You took this up on {date}": "✅ Vous avez accepté ceci le {date}",
   "👥 Your community's admins": "👥 Les administrateurs de votre communauté",
   "💻 Scan from a browser": "💻 Scanner depuis un navigateur",
   "📋 Copy": "📋 Copier",
@@ -7176,10 +7114,6 @@
   "A code to sign a computer in": "Un code pour connecter un ordinateur",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Ce code connecte un ordinateur aux Paramètres de votre communauté. Pour les propriétaires, administrateurs et modérateurs : ouvrez Paramètres → Gérer cette communauté depuis un ordinateur (Modérer, pour un modérateur) et scannez-le là-bas.",
   "Open Manage from a computer": "Ouvrir Gérer depuis un ordinateur",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Frais de 1,5 % : la personne qui aide reçoit {amount} haricot.",
-    "other": "Frais de 1,5 % : la personne qui aide reçoit {amount} haricots."
-  },
   "{n} partner|{n} partners": {
     "one": "{n} partenaire",
     "other": "{n} partenaires"
@@ -7441,22 +7375,6 @@
     "one": "{n} kilo",
     "other": "{n} kilos"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "Vous avez engagé {credits} crédits ({n} an) dans un Portefeuille de confiance pour cette offre.",
-    "other": "Vous avez engagé {credits} crédits ({n} ans) dans un Portefeuille de confiance pour cette offre."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "Vous avez engagé {credits} crédits ({n} kilo) dans un Portefeuille de confiance pour cette offre.",
-    "other": "Vous avez engagé {credits} crédits ({n} kilos) dans un Portefeuille de confiance pour cette offre."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Vous avez demandé à gagner {credits} crédits ({n} an) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande.",
-    "other": "Vous avez demandé à gagner {credits} crédits ({n} ans) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Vous avez demandé à gagner {credits} crédits ({n} kilo) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande.",
-    "other": "Vous avez demandé à gagner {credits} crédits ({n} kilos) ({net} nets après frais de transaction de 1,5 % {owned}) pour cette demande."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "CONFIRMER LES ANNÉES RÉELLES TRAVAILLÉES",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "CONFIRMER LE POIDS RÉEL (KILOS)",
   "TRUST COMMITMENT (UNITS)": "ENGAGEMENT EN FIDUCIE (UNITÉS)",
@@ -7516,6 +7434,8 @@
   "Couldn't load more posts.": "Impossible de charger plus de publications.",
   "Phone or email": "Téléphone ou e-mail",
   "🔍 Search": "🔍 Rechercher",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Augmentez ou réduisez le temps final si le travail a changé. Les haricots débloqués en sont calculés.",
+  "Update your name & photo": "Modifiez votre nom et votre photo",
   "To take BeanPool off this phone altogether, use {signOut}.": "Pour retirer complètement BeanPool de ce téléphone, utilisez {signOut}.",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Pour retirer complètement BeanPool de ce téléphone, basculez de communauté, puis utilisez Paramètres → {signOut}.",
   "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Votre compte à {here} a été supprimé, mais ce téléphone n'a pas pu être réinitialisé ({reason}). Utilisez {signOut} pour terminer.",

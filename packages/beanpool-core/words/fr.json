@@ -229,12 +229,9 @@
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "BeanPool, c'est l'entraide entre voisins. Vous proposez ce que vous pouvez faire ou partager, et demandez ce dont vous avez besoin.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "Les haricots comptent l'aide apportée et reçue. Tout le monde commence à zéro, et zéro est un très bon équilibre : cela signifie que vous avez autant donné que reçu.",
-  "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "Repère indicatif : 40 haricots correspondent environ à une heure de temps. Vous fixez le juste prix ensemble.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "Vos 12 mots sont la clé de votre compte, il n'y a aucun mot de passe. Notez-les sur papier et gardez-les en lieu sûr : personne ne peut les réinitialiser à votre place.",
   "The Map shows what's near you: green pins are Offers, orange are Needs, purple are events. Your own pin can sit near your home rather than on it.": "La Carte montre ce qui se trouve près de chez vous : les repères verts sont des Offres, les orange des Demandes, les violets des événements. Votre repère peut être placé près de chez vous plutôt qu'exactement dessus.",
   "A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.": "Une conversation individuelle est chiffrée de bout en bout : le serveur de votre communauté ne peut pas la lire. Les discussions de groupe, d'événement et d'entreprise ne le sont pas.",
-  "When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "Quand un accord est conclu, les haricots de l'acheteur sont retenus jusqu'à la confirmation de la tâche. En cas de blocage, un administrateur peut intervenir.",
-  "You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.": "Vous pouvez descendre sous zéro : votre ligne de crédit s'ouvre avec votre premier échange et s'élargit à mesure que vous échangez. Être sous zéro ne coûte rien.",
   "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "Les niveaux sont des badges de confiance gagnés par les échanges : Arrivant, Résident, Pilier, Doyen. Un niveau est une reconnaissance, pas une restriction : chaque membre peut publier, échanger et voter.",
   "Neighbours trade in a local community, with its own Beans. Find one near you on Home and ask to join: any member there can let you in.": "Les voisins échangent dans une communauté locale avec ses propres haricots. Trouvez-en une près de chez vous sur l'Accueil et demandez à la rejoindre : n'importe quel membre peut vous accueillir.",
   "Know someone who'd fit in? Invite them from Chat, People, Invites: an invite works once and lasts 30 days.": "Vous connaissez quelqu'un qui aimerait nous rejoindre ? Invitez-le depuis Chat, Membres, Invitations : une invitation sert une fois et dure 30 jours.",
@@ -792,7 +789,6 @@
   "Taken up by someone else for now.": "Pris par quelqu'un d'autre pour le moment.",
   "You've had this before · done {date}": "Vous l'avez déjà eu · terminé le {date}",
   "⭐ Review": "⭐ Avis",
-  "Transferring {amount} to {name}": "Transfert de {amount} à {name}",
   "That deal is done.": "Cet échange est terminé.",
   "That request was declined.": "Cette demande a été refusée.",
   "That deal was cancelled.": "Cet échange a été annulé.",
@@ -899,9 +895,7 @@
   "A figure is held back when fewer than {n} people are behind it, or fewer than {n} people separate the two columns.": "Un chiffre est masqué quand moins de {n} personnes sont derrière, ou quand moins de {n} personnes séparent les deux colonnes.",
   "First trades go up in steps of {n}, so the number never points at one person.": "Les premiers échanges montent par paliers de {n}, pour que le chiffre ne désigne jamais une personne.",
   "{n} at this spot": "{n} à cet endroit",
-  "Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.": "Votre solde et vos échanges sont privés. Si votre communauté a une règle sur le moment où les administrateurs peuvent voir un solde, elle se trouve dans Comment fonctionne cette communauté.",
   "How this community works": "Comment fonctionne cette communauté",
-  "**Confirmed members** can owe up to {amount} Beans (the known floor)": "**Les membres confirmés** peuvent devoir jusqu’à {amount} haricots (le plancher connu)",
   "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for {days}.": "Les administrateurs tiennent aussi une liste des membres confirmés dont la dette dépasse la moitié de leur ligne de crédit, ou dont le solde est en débit sans aucune vente depuis {days}.",
   "The admins also keep a list of confirmed members who owe more than {pct}% of their credit line, or are in debit and haven't made a sale for {days}.": "Les administrateurs tiennent aussi une liste des membres confirmés dont la dette dépasse {pct} % de leur ligne de crédit, ou dont le solde est en débit sans aucune vente depuis {days}.",
   "The line of {pct}% applies from {date}.": "La ligne de {pct} % s’applique à partir du {date}.",
@@ -1031,8 +1025,6 @@
   "The first time, Android asks you to let your browser install apps. Allow it in the settings that open, then go back.": "La première fois, Android vous demande d'autoriser votre navigateur à installer des applications. Autorisez-le dans les paramètres qui s'ouvrent, puis revenez en arrière.",
   "Confirm the install. If BeanPool is already on your phone, Android calls it an update. Then open BeanPool.": "Confirmez l'installation. Si BeanPool est déjà sur votre téléphone, Android parle de mise à jour. Ouvrez ensuite BeanPool.",
   "This file is signed with the same key as BeanPool on Google Play. The SHA-256 fingerprint of its certificate is:": "Ce fichier est signé avec la même clé que BeanPool sur Google Play. L'empreinte SHA-256 de son certificat est :",
-  "**Beans:** off — no prices, no credit here": "**Haricots :** désactivés — ni prix ni crédit ici",
-  "**Beans:** on — trades, credit and the Commons": "**Haricots :** activés — échanges, crédit et Communs",
   "**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose": "**Décisions :** les membres votent ; toute personne ayant terminé un échange, ainsi que les administrateurs, peut proposer",
   "**Decisions:** off — the moderators look after this community": "**Décisions :** désactivées — les modérateurs veillent sur cette communauté",
   "**Joining:** any member can invite someone; nobody can ask to join": "**Adhésion :** tout membre peut inviter quelqu'un ; personne ne peut demander à rejoindre",
@@ -1109,8 +1101,6 @@
   "Basil\u0004tag": "Basilic",
   "Baskets\u0004tag": "Paniers",
   "Batteries\u0004tag": "Piles et batteries",
-  "Beans off": "Haricots désactivés",
-  "Beans on": "Haricots activés",
   "Bedding and linen\u0004tag": "Literie et linge de maison",
   "Beds\u0004tag": "Lits",
   "Beds and growing\u0004tag": "Planches et cultures",
@@ -1377,7 +1367,6 @@
   "Horses\u0004tag": "Chevaux",
   "Hot water\u0004tag": "Eau chaude",
   "House sitting\u0004tag": "Gardiennage de maison",
-  "How it works: {join} · {beans} · {votes} · {knocks}": "Comment ça marche : {join} · {beans} · {votes} · {knocks}",
   "How to get back in": "Comment retrouver l'accès",
   "I asked to be told when a community started here.": "J'ai demandé qu'on me prévienne quand une communauté naît ici.",
   "I have an invite": "J'ai une invitation",
@@ -1903,17 +1892,9 @@
   "Your tools": "Vos outils",
   "Zucchini": "Courgettes",
   "Zucchini\u0004tag": "Courgette",
-  "any member invites": "tout membre peut inviter",
-  "anyone joins": "tout le monde peut rejoindre",
   "from {community}": "de {community}",
   "northern hemisphere": "hémisphère nord",
-  "only admins invite": "seuls les administrateurs peuvent inviter",
-  "paused": "en pause",
-  "requests to join off": "demandes pour rejoindre désactivées",
-  "requests to join on": "demandes pour rejoindre activées",
   "southern hemisphere": "hémisphère sud",
-  "votes off": "votes désactivés",
-  "votes on": "votes activés",
   "{area}, within about {km} km": "{area}, à environ {km} km près",
   "{from} to {to} weeks": "{from} à {to} semaines",
   "{from} · {door}": "{from} · {door}",
@@ -2440,10 +2421,6 @@
     "one": "{count} × {price} = {n} haricot",
     "other": "{count} × {price} = {n} haricots"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} haricot passe en fiducie maintenant. {name} reçoit {net} quand vous le débloquez (1.5% va à la communauté).",
-    "other": "{n} haricots passent en fiducie maintenant. {name} reçoit {net} quand vous les débloquez (1.5% va à la communauté)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "Il n'en reste que {n} maintenant. Choisissez {n} ou moins.",
     "other": "Il n'en reste que {n} maintenant. Choisissez {n} ou moins."
@@ -2505,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "À l'unité, {count} font {n} haricot. Le prix pour le tout ne peut pas être supérieur.",
     "other": "À l'unité, {count} font {n} haricots. Le prix pour le tout ne peut pas être supérieur."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% va à la communauté. Vous recevez {n} haricot pour chacun.",
-    "other": "1.5% va à la communauté. Vous recevez {n} haricots pour chacun."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% va à la communauté. Vous recevez {n} haricot pour chacun, ou {all} haricots pour le tout.",
-    "other": "1.5% va à la communauté. Vous recevez {n} haricots pour chacun, ou {all} haricots pour le tout."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Indiquez combien vous en avez : un nombre entier de 1 à {max}.",
   "A price for all of them needs 2 or more.": "Un prix pour le tout suppose 2 ou plus.",
@@ -3088,7 +3057,6 @@
   "Beans held in trust.": "Haricots retenus en fiducie.",
   "Payment of Beans released to the provider.": "Paiement en haricots débloqué pour le prestataire.",
   "Payment of Beans released to you.": "Paiement en haricots débloqué en votre faveur.",
-  "Trust hold cancelled and funds refunded.": "Retenue en fiducie annulée et fonds remboursés.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} haricot retenu en fiducie.",
     "other": "{n} haricots retenus en fiducie."
@@ -3948,6 +3916,7 @@
   "Block {name}": "Bloquer {name}",
   "Unblock {name}": "Débloquer {name}",
   "Approve and hold in trust": "Approuver et retenir en fiducie",
+  "Approve": "Approuver",
   "{n} hour|{n} hours": {
     "one": "{n} heure",
     "other": "{n} heures"
@@ -3972,6 +3941,38 @@
     "one": "{n} échange",
     "other": "{n} échanges"
   },
+  "How Beans work": "Comment marchent les Haricots",
+  "More in the guide ›": "La suite dans le guide ›",
+  "How Beans work ›": "Comment marchent les Haricots ›",
+  "Beans are a record of help.": "Les Haricots gardent la trace de l'entraide.",
+  "You earn Beans when you help someone. You spend them when someone helps you. They are not money from a bank, and everyone starts at zero.": "Vous gagnez des Haricots quand vous aidez quelqu'un. Vous les dépensez quand quelqu'un vous aide. Ce n'est pas l'argent d'une banque, et tout le monde commence à zéro.",
+  "That is a rough guide. The two of you agree the price.": "C'est un repère. Vous convenez du prix à deux.",
+  "Held in trust.": "En fiducie.",
+  "In a deal, the buyer's Beans are held in trust until the job is done. Then they go to the seller.": "Dans un accord, les Haricots de l'acheteur sont retenus en fiducie jusqu'à ce que la tâche soit faite. Ils vont ensuite au vendeur.",
+  "Below zero is fine.": "Être sous zéro, ce n'est pas grave.",
+  "A credit line lets you spend before you earn. Owing costs nothing: there is no interest.": "Une ligne de crédit permet de dépenser avant de gagner. Devoir ne coûte rien : il n'y a pas d'intérêts.",
+  "Share one Offer.": "Partagez une Offre.",
+  "Someone here can give you credit. It is yours to use once you have shared one Offer. You earn more credit by trading.": "Quelqu'un ici peut vous donner du crédit. Vous pouvez l'utiliser dès que vous avez partagé une Offre. Vous en gagnez davantage en échangeant.",
+  "The Commons.": "Les Communs.",
+  "A small fee on each sale, and a monthly fee on Beans held above {free}, go to the Commons: the pool your community shares.": "De petits frais sur chaque vente et des frais mensuels sur les Haricots au-delà de {free} vont aux Communs : la réserve que partage votre communauté.",
+  "You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.": "Vous pouvez descendre sous zéro : c'est votre ligne de crédit. Le crédit qu'on vous donne sert dès que vous partagez une Offre ; échanger vous en fait gagner. Cela ne coûte rien.",
+  "When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "Quand un accord est conclu, les Haricots de l'acheteur sont retenus en fiducie jusqu'à la confirmation de la tâche. En cas de blocage, un administrateur peut intervenir.",
+  "**Beans:** people here trade in Beans. There is credit, and a Commons.": "**Haricots :** ici, on échange en Haricots. Il y a du crédit et des Communs.",
+  "**Beans:** not used here. No prices and no credit.": "**Haricots :** pas utilisés ici. Ni prix ni crédit.",
+  "Who can join, Beans, decisions": "Qui peut adhérer, Haricots, décisions",
+  "About {n} Bean for an hour's help.|About {n} Beans for an hour's help.": {
+    "one": "Environ {n} Haricot pour une heure d'aide.",
+    "other": "Environ {n} Haricots pour une heure d'aide."
+  },
+  "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.|A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.": {
+    "one": "Repère indicatif : {n} haricots correspondent environ à une heure de temps. Vous fixez le juste prix ensemble.",
+    "other": "Repère indicatif : {n} haricots correspondent environ à une heure de temps. Vous fixez le juste prix ensemble."
+  },
+  "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
+    "one": "**Les membres confirmés** reçoivent une ligne de crédit de {amount} Haricot.",
+    "other": "**Les membres confirmés** reçoivent une ligne de crédit de {amount} Haricots."
+  },
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "Vos échanges sont privés. Les personnes qui accordent du crédit ici (les propriétaires, les administrateurs et les parrains) peuvent voir votre solde et votre ligne de crédit, et chaque consultation est enregistrée.",
   "Market deal: {title}": "Accord du Marché : {title}",
   "Market deal": "Accord du Marché",
   "Sent back to you: {title}": "Retour vers vous : {title}",
@@ -3981,6 +3982,54 @@
   "Paid {name}: {title}": "Payé à {name} : {title}",
   "Held, then sent back: {title}": "Retenu, puis rendu : {title}",
   "the seller": "la personne qui vend",
+  "🤝 Held in trust": "🤝 En fiducie",
+  "When Beans are held in trust, released or sent back": "Quand des haricots sont gardés en fiducie, débloqués ou rendus",
+  "Beans held in trust, released or in dispute": "Haricots en fiducie, débloqués ou contestés",
+  "The {rate} market fee goes to the Commons.": "Les frais de marché de {rate} vont aux Communs.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Quand {name} dit oui, {n} haricot à vous est gardé en fiducie jusqu’à ce que vous disiez que le travail est fait. Ensuite {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
+    "other": "Quand {name} dit oui, {n} haricots à vous sont gardés en fiducie jusqu’à ce que vous disiez que le travail est fait. Ensuite {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} haricot en fiducie",
+    "other": "🤝 {n} haricots en fiducie"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} haricot est en fiducie, en paiement de {units}.",
+    "other": "{n} haricots sont en fiducie, en paiement de {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} haricot est en fiducie.",
+    "other": "{n} haricots sont en fiducie."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Vous avez demandé {n} haricot. Après les frais de marché de {rate}, vous recevez {net}.",
+    "other": "Vous avez demandé {n} haricots. Après les frais de marché de {rate}, vous recevez {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "Déblocage de {n} haricot pour {name}",
+    "other": "Déblocage de {n} haricots pour {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Après les frais de marché de {rate}, vous recevez {n} haricot.",
+    "other": "Après les frais de marché de {rate}, vous recevez {n} haricots."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Après les frais de marché de {rate}, la personne qui vous aide reçoit {n} haricot.",
+    "other": "Après les frais de marché de {rate}, la personne qui vous aide reçoit {n} haricots."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "{n} haricot est maintenant en fiducie. {name} reçoit {net} quand vous le débloquez. Les frais de marché de {rate} vont aux Communs.",
+    "other": "{n} haricots sont maintenant en fiducie. {name} reçoit {net} quand vous les débloquez. Les frais de marché de {rate} vont aux Communs."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Après les frais de marché de {rate}, vous recevez {n} haricot pour chacun.",
+    "other": "Après les frais de marché de {rate}, vous recevez {n} haricots pour chacun."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Après les frais de marché de {rate}, vous recevez {n} haricot pour chacun, ou {all} haricots pour le tout.",
+    "other": "Après les frais de marché de {rate}, vous recevez {n} haricots pour chacun, ou {all} haricots pour le tout."
+  },
   "The Commons": "Les Communs",
   "Another community": "Une autre communauté",
   "Purchase in another community": "Achat dans une autre communauté",
@@ -3993,5 +4042,25 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Vous payez {n} haricot. Il est retenu en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
     "other": "Vous payez {n} haricots. Ils sont retenus en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
-  }
+  },
+  "{rate}%": "{rate} %",
+  "The Beans are held in trust when you confirm.": "Les haricots sont gardés en fiducie quand vous confirmez.",
+  "The Beans are held in trust when {name} says yes.": "Les haricots sont gardés en fiducie quand {name} dit oui.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite le prix reste en fiducie jusqu’à ce que vous le débloquiez, après le retour. Les frais de marché de {rate} vont aux Communs.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricot est gardé en fiducie. Au retour, vous le débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
+    "other": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricots sont gardés en fiducie. Au retour, vous les débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots. Après les frais de marché de {rate}, vous recevez {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots.",
+  "{title}: {text}": "{title} : {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Gratuit à l'emprunt. Rien n'est retenu : la personne qui prête doit d'abord accepter.",
+  "If this post still shows here, you have not had your Beans yet.": "Si cette annonce est encore ici, vous n’avez pas encore reçu vos haricots.",
+  "Cancel this deal? It is free, so no Beans move.": "Annuler cet accord ? Il est gratuit : aucun haricot ne bouge.",
+  "Deal cancelled. It was free, so no Beans moved.": "Accord annulé. Il était gratuit : aucun haricot n’a bougé.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Annuler cet accord ? Les haricots en fiducie vous reviennent.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Annuler cet accord ? Les haricots en fiducie retournent à {name}.",
+  "Deal cancelled. The Beans went back to you.": "Accord annulé. Les haricots vous sont revenus.",
+  "Deal cancelled. The Beans went back to {name}.": "Accord annulé. Les haricots sont retournés à {name}.",
+  "the buyer": "la personne qui achète"
 }

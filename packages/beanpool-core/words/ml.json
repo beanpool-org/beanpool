@@ -229,12 +229,9 @@
   },
   "BeanPool is neighbours helping neighbours. You offer what you can do or spare, and ask for what you need.": "അയൽക്കാർ പരസ്പരം സഹായിക്കുന്ന സംവിധാനമാണ് BeanPool. നിങ്ങൾക്ക് ചെയ്യാൻ കഴിയുന്നതോ നൽകാൻ ഉള്ളതോ നൽകുക, ആവശ്യമുള്ളത് ചോദിക്കുക.",
   "Beans count help given and received. Everyone starts at zero, and zero is a fine place to be: it means you've given as much as you've got.": "പയർ നൽകിയതും ലഭിച്ചതുമായ സഹായങ്ങൾ കണക്കാക്കുന്നു. എല്ലാവരും പൂജ്യത്തിൽ നിന്നാണ് തുടങ്ങുന്നത്: നിങ്ങൾ സ്വീകരിച്ചത്രയും നൽകിയിട്ടുണ്ടെന്നാണ് പൂജ്യം അർത്ഥമാക്കുന്നത്.",
-  "A rough guide: 40 Beans is about an hour of someone's time. You and the other person agree the real price.": "ഒരു ഏകദേശ കണക്ക്: 40 പയർ എന്നത് ഒരാളുടെ ഒരു മണിക്കൂർ സമയത്തിന് തുല്യമാണ്. നിങ്ങളും മറ്റേ വ്യക്തിയും യഥാർത്ഥ വില തീരുമാനിക്കുന്നു.",
   "Your 12 words are the key to your account, and there is no password. Write them on paper and keep it safe: nobody can reset them for you.": "നിങ്ങളുടെ 12 വാക്കുകളാണ് അക്കൗണ്ടിന്റെ താക്കോൽ, പാസ്‌വേഡ് ഇല്ല. അവ ഒരു പേപ്പറിൽ എഴുതി സുരക്ഷിതമായി സൂക്ഷിക്കുക: ആർക്കും അവ പുനഃസജ്ജമാക്കാൻ കഴിയില്ല.",
   "The Map shows what's near you: green pins are Offers, orange are Needs, purple are events. Your own pin can sit near your home rather than on it.": "മാപ്പ് നിങ്ങളുടെ അടുത്തുള്ളവ കാണിക്കുന്നു: പച്ച പിന്നുകൾ ഓഫറുകളാണ്, ഓറഞ്ച് ആവശ്യങ്ങളാണ്, പർപ്പിൾ ഇവന്റുകളാണ്. നിങ്ങളുടെ സ്വന്തം പിൻ വീടിന്റെ കൃത്യമായ സ്ഥാനത്തിന് പകരം അടുത്തായി വെയ്ക്കാം.",
   "A chat with one person is locked end to end, so your community's server can't read it. Group, event and enterprise chats are not locked.": "ഒരാളുമായുള്ള ചാറ്റ് എൻഡ്-ടു-എൻഡ് എൻക്രിപ്റ്റ് ചെയ്തിട്ടുള്ളതാണ്, അതിനാൽ സെർവറിന് അത് വായിക്കാൻ കഴിയില്ല. ഗ്രൂപ്പ്, ഇവന്റ് ചാറ്റുകൾ അങ്ങനെയല്ല.",
-  "When a deal is agreed, the buyer's Beans are held until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "ഒരു ഇടപാട് അംഗീകരിക്കുമ്പോൾ, ജോലി പൂർത്തിയാക്കി സ്ഥിരീകരിക്കുന്നത് വരെ വാങ്ങുന്നയാളുടെ പയറുകൾ തടഞ്ഞുവെക്കും. പ്രശ്നമുണ്ടായാൽ അഡ്മിന് ഇടപെടാം.",
-  "You can go below zero: your credit line opens with your first finished trade and grows as you trade with more people. Being below zero costs nothing.": "നിങ്ങൾക്ക് പൂജ്യത്തിന് താഴേക്ക് പോകാം: നിങ്ങളുടെ ക്രെഡിറ്റ് പരിധി ആദ്യ ഇടപാടോടെ തുറക്കുകയും വളരുകയും ചെയ്യുന്നു. പൂജ്യത്തിന് താഴെയാകുന്നതിന് നിരക്കുകളൊന്നുമില്ല.",
   "Levels are badges for the trust you build by trading: Newcomer, Resident, Steward, Elder. A level is recognition, not permission: every member can post, trade and vote.": "ലെവലുകൾ ഇടപാടിലൂടെ നിങ്ങൾ ഉണ്ടാക്കുന്ന വിശ്വാസ്യതയുടെ ബാഡ്ജുകളാണ്: തുടക്കക്കാരൻ, താമസക്കാരൻ, സൂക്ഷിപ്പുകാരൻ, മുതിർന്നയാൾ. ലെവൽ ഒരു അംഗീകാരം മാത്രമാണ്, അനുമതിയല്ല.",
   "Neighbours trade in a local community, with its own Beans. Find one near you on Home and ask to join: any member there can let you in.": "അയൽക്കാർ സ്വന്തം പയറുകളുള്ള ഒരു പ്രാദേശിക കമ്മ്യൂണിറ്റിയിൽ ഇടപാടുകൾ നടത്തുന്നു. ഹോമിൽ ഒരെണ്ണം കണ്ടെത്തി ചേരാൻ ആവശ്യപ്പെടുക: ഏത് അംഗത്തിനും പ്രവേശനം നൽകാം.",
   "Know someone who'd fit in? Invite them from Chat, People, Invites: an invite works once and lasts 30 days.": "ചേരാൻ അനുയോജ്യനായ ആരെയെങ്കിലും അറിയാമോ? ചാറ്റ്, ആളുകൾ, ക്ഷണങ്ങൾ എന്നിവയിൽ നിന്ന് ക്ഷണിക്കുക: ഒരു ക്ഷണം ഒരു തവണ പ്രവർത്തിക്കുകയും 30 ദിവസം നിലനിൽക്കുകയും ചെയ്യും.",
@@ -792,7 +789,6 @@
   "Taken up by someone else for now.": "ഇപ്പോൾ മറ്റൊരാൾ ഇത് ഏറ്റെടുത്തു.",
   "You've had this before · done {date}": "നിങ്ങൾക്ക് മുമ്പ് ഇത് ലഭിച്ചിട്ടുണ്ട് · {date}-ന് പൂർത്തിയായി",
   "⭐ Review": "⭐ അവലോകനം",
-  "Transferring {amount} to {name}": "{name}-ലേക്ക് {amount} കൈമാറുന്നു",
   "That deal is done.": "ആ ഇടപാട് പൂർത്തിയായി.",
   "That request was declined.": "ആ അഭ്യർത്ഥന നിരസിച്ചു.",
   "That deal was cancelled.": "ആ ഇടപാട് റദ്ദാക്കി.",
@@ -884,9 +880,7 @@
   "A figure is held back when fewer than {n} people are behind it, or fewer than {n} people separate the two columns.": "ഒരു സംഖ്യയ്ക്ക് പിന്നിൽ {n} പേരിൽ കുറവാണെങ്കിൽ, അല്ലെങ്കിൽ രണ്ട് കോളങ്ങൾ തമ്മിലുള്ള വ്യത്യാസം {n} പേരിൽ കുറവാണെങ്കിൽ, അത് മറച്ചുവെക്കും.",
   "First trades go up in steps of {n}, so the number never points at one person.": "ആദ്യ ഇടപാടുകൾ {n} വീതം ഉയരുന്നു, അതിനാൽ എണ്ണം ഒരിക്കലും ഒരാളെ ചൂണ്ടിക്കാണിക്കില്ല.",
   "{n} at this spot": "ഈ സ്ഥലത്ത് {n}",
-  "Your balance and your trades are private. If your community has a rule on when the admins can see a balance, it's under How this community works.": "നിങ്ങളുടെ ബാലൻസും ഇടപാടുകളും സ്വകാര്യമാണ്. അഡ്മിൻമാർക്ക് എപ്പോൾ ഒരു ബാലൻസ് കാണാമെന്നതിന് നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയിൽ നിയമമുണ്ടെങ്കിൽ, അത് \"ഈ കമ്മ്യൂണിറ്റി എങ്ങനെ പ്രവർത്തിക്കുന്നു\" എന്നതിൽ കാണാം.",
   "How this community works": "ഈ കമ്മ്യൂണിറ്റി എങ്ങനെ പ്രവർത്തിക്കുന്നു",
-  "**Confirmed members** can owe up to {amount} Beans (the known floor)": "**സ്ഥിരീകരിച്ച അംഗങ്ങൾക്ക്** {amount} പയർ വരെ കടം വരുത്താം (അറിയപ്പെടുന്ന ഫ്ലോർ)",
   "The admins also keep a list of confirmed members who owe more than half their credit line, or are in debit and haven't made a sale for {days}.": "ക്രെഡിറ്റ് ലൈനിന്റെ പകുതിയിലധികം കടമുള്ള, അല്ലെങ്കിൽ കടത്തിലായിരിക്കുകയും {days} വിൽപ്പന ഒന്നും നടത്താതിരിക്കുകയും ചെയ്ത സ്ഥിരീകരിച്ച അംഗങ്ങളുടെ ഒരു പട്ടികയും അഡ്മിൻമാർ സൂക്ഷിക്കുന്നു.",
   "The admins also keep a list of confirmed members who owe more than {pct}% of their credit line, or are in debit and haven't made a sale for {days}.": "ക്രെഡിറ്റ് ലൈനിന്റെ {pct}%-ലധികം കടമുള്ള, അല്ലെങ്കിൽ കടത്തിലായിരിക്കുകയും {days} വിൽപ്പന ഒന്നും നടത്താതിരിക്കുകയും ചെയ്ത സ്ഥിരീകരിച്ച അംഗങ്ങളുടെ ഒരു പട്ടികയും അഡ്മിൻമാർ സൂക്ഷിക്കുന്നു.",
   "The line of {pct}% applies from {date}.": "{pct}% പരിധി {date} മുതൽ ബാധകമാണ്.",
@@ -1016,8 +1010,6 @@
   "The first time, Android asks you to let your browser install apps. Allow it in the settings that open, then go back.": "ആദ്യ തവണ, നിങ്ങളുടെ ബ്രൗസറിന് ആപ്പുകൾ ഇൻസ്റ്റാൾ ചെയ്യാൻ അനുമതി നൽകാൻ Android ആവശ്യപ്പെടും. തുറക്കുന്ന ക്രമീകരണങ്ങളിൽ അനുവദിച്ച്, തിരികെ പോകുക.",
   "Confirm the install. If BeanPool is already on your phone, Android calls it an update. Then open BeanPool.": "ഇൻസ്റ്റാൾ സ്ഥിരീകരിക്കുക. BeanPool ഇതിനകം ഫോണിൽ ഉണ്ടെങ്കിൽ, Android ഇതിനെ അപ്ഡേറ്റ് എന്ന് വിളിക്കും. തുടർന്ന് BeanPool തുറക്കുക.",
   "This file is signed with the same key as BeanPool on Google Play. The SHA-256 fingerprint of its certificate is:": "ഈ ഫയൽ Google Play-യിലെ BeanPool-ന്റെ അതേ കീ ഉപയോഗിച്ചാണ് ഒപ്പിട്ടിരിക്കുന്നത്. അതിന്റെ സർട്ടിഫിക്കറ്റിന്റെ SHA-256 ഫിംഗർപ്രിന്റ് ഇതാണ്:",
-  "**Beans:** off — no prices, no credit here": "**പയർ:** ഓഫ് — ഇവിടെ വിലകളില്ല, ക്രെഡിറ്റില്ല",
-  "**Beans:** on — trades, credit and the Commons": "**പയർ:** ഓൺ — വ്യാപാരങ്ങൾ, ക്രെഡിറ്റ്, കോമൺസ്",
   "**Decisions:** members vote; anyone who has completed a trade, and the admins, can propose": "**തീരുമാനങ്ങൾ:** അംഗങ്ങൾ വോട്ട് ചെയ്യുന്നു; ഒരു വ്യാപാരം പൂർത്തിയാക്കിയ ആർക്കും അഡ്മിൻമാർക്കും നിർദ്ദേശിക്കാം",
   "**Decisions:** off — the moderators look after this community": "**തീരുമാനങ്ങൾ:** ഓഫ് — ഈ കമ്മ്യൂണിറ്റിയെ മോഡറേറ്റർമാർ നോക്കുന്നു",
   "**Joining:** any member can invite someone; nobody can ask to join": "**ചേരൽ:** ഏതൊരു അംഗത്തിനും ഒരാളെ ക്ഷണിക്കാം; ആർക്കും ചേരാൻ അഭ്യർത്ഥിക്കാൻ കഴിയില്ല",
@@ -1096,8 +1088,6 @@
   "Basil\u0004tag": "ബേസിൽ",
   "Baskets\u0004tag": "കൊട്ടകൾ",
   "Batteries\u0004tag": "ബാറ്ററികൾ",
-  "Beans off": "പയർ ഓഫ്",
-  "Beans on": "പയർ ഓൺ",
   "Bedding and linen\u0004tag": "കിടക്കയും വിരികളും",
   "Beds\u0004tag": "കട്ടിലുകൾ",
   "Beds and growing\u0004tag": "തടങ്ങളും കൃഷിയും",
@@ -1372,7 +1362,6 @@
   "Horses\u0004tag": "കുതിരകൾ",
   "Hot water\u0004tag": "ചൂടുവെള്ളം",
   "House sitting\u0004tag": "വീട് നോക്കൽ",
-  "How it works: {join} · {beans} · {votes} · {knocks}": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു: {join} · {beans} · {votes} · {knocks}",
   "How to get back in": "വീണ്ടും അകത്ത് കയറുന്നത് എങ്ങനെ",
   "I asked to be told when a community started here.": "ഇവിടെ ഒരു കമ്മ്യൂണിറ്റി തുടങ്ങുമ്പോൾ അറിയിക്കണമെന്ന് ഞാൻ ആവശ്യപ്പെട്ടു.",
   "I have an invite": "എനിക്ക് ഒരു ക്ഷണം ഉണ്ട്",
@@ -1903,17 +1892,9 @@
   "Your tools": "നിങ്ങളുടെ ഉപകരണങ്ങൾ",
   "Zucchini": "സുക്കിനി",
   "Zucchini\u0004tag": "സുക്കിനി",
-  "any member invites": "ഏതൊരു അംഗത്തിനും ക്ഷണിക്കാം",
-  "anyone joins": "ആർക്കും ചേരാം",
   "from {community}": "{community}ൽ നിന്ന്",
   "northern hemisphere": "ഉത്തരാർദ്ധഗോളം",
-  "only admins invite": "അഡ്മിൻമാർ മാത്രം ക്ഷണിക്കുന്നു",
-  "paused": "താൽക്കാലികമായി നിർത്തിയിരിക്കുന്നു",
-  "requests to join off": "ചേരാനുള്ള അഭ്യർത്ഥനകൾ ഓഫ്",
-  "requests to join on": "ചേരാനുള്ള അഭ്യർത്ഥനകൾ ഓൺ",
   "southern hemisphere": "ദക്ഷിണാർദ്ധഗോളം",
-  "votes off": "വോട്ടുകൾ ഓഫ്",
-  "votes on": "വോട്ടുകൾ ഓൺ",
   "{area}, within about {km} km": "{area}, ഏകദേശം {km} കിലോമീറ്ററിനുള്ളിൽ",
   "{from} to {to} weeks": "{from} മുതൽ {to} ആഴ്ച വരെ",
   "{from} · {door}": "{from} · {door}",
@@ -2440,10 +2421,6 @@
     "one": "{count} × {price} = {n} പയർ",
     "other": "{count} × {price} = {n} പയർ"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} പയർ ഇപ്പോൾ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name}-ന് {net} ലഭിക്കും (1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു).",
-    "other": "{n} പയർ ഇപ്പോൾ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name}-ന് {net} ലഭിക്കും (1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "ഇപ്പോൾ {n} എണ്ണം മാത്രമേ ബാക്കിയുള്ളൂ. {n} അല്ലെങ്കിൽ അതിൽ കുറവ് തിരഞ്ഞെടുക്കുക.",
     "other": "ഇപ്പോൾ {n} എണ്ണം മാത്രമേ ബാക്കിയുള്ളൂ. {n} അല്ലെങ്കിൽ അതിൽ കുറവ് തിരഞ്ഞെടുക്കുക."
@@ -2505,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "ഒന്നൊന്നായി {count} എണ്ണത്തിന് {n} പയർ ആകും. എല്ലാത്തിനുമുള്ള വില ഇതിലും കൂടുതലാകാൻ പാടില്ല.",
     "other": "ഒന്നൊന്നായി {count} എണ്ണത്തിന് {n} പയർ ആകും. എല്ലാത്തിനുമുള്ള വില ഇതിലും കൂടുതലാകാൻ പാടില്ല."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും.",
-    "other": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും കൂടി {all} പയർ ലഭിക്കും.",
-    "other": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും കൂടി {all} പയർ ലഭിക്കും."
   },
   "Say how many you have: a whole number from 1 to {max}.": "എത്രയുണ്ടെന്ന് പറയുക: 1 മുതൽ {max} വരെയുള്ള ഒരു പൂർണ്ണസംഖ്യ.",
   "A price for all of them needs 2 or more.": "എല്ലാത്തിനുമുള്ള വിലയ്ക്ക് 2 അല്ലെങ്കിൽ അതിലധികം വേണം.",
@@ -3088,7 +3057,6 @@
   "Beans held in trust.": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
   "Payment of Beans released to the provider.": "പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി.",
   "Payment of Beans released to you.": "പയർ പേയ്മെന്റ് നിങ്ങൾക്ക് നൽകി.",
-  "Trust hold cancelled and funds refunded.": "ട്രസ്റ്റ് ഹോൾഡ് റദ്ദാക്കുകയും തുക തിരികെ നൽകുകയും ചെയ്തു.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
@@ -3948,6 +3916,7 @@
   "Block {name}": "{name}-നെ ബ്ലോക്ക് ചെയ്യുക",
   "Unblock {name}": "{name}-നെ അൺബ്ലോക്ക് ചെയ്യുക",
   "Approve and hold in trust": "അംഗീകരിച്ച് സുരക്ഷിതമായി സൂക്ഷിക്കുക",
+  "Approve": "അംഗീകരിക്കുക",
   "Cancel deal": "ഇടപാട് റദ്ദാക്കുക",
   "{n} week|{n} weeks": {
     "one": "{n} ആഴ്ച",
@@ -3969,6 +3938,38 @@
     "one": "{n} വ്യാപാരം",
     "other": "{n} വ്യാപാരങ്ങൾ"
   },
+  "How Beans work": "പയർ എങ്ങനെ പ്രവർത്തിക്കുന്നു",
+  "More in the guide ›": "ഗൈഡിൽ കൂടുതൽ ›",
+  "How Beans work ›": "പയർ എങ്ങനെ പ്രവർത്തിക്കുന്നു ›",
+  "Beans are a record of help.": "പയർ സഹായത്തിന്റെ രേഖയാണ്.",
+  "You earn Beans when you help someone. You spend them when someone helps you. They are not money from a bank, and everyone starts at zero.": "ഒരാളെ സഹായിക്കുമ്പോൾ നിങ്ങൾക്ക് പയർ ലഭിക്കുന്നു. ആരെങ്കിലും നിങ്ങളെ സഹായിക്കുമ്പോൾ അത് ചെലവഴിക്കുന്നു. ഇത് ബാങ്ക് പണമല്ല, എല്ലാവരും പൂജ്യത്തിൽ തുടങ്ങുന്നു.",
+  "That is a rough guide. The two of you agree the price.": "ഇതൊരു ഏകദേശ കണക്കാണ്. വില നിങ്ങൾ രണ്ടുപേരും തീരുമാനിക്കുന്നു.",
+  "Held in trust.": "സൂക്ഷിപ്പിൽ.",
+  "In a deal, the buyer's Beans are held in trust until the job is done. Then they go to the seller.": "ഒരു ഇടപാടിൽ, ജോലി തീരുന്നതുവരെ വാങ്ങുന്നയാളുടെ പയർ സൂക്ഷിപ്പിൽ വെക്കും. പിന്നീട് അത് വിൽക്കുന്നയാൾക്ക് ലഭിക്കും.",
+  "Below zero is fine.": "പൂജ്യത്തിന് താഴെയാകുന്നത് കുഴപ്പമില്ല.",
+  "A credit line lets you spend before you earn. Owing costs nothing: there is no interest.": "ക്രെഡിറ്റ് പരിധി നേടുന്നതിന് മുമ്പേ ചെലവഴിക്കാൻ അനുവദിക്കുന്നു. കടത്തിന് ചെലവില്ല: പലിശയില്ല.",
+  "Share one Offer.": "ഒരു സഹായ വാഗ്ദാനം പങ്കിടൂ.",
+  "Someone here can give you credit. It is yours to use once you have shared one Offer. You earn more credit by trading.": "ഇവിടെ ആർക്കെങ്കിലും നിങ്ങൾക്ക് ക്രെഡിറ്റ് തരാം. ഒരു സഹായ വാഗ്ദാനം പങ്കിട്ടാൽ അത് ഉപയോഗിക്കാം. ഇടപാടുകളിലൂടെ കൂടുതൽ ക്രെഡിറ്റ് നേടാം.",
+  "The Commons.": "കോമൺസ്.",
+  "A small fee on each sale, and a monthly fee on Beans held above {free}, go to the Commons: the pool your community shares.": "ഓരോ വിൽപ്പനയിലും ഒരു ചെറിയ ഫീസും, {free}-ന് മുകളിലുള്ള പയറിന് മാസ ഫീസും കോമൺസിലേക്ക് പോകുന്നു: നിങ്ങളുടെ കമ്മ്യൂണിറ്റി പങ്കിടുന്ന ഫണ്ട്.",
+  "You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.": "പൂജ്യത്തിന് താഴേക്ക് പോകാം: അതാണ് നിങ്ങളുടെ ക്രെഡിറ്റ് പരിധി. ലഭിച്ച ക്രെഡിറ്റ് ഒരു വാഗ്ദാനം പങ്കിട്ടാൽ ഉപയോഗിക്കാം; ഇടപാടുകളിലൂടെ കൂടുതൽ നേടാം. ഫീസില്ല.",
+  "When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in.": "ഒരു ഇടപാട് അംഗീകരിക്കുമ്പോൾ, ജോലി പൂർത്തിയായി സ്ഥിരീകരിക്കുന്നതുവരെ വാങ്ങുന്നയാളുടെ പയർ സൂക്ഷിപ്പിൽ വെക്കും. പ്രശ്നമുണ്ടായാൽ അഡ്മിന് ഇടപെടാം.",
+  "**Beans:** people here trade in Beans. There is credit, and a Commons.": "**പയർ:** ഇവിടെ ആളുകൾ പയറിൽ ഇടപാട് നടത്തുന്നു. ക്രെഡിറ്റും കോമൺസും ഉണ്ട്.",
+  "**Beans:** not used here. No prices and no credit.": "**പയർ:** ഇവിടെ ഉപയോഗിക്കുന്നില്ല. വിലയും ക്രെഡിറ്റും ഇല്ല.",
+  "Who can join, Beans, decisions": "ആർക്ക് ചേരാം, പയർ, തീരുമാനങ്ങൾ",
+  "About {n} Bean for an hour's help.|About {n} Beans for an hour's help.": {
+    "one": "ഒരു മണിക്കൂർ സഹായത്തിന് ഏകദേശം {n} പയർ.",
+    "other": "ഒരു മണിക്കൂർ സഹായത്തിന് ഏകദേശം {n} പയർ."
+  },
+  "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.|A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.": {
+    "one": "ഒരു ഏകദേശ കണക്ക്: {n} പയർ എന്നത് ഒരാളുടെ ഒരു മണിക്കൂർ സമയത്തിന് തുല്യമാണ്. നിങ്ങളും മറ്റേ വ്യക്തിയും യഥാർത്ഥ വില തീരുമാനിക്കുന്നു.",
+    "other": "ഒരു ഏകദേശ കണക്ക്: {n} പയർ എന്നത് ഒരാളുടെ ഒരു മണിക്കൂർ സമയത്തിന് തുല്യമാണ്. നിങ്ങളും മറ്റേ വ്യക്തിയും യഥാർത്ഥ വില തീരുമാനിക്കുന്നു."
+  },
+  "**Confirmed members** get a credit line of {amount} Bean.|**Confirmed members** get a credit line of {amount} Beans.": {
+    "one": "**സ്ഥിരീകരിച്ച അംഗങ്ങൾക്ക്** {amount} പയറിന്റെ ക്രെഡിറ്റ് പരിധി ലഭിക്കും.",
+    "other": "**സ്ഥിരീകരിച്ച അംഗങ്ങൾക്ക്** {amount} പയറിന്റെ ക്രെഡിറ്റ് പരിധി ലഭിക്കും."
+  },
+  "Your trades are private. People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.": "നിങ്ങളുടെ ഇടപാടുകൾ സ്വകാര്യമാണ്. ഇവിടെ ക്രെഡിറ്റ് നൽകുന്നവർക്ക് (ഉടമകൾ, അഡ്മിൻമാർ, ജാമ്യക്കാർ) നിങ്ങളുടെ ബാലൻസും ക്രെഡിറ്റ് ലൈനും കാണാം, ഓരോ കാഴ്ചയും രേഖപ്പെടുത്തും.",
   "Market deal: {title}": "മാർക്കറ്റ് ഇടപാട്: {title}",
   "Market deal": "മാർക്കറ്റ് ഇടപാട്",
   "Sent back to you: {title}": "നിങ്ങൾക്ക് തിരികെ അയച്ചു: {title}",
@@ -3978,6 +3979,54 @@
   "Paid {name}: {title}": "{name}-ന് നൽകി: {title}",
   "Held, then sent back: {title}": "സൂക്ഷിച്ചു, പിന്നീട് തിരികെ അയച്ചു: {title}",
   "the seller": "വിൽക്കുന്നയാൾ",
+  "🤝 Held in trust": "🤝 ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+  "When Beans are held in trust, released or sent back": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുമ്പോൾ, വിട്ടുകൊടുക്കുമ്പോൾ അല്ലെങ്കിൽ തിരികെ അയക്കുമ്പോൾ",
+  "Beans held in trust, released or in dispute": "ട്രസ്റ്റിലുള്ളതോ വിട്ടുകൊടുത്തതോ തർക്കത്തിലുള്ളതോ ആയ പയർ",
+  "The {rate} market fee goes to the Commons.": "{rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} സമ്മതിക്കുമ്പോൾ, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ നിങ്ങളുടെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തുടർന്ന് {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+    "other": "{name} സമ്മതിക്കുമ്പോൾ, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ നിങ്ങളുടെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തുടർന്ന് {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} പയർ ട്രസ്റ്റിൽ",
+    "other": "🤝 {n} പയർ ട്രസ്റ്റിൽ"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{units} എന്നതിനുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
+    "other": "{units} എന്നതിനുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
+    "other": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "നിങ്ങൾ {n} പയർ ആവശ്യപ്പെട്ടു. {rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {net} ലഭിക്കും.",
+    "other": "നിങ്ങൾ {n} പയർ ആവശ്യപ്പെട്ടു. {rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {net} ലഭിക്കും."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "{name} ന് {n} പയർ വിട്ടുകൊടുക്കുന്നു",
+    "other": "{name} ന് {n} പയർ വിട്ടുകൊടുക്കുന്നു"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "{rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും.",
+    "other": "{rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "{rate} വിപണി ഫീസിന് ശേഷം നിങ്ങളെ സഹായിക്കുന്നയാൾക്ക് {n} പയർ ലഭിക്കും.",
+    "other": "{rate} വിപണി ഫീസിന് ശേഷം നിങ്ങളെ സഹായിക്കുന്നയാൾക്ക് {n} പയർ ലഭിക്കും."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "ഇപ്പോൾ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+    "other": "ഇപ്പോൾ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "{rate} വിപണി ഫീസിന് ശേഷം ഓരോന്നിനും {n} പയർ ലഭിക്കും.",
+    "other": "{rate} വിപണി ഫീസിന് ശേഷം ഓരോന്നിനും {n} പയർ ലഭിക്കും."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "{rate} വിപണി ഫീസിന് ശേഷം ഓരോന്നിനും {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും {all} പയർ ലഭിക്കും.",
+    "other": "{rate} വിപണി ഫീസിന് ശേഷം ഓരോന്നിനും {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും {all} പയർ ലഭിക്കും."
+  },
   "The Commons": "കോമൺസ്",
   "Another community": "മറ്റൊരു കമ്മ്യൂണിറ്റി",
   "Purchase in another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിയിലെ വാങ്ങൽ",
@@ -3990,5 +4039,25 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
     "other": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അവ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "നിങ്ങൾ സ്ഥിരീകരിക്കുമ്പോൾ പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും.",
+  "The Beans are held in trust when {name} says yes.": "{name} സമ്മതിക്കുമ്പോൾ പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ, തിരികെ കിട്ടിയ ശേഷം നിങ്ങൾ വിട്ടുകൊടുക്കുന്നത് വരെ ഫീസ് ട്രസ്റ്റിൽ സൂക്ഷിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തിരികെ കിട്ടുമ്പോൾ നിങ്ങൾ വിട്ടുകൊടുക്കും, {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+    "other": "{name} സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തിരികെ കിട്ടുമ്പോൾ നിങ്ങൾ വിട്ടുകൊടുക്കും, {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "ധാരണയായ കാര്യം ചെയ്യുക, തുടർന്ന് പയർ വിട്ടുതരാൻ {name} നോട് ആവശ്യപ്പെടുക. {rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {net} ലഭിക്കും.",
+  "Do what you agreed, then ask {name} to release the Beans.": "ധാരണയായ കാര്യം ചെയ്യുക, തുടർന്ന് പയർ വിട്ടുതരാൻ {name} നോട് ആവശ്യപ്പെടുക.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "സൗജന്യമായി കടം വാങ്ങാം. ഒന്നും തടഞ്ഞുവെക്കില്ല: നൽകുന്നയാൾ ആദ്യം സമ്മതിക്കണം.",
+  "If this post still shows here, you have not had your Beans yet.": "ഈ പോസ്റ്റ് ഇപ്പോഴും ഇവിടെ കാണുന്നുണ്ടെങ്കിൽ, നിങ്ങൾക്ക് പയർ ഇതുവരെ ലഭിച്ചിട്ടില്ല.",
+  "Cancel this deal? It is free, so no Beans move.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ഇത് സൗജന്യമാണ്, അതിനാൽ പയർ കൈമാറില്ല.",
+  "Deal cancelled. It was free, so no Beans moved.": "ഇടപാട് റദ്ദാക്കി. ഇത് സൗജന്യമായിരുന്നു, അതിനാൽ പയർ കൈമാറിയില്ല.",
+  "Cancel this deal? The Beans held in trust go back to you.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ട്രസ്റ്റിലെ പയർ നിങ്ങളിലേക്ക് തിരികെ വരും.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ട്രസ്റ്റിലെ പയർ {name} ലേക്ക് തിരികെ പോകും.",
+  "Deal cancelled. The Beans went back to you.": "ഇടപാട് റദ്ദാക്കി. പയർ നിങ്ങളിലേക്ക് തിരികെ വന്നു.",
+  "Deal cancelled. The Beans went back to {name}.": "ഇടപാട് റദ്ദാക്കി. പയർ {name} ലേക്ക് തിരികെ പോയി.",
+  "the buyer": "വാങ്ങുന്നയാൾ"
 }

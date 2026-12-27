@@ -843,7 +843,6 @@
   "Delete": "Löschen",
   "Failed to delete post": "Beitrag konnte nicht gelöscht werden",
   "Approved": "Genehmigt",
-  "Funds locked in trust successfully.": "Guthaben erfolgreich im Treuhandkonto gesichert.",
   "The chat could not be opened.": "Der Chat konnte nicht geöffnet werden.",
   "Offer declined": "Angebot abgelehnt",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Deine Nachricht wurde nicht gesendet. Sie ist im Chat bereit zum erneuten Senden.",
@@ -877,25 +876,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "TATSÄCHLICH GELEISTETE EINHEITEN BESTÄTIGEN",
   "Actual time worked": "Tatsächlich geleistete Zeit",
   "e.g. {amount}": "z. B. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Passe die Zeit an, wenn sich der Umfang geändert hat. Das freigegebene Guthaben wird automatisch berechnet.",
   "Loading": "Laden",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Treuhand-Transaktionsdetails werden geladen. Bitte kurz warten und erneut versuchen.",
   "Processing...": "Wird verarbeitet...",
   "Release Beans": "Bohnen freigeben",
   "✅ Release Beans": "✅ Bohnen freigeben",
   "⏳ Pending Release by {name}": "⏳ Ausstehende Freigabe durch {name}",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Du bist der Empfänger. Erfülle die Vereinbarung wie besprochen und bitte den Zahlenden um Freigabe. Du erhältst den Nettobetrag abzüglich 1.5% Gebühr {owned} (wird zur Deckung des Gemeinschaftspools einbehalten).",
   "(100% community owned)": "(100% im Besitz der Community)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Hinweis: Wenn dieser Beitrag hier noch sichtbar ist, hast du dein Guthaben noch nicht erhalten.",
   "💬 Message {name}": "💬 Nachricht an {name}",
   "Cancels the transaction and returns the post to the market": "Bricht die Transaktion ab und setzt das Angebot zurück auf den Markt",
-  "Cancel Transaction": "Transaktion abbrechen",
-  "Return post to the market?": "Beitrag zurück auf den Markt stellen?",
   "No": "Nein",
-  "Yes, Cancel": "Ja, abbrechen",
   "Already Updated": "Bereits aktualisiert",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Diese Transaktion wurde auf einem anderen Gerät bereits abgebrochen oder abgeschlossen. Dein Feed wird aktualisiert.",
-  "❌ Cancel Trust Hold": "❌ Treuhand-Halten abbrechen",
   "✅ Deal Completed": "✅ Deal abgeschlossen",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Dieser Deal wurde erfolgreich abgeschlossen und das Guthaben im Hauptbuch verbucht.",
   "✏️ Edit Post": "✏️ Beitrag bearbeiten",
@@ -920,20 +912,12 @@
   "Activating…": "Wird aktiviert…",
   "▶️ Activate Offer": "▶️ Angebot aktivieren",
   "Deal Established": "Deal vereinbart",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Du hast {credits} Guthaben ({hours} Stunden) im Treuhandkonto für dieses Angebot hinterlegt.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Du hast {credits} Guthaben im Treuhandkonto für dieses Angebot hinterlegt.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Du hast angefragt, {credits} Guthaben ({hours} Stunden) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Du hast angefragt, {credits} Guthaben ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten.",
   "Withdrawing...": "Wird zurückgezogen...",
   "Withdraw Request": "Anfrage zurückziehen",
   "Accept this Offer?": "Dieses Angebot annehmen?",
-  "🔒 Trust Wallet Protocol": "🔒 Treuhand-Protokoll",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Wenn du fortfährst, hinterlegst du {credits} Guthaben auf einem temporären Treuhandkonto. Nach Abschluss erhält der Anbieter das Guthaben abzüglich 1.5% Gebühr {owned} für den Gemeinschaftspool.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Wenn du fortfährst, hinterlegst du dein autorisiertes Guthaben auf einem temporären Treuhandkonto. Nach Abschluss erhält der Anbieter das Guthaben abzüglich 1.5% Gebühr {owned} für den Gemeinschaftspool.",
   "TRUST COMMITMENT (HOURS)": "TREUHAND-VERPFLICHTUNG (STUNDEN)",
   "Trust commitment in hours": "Treuhand-Verpflichtung in Stunden",
   "Hours": "Stunden",
-  "Credits will be required upon approval.": "Guthaben wird nach Genehmigung benötigt.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Dieser Beitrag wurde bereits an anderer Stelle angenommen oder geändert. Bildschirm wird aktualisiert...",
   "Confirm": "Bestätigen",
   "Finish your profile first": "Vervollständige zuerst dein Profil",
@@ -952,7 +936,6 @@
   "Offered to fulfill": "Erfüllung angeboten",
   "💬 Message": "💬 Nachricht",
   "Deny": "Ablehnen",
-  "Approve & Commit": "Genehmigen & Festlegen",
   "★ Edit rating for {name}": "★ Bewertung für {name} bearbeiten",
   "★ Rate {name}": "★ {name} bewerten",
   "Rate {n} star|Rate {n} stars": {
@@ -1366,9 +1349,7 @@
     "one": "{n} Bohne an den Anbieter freigeben? Diese Aktion ist endgültig.",
     "other": "{n} Bohnen an den Anbieter freigeben? Diese Aktion ist endgültig."
   },
-  "Cancel Deal": "Deal abbrechen",
   "Could not cancel.": "Konnte nicht abgebrochen werden.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Beitrag ansehen",
   "Notice\u0004alert title": "Hinweis",
   "Transaction details not found locally. Please try viewing the post.": "Transaktionsdetails lokal nicht gefunden. Bitte versuche, den Beitrag anzusehen.",
@@ -1598,7 +1579,6 @@
   "Beans held in trust.": "Bohnen treuhänderisch verwahrt.",
   "Payment of Beans released to you.": "Zahlung von Bohnen an dich freigegeben.",
   "Payment of Beans released to the provider.": "Zahlung von Bohnen an den Anbieter freigegeben.",
-  "Trust hold cancelled and funds refunded.": "Treuhandzahlung storniert und Guthaben erstattet.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Diese Nachricht konnte nicht verifiziert werden und wird daher nicht angezeigt.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Diese Nachricht war nicht verschlüsselt, daher kann BeanPool nicht bestätigen, wer sie geschrieben hat. Sie wird nicht angezeigt.",
   "Shown out of the order it was written in.": "Wird nicht in der Reihenfolge angezeigt, in der sie geschrieben wurde.",
@@ -1843,7 +1823,6 @@
   "Public key copied to clipboard.": "Öffentlicher Schlüssel in die Zwischenablage kopiert.",
   "ACCOUNT & IDENTITY": "KONTO & IDENTITÄT",
   "Re-run Setup": "Einrichtung erneut ausführen",
-  "Update your name & photo, and how BeanPool works": "Aktualisiere deinen Namen & dein Foto und wie BeanPool funktioniert",
   "Account Protection": "Kontoschutz",
   "Manage how you get back into your account": "Verwalte, wie du wieder auf dein Konto zugreifen kannst",
   "The Pulse community feed": "Der Pulse-Community-Feed",
@@ -1939,7 +1918,6 @@
   "Requests, approvals & rejections": "Anfragen, Zusagen & Absagen",
   "Marketplace activity notifications": "Benachrichtigungen über Marktplatz-Aktivitäten",
   "Held in Trust & System": "Treuhand & System",
-  "Credits held in trust, released, or disputed": "Treuhänderisch verwahrte, freigegebene oder beanstandete Credits",
   "Held in trust and system notifications": "Benachrichtigungen zu Treuhand und System",
   "Event reminders": "Veranstaltungserinnerungen",
   "Before an event you are going to, or interested in, starts": "Bevor eine Veranstaltung beginnt, an der du teilnimmst oder interessiert bist",
@@ -2537,7 +2515,7 @@
   "Circulation Fees": "Umlaufgebühren",
   "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "Die Umlaufgebühr ist ein {contribution} von positiven Guthaben. Wie bei progressiven Gebührenstufen wird nur der Teil deines Guthabens innerhalb jeder Stufe mit dem jeweiligen Satz berechnet.",
   "progressive monthly contribution": "progressiver monatlicher Beitrag",
-  "{rate}%": "{rate}%",
+  "{rate}%": "{rate} %",
   "EXAMPLE": "BEISPIEL",
   "A balance of {amount} {currency} pays:": "Ein Guthaben von {amount} {currency} zahlt:",
   "{working} = {total} {currency}/month": "{working} = {total} {currency}/Monat",
@@ -4757,15 +4735,6 @@
   "Price": "Preis",
   "FREE": "KOSTENLOS",
   "Not sure what to charge? View the Community Pricing Guide": "Unsicher beim Preis? Sieh dir den Community-Preisleitfaden an",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1,5 % Gebühr: Du erhältst {amount} Bohne.",
-    "other": "1,5 % Gebühr: Du erhältst {amount} Bohnen."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1,5 % Gebühr: Ausführende Person erhält {amount} Bohne.",
-    "other": "1,5 % Gebühr: Ausführende Person erhält {amount} Bohnen."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1,5 % Transaktionsgebühr finanziert Community-Projekte & Solvenz.",
   "Learn more ⓘ": "Mehr erfahren ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Wiederholbar — Eintrag für laufende Anfragen aktiv lassen",
   "💸 Cash also needed — for fuel or materials": "💸 Bargeld nötig — für Benzin oder Material",
@@ -5363,7 +5332,6 @@
   "Books: how it's going": "Buchhaltung: Wie es läuft",
   "Fee": "Gebühr",
   "Free": "Kostenlos",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Kostenlos auszuleihen. Nichts wird einbehalten: Wer verleiht, stimmt zuerst zu.",
   "Go on": "Fortfahren",
   "Go on to post": "Weiter zum Beitrag",
   "Go straight in and add what you keep.": "Direkt einsteigen und erfassen, was du verwaltest.",
@@ -5381,7 +5349,6 @@
   "No thanks": "Nein danke",
   "No tools here yet. They come with updates of the app.": "Hier gibt es noch keine Werkzeuge. Sie kommen mit Updates der App.",
   "Nothing is held until the lender says yes.": "Nichts wird einbehalten, bis die verleihende Person zustimmt.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Nichts wird einbehalten, bis die verleihende Person zustimmt. Dann geht die Gebühr auf ein temporäres Treuhandkonto, und sobald es zurück ist, erhält die verleihende Person sie abzüglich 1.5% Transaktionsgebühr {owned} für den Gemeinschaftspool.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "Benachrichtigungen für BeanPool sind auf diesem Telefon deaktiviert, daher können Erinnerungen nicht angezeigt werden.",
   "Open {tool}": "{tool} öffnen",
   "Options for {tool}": "Optionen für {tool}",
@@ -5407,30 +5374,6 @@
   "Update": "Aktualisieren",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "Aktualisiere BeanPool, um es zu nutzen. Deine Version wird unten in den Einstellungen angezeigt.",
   "You have an unfinished post on the map. Going on replaces it.": "Du hast einen unfertigen Beitrag auf der Karte. Wenn du fortfährst, wird er ersetzt.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "Du hast {credits} Guthaben ({n} Tag) im Treuhandkonto für dieses Angebot hinterlegt.",
-    "other": "Du hast {credits} Guthaben ({n} Tage) im Treuhandkonto für dieses Angebot hinterlegt."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "Du hast {credits} Guthaben ({n} Monat) im Treuhandkonto für dieses Angebot hinterlegt.",
-    "other": "Du hast {credits} Guthaben ({n} Monate) im Treuhandkonto für dieses Angebot hinterlegt."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "Du hast {credits} Guthaben ({n} Woche) im Treuhandkonto für dieses Angebot hinterlegt.",
-    "other": "Du hast {credits} Guthaben ({n} Wochen) im Treuhandkonto für dieses Angebot hinterlegt."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Du hast angefragt, {credits} Guthaben ({n} Tag) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten.",
-    "other": "Du hast angefragt, {credits} Guthaben ({n} Tage) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Du hast angefragt, {credits} Guthaben ({n} Monat) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten.",
-    "other": "Du hast angefragt, {credits} Guthaben ({n} Monate) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Du hast angefragt, {credits} Guthaben ({n} Woche) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten.",
-    "other": "Du hast angefragt, {credits} Guthaben ({n} Wochen) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten."
-  },
   "Your community asks for a profile photo before you post.": "Deine Community bittet um ein Profilfoto, bevor du etwas veröffentlichst.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "Der Server deiner Community kann noch keine Kopie speichern, daher bleibt es vorerst nur auf diesem Telefon.",
   "for {n} day|for {n} days": {
@@ -5647,11 +5590,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "An der Zweckbeschreibung misst die Community das Projekt oder den Betrieb.",
   "Newest from elsewhere": "Neuestes von anderswo",
   "{amount} · held in trust": "{amount} · auf Treuhandkonto",
-  "Cancel Hold": "Treuhand stornieren",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Möchtest du diese Treuhand wirklich stornieren? Das Guthaben wird erstattet.",
-  "The hold has been cancelled and the Beans refunded.": "Treuhand wurde storniert und das Guthaben erstattet.",
-  "Could not cancel the hold.": "Treuhand konnte nicht storniert werden.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Diesen Deal abbrechen? Das Treuhandguthaben wird erstattet.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "Konto konnte nicht vom Server gelöscht werden. Aktive Treuhand-Tauschgeschäfte müssen möglicherweise zuerst abgeschlossen oder abgebrochen werden.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "Wenn keine Einigung erzielt wird, bieten Community-Administratoren eine transparente Streitschlichtung für Treuhandgeschäfte an, die länger als 7 Tage ruhen.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**Freigabe an Verkäufer:** Zahlt das Treuhandguthaben an den Verkäufer aus (abzüglich Standard-Community-Gebühr).",
@@ -5805,7 +5743,6 @@
   "Add {tool} to Your tools": "{tool} zu „Deine Werkzeuge“ hinzufügen",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Danach kann keine Kopie, die dieses Telefon kennt, dein Konto wiederherstellen. Nur deine 12 Wörter können das, also schreib sie dir zuerst auf.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Danach kann keine Kopie, die dieses Telefon kennt, dein Konto wiederherstellen. Wenn du deine 12 Wörter nicht aufgeschrieben hast, verlierst du mit diesem Telefon dein Konto: Ein Admin kann nur deine Bohnen und deinen Namen auf einen neuen Schlüssel übertragen.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Benachrichtigungen zu Treuhand-Ereignissen (Guthaben gesperrt, freigegeben, storniert)",
   "All crops": "Alle Pflanzen",
   "All deals": "Alle Vereinbarungen",
   "All deals, in the Market": "Alle Vereinbarungen, im Markt",
@@ -6487,6 +6424,7 @@
   "…more\u0004shows the rest of a long message": "…mehr",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Bei abgeschalteten Bohnen kannst du hier keinen Tausch abschließen, daher kannst du nichts vorschlagen. Server-Admins können es.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Du hast das am {date} übernommen · {n} Bohnen treuhänderisch verwahrt",
+  "✅ You took this up on {date}": "✅ Du hast das am {date} übernommen",
   "👥 Your community's admins": "👥 Die Admins deiner Community",
   "💻 Scan from a browser": "💻 Aus einem Browser scannen",
   "📋 Copy": "📋 Kopieren",
@@ -7089,10 +7027,6 @@
   "1. Open Contacts and tap **Lists**. 2. Press and hold **All Contacts**, then tap **Export**. 3. Save it to Files. It ends in .vcf.": "1. Öffne Kontakte und tippe auf **Listen**. 2. Drücke und halte **Alle Kontakte** und tippe dann auf **Exportieren**. 3. Speichere die Datei in „Dateien“. Sie endet auf .vcf.",
   "1. Open contacts.google.com. 2. Click **Export**. 3. Choose **vCard** and click Export.": "1. Öffne contacts.google.com. 2. Klicke auf **Exportieren**. 3. Wähle **vCard** und klicke auf Exportieren.",
   "1. Open the Contacts app. 2. Look for **Export**: it is often under Organise, under Manage contacts, or in the ⋮ menu. 3. Save the file. It ends in .vcf.": "1. Öffne die Kontakte-App. 2. Suche nach **Exportieren**: oft unter Organisieren, Kontakte verwalten oder im ⋮-Menü. 3. Speichere die Datei. Sie endet auf .vcf.",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1,5% Gebühr: Die helfende Person erhält {amount} Bohne.",
-    "other": "1,5% Gebühr: Die helfende Person erhält {amount} Bohnen."
-  },
   "@{name} can’t be given part of a credit line right now.": "@{name} kann derzeit kein Teil eines Kreditrahmens weitergegeben werden.",
   "A Need is already waiting": "Ein Gesuch wartet bereits",
   "A code to link a device": "Ein Code zum Verknüpfen eines Geräts",
@@ -7400,22 +7334,6 @@
     "one": "Du kannst bis zu {max} Kontakte speichern. Wähle {n} ab, um fortzufahren.",
     "other": "Du kannst bis zu {max} Kontakte speichern. Wähle {n} ab, um fortzufahren."
   },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "Du hast {credits} Guthaben ({n} Kilo) im Treuhandkonto für dieses Angebot hinterlegt.",
-    "other": "Du hast {credits} Guthaben ({n} Kilo) im Treuhandkonto für dieses Angebot hinterlegt."
-  },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "Du hast {credits} Guthaben ({n} Jahr) im Treuhandkonto für dieses Angebot hinterlegt.",
-    "other": "Du hast {credits} Guthaben ({n} Jahre) im Treuhandkonto für dieses Angebot hinterlegt."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Du hast angefragt, {credits} Guthaben ({n} Kilo) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten.",
-    "other": "Du hast angefragt, {credits} Guthaben ({n} Kilo) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Du hast angefragt, {credits} Guthaben ({n} Jahr) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten.",
-    "other": "Du hast angefragt, {credits} Guthaben ({n} Jahre) ({net} netto nach 1.5% Transaktionsgebühr) {owned} für die Erfüllung dieses Gesuchs zu erhalten."
-  },
   "You vouched {amount}": "Du hast {amount} verbürgt",
   "Your account is paused, so your budget can’t be raised while it lasts.": "Dein Konto ist pausiert, daher kann dein Budget nicht erhöht werden, solange das anhält.",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -7513,6 +7431,8 @@
   "Couldn't load more posts.": "Weitere Beiträge konnten nicht geladen werden.",
   "Phone or email": "Telefon oder E-Mail",
   "🔍 Search": "🔍 Suchen",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Passe die Zeit am Ende an, wenn sich der Umfang geändert hat. Daraus werden die freigegebenen Bohnen berechnet.",
+  "Update your name & photo": "Name und Foto ändern",
   "To take BeanPool off this phone altogether, use {signOut}.": "Um BeanPool vollständig von diesem Telefon zu entfernen, nutze „{signOut}“.",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Um BeanPool vollständig von diesem Telefon zu entfernen, wechsle und nutze dann Einstellungen → Kontolöschung & Abmelden → {signOut}.",
   "Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.": "Dein Konto bei {here} wurde gelöscht, aber dieses Telefon konnte nicht bereinigt werden ({reason}). Nutze „{signOut}“, um abzuschließen.",

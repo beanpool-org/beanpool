@@ -53,13 +53,6 @@
   "1 member. You're first. Invite someone.": "멤버는 1명이에요. 첫 번째 멤버예요. 누군가를 초대해 보세요.",
   "1 of {waiting}": "{waiting}개 중 1번째",
   "1 week before": "1주일 전",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "1.5% 수수료: 수행자가 {amount} 콩을 받게 돼요."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "1.5% 수수료: {amount} 콩을 받게 돼요."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% 거래 수수료는 커뮤니티 프로젝트와 재정 건전성을 위해 쓰여요.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% 커뮤니티 소유: 모금된 모든 수수료는 사적 이익으로 사용되지 않으며 지역 보조금과 재정 건전성을 위해 풀 안에 보관돼요.",
   "12 words checked {date}": "12개 단어 확인됨: {date}",
   "1y": "1년",
@@ -71,7 +64,6 @@
   "30 minutes before": "30분 전",
   "30d": "30일",
   "4. Votes on community money cost voice credits from your completed trades; other Decisions are one member, one vote": "4. 커뮤니티 자금에 대한 투표에는 완료한 거래에서 얻은 발언권 크레딧이 소모되며, 그 외의 의사결정은 1인 1표예요.",
-  "40 Beans represents roughly 1 hour of community service or time, helping you easily value what you offer or need.": "콩 40개는 커뮤니티 봉사나 시간 약 1시간에 해당해요. 내가 드리거나 필요한 것의 가치를 쉽게 가늠할 수 있어요.",
   "5. Voting closes → passed Decisions execute automatically": "5. 투표 마감 → 통과된 의사결정은 자동으로 실행돼요.",
   "9 Qs": "9문항",
   "9 Qs • ~1 min": "9문항 • 약 1분",
@@ -93,12 +85,10 @@
   "A leader, a goal, an end date": "리더, 목표, 마감일",
   "A look around the app": "앱 둘러보기",
   "A member": "멤버",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "이웃이 이 일을 하겠다고 제안했어요. 승인하여 콩을 안전하게 보관하세요.",
   "A new post": "새 글",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "0을 약정해도 유효해요. 신용을 약정하지 않고 운영을 돕는 사람도 협력자가 될 수 있어요.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "0을 약정해도 유효해요. 신용을 약정하지 않고 운영을 돕는 사람도 운영자가 될 수 있어요.",
   "A project needs a goal in Beans": "프로젝트에는 콩 모금 목표가 필요해요",
-  "A quick look at this community economy.": "이 커뮤니티 경제를 한눈에 둘러보세요.",
   "A short bio about yourself...": "자신에 대한 간단한 소개...",
   "A sign-in with Google, Apple or Facebook is a second way back if you lose this device. We keep only a scrambled reference to it, never your email or name from there. It also locks a copy of your account; the people who run this community's server can open that copy.": "Google, Apple 또는 Facebook 로그인은 기기를 분실했을 때 유용한 두 번째 복구 방법이에요. 이메일이나 이름은 저장하지 않고 암호화된 참조값만 보관해요. 또한 계정 사본을 안전하게 잠가 보관하며, 커뮤니티 서버 운영자가 그 사본을 열 수 있어요.",
   "A sign-in you had linked protected your old key, so it was removed. Link it again in Settings, so you can get back in if you lose this device.": "연결해 두었던 로그인은 이전 키를 보호하고 있었기 때문에 해제되었어요. 이 기기를 분실했을 때 다시 접속할 수 있도록 설정에서 다시 연결하세요.",
@@ -228,7 +218,6 @@
   "Appearance": "화면 테마",
   "Apply — {distance} radius": "적용 — {distance} 반경",
   "Approve": "승인",
-  "Approve & Hold in Trust": "승인 및 신뢰 보관",
   "Approve Bid ({amount} 🫘)": "입찰 승인 ({amount} 🫘)",
   "Approve and hold in trust": "승인하고 안전 보관하기",
   "Approve and release": "승인하고 지급하기",
@@ -295,7 +284,6 @@
   "BeanPool Logo": "BeanPool 로고",
   "BeanPool has been updated:": "BeanPool이 업데이트되었어요:",
   "BeanPool is a decentralized, peer-to-peer network. You are responsible for your own local tax compliance.": "BeanPool은 탈중앙화된 P2P 네트워크예요. 내가 사는 지역의 세금 문제는 스스로 책임져야 해요.",
-  "BeanPool runs on cooperation, not accumulation. The goal is to keep energy flowing.": "BeanPool은 쌓아 두는 것이 아니라 협력으로 움직여요. 목표는 에너지가 계속 흐르게 하는 거예요.",
   "BeanPool: help and how it works": "BeanPool: 도움말 및 이용 방법",
   "Beans": "콩",
   "Beans from a member you blocked": "차단한 회원이 보낸 콩",
@@ -356,8 +344,6 @@
   "Cancel this date": "이 일정 취소하기",
   "Cancel this date: {date}": "이 일정 취소: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "이 이벤트를 취소할까요? 모두에게 취소됨으로 표시돼요.",
-  "Cancel this hold and refund the credits?": "이 보관을 취소하고 크레딧을 환불할까요?",
-  "Cancel this transaction and return the post to the market?": "이 거래를 취소하고 게시물을 장터로 되돌릴까요?",
   "Cancel {date} and make a one-off on another date?": "{date} 일정을 취소하고 다른 날에 일회성 일정을 만들까요?",
   "Cancel {date}? Everyone going that day is told.": "{date} 일정을 취소할까요? 해당일 참석자 모두에게 알림이 가요.",
   "Cancel, and keep near {town}": "취소하고 {town} 근처로 유지",
@@ -426,7 +412,6 @@
   "Clear search": "검색어 지우기",
   "Clearing...": "지우는 중...",
   "Clearing…": "삭제 중…",
-  "Click **Post** to list what you need or what you can offer to the community.": "**올리기**를 눌러 필요한 것이나 드릴 수 있는 것을 커뮤니티에 올려 보세요.",
   "Close": "닫기",
   "Close Poll": "설문 종료",
   "Close Your deals": "내 거래 닫기",
@@ -471,7 +456,6 @@
   "Community": "커뮤니티",
   "Community Circulation": "커뮤니티 순환",
   "Community Commons": "커뮤니티 공유지",
-  "Community Commons Pool": "커뮤니티 커먼즈 풀",
   "Community Enterprise": "커뮤니티 기업",
   "Community Members": "커뮤니티 멤버",
   "Community Pricing Guide": "커뮤니티 가격 가이드",
@@ -582,7 +566,6 @@
   "Credit Line": "신용 한도",
   "Credits (🫘 Beans)": "크레딧 (🫘 콩)",
   "Credits transacted through community exchange": "커뮤니티 교환을 통해 거래된 크레딧",
-  "Credits will be reserved based on this estimate.": "이 예상치에 따라 크레딧이 예약돼요.",
   "Crystal": "수정",
   "Current Commons Balance": "현재 공유 공간 잔액",
   "Customer: {name}": "요청자: {name}",
@@ -669,7 +652,6 @@
   "Ending balance: {amount}": "최종 잔액: {amount}",
   "Ends (optional, 2 hours after start if blank)": "종료 (선택, 비우면 시작 2시간 후)",
   "Ends today": "오늘 마감",
-  "Energy Exchange Marketplace": "에너지 교환 장터",
   "Enter Invite Code (e.g. BP-7K3X-9M2W)": "초대 코드 입력 (예: BP-7K3X-9M2W)",
   "Enter hours worked for \"deal\":": "\"거래\"의 작업 시간을 입력하세요:",
   "Enter hours worked for \"{title}\":": "\"{title}\"의 작업 시간을 입력하세요:",
@@ -703,7 +685,6 @@
   "Everyone going will see the note and the chat so far.": "참석자 모두가 지금까지의 메모와 대화를 볼 수 있어요.",
   "Everyone joining from the same network counts together: at a campus, an office or a meetup it may be other people joining, not you.": "동일한 네트워크에서 가입하는 모든 사용자가 함께 집계돼요. 캠퍼스, 사무실, 모임 장소의 경우 본인이 아니라 다른 사람이 가입하는 중일 수 있어요.",
   "Everyone on the roll votes. It runs 7 days, or ends sooner once the answer can't change.": "명부에 있는 모든 사람이 투표합니다. 기한은 7일이며, 결과가 바뀔 수 없게 되면 조기 종료돼요.",
-  "Everyone starts with a 0 Bean limit. Complete your first real marketplace trade and your community credit line opens — then it deepens steadily with the value you trade and the people you trade with, up to -2000 Beans. No interest, no bank fees.": "모두 한도 콩 0개에서 시작해요. 마켓에서 첫 실제 거래를 마치면 커뮤니티 신용 한도가 열리고, 거래한 가치와 거래한 사람들에 따라 조금씩 깊어져 최대 마이너스 콩 2000개까지 늘어나요. 이자도, 은행 수수료도 없어요.",
   "Everyone who taps Going sees this.": "참석을 누른 모든 사람이 볼 수 있어요.",
   "Everyone who taps Going sees this. Anyone can join this community in a minute.": "참석을 누른 모든 사람이 볼 수 있어요. 누구나 1분이면 이 커뮤니티에 가입할 수 있어요.",
   "Example": "예시",
@@ -713,7 +694,6 @@
   "Expired unresolved: Quorum not reached": "미결 만료: 정족수 미달",
   "Expires in {n} seconds": "{n}초 후 만료",
   "Explain why this decision is needed, the plan, and who will oversee it.": "이 의사결정이 왜 필요한지, 향후 계획과 담당자를 설명해 주세요.",
-  "Explore the **Map** to find offers (green) and needs (orange) near you.": "**지도**에서 근처의 '드려요'(초록색)와 '구해요'(주황색)를 찾아보세요.",
   "Export failed": "내보내기 실패",
   "Export failed: {reason}": "내보내기 실패: {reason}",
   "Export mine": "내 내역 내보내기",
@@ -726,7 +706,6 @@
   "Failed to approve member": "멤버를 승인하지 못했어요",
   "Failed to approve offer. Check your balance.": "제안을 승인하지 못했어요. 잔액을 확인해 주세요.",
   "Failed to block user. Please try again.": "사용자를 차단하지 못했어요. 다시 시도해 주세요.",
-  "Failed to cancel hold.": "보관을 취소하지 못했어요.",
   "Failed to cancel request": "요청을 취소하지 못했어요",
   "Failed to cancel transaction": "거래를 취소하지 못했어요",
   "Failed to cancel wind-up": "정리 절차 취소 실패",
@@ -825,7 +804,6 @@
   "Formula": "공식",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "{platform} 채널 링크를 찾았어요. 동향 피드에 공유할까요?",
   "Founding": "창립 멤버",
-  "Free to borrow. Nothing is held: the lender says yes first.": "무료 대여예요. 아무것도 예치되지 않으며, 빌려주는 사람이 먼저 수락해야 해요.",
   "Free, a swap, or ask": "무료, 교환, 또는 문의",
   "Freeze Credit": "신용 한도 동결",
   "Friends": "친구",
@@ -893,7 +871,6 @@
   "Hide this post from feed?": "이 게시물을 피드에서 숨길까요?",
   "Hide {name}'s 12 words": "{name}의 12개 단어 숨기기",
   "History": "기록",
-  "Hold cancelled and credits refunded.": "보관이 취소되고 크레딧이 환불되었어요.",
   "Holiday Mode": "휴가 모드",
   "Home\u0004tab": "홈",
   "Home is full: remove a card to add one.": "홈이 가득 찼어요. 새 카드를 추가하려면 기존 카드를 제거하세요.",
@@ -1285,7 +1262,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "아직 휴대폰에서 아무것도 오지 않았어요. 이 코드는 {host}의 코드예요. 휴대폰에 사용하지 않는 서버의 코드라고 나오면, 내 커뮤니티 주소에서 BeanPool을 열거나 먼저 휴대폰에서 {host}에 가입한 뒤 다시 스캔하세요. 휴대폰에 숫자가 나오지 않으면 휴대폰의 BeanPool 앱을 업데이트한 뒤 다시 스캔하세요.",
   "Nothing here yet. Be the first:": "아직 아무것도 없어요. 첫 번째가 되어보세요:",
   "Nothing is held until the lender says yes.": "빌려주는 사람이 수락할 때까지는 아무것도 예치되지 않아요.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "빌려주는 사람이 수락할 때까지는 아무것도 예치되지 않아요. 수락하면 대여료가 임시 신뢰 지갑에 들어가며, 물건이 반납되면 빌려준 사람은 커먼즈 풀을 지원하기 위한 거래 수수료 1.5%{owned}를 제외한 금액을 받게 돼요.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "현재 양쪽 모두 빚진 것이 없으므로, 이 링크에 설정된 상한 내에서 콩의 새 신용 거래가 열리게 돼요.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "현재 양쪽 모두 빚진 것이 없으므로, 이 링크에 설정된 상한 내에서 최대 {n} 콩의 새 신용 거래가 열리게 돼요."
@@ -1483,7 +1459,6 @@
   "Pledge Beans 🌱": "콩 서약하기 🌱",
   "Pledging…": "서약 중…",
   "Point camera at this screen": "카메라를 이 화면에 향해 주세요",
-  "Positive balances above 200 Beans contribute 1.0% to 2.5% monthly across progressive brackets (the first 200 is fee-free). This prevents hoarding and circulates surplus to fund the Community Commons.": "콩 200개를 넘는 양의 잔액은 누진 구간에 따라 매월 1.0%에서 2.5%를 기여해요(처음 200개는 면제). 이렇게 하면 사재기를 막고 남는 몫이 돌아 커뮤니티 커먼즈의 자금이 돼요.",
   "Post\u0004button: publish": "등록",
   "Post Enterprise Need": "기업 '구해요' 등록",
   "Post Enterprise Offer": "기업 '드려요' 등록",
@@ -1615,7 +1590,6 @@
   "Redeem Code": "코드 등록",
   "Redeeming...": "등록 중...",
   "Redemption failed.": "초대 등록에 실패했어요.",
-  "Reference Rate": "기준 비율",
   "Refresh": "새로고침",
   "Refresh feed": "피드 새로고침",
   "Refresh the page to load the newest version your community has.": "페이지를 새로고침하여 커뮤니티의 최신 버전을 불러오세요.",
@@ -1939,7 +1913,6 @@
   "Takes this community's data for {tool} out of this browser, and its copy on your community's server. Another device signed in as you keeps what it has and stops sending it. The same tool in another community keeps its own. It can't be undone.": "이 브라우저에서 {tool}에 대한 이 커뮤니티의 데이터와 내 커뮤니티 서버에 있는 사본을 삭제해요. 회원님 계정으로 로그인된 다른 기기는 가지고 있는 내용을 유지하고 전송을 중단해요. 다른 커뮤니티의 동일한 도구 데이터는 그대로 유지돼요. 이는 되돌릴 수 없어요.",
   "Takes this community's data for {tool} out of this browser. The same tool in another community keeps its own. It can't be undone.": "이 브라우저에서 {tool}에 대한 이 커뮤니티의 데이터를 삭제해요. 다른 커뮤니티의 동일한 도구 데이터는 그대로 유지돼요. 이는 되돌릴 수 없어요.",
   "Tally: Yes {yes} ({pct}%) · No {no}": "집계: 찬성 {yes} ({pct}%) · 반대 {no}",
-  "Tap **Message** on any post to chat securely (E2E encrypted) with neighbors.": "게시물의 **메시지**를 눌러 이웃과 안전하게 채팅하세요(종단 간 암호화).",
   "Tap any item to auto-fill your offer listing with community price estimates.": "품목을 누르면 커뮤니티 예상 가격으로 나눔 등록 내용이 자동 입력돼요.",
   "Tap stars to rate": "별을 눌러 평가하세요",
   "Tap the map or drag the pin to move the center point": "지도를 탭하거나 핀을 끌어 중심점을 이동하세요",
@@ -2004,13 +1977,11 @@
   "The Commons pool takes on the debt of a project or enterprise that can't pay it": "상환 능력이 없는 프로젝트나 기업의 부채를 공유 풀에서 인수",
   "The Commons pot holds {pot} 🫘, less than the {needed} this needs. The pot fills from fees and demurrage.": "공유 공간에 보관된 콩은 {pot} 🫘으로, 필요한 {needed}보다 적어요. 공유 공간은 수수료와 감가 비용으로 채워집니다.",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "커뮤니티 공유지는 민주적 투표로 선정된 프로젝트를 통해 가치를 커뮤니티에 환원하는 자립형 기금이에요.",
-  "The Mutual Credit Ledger": "상호 신용 장부",
   "The Pulse": "펄스",
   "The account that came back isn't {name}, so nothing was saved in this browser. Try again, or use your 12 words.": "복구된 계정이 {name}이(가) 아니어서 이 브라우저에 저장되지 않았어요. 다시 시도하거나 12개 단어를 사용하세요.",
   "The amount is a number of Beans above 0, to the cent.": "금액은 0보다 큰 콩 수량이며 소수점 둘째 자리까지 입력할 수 있어요.",
   "The app failed to load. Error details:": "앱을 불러오지 못했어요. 오류 내용:",
   "The author is reviewing your offer to fulfill this need.": "작성자가 요청 해결을 위한 제안을 검토하고 있어요.",
-  "The best place to be is zero (0 Beans).": "가장 좋은 상태는 0(콩 0개)이에요.",
   "The candidate is no longer an active collaborator.": "후보자가 더 이상 활동 중인 협력자가 아닙니다.",
   "The candidate is no longer an active keeper.": "후보자가 더 이상 활동 중인 운영자가 아닙니다.",
   "The code": "코드",
@@ -2187,7 +2158,6 @@
   "This listing belongs to {name}, which is winding down. Listings cannot be bought.": "{name}의 항목이며 정리가 진행 중입니다. 구매할 수 없어요.",
   "This listing is {distance}km away, which is outside your community's {service}km service area. Are you sure you want to post it here?": "이 게시물은 {distance}km 떨어져 있어 내 커뮤니티의 {service}km 서비스 지역을 벗어나요. 그래도 여기에 올릴까요?",
   "This listing needs {needed} 🫘 with the fee, which is more than the {allowance} available. An operator can raise the ceiling in Settings.": "이 항목은 수수료를 포함해 {needed} 🫘이 필요하지만 이용 가능한 한도는 {allowance}입니다. 운영자가 설정에서 상한을 올릴 수 있어요.",
-  "This means you have given as much value to your community as you have received from it.": "커뮤니티에서 받은 만큼의 가치를 커뮤니티에 내어 주었다는 뜻이에요.",
   "This message was deleted": "삭제된 메시지예요",
   "This need has been met.": "이 '구해요'가 해결되었어요.",
   "This offer is finished.": "이 '드려요'가 마감되었어요.",
@@ -2226,7 +2196,6 @@
   "To Commons": "공유 공간으로",
   "To Commons 🌱": "공유 공간으로 🌱",
   "To do: {text}": "할 일: {text}",
-  "To ensure fairness, when you accept an offer or request a job, your credits are safely held in a temporary Trust Wallet. They are only released to the provider once you confirm delivery.": "공정함을 위해, '드려요'를 받아들이거나 일을 요청하면 크레딧이 임시 신뢰 지갑에 안전하게 보관돼요. 내가 받았다고 확인해야 비로소 제공한 사람에게 전달돼요.",
   "To join, ask a member for an invite. Anyone can look around the global community, and ask a community near them to let them in from there.": "참여하려면 멤버에게 초대를 요청하세요. 누구나 글로벌 커뮤니티를 둘러보고 가까운 커뮤니티에 가입을 요청할 수 있어요.",
   "To share a post, you need to add your Instagram, TikTok, YouTube, or Blog channel first.": "게시물을 공유하려면 먼저 Instagram, TikTok, YouTube 또는 블로그 채널을 추가해야 해요.",
   "To use BeanPool on your phone later: install the app, tap **I've used BeanPool before** and type these 12 words and this community's address, {address}.": "나중에 휴대전화에서 BeanPool을 쓰려면: 앱을 설치하고 **BeanPool을 써 본 적이 있어요**를 누른 뒤 이 12개 단어와 이 커뮤니티 주소({address})를 입력하세요.",
@@ -2267,7 +2236,6 @@
   "Transparent accounting · visible to every member": "투명한 회계 · 모든 멤버에게 공개",
   "Trust Profile": "신뢰 프로필",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "신뢰는 주고받은 실제 거래 가치와 함께 자랍니다. 새로운 이웃과의 거래가 가장 빠르게 반영되며, 한 사람과의 거래 가치에는 한도가 있어 한 사람과의 반복 거래보다 다양한 이웃과의 거래가 더 효과적입니다.",
-  "Trust-Backed Credit": "신뢰 기반 신용",
   "Trusted-trader recognition": "신뢰할 수 있는 거래자 인정",
   "Try adjusting your filters or expanding your search to see more results.": "더 많은 결과를 보려면 필터를 조정하거나 검색 범위를 넓혀 보세요.",
   "Try adjusting your filters.": "필터를 변경해 보세요.",
@@ -2319,7 +2287,6 @@
   "Up ahead": "도달 예정",
   "Update Rating": "별점 수정",
   "Update on Pulse": "동향에서 업데이트",
-  "Update your name & photo, and how BeanPool works": "이름과 사진, BeanPool 작동 방식 업데이트",
   "Update your rating for {name}": "{name}님에 대한 평가 수정",
   "Update {n}⭐ Rating": "{n}⭐ 평가 수정",
   "Updates itself": "자동 업데이트",
@@ -2330,7 +2297,6 @@
   "Use my default": "기본값 사용",
   "Use my location to centre the circle": "내 위치를 원의 중심으로 사용",
   "Use my sign-in": "내 로그인 사용",
-  "Use the **Ledger** tab to send credits to neighbors instantly.": "**장부** 탭에서 이웃에게 크레딧을 바로 보낼 수 있어요.",
   "Use the account I brought here": "가져온 계정 사용",
   "Use the exact spot": "정확한 위치 사용",
   "Use the name {name}": "이름 {name} 사용",
@@ -2439,7 +2405,6 @@
   "Where do you post?": "주로 어디에 글을 올리시나요?",
   "Where does this travel?": "어디까지 공유할까요?",
   "Where it is kept": "보관 위치",
-  "Where to Start?": "어디서부터 시작할까요?",
   "Where you live, what you'd like to share or learn": "사는 곳, 나누고 싶거나 배우고 싶은 것",
   "Who can see this?": "누가 볼 수 있나요?",
   "Who hosts it": "호스팅 주체",
@@ -2499,7 +2464,6 @@
   "You already have an open decision (limit 1 open decision per author).": "이미 진행 중인 결정이 있어요(작성자당 진행 중인 결정 1개 제한).",
   "You already have an open decision (limit 1 open per author).": "이미 진행 중인 의사결정이 있어요 (작성자당 1건 제한).",
   "You are already a member of this community.": "이미 이 커뮤니티의 멤버예요.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "회원님은 수취인입니다. 합의된 조건을 정확히 이행하면 지불자가 크레딧을 지급 승인해요(거래 수수료 1.5%{owned}를 제외한 순 금액을 받게 됩니다).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "{group}의 대표 리더입니다. 다른 사람에게 대표 권한을 먼저 넘긴 후에 나갈 수 있어요.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "회원님은 {group}의 대표 주최자입니다. 먼저 참관자 중 한 명을 멤버로 지정한 다음 대표 역할을 넘겨주세요.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2894,7 +2858,6 @@
   "{n} credit|{n} credits": {
     "other": "{n} 크레딧"
   },
-  "{n} d\u0004a number of days": "{n}일",
   "{n} day ago|{n} days ago": {
     "other": "{n}일 전"
   },
@@ -2916,7 +2879,6 @@
   "{n} hour|{n} hours": {
     "other": "{n}시간"
   },
-  "{n} hr\u0004a number of hours": "{n}시간",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "{n}개 품목 및 서비스 기준가 책정됨"
   },
@@ -2926,7 +2888,6 @@
   "{n} live offer|{n} live offers": {
     "other": "등록된 제안 {n}개"
   },
-  "{n} m\u0004a number of months": "{n}개월",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "멤버 {n}명을 찾았어요 (처음 {limit}명: 이름을 더 입력하여 좁혀보세요)"
   },
@@ -2977,7 +2938,6 @@
   "{n} vote|{n} votes": {
     "other": "{n}표"
   },
-  "{n} w\u0004a number of weeks": "{n}주",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "other": "{n}명이 승인 대기 중이에요"
   },
@@ -3114,7 +3074,6 @@
   "✨ Generate New Invite": "✨ 새 초대장 만들기",
   "✨ Highest level reached": "✨ 최고 등급 달성",
   "✨ Your Working Style": "✨ 나의 협업 스타일",
-  "❌ Cancel Hold": "❌ 신뢰 보관 취소",
   "⬇️ Export mine": "⬇️ 내 내역 내보내기",
   "⭐ Edit rating for {name} (as {role})": "⭐ {name}님 평가 수정 ({role})",
   "⭐ Rate {name} as {role}": "⭐ {name}님 평가하기 ({role})",
@@ -3201,9 +3160,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 콩 보내기 (완료된 거래 1건 필요)",
   "🔒 Send Beans (needs positive balance)": "🔒 콩 보내기 (양수 잔액 필요)",
   "🔒 This community's listings are for its members": "🔒 이 커뮤니티의 게시물은 멤버 전용이에요",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "other": "🔒 신뢰 보관: 콩 {n}개"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 현재 보유하고 있는 콩만 보낼 수 있어요 — 직접 이체는 양수(+) 잔액이 필요해요.",
   "🔔 Notification Preferences": "🔔 알림 설정",
   "🔥 Purge Account": "🔥 계정 영구 삭제",
@@ -3231,7 +3187,6 @@
   "🎯 Deepen with 27 Questions (~3 min)": "🎯 27개 문항으로 깊이 알아보기 (~3분)",
   "🎯 More accurate": "🎯 더 정확한 검사",
   "🎫 An admin gave me a re-key code": "🎫 관리자에게 키 갱신 코드를 받았습니다",
-  "🫘 How BeanPool works": "🫘 BeanPool 이용 방법",
   "Offer": "제공",
   "Need": "요청",
   "Enterprise": "기업",
@@ -4132,6 +4087,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ 이 메시지는 암호화되지 않아 BeanPool에서 작성자를 확인할 수 없어요. 표시되지 않아요.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ 커뮤니티를 하나 이상 체크하세요. 그러지 않으면 여기에만 남아요.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ {date}에 맡았어요 · {n} 콩 신뢰 보관 중",
+  "✅ You took this up on {date}": "✅ {date}에 맡았어요",
   "✏️ Add a title and start time": "✏️ 제목과 시작 시간을 추가하세요",
   "✏️ Fill required fields": "✏️ 필수 항목 입력",
   "⭐ Review": "⭐ 후기 남기기",
@@ -4200,7 +4156,6 @@
   "Find a chat": "채팅 찾기",
   "No chats yet.": "아직 채팅이 없어요.",
   "Couldn't load your chats. Try again.": "채팅을 불러오지 못했어요. 다시 시도해 주세요.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "이 요청을 이행하고 {credits} 크레딧을 받기로 요청했어요(거래 수수료 1.5% 차감 후 실지급 {net}){owned}.",
   "Copied": "복사됨",
   "Copy\u0004button: copy a message": "복사",
   "Copy message": "메시지 복사",
@@ -4309,7 +4264,6 @@
   "Requests, approvals & rejections": "요청, 승인 및 거절",
   "Marketplace activity notifications": "장터 활동 알림",
   "Held in Trust & System": "신탁 보관 및 시스템",
-  "Credits held in trust, released, or disputed": "신탁 보관된 크레딧, 지급 또는 분쟁",
   "Held in trust and system notifications": "신탁 보관 및 시스템 알림",
   "When someone asks to join your community": "누군가 내 커뮤니티에 가입을 신청할 때",
   "Control which push notifications wake up your device. Changes are saved automatically.": "어떤 푸시 알림을 받을지 설정하세요. 변경 사항은 자동으로 저장됩니다.",
@@ -4801,9 +4755,6 @@
   "Tap a photo to choose what its card shows.": "사진을 눌러 카드에 보일 영역을 선택하세요.",
   "/ Yr\u0004price per year": "/년",
   "/ kg\u0004price per kilo": "/kg",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "1.5% 수수료: 도움 준 분이 {amount} 콩을 받아요."
-  },
   "👥 Your contacts": "👥 내 연락처",
   "👥 Import contacts": "👥 연락처 가져오기",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -4843,8 +4794,6 @@
   "Take this back? The admins won't see it.": "제안을 거둘까요? 관리자에게 보이지 않게 돼요.",
   "{kind}: {title}, checked {date}": "{kind}: {title}, {date} 확인됨",
   "For this community. Who can see it stays as it is.": "이 커뮤니티용이에요. 공개 대상은 그대로 유지돼요.",
-  "Share one thing you could offer.": "나눌 수 있는 것을 하나 올려 보세요.",
-  "When someone gives you credit, your first Offer opens it. Beans you hold are always yours to spend.": "누군가 신용을 주면 첫 제공을 올렸을 때 열려요. 이미 보유한 콩은 언제든 바로 쓸 수 있어요.",
   "Couldn't load your profile. Check your connection and try again.": "프로필을 불러오지 못했어요. 연결을 확인하고 다시 시도하세요.",
   "by invite": "초대로",
   "from profile": "프로필에서",
@@ -4886,8 +4835,6 @@
   "ACTUAL YEARS WORKED": "실제 근무 연수",
   "ACTUAL WEIGHT (KILOS)": "실제 무게 (kg)",
   "ESTIMATED YEARS": "예상 연수",
-  "{n} yr\u0004a number of years": "{n}년",
-  "{n} kg\u0004a weight in kilos": "{n}kg",
   "Enter units worked for \"{title}\":": "\"{title}\"의 작업 단위를 입력하세요:",
   "Enter units worked for \"deal\":": "\"거래\"의 작업 단위를 입력하세요:",
   "Enter days worked for \"{title}\":": "\"{title}\"의 작업 일수를 입력하세요:",
@@ -4969,14 +4916,14 @@
   "Yearly (/yr)": "매년 (/년)",
   "Per kilo (/kg)": "kg당 (/kg)",
   "Couldn't load more posts.": "게시물을 더 불러오지 못했어요.",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "이웃이 이 일을 하겠다고 했어요. 승인하면 콩이 신뢰 보관돼요.",
+  "Could not cancel.": "취소하지 못했어요.",
+  "Update your name & photo": "이름과 사진 바꾸기",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "계정이 삭제되었지만 이 브라우저에서 정리하지 못했어요 ({reason}). '{signOut}'을 사용하여 완료하세요.",
   "Beans only": "콩 전용",
   "New members": "신규 멤버",
   "Pricing Guide": "가격 가이드",
   "Polls": "투표",
   "Add a post": "게시물 추가",
-  "Filters": "필터",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "other": "빌려주는 사람이 수락할 때까지는 아무것도 보관되지 않아요. 수락하면 콩 {n}개가 안전 보관되고, 물건이 반납되면 빌려준 사람이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
-  }
+  "Filters": "필터"
 }

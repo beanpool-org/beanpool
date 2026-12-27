@@ -37,15 +37,10 @@ const MOVED = [
     // drafted in all 24 phone catalogs (components/repayment-lines.ts writes it).
     ['apps/native/app/names-list.tsx', '{amount} Bean', '{amount} Beans'],
     ['apps/native/components/InviteNamesBoxes.tsx', '{amount} Bean', '{amount} Beans'],
-    // The 1.5% fee line: a price of 1.01 leaves exactly one Bean (New Post and Edit Post, both apps).
-    ['apps/native/app/new-listing.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
-    ['apps/native/app/new-listing.tsx', '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.'],
-    ['apps/native/app/post/[id].tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
-    ['apps/native/app/post/[id].tsx', '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.'],
-    ['apps/pwa/src/pages/MapPage.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
-    ['apps/pwa/src/pages/MapPage.tsx', '1.5% fee: Fulfiller receives {amount} Bean.', '1.5% fee: Fulfiller receives {amount} Beans.'],
-    ['apps/pwa/src/pages/MarketplacePage.tsx', '1.5% fee: You will receive {amount} Bean.', '1.5% fee: You will receive {amount} Beans.'],
-    ['apps/pwa/src/pages/MarketplacePage.tsx', '1.5% fee: Helper receives {amount} Bean.', '1.5% fee: Helper receives {amount} Beans.'],
+    // The market fee line under a price: a price of 1.01 leaves exactly one Bean (New Post and Edit Post, both apps), written
+    // once in core since the deal words (slice MW2).
+    ['packages/beanpool-core/src/money-words.ts', 'After the {rate} market fee you get {n} Bean.', 'After the {rate} market fee you get {n} Beans.'],
+    ['packages/beanpool-core/src/money-words.ts', 'After the {rate} market fee, the person who helps you gets {n} Bean.', 'After the {rate} market fee, the person who helps you gets {n} Beans.'],
 ];
 
 /** [file, key]: one-form counted Beans on main before this slice, for the next words slice. Only shrinks. */
@@ -81,8 +76,6 @@ const NEXT = [
     ["apps/pwa/src/tools/things/thing.tsx", "Your community's price guide says about {beans} Beans a day for something like this. Free is fine too."],
     ["apps/pwa/src/tools/things/thing.tsx", "Your community's price guide says about {beans} Beans a week for something like this. Free is fine too."],
     ["apps/server/src/config/community-shape-write.ts", "Your community's owners changed how it works: a member can give another up to {max} Beans of the credit line someone gave them, at once."],
-    ["apps/server/src/config/community-shape-write.ts", "Your community's owners changed how it works: confirmed members can owe up to {floor} Beans now (the known floor)."],
-    ["apps/server/src/config/community-shape-write.ts", "Your community's owners changed how it works: confirmed members' known floor is now {floor} Beans."],
     ["apps/server/src/config/community-shape-write.ts", "Your community's owners changed how it works: the budget for each voucher is now {budget} Beans."],
     ["apps/server/src/decisions-engine.ts", "Paying a keeper is a wage, and a wage comes only out of what the enterprise has earned above its costs (its earned surplus): {surplus} Beans now."],
     ["apps/server/src/decisions-engine.ts", "This grant is bigger than the Commons could pay: it holds {held} Beans and took in {inflow} Beans over the last {days} days, so the most you can ask for now is {most} Beans."],
@@ -133,7 +126,6 @@ const NEXT = [
     ["packages/beanpool-core/src/bills.ts", "You have {held} Beans. After this: {after}."],
     ["packages/beanpool-core/src/bills.ts", "You need {n} Beans to pay this. Earn Beans by selling or helping: post an Offer. The bill waits until {date}."],
     ["packages/beanpool-core/src/bills.ts", "You receive {net} of {n} Beans: 1.5% goes to the community."],
-    ["packages/beanpool-core/src/community-shape-card.ts", "**Confirmed members** can owe up to {amount} Beans (the known floor)"],
     ["packages/beanpool-core/src/credit-sheet.ts", "More people can vouch for you: up to {count}, {all} Beans in all ({owner} when an owner is one of them). They can only vouch while you are at zero or above."],
     ["packages/beanpool-core/src/credit-sheet.ts", "Nothing traded in the market yet. Your first {hundred} Beans traded add about {next}."],
     ["packages/beanpool-core/src/credit-sheet.ts", "So far: {traded} Beans traded in the market, {earned} earned. Your next {hundred} Beans traded add about {next}."],

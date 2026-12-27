@@ -13,8 +13,10 @@
  * reads (protocol, circulation, hundredths): none is typed into a sentence. A screen takes its sentence from here and
  * composes none. Pure: no I/O, no Node built-ins (the barrel is bundled for the phone).
  */
-import { formatCount, formatNumber, t, tn, word, type WordKey } from './words.js';
-import { FEE_DEN, FEE_NUM, feeOf, formatHundredths, isHundredths, isMoveAmount, type Hundredths } from './hundredths.js';
+import { formatCount, formatNumber, t, tn, word, wordn, type WordKey } from './words.js';
+import { FEE_DEN, FEE_NUM, dealAmountFor, feeOf, formatHundredths, isHundredths, isMoveAmount, type Hundredths } from './hundredths.js';
+import type { ParsedAmount } from './amount-input.js';
+import { priceUnitTakesQuantity } from './price-units.js';
 import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, type TierName } from './protocol.js';
 import { CIRCULATION_FREE_BEANS } from './circulation.js';
 import type { DealQuantityUnit } from './lending.js';
@@ -35,10 +37,13 @@ export function signedBeans(c: Hundredths): string {
     return tn(counted(c), '{n} Bean', '{n} Beans', { n: `+${formatHundredths(c)}` });
 }
 
-/** The market fee as it is written, "1.5%", from the rate the node charges (hundredths.ts FEE_NUM / FEE_DEN). */
+/**
+ * The market fee as it is written, "1.5%", from the rate the node charges (hundredths.ts FEE_NUM / FEE_DEN). The percent
+ * sign sits where the language puts it (Turkish "%1,5", French "1,5 %").
+ */
 export function marketFeeRate(): string {
     const percent = (FEE_NUM * 100) / FEE_DEN;
-    return `${formatNumber(percent, percent % 1 === 0 ? 0 : 1)}%`;
+    return t('{rate}%', { rate: formatNumber(percent, percent % 1 === 0 ? 0 : 1) });
 }
 
 /** The hour's rough rate in whole Beans (protocol REFERENCE_RATE): 40. */
@@ -127,10 +132,7 @@ export function howBeansCard(node: { beans: boolean; deals: boolean }): HowBeans
 
 // ── The tips (§2.6) ──────────────────────────────────────────────────────────────────────────────────────────────
 
-/**
- * The new words of three of Home's tips, by the tip's id (home-tips.ts). Slice MW4 puts them on the card; until then the
- * card keeps the words approved on 8 Oct.
- */
+/** The words of three of Home's tips, by the tip's id (home-tips.ts draws them). */
 export const MONEY_TIP_WORDS: Readonly<Record<'credit' | 'private' | 'deal', WordKey>> = {
     credit: word('You can go below zero: that is your credit line. Credit someone gave you is yours to use once you have shared one Offer, and you earn more by trading. Being below zero costs nothing.'),
     // The second sentence is the one the join screen shows (credit-sight CREDIT_SIGHT_WORDS.told).
@@ -138,13 +140,16 @@ export const MONEY_TIP_WORDS: Readonly<Record<'credit' | 'private' | 'deal', Wor
     deal: word("When a deal is agreed, the buyer's Beans are held in trust until the job is done and confirmed. If a deal gets stuck, an admin can step in."),
 };
 
+/** The "price" tip's two forms; {@link priceTip} fills the figure in. */
+export const PRICE_TIP_WORDS = wordn(
+    "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.",
+    "A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.",
+);
+
 /** The "price" tip with the hour's rate read from the protocol, never typed. */
 export function priceTip(): string {
     const hour = hourBeans();
-    return tn(hour,
-        "A rough guide: {n} Bean is about an hour of someone's time. You and the other person agree the real price.",
-        "A rough guide: {n} Beans is about an hour of someone's time. You and the other person agree the real price.",
-        { n: formatCount(hour) });
+    return tn(hour, PRICE_TIP_WORDS.one, PRICE_TIP_WORDS.other, { n: formatCount(hour) });
 }
 
 // ── Levels (§2.7) ────────────────────────────────────────────────────────────────────────────────────────────────
@@ -247,11 +252,87 @@ export const DEAL_WORDS = {
     heldMeans: word('Held in trust: nobody can spend these Beans until the deal ends.'),
     free: word('This one is free. No Beans move.'),
     approve: word('Approve and hold in trust'),
+    /** The same button on a free request, where nothing is held. */
+    approveFree: word('Approve'),
     cancel: word('Cancel deal'),
+    /** The helper's warning: a listing still shown has paid nothing yet. */
+    notPaidYet: word('If this post still shows here, you have not had your Beans yet.'),
     /** The phone's notification channel, and the Settings row. */
     channelAlerts: word('When Beans are held in trust, released or sent back'),
     settingsAlerts: word('Beans held in trust, released or in dispute'),
 } as const;
+
+// What is known of a deal's Beans. A sentence says Beans are held, or names a figure, only from these two: 0 is a free deal
+// (nothing is held), null is a figure the app doesn't know, whose sentence has none. Never the price of one unit in its place.
+
+/** A listing as these words read it: its price as the app holds it, what the price is for, and whether the thing is lent. */
+export interface PricedListing {
+    price_c?: unknown;
+    priceType?: string | null;
+    lendable?: unknown;
+}
+
+/**
+ * What the reader's own deal holds: the deal's amount where the app has read the deal. While it is loading, or the read
+ * failed: 0 on a free listing, the price where the price is the whole deal (`fixed`; the node keeps it unchanged while the deal
+ * is open), and null for a price per hour, day, week, month, year, kilo or item, which is the price of one.
+ */
+export function heldFigure(deal_c: unknown, listing: PricedListing): Hundredths | null {
+    if (isMoveAmount(deal_c)) return deal_c;
+    const { price_c } = listing;
+    if (!isMoveAmount(price_c)) return null;
+    return price_c === 0 || (listing.priceType ?? 'fixed') === 'fixed' ? price_c : null;
+}
+
+/**
+ * What taking a listing up would hold: free by its price, whatever the quantity box says; the price times the quantity as the
+ * node counts it (dealAmountFor); the price itself where it takes no quantity. Null: the price or the quantity isn't known yet
+ * (`quantity` as parsed, null where none was read), or they come to more than a deal can hold.
+ */
+export function takeUpFigure(listing: PricedListing, quantity: ParsedAmount | null): Hundredths | null {
+    const { price_c } = listing;
+    if (!isMoveAmount(price_c)) return null;
+    if (price_c === 0 || !priceUnitTakesQuantity(listing.priceType)) return price_c;
+    if (!usable(quantity)) return null;
+    try {
+        return dealAmountFor(price_c, quantity.value);
+    } catch {
+        return null;
+    }
+}
+
+/** A quantity a deal can be made for: read, and above 0. */
+const usable = (quantity: ParsedAmount | null): quantity is { ok: true; value: number } => !!quantity?.ok && quantity.value > 0;
+
+/**
+ * The box of an Offer's Accept step (a thing lent included), both apps: its line, and its heading ("Held in trust", the phone's)
+ * only where Beans will be held. A quantity still to be typed: the line without a figure. No line (null) for a price the app
+ * doesn't hold, or a quantity past what a deal can be: the Accept press says why.
+ */
+export function offerStepWords(listing: PricedListing, quantity: ParsedAmount | null, ownerName?: string | null): { heading: string | null; line: string | null } {
+    const figure = takeUpFigure(listing, quantity);
+    if (figure === null && (!isMoveAmount(listing.price_c) || usable(quantity))) return { heading: null, line: null };
+    const loan = Boolean(listing.lendable);
+    if (figure === 0) return { heading: null, line: loan ? t('Free to borrow. Nothing is held: the lender says yes first.') : t(DEAL_WORDS.free) };
+    const line = loan ? loanAskLine(figure, ownerName) : figure === null ? heldWhenConfirmLine() : payNowLine(figure, ownerName);
+    return { heading: t(DEAL_WORDS.heldTitle), line };
+}
+
+/** Under a Need's quantity box: when its author's Beans are held. Null where none will be (a free Need), or its price isn't known. */
+export function needStepNote(listing: PricedListing, authorName?: string | null): string | null {
+    return isMoveAmount(listing.price_c) && listing.price_c > 0 ? heldWhenYesLine(authorName) : null;
+}
+
+/** The yes to a request: "Approve and hold in trust", and only "Approve" where the request is for nothing. */
+export function approveWords(amount_c: unknown): string {
+    return amount_c === 0 ? t(DEAL_WORDS.approveFree) : t(DEAL_WORDS.approve);
+}
+
+/** A deal's line in its chat, with the listing it is on where the chat holds its title: one chat carries every deal two people have. */
+export function titledDealLine(line: string, title: string | null | undefined): string {
+    const listing = title?.trim();
+    return listing ? t('{title}: {text}', { title: listing, text: line }) : line;
+}
 
 /**
  * The Accept step where the deal is made at once and the reader pays: the node takes the price into the deal's hold now
@@ -279,15 +360,53 @@ export function heldWhenYesLine(name?: string | null): string {
     return t('The Beans are held in trust when {name} says yes.', { name: nameOr(name, 'seller') });
 }
 
-/** Asked before a cancel. `buyerName` null or left out as `you`: the Beans go back to whoever paid (cancelPostTransaction). */
-export function cancelDealQuestion(buyer: { you: true } | { you?: false; name?: string | null }): string {
+/** The same, where the reader's own Confirm takes the hold (an Offer is accepted at once: engine/escrow.ts acceptPost). */
+export function heldWhenConfirmLine(): string {
+    return t('The Beans are held in trust when you confirm.');
+}
+
+/**
+ * Asking to borrow: nothing is held until the lender says yes (approvePostRequest), and only the borrower releases
+ * (completePostTransaction). `amount_c` null: the days are not typed yet. A free loan has its own words (offerStepWords).
+ */
+export function loanAskLine(amount_c: Hundredths | null, lenderName?: string | null): string {
+    const name = nameOr(lenderName, 'seller');
+    if (amount_c === null) {
+        return t('Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.',
+            { name, rate: marketFeeRate() });
+    }
+    if (amount_c === 0) return t(DEAL_WORDS.free);
+    return tn(counted(amount_c),
+        'Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.',
+        'Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.',
+        { n: formatHundredths(amount_c), name, net: beansAmount(netOf(amount_c)), rate: marketFeeRate() });
+}
+
+/**
+ * The one who does the job, while the Beans are held: what to do, and what reaches them when the payer releases. `held_c` is
+ * heldFigure's: null, a figure not known (yet), leaves it out.
+ */
+export function helperWaitingLine(held_c: Hundredths | null, buyerName?: string | null): string {
+    if (held_c === 0) return t(DEAL_WORDS.free);
+    if (!isMoveAmount(held_c)) return t('Do what you agreed, then ask {name} to release the Beans.', { name: nameOr(buyerName, 'buyer') });
+    return t('Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.',
+        { name: nameOr(buyerName, 'buyer'), rate: marketFeeRate(), net: beansAmount(netOf(held_c)) });
+}
+
+/**
+ * Asked before a cancel. `held_c`: what the deal holds (0 on a free one, where nothing goes back; not read: not free).
+ * `buyer`: whoever paid, the one the Beans go back to (cancelPostTransaction).
+ */
+export function cancelDealQuestion(held_c: Hundredths | null | undefined, buyer: { you: true } | { you?: false; name?: string | null }): string {
+    if (held_c === 0) return t('Cancel this deal? It is free, so no Beans move.');
     return buyer.you
         ? t('Cancel this deal? The Beans held in trust go back to you.')
         : t('Cancel this deal? The Beans held in trust go back to {name}.', { name: nameOr(buyer.name, 'buyer') });
 }
 
-/** The line after a cancel. */
-export function dealCancelledLine(buyer: { you: true } | { you?: false; name?: string | null }): string {
+/** The line after a cancel; `held_c` as cancelDealQuestion reads it. */
+export function dealCancelledLine(held_c: Hundredths | null | undefined, buyer: { you: true } | { you?: false; name?: string | null }): string {
+    if (held_c === 0) return t('Deal cancelled. It was free, so no Beans moved.');
     return buyer.you
         ? t('Deal cancelled. The Beans went back to you.')
         : t('Deal cancelled. The Beans went back to {name}.', { name: nameOr(buyer.name, 'buyer') });
@@ -313,9 +432,10 @@ function dealUnits(unit: DealQuantityUnit | null, count: number): string {
     }
 }
 
-/** What a deal holds, once it holds it: "30 Beans are held in trust for 2 days." */
-export function heldForLine(amount_c: Hundredths, unit: DealQuantityUnit | null = null, count = 0): string {
+/** What a deal holds, once it holds it: "30 Beans are held in trust for 2 days."; a figure not known: "Beans held in trust." */
+export function heldForLine(amount_c: Hundredths | null | undefined, unit: DealQuantityUnit | null = null, count = 0): string {
     if (amount_c === 0) return t(DEAL_WORDS.free);
+    if (!isMoveAmount(amount_c)) return t('Beans held in trust.');
     const n = formatHundredths(amount_c);
     const units = dealUnits(unit, count);
     return units
@@ -332,8 +452,12 @@ export function askedToEarnLine(amount_c: Hundredths): string {
         { n: formatHundredths(amount_c), net: beansAmount(netOf(amount_c)), rate: marketFeeRate() });
 }
 
-/** The payer's Release confirm: what moves, and to whom (the figure from deal-step's releaseAmount). */
-export function releasingLine(amount_c: Hundredths, name?: string | null): string {
+/**
+ * The payer's Release confirm: what moves, and to whom (the figure from deal-step's releaseAmount). `held_c`: what the deal
+ * holds, which alone says a deal is free: the figure released is also 0 for a paid deal whose time box is empty.
+ */
+export function releasingLine(amount_c: Hundredths, held_c: Hundredths | null | undefined, name?: string | null): string {
+    if (held_c === 0) return t(DEAL_WORDS.free);
     return tn(counted(amount_c), 'Releasing {n} Bean to {name}', 'Releasing {n} Beans to {name}',
         { n: formatHundredths(amount_c), name: nameOr(name, 'seller') });
 }

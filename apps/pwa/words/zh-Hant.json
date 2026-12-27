@@ -53,13 +53,6 @@
   "1 member. You're first. Invite someone.": "1 位成員。你是第一位。邀請一個人吧。",
   "1 of {waiting}": "第 1 則,共 {waiting} 則",
   "1 week before": "1 週前",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "1.5% 手續費:履行者收到 {amount} 豆子。"
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "1.5% 手續費:你將收到 {amount} 豆子。"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% 的交易手續費用於支持社群專案與維持償付能力。",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% 社群共有：收取的全部手續費均保留在資金池中，用於在地資助與償付準備 — 絕不用於私人營利。",
   "12 words checked {date}": "12 個助記詞已於 {date} 驗證",
   "1y": "1 年",
@@ -71,7 +64,6 @@
   "30 minutes before": "30 分鐘前",
   "30d": "30 天",
   "4. Votes on community money cost voice credits from your completed trades; other Decisions are one member, one vote": "4. 涉及社群資金的投票需消耗由完成交易賺取的表決點數；其他決策則採一人一票制",
-  "40 Beans represents roughly 1 hour of community service or time, helping you easily value what you offer or need.": "40 個豆子大約相當於 1 小時的社區服務或時間，幫助你輕鬆衡量自己提供或需要的東西的價值。",
   "5. Voting closes → passed Decisions execute automatically": "5. 投票結束 → 通過的決策將自動執行",
   "9 Qs": "9 題",
   "9 Qs • ~1 min": "9 題 • ~1 分鐘",
@@ -93,12 +85,10 @@
   "A leader, a goal, an end date": "負責人、募資目標、結束日期",
   "A look around the app": "瀏覽應用程式",
   "A member": "一位成員",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "一位鄰居提出願意協助。請核准以安全託管豆子。",
   "A new post": "一則新貼文",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "認捐 0 亦屬有效：未認捐信譽但協助運作的人仍可成為協作者。",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "認捐 0 亦屬有效：未認捐信譽但協助運作的人仍可成為管理人。",
   "A project needs a goal in Beans": "專案需要設定豆子目標金額",
-  "A quick look at this community economy.": "快速了解本社群經濟。",
   "A short bio about yourself...": "簡短介紹一下你自己...",
   "A sign-in with Google, Apple or Facebook is a second way back if you lose this device. We keep only a scrambled reference to it, never your email or name from there. It also locks a copy of your account; the people who run this community's server can open that copy.": "若遺失此裝置，使用 Google、Apple 或 Facebook 登入可作為第二條找回途徑。我們僅保留雜湊後的代碼，絕不記錄你的電子郵件或姓名。這也會鎖定一份你的帳號副本；營運此社群伺服器的人可以協助開啟該副本。",
   "A sign-in you had linked protected your old key, so it was removed. Link it again in Settings, so you can get back in if you lose this device.": "你先前關聯的登入方式保護的是你的舊金鑰，因此已被移除。請在「設定」中重新關聯，以便在遺失此裝置時能夠找回。",
@@ -228,7 +218,6 @@
   "Appearance": "外觀",
   "Apply — {distance} radius": "套用 — {distance} 半徑",
   "Approve": "核准",
-  "Approve & Hold in Trust": "核准並存入託管",
   "Approve Bid ({amount} 🫘)": "核准投標（{amount} 🫘）",
   "Approve and hold in trust": "核准並託管",
   "Approve and release": "確認並撥款",
@@ -295,7 +284,6 @@
   "BeanPool Logo": "BeanPool 標誌",
   "BeanPool has been updated:": "BeanPool 已更新：",
   "BeanPool is a decentralized, peer-to-peer network. You are responsible for your own local tax compliance.": "BeanPool 是一個去中心化的點對點網路。你需要自行負責遵守所在地的稅務規定。",
-  "BeanPool runs on cooperation, not accumulation. The goal is to keep energy flowing.": "BeanPool 靠合作運作，而不是靠累積。目標是讓能量不斷流動。",
   "BeanPool: help and how it works": "BeanPool：說明與運作方式",
   "Beans": "豆子",
   "Beans from a member you blocked": "來自被你封鎖成員的豆子",
@@ -356,8 +344,6 @@
   "Cancel this date": "取消此日期",
   "Cancel this date: {date}": "取消此日期：{date}",
   "Cancel this event? Everyone will see it as cancelled.": "要取消此活動嗎？所有人都會看到活動已取消。",
-  "Cancel this hold and refund the credits?": "要取消此託管並退還額度嗎？",
-  "Cancel this transaction and return the post to the market?": "要取消此交易並將貼文放回市集嗎？",
   "Cancel {date} and make a one-off on another date?": "取消 {date} 並在另一日期舉辦單次活動？",
   "Cancel {date}? Everyone going that day is told.": "取消 {date}？當天參加的每個人都會收到通知。",
   "Cancel, and keep near {town}": "取消，並維持在 {town} 附近",
@@ -426,7 +412,6 @@
   "Clear search": "清除搜尋",
   "Clearing...": "正在清除…",
   "Clearing…": "正在清除…",
-  "Click **Post** to list what you need or what you can offer to the community.": "按一下**發布**，把你的需求或你能提供的東西列給社區。",
   "Close": "關閉",
   "Close Poll": "結束投票",
   "Close Your deals": "關閉你的交易",
@@ -471,7 +456,6 @@
   "Community": "社群",
   "Community Circulation": "社群循環流轉",
   "Community Commons": "社群公共資金池",
-  "Community Commons Pool": "社區公共資金池",
   "Community Enterprise": "社群事業",
   "Community Members": "社群成員",
   "Community Pricing Guide": "社群定價指南",
@@ -582,7 +566,6 @@
   "Credit Line": "信用額度",
   "Credits (🫘 Beans)": "點數 (🫘 豆子)",
   "Credits transacted through community exchange": "透過社群互助交換所交易的信用額度",
-  "Credits will be reserved based on this estimate.": "將根據此預估保留額度。",
   "Crystal": "水晶",
   "Current Commons Balance": "目前公共資金池餘額",
   "Customer: {name}": "委託方：{name}",
@@ -669,7 +652,6 @@
   "Ending balance: {amount}": "期末餘額：{amount}",
   "Ends (optional, 2 hours after start if blank)": "結束時間(選填,留空則為開始後 2 小時)",
   "Ends today": "今天截止",
-  "Energy Exchange Marketplace": "能量交換市集",
   "Enter Invite Code (e.g. BP-7K3X-9M2W)": "輸入邀請碼（例如 BP-7K3X-9M2W）",
   "Enter hours worked for \"deal\":": "請輸入「交易」的工作時數：",
   "Enter hours worked for \"{title}\":": "請輸入「{title}」的工作時數：",
@@ -703,7 +685,6 @@
   "Everyone going will see the note and the chat so far.": "所有參加的人都會看到備註以及目前的聊天內容。",
   "Everyone joining from the same network counts together: at a campus, an office or a meetup it may be other people joining, not you.": "從同一網路加入的所有人都合併計算：在校園、辦公室或聚會場所，可能是其他人在加入，而不是你本人。",
   "Everyone on the roll votes. It runs 7 days, or ends sooner once the answer can't change.": "名冊上的所有人皆可投票。為期 7 天，若結果已不可逆轉則會提前結束。",
-  "Everyone starts with a 0 Bean limit. Complete your first real marketplace trade and your community credit line opens — then it deepens steadily with the value you trade and the people you trade with, up to -2000 Beans. No interest, no bank fees.": "每個人起步時的額度都是 0 個豆子。完成你在市集的第一筆真實交易後，你的社區信用額度就會開啟——之後會隨著你交易的價值和交易的對象逐步提高，最高可達 -2000 個豆子。沒有利息，沒有銀行費用。",
   "Everyone who taps Going sees this.": "所有點選「參加」的人都能看到此內容。",
   "Everyone who taps Going sees this. Anyone can join this community in a minute.": "所有點選「參加」的人都能看到此內容。任何人都能在一分鐘內加入此社區。",
   "Example": "範例",
@@ -713,7 +694,6 @@
   "Expired unresolved: Quorum not reached": "已過期未決：未達法定人數",
   "Expires in {n} seconds": "{n} 秒後到期",
   "Explain why this decision is needed, the plan, and who will oversee it.": "說明為何需要此決策、實施方案以及由誰監督落實。",
-  "Explore the **Map** to find offers (green) and needs (orange) near you.": "在**地圖**上探索，找到你附近的提供（綠色）和需求（橙色）。",
   "Export failed": "匯出失敗",
   "Export failed: {reason}": "匯出失敗：{reason}",
   "Export mine": "匯出我的紀錄",
@@ -726,7 +706,6 @@
   "Failed to approve member": "核准成員失敗",
   "Failed to approve offer. Check your balance.": "核准提供失敗。請檢查你的餘額。",
   "Failed to block user. Please try again.": "封鎖使用者失敗。請再試一次。",
-  "Failed to cancel hold.": "取消託管失敗。",
   "Failed to cancel request": "取消請求失敗",
   "Failed to cancel transaction": "取消交易失敗",
   "Failed to cancel wind-up": "取消清算失敗",
@@ -825,7 +804,6 @@
   "Formula": "計算公式",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "發現指向你 {platform} 頻道的連結。你想將它分享到 Pulse 動態嗎？",
   "Founding": "創始成員",
-  "Free to borrow. Nothing is held: the lender says yes first.": "免費借用。不扣留任何款項：須由出借人先同意。",
   "Free, a swap, or ask": "免費、交換或面議",
   "Freeze Credit": "凍結信用額度",
   "Friends": "好友",
@@ -893,7 +871,6 @@
   "Hide this post from feed?": "要從動態中隱藏此貼文嗎？",
   "Hide {name}'s 12 words": "隱藏 {name} 的 12 個詞",
   "History": "歷史紀錄",
-  "Hold cancelled and credits refunded.": "託管已取消，額度已退還。",
   "Holiday Mode": "休假模式",
   "Home\u0004tab": "首頁",
   "Home is full: remove a card to add one.": "首頁已滿：請先移除一張卡片才能新增。",
@@ -1285,7 +1262,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "你的手機尚未傳來任何內容。此代碼來自 {host}。如果你的手機顯示它來自手機未使用的伺服器，請在你自己社群的網址開啟 BeanPool，或先在手機上加入 {host}，然後重新掃描。如果你的手機沒有顯示數字，請更新手機上的 BeanPool 應用程式，然後重新掃描。",
   "Nothing here yet. Be the first:": "這裡還沒有任何內容。成為第一個發布者：",
   "Nothing is held until the lender says yes.": "在出借人同意之前，不會扣留任何款項。",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "在出借人同意之前，不會扣留任何款項。同意後，費用會存入臨時信任錢包中，物品歸還後出借人將收到扣除 1.5% 交易手續費{owned}後的款項，費用用於資助公共資金池。",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "目前雙方互不相欠，因此這將新開豆子信用記帳 — 在此連結設定的上限之內。",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "other": "目前雙方互不相欠，因此這將新開最高 {n} 顆豆子的信用記帳 — 在此連結設定的上限之內。"
@@ -1483,7 +1459,6 @@
   "Pledge Beans 🌱": "認捐豆子 🌱",
   "Pledging…": "正在認捐…",
   "Point camera at this screen": "將相機對準這個畫面",
-  "Positive balances above 200 Beans contribute 1.0% to 2.5% monthly across progressive brackets (the first 200 is fee-free). This prevents hoarding and circulates surplus to fund the Community Commons.": "超過 200 個豆子的正餘額，每月依累進級距貢獻 1.0% 到 2.5%（前 200 個免費）。這樣可以防止囤積，並讓盈餘流轉起來，用於資助社區公共專案。",
   "Post\u0004button: publish": "發布",
   "Post Enterprise Need": "發布在地事業「需求」",
   "Post Enterprise Offer": "發布在地事業「提供」",
@@ -1615,7 +1590,6 @@
   "Redeem Code": "兌換代碼",
   "Redeeming...": "正在兌換…",
   "Redemption failed.": "兌換失敗。",
-  "Reference Rate": "參考匯率",
   "Refresh": "重新整理",
   "Refresh feed": "重新整理動態",
   "Refresh the page to load the newest version your community has.": "重新整理頁面以載入你社群擁有的最新版本。",
@@ -1939,7 +1913,6 @@
   "Takes this community's data for {tool} out of this browser, and its copy on your community's server. Another device signed in as you keeps what it has and stops sending it. The same tool in another community keeps its own. It can't be undone.": "將此社群中 {tool} 的資料從此瀏覽器中移除，以及其在你的社群伺服器上的複本。另一台以你身分登入的裝置將保留現有內容並停止傳送。另一個社群中的相同工具仍會保留其自身資料。此操作無法復原。",
   "Takes this community's data for {tool} out of this browser. The same tool in another community keeps its own. It can't be undone.": "將此社群中 {tool} 的資料從此瀏覽器中移除。另一個社群中的相同工具仍會保留其自身資料。此操作無法復原。",
   "Tally: Yes {yes} ({pct}%) · No {no}": "計票：贊成 {yes} ({pct}%) · 反對 {no}",
-  "Tap **Message** on any post to chat securely (E2E encrypted) with neighbors.": "點選任何貼文上的**訊息**，即可與鄰居安全聊天（端對端加密）。",
   "Tap any item to auto-fill your offer listing with community price estimates.": "點擊任意項目，即可用社群估價自動填入你的提供刊登。",
   "Tap stars to rate": "點擊星級以評分",
   "Tap the map or drag the pin to move the center point": "點擊地圖或拖曳大頭針以移動中心點",
@@ -2004,13 +1977,11 @@
   "The Commons pool takes on the debt of a project or enterprise that can't pay it": "公共資金池承擔無力償還的專案或事業債務",
   "The Commons pot holds {pot} 🫘, less than the {needed} this needs. The pot fills from fees and demurrage.": "公共池現有 {pot} 🫘，少於所需的 {needed}。公共池資金來自手續費和滯留費。",
   "The Community Commons is a self-sustaining fund that redistributes value back to the community through democratically-voted projects.": "社群公共資金池是一筆自給自足的基金，透過民主投票決定的專案將價值回饋給社群。",
-  "The Mutual Credit Ledger": "互助信用記帳簿",
   "The Pulse": "Pulse 動態",
   "The account that came back isn't {name}, so nothing was saved in this browser. Try again, or use your 12 words.": "找回的帳號不是 {name}，因此未在此瀏覽器中儲存任何內容。請重試，或使用你的 12 個助記詞。",
   "The amount is a number of Beans above 0, to the cent.": "金額須大於 0 顆豆子，最多可輸入至小數點後兩位。",
   "The app failed to load. Error details:": "應用程式載入失敗。錯誤詳情:",
   "The author is reviewing your offer to fulfill this need.": "發布者正在審核你滿足此需求的提議。",
-  "The best place to be is zero (0 Beans).": "最理想的狀態是零（0 個豆子）。",
   "The candidate is no longer an active collaborator.": "候選人已不再是活躍協作者。",
   "The candidate is no longer an active keeper.": "候選人已不再是活躍管理人。",
   "The code": "代碼",
@@ -2187,7 +2158,6 @@
   "This listing belongs to {name}, which is winding down. Listings cannot be bought.": "此刊登屬於 {name}，該事業正在結業，無法購買。",
   "This listing is {distance}km away, which is outside your community's {service}km service area. Are you sure you want to post it here?": "這則刊登距離你 {distance} 公里，超出你所在社群 {service} 公里的服務範圍。確定要發布在這裡嗎？",
   "This listing needs {needed} 🫘 with the fee, which is more than the {allowance} available. An operator can raise the ceiling in Settings.": "此刊登含手續費需 {needed} 🫘，超出了可用的 {allowance}。管理員可在「設定」中提高上限。",
-  "This means you have given as much value to your community as you have received from it.": "這代表你為社區付出的價值，與你從社區得到的價值相當。",
   "This message was deleted": "此訊息已被刪除",
   "This need has been met.": "此需求已獲得滿足。",
   "This offer is finished.": "此提供已結束。",
@@ -2226,7 +2196,6 @@
   "To Commons": "前往公共資金池",
   "To Commons 🌱": "劃撥至公共資金池 🌱",
   "To do: {text}": "待辦：{text}",
-  "To ensure fairness, when you accept an offer or request a job, your credits are safely held in a temporary Trust Wallet. They are only released to the provider once you confirm delivery.": "為確保公平，當你接受某項提供或請求某項工作時，你的信用點會被安全地暫存在臨時的信任錢包中。只有在你確認交付後，才會發放給提供者。",
   "To join, ask a member for an invite. Anyone can look around the global community, and ask a community near them to let them in from there.": "如欲加入,請向成員索取邀請。任何人都可以瀏覽全球社群,並從那裡向附近的社群申請加入。",
   "To share a post, you need to add your Instagram, TikTok, YouTube, or Blog channel first.": "若要分享貼文，你需要先新增 Instagram、TikTok、YouTube 或部落格頻道。",
   "To use BeanPool on your phone later: install the app, tap **I've used BeanPool before** and type these 12 words and this community's address, {address}.": "稍后在手機上使用 BeanPool：安裝應用程式，點擊**我用過 BeanPool**，輸入這12個助記詞及本社群位址 {address}。",
@@ -2267,7 +2236,6 @@
   "Transparent accounting · visible to every member": "透明帳目 · 每位成員皆可檢視",
   "Trust Profile": "信任檔案",
   "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "信任隨著你交易的實質價值而增長。與新成員交易累積最快 — 與單一夥伴的交易價值有上限，因此拓展廣泛的圈子勝過與同一人重複交易。",
-  "Trust-Backed Credit": "信任擔保的信用",
   "Trusted-trader recognition": "受信任交易者認可",
   "Try adjusting your filters or expanding your search to see more results.": "請嘗試調整篩選條件或擴大搜尋範圍以查看更多結果。",
   "Try adjusting your filters.": "請嘗試調整你的篩選條件。",
@@ -2319,7 +2287,6 @@
   "Up ahead": "前方目標",
   "Update Rating": "更新評價",
   "Update on Pulse": "在 Pulse 上更新",
-  "Update your name & photo, and how BeanPool works": "更新你的姓名和相片，以及 BeanPool 的運作方式",
   "Update your rating for {name}": "更新你對 {name} 的評分",
   "Update {n}⭐ Rating": "更新 {n}⭐ 評分",
   "Updates itself": "自動更新",
@@ -2330,7 +2297,6 @@
   "Use my default": "使用預設值",
   "Use my location to centre the circle": "使用我的位置作為圓圈中心",
   "Use my sign-in": "使用我的登入方式",
-  "Use the **Ledger** tab to send credits to neighbors instantly.": "使用**帳本**分頁，可以立刻向鄰居傳送信用點。",
   "Use the account I brought here": "使用我帶來的帳號",
   "Use the exact spot": "使用精確位置",
   "Use the name {name}": "使用名稱 {name}",
@@ -2439,7 +2405,6 @@
   "Where do you post?": "你在哪裡發布？",
   "Where does this travel?": "這則刊登要傳到哪裡？",
   "Where it is kept": "保存位置",
-  "Where to Start?": "從何開始？",
   "Where you live, what you'd like to share or learn": "你的居住地、你想分享或學習的事物",
   "Who can see this?": "誰能看見？",
   "Who hosts it": "由誰主機託管",
@@ -2499,7 +2464,6 @@
   "You already have an open decision (limit 1 open decision per author).": "你已有進行中的決策提案（每位提案人限 1 項進行中的決策）。",
   "You already have an open decision (limit 1 open per author).": "你目前已有進行中的決策（每位發起人限 1 項進行中）。",
   "You are already a member of this community.": "你已經是本社群的成員。",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "你是收款方。請嚴格按照約定履行條款，付款方將撥付你的額度（你將收到扣除 1.5% 交易手續費 {owned} 後的淨額）。",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "你是 {group} 的主要召集人。請先將主要召集人身分移交給他人，然後才能退出。",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "你是 {group} 的首席召集人。請先將其中一位觀察員設為成員，再將首席職責移交給對方。",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2894,7 +2858,6 @@
   "{n} credit|{n} credits": {
     "other": "{n} 點"
   },
-  "{n} d\u0004a number of days": "{n} 天",
   "{n} day ago|{n} days ago": {
     "other": "{n} 天前"
   },
@@ -2916,7 +2879,6 @@
   "{n} hour|{n} hours": {
     "other": "{n} 小時"
   },
-  "{n} hr\u0004a number of hours": "{n} 小時",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "other": "已對 {n} 種物品與服務制定基準價"
   },
@@ -2926,7 +2888,6 @@
   "{n} live offer|{n} live offers": {
     "other": "{n} 則有效提供"
   },
-  "{n} m\u0004a number of months": "{n} 個月",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "找到 {n} 位成員（顯示前 {limit} 位：請輸入更詳細的姓名以縮小範圍）"
   },
@@ -2977,7 +2938,6 @@
   "{n} vote|{n} votes": {
     "other": "{n} 票"
   },
-  "{n} w\u0004a number of weeks": "{n} 週",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "other": "{n} 人等待加入"
   },
@@ -3114,7 +3074,6 @@
   "✨ Generate New Invite": "✨ 建立新邀請函",
   "✨ Highest level reached": "✨ 已達最高等級",
   "✨ Your Working Style": "✨ 你的工作風格",
-  "❌ Cancel Hold": "❌ 取消託管",
   "⬇️ Export mine": "⬇️ 匯出我的記錄",
   "⭐ Edit rating for {name} (as {role})": "⭐ 編輯對 {name}（作為{role}）的評分",
   "⭐ Rate {name} as {role}": "⭐ 對 {name}（作為{role}）進行評分",
@@ -3201,9 +3160,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 傳送豆子（需完成 1 筆交易）",
   "🔒 Send Beans (needs positive balance)": "🔒 傳送豆子（需正數餘額）",
   "🔒 This community's listings are for its members": "🔒 這個社群的刊登只供其成員查看",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "other": "🔒 信任託管：{n} 顆豆子"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 你只能傳送目前持有的豆子 — 直接轉帳要求持有正數餘額。",
   "🔔 Notification Preferences": "🔔 通知偏好設定",
   "🔥 Purge Account": "🔥 永久刪除帳號",
@@ -3231,7 +3187,6 @@
   "🎯 Deepen with 27 Questions (~3 min)": "🎯 透過 27 題深入評估 (~3 分鐘)",
   "🎯 More accurate": "🎯 更精確",
   "🎫 An admin gave me a re-key code": "🎫 管理員給了我一組重新設定金鑰代碼",
-  "🫘 How BeanPool works": "🫘 BeanPool 的運作方式",
   "Offer": "提供",
   "Need": "需求",
   "Enterprise": "在地事業",
@@ -4132,6 +4087,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ 此訊息未加密，因此 BeanPool 無法確認發送者身分。該訊息未予顯示。",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ 請至少勾選一個社群，否則它只會保留在這裡。",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ 你在 {date} 承接了這一筆 · {n} 顆豆子代管中",
+  "✅ You took this up on {date}": "✅ 你在 {date} 承接了這一筆",
   "✏️ Add a title and start time": "✏️ 請新增標題和開始時間",
   "✏️ Fill required fields": "✏️ 填寫必填欄位",
   "⭐ Review": "⭐ 評價",
@@ -4200,7 +4156,6 @@
   "Find a chat": "尋找聊天",
   "No chats yet.": "還沒有聊天。",
   "Couldn't load your chats. Try again.": "無法載入你的聊天。請再試一次。",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "你已申請透過滿足此需求賺取 {credits} 信用額度（扣除 1.5% 交易手續費後實收 {net}）{owned}。",
   "Copied": "已複製",
   "Copy\u0004button: copy a message": "複製",
   "Copy message": "複製訊息",
@@ -4309,7 +4264,6 @@
   "Requests, approvals & rejections": "請求、核准與拒絕",
   "Marketplace activity notifications": "市集活動通知",
   "Held in Trust & System": "信任代管與系統",
-  "Credits held in trust, released, or disputed": "信用額度已代管、釋放或產生爭議",
   "Held in trust and system notifications": "信任代管與系統通知",
   "When someone asks to join your community": "有人申請加入你的社群時",
   "Control which push notifications wake up your device. Changes are saved automatically.": "控制哪些推播通知可喚醒你的裝置。變更將自動儲存。",
@@ -4801,9 +4755,6 @@
   "Tap a photo to choose what its card shows.": "點按照片以選擇它在卡片上顯示的範圍。",
   "/ Yr\u0004price per year": "/年",
   "/ kg\u0004price per kilo": "/公斤",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "1.5% 手續費：協助者收到 {amount} 顆豆子。"
-  },
   "👥 Your contacts": "👥 你的聯絡人",
   "👥 Import contacts": "👥 匯入聯絡人",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -4843,8 +4794,6 @@
   "Take this back? The admins won't see it.": "要收回這則建議嗎？管理員將不會看到它。",
   "{kind}: {title}, checked {date}": "{kind}：{title}，於 {date} 審核",
   "For this community. Who can see it stays as it is.": "僅限本社群。誰能看到此貼文的設定維持不變。",
-  "Share one thing you could offer.": "分享一項你可以提供的事物。",
-  "When someone gives you credit, your first Offer opens it. Beans you hold are always yours to spend.": "當有人授予你信用額度時，你的第一則提供會開啟它。你持有的豆子隨時都可以花費。",
   "Couldn't load your profile. Check your connection and try again.": "無法載入你的個人檔案。請檢查網路連線並再試一次。",
   "by invite": "透過邀請",
   "from profile": "來自個人檔案",
@@ -4886,8 +4835,6 @@
   "ACTUAL YEARS WORKED": "實際工作年數",
   "ACTUAL WEIGHT (KILOS)": "實際重量（公斤）",
   "ESTIMATED YEARS": "預估年數",
-  "{n} yr\u0004a number of years": "{n} 年",
-  "{n} kg\u0004a weight in kilos": "{n} 公斤",
   "Enter units worked for \"{title}\":": "請輸入「{title}」的工作單位數：",
   "Enter units worked for \"deal\":": "請輸入「交易」的工作單位數：",
   "Enter days worked for \"{title}\":": "請輸入「{title}」的工作天數：",
@@ -4969,14 +4916,14 @@
   "Yearly (/yr)": "計年 (/年)",
   "Per kilo (/kg)": "按公斤 (/公斤)",
   "Couldn't load more posts.": "無法載入更多貼文。",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "一位鄰居願意做這件事。核准後豆子會代管。",
+  "Could not cancel.": "無法取消。",
+  "Update your name & photo": "更新你的名字和照片",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "你的帳號已刪除，但無法清除此瀏覽器 ({reason})。請使用「{signOut}」完成。",
   "Beans only": "僅限豆子",
   "New members": "新成員",
   "Pricing Guide": "定價指南",
   "Polls": "投票",
   "Add a post": "發布刊登",
-  "Filters": "篩選",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "other": "在出借人同意之前，不會扣留任何豆子。同意後 {n} 顆豆子會先託管著，物品歸還後出借人收到 {net}。{rate} 的市場費歸入公共板塊。"
-  }
+  "Filters": "篩選"
 }

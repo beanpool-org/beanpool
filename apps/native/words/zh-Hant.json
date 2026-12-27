@@ -4879,7 +4879,6 @@
   "A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.": "登入方式可作為第二條找回途徑，並能解除新助記詞帳號的限制。",
   "Says you checked you still have your 12 words written down": "確認你已檢查並抄下 12 個助記詞",
   "Select {name} for 🫘 {price}": "以 🫘 {price} 選擇 {name}",
-  "Offer →": "提供 →",
   "Report price estimate for {name}": "回報 {name} 的價格估算",
   "💡 Community Pricing Guide": "💡 社群定價指南",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -6881,7 +6880,6 @@
   "Photo with the card frame over it": "疊加卡片裁切框的照片",
   "Drag or tap to move the frame": "拖曳或點按以移動裁切框",
   "On the card": "在卡片上",
-  "All Items": "所有項目",
   "This item": "這個項目",
   "Untitled": "無標題",
   "Tags used here": "這裡用過的標籤",

@@ -5424,7 +5424,6 @@
   "A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.": "Вхід може бути другим способом повернення й знімає ліміти для нових акаунтів на 12 слів.",
   "Says you checked you still have your 12 words written down": "Підтверджує, що ви перевірили збережені 12 слів",
   "Select {name} for 🫘 {price}": "Обрати {name} за 🫘 {price}",
-  "Offer →": "Пропозиція →",
   "Report price estimate for {name}": "Поскаржитися на оцінку ціни для {name}",
   "💡 Community Pricing Guide": "💡 Довідник цін спільноти",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -7637,7 +7636,6 @@
   "Photo with the card frame over it": "Фото з рамкою картки поверх нього",
   "Drag or tap to move the frame": "Перетягніть або торкніться, щоб перемістити рамку",
   "On the card": "На картці",
-  "All Items": "Усі позиції",
   "This item": "Цей елемент",
   "Untitled": "Без назви",
   "Tags used here": "Теги, які тут використовуються",

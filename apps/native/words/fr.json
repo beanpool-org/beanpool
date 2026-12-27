@@ -5061,7 +5061,6 @@
   "A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.": "Une connexion peut constituer un deuxième moyen de récupération, et elle lève les limites imposées aux nouveaux comptes créés avec 12 mots.",
   "Says you checked you still have your 12 words written down": "Indique que vous avez vérifié que vous avez toujours vos 12 mots notés par écrit",
   "Select {name} for 🫘 {price}": "Sélectionner {name} pour 🫘 {price}",
-  "Offer →": "Offre →",
   "Report price estimate for {name}": "Signaler l'estimation de prix pour {name}",
   "💡 Community Pricing Guide": "💡 Guide des prix de la communauté",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -7136,7 +7135,6 @@
   "Photo with the card frame over it": "Photo avec le cadre de la carte par-dessus",
   "Drag or tap to move the frame": "Faites glisser ou touchez pour déplacer le cadre",
   "On the card": "Sur la carte",
-  "All Items": "Tous les articles",
   "This item": "Cet article",
   "Untitled": "Sans titre",
   "Tags used here": "Étiquettes utilisées ici",

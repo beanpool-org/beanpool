@@ -5789,7 +5789,6 @@
   "A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.": "يمكن أن يكون تسجيل الدخول طريقة ثانية للعودة، ويرفع الحدود عن الحسابات الجديدة ذات الـ 12 كلمة.",
   "Says you checked you still have your 12 words written down": "يؤكد أنك تحققت من أنك لا تزال تحتفظ بكلماتك الـ 12 مكتوبة",
   "Select {name} for 🫘 {price}": "تحديد {name} مقابل 🫘 {price}",
-  "Offer →": "عرض ←",
   "Report price estimate for {name}": "الإبلاغ عن تقدير السعر لـ {name}",
   "💡 Community Pricing Guide": "💡 دليل التسعير المجتمعي",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
@@ -8145,7 +8144,6 @@
   "Photo with the card frame over it": "صورة مع إطار البطاقة فوقها",
   "Drag or tap to move the frame": "اسحب أو اضغط لتحريك الإطار",
   "On the card": "على البطاقة",
-  "All Items": "كل العناصر",
   "This item": "هذا العنصر",
   "Untitled": "بدون عنوان",
   "Tags used here": "الوسوم المستخدمة هنا",

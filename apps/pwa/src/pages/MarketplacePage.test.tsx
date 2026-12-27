@@ -334,6 +334,8 @@ describe('MarketplacePage: events in the feed (docs/events-on-the-map.md §3, sl
         const dialog = screen.getByRole('dialog');
         expect(dialog).toBeInTheDocument();
 
+        // The guide opens on the categories: the loaf is behind Food.
+        await act(async () => { fireEvent.click(dialog.querySelector('button[data-category="food"]')!); });
         const selectBtn = within(dialog).getByRole('button', { name: /Select Artisan Sourdough Loaf for offer at 8 Beans/i });
         await act(async () => { selectBtn.click(); });
 

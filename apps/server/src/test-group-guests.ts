@@ -2220,11 +2220,13 @@ async function main(): Promise<void> {
     // request per TAKEDOWN_IDS_MAX lines to that home, never one a line. The time budget is a ratio to a baseline measured in
     // the same run, in the same loop (scripts/flake-patterns.mjs fixed-ms-bound): a tenth of the lines with a tenth queued.
     // One rule for many lines grows with the lines (about 10 times); one request a line, each reading the queue, grows with
-    // the lines times the queue (about 100 times: 22,182 ms on main against 127 ms here).
+    // the lines times the queue (about 100 times: 22,182 ms on main against 127 ms here). Each size is deleted three times, by
+    // turns, and its best time counts: one deletion of 40 ms beside one of a second measured the machine's worst moment, and
+    // passed 30 twice on a busy runner (33.5 on #3274's run, 33.6 on #3542's) with nothing wrong.
     const RATIO20 = 30;
     const purges20: Array<{ n: number; ms: number }> = [];
-    for (const [N, QUEUED] of [[500, 50], [5000, 500]] as const) {
-        const p = await row19(`Order purge ${N}`);
+    for (const [turn, N, QUEUED] of [1, 2, 3].flatMap((turn) => [[turn, 500, 50], [turn, 5000, 500]] as const)) {
+        const p = await row19(`Order purge ${N} ${turn}`);
         refusing.add('a.example');
         const ids: string[] = [];
         const put = db.prepare(`INSERT INTO messages (id, conversation_id, author_pubkey, ciphertext, nonce, type, metadata, timestamp) VALUES (?, ?, ?, ?, 'group-xc20p-v1:n', 'text', ?, ?)`);
@@ -2260,10 +2262,13 @@ async function main(): Promise<void> {
         assert(went === want && rowsOf19(p.g).length === 0, `20e. ${N} lines: once the home answers, the ${want} request(s) go and nothing is left (went ${went}, left ${rowsOf19(p.g).length})`);
     }
     {
-        const [small, big] = purges20;
-        const ratio = big.ms / Math.max(small.ms, 1);
-        assert(purges20.length === 2 && ratio <= RATIO20,
-            `20e. the ${big.n}-line deletion takes at most ${RATIO20} times the ${small.n}-line one in this run: it grows with the lines, not with the lines times the queue (${Math.round(big.ms)} ms against ${Math.round(small.ms)} ms, ${ratio.toFixed(1)} times)`);
+        const best = (n: number) => Math.min(...purges20.filter((p) => p.n === n).map((p) => p.ms));
+        const [small, big] = [best(500), best(5000)];
+        const ratio = big / Math.max(small, 1);
+        const each = purges20.map((p) => `${p.n}: ${Math.round(p.ms)}`).join(', ');
+        console.log(`📏 20e. deleting 5000 lines against 500, best of 3: ${ratio.toFixed(1)} times (bound ${RATIO20}; ms ${each})`);
+        assert(purges20.length === 6 && ratio <= RATIO20,
+            `20e. the 5000-line deletion takes at most ${RATIO20} times the 500-line one in this run: it grows with the lines, not with the lines times the queue (${Math.round(big)} ms against ${Math.round(small)} ms, ${ratio.toFixed(1)} times)`);
     }
 
     // ── 21. Close the class: the names a guest's phone needs for lines of people no longer in the chat (walk 17 Nov, a) ──

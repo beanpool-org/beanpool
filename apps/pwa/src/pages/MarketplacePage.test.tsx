@@ -11,6 +11,9 @@ import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { routeLivePostChange, resetLivePostsForTest } from '../lib/live-posts';
 import { ACCOUNT_EPOCH_KEY, resetAccountEpochForTest } from '../lib/account-epoch';
 import { epochEndsInAnotherTab } from '../lib/another-tab';
+import { wideWindow } from '../wide-window.test-support';
+
+wideWindow();
 
 vi.mock('../lib/avatar', () => ({
     resolveAvatarUrl: vi.fn((url) => url),
@@ -229,7 +232,7 @@ describe('MarketplacePage: events in the feed (docs/events-on-the-map.md §3, sl
         await screen.findByText('Working bee');
         const pills = screen.getByTestId('feed-type-filter');
         expect(Array.from(pills.querySelectorAll('button')).map(b => b.textContent)).toEqual(
-            ['All', '★ For You', '🟢 Offers', '🟠 Needs', 'Events', '🗳️ Polls']);
+            ['All', '★ For You', 'Offers', 'Needs', 'Events', 'Polls']);
         expect(screen.queryByTestId('feed-event-window-chips')).toBeNull();
 
         await act(async () => { screen.getByRole('button', { name: 'Events' }).click(); });
@@ -318,12 +321,13 @@ describe('MarketplacePage: events in the feed (docs/events-on-the-map.md §3, sl
         expect(classes).toContain('mx-auto');
     });
 
-    it('Pricing Guide chip on Market: choosing an item carries its price into the form via onComposer', async () => {
+    it('Pricing Guide in the Market\'s More: choosing an item carries its price into the form via onComposer', async () => {
         vi.spyOn(api, 'getPricingGuideApi').mockResolvedValue({ items: [], config: {} } as any);
         const onComposer = vi.fn();
         const onNavigate = vi.fn();
         render(<MarketplacePage identity={identity} onComposer={onComposer} onNavigate={onNavigate} />);
 
+        await act(async () => { (await screen.findByTestId('market-more-chip')).click(); });
         const guideChip = await screen.findByRole('button', { name: /Pricing Guide/i });
         await act(async () => { guideChip.click(); });
 
@@ -743,8 +747,9 @@ describe('MarketplacePage: Card View gives tiles their own height', () => {
 
     it('leaves List View exactly as it was', async () => {
         await openGrid();
-        await act(async () => { screen.getByRole('button', { name: 'Switch to List View' }).click(); });
-        await screen.findByRole('button', { name: 'Switch to Compact View' }); // the toggle has moved on: List View it is
+        await act(async () => { screen.getByRole('button', { name: 'Switch to Compact View' }).click(); });
+        await act(async () => { (await screen.findByRole('button', { name: 'Switch to List View' })).click(); });
+        await screen.findByRole('button', { name: 'Switch to Card View' }); // the toggle has moved on: List View it is
 
         expect(pollCard().parentElement!.className).toBe('w-full my-1');
         expect(pollOptions().className).toBe('space-y-2 mb-3 mt-1');
@@ -815,7 +820,7 @@ describe('MarketplacePage: a listing pushed over the live feed', () => {
 
         // The node now lists it too; a filter change makes the page fetch again.
         vi.mocked(api.getMarketplacePosts).mockResolvedValue([pushed(), ...posts] as any);
-        await act(async () => { screen.getByRole('button', { name: '🟢 Offers' }).click(); });
+        await act(async () => { screen.getByRole('button', { name: 'Offers' }).click(); });
         await waitFor(() => expect(vi.mocked(api.getMarketplacePosts).mock.calls.some(([f]) => (f as any)?.type === 'offer')).toBe(true));
         await act(async () => { await new Promise(r => setTimeout(r, 20)); });
         expect(view.getAllByText('Spare lemons')).toHaveLength(1);

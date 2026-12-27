@@ -403,10 +403,13 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
         // 4 Nov): no answer, no Close Poll and no ··· here.
         const status = formatTimeRemaining();
         const action = pollShortCardWords({ closed: isClosed, answered: hasAnswered });
+        // The 🏘️ line is a button of its own, so it is drawn under the card's button, never in it (VoiceOver reads the card
+        // as one and could not reach it there), as the web app draws it.
+        const marked = informal && decisionsPreview;
         return (
-            <View testID="poll-card">
+            <View testID="poll-card" style={marked && styles.shortMarked}>
                 <Pressable
-                    style={[shell.card, styles.card]}
+                    style={[shell.card, styles.card, marked && styles.shortOverLine]}
                     onPress={onOpen}
                     accessibilityRole="button"
                     accessibilityLabel={[t('Poll: {title}', { title: livePost.title }), status, action].filter(Boolean).join(', ')}
@@ -422,12 +425,16 @@ export function PollCard({ post, currentPubkey, onVoteSuccess, informal = false,
                             {t('💬 {note}', { note: t(LINES.informal) })}
                         </Text>
                     )}
-                    {informal && decisionsPreview && <LocalCommunityMark variant="line" feature="decisions" text={t(LOCAL_COMMUNITY_LINES.poll)} />}
                     <View style={styles.shortFoot}>
                         <Text testID="poll-status" style={shell.distance}>{status}</Text>
                         <Text testID="poll-short-action" style={[shell.mark, styles.shortAction]}>{action}</Text>
                     </View>
                 </Pressable>
+                {marked && (
+                    <View style={styles.shortLine}>
+                        <LocalCommunityMark variant="line" feature="decisions" text={t(LOCAL_COMMUNITY_LINES.poll)} />
+                    </View>
+                )}
             </View>
         );
     }
@@ -807,6 +814,10 @@ const makeStyles = ({ colors }: ThemeContextType) =>
         // Wraps: in a longer language the door's words go under the date, at the end.
         shortFoot: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', alignItems: 'center', columnGap: 12, rowGap: 4, marginTop: 6 },
         shortAction: { marginLeft: 'auto', color: colors.pollCard.ink },
+        // With the 🏘️ line under the card, the gap to the next card goes under the line, so it reads as this card's.
+        shortMarked: { marginBottom: MARKET_CARD_SHELL.gap.list },
+        shortOverLine: { marginBottom: 0 },
+        shortLine: { paddingHorizontal: MARKET_CARD_SHELL.textPadding },
         description: {
             fontSize: 13,
             color: colors.text.secondary,

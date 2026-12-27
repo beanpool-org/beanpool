@@ -30,10 +30,10 @@ export function BeansSignButtons({ deps }: { deps?: SignDeps }) {
         <section data-testid="beans-sign" aria-labelledby="beans-sign-heading" className="grid gap-2 mb-4">
             <h3 id="beans-sign-heading" className="m-0 text-lg font-bold text-nature-950 dark:text-white">{t(W.heading)}</h3>
             <button type="button" data-testid="beans-sign-a4" disabled={busy} onClick={() => make('a4')} className={button}>
-                <span aria-hidden="true">🪟 </span>{t(W.a4)}
+                <span aria-hidden="true">🖼️ </span>{t(W.a4)}
             </button>
             <button type="button" data-testid="beans-sign-a6" disabled={busy} onClick={() => make('a6')} className={button}>
-                <span aria-hidden="true">🧺 </span>{t(W.a6)}
+                <span aria-hidden="true">🏷️ </span>{t(W.a6)}
             </button>
             {failed && <p role="alert" data-testid="beans-sign-failed" className="m-0 text-sm font-semibold text-bp-ink-danger break-words">{t(W.failed)}</p>}
         </section>

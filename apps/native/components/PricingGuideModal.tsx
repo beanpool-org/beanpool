@@ -38,6 +38,10 @@ import {
     t,
     tn,
 } from '@beanpool/core';
+import { BEANS_SIGN } from '@beanpool/core';
+import { BeansText } from './BeansText';
+import { lacksBeans } from '../utils/beans-words';
+import { thisPhone } from '../utils/glyphs-here';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
 
@@ -111,12 +115,14 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
         return () => { isMounted = false; };
     }, [isOpen]);
 
+    // An older Android's font may lack the picture a community's row carries: it draws the catalog's own instead of a box.
+    const catalogPicture = lacksBeans(thisPhone());
     // The node's items in the member's language (core pricingItemWords: a field sent as core's catalog wrote it, through
     // t(); a community's own words as written): drawn, searched and picked for an Offer in those words. Kept between draws
     // for an older phone's sake; a change of language draws every screen again from scratch (DrawnInLanguage).
     const filteredItems = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
-        return items.map((item) => ({ ...item, ...pricingItemWords(item) })).filter((item) => {
+        return items.map((item) => ({ ...item, ...pricingItemWords(item, { catalogPicture }) })).filter((item) => {
             const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
             if (!matchesCategory) return false;
 
@@ -127,7 +133,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 item.category.toLowerCase().includes(query)
             );
         });
-    }, [items, selectedCategory, searchQuery]);
+    }, [items, selectedCategory, searchQuery, catalogPicture]);
 
     async function handleSubmitReport() {
         if (!reportingItem) return;
@@ -549,7 +555,8 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
 
                 <View style={styles.priceCol}>
                     <View style={styles.priceBadge}>
-                        <Text style={styles.priceText}>🫘 {formatNumber(effectivePrice)}</Text>
+                        {/* The bean is a picture a screen reader skips, so the Text says the price in words, as the web's row does. */}
+                        <Text style={styles.priceText} accessibilityLabel={tn(effectivePrice, '{n} Bean', '{n} Beans')}><BeansText text={`${BEANS_SIGN} ${formatNumber(effectivePrice)}`} size={styles.priceText.fontSize} /></Text>
                         {item.unit && <Text style={styles.unitText}>/{item.unit}</Text>}
                         {item.trend === 'up' && <Text style={[styles.trendIndicator, { color: colors.brand.primary }]}>▲</Text>}
                         {item.trend === 'down' && <Text style={[styles.trendIndicator, { color: colors.feedback.danger.fg }]}>▼</Text>}

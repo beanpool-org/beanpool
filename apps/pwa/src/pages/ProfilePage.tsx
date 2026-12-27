@@ -421,7 +421,7 @@ export function ProfilePage({ identity, onBack, onIdentityUpdated }: Props) {
                                         }}
                                         className="flex-1 min-w-0 py-2.5 px-3 rounded-xl text-xs font-bold bg-bp-commit-fill hover:bg-bp-commit-hover text-bp-commit-on border-none cursor-pointer transition-colors shadow-sm break-words"
                                     >
-                                        {t('🧭 More accurate')}
+                                        {t('🎯 More accurate')}
                                     </button>
                                 )}
                                 <button

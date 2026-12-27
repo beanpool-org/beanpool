@@ -113,7 +113,6 @@ vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: me
 
 const { none } = vi.hoisted(() => ({ none: () => null }));
 vi.mock('../../components/RadiusPickerModal', () => ({ RadiusPickerModal: none }));
-vi.mock('../../components/TrustPickerSheet', () => ({ TrustPickerSheet: none, TRUST_FILTERS: [] }));
 vi.mock('../../components/PostAuthorTrust', () => ({
     PostAuthorTrust: ({ callsign }: { callsign: string }) => createElement('span', { 'data-author': callsign }),
     isElder: () => false,

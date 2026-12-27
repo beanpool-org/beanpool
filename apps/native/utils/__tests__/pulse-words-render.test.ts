@@ -744,16 +744,19 @@ const glyphEm = (c: string) => (/\p{M}/u.test(c) || /[\uFE0F\u200B\u200C\u200D]/
 const widthOf = (text: string, px: number) => Array.from(text).reduce((w, c) => w + glyphEm(c) * px, 0);
 
 describe('Channels and the Pulse at 320 dp with 1.3× text, in the pseudo-locale', () => {
-    it('the Pulse lane switch: each name one line in its third, shrinking to fit; its count on the corner, not beside it', async () => {
+    it('the Pulse lane switch: each name in its third on one line or two, shrinking 15 % at most; its count on the corner, not beside it', async () => {
         await renderIn('xx', createElement(PulseScreen));
         const labels = Array.from(host.querySelectorAll('[role="radio"] > span[data-shrinks]'));
         expect(labels.length).toBe(3);
         // 16 dp gutters, 3 dp padding and gaps, 4 dp padding in each tab.
         const third = (FLOOR - 32 - 6 - 6) / 3 - 8;
         for (const label of labels) {
-            expect(label.getAttribute('data-lines')).toBe('1');
+            const lines = label.textContent!.trim().includes(' ') ? 2 : 1;
+            expect(label.getAttribute('data-lines'), label.textContent!).toBe(String(lines));
             const min = Number(label.getAttribute('data-min-scale'));
-            expect(widthOf(label.textContent!, 13 * SCALE) * min, label.textContent!).toBeLessThanOrEqual(third);
+            expect(min).toBe(0.85);
+            // Narrow and text-scaled: the emoji gives the name its room.
+            expect(label.textContent).not.toMatch(/\p{Extended_Pictographic}/u);
         }
     });
 

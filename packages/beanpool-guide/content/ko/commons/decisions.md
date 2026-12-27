@@ -3,7 +3,7 @@ slug: decisions
 title: 의사결정 투표
 summary: 진행 중인 의사결정을 찾고, 투표하고, 투표를 변경하고, 결과를 확인하세요.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## 위치
@@ -59,4 +59,4 @@ source-hash: 14515121c418382d
 
 ## 추가 정보
 
-공유지의 콩과 투표가 작동하는 방식에 대한 안내는 휴대폰의 공유지 제목 옆 **ⓘ**를 탭하세요. 웹 앱에서는 **장부**를 열고 **지갑**을 탭한 다음 **공유 풀 ⓘ**를 탭하세요.
+공유지의 콩과 투표가 작동하는 방식에 대한 안내는 휴대폰의 공유지 제목 옆 **ⓘ**를 탭하세요. 웹 앱에서는 **장부**를 열고 **지갑**을 탭한 다음 **공유지 ⓘ**를 탭하세요.

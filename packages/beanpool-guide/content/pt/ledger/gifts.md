@@ -3,7 +3,7 @@ slug: gifts
 title: Enviar um presente
 summary: Envie feijões para alguém, sem nenhuma troca envolvida.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Antes de poder enviar
@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Você precisa ter concluído uma troca no mercado, por menor que seja.
 - Você só pode dar feijões que possui. Um presente nunca pode deixar seu saldo abaixo de zero.
 
-Até lá, o botão informa o que está faltando, como **exige 1 troca concluída** ou **exige saldo positivo**.
+Até lá **Enviar feijões** fica desativado, e uma linha abaixo diz por quê: **Você pode enviar feijões depois da sua primeira troca no Mercado.** ou **Você só pode enviar os feijões que tem. Agora não tem nenhum.**
 
 Seu emblema de confiança não interfere nisso.
 
@@ -20,8 +20,8 @@ Seu emblema de confiança não interfere nisso.
 - Toque em **Registro**, depois em **Carteira** e em **Enviar feijões**.
 - Toque em **Selecionar destinatário...**, pesquise pelo nome da pessoa e toque nele.
 - Digite o **Valor**. Adicione uma **Mensagem** se desejar, como "Obrigado pelos tomates".
-- Confira **O destinatário recebe**. Presentes não têm taxa, então a pessoa recebe o valor integral.
-- Toque em **Confirmar transferência**. No celular, você vê **Enviado!**; no aplicativo web, o formulário se fecha e o presente aparece em suas transações.
+- Confira quanto a pessoa recebe, mostrado abaixo da mensagem. Presentes não têm taxa, então a pessoa recebe o valor integral.
+- Toque em **Enviar** (o botão diz quantos feijões). No celular, você vê **Enviado!**; no aplicativo web, o formulário se fecha e o presente aparece em suas transações.
 
 Um presente não pode ser desfeito. Confira o nome antes de enviar.
 

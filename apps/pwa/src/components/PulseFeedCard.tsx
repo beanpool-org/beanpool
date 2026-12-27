@@ -147,7 +147,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onOpenPro
                                 </span>
                             )}
                         </div>
-                        <div className="flex flex-wrap items-center gap-x-1 text-xs text-nature-500 dark:text-nature-400 mt-0.5 min-w-0">
+                        <div className="flex flex-wrap items-center gap-x-1 text-xs text-text-muted mt-0.5 min-w-0">
                             <span className={isOfficialSource(item) ? "font-bold text-terra-600 dark:text-terra-400" : "font-medium"}>
                                 {isOfficialSource(item) ? t('\u{1F4F0} Local source') : `${platMeta.icon} ${platName}`}
                             </span>
@@ -172,7 +172,7 @@ export function PulseFeedCard({ item, currentPubkey, onMute, onDelete, onOpenPro
                                 e.stopPropagation();
                                 setShowReport(true);
                             }}
-                            className="min-h-[48px] min-w-[48px] flex items-center justify-center text-base rounded-lg bg-transparent text-nature-400 hover:text-red-600 dark:hover:text-red-300 hover:bg-nature-100 dark:hover:bg-nature-800 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
+                            className="min-h-[48px] min-w-[48px] flex items-center justify-center text-base rounded-lg bg-transparent text-text-muted hover:text-red-600 dark:hover:text-red-300 hover:bg-nature-100 dark:hover:bg-nature-800 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-red-500"
                             aria-label={t('Report this post')}
                             title={t('Report', undefined, 'button: report a post')}
                         >

@@ -3,11 +3,13 @@
  * (components/AppHeader.tsx, which App.tsx draws over the map) in App's own wrappers (its root row, the side bar from md up
  * and the header over the map), with the real stylesheet. The header is where Marty's "Online" came from: it draws at every
  * width, so the bar has to stand under it. Nothing here talks to a node: Playwright answers every /api request.
- * &dark=1 for the dark scheme.
+ * &dark=1 for the dark scheme. &bar=1 draws a bar where App draws its bottom bar (fixed at the foot, z-index 100), for
+ * e2e/sheets-320.mjs, which also picks a language (lib/language.ts's own storage).
  */
 import { createRoot } from 'react-dom/client';
 import { MobileHeader, SidebarStatus } from '../src/components/AppHeader';
 import { MapPage } from '../src/pages/MapPage';
+import { startLanguage } from '../src/lib/language';
 import '../src/index.css';
 
 const q = new URLSearchParams(location.search);
@@ -42,9 +44,10 @@ function Harness() {
                 <main style={{ flex: 1, minHeight: 0, overflowY: 'hidden', position: 'relative' }} className="md:pb-0">
                     <MapPage identity={IDENTITY as never} isMember={true} />
                 </main>
+                {q.get('bar') === '1' && <div data-testid="bottom-bar" style={{ position: 'fixed', left: 0, right: 0, bottom: 0, height: 'var(--bottom-nav-offset)', background: '#141a1a', zIndex: 100 }} />}
             </div>
         </div>
     );
 }
 
-createRoot(document.getElementById('root')!).render(<Harness />);
+startLanguage().finally(() => createRoot(document.getElementById('root')!).render(<Harness />));

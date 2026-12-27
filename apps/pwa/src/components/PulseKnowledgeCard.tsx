@@ -44,7 +44,7 @@ function Head({ id, text, timeAgo, topic }: { id: string; text: string; timeAgo:
                 </span>
                 <span className="min-w-0 flex-1">
                     <span id={id} data-testid="pulse-knowledge-heading" className="block font-bold text-sm leading-tight text-nature-900 dark:text-white break-words">{text}</span>
-                    {timeAgo && <span className="block mt-0.5 text-xs text-nature-500 dark:text-nature-400">{timeAgo}</span>}
+                    {timeAgo && <span className="block mt-0.5 text-xs text-text-muted">{timeAgo}</span>}
                 </span>
             </span>
             {topic && <span data-testid="pulse-knowledge-topic" className={`${TOPIC_CHIP} ml-auto`}>{upperCase(topicLabel(topic))}</span>}

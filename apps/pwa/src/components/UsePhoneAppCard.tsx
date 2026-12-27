@@ -106,7 +106,7 @@ export function UsePhoneAppCard({
             <button
                 type="button"
                 onClick={handleDismiss}
-                className="absolute top-3 right-3 text-nature-400 dark:text-nature-300 hover:text-nature-600 dark:hover:text-nature-200 min-w-[44px] min-h-[44px] flex items-center justify-center text-lg bg-transparent border-none cursor-pointer p-0"
+                className="absolute top-3 right-3 text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-nature-200 min-w-[44px] min-h-[44px] flex items-center justify-center text-lg bg-transparent border-none cursor-pointer p-0"
                 aria-label={t('Dismiss')}
             >
                 ✕
@@ -121,7 +121,7 @@ export function UsePhoneAppCard({
                     <p className="text-sm text-nature-600 dark:text-nature-300 m-0 mb-2 leading-relaxed">
                         {t('Your account comes with you.')}
                     </p>
-                    <p className="text-xs text-nature-500 dark:text-nature-400 m-0 mb-3 leading-relaxed">
+                    <p className="text-xs text-text-muted m-0 mb-3 leading-relaxed">
                         {isPhone
                             ? t('BeanPool works best as the app on your phone: notifications, photos from your camera, your account kept safe.')
                             : t('Have a phone? BeanPool works best as the app on your phone: notifications, photos from your camera, your account kept safe.')}

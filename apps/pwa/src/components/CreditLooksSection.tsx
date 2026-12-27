@@ -79,7 +79,7 @@ export function CreditLooksSection() {
 
     return (
         <div data-testid="credit-looks">
-            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">{t(W.looksTitle)}</div>
+            <div className="text-xs font-bold uppercase tracking-wider text-text-muted mb-2 px-1">{t(W.looksTitle)}</div>
             <div className="bg-white dark:bg-nature-900 rounded-2xl shadow-sm border border-nature-200 dark:border-nature-800 overflow-hidden">
                 <button
                     type="button"
@@ -89,7 +89,7 @@ export function CreditLooksSection() {
                     data-testid="credit-looks-toggle"
                 >
                     <span className="min-w-0 font-bold text-[15px] break-words">{t(W.looksTitle)}</span>
-                    <span aria-hidden="true" className="text-nature-400">{open ? '⌃' : '⌄'}</span>
+                    <span aria-hidden="true" className="text-text-muted">{open ? '⌃' : '⌄'}</span>
                 </button>
                 {open && (
                     <div className="px-4 pb-4 space-y-3">

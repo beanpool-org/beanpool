@@ -3,7 +3,7 @@ slug: commons-fund
 title: Quỹ Commons
 summary: Số đậu chung của cộng đồng: nguồn gốc từ đâu và được chi tiêu như thế nào.
 related: decisions, circulation-fee, enterprises, how-it-works
-source-hash: 416fee7816ac0759
+source-hash: 6d835ebf45fbbe0a
 ---
 
 ## Quỹ Commons là gì
@@ -18,7 +18,7 @@ source-hash: 416fee7816ac0759
 
 ## Xem quỹ Commons
 
-Nhấn **Chung**. Ở trên cùng, **Quỹ Commons** hiển thị số đậu mà quỹ đang nắm giữ. Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh tiêu đề Commons. Trong ứng dụng web, mở **Sổ cái**, nhấn **Ví**, sau đó nhấn **Quỹ Commons ⓘ**. Cả hai cách đều mở ra bảng điều khiển với **Cách hoạt động**, **Phí lưu thông** và **Bỏ phiếu**.
+Nhấn **Chung**. Ở trên cùng, **Quỹ Commons** hiển thị số đậu mà quỹ đang nắm giữ. Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh tiêu đề Commons. Trong ứng dụng web, mở **Sổ cái**, nhấn **Ví**, sau đó nhấn **Commons ⓘ**. Cả hai cách đều mở ra bảng điều khiển với **Cách hoạt động**, **Phí lưu thông** và **Bỏ phiếu**.
 
 Các doanh nghiệp, bao gồm cả những doanh nghiệp hoạt động vì Commons, được liệt kê trong **Chung**, dưới mục **Nhóm**. Nhấn vào một doanh nghiệp để xem số dư và từng hạt đậu ra vào. Mọi thành viên đều thấy các số tiền; ai đã trả hoặc được trả, và phần ghi chú, thì chỉ người quản lý của doanh nghiệp đó và thành viên liên quan mới nhìn thấy.
 

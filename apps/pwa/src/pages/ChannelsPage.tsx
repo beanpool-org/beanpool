@@ -210,7 +210,9 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
     return (
         <div className="max-w-2xl mx-auto p-4 sm:p-6 pb-24 min-h-full">
             {/* Header */}
-            <div className="flex items-center justify-between gap-3 mb-6 pb-4 border-b border-nature-200 dark:border-nature-800">
+            {/* Below 360 px the title has its own row under Back and View Feed: between them it was left so little room that it
+                broke inside its words ("Chann / els"). */}
+            <div className="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b border-nature-200 dark:border-nature-800">
                 <button
                     type="button"
                     onClick={onBack}
@@ -220,7 +222,7 @@ export function ChannelsPage({ identity, onBack, onViewFeed, onSharePost }: Prop
                     {t('‹ Back')}
                 </button>
 
-                <h2 className="text-lg sm:text-xl font-extrabold text-nature-950 dark:text-white m-0 tracking-tight text-center flex-1 min-w-0 break-words">
+                <h2 className="text-lg sm:text-xl font-extrabold text-nature-950 dark:text-white m-0 tracking-tight text-center flex-1 min-w-0 break-words max-[359px]:order-last max-[359px]:basis-full">
                     {t('Channels & Showcase')}
                 </h2>
 

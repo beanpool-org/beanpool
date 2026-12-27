@@ -120,7 +120,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-lg text-nature-500 hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-lg text-text-muted hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         aria-label={t('Close')}
                     >
                         ✕
@@ -239,7 +239,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                                         <span className="text-2xl" aria-hidden="true">{cat.emoji}</span>
                                         <div className="flex-1 min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(cat.label)}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(cat.desc)}</div>
+                                            <div className="text-xs text-text-muted">{t(cat.desc)}</div>
                                         </div>
                                         {active && <span className="text-emerald-600 font-bold">✓</span>}
                                     </button>
@@ -280,7 +280,7 @@ export function CreateGroupModal({ isOpen, onClose, onCreated, onStartWithBeans 
                                         <span className="text-2xl" aria-hidden="true">{JOIN_ICONS[pol.key]}</span>
                                         <div className="flex-1 min-w-0">
                                             <div className="text-sm font-bold text-nature-900 dark:text-white">{t(pol.label)}</div>
-                                            <div className="text-xs text-nature-500 dark:text-nature-400">{t(pol.desc)}</div>
+                                            <div className="text-xs text-text-muted">{t(pol.desc)}</div>
                                         </div>
                                         {active && <span className="text-emerald-600 font-bold">✓</span>}
                                     </button>

@@ -63,7 +63,7 @@ export function InvitedByCard({ vouchedInBy, broughtIn, isSelf, targetPubkey, on
                             <span className="block text-sm font-bold text-nature-950 dark:text-white break-words">{lines.title}</span>
                             {lines.sub && <span className="block text-xs font-semibold text-nature-600 dark:text-nature-300 break-words">{lines.sub}</span>}
                         </span>
-                        {vouchedInBy.kind === 'member' && canOpen(vouchedInBy.publicKey) && <span aria-hidden="true" className="text-nature-500 dark:text-nature-400">›</span>}
+                        {vouchedInBy.kind === 'member' && canOpen(vouchedInBy.publicKey) && <span aria-hidden="true" className="text-text-muted">›</span>}
                     </>
                 );
                 return vouchedInBy.kind === 'member' && canOpen(vouchedInBy.publicKey)
@@ -77,11 +77,11 @@ export function InvitedByCard({ vouchedInBy, broughtIn, isSelf, targetPubkey, on
                         <span className="flex-1 min-w-0 text-sm font-bold text-nature-950 dark:text-white break-words">{broughtInWords(broughtIn!)}</span>
                     </button>
                     {open && (branch === undefined ? (
-                        <p className="m-0 text-xs font-semibold text-nature-500 dark:text-nature-400">{t('Loading...')}</p>
+                        <p className="m-0 text-xs font-semibold text-text-muted">{t('Loading...')}</p>
                     ) : branch === null ? (
-                        <p className="m-0 text-xs font-semibold text-nature-500 dark:text-nature-400">{t('Couldn’t load this list. Check your connection and try again.')}</p>
+                        <p className="m-0 text-xs font-semibold text-text-muted">{t('Couldn’t load this list. Check your connection and try again.')}</p>
                     ) : branch.length === 0 ? (
-                        <p className="m-0 text-xs font-semibold text-nature-500 dark:text-nature-400">{t('Nobody yet.')}</p>
+                        <p className="m-0 text-xs font-semibold text-text-muted">{t('Nobody yet.')}</p>
                     ) : (
                         <ul className="m-0 p-0 list-none flex flex-col">
                             {branch.map((p) => {
@@ -96,7 +96,7 @@ export function InvitedByCard({ vouchedInBy, broughtIn, isSelf, targetPubkey, on
                                 return (
                                     <li key={p.publicKey}>
                                         {canOpen(p.publicKey)
-                                            ? <button type="button" className={`${rowClass} cursor-pointer py-1`} onClick={() => onOpenProfile!(p.publicKey)}>{line}<span aria-hidden="true" className="text-nature-500 dark:text-nature-400">›</span></button>
+                                            ? <button type="button" className={`${rowClass} cursor-pointer py-1`} onClick={() => onOpenProfile!(p.publicKey)}>{line}<span aria-hidden="true" className="text-text-muted">›</span></button>
                                             : <div className={`${rowClass} py-1`}>{line}</div>}
                                     </li>
                                 );

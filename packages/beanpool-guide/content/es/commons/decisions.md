@@ -3,7 +3,7 @@ slug: decisions
 title: Votar una Decisión
 summary: Encuentra Decisiones abiertas, vota, cambia tu voto y consulta los resultados.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Dónde
@@ -59,4 +59,4 @@ Toca **Historial de decisiones**. Elige **Todos**, **Ejecutada**, **Rechazada** 
 
 ## Más
 
-En el teléfono, toca el **ⓘ** junto al título de Bienes comunes para conocer cómo funcionan los frijoles de los Bienes comunes y la votación. En la app web, abre el **Registro**, toca **Billetera**, luego **Fondo de Bienes comunes ⓘ**.
+En el teléfono, toca el **ⓘ** junto al título de Bienes comunes para conocer cómo funcionan los frijoles de los Bienes comunes y la votación. En la app web, abre el **Registro**, toca **Billetera**, luego **Los Bienes comunes ⓘ**.

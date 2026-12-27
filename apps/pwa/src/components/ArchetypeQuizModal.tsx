@@ -167,7 +167,7 @@ export function ArchetypeQuizModal({
                         type="button"
                         aria-label={t('Close quiz modal')}
                         onClick={handleClose}
-                        className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 text-nature-500 hover:text-nature-900 dark:text-nature-400 dark:hover:text-white transition-colors cursor-pointer border-none text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="w-11 h-11 min-w-[44px] min-h-[44px] flex items-center justify-center rounded-xl bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 text-text-muted hover:text-nature-900 dark:hover:text-white transition-colors cursor-pointer border-none text-lg font-bold focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         ✕
                     </button>
@@ -282,7 +282,7 @@ export function ArchetypeQuizModal({
                                         style={{ width: `${Math.round(progress * 100)}%` }}
                                     />
                                 </div>
-                                <div className="text-xs font-semibold text-nature-500 dark:text-nature-400 text-right">
+                                <div className="text-xs font-semibold text-text-muted text-right">
                                     {t('Question {n} of {total}', { n: currentIndex + 1, total: totalQuestions })}
                                 </div>
                             </div>
@@ -376,7 +376,7 @@ export function ArchetypeQuizModal({
                                 <h4 className="text-sm font-bold text-nature-950 dark:text-white uppercase tracking-wider mb-1 flex items-center gap-1.5">
                                     <span aria-hidden="true">👥</span> {t('Who you work well with')}
                                 </h4>
-                                <p className="text-xs text-nature-500 dark:text-nature-400 mb-3 leading-normal">
+                                <p className="text-xs text-text-muted mb-3 leading-normal">
                                     {t('You tend to work well with people who prefer the styles of:')}
                                 </p>
                                 <div className="flex flex-wrap gap-2">

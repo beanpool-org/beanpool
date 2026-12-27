@@ -156,7 +156,7 @@ export function InvitePeopleSheet({ groupId, groupName, existing, invited, pendi
                         // Short enough to show whole at 320 px and 130% text (review of #1979, X4); the field's name says the rest.
                         placeholder={t('Search by name')}
                         aria-label={t('Search people in this community')}
-                        className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-nature-900 border border-nature-300 dark:border-nature-700 text-nature-900 dark:text-white placeholder:text-nature-500 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="w-full min-h-[44px] px-3 rounded-xl bg-white dark:bg-nature-900 border border-nature-300 dark:border-nature-700 text-nature-900 dark:text-white placeholder:text-text-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     />
                 </div>
                 <ul className="flex-1 overflow-y-auto min-h-[120px] px-2" aria-label={t('People')}>
@@ -180,7 +180,7 @@ export function InvitePeopleSheet({ groupId, groupName, existing, invited, pendi
                             <li key={p.publicKey}>
                                 <label className={`flex items-center gap-3 min-h-[48px] px-2 rounded-xl min-w-0 ${isUnpickable ? 'opacity-60' : 'cursor-pointer hover:bg-nature-200 dark:hover:bg-nature-800'}`}>
                                     {isInvited ? (
-                                        <span className="w-5 h-5 shrink-0 flex items-center justify-center text-nature-500 dark:text-nature-400" data-icon="clock-outline">
+                                        <span className="w-5 h-5 shrink-0 flex items-center justify-center text-text-muted" data-icon="clock-outline">
                                             <input
                                                 type="checkbox"
                                                 checked={false}

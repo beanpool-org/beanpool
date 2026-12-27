@@ -124,7 +124,7 @@ export function StartSomethingDialog({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-lg text-nature-500 hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-lg text-text-muted hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         aria-label={t('Close')}
                     >
                         ✕
@@ -165,7 +165,7 @@ export function StartSomethingDialog({
 
                     {marketRows.length > 0 && (
                         <>
-                            <div className="text-[11px] font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 pt-2 pb-1 px-1">
+                            <div className="text-[11px] font-bold uppercase tracking-wider text-text-muted pt-2 pb-1 px-1">
                                 {t('In the Market')}
                             </div>
                             {marketRows.map((row) => (

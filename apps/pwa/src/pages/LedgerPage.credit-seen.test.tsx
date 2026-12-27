@@ -75,6 +75,8 @@ const card = () => screen.queryByTestId('credit-seen-by-givers');
 const openLedger = async (props: Record<string, unknown> = {}) => {
     render(<LedgerPage identity={identity} isMember={true} {...props} />);
     await waitFor(() => expect(getBalance).toHaveBeenCalled());
+    // The Ledger opens on the Wallet; what givers see is with the level, on the Levels tab.
+    fireEvent.click(await screen.findByRole('button', { name: /Levels/ }));
 };
 
 describe('a community that trades in Beans: the member\'s own Ledger', () => {
@@ -103,7 +105,7 @@ describe('a community that trades in Beans: the member\'s own Ledger', () => {
         expect(body).toContain('People who give credit here (the owners, admins and vouchers) can see your balance and your credit line, and each look is recorded.');
         expect(body).not.toContain('They owe');
         // And it sits with the trust figures on the Levels tab, not on the Wallet.
-        expect(screen.getByTestId('trust-builders').compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+        expect(screen.getByTestId('ledger-trust-builders').compareDocumentPosition(c) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
         fireEvent.click(await screen.findByRole('button', { name: /Wallet/ }));
         expect(card()).toBeNull();
     });
@@ -144,7 +146,7 @@ describe('a community that trades in Beans: the member\'s own Ledger', () => {
         await act(async () => {});
         expect(card()).toBeNull();
         expect(document.body.textContent).not.toContain('Failed to fetch');
-        expect(screen.getByTestId('trust-builders')).toBeTruthy();
+        expect(screen.getByTestId('ledger-trust-builders')).toBeTruthy();
     });
 
     it('keeps nothing: no localStorage, sessionStorage or cache write holds a figure or a word of the card (red when the answer is cached for offline)', async () => {

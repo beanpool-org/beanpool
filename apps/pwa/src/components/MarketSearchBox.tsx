@@ -20,7 +20,7 @@ export function MarketSearchBox({ value, onChange }: { value: string; onChange: 
     const ruler = useFit(measure, long);
     return (
         <div className="flex-1 min-w-[120px] relative">
-            <span aria-hidden="true" className="absolute start-3 top-1/2 -translate-y-1/2 opacity-40 pointer-events-none text-nature-500 dark:text-nature-400" style={{ fontSize: 13 }}>🔍</span>
+            <span aria-hidden="true" className="absolute start-3 top-1/2 -translate-y-1/2 opacity-40 pointer-events-none text-text-muted" style={{ fontSize: 13 }}>🔍</span>
             <span ref={ruler} aria-hidden="true" data-words={long} className="absolute invisible pointer-events-none whitespace-nowrap text-[14px] font-medium before:content-[attr(data-words)]" />
             <input
                 value={value}

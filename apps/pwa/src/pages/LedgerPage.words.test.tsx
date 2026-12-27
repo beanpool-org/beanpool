@@ -17,7 +17,7 @@ import { LedgerPage } from './LedgerPage';
 import { getBalance, getMemberCards, getMembers, getTransactions, request, sendTransfer } from '../lib/api';
 import type { BeanPoolIdentity } from '../lib/identity';
 import { backToEnglish, bracketed, bypassing, showIn, xx } from '../words-w2.test-support';
-import { TIER_LEVELS, formatHundredths } from '@beanpool/core';
+import { TIER_LEVELS } from '@beanpool/core';
 import { webCatalog } from '../web-catalog.test-support';
 /** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
 const ruWords = webCatalog('ru');
@@ -96,36 +96,35 @@ async function open(balance: Record<string, unknown>) {
 }
 
 describe('the Ledger in the pseudo-locale', () => {
-    it('a Newcomer: the balance, the no-credit-line card, the Levels tab and each level\'s detail', async () => {
+    it('a Newcomer: the balance, the no-credit-line card, the Wallet\'s quiet Send and the Levels tab', async () => {
         await showIn('xx');
         await open(NEWCOMER);
-        // Slice R1: a newcomer sees the credit card, its left half striped and "no credit line yet" under it.
-        expect(screen.getByText(xx('no credit line yet'))).toBeInTheDocument();
+        // Slice R1: a newcomer sees the credit card, its left half striped and "no credit yet" under it.
+        expect(screen.getByText(xx('no credit yet'))).toBeInTheDocument();
         expect(screen.getByTestId('credit-sentence').textContent).toBe(xx('No credit line yet, so there is nothing to spend and nothing to repay.'));
-        expect(screen.getByText(xx('YOUR TRUST LEVEL'))).toBeInTheDocument();
-        expect(screen.getByText(xx('Send (needs 1st trade)'))).toBeInTheDocument();
-        expect(bracketed()).toBeGreaterThan(25);
+        expect(screen.getByTestId('ledger-send-why').textContent).toBe(xx('You can send Beans after your first trade in the Market.'));
         expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
 
-        // Each level in turn: Reached, the next, one further up (its floor, its perks, the trust still to go).
-        const shelf = screen.getByTestId('levels-shelf');
-        for (const button of within(shelf).getAllByRole('button')) {
-            fireEvent.click(button);
-            expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
-        }
-        expect(screen.getByTestId('level-detail').textContent).toContain(xx('Up ahead'));
+        fireEvent.click(screen.getByRole('button', { name: xx('🛡️ Levels') }));
+        expect(screen.getByText(xx('Your trust level'))).toBeInTheDocument();
+        expect(screen.getByText(xx('The four levels'))).toBeInTheDocument();
+        expect(bracketed()).toBeGreaterThan(20);
+        expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
     });
 
     it('a Resident: the credit card (slice R1), the Levels hero and the way to the next level', async () => {
         await showIn('xx');
         await open(RESIDENT);
-        expect(screen.getByText(xx('WHAT BUILDS YOUR TRUST'))).toBeInTheDocument();
         // The card's words are core's (credit-standing.ts): holding 450, one live Offer opening 200 of a 1,000 line.
         expect(screen.getByTestId('credit-headline').textContent).toBe(xx('You hold {amount} Beans').replace('{amount}', '450'));
         expect(screen.getByTestId('credit-card')).toBeInTheDocument();
-        expect(screen.getByText(xx('{n} trust to go').replace('{n}', formatHundredths(TIER_LEVELS[2].minCredit - RESIDENT.tierCredit_c)))).toBeInTheDocument();
         expect(barBold()).toHaveLength(0);
         expect(bypassing(document.body, { others: [...OTHERS, ...barBold()] })).toEqual([]);
+        fireEvent.click(screen.getByRole('button', { name: xx('🛡️ Levels') }));
+        expect(screen.getByText(xx('What builds your trust points'))).toBeInTheDocument();
+        expect(screen.getByTestId('ledger-trust-to-go').textContent).toBe(
+            xx('{n} more to {emoji} {level}').replace('{n}', String((TIER_LEVELS[2].minCredit - RESIDENT.tierCredit_c) / 100)).replace('{emoji}', TIER_LEVELS[2].emoji).replace('{level}', xx('Steward')));
+        expect(bypassing(document.body, { others: OTHERS })).toEqual([]);
     });
 
     it('a frozen line: the card, how far down a member in debit is, and the known part frozen under the bar', async () => {
@@ -168,17 +167,17 @@ describe('the Ledger in the pseudo-locale', () => {
         fireEvent.change(screen.getByPlaceholderText(xx('Search members...')), { target: { value: '' } });
         fireEvent.click(screen.getByRole('button', { name: /Dana/ }));
         fireEvent.change(screen.getByPlaceholderText(xx('Amount in Beans')), { target: { value: '9999' } });
-        expect(screen.getByText(xx('Recipient receives:'))).toBeInTheDocument();
+        expect(screen.getByText(xx('{name} gets:').replace('{name}', 'Dana'))).toBeInTheDocument();
         expect(bypassing(document.body, { others: [...OTHERS, ...barBold(), 'zzz', '9999'] })).toEqual([]);
 
         // More than they hold: refused in words, before anything is sent.
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: xx('Confirm Transfer') })); });
+        await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); });
         expect(screen.getByText(xx('You can only send Beans you hold — your balance is {balance}.').replace('{balance}', xx('{n} Beans').replace('{n}', '450')))).toBeInTheDocument();
         expect(sendTransfer).not.toHaveBeenCalled();
         // A send the node refused with no words of its own.
         fireEvent.change(screen.getByPlaceholderText(xx('Amount in Beans')), { target: { value: '5' } });
         vi.mocked(sendTransfer).mockRejectedValueOnce(new Error(''));
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: xx('Confirm Transfer') })); });
+        await act(async () => { fireEvent.click(screen.getByTestId('send-confirm')); });
         expect(await screen.findByText(xx('Transfer failed'))).toBeInTheDocument();
         expect(bypassing(document.body, { others: [...OTHERS, ...barBold(), '5'] })).toEqual([]);
     });
@@ -196,7 +195,8 @@ describe('the Ledger in the pseudo-locale', () => {
         await open(NEWCOMER);
         fireEvent.click(screen.getByRole('button', { name: xx('💸 Wallet') }));
         expect(await screen.findByText(xx('No transactions yet. Start trading on the Marketplace!'))).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: xx('🔒 Send Beans (needs 1 completed trade)') })).toBeDisabled();
+        expect(screen.getByTestId('ledger-send')).toBeDisabled();
+        expect(screen.getByTestId('ledger-send-why').textContent).toBe(xx('You can send Beans after your first trade in the Market.'));
         await act(async () => { fireEvent.click(screen.getByRole('button', { name: xx('⬇️ Export mine') })); });
         expect(said).toEqual([xx('Export failed')]);
         expect(bypassing(document.body, { others: OTHERS, said })).toEqual([]);
@@ -218,8 +218,7 @@ describe('the Ledger in the pseudo-locale', () => {
         vi.mocked(getMemberCards).mockRejectedValue(new TypeError('Failed to fetch'));
         vi.mocked(getBalance).mockResolvedValue({ ...RESIDENT, frozen: false } as any);
         render(<LedgerPage identity={identity} isMember={true} />);
-        // The answer first: before it, Send is the locked "🔒 Send Beans (needs 1 completed trade)", which the pattern below
-        // matches too, and a click on it opens nothing.
+        // The answer first: before it, Send waits, disabled, and a click on it opens nothing.
         await answerDrawn();
         fireEvent.click(await screen.findByRole('button', { name: xx('💸 Wallet') }));
         fireEvent.click(await screen.findByRole('button', { name: new RegExp(xx('Send Beans').replace(/[[\]~]/g, '.')) }));
@@ -236,21 +235,22 @@ describe('the Ledger in English', () => {
         await open(RESIDENT);
         expect(bracketed()).toBe(0);
         expect(screen.getByTestId('ledger-balance').textContent).toBe('+450');
-        expect(screen.getByText('Level 2 of 4 · credit line 1,000 Beans')).toBeInTheDocument();
-        expect(document.body.textContent).toContain('more trust to');
+        // It opens on the Wallet.
+        expect(screen.getByTestId('ledger-wallet')).toBeInTheDocument();
         // The credit card's words (slice R1), core's: holding 450, one live Offer opening 200 of the 1,000 line.
         expect(screen.getByTestId('credit-sentence').textContent).toBe('You can spend 650: your 450 Beans, then 200 of your 1,000 credit line.');
-        expect(screen.getByRole('button', { name: 'View Elder level details' })).toBeInTheDocument();
-        expect(screen.getByText('+300 trust')).toBeInTheDocument();
-        expect(screen.getByText('3 reviews')).toBeInTheDocument();
-        expect(screen.getByRole('button', { name: '🛡️ Levels' })).toBeInTheDocument();
-        fireEvent.click(screen.getByRole('button', { name: '💸 Wallet' }));
-        expect(await screen.findByText('Credit line')).toBeInTheDocument();
-        expect(screen.getByText('≈ 25.0 hrs capacity')).toBeInTheDocument();
-        expect(screen.getByText('🌱 View Solvency & Tax')).toBeInTheDocument();
+        expect(screen.getByText('Credit line', { selector: 'p' })).toBeInTheDocument();
+        expect(screen.getByText('about 25 hours of help')).toBeInTheDocument();
+        expect(screen.getByText('About the Commons ›')).toBeInTheDocument();
         expect(screen.getByText('Recent Transactions')).toBeInTheDocument();
         expect(screen.getByText('No transactions yet. Start trading on the Marketplace!')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: '⬇️ Export mine' })).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: '🛡️ Levels' }));
+        expect(screen.getByTestId('ledger-level-line').textContent).toBe('Level 2 of 4');
+        expect(screen.getByTestId('ledger-trust-points').textContent).toBe('400 trust points');
+        expect(screen.getByTestId('ledger-trust-to-go').textContent).toBe('200 more to 🏛️ Steward');
+        expect(screen.getByTestId('levels-list').textContent).toContain('Elder');
+        expect(screen.getByText('4.5 ★ · 3 reviews')).toBeInTheDocument();
     });
 
     it('a confirmed member (floor -1,000, 0 Trust Points): sees no level promising a floor, and their own line once', async () => {
@@ -258,38 +258,18 @@ describe('the Ledger in English', () => {
             balance_c: 0, floor_c: -100000, usableFloor_c: -100000, activated: true, knownGrant_c: 100000, tierCredit_c: 0, earnedCredit_c: 0,
             tier: { name: 'Newcomer' }, callsign: 'Visitor',
         });
-        const detail = screen.getByTestId('level-detail');
-        expect(within(detail).getByText('Your credit line')).toBeInTheDocument();
-        // Its own line as the card names it (credit bar R4): a figure, never below zero, thousands grouped ("−1,000" before).
-        expect(within(detail).getByText('1,000')).toBeInTheDocument();
-        expect(within(detail).queryByText('−1,000')).toBeNull();
-        expect(screen.queryByText('Floor starts at')).toBeNull();
-        expect(screen.queryByText('Floor from this tier')).toBeNull();
-        // Their line is open already: no 'your first completed trade … opens your credit line' above it
-        expect(within(detail).getByText(/and your credit line is already open\.$/)).toBeInTheDocument();
-        expect(within(detail).queryByText(/opens your credit line/)).toBeNull();
+        // Their line is said once, in the Wallet, by the name the card gives it: a figure, never below zero, thousands grouped.
+        expect(screen.getByTestId('ledger-tile-credit-line').textContent).toBe('1,000 Beans');
+        expect(within(screen.getByTestId('ledger-wallet')).queryByText('−1,000')).toBeNull();
+        expect(screen.queryByText(/opens your credit line|Floor starts at|Floor from this tier/)).toBeNull();
 
-        const shelf = screen.getByTestId('levels-shelf');
-        const buttons = within(shelf).getAllByRole('button');
-        // Click Resident
-        fireEvent.click(buttons[1]);
-        expect(within(detail).getByText('from 200 trust')).toBeInTheDocument();
-        expect(within(detail).queryByText('Floor starts at')).toBeNull();
-        expect(within(detail).queryByText('Floor from this tier')).toBeNull();
-        expect(within(detail).queryByText(/^[-−]200$/)).toBeNull();
-
-        // Click Steward
-        fireEvent.click(buttons[2]);
-        expect(within(detail).getByText('from 600 trust')).toBeInTheDocument();
-        expect(within(detail).queryByText('Floor starts at')).toBeNull();
-        expect(within(detail).queryByText('Floor from this tier')).toBeNull();
-        expect(within(detail).queryByText(/^[-−]600$/)).toBeNull();
-
-        // Click Elder
-        fireEvent.click(buttons[3]);
-        expect(within(detail).getByText('from 1,400 trust')).toBeInTheDocument();
-        expect(within(detail).queryByText('Floor starts at')).toBeNull();
-        expect(within(detail).queryByText('Floor from this tier')).toBeNull();
+        fireEvent.click(screen.getByRole('button', { name: '🛡️ Levels' }));
+        const levels = [screen.getByTestId('ledger-trust-card'), screen.getByTestId('levels-list')].map(el => el.textContent).join(' ');
+        // No level promises a floor or a credit line: a level gives none, and each says only where it starts.
+        expect(levels).not.toMatch(/credit line|Floor|[-−]\d/);
+        expect(levels).toContain('From 200 trust points.');
+        expect(levels).toContain('From 600.');
+        expect(levels).toContain('From 1,400.');
     });
 });
 
@@ -305,21 +285,26 @@ describe('a switch to Russian redraws the Ledger', () => {
         render(<Root />);
         expect((await screen.findAllByText(SEND)).length).toBeGreaterThan(0);
 
+        fireEvent.click(screen.getByRole('button', { name: '🛡️ Levels' }));
+        const WALLET_TAB = '💸 Wallet';
         await showIn('ru');
+        fireEvent.click(screen.getByRole('button', { name: (RU[WALLET_TAB] as string | undefined) ?? WALLET_TAB }));
         expect(screen.getAllByText(RU[SEND] as string).length).toBeGreaterThan(0);
         expect(screen.queryByText(SEND)).toBeNull();
         // Not in the web's Russian words yet (the drafting pass adds them): the English, never a blank.
-        expect(screen.getByText(typeof RU['YOUR TRUST LEVEL'] === 'string' ? (RU['YOUR TRUST LEVEL'] as string) : 'YOUR TRUST LEVEL')).toBeInTheDocument();
+        fireEvent.click(screen.getByRole('button', { name: (RU['🛡️ Levels'] as string | undefined) ?? '🛡️ Levels' }));
+        expect(screen.getByText(typeof RU['Your trust level'] === 'string' ? (RU['Your trust level'] as string) : 'Your trust level')).toBeInTheDocument();
         expect(document.documentElement.lang).toBe('ru');
 
         await showIn('en');
+        fireEvent.click(screen.getByRole('button', { name: WALLET_TAB }));
         expect(screen.getAllByText(SEND).length).toBeGreaterThan(0);
     });
 });
 
 describe('the credit card before the balance is in (round 2 of #3134): never a credit fact from an answer that isn\'t there', () => {
     /** Words the card would say from an empty answer: the starter card's, untrue for a member with a line. */
-    const EMPTY_ANSWER_WORDS = /no credit line yet|nothing to spend|You are at zero|Your credit line opens with/i;
+    const EMPTY_ANSWER_WORDS = /no credit (line )?yet|nothing to spend|You are at zero|Your credit line opens with/i;
 
     it('while the balance is being read: the card\'s shape and "Loading…", no figure, no sentence, no note', async () => {
         vi.mocked(getBalance).mockReturnValue(new Promise(() => {}) as any);

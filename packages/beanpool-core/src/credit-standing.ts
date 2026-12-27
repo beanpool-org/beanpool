@@ -174,8 +174,8 @@ export function creditStanding(a: CreditStandingAnswer): CreditStanding {
 export const CREDIT_STANDING_WORDS = {
     limit: word('your limit'),
     balanced: word('balanced'),
-    feeStarts: word('monthly fee starts'),
-    noLineYet: word('no credit line yet'),
+    feeStarts: word('fee starts'),
+    noLineYet: word('no credit yet'),
     opens: word('Opens how this works.'),
     /** Each mark's one line, under it from 640 px wide (amendment §2); on a narrow screen the sheet carries them. */
     limitLine: word('The lowest your balance can go.'),

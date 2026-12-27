@@ -337,7 +337,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                         </button>
                     </div>
                 </div>
-                <p className="text-xs sm:text-sm text-nature-500 dark:text-nature-400 m-0">
+                <p className="text-xs sm:text-sm text-text-muted m-0">
                     {activeLane === 'local'
                         ? t('News and notices from around the shire')
                         : t('What your neighbours are creating and sharing')}
@@ -353,7 +353,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                         className={`flex-1 min-w-0 flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border-none ${
                             activeLane === 'neighbours'
                                 ? 'bg-white dark:bg-nature-800 text-nature-950 dark:text-white shadow-sm'
-                                : 'bg-transparent text-nature-500 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white'
+                                : 'bg-transparent text-text-muted hover:text-nature-900 dark:hover:text-white'
                         }`}
                         aria-pressed={activeLane === 'neighbours'}
                     >
@@ -370,7 +370,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
                         className={`flex-1 min-w-0 flex items-center justify-center gap-1.5 py-2 px-2 sm:px-3 rounded-xl text-xs sm:text-sm font-bold transition-all cursor-pointer border-none ${
                             activeLane === 'local'
                                 ? 'bg-white dark:bg-nature-800 text-nature-950 dark:text-white shadow-sm'
-                                : 'bg-transparent text-nature-500 dark:text-nature-400 hover:text-nature-900 dark:hover:text-white'
+                                : 'bg-transparent text-text-muted hover:text-nature-900 dark:hover:text-white'
                         }`}
                         aria-pressed={activeLane === 'local'}
                     >
@@ -451,7 +451,7 @@ export function PulsePage({ identity, onOpenProfile, profile, onNavigate }: Prop
 
             {/* Feed List or Empty State */}
             {loading && !refreshing ? (
-                <div className="flex flex-col items-center justify-center p-12 text-nature-500 dark:text-nature-400">
+                <div className="flex flex-col items-center justify-center p-12 text-text-muted">
                     <div className="w-8 h-8 rounded-full border-4 border-nature-200 dark:border-nature-800 border-t-terra-500 animate-spin mb-3"></div>
                     <span className="text-xs sm:text-sm">{t('Loading community feed…')}</span>
                 </div>

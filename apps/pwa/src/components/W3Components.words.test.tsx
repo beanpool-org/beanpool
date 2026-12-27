@@ -38,7 +38,7 @@ vi.mock('leaflet', () => {
         default: {
             map: vi.fn(() => ({ setView: vi.fn(), fitBounds: vi.fn(), on: vi.fn(), off: vi.fn(), remove: vi.fn(), getZoom: vi.fn(() => 13), invalidateSize: vi.fn() })),
             tileLayer: vi.fn(() => ({ addTo: vi.fn() })),
-            marker: vi.fn(layer), circle: vi.fn(layer), divIcon: vi.fn((o) => o),
+            marker: vi.fn(layer), circle: vi.fn(layer), divIcon: vi.fn((o) => o), icon: vi.fn((o) => o),
         },
     };
 });

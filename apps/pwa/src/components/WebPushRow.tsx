@@ -75,7 +75,7 @@ export function WebPushRow({ identity, env }: { identity: BeanPoolIdentity; env?
             <div className="flex flex-wrap justify-between items-center gap-3">
                 <div className="min-w-0">
                     <div className="text-sm font-bold text-nature-900 dark:text-white">{t(WEB_PUSH_ROW_WORDS.name)}</div>
-                    {status && <div className="text-xs text-nature-500 dark:text-nature-400" data-testid="web-push-status">{status}</div>}
+                    {status && <div className="text-xs text-text-muted" data-testid="web-push-status">{status}</div>}
                     {told && <div dir="auto" className="text-xs text-nature-600 dark:text-nature-300 mt-1 break-words" data-testid="web-push-told">{told}</div>}
                     {/* The reason first, before the tap that asks: the join's own (core notifyJoinWords, slice N5a), never the
                         old "Nothing else.", which was not true. */}

@@ -3,7 +3,7 @@ slug: decisions
 title: Votar em uma Decisão
 summary: Encontre Decisões abertas, vote, altere seu voto e veja os resultados.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Onde encontrar
@@ -59,4 +59,4 @@ Toque em **Histórico de decisões**. Escolha **Tudo**, **Executada**, **Rejeita
 
 ## Mais
 
-No celular, toque no **ⓘ** ao lado do título Bens comuns para ver como funcionam os feijões dos Bens comuns e a votação. No aplicativo web, abra o **Registro**, toque em **Carteira** e depois em **Fundo dos Bens comuns ⓘ**.
+No celular, toque no **ⓘ** ao lado do título Bens comuns para ver como funcionam os feijões dos Bens comuns e a votação. No aplicativo web, abra o **Registro**, toque em **Carteira** e depois em **Os Bens comuns ⓘ**.

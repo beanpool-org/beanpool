@@ -175,7 +175,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
 
     if (readState === 'loading') {
         return (
-            <div className="min-h-full bg-white dark:bg-nature-900 p-8 text-center text-nature-500 dark:text-nature-300 font-medium animate-pulse">
+            <div className="min-h-full bg-white dark:bg-nature-900 p-8 text-center text-text-muted dark:text-nature-300 font-medium animate-pulse">
                 {t('Loading profile...')}
             </div>
         );
@@ -195,7 +195,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                     >
                         {t('Try again')}
                     </button>
-                    <button onClick={onDone} className="w-full min-h-[44px] mt-3 py-2 bg-transparent border-none text-nature-500 hover:text-nature-700 dark:text-nature-400 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
+                    <button onClick={onDone} className="w-full min-h-[44px] mt-3 py-2 bg-transparent border-none text-text-muted hover:text-nature-700 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
                         {t('Cancel')}
                     </button>
                 </div>
@@ -216,7 +216,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                             className={`h-1.5 rounded-full flex-1 transition-colors ${i <= idx ? 'bg-nature-900 dark:bg-white' : 'bg-nature-200 dark:bg-nature-800'}`}
                         />
                     ))}
-                    <span className="ml-2 text-xs font-semibold text-nature-500 dark:text-nature-400 whitespace-nowrap">
+                    <span className="ml-2 text-xs font-semibold text-text-muted whitespace-nowrap">
                         {t('Step {n} of {total}', { n: idx + 1, total: ORDER.length })}
                     </span>
                 </div>
@@ -224,7 +224,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                 {step === 'name' && (
                     <>
                         <h2 className="text-xl font-bold text-nature-950 dark:text-white mb-1">{t('👋 Your name')}</h2>
-                        <p className="text-sm text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
+                        <p className="text-sm text-text-muted mb-5 leading-relaxed">
                             {t('This is how neighbours will know you. You can change it any time.')}
                         </p>
                         <input
@@ -247,7 +247,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                         >
                             {t('Next →')}
                         </button>
-                        <button onClick={onDone} className="w-full mt-3 py-2 bg-transparent border-none text-nature-400 hover:text-nature-600 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
+                        <button onClick={onDone} className="w-full mt-3 py-2 bg-transparent border-none text-text-muted hover:text-nature-900 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
                             {t('Cancel')}
                         </button>
                     </>
@@ -256,7 +256,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                 {step === 'avatar' && (
                     <>
                         <h2 className="text-xl font-bold text-nature-950 dark:text-white mb-1">{t('📸 Choose your look')}</h2>
-                        <p className="text-sm text-nature-500 dark:text-nature-400 mb-5 leading-relaxed">
+                        <p className="text-sm text-text-muted mb-5 leading-relaxed">
                             {t('Add a photo — whatever feels like you.')}
                         </p>
                         <div className="text-center mb-6">
@@ -312,7 +312,7 @@ export function ProfileSetup({ identity, onDone, onIdentityUpdated }: Props) {
                         >
                             {saving ? t('Saving...') : t('Done ✓')}
                         </button>
-                        <button onClick={() => { setError(null); setStep('name'); }} disabled={saving} className="w-full mt-3 py-2 bg-transparent border-none text-nature-400 hover:text-nature-600 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
+                        <button onClick={() => { setError(null); setStep('name'); }} disabled={saving} className="w-full mt-3 py-2 bg-transparent border-none text-text-muted hover:text-nature-900 dark:hover:text-nature-300 text-sm font-semibold cursor-pointer">
                             {t('← Back')}
                         </button>
                     </>

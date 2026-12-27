@@ -133,12 +133,12 @@ export function AddressSearch({ onPick, words = eventWords() }: AddressSearchPro
                             className={`min-h-[48px] px-3 py-2 cursor-pointer text-sm ${selectedIndex === idx ? 'bg-violet-50 dark:bg-violet-950/40' : 'hover:bg-nature-50 dark:hover:bg-nature-700'}`}
                         >
                             <div className="font-semibold text-nature-900 dark:text-white break-words">{item.shortName || item.displayName}</div>
-                            <div className="text-xs text-nature-500 dark:text-nature-300 line-clamp-2 break-words">{item.displayName}</div>
+                            <div className="text-xs text-text-muted dark:text-nature-300 line-clamp-2 break-words">{item.displayName}</div>
                         </li>
                     ))}
                 </ul>
             )}
-            <p className="m-0 mt-1 text-[11px] text-nature-500 dark:text-nature-400">
+            <p className="m-0 mt-1 text-[11px] text-text-muted">
                 {words.source}
             </p>
         </div>

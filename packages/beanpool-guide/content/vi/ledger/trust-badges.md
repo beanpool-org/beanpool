@@ -27,8 +27,8 @@ Những gì điểm tin cậy của bạn làm thay đổi chính là độ sâu
 
 ## Nơi xem huy hiệu
 
-- **Sổ cái**, sau đó chọn **Cấp bậc:** huy hiệu của bạn, số điểm tin cậy bạn đang có, và bạn cần thêm bao nhiêu điểm nữa để đạt cấp tiếp theo. **TẤT CẢ CÁC CẤP** hiển thị tất cả các huy hiệu. Cấp bạn chưa đạt được sẽ ghi **Cấp tiếp theo** hoặc **Sắp tới**, cùng với số điểm tin cậy cần thiết: một mục tiêu để bạn phấn đấu, không bao giờ là thứ bị che giấu hay ngăn cản bạn.
-- **ĐIỀU GÌ XÂY DỰNG ĐIỂM TIN CẬY CỦA BẠN:** số lượng bạn đã giao dịch, với bao nhiêu người, và điểm đánh giá của bạn.
+- **Sổ cái**, sau đó chọn **Cấp bậc:** huy hiệu của bạn, điểm tin cậy của bạn, và còn bao nhiêu nữa để đến mức tiếp theo. **Bốn mức** hiển thị mọi huy hiệu và nơi nó bắt đầu: một mục tiêu để phấn đấu, không bao giờ là thứ bị giữ lại không cho bạn.
+- **Điều tạo nên điểm tin cậy của bạn:** bạn đã giao dịch bao nhiêu ở Chợ, với bao nhiêu người, và các đánh giá về bạn.
 - Trên các bài đăng và hồ sơ, bên cạnh tên của mỗi thành viên.
 
 Trên điện thoại, bộ lọc **Tin cậy** của Chợ có thể chỉ hiển thị các bài đăng từ những thành viên có huy hiệu nhất định trở lên, chỉ **Người mới**, hoặc chỉ các thành viên **Sáng lập**, những người chưa từng giao dịch. Trong ứng dụng web, **🌱 Thành viên mới** hiển thị các bài đăng từ các thành viên chưa từng giao dịch.

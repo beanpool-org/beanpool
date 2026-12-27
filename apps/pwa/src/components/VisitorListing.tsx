@@ -148,7 +148,7 @@ export function VisitorPostDetail({ post, beans, distanceKm, onBack, backLabel, 
                 <button
                     type="button"
                     onClick={onBack}
-                    className="mb-4 min-h-[48px] flex items-center gap-2 text-nature-500 hover:text-nature-700 dark:text-nature-400 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer bg-transparent border-0 p-0"
+                    className="mb-4 min-h-[48px] flex items-center gap-2 text-text-muted hover:text-nature-700 dark:hover:text-nature-200 font-bold transition-colors cursor-pointer bg-transparent border-0 p-0"
                 >
                     <span className="text-xl leading-none" aria-hidden="true">←</span> {backLabel ?? t('Back to Market')}
                 </button>
@@ -213,7 +213,7 @@ export function VisitorPostDetail({ post, beans, distanceKm, onBack, backLabel, 
                                 )}
                                 {post.type !== 'event' && !copy && (
                                     <p data-testid="visitor-detail-terms" className="m-0 mb-2 text-sm">
-                                        <span className="font-bold uppercase tracking-wide text-xs text-nature-500 dark:text-nature-400">{beans ? t('Price:') : t('In return:')}</span>{' '}
+                                        <span className="font-bold uppercase tracking-wide text-xs text-text-muted">{beans ? t('Price:') : t('In return:')}</span>{' '}
                                         <span className="font-bold text-nature-900 dark:text-white">{visitorPriceText(post, beans)}</span>
                                     </p>
                                 )}

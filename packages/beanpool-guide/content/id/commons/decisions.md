@@ -3,7 +3,7 @@ slug: decisions
 title: Memilih dalam Keputusan
 summary: Temukan Keputusan yang terbuka, berikan suara, ubah pilihanmu, dan lihat hasilnya.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Di mana menemukannya
@@ -59,4 +59,4 @@ Ketuk **Riwayat Keputusan**. Pilih **Semua**, **Dilaksanakan**, **Ditolak**, ata
 
 ## Lebih lanjut
 
-Di ponsel, ketuk tanda **ⓘ** di samping judul Sarana Bersama untuk mengetahui cara kerja kacang Sarana Bersama dan pemungutan suara. Di web app, buka **Buku kas**, ketuk **Dompet**, lalu **Pool Bersama ⓘ**.
+Di ponsel, ketuk tanda **ⓘ** di samping judul Sarana Bersama untuk mengetahui cara kerja kacang Sarana Bersama dan pemungutan suara. Di web app, buka **Buku kas**, ketuk **Dompet**, lalu **Sarana Bersama ⓘ**.

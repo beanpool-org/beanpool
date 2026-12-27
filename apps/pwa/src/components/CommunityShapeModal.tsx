@@ -59,7 +59,7 @@ export function CommunityShapeModal({ isOpen, onClose, features, onOpenGuide }: 
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-nature-500 hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer text-lg font-bold p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl transition-colors"
+                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-none cursor-pointer text-lg font-bold p-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 rounded-xl transition-colors"
                         aria-label={t('Close')}
                         data-testid="community-shape-close"
                     >

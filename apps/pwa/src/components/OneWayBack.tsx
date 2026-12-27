@@ -401,7 +401,7 @@ export function OneWayBackCard({ identity, placement, onSeeWords, result, naviga
                                     update({ ...here, putAwayAt: at });
                                     onPutAway?.(at);
                                 }}
-                                className="shrink-0 min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full bg-transparent border-none text-nature-400 dark:text-nature-300 hover:text-nature-600 dark:hover:text-nature-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
+                                className="shrink-0 min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center rounded-full bg-transparent border-none text-text-muted dark:text-nature-300 hover:text-nature-900 dark:hover:text-nature-200 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500">
                                 ✕
                             </button>
                         )}

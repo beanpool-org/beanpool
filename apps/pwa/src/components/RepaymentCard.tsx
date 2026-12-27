@@ -167,7 +167,7 @@ export function RepaymentCard({ repayment, onPaid, place = 'top' }: { repayment:
                             <span id={rowTitle} className="block text-sm font-extrabold text-nature-950 dark:text-white">{t(REPAYMENT_WORDS.payTitle)}</span>
                             <span id={rowLine} className="block mt-0.5 text-xs leading-snug text-nature-600 dark:text-nature-300 [overflow-wrap:anywhere]">{t(REPAYMENT_WORDS.payRowLine)}</span>
                         </span>
-                        <span aria-hidden="true" className="shrink-0 text-lg font-bold text-nature-500 dark:text-nature-300">›</span>
+                        <span aria-hidden="true" className="shrink-0 text-lg font-bold text-text-muted dark:text-nature-300">›</span>
                     </button>
                 )
             ) : (

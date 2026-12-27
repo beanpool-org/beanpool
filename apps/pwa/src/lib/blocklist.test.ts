@@ -322,9 +322,13 @@ describe('the block list the community keeps for the account', () => {
         await vi.waitFor(() => expect(getBlocklistStatus().loaded).toBe(true));
         await blockUser(K1, ME, 'Harassment', 'post_99');
         expect(api.reportAbuse).toHaveBeenCalledWith(ME, K1, 'Harassment', 'post_99');
-        // Blocked already: no second report.
-        await blockUser(K1, ME, 'Harassment', 'post_99');
-        expect(api.reportAbuse).toHaveBeenCalledTimes(1);
+        // Blocked already: a reason the member picked still goes, and the node answers a repeat as the report on file. This held the
+        // opposite, from when a block filed a report by itself, and so a Child safety report was lost (deciding review of #3521).
+        await blockUser(K1, ME, 'Child safety: a');
+        expect(vi.mocked(api.reportAbuse).mock.calls).toEqual([[ME, K1, 'Harassment', 'post_99'], [ME, K1, 'Child safety: a', undefined]]);
+        // A block alone reports nobody, blocked already or not.
+        await blockUser(K1);
+        expect(api.reportAbuse).toHaveBeenCalledTimes(2);
 
         vi.mocked(api.reportAbuse).mockRejectedValueOnce(new Error('Network error'));
         await blockUser(K2, ME, 'Spam', 'post_88');

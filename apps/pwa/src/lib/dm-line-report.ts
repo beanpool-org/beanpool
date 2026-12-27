@@ -14,7 +14,8 @@
  * in front of the node answered, not the node) is no answer from the node: it is not the hourly limit, blocks nobody and
  * throws the busy sentence.
  */
-import { dmLineDisclosureFor, t } from '@beanpool/core';
+import { dmLineDisclosureFor, reportAgainLine, t } from '@beanpool/core';
+import { twoSentences } from '../components/key-lines';
 import { getConversationMessages, reportDmLineApi, type ApiMessage, type Conversation } from './api';
 import { blockUser } from './blocklist';
 import { requestPreviewLines, requestReportRefused, type RequestReportOutcome } from './dm-requests';
@@ -51,8 +52,9 @@ export async function reportRequestAndBlock(conv: Conversation & { request: NonN
         await (outcome === 'no_line' || outcome === 'refused' ? blockUser(conv.request.from, me.publicKey, reason, undefined, conv.peerCallsign) : blockUser(conv.request.from));
     } catch (e) {
         // The node's own refusal, the limit of 500 blocks above all, which trying again won't change: its sentence, as Block
-        // shows it (a BlocklistError carries the status). No answer from the node is what a second try is for.
-        if (requestReportRefused(e)) throw e;
+        // shows it (a BlocklistError carries the status). No answer from the node is what a second try is for. A report that
+        // did not go as the line goes with the block, so with no block none went: that is said too, with how to send it.
+        if (requestReportRefused(e)) throw outcome === 'reported' ? e : new Error(twoSentences((e as Error).message, twoSentences(t('Your report could not be sent.'), reportAgainLine())));
         throw new Error(outcome === 'reported' ? t('Reported, but not blocked. Please try again.') : t('That did not go through. Please try again.'));
     }
     return outcome;

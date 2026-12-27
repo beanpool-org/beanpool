@@ -749,13 +749,14 @@ describe('a request card', () => {
         expect(screen.queryByText('Reported, but not blocked. Please try again.')).toBeNull();
     });
 
-    it('with no line left too: the node\'s own sentence, never "try again"', async () => {
+    // The report of the person goes with the block, so with no room for the block it did not go either: said too (#3521's round 2).
+    it('with no line left too: the node\'s own sentence, that the report did not go and how to send it, never "try again"', async () => {
         const full = 'You can block up to 500 people. Unblock someone to block another.';
         node.list = annListWith([requestEntry(bo, CONV)]);
         node.reads[CONV] = readOf(pending(), [tombstone(line(bo, 'Hello'))]);
         vi.mocked(blockUser).mockRejectedValueOnce(Object.assign(new Error(full), { status: 409, code: 'block_limit' }));
         render(<MessagesPage identity={idOf(ann)} />);
-        expect(await within(await submitReport()).findByText(full)).toBeInTheDocument();
+        expect(await within(await submitReport()).findByText(`${full} Your report could not be sent. To send a report again, open the member's profile, tap ⋯ (More options), then Report.`)).toBeInTheDocument();
         expect(screen.queryByText('That did not go through. Please try again.')).toBeNull();
     });
 

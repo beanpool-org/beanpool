@@ -280,6 +280,9 @@ export function startBlocklist(ownerPubkey: string): () => void {
  * community's moderators with it only where the member picked a `reason` for one (lib/dm-line-report.ts: Report on a message
  * request), never with a sentence of the app's own, and waits in memory if it can't go now (`name`: theirs as the screen has
  * it, to tell the member of it). Resolves true once the block is in place; throws a BlocklistError, with nothing changed here, when the node didn't take it.
+ *
+ * The report goes whether or not the block is new: a member who submits again, after an answer that was lost or with another
+ * reason, may have blocked them already, and the node answers a repeat as the report on file (or makes that one Child safety).
  */
 export async function blockUser(
     targetPubkey: string,
@@ -298,12 +301,13 @@ export async function blockUser(
     }
     takeNodeAnswer(res, asked);
     emit();
-    if (reporterPubkey && reason && Array.isArray(res.added) && res.added.includes(targetPubkey)) {
+    if (reporterPubkey && reason) {
+        const report: PendingReport = { reporterPubkey, targetPubkey, ...(name ? { name } : {}), reason, postId, timestamp: Date.now() };
         try {
             await reportAbuse(reporterPubkey, targetPubkey, reason, postId);
+            sentInPlaceOfWaiting(report);
         } catch (err) {
             console.warn('[blocklist] The report sent with the block did not go:', err);
-            const report: PendingReport = { reporterPubkey, targetPubkey, ...(name ? { name } : {}), reason, postId, timestamp: Date.now() };
             if (refusedForGood(err) || !queueReportForRetry(report)) giveUp([report]);
         }
     }
@@ -397,6 +401,14 @@ export function queueReportForRetry(report: PendingReport): boolean {
     giveUpOld();
     sayNews();
     return true;
+}
+
+/** `sent` went: an earlier one of the same person no longer waits, nor is said to, unless it is a Child safety one and `sent` is not. */
+function sentInPlaceOfWaiting(sent: PendingReport): void {
+    const left = pendingReports.filter(p => !samePerson(p, sent) || (isChildSafetyReport(p) && !isChildSafetyReport(sent)));
+    if (left.length === pendingReports.length) return;
+    pendingReports = left;
+    sayNews();
 }
 
 /** The reports waiting in memory (for tests and diagnostics). */

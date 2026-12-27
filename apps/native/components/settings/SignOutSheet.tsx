@@ -54,7 +54,7 @@ export function SignOutSheet({ identity, colors, question, busy, onQuestion, onS
                     <ActivityIndicator size="small" color={colors.text.secondary} />
                     <Text style={[styles.line, { color: colors.text.body }]}>{t('Checking…')}</Text>
                 </View>
-                <SheetButton button={{ action: 'cancel', label: t('Cancel'), look: 'plain' }} colors={colors} onPress={onClose} />
+                <SheetButton button={{ label: t('Cancel'), look: 'plain' }} colors={colors} onPress={onClose} />
             </View>
         );
     }
@@ -87,10 +87,10 @@ export function SignOutSheet({ identity, colors, question, busy, onQuestion, onS
                         <Text style={[styles.line, styles.bold, { color: colors.text.body }]}>{settingsLineWords(NAMES_COPY.title)}</Text>
                         <Text style={[styles.line, { color: colors.text.body }]}>{settingsLineWords(note.text)}</Text>
                     </View>
-                    <SheetButton button={{ action: 'sign-out', label: settingsLineWords(NAMES_COPY.tryAgain), look: 'main' }} colors={colors} disabled={busy} onPress={() => signOut(false)} />
-                    {note.pdf && <SheetButton button={{ action: 'sign-out', label: settingsLineWords(NAMES_COPY.savePdf), look: 'plain' }} colors={colors} disabled={busy} onPress={onSavePdf} />}
-                    <SheetButton button={{ action: 'sign-out', label: settingsLineWords(NAMES_COPY.signOutAnyway), look: 'danger' }} colors={colors} disabled={busy} onPress={() => signOut(true)} />
-                    <SheetButton button={{ action: 'cancel', label: t('Cancel'), look: 'quiet' }} colors={colors} disabled={busy} onPress={onClose} />
+                    <SheetButton button={{ label: settingsLineWords(NAMES_COPY.tryAgain), look: 'main' }} colors={colors} disabled={busy} onPress={() => signOut(false)} />
+                    {note.pdf && <SheetButton button={{ label: settingsLineWords(NAMES_COPY.savePdf), look: 'plain' }} colors={colors} disabled={busy} onPress={onSavePdf} />}
+                    <SheetButton button={{ label: settingsLineWords(NAMES_COPY.signOutAnyway), look: 'danger' }} colors={colors} disabled={busy} onPress={() => signOut(true)} />
+                    <SheetButton button={{ label: t('Cancel'), look: 'quiet' }} colors={colors} disabled={busy} onPress={onClose} />
                 </>
             ) : sheet.buttons.map((b) => (
                 <SheetButton key={b.action} button={busy && b.action === 'sign-out' ? { ...b, label: t('Signing Out...') } : b} colors={colors} disabled={busy} onPress={act[b.action]} />

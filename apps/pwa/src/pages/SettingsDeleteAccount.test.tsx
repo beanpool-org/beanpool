@@ -256,7 +256,7 @@ describe('the screen (§2.5)', () => {
         await openDelete();
         await screen.findByText(LAST);
         const host = window.location.host;
-        expect(screen.getByRole('heading', { name: `Delete your account in ${host}?` })).toHaveFocus();
+        await waitFor(() => expect(screen.getByRole('heading', { name: `Delete your account in ${host}?` })).toHaveFocus());
         expect([...screen.getByTestId('delete-points').querySelectorAll('li')].map((li) => li.textContent)).toEqual([
             'Your name, photo, posts and messages there are deleted.',
             "Your Beans there go to the community's Commons.",
@@ -312,7 +312,7 @@ describe('the screen (§2.5)', () => {
         await openDelete();
         fireEvent.click(screen.getByRole('button', { name: 'Going away for a while? Holiday Mode' }));
         expect(screen.queryByTestId('delete-account')).toBeNull();
-        expect(screen.getByRole('switch', { name: 'Holiday Mode' })).toHaveFocus();
+        await waitFor(() => expect(screen.getByRole('switch', { name: 'Holiday Mode' })).toHaveFocus());
         expect(api.purgeAccountApi).not.toHaveBeenCalled();
     });
 });

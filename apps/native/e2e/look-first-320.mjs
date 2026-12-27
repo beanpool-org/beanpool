@@ -8,7 +8,7 @@
  * What is drawn: the front door while No invite? Look around asks whether the phone may look around
  * (components/welcome/FrontDoor.tsx with `exploring`, in the welcome screen's own colours and column); the visitor's
  * card at the top of Home and the Market (components/LookAroundCard.tsx); the + chooser for a visitor, Join to post
- * (components/NewPostTypeSheet.tsx with no account), and for a member, as before.
+ * (components/NewPostTypeSheet.tsx with no account), and for a member.
  *
  * Text at 1.3× is Android's font scale: every Text and TextInput's fontSize and lineHeight times 1.3, layout in dp as
  * is. Each state fails on: the page scrolling sideways; any text past the 320 edge or clipped in its box; a button
@@ -54,6 +54,8 @@ const STUBS = {
         export const TextInput = React.forwardRef((p, ref) => React.createElement(RNW.TextInput, { ...p, ref, style: scaled(p.style) }));
         export default { ...RNW, Text, TextInput };
     `,
+    // The phone's status bar and three-button bar, which the + chooser's sheet (components/ScreenSheet.tsx) keeps clear of.
+    'react-native-safe-area-context': `export const useSafeAreaInsets = () => ({ top: 24, bottom: 48, left: 0, right: 0 });`,
     'ThemeContext': `export const useTheme = () => globalThis.__theme; export const useStyles = (make) => make(globalThis.__theme);`,
     // A screen's focus reads (the + chooser's Learn row, utils/use-reader-features.ts) never run here: drawn at rest, nothing read.
     'expo-router': `export const router = { back() {}, push() {}, replace() {}, canDismiss: () => false, dismissAll() {} };
@@ -84,7 +86,7 @@ import { lightColors, darkColors } from ${JSON.stringify(path.join(NATIVE, 'cons
 import { onboardingColors } from ${JSON.stringify(path.join(NATIVE, 'utils/onboarding-colors'))};
 import { FrontDoor } from ${JSON.stringify(path.join(NATIVE, 'components/welcome/FrontDoor'))};
 import { LookAroundCard } from ${JSON.stringify(path.join(NATIVE, 'components/LookAroundCard'))};
-import { NewPostTypeSheet } from ${JSON.stringify(path.join(NATIVE, 'components/NewPostTypeSheet'))};
+import { NewPostChooser } from ${JSON.stringify(path.join(NATIVE, 'components/NewPostTypeSheet'))};
 
 const q = new URLSearchParams(location.search);
 const scheme = q.get('scheme') === 'dark' ? 'dark' : 'light';
@@ -113,7 +115,7 @@ const Page = () => {
     );
     if (c === 'sheet') return (
         <View style={{ flex: 1, backgroundColor: colors.surface.page }}>
-            <NewPostTypeSheet visible onClose={() => {}} onSelect={() => {}} />
+            <NewPostChooser onPick={() => {}} onClose={() => {}} />
         </View>
     );
     return null;
@@ -237,8 +239,8 @@ try {
         await page.getByText('Join to post').waitFor();
         await measure(`${scheme} · the + for a visitor, Join to post`);
         await open(`case=sheet&scheme=${scheme}&account=1`);
-        await page.getByText('What would you like to share with the village?').waitFor();
-        await measure(`${scheme} · the + for a member, as before`);
+        await page.getByText('Community Poll').waitFor();
+        await measure(`${scheme} · the + for a member`);
     }
     for (const e of errors) problems.push(`page error: ${e}`);
 } finally {

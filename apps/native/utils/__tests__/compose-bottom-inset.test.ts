@@ -26,6 +26,7 @@ const NATIVE = path.join(__dirname, '..', '..');
 const read = (rel: string) => fs.readFileSync(path.join(NATIVE, rel), 'utf8');
 const LISTING = read('app/new-listing.tsx');
 const CHOOSER = read('components/NewPostTypeSheet.tsx');
+const FRAME = read('components/ScreenSheet.tsx');
 
 /** The text of a function declared as `const <name> = async? (…) => { … };` in the listing screen. */
 function body(name: string): string {
@@ -38,7 +39,7 @@ function body(name: string): string {
 
 describe('New Post: the sticky button stays above the navigation bar at rest and on the keyboard while typing', () => {
     // What the source hands the keyboard view and the sheet.
-    const kav = LISTING.match(/<KeyboardAvoidingView\s+style=\{\[StyleSheet\.absoluteFill,[^\n]*\n\s+behavior="padding"\n\s+keyboardVerticalOffset=\{([^}]+)\}\n\s+>\n\s+<View style=\{\[styles\.sheet, styles\.composerSheet, \{ paddingBottom: ([^}]+) \}\]\}>/);
+    const kav = LISTING.match(/<KeyboardAvoidingView\s+style=\{\[StyleSheet\.absoluteFill,[^\n]*\n\s+behavior="padding"\n\s+keyboardVerticalOffset=\{([^}]+)\}\n(?:\s+importantForAccessibility=[^\n]+\n)?\s+>\n\s+<View style=\{\[styles\.sheet, styles\.composerSheet, \{ paddingBottom: ([^}]+) \}\]\}>/);
 
     it('hands the keyboard view the strip as a negative offset, and the sheet the strip under its button', () => {
         expect(kav, 'the composer keyboard view and its sheet, as the walk fix wrote them').not.toBeNull();
@@ -73,9 +74,9 @@ describe('New Post: the sticky button stays above the navigation bar at rest and
         });
     }
 
-    it('its category sheet (an edge-to-edge Modal) ends its list above the bar too, never on a fixed 32', () => {
-        expect(LISTING).toMatch(/<View style=\{\[styles\.categorySheet, \{ paddingBottom: Math\.max\(32, insets\.bottom \+ 16\) \}\]\}>/);
-        expect(Math.max(32, 48 + 16)).toBeGreaterThanOrEqual(48 + 16); // the walk's phone: the last row 16 dp above the bar
+    it('its category tiles are a sheet of the screen (components/ScreenSheet.tsx), which ends above the bar', () => {
+        expect(LISTING).toMatch(/<ScreenSheet onClose=\{\(\) => setShowCategoryModal\(false\)\}/);
+        expect(FRAME).toContain('paddingBottom: Math.max(20, insets.bottom + SHEET_FOOTER_GAP)');
     });
 
     it('before the fix the walk\'s phone hid the button under the bar: the table would catch it', () => {
@@ -101,28 +102,26 @@ describe('New Post: the form starts at its top whenever it becomes another post'
 
 describe('the post-type chooser fits the window: below the status bar, Cancel above the navigation bar, the choices scroll', () => {
     it('the frame keeps the insets and the sheet gives way', () => {
-        expect(CHOOSER).toMatch(/style=\{\[styles\.actionSheetBackdrop, \{ paddingTop: insets\.top \+ SHEET_TOP_GAP \}\]\}/);
-        expect(CHOOSER).toMatch(/style=\{\[styles\.actionSheetContainer, \{ paddingBottom: Math\.max\(36, insets\.bottom \+ SHEET_FOOTER_GAP\) \}\]\}/);
-        expect(CHOOSER).toMatch(/actionSheetContainer: \{[^}]*flexShrink: 1,[^}]*\}/);
+        expect(FRAME).toContain('paddingTop: insets.top + SHEET_TOP_GAP');
+        expect(FRAME).toContain('paddingBottom: Math.max(20, insets.bottom + SHEET_FOOTER_GAP)');
+        expect(FRAME).toMatch(/sheet: \{[^}]*flexShrink: 1,[^}]*\}/);
         expect(CHOOSER).toMatch(/actionSheetChoices: \{\s*flexGrow: 0,\s*flexShrink: 1,\s*\}/);
         expect(SHEET_TOP_GAP).toBeGreaterThan(0);
         expect(SHEET_FOOTER_GAP).toBeGreaterThan(0);
     });
 
     it('the choices (or Join to post) sit in the scroll view; the title above it and Cancel below it stay put', () => {
-        const open = CHOOSER.indexOf('<ScrollView style={styles.actionSheetChoices}');
+        const open = CHOOSER.indexOf('<ScrollView');
         const close = CHOOSER.indexOf('</ScrollView>', open);
         expect(open).toBeGreaterThan(-1);
         const inside = CHOOSER.slice(open, close);
-        expect(inside).toContain('<ChoiceRows pick={pick} />');
+        expect(inside).toContain('<ChoiceRows pick={onPick} trim={trim} />');
         expect(inside).toContain('testID="new-post-join"');
-        expect(CHOOSER.slice(0, open)).toContain("t('Create New Post')");
+        expect(CHOOSER.slice(0, open)).toContain("t('New Post')");
         expect(CHOOSER.slice(close)).toContain("accessibilityLabel={t('Cancel')}");
     });
 
-    it('reads the insets only while it is up (the frame is the Modal\'s child), so a screen holding it reads none', () => {
-        const sheet = CHOOSER.slice(CHOOSER.indexOf('export function NewPostTypeSheet'), CHOOSER.indexOf('function ChooserFrame'));
-        expect(sheet).not.toMatch(/useSafeAreaInsets\(/);
-        expect(sheet).toMatch(/<Modal[\s\S]*<ChooserFrame onClose=/);
+    it('is no window of its own, so Android\'s bar keeps the colour the app painted it (A13)', () => {
+        for (const src of [CHOOSER, FRAME]) expect(src).not.toMatch(/<Modal\b|LightBarModal\b/);
     });
 });

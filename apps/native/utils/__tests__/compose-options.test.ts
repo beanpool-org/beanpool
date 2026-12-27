@@ -63,11 +63,12 @@ describe('the fifth row: Local knowledge (slice K4)', () => {
         expect(composeCarriesPin('knowledge')).toBe(false);
     });
 
-    it('each host opens that screen for it, so no choice is dropped (Home, the Market, the listing screen the map forwards to)', () => {
+    it('the one New Post screen opens that screen for it, and Home and the Market open that screen, so no choice is dropped', () => {
         const root = path.resolve(__dirname, '../..');
-        for (const rel of ['app/(tabs)/index.tsx', 'app/(tabs)/market.tsx', 'app/new-listing.tsx']) {
-            const src = fs.readFileSync(path.join(root, rel), 'utf8');
-            expect(src, rel).toMatch(/'knowledge-screen'\) \{ router\.(push|replace)\('\/learn\/new'\)/);
+        const read = (rel: string) => fs.readFileSync(path.join(root, rel), 'utf8');
+        expect(read('app/new-listing.tsx')).toMatch(/'knowledge-screen'\) \{ router\.(push|replace)\('\/learn\/new'\)/);
+        for (const rel of ['app/(tabs)/index.tsx', 'app/(tabs)/market.tsx']) {
+            expect(read(rel), rel).toContain("router.push({ pathname: '/new-listing', params: { newPost: 'true' } })");
         }
     });
 });

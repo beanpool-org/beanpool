@@ -1,13 +1,13 @@
 /**
  * Whether an Offer or Need on the map's post form can be posted, and what its button says (MapPage).
  *
- * One rule for both, so the label and the disabled state can't disagree. Where Beans are marked (the global node:
- * no price box, the form says "In a local community this is a price in Beans"), no price is asked and none is
- * required — the post goes with credits 0, as handleCreatePost sends. Every new Offer and Need carries at least one
- * photo (Marty, 26 Oct: market-photo-required). A category is picked first, as on the phone (postFormSubmitLabel): the form
- * starts with none, so a post never lands in General by accident (23 Dec sweep, P6). The label is in the member's language.
+ * The words and their order are core's (postButton), so the web and the phone say the same: the first thing still missing,
+ * in the order of the form. Where Beans are marked (the global node: no price box, the form says "In a local community this
+ * is a price in Beans"), no price is asked and none is required — the post goes with credits 0, as handleCreatePost sends.
+ * Every new Offer and Need carries at least one photo (Marty, 26 Oct: market-photo-required). The form starts with no
+ * category, so a post never lands in General by accident (23 Dec sweep, P6).
  */
-import { t } from '@beanpool/core';
+import { postButton } from '@beanpool/core';
 
 export type OfferNeedForm = {
     type: 'offer' | 'need';
@@ -25,16 +25,15 @@ export type OfferNeedForm = {
 };
 
 export function offerNeedSubmit(f: OfferNeedForm): { disabled: boolean; label: string } {
-    const priceMissing = !f.priceMarked && f.credits === '';
-    const fieldsMissing = !f.title.trim() || !f.description.trim() || priceMissing;
-    const photoMissing = f.photoRequired !== false && f.photoCount === 0;
-    const categoryMissing = !f.category;
-    const disabled = f.posting || categoryMissing || fieldsMissing || !f.hasLocation || photoMissing;
-    const label = f.posting ? t('Posting...')
-        : categoryMissing ? t('📂 Select a category')
-        : !f.hasLocation ? t('📍 Map location required')
-        : photoMissing ? t('📷 Add a photo')
-        : fieldsMissing ? t('✏️ Fill required fields')
-        : f.type === 'offer' ? t('Post Offer') : t('Post Need');
+    const { disabled, label } = postButton({
+        type: f.type,
+        title: f.title,
+        category: f.category,
+        description: f.description,
+        photoMissing: f.photoRequired !== false && f.photoCount === 0,
+        hasLocation: f.hasLocation,
+        priceMissing: !f.priceMarked && f.credits === '',
+        posting: f.posting,
+    });
     return { disabled, label };
 }

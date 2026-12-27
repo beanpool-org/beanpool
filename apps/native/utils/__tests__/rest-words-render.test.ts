@@ -32,6 +32,7 @@ const shared = vi.hoisted(() => ({ messages: [] as string[] }));
 // one to every box drawn, as a tablet gives it, so a box that picks its placeholder by its room (utils/words-that-fit.ts)
 // shows its long words too.
 const boxes = vi.hoisted(() => ({ layouts: new Set<{ current?: (e: unknown) => void }>() }));
+const sheets = vi.hoisted(() => ({ close: null as null | (() => void) }));
 vi.mock('react-native', async () => {
     const native = (await import('./profile-events-words-harness')).nativeMock(alerts);
     const { createElement: h, useEffect: effect, useRef: ref } = await import('react');
@@ -41,7 +42,12 @@ vi.mock('react-native', async () => {
         effect(() => { boxes.layouts.add(onLayout); return () => { boxes.layouts.delete(onLayout); }; }, []);
         return h(native.TextInput, props);
     }
-    return { ...native, TextInput, Share: { share: async (c: { message?: string }) => { if (c.message) shared.messages.push(c.message); return {}; } } };
+    // What the phone asks of the sheet that is up: Android's Back, or an iPhone's sheet pulled down.
+    function Modal(props: Record<string, any>) {
+        if (props.visible) sheets.close = props.onRequestClose ?? null;
+        return h(native.Modal, props as any);
+    }
+    return { ...native, TextInput, Modal, Share: { share: async (c: { message?: string }) => { if (c.message) shared.messages.push(c.message); return {}; } } };
 });
 vi.mock('react-native-safe-area-context', async () => {
     const { createElement: h } = await import('react');
@@ -128,7 +134,7 @@ vi.mock('../../components/LinkSignInSheet', () => ({ LinkSignInSheet: () => null
 vi.mock('../../services/pillar-sync', () => ({ getLastSyncTime: async () => Date.now() - 90_000 }));
 
 import { Platform } from 'react-native';
-import { DEFAULT_PRICING_CATALOG, PRICING_CATEGORIES, WAY_BACK_WORDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
+import { DEFAULT_PRICING_CATALOG, MARKET_CATEGORIES, PRICING_CATEGORIES, WAY_BACK_WORDS, pseudoLocalise, setLanguage, type UiLang } from '@beanpool/core';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
 import { LanguagePickerSheet } from '../../components/LanguagePicker';
 import { PricingGuideModal } from '../../components/PricingGuideModal';
@@ -214,8 +220,126 @@ const pressAlert = async (shown: string) => {
  */
 const CATALOG: string[] = [];
 
+/** The guide opens on tiles: a category's page is behind its tile, and back behind the header's arrow. */
+const tile = (lang: 'en' | 'xx', id: string) => {
+    const name = MARKET_CATEGORIES.find((c) => c.id === id)!.short;
+    return byLabel(lang === 'xx' ? xx(name) : name);
+};
+const openCategory = (lang: 'en' | 'xx', id: string) => click(tile(lang, id), id);
+const back = (lang: 'en' | 'xx' = 'en') => click(byLabel(lang === 'xx' ? xx('All Categories') : 'All Categories'), 'back');
+const rows = () => Array.from(host.querySelectorAll('[data-testid^="pricing-row-"]'));
+const row = (id: string) => host.querySelector(`[data-testid="pricing-row-${id}"]`);
+
+describe('the Community Pricing Guide opens on the categories (design SM8)', () => {
+    const guide = (props: Record<string, unknown> = {}) => createElement(PricingGuideModal, { isOpen: true, onClose() {}, ...props });
+
+    it('17 category tiles and no items', async () => {
+        await renderIn('en', guide());
+        for (const c of MARKET_CATEGORIES) expect(tile('en', c.id), c.id).not.toBeNull();
+        expect(rows()).toHaveLength(0);
+    });
+
+    it('every item of the catalog is on exactly one category\'s page, at its price and unit, under the category\'s full name', async () => {
+        await renderIn('en', guide());
+        const seen: string[] = [];
+        for (const c of MARKET_CATEGORIES) {
+            await openCategory('en', c.id);
+            expect(host.querySelector('[role="heading"]')!.textContent).toBe(`${c.emoji} ${c.full}`);
+            for (const el of rows()) {
+                const id = el.getAttribute('data-testid')!.slice('pricing-row-'.length);
+                const item = DEFAULT_PRICING_CATALOG.find((i) => i.id === id)!;
+                seen.push(id);
+                expect(item.category, id).toBe(c.id);
+                expect(el.textContent, id).toContain(item.name);
+                expect(el.querySelector(`[aria-label="${item.priceBeans} Beans"]`), id).not.toBeNull();
+                expect(el.textContent, id).toContain(`/${item.unit}`);
+                expect(el.querySelector('[data-lines]'), `${id}: no line limit cuts a name`).toBeNull();
+            }
+            await back();
+        }
+        expect(seen.sort()).toEqual(DEFAULT_PRICING_CATALOG.map((i) => i.id).sort());
+    });
+
+    it('a search looks through every category; an item of no known category is under General', async () => {
+        const salad = DEFAULT_PRICING_CATALOG.find((i) => i.id === 'fp-007')!;
+        const odd = { ...salad, id: 'custom-1', name: 'Odd one', category: 'from-another-age' };
+        globalThis.fetch = vi.fn(async () => ({ ok: true, json: async () => ({ items: [salad, odd] }) })) as unknown as typeof fetch;
+        await renderIn('en', guide());
+        await openCategory('en', 'general');
+        expect(rows().map((r) => r.getAttribute('data-testid'))).toEqual(['pricing-row-custom-1']);
+        await type(host.querySelector('[placeholder="Search"]'), salad.name.slice(0, 8));
+        expect(row('fp-007')).not.toBeNull();
+        await type(host.querySelector('[placeholder="Search"]'), '');
+        expect(row('custom-1'), 'the page the search started from').not.toBeNull();
+    });
+
+    it('a category with nothing in it says so', async () => {
+        await renderIn('en', guide());
+        await openCategory('en', 'mindset');
+        expect(rows()).toHaveLength(0);
+        expect(host.textContent).toContain('Nothing to show now');
+    });
+
+    it('read-only, a tap on a row shows its description; picking for an Offer, it picks', async () => {
+        const first = DEFAULT_PRICING_CATALOG[0] as any;
+        await renderIn('en', guide());
+        await openCategory('en', first.category);
+        expect(host.textContent).not.toContain(first.description);
+        const words = () => row(first.id)!.querySelector('button:not([aria-label]):not([data-testid])');
+        const picture = () => row(first.id)!.querySelector(`[data-testid="pricing-picture-${first.id}"]`);
+        await click(words(), 'the row');
+        expect(host.textContent).toContain(first.description);
+        await click(picture(), 'its picture');
+        expect(host.textContent, 'the picture does what the row does').not.toContain(first.description);
+
+        const picked = vi.fn();
+        await renderIn('en', guide({ onSelectOfferItem: picked, key: 'offer' }));
+        await openCategory('en', first.category);
+        // By the attribute itself: jsdom's selector engine misses a label holding the bean.
+        const select = Array.from(host.querySelectorAll('button')).find((b) => b.getAttribute('aria-label') === `Select ${first.name} for 🫘 ${first.priceBeans}`);
+        await click(select, 'the row');
+        expect(picked).toHaveBeenCalledWith(expect.objectContaining({ id: first.id }), first.priceBeans);
+        await click(picture(), 'its picture');
+        expect(picked, 'the picture picks too').toHaveBeenCalledTimes(2);
+        expect(picked.mock.calls[1]).toEqual(picked.mock.calls[0]);
+    });
+
+    it("Android's Back goes a step at a time; an iPhone's sheet pulled down closes from anywhere", async () => {
+        const { Platform } = await import('react-native');
+        const was = Platform.OS;
+        const pull = async () => { await act(async () => { sheets.close!(); }); await settle(2); };
+        try {
+            for (const os of ['android', 'ios'] as const) {
+                Platform.OS = os;
+                const closed = vi.fn();
+                await renderIn('en', guide({ onClose: closed, key: os }));
+                await openCategory('en', 'food');
+                await type(host.querySelector('[placeholder="Search"]'), 'bread');
+                await pull();
+                if (os === 'ios') { expect(closed, os).toHaveBeenCalledTimes(1); continue; }
+                expect(closed, 'the search first').not.toHaveBeenCalled();
+                await pull();
+                expect(closed, 'then the tiles').not.toHaveBeenCalled();
+                expect(tile('en', 'food')).not.toBeNull();
+                await pull();
+                expect(closed, 'then out').toHaveBeenCalledTimes(1);
+            }
+        } finally { Platform.OS = was; }
+    });
+
+    it('opened again, it is back on the tiles', async () => {
+        await renderIn('en', guide());
+        await openCategory('en', 'food');
+        expect(rows().length).toBeGreaterThan(0);
+        await renderIn('en', guide({ isOpen: false }));
+        await renderIn('en', guide());
+        expect(tile('en', 'food')).not.toBeNull();
+        expect(rows()).toHaveLength(0);
+    });
+});
+
 describe('the Community Pricing Guide in the pseudo-locale', () => {
-    it('the header, the count, the search, the category chips, the tip, the items\' labels and the report sheet', async () => {
+    it('the header, the count, the search, the category tiles, the tip, the items\' labels and the report sheet', async () => {
         await renderIn('xx', createElement(PricingGuideModal, { isOpen: true, onClose() {}, onSelectOfferItem() {} }));
         expect(host.textContent).toContain(xx('💡 Community Pricing Guide'));
         expect(host.textContent).toContain(xx('{n} items & services benchmarked').replace('{n}', String(DEFAULT_PRICING_CATALOG.length)));
@@ -226,13 +350,15 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
         await widenBoxes(800);
         expect(host.querySelector(`[placeholder="${xx('Search produce, services, trades...')}"]`)).not.toBeNull();
         expect(host.querySelector(`[placeholder="${xx('Search')}"]`)).toBeNull();
-        expect(host.textContent).toContain(xx('{emoji} {name}').replace('{emoji}', '🌟').replace('{name}', xx('All Items')));
-        expect(host.textContent).toContain(xx('{emoji} {name}').replace('{emoji}', PRICING_CATEGORIES[0].emoji).replace('{name}', xx(PRICING_CATEGORIES[0].label)));
         expect(host.textContent).toContain(xx('Tap any item to auto-fill your offer listing with community price estimates.'));
-        expect(host.textContent).toContain(xx('Offer →'));
+        for (const c of MARKET_CATEGORIES) expect(tile('xx', c.id), c.id).not.toBeNull();
+        expect(bypassing(host, CATALOG, alerts.said)).toEqual([]);
         const first = DEFAULT_PRICING_CATALOG[0] as any;
+        await openCategory('xx', first.category);
+        const heading = PRICING_CATEGORIES.find((c) => c.id === first.category)!;
+        expect(host.textContent).toContain(xx('{emoji} {name}').replace('{emoji}', heading.emoji).replace('{name}', xx(heading.label)));
         expect(host.textContent).toContain(xx(first.name));
-        expect(host.textContent).toContain(xx(first.description));
+        expect(row(first.id)!.querySelector(`[data-hint="${xx(first.description)}"]`), 'the description, read out').not.toBeNull();
         expect(byLabel(xx('Report price estimate for {name}').replace('{name}', xx(first.name)))).not.toBeNull();
         expect(bypassing(host, CATALOG, alerts.said)).toEqual([]);
         await click(byLabel(xx('Report price estimate for {name}').replace('{name}', xx(first.name))), 'Report');
@@ -251,6 +377,7 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
             for (const [api, drawn, not] of [[26, salad.emoji, '🥬'], [34, '🥬', salad.emoji]] as const) {
                 Object.assign(phone, { OS: 'android', Version: api });
                 await renderIn('en', createElement(PricingGuideModal, { isOpen: true, onClose() {}, key: api }));
+                await openCategory('en', 'food');
                 expect(host.textContent, `Android API ${api}`).toContain(salad.name);
                 expect(host.textContent, `Android API ${api}`).toContain(drawn);
                 expect(host.textContent, `Android API ${api}`).not.toContain(not);
@@ -263,16 +390,17 @@ describe('the Community Pricing Guide in the pseudo-locale', () => {
         const hour = { ...salad, id: 'custom-1', name: 'One thing', priceBeans: 1 };
         globalThis.fetch = vi.fn(async () => ({ ok: true, json: async () => ({ items: [salad, hour] }) })) as unknown as typeof fetch;
         await renderIn('en', createElement(PricingGuideModal, { isOpen: true, onClose() {} }));
+        await openCategory('en', 'food');
         expect(byLabel(`${salad.priceBeans} Beans`)).not.toBeNull();
         expect(byLabel('1 Bean')).not.toBeNull();
     });
 
     it('a search with no matches', async () => {
         await renderIn('xx', createElement(PricingGuideModal, { isOpen: true, onClose() {} }));
+        expect(host.textContent).toContain(xx('Community estimates based on local marketplace trades and seasonal averages.'));
         // The box as a 320 dp phone draws it: its short words.
         await type(host.querySelector(`[placeholder="${xx('Search')}"]`), 'zzzz');
         expect(host.textContent).toContain(xx('No items match "{query}"').replace('{query}', 'zzzz'));
-        expect(host.textContent).toContain(xx('Community estimates based on local marketplace trades and seasonal averages.'));
         expect(bypassing(host, [...CATALOG, 'zzzz'], alerts.said)).toEqual([]);
     });
 });

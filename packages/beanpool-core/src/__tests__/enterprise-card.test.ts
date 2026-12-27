@@ -60,6 +60,7 @@ describe('enterpriseRowLine: the line under a kept enterprise in "Yours"', () =>
         ['zero', base, '2 live offers'],
         ['owed', { ...base, balance_c: beans(5) }, 'Balance +5 Beans · 2 live offers'],
         ['owing', { ...base, balance_c: -beans(5) }, 'Balance −5 Beans · 2 live offers'],
+        ['a project with no goal, nothing owed', { ...base, lifecycle: 'bounded' }, '2 live offers'],
         ['project', { ...base, goalAmount_c: beans(500), currentAmount_c: beans(200), deadlineAt: new Date(NOW).toISOString() }, '200 raised of 500 Beans · Ends today'],
     ])('%s', (_name, input, line) => {
         expect(enterpriseRowLine(input, NOW)).toBe(line);

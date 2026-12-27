@@ -235,3 +235,19 @@ describe('the Commons page in English', () => {
         expect(screen.queryByText(/A group is a place for some people/)).toBeNull();
     });
 });
+
+describe('the Commons list and its loading line (design §4.3)', () => {
+    it('lists projects first, however the node ordered them: the phone\'s order (core\'s sortCommonsEnterprises)', async () => {
+        vi.mocked(getTreasuries).mockResolvedValue({ treasuries: [...TREASURIES].reverse() } as never);
+        render(<ProjectsPage identity={ME} />);
+        const project = await screen.findByText('Garden Solar Pumps');
+        expect(project.compareDocumentPosition(screen.getByText('Bread Oven')) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
+    it('draws a grey bar for the Voice credits line until it is read, never a first guess at it', async () => {
+        vi.mocked(getDecisions).mockReturnValue(new Promise(() => {}) as never);
+        const { container } = render(<ProjectsPage identity={ME} />);
+        expect(await screen.findByTestId('voice-credits-loading')).toBeInTheDocument();
+        expect(container.textContent).not.toContain('For money votes');
+    });
+});

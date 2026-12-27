@@ -79,10 +79,10 @@ const ROLE_WORDS: Readonly<Record<string, WordKey>> = {
 const own = (table: object, name: string) => Object.prototype.hasOwnProperty.call(table, name);
 const named = (table: Readonly<Record<string, WordKey>>, name: string, asWritten: string) => (own(table, name) ? t(table[name]) : asWritten);
 
-/** The section tabs and the Groups list's chips: word() keys, shown through t(). */
 /** The most polls one read asks for, to count the open ones; at the cap the row says "100+". */
 const POLL_COUNT_CAP = 100;
 
+/** The section tabs and the Groups list's chips: word() keys, shown through t(). */
 const SECTION_TABS = [
     { key: 'decide', emoji: '🗳️', label: word('Decide') },
     { key: 'groups', emoji: '👥', label: word('Groups') },

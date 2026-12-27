@@ -160,7 +160,7 @@ export function enterpriseCardView(e: EnterpriseCardInput, now: number = Date.no
 
 /**
  * The line under a kept enterprise's name in "Yours". A project: what is raised of its goal, and the days left. An
- * enterprise: its balance when that isn't zero, and its live offers.
+ * enterprise, or a project with no goal: its balance when that isn't zero, and its live offers.
  */
 export function enterpriseRowLine(e: EnterpriseCardInput, now: number = Date.now()): string {
     const { goal_c, raised_c } = enterpriseRaised(e);
@@ -169,8 +169,8 @@ export function enterpriseRowLine(e: EnterpriseCardInput, now: number = Date.now
     }
     const balance_c = isHundredths(e.balance_c) ? e.balance_c : null;
     const balance = balance_c === 0 ? null : t('Balance {amount}', { amount: balance_c === null ? '—' : signedBeans(balance_c) });
-    const offers = isEnterpriseProject(e) ? null : offersWords(e.liveOffers ?? 0);
-    return [balance, offers].filter(Boolean).join(' · ');
+    // The offers are always said, so the line is never empty (a project with no goal and nothing owed).
+    return [balance, offersWords(e.liveOffers ?? 0)].filter(Boolean).join(' · ');
 }
 
 export interface CommonsFindEmpty { title: WordKey; desc: WordKey; action: 'group' | 'project' | 'enterprise' | null }

@@ -109,7 +109,7 @@ describe('Block, beside Report event', () => {
         await tap('member-sheet-also');
         await click(button('Child safety'));
         await tap('member-sheet-submit');
-        expect(blocks).toEqual([['host'.repeat(16), { reporterPubkey: 'me'.repeat(32), reason: 'Child safety' }]]);
+        expect(blocks).toEqual([['host'.repeat(16), { reporterPubkey: 'me'.repeat(32), reason: 'Child safety', name: 'Sam' }]]);
     });
 
     it('is not on your own event, nor where who hosts it is not shown', async () => {

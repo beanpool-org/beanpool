@@ -19,6 +19,7 @@ import {
     type ReportStatusFilter,
 } from '../../lib/node-client';
 import { POST_ON_HOLD_WORDS } from '../../lib/post-on-hold-words';
+import { blockedByLine } from '../../lib/blocked-by';
 
 /**
  * Settings for a moderator: Reports, and nothing else (Marty's decision, 2026-09-19: "real, narrow: reports and
@@ -259,6 +260,10 @@ function ReportCard({ report, nodeUrl, onDone, onShowBurst }: {
                     {report.fromAnotherCommunity ? `From another community, ${report.fromAnotherCommunity.from}` : `Reported by ${report.reporterCallsign || 'a member'}`}
                     {report.createdAt ? ` · ${when(report.createdAt)}` : ''}
                 </span>
+                {/* Of the member the report is about: how many have blocked them, never who (server: engine/blocked-by-count.ts). */}
+                {blockedByLine(report.blockedByCount) && (
+                    <span className="text-nature-200" data-testid="blocked-by">{blockedByLine(report.blockedByCount)}</span>
+                )}
             </div>
 
             {report.fromAnotherCommunity ? (

@@ -8,7 +8,8 @@
  *   The member comes from the signature, never the body. No other member, no visitor and no unsigned request reads it,
  *   nor the activity feed, and no broadcast carries it but a bare doorbell to the owner's own sockets. The blocked
  *   member is never told, and nothing they can read changes. The community's operator can see it, as they see reports
- *   (the trade Marty accepted).
+ *   (the trade Marty accepted). Its owners, admins and moderators are shown how many members have blocked someone, never
+ *   who, and not the person themself (engine/blocked-by-count.ts); the Block sheet says so.
  * - What the node does with it (hasBlocked, blockersOf): a direct message from a blocked member is kept for its sender
  *   alone and never reaches the owner, then or after an unblock (engine/withheld-lines.ts); no push of their line or
  *   @mention in a group's chat reaches the owner (the node's own notices, a vote on the owner's convenorship among them,

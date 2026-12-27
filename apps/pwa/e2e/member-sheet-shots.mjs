@@ -1,6 +1,7 @@
 /**
  * Report and Block on the web (slice R2), in a real Chromium layout at 320 × 568 with 1.3x text, light and dark: the ⋯ menu,
- * the Report, Block (tick on and off) and Unblock sheets, and Block beside an event's Report, each with a long name. It
+ * the Report, Block (tick on and off) and Unblock sheets, Block beside an event's Report, and the bar that says a report did
+ * not go (slice R3), each with a long name. It
  * photographs each and CHECKS what jsdom can't: nothing runs off sideways, the card stays inside the window, its buttons are
  * in view as it opens and 44 px or more, and every tick, reason and row is a 44 px target. Exits non-zero on a failed check.
  *
@@ -21,7 +22,7 @@ const PWA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 process.chdir(PWA_DIR);
 const OUT_DIR = process.argv[2] ? path.resolve(process.argv[2]) : path.join(PWA_DIR, 'e2e', 'shots');
 const W = 320, H = 568;
-const VIEWS = [['menu'], ['report'], ['block'], ['block', 'also-report'], ['unblock'], ['event']];
+const VIEWS = [['menu'], ['report'], ['block'], ['block', 'also-report'], ['unblock'], ['event'], ['news']];
 
 fs.mkdirSync(OUT_DIR, { recursive: true });
 const server = await createServer({ configFile: path.join(PWA_DIR, 'vite.config.ts'), root: PWA_DIR, server: { port: 0 }, logLevel: 'error' });
@@ -33,10 +34,10 @@ const rows = [];
 
 /** Runs in the page: the card and everything a thumb meets in it. */
 const FIT = () => {
-    const root = document.querySelector('[role="dialog"]') ?? document.querySelector('[data-testid="event-detail"]');
+    const root = document.querySelector('[role="dialog"], [data-testid="report-news"]') ?? document.querySelector('[data-testid="event-detail"]');
     const r = root.getBoundingClientRect();
     const dialog = root.getAttribute('role') === 'dialog';
-    const targets = dialog ? [...root.querySelectorAll('button, label')] : [...root.querySelectorAll('[data-testid="event-report"], [data-testid="block-author"]')];
+    const targets = dialog || root.matches('[data-testid="report-news"]') ? [...root.querySelectorAll('button, label')] : [...root.querySelectorAll('[data-testid="event-report"], [data-testid="block-author"]')];
     const foot = root.querySelector('[data-testid="member-sheet-actions"]')?.getBoundingClientRect();
     return {
         sideways: document.documentElement.scrollWidth > window.innerWidth || root.scrollWidth > root.clientWidth,
@@ -65,8 +66,8 @@ try {
         }, theme);
         for (const [view, tick] of VIEWS) {
             const page = await context.newPage();
-            await page.goto(`${base}/e2e/member-sheet-harness.html?view=${view}`, { waitUntil: 'load' });
-            await page.waitForSelector(view === 'event' ? '[data-testid="block-author"]' : '[role="dialog"]', { timeout: 30_000 });
+            await page.goto(`${base}/e2e/member-sheet-harness.html?view=${view}`, { waitUntil: 'load', timeout: 180_000 }); // the first one waits for vite to scan every harness
+            await page.waitForSelector(view === 'event' ? '[data-testid="block-author"]' : view === 'news' ? '[data-testid="report-news"]' : '[role="dialog"]', { timeout: 30_000 });
             if (tick) await page.click(`[data-testid="${tick}"]`);
             if (view === 'event') await page.locator('[data-testid="block-author"]').scrollIntoViewIfNeeded();
             await page.waitForTimeout(350);

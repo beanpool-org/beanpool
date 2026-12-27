@@ -4083,5 +4083,18 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "En clôture (reste {n} jour)",
     "other": "En clôture (restent {n} jours)"
-  }
+  },
+  "{name} paid: {title}": "{name} a payé : {title}",
+  "The buyer paid: {title}": "La personne qui achète a payé : {title}",
+  "Sent back: {title}": "Retour : {title}",
+  "Surplus sent to the Commons": "Excédent envoyé aux Communs",
+  "What was left when it wound up": "Ce qui restait à la clôture",
+  "Grant: {title}": "Subvention : {title}",
+  "Debt written off: {title}": "Dette passée en perte : {title}",
+  "Pay that was waiting": "Paie qui était en attente",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} a pris {count} de « {title} ». C’est gratuit : aucun haricot ne bouge.",
+  "Received from {name}": "Reçu de {name}",
+  "Sent to {name}": "Envoyé à {name}",
+  "Received\u0004Beans came in": "Reçus",
+  "Sent\u0004Beans went out": "Envoyés"
 }

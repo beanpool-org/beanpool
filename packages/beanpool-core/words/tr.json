@@ -4084,5 +4084,18 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Tasfiye ediliyor ({n} gün kaldı)",
     "other": "Tasfiye ediliyor ({n} gün kaldı)"
-  }
+  },
+  "{name} paid: {title}": "{name} ödeme yaptı: {title}",
+  "The buyer paid: {title}": "Alıcı ödeme yaptı: {title}",
+  "Sent back: {title}": "Geri gönderildi: {title}",
+  "Surplus sent to the Commons": "Ortak Alan’a gönderilen fazlalık",
+  "What was left when it wound up": "Tasfiyede kalan",
+  "Grant: {title}": "Hibe: {title}",
+  "Debt written off: {title}": "Silinen borç: {title}",
+  "Pay that was waiting": "Bekleyen ücret",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}, \"{title}\" ilanından {count} aldı. Ücretsiz, hiçbir fasulye hareket etmez.",
+  "Received from {name}": "Alınan: {name}",
+  "Sent to {name}": "Gönderilen: {name}",
+  "Received\u0004Beans came in": "Alınan",
+  "Sent\u0004Beans went out": "Gönderilen"
 }

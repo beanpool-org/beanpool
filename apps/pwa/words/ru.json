@@ -2346,7 +2346,6 @@
   "Touches: {what}": "Касается: {what}",
   "Trade Partners": "Партнёры по сделкам",
   "Transaction Fee": "Комиссия за сделку",
-  "Transfer": "Перевод",
   "Transfer failed": "Перевод не удался",
   "Translated by machine: some words may be wrong.": "Машинный перевод: некоторые слова могут быть неверными.",
   "Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption.": "Метрики прозрачности для автономного локального кэша базы данных. Структурная проверка подтверждает отсутствие повреждений.",

@@ -4084,5 +4084,18 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি)",
     "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি)"
-  }
+  },
+  "{name} paid: {title}": "{name} পরিশোধ করেছেন: {title}",
+  "The buyer paid: {title}": "ক্রেতা পরিশোধ করেছেন: {title}",
+  "Sent back: {title}": "ফেরত দেওয়া হয়েছে: {title}",
+  "Surplus sent to the Commons": "যৌথ তহবিলে পাঠানো উদ্বৃত্ত",
+  "What was left when it wound up": "গুটিয়ে নেওয়ার সময় যা বাকি ছিল",
+  "Grant: {title}": "অনুদান: {title}",
+  "Debt written off: {title}": "মওকুফ করা দেনা: {title}",
+  "Pay that was waiting": "অপেক্ষায় থাকা পারিশ্রমিক",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} \"{title}\"-এর {count}টি নিয়েছেন। এটি বিনামূল্যে, তাই কোনো শিম সরবে না।",
+  "Received from {name}": "{name}-এর কাছ থেকে গ্রহণ করা হয়েছে",
+  "Sent to {name}": "{name}-কে পাঠানো হয়েছে",
+  "Received\u0004Beans came in": "প্রাপ্ত",
+  "Sent\u0004Beans went out": "প্রেরিত"
 }

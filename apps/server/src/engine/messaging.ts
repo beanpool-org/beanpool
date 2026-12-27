@@ -2,7 +2,8 @@
 //
 // Extracted from apps/server/src/state-engine.ts.
 
-import { DM_NONCE_PREFIX, formatHundredths, isDmLineForm, isSyntheticAccount, type PushNoticeKind, word } from '@beanpool/core';
+import { DM_NONCE_PREFIX, isDmLineForm, isSyntheticAccount, type PushNoticeKind, word } from '@beanpool/core';
+import { dealChatCopy } from './deal-notice-words.js';
 import { db, afterTransactionCommit, deletePlainRows } from '../db/db.js';
 import crypto from 'node:crypto';
 import { attachmentKey, getImageStore } from '../storage/image-store.js';
@@ -1208,12 +1209,10 @@ export function injectSystemMessage(
     // core's deal-chat-lines.ts). Both apps draw these four types from the type and data in the reader's language
     // (dealChatLine), never from this copy.
     const contentMap: Record<string, string> = {
-        [SystemMessageType.ESCROW_FUNDED]: `${formatHundredths(meta.amount_c, 'en')} Beans held in trust.`,
-        [SystemMessageType.ESCROW_RELEASED]: `Payment of ${formatHundredths(meta.amount_c, 'en')} Beans released to the seller.`,
-        [SystemMessageType.ESCROW_CANCELLED]: `Deal cancelled. Any Beans held in trust went back to the buyer.`,
-        [SystemMessageType.ESCROW_DISPUTE_RESOLVED]: `Dispute arbitrated by ${meta.resolvedByName || 'a community admin'}: ${
-            meta.resolution === 'release_to_seller' ? 'Beans released to the seller' : meta.resolution === 'refund_to_buyer' ? 'Beans sent back to the buyer' : 'Beans split 50/50'
-        }${meta.reason ? ` — ${meta.reason}` : ''}.`
+        [SystemMessageType.ESCROW_FUNDED]: dealChatCopy.held(meta.amount_c),
+        [SystemMessageType.ESCROW_RELEASED]: dealChatCopy.released(meta.amount_c),
+        [SystemMessageType.ESCROW_CANCELLED]: dealChatCopy.cancelled(meta.amount_c),
+        [SystemMessageType.ESCROW_DISPUTE_RESOLVED]: dealChatCopy.ruled(meta.resolvedByName || 'a community admin', meta.resolution, meta.amount_c, meta.reason),
     };
     
     for (const row of convRows) {

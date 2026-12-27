@@ -4084,5 +4084,18 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "Υπό εκκαθάριση (απομένει {n} ημέρα)",
     "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες)"
-  }
+  },
+  "{name} paid: {title}": "Πληρωμή από {name}: {title}",
+  "The buyer paid: {title}": "Πληρωμή από τον αγοραστή: {title}",
+  "Sent back: {title}": "Επέστρεψαν: {title}",
+  "Surplus sent to the Commons": "Πλεόνασμα που στάλθηκε στα Κοινά",
+  "What was left when it wound up": "Ό,τι έμεινε όταν έκλεισε",
+  "Grant: {title}": "Επιχορήγηση: {title}",
+  "Debt written off: {title}": "Διαγραφή χρέους: {title}",
+  "Pay that was waiting": "Αμοιβή που περίμενε",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "Ο/Η {name} πήρε {count} από «{title}». Είναι δωρεάν, άρα δεν μετακινούνται φασόλια.",
+  "Received from {name}": "Λήφθηκαν: {name}",
+  "Sent to {name}": "Στάλθηκαν: {name}",
+  "Received\u0004Beans came in": "Εισπράχθηκαν",
+  "Sent\u0004Beans went out": "Στάλθηκαν"
 }

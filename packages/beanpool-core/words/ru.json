@@ -4482,5 +4482,18 @@
     "few": "Закрытие (осталось {n} дня)",
     "many": "Закрытие (осталось {n} дней)",
     "other": "Закрытие (осталось {n} дня)"
-  }
+  },
+  "{name} paid: {title}": "{name} платит: {title}",
+  "The buyer paid: {title}": "Покупатель заплатил: {title}",
+  "Sent back: {title}": "Возвращено: {title}",
+  "Surplus sent to the Commons": "Излишек, отправленный в Фонд общих проектов",
+  "What was left when it wound up": "Остаток при закрытии",
+  "Grant: {title}": "Грант: {title}",
+  "Debt written off: {title}": "Списанный долг: {title}",
+  "Pay that was waiting": "Оплата труда, которая ждала",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}: взято {count} из «{title}». Это бесплатно, бобы никуда не переходят.",
+  "Received from {name}": "Получено: {name}",
+  "Sent to {name}": "Отправлено: {name}",
+  "Received\u0004Beans came in": "Получено",
+  "Sent\u0004Beans went out": "Отправлено"
 }

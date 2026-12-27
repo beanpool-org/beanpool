@@ -14,6 +14,7 @@ import { assertLocalSettlement, assertTradableHere } from '../federation-settlem
 import { assertFeatureOn } from '../config/node-profile.js';
 import { assertNodeMember } from './members.js';
 import { postOutOfSight, marketplacePostOutOfSight } from './post-sight.js';
+import { dealNotice } from './deal-notice-words.js';
 import { isDealQuantity, DEAL_QUANTITY_ERROR, dealAmountFor, quantityHundredths } from './post-fields.js';
 import { hasBlocked } from './member-blocks.js';
 import { assertItemStock, assertNotAskedForItems, isItemDeal, itemTakeUpFor, itemTakeUpRefusal, reserveUnits, settleItemDeal } from './per-item.js';
@@ -1367,7 +1368,7 @@ export function acceptPost(
         // held in trust.' The node writes the English, as it does for every push.
         taken
             ? perItemLines.pushTook(taken.option, tx.buyerCallsign || 'A member', taken.n, post.title, finalCredits)
-            : `${tx.buyerCallsign || 'A member'} accepted "${post.title}". ${formatHundredths(finalCredits, 'en')} Beans are held in trust.`,
+            : dealNotice.accepted(tx.buyerCallsign || 'A member', post.title, finalCredits),
         { screen: 'post', postId: post.id, txId: tx.id },
         'marketplace',
         'market.request'
@@ -1507,7 +1508,7 @@ export function afterRelease(cb: EscrowCallbacks, row: any, post: any, released:
             [row.seller_pubkey],
             actor,
             push?.title ?? '🎉 Deal Completed!',
-            push?.body ?? `Payment of ${formatHundredths(netPayout, 'en')} Beans was released for "${post?.title || 'your post'}"`,
+            push?.body ?? dealNotice.released(post?.title || 'your post', row.amount_c, netPayout),
             { screen: 'post', postId: row.post_id, txId: row.id },
             'escrow',
             'trade.update'
@@ -1806,7 +1807,7 @@ export function cancelPostTransaction(
         silenced ? [] : [otherParty],
         cancellerPublicKey,
         '🚫 Deal Cancelled',
-        `Deal for "${post?.title || 'the post'}" was cancelled. Any Beans held in trust went back to the buyer.`,
+        dealNotice.cancelled(post?.title || 'the post', row.amount_c),
         { screen: 'post', postId: row.post_id, txId: row.id },
         'escrow',
         'trade.update'
@@ -2098,17 +2099,11 @@ export function resolveEscrowDispute(
     }
 
     // Push notification to both parties
-    const actionLabel = action === 'release_to_seller'
-        ? 'Beans released to the seller'
-        : action === 'refund_to_buyer'
-        ? 'Beans sent back to the buyer'
-        : 'Beans split 50/50';
-
     cb.dispatchPushNotification(
         [row.buyer_pubkey, row.seller_pubkey],
         authSigner,
         '⚖️ Dispute Resolved',
-        `Dispute arbitrated by ${resolverName}: ${actionLabel} for "${post?.title || 'deal'}"`,
+        dealNotice.ruled(resolverName, action, post?.title || 'deal', row.amount_c),
         { screen: 'post', postId: row.post_id, txId: row.id },
         'escrow',
         'trade.update'

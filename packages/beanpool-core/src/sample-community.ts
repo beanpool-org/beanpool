@@ -23,6 +23,7 @@
  */
 
 import { t, word, type WordKey } from './words.js';
+import type { EnterpriseRowFacts } from './enterprise-row.js';
 
 /** Every id in the sample starts with this, and the server refuses a write that carries one. */
 export const SAMPLE_ID_PREFIX = 'sample-';
@@ -482,9 +483,12 @@ export function sampleEnterpriseCards(now = Date.now()): [SampleEnterpriseCard, 
 /** The project's id, or else the enterprise's: the one an enterprise page in preview draws. */
 const isSampleProject = (id: string | undefined) => id === SAMPLE_COMMUNITY.projects[0].id;
 
+/** What a row of the sample says (enterprise-row.ts): Beans to or from a neighbour, and what for. */
+const sampleRowFacts = (r: SamplePnlRow): EnterpriseRowFacts => ({ incoming: r.amount > 0, kind: 'member', name: t('a neighbour'), memo: t(r.what) });
+
 /** Its recent activity as the page lists it: the P&L's rows, newest first. */
 function sampleFlow(rows: readonly SamplePnlRow[], now: number) {
-    return rows.map(r => ({ id: r.id, memo: t(r.what), amount_c: toC(Math.abs(r.amount)), incoming: r.amount > 0, timestamp: at(now, -r.daysAgo) }));
+    return rows.map(r => ({ id: r.id, ...sampleRowFacts(r), amount_c: toC(Math.abs(r.amount)), timestamp: at(now, -r.daysAgo) }));
 }
 
 /** One enterprise or project as the enterprise page reads it (GET /api/treasury/:key): the project's for its id, else the Bakery's. */
@@ -521,7 +525,7 @@ export function sampleEnterpriseLedger(id: string | undefined, now = Date.now())
         const entry = {
             id: r.id, timestamp: at(now, -r.daysAgo), direction: (r.amount > 0 ? 'income' : 'spend') as 'income' | 'spend',
             amount_c: Math.abs(r.amount), fee_c: 0, netAmount: r.amount, counterparty: 'sample-member-neighbour',
-            counterpartyName: t('a neighbour'), memo: t(r.what), runningBalance: running, authSigner: null,
+            counterpartyName: t('a neighbour'), memo: t(r.what), row: sampleRowFacts(r), runningBalance: running, authSigner: null,
         };
         running -= r.amount;
         return entry;

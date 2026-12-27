@@ -3885,5 +3885,18 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "Đang giải thể (còn {n} ngày)"
-  }
+  },
+  "{name} paid: {title}": "{name} đã trả: {title}",
+  "The buyer paid: {title}": "Người mua đã trả: {title}",
+  "Sent back: {title}": "Đã trả lại: {title}",
+  "Surplus sent to the Commons": "Thặng dư đã gửi vào Commons",
+  "What was left when it wound up": "Phần còn lại khi giải thể",
+  "Grant: {title}": "Tài trợ: {title}",
+  "Debt written off: {title}": "Nợ đã xóa: {title}",
+  "Pay that was waiting": "Tiền công đang chờ trả",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} đã nhận {count} trong \"{title}\". Miễn phí nên không có đậu nào được chuyển.",
+  "Received from {name}": "Đã nhận từ {name}",
+  "Sent to {name}": "Đã gửi đến {name}",
+  "Received\u0004Beans came in": "Đã nhận",
+  "Sent\u0004Beans went out": "Đã gửi"
 }

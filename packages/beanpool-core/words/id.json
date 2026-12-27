@@ -3885,5 +3885,18 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "Sedang ditutup (tersisa {n} hari)"
-  }
+  },
+  "{name} paid: {title}": "{name} membayar: {title}",
+  "The buyer paid: {title}": "Pembeli membayar: {title}",
+  "Sent back: {title}": "Dikembalikan: {title}",
+  "Surplus sent to the Commons": "Surplus yang dikirim ke Sarana Bersama",
+  "What was left when it wound up": "Sisa saat ditutup",
+  "Grant: {title}": "Hibah: {title}",
+  "Debt written off: {title}": "Utang dihapusbukukan: {title}",
+  "Pay that was waiting": "Upah yang tertunda",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} mengambil {count} dari \"{title}\". Ini gratis, jadi tidak ada kacang yang berpindah.",
+  "Received from {name}": "Diterima dari {name}",
+  "Sent to {name}": "Terkirim ke {name}",
+  "Received\u0004Beans came in": "Diterima",
+  "Sent\u0004Beans went out": "Terkirim"
 }

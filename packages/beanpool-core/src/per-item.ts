@@ -187,6 +187,8 @@ export const PER_ITEM_WORDS = {
     dealTitleAll: wordn('All {n} × {title}', 'All {n} × {title}'),
     pushTook: wordn('{name} took {count} of "{title}". {n} Bean is held in trust.', '{name} took {count} of "{title}". {n} Beans are held in trust.'),
     pushTookAll: wordn('{name} took all {count} of "{title}". {n} Bean is held in trust.', '{name} took all {count} of "{title}". {n} Beans are held in trust.'),
+    /** The same on a free listing, where nothing is held. (A price for all of them is above 0: never free.) */
+    pushTookFree: word('{name} took {count} of "{title}". It is free, so no Beans move.'),
     releaseOtherCount: wordn('This deal is for {n}. To change the number, cancel it and take it up again.',
         'This deal is for {n}. To change the number, cancel it and take it up again.'),
     // §2.4 The seller, creating
@@ -263,7 +265,9 @@ export const perItemLines = {
     dealTitle: (option: ItemOption, count: number, title: string) => (option === 'lot'
         ? tn(count, W.dealTitleAll.one, W.dealTitleAll.other, { title })
         : tn(count, W.dealTitle.one, W.dealTitle.other, { title })),
-    pushTook: (option: ItemOption, name: string, count: number, title: string, amount_c: Hundredths) => (option === 'lot'
+    pushTook: (option: ItemOption, name: string, count: number, title: string, amount_c: Hundredths) => (amount_c === 0
+        ? t(W.pushTookFree, { name, count, title })
+        : option === 'lot'
         ? tn(beansOf(amount_c), W.pushTookAll.one, W.pushTookAll.other, { n: fig(amount_c), name, count, title })
         : tn(beansOf(amount_c), W.pushTook.one, W.pushTook.other, { n: fig(amount_c), name, count, title })),
     releaseOtherCount: (count: number) => tn(count, W.releaseOtherCount.one, W.releaseOtherCount.other),

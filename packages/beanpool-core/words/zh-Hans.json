@@ -3885,5 +3885,18 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "清算中（剩余 {n} 天）"
-  }
+  },
+  "{name} paid: {title}": "{name} 已付：{title}",
+  "The buyer paid: {title}": "买家已付：{title}",
+  "Sent back: {title}": "已退回：{title}",
+  "Surplus sent to the Commons": "转入公共资金池的盈余",
+  "What was left when it wound up": "清算时剩余的豆子",
+  "Grant: {title}": "资助：{title}",
+  "Debt written off: {title}": "已核销的欠款：{title}",
+  "Pay that was waiting": "此前待付的工资",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} 承接了“{title}”的 {count} 个。它是免费的，不会转移任何豆子。",
+  "Received from {name}": "已收到 {name} 的付款",
+  "Sent to {name}": "已发给 {name}",
+  "Received\u0004Beans came in": "已接收",
+  "Sent\u0004Beans went out": "已发出"
 }

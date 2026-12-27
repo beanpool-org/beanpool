@@ -4084,5 +4084,18 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "ختم کرنے کا عمل جاری ہے ({n} دن باقی)",
     "other": "ختم کرنے کا عمل جاری ہے ({n} دن باقی)"
-  }
+  },
+  "{name} paid: {title}": "{name} نے ادائیگی کی: {title}",
+  "The buyer paid: {title}": "خریدار نے ادائیگی کی: {title}",
+  "Sent back: {title}": "واپس بھیج دیا گیا: {title}",
+  "Surplus sent to the Commons": "کامنز کو بھیجی گئی بچت",
+  "What was left when it wound up": "سمیٹتے وقت جو بچا تھا",
+  "Grant: {title}": "گرانٹ: {title}",
+  "Debt written off: {title}": "معاف شدہ قرض: {title}",
+  "Pay that was waiting": "اجرت جو باقی تھی",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} نے «{title}» میں سے {count} لیے۔ یہ مفت ہے، اس لیے کوئی پھلی منتقل نہیں ہوتی۔",
+  "Received from {name}": "{name} سے موصول ہوئی",
+  "Sent to {name}": "{name} کو بھیجی گئی",
+  "Received\u0004Beans came in": "موصول شدہ",
+  "Sent\u0004Beans went out": "ارسال شدہ"
 }

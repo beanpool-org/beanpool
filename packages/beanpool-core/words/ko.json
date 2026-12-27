@@ -3885,5 +3885,18 @@
   },
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "정리 진행 중 ({n}일 남음)"
-  }
+  },
+  "{name} paid: {title}": "{name}님이 지급: {title}",
+  "The buyer paid: {title}": "구매자가 지급: {title}",
+  "Sent back: {title}": "돌아옴: {title}",
+  "Surplus sent to the Commons": "공유지로 보낸 잉여금",
+  "What was left when it wound up": "정리할 때 남은 금액",
+  "Grant: {title}": "지원금: {title}",
+  "Debt written off: {title}": "탕감된 빚: {title}",
+  "Pay that was waiting": "대기 중이던 급여",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name}님이 \"{title}\" {count}개를 맡았어요. 무료라서 콩은 움직이지 않아요.",
+  "Received from {name}": "{name}에게서 받음",
+  "Sent to {name}": "{name}에게 보냄",
+  "Received\u0004Beans came in": "입금",
+  "Sent\u0004Beans went out": "출금"
 }

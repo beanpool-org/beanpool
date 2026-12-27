@@ -4872,5 +4872,18 @@
     "few": "قيد التصفية (بقيت {n} أيام)",
     "many": "قيد التصفية (بقي {n} يومًا)",
     "other": "قيد التصفية (بقي {n} يوم)"
-  }
+  },
+  "{name} paid: {title}": "دفع {name}: {title}",
+  "The buyer paid: {title}": "دفع المشتري: {title}",
+  "Sent back: {title}": "أُعيدت: {title}",
+  "Surplus sent to the Commons": "فائض أُرسل إلى المشاع",
+  "What was left when it wound up": "ما تبقى عند التصفية",
+  "Grant: {title}": "منحة: {title}",
+  "Debt written off: {title}": "دين مشطوب: {title}",
+  "Pay that was waiting": "أجر كان في الانتظار",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "تم أخذ {count} من «{title}» بواسطة {name}. إنها مجانية، فلا تنتقل أي فاصوليا.",
+  "Received from {name}": "مُستلَم من {name}",
+  "Sent to {name}": "مُرسل إلى {name}",
+  "Received\u0004Beans came in": "وارد",
+  "Sent\u0004Beans went out": "صادر"
 }

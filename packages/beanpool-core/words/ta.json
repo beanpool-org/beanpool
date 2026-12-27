@@ -4080,5 +4080,18 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "one": "முடித்துக்கொள்ளப்படுகிறது ({n} நாள் மீதமுள்ளது)",
     "other": "முடித்துக்கொள்ளப்படுகிறது ({n} நாட்கள் மீதமுள்ளன)"
-  }
+  },
+  "{name} paid: {title}": "{name} செலுத்தினார்: {title}",
+  "The buyer paid: {title}": "வாங்குபவர் செலுத்தினார்: {title}",
+  "Sent back: {title}": "திருப்பி அனுப்பப்பட்டது: {title}",
+  "Surplus sent to the Commons": "பொது நிதிக்கு அனுப்பிய உபரி",
+  "What was left when it wound up": "முடிக்கப்பட்டபோது மீதமிருந்தது",
+  "Grant: {title}": "மானியம்: {title}",
+  "Debt written off: {title}": "தள்ளுபடி செய்யப்பட்ட கடன்: {title}",
+  "Pay that was waiting": "காத்திருந்த ஊதியம்",
+  "{name} took {count} of \"{title}\". It is free, so no Beans move.": "{name} \"{title}\"-இல் {count}-ஐ எடுத்துக்கொண்டார். இது இலவசம், எனவே பயறுகள் எதுவும் நகராது.",
+  "Received from {name}": "பெறப்பட்டது: {name}",
+  "Sent to {name}": "அனுப்பப்பட்டது: {name}",
+  "Received\u0004Beans came in": "வரவு",
+  "Sent\u0004Beans went out": "செலவு"
 }

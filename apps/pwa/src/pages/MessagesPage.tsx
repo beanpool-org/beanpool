@@ -2592,7 +2592,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 identity={identity}
                 onOpenEvent={() => onNavigate?.('marketplace', activeConv.id)}
                 // Only once the list has said whether it is muted: a chat nobody has written in yet isn't listed.
-                mute={activeConv.mute === undefined ? undefined : { muted: isMuted(activeConv.mute), onPick: handleSetMute }}
+                mute={activeConv.mute === undefined ? undefined : { muted: isMutedNow(activeConv.mute), onPick: handleSetMute }}
                 onSent={() => movedByMyLine(activeConv.id)}
                 onBack={() => {
                     setActiveConv(null);
@@ -2668,7 +2668,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                         owner={openProfile && { onOpen: openProfile, testId: requestMode === 'to-me' ? 'request-header-profile' : 'dm-header-profile', label: t("{name}, see {name}'s profile", { name: title }) }}
                         menu={<ChatMenu key={conv.id} testId="dm-chat-menu-toggle" items={[
                             openProfile && { testId: 'chat-menu-profile', label: t('View profile'), onPress: openProfile },
-                            muteItem(isMuted(conv.mute), handleSetMute),
+                            muteItem(isMutedNow(conv.mute), handleSetMute),
                             // In every DM, the one whose other side is unknown too: it says there is no code yet.
                             { testId: 'dm-chat-menu-key-code', label: t('Key code'), view: { title: t('Key code'), body: () => <DmKeyCodeView peerName={peerNameFor(conv)} peerKey={listedPeer} /> } },
                             peerPubkey && { testId: 'chat-menu-report', label: t('Report', undefined, 'button: report a member'), onPress: person('report') },

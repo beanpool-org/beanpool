@@ -250,7 +250,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                     <button
                         type="button"
                         onClick={() => handleOpenReport(item)}
-                        className="relative z-10 w-[28px] h-[24px] flex items-center justify-center text-[12px] rounded-md text-zinc-400 after:absolute after:-inset-x-[8px] after:-inset-y-[10px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="relative z-10 w-[28px] h-[24px] flex items-center justify-center text-[12px] rounded-md text-text-muted dark:text-zinc-400 after:absolute after:-inset-x-[8px] after:-inset-y-[10px] focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         title={t('Report price feedback')}
                         aria-label={t('Report price for {name}', { name: item.name })}
                     >
@@ -269,9 +269,9 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                             title={tn(item.confidenceCount || 0, 'Confidence: {n} listing', 'Confidence: {n} listings')}
                         />
                     </h4>
-                    <p id={descriptionId} className={open ? 'text-xs text-zinc-500 dark:text-zinc-400 mt-[2px]' : 'sr-only'}>{item.description}</p>
+                    <p id={descriptionId} className={open ? 'text-xs text-text-muted dark:text-zinc-400 mt-[2px]' : 'sr-only'}>{item.description}</p>
                     {showSeasonality && (
-                        <p id={seasonalityId} className="text-[0.6875rem] leading-tight text-emerald-600 dark:text-emerald-400 font-medium mt-[2px]">
+                        <p id={seasonalityId} className="text-[0.6875rem] leading-tight text-bp-ink-success dark:text-emerald-400 font-medium mt-[2px]">
                             <span aria-hidden="true">☀️</span> {item.seasonalityHint}
                         </p>
                     )}
@@ -281,10 +281,10 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                     <div className="flex items-center gap-[2px] bg-bp-chip-ok-tint text-bp-chip-ok-ink px-[6px] py-[2px] rounded-lg text-xs font-bold whitespace-nowrap">
                         {/* The bean and the number are drawn; a screen reader hears the price as one sentence. */}
                         <span><span aria-hidden="true">🫘 {formatNumber(effectivePrice)}</span><span className="sr-only">{beansWords(effectivePrice)}</span></span>
-                        {item.trend === 'up' && <><span className="text-emerald-500 text-[0.625rem]" aria-hidden="true">▲</span><span className="sr-only">{t(', price rising')}</span></>}
-                        {item.trend === 'down' && <><span className="text-rose-500 dark:text-rose-400 text-[0.625rem]" aria-hidden="true">▼</span><span className="sr-only">{t(', price falling')}</span></>}
+                        {item.trend === 'up' && <><span className="text-bp-chip-ok-ink dark:text-emerald-500 text-[0.625rem]" aria-hidden="true">▲</span><span className="sr-only">{t(', price rising')}</span></>}
+                        {item.trend === 'down' && <><span className="text-bp-ink-danger dark:text-rose-400 text-[0.625rem]" aria-hidden="true">▼</span><span className="sr-only">{t(', price falling')}</span></>}
                     </div>
-                    {item.unit && <span data-pricing-unit className="mt-[2px] text-[0.625rem] leading-tight text-zinc-500 dark:text-zinc-400 whitespace-nowrap">/{item.unit}</span>}
+                    {item.unit && <span data-pricing-unit className="mt-[2px] text-[0.625rem] leading-tight text-text-muted dark:text-zinc-400 whitespace-nowrap">/{item.unit}</span>}
                 </div>
             </div>
         );
@@ -363,7 +363,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                     <button
                         type="button"
                         onClick={onClose}
-                        className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
+                        className="w-8 h-8 flex-shrink-0 rounded-full flex items-center justify-center text-text-muted dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 hover:bg-zinc-200 dark:hover:bg-zinc-800 focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 transition-colors"
                         aria-label={t('Close pricing guide')}
                     >
                         ✕
@@ -380,14 +380,14 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                             placeholder={t('Search produce, services, trades, gear...')}
                             value={searchQuery}
                             onChange={(e) => setSearchQuery(e.target.value)}
-                            className="w-full pl-9 pr-10 py-2 text-sm rounded-xl bg-zinc-100 dark:bg-zinc-800 border-none text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                            className="w-full pl-9 pr-10 py-2 text-sm rounded-xl bg-zinc-100 dark:bg-zinc-800 border-none text-zinc-900 dark:text-zinc-100 placeholder:text-text-muted dark:placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
                         />
                         {searchQuery && (
                             <button
                                 type="button"
                                 aria-label={t('Clear search')}
                                 onClick={() => setSearchQuery('')}
-                                className="absolute right-1.5 p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center text-xs text-zinc-400 hover:text-zinc-600 dark:hover:text-zinc-200 font-bold rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                                className="absolute right-1.5 p-1.5 min-w-[36px] min-h-[36px] flex items-center justify-center text-xs text-text-muted dark:text-zinc-400 hover:text-zinc-700 dark:hover:text-zinc-200 font-bold rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                             >
                                 ✕
                             </button>
@@ -398,7 +398,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                 {/* The tiles, or the rows. Keyed, so each page starts at its top. */}
                 <div key={query ? 'search' : selectedCategory ?? 'tiles'} data-testid="pricing-scroll" className="flex-1 overflow-y-auto px-[6px] py-[4px] sm:px-4 sm:py-2">
                     {loading ? (
-                        <div className="flex items-center justify-center py-12 text-zinc-400 text-sm">
+                        <div className="flex items-center justify-center py-12 text-text-muted dark:text-zinc-400 text-sm">
                             <span className="animate-spin mr-2" aria-hidden="true">⏳</span> {t('Loading community estimates...')}
                         </div>
                     ) : showTiles ? (
@@ -415,7 +415,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                             <CategoryTiles all={false} selected="" onSelect={(id) => setSelectedCategory(id as PricingCategory)} />
                         </div>
                     ) : filteredItems.length === 0 ? (
-                        <div className="py-12 text-center text-zinc-400">
+                        <div className="py-12 text-center text-text-muted dark:text-zinc-400">
                             <p className="text-3xl mb-2" aria-hidden="true">🔍</p>
                             <p className="text-sm font-medium">
                                 {query ? t('No items found matching "{query}"', { query: searchQuery }) : t('Nothing to show now')}
@@ -513,7 +513,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                                         placeholder={t('Optional: Why is this estimate wrong?')}
                                         value={reportComment}
                                         onChange={(e) => setReportComment(e.target.value)}
-                                        className="w-full text-xs p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border-none text-zinc-900 dark:text-zinc-100 placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-4"
+                                        className="w-full text-xs p-2.5 rounded-xl bg-zinc-100 dark:bg-zinc-800 border-none text-zinc-900 dark:text-zinc-100 placeholder:text-text-muted dark:placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 mb-4"
                                     />
 
                                     <div className="flex gap-2">

@@ -3152,6 +3152,8 @@ describe('Community Pricing Guide in the new-listing form', () => {
         expect(within(dialog).getByText('Community Pricing Guide')).toBeInTheDocument();
 
         // A choice from the guide: click Artisan Sourdough Loaf (8 Beans)
+        // The guide opens on the categories: the loaf is behind Food.
+        await act(async () => { fireEvent.click(dialog.querySelector('button[data-category="food"]')!); });
         const selectBtn = within(dialog).getByRole('button', { name: /Select Artisan Sourdough Loaf for offer at 8 Beans/i });
         await act(async () => { fireEvent.click(selectBtn); });
 

@@ -192,7 +192,7 @@ async function globalMember(browser, root) {
         fs.mkdirSync(path.join(os.tmpdir(), 'bp-near-shots'), { recursive: true });
         await m.page.screenshot({ path: path.join(os.tmpdir(), 'bp-near-shots', 'market-area.png') });
         // Every layout: the distance tag whole on every card, never cut off by the card's edge.
-        for (const [toggle, layout] of [['Switch to List View', 'List'], ['Switch to Compact View', 'Compact'], ['Switch to Card View', 'Card']]) {
+        for (const [toggle, layout] of [['Switch to Card View', 'Card'], ['Switch to Compact View', 'Compact'], ['Switch to List View', 'List']]) {
             await m.page.getByRole('button', { name: toggle }).click();
             await wait(500);
             const tags = await clippedTags(m.page);

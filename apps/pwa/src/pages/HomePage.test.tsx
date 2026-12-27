@@ -80,6 +80,7 @@ import { clearInAnotherTab, signOutInAnotherTab, signOutOnChannelOnly } from '..
 import { chooseAndShowLanguage, resetLanguageForTests } from '../lib/language';
 import { useLanguage } from '../lib/useLanguage';
 import { webCatalog } from '../web-catalog.test-support';
+import { wideWindow } from '../wide-window.test-support';
 /** The ru words as the web app shows them: its own catalog, then core's (web-catalog.test-support.ts). */
 const ruWords = webCatalog('ru');
 
@@ -6442,5 +6443,36 @@ describe('Home: the Decide card\'s doors land where each line said (W2)', () => 
         const needs = await screen.findByTestId('home-card-needs');
         fireEvent.click(within(needs).getByRole('button', { name: /Vote closes tomorrow/ }));
         expect(nav).toHaveBeenCalledWith('projects', 'decide');
+    });
+});
+
+describe('Home has the Market\'s add button on a phone\'s width (DESIGN-market-small-screens-2612-fable.md, pick 6)', () => {
+    const button = () => screen.queryByTestId('home-add-post');
+
+    it('a member gets it, it opens a new post, and Arrange takes its place while open', async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(answer()));
+        const nav = vi.fn();
+        render(<HomePage identity={ME} onNavigate={nav} />);
+        await screen.findByTestId('home-card-community');
+        fireEvent.click(button()!);
+        expect(nav).toHaveBeenCalledWith('map-post');
+        openArrange();
+        await waitFor(() => expect(button()).toBeNull());
+        doneArrange();
+        await waitFor(() => expect(button()).not.toBeNull());
+    });
+
+    it('not from 768 px, where the Market is a tab in the side bar, and not for a visitor', async () => {
+        vi.mocked(api.getHome).mockResolvedValue(fresh(answer()));
+        const phone = window.matchMedia;
+        wideWindow();
+        const wide = render(<HomePage identity={ME} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-card-community');
+        expect(button()).toBeNull();
+        wide.unmount();
+        window.matchMedia = phone;
+        render(<HomePage identity={null} visitor={{ joinCard: null, beans: false }} onNavigate={vi.fn()} />);
+        await screen.findByTestId('home-card-community');
+        expect(button()).toBeNull();
     });
 });

@@ -63,12 +63,13 @@ describe('Market: an empty list offers one next step (W13, P11)', () => {
         render(<MarketplacePage identity={identity} isMember />);
         await screen.findByText('Bicycle Repair');
         await settle();
-        await act(async () => { fireEvent.click(screen.getByRole('button', { name: /New members/ })); });
+        await act(async () => { fireEvent.click(screen.getByTestId('market-more-chip')); });
+        await act(async () => { fireEvent.click(screen.getByRole('switch', { name: /New members/ })); });
         const clear = await screen.findByTestId('market-empty-clear-filters');
         expect(clear).toHaveTextContent('Clear filters');
         await act(async () => { fireEvent.click(clear); });
         await screen.findByText('Bicycle Repair');
-        expect(screen.getByRole('button', { name: /New members/ })).toHaveAttribute('aria-pressed', 'false');
+        expect(screen.getByRole('switch', { name: /New members/ })).toHaveAttribute('aria-checked', 'false');
     });
 
     it('Events with none coming up: "Start one ›" opens the event form, and no talk of filters', async () => {

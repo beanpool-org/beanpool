@@ -167,7 +167,7 @@ describe('a delete that is out: every way off the page, by every answer', () => 
             const box = await dialog(reads[0]);
             expect(said(box)).toEqual(reads);
             expect(buttons(box)).toEqual(press);
-            expect(within(box).getByRole('heading')).toHaveFocus();
+            await waitFor(() => expect(within(box).getByRole('heading')).toHaveFocus());
             expect(identityLib.wipeIdentity).toHaveBeenCalledTimes(wiped);
             expect(localStorage.getItem('beanpool-theme-mode')).toBe(wiped && !wipeFails ? null : 'dark');
             expect(api.purgeAccountApi).toHaveBeenCalledTimes(1);
@@ -198,26 +198,28 @@ describe('while it is out', () => {
         await askForDelete();
         const key = (k: string, shiftKey = false) => fireEvent.keyDown(document.activeElement ?? document.body, { key: k, shiftKey });
         const title = () => screen.getByRole('dialog').querySelector('h2');
-        expect(title()).toHaveFocus();
+        const focusOn = (el: () => Element | null) => waitFor(() => expect(el()).toHaveFocus());
+        await focusOn(title);
         key('Escape');
         key('Tab');
         await dialog('Deleting…');
-        expect(title()).toHaveFocus();
+        await focusOn(title);
         // Something behind it takes the focus: it comes back.
         act(() => { screen.getAllByRole('button', { name: /Market/ })[0].focus(); });
-        expect(title()).toHaveFocus();
+        await focusOn(title);
 
         await answerWith(() => ({ kind: 'unreadable' }));
         const box = await dialog('No clear answer');
+        await focusOn(title);
         const [again, close] = within(box).getAllByRole('button');
-        key('Tab'); expect(again).toHaveFocus();
-        key('Tab'); expect(close).toHaveFocus();
-        key('Tab'); expect(again).toHaveFocus();
-        key('Tab', true); expect(close).toHaveFocus();
+        key('Tab'); await focusOn(() => again);
+        key('Tab'); await focusOn(() => close);
+        key('Tab'); await focusOn(() => again);
+        key('Tab', true); await focusOn(() => close);
         key('Escape');
         expect(screen.queryByRole('dialog')).toBeNull();
         // Back where the member was, the name still typed.
-        expect(screen.getByTestId('delete-button')).toHaveFocus();
+        await focusOn(() => screen.getByTestId('delete-button'));
     });
 
     it("the community's alert waits its turn behind it", async () => {

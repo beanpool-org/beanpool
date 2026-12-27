@@ -16,6 +16,8 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from '@testi
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { AREA_STEP_WORDS, AREA_TOWN_SEARCH_WORDS, NOMINATIM_SEARCH_URL, notDoneWords, t } from '@beanpool/core';
 import { SettingsPage } from './SettingsPage';
+import { DeleteRunDialog } from '../components/DeleteRunDialog';
+import { resetDeleteRunForTest } from '../lib/delete-run';
 import { NO_WORDS_HERE } from '../components/SignInRecoveryLine';
 import { KIT_WEB_LABEL } from '../lib/recovery-kit';
 import * as api from '../lib/api';
@@ -80,6 +82,8 @@ beforeEach(() => {
 });
 afterEach(() => {
     cleanup();
+    resetDeleteRunForTest();
+    sessionStorage.clear();
     backToEnglish();
     vi.unstubAllGlobals();
     vi.restoreAllMocks();
@@ -88,8 +92,11 @@ afterEach(() => {
 function renderSettings(props: Partial<Parameters<typeof SettingsPage>[0]> = {}) {
     return render(
         <LanguageRoot draw={() => (
-            <SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}}
-                onReRunSetup={() => {}} nodeVersion="1.2.29" {...props} />
+            <>
+                <SettingsPage identity={identity} onIdentityUpdated={() => {}} onBack={() => {}} themePreference="system" onThemePreferenceChange={() => {}}
+                    onReRunSetup={() => {}} nodeVersion="1.2.29" {...props} />
+                <DeleteRunDialog />
+            </>
         )} />,
     );
 }
@@ -261,12 +268,13 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         fireEvent.change(box, { target: { value: 'DELETE' } });
         await screen.findByTestId('delete-vault-copy');
         await act(async () => { fireEvent.click(screen.getByTestId('delete-button')); });
-        const alert = await screen.findByTestId('delete-not-done');
+        // Said over the whole app (components/DeleteRunDialog.tsx), as App draws it beside Settings.
+        const answer = await screen.findByRole('dialog', { name: xx('No clear answer') });
         expect(unwrapped()).toEqual([]);
         // Switched to English while it is shown: core's words, exactly.
         await showIn('en');
         const said = notDoneWords('browser', window.location.host, { kind: 'unreadable' });
-        expect([...alert.querySelectorAll('p')].map((p) => p.textContent)).toEqual([said.title, ...said.lines]);
+        expect([...answer.querySelectorAll('h2, p')].map((el) => el.textContent)).toEqual([said.title, ...said.lines]);
         expect(bracketed()).toBe(0);
     });
 

@@ -3467,11 +3467,11 @@
     "other": "موسم کے لیے موقوف۔ کریڈٹ {n} پھلیوں پر برقرار ہے۔"
   },
   "Listings are paused and cannot be bought right now.": "لسٹنگز موقوف ہیں اور فی الحال خریدی نہیں جا سکتیں۔",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} معاون کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔",
     "other": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} معاونین کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی معاون اسے روک سکتا ہے۔"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} نگران کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔",
     "other": "ختم کرنے سے کامنز کو {amount} پھلیاں واپس مل جاتی ہیں، {n} نگرانوں کو فارغ کر دیا جاتا ہے، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔ اگلے 7 دنوں تک کوئی بھی نگران اسے روک سکتا ہے۔"
   },

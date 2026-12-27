@@ -2347,10 +2347,10 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "정리가 완료되었습니다. {amount} 🫘을(를) 공유 공간으로 귀속하고 운영자 지정을 해제했습니다.",
   "Wind-up initiated. 7-day grace period has begun.": "정리 절차가 시작되었어요. 7일간의 유예 기간이 적용돼요.",
   "Winding Up": "정리 진행 중",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "정리 시 {amount} 콩이 공유 공간으로 반환되고, 협력자 {n}명이 해제되며, {name}이(가) 완전히 종료돼요. 향후 7일 동안 협력자 누구나 이를 중단할 수 있어요."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "정리 시 {amount} 콩이 공유 공간으로 반환되고, 운영자 {n}명이 해제되며, {name}이(가) 완전히 종료돼요. 향후 7일 동안 운영자 누구나 이를 중단할 수 있어요."
   },
   "Winding up — posting new listings is disabled.": "정리 진행 중 — 새로운 항목 등록이 비활성화되었습니다.",

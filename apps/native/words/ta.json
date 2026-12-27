@@ -3469,11 +3469,11 @@
     "other": "பருவத்திற்காக இடைநிறுத்தப்பட்டது. கடன் {n} பயறுகளாக நிறுத்தி வைக்கப்பட்டுள்ளது."
   },
   "Listings are paused and cannot be bought right now.": "பதிவுகள் இடைநிறுத்தப்பட்டுள்ளன, இப்போது வாங்க முடியாது.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளரை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்.",
     "other": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பங்களிப்பாளர்களை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பங்களிப்பாளரும் இதை நிறுத்தலாம்."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பொறுப்பாளரை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்.",
     "other": "முடித்துக்கொள்வது {amount} பயறுகளைப் பொதுவுக்குத் திருப்பி அளிக்கிறது, {n} பொறுப்பாளர்களை விடுவிக்கிறது, {name}-ஐ நிரந்தரமாக மூடுகிறது. அடுத்த 7 நாட்களுக்கு எந்தவொரு பொறுப்பாளரும் இதை நிறுத்தலாம்."
   },

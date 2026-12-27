@@ -3338,10 +3338,10 @@
     "other": "시즌 종료로 일시 중단되었습니다. 신용은 {n} 콩으로 유지돼요."
   },
   "Listings are paused and cannot be bought right now.": "등록 항목이 일시 중지되어 지금은 구매할 수 없어요.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "정리 시 {amount} 콩이 공유 공간으로 반환되고, 협력자 {n}명이 해제되며, {name}이(가) 완전히 종료돼요. 향후 7일 동안 협력자 누구나 이를 중단할 수 있어요."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "정리 시 {amount} 콩이 공유 공간으로 반환되고, 운영자 {n}명이 해제되며, {name}이(가) 완전히 종료돼요. 향후 7일 동안 운영자 누구나 이를 중단할 수 있어요."
   },
   "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "적자 상태({amount} 🫘)인 프로젝트는 정리할 수 없습니다. 부채를 먼저 해결하거나 탕감해야 해요.",

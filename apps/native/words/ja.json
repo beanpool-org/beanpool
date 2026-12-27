@@ -3338,10 +3338,10 @@
     "other": "シーズン休止中。クレジットは{n}豆に保持されます。"
   },
   "Listings are paused and cannot be bought right now.": "出品は一時停止中であり、現在は購入できません。",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "解散すると{amount}豆がコモンズに返還され、{n}名の協力者が解放され、{name}は完全に終了します。協力者は今後7日間いつでもこれを停止できます。"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "解散すると{amount}豆がコモンズに返還され、{n}名の運営者が解放され、{name}は完全に終了します。運営者は今後7日間いつでもこれを停止できます。"
   },
   "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "赤字（{amount} 🫘）のプロジェクトは解散できません。先に負債を解決または償却する必要があります。",

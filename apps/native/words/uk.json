@@ -3725,13 +3725,13 @@
     "other": "Призупинено на сезон. Кредит зафіксовано на рівні {n} боба."
   },
   "Listings are paused and cannot be bought right now.": "Оголошення призупинено, їх зараз не можна придбати.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} співавтора та назавжди закриває {name}. Будь-який співавтор може зупинити це протягом наступних 7 днів.",
     "few": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} співавторів та назавжди закриває {name}. Будь-який співавтор може зупинити це протягом наступних 7 днів.",
     "many": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} співавторів та назавжди закриває {name}. Будь-який співавтор може зупинити це протягом наступних 7 днів.",
     "other": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} співавторів та назавжди закриває {name}. Будь-який співавтор може зупинити це протягом наступних 7 днів."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} доглядача та назавжди закриває {name}. Будь-який доглядач може зупинити це протягом наступних 7 днів.",
     "few": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} доглядачів та назавжди закриває {name}. Будь-який доглядач може зупинити це протягом наступних 7 днів.",
     "many": "Ліквідація повертає {amount} бобів до Спільного, звільняє {n} доглядачів та назавжди закриває {name}. Будь-який доглядач може зупинити це протягом наступних 7 днів.",

@@ -3467,11 +3467,11 @@
     "other": "Naka-pause para sa panahon. Hinahawakan ang credit sa {n} munggo."
   },
   "Listings are paused and cannot be bought right now.": "Naka-pause ang mga listing at hindi mabibili ngayon.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} katuwang, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang katuwang sa susunod na 7 araw.",
     "other": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} katuwang, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang katuwang sa susunod na 7 araw."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} tagapangalaga, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang tagapangalaga sa susunod na 7 araw.",
     "other": "Ang pagsasara ay nagbabalik ng {amount} munggo sa Komun, nagpapalaya sa {n} tagapangalaga, at nagsasara nang tuluyan sa {name}. Maaari itong pigilan ng sinumang tagapangalaga sa susunod na 7 araw."
   },

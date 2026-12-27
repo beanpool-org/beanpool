@@ -2389,11 +2389,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "समापन संपन्न हुआ। {amount} 🫘 साझा संसाधन में भेजे गए और व्यवस्थापकों को मुक्त कर दिया गया।",
   "Wind-up initiated. 7-day grace period has begun.": "समापन शुरू किया गया। 7 दिनों की रियायती अवधि शुरू हो गई है।",
   "Winding Up": "समापन जारी",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "समापन {amount} फलियाँ साझा संसाधन को लौटाता है, {n} सहयोगी को मुक्त करता है, और {name} को हमेशा के लिए बंद कर देता है। कोई भी सहयोगी अगले 7 दिनों तक इसे रोक सकता है।",
     "other": "समापन {amount} फलियाँ साझा संसाधन को लौटाता है, {n} सहयोगियों को मुक्त करता है, और {name} को हमेशा के लिए बंद कर देता है। कोई भी सहयोगी अगले 7 दिनों तक इसे रोक सकता है।"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "समापन {amount} फलियाँ साझा संसाधन को लौटाता है, {n} व्यवस्थापक को मुक्त करता है, और {name} को हमेशा के लिए बंद कर देता है। कोई भी व्यवस्थापक अगले 7 दिनों तक इसे रोक सकता है।",
     "other": "समापन {amount} फलियाँ साझा संसाधन को लौटाता है, {n} व्यवस्थापकों को मुक्त करता है, और {name} को हमेशा के लिए बंद कर देता है। कोई भी व्यवस्थापक अगले 7 दिनों तक इसे रोक सकता है।"
   },

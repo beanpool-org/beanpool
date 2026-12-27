@@ -3660,7 +3660,7 @@
     "other": "متوقفة للموسم. الائتمان محجوز عند {n} فاصوليا."
   },
   "Listings are paused and cannot be bought right now.": "العروض متوقفة مؤقتًا ولا يمكن شراؤها الآن.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "zero": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي {n} مشارك، وتغلق {name} نهائيًا. يمكن لأي مشارك إيقاف هذا خلال الأيام الـ 7 القادمة.",
     "one": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي مشاركًا واحدًا ({n})، وتغلق {name} نهائيًا. يمكن لأي مشارك إيقاف هذا خلال الأيام الـ 7 القادمة.",
     "two": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي مشاركَيْن ({n})، وتغلق {name} نهائيًا. يمكن لأي مشارك إيقاف هذا خلال الأيام الـ 7 القادمة.",
@@ -3668,7 +3668,7 @@
     "many": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي {n} مشاركًا، وتغلق {name} نهائيًا. يمكن لأي مشارك إيقاف هذا خلال الأيام الـ 7 القادمة.",
     "other": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي {n} مشارك، وتغلق {name} نهائيًا. يمكن لأي مشارك إيقاف هذا خلال الأيام الـ 7 القادمة."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "zero": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي {n} مسؤول، وتغلق {name} نهائيًا. يمكن لأي مسؤول إيقاف هذا خلال الأيام الـ 7 القادمة.",
     "one": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي مسؤولاً واحدًا ({n})، وتغلق {name} نهائيًا. يمكن لأي مسؤول إيقاف هذا خلال الأيام الـ 7 القادمة.",
     "two": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي مسؤولَيْن ({n})، وتغلق {name} نهائيًا. يمكن لأي مسؤول إيقاف هذا خلال الأيام الـ 7 القادمة.",

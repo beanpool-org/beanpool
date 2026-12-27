@@ -2389,11 +2389,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "നിർത്തലാക്കൽ പൂർത്തിയായി. {amount} 🫘 കോമൺസിലേക്ക് മാറ്റി സൂക്ഷിപ്പുകാരെ സ്വതന്ത്രരാക്കി.",
   "Wind-up initiated. 7-day grace period has begun.": "നിർത്തലാക്കൽ ആരംഭിച്ചു. 7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് തുടങ്ങി.",
   "Winding Up": "നിർത്തലാക്കുന്നു",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സഹകാരിയെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സഹകാരിക്കും ഇത് നിർത്താനാകും.",
     "other": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സഹകാരികളെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സഹകാരിക്കും ഇത് നിർത്താനാകും."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സൂക്ഷിപ്പുകാരനെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും.",
     "other": "നിർത്തലാക്കൽ {amount} പയർ കോമൺസിലേക്ക് തിരികെ നൽകുകയും, {n} സൂക്ഷിപ്പുകാരെ സ്വതന്ത്രമാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു. അടുത്ത 7 ദിവസത്തേക്ക് ഏത് സൂക്ഷിപ്പുകാരനും ഇത് നിർത്താനാകും."
   },

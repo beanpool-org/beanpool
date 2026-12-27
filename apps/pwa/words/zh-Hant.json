@@ -2347,10 +2347,10 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "清算完成。已將 {amount} 🫘 劃轉至公共板塊，並解除管理人身分。",
   "Wind-up initiated. 7-day grace period has begun.": "清算程序已啟動。7 天寬限期已開始。",
   "Winding Up": "清算中",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "清算會將 {amount} 顆豆子歸還公共板塊，解除 {n} 位協作者的身分，並永久關閉 {name}。在接下來的 7 天內，任何協作者皆可終止此程序。"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "清算會將 {amount} 顆豆子歸還公共板塊，解除 {n} 位管理人的身分，並永久關閉 {name}。在接下來的 7 天內，任何管理人皆可終止此程序。"
   },
   "Winding up — posting new listings is disabled.": "清算中 — 已停用發布新刊登功能。",

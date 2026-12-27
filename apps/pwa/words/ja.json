@@ -2347,10 +2347,10 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "解散が完了しました。{amount} 🫘をコモンズに移転し、運営者を解放しました。",
   "Wind-up initiated. 7-day grace period has begun.": "解散手続きを開始しました。7日間の猶予期間が始まりました。",
   "Winding Up": "解散手続き中",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "解散すると{amount}豆がコモンズに返還され、{n}名の協力者が解放され、{name}は完全に終了します。協力者は今後7日間いつでもこれを停止できます。"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "解散すると{amount}豆がコモンズに返還され、{n}名の運営者が解放され、{name}は完全に終了します。運営者は今後7日間いつでもこれを停止できます。"
   },
   "Winding up — posting new listings is disabled.": "解散手続き中 — 新しい出品の投稿は無効化されています。",

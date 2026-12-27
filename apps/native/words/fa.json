@@ -3142,11 +3142,11 @@
     "other": "به دلیل پایان فصل متوقف شد. اعتبار در سطح {n} لوبیا حفظ می‌شود."
   },
   "Listings are paused and cannot be bought right now.": "آگهی‌ها متوقف شده‌اند و در حال حاضر قابل خرید نیستند.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "تصفیه {amount} لوبیا را به مشاع بازمی‌گرداند، {n} همکار را آزاد می‌کند، و {name} را برای همیشه می‌بندد. هر همکاری می‌تواند طی ۷ روز آینده آن را متوقف کند.",
     "other": "تصفیه {amount} لوبیا را به مشاع بازمی‌گرداند، {n} همکار را آزاد می‌کند، و {name} را برای همیشه می‌بندد. هر همکاری می‌تواند طی ۷ روز آینده آن را متوقف کند."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "تصفیه {amount} لوبیا را به مشاع بازمی‌گرداند، {n} مدیر را آزاد می‌کند، و {name} را برای همیشه می‌بندد. هر مدیری می‌تواند طی ۷ روز آینده آن را متوقف کند.",
     "other": "تصفیه {amount} لوبیا را به مشاع بازمی‌گرداند، {n} مدیر را آزاد می‌کند، و {name} را برای همیشه می‌بندد. هر مدیری می‌تواند طی ۷ روز آینده آن را متوقف کند."
   },

@@ -2389,11 +2389,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Liquidación finalizada. Se transfirieron {amount} 🫘 a Bienes comunes y se liberó a los custodios.",
   "Wind-up initiated. 7-day grace period has begun.": "Liquidación iniciada. Ha comenzado el período de gracia de 7 días.",
   "Winding Up": "En liquidación",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} colaborador y cierra {name} definitivamente. Cualquier colaborador puede detener esto durante los próximos 7 días.",
     "other": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} colaboradores y cierra {name} definitivamente. Cualquier colaborador puede detener esto durante los próximos 7 días."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} custodio y cierra {name} definitivamente. Cualquier custodio puede detener esto durante los próximos 7 días.",
     "other": "La liquidación devuelve {amount} frijoles a Bienes comunes, libera a {n} custodios y cierra {name} definitivamente. Cualquier custodio puede detener esto durante los próximos 7 días."
   },

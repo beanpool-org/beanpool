@@ -3340,10 +3340,10 @@
     "other": "Dijeda untuk musim. Kredit ditahan pada {n} kacang."
   },
   "Listings are paused and cannot be bought right now.": "Listing dijeda dan tidak dapat dibeli saat ini.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "Penutupan mengembalikan {amount} kacang ke sarana bersama, melepaskan {n} kolaborator, dan menutup {name} untuk selamanya. Kolaborator mana pun dapat menghentikan ini selama 7 hari ke depan."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "Penutupan mengembalikan {amount} kacang ke sarana bersama, melepaskan {n} pengurus, dan menutup {name} untuk selamanya. Pengurus mana pun dapat menghentikan ini selama 7 hari ke depan."
   },
   "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Tidak dapat menutup proyek dalam kondisi defisit ({amount} 🫘). Hutang harus diselesaikan atau dihapuskan terlebih dahulu.",

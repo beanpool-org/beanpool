@@ -2473,13 +2473,13 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Закрытие завершено. {amount} 🫘 переведено в Общие проекты, хранители освобождены.",
   "Wind-up initiated. 7-day grace period has begun.": "Закрытие начато. Пошёл 7-дневный льготный период.",
   "Winding Up": "Закрытие",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} сотрудника и навсегда закрывает {name}. Любой сотрудник может отменить это в течение следующих 7 дней.",
     "few": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} сотрудников и навсегда закрывает {name}. Любой сотрудник может отменить это в течение следующих 7 дней.",
     "many": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} сотрудников и навсегда закрывает {name}. Любой сотрудник может отменить это в течение следующих 7 дней.",
     "other": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} сотрудников и навсегда закрывает {name}. Любой сотрудник может отменить это в течение следующих 7 дней."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} хранителя и навсегда закрывает {name}. Любой хранитель может отменить это в течение следующих 7 дней.",
     "few": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} хранителей и навсегда закрывает {name}. Любой хранитель может отменить это в течение следующих 7 дней.",
     "many": "Закрытие возвращает {amount} бобов в Общие проекты, освобождает {n} хранителей и навсегда закрывает {name}. Любой хранитель может отменить это в течение следующих 7 дней.",

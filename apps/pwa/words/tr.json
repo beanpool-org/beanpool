@@ -2389,11 +2389,11 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Tasfiye tamamlandı. {amount} 🫘 Ortak'a aktarıldı ve sorumlular serbest bırakıldı.",
   "Wind-up initiated. 7-day grace period has begun.": "Tasfiye başlatıldı. 7 günlük ek süre başladı.",
   "Winding Up": "Tasfiye Ediliyor",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Tasfiye, {amount} fasulyeyi Ortak'a iade eder, {n} iş birlikçiyi serbest bırakır ve {name} projesini temelli kapatır. Önümüzdeki 7 gün boyunca herhangi bir iş birlikçi bunu durdurabilir.",
     "other": "Tasfiye, {amount} fasulyeyi Ortak'a iade eder, {n} iş birlikçiyi serbest bırakır ve {name} projesini temelli kapatır. Önümüzdeki 7 gün boyunca herhangi bir iş birlikçi bunu durdurabilir."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Tasfiye, {amount} fasulyeyi Ortak'a iade eder, {n} sorumluyu serbest bırakır ve {name} girişimini temelli kapatır. Önümüzdeki 7 gün boyunca herhangi bir sorumlu bunu durdurabilir.",
     "other": "Tasfiye, {amount} fasulyeyi Ortak'a iade eder, {n} sorumluyu serbest bırakır ve {name} girişimini temelli kapatır. Önümüzdeki 7 gün boyunca herhangi bir sorumlu bunu durdurabilir."
   },

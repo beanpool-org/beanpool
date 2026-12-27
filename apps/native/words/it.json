@@ -3467,11 +3467,11 @@
     "other": "In pausa per la stagione. Credito bloccato a {n} fagioli."
   },
   "Listings are paused and cannot be bought right now.": "Gli annunci sono in pausa e non possono essere acquistati al momento.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "La liquidazione restituisce {amount} fagioli ai Beni comuni, libera {n} collaboratore e chiude definitivamente {name}. Qualsiasi collaboratore può interrompere questa operazione nei prossimi 7 giorni.",
     "other": "La liquidazione restituisce {amount} fagioli ai Beni comuni, libera {n} collaboratori e chiude definitivamente {name}. Qualsiasi collaboratore può interrompere questa operazione nei prossimi 7 giorni."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "La liquidazione restituisce {amount} fagioli ai Beni comuni, libera {n} custode e chiude definitivamente {name}. Qualsiasi custode può interrompere questa operazione nei prossimi 7 giorni.",
     "other": "La liquidazione restituisce {amount} fagioli ai Beni comuni, libera {n} custodi e chiude definitivamente {name}. Qualsiasi custode può interrompere questa operazione nei prossimi 7 giorni."
   },

@@ -3338,10 +3338,10 @@
     "other": "已因應季節暫停。信用額度凍結在 {n} 顆豆子。"
   },
   "Listings are paused and cannot be bought right now.": "刊登項目已暫停，目前無法購買。",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "清算會將 {amount} 顆豆子歸還公共板塊，解除 {n} 位協作者的身分，並永久關閉 {name}。在接下來的 7 天內，任何協作者皆可終止此程序。"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "清算會將 {amount} 顆豆子歸還公共板塊，解除 {n} 位管理人的身分，並永久關閉 {name}。在接下來的 7 天內，任何管理人皆可終止此程序。"
   },
   "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "無法清算處於赤字的專案（{amount} 🫘）。必須先清償或打銷債務。",

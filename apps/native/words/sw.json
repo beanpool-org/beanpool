@@ -3467,11 +3467,11 @@
     "other": "Imesitishwa kwa msimu. Mkopo umeshikiliwa kwa maharagwe {n}."
   },
   "Listings are paused and cannot be bought right now.": "Matangazo yamesitishwa na hayawezi kununuliwa sasa hivi.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unamwachilia mshiriki {n}, na kufunga {name} kabisa. Mshiriki yeyote anaweza kusimamisha hili kwa siku 7 zijazo.",
     "other": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unawaachilia washiriki {n}, na kufunga {name} kabisa. Mshiriki yeyote anaweza kusimamisha hili kwa siku 7 zijazo."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unamwachilia msimamizi {n}, na kufunga {name} kabisa. Msimamizi yeyote anaweza kusimamisha hili kwa siku 7 zijazo.",
     "other": "Ufungaji unarejesha maharagwe {amount} kwenye Mali za Pamoja, unawaachilia wasimamizi {n}, na kufunga {name} kabisa. Msimamizi yeyote anaweza kusimamisha hili kwa siku 7 zijazo."
   },

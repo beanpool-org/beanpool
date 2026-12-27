@@ -3140,11 +3140,11 @@
     "other": "মৌসুমের জন্য স্থগিত। ক্রেডিট {n} শিমে রাখা হয়েছে।"
   },
   "Listings are paused and cannot be bought right now.": "তালিকাগুলি স্থগিত রয়েছে এবং এখনই কেনা যাবে না।",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "গুটিয়ে নিলে {amount} শিম কমনসে ফেরত যায়, {n} সহযোগীকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে দেয়। যে কোনো সহযোগী পরবর্তী ৭ দিনের জন্য এটি বন্ধ করতে পারেন।",
     "other": "গুটিয়ে নিলে {amount} শিম কমনসে ফেরত যায়, {n} সহযোগীকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে দেয়। যে কোনো সহযোগী পরবর্তী ৭ দিনের জন্য এটি বন্ধ করতে পারেন।"
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "গুটিয়ে নিলে {amount} শিম কমনসে ফেরত যায়, {n} কিপারকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে দেয়। যে কোনো কিপার পরবর্তী ৭ দিনের জন্য এটি বন্ধ করতে পারেন।",
     "other": "গুটিয়ে নিলে {amount} শিম কমনসে ফেরত যায়, {n} কিপারকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে দেয়। যে কোনো কিপার পরবর্তী ৭ দিনের জন্য এটি বন্ধ করতে পারেন।"
   },

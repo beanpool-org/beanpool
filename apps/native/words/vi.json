@@ -3338,10 +3338,10 @@
     "other": "Tạm dừng theo mùa. Tín dụng được giữ ở mức {n} đậu."
   },
   "Listings are paused and cannot be bought right now.": "Các tin đăng đang tạm dừng và hiện không thể mua.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} cộng tác viên, và đóng {name} vĩnh viễn. Bất kỳ cộng tác viên nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} người quản lý, và đóng {name} vĩnh viễn. Bất kỳ người quản lý nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
   "Cannot wind up a project in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Không thể giải thể dự án đang thâm hụt ({amount} 🫘). Khoản nợ phải được giải quyết hoặc xóa nợ trước.",

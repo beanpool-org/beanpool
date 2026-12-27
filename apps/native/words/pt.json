@@ -3467,11 +3467,11 @@
     "other": "Pausado para a temporada. Crédito mantido em {n} feijões."
   },
   "Listings are paused and cannot be bought right now.": "Os anúncios estão pausados e não podem ser comprados no momento.",
-  "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaborador e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias.",
     "other": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} colaboradores e fecha {name} permanentemente. Qualquer colaborador pode interromper isso nos próximos 7 dias."
   },
-  "Winding up returns {amount} beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
+  "Winding up returns {amount} Beans to the Commons, releases {n} keeper, and closes {name} for good. Any keeper can stop this for the next 7 days.|Winding up returns {amount} Beans to the Commons, releases {n} keepers, and closes {name} for good. Any keeper can stop this for the next 7 days.": {
     "one": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} custódio e fecha {name} permanentemente. Qualquer custódio pode interromper isso nos próximos 7 dias.",
     "other": "O encerramento devolve {amount} feijões aos Bens comuns, libera {n} custódios e fecha {name} permanentemente. Qualquer custódio pode interromper isso nos próximos 7 dias."
   },

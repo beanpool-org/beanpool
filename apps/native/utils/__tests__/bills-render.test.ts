@@ -166,7 +166,8 @@ describe('bill states x readers, through the real panel and sheet', () => {
         await tap(byId('bill-row-bill-0001'));
         blocks.list = [ROB];
         await tap(byId('bill-block'));
-        expect(blocks.blockUser).toHaveBeenCalledWith(ROB, KIM);
+        // The block alone: no reporter and no reason, so it reports nobody (parity slice R1).
+        expect(blocks.blockUser.mock.calls).toEqual([[ROB]]);
         expect(byId('bill-sheet-bill-0001')).toBeNull();
         expect(allById('bill-row-')).toEqual([]);
     });

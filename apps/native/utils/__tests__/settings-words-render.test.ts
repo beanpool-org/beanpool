@@ -3,7 +3,7 @@
  * The Settings tab in the member's language (words slice S3, sweep B3): app/(tabs)/settings.tsx rendered for real inside
  * the real LanguageProvider, with what only Settings draws drawn for real too: the consent card, the recovery alert
  * banner (a community's sessions and a restore waiting at the key vault), the move-to-the-key-vault card, Community
- * Admin, Community Keys, My key code, Chat memory, Manage Blocked Users' "Also remove from friends", and the Language
+ * Admin, Community Keys, My key code, Chat memory, Manage Blocked Members' "Also remove from friends", and the Language
  * row. React Native's host components are plain tags carrying their accessibility props, placeholders and the few
  * layout props the 320 dp checks read; the node answers a small community.
  *
@@ -697,10 +697,10 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
         expect(bypassing()).toEqual([]);
     });
 
-    it('Manage Blocked Users: a blocked friend, "Also remove from friends" and its question', async () => {
+    it('Manage Blocked Members: a blocked friend, "Also remove from friends" and its question', async () => {
         node.blocked = ['mia-key'];
         await renderIn('xx');
-        await click(row('Manage Blocked Users'), 'Manage Blocked Users');
+        await click(row('Manage Blocked Members'), 'Manage Blocked Members');
         expect(host.textContent).toContain('Mia');
         expect(host.textContent).toContain(pseudoLocalise('Still your friend. They can notice a removal.'));
         await click(row('Also remove from friends'), 'Also remove from friends');

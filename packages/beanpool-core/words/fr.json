@@ -3939,6 +3939,8 @@
     "one": "reste {n} jour",
     "other": "restent {n} jours"
   },
+  "Block {name}": "Bloquer {name}",
+  "Unblock {name}": "Débloquer {name}",
   "Approve and hold in trust": "Approuver et retenir en fiducie",
   "{n} hour|{n} hours": {
     "one": "{n} heure",

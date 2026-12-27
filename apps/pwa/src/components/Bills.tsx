@@ -228,13 +228,13 @@ export function BillSheet({ bill, me, onDone, onRefused, onClose, onMessage, onO
     };
     const pay = () => act(() => payBill(bill.id, payRequest.requestId), billLines.paid(bill.billerName, bill.amount_c), billLines.payLost());
     const decline = () => act(() => declineBill(bill.id), billLines.declined(bill.billerName), billLines.declineLost());
-    // A block the node didn't take says so in the block list's own words (lib/blocklist.ts BlocklistError); nothing changed.
+    // Private: Block tells the moderators nothing, Report beside it does. A block the node didn't take says so in the block list's own words (lib/blocklist.ts BlocklistError); nothing changed.
     const block = async () => {
         if (busy) return;
         setBusy(true);
         setError(null);
         try {
-            await blockUser(bill.billerPublicKey, me);
+            await blockUser(bill.billerPublicKey);
             onDone('');
         } catch (e) {
             const m = (e as { message?: unknown } | null)?.message;

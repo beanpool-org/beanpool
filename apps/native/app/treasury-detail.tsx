@@ -28,7 +28,8 @@ import { MemberAvatar } from '../components/MemberAvatar';
 import { ReportReasonBox } from '../components/ReportReasonBox';
 import { Sentence } from '../components/Sentence';
 import { reportedAlertBody } from '../utils/reportReasons';
-import { blockUser, isUserBlocked } from '../utils/blocklist';
+import { isUserBlocked } from '../utils/blocklist';
+import { ReportBlockSheet } from '../components/ReportBlockSheet';
 import { pledgeClosedLine, pledgeReturnLine } from '../utils/enterprise-pledge';
 import { useTheme, useStyles } from './ThemeContext';
 import { failedTitle, paymentAnswerLost, paymentFailedWords, signedRequestWords } from '../components/signed-request-lines';
@@ -96,7 +97,7 @@ export default function TreasuryDetailScreen() {
     // open; none for its keepers on their own enterprise's page.
     const [showMoreMenu, setShowMoreMenu] = useState(false);
     const [blockedHere, setBlockedHere] = useState(false);
-    const [blocking, setBlocking] = useState(false);
+    const [blockSheetOpen, setBlockSheetOpen] = useState(false);
     const [identity, setIdentity] = useState<any>(null);
     // The shopfront's listings with their photos and stamps (S5): undefined until read, null when they couldn't be, and
     // asked only of a node with the shopfront and only for a member's page; else the detail's own text listings stand in.
@@ -486,37 +487,6 @@ export default function TreasuryDetailScreen() {
     const avatar = detail ? detail.avatar : avatarParam;
 
     const mayBlock = !isEffectivePreview && !isKeeperOfThis && !!identity?.publicKey && !!treasuryKey;
-    const handleBlockEnterprise = () => {
-        if (!treasuryKey || blocking) return;
-        Alert.alert(
-            t('Block'),
-            t('This will instantly hide all posts, offers, and messages from {name}, and notify moderation.', { name }),
-            [
-                { text: t('Cancel'), style: 'cancel' },
-                {
-                    text: t('Block'),
-                    style: 'destructive',
-                    onPress: async () => {
-                        setBlocking(true);
-                        try {
-                            // The reason goes to the node as written (moderators read it), not in the member's language.
-                            if (!(await blockUser(treasuryKey, identity?.publicKey, 'Blocked from the enterprise page'))) throw new Error('not blocked');
-                            setBlockedHere(true);
-                            setShowMoreMenu(false);
-                            Alert.alert(t('Done'), t('{name} has been blocked and removed from your feed.', { name }), [
-                                { text: t('OK'), onPress: () => router.back() },
-                            ]);
-                        } catch {
-                            Alert.alert(t('Error'), t('Failed to block user. Please try again.'));
-                        } finally {
-                            setBlocking(false);
-                        }
-                    },
-                },
-            ],
-        );
-    };
-
     const banner = seasonBanner(detail);
 
     // What the reader has left to back with, whole hundredths (the detail's availableToBack_c).
@@ -1407,15 +1377,13 @@ export default function TreasuryDetailScreen() {
                                             <Text style={{ paddingHorizontal: 12, paddingVertical: 12, fontSize: 14, color: colors.text.secondary }}>{t('{name} is blocked', { name })}</Text>
                                         ) : (
                                             <Pressable
-                                                style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 12, paddingVertical: 10, opacity: blocking ? 0.6 : 1 }}
-                                                onPress={handleBlockEnterprise}
-                                                disabled={blocking}
+                                                style={{ flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 12, paddingVertical: 10 }}
+                                                onPress={() => setBlockSheetOpen(true)}
                                                 accessibilityRole="button"
                                                 accessibilityLabel={t('Block {name}', { name })}
-                                                accessibilityState={{ busy: blocking }}
                                             >
                                                 <MaterialCommunityIcons name="block-helper" size={16} color={colors.feedback.danger.fg} />
-                                                <Text style={{ flexShrink: 1, color: colors.feedback.danger.fg, fontSize: 14, fontWeight: '600' }}>{blocking ? t('Blocking…') : t('Block {name}', { name })}</Text>
+                                                <Text style={{ flexShrink: 1, color: colors.feedback.danger.fg, fontSize: 14, fontWeight: '600' }}>{t('Block {name}', { name })}</Text>
                                             </Pressable>
                                         )}
                                     </View>
@@ -1442,6 +1410,17 @@ export default function TreasuryDetailScreen() {
                         )}
                         </>)}
                 </KeyboardAwareScrollView>
+            )}
+
+            {mayBlock && (
+                <ReportBlockSheet
+                    open={blockSheetOpen ? 'block' : null}
+                    target={treasuryKey!}
+                    name={name}
+                    me={identity!.publicKey}
+                    onClose={() => setBlockSheetOpen(false)}
+                    onBlocked={() => { setBlockSheetOpen(false); setBlockedHere(true); setShowMoreMenu(false); router.back(); }}
+                />
             )}
 
             {cropper.element}

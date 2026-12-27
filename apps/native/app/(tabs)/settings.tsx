@@ -2424,7 +2424,7 @@ export default function SettingsScreen() {
                 <View style={styles.menuGroup}>
                     <Pressable style={styles.menuBtn} onPress={handleOpenBlockedModal} accessibilityRole="button">
                         <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🚫</Text></View>
-                        <Text style={[styles.menuText, { flex: 1 }]}>{t("Manage Blocked Users")}</Text>
+                        <Text style={[styles.menuText, { flex: 1 }]}>{t("Manage Blocked Members")}</Text>
                         <Text style={styles.menuChevron} aria-hidden={true} importantForAccessibility="no">›</Text>
                     </Pressable>
                     {showAsConnection !== null && (
@@ -3765,7 +3765,7 @@ export default function SettingsScreen() {
                 <View style={{ flex: 1, backgroundColor: 'rgba(0,0,0,0.6)', justifyContent: 'flex-end' }}>
                     <View style={{ backgroundColor: colors.surface.card, borderTopLeftRadius: 24, borderTopRightRadius: 24, padding: 24, maxHeight: '80%', borderWidth: 1, borderColor: colors.border.default }}>
                         <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16 }}>
-                            <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading }}>{t("🚫 Blocked Users")}</Text>
+                            <Text style={{ fontSize: 18, fontWeight: 'bold', color: colors.text.heading }}>{t("🚫 Blocked Members")}</Text>
                             <Pressable accessibilityRole="button" accessibilityLabel={t("Close blocked users modal")} onPress={() => setShowBlockedModal(false)} style={{ padding: 4 }}>
                                 <Text style={{ fontSize: 18, color: colors.text.muted, fontWeight: 'bold' }}>✕</Text>
                             </Pressable>

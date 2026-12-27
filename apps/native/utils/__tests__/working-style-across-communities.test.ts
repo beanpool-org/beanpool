@@ -520,7 +520,7 @@ describe('nothing goes to a community the member isn\'t in', () => {
 
         it('nothing goes there after the first run: not the result, and not the block list', async () => {
             await guestWithARow();
-            await blockUser(SOMEONE_ELSE, ME, 'Abusive user reported via Trust Profile');
+            await blockUser(SOMEONE_ELSE, ME, 'Offensive content');
             await blockSyncsEndedForTests();
             await firstRunWorkingStyle();
 

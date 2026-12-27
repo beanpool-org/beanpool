@@ -5,7 +5,7 @@ import {
     type DecisionEffect,
 } from '../lib/api';
 import { type BeanPoolIdentity } from '../lib/identity';
-import { keeperWords, amountRefusalWords, isAmbiguousAmount, parseHundredths, t, word, type WordKey } from '@beanpool/core';
+import { keeperWords, amountRefusalWords, isAmbiguousAmount, parseHundredths, removalVoteNote, t, word, type WordKey } from '@beanpool/core';
 import { Sentence } from './Sentence';
 
 interface Props {
@@ -333,7 +333,7 @@ export function ProposeDecisionModal({
                         {/* Removal by vote S3: in place of proposing a removal, the way a member asks for one */}
                         {touches === 'member' && (
                             <p className="text-xs text-nature-300 leading-snug mt-2" data-testid="removal-follows-a-pause">
-                                {t('A vote on removing a member opens only when an admin pauses them. To ask for one, report them with Report Member on their profile.')}
+                                {removalVoteNote()}
                             </p>
                         )}
                     </div>

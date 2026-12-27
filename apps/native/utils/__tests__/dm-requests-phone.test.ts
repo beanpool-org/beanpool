@@ -602,7 +602,7 @@ describe('MessageRequestsPane on phone', () => {
             fireEvent.click(awayCard().getByTestId('request-report'));
             fireEvent.click(await screen.findByTestId('report-sheet-submit'));
             await waitFor(() => expect(dbMocks.reportDmLine).toHaveBeenCalledWith('conv-away-1', 'c1', 'Hello from Cleo', 'Harassment', RIVER));
-            await waitFor(() => expect(blockMocks.blockUser).toHaveBeenCalledWith('cleo-pubkey', undefined, undefined, undefined, RIVER));
+            await waitFor(() => expect(blockMocks.blockUser).toHaveBeenCalledWith('cleo-pubkey', undefined, undefined, RIVER));
             dbMocks.getMessages.mockReset();
             dbMocks.getMessages.mockResolvedValue([]);
         });

@@ -1466,7 +1466,7 @@ export function App() {
                     >
                         <img src="/bean.png" alt={t('BeanPool Icon')} className="w-9 h-9 object-contain drop-shadow-sm" />
                         <div className="flex flex-col">
-                            <span className="font-extrabold text-xl tracking-tight text-rainbow">{t('BeanPool')}</span>
+                            <span className="font-extrabold text-xl tracking-tight text-rainbow brand-on-page">{t('BeanPool')}</span>
                             <span
                                 className="text-[10px] font-bold text-amber-700 dark:text-amber-500 tracking-wider"
                                 aria-label={t('Version {version}', { version: displayVersion })}
@@ -1509,7 +1509,7 @@ export function App() {
                                 {tab.id === 'marketplace' && pendingDealsCount > 0 && (
                                     <span
                                         className="text-xs font-black px-2 py-0.5 rounded-full shadow-sm"
-                                        style={{ background: 'var(--danger)', color: 'var(--on-danger, #fff)' }}
+                                        style={{ background: 'var(--bp-danger-fill)', color: 'var(--bp-danger-on)' }}
                                     >
                                         {pendingDealsCount}
                                     </span>
@@ -2065,8 +2065,8 @@ export function App() {
                                             position: 'absolute',
                                             top: '-6px',
                                             right: '-10px',
-                                            background: 'var(--danger)',
-                                            color: 'var(--on-danger, #fff)',
+                                            background: 'var(--bp-danger-fill)',
+                                            color: 'var(--bp-danger-on)',
                                             fontSize: '0.6rem',
                                             fontWeight: 700,
                                             minWidth: '16px',
@@ -2077,7 +2077,7 @@ export function App() {
                                             justifyContent: 'center',
                                             padding: '0 3px',
                                             lineHeight: 1,
-                                            boxShadow: '0 0 6px var(--danger)',
+                                            boxShadow: '0 0 6px var(--bp-danger-fill)',
                                             textShadow: 'none',
                                         }}>
                                             {totalUnread > 99 ? '99+' : totalUnread}
@@ -2088,8 +2088,8 @@ export function App() {
                                             position: 'absolute',
                                             top: '-6px',
                                             right: '-10px',
-                                            background: 'var(--danger)',
-                                            color: 'var(--on-danger, #fff)',
+                                            background: 'var(--bp-danger-fill)',
+                                            color: 'var(--bp-danger-on)',
                                             fontSize: '0.6rem',
                                             fontWeight: 700,
                                             minWidth: '16px',
@@ -2100,7 +2100,7 @@ export function App() {
                                             justifyContent: 'center',
                                             padding: '0 3px',
                                             lineHeight: 1,
-                                            boxShadow: '0 0 6px var(--danger)',
+                                            boxShadow: '0 0 6px var(--bp-danger-fill)',
                                             textShadow: 'none',
                                         }}>
                                             {pendingDealsCount}

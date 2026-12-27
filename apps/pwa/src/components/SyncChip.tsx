@@ -5,8 +5,8 @@
  * its word and the tab's title keeps its room at 320 px (side by side, "Offline 59m ago" is 152 px at 130% text); its sides
  * are the phone chip's 8. `dotOnly` (a mobile header too narrow for the tab's title beside the words, HeaderControls'
  * useDotOnlyChip) draws the dot alone: the words stay laid out, hidden, so the header can tell when they fit again, and the
- * chip's name (and its title, on hover) still says which state it is. The dot has its own colour: alone it carries the
- * state, so it holds 3:1 against the chip (WCAG 1.4.11); #10b981 on the white chip is 2.5:1, emerald-600 3.8:1. `note`: the
+ * chip's name (and its title, on hover) still says which state it is. The dot takes the state's ink: alone it carries the
+ * state, so it holds 3:1 against the chip (WCAG 1.4.11), and the library holds those inks to 4.5:1. `note`: the
  * node's sentence about this key's standing (a private preview, a closed account), in the chip's name and its title; SyncStatus
  * also shows it under the chip, since a touch screen has no hover.
  */
@@ -17,23 +17,23 @@ export type SyncMode = 'online' | 'guest' | 'offline';
 
 const STATUS_CONFIG = {
     online: {
-        borderColor: 'rgba(16, 185, 129, 0.3)',
-        color: '#10b981',
-        dot: '#059669',
+        borderColor: 'var(--bp-chip-ok-tint)',
+        color: 'var(--bp-ink-success)',
+        dot: 'var(--bp-ink-success)',
         label: 'Online',
         bg: 'var(--bg-card)',
     },
     guest: {
-        borderColor: 'rgba(217, 119, 6, 0.4)',
-        color: 'var(--sync-guest, #d97706)',
-        dot: '#d97706',
+        borderColor: 'var(--bp-chip-warn-ink)',
+        color: 'var(--bp-chip-warn-ink)',
+        dot: 'var(--bp-chip-warn-ink)',
         label: 'Guest',
-        bg: 'var(--sync-guest-bg, #fffbeb)',
+        bg: 'var(--bp-chip-warn-tint)',
     },
     offline: {
-        borderColor: 'rgba(239, 68, 68, 0.3)',
-        color: 'var(--sync-offline, #ef4444)',
-        dot: '#ef4444',
+        borderColor: 'var(--bp-chip-danger-tint)',
+        color: 'var(--bp-ink-danger)',
+        dot: 'var(--bp-ink-danger)',
         label: 'Offline',
         bg: 'var(--bg-card)',
     },
@@ -63,7 +63,7 @@ export function SyncChip({
         </span>
     );
     const when = ago && (
-        <span style={{ color: 'var(--text-faint)', fontSize: '0.7rem', whiteSpace: 'nowrap' }}>
+        <span style={{ color: 'var(--text-muted)', fontSize: '0.7rem', whiteSpace: 'nowrap' }}>
             {ago}
         </span>
     );

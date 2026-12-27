@@ -293,7 +293,7 @@ export function CommonsPreview({ enterprises = true, onOpenEnterprise, ...ways }
             <SampleHeader />
             <section className={`${CARD} mb-4`}>
                 <div className="flex items-center justify-between gap-2">
-                    <p className="text-xs font-bold uppercase tracking-wide text-nature-500 dark:text-nature-400">{t('Commons pool')}</p>
+                    <p className="text-xs font-bold uppercase tracking-wide text-text-muted">{t('Commons pool')}</p>
                     <button type="button" onClick={() => setCommonsInfo(true)} className="-my-2 -mr-2 inline-flex min-h-[44px] min-w-[44px] items-center justify-center shrink-0 text-sm font-semibold text-blue-700 dark:text-blue-300" aria-label={t('How the Commons works')}>ⓘ</button>
                 </div>
                 <p className="text-2xl font-black text-nature-900 dark:text-nature-50">{tn(S.pool, '{n} Bean', '{n} Beans')}</p>

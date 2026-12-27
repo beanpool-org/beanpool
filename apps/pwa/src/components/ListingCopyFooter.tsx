@@ -72,7 +72,7 @@ export function ListingCopyFooter({ post, copy, reader, onOpenChat }: Props) {
                     <button
                         data-testid="listing-copy-report"
                         onClick={() => setReporting(true)}
-                        className="w-full min-h-[48px] mt-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-transparent text-nature-500 dark:text-nature-300 font-semibold text-sm cursor-pointer break-words"
+                        className="w-full min-h-[48px] mt-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-transparent text-text-muted dark:text-nature-300 font-semibold text-sm cursor-pointer break-words"
                     >
                         {t('🚩 Report')}
                     </button>

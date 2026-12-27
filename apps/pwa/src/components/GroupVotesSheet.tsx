@@ -57,7 +57,7 @@ export function GroupVotesSheet({ groupId, canVote, myPubkey, onClose }: Props) 
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] rounded-lg text-nature-500 hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="min-w-[44px] min-h-[44px] rounded-lg text-text-muted hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         aria-label={t('Close')}
                     >
                         ✕

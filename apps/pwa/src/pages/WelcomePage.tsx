@@ -1839,7 +1839,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                             />
 
                             {error && (
-                                <p role="alert" style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem', overflowWrap: 'anywhere' }}>
+                                <p role="alert" style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem', marginBottom: '1rem', overflowWrap: 'anywhere' }}>
                                     {error}
                                 </p>
                             )}
@@ -1953,7 +1953,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                                 </p>
                             )}
                             {error && (
-                                <p style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                                <p style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem', marginBottom: '1rem' }}>
                                     {error}
                                 </p>
                             )}
@@ -1995,7 +1995,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                                 onSkip={afterArea}
                             />
                             {error && (
-                                <p role="alert" style={{ color: '#ef4444', fontSize: '0.85rem', margin: '1rem 0 0' }}>
+                                <p role="alert" style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem', margin: '1rem 0 0' }}>
                                     {error}
                                 </p>
                             )}
@@ -2112,7 +2112,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
 
 
                             {error && (
-                                <p style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                                <p style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem', marginBottom: '1rem' }}>
                                     {error}
                                 </p>
                             )}
@@ -2290,7 +2290,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                                 </p>
 
                                 {error && (
-                                    <p style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem' }}>
+                                    <p style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem', marginBottom: '1rem' }}>
                                         {error}
                                     </p>
                                 )}
@@ -2386,7 +2386,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                                         <button
                                             type="submit"
                                             disabled={pairingDigits.length !== 4}
-                                            style={{ display: 'block', margin: '0.85rem auto 0', minHeight: 44, padding: '0.5rem 1.5rem', borderRadius: 8, border: 'none', fontWeight: 700, background: '#047857', color: '#ffffff', opacity: pairingDigits.length === 4 ? 1 : 0.6 }}
+                                            style={{ display: 'block', margin: '0.85rem auto 0', minHeight: 44, padding: '0.5rem 1.5rem', borderRadius: 8, border: 'none', fontWeight: 700, background: 'var(--bp-commit-fill)', color: 'var(--bp-commit-on)', opacity: pairingDigits.length === 4 ? 1 : 0.6 }}
                                         >
                                             {t('Confirm')}
                                         </button>
@@ -2441,8 +2441,8 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                                             style={{
                                                 padding: '0.65rem 1.3rem',
                                                 borderRadius: '10px',
-                                                background: '#059669',
-                                                color: '#ffffff',
+                                                background: 'var(--bp-commit-fill)',
+                                                color: 'var(--bp-commit-on)',
                                                 border: 'none',
                                                 fontWeight: 700,
                                                 fontSize: '0.85rem',
@@ -2723,7 +2723,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                                 autoComplete="off"
                                 style={{ ...inputStyle, fontFamily: 'monospace', letterSpacing: '1px', textAlign: 'center', fontSize: '1.1rem' }}
                             />
-                            {error && <p role="alert" data-testid="your-invite-note" style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem', overflowWrap: 'anywhere' }}>{error}</p>}
+                            {error && <p role="alert" data-testid="your-invite-note" style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem', marginBottom: '1rem', overflowWrap: 'anywhere' }}>{error}</p>}
                             <p className="m-0 mb-4 text-sm text-text-secondary break-words">{t('Have the link? Tap it again.')}</p>
                             <StepAction>
                                 <button type="submit" data-testid="your-invite-next"
@@ -2789,7 +2789,7 @@ export function WelcomePage({ onComplete, start, onBack, initialInfo, onAsked, k
                             )}
 
                             {error && (
-                                <p role="alert" style={{ color: '#ef4444', fontSize: '0.85rem', marginBottom: '1rem', overflowWrap: 'anywhere' }}>
+                                <p role="alert" style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem', marginBottom: '1rem', overflowWrap: 'anywhere' }}>
                                     {error}
                                 </p>
                             )}

@@ -1354,7 +1354,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
             <div className="max-w-2xl mx-auto p-4 sm:p-6 space-y-6 pb-24" style={{ paddingBottom: 'calc(var(--bottom-nav-offset) + 4rem)' }}>
                 {loading ? (
-                    <div className="py-20 text-center text-nature-500 font-medium">{t('Loading…')}</div>
+                    <div className="py-20 text-center text-text-muted font-medium">{t('Loading…')}</div>
                 ) : error ? (
                     <div className="p-6 rounded-2xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-900 text-red-600 dark:text-red-400 text-center">
                         <p className="font-bold mb-2">{t("Couldn't load this group")}</p>
@@ -1371,7 +1371,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                         <LocalCommunityLine feature="enterprises" text={t('🏘️ Enterprises live in a local community ›')} {...ways} />
                     </div>
                 ) : !detail ? (
-                    <div className="py-20 text-center text-nature-500">{t('Group not found.')}</div>
+                    <div className="py-20 text-center text-text-muted">{t('Group not found.')}</div>
                 ) : (
                     <>
                         {isEffectivePreview && (
@@ -1406,13 +1406,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             <div className="text-xs font-bold text-nature-900 dark:text-white">
                                                                 {req.callsign || t('A member')}
                                                             </div>
-                                                            <div className="text-[11px] text-nature-500 dark:text-nature-400">
+                                                            <div className="text-[11px] text-text-muted">
                                                                 <Sentence text={t('Backing pledge: {amount}')} parts={{ amount: <span className="font-bold text-emerald-600 dark:text-emerald-400">{formatHundredths(req.pledgedBacking)} 🫘</span> }} />
                                                             </div>
                                                             {applicantBackingText(req.canBackPledge) && (
                                                                 <div className={req.canBackPledge === false
                                                                     ? 'text-[11px] font-semibold text-amber-800 dark:text-amber-300'
-                                                                    : 'text-[11px] text-nature-500 dark:text-nature-400'}>
+                                                                    : 'text-[11px] text-text-muted'}>
                                                                     {applicantBackingText(req.canBackPledge)}
                                                                 </div>
                                                             )}
@@ -1639,7 +1639,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     {formatHundredths(b.amount_c)} 🫘
                                                                 </span>
                                                             </div>
-                                                            <div className="text-xs text-nature-500 dark:text-nature-400">
+                                                            <div className="text-xs text-text-muted">
                                                                 <Sentence text={t('Bidder: {name}')} parts={{ name: <strong className="text-nature-800 dark:text-nature-200">{b.peer_callsign || t('Member')}</strong> }} />
                                                             </div>
                                                             <div className="flex gap-2 pt-1">
@@ -1690,7 +1690,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                     {t('{amount} 🫘 held in trust', { amount: formatHundredths(d.amount_c) })}
                                                                 </span>
                                                             </div>
-                                                            <div className="text-xs text-nature-500 dark:text-nature-400">
+                                                            <div className="text-xs text-text-muted">
                                                                 <Sentence
                                                                     text={d.action_required === 'fulfill' ? t('Customer: {name}') : t('Worker: {name}')}
                                                                     parts={{ name: <strong className="text-nature-800 dark:text-nature-200">{d.peer_callsign || t('Member')}</strong> }}
@@ -2138,7 +2138,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                     <li key={m.id} className="py-2 flex items-start gap-3">
                                                         <div className="min-w-0 flex-1 text-sm">
                                                             <span className="font-bold text-nature-900 dark:text-white">{authorName}</span>
-                                                            <span className="ml-1.5 text-xs text-nature-500 dark:text-nature-400">{formatTimestamp(m.timestamp)}</span>
+                                                            <span className="ml-1.5 text-xs text-text-muted">{formatTimestamp(m.timestamp)}</span>
                                                             <p className="m-0 mt-0.5 text-nature-800 dark:text-nature-200 line-clamp-2 break-words">{decodeThreadText(m.ciphertext, m.type, m.metadata, project)}</p>
                                                         </div>
                                                         <button
@@ -2326,7 +2326,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-6 shadow-sm space-y-4">
                                             <div className="flex justify-between items-end">
                                                 <div>
-                                                    <div className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400">
+                                                    <div className="text-xs font-bold uppercase tracking-wider text-text-muted">
                                                         {t('Funding Progress')}
                                                     </div>
                                                     <div className={`text-2xl font-black mt-1 ${isFunded ? 'text-emerald-600 dark:text-emerald-400' : 'text-nature-900 dark:text-white'}`}>
@@ -2334,7 +2334,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             text={t('{amount} 🫘 {raised}')}
                                                             parts={{
                                                                 amount: formatHundredths(current),
-                                                                raised: <span className="text-xs font-semibold text-nature-500 dark:text-nature-400">{t('raised of {goal} 🫘 goal', { goal: formatHundredths(goal) })}</span>,
+                                                                raised: <span className="text-xs font-semibold text-text-muted">{t('raised of {goal} 🫘 goal', { goal: formatHundredths(goal) })}</span>,
                                                             }}
                                                         />
                                                     </div>
@@ -2359,7 +2359,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
                                             {/* Once the Beans went back nothing is held: the line below says so instead. */}
                                             {!wentBack && (
-                                            <p className="text-xs text-nature-500 dark:text-nature-400 leading-relaxed">
+                                            <p className="text-xs text-text-muted leading-relaxed">
                                                 {isFunded
                                                     ? (project
                                                         ? t("🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.")
@@ -2487,7 +2487,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 {isEffectivePreview ? (
                                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm space-y-4">
                                         <div>
-                                            <div className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 flex items-center gap-1.5">
+                                            <div className="text-xs font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
                                                 <span aria-hidden="true">🤝</span>
                                                 <span>{project ? t('Ask to join as a collaborator') : t('Ask to join as a keeper')}</span>
                                             </div>
@@ -2520,7 +2520,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                     ) : (
                                         <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm space-y-4">
                                             <div>
-                                                <div className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 flex items-center gap-1.5">
+                                                <div className="text-xs font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
                                                     <span aria-hidden="true">🤝</span>
                                                     <span>{project ? t('Ask to join as a collaborator') : t('Ask to join as a keeper')}</span>
                                                 </div>
@@ -2571,7 +2571,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             {formatHundredths(joinBackingPledge)} 🫘
                                                         </span>
                                                     </div>
-                                                    <p className="text-[11px] text-nature-500 dark:text-nature-400">
+                                                    <p className="text-[11px] text-text-muted">
                                                         {project
                                                             ? t('A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.')
                                                             : t('A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.')}
@@ -2597,7 +2597,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 <ShopfrontMoney line={moneyLine(balance, Number(detail.creditLine_c ?? 0))} initiallyOpen={isEffectivePreview}>
                                     {/* Balance Card */}
                                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-6 shadow-sm">
-                                        <div className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400">
+                                        <div className="text-xs font-bold uppercase tracking-wider text-text-muted">
                                             {project ? t('Project Balance') : t('Enterprise Balance')}
                                         </div>
                                         <div className={`text-4xl font-black mt-2 ${balance < 0 ? 'text-amber-500 dark:text-amber-400' : 'text-emerald-600 dark:text-emerald-400'}`}>
@@ -2620,7 +2620,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                             at the text size in use (rem-based, so this follows the phone's font scale too). */}
                                         <div className="grid grid-cols-[repeat(auto-fit,minmax(8rem,1fr))] gap-3 mt-5 pt-5 border-t border-nature-100 dark:border-nature-800" data-testid="enterprise-balance-tiles">
                                             <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
-                                                <div className="text-[11px] font-bold uppercase tracking-wide text-nature-500 dark:text-nature-300">
+                                                <div className="text-[11px] font-bold uppercase tracking-wide text-text-muted dark:text-nature-300">
                                                     {t('Credit Line')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
@@ -2628,7 +2628,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 </div>
                                             </div>
                                             <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
-                                                <div className="text-[11px] font-bold uppercase tracking-wide text-nature-500 dark:text-nature-300">
+                                                <div className="text-[11px] font-bold uppercase tracking-wide text-text-muted dark:text-nature-300">
                                                     {t('Live Offers')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
@@ -2636,7 +2636,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 </div>
                                             </div>
                                             <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
-                                                <div className="text-[11px] font-bold uppercase tracking-wide text-nature-500 dark:text-nature-300">
+                                                <div className="text-[11px] font-bold uppercase tracking-wide text-text-muted dark:text-nature-300">
                                                     {t('Earned Surplus')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
@@ -2644,7 +2644,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 </div>
                                             </div>
                                             <div className="bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
-                                                <div className="text-[11px] font-bold uppercase tracking-wide text-nature-500 dark:text-nature-300">
+                                                <div className="text-[11px] font-bold uppercase tracking-wide text-text-muted dark:text-nature-300">
                                                     {t('Capital Ceiling')}
                                                 </div>
                                                 <div className="text-lg font-extrabold text-nature-900 dark:text-white mt-1">
@@ -2656,14 +2656,14 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         {pendingClaims.length > 0 && (
                                             <div className="mt-4 p-3.5 rounded-xl bg-nature-50 dark:bg-nature-800/50 border border-nature-200 dark:border-nature-700">
                                                 <div className="flex justify-between items-center text-xs">
-                                                    <span className="font-bold uppercase tracking-wider text-nature-500 dark:text-nature-300">
+                                                    <span className="font-bold uppercase tracking-wider text-text-muted dark:text-nature-300">
                                                         {t('Pending Wage Claims ({n})', { n: pendingClaims.length })}
                                                     </span>
                                                     <span className="font-black text-amber-500 dark:text-amber-400 text-sm">
                                                         {formatHundredths(pendingClaimsTotal)} 🫘
                                                     </span>
                                                 </div>
-                                                <p className="text-xs text-nature-500 dark:text-nature-300 mt-1 leading-relaxed">
+                                                <p className="text-xs text-text-muted dark:text-nature-300 mt-1 leading-relaxed">
                                                     {project
                                                         ? t('Deferred until the project earns sufficient trading profit. Paid automatically from future sales.')
                                                         : t('Deferred until the enterprise earns sufficient trading profit. Paid automatically from future sales.')}
@@ -2675,7 +2675,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                     {/* What each keeper backs it with, as their chips said before the shopfront (#106). */}
                                     {shopfrontKeepers.some((k) => k.backing > 0) && (
                                         <div data-testid="enterprise-backing" className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm space-y-1">
-                                            <h3 className="m-0 mb-1 text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400">
+                                            <h3 className="m-0 mb-1 text-xs font-bold uppercase tracking-wider text-text-muted">
                                                 {project ? t('Backed by its collaborators') : t('Backed by its keepers')}
                                             </h3>
                                             {shopfrontKeepers.filter((k) => k.backing > 0).map((k) => (
@@ -2690,11 +2690,11 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm space-y-4">
                                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
                                             <div>
-                                                <div className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 flex items-center gap-1.5">
+                                                <div className="text-xs font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5">
                                                     <span>📊</span>
                                                     <span>{t('Income & Spend (P&L)')}</span>
                                                 </div>
-                                                <p className="text-xs text-nature-500 dark:text-nature-400 mt-0.5">
+                                                <p className="text-xs text-text-muted mt-0.5">
                                                     {t('Transparent accounting · visible to every member')}
                                                 </p>
                                             </div>
@@ -2737,7 +2737,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 </div>
                                             </div>
                                             <div className="col-span-2 sm:col-span-1 bg-nature-50 dark:bg-nature-800/50 rounded-xl p-3 border border-nature-200/60 dark:border-nature-700/50">
-                                                <div className="text-[11px] font-bold uppercase tracking-wide text-nature-500 dark:text-nature-300">
+                                                <div className="text-[11px] font-bold uppercase tracking-wide text-text-muted dark:text-nature-300">
                                                     {t('Net change')}
                                                 </div>
                                                 <div className={`text-lg font-black mt-1 ${
@@ -2753,18 +2753,18 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                         {ledgerFees > 0 && (
                                             // The node counts "came in" before the community fee, while net change is what the
                                             // balance actually moved, so without this the three numbers do not add up.
-                                            <p className="text-[11px] text-nature-500 dark:text-nature-400 -mt-1" data-testid="ledger-fee-note">
+                                            <p className="text-[11px] text-text-muted -mt-1" data-testid="ledger-fee-note">
                                                 {t('Came in is before fees: {amount} 🫘 in fees came off it.', { amount: formatHundredths(ledgerFees) })}
                                             </p>
                                         )}
 
                                         {/* Ledger Entries Table */}
                                         {ledgerLoading ? (
-                                            <div className="py-8 text-center text-xs text-nature-400 font-medium">
+                                            <div className="py-8 text-center text-xs text-text-muted font-medium">
                                                 {t('Loading ledger records…')}
                                             </div>
                                         ) : ledgerError && !viewerIsMember ? (
-                                            <div className="py-4 text-center text-xs text-nature-500 dark:text-nature-400 italic" data-testid="ledger-members-only">
+                                            <div className="py-4 text-center text-xs text-text-muted italic" data-testid="ledger-members-only">
                                                 {t('The full income and spend record is visible to members.')}
                                             </div>
                                         ) : ledgerError ? (
@@ -2779,7 +2779,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 </button>
                                             </div>
                                         ) : !ledgerData?.entries?.length ? (
-                                            <div className="py-6 text-center text-xs text-nature-400 italic">
+                                            <div className="py-6 text-center text-xs text-text-muted italic">
                                                 {t('No transactions recorded for this period.')}
                                             </div>
                                         ) : (
@@ -2789,7 +2789,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                 <div className="sm:overflow-x-auto sm:-mx-5 sm:px-5" tabIndex={0} role="region" aria-label={project ? t('Project ledger transactions') : t('Enterprise ledger transactions')}>
                                                     <table className="block sm:table w-full text-left text-xs border-collapse sm:min-w-[500px]">
                                                         <thead className="hidden sm:table-header-group">
-                                                            <tr className="border-b border-nature-200 dark:border-nature-800 text-nature-500 dark:text-nature-400 font-bold uppercase text-[10px] tracking-wider">
+                                                            <tr className="border-b border-nature-200 dark:border-nature-800 text-text-muted font-bold uppercase text-[10px] tracking-wider">
                                                                 <th scope="col" className="py-2 pr-3">{t('When', undefined, 'ledger column')}</th>
                                                                 <th scope="col" className="py-2 px-3">{t('What for', undefined, 'ledger column')}</th>
                                                                 <th scope="col" className="py-2 px-3">{t('With', undefined, 'ledger column')}</th>
@@ -2804,7 +2804,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 const what = said.note || said.text;
                                                                 return (
                                                                 <tr key={entry.id} className="grid grid-cols-[minmax(0,1fr)_auto] gap-x-3 gap-y-0.5 py-2.5 sm:py-0 sm:table-row hover:bg-nature-50/50 dark:hover:bg-nature-800/30 transition-colors" data-testid="ledger-entry">
-                                                                    <td className="order-5 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:pr-3 text-nature-500 dark:text-nature-300 whitespace-nowrap">
+                                                                    <td className="order-5 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:pr-3 text-text-muted dark:text-nature-300 whitespace-nowrap">
                                                                         {formatTimestamp(entry.timestamp)}
                                                                     </td>
                                                                     <td className="order-1 sm:order-none sm:py-2.5 sm:px-3 font-semibold text-nature-800 dark:text-nature-200 [overflow-wrap:anywhere] sm:max-w-[140px] sm:truncate" title={what}>
@@ -2814,13 +2814,13 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                         {said.who}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'income' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-emerald-600 dark:text-emerald-400 whitespace-nowrap`}>
-                                                                        {entry.direction === 'income' ? `+${formatHundredths(entry.amount_c)} 🫘` : <span className="text-nature-300 dark:text-nature-300 font-normal">—</span>}
+                                                                        {entry.direction === 'income' ? `+${formatHundredths(entry.amount_c)} 🫘` : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className={`${entry.direction === 'spend' ? 'order-2' : 'hidden'} sm:order-none sm:table-cell sm:py-2.5 sm:px-3 text-right font-bold text-amber-600 dark:text-amber-400 whitespace-nowrap`}>
-                                                                        {entry.direction === 'spend' ? `−${formatHundredths(entry.amount_c)} 🫘` : <span className="text-nature-300 dark:text-nature-300 font-normal">—</span>}
+                                                                        {entry.direction === 'spend' ? `−${formatHundredths(entry.amount_c)} 🫘` : <span className="text-text-muted dark:text-nature-300 font-normal">—</span>}
                                                                     </td>
                                                                     <td className="order-4 text-[11px] sm:text-xs sm:order-none sm:py-2.5 sm:pl-3 text-right font-extrabold text-nature-900 dark:text-white whitespace-nowrap">
-                                                                        <span className="sm:hidden font-semibold text-nature-500 dark:text-nature-300">{t('bal', undefined, 'running balance, short')} </span>{formatHundredths(entry.runningBalance)} 🫘
+                                                                        <span className="sm:hidden font-semibold text-text-muted dark:text-nature-300">{t('bal', undefined, 'running balance, short')} </span>{formatHundredths(entry.runningBalance)} 🫘
                                                                     </td>
                                                                 </tr>
                                                                 );
@@ -2828,7 +2828,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                         </tbody>
                                                     </table>
                                                 </div>
-                                                <div className="pt-2 border-t border-nature-100 dark:border-nature-800 flex flex-wrap items-center justify-between gap-x-3 text-[11px] text-nature-500 dark:text-nature-400">
+                                                <div className="pt-2 border-t border-nature-100 dark:border-nature-800 flex flex-wrap items-center justify-between gap-x-3 text-[11px] text-text-muted">
                                                     <span><Sentence text={t('Starting balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{formatHundredths(ledgerData.summary.startingBalance)} 🫘</strong> }} /></span>
                                                     <span><Sentence text={t('Ending balance: {amount}')} parts={{ amount: <strong className="text-nature-700 dark:text-nature-300">{formatHundredths(ledgerData.summary.endingBalance)} 🫘</strong> }} /></span>
                                                 </div>
@@ -2846,11 +2846,11 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
 
                                 {/* Recent Activity Flow */}
                                 <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm space-y-3">
-                                    <div className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400">
+                                    <div className="text-xs font-bold uppercase tracking-wider text-text-muted">
                                         {t('Recent Activity')}
                                     </div>
                                     {flow.length === 0 ? (
-                                        <p className="text-xs text-nature-400 italic py-2">{t('No recent activity.')}</p>
+                                        <p className="text-xs text-text-muted italic py-2">{t('No recent activity.')}</p>
                                     ) : (
                                         <div className="divide-y divide-nature-100 dark:divide-nature-800">
                                             {flow.map((tx: any, idx: number) => {
@@ -2863,7 +2863,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                                 {text}
                                                             </div>
                                                             {note && <div className="text-nature-600 dark:text-nature-300 [overflow-wrap:anywhere]">{note}</div>}
-                                                            <div className="text-[11px] text-nature-400 mt-0.5">
+                                                            <div className="text-[11px] text-text-muted mt-0.5">
                                                                 {formatTimestamp(tx.timestamp)}
                                                             </div>
                                                         </div>
@@ -2881,11 +2881,11 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 <div data-testid="enterprise-thread" className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm space-y-4">
                                     <div className="flex items-center justify-between">
                                         <div>
-                                            <h3 className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400 flex items-center gap-1.5 m-0">
+                                            <h3 className="text-xs font-bold uppercase tracking-wider text-text-muted flex items-center gap-1.5 m-0">
                                                 <span aria-hidden="true">💬</span>
                                                 <span>{project ? t('Project Discussion') : t('Enterprise Discussion')}</span>
                                             </h3>
-                                            <p className="text-xs text-nature-500 dark:text-nature-400 mt-0.5">
+                                            <p className="text-xs text-text-muted mt-0.5">
                                                 {project ? t('Public coordination for this project') : t('Public coordination for this enterprise')}
                                             </p>
                                         </div>
@@ -2936,10 +2936,10 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                                             <div className="flex items-center justify-between gap-2">
                                                                 <div className="flex items-center gap-1.5">
                                                                     <span className="font-bold text-nature-900 dark:text-white">{authorName}</span>
-                                                                    <span className="text-[10px] text-nature-400">{formatTimestamp(m.timestamp)}</span>
+                                                                    <span className="text-[10px] text-text-muted">{formatTimestamp(m.timestamp)}</span>
                                                                 </div>
                                                             </div>
-                                                            <div className={`mt-1 leading-relaxed ${isRemoved ? 'italic text-nature-400 dark:text-nature-400' : 'text-nature-800 dark:text-nature-200'}`}>
+                                                            <div className={`mt-1 leading-relaxed ${isRemoved ? 'italic text-text-muted' : 'text-nature-800 dark:text-nature-200'}`}>
                                                                 {textContent}
                                                             </div>
                                                         </div>
@@ -2950,7 +2950,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                     )}
 
                                     {!threadReadOnly && !viewerIsMember && !threadUnavailable && !isEffectivePreview && (
-                                        <p className="text-xs text-nature-500 dark:text-nature-400 italic" data-testid="thread-guest-note">
+                                        <p className="text-xs text-text-muted italic" data-testid="thread-guest-note">
                                             {t('Join the community to post here.')}
                                         </p>
                                     )}
@@ -3061,7 +3061,7 @@ export function TreasuryDetailPage({ identity, pubkey, onBack, onNavigatePost, i
                                 type="button"
                                 aria-label={t('Close dialog')}
                                 onClick={() => setPostModalMode(null)}
-                                className="text-nature-400 hover:text-nature-600 dark:hover:text-nature-200 text-lg font-bold min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2"
+                                className="text-text-muted hover:text-nature-900 dark:hover:text-nature-200 text-lg font-bold min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2"
                             >
                                 ✕
                             </button>

@@ -40,7 +40,7 @@ export function MyBudgetModal({ vouching, onClose }: MyBudgetModalProps) {
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] shrink-0 rounded-lg flex items-center justify-center text-base text-nature-500 hover:text-nature-900 dark:hover:text-white bg-transparent border-0 cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] shrink-0 rounded-lg flex items-center justify-center text-base text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-0 cursor-pointer"
                         aria-label={t('Close')}
                     >
                         ✕
@@ -65,13 +65,13 @@ export function MyBudgetModal({ vouching, onClose }: MyBudgetModalProps) {
                     </h3>
                     <div className="space-y-2 max-h-[35vh] overflow-y-auto pr-1">
                         {!history || history.length === 0 ? (
-                            <p className="m-0 p-3 text-xs text-nature-500">{t('No budget history yet.')}</p>
+                            <p className="m-0 p-3 text-xs text-text-muted">{t('No budget history yet.')}</p>
                         ) : (
                             history.map((h, i) => (
                                 <div key={i} className="p-2.5 rounded-lg border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900 text-xs">
                                     <div className="flex items-start justify-between gap-2 font-bold text-nature-950 dark:text-white">
                                         <span className="flex-1 break-words">{formatHistoryLine(h)}</span>
-                                        <span className="text-[11px] text-nature-400 font-normal shrink-0">{h.at ? formatDate(new Date(h.at), 'day-month-year') : ''}</span>
+                                        <span className="text-[11px] text-text-muted font-normal shrink-0">{h.at ? formatDate(new Date(h.at), 'day-month-year') : ''}</span>
                                     </div>
                                 </div>
                             ))

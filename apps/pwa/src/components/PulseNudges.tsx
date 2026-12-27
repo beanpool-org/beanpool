@@ -209,7 +209,7 @@ export function PulseNudges({
                         <button
                             type="button"
                             onClick={dismissClipboard}
-                            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-nature-400 hover:text-nature-700 dark:hover:text-nature-200 rounded-xl bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terra-500"
+                            className="min-w-[44px] min-h-[44px] flex items-center justify-center text-text-muted hover:text-nature-700 dark:hover:text-nature-200 rounded-xl bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terra-500"
                             aria-label={t('Dismiss clipboard suggestion')}
                         >
                             ✕
@@ -262,7 +262,7 @@ export function PulseNudges({
                             <button
                                 type="button"
                                 onClick={() => handleDismissPostCountNudge(nudge)}
-                                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-nature-400 hover:text-nature-700 dark:hover:text-nature-200 rounded-xl bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terra-500"
+                                className="min-w-[44px] min-h-[44px] flex items-center justify-center text-text-muted hover:text-nature-700 dark:hover:text-nature-200 rounded-xl bg-transparent hover:bg-nature-100 dark:hover:bg-nature-800 border-none cursor-pointer transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-terra-500"
                                 aria-label={t('Dismiss update notice')}
                             >
                                 ✕

@@ -110,7 +110,7 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                             {card?.callsign ? t('{name} · Voucher', { name: card.callsign }) : t('Voucher')}
                         </h2>
                         {card?.madeByCallsign && (
-                            <p className="m-0 text-xs text-nature-500 dark:text-nature-400 mt-0.5">
+                            <p className="m-0 text-xs text-text-muted mt-0.5">
                                 {t('made a voucher by @{name}', { name: card.madeByCallsign })}
                             </p>
                         )}
@@ -118,7 +118,7 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] rounded-lg text-nature-500 hover:text-nature-900 dark:hover:text-white bg-transparent border-0 cursor-pointer flex items-center justify-center text-base"
+                        className="min-w-[44px] min-h-[44px] rounded-lg text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-0 cursor-pointer flex items-center justify-center text-base"
                         aria-label={t('Close')}
                     >
                         ✕
@@ -126,7 +126,7 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                 </div>
 
                 {loading ? (
-                    <div className="p-8 text-center text-sm text-nature-500 dark:text-nature-400">
+                    <div className="p-8 text-center text-sm text-text-muted">
                         {t('Loading...')}
                     </div>
                 ) : card ? (
@@ -212,10 +212,10 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                                 {card.canChange !== false && !card.noLimit && (
                                     <div className="p-4 rounded-xl border border-nature-200 dark:border-nature-800 bg-white dark:bg-nature-900">
                                         <div className="flex items-center justify-between mb-2">
-                                            <span className="text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400">
+                                            <span className="text-xs font-bold uppercase tracking-wider text-text-muted">
                                                 {t('Set budget to')}
                                             </span>
-                                            <span className="text-xs text-nature-500 dark:text-nature-400">
+                                            <span className="text-xs text-text-muted">
                                                 {t('{left} left · {held} held', { left: formatHundredths(card.left), held: formatHundredths(card.held) })}
                                             </span>
                                         </div>
@@ -292,7 +292,7 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                         {activeTab === 'history' && (
                             <div className="space-y-2 max-h-[50vh] overflow-y-auto pr-1">
                                 {!card.history || card.history.length === 0 ? (
-                                    <div className="p-4 text-center text-xs text-nature-500">
+                                    <div className="p-4 text-center text-xs text-text-muted">
                                         {t(VOUCH_PRESET_WORDS.noBudgetHistoryYet)}
                                     </div>
                                 ) : (
@@ -306,7 +306,7 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                                                 <span className="flex-1 break-words">
                                                     {formatHistoryLine(h)}
                                                 </span>
-                                                <span className="text-[11px] text-nature-400 font-normal shrink-0">
+                                                <span className="text-[11px] text-text-muted font-normal shrink-0">
                                                     {formatDate(new Date(h.at), 'day-month-year')}
                                                 </span>
                                             </div>
@@ -319,7 +319,7 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                         {activeTab === 'people' && (
                             <div className="space-y-2 max-h-[50vh] overflow-y-auto pr-1">
                                 {!card.people || card.people.length === 0 ? (
-                                    <div className="p-4 text-center text-xs text-nature-500">
+                                    <div className="p-4 text-center text-xs text-text-muted">
                                         {t(VOUCH_PRESET_WORDS.hasNotVouchedAnyone)}
                                     </div>
                                 ) : (
@@ -332,7 +332,7 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                                                 <div className="font-extrabold text-nature-950 dark:text-white">
                                                     @{p.callsign}
                                                 </div>
-                                                <div className="text-nature-500 dark:text-nature-400 mt-0.5">
+                                                <div className="text-text-muted mt-0.5">
                                                     {p.raised
                                                         ? t('{amount} Beans (raised) · {source}', { amount: formatHundredths(p.amount_c), source: p.byInvite ? t('by invite') : t('from profile') })
                                                         : t('{amount} Beans · {source}', { amount: formatHundredths(p.amount_c), source: p.byInvite ? t('by invite') : t('from profile') })}
@@ -344,7 +344,7 @@ export function VoucherCardModal({ memberPubkey, onClose, onUpdated }: VoucherCa
                                                         {t('below zero')}
                                                     </span>
                                                 )}
-                                                <div className="text-[11px] text-nature-400 mt-0.5">
+                                                <div className="text-[11px] text-text-muted mt-0.5">
                                                     {p.trading === 'others'
                                                         ? t(VOUCH_PRESET_WORDS.tradingWithOthers)
                                                         : p.trading === 'inside'

@@ -2,13 +2,14 @@
  * What gets this account back: the one answer every place on the web reads (DESIGN-account-safety-words-2612-fable.md §2.2 and
  * §2.3, slice AS5; the reviews of #3537, whose twin is apps/native/utils/way-back-answer.ts). Settings' row, card and screen,
  * "Where your account can be brought back from" and the sign-out sheet read {@link readWayBack}; Home's card and First steps
- * read lib/home-cards.ts `wayBackAtHome`, the same answer made of what Home's own answer already says, so Home asks nothing more. None asks
- * by itself (way-back-one-answer.test.tsx holds that).
+ * read lib/home-cards.ts `wayBackAtHome`, the same answer made of what Home's own answer already says, so Home asks nothing
+ * more. None asks by itself (way-back-one-answer.test.tsx holds that).
  *
  * - **said kept**: the member's own word on their 12 words: said in this browser (lib/words-kept.ts), else the account's, as
  *   the community says it (Home's `me.wordsKept`).
- * - **sign-ins**: the copies this community lists for this key; where the list doesn't come but Home says there is none, none. A copy BeanPool's key vault keeps isn't counted: a browser can't
- *   bring the account back from there. Another community is never asked: the web app talks to its own.
+ * - **sign-ins**: the copies this community lists for this key; where the list doesn't come but Home says there is none, none.
+ *   A copy BeanPool's key vault keeps isn't counted: a browser can't bring the account back from there. Another community is
+ *   never asked: the web app talks to its own.
  *
  * What gets no answer in {@link WAY_BACK_CHECK_MS} is null, "not known": nothing found is then `unknown`, never `nothing`, so
  * nobody warns and nobody says it is kept. A community that says the key has no account there (closed, moved to a new key, only a

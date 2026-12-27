@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 miyembro. Ikaw ang una. Mag-imbita ng iba.",
   "1 of {waiting}": "1 sa {waiting}",
   "1 week before": "1 linggo bago",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% bayad: Tatanggap ang tutupad ng {amount} munggo.",
-    "other": "1.5% bayad: Tatanggap ang tutupad ng {amount} munggo."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% bayad: Makakatanggap ka ng {amount} munggo.",
-    "other": "1.5% bayad: Makakatanggap ka ng {amount} munggo."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Ang 1.5% bayad sa transaksyon ay pondo para sa mga proyekto ng komunidad at katatagan ng pananalapi.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "100% Pag-aari ng Komunidad: Ang lahat ng nakolektang bayarin ay nananatili sa loob ng pool para sa mga lokal na gawad at solvency—hindi kailanman kinukuha para sa pribadong kita.",
   "12 words checked {date}": "Nasuri ang 12 salita noong {date}",
   "1y": "1t",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "Isang pinuno, isang layunin, isang petsa ng pagtatapos",
   "A look around the app": "Pagsilip sa app",
   "A member": "Isang miyembro",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "Nag-alok ang isang kapitbahay na gawin ito. Aprubahan upang ligtas na mahawakan ang mga munggo.",
   "A new post": "Bagong post",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "Wasto ang pangakong 0: ang isang tumutulong magpatakbo nang hindi nangangako ng katayuan ay maaari pa ring maging katuwang.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "Wasto ang pangakong 0: ang isang tumutulong magpatakbo nang hindi nangangako ng katayuan ay maaari pa ring maging tagapangalaga.",
@@ -234,7 +224,6 @@
   "Appearance": "Hitsura",
   "Apply — {distance} radius": "Ilapat — {distance} na saklaw",
   "Approve": "Aprubahan",
-  "Approve & Hold in Trust": "Aprubahan at I-hold sa Trust",
   "Approve Bid ({amount} 🫘)": "Aprubahan ang Tawad ({amount} 🫘)",
   "Approve and hold in trust": "Aprubahan at hawakan sa tiwala",
   "Approve and release": "Aprubahan at ilabas",
@@ -363,8 +352,6 @@
   "Cancel this date": "Kanselahin ang petsang ito",
   "Cancel this date: {date}": "Kanselahin ang petsang ito: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "Kanselahin ang event? Makikita ito ng lahat bilang kinansela.",
-  "Cancel this hold and refund the credits?": "Kanselahin ang hold na ito at i-refund ang mga credit?",
-  "Cancel this transaction and return the post to the market?": "Kanselahin ang transaksyong ito at ibalik ang post sa market?",
   "Cancel {date} and make a one-off on another date?": "Kanselahin ang {date} at gumawa ng minsanan sa ibang petsa?",
   "Cancel {date}? Everyone going that day is told.": "Kanselahin ang {date}? Sasabihan ang lahat ng pupunta sa araw na iyon.",
   "Cancel, and keep near {town}": "Kanselahin, at manatili malapit sa {town}",
@@ -589,7 +576,6 @@
   "Credit Line": "Credit Line",
   "Credits (🫘 Beans)": "Mga Credit (🫘 Munggo)",
   "Credits transacted through community exchange": "Mga kreditong naipagpalit sa pamamagitan ng palitan ng komunidad",
-  "Credits will be reserved based on this estimate.": "Ilalaan ang mga credit batay sa tantyang ito.",
   "Crystal": "Kristal",
   "Current Commons Balance": "Kasalukuyang Balanse ng Komun",
   "Customer: {name}": "Kostumer: {name}",
@@ -729,7 +715,6 @@
   "Failed to approve member": "Nabigong aprubahan ang miyembro",
   "Failed to approve offer. Check your balance.": "Bigo sa pag-apruba ng alok. Pakitingnan ang iyong balanse.",
   "Failed to block user. Please try again.": "Hindi ma-block ang user. Subukan muli.",
-  "Failed to cancel hold.": "Bigo sa pagkansela ng hold.",
   "Failed to cancel request": "Bigo sa pagkansela ng kahilingan",
   "Failed to cancel transaction": "Bigo sa pagkansela ng transaksyon",
   "Failed to cancel wind-up": "Bigo sa pagkansela ng pagsasara",
@@ -828,7 +813,6 @@
   "Formula": "Pormula",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "May nahanap na link sa iyong {platform} channel. Gusto mo ba itong ibahagi sa The Pulse?",
   "Founding": "Tagapagtatag",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Libreng hiramin. Walang hinahawakan: kailangang pumayag muna ang nagpapahiram.",
   "Free, a swap, or ask": "Libre, palitan, o magtanong",
   "Freeze Credit": "I-freeze ang Kredito",
   "Friends": "Mga kaibigan",
@@ -896,7 +880,6 @@
   "Hide this post from feed?": "Itago ang post na ito mula sa feed?",
   "Hide {name}'s 12 words": "Itago ang 12 salita ni «{name}»",
   "History": "Kasaysayan",
-  "Hold cancelled and credits refunded.": "Kinansela ang hold at na-refund ang mga credit.",
   "Holiday Mode": "Holiday Mode",
   "Home\u0004tab": "Home",
   "Home is full: remove a card to add one.": "Puno na ang Home: mag-alis ng card upang magdagdag ng isa.",
@@ -1296,7 +1279,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "Wala pang dumarating mula sa telepono mo. Ang code na ito ay mula sa {host}. Kung sinasabi ng telepono mo na mula ito sa server na hindi nito ginagamit, buksan ang BeanPool sa address ng sarili mong komunidad, o sumali muna sa {host} sa telepono mo, saka mag-scan ulit. Kung walang ipinapakitang digit ang telepono mo, i-update ang BeanPool app dito, saka mag-scan ulit.",
   "Nothing here yet. Be the first:": "Wala pa rito. Mauna ka na:",
   "Nothing is held until the lender says yes.": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram. Pagkatapos, mapupunta ang bayad sa pansamantalang Trust Wallet, at kapag naibalik na ito, matatanggap ito ng nagpapahiram bawas ang 1.5% bayad sa transaksyon {owned} para pondohan ang Commons Pool.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "Walang utang sa magkabilang panig ngayon, kaya magbubukas ito ng bagong tab ng munggo — pasok sa ceiling para sa link na ito.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "Walang utang sa magkabilang panig ngayon, kaya magbubukas ito ng bagong tab na hanggang {n} munggo — pasok sa ceiling para sa link na ito.",
@@ -2530,7 +2512,6 @@
   "You already have an open decision (limit 1 open decision per author).": "May bukas ka nang desisyon (limitasyon na 1 bukas na desisyon bawat may-akda).",
   "You already have an open decision (limit 1 open per author).": "May bukas ka nang desisyon (limitasyon na 1 bukas bawat may-akda).",
   "You are already a member of this community.": "Miyembro ka na ng komunidad na ito.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "Ikaw ang Payee. Tuparin ang mga napagkasunduan, at ilalabas ng Payer ang iyong mga credit (matatanggap mo ang net amount bawas ang 1.5% bayad sa transaksyon na {owned}).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "Ikaw ang punong tagapagtipon ng {group}. Ipasa muna ang pamumuno sa iba, bago ka makaalis.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "Ikaw ang punong tagapag-ugnay ng {group}. Gawing miyembro muna ang isa sa mga tagamasid, bago ipasa sa kanila ang pamumuno.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2949,7 +2930,6 @@
     "one": "{n} kredito",
     "other": "{n} kredito"
   },
-  "{n} d\u0004a number of days": "{n} araw",
   "{n} day ago|{n} days ago": {
     "one": "{n} araw ang nakalipas",
     "other": "{n} araw ang nakalipas"
@@ -2978,7 +2958,6 @@
     "one": "{n} oras",
     "other": "{n} oras"
   },
-  "{n} hr\u0004a number of hours": "{n} oras",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} aytem at serbisyo ang na-benchmark",
     "other": "{n} na aytem at serbisyo ang na-benchmark"
@@ -2991,7 +2970,6 @@
     "one": "{n} aktibong alok",
     "other": "{n} aktibong alok"
   },
-  "{n} m\u0004a number of months": "{n} buwan",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} miyembro ang nahanap (ang unang {limit}: mag-type pa ng pangalan para paliitin ito)",
     "other": "{n} miyembro ang nahanap (ang unang {limit}: mag-type pa ng pangalan para paliitin ito)"
@@ -3058,7 +3036,6 @@
     "one": "{n} boto",
     "other": "{n} boto"
   },
-  "{n} w\u0004a number of weeks": "{n} linggo",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} ang naghihintay na papasukin",
     "other": "{n} ang naghihintay na papasukin"
@@ -3203,7 +3180,6 @@
   "✨ Generate New Invite": "✨ Gumawa ng Bagong Imbitasyon",
   "✨ Highest level reached": "✨ Naabot ang pinakamataas na antas",
   "✨ Your Working Style": "✨ Ang Istilo Mo sa Pagtatrabaho",
-  "❌ Cancel Hold": "❌ Kanselahin ang Hold",
   "⬇️ Export mine": "⬇️ I-export ang akin",
   "⭐ Edit rating for {name} (as {role})": "⭐ I-edit ang rating para kay {name} (bilang {role})",
   "⭐ Rate {name} as {role}": "⭐ I-rate si {name} bilang {role}",
@@ -3290,10 +3266,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 Magpadala ng Munggo (kailangan ng 1 natapos na palitan)",
   "🔒 Send Beans (needs positive balance)": "🔒 Magpadala ng Munggo (kailangan ng positibong balanse)",
   "🔒 This community's listings are for its members": "🔒 Para sa mga miyembro nito ang mga listing ng komunidad na ito",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 Trust Hold: {n} munggo",
-    "other": "🔒 Trust Hold: {n} munggo"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 Ang mga munggo lamang na kasalukuyan mong hawak ang maaari mong ipadala — nangangailangan ng positibong balanse ang mga direktang pagpapadala.",
   "🔔 Notification Preferences": "🔔 Mga Kagustuhan sa Notification",
   "🔥 Purge Account": "🔥 I-purge ang Account",
@@ -4269,6 +4241,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Hindi naka-encrypt ang mensaheng ito, kaya hindi makumpirma ng BeanPool kung sino ang sumulat nito. Hindi ito ipinapakita.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ Lagyan ng tsek ang kahit isang komunidad, o mananatili ito rito.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Kinuha mo ito noong {date} · {n} Munggo na hawak sa tiwala",
+  "✅ You took this up on {date}": "✅ Kinuha mo ito noong {date}",
   "✏️ Add a title and start time": "✏️ Magdagdag ng pamagat at oras ng simula",
   "✏️ Fill required fields": "✏️ Punan ang mga kinakailangang field",
   "⭐ Review": "⭐ Review",
@@ -4337,7 +4310,6 @@
   "Find a chat": "Maghanap ng usapan",
   "No chats yet.": "Wala pang mga usapan.",
   "Couldn't load your chats. Try again.": "Hindi ma-load ang iyong mga usapan. Subukan muli.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Humiling kang kumita ng {credits} kredito ({net} net pagkatapos ng 1.5% bayad sa transaksyon) {owned} para sa pagtupad ng kahilingang ito.",
   "Copied": "Nakopya na",
   "Copy\u0004button: copy a message": "Kopyahin",
   "Copy message": "Kopyahin ang mensahe",
@@ -4451,7 +4423,6 @@
   "Requests, approvals & rejections": "Mga kahilingan, pag-apruba at pagtanggi",
   "Marketplace activity notifications": "Mga notification ng aktibidad sa marketplace",
   "Held in Trust & System": "Hawak sa Tiwala at Sistema",
-  "Credits held in trust, released, or disputed": "Mga credit na hawak sa tiwala, inilabas, o pinagtatalunan",
   "Held in trust and system notifications": "Mga notification ng hawak sa tiwala at sistema",
   "When someone asks to join your community": "Kapag may humiling na sumali sa iyong komunidad",
   "Control which push notifications wake up your device. Changes are saved automatically.": "Kontrolin kung aling mga push notification ang gigising sa iyong device. Awtomatikong nase-save ang mga pagbabago.",
@@ -4931,8 +4902,6 @@
   "ACTUAL WEIGHT (KILOS)": "AKTUAL NA TIMBANG (KILO)",
   "ESTIMATED YEARS": "MGA TANTYANG TAON",
   "WEIGHT (KILOS)": "TIMBANG (KILO)",
-  "{n} yr\u0004a number of years": "{n} taon",
-  "{n} kg\u0004a weight in kilos": "{n} kg",
   "{n} year|{n} years": {
     "one": "{n} taon",
     "other": "{n} taon"
@@ -5113,10 +5082,6 @@
   "/ kg\u0004price per kilo": "/ kg",
   "For {group} only. Who can see it stays as it is.": "Para sa {group} lang. Mananatili kung sino ang makakakita nito.",
   "Price unit": "Yunit ng presyo",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% bayad: Tatanggap ang tumulong ng {amount} munggo.",
-    "other": "1.5% bayad: Tatanggap ang tumulong ng {amount} munggo."
-  },
   "👥 Your contacts": "👥 Mga contact mo",
   "👥 Import contacts": "👥 Mag-import ng mga contact",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -5151,6 +5116,8 @@
   "Browse Market": "Mag-browse sa Pamilihan",
   "New\u0004conversation": "Bago",
   "Search chats, posts, partners": "Maghanap sa mga chat, post, partner",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "May kapitbahay na nag-alok na gawin ito. Aprubahan para hawakan sa tiwala ang munggo.",
+  "Could not cancel.": "Hindi makansela.",
   "Update your name & photo": "I-update ang pangalan at litrato mo",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "Nabura ang iyong account, ngunit hindi malinis ang browser na ito ({reason}). Gamitin ang {signOut} para matapos.",
   "Beans only": "Munggo lang",
@@ -5158,9 +5125,5 @@
   "Pricing Guide": "Gabay sa Presyo",
   "Polls": "Mga Poll",
   "Add a post": "Magdagdag ng post",
-  "Filters": "Mga Filter",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram. Pagkatapos, {n} Munggo ang hahawakan sa tiwala, at kapag naibalik na ang gamit, matatanggap ng nagpapahiram ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun.",
-    "other": "Walang hinahawakan hangga't hindi pumapayag ang nagpapahiram. Pagkatapos, {n} Munggo ang hahawakan sa tiwala, at kapag naibalik na ang gamit, matatanggap ng nagpapahiram ang {net}. Ang {rate} na bayad sa merkado ay mapupunta sa Komun."
-  }
+  "Filters": "Mga Filter"
 }

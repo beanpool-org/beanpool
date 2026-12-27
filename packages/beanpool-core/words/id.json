@@ -752,7 +752,6 @@
   "Taken up by someone else for now.": "Sedang diambil orang lain.",
   "You've had this before · done {date}": "Anda pernah mendapatkannya · selesai {date}",
   "⭐ Review": "⭐ Ulasan",
-  "Transferring {amount} to {name}": "Mentransfer {amount} ke {name}",
   "That deal is done.": "Kesepakatan itu sudah selesai.",
   "That request was declined.": "Permintaan itu ditolak.",
   "That deal was cancelled.": "Kesepakatan itu dibatalkan.",
@@ -2333,9 +2332,6 @@
   "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n} kacang"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "other": "{n} kacang kini ditahan dalam jaminan. {name} menerima {net} saat kamu melepaskannya (1.5% untuk komunitas)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "other": "Sekarang tersisa {n}. Pilih {n} atau kurang."
   },
@@ -2384,12 +2380,6 @@
   },
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "Satu per satu, {count} jadi {n} kacang. Harga untuk semuanya tidak boleh lebih tinggi."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "other": "1.5% untuk komunitas. Kamu menerima {n} kacang untuk tiap buah."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "other": "1.5% untuk komunitas. Kamu menerima {n} kacang untuk tiap buah, atau {all} kacang untuk semuanya."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Sebutkan berapa yang kamu punya: bilangan bulat dari 1 sampai {max}.",
   "A price for all of them needs 2 or more.": "Harga untuk semuanya membutuhkan 2 atau lebih.",
@@ -2927,7 +2917,6 @@
   "Beans held in trust.": "Kacang disimpan dalam jaminan.",
   "Payment of Beans released to the provider.": "Pembayaran kacang dilepaskan ke penyedia.",
   "Payment of Beans released to you.": "Pembayaran kacang dilepaskan kepadamu.",
-  "Trust hold cancelled and funds refunded.": "Penahanan jaminan dibatalkan dan dana dikembalikan.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "{n} kacang disimpan dalam jaminan."
   },
@@ -3756,6 +3745,7 @@
   "Block {name}": "Blokir {name}",
   "Unblock {name}": "Buka blokir {name}",
   "Approve and hold in trust": "Setujui dan tahan dalam jaminan",
+  "Approve": "Setujui",
   "Cancel deal": "Batalkan kesepakatan",
   "{n} hour|{n} hours": {
     "other": "{n} jam"
@@ -3813,6 +3803,43 @@
   "Paid {name}: {title}": "Dibayarkan ke {name}: {title}",
   "Held, then sent back: {title}": "Ditahan, lalu dikembalikan: {title}",
   "the seller": "penjual",
+  "🤝 Held in trust": "🤝 Disimpan dalam jaminan",
+  "When Beans are held in trust, released or sent back": "Saat kacang disimpan dalam jaminan, dilepaskan, atau dikembalikan",
+  "Beans held in trust, released or in dispute": "Kacang dalam jaminan, dilepaskan, atau disengketakan",
+  "The {rate} market fee goes to the Commons.": "Biaya pasar {rate} masuk ke Sarana Bersama.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Saat {name} setuju, {n} kacang Anda disimpan dalam jaminan sampai Anda bilang pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke Sarana Bersama."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "other": "🤝 {n} kacang dalam jaminan"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "other": "{n} kacang disimpan dalam jaminan sebagai pembayaran untuk {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "other": "{n} kacang disimpan dalam jaminan."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "other": "Anda meminta {n} kacang. Setelah biaya pasar {rate} Anda menerima {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "other": "Melepaskan {n} kacang untuk {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "other": "Setelah biaya pasar {rate} Anda menerima {n} kacang."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "other": "Setelah biaya pasar {rate}, orang yang membantu Anda menerima {n} kacang."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "other": "{n} kacang sekarang disimpan dalam jaminan. {name} menerima {net} saat Anda melepaskannya. Biaya pasar {rate} masuk ke Sarana Bersama."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "other": "Setelah biaya pasar {rate} Anda menerima {n} kacang untuk tiap satu."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "other": "Setelah biaya pasar {rate} Anda menerima {n} kacang untuk tiap satu, atau {all} kacang untuk semuanya."
+  },
   "The Commons": "Sarana Bersama",
   "Another community": "Komunitas lain",
   "Purchase in another community": "Pembelian di komunitas lain",
@@ -3824,5 +3851,24 @@
   "This one is free. No Beans move.": "Ini gratis. Tidak ada Kacang yang berpindah.",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "Kamu membayar {n} Kacang. Kacang itu ditahan dalam jaminan sampai kamu menyatakan pekerjaannya selesai. Lalu {name} menerima {net}. Biaya pasar {rate} masuk ke sarana bersama."
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "Kacang disimpan dalam jaminan saat Anda mengonfirmasi.",
+  "The Beans are held in trust when {name} says yes.": "Kacang disimpan dalam jaminan saat {name} setuju.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Tidak ada yang ditahan sampai {name} setuju. Lalu biayanya disimpan dalam jaminan sampai Anda melepaskannya setelah barang kembali. Biaya pasar {rate} masuk ke Sarana Bersama.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "Tidak ada yang ditahan sampai {name} setuju. Lalu {n} kacang disimpan dalam jaminan. Setelah barang kembali, Anda melepaskannya dan {name} menerima {net}. Biaya pasar {rate} masuk ke Sarana Bersama."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Lakukan yang disepakati, lalu minta {name} melepaskan kacang. Setelah biaya pasar {rate} Anda menerima {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Lakukan yang disepakati, lalu minta {name} melepaskan kacang.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Gratis dipinjam. Tidak ada yang ditahan: pemberi pinjaman harus setuju terlebih dahulu.",
+  "If this post still shows here, you have not had your Beans yet.": "Jika postingan ini masih muncul di sini, Anda belum menerima kacang Anda.",
+  "Cancel this deal? It is free, so no Beans move.": "Batalkan kesepakatan ini? Ini gratis, jadi tidak ada kacang yang berpindah.",
+  "Deal cancelled. It was free, so no Beans moved.": "Kesepakatan dibatalkan. Itu gratis, jadi tidak ada kacang yang berpindah.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Batalkan kesepakatan ini? Kacang yang disimpan dalam jaminan kembali kepada Anda.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Batalkan kesepakatan ini? Kacang yang disimpan dalam jaminan kembali kepada {name}.",
+  "Deal cancelled. The Beans went back to you.": "Kesepakatan dibatalkan. Kacang telah kembali kepada Anda.",
+  "Deal cancelled. The Beans went back to {name}.": "Kesepakatan dibatalkan. Kacang telah kembali kepada {name}.",
+  "the buyer": "pembeli"
 }

@@ -148,7 +148,7 @@ const READ = () => {
         sideways: document.documentElement.scrollWidth > document.documentElement.clientWidth,
         banner: !!q('[data-testid="chat-rate-banner"]'),
         reviewCard: !!q('[data-testid="chat-deal-strip"] button[aria-label^="Leave a review"]'),
-        trust: Array.from(document.querySelectorAll('div')).some((d) => d.children.length === 0 && d.textContent.includes('Trust Hold')),
+        trust: Array.from(document.querySelectorAll('div')).some((d) => d.children.length === 0 && d.textContent.startsWith('🤝') && d.textContent.includes('held in trust')),
     };
 };
 

@@ -55,15 +55,6 @@
   "1 member. You're first. Invite someone.": "1 عضو. شما اولین نفر هستید. کسی را دعوت کنید.",
   "1 of {waiting}": "۱ از {waiting}",
   "1 week before": "۱ هفته قبل",
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "کارمزد ۱٫۵٪: انجام‌دهنده {amount} لوبیا دریافت می‌کند.",
-    "other": "کارمزد ۱٫۵٪: انجام‌دهنده {amount} لوبیا دریافت می‌کند."
-  },
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "کارمزد ۱٫۵٪: شما {amount} لوبیا دریافت می‌کنید.",
-    "other": "کارمزد ۱٫۵٪: شما {amount} لوبیا دریافت می‌کنید."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "کارمزد ۱٫۵٪ معامله، هزینهٔ پروژه‌های جامعه و پایداری مالی آن را تأمین می‌کند.",
   "100% Community-Owned: All collected fees remain inside the pool for local grants and solvency—never taken for private profit.": "۱۰۰٪ متعلق به جامعه: تمام کارمزدهای جمع‌آوری‌شده برای کمک‌های بلاعوض محلی و توان پرداخت درون صندوق می‌ماند — هرگز برای سود خصوصی برداشت نمی‌شود.",
   "12 words checked {date}": "۱۲ کلمه در {date} بررسی شدند",
   "1y": "۱ سال",
@@ -96,7 +87,6 @@
   "A leader, a goal, an end date": "یک سرپرست، یک هدف، یک تاریخ پایان",
   "A look around the app": "نگاهی به بخش‌های برنامه",
   "A member": "یک عضو",
-  "A neighbour offered to do this. Approve to hold the Beans safely.": "همسایه‌ای پیشنهاد انجام این کار را داده است. برای نگهداری امن لوبیاها تأیید کنید.",
   "A new post": "یک پست جدید",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a collaborator.": "تعهد ۰ معتبر است: کسی که بدون تعهد اعتبار به اداره آن کمک می‌کند، همچنان می‌تواند همکار باشد.",
   "A pledge of 0 is valid: someone who helps run it without pledging standing can still be a keeper.": "تعهد ۰ معتبر است: کسی که بدون تعهد اعتبار به اداره آن کمک می‌کند، همچنان می‌تواند مدیر باشد.",
@@ -234,7 +224,6 @@
   "Appearance": "ظاهر",
   "Apply — {distance} radius": "اعمال — شعاع {distance}",
   "Approve": "تأیید",
-  "Approve & Hold in Trust": "تأیید و نگهداری در امانت",
   "Approve Bid ({amount} 🫘)": "تأیید پیشنهاد قیمت ({amount} 🫘)",
   "Approve and hold in trust": "تأیید و نگهداری در امانت",
   "Approve and release": "تأیید و آزادسازی",
@@ -363,8 +352,6 @@
   "Cancel this date": "لغو این تاریخ",
   "Cancel this date: {date}": "لغو این تاریخ: {date}",
   "Cancel this event? Everyone will see it as cancelled.": "این رویداد لغو شود؟ برای همه به صورت لغو شده نمایش داده خواهد شد.",
-  "Cancel this hold and refund the credits?": "این مسدودی لغو شده و اعتبار بازگردانده شود؟",
-  "Cancel this transaction and return the post to the market?": "این معامله لغو شود و آگهی به بازار برگردد؟",
   "Cancel {date} and make a one-off on another date?": "نوبت {date} لغو شود و یک نوبت اختصاصی در تاریخ دیگری ایجاد شود؟",
   "Cancel {date}? Everyone going that day is told.": "نوبت {date} لغو شود؟ به همه کسانی که در آن روز می‌آیند اطلاع داده می‌شود.",
   "Cancel, and keep near {town}": "لغو، و ماندن نزدیک {town}",
@@ -589,7 +576,6 @@
   "Credit Line": "سقف اعتبار",
   "Credits (🫘 Beans)": "اعتبار (🫘 لوبیا)",
   "Credits transacted through community exchange": "اعتبارهای مبادله‌شده از طریق تبادل جامعه",
-  "Credits will be reserved based on this estimate.": "اعتبار بر اساس این برآورد رزرو خواهد شد.",
   "Crystal": "کریستال",
   "Current Commons Balance": "موجودی فعلی مشاع",
   "Customer: {name}": "مشتری: {name}",
@@ -729,7 +715,6 @@
   "Failed to approve member": "تأیید عضو انجام نشد",
   "Failed to approve offer. Check your balance.": "تأیید پیشنهاد ناموفق بود. موجودی خود را بررسی کنید.",
   "Failed to block user. Please try again.": "مسدود کردن کاربر ناموفق بود. لطفاً دوباره امتحان کنید.",
-  "Failed to cancel hold.": "لغو مسدودی انجام نشد.",
   "Failed to cancel request": "لغو درخواست ناموفق بود",
   "Failed to cancel transaction": "لغو معامله ناموفق بود",
   "Failed to cancel wind-up": "لغو تصفیه ناموفق بود",
@@ -828,7 +813,6 @@
   "Formula": "فرمول",
   "Found a link to your {platform} channel. Would you like to share it to The Pulse?": "پیوندی به کانال {platform} شما پیدا شد. آیا مایلید آن را در نبض به اشتراک بگذارید؟",
   "Founding": "بنیان‌گذار",
-  "Free to borrow. Nothing is held: the lender says yes first.": "امانت گرفتن رایگان است. چیزی کسر نمی‌شود: ابتدا امانت‌دهنده موافقت می‌کند.",
   "Free, a swap, or ask": "رایگان، معاوضه یا بپرسید",
   "Freeze Credit": "مسدود کردن اعتبار",
   "Friends": "دوستان",
@@ -896,7 +880,6 @@
   "Hide this post from feed?": "این پست از فید پنهان شود؟",
   "Hide {name}'s 12 words": "پنهان کردن 12 واژهٔ {name}",
   "History": "تاریخچه",
-  "Hold cancelled and credits refunded.": "مسدودی لغو و اعتبار بازگردانده شد.",
   "Holiday Mode": "حالت تعطیلات",
   "Home\u0004tab": "خانه",
   "Home is full: remove a card to add one.": "صفحه خانه پر است: برای افزودن، یک کارت را حذف کنید.",
@@ -1296,7 +1279,6 @@
   "Nothing has come from your phone yet. This code is from {host}. If your phone says it is from a server it doesn't use, open BeanPool at your own community's address, or join {host} on your phone first, then scan again. If your phone shows no digits, update the BeanPool app on it, then scan again.": "هنوز چیزی از تلفن شما نرسیده است. این کد از {host} است. اگر تلفن شما می‌گوید این کد از سروری است که از آن استفاده نمی‌کند، BeanPool را در نشانی جامعهٔ خودتان باز کنید، یا ابتدا در تلفن خود به {host} بپیوندید و سپس دوباره اسکن کنید. اگر تلفن شما هیچ رقمی نشان نمی‌دهد، برنامهٔ BeanPool را روی آن به‌روز کنید و سپس دوباره اسکن کنید.",
   "Nothing here yet. Be the first:": "هنوز چیزی اینجا نیست. اولین نفر باشید:",
   "Nothing is held until the lender says yes.": "تا زمانی که امانت‌دهنده موافقت نکند، چیزی نگه داشته نمی‌شود.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "تا زمانی که امانت‌دهنده موافقت نکند، چیزی نگه داشته نمی‌شود. سپس کارمزد به یک کیف پول موقت امانت می‌رود، و پس از بازگرداندن، امانت‌دهنده آن را با کسر ۱.۵٪ کارمزد تراکنش {owned} برای تأمین صندوق مشترک دریافت می‌کند.",
   "Nothing is owed either way right now, so this would open a new tab of beans — within the ceiling set for this link.": "در حال حاضر بدهی وجود ندارد، بنابراین حساب جدیدی از لوبیا باز می‌شود — در محدوده سقف تعیین‌شده برای این پیوند.",
   "Nothing is owed either way right now, so this would open a new tab of up to {n} bean — within the ceiling set for this link.|Nothing is owed either way right now, so this would open a new tab of up to {n} beans — within the ceiling set for this link.": {
     "one": "در حال حاضر بدهی دوطرفه‌ای وجود ندارد، بنابراین این کار حساب جدیدی تا سقف {n} لوبیا باز می‌کند — در محدوده سقف تعیین‌شده برای این پیوند.",
@@ -2530,7 +2512,6 @@
   "You already have an open decision (limit 1 open decision per author).": "شما از قبل یک تصمیم باز دارید (سقف مجاز: ۱ تصمیم باز برای هر نویسنده).",
   "You already have an open decision (limit 1 open per author).": "شما از قبل یک تصمیم باز دارید (محدودیت ۱ تصمیم باز برای هر نویسنده).",
   "You are already a member of this community.": "شما از قبل عضو این جامعه هستید.",
-  "You are the Payee. Fulfill the terms exactly as agreed, and the Payer will release your credits (you will receive net amount minus 1.5% transaction fee {owned}).": "شما دریافت‌کننده هستید. شرایط را طبق توافق انجام دهید تا پرداخت‌کننده اعتبار شما را آزاد کند (مبلغ خالص منهای ۱.۵٪ کارمزد {owned} دریافت می‌شود).",
   "You are the lead convenor of {group}. Hand the lead to someone else first, then you can leave.": "شما هماهنگ‌کننده ارشد {group} هستید. ابتدا نقش ارشد را به فرد دیگری واگذار کنید، سپس می‌توانید خارج شوید.",
   "You are the lead convenor of {group}. Make one of the observers a member first, then hand the lead to them.": "شما هماهنگ‌کننده ارشد {group} هستید. ابتدا یکی از ناظران را به عضو تبدیل کنید، سپس مسئولیت ارشد را به او واگذار نمایید.",
   "You are {n} Bean in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.|You are {n} Beans in debit. Selling or receiving Beans brings you back up, and once you are above zero you can spend what you hold.": {
@@ -2949,7 +2930,6 @@
     "one": "{n} اعتبار",
     "other": "{n} اعتبار"
   },
-  "{n} d\u0004a number of days": "{n} روز",
   "{n} day ago|{n} days ago": {
     "one": "{n} روز پیش",
     "other": "{n} روز پیش"
@@ -2978,7 +2958,6 @@
     "one": "{n} ساعت",
     "other": "{n} ساعت"
   },
-  "{n} hr\u0004a number of hours": "{n} ساعت",
   "{n} item or service benchmarked|{n} items & services benchmarked": {
     "one": "{n} کالا و خدمات ارزیابی شد",
     "other": "{n} کالا و خدمات ارزیابی شدند"
@@ -2991,7 +2970,6 @@
     "one": "{n} پیشنهاد فعال",
     "other": "{n} پیشنهاد فعال"
   },
-  "{n} m\u0004a number of months": "{n} ماه",
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "one": "{n} عضو پیدا شد (اولین {limit} مورد: برای محدودتر کردن، بخش بیشتری از نام را تایپ کنید)",
     "other": "{n} عضو پیدا شد (اولین {limit} مورد: برای محدودتر کردن، بخش بیشتری از نام را تایپ کنید)"
@@ -3058,7 +3036,6 @@
     "one": "{n} رأی",
     "other": "{n} رأی"
   },
-  "{n} w\u0004a number of weeks": "{n} هفته",
   "{n} waiting to be let in|{n} waiting to be let in": {
     "one": "{n} نفر منتظر اجازه ورود هستند",
     "other": "{n} نفر منتظر اجازه ورود هستند"
@@ -3203,7 +3180,6 @@
   "✨ Generate New Invite": "✨ ساخت دعوت‌نامه جدید",
   "✨ Highest level reached": "✨ به بالاترین سطح رسیدید",
   "✨ Your Working Style": "✨ سبک کاری شما",
-  "❌ Cancel Hold": "❌ لغو مسدودی",
   "⬇️ Export mine": "⬇️ برون‌بری مال من",
   "⭐ Edit rating for {name} (as {role})": "⭐ ویرایش امتیاز برای {name} (به عنوان {role})",
   "⭐ Rate {name} as {role}": "⭐ امتیاز به {name} به عنوان {role}",
@@ -3290,10 +3266,6 @@
   "🔒 Send Beans (needs 1 completed trade)": "🔒 ارسال لوبیا (نیازمند ۱ معامله انجام‌شده)",
   "🔒 Send Beans (needs positive balance)": "🔒 ارسال لوبیا (نیازمند موجودی مثبت)",
   "🔒 This community's listings are for its members": "🔒 آگهی‌های این جامعه برای اعضای آن است",
-  "🔒 Trust Hold: {n} Bean|🔒 Trust Hold: {n} Beans": {
-    "one": "🔒 مسدودی امانت: {n} لوبیا",
-    "other": "🔒 مسدودی امانت: {n} لوبیا"
-  },
   "🔒 You can only send beans you currently hold — direct sends require a positive balance.": "🔒 شما فقط لوبیایی را که در حال حاضر دارید می‌توانید بفرستید — ارسال مستقیم نیازمند موجودی مثبت است.",
   "🔔 Notification Preferences": "🔔 ترجیحات اعلان‌ها",
   "🔥 Purge Account": "🔥 پاکسازی حساب",
@@ -4269,6 +4241,7 @@
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ این پیام رمزگذاری نشده بود، بنابراین BeanPool نمی‌تواند تأیید کند چه کسی آن را نوشته است. نمایش داده نمی‌شود.",
   "⚠️ Tick at least one community, or it stays here.": "⚠️ دست‌کم یک جامعه را علامت بزنید، وگرنه همین‌جا می‌ماند.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ شما این را در {date} پذیرفتید · {n} لوبیا در امانت نگه داشته شده",
+  "✅ You took this up on {date}": "✅ شما این را در {date} پذیرفتید",
   "✏️ Add a title and start time": "✏️ یک عنوان و زمان شروع اضافه کنید",
   "✏️ Fill required fields": "✏️ تکمیل فیلدهای الزامی",
   "⭐ Review": "⭐ نظر",
@@ -4345,7 +4318,6 @@
   "Find a chat": "یافتن گفتگو",
   "No chats yet.": "هنوز گفتگویی نیست.",
   "Couldn't load your chats. Try again.": "گفتگوهای شما بارگیری نشد. دوباره تلاش کنید.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "شما درخواست کسب {credits} اعتبار (خالص {net} پس از ۱.۵٪ کارمزد) {owned} برای برآوردن این نیاز را داده‌اید.",
   "Copied": "کپی شد",
   "Copy\u0004button: copy a message": "کپی",
   "Copy message": "کپی پیام",
@@ -4459,7 +4431,6 @@
   "Requests, approvals & rejections": "درخواست‌ها، تأییدها و ردها",
   "Marketplace activity notifications": "اعلان‌های فعالیت در بازارچه",
   "Held in Trust & System": "امانی و سیستم",
-  "Credits held in trust, released, or disputed": "اعتبارهای امانی، آزادشده یا مورد مناقشه",
   "Held in trust and system notifications": "اعلان‌های امانی و سیستم",
   "When someone asks to join your community": "وقتی کسی درخواست پیوستن به جامعه شما را می‌دهد",
   "Control which push notifications wake up your device. Changes are saved automatically.": "کنترل کنید کدام اعلان‌ها دستگاه شما را بیدار کنند. تغییرات خودکار ذخیره می‌شوند.",
@@ -4939,8 +4910,6 @@
   "ACTUAL WEIGHT (KILOS)": "وزن واقعی (کیلو)",
   "ESTIMATED YEARS": "سال‌های تخمینی",
   "WEIGHT (KILOS)": "وزن (کیلو)",
-  "{n} yr\u0004a number of years": "{n} سال",
-  "{n} kg\u0004a weight in kilos": "{n} کیلو",
   "{n} year|{n} years": {
     "one": "{n} سال",
     "other": "{n} سال"
@@ -5121,10 +5090,6 @@
   "/ kg\u0004price per kilo": "/ کیلو",
   "For {group} only. Who can see it stays as it is.": "فقط برای {group}. اینکه چه کسانی می‌توانند آن را ببینند همان‌طور که هست می‌ماند.",
   "Price unit": "واحد قیمت",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "کارمزد ۱٫۵٪: کمک‌کننده {amount} لوبیا دریافت می‌کند.",
-    "other": "کارمزد ۱٫۵٪: کمک‌کننده {amount} لوبیا دریافت می‌کند."
-  },
   "👥 Your contacts": "👥 مخاطبین شما",
   "👥 Import contacts": "👥 وارد کردن مخاطبین",
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
@@ -5159,6 +5124,8 @@
   "Browse Market": "مشاهده بازار",
   "New\u0004conversation": "جدید",
   "Search chats, posts, partners": "جستجوی گفتگوها، پست‌ها و طرف‌های معامله",
+  "A neighbour offered to do this. Approve to hold the Beans in trust.": "یکی از همسایه‌ها پیشنهاد داده این کار را انجام دهد. تأیید کنید تا لوبیا در امانت بماند.",
+  "Could not cancel.": "امکان لغو وجود نداشت.",
   "Update your name & photo": "نام و عکس خود را به‌روز کنید",
   "Your account was deleted, but this browser couldn't be cleared ({reason}). Use {signOut} to finish.": "حساب شما حذف شد، اما این مرورگر پاک نشد ({reason}). برای پایان کار از «{signOut}» استفاده کنید.",
   "Beans only": "فقط لوبیا",
@@ -5166,9 +5133,5 @@
   "Pricing Guide": "راهنمای قیمت‌گذاری",
   "Polls": "نظرسنجی‌ها",
   "Add a post": "افزودن پست",
-  "Filters": "فیلترها",
-  "Nothing is held until the lender says yes. Then {n} Bean is held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until the lender says yes. Then {n} Beans are held in trust, and once it is back the lender gets {net}. The {rate} market fee goes to the Commons.": {
-    "one": "تا زمانی که امانت‌دهنده موافقت نکند، چیزی نگه داشته نمی‌شود. سپس {n} لوبیا در امانت می‌ماند و پس از بازگرداندن وسیله، امانت‌دهنده {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
-    "other": "تا زمانی که امانت‌دهنده موافقت نکند، چیزی نگه داشته نمی‌شود. سپس {n} لوبیا در امانت می‌ماند و پس از بازگرداندن وسیله، امانت‌دهنده {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
-  }
+  "Filters": "فیلترها"
 }

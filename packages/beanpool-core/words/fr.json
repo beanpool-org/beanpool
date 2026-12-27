@@ -789,7 +789,6 @@
   "Taken up by someone else for now.": "Pris par quelqu'un d'autre pour le moment.",
   "You've had this before · done {date}": "Vous l'avez déjà eu · terminé le {date}",
   "⭐ Review": "⭐ Avis",
-  "Transferring {amount} to {name}": "Transfert de {amount} à {name}",
   "That deal is done.": "Cet échange est terminé.",
   "That request was declined.": "Cette demande a été refusée.",
   "That deal was cancelled.": "Cet échange a été annulé.",
@@ -2422,10 +2421,6 @@
     "one": "{count} × {price} = {n} haricot",
     "other": "{count} × {price} = {n} haricots"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} haricot passe en fiducie maintenant. {name} reçoit {net} quand vous le débloquez (1.5% va à la communauté).",
-    "other": "{n} haricots passent en fiducie maintenant. {name} reçoit {net} quand vous les débloquez (1.5% va à la communauté)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "Il n'en reste que {n} maintenant. Choisissez {n} ou moins.",
     "other": "Il n'en reste que {n} maintenant. Choisissez {n} ou moins."
@@ -2487,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "À l'unité, {count} font {n} haricot. Le prix pour le tout ne peut pas être supérieur.",
     "other": "À l'unité, {count} font {n} haricots. Le prix pour le tout ne peut pas être supérieur."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% va à la communauté. Vous recevez {n} haricot pour chacun.",
-    "other": "1.5% va à la communauté. Vous recevez {n} haricots pour chacun."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% va à la communauté. Vous recevez {n} haricot pour chacun, ou {all} haricots pour le tout.",
-    "other": "1.5% va à la communauté. Vous recevez {n} haricots pour chacun, ou {all} haricots pour le tout."
   },
   "Say how many you have: a whole number from 1 to {max}.": "Indiquez combien vous en avez : un nombre entier de 1 à {max}.",
   "A price for all of them needs 2 or more.": "Un prix pour le tout suppose 2 ou plus.",
@@ -3070,7 +3057,6 @@
   "Beans held in trust.": "Haricots retenus en fiducie.",
   "Payment of Beans released to the provider.": "Paiement en haricots débloqué pour le prestataire.",
   "Payment of Beans released to you.": "Paiement en haricots débloqué en votre faveur.",
-  "Trust hold cancelled and funds refunded.": "Retenue en fiducie annulée et fonds remboursés.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} haricot retenu en fiducie.",
     "other": "{n} haricots retenus en fiducie."
@@ -3932,6 +3918,7 @@
   "Block {name}": "Bloquer {name}",
   "Unblock {name}": "Débloquer {name}",
   "Approve and hold in trust": "Approuver et retenir en fiducie",
+  "Approve": "Approuver",
   "{n} hour|{n} hours": {
     "one": "{n} heure",
     "other": "{n} heures"
@@ -3997,6 +3984,54 @@
   "Paid {name}: {title}": "Payé à {name} : {title}",
   "Held, then sent back: {title}": "Retenu, puis rendu : {title}",
   "the seller": "la personne qui vend",
+  "🤝 Held in trust": "🤝 En fiducie",
+  "When Beans are held in trust, released or sent back": "Quand des haricots sont gardés en fiducie, débloqués ou rendus",
+  "Beans held in trust, released or in dispute": "Haricots en fiducie, débloqués ou contestés",
+  "The {rate} market fee goes to the Commons.": "Les frais de marché de {rate} vont aux Communs.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Quand {name} dit oui, {n} haricot à vous est gardé en fiducie jusqu’à ce que vous disiez que le travail est fait. Ensuite {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
+    "other": "Quand {name} dit oui, {n} haricots à vous sont gardés en fiducie jusqu’à ce que vous disiez que le travail est fait. Ensuite {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} haricot en fiducie",
+    "other": "🤝 {n} haricots en fiducie"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{n} haricot est en fiducie, en paiement de {units}.",
+    "other": "{n} haricots sont en fiducie, en paiement de {units}."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} haricot est en fiducie.",
+    "other": "{n} haricots sont en fiducie."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "Vous avez demandé {n} haricot. Après les frais de marché de {rate}, vous recevez {net}.",
+    "other": "Vous avez demandé {n} haricots. Après les frais de marché de {rate}, vous recevez {net}."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "Déblocage de {n} haricot pour {name}",
+    "other": "Déblocage de {n} haricots pour {name}"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "Après les frais de marché de {rate}, vous recevez {n} haricot.",
+    "other": "Après les frais de marché de {rate}, vous recevez {n} haricots."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "Après les frais de marché de {rate}, la personne qui vous aide reçoit {n} haricot.",
+    "other": "Après les frais de marché de {rate}, la personne qui vous aide reçoit {n} haricots."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "{n} haricot est maintenant en fiducie. {name} reçoit {net} quand vous le débloquez. Les frais de marché de {rate} vont aux Communs.",
+    "other": "{n} haricots sont maintenant en fiducie. {name} reçoit {net} quand vous les débloquez. Les frais de marché de {rate} vont aux Communs."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "Après les frais de marché de {rate}, vous recevez {n} haricot pour chacun.",
+    "other": "Après les frais de marché de {rate}, vous recevez {n} haricots pour chacun."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "Après les frais de marché de {rate}, vous recevez {n} haricot pour chacun, ou {all} haricots pour le tout.",
+    "other": "Après les frais de marché de {rate}, vous recevez {n} haricots pour chacun, ou {all} haricots pour le tout."
+  },
   "The Commons": "Les Communs",
   "Another community": "Une autre communauté",
   "Purchase in another community": "Achat dans une autre communauté",
@@ -4009,5 +4044,25 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "Vous payez {n} haricot. Il est retenu en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
     "other": "Vous payez {n} haricots. Ils sont retenus en fiducie jusqu'à ce que vous disiez que le travail est fait. Ensuite, {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
-  }
+  },
+  "{rate}%": "{rate} %",
+  "The Beans are held in trust when you confirm.": "Les haricots sont gardés en fiducie quand vous confirmez.",
+  "The Beans are held in trust when {name} says yes.": "Les haricots sont gardés en fiducie quand {name} dit oui.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite le prix reste en fiducie jusqu’à ce que vous le débloquiez, après le retour. Les frais de marché de {rate} vont aux Communs.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricot est gardé en fiducie. Au retour, vous le débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs.",
+    "other": "Rien n’est retenu tant que {name} n’a pas dit oui. Ensuite {n} haricots sont gardés en fiducie. Au retour, vous les débloquez et {name} reçoit {net}. Les frais de marché de {rate} vont aux Communs."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots. Après les frais de marché de {rate}, vous recevez {net}.",
+  "Do what you agreed, then ask {name} to release the Beans.": "Faites ce qui a été convenu, puis demandez à {name} de débloquer les haricots.",
+  "{title}: {text}": "{title} : {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "Gratuit à l'emprunt. Rien n'est retenu : la personne qui prête doit d'abord accepter.",
+  "If this post still shows here, you have not had your Beans yet.": "Si cette annonce est encore ici, vous n’avez pas encore reçu vos haricots.",
+  "Cancel this deal? It is free, so no Beans move.": "Annuler cet accord ? Il est gratuit : aucun haricot ne bouge.",
+  "Deal cancelled. It was free, so no Beans moved.": "Accord annulé. Il était gratuit : aucun haricot n’a bougé.",
+  "Cancel this deal? The Beans held in trust go back to you.": "Annuler cet accord ? Les haricots en fiducie vous reviennent.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "Annuler cet accord ? Les haricots en fiducie retournent à {name}.",
+  "Deal cancelled. The Beans went back to you.": "Accord annulé. Les haricots vous sont revenus.",
+  "Deal cancelled. The Beans went back to {name}.": "Accord annulé. Les haricots sont retournés à {name}.",
+  "the buyer": "la personne qui achète"
 }

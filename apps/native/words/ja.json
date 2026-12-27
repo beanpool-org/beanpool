@@ -793,7 +793,6 @@
   "Delete": "削除",
   "Failed to delete post": "投稿を削除できませんでした",
   "Approved": "承認済み",
-  "Funds locked in trust successfully.": "クレジットがエスクローに保護されました。",
   "The chat could not be opened.": "チャットを開けませんでした。",
   "Offer declined": "提案を辞退しました",
   "Your message wasn't sent. It's in the chat, ready to send again.": "メッセージは送信されませんでした。チャットに残っているため再送できます。",
@@ -827,25 +826,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "実際の作業量（ユニット数）を確認",
   "Actual time worked": "実際の作業時間",
   "e.g. {amount}": "例: {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "作業内容に変更があった場合は時間を増減してください。最終的なクレジットが自動計算されます。",
   "Loading": "読み込み中",
   "Trust transaction details are still loading. Please wait a moment and try again.": "取引詳細を読み込んでいます。しばらく待ってからもう一度お試しください。",
   "Processing...": "処理中...",
   "Release Beans": "豆を支払う",
   "✅ Release Beans": "✅ 豆を支払う",
   "⏳ Pending Release by {name}": "⏳ {name}さんによる支払い待ち",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "あなたは受取人です。取り決めた条件通りに完了させたら、相手に支払いを依頼してください。コモンズプールの維持手数料1.5%{owned}を差し引いた純額を受け取ります。",
   "(100% community owned)": "（100%コミュニティ所有）",
-  "Note: If this post is still visible here, you have not yet received your credits.": "注: この投稿がここに表示されている間は、まだクレジットを受け取っていません。",
   "💬 Message {name}": "💬 {name}さんにメッセージ",
   "Cancels the transaction and returns the post to the market": "取引をキャンセルして投稿をマーケットに戻します",
-  "Cancel Transaction": "取引をキャンセル",
-  "Return post to the market?": "投稿をマーケットに戻しますか？",
   "No": "いいえ",
-  "Yes, Cancel": "はい、キャンセルします",
   "Already Updated": "更新済み",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "この取引は別の端末ですでにキャンセルまたは完了されました。画面を自動更新します。",
-  "❌ Cancel Trust Hold": "❌ エスクロー保留をキャンセル",
   "✅ Deal Completed": "✅ 取引完了",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "この取引は無事完了し、台帳にクレジットが記録されました。",
   "✏️ Edit Post": "✏️ 投稿を編集",
@@ -870,20 +862,12 @@
   "Activating…": "再開中…",
   "▶️ Activate Offer": "▶️ 提案を再開",
   "Deal Established": "取引が成立しました",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "この提案のためにエスクローに{credits}クレジット（{hours}時間分）を預託しました。",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "この提案のためにエスクローに{credits}クレジットを預託しました。",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "このお願いに応える対価として、{credits}クレジット（{hours}時間分）（手数料1.5%控除後の手取り{net}）{owned}の受け取りを申請しました。",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "このお願いに応える対価として、{credits}クレジット（手数料1.5%控除後の手取り{net}）{owned}の受け取りを申請しました。",
   "Withdrawing...": "取り下げ中...",
   "Withdraw Request": "申請を取り下げる",
   "Accept this Offer?": "この提案を受けますか？",
-  "🔒 Trust Wallet Protocol": "🔒 トラストウォレット規約",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "進むと、一時的なトラストウォレットに{credits}クレジットを預託します。完了時、提供者はコモンズプール手数料1.5%{owned}を差し引いたクレジットを受け取ります。",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "進むと、承認されたクレジットを一時的なトラストウォレットに預託します。完了時、提供者はコモンズプール手数料1.5%{owned}を差し引いたクレジットを受け取ります。",
   "TRUST COMMITMENT (HOURS)": "預託コミットメント（時間）",
   "Trust commitment in hours": "時間単位のエスクローコミットメント",
   "Hours": "時間",
-  "Credits will be required upon approval.": "承認時にクレジットが必要になります。",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "この投稿はすでに他で承諾または変更されました。画面を更新します...",
   "Confirm": "確定",
   "Finish your profile first": "まずプロフィールを完成させてください",
@@ -900,7 +884,6 @@
   "Offered to fulfill": "引き受けを申し出ました",
   "💬 Message": "💬 メッセージ",
   "Deny": "辞退",
-  "Approve & Commit": "承認して預託",
   "★ Edit rating for {name}": "★ {name}さんの評価を編集",
   "★ Rate {name}": "★ {name}さんを評価",
   "Rate {n} star|Rate {n} stars": {
@@ -1293,9 +1276,7 @@
   "Release {n} Bean to the provider? This action is final.|Release {n} Beans to the provider? This action is final.": {
     "other": "提供者に{n}豆を支払いますか？この決定は変更できません。"
   },
-  "Cancel Deal": "取引をキャンセル",
   "Could not cancel.": "キャンセルできませんでした。",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "投稿を見る",
   "Notice\u0004alert title": "お知らせ",
   "Transaction details not found locally. Please try viewing the post.": "端末内に取引の詳細が見つかりません。投稿を表示してみてください。",
@@ -1512,7 +1493,6 @@
   "Beans held in trust.": "豆は預かり中です。",
   "Payment of Beans released to you.": "豆の支払いがあなたに実行されました。",
   "Payment of Beans released to the provider.": "豆の支払いが提供者に実行されました。",
-  "Trust hold cancelled and funds refunded.": "預かりはキャンセルされ、資金が返金されました。",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 このメッセージは検証できなかったため表示されません。",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ このメッセージは暗号化されていなかったため、BeanPoolは送信者を確認できませんでした。表示されません。",
   "Shown out of the order it was written in.": "投稿された順序とは異なって表示されています。",
@@ -1846,7 +1826,6 @@
   "Requests, approvals & rejections": "リクエスト、承認、拒否",
   "Marketplace activity notifications": "マーケットプレイスの動きの通知",
   "Held in Trust & System": "エスクロー預託とシステム",
-  "Credits held in trust, released, or disputed": "エスクローでの保留、解除、または異議申し立て",
   "Held in trust and system notifications": "エスクロー預託およびシステムの通知",
   "Event reminders": "イベントのリマインダー",
   "Before an event you are going to, or interested in, starts": "参加予定または興味のあるイベントが始まる前",
@@ -5014,13 +4993,6 @@
   "Price": "価格",
   "FREE": "無料",
   "Not sure what to charge? View the Community Pricing Guide": "価格の目安がわかりませんか？コミュニティ価格ガイドを見る",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "other": "1.5%手数料：受取額 {amount} 豆"
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "other": "1.5%手数料：対応者の受取額 {amount} 豆"
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5%の取引手数料は、コミュニティのプロジェクトや健全性の維持に充てられます。",
   "Learn more ⓘ": "詳細を見る ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 繰り返し対応 — 継続的な予約のために掲載を維持",
   "💸 Cash also needed — for fuel or materials": "💸 現金も必要 — 燃料代や材料費など",
@@ -5141,7 +5113,6 @@
   "Books: how it's going": "帳簿: 活動の状況",
   "Fee": "利用料",
   "Free": "無料",
-  "Free to borrow. Nothing is held: the lender says yes first.": "無料で借りられます。何も保留されません。まず貸し手が同意します。",
   "Go on": "進む",
   "Go on to post": "投稿へ進む",
   "Go straight in and add what you keep.": "すぐに始めて、管理するものを追加しましょう。",
@@ -5159,7 +5130,6 @@
   "No thanks": "結構です",
   "No tools here yet. They come with updates of the app.": "ここにはまだツールがありません。アプリのアップデートとともに追加されます。",
   "Nothing is held until the lender says yes.": "貸し手が同意するまで何も保留されません。",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "貸し手が同意するまで何も保留されません。同意後、利用料は一時的なトラストウォレットに預託され、返却されると貸し手はコモンズプール手数料1.5%{owned}を差し引いた額を受け取ります。",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "この端末でBeanPoolの通知がオフになっているため、リマインダーを表示できません。",
   "Open {tool}": "{tool}を開く",
   "Options for {tool}": "{tool}のオプション",
@@ -5185,24 +5155,6 @@
   "Update": "アップデート",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "使用するにはBeanPoolをアップデートしてください。現在のバージョンは設定の最下部に表示されています。",
   "You have an unfinished post on the map. Going on replaces it.": "マップ上に作成途中の投稿があります。進むと置き換えられます。",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "other": "この提案のためにエスクローに{credits}クレジット（{n}日分）を預託しました。"
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "other": "この提案のためにエスクローに{credits}クレジット（{n}か月分）を預託しました。"
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "other": "この提案のためにエスクローに{credits}クレジット（{n}週間分）を預託しました。"
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "このお願いに応える対価として、{credits}クレジット（{n}日分）（手数料1.5%控除後の手取り{net}）{owned}の受け取りを申請しました。"
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "このお願いに応える対価として、{credits}クレジット（{n}か月分）（手数料1.5%控除後の手取り{net}）{owned}の受け取りを申請しました。"
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "このお願いに応える対価として、{credits}クレジット（{n}週間分）（手数料1.5%控除後の手取り{net}）{owned}の受け取りを申請しました。"
-  },
   "Your community asks for a profile photo before you post.": "このコミュニティでは、投稿する前にプロフィール写真の設定が必要です。",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "コミュニティのサーバーはまだコピーを保持できないため、現在は本端末にのみ保存されます。",
   "for {n} day|for {n} days": {
@@ -5425,11 +5377,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "コミュニティはこの活動目的に照らしてプロジェクトまたは事業体を評価します。",
   "Newest from elsewhere": "ほかの場所の新着",
   "{amount} · held in trust": "{amount} · エスクロー中",
-  "Cancel Hold": "エスクローをキャンセル",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "このエスクローをキャンセルしてもよろしいですか？クレジットは返金されます。",
-  "The hold has been cancelled and the Beans refunded.": "エスクローはキャンセルされ、クレジットが返金されました。",
-  "Could not cancel the hold.": "エスクローをキャンセルできませんでした。",
-  "Cancel this deal? The Beans held in trust will be refunded.": "この取引をキャンセルしますか？エスクローは返金されます。",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "ノードからアカウントを消去できませんでした。進行中のエスクロー取引を先に完了またはキャンセルする必要がある可能性があります。",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "取引で合意に至らない場合、7日以上保留されたエスクローについてコミュニティ管理者が透明性のある仲裁を行います。",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**売り手に支払い:** エスクローされたクレジットを売り手に支払います（所定のコミュニティ手数料適用）。",
@@ -5577,7 +5524,6 @@
   "Add {tool} to Your tools": "{tool}を「あなたの道具」に追加",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "この後は、この端末が知っているどのコピーでもアカウントを復元できなくなります。復元できるのはあなたの12個の単語だけなので、先に書き留めてください。",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "この後は、この端末が知っているどのコピーでもアカウントを復元できなくなります。12個の単語を書き留めていない限り、この端末をなくすとアカウントも失います。管理者ができるのは、あなたの豆と名前を新しい鍵へ移すことだけです。",
-  "Alerts for trust events (credits locked, released, cancelled)": "預かりに関するお知らせ（クレジットのロック、支払い、取り消し）",
   "All crops": "すべての作物",
   "All deals": "すべての取引",
   "All deals, in the Market": "市場のすべての取引",
@@ -6246,6 +6192,7 @@
   "…more\u0004shows the rest of a long message": "…もっと見る",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ 豆がオフのため、ここでは取引を完了できず、提案もできません。ノード管理者は提案できます。",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ {date}に引き受けました · {n}豆が預かり中",
+  "✅ You took this up on {date}": "✅ {date}に引き受けました",
   "👥 Your community's admins": "👥 コミュニティの管理者",
   "💻 Scan from a browser": "💻 ブラウザからスキャン",
   "📋 Copy": "📋 コピー",
@@ -6908,9 +6855,6 @@
   "A code to sign a computer in": "パソコンでサインインするためのコード",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "そのコードは、パソコンでコミュニティの設定にサインインするためのものです。オーナー、管理者、モデレーターの場合は、「設定」→「パソコンからこのコミュニティを管理」（モデレーターは「モデレート」）を開いてスキャンしてください。",
   "Open Manage from a computer": "パソコンからの管理を開く",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "other": "手数料1.5%：手伝った人は{amount} 豆を受け取ります。"
-  },
   "{n} partner|{n} partners": {
     "other": "取引相手 {n}人"
   },
@@ -7155,18 +7099,6 @@
   "{n} kilo|{n} kilos": {
     "other": "{n}キロ"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "other": "この提案のためにエスクローに{credits}クレジット（{n}年分）を預託しました。"
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "other": "この提案のためにエスクローに{credits}クレジット（{n}キロ分）を預託しました。"
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "このお願いに応える対価として、{credits}クレジット（{n}年分）（手数料1.5%控除後の手取り{net}）{owned}の受け取りを申請しました。"
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "other": "このお願いに応える対価として、{credits}クレジット（{n}キロ分）（手数料1.5%控除後の手取り{net}）{owned}の受け取りを申請しました。"
-  },
   "CONFIRM ACTUAL YEARS WORKED": "実際の稼働年数を確認",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "実際の重さ（キロ）を確認",
   "TRUST COMMITMENT (UNITS)": "預託コミットメント（ユニット）",
@@ -7226,6 +7158,7 @@
   "Couldn't load more posts.": "続きの投稿を読み込めませんでした。",
   "Phone or email": "電話番号またはメール",
   "🔍 Search": "🔍 検索",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "内容が変わった場合は最終的な時間を増減してください。支払われる豆はそれをもとに計算されます。",
   "Update your name & photo": "名前と写真を更新",
   "To take BeanPool off this phone altogether, use {signOut}.": "BeanPoolをこの端末から完全に削除するには、「{signOut}」を使用してください。",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "この端末からBeanPoolを完全に削除するには、切り替えてから「設定 → {signOut}」を使用してください。",

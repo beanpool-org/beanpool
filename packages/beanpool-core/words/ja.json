@@ -752,7 +752,6 @@
   "Taken up by someone else for now.": "今は他の人が受けています。",
   "You've had this before · done {date}": "以前にも利用しました · {date}に完了",
   "⭐ Review": "⭐ 評価",
-  "Transferring {amount} to {name}": "{name}へ{amount}を送金中",
   "That deal is done.": "その取引は完了しました。",
   "That request was declined.": "その申請は断られました。",
   "That deal was cancelled.": "その取引は中止されました。",
@@ -2333,9 +2332,6 @@
   "{count} × {price} = {n} Bean|{count} × {price} = {n} Beans": {
     "other": "{count} × {price} = {n}豆"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "other": "{n}豆は今から預かり中になります。あなたが豆を支払うと、{name}さんが{net}を受け取ります（1.5%はコミュニティへ）。"
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "other": "今は残り{n}つだけです。{n}つ以下で選んでください。"
   },
@@ -2384,12 +2380,6 @@
   },
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "other": "1つずつだと、{count}つで{n}豆になります。全部まとめての価格は、これより高くできません。"
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "other": "1.5%はコミュニティへ。1つにつき、あなたは{n}豆を受け取ります。"
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "other": "1.5%はコミュニティへ。1つにつき{n}豆、全部まとめてなら{all}豆を受け取ります。"
   },
   "Say how many you have: a whole number from 1 to {max}.": "いくつあるか入力してください：1から{max}までの整数です。",
   "A price for all of them needs 2 or more.": "全部まとめての価格は、2つ以上のときに設定できます。",
@@ -2927,7 +2917,6 @@
   "Beans held in trust.": "豆は預かり中です。",
   "Payment of Beans released to the provider.": "豆の支払いが提供者に実行されました。",
   "Payment of Beans released to you.": "豆の支払いがあなたに実行されました。",
-  "Trust hold cancelled and funds refunded.": "預かりはキャンセルされ、資金が返金されました。",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "other": "{n}豆が預かり中です。"
   },
@@ -3756,6 +3745,7 @@
   "Block {name}": "{name}をブロック",
   "Unblock {name}": "{name}のブロックを解除",
   "Approve and hold in trust": "承認して預かり保管する",
+  "Approve": "承認",
   "Cancel deal": "取引をキャンセル",
   "{n} hour|{n} hours": {
     "other": "{n}時間"
@@ -3812,7 +3802,7 @@
   "Held in trust: {title} (for {name})": "預かり中: {title}（{name}宛て）",
   "Paid {name}: {title}": "{name}に支払い: {title}",
   "Held, then sent back: {title}": "預かったあと戻りました: {title}",
-  "the seller": "出品者",
+  "the seller": "売り手",
   "The Commons": "コモンズ",
   "Another community": "別のコミュニティ",
   "Purchase in another community": "別のコミュニティでの購入",
@@ -3821,8 +3811,64 @@
   "Pledge returned: {title} didn't reach its goal": "支援の返却: {title}は目標に届きませんでした",
   "Pledge returned: {title} had already reached its goal": "支援の返却: {title}はすでに目標に達していました",
   "Pledge to a project": "プロジェクトへの支援",
+  "🤝 Held in trust": "🤝 預かり中",
+  "When Beans are held in trust, released or sent back": "豆が預かりになったとき、支払われたとき、戻されたとき",
+  "Beans held in trust, released or in dispute": "預かり中、支払い済み、または異議申し立て中の豆",
+  "The {rate} market fee goes to the Commons.": "{rate}の市場手数料はコモンズに入ります。",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "{name}さんが承諾すると、仕事が終わったと伝えるまであなたの{n}豆が預かりになります。その後、{name}さんが{net}を受け取ります。{rate}の市場手数料はコモンズに入ります。"
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "other": "🤝 {n}豆を預かり中"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "other": "{units}分の{n}豆が預かり中です。"
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "other": "{n}豆が預かり中です。"
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "other": "{n}豆を依頼しました。{rate}の市場手数料を引いて{net}を受け取ります。"
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "other": "{name}さんに{n}豆を支払います"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "other": "{rate}の市場手数料を引いて{n}豆を受け取ります。"
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "other": "{rate}の市場手数料を引いて、手伝ってくれる人は{n}豆を受け取ります。"
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "other": "{n}豆が今預かりになります。あなたが支払うと{name}さんが{net}を受け取ります。{rate}の市場手数料はコモンズに入ります。"
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "other": "{rate}の市場手数料を引いて、1つにつき{n}豆を受け取ります。"
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "other": "{rate}の市場手数料を引いて、1つにつき{n}豆、すべてで{all}豆を受け取ります。"
+  },
   "This one is free. No Beans move.": "これは無料です。豆は動きません。",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "確定すると豆が預かりになります。",
+  "The Beans are held in trust when {name} says yes.": "{name}さんが承諾すると豆が預かりになります。",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name}さんが承諾するまで何も預かりません。その後、返却されてあなたが支払うまで料金は預かりになります。{rate}の市場手数料はコモンズに入ります。",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "other": "{name}さんが承諾するまで何も預かりません。その後、{n}豆が預かりになります。返却されたらあなたが支払い、{name}さんは{net}を受け取ります。{rate}の市場手数料はコモンズに入ります。"
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "約束したことを行ってから、{name}さんに豆の支払いを依頼してください。{rate}の市場手数料を引いて{net}を受け取ります。",
+  "Do what you agreed, then ask {name} to release the Beans.": "約束したことを行ってから、{name}さんに豆の支払いを依頼してください。",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "無料で借りられます。何も保留されません。まず貸し手が同意します。",
+  "If this post still shows here, you have not had your Beans yet.": "この投稿がまだ表示されている場合、豆はまだ受け取っていません。",
+  "Cancel this deal? It is free, so no Beans move.": "この取引をキャンセルしますか？無料なので豆は動きません。",
+  "Deal cancelled. It was free, so no Beans moved.": "取引はキャンセルされました。無料だったため豆は動いていません。",
+  "Cancel this deal? The Beans held in trust go back to you.": "この取引をキャンセルしますか？預かり中の豆はあなたに戻ります。",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "この取引をキャンセルしますか？預かり中の豆は{name}さんに戻ります。",
+  "Deal cancelled. The Beans went back to you.": "取引はキャンセルされました。豆はあなたに戻りました。",
+  "Deal cancelled. The Beans went back to {name}.": "取引はキャンセルされました。豆は{name}さんに戻りました。",
+  "the buyer": "買い手"
 }

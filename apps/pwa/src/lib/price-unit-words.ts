@@ -1,7 +1,7 @@
 /**
  * The words the web's deal screens write for a listing's price unit (`price_type`): the unit after a price, the label over
- * the quantity a member gives when taking a listing up and the one a payer confirms at Release, the quantity in the
- * commitment sentence and on a request, and a keeper's Release prompt on an enterprise's deal. One switch per sentence,
+ * the quantity a member gives when taking a listing up and the one a payer confirms at Release, the quantity on a
+ * request, and a keeper's Release prompt on an enterprise's deal. One switch per sentence,
  * exhaustive over core's PRICE_UNITS, so a new unit is a compile error here until it has its own words.
  *
  * A listing priced per kilo (`per_kg`) asks for the weight in kilos, as an hourly one asks for hours (Marty, 25 Nov 2026:
@@ -65,26 +65,6 @@ export function estimatedLabel(priceType: string | null | undefined): string {
         case 'fixed':
         case 'each':
             return t('ESTIMATED UNITS');
-        default: {
-            const _exhaustive: never = priceType;
-            return _exhaustive;
-        }
-    }
-}
-
-/** The quantity in the commitment sentence ("3 hr", "2.5 kg"); null for a total or a price each, which name none. */
-export function estimateLength(priceType: string | null | undefined, n: number): string | null {
-    if (!isPriceUnit(priceType)) return null;
-    switch (priceType) {
-        case 'hourly': return t('{n} hr', { n }, 'a number of hours');
-        case 'daily': return t('{n} d', { n }, 'a number of days');
-        case 'weekly': return t('{n} w', { n }, 'a number of weeks');
-        case 'monthly': return t('{n} m', { n }, 'a number of months');
-        case 'yearly': return t('{n} yr', { n }, 'a number of years');
-        case 'per_kg': return t('{n} kg', { n }, 'a weight in kilos');
-        case 'fixed':
-        case 'each':
-            return null;
         default: {
             const _exhaustive: never = priceType;
             return _exhaustive;

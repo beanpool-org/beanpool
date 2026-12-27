@@ -842,7 +842,6 @@
   "Delete": "Futa",
   "Failed to delete post": "Imeshindwa kufuta tangazo",
   "Approved": "Imeidhinishwa",
-  "Funds locked in trust successfully.": "Kiasi kimefungwa kwa amana kwa mafanikio.",
   "The chat could not be opened.": "Gumzo halikuweza kufunguliwa.",
   "Offer declined": "Ofa imekataliwa",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Ujumbe wako haukutumwa. Upo kwenye gumzo, tayari kutumwa tena.",
@@ -876,25 +875,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "THIBITISHA VITENGO HALISI VILIVYOFANYIWA KAZI",
   "Actual time worked": "Muda halisi uliofanyiwa kazi",
   "e.g. {amount}": "mfano: {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Rekebisha muda wa mwisho juu au chini ikiwa wigo ulibadilika. Salio la mwisho litakalotolewa litahesabiwa kiotomatiki.",
   "Loading": "Inapakia",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Maelezo ya muamala wa amana bado yanapakia. Tafadhali subiri kidogo na ujaribu tena.",
   "Processing...": "Inachakata...",
   "Release Beans": "Toa maharagwe",
   "✅ Release Beans": "✅ Toa maharagwe",
   "⏳ Pending Release by {name}": "⏳ Inasubiri Kutolewa na {name}",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Wewe ndiye Mlipwaji. Timiza masharti kama ilivyokubaliwa, kisha mwombe Mlipaji atoe mikopo yako. Utapokea kiasi halisi baada ya kutoa ada ya muamala ya 1.5% {owned} (inayobakizwa kusawazisha hazina).",
   "(100% community owned)": "(100% inamilikiwa na jumuiya)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Kumbuka: Ikiwa tangazo hili bado linaonekana hapa, bado hujapokea mikopo yako.",
   "💬 Message {name}": "💬 Mtumie {name} ujumbe",
   "Cancels the transaction and returns the post to the market": "Hufuta muamala na kurudisha tangazo sokoni",
-  "Cancel Transaction": "Ghairi Muamala",
-  "Return post to the market?": "Rudisha tangazo sokoni?",
   "No": "Hapana",
-  "Yes, Cancel": "Ndiyo, Ghairi",
   "Already Updated": "Tayari Imesasishwa",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Muamala huu tayari ulikatishwa au kukamilishwa kwenye kifaa kingine. Mlisho wako utajisasisha kiotomatiki.",
-  "❌ Cancel Trust Hold": "❌ Ghairi Uzuiaji wa Amana",
   "✅ Deal Completed": "✅ Biashara Imekamilika",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Biashara hii imekamilika kwa mafanikio na mikopo imechakatwa kwenye Leja.",
   "✏️ Edit Post": "✏️ Hariri Tangazo",
@@ -919,20 +911,12 @@
   "Activating…": "Inawasha…",
   "▶️ Activate Offer": "▶️ Washa Ofa",
   "Deal Established": "Biashara Imewekwa",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Umetoa {credits} mikopo ({hours} masaa) kwa Mkoba wa Amana kwa ajili ya ofa hii.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Umetoa {credits} mikopo kwa Mkoba wa Amana kwa ajili ya ofa hii.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Umeomba kupata {credits} mikopo ({hours} masaa) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Umeomba kupata {credits} mikopo ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili.",
   "Withdrawing...": "Inaondoa...",
   "Withdraw Request": "Ondoa Ombi",
   "Accept this Offer?": "Kubali Ofa hii?",
-  "🔒 Trust Wallet Protocol": "🔒 Itifaki ya Mkoba wa Amana",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Kwa kuendelea, unaweka {credits} mikopo kwenye Mkoba wa Amana wa muda. Baada ya kukamilika, mtoaji hupokea mikopo ukiondoa ada ya muamala ya 1.5% {owned} ili kufadhili Hazina ya Pamoja.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Kwa kuendelea, unaweka mikopo yako iliyoidhinishwa kwenye Mkoba wa Amana wa muda. Baada ya kukamilika, mtoaji hupokea mikopo ukiondoa ada ya muamala ya 1.5% {owned} ili kufadhili Hazina ya Pamoja.",
   "TRUST COMMITMENT (HOURS)": "AHADI YA AMANA (MASAA)",
   "Trust commitment in hours": "Ahadi ya amana kwa masaa",
   "Hours": "Masaa",
-  "Credits will be required upon approval.": "Mikopo itahitajika baada ya kuidhinishwa.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Tangazo hili tayari lilikubaliwa au kurekebishwa mahali pengine. Inaburudisha skrini yako...",
   "Confirm": "Thibitisha",
   "Finish your profile first": "Kamilisha wasifu wako kwanza",
@@ -951,7 +935,6 @@
   "Offered to fulfill": "Amejitolea kutimiza",
   "💬 Message": "💬 Ujumbe",
   "Deny": "Kataa",
-  "Approve & Commit": "Idhinisha na Weka Amana",
   "★ Edit rating for {name}": "★ Hariri ukadiriaji wa {name}",
   "★ Rate {name}": "★ Mkadirie {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1363,9 +1346,7 @@
     "one": "Toa maharagwe {n} kwa mtoa huduma? Hatua hii ni ya mwisho.",
     "other": "Toa maharagwe {n} kwa mtoa huduma? Hatua hii ni ya mwisho."
   },
-  "Cancel Deal": "Ghairi Makubaliano",
   "Could not cancel.": "Haikuweza kughairi.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Tazama Chapisho",
   "Notice\u0004alert title": "Taarifa",
   "Transaction details not found locally. Please try viewing the post.": "Maelezo ya muamala hayajapatikana ndani ya kifaa. Tafadhali jaribu kutazama chapisho.",
@@ -1595,7 +1576,6 @@
   "Beans held in trust.": "Maharagwe yameshikiliwa kwa amana.",
   "Payment of Beans released to you.": "Malipo ya maharagwe yametolewa kwako.",
   "Payment of Beans released to the provider.": "Malipo ya maharagwe yametolewa kwa mtoa huduma.",
-  "Trust hold cancelled and funds refunded.": "Uzuiaji wa amana umeghairiwa na fedha zimerejeshwa.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Ujumbe huu haukuweza kuthibitishwa, kwa hivyo hauonyeshwi.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Ujumbe huu haukusimbwa, kwa hivyo BeanPool haiwezi kuthibitisha nani aliuandika. Hauonyeshwi.",
   "Shown out of the order it was written in.": "Imeonyeshwa bila kufuata mpangilio uliyoandikiwa.",
@@ -1935,7 +1915,6 @@
   "Requests, approvals & rejections": "Maombi, idhini & kukataliwa",
   "Marketplace activity notifications": "Arifa za shughuli za soko",
   "Held in Trust & System": "Zilizowekwa kwa Amana & Mfumo",
-  "Credits held in trust, released, or disputed": "Mikopo iliyowekwa kwa amana, iliyotolewa, au inayobishaniwa",
   "Held in trust and system notifications": "Arifa za amana na mfumo",
   "Event reminders": "Vikumbusho vya matukio",
   "Before an event you are going to, or interested in, starts": "Kabla ya tukio unaloenda, au unalovutiwa nalo, kuanza",
@@ -4740,15 +4719,6 @@
   "Price": "Bei",
   "FREE": "BURE",
   "Not sure what to charge? View the Community Pricing Guide": "Huna uhakika wa kiasi cha kutoza? Tazama Mwongozo wa Bei wa Jumuiya",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Ada ya 1.5%: Utapokea maharagwe {amount}.",
-    "other": "Ada ya 1.5%: Utapokea maharagwe {amount}."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Ada ya 1.5%: Mtimizaji anapokea maharagwe {amount}.",
-    "other": "Ada ya 1.5%: Mtimizaji anapokea maharagwe {amount}."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "Ada ya muamala ya 1.5% inafadhili miradi ya jumuiya na uthabiti wake.",
   "Learn more ⓘ": "Jifunze zaidi ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Inajirudia — weka tangazo likiwa amilifu kwa uhifadhi unaoendelea",
   "💸 Cash also needed — for fuel or materials": "💸 Pesa taslimu pia inahitajika — kwa ajili ya mafuta au vifaa",
@@ -5346,7 +5316,6 @@
   "Books: how it's going": "Hesabu: jinsi mambo yanavyoenda",
   "Fee": "Ada",
   "Free": "Bure",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Bure kuazima. Hakuna kinachozuiliwa: mkopeshaji anakubali kwanza.",
   "Go on": "Endelea",
   "Go on to post": "Endelea ili kuchapisha",
   "Go straight in and add what you keep.": "Ingia moja kwa moja na uongeze unachoweka.",
@@ -5364,7 +5333,6 @@
   "No thanks": "Hapana asante",
   "No tools here yet. They come with updates of the app.": "Bado hakuna zana hapa. Huja na masasisho ya programu.",
   "Nothing is held until the lender says yes.": "Hakuna kinachozuiliwa hadi mkopeshaji akubali.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Hakuna kinachozuiliwa hadi mkopeshaji akubali. Kisha ada huenda kwenye Mkoba wa Amana wa muda, na ikirudishwa mkopeshaji huipokea ukiondoa ada ya muamala ya 1.5% {owned} ili kufadhili Hazina ya Pamoja.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "Arifa zimezimwa kwa BeanPool kwenye simu hii, kwa hivyo vikumbusho haviwezi kuonekana.",
   "Open {tool}": "Fungua {tool}",
   "Options for {tool}": "Chaguo za {tool}",
@@ -5390,30 +5358,6 @@
   "Update": "Sasisha",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "Sasisha BeanPool ili kuitumia. Toleo lako linaonyeshwa chini ya Mipangilio.",
   "You have an unfinished post on the map. Going on replaces it.": "Una tangazo ambalo halijakamilika kwenye ramani. Kuendelea kutalibadilisha.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "Umetoa {credits} mikopo (siku {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii.",
-    "other": "Umetoa {credits} mikopo (siku {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "Umetoa {credits} mikopo (mwezi {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii.",
-    "other": "Umetoa {credits} mikopo (miezi {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "Umetoa {credits} mikopo (wiki {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii.",
-    "other": "Umetoa {credits} mikopo (wiki {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Umeomba kupata {credits} mikopo (siku {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili.",
-    "other": "Umeomba kupata {credits} mikopo (siku {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Umeomba kupata {credits} mikopo (mwezi {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili.",
-    "other": "Umeomba kupata {credits} mikopo (miezi {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Umeomba kupata {credits} mikopo (wiki {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili.",
-    "other": "Umeomba kupata {credits} mikopo (wiki {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili."
-  },
   "Your community asks for a profile photo before you post.": "Jumuiya yako inaomba picha ya wasifu kabla hujachapisha.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "Seva ya jumuiya yako haiwezi kuweka nakala bado, kwa hivyo kwa sasa inabaki kwenye simu hii pekee.",
   "for {n} day|for {n} days": {
@@ -5644,11 +5588,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "Maelezo ya madhumuni ndicho jumuiya inachotumia kuhukumu mradi au biashara.",
   "Newest from elsewhere": "Mpya zaidi kutoka mahali pengine",
   "{amount} · held in trust": "{amount} · kwenye amana",
-  "Cancel Hold": "Ghairi Amana",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Una uhakika unataka kughairi amana hii? Salio litarudishwa.",
-  "The hold has been cancelled and the Beans refunded.": "Amana imeghairiwa na salio limerudishwa.",
-  "Could not cancel the hold.": "Haikuweza kughairi amana.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Ghairi makubaliano haya? Amana itarudishwa.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "Imeshindwa kufuta akaunti kutoka kwenye nodi. Huenda biashara zinazoendelea za amana zikahitaji kukamilishwa au kughairiwa kwanza.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "Wakati biashara haiwezi kukubaliwa, wasimamizi wa jumuiya hutoa usuluhishi wa wazi wa migogoro kwa amana zilizokwama kwa zaidi ya siku 7.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**Kutoa kwa Muuzaji:** Inalipa mikopo iliyo kwenye amana kwa muuzaji (pamoja na ada ya kawaida ya jumuiya).",
@@ -5802,7 +5741,6 @@
   "Add {tool} to Your tools": "Ongeza {tool} kwenye Zana zako",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Baada ya hili, hakuna nakala ambayo simu hii inaijua inayoweza kurejesha akaunti yako. Maneno yako 12 pekee yanaweza, kwa hivyo yaandike kwanza.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Baada ya hili, hakuna nakala ambayo simu hii inaijua inayoweza kurejesha akaunti yako. Usipokuwa umeandika maneno yako 12, kupoteza simu hii ni kupoteza akaunti yako: msimamizi anaweza tu kuhamisha Maharagwe yako na jina lako kwenye ufunguo mpya.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Tahadhari za matukio ya amana (mikopo imefungwa, imeachiliwa, imeghairiwa)",
   "All crops": "Mazao yote",
   "All deals": "Makubaliano yote",
   "All deals, in the Market": "Makubaliano yote, katika Soko",
@@ -6484,6 +6422,7 @@
   "…more\u0004shows the rest of a long message": "…zaidi",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Maharagwe yakiwa yamezimwa, huwezi kukamilisha biashara hapa, kwa hivyo huwezi kupendekeza. Wasimamizi wa seva wanaweza.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Ulichukua hili tarehe {date} · Maharagwe {n} yameshikiliwa kwa amana",
+  "✅ You took this up on {date}": "✅ Ulichukua hili tarehe {date}",
   "👥 Your community's admins": "👥 Wasimamizi wa jumuiya yako",
   "💻 Scan from a browser": "💻 Changanua kutoka kivinjari",
   "📋 Copy": "📋 Nakili",
@@ -7174,10 +7113,6 @@
   "A code to sign a computer in": "Msimbo wa kuingiza kompyuta",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Msimbo huo unaingiza kompyuta kwenye Mipangilio ya jumuiya yako. Kwa wamiliki, wasimamizi na wahariri: fungua Mipangilio → Dhibiti jumuiya hii kutoka kwenye kompyuta (Simamia, kwa mhariri) na uuchanganue huko.",
   "Open Manage from a computer": "Fungua Dhibiti kutoka kwenye kompyuta",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Ada ya 1.5%: Msaidizi anapokea maharagwe {amount}.",
-    "other": "Ada ya 1.5%: Msaidizi anapokea maharagwe {amount}."
-  },
   "{n} partner|{n} partners": {
     "one": "mshirika {n}",
     "other": "washirika {n}"
@@ -7439,22 +7374,6 @@
     "one": "kilo {n}",
     "other": "kilo {n}"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "Umetoa {credits} mikopo (mwaka {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii.",
-    "other": "Umetoa {credits} mikopo (miaka {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "Umetoa {credits} mikopo (kilo {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii.",
-    "other": "Umetoa {credits} mikopo (kilo {n}) kwa Mkoba wa Amana kwa ajili ya ofa hii."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Umeomba kupata {credits} mikopo (mwaka {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili.",
-    "other": "Umeomba kupata {credits} mikopo (miaka {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Umeomba kupata {credits} mikopo (kilo {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili.",
-    "other": "Umeomba kupata {credits} mikopo (kilo {n}) ({net} halisi baada ya ada ya muamala ya 1.5%) {owned} kwa kutimiza hitaji hili."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "THIBITISHA MIAKA HALISI ILIYOFANYIWA KAZI",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "THIBITISHA UZITO HALISI (KILO)",
   "TRUST COMMITMENT (UNITS)": "AHADI YA AMANA (VIPIMO)",
@@ -7514,6 +7433,7 @@
   "Couldn't load more posts.": "Haikuweza kupakia machapisho zaidi.",
   "Phone or email": "Simu au barua pepe",
   "🔍 Search": "🔍 Tafuta",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Ongeza au punguza muda wa mwisho ikiwa kazi ilibadilika. Maharagwe yanayoachiliwa yanahesabiwa kutokana nao.",
   "Update your name & photo": "Sasisha jina na picha yako",
   "To take BeanPool off this phone altogether, use {signOut}.": "Ili kuondoa kabisa BeanPool kwenye simu hii, tumia {signOut}.",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Ili kuondoa BeanPool kabisa kwenye simu hii, badilisha, kisha utumie Mipangilio → {signOut}.",

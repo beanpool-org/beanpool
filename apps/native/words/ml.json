@@ -842,7 +842,6 @@
   "Delete": "ഇല്ലാതാക്കുക",
   "Failed to delete post": "പോസ്റ്റ് ഇല്ലാതാക്കാനായില്ല",
   "Approved": "അംഗീകരിച്ചു",
-  "Funds locked in trust successfully.": "ഫണ്ടുകൾ ട്രസ്റ്റിൽ വിജയകരമായി സൂക്ഷിച്ചു.",
   "The chat could not be opened.": "ചാറ്റ് തുറക്കാനായില്ല.",
   "Offer declined": "ഓഫർ നിരസിച്ചു",
   "Your message wasn't sent. It's in the chat, ready to send again.": "സന്ദേശം അയക്കാനായില്ല. വീണ്ടും അയക്കാൻ തയ്യാറായി ഇത് ചാറ്റിലുണ്ട്.",
@@ -876,25 +875,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "യഥാർത്ഥ യൂണിറ്റുകൾ സ്ഥിരീകരിക്കുക",
   "Actual time worked": "യഥാർത്ഥ ജോലി സമയം",
   "e.g. {amount}": "ഉദാ. {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "ജോലിയുടെ വ്യാപ്തി മാറിയിട്ടുണ്ടെങ്കിൽ സമയം കൂട്ടുകയോ കുറയ്ക്കുകയോ ചെയ്യുക. നൽകേണ്ട ക്രെഡിറ്റുകൾ സ്വയമേവ കണക്കാക്കും.",
   "Loading": "ലോഡ് ചെയ്യുന്നു",
   "Trust transaction details are still loading. Please wait a moment and try again.": "ട്രസ്റ്റ് ഇടപാട് വിവരങ്ങൾ ഇപ്പോഴും ലോഡ് ചെയ്യുകയാണ്. അൽപ്പസമയം കഴിഞ്ഞ് വീണ്ടും ശ്രമിക്കുക.",
   "Processing...": "പ്രോസസ്സ് ചെയ്യുന്നു...",
   "Release Beans": "പയർ നൽകുക",
   "✅ Release Beans": "✅ പയർ നൽകുക",
   "⏳ Pending Release by {name}": "⏳ {name}-ൽ നിന്ന് ലഭിക്കാനുണ്ട്",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "നിങ്ങളാണ് കൈപ്പറ്റേണ്ടയാൾ. സമ്മതിച്ചതുപോലെ നിബന്ധനകൾ പാലിക്കുക, തുടർന്ന് ക്രെഡിറ്റുകൾ നൽകാൻ പണം നൽകേണ്ടയാളോട് ആവശ്യപ്പെടുക. 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചുള്ള തുക ലഭിക്കും (പൂൾ സന്തുലിതമാക്കാൻ ഇത് മാറ്റിവെക്കുന്നു).",
   "(100% community owned)": "(100% കമ്മ്യൂണിറ്റി ഉടമസ്ഥതയിലുള്ളത്)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "കുറിപ്പ്: ഈ പോസ്റ്റ് ഇപ്പോഴും ഇവിടെ കാണുന്നുണ്ടെങ്കിൽ, നിങ്ങൾക്ക് ക്രെഡിറ്റുകൾ ലഭിച്ചിട്ടില്ല.",
   "💬 Message {name}": "💬 {name}-ന് സന്ദേശം അയക്കുക",
   "Cancels the transaction and returns the post to the market": "ഇടപാട് റദ്ദാക്കി പോസ്റ്റ് തിരികെ മാർക്കറ്റിലേക്ക് അയക്കുന്നു",
-  "Cancel Transaction": "ഇടപാട് റദ്ദാക്കുക",
-  "Return post to the market?": "പോസ്റ്റ് മാർക്കറ്റിലേക്ക് തിരികെ നൽകണോ?",
   "No": "അല്ല",
-  "Yes, Cancel": "അതെ, റദ്ദാക്കുക",
   "Already Updated": "ഇതിനകം അപ്ഡേറ്റ് ചെയ്തു",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "ഈ ഇടപാട് മറ്റൊരു ഉപകരണത്തിൽ ഇതിനകം റദ്ദാക്കുകയോ പൂർത്തിയാക്കുകയോ ചെയ്തിട്ടുണ്ട്. ഫീഡ് സ്വയമേവ പുതുക്കപ്പെടും.",
-  "❌ Cancel Trust Hold": "❌ ട്രസ്റ്റ് ഹോൾഡ് റദ്ദാക്കുക",
   "✅ Deal Completed": "✅ ഇടപാട് പൂർത്തിയായി",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "ഈ ഇടപാട് വിജയകരമായി പൂർത്തിയായി, ലെഡ്ജറിൽ ക്രെഡിറ്റുകൾ ചേർത്തു.",
   "✏️ Edit Post": "✏️ പോസ്റ്റ് എഡിറ്റ് ചെയ്യുക",
@@ -919,20 +911,12 @@
   "Activating…": "സജീവമാക്കുന്നു…",
   "▶️ Activate Offer": "▶️ ഓഫർ സജീവമാക്കുക",
   "Deal Established": "ഇടപാട് ഉറപ്പിച്ചു",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({hours} മണിക്കൂർ) നിങ്ങൾ നൽകിയിട്ടുണ്ട്.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ നിങ്ങൾ നൽകിയിട്ടുണ്ട്.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({hours} മണിക്കൂർ) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}.",
   "Withdrawing...": "പിൻവലിക്കുന്നു...",
   "Withdraw Request": "അഭ്യർത്ഥന പിൻവലിക്കുക",
   "Accept this Offer?": "ഈ ഓഫർ സ്വീകരിക്കണോ?",
-  "🔒 Trust Wallet Protocol": "🔒 ട്രസ്റ്റ് വാലറ്റ് പ്രോട്ടോക്കോൾ",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "തുടരുന്നതിലൂടെ, ഒരു താൽക്കാലിക ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ നിങ്ങൾ നൽകുന്നു. പൂർത്തിയാകുമ്പോൾ, കോമൺസ് പൂളിനായി 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചുള്ള ക്രെഡിറ്റ് ദാതാവിന് ലഭിക്കും.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "തുടരുന്നതിലൂടെ, നിങ്ങളുടെ അംഗീകൃത ക്രെഡിറ്റുകൾ ഒരു താൽക്കാലിക ട്രസ്റ്റ് വാലറ്റിലേക്ക് നൽകുന്നു. പൂർത്തിയാകുമ്പോൾ, കോമൺസ് പൂളിനായി 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചുള്ള ക്രെഡിറ്റ് ദാതാവിന് ലഭിക്കും.",
   "TRUST COMMITMENT (HOURS)": "ട്രസ്റ്റ് ഉറപ്പ് (മണിക്കൂറുകൾ)",
   "Trust commitment in hours": "മണിക്കൂറുകളിലുള്ള ട്രസ്റ്റ് ഉറപ്പ്",
   "Hours": "മണിക്കൂറുകൾ",
-  "Credits will be required upon approval.": "അംഗീകാരം ലഭിക്കുമ്പോൾ ക്രെഡിറ്റുകൾ ആവശ്യമാണ്.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "ഈ പോസ്റ്റ് മറ്റെവിടെയോ ഇതിനകം സ്വീകരിക്കുകയോ മാറ്റുകയോ ചെയ്തിട്ടുണ്ട്. സ്‌ക്രീൻ പുതുക്കുന്നു...",
   "Confirm": "സ്ഥിരീകരിക്കുക",
   "Finish your profile first": "ആദ്യം നിങ്ങളുടെ പ്രൊഫൈൽ പൂർത്തിയാക്കുക",
@@ -951,7 +935,6 @@
   "Offered to fulfill": "പൂർത്തിയാക്കാൻ സന്നദ്ധത അറിയിച്ചു",
   "💬 Message": "💬 സന്ദേശം അയക്കുക",
   "Deny": "നിരസിക്കുക",
-  "Approve & Commit": "അംഗീകരിച്ച് നൽകുക",
   "★ Edit rating for {name}": "★ {name}-നുള്ള റേറ്റിംഗ് എഡിറ്റ് ചെയ്യുക",
   "★ Rate {name}": "★ {name}-നെ റേറ്റ് ചെയ്യുക",
   "Rate {n} star|Rate {n} stars": {
@@ -1363,9 +1346,7 @@
     "one": "നൽകുന്നയാൾക്ക് {n} പയർ നൽകണോ? ഈ നടപടി അവസാനത്തേതാണ്.",
     "other": "നൽകുന്നയാൾക്ക് {n} പയർ നൽകണോ? ഈ നടപടി അവസാനത്തേതാണ്."
   },
-  "Cancel Deal": "ഇടപാട് റദ്ദാക്കുക",
   "Could not cancel.": "റദ്ദാക്കാനായില്ല.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "പോസ്റ്റ് കാണുക",
   "Notice\u0004alert title": "അറിയിപ്പ്",
   "Transaction details not found locally. Please try viewing the post.": "ഇടപാട് വിവരങ്ങൾ ഉപകരണത്തിൽ കാണാനില്ല. ദയവായി പോസ്റ്റ് കണ്ടുകൊണ്ട് ശ്രമിക്കുക.",
@@ -1595,7 +1576,6 @@
   "Beans held in trust.": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
   "Payment of Beans released to you.": "പയർ പേയ്മെന്റ് നിങ്ങൾക്ക് നൽകി.",
   "Payment of Beans released to the provider.": "പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി.",
-  "Trust hold cancelled and funds refunded.": "ട്രസ്റ്റ് ഹോൾഡ് റദ്ദാക്കുകയും തുക തിരികെ നൽകുകയും ചെയ്തു.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 ഈ സന്ദേശം സ്ഥിരീകരിക്കാൻ കഴിയാത്തതിനാൽ കാണിച്ചിട്ടില്ല.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ ഈ സന്ദേശം എൻക്രിപ്റ്റ് ചെയ്തിട്ടില്ലാത്തതിനാൽ ആരാണ് എഴുതിയതെന്ന് BeanPool-ന് സ്ഥിരീകരിക്കാൻ കഴിയില്ല. ഇത് കാണിച്ചിട്ടില്ല.",
   "Shown out of the order it was written in.": "എഴുതിയ ക്രമത്തിലല്ല കാണിക്കുന്നത്.",
@@ -1935,7 +1915,6 @@
   "Requests, approvals & rejections": "അഭ്യർത്ഥനകൾ, അംഗീകാരങ്ങൾ & നിരസിക്കലുകൾ",
   "Marketplace activity notifications": "മാർക്കറ്റ്‌പ്ലേസ് പ്രവർത്തന അറിയിപ്പുകൾ",
   "Held in Trust & System": "ട്രസ്റ്റിൽ സൂക്ഷിച്ചതും സിസ്റ്റവും",
-  "Credits held in trust, released, or disputed": "ട്രസ്റ്റിൽ സൂക്ഷിച്ചതോ വിട്ടയച്ചതോ തർക്കത്തിലുള്ളതോ ആയ ക്രെഡിറ്റുകൾ",
   "Held in trust and system notifications": "ട്രസ്റ്റിൽ സൂക്ഷിച്ചതും സിസ്റ്റം അറിയിപ്പുകളും",
   "Event reminders": "ഇവന്റ് ഓർമ്മപ്പെടുത്തലുകൾ",
   "Before an event you are going to, or interested in, starts": "നിങ്ങൾ പോകുന്ന അല്ലെങ്കിൽ താൽപ്പര്യമുള്ള ഇവന്റ് ആരംഭിക്കുന്നതിന് മുമ്പ്",
@@ -4740,15 +4719,6 @@
   "Price": "വില",
   "FREE": "സൗജന്യം",
   "Not sure what to charge? View the Community Pricing Guide": "എത്ര തുക നൽകണമെന്ന് ഉറപ്പില്ലേ? കമ്മ്യൂണിറ്റി വിലനിർണ്ണയ ഗൈഡ് കാണുക",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "1.5% ഫീസ്: നിങ്ങൾക്ക് {amount} പയർ ലഭിക്കും.",
-    "other": "1.5% ഫീസ്: നിങ്ങൾക്ക് {amount} പയർ ലഭിക്കും."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "1.5% ഫീസ്: ചെയ്യുന്നയാൾക്ക് {amount} പയർ ലഭിക്കും.",
-    "other": "1.5% ഫീസ്: ചെയ്യുന്നയാൾക്ക് {amount} പയർ ലഭിക്കും."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "1.5% ഇടപാട് ഫീസ് കമ്മ്യൂണിറ്റി പ്രോജക്ടുകൾക്കും സാമ്പത്തിക സുരക്ഷിതത്വത്തിനും ഉപയോഗിക്കുന്നു.",
   "Learn more ⓘ": "കൂടുതലറിയാൻ ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 ആവർത്തിക്കാവുന്നത് — തുടർച്ചയായ ബുക്കിംഗുകൾക്കായി ലിസ്റ്റിംഗ് നിലനിർത്തുക",
   "💸 Cash also needed — for fuel or materials": "💸 പണവും ആവശ്യമാണ് — ഇന്ധനത്തിനോ സാധനങ്ങൾക്കോ ആയി",
@@ -5346,7 +5316,6 @@
   "Books: how it's going": "കണക്കുകൾ: കാര്യങ്ങളുടെ പുരോഗതി",
   "Fee": "ഫീസ്",
   "Free": "സൗജന്യം",
-  "Free to borrow. Nothing is held: the lender says yes first.": "സൗജന്യമായി കടം വാങ്ങാം. ഒന്നും തടഞ്ഞുവെക്കില്ല: നൽകുന്നയാൾ ആദ്യം സമ്മതിക്കണം.",
   "Go on": "തുടരുക",
   "Go on to post": "പോസ്റ്റിലേക്ക് തുടരുക",
   "Go straight in and add what you keep.": "നേരിട്ട് പ്രവേശിച്ച് നിങ്ങൾ സൂക്ഷിക്കുന്നവ ചേർക്കുക.",
@@ -5364,7 +5333,6 @@
   "No thanks": "വേണ്ട, നന്ദി",
   "No tools here yet. They come with updates of the app.": "ഇവിടെ ഇതുവരെ ടൂളുകളൊന്നുമില്ല. ആപ്പിന്റെ അപ്‌ഡേറ്റുകൾക്കൊപ്പം അവ എത്തും.",
   "Nothing is held until the lender says yes.": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "നൽകുന്നയാൾ സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. തുടർന്ന് ഫീസ് ഒരു താൽക്കാലിക ട്രസ്റ്റ് വാലറ്റിലേക്ക് പോകും, അത് തിരികെ ലഭിച്ചുകഴിഞ്ഞാൽ കോമൺസ് പൂളിനായി 1.5% ഇടപാട് ഫീസ് {owned} കുറച്ചുള്ള തുക നൽകുന്നയാൾക്ക് ലഭിക്കും.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "ഈ ഫോണിൽ BeanPool-ന്റെ അറിയിപ്പുകൾ ഓഫാണ്, അതിനാൽ റിമൈൻഡറുകൾ കാണിക്കാൻ കഴിയില്ല.",
   "Open {tool}": "{tool} തുറക്കുക",
   "Options for {tool}": "{tool}-ന്റെ ഓപ്ഷനുകൾ",
@@ -5390,30 +5358,6 @@
   "Update": "അപ്‌ഡേറ്റ് ചെയ്യുക",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "ഇത് ഉപയോഗിക്കാൻ BeanPool അപ്‌ഡേറ്റ് ചെയ്യുക. നിങ്ങളുടെ പതിപ്പ് ക്രമീകരണങ്ങളുടെ താഴെ കാണാം.",
   "You have an unfinished post on the map. Going on replaces it.": "മാപ്പിൽ നിങ്ങൾക്ക് പൂർത്തിയാക്കാത്ത ഒരു പോസ്റ്റ് ഉണ്ട്. തുടർന്നാൽ ഇത് മാറ്റിസ്ഥാപിക്കപ്പെടും.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} ദിവസം) നിങ്ങൾ നൽകിയിട്ടുണ്ട്.",
-    "other": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} ദിവസം) നിങ്ങൾ നൽകിയിട്ടുണ്ട്."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} മാസം) നിങ്ങൾ നൽകിയിട്ടുണ്ട്.",
-    "other": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} മാസം) നിങ്ങൾ നൽകിയിട്ടുണ്ട്."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} ആഴ്ച) നിങ്ങൾ നൽകിയിട്ടുണ്ട്.",
-    "other": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} ആഴ്ച) നിങ്ങൾ നൽകിയിട്ടുണ്ട്."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} ദിവസം) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}.",
-    "other": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} ദിവസം) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} മാസം) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}.",
-    "other": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} മാസം) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} ആഴ്ച) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}.",
-    "other": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} ആഴ്ച) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}."
-  },
   "Your community asks for a profile photo before you post.": "നിങ്ങൾ പോസ്റ്റ് ചെയ്യുന്നതിന് മുമ്പ് നിങ്ങളുടെ കമ്മ്യൂണിറ്റി ഒരു പ്രൊഫൈൽ ഫോട്ടോ ആവശ്യപ്പെടുന്നു.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ സെർവറിന് ഇതുവരെ ഒരു പകർപ്പ് സൂക്ഷിക്കാൻ കഴിയില്ല, അതിനാൽ ഇപ്പോൾ ഇത് ഈ ഫോണിൽ മാത്രമേ നിലനിൽക്കൂ.",
   "for {n} day|for {n} days": {
@@ -5645,11 +5589,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "ഉദ്ദേശ്യ പ്രസ്താവനയെ അടിസ്ഥാനമാക്കിയാണ് കമ്മ്യൂണിറ്റി പ്രോജക്റ്റിനെയോ സംരംഭത്തെയോ വിലയിരുത്തുന്നത്.",
   "Newest from elsewhere": "മറ്റിടങ്ങളിൽ നിന്നുള്ള ഏറ്റവും പുതിയവ",
   "{amount} · held in trust": "{amount} · എസ്ക്രോയിൽ",
-  "Cancel Hold": "എസ്ക്രോ റദ്ദാക്കുക",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "ഈ എസ്ക്രോ റദ്ദാക്കണമെന്ന് ഉറപ്പാണോ? ക്രെഡിറ്റുകൾ തിരികെ നൽകുന്നതാണ്.",
-  "The hold has been cancelled and the Beans refunded.": "എസ്ക്രോ റദ്ദാക്കുകയും ക്രെഡിറ്റുകൾ തിരികെ നൽകുകയും ചെയ്തു.",
-  "Could not cancel the hold.": "എസ്ക്രോ റദ്ദാക്കാനായില്ല.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "ഈ ഇടപാട് റദ്ദാക്കണോ? എസ്ക്രോ തിരികെ നൽകുന്നതാണ്.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "നോഡിൽ നിന്ന് അക്കൗണ്ട് ഇല്ലാതാക്കാൻ കഴിഞ്ഞില്ല. സജീവ എസ്‌ക്രോ ട്രേഡുകൾ ആദ്യം പൂർത്തിയാക്കുകയോ റദ്ദാക്കുകയോ ചെയ്യേണ്ടതുണ്ട്.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "ഒരു വ്യാപാരത്തിൽ ധാരണയിലെത്താൻ കഴിയാതെ വരുമ്പോൾ, 7 ദിവസത്തിൽ കൂടുതൽ മുടങ്ങിക്കിടക്കുന്ന എസ്ക്രോകൾക്ക് കമ്മ്യൂണിറ്റി അഡ്മിനിസ്ട്രേറ്റർമാർ സുതാര്യമായ തർക്ക പരിഹാരം നൽകുന്നു.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**വിൽപ്പനക്കാരന് റിലീസ് ചെയ്യുക:** എസ്ക്രോ ചെയ്ത ക്രെഡിറ്റുകൾ വിൽപ്പനക്കാരന് നൽകുന്നു (സാധാരണ കമ്മ്യൂണിറ്റി ഫീസ് സഹിതം).",
@@ -5803,7 +5742,6 @@
   "Add {tool} to Your tools": "{tool} നിങ്ങളുടെ ഉപകരണങ്ങളിലേക്ക് ചേർക്കുക",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "ഇതിനുശേഷം, ഈ ഫോണിന് അറിയാവുന്ന ഒരു പകർപ്പിനും നിങ്ങളുടെ അക്കൗണ്ട് തിരികെ കൊണ്ടുവരാനാകില്ല. നിങ്ങളുടെ 12 വാക്കുകൾക്ക് മാത്രമേ അതിന് കഴിയൂ, അതിനാൽ ആദ്യം അവ എഴുതി വയ്ക്കുക.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "ഇതിനുശേഷം, ഈ ഫോണിന് അറിയാവുന്ന ഒരു പകർപ്പിനും നിങ്ങളുടെ അക്കൗണ്ട് തിരികെ കൊണ്ടുവരാനാകില്ല. നിങ്ങളുടെ 12 വാക്കുകൾ എഴുതി വച്ചിട്ടില്ലെങ്കിൽ, ഈ ഫോൺ നഷ്ടപ്പെട്ടാൽ നിങ്ങളുടെ അക്കൗണ്ടും നഷ്ടപ്പെടും: ഒരു അഡ്മിന് നിങ്ങളുടെ പയറും പേരും ഒരു പുതിയ കീയിലേക്ക് മാറ്റാൻ മാത്രമേ കഴിയൂ.",
-  "Alerts for trust events (credits locked, released, cancelled)": "ട്രസ്റ്റ് സംഭവങ്ങൾക്കുള്ള അലേർട്ടുകൾ (ക്രെഡിറ്റുകൾ ലോക്ക് ചെയ്തു, വിട്ടുകൊടുത്തു, റദ്ദാക്കി)",
   "All crops": "എല്ലാ വിളകളും",
   "All deals": "എല്ലാ ഇടപാടുകളും",
   "All deals, in the Market": "എല്ലാ ഇടപാടുകളും, മാർക്കറ്റിൽ",
@@ -6484,6 +6422,7 @@
   "…more\u0004shows the rest of a long message": "…കൂടുതൽ",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ പയർ ഓഫ് ചെയ്തിരിക്കുന്നതിനാൽ നിങ്ങൾക്ക് ഇവിടെ ഒരു വ്യാപാരം പൂർത്തിയാക്കാൻ കഴിയില്ല, അതിനാൽ നിർദ്ദേശിക്കാനും കഴിയില്ല. നോഡ് അഡ്മിൻമാർക്ക് കഴിയും.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു · {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+  "✅ You took this up on {date}": "✅ നിങ്ങൾ ഇത് {date}ന് ഏറ്റെടുത്തു",
   "👥 Your community's admins": "👥 നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ അഡ്മിൻമാർ",
   "💻 Scan from a browser": "💻 ബ്രൗസറിൽ നിന്ന് സ്കാൻ ചെയ്യുക",
   "📋 Copy": "📋 പകർത്തുക",
@@ -7170,10 +7109,6 @@
   "A code to sign a computer in": "ഒരു കമ്പ്യൂട്ടർ സൈൻ ഇൻ ചെയ്യാനുള്ള കോഡ്",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "ആ കോഡ് നിങ്ങളുടെ കമ്മ്യൂണിറ്റിയുടെ ക്രമീകരണങ്ങളിലേക്ക് ഒരു കമ്പ്യൂട്ടർ സൈൻ ഇൻ ചെയ്യിക്കുന്നു. ഉടമകൾക്കും അഡ്മിൻമാർക്കും മോഡറേറ്റർമാർക്കും: ക്രമീകരണങ്ങൾ → ഒരു കമ്പ്യൂട്ടറിൽ നിന്ന് ഈ കമ്മ്യൂണിറ്റി നിയന്ത്രിക്കുക (മോഡറേറ്റർക്ക് Moderate) തുറന്ന് അവിടെ സ്കാൻ ചെയ്യുക.",
   "Open Manage from a computer": "കമ്പ്യൂട്ടറിൽ നിന്ന് നിയന്ത്രിക്കുക തുറക്കുക",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "1.5% ഫീസ്: സഹായിക്കുന്നയാൾക്ക് {amount} പയർ ലഭിക്കും.",
-    "other": "1.5% ഫീസ്: സഹായിക്കുന്നയാൾക്ക് {amount} പയർ ലഭിക്കും."
-  },
   "{n} partner|{n} partners": {
     "one": "{n} പങ്കാളി",
     "other": "{n} പങ്കാളികൾ"
@@ -7435,22 +7370,6 @@
     "one": "{n} കിലോ",
     "other": "{n} കിലോ"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} വർഷം) നിങ്ങൾ നൽകിയിട്ടുണ്ട്.",
-    "other": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} വർഷം) നിങ്ങൾ നൽകിയിട്ടുണ്ട്."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} കിലോ) നിങ്ങൾ നൽകിയിട്ടുണ്ട്.",
-    "other": "ഈ ഓഫറിനായി ട്രസ്റ്റ് വാലറ്റിലേക്ക് {credits} ക്രെഡിറ്റുകൾ ({n} കിലോ) നിങ്ങൾ നൽകിയിട്ടുണ്ട്."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} വർഷം) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}.",
-    "other": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} വർഷം) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} കിലോ) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}.",
-    "other": "ഈ ആവശ്യം നിറവേറ്റുന്നതിന് {credits} ക്രെഡിറ്റുകൾ ({n} കിലോ) നേടാൻ നിങ്ങൾ അഭ്യർത്ഥിച്ചിട്ടുണ്ട് (1.5% ഇടപാട് ഫീസ് കഴിഞ്ഞ് {net} നെറ്റ്) {owned}."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "യഥാർത്ഥത്തിൽ ജോലി ചെയ്ത വർഷങ്ങൾ സ്ഥിരീകരിക്കുക",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "യഥാർത്ഥ ഭാരം (കിലോ) സ്ഥിരീകരിക്കുക",
   "TRUST COMMITMENT (UNITS)": "ട്രസ്റ്റ് ഉറപ്പ് (യൂണിറ്റുകൾ)",
@@ -7510,6 +7429,7 @@
   "Couldn't load more posts.": "കൂടുതൽ പോസ്റ്റുകൾ ലോഡ് ചെയ്യാനായില്ല.",
   "Phone or email": "ഫോൺ അല്ലെങ്കിൽ ഇമെയിൽ",
   "🔍 Search": "🔍 തിരയുക",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "ജോലിയുടെ വ്യാപ്തി മാറിയെങ്കിൽ അവസാന സമയം കൂട്ടുകയോ കുറയ്ക്കുകയോ ചെയ്യുക. വിട്ടുകൊടുക്കുന്ന പയർ അതിൽ നിന്ന് കണക്കാക്കും.",
   "Update your name & photo": "നിങ്ങളുടെ പേരും ഫോട്ടോയും പുതുക്കുക",
   "To take BeanPool off this phone altogether, use {signOut}.": "BeanPool പൂർണ്ണമായി ഒഴിവാക്കാൻ, {signOut} ഉപയോഗിക്കുക.",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "ഈ ഫോണിൽ നിന്ന് BeanPool പൂർണ്ണമായും ഒഴിവാക്കാൻ, മാറുക, തുടർന്ന് ക്രമീകരണങ്ങൾ → {signOut} ഉപയോഗിക്കുക.",

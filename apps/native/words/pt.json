@@ -842,7 +842,6 @@
   "Delete": "Excluir",
   "Failed to delete post": "Não foi possível excluir o anúncio",
   "Approved": "Aprovado",
-  "Funds locked in trust successfully.": "Recursos retidos em custódia com sucesso.",
   "The chat could not be opened.": "Não foi possível abrir o chat.",
   "Offer declined": "Oferta recusada",
   "Your message wasn't sent. It's in the chat, ready to send again.": "Sua mensagem não foi enviada. Ela está no chat, pronta para reenviar.",
@@ -876,25 +875,18 @@
   "CONFIRM ACTUAL UNITS WORKED": "CONFIRMAR UNIDADES REAIS TRABALHADAS",
   "Actual time worked": "Tempo real trabalhado",
   "e.g. {amount}": "ex.: {amount}",
-  "Adjust the final time up or down if the scope changed. The final credits released will be calculated automatically.": "Ajuste o tempo final para mais ou para menos se o combinado mudou. Os créditos finais liberados serão calculados automaticamente.",
   "Loading": "Carregando",
   "Trust transaction details are still loading. Please wait a moment and try again.": "Os detalhes da transação em custódia ainda estão carregando. Aguarde um instante e tente novamente.",
   "Processing...": "Processando...",
   "Release Beans": "Liberar feijões",
   "✅ Release Beans": "✅ Liberar feijões",
   "⏳ Pending Release by {name}": "⏳ Aguardando liberação por {name}",
-  "You are the Payee. Fulfill the terms exactly as agreed, then ask the Payer to release your credits. You will receive the net amount minus 1.5% transaction fee {owned} (retained to balance the pool).": "Você é o Recebedor. Cumpra os termos exatamente como combinado e depois peça ao Pagador para liberar seus créditos. Você receberá o valor líquido descontada a taxa de 1,5% {owned} (retida para equilibrar o fundo).",
   "(100% community owned)": "(100% de posse da comunidade)",
-  "Note: If this post is still visible here, you have not yet received your credits.": "Nota: Se este anúncio ainda estiver visível aqui, você ainda não recebeu seus créditos.",
   "💬 Message {name}": "💬 Enviar mensagem a {name}",
   "Cancels the transaction and returns the post to the market": "Cancela a transação e devolve o anúncio ao mercado",
-  "Cancel Transaction": "Cancelar transação",
-  "Return post to the market?": "Devolver o anúncio ao mercado?",
   "No": "Não",
-  "Yes, Cancel": "Sim, cancelar",
   "Already Updated": "Já atualizado",
   "This transaction was already cancelled or completed on another device. Your feed will automatically refresh.": "Esta transação já foi cancelada ou concluída em outro dispositivo. Seu feed será atualizado automaticamente.",
-  "❌ Cancel Trust Hold": "❌ Cancelar retenção em custódia",
   "✅ Deal Completed": "✅ Acordo concluído",
   "This deal has concluded successfully and credits have been processed on the Ledger.": "Este acordo foi concluído com sucesso e os créditos foram processados no Registro.",
   "✏️ Edit Post": "✏️ Editar anúncio",
@@ -919,20 +911,12 @@
   "Activating…": "Ativando…",
   "▶️ Activate Offer": "▶️ Ativar Oferta",
   "Deal Established": "Acordo estabelecido",
-  "You have committed {credits} credits ({hours} hours) to a Trust Wallet for this offer.": "Você comprometeu {credits} créditos ({hours} horas) em uma Carteira de Confiança para esta oferta.",
-  "You have committed {credits} credits to a Trust Wallet for this offer.": "Você comprometeu {credits} créditos em uma Carteira de Confiança para esta oferta.",
-  "You have requested to earn {credits} credits ({hours} hours) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Você solicitou receber {credits} créditos ({hours} horas) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido.",
-  "You have requested to earn {credits} credits ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": "Você solicitou receber {credits} créditos ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido.",
   "Withdrawing...": "Retirando...",
   "Withdraw Request": "Retirar pedido",
   "Accept this Offer?": "Aceitar esta Oferta?",
-  "🔒 Trust Wallet Protocol": "🔒 Protocolo da carteira de confiança",
-  "By proceeding, you commit {credits} credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Ao prosseguir, você compromete {credits} créditos em uma Carteira de Confiança temporária. Ao concluir, o prestador recebe os créditos líquidos com desconto da taxa de 1,5% {owned} para financiar o Fundo de Bens comuns.",
-  "By proceeding, you commit your authorized credits to a temporary Trust Wallet. Upon completion, the provider receives the credits net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Ao prosseguir, você compromete seus créditos autorizados em uma Carteira de Confiança temporária. Ao concluir, o prestador recebe os créditos líquidos com desconto da taxa de 1,5% {owned} para financiar o Fundo de Bens comuns.",
   "TRUST COMMITMENT (HOURS)": "COMPROMISSO EM CUSTÓDIA (HORAS)",
   "Trust commitment in hours": "Compromisso em custódia em horas",
   "Hours": "Horas",
-  "Credits will be required upon approval.": "Os créditos serão necessários após a aprovação.",
   "This post was already accepted or modified elsewhere. Refreshing your screen...": "Este anúncio já foi aceito ou alterado em outro lugar. Atualizando a tela...",
   "Confirm": "Confirmar",
   "Finish your profile first": "Complete seu perfil primeiro",
@@ -951,7 +935,6 @@
   "Offered to fulfill": "Ofereceu-se para atender",
   "💬 Message": "💬 Mensagem",
   "Deny": "Recusar",
-  "Approve & Commit": "Aprovar e comprometer",
   "★ Edit rating for {name}": "★ Editar avaliação de {name}",
   "★ Rate {name}": "★ Avaliar {name}",
   "Rate {n} star|Rate {n} stars": {
@@ -1363,9 +1346,7 @@
     "one": "Liberar {n} feijão para o prestador? Esta ação é definitiva.",
     "other": "Liberar {n} feijões para o prestador? Esta ação é definitiva."
   },
-  "Cancel Deal": "Cancelar acordo",
   "Could not cancel.": "Não foi possível cancelar.",
-  "{title}: {text}": "{title}: {text}",
   "View Post": "Ver anúncio",
   "Notice\u0004alert title": "Aviso",
   "Transaction details not found locally. Please try viewing the post.": "Detalhes da transação não encontrados localmente. Tente visualizar o anúncio.",
@@ -1595,7 +1576,6 @@
   "Beans held in trust.": "Feijões retidos em custódia.",
   "Payment of Beans released to you.": "Pagamento de feijões liberado para você.",
   "Payment of Beans released to the provider.": "Pagamento de feijões liberado para o prestador.",
-  "Trust hold cancelled and funds refunded.": "Retenção em custódia cancelada e valores reembolsados.",
   "🔒 This message couldn't be verified, so it isn't shown.": "🔒 Esta mensagem não pôde ser verificada, por isso não é exibida.",
   "⚠️ This message wasn't encrypted, so BeanPool can't confirm who wrote it. It isn't shown.": "⚠️ Esta mensagem não estava criptografada, por isso o BeanPool não pode confirmar o autor. Ela não é exibida.",
   "Shown out of the order it was written in.": "Exibido fora da ordem em que foi escrito.",
@@ -1935,7 +1915,6 @@
   "Requests, approvals & rejections": "Pedidos, aprovações e recusas",
   "Marketplace activity notifications": "Notificações de atividades no mercado",
   "Held in Trust & System": "Em custódia e do sistema",
-  "Credits held in trust, released, or disputed": "Créditos em custódia, liberados ou em disputa",
   "Held in trust and system notifications": "Notificações de valores retidos em custódia e do sistema",
   "Event reminders": "Lembretes de eventos",
   "Before an event you are going to, or interested in, starts": "Antes de um evento em que você vai ou tem interesse começar",
@@ -4741,15 +4720,6 @@
   "Price": "Preço",
   "FREE": "GRÁTIS",
   "Not sure what to charge? View the Community Pricing Guide": "Em dúvida sobre quanto cobrar? Veja o Guia de preços da comunidade",
-  "1.5% fee: You will receive {amount} Bean.|1.5% fee: You will receive {amount} Beans.": {
-    "one": "Taxa de 1,5%: você receberá {amount} feijão.",
-    "other": "Taxa de 1,5%: você receberá {amount} feijões."
-  },
-  "1.5% fee: Fulfiller receives {amount} Bean.|1.5% fee: Fulfiller receives {amount} Beans.": {
-    "one": "Taxa de 1,5%: quem atender recebe {amount} feijão.",
-    "other": "Taxa de 1,5%: quem atender recebe {amount} feijões."
-  },
-  "1.5% transaction fee funds community projects & solvency.": "A taxa de transação de 1,5% financia projetos comunitários e solvência.",
   "Learn more ⓘ": "Saiba mais ⓘ",
   "🔁 Repeatable — keep listing active for ongoing bookings": "🔁 Recorrente — mantenha o anúncio ativo para reservas contínuas",
   "💸 Cash also needed — for fuel or materials": "💸 Dinheiro também necessário — para combustível ou materiais",
@@ -5347,7 +5317,6 @@
   "Books: how it's going": "Contabilidade: como vão as coisas",
   "Fee": "Taxa",
   "Free": "Grátis",
-  "Free to borrow. Nothing is held: the lender says yes first.": "Grátis para pegar emprestado. Nada fica retido: quem empresta diz sim primeiro.",
   "Go on": "Continuar",
   "Go on to post": "Continuar para publicar",
   "Go straight in and add what you keep.": "Entre direto e adicione o que você guarda.",
@@ -5365,7 +5334,6 @@
   "No thanks": "Não, obrigado",
   "No tools here yet. They come with updates of the app.": "Nenhuma ferramenta aqui ainda. Elas chegam com as atualizações do app.",
   "Nothing is held until the lender says yes.": "Nada fica retido até que quem empresta diga sim.",
-  "Nothing is held until the lender says yes. Then the fee goes into a temporary Trust Wallet, and once it is back the lender receives it net of 1.5% transaction fee {owned} to fund the Commons Pool.": "Nada fica retido até que quem empresta diga sim. Depois, a taxa vai para uma Carteira de Confiança temporária e, assim que o item for devolvido, quem emprestou a recebe líquida com desconto da taxa de transação de 1,5% {owned} para financiar o Fundo de Bens comuns.",
   "Notifications are off for BeanPool on this phone, so reminders can't show.": "As notificações estão desativadas para o BeanPool neste celular, então os lembretes não podem ser exibidos.",
   "Open {tool}": "Abrir {tool}",
   "Options for {tool}": "Opções para {tool}",
@@ -5391,30 +5359,6 @@
   "Update": "Atualizar",
   "Update BeanPool to use it. Your version is shown at the foot of Settings.": "Atualize o BeanPool para usar. Sua versão aparece no rodapé de Configurações.",
   "You have an unfinished post on the map. Going on replaces it.": "Você tem uma publicação não finalizada no mapa. Continuar irá substituí-la.",
-  "You have committed {credits} credits ({n} day) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} days) to a Trust Wallet for this offer.": {
-    "one": "Você comprometeu {credits} créditos ({n} dia) em uma Carteira de Confiança para esta oferta.",
-    "other": "Você comprometeu {credits} créditos ({n} dias) em uma Carteira de Confiança para esta oferta."
-  },
-  "You have committed {credits} credits ({n} month) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} months) to a Trust Wallet for this offer.": {
-    "one": "Você comprometeu {credits} créditos ({n} mês) em uma Carteira de Confiança para esta oferta.",
-    "other": "Você comprometeu {credits} créditos ({n} meses) em uma Carteira de Confiança para esta oferta."
-  },
-  "You have committed {credits} credits ({n} week) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} weeks) to a Trust Wallet for this offer.": {
-    "one": "Você comprometeu {credits} créditos ({n} semana) em uma Carteira de Confiança para esta oferta.",
-    "other": "Você comprometeu {credits} créditos ({n} semanas) em uma Carteira de Confiança para esta oferta."
-  },
-  "You have requested to earn {credits} credits ({n} day) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} days) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Você solicitou receber {credits} créditos ({n} dia) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido.",
-    "other": "Você solicitou receber {credits} créditos ({n} dias) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido."
-  },
-  "You have requested to earn {credits} credits ({n} month) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} months) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Você solicitou receber {credits} créditos ({n} mês) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido.",
-    "other": "Você solicitou receber {credits} créditos ({n} meses) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido."
-  },
-  "You have requested to earn {credits} credits ({n} week) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} weeks) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Você solicitou receber {credits} créditos ({n} semana) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido.",
-    "other": "Você solicitou receber {credits} créditos ({n} semanas) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido."
-  },
   "Your community asks for a profile photo before you post.": "Sua comunidade pede uma foto de perfil antes de você publicar.",
   "Your community's server can't keep a copy yet, so for now it stays on this phone only.": "O servidor da sua comunidade ainda não pode guardar uma cópia, então por enquanto fica apenas neste celular.",
   "for {n} day|for {n} days": {
@@ -5645,11 +5589,6 @@
   "The purpose statement is what the community judges the project or enterprise against.": "A declaração de propósito é o critério pelo qual a comunidade avalia o projeto ou empreendimento.",
   "Newest from elsewhere": "Os mais recentes de outros lugares",
   "{amount} · held in trust": "{amount} · em custódia",
-  "Cancel Hold": "Cancelar custódia",
-  "Are you sure you want to cancel this hold? The Beans held in trust will be refunded.": "Tem certeza de que deseja cancelar esta custódia? Os créditos serão reembolsados.",
-  "The hold has been cancelled and the Beans refunded.": "A custódia foi cancelada e os créditos foram reembolsados.",
-  "Could not cancel the hold.": "Não foi possível cancelar a custódia.",
-  "Cancel this deal? The Beans held in trust will be refunded.": "Cancelar este acordo? A custódia será reembolsada.",
   "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.": "Falha ao purgar a conta do nó. Negociações ativas em custódia podem precisar ser concluídas ou canceladas antes.",
   "When a trade cannot be agreed upon, community administrators provide transparent dispute arbitration for deals held in trust and stalled over 7 days.": "Quando não há acordo em uma troca, os administradores da comunidade realizam uma arbitragem transparente para valores em custódia parados há mais de 7 dias.",
   "**Release to Seller:** Disburses the Beans held in trust to the seller (with standard community fee).": "**Liberar para o vendedor:** transfere os créditos retidos ao vendedor (com a taxa comunitária padrão).",
@@ -5803,7 +5742,6 @@
   "Add {tool} to Your tools": "Adicionar {tool} às suas ferramentas",
   "After this, no copy this phone knows of can bring your account back. Only your 12 words can, so write them down first.": "Depois disto, nenhuma cópia que este celular conheça pode trazer sua conta de volta. Só as suas 12 palavras podem, então anote-as primeiro.",
   "After this, no copy this phone knows of can bring your account back. Unless you have your 12 words written down, losing this phone loses your account: an admin can only move your Beans and name to a new key.": "Depois disto, nenhuma cópia que este celular conheça pode trazer sua conta de volta. A menos que você tenha suas 12 palavras anotadas, perder este celular significa perder sua conta: um administrador só pode passar seus feijões e seu nome para uma nova chave.",
-  "Alerts for trust events (credits locked, released, cancelled)": "Alertas de eventos de confiança (créditos bloqueados, liberados, cancelados)",
   "All crops": "Todos os cultivos",
   "All deals": "Todos os acordos",
   "All deals, in the Market": "Todos os acordos, no Mercado",
@@ -6484,6 +6422,7 @@
   "…more\u0004shows the rest of a long message": "…mais",
   "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.": "⚠️ Com os feijões desativados, você não pode concluir uma troca aqui, então não pode propor. Os administradores do nó podem.",
   "✅ You took this up on {date} · {n} Beans held in trust": "✅ Você aceitou isto em {date} · {n} feijões retidos em custódia",
+  "✅ You took this up on {date}": "✅ Você aceitou isto em {date}",
   "👥 Your community's admins": "👥 Administração da sua comunidade",
   "💻 Scan from a browser": "💻 Escanear de um navegador",
   "📋 Copy": "📋 Copiar",
@@ -7173,10 +7112,6 @@
   "A code to sign a computer in": "Um código para entrar em um computador",
   "That code signs a computer in to your community's Settings. For owners, admins and moderators: open Settings → Manage this community from a computer (Moderate, for a moderator) and scan it there.": "Esse código faz login em um computador nas Configurações da sua comunidade. Para donos, administradores e moderadores: abra Configurações → Gerenciar esta comunidade pelo computador (Moderar, para moderadores) e escaneie lá.",
   "Open Manage from a computer": "Abrir Gerenciar pelo computador",
-  "1.5% fee: Helper receives {amount} Bean.|1.5% fee: Helper receives {amount} Beans.": {
-    "one": "Taxa de 1,5%: quem ajuda recebe {amount} feijão.",
-    "other": "Taxa de 1,5%: quem ajuda recebe {amount} feijões."
-  },
   "{n} partner|{n} partners": {
     "one": "{n} parceiro",
     "other": "{n} parceiros"
@@ -7438,22 +7373,6 @@
     "one": "{n} quilo",
     "other": "{n} quilos"
   },
-  "You have committed {credits} credits ({n} year) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} years) to a Trust Wallet for this offer.": {
-    "one": "Você comprometeu {credits} créditos ({n} ano) em uma Carteira de Confiança para esta oferta.",
-    "other": "Você comprometeu {credits} créditos ({n} anos) em uma Carteira de Confiança para esta oferta."
-  },
-  "You have committed {credits} credits ({n} kilo) to a Trust Wallet for this offer.|You have committed {credits} credits ({n} kilos) to a Trust Wallet for this offer.": {
-    "one": "Você comprometeu {credits} créditos ({n} quilo) em uma Carteira de Confiança para esta oferta.",
-    "other": "Você comprometeu {credits} créditos ({n} quilos) em uma Carteira de Confiança para esta oferta."
-  },
-  "You have requested to earn {credits} credits ({n} year) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} years) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Você solicitou receber {credits} créditos ({n} ano) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido.",
-    "other": "Você solicitou receber {credits} créditos ({n} anos) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido."
-  },
-  "You have requested to earn {credits} credits ({n} kilo) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.|You have requested to earn {credits} credits ({n} kilos) ({net} net after 1.5% transaction fee) {owned} for fulfilling this need.": {
-    "one": "Você solicitou receber {credits} créditos ({n} quilo) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido.",
-    "other": "Você solicitou receber {credits} créditos ({n} quilos) ({net} líquidos após taxa de transação de 1,5% {owned}) por atender a este pedido."
-  },
   "CONFIRM ACTUAL YEARS WORKED": "CONFIRMAR ANOS REAIS TRABALHADOS",
   "CONFIRM ACTUAL WEIGHT (KILOS)": "CONFIRMAR PESO REAL (QUILOS)",
   "TRUST COMMITMENT (UNITS)": "COMPROMISSO EM CUSTÓDIA (UNIDADES)",
@@ -7513,6 +7432,7 @@
   "Couldn't load more posts.": "Não foi possível carregar mais publicações.",
   "Phone or email": "Telefone ou e-mail",
   "🔍 Search": "🔍 Buscar",
+  "Adjust the final time up or down if the scope changed. The Beans released are worked out from it.": "Aumente ou diminua o tempo final se o escopo mudou. Os feijões liberados são calculados a partir dele.",
   "Update your name & photo": "Atualize seu nome e sua foto",
   "To take BeanPool off this phone altogether, use {signOut}.": "Para retirar o BeanPool totalmente deste celular, use {signOut}.",
   "To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.": "Para remover o BeanPool deste celular completamente, mude de comunidade e use Configurações → {signOut}.",

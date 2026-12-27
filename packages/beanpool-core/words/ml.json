@@ -789,7 +789,6 @@
   "Taken up by someone else for now.": "ഇപ്പോൾ മറ്റൊരാൾ ഇത് ഏറ്റെടുത്തു.",
   "You've had this before · done {date}": "നിങ്ങൾക്ക് മുമ്പ് ഇത് ലഭിച്ചിട്ടുണ്ട് · {date}-ന് പൂർത്തിയായി",
   "⭐ Review": "⭐ അവലോകനം",
-  "Transferring {amount} to {name}": "{name}-ലേക്ക് {amount} കൈമാറുന്നു",
   "That deal is done.": "ആ ഇടപാട് പൂർത്തിയായി.",
   "That request was declined.": "ആ അഭ്യർത്ഥന നിരസിച്ചു.",
   "That deal was cancelled.": "ആ ഇടപാട് റദ്ദാക്കി.",
@@ -2422,10 +2421,6 @@
     "one": "{count} × {price} = {n} പയർ",
     "other": "{count} × {price} = {n} പയർ"
   },
-  "{n} Bean goes into trust now. {name} receives {net} when you release it (1.5% goes to the community).|{n} Beans go into trust now. {name} receives {net} when you release them (1.5% goes to the community).": {
-    "one": "{n} പയർ ഇപ്പോൾ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name}-ന് {net} ലഭിക്കും (1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു).",
-    "other": "{n} പയർ ഇപ്പോൾ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name}-ന് {net} ലഭിക്കും (1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു)."
-  },
   "Only {n} left now. Choose {n} or fewer.|Only {n} left now. Choose {n} or fewer.": {
     "one": "ഇപ്പോൾ {n} എണ്ണം മാത്രമേ ബാക്കിയുള്ളൂ. {n} അല്ലെങ്കിൽ അതിൽ കുറവ് തിരഞ്ഞെടുക്കുക.",
     "other": "ഇപ്പോൾ {n} എണ്ണം മാത്രമേ ബാക്കിയുള്ളൂ. {n} അല്ലെങ്കിൽ അതിൽ കുറവ് തിരഞ്ഞെടുക്കുക."
@@ -2487,14 +2482,6 @@
   "One by one, {count} come to {n} Bean. A price for all of them can't be more than that.|One by one, {count} come to {n} Beans. A price for all of them can't be more than that.": {
     "one": "ഒന്നൊന്നായി {count} എണ്ണത്തിന് {n} പയർ ആകും. എല്ലാത്തിനുമുള്ള വില ഇതിലും കൂടുതലാകാൻ പാടില്ല.",
     "other": "ഒന്നൊന്നായി {count} എണ്ണത്തിന് {n} പയർ ആകും. എല്ലാത്തിനുമുള്ള വില ഇതിലും കൂടുതലാകാൻ പാടില്ല."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one.|1.5% goes to the community. You receive {n} Beans for each one.": {
-    "one": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും.",
-    "other": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും."
-  },
-  "1.5% goes to the community. You receive {n} Bean for each one, or {all} Beans for all of them.|1.5% goes to the community. You receive {n} Beans for each one, or {all} Beans for all of them.": {
-    "one": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും കൂടി {all} പയർ ലഭിക്കും.",
-    "other": "1.5% കമ്മ്യൂണിറ്റിക്ക് പോകുന്നു. ഓരോന്നിനും നിങ്ങൾക്ക് {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും കൂടി {all} പയർ ലഭിക്കും."
   },
   "Say how many you have: a whole number from 1 to {max}.": "എത്രയുണ്ടെന്ന് പറയുക: 1 മുതൽ {max} വരെയുള്ള ഒരു പൂർണ്ണസംഖ്യ.",
   "A price for all of them needs 2 or more.": "എല്ലാത്തിനുമുള്ള വിലയ്ക്ക് 2 അല്ലെങ്കിൽ അതിലധികം വേണം.",
@@ -3070,7 +3057,6 @@
   "Beans held in trust.": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
   "Payment of Beans released to the provider.": "പയർ പേയ്മെന്റ് സേവനദാതാവിന് നൽകി.",
   "Payment of Beans released to you.": "പയർ പേയ്മെന്റ് നിങ്ങൾക്ക് നൽകി.",
-  "Trust hold cancelled and funds refunded.": "ട്രസ്റ്റ് ഹോൾഡ് റദ്ദാക്കുകയും തുക തിരികെ നൽകുകയും ചെയ്തു.",
   "{n} Bean held in trust.|{n} Beans held in trust.": {
     "one": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
     "other": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
@@ -3932,6 +3918,7 @@
   "Block {name}": "{name}-നെ ബ്ലോക്ക് ചെയ്യുക",
   "Unblock {name}": "{name}-നെ അൺബ്ലോക്ക് ചെയ്യുക",
   "Approve and hold in trust": "അംഗീകരിച്ച് സുരക്ഷിതമായി സൂക്ഷിക്കുക",
+  "Approve": "അംഗീകരിക്കുക",
   "Cancel deal": "ഇടപാട് റദ്ദാക്കുക",
   "{n} week|{n} weeks": {
     "one": "{n} ആഴ്ച",
@@ -3994,6 +3981,54 @@
   "Paid {name}: {title}": "{name}-ന് നൽകി: {title}",
   "Held, then sent back: {title}": "സൂക്ഷിച്ചു, പിന്നീട് തിരികെ അയച്ചു: {title}",
   "the seller": "വിൽക്കുന്നയാൾ",
+  "🤝 Held in trust": "🤝 ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു",
+  "When Beans are held in trust, released or sent back": "പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുമ്പോൾ, വിട്ടുകൊടുക്കുമ്പോൾ അല്ലെങ്കിൽ തിരികെ അയക്കുമ്പോൾ",
+  "Beans held in trust, released or in dispute": "ട്രസ്റ്റിലുള്ളതോ വിട്ടുകൊടുത്തതോ തർക്കത്തിലുള്ളതോ ആയ പയർ",
+  "The {rate} market fee goes to the Commons.": "{rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+  "When {name} says yes, {n} Bean of yours is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|When {name} says yes, {n} Beans of yours are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} സമ്മതിക്കുമ്പോൾ, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ നിങ്ങളുടെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തുടർന്ന് {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+    "other": "{name} സമ്മതിക്കുമ്പോൾ, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ നിങ്ങളുടെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തുടർന്ന് {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."
+  },
+  "🤝 {n} Bean held in trust|🤝 {n} Beans held in trust": {
+    "one": "🤝 {n} പയർ ട്രസ്റ്റിൽ",
+    "other": "🤝 {n} പയർ ട്രസ്റ്റിൽ"
+  },
+  "{n} Bean is held in trust for {units}.|{n} Beans are held in trust for {units}.": {
+    "one": "{units} എന്നതിനുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
+    "other": "{units} എന്നതിനുള്ള വിലയായി {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
+  },
+  "{n} Bean is held in trust.|{n} Beans are held in trust.": {
+    "one": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു.",
+    "other": "{n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിച്ചിരിക്കുന്നു."
+  },
+  "You asked for {n} Bean. After the {rate} market fee you get {net}.|You asked for {n} Beans. After the {rate} market fee you get {net}.": {
+    "one": "നിങ്ങൾ {n} പയർ ആവശ്യപ്പെട്ടു. {rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {net} ലഭിക്കും.",
+    "other": "നിങ്ങൾ {n} പയർ ആവശ്യപ്പെട്ടു. {rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {net} ലഭിക്കും."
+  },
+  "Releasing {n} Bean to {name}|Releasing {n} Beans to {name}": {
+    "one": "{name} ന് {n} പയർ വിട്ടുകൊടുക്കുന്നു",
+    "other": "{name} ന് {n} പയർ വിട്ടുകൊടുക്കുന്നു"
+  },
+  "After the {rate} market fee you get {n} Bean.|After the {rate} market fee you get {n} Beans.": {
+    "one": "{rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും.",
+    "other": "{rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {n} പയർ ലഭിക്കും."
+  },
+  "After the {rate} market fee, the person who helps you gets {n} Bean.|After the {rate} market fee, the person who helps you gets {n} Beans.": {
+    "one": "{rate} വിപണി ഫീസിന് ശേഷം നിങ്ങളെ സഹായിക്കുന്നയാൾക്ക് {n} പയർ ലഭിക്കും.",
+    "other": "{rate} വിപണി ഫീസിന് ശേഷം നിങ്ങളെ സഹായിക്കുന്നയാൾക്ക് {n} പയർ ലഭിക്കും."
+  },
+  "{n} Bean is held in trust now. {name} gets {net} when you release it. The {rate} market fee goes to the Commons.|{n} Beans are held in trust now. {name} gets {net} when you release them. The {rate} market fee goes to the Commons.": {
+    "one": "ഇപ്പോൾ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+    "other": "ഇപ്പോൾ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു. നിങ്ങൾ വിട്ടുകൊടുക്കുമ്പോൾ {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."
+  },
+  "After the {rate} market fee you get {n} Bean for each one.|After the {rate} market fee you get {n} Beans for each one.": {
+    "one": "{rate} വിപണി ഫീസിന് ശേഷം ഓരോന്നിനും {n} പയർ ലഭിക്കും.",
+    "other": "{rate} വിപണി ഫീസിന് ശേഷം ഓരോന്നിനും {n} പയർ ലഭിക്കും."
+  },
+  "After the {rate} market fee you get {n} Bean for each one, or {all} Beans for all of them.|After the {rate} market fee you get {n} Beans for each one, or {all} Beans for all of them.": {
+    "one": "{rate} വിപണി ഫീസിന് ശേഷം ഓരോന്നിനും {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും {all} പയർ ലഭിക്കും.",
+    "other": "{rate} വിപണി ഫീസിന് ശേഷം ഓരോന്നിനും {n} പയർ, അല്ലെങ്കിൽ എല്ലാത്തിനും {all} പയർ ലഭിക്കും."
+  },
   "The Commons": "കോമൺസ്",
   "Another community": "മറ്റൊരു കമ്മ്യൂണിറ്റി",
   "Purchase in another community": "മറ്റൊരു കമ്മ്യൂണിറ്റിയിലെ വാങ്ങൽ",
@@ -4006,5 +4041,25 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "one": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അത് ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു.",
     "other": "നിങ്ങൾ {n} പയർ നൽകുന്നു. അവ ട്രസ്റ്റിൽ സൂക്ഷിക്കുന്നു, ജോലി തീർന്നെന്ന് നിങ്ങൾ പറയുന്നത് വരെ. പിന്നെ {name}-ന് {net} ലഭിക്കുന്നു. {rate} മാർക്കറ്റ് ഫീസ് കോമൺസിലേക്ക് പോകുന്നു."
-  }
+  },
+  "{rate}%": "{rate}%",
+  "The Beans are held in trust when you confirm.": "നിങ്ങൾ സ്ഥിരീകരിക്കുമ്പോൾ പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും.",
+  "The Beans are held in trust when {name} says yes.": "{name} സമ്മതിക്കുമ്പോൾ പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും.",
+  "Nothing is held until {name} says yes. Then the fee is held in trust until you release it, after it is back. The {rate} market fee goes to the Commons.": "{name} സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ, തിരികെ കിട്ടിയ ശേഷം നിങ്ങൾ വിട്ടുകൊടുക്കുന്നത് വരെ ഫീസ് ട്രസ്റ്റിൽ സൂക്ഷിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+  "Nothing is held until {name} says yes. Then {n} Bean is held in trust. Once it is back, you release it and {name} gets {net}. The {rate} market fee goes to the Commons.|Nothing is held until {name} says yes. Then {n} Beans are held in trust. Once it is back, you release them and {name} gets {net}. The {rate} market fee goes to the Commons.": {
+    "one": "{name} സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തിരികെ കിട്ടുമ്പോൾ നിങ്ങൾ വിട്ടുകൊടുക്കും, {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു.",
+    "other": "{name} സമ്മതിക്കുന്നത് വരെ ഒന്നും തടഞ്ഞുവെക്കില്ല. പിന്നെ {n} പയർ ട്രസ്റ്റിൽ സൂക്ഷിക്കും. തിരികെ കിട്ടുമ്പോൾ നിങ്ങൾ വിട്ടുകൊടുക്കും, {name} ന് {net} ലഭിക്കും. {rate} വിപണി ഫീസ് പൊതു ഫണ്ടിലേക്ക് പോകുന്നു."
+  },
+  "Do what you agreed, then ask {name} to release the Beans. After the {rate} market fee you get {net}.": "ധാരണയായ കാര്യം ചെയ്യുക, തുടർന്ന് പയർ വിട്ടുതരാൻ {name} നോട് ആവശ്യപ്പെടുക. {rate} വിപണി ഫീസിന് ശേഷം നിങ്ങൾക്ക് {net} ലഭിക്കും.",
+  "Do what you agreed, then ask {name} to release the Beans.": "ധാരണയായ കാര്യം ചെയ്യുക, തുടർന്ന് പയർ വിട്ടുതരാൻ {name} നോട് ആവശ്യപ്പെടുക.",
+  "{title}: {text}": "{title}: {text}",
+  "Free to borrow. Nothing is held: the lender says yes first.": "സൗജന്യമായി കടം വാങ്ങാം. ഒന്നും തടഞ്ഞുവെക്കില്ല: നൽകുന്നയാൾ ആദ്യം സമ്മതിക്കണം.",
+  "If this post still shows here, you have not had your Beans yet.": "ഈ പോസ്റ്റ് ഇപ്പോഴും ഇവിടെ കാണുന്നുണ്ടെങ്കിൽ, നിങ്ങൾക്ക് പയർ ഇതുവരെ ലഭിച്ചിട്ടില്ല.",
+  "Cancel this deal? It is free, so no Beans move.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ഇത് സൗജന്യമാണ്, അതിനാൽ പയർ കൈമാറില്ല.",
+  "Deal cancelled. It was free, so no Beans moved.": "ഇടപാട് റദ്ദാക്കി. ഇത് സൗജന്യമായിരുന്നു, അതിനാൽ പയർ കൈമാറിയില്ല.",
+  "Cancel this deal? The Beans held in trust go back to you.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ട്രസ്റ്റിലെ പയർ നിങ്ങളിലേക്ക് തിരികെ വരും.",
+  "Cancel this deal? The Beans held in trust go back to {name}.": "ഈ ഇടപാട് റദ്ദാക്കണോ? ട്രസ്റ്റിലെ പയർ {name} ലേക്ക് തിരികെ പോകും.",
+  "Deal cancelled. The Beans went back to you.": "ഇടപാട് റദ്ദാക്കി. പയർ നിങ്ങളിലേക്ക് തിരികെ വന്നു.",
+  "Deal cancelled. The Beans went back to {name}.": "ഇടപാട് റദ്ദാക്കി. പയർ {name} ലേക്ക് തിരികെ പോയി.",
+  "the buyer": "വാങ്ങുന്നയാൾ"
 }

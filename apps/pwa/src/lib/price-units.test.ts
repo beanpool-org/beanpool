@@ -6,7 +6,7 @@
  */
 import { afterEach, describe, expect, it } from 'vitest';
 import { PRICE_UNITS, dealQuantityUnit, priceUnitTakesQuantity, priceUnitsOffered, setLanguage, type PriceUnit } from '@beanpool/core';
-import { actualWorkedLabel, enterpriseReleaseCopy, estimatedLabel, estimateLength, priceUnitSuffix, requestQuantityWords } from './price-unit-words';
+import { actualWorkedLabel, enterpriseReleaseCopy, estimatedLabel, priceUnitSuffix, requestQuantityWords } from './price-unit-words';
 import { askedUnit } from './home-cards';
 import { visitorPriceText } from './visitor-lobby';
 import { listingPriceLine, shopSectionsOf, type ShopfrontListing } from './shopfront';
@@ -87,28 +87,27 @@ describe('web labels for every price unit (old and new)', () => {
         // One row per unit: what MarketplacePage and TreasuryDetailPage draw for it (lib/price-unit-words.ts). A unit that
         // takes a quantity has a label naming it; one that doesn't (Total, Each) has none in the commitment sentence.
         const expected: Record<PriceUnit, {
-            suffix: string; takeUp: string; length: string | null; request: string; release: string; prompt: string; invalid: string;
+            suffix: string; takeUp: string; request: string; release: string; prompt: string; invalid: string;
         }> = {
-            fixed: { suffix: '', takeUp: 'ESTIMATED UNITS', length: null, request: '', release: 'ACTUAL UNITS WORKED', prompt: 'Enter units worked for "Eggs":', invalid: 'Please enter a valid positive quantity.' },
-            each: { suffix: '', takeUp: 'ESTIMATED UNITS', length: null, request: '', release: 'ACTUAL UNITS WORKED', prompt: 'Enter units worked for "Eggs":', invalid: 'Please enter a valid positive quantity.' },
-            hourly: { suffix: '/Hr', takeUp: 'ESTIMATED HOURS', length: '2.5 hr', request: '2.5 hours estimated', release: 'ACTUAL HOURS WORKED', prompt: 'Enter hours worked for "Eggs":', invalid: 'Please enter a valid positive number of hours.' },
-            daily: { suffix: '/Dy', takeUp: 'ESTIMATED DAYS', length: '2.5 d', request: '2.5 days', release: 'ACTUAL DAYS WORKED', prompt: 'Enter days worked for "Eggs":', invalid: 'Please enter a valid positive number of days.' },
-            weekly: { suffix: '/Wk', takeUp: 'ESTIMATED WEEKS', length: '2.5 w', request: '2.5 weeks', release: 'ACTUAL WEEKS WORKED', prompt: 'Enter weeks worked for "Eggs":', invalid: 'Please enter a valid positive number of weeks.' },
-            monthly: { suffix: '/Mo', takeUp: 'ESTIMATED MONTHS', length: '2.5 m', request: '2.5 months', release: 'ACTUAL MONTHS WORKED', prompt: 'Enter months worked for "Eggs":', invalid: 'Please enter a valid positive number of months.' },
-            yearly: { suffix: '/Yr', takeUp: 'ESTIMATED YEARS', length: '2.5 yr', request: '2.5 years', release: 'ACTUAL YEARS WORKED', prompt: 'Enter years worked for "Eggs":', invalid: 'Please enter a valid positive number of years.' },
-            per_kg: { suffix: '/kg', takeUp: 'WEIGHT (KILOS)', length: '2.5 kg', request: '2.5 kilos', release: 'ACTUAL WEIGHT (KILOS)', prompt: 'Enter the weight in kilos for "Eggs":', invalid: 'Please enter a valid positive number of kilos.' },
+            fixed: { suffix: '', takeUp: 'ESTIMATED UNITS', request: '', release: 'ACTUAL UNITS WORKED', prompt: 'Enter units worked for "Eggs":', invalid: 'Please enter a valid positive quantity.' },
+            each: { suffix: '', takeUp: 'ESTIMATED UNITS', request: '', release: 'ACTUAL UNITS WORKED', prompt: 'Enter units worked for "Eggs":', invalid: 'Please enter a valid positive quantity.' },
+            hourly: { suffix: '/Hr', takeUp: 'ESTIMATED HOURS', request: '2.5 hours estimated', release: 'ACTUAL HOURS WORKED', prompt: 'Enter hours worked for "Eggs":', invalid: 'Please enter a valid positive number of hours.' },
+            daily: { suffix: '/Dy', takeUp: 'ESTIMATED DAYS', request: '2.5 days', release: 'ACTUAL DAYS WORKED', prompt: 'Enter days worked for "Eggs":', invalid: 'Please enter a valid positive number of days.' },
+            weekly: { suffix: '/Wk', takeUp: 'ESTIMATED WEEKS', request: '2.5 weeks', release: 'ACTUAL WEEKS WORKED', prompt: 'Enter weeks worked for "Eggs":', invalid: 'Please enter a valid positive number of weeks.' },
+            monthly: { suffix: '/Mo', takeUp: 'ESTIMATED MONTHS', request: '2.5 months', release: 'ACTUAL MONTHS WORKED', prompt: 'Enter months worked for "Eggs":', invalid: 'Please enter a valid positive number of months.' },
+            yearly: { suffix: '/Yr', takeUp: 'ESTIMATED YEARS', request: '2.5 years', release: 'ACTUAL YEARS WORKED', prompt: 'Enter years worked for "Eggs":', invalid: 'Please enter a valid positive number of years.' },
+            per_kg: { suffix: '/kg', takeUp: 'WEIGHT (KILOS)', request: '2.5 kilos', release: 'ACTUAL WEIGHT (KILOS)', prompt: 'Enter the weight in kilos for "Eggs":', invalid: 'Please enter a valid positive number of kilos.' },
         };
         expect(Object.keys(expected)).toEqual([...PRICE_UNITS]);
         for (const unit of PRICE_UNITS) {
             const row = expected[unit];
             expect(priceUnitSuffix(unit), unit).toBe(row.suffix);
             expect(estimatedLabel(unit), unit).toBe(row.takeUp);
-            expect(estimateLength(unit, 2.5), unit).toBe(row.length);
             expect(requestQuantityWords(dealQuantityUnit(unit), false, 2.5), unit).toBe(row.request);
             expect(actualWorkedLabel(unit), unit).toBe(row.release);
             expect(enterpriseReleaseCopy(unit, 'Eggs'), unit).toEqual({ question: row.prompt, invalid: row.invalid });
             // A unit priced by quantity has words naming it on every deal screen; the rest fall back to units.
-            expect(row.length !== null, `${unit} names its quantity`).toBe(priceUnitTakesQuantity(unit));
+            expect(row.request !== '', `${unit} names its quantity`).toBe(priceUnitTakesQuantity(unit));
         }
         // One kilo, singular; a loan by the week or day; an unknown unit falls back without throwing.
         expect(requestQuantityWords('kilo', false, 1)).toBe('1 kilo');

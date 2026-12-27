@@ -1293,7 +1293,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 )}
                                 <AvatarPresetPicker
                                     selected={newPhotos[0]}
-                                    headingClassName="text-text-muted"
+                                    headingClassName="text-text-muted dark:text-nature-400"
                                     onSelect={(uri) => {
                                         // A photo still being read must not land over the preset chosen after it, nor open its crop.
                                         photoPick.current++;

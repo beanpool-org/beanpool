@@ -170,7 +170,7 @@ vi.mock('../../app/IdentityContext', () => ({ useIdentity: () => ({ identity: wh
 vi.mock('../../components/AvatarPickerSheet', () => ({ AvatarPickerSheet: () => null }));
 // The panel's stand-in carries where Settings says a copy goes (its `copiesAt`); the sheet's keeps what Settings hands it.
 vi.mock('../../components/KeeperProtectionPanel', () => ({
-    KeeperProtectionPanel: ({ copiesAt, protection }: { copiesAt?: string; protection: { state: string } }) => createElement('span', { 'data-later-sweep': 'KeeperProtectionPanel', 'data-copies-at': copiesAt, 'data-protection': protection.state }),
+    KeeperProtectionPanel: ({ copiesAt, protection, rowAlone }: { copiesAt?: string; protection: { state: string }; rowAlone?: boolean }) => createElement('span', { 'data-later-sweep': 'KeeperProtectionPanel', 'data-copies-at': copiesAt, 'data-protection': protection.state, 'data-row-alone': String(!!rowAlone) }),
 }));
 vi.mock('../../components/AddWordsForm', () => ({
     AddWordsForm: ({ onAdded }: { onAdded: (to: unknown) => void }) => createElement('button', { 'data-later-sweep': 'AddWordsForm', onClick: () => { who.identity = { ...who.identity, mnemonic: WORDS }; onAdded(who.identity); } }),
@@ -198,8 +198,8 @@ vi.mock('../sso-signin', () => ({
     returnToApp: async () => {}, readNonceResponse: async () => null, signInWithProvider: async () => null,
 }));
 /** What adding a sign-in ends in, as utils/join-link.ts answers it. */
-const linking = vi.hoisted(() => ({ answer: null as unknown }));
-vi.mock('../join-link', async (importOriginal) => ({ ...(await importOriginal<object>()), linkSignIn: async () => linking.answer, doorCopiesAt: async () => 'community' }));
+const linking = vi.hoisted(() => ({ answer: null as unknown, at: [] as string[] }));
+vi.mock('../join-link', async (importOriginal) => ({ ...(await importOriginal<object>()), linkSignIn: async ({ url }: { url: string }) => { linking.at.push(url); return linking.answer; }, doorCopiesAt: async () => 'community' }));
 vi.mock('../../components/WordsOnScreen', () => ({
     NoScreenCapture: ({ children }: { children?: unknown }) => createElement(Fragment, null, children as any),
     CopyClearsNote: () => null, NoScreenLockNote: () => null,
@@ -243,8 +243,11 @@ const node = vi.hoisted(() => ({
     shareCounts: true,
 }));
 const vault = vi.hoisted(() => ({ on: false, holds: [] as any[], offer: null as any, note: null as null | string }));
-/** What is kept as a way back, as each keeper answers (utils/sign-out-facts.ts, the real one, reads them): null is no answer. */
-const kept = vi.hoisted(() => ({ words: null as null | boolean, there: null as null | string[], vault: [] as string[], vaultAsked: 0, saved: [] as unknown[], knows: 'known' as string, hold: null as null | Promise<void>,
+/**
+ * What is kept as a way back, as each keeper answers (utils/way-back-answer.ts, the real one, reads them): null is no answer.
+ * `there`: the community in use. `away`: any other. `asked`: whose copies were asked for.
+ */
+const kept = vi.hoisted(() => ({ words: null as null | boolean, there: null as null | string[], away: [] as null | string[], asked: [] as string[], vault: [] as string[], vaultAsked: 0, saved: [] as unknown[], knows: 'known' as string, hold: null as null | Promise<void>,
     /** The communities that heard `words_kept`, in order; `hears`: the one in use then says so, as a node does. */
     told: [] as string[], hears: false,
     /** `unreachable`: nothing arrives and nothing is answered. `lost`: a write arrives, and its answer doesn't. */
@@ -371,7 +374,13 @@ vi.mock('../keeper-enrolment', async () => {
 });
 vi.mock('../vault-move', () => ({
     vaultMoveOffer: async () => vault.offer, finishMove: async () => {}, moveLater: async () => {}, removeInstead: async () => true,
-    communityCopyStatus: async () => { await kept.hold; return kept.there && kept.net !== 'unreachable' ? { providers: kept.there, generation: 1 } : null; }, pendingCommunityRemovals: async () => [],
+    communityCopyStatus: async (_who: unknown, url: string) => {
+        kept.asked.push(url);
+        const says = url === store.map.get('beanpool_anchor_url') ? 'there' : 'away';
+        await kept.hold;
+        return kept[says] && kept.net !== 'unreachable' ? { providers: kept[says], generation: 1 } : null;
+    },
+    pendingCommunityRemovals: async () => [],
 }));
 vi.mock('../delete-here', async (importOriginal) => ({
     ...(await importOriginal<Record<string, unknown>>()),
@@ -471,9 +480,9 @@ beforeEach(() => {
     vault.holds = [];
     vault.offer = null;
     vault.note = null;
-    Object.assign(kept, { words: null, there: null, vault: [], vaultAsked: 0, saved: [], knows: 'known', hold: null, told: [], hears: false, net: 'online', gate: null });
+    Object.assign(kept, { words: null, there: null, away: [], asked: [], vault: [], vaultAsked: 0, saved: [], knows: 'known', hold: null, told: [], hears: false, net: 'online', gate: null });
     card.real = false;
-    linking.answer = null;
+    Object.assign(linking, { answer: null, at: [] });
     globalThis.fetch = vi.fn(async (url: RequestInfo | URL) => {
         const u = String(url);
         if (u.includes('/api/members/preferences')) return new Response(JSON.stringify({ holiday_mode: 'false', ...node.prefsServed }), { status: 200 });
@@ -1423,6 +1432,138 @@ describe('"Add a sign-in" on "Your way back in": the heading and the panel under
         await click(button('Close'), 'Close');
         expect([heading(), panel()]).toEqual(['✓ Connected', 'covered']);
         expect(host.querySelector('[data-modal]')).toBeNull();
+    });
+});
+
+/**
+ * One answer to "what gets this account back, and where" (second review of #3537): the real screen, card, sign-in sheet and
+ * sign-out sheet, with each community answering for its own copies. "Add a sign-in" on the card adds it at the community the
+ * record is about; where that was another one than the one in use, the copy was never looked for, and "Not kept safe yet" stayed.
+ *
+ * What is expected is worked out from what each keeper keeps and whether it answers, by the rules alone:
+ * a copy at the key vault or here is a plain sign-in; one at the record's other community is a way back said with its name; a
+ * community that doesn't answer is not known: no warning, and nothing said to be kept.
+ */
+describe('one answer, wherever a sign-in is kept: the row, the card, the heading and the sign-out sheet', () => {
+    const OTHER = 'https://castle.example';
+    const RECORDS = {
+        'no record': null,
+        here: { url: NODE, joinedAt: 1 },
+        elsewhere: { url: OTHER, joinedAt: 1 },
+        // Linked there before this update, or on another phone: the note alone never counts.
+        'linked elsewhere': { url: OTHER, joinedAt: 1, done: 'linked' },
+    } as const;
+    type Says = 'a copy' | 'none' | 'no answer';
+    type Act = 'nothing' | 'Add a sign-in, the card' | 'Add a sign-in, the screen' | 'my 12 words' | 'the tick, on then off';
+    interface Row { record: keyof typeof RECORDS; build: 'vault' | 'no vault'; here: Says; there: Says | 'not asked'; act: Act }
+    const SAYS: Says[] = ['a copy', 'none', 'no answer'];
+    const ACTS: Act[] = ['nothing', 'Add a sign-in, the card', 'Add a sign-in, the screen', 'my 12 words', 'the tick, on then off'];
+    const rows: Row[] = (Object.keys(RECORDS) as Row['record'][]).flatMap((record) => (['no vault', 'vault'] as const).flatMap((build) => SAYS.flatMap((here) =>
+        (RECORDS[record]?.url === OTHER ? SAYS : ['not asked' as const]).flatMap((there) => (record === 'linked elsewhere' ? ACTS.slice(0, 1) : ACTS).map((act) => ({ record, build, here, there, act }))))));
+
+    const wayBackRow = () => host.querySelector('[data-testid="settings-way-back"]') as HTMLElement;
+    const cardButton = (label: string) => Array.from(host.querySelectorAll('button')).find((b) => b.textContent === label) ?? null;
+    const cardUp = () => host.querySelector('[data-testid="one-way-back-still-have"]') !== null;
+    const theTick = () => host.querySelector('[data-testid="way-back-written-down"]');
+    const back = async () => { await act(async () => { androidBack.asks.at(-1)!(); }); await settle(3); };
+    const openScreen = async () => {
+        await click(wayBackRow(), 'Your way back in');
+        await vi.waitFor(async () => { await settle(1); expect(host.querySelector('[data-protection]')).not.toBeNull(); }, { timeout: 10_000 });
+    };
+
+    /** What a member can read: the row, the card, the heading with what is under it, and the sign-out sheet's lines. */
+    const says = async () => {
+        const list = { row: wayBackRow().textContent!.replace('🔑Your way back in', '').replace('›', ''), card: cardUp() };
+        await openScreen();
+        const block = host.querySelector('[data-testid="way-back-sign-in"]')!;
+        const heading = block.firstElementChild!.textContent!.replace('A sign-in', '');
+        const under = block.children[1]?.textContent!.startsWith('To get back into') ? block.children[1].textContent : null;
+        const panelAlone = block.querySelector('[data-row-alone]')!.getAttribute('data-row-alone') === 'true';
+        await back();
+        await click(row('Sign out of this phone', 'en'), 'Sign out of this phone');
+        await checked();
+        const text = host.textContent!;
+        const sheet = ['Keep your 12 words first', "Your 12 words are the only way back into your account, and you haven't said you've kept them.", "Your 12 words may be the only way back into your account. We can't check right now.",
+            'To come back, you will need your 12 words.', 'To come back, sign in with Google.', 'To come back, use your 12 words or sign in with Google.', 'To get back into castle.example, sign in with Google.'].filter((l) => text.includes(l));
+        await back();
+        return { ...list, heading, under, panelAlone, sheet };
+    };
+    const expected = (r: Row, s: { said: boolean | null; vault: boolean; here: boolean; there: boolean }) => {
+        const away = RECORDS[r.record]?.url === OTHER;
+        const plain = s.vault || (s.here && r.here !== 'no answer');
+        const named = !plain && away && s.there && r.there !== 'no answer';
+        const allHeard = r.here !== 'no answer' && r.there !== 'no answer';
+        const signIn = plain || named;
+        const line = [s.said ? '12 words kept safe' : '', signIn ? 'Google sign-in' : ''].filter(Boolean).join(' · ');
+        const nothing = !line && allHeard && s.said === false;
+        const NAMED = 'To get back into castle.example, sign in with Google.';
+        return {
+            row: line || (nothing ? '● Not kept safe yet' : ''),
+            card: nothing,
+            heading: signIn ? '✓ Connected' : allHeard ? 'Not connected' : '',
+            under: named ? NAMED : null,
+            panelAlone: named,
+            sheet: plain ? [s.said ? 'To come back, use your 12 words or sign in with Google.' : 'To come back, sign in with Google.']
+                : s.said || named ? [...(s.said ? ['To come back, you will need your 12 words.'] : []), ...(named ? [NAMED] : [])]
+                    : ['Keep your 12 words first', nothing ? "Your 12 words are the only way back into your account, and you haven't said you've kept them." : "Your 12 words may be the only way back into your account. We can't check right now."],
+        };
+    };
+
+    it.each(rows)('record $record, $build, here $here, there $there: $act', async (r) => {
+        card.real = true;
+        vault.on = r.build === 'vault';
+        const copies = (is: Says | 'not asked') => (is === 'a copy' ? ['google'] : is === 'none' ? [] : null);
+        Object.assign(kept, { words: r.here === 'no answer' ? null : false, there: copies(r.here), away: copies(r.there) });
+        if (RECORDS[r.record]) store.map.set(oneWayBackStoreKey(KEY), JSON.stringify(RECORDS[r.record]));
+        const state = { said: r.here === 'no answer' ? null : false as boolean | null, vault: false, here: r.here === 'a copy', there: r.there === 'a copy' };
+        const heard = async () => { await vi.waitFor(async () => { await settle(2); expect(wayBackRow().textContent).not.toContain('Checking…'); }, { timeout: 10_000 }); await settle(4); };
+        await renderIn('en');
+        await heard();
+        expect(await says(), 'before').toEqual(expected(r, state));
+
+        if (r.act.startsWith('Add a sign-in')) {
+            const onCard = r.act.endsWith('the card');
+            if (!onCard) await openScreen();
+            await settle(3);
+            const add = cardButton('Add a sign-in');
+            // Offered where there is a record to add it for, and on the card only while the card is up.
+            expect(add !== null).toBe(r.record !== 'no record' && (!onCard || expected(r, state).card));
+            if (!add) return;
+            const at = r.build === 'vault' ? 'vault' : r.record === 'here' ? 'here' : 'there';
+            linking.answer = { kind: 'linked', provider: 'google', enrolment: { keptAt: at === 'vault' ? 'vault' : 'community' } };
+            await click(add, 'Add a sign-in');
+            // Kept where it goes; a community that doesn't answer keeps it too, and still doesn't say so.
+            if (at === 'vault') kept.vault = ['google'];
+            else if (at === 'here') kept.there = kept.there && ['google'];
+            else kept.away = kept.away && ['google'];
+            await click(cardButton('Continue with Google'), 'Continue with Google');
+            expect(linking.at).toEqual([RECORDS[r.record]!.url]);
+            expect(host.textContent).toContain('✅ Sign-in added');
+            await click(cardButton('Done'), 'Done');
+            expect(host.querySelector('[data-modal]')).toBeNull();
+            state[at] = true;
+            if (!onCard) await back();
+        } else if (r.act === 'my 12 words') {
+            if (cardUp()) await click(cardButton('✓ I still have my 12 words'), 'I still have my 12 words');
+            else { await openScreen(); await click(row('Show my 12 words', 'en'), 'Show my 12 words'); await click(theTick(), 'the tick'); await back(); }
+            state.said = true;
+        } else if (r.act === 'the tick, on then off') {
+            await openScreen();
+            await click(row('Show my 12 words', 'en'), 'Show my 12 words');
+            await click(theTick(), 'the tick');
+            await click(theTick(), 'the tick, off');
+            await back();
+            state.said = false;
+        }
+        await heard();
+        expect(await says(), 'at once').toEqual(expected(r, state));
+        act(() => root.unmount());
+        root = createRoot(host);
+        await renderIn('en');
+        await heard();
+        expect(await says(), 'after a restart').toEqual(expected(r, state));
+        // Only the community in use and the record's are asked about a copy.
+        expect([...new Set(kept.asked)].sort()).toEqual(RECORDS[r.record]?.url === OTHER ? [OTHER, NODE] : [NODE]);
     });
 });
 

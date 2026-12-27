@@ -7,7 +7,7 @@
  * Every kind x every answer the row can show x every way to it: the chooser, a door for a kind, a group's own door, an
  * unfinished post continued or let go, an event's Copy; each again after sends that failed. Then a group left or closed
  * meanwhile; a member of no group; a list that hasn't answered; an event's Edit; a draft that doesn't say who it was for; and a
- * photo that is ready late.
+ * photo that is ready late. Then HOST AND AUDIENCE: who hosts x how the form was opened x what changed under it.
  */
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 vi.mock('../../components/useKeepCaretVisible', () => ({ useKeepCaretVisible: () => ({ scrollRef: { current: null }, scrollProps: {} }) }));
@@ -20,7 +20,12 @@ import { createRoot, type Root } from 'react-dom/client';
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT = true;
 
 const alerts = vi.hoisted(() => ({ said: [] as string[], buttons: [] as Array<{ text?: string; onPress?: () => unknown }> }));
-vi.mock('react-native', async () => (await import('./profile-events-words-harness')).nativeMock(alerts));
+vi.mock('react-native', async () => {
+    const native = (await import('./profile-events-words-harness')).nativeMock(alerts) as Record<string, any>;
+    // The harness doesn't draw which chip is chosen: here a chosen one is found by `on:` and its words.
+    const Pressable = (props: Record<string, any>) => createElement(native.Pressable, props.accessibilityState?.selected && !props.testID ? { ...props, testID: `on:${props.accessibilityLabel}` } : props);
+    return { ...native, Pressable };
+});
 const params = vi.hoisted(() => ({ now: {} as Record<string, string> }));
 const nav = vi.hoisted(() => ({ pushed: [] as unknown[] }));
 const SOLO_ROUTE = vi.hoisted(() => ({ key: 'solo-route', name: 'new-listing' }));
@@ -123,7 +128,7 @@ vi.mock('@react-native-community/datetimepicker', async () => {
     const { useEffect } = await import('react');
     return { default: (p: { value: Date; onChange: (e: { type: string }, d?: Date) => void }) => { useEffect(() => { p.onChange({ type: 'set' }, new Date(p.value)); }, []); return null; } };
 });
-vi.mock('../reads-own', () => ({ readsOwn: async () => node.keeps.length > 0 }));
+vi.mock('../reads-own', () => ({ readsOwn: async () => node.keeps !== null }));
 vi.mock('../../components/info-content/PricingInfoModal', () => ({ PricingInfoModal: () => null }));
 vi.mock('../../components/PricingGuideModal', () => ({ PricingGuideModal: () => null }));
 vi.mock('../node-post', () => ({
@@ -135,7 +140,8 @@ vi.mock('../event-global', async (orig) => ({ ...(await orig<Record<string, unkn
 // The node: the member's groups (or a promise that never answers), and each post answered in turn from `refuse`.
 const node = vi.hoisted(() => ({
     groups: [] as unknown[] | Error | null, sent: [] as Record<string, unknown>[], refuse: [] as Array<Error | null>, patches: [] as unknown[],
-    keeps: [] as string[], offline: false, nextPoll: null as number | null, calls: [] as string[],
+    /** The enterprises they keep; null where the community has none, so none are asked about. */
+    keeps: null as string[] | null, offline: false, nextPoll: null as number | null, calls: [] as string[], refusePatch: 0,
 }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(node.calls, (name, args) => {
     if (name === 'createPost') {
@@ -145,14 +151,14 @@ vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(node.calls
     }
     if (name === 'fetchGroups' && node.offline) (args[1] as { onStale?: () => void } | undefined)?.onStale?.(); // the copy the phone keeps
     if (name === 'fetchGroups') return node.groups === null ? undefined : node.groups instanceof Error ? Promise.reject(node.groups) : Promise.resolve(node.groups);
-    if (name === 'updateEvent') { node.patches.push(args); return Promise.resolve({ eventState: 'scheduled' }); }
+    if (name === 'updateEvent') { node.patches.push(args); return node.refusePatch-- > 0 ? Promise.reject(new Error('Not now.')) : Promise.resolve({ eventState: 'scheduled' }); }
     if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: 'https://riverside.example/a.jpg' });
     if (name === 'getReachablePeers') return Promise.resolve([{ peerId: 'peer-1', callsign: 'Hillside' }]);
     if (name === 'getPollNextStart') return Promise.resolve(node.nextPoll);
     if (name === 'isOwnerOrAdminHere') return Promise.resolve(false);
     if (name === 'fetchEventZone') return Promise.resolve(null);
-    if (name === 'getBalance') return Promise.resolve({ keeperOf: node.keeps });
-    if (name === 'getTreasuries') return Promise.resolve(node.keeps.map((publicKey) => ({ publicKey, name: 'The hall' })));
+    if (name === 'getBalance') return Promise.resolve({ keeperOf: node.keeps ?? [] });
+    if (name === 'getTreasuries') return Promise.resolve((node.keeps ?? []).map((publicKey) => ({ publicKey, name: 'The hall' })));
     return undefined;
 }));
 
@@ -180,7 +186,7 @@ beforeEach(() => {
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
-    Object.assign(node, { groups: [CREW, CHOIR], sent: [], refuse: [], patches: [], keeps: [], offline: false, nextPoll: null });
+    Object.assign(node, { groups: [CREW, CHOIR], sent: [], refuse: [], patches: [], keeps: null, offline: false, nextPoll: null, refusePatch: 0 });
     node.calls.length = 0;
     roll.wait = null;
     params.now = {};
@@ -291,6 +297,15 @@ async function openCopy(groupId: string | null) {
 async function unfinished(kind: Kind, who: Who) { await open({ newPost: kind }); await fill(kind); await choose(who); }
 
 const REFUSED = () => new Error('You must be an active member of the target group.');
+/** Who posts for each host the screen can name. Until the list of theirs answers, an enterprise is "Enterprise". */
+const AUTHOR: Record<string, string> = { Me: 'me-key', Choir: 'me-key', 'Garden Crew': 'me-key', 'The hall': 'ent-1', Enterprise: 'ent-1' };
+/** Post as, as the screen shows it: one host is marked. With nothing to pick, the member hosts. */
+const hostShown = () => {
+    const marked = Object.keys(AUTHOR).filter((h) => byId(`on:${h}`));
+    if (!byLabel('Me')) return 'Me';
+    expect(marked, 'one host is marked').toHaveLength(1);
+    return marked[0];
+};
 
 describe('Who sees it on the phone: a post goes to exactly who the row showed', () => {
     const WAYS: Array<[string, { kinds?: Kind[]; who?: Who[]; go: (kind: Kind, who: Who) => Promise<void> }]> = [
@@ -429,17 +444,16 @@ describe('Who sees it on the phone: a post goes to exactly who the row showed', 
         node.keeps = ['ent-1'];
         await open({ newPost: 'event' });
         await fill('event');
-        const hosting = (label: string) => host.querySelector(`button[aria-label="${label}"][aria-pressed="true"], button[aria-label="${label}"][aria-selected="true"]`);
         await click(byLabel('Choir'), 'Post as Choir');
-        expect(whoSees()).toBe('Choir');
+        expect([hostShown(), whoSees()]).toEqual(['Choir', 'Choir']);
         await click(byLabel('The hall'), 'Post as The hall');
-        expect(whoSees()).toBe('Everyone');
+        expect([hostShown(), whoSees()]).toEqual(['The hall', 'Everyone']);
         await click(byId('who-sees-it-row'), 'Who sees it');
         expect(byId('who-sees-it-g1'), 'an enterprise hosts for everyone').toBeNull();
         await click(byId('who-sees-it-everyone'), 'Everyone');
         await click(byLabel('Choir'), 'Post as Choir');
         await choose('Garden Crew');
-        expect(hosting('Choir'), 'Choir cannot host for Garden Crew').toBeNull();
+        expect(hostShown(), 'Choir cannot host for Garden Crew').toBe('Me');
         await post('event', 'Garden Crew');
     });
 
@@ -475,5 +489,122 @@ describe('Who sees it on the phone: a post goes to exactly who the row showed', 
         roll.wait = null;
         await addPhoto('Add a photo');
         expect(byLabel('Remove photo')).not.toBeNull();
+    });
+});
+
+/**
+ * HOST AND AUDIENCE. After any refusal, reload, lost role, closed group or lost connection, the next tap sends exactly the host and
+ * the audience the screen shows, or nothing; and an audience is never wider than the one the member chose. Who hosts x how the form
+ * was opened x what changed under it, each held to what reaches createPost (the review of #3549: a copied enterprise stood in for a
+ * group that had closed, and the event went to Everyone).
+ */
+describe('host and audience: the next tap sends exactly what the screen shows, or nothing', () => {
+    const MINE = { ...CHOIR, viewerRole: 'convenor' };
+    const CHANGES: Record<string, { why: string; asks: boolean; now: () => void }> = {
+        nothing: { why: 'nothing changed', asks: false, now: () => {} },
+        closed: { why: 'Choir closed', asks: true, now: () => { node.groups = [CREW, { ...MINE, closedAt: '2026-12-01T00:00:00Z' }]; } },
+        convenor: { why: 'they no longer convene Choir', asks: false, now: () => { node.groups = [CREW, CHOIR]; } },
+        left: { why: 'they are no longer in Choir', asks: true, now: () => { node.groups = [CREW]; } },
+        offline: { why: "no connection, and the phone's own list lacks Choir", asks: true, now: () => { Object.assign(node, { groups: [CREW], offline: true }); } },
+        keeper: { why: 'they no longer keep the hall', asks: false, now: () => { node.keeps = []; } },
+    };
+    const OF_CHOIR = ['nothing', 'closed', 'convenor', 'left', 'offline'];
+
+    /** Presses the button: what goes is what the screen shows, or nothing while it asks. */
+    async function tap(kind: Kind) {
+        const [by, who] = [kind === 'event' ? hostShown() : 'Me', whoSees()];
+        const before = node.sent.length;
+        await click(button(kind), 'the button');
+        expect(node.sent.slice(before).map((b) => [b.author_pubkey, sentTo(b)]), `the screen: ${by}, ${who}`).toEqual(who === 'ask' ? [] : [[AUTHOR[by], who === 'no row' ? 'Everyone' : who]]);
+    }
+    /** From a filled form for `who`: the change, two taps the node refuses, then the member's own answers. */
+    async function throughTheChange(kind: Kind, change: string, who: Who, reopen?: () => Promise<void>) {
+        const shows = who === 'Choir' && CHANGES[change].asks ? 'ask' : who;
+        node.refuse = Array.from({ length: 9 }, REFUSED);
+        expect(whoSees()).toBe(who);
+        CHANGES[change].now();
+        await tap(kind);
+        expect(whoSees()).toBe(shows);
+        await tap(kind);
+        if (reopen) { await reopen(); await tap(kind); }
+        expect(whoSees(), 'nobody has picked since').toBe(shows);
+        if (shows === 'ask') expect(byId('who-sees-it-asks')?.textContent).toContain(HELD_WORDS);
+        // Their own answer stands, also when the list turns round again under it: Choir is back, and theirs.
+        if (kind !== 'event' || AUTHOR[hostShown()] === 'me-key') {
+            await choose('Garden Crew');
+            Object.assign(node, { groups: [CREW, MINE], offline: false });
+            await tap(kind);
+            await tap(kind);
+            expect(whoSees()).toBe('Garden Crew');
+        }
+        await choose('Everyone');
+        await tap(kind);
+        expect(whoSees()).toBe('Everyone');
+    }
+
+    // ── an event: opened new or as a Copy, then Post as left alone or picked ──
+    const COPIES: Record<string, { of: Partial<EventCopy>; who: Who; host: string }> = {
+        'a Copy of their own for Everyone': { of: {}, who: 'Everyone', host: 'Me' },
+        "a Copy of Choir's": { of: { groupId: 'g2' }, who: 'Choir', host: 'Choir' },
+        "a Copy of one for Garden Crew": { of: { groupId: 'g1' }, who: 'Garden Crew', host: 'Me' },
+        "a Copy of the hall's": { of: { enterprisePubkey: 'ent-1' }, who: 'Everyone', host: 'The hall' },
+    };
+    const EVENTS = ['new', ...Object.keys(COPIES)].flatMap((opened) => ['left alone', 'Me', 'Choir', 'The hall'].flatMap((picked) => {
+        const copied = COPIES[opened]?.host ?? 'Me';
+        const of = [copied, picked];
+        const changes = ['nothing', ...(of.includes('Choir') ? OF_CHOIR.slice(1) : []), ...(of.includes('The hall') ? ['keeper'] : [])];
+        return changes.map((change) => ({ opened, picked, change, why: CHANGES[change].why }));
+    }));
+    it.each(EVENTS)('an event, $opened, Post as $picked: $why', async ({ opened, picked, change }) => {
+        Object.assign(node, { groups: [CREW, MINE], keeps: ['ent-1'] });
+        const copy = COPIES[opened];
+        const prefill = copy ? { ...copyOf(null), ...copy.of } : null;
+        const draw = async (visible: boolean) => { await act(async () => { root.render(createElement(NewEventModal, { visible, onClose() {}, prefill }) as any); }); await settle(); };
+        await draw(true);
+        await fill('event');
+        if (picked !== 'left alone') await click(byLabel(picked), `Post as ${picked}`);
+        const as = picked === 'left alone' ? copy?.host ?? 'Me' : picked;
+        expect(hostShown()).toBe(as);
+        const who = as === 'Choir' ? 'Choir' : as === 'The hall' ? 'Everyone' : copy?.who ?? 'Everyone';
+        // Put away and opened again with its words, as the Market keeps it. A Copy opened again is a new one.
+        await throughTheChange('event', change, who, copy ? undefined : async () => { await draw(false); await draw(true); });
+    });
+
+    it.each(['The hall', 'Choir'])("an event's Copy as %s, sent before the lists of theirs answer: the screen names the host, or asks", async (as) => {
+        Object.assign(node, { groups: null, keeps: null });
+        await act(async () => { root.render(createElement(NewEventModal, { visible: true, onClose() {}, prefill: { ...copyOf(as === 'Choir' ? 'g2' : null), ...(as === 'Choir' ? {} : { enterprisePubkey: 'ent-1' }) } }) as any); });
+        await settle();
+        await fill('event');
+        if (as === 'The hall') expect(hostShown()).toBe('Enterprise');
+        await tap('event');
+        expect(node.sent).toHaveLength(as === 'Choir' ? 0 : 1);
+    });
+
+    // ── an Offer, a Need and a poll: always the member's own ──
+    const LISTINGS = [['offer', 'new'], ['offer', 'a kept draft'], ['offer', "the List sheet's"], ['need', 'new'], ['need', 'a kept draft'], ['poll', 'new']] as Array<[Kind, string]>;
+    it.each(LISTINGS.flatMap(([kind, opened]) => OF_CHOIR.map((change) => ({ kind, opened, change, why: CHANGES[change].why }))))('$kind for Choir, $opened: $why', async ({ kind, opened, change }) => {
+        node.groups = [CREW, MINE];
+        if (opened === 'a kept draft') { await unfinished(kind, 'Choir'); await open({ newPost: kind }); await pressAlert('Continue'); }
+        else {
+            if (opened !== 'new') store.map.set(DRAFT, JSON.stringify(composerDraft('offer', { title: 'Mower', description: 'Sharp', category: 'tools' } as any, NODE, [], null, Date.now(), 'a-tool')));
+            await open({ newPost: kind });
+            await fill(kind);
+            await choose('Choir');
+        }
+        await throughTheChange(kind, change, 'Choir');
+    });
+
+    it.each(Object.keys(CHANGES))("an event's Edit, saved again after a refusal (%s): neither host nor audience is ever sent", async (change) => {
+        Object.assign(node, { groups: [CREW, MINE], keeps: ['ent-1'] });
+        const values = { title: 'Working bee', description: '', tags: [], freeTags: [], start: new Date(Date.now() + 86_400_000), end: null, placeName: 'The hall', lat: -28.6, lng: 153.6, privateNote: '', photo: null, online: false, link: '', tz: null, tzOffsetMinutes: null, hostLetsIn: false, repeat: 'never', repeatUntil: '' };
+        node.refusePatch = 1;
+        await act(async () => { root.render(createElement(NewEventModal, { visible: true, onClose() {}, editOf: { id: 'e1', values: values as any, audienceLabel: 'For Choir only.' } }) as any); });
+        await settle();
+        await type(byLabel('Event title'), 'Lemons');
+        CHANGES[change].now();
+        for (let i = 0; i < 2; i++) await click(byLabel('Save changes'), 'Save');
+        expect(whoSees()).toBe('no row');
+        expect(node.patches).toHaveLength(2);
+        expect(JSON.stringify(node.patches)).not.toMatch(/audience|targetGroup|author|ent-1|g2/i);
     });
 });

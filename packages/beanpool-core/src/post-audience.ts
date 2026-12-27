@@ -42,6 +42,14 @@ export function mustAskAudience(audience: PostAudience, groups: ReadonlyArray<{ 
     return audience.scope === 'group' && !groups.some((g) => g.id === audience.groupId);
 }
 
+/**
+ * Whether an event's host (Post as) can host for this audience: an enterprise (`ent:<its key>`) for Everyone, a group
+ * (`group:<its id>`) for itself, the member (`me`) for any. A host that can't is Me: the host says who posts the event, and
+ * never who sees it, which is the row's alone.
+ */
+export const hostFits = (host: string, audience: PostAudience): boolean =>
+    host.startsWith('ent:') ? audience.scope === 'public' : !host.startsWith('group:') || sameAudience(audience, audienceOfGroup(host.slice('group:'.length)));
+
 /** The audience as the node is sent it. The one place a form turns what its row shows into the request. */
 export function audienceSent(audience: PostAudience): { audienceScope: 'public' | 'group'; targetGroupId?: string } {
     return audience.scope === 'public' ? { audienceScope: 'public' } : { audienceScope: 'group', targetGroupId: audience.groupId };
@@ -55,4 +63,6 @@ export const AUDIENCE_WORDS = {
     ask: word('Pick one'),
     /** Under it, why nothing is. */
     held: word('This may have been written for a group only. Pick who can see it before you post.'),
+    /** An Offer ticked for the member's shop that is for a group: on the web in the form, on the phone once it is up. */
+    notInShop: word("An Offer for a group doesn't go in your shop: a shop shows only what everyone can see."),
 } as const;

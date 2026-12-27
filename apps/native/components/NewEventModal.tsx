@@ -60,13 +60,12 @@ import {
     hostLetsInLabel, hostLetsInHint, hostLetsInOffWarning, hostLetsInDefault, privateNoteHelper,
     type EventCopy, type EventEditValues, type EventZone, type EventZoneSource,
 } from '../utils/events';
-import { effectiveEventAudience } from '../utils/event-extras';
 import { EVENT_ACCENT } from './EventCard';
 import { TagPicker } from './TagPicker';
 import { AddressSearch } from './AddressSearch';
 import { placeNameAfterPick } from '../utils/address-search';
 import { useWhoSeesIt, WhoSeesItRow, type GroupDoor } from './WhoSeesIt';
-import { AUDIENCE_WORDS, audienceOfGroup, deviceLocalClock, EVERYONE, formatDate, looksLikeStreetAddress, sameAudience, PLACE_WORDS, t, tn, zoneLabelFor, type AddressResult, repeatRefusalText, type RepeatChoiceKey } from '@beanpool/core';
+import { AUDIENCE_WORDS, audienceOfGroup, deviceLocalClock, EVERYONE, formatDate, hostFits, looksLikeStreetAddress, PLACE_WORDS, t, tn, zoneLabelFor, type AddressResult, repeatRefusalText, type RepeatChoiceKey } from '@beanpool/core';
 import { EventRepeatFields } from './EventRepeatFields';
 import { onlineEventsOn } from '../utils/node-profile';
 import { readsOwn } from '../utils/reads-own';
@@ -162,10 +161,8 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     // The event goes to exactly who the row shows (components/WhoSeesIt.tsx); an edit sends no audience and shows no row.
     const who = useWhoSeesIt(visible && !editOf, identity?.publicKey, group);
     const audienceGroupId = who.audience.scope === 'group' ? who.audience.groupId : null;
+    // Post as: 'me', `ent:<enterprise pubkey>` for a keeper, or `group:<id>` for a convenor (core hostFits, the web's too).
     const [hostKey, setHostKey] = useState('me');
-    // The host a copy names, held separately so the copy is posted by the same enterprise or group even if the
-    // member submits before the groups and getTreasuries have answered and filled the real "Post as" list.
-    const [copiedHost, setCopiedHost] = useState<HostOption | null>(null);
     const [isCopy, setIsCopy] = useState(false);
     // "Also show this on the global community": off, every time (DESIGN-list-on-global-fable.md §2).
     const [alsoOnGlobal, setAlsoOnGlobal] = useState(false);
@@ -254,24 +251,27 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
     const hostOptions: HostOption[] = [
         { key: 'me', label: t('Me', undefined, 'post as'), authorPubkey: identity?.publicKey || '', groupId: null },
         ...enterprises.map(e => ({ key: `ent:${e.publicKey}`, label: e.name, authorPubkey: e.publicKey, groupId: null })),
-        ...who.groups.filter(g => g.convenor).map(g => ({ key: `grp:${g.id}`, label: g.name, authorPubkey: identity?.publicKey || '', groupId: g.id })),
+        // The enterprise picked, or named by a copy, when the list of theirs doesn't have it (not answered, or no longer theirs):
+        // still named, for the event goes out from it. The node refuses one they don't keep.
+        ...(hostKey.startsWith('ent:') && !enterprises.some(e => hostKey === `ent:${e.publicKey}`)
+            ? [{ key: hostKey, label: t('Enterprise'), authorPubkey: hostKey.slice('ent:'.length), groupId: null }] : []),
+        ...who.groups.filter(g => g.convenor).map(g => ({ key: `group:${g.id}`, label: g.name, authorPubkey: identity?.publicKey || '', groupId: g.id })),
     ];
-    const host = hostOptions.find(h => h.key === hostKey) || copiedHost || hostOptions[0];
+    // The host the form stands by: the one picked, while it can host for the audience the row shows; else Me, never another host.
+    // It says who posts the event. Who sees it is the row's alone (`audienceGroupId`), whatever became of the host.
+    const host = hostOptions.find(h => h.key === hostKey && hostFits(h.key, who.audience)) ?? hostOptions[0];
     // An enterprise hosts for the whole community: the node refuses an enterprise event aimed at a group,
-    // and it used to do so with a message about signatures (#1054). So the pair cannot be chosen here, and
-    // cannot be sent either — the audience is cleared when the host is picked, and again on the way out.
+    // and it used to do so with a message about signatures (#1054). So the pair cannot be chosen here.
     const enterpriseHosts = host.key.startsWith('ent:');
-    const effectiveAudience = effectiveEventAudience(host, audienceGroupId);
     // The member's own new event for the whole community, on a local community: what "Also show this on the global community" is for.
-    const ownForEveryone = !editOf && !effectiveAudience && host.key === 'me' && nodeProfile?.profile === 'local';
+    const ownForEveryone = !editOf && who.audience.scope === 'public' && host.key === 'me' && nodeProfile?.profile === 'local';
 
     const reset = () => {
         setTitle(''); setStart(null); setEnd(null); setPlaceName(''); setPin(null); setApproximate(false); exactPin.current = null;
         setDescription(''); setTags([]); setFreeTags([]); setPhoto(null); photoTurn.current += 1; setNote(''); who.fresh(); setHostKey('me'); setPicker(null);
-        setCopiedHost(null); setIsCopy(false);
         setOnline(false); setLink(''); setZone(NO_ZONE); setZonePicker({ open: false, query: '', error: null });
         zoneTicket.current++;
-        setCopiedHost(null); setIsCopy(false); setHostLetsIn(null);
+        setIsCopy(false); setHostLetsIn(null);
         setRepeat('never'); setRepeatUntil('');
         setAlsoOnGlobal(false);
     };
@@ -296,13 +296,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
         setRepeat('never'); setRepeatUntil('');
         setApproximate(false); exactPin.current = null;
         who.put(prefill.groupId ? audienceOfGroup(prefill.groupId) : EVERYONE);
-        const copied: HostOption | null = prefill.enterprisePubkey
-            ? { key: `ent:${prefill.enterprisePubkey}`, label: t('Enterprise'), authorPubkey: prefill.enterprisePubkey, groupId: null }
-            : prefill.groupId
-                ? { key: `grp:${prefill.groupId}`, label: t('Group'), authorPubkey: identity?.publicKey || '', groupId: prefill.groupId }
-                : null;
-        setCopiedHost(copied);
-        setHostKey(copied?.key ?? 'me');
+        setHostKey(prefill.enterprisePubkey ? `ent:${prefill.enterprisePubkey}` : prefill.groupId ? `group:${prefill.groupId}` : 'me');
         setOnline(prefill.online);
         setLink(prefill.link);
         setZone(prefill.online ? deviceZone() : NO_ZONE);
@@ -568,7 +562,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
         const built = buildEventDraft({
             title, description, start, end, placeName,
             lat: pin?.lat ?? null, lng: pin?.lng ?? null,
-            privateNote: note, audienceGroupId: effectiveAudience, authorPubkey: host.authorPubkey || identity.publicKey,
+            privateNote: note, audienceGroupId, authorPubkey: host.authorPubkey || identity.publicKey,
             online, link, tz, tzOffsetMinutes,
             hostLetsIn, repeat, repeatUntil,
         });
@@ -580,7 +574,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
             Alert.alert(t('Almost there'), t('Add a photo first'));
             return;
         }
-        if (who.held && !enterpriseHosts) {
+        if (who.held) {
             Alert.alert(t('Who can see this?'), t(AUDIENCE_WORDS.held));
             return;
         }
@@ -603,7 +597,7 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
             onClose();
         } catch (err: any) {
             // Refused for a group they are no longer in, or one that closed: the list says so, and the row asks.
-            if (effectiveAudience) who.reload();
+            if (who.audience.scope === 'group') who.reload();
             // The node's repeat refusals and the phone's own (utils/db.ts createPost), as on Save above.
             Alert.alert(t('Event not created'), eventLineWords(repeatRefusalText(err?.message)) || t('The node did not accept the event.'));
         } finally {
@@ -1015,8 +1009,8 @@ export function NewEventModal({ visible, onClose, onSuccess, prefill, initialPin
                         )}
 
                         <WhoSeesItRow
-                            // A group picked here that isn't the one hosting: the member hosts it themselves.
-                            who={{ ...who, choose: (next) => { who.choose(next); if (host.groupId && !sameAudience(next, audienceOfGroup(host.groupId))) setHostKey('me'); } }}
+                            // A host who can't host for the new audience is let go, so it never comes back with a later one.
+                            who={{ ...who, choose: (next) => { who.choose(next); setHostKey(h => (hostFits(h, next) ? h : 'me')); } }}
                             everyoneOnly={enterpriseHosts ? t('{name} hosts for the whole community, so this event is not group-only.', { name: host.label }) : undefined}
                         />
                         </>)}

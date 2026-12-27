@@ -263,27 +263,6 @@ export function googleCalendarUrl(event: ShareableEvent, link: string): string {
     return `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
-// ===================== WHO CAN SEE AN EVENT (#1054's leftover) =====================
-
-/**
- * Who an event is for, given who is hosting it and what the member picked.
- *
- * Three rules, in order: a GROUP host posts to its own group and nothing else; an ENTERPRISE host posts to
- * the whole community, because the node refuses an enterprise event aimed at a group — and it used to do so
- * with a message about signatures (#1054); anyone else gets what they picked.
- *
- * Out here rather than in the form so the last rule cannot be lost to a stale piece of screen state: the
- * form hides the group chips while an enterprise hosts, and this is what it actually sends.
- */
-export function effectiveEventAudience(
-    host: { key: string; groupId: string | null },
-    chosenGroupId: string | null,
-): string | null {
-    if (host.groupId) return host.groupId;
-    if (host.key.startsWith('ent:')) return null;
-    return chosenGroupId;
-}
-
 // ===================== "YOUR EVENTS" =====================
 
 /** One row of `GET /api/events/mine` (the shared contract). */

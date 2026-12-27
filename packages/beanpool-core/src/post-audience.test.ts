@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { audienceOfGroup, audienceSent, EVERYONE, groupsToPostTo, keptAudience, mustAskAudience, sameAudience } from './post-audience.js';
+import { audienceOfGroup, audienceSent, EVERYONE, groupsToPostTo, hostFits, keptAudience, mustAskAudience, sameAudience } from './post-audience.js';
 import { postButton } from './post-button.js';
 
 const CREW = { id: 'g1', name: 'Garden Crew', viewerRole: 'member', viewerStatus: 'active' } as const;
@@ -40,6 +40,13 @@ describe('who a post is for', () => {
         expect(sameAudience(audienceOfGroup('g1'), audienceOfGroup('g1'))).toBe(true);
         expect(sameAudience(audienceOfGroup('g1'), audienceOfGroup('g2'))).toBe(false);
         expect(sameAudience(EVERYONE, audienceOfGroup(''))).toBe(false);
+    });
+
+    // The rule an event's host follows on both apps: a host that can't host for the audience is let go, and never moves the audience.
+    it.each([
+        ['me', [true, true, true]], ['ent:e1', [true, false, false]], ['group:g1', [false, true, false]], ['group:', [false, false, false]],
+    ] as const)('%s can host for Everyone, g1 and g2: %j', (host, can) => {
+        expect([EVERYONE, audienceOfGroup('g1'), audienceOfGroup('g2')].map((who) => hostFits(host, who))).toEqual(can);
     });
 
     it('is named on the button once nothing is missing', () => {

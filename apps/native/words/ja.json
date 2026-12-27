@@ -6862,5 +6862,6 @@
   "More · {n} ▾": "もっと見る · {n} ▾",
   "More ▾": "もっと見る ▾",
   "Your report has not gone yet. This phone keeps trying until it does.": "通報はまだ送信されていません。送信できるまで、この端末が再試行し続けます。",
-  "Your report has not gone yet. This phone keeps trying for 7 days.": "通報はまだ送信されていません。この端末は7日間再試行し続けます。"
+  "Your report has not gone yet. This phone keeps trying for 7 days.": "通報はまだ送信されていません。この端末は7日間再試行し続けます。",
+  "the group": "このグループ"
 }

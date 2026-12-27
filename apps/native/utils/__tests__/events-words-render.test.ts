@@ -431,6 +431,16 @@ describe('an event\'s page in the pseudo-locale: every word came through t() (wo
         expect(bypassing(host, MEMBERS, said())).toEqual([]);
     });
 
+    it.each([['its name known', { targetGroupName: 'Seed Savers' }, () => xx('🔒 Only {group} can see this.').replace('{group}', 'Seed Savers')], ['no name yet', {}, () => xx('🔒 Only {group} can see this.').replace('{group}', xx('the group'))]] as const)("the host's Edit of a group's event, %s: the audience line never says This community", async (_which, named, line) => {
+        const group = { audienceScope: 'group', targetGroupId: 'g1', ...named };
+        node.view = { ...base, author_pubkey: ME, authorPublicKey: ME, eventRsvps: [], ...group };
+        await renderIn('xx', createElement(EventDetail, { post: { ...base, author_pubkey: ME, authorPublicKey: ME, ...group } }));
+        await click(byLabel(xx('Edit event')), 'Edit event');
+        const modal = host.querySelector('[data-modal]')!;
+        expect(modal.textContent).toContain(xx('{audience} Who can see it and who hosts it stay as they are.').replace('{audience}', line()));
+        expect(modal.textContent).not.toContain(xx('This community.'));
+    });
+
     it('the host\'s Copy opens the form as a copy: its header and note', async () => {
         node.view = { ...base, author_pubkey: ME, authorPublicKey: ME, eventRsvps: [] };
         await renderIn('xx', createElement(EventDetail, { post: { ...base, author_pubkey: ME, authorPublicKey: ME } }));

@@ -4172,5 +4172,6 @@
   "Pick one": "请选择",
   "Post Offer to {group}": "发布提供到 {group}",
   "Post Need to {group}": "发布需求到 {group}",
-  "This may have been written for a group only. Pick who can see it before you post.": "这可能是只为某个群组写的。发布前，请选择谁可以看到。"
+  "This may have been written for a group only. Pick who can see it before you post.": "这可能是只为某个群组写的。发布前，请选择谁可以看到。",
+  "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.": "面向群组的提供不会放进你的店铺：店铺只展示所有人都能看到的内容。"
 }

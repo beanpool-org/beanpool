@@ -5277,5 +5277,6 @@
   "Pick one": "اختر واحدًا",
   "Post Offer to {group}": "نشر عرض في {group}",
   "Post Need to {group}": "نشر طلب في {group}",
-  "This may have been written for a group only. Pick who can see it before you post.": "ربما كُتب هذا لمجموعة فقط. اختر من يمكنه رؤيته قبل النشر."
+  "This may have been written for a group only. Pick who can see it before you post.": "ربما كُتب هذا لمجموعة فقط. اختر من يمكنه رؤيته قبل النشر.",
+  "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.": "العرض المخصص لمجموعة لا يوضع في متجرك: المتجر يعرض فقط ما يمكن للجميع رؤيته."
 }

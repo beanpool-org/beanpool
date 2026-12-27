@@ -4172,5 +4172,6 @@
   "Pick one": "選んでください",
   "Post Offer to {group}": "{group}に提供を投稿",
   "Post Need to {group}": "{group}に求めを投稿",
-  "This may have been written for a group only. Pick who can see it before you post.": "これはグループ限定で書かれたものかもしれません。投稿する前に、誰に公開するかを選んでください。"
+  "This may have been written for a group only. Pick who can see it before you post.": "これはグループ限定で書かれたものかもしれません。投稿する前に、誰に公開するかを選んでください。",
+  "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.": "グループ向けの提供はあなたのお店に入りません。お店に並ぶのは、全員が見られるものだけです。"
 }

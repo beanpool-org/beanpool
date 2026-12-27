@@ -4393,5 +4393,6 @@
   "Pick one": "Επιλέξτε",
   "Post Offer to {group}": "Ανάρτηση προσφοράς στην ομάδα {group}",
   "Post Need to {group}": "Ανάρτηση ανάγκης στην ομάδα {group}",
-  "This may have been written for a group only. Pick who can see it before you post.": "Αυτό ίσως γράφτηκε μόνο για μια ομάδα. Διάλεξε ποιος μπορεί να το δει πριν το δημοσιεύσεις."
+  "This may have been written for a group only. Pick who can see it before you post.": "Αυτό ίσως γράφτηκε μόνο για μια ομάδα. Διάλεξε ποιος μπορεί να το δει πριν το δημοσιεύσεις.",
+  "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.": "Μια Προσφορά για μια ομάδα δεν μπαίνει στο κατάστημά σας: ένα κατάστημα δείχνει μόνο ό,τι μπορούν να δουν όλοι."
 }

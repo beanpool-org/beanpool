@@ -4172,5 +4172,6 @@
   "Pick one": "하나를 고르세요",
   "Post Offer to {group}": "{group}에 제공 등록",
   "Post Need to {group}": "{group}에 요청 등록",
-  "This may have been written for a group only. Pick who can see it before you post.": "그룹에만 보이도록 쓴 글일 수 있어요. 올리기 전에 누가 볼 수 있는지 골라 주세요."
+  "This may have been written for a group only. Pick who can see it before you post.": "그룹에만 보이도록 쓴 글일 수 있어요. 올리기 전에 누가 볼 수 있는지 골라 주세요.",
+  "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.": "그룹에 올린 제공은 내 가게에 들어가지 않아요. 가게에는 모든 사람이 볼 수 있는 것만 보여요."
 }

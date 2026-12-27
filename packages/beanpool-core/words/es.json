@@ -4393,5 +4393,6 @@
   "Pick one": "Elige una opción",
   "Post Offer to {group}": "Publicar Oferta en {group}",
   "Post Need to {group}": "Publicar Necesidad en {group}",
-  "This may have been written for a group only. Pick who can see it before you post.": "Puede que esto se haya escrito solo para un grupo. Elige quién puede verlo antes de publicarlo."
+  "This may have been written for a group only. Pick who can see it before you post.": "Puede que esto se haya escrito solo para un grupo. Elige quién puede verlo antes de publicarlo.",
+  "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.": "Una Oferta para un grupo no entra en tu tienda: una tienda solo muestra lo que todos pueden ver."
 }

@@ -4393,5 +4393,6 @@
   "Pick one": "Birini seç",
   "Post Offer to {group}": "{group} grubunda Teklif Paylaş",
   "Post Need to {group}": "{group} grubunda İhtiyaç Paylaş",
-  "This may have been written for a group only. Pick who can see it before you post.": "Bu yalnızca bir grup için yazılmış olabilir. Paylaşmadan önce bunu kimlerin görebileceğini seç."
+  "This may have been written for a group only. Pick who can see it before you post.": "Bu yalnızca bir grup için yazılmış olabilir. Paylaşmadan önce bunu kimlerin görebileceğini seç.",
+  "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.": "Bir gruba yönelik Teklif dükkânına girmez: dükkân yalnızca herkesin görebildiklerini gösterir."
 }

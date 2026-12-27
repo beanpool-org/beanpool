@@ -4835,5 +4835,6 @@
   "Pick one": "Виберіть",
   "Post Offer to {group}": "Опублікувати пропозицію в {group}",
   "Post Need to {group}": "Опублікувати потребу в {group}",
-  "This may have been written for a group only. Pick who can see it before you post.": "Можливо, це було написано лише для групи. Виберіть, хто зможе це бачити, перш ніж публікувати."
+  "This may have been written for a group only. Pick who can see it before you post.": "Можливо, це було написано лише для групи. Виберіть, хто зможе це бачити, перш ніж публікувати.",
+  "An Offer for a group doesn't go in your shop: a shop shows only what everyone can see.": "Пропозиція для групи не потрапляє до вашої крамниці: у крамниці видно лише те, що можуть бачити всі."
 }

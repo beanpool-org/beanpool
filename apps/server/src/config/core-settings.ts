@@ -96,14 +96,23 @@ export function isCoreChange(setting: string, to: string, doorBefore: CommunityD
 /** Whether this kind of server needs its place before its core settings are confirmed (Marty, 31 Oct). */
 export const placeNeededFor = (kind: NodeProfile): boolean => kind !== 'global';
 
-const isPlace = (p: unknown): boolean => {
+const isPlace = (p: unknown): p is { lat: number; lng: number } => {
     if (!p || typeof p !== 'object') return false;
     const { lat, lng } = p as { lat?: unknown; lng?: unknown };
     return typeof lat === 'number' && typeof lng === 'number' && Number.isFinite(lat) && Number.isFinite(lng)
         && Math.abs(lat) <= 90 && Math.abs(lng) <= 180;
 };
 
-/** Whether this server has the community's place: the service area's centre, or the node's own place (community-place.ts). */
+/**
+ * The community's one pin, unrounded: the node's own place, else the service area's centre (community-place.ts: the settings
+ * keep it twice, and a screen that saves only the area leaves the first empty). Null for none. Who may see it, and how
+ * closely, is the caller's to say.
+ */
+export function communityPin(): { lat: number; lng: number } | null {
+    return [getLocalConfig().location, getNodeConfig().serviceRadius].find(isPlace) ?? null;
+}
+
+/** Whether this server has the community's place. */
 export function placeIsSet(): boolean {
-    return isPlace(getNodeConfig().serviceRadius) || isPlace(getLocalConfig().location);
+    return communityPin() !== null;
 }

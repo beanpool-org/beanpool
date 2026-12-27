@@ -59,6 +59,10 @@ export function SampleHeader() {
 export interface LedgerRowView {
     id: string;
     sent: boolean;
+    /** Core's name for the row (ledgerRowName); without one the Ledger says Sent or Received. */
+    title?: string;
+    /** A cancelled deal's pair, drawn in the quiet text colour. */
+    quiet?: boolean;
     note: string;
     when: string;
     /** What moved on the member's own account, in whole hundredths: received, less its fee (core walletRowAmount). */

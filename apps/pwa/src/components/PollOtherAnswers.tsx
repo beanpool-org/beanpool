@@ -41,12 +41,12 @@ export function PollOtherAnswers({ postId }: { postId: string }) {
                 type="button"
                 onClick={toggle}
                 aria-expanded={open}
-                className="text-xs font-bold text-purple-600 dark:text-purple-400 hover:underline cursor-pointer py-2 px-2.5 rounded-lg hover:bg-purple-50 dark:hover:bg-purple-950/40 min-h-[44px] flex items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500"
+                className="text-xs font-bold text-bp-ink-poll hover:underline cursor-pointer py-2 px-2.5 rounded-lg hover:bg-bp-chip-poll-tint min-h-[44px] flex items-center text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll"
             >
                 {pollOtherLines.readWords()}
             </button>
             {open && (
-                <div className="mt-1 pt-2 border-t border-purple-100 dark:border-purple-900/40 space-y-1.5 text-xs">
+                <div className="mt-1 pt-2 border-t border-bp-chip-poll-tint space-y-1.5 text-xs">
                     <p className="text-[11px] text-nature-500 dark:text-nature-400 break-words">{pollOtherLines.wordsWho()}</p>
                     {error && <p className="text-red-600 dark:text-red-400 break-words" role="alert">{error}</p>}
                     {read?.state === 'held' && <p className="font-semibold text-nature-600 dark:text-nature-300 break-words" data-testid="poll-other-held">{pollOtherLines.wordsHeld()}</p>}
@@ -67,7 +67,7 @@ export function PollOtherAnswers({ postId }: { postId: string }) {
                                 <button
                                     type="button"
                                     onClick={() => void act(() => reportPollOtherAnswer(postId, answer.id))}
-                                    className="text-[11px] font-bold text-nature-600 dark:text-nature-300 min-h-[44px] px-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-purple-500 rounded"
+                                    className="text-[11px] font-bold text-nature-600 dark:text-nature-300 min-h-[44px] px-2 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-bp-ink-poll rounded"
                                 >
                                     {pollOtherLines.report()}
                                 </button>

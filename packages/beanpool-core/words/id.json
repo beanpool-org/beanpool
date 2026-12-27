@@ -2496,8 +2496,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Biaya pasar, {rate}: pada setiap pembayaran pasar yang selesai. Diambil dari yang diterima penjual dan masuk ke Sarana Bersama. Pembeli membayar harga dan tidak lebih. Hadiah tidak dikenai biaya.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Biaya bulanan: hanya untuk kacang yang Anda pegang di atas {free}, tiap bagian dengan tarifnya sendiri: {r1} sampai {e1}, {r2} sampai {e2}, {r3} sampai {e3}, {r4} di atasnya. Masuk ke Sarana Bersama. Berutang tidak dipungut biaya: tidak ada bunga.",
   "balanced": "seimbang",
-  "monthly fee starts": "biaya bulanan dimulai",
-  "no credit line yet": "belum ada batas kredit",
   "Opens how this works.": "Membuka cara kerjanya.",
   "The lowest your balance can go.": "Titik terendah yang bisa dicapai saldo Anda.",
   "You have given as much as you have received.": "Anda sudah memberi sebanyak yang Anda terima.",

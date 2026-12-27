@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "சந்தைக் கட்டணம், {rate}: முடிந்த ஒவ்வொரு சந்தைப் பணம் செலுத்தலிலும். இது விற்பவர் பெறுவதிலிருந்து எடுக்கப்பட்டு பொதுவுக்குச் செல்கிறது. வாங்குபவர் விலையை மட்டும் செலுத்துகிறார், அதற்கு மேல் எதுவுமில்லை. பரிசுகளுக்குக் கட்டணம் இல்லை.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "மாதாந்திரக் கட்டணம்: {free}-க்கு மேல் நீங்கள் வைத்திருக்கும் பயறுகளுக்கு மட்டும், ஒவ்வொரு பகுதிக்கும் அதன் சொந்த விகிதம்: {e1} வரை {r1}, {e2} வரை {r2}, {e3} வரை {r3}, அதற்கு மேல் {r4}. இது பொதுவுக்குச் செல்கிறது. கடன்பட்டிருப்பது எதுவும் செலவாகாது: வட்டி இல்லை.",
   "balanced": "சமநிலை",
-  "monthly fee starts": "மாதக் கட்டணம் தொடக்கம்",
-  "no credit line yet": "இன்னும் கடன் வரம்பு இல்லை",
   "Opens how this works.": "இது எப்படிச் செயல்படுகிறது என்பதைத் திறக்கும்.",
   "The lowest your balance can go.": "உங்கள் இருப்பு செல்லக்கூடிய மிகக் குறைந்த அளவு.",
   "You have given as much as you have received.": "நீங்கள் பெற்றதற்குச் சமமாக வழங்கியுள்ளீர்கள்.",

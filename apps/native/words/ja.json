@@ -303,7 +303,6 @@
   "ADD POST": "投稿を作成",
   "The amount is a number of Beans above 0, to the cent.": "金額は0より大きい豆の数（セント単位まで）です。",
   "Send Beans": "豆を送る",
-  "Nothing goes to the Commons while you hold {free} Beans or less.": "保有する豆が{free}個以下の間は、コモンズへの配分はありません。",
   "✨ Generate Ticket": "✨ チケットを作成",
   "✨ Generate Offline Ticket": "✨ オフラインチケットを作成",
   "📤 Share Invite": "📤 招待を共有",
@@ -2860,14 +2859,7 @@
   "The person who uploaded this video does not allow it to play outside YouTube.": "この動画のアップロード者がYouTube以外での再生を許可していません。",
   "YouTube would not start the player here.": "YouTubeがここでプレーヤーを開始できませんでした。",
   "This video could not play here.": "この動画はここでは再生できませんでした。",
-  "Invite others to join": "他の人を招待する",
   "Project Wallet": "プロジェクトウォレット",
-  "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.": "ようこそ。初日からマーケットの閲覧、取引、クレジットの受け取り、他の人の招待ができます。最初の取引を完了する（またはコミュニティの推薦を受ける）と信用枠が開きます。",
-  "Browse & trade the marketplace": "マーケットの閲覧と取引",
-  "Receive credits": "クレジットを受け取る",
-  "Send credits after first trade (needs positive balance)": "初回取引完了後にクレジットを送る（プラスの残高が必要）",
-  "Trusted-trader recognition": "信頼された取引相手としての認知",
-  "Recognised as a community Elder": "コミュニティの長老として認知",
   "Export failed": "エクスポートに失敗しました",
   "Export my transactions": "取引履歴をエクスポート",
   "Export Failed": "エクスポート失敗",
@@ -2875,64 +2867,16 @@
   "Enter a valid amount": "有効な金額を入力してください",
   "You can only send Beans you hold — your balance is {balance}.": "保有している豆のみ送ることができます（現在の残高: {balance}）。",
   "Transfer failed": "送金に失敗しました",
-  "First trade required": "最初の取引が必要です",
-  "Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.": "直接送金はマーケットで最初の取引を完了した後に利用可能になり、プラスの残高が必要です。",
-  "Positive balance required": "プラスの残高が必要です",
-  "You can only send beans you currently hold — direct sends require a positive balance.": "現在保有している豆のみ送ることができます。直接送金にはプラスの残高が必要です。",
   "How trust works": "信用の仕組み",
-  "YOUR TRUST LEVEL": "あなたの信用レベル",
-  "**{n}** more trust to {emoji} {tier}|**{n}** more trust to {emoji} {tier}": {
-    "other": "{emoji} {tier}まであと信用**{n}**"
-  },
-  "✨ Highest level reached": "✨ 最高レベルに到達",
-  "Send (needs 1st trade)": "送る（要初回取引）",
-  "Send (needs +ve balance)": "送る（要プラス残高）",
-  "Invite Members": "メンバーを招待",
-  "ALL LEVELS": "すべてのレベル",
-  "You're here": "現在地",
-  "Reached": "到達済み",
-  "{n} trust|{n} trust": {
-    "other": "信用 {n}"
-  },
-  "Level {level} of {levels}": "レベル {level} / {levels}",
-  "Reached ✓": "到達済み ✓",
-  "Next level": "次のレベル",
-  "Up ahead": "この先のレベル",
-  "Reach {min} trust ({left} to go) from the real value you trade.": "取引した実際の価値から信用{min}を目指しましょう（あと{left}）。",
-  "🚀 Reach {emoji} {tier}": "🚀 {emoji} {tier}へ到達",
-  "Trust Manual": "信用マニュアル",
-  "{n} trust to go|{n} trust to go": {
-    "other": "あと信用 {n}"
-  },
-  "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "信用は取引した実際の価値とともに育ちます。新しい相手との取引が最も早く加算されます。1人の相手との取引価値には上限があるため、同じ相手との繰り返しよりも幅広い輪が効果的です。",
-  "beans of value to trade": "取引する価値の豆",
-  "THE LEVER": "仕組み",
-  "new partners (roughly)": "新しい取引相手（目安）",
-  "WHAT BUILDS YOUR TRUST": "信用を築く要素",
-  "VALUE TRADED": "取引実績額",
-  "+{n} trust|+{n} trust": {
-    "other": "+信用 {n}"
-  },
-  "PARTNERS": "取引相手",
-  "diverse = faster": "多様 = より早い",
-  "RATING": "評価",
   "{n} review|{n} reviews": {
     "other": "レビュー {n}件"
   },
-  "no reviews yet": "レビューはまだありません",
-  "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 信用は取引した実際の価値に対して緩やかに頭打ちとなる曲線です。多様な取引が最も早く上昇し、独走を防ぐため上限近くで平坦になります。贈り物では信用は築かれません。",
   "About your balance": "残高について",
   "YOUR BALANCE": "現在の残高",
-  "COMMONS ⓘ": "コモンズ ⓘ",
-  "Community Circulation ⓘ": "コミュニティ循環 ⓘ",
-  "per month → commons pool": "/月 → コモンズプール",
   "{date} · {n}d|{date} · {n}d": {
     "other": "{date} · {n}日"
   },
-  "⚠️ Balance above 1000 — consider spending!": "⚠️ 残高が1000を超えています — 利用をご検討ください！",
   "PROJECT PLEDGES": "プロジェクトへのプレッジ",
-  "Send Beans (needs 1 completed trade)": "豆を送る（完了した取引が1件必要）",
-  "Send Beans (needs positive balance)": "豆を送る（プラスの残高が必要）",
   "Select recipient...": "受取人を選択...",
   "Search members": "メンバーを検索",
   "Search members...": "メンバーを検索...",
@@ -2941,8 +2885,6 @@
   "Amount": "金額",
   "Memo": "メモ",
   "Memo (optional)": "メモ（任意）",
-  "Recipient receives:": "受取人の受取額:",
-  "Confirm Transfer": "送金の確認",
   "RECENT TRANSACTIONS": "最近の取引",
   "Export CSV": "CSVエクスポート",
   "Exporting…": "エクスポート中…",
@@ -5250,10 +5192,6 @@
   "Switch, forget or refresh the communities on this phone": "この端末のコミュニティの切り替え、削除、更新",
   "Switching...": "切り替え中...",
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "この端末が参加しているコミュニティです。鍵と12個の単語はどれでも同じです。利用するには目的のコミュニティに切り替えてください。",
-  "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.": "ようこそ。初日から閲覧、取引、クレジットの受け取り、他の人の招待ができます — 信用枠はすでに開設されています。",
-  "from {n} trust|from {n} trust": {
-    "other": "信用{n}から"
-  },
   "{name}, already invited": "{name}（招待済み）",
   "A way back in if you lose this phone. It's linked to this same account.": "この端末を紛失した際の復元手段になります。この同じアカウントに連携されます。",
   "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
@@ -6515,9 +6453,6 @@
   "Your credit line stays at **{line}** until that first trade, unless someone vouches for you, a member gives you part of the credit line someone gave them, or your community’s admins confirm you (the known floor)": "最初の取引まで、クレジット枠は**{line}**のままです。ただし、誰かが保証したとき、メンバーが自分に渡されたクレジット枠の一部をあなたに渡したとき、またはコミュニティの管理者があなたを確認したとき（既知の下限）は別です",
   "Your credit line opens with your first completed trade, or sooner when someone vouches for you, a member gives you part of the credit line someone gave them, or your community’s admins confirm you (the known floor)": "クレジット枠は、最初の取引が完了したときに開きます。それより前でも、誰かが保証したとき、メンバーが自分に渡されたクレジット枠の一部をあなたに渡したとき、またはコミュニティの管理者があなたを確認したとき（既知の下限）に開きます",
   "**No daily spending limits** — your credit line is the only guardrail.": "**1日の利用限度額なし** — クレジット枠が唯一の歯止めです。",
-  "Grows as you trade more": "取引を重ねるほど広がります",
-  "≈ {hours} hrs of value · Credit line {line}": "≈ 約{hours}時間分の価値 · クレジット枠 {line}",
-  "CREDIT LINE": "クレジット枠",
   "Help run this project. You can back it with your earned trading standing to expand its credit line.": "このプロジェクトの運営を支援しましょう。取引で獲得した実績を使って、クレジット枠を広げられます。",
   "Help run this enterprise. You can back it with your earned trading standing to expand its credit line.": "この事業体の運営を支援しましょう。取引で獲得した実績を使って、クレジット枠を広げられます。",
   "The credit line held for the pause has ended": "休止中に保持されていたクレジット枠は終了しました",
@@ -6844,15 +6779,6 @@
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "other": "連絡先が戻りました：{n}人。"
   },
-  "Recognised by the community for the value you bring. A level is recognition only: it gives no credit.": "あなたがもたらした価値に対してコミュニティから認められた証です。レベルは評価の印であり、クレジットを与えるものではありません。",
-  "Recognised as a community Resident": "コミュニティの住民として認められました",
-  "A trusted trader with a broad circle of partners, recognised by the community. A level is recognition only: it gives no credit.": "幅広い取引相手を持つ信頼されたメンバーとしてコミュニティから認められました。レベルは評価の印であり、クレジットを与えるものではありません。",
-  "A pillar of the commons, with the community's highest recognition. A level is recognition only: it gives no credit.": "コモンズの柱として、コミュニティから最高の評価を得ています。レベルは評価の印であり、クレジットを与えるものではありません。",
-  "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
-    "other": "レベル {level} / {levels} · クレジット枠 {n}豆"
-  },
-  "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "レベルは実績を示すバッジであり、機能を制限したりクレジットを与えたりするものではありません。直接送金にはプラスの残高と1件の取引完了が必要です。クレジット枠は、あなたの取引とコミュニティから与えられます。",
-  "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "レベルは実績を示すバッジであり、機能を制限したりクレジットを与えたりするものではありません。誰でも招待できます。直接送金にはプラスの残高と1件の取引完了が必要です。クレジット枠は、あなたの取引とコミュニティから与えられます。",
   "{n} person|{n} people": {
     "other": "{n}人"
   },

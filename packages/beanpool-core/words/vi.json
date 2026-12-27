@@ -2496,8 +2496,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Phí chợ, {rate}: tính trên mọi khoản thanh toán hoàn tất trên chợ. Phí được trừ vào số đậu người bán nhận và chuyển vào Quỹ Commons. Người mua trả đúng giá, không hơn. Quà tặng không mất phí.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Phí hằng tháng: chỉ tính trên số đậu bạn đang có vượt quá {free}, mỗi phần theo mức riêng: {r1} đến {e1}, {r2} đến {e2}, {r3} đến {e3}, {r4} trên mức đó. Phí chuyển vào Quỹ Commons. Nợ không tốn phí: không có lãi suất.",
   "balanced": "cân bằng",
-  "monthly fee starts": "bắt đầu tính phí tháng",
-  "no credit line yet": "chưa có hạn mức tín dụng",
   "Opens how this works.": "Mở phần giải thích cách này hoạt động.",
   "The lowest your balance can go.": "Mức thấp nhất số dư của bạn có thể xuống.",
   "You have given as much as you have received.": "Bạn đã cho đi bằng số bạn đã nhận.",

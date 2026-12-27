@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "बाज़ार शुल्क, {rate}: बाज़ार के हर पूरे किए गए भुगतान पर। यह विक्रेता को मिलने वाली रकम से कटता है और साझा पूल में जाता है। खरीदार कीमत देता है, उससे ज़्यादा नहीं। उपहारों पर कुछ नहीं लगता।",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "मासिक शुल्क: केवल {free} से ऊपर आपके पास मौजूद फलियों पर, हर हिस्सा अपनी दर से: {e1} तक {r1}, {e2} तक {r2}, {e3} तक {r3}, उससे ऊपर {r4}। यह साझा पूल में जाता है। बकाया होने पर कुछ नहीं लगता: कोई ब्याज नहीं है।",
   "balanced": "संतुलित",
-  "monthly fee starts": "मासिक शुल्क शुरू",
-  "no credit line yet": "अभी क्रेडिट लाइन नहीं",
   "Opens how this works.": "यह कैसे काम करता है, यह खोलता है।",
   "The lowest your balance can go.": "आपका शेष जितना नीचे जा सकता है।",
   "You have given as much as you have received.": "आपने जितना पाया है उतना ही दिया है।",

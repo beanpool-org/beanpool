@@ -2496,8 +2496,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "시장 수수료 {rate}: 완료된 모든 장터 결제에 붙어요. 판매자가 받는 금액에서 빠져 공유지로 가요. 구매자는 가격만 내요. 선물은 수수료가 없어요.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "월 수수료: {free} 콩을 넘게 가진 부분에만 붙고, 구간마다 요율이 달라요: {e1}까지 {r1}, {e2}까지 {r2}, {e3}까지 {r3}, 그 위는 {r4}. 공유지로 가요. 빚져도 비용은 없어요. 이자가 없어요.",
   "balanced": "균형",
-  "monthly fee starts": "월 수수료 시작",
-  "no credit line yet": "신용 한도 없음",
   "Opens how this works.": "작동 방식을 열어요.",
   "The lowest your balance can go.": "잔액이 내려갈 수 있는 가장 낮은 값이에요.",
   "You have given as much as you have received.": "받은 만큼 줬어요.",

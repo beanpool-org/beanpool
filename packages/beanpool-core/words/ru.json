@@ -2826,8 +2826,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Плата за рынок, {rate}: с каждого завершённого платежа на рынке. Она вычитается из суммы, которую получает продавец, и идёт в Общие проекты. Покупатель платит цену и ничего сверх неё. С подарков плата не берётся.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Ежемесячная плата: только с бобов, которые вы держите выше {free}, каждая часть по своей ставке: {r1} до {e1}, {r2} до {e2}, {r3} до {e3}, {r4} выше. Она идёт в Общие проекты. Долг ничего не стоит: процентов нет.",
   "balanced": "в равновесии",
-  "monthly fee starts": "начало месячной платы",
-  "no credit line yet": "кредитной линии пока нет",
   "Opens how this works.": "Открывает объяснение, как это работает.",
   "The lowest your balance can go.": "Самый низкий баланс, до которого можно дойти.",
   "You have given as much as you have received.": "Вы дали столько же, сколько получили.",

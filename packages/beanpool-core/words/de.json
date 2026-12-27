@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Marktgebühr, {rate}: auf jede abgeschlossene Marktzahlung. Sie wird von dem abgezogen, was der Verkäufer erhält, und geht an das Gemeingut. Der Käufer zahlt den Preis und nicht mehr. Geschenke zahlen nichts.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Monatsgebühr: nur auf Bohnen, die du über {free} hältst, jeder Teil mit seinem eigenen Satz: {r1} bis {e1}, {r2} bis {e2}, {r3} bis {e3}, {r4} darüber. Sie geht an das Gemeingut. Schulden kosten nichts: Es gibt keine Zinsen.",
   "balanced": "ausgeglichen",
-  "monthly fee starts": "Monatsgebühr beginnt",
-  "no credit line yet": "noch kein Kreditrahmen",
   "Opens how this works.": "Öffnet die Erklärung.",
   "The lowest your balance can go.": "Das Tiefste, bis zu dem dein Kontostand gehen kann.",
   "You have given as much as you have received.": "Du hast so viel gegeben, wie du erhalten hast.",

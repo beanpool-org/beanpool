@@ -2826,8 +2826,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Комісія ринку, {rate}: з кожного завершеного платежу на ринку. Вона віднімається з того, що отримує продавець, і йде до Спільного. Покупець платить ціну і не більше. Подарунки нічого не сплачують.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Щомісячна комісія: лише з бобів, які ви маєте понад {free}, кожна частина за своєю ставкою: {r1} до {e1}, {r2} до {e2}, {r3} до {e3}, {r4} понад. Вона йде до Спільного. Борг нічого не коштує: відсотків немає.",
   "balanced": "врівноважено",
-  "monthly fee starts": "щомісячна комісія починається",
-  "no credit line yet": "кредитної лінії ще немає",
   "Opens how this works.": "Відкриває пояснення.",
   "The lowest your balance can go.": "Найнижче, куди може опуститися ваш баланс.",
   "You have given as much as you have received.": "Ви віддали стільки, скільки отримали.",

@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Τέλος αγοράς, {rate}: σε κάθε ολοκληρωμένη πληρωμή στην αγορά. Αφαιρείται από όσα λαμβάνει ο πωλητής και πηγαίνει στα Κοινά. Ο αγοραστής πληρώνει την τιμή και τίποτα παραπάνω. Τα δώρα δεν πληρώνουν τίποτα.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Μηνιαίο τέλος: μόνο στα φασόλια που κατέχετε πάνω από {free}, κάθε μέρος με τον δικό του συντελεστή: {r1} έως {e1}, {r2} έως {e2}, {r3} έως {e3}, {r4} πιο πάνω. Πηγαίνει στα Κοινά. Η οφειλή δεν κοστίζει τίποτα: δεν υπάρχει τόκος.",
   "balanced": "ισορροπία",
-  "monthly fee starts": "ξεκινά μηνιαίο τέλος",
-  "no credit line yet": "χωρίς πιστωτικό όριο ακόμα",
   "Opens how this works.": "Ανοίγει την εξήγηση της λειτουργίας.",
   "The lowest your balance can go.": "Το χαμηλότερο σημείο που μπορεί να φτάσει το υπόλοιπό σας.",
   "You have given as much as you have received.": "Έχετε δώσει όσα έχετε λάβει.",

@@ -303,7 +303,6 @@
   "ADD POST": "게시물 추가",
   "The amount is a number of Beans above 0, to the cent.": "금액은 0보다 큰 콩 수량이며 소수점 둘째 자리까지 입력할 수 있어요.",
   "Send Beans": "콩 보내기",
-  "Nothing goes to the Commons while you hold {free} Beans or less.": "콩 잔액이 {free}개 이하인 동안에는 공유 공간으로 보내지지 않아요.",
   "✨ Generate Ticket": "✨ 티켓 생성",
   "✨ Generate Offline Ticket": "✨ 오프라인 티켓 생성",
   "📤 Share Invite": "📤 초대장 공유",
@@ -2860,14 +2859,7 @@
   "The person who uploaded this video does not allow it to play outside YouTube.": "동영상 업로더가 YouTube 외부에서의 재생을 허용하지 않았어요.",
   "YouTube would not start the player here.": "YouTube 플레이어를 실행하지 못했어요.",
   "This video could not play here.": "여기서 동영상을 재생할 수 없어요.",
-  "Invite others to join": "다른 이웃 초대하기",
   "Project Wallet": "프로젝트 지갑",
-  "Welcome. From day one you can browse, trade, receive credits and invite others — your first completed trade (or a community vouch) opens your credit line.": "환영합니다! 첫날부터 둘러보고, 거래하고, 크레딧을 받고, 다른 사람을 초대할 수 있어요. 첫 거래를 완료하거나 커뮤니티의 보증을 받으면 신용 한도가 열립니다.",
-  "Browse & trade the marketplace": "장터 둘러보기 및 거래하기",
-  "Receive credits": "크레딧 받기",
-  "Send credits after first trade (needs positive balance)": "첫 거래 완료 후 크레딧 보내기 (잔액이 플러스여야 함)",
-  "Trusted-trader recognition": "신뢰할 수 있는 거래자 인정",
-  "Recognised as a community Elder": "커뮤니티의 어르신으로 인정받음",
   "Export failed": "내보내기 실패",
   "Export my transactions": "내 거래 내역 내보내기",
   "Export Failed": "내보내기 실패",
@@ -2875,64 +2867,16 @@
   "Enter a valid amount": "올바른 금액을 입력해 주세요",
   "You can only send Beans you hold — your balance is {balance}.": "보유 중인 콩만 보낼 수 있어요 — 현재 잔액은 {balance}입니다.",
   "Transfer failed": "송금 실패",
-  "First trade required": "첫 거래 필요",
-  "Direct sends are unlocked after your first completed trade on the Marketplace, and require a positive balance.": "직접 송금은 장터에서 첫 거래를 완료한 후 활성화되며 잔액이 플러스여야 합니다.",
-  "Positive balance required": "플러스 잔액 필요",
-  "You can only send beans you currently hold — direct sends require a positive balance.": "현재 보유한 콩만 보낼 수 있어요 — 직접 송금은 잔액이 플러스여야 합니다.",
   "How trust works": "신뢰 작동 방식",
-  "YOUR TRUST LEVEL": "나의 신뢰 등급",
-  "**{n}** more trust to {emoji} {tier}|**{n}** more trust to {emoji} {tier}": {
-    "other": "{emoji} {tier}까지 신뢰 **{n}** 남음"
-  },
-  "✨ Highest level reached": "✨ 최고 등급 달성",
-  "Send (needs 1st trade)": "보내기 (첫 거래 필요)",
-  "Send (needs +ve balance)": "보내기 (+잔액 필요)",
-  "Invite Members": "이웃 초대하기",
-  "ALL LEVELS": "모든 등급",
-  "You're here": "현재 위치",
-  "Reached": "달성함",
-  "{n} trust|{n} trust": {
-    "other": "신뢰 {n}"
-  },
-  "Level {level} of {levels}": "{levels}단계 중 {level}단계",
-  "Reached ✓": "달성함 ✓",
-  "Next level": "다음 등급",
-  "Up ahead": "도달 예정",
-  "Reach {min} trust ({left} to go) from the real value you trade.": "실제 거래 가치로 신뢰 {min}을 달성해 보세요 ({left} 남음).",
-  "🚀 Reach {emoji} {tier}": "🚀 {emoji} {tier} 달성하기",
-  "Trust Manual": "신뢰 안내서",
-  "{n} trust to go|{n} trust to go": {
-    "other": "신뢰 {n} 남음"
-  },
-  "Trust grows with the real value you trade. Trading with someone NEW counts fastest — value with any one partner is capped, so a wide circle beats repeat trades with the same person.": "신뢰는 주고받은 실제 거래 가치와 함께 자랍니다. 새로운 이웃과의 거래가 가장 빠르게 반영되며, 한 사람과의 거래 가치에는 한도가 있어 한 사람과의 반복 거래보다 다양한 이웃과의 거래가 더 효과적입니다.",
-  "beans of value to trade": "거래할 콩 가치",
-  "THE LEVER": "핵심 요소",
-  "new partners (roughly)": "새로운 거래 이웃 (대략)",
-  "WHAT BUILDS YOUR TRUST": "신뢰를 쌓는 요소",
-  "VALUE TRADED": "거래 가치",
-  "+{n} trust|+{n} trust": {
-    "other": "+{n} 신뢰"
-  },
-  "PARTNERS": "거래 이웃",
-  "diverse = faster": "다양할수록 빠름",
-  "RATING": "평가",
   "{n} review|{n} reviews": {
     "other": "후기 {n}개"
   },
-  "no reviews yet": "아직 후기 없음",
-  "💡 Trust is a saturating curve over the real value you trade — diverse trades climb fastest, and it levels off near the top so no one runs away. Gifts don't build trust.": "💡 신뢰는 실제 거래 가치에 따라 완만하게 상승하는 곡선을 따릅니다 — 다양한 거래가 가장 빠르게 오르며, 상위권에서는 완만해져 격차가 지나치게 벌어지지 않습니다. 단순 선물은 신뢰를 올리지 않습니다.",
   "About your balance": "잔액 안내",
   "YOUR BALANCE": "내 잔액",
-  "COMMONS ⓘ": "공유 공간 ⓘ",
-  "Community Circulation ⓘ": "커뮤니티 순환 ⓘ",
-  "per month → commons pool": "매월 → 공유 공간 기금",
   "{date} · {n}d|{date} · {n}d": {
     "other": "{date} · {n}일"
   },
-  "⚠️ Balance above 1000 — consider spending!": "⚠️ 잔액이 1000을 넘었습니다 — 사용을 고려해 보세요!",
   "PROJECT PLEDGES": "프로젝트 약정",
-  "Send Beans (needs 1 completed trade)": "콩 보내기 (완료된 거래 1건 필요)",
-  "Send Beans (needs positive balance)": "콩 보내기 (플러스 잔액 필요)",
   "Select recipient...": "받는 이웃 선택...",
   "Search members": "회원 검색",
   "Search members...": "회원 검색...",
@@ -2941,8 +2885,6 @@
   "Amount": "금액",
   "Memo": "메모",
   "Memo (optional)": "메모 (선택 사항)",
-  "Recipient receives:": "받는 사람이 받는 수량:",
-  "Confirm Transfer": "송금 확인",
   "RECENT TRANSACTIONS": "최근 거래 내역",
   "Export CSV": "CSV 내보내기",
   "Exporting…": "내보내는 중…",
@@ -5250,10 +5192,6 @@
   "Switch, forget or refresh the communities on this phone": "이 휴대폰의 커뮤니티 전환, 삭제 또는 새로고침",
   "Switching...": "전환 중...",
   "The communities this phone has joined. Your key and 12 words are the same in each; switch to one to use it.": "이 휴대폰이 참여한 커뮤니티예요. 각 커뮤니티에서 키와 12개 단어는 동일하며, 사용할 커뮤니티로 전환해 이용하세요.",
-  "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.": "환영합니다. 첫날부터 둘러보고, 거래하고, 크레딧을 받고, 다른 사람을 초대할 수 있어요 — 신용 한도도 이미 열려 있습니다.",
-  "from {n} trust|from {n} trust": {
-    "other": "신뢰 {n}부터"
-  },
   "{name}, already invited": "{name}, 이미 초대됨",
   "A way back in if you lose this phone. It's linked to this same account.": "휴대폰을 분실했을 때 복구할 수 있는 방법입니다. 동일한 이 계정과 연결됩니다.",
   "Adding {name} as a collaborator, with {n} bean of named backing|Adding {name} as a collaborator, with {n} beans of named backing": {
@@ -6515,9 +6453,6 @@
   "Your credit line stays at **{line}** until that first trade, unless someone vouches for you, a member gives you part of the credit line someone gave them, or your community’s admins confirm you (the known floor)": "첫 거래 전까지 신용 한도는 **{line}** 그대로예요. 누군가 보증하거나, 다른 회원이 받은 신용 한도의 일부를 나눠 주거나, 커뮤니티 관리자가 나를 확인하면(알려진 하한) 예외예요",
   "Your credit line opens with your first completed trade, or sooner when someone vouches for you, a member gives you part of the credit line someone gave them, or your community’s admins confirm you (the known floor)": "첫 거래를 완료하면 신용 한도가 열려요. 그 전이라도 누군가 보증하거나, 다른 회원이 받은 신용 한도의 일부를 나눠 주거나, 커뮤니티 관리자가 나를 확인하면(알려진 하한) 열려요",
   "**No daily spending limits** — your credit line is the only guardrail.": "**일일 지출 한도 없음** — 신용 한도만이 유일한 안전장치예요.",
-  "Grows as you trade more": "거래가 많아질수록 늘어나요",
-  "≈ {hours} hrs of value · Credit line {line}": "≈ 약 {hours}시간의 가치 · 신용 한도 {line}",
-  "CREDIT LINE": "신용 한도",
   "Help run this project. You can back it with your earned trading standing to expand its credit line.": "이 프로젝트 운영을 도와주세요. 거래로 쌓은 신용으로 프로젝트를 보증하여 신용 한도를 늘릴 수 있어요.",
   "Help run this enterprise. You can back it with your earned trading standing to expand its credit line.": "이 기업 운영을 도와주세요. 거래로 쌓은 신용으로 기업을 보증하여 신용 한도를 늘릴 수 있어요.",
   "The credit line held for the pause has ended": "일시 중단 때 유지한 신용 한도가 끝났어요",
@@ -6844,15 +6779,6 @@
   "Your contacts are back: {n} person.|Your contacts are back: {n} people.": {
     "other": "연락처를 복원했어요: {n}명."
   },
-  "Recognised by the community for the value you bring. A level is recognition only: it gives no credit.": "커뮤니티에 기여한 가치로 인정받았어요. 등급은 인정 표시일 뿐 신용을 주지는 않아요.",
-  "Recognised as a community Resident": "커뮤니티 주민으로 인정받았어요",
-  "A trusted trader with a broad circle of partners, recognised by the community. A level is recognition only: it gives no credit.": "넓은 거래 파트너들과 신뢰를 쌓아 커뮤니티의 인정을 받은 거래자예요. 등급은 인정 표시일 뿐 신용을 주지는 않아요.",
-  "A pillar of the commons, with the community's highest recognition. A level is recognition only: it gives no credit.": "커뮤니티에서 가장 높은 인정을 받는 공유지의 기둥이에요. 등급은 인정 표시일 뿐 신용을 주지는 않아요.",
-  "Level {level} of {levels} · credit line {n} Bean|Level {level} of {levels} · credit line {n} Beans": {
-    "other": "등급 {level}/{levels} · 신용 한도 {n} 콩"
-  },
-  "Levels are merit badges — they don't gate any action and give no credit. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "등급은 활동 배지일 뿐이며, 어떤 활동도 제한하지 않고 신용도 부여하지 않아요. 직접 송금하려면 플러스 잔액과 완료된 거래 1건이 필요해요. 신용 한도는 나의 거래와 커뮤니티가 만들어 줘요.",
-  "Levels are merit badges — they don't gate any action and give no credit. Anyone can invite. Direct sends require a positive balance and one completed trade. Your credit line is what your trades and your community give you.": "등급은 활동 배지일 뿐이며, 어떤 활동도 제한하지 않고 신용도 부여하지 않아요. 누구나 초대할 수 있어요. 직접 송금하려면 플러스 잔액과 완료된 거래 1건이 필요해요. 신용 한도는 나의 거래와 커뮤니티가 만들어 줘요.",
   "{n} person|{n} people": {
     "other": "{n}명"
   },

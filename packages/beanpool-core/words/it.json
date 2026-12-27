@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Commissione di mercato, {rate}: su ogni pagamento concluso nel mercato. Viene tolta da ciò che riceve chi vende e va ai Beni comuni. Chi compra paga il prezzo e nulla di più. I doni non pagano nulla.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Commissione mensile: solo sui fagioli che hai oltre {free}, ogni parte con la sua aliquota: {r1} fino a {e1}, {r2} fino a {e2}, {r3} fino a {e3}, {r4} oltre. Va ai Beni comuni. Dovere non costa nulla: non ci sono interessi.",
   "balanced": "in pari",
-  "monthly fee starts": "inizia la commissione mensile",
-  "no credit line yet": "ancora nessuna linea di credito",
   "Opens how this works.": "Apre come funziona.",
   "The lowest your balance can go.": "Il punto più basso che il tuo saldo può toccare.",
   "You have given as much as you have received.": "Hai dato tanto quanto hai ricevuto.",

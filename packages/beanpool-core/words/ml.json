@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "മാർക്കറ്റ് ഫീസ്, {rate}: പൂർത്തിയാകുന്ന ഓരോ മാർക്കറ്റ് പേയ്‌മെന്റിനും. ഇത് വിൽക്കുന്നയാൾക്ക് ലഭിക്കുന്നതിൽ നിന്ന് എടുത്ത് കോമൺസിലേക്ക് പോകുന്നു. വാങ്ങുന്നയാൾ വില മാത്രം നൽകുന്നു. സമ്മാനങ്ങൾക്ക് ഫീസില്ല.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "പ്രതിമാസ ഫീസ്: {free}-ന് മുകളിൽ കൈവശമുള്ള പയറിന് മാത്രം, ഓരോ ഭാഗത്തിനും അതിന്റേതായ നിരക്ക്: {e1} വരെ {r1}, {e2} വരെ {r2}, {e3} വരെ {r3}, അതിന് മുകളിൽ {r4}. ഇത് കോമൺസിലേക്ക് പോകുന്നു. കടപ്പെട്ടിരിക്കുന്നതിന് ചെലവില്ല: പലിശയില്ല.",
   "balanced": "സന്തുലിതം",
-  "monthly fee starts": "പ്രതിമാസ ഫീസ് തുടങ്ങുന്നു",
-  "no credit line yet": "ക്രെഡിറ്റ് ലൈൻ ഇല്ല",
   "Opens how this works.": "ഇത് എങ്ങനെ പ്രവർത്തിക്കുന്നു എന്ന് തുറക്കുന്നു.",
   "The lowest your balance can go.": "നിങ്ങളുടെ ബാലൻസ് താഴാവുന്ന ഏറ്റവും താഴ്ന്ന നില.",
   "You have given as much as you have received.": "നിങ്ങൾക്ക് ലഭിച്ചത്ര നിങ്ങൾ നൽകി.",

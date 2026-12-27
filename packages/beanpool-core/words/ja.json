@@ -2496,8 +2496,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "市場手数料、{rate}：市場で完了した支払いごとにかかります。売り手が受け取る額から引かれ、コモンズに入ります。買い手は価格だけを払います。贈り物には手数料はかかりません。",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "月額手数料：{free}を超えて持っている豆だけにかかります。部分ごとに料率が違います：{e1}まで{r1}、{e2}まで{r2}、{e3}まで{r3}、それ以上は{r4}。コモンズに入ります。借りていても費用はかかりません。利息はありません。",
   "balanced": "つり合い",
-  "monthly fee starts": "月額手数料の開始",
-  "no credit line yet": "クレジット枠はまだありません",
   "Opens how this works.": "仕組みを開きます。",
   "The lowest your balance can go.": "残高が下がれる最も低い位置です。",
   "You have given as much as you have received.": "受け取った分だけ渡しています。",

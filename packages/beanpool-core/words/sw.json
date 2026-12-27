@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Ada ya soko, {rate}: kwenye kila malipo ya soko yaliyokamilika. Hutoka kwa kile muuzaji anachopokea na huenda kwa Mali za Pamoja. Mnunuzi hulipa bei tu, si zaidi. Zawadi hazilipi chochote.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Ada ya kila mwezi: kwa maharagwe unayoshikilia juu ya {free} tu, kila sehemu kwa kiwango chake: {r1} hadi {e1}, {r2} hadi {e2}, {r3} hadi {e3}, {r4} juu yake. Huenda kwa Mali za Pamoja. Kudaiwa hakugharimu chochote: hakuna riba.",
   "balanced": "usawa",
-  "monthly fee starts": "ada ya mwezi inaanza",
-  "no credit line yet": "bado hakuna kikomo cha mkopo",
   "Opens how this works.": "Hufungua maelezo ya jinsi hii inavyofanya kazi.",
   "The lowest your balance can go.": "Kiwango cha chini kabisa ambacho salio lako linaweza kufika.",
   "You have given as much as you have received.": "Umetoa kadiri ulivyopokea.",

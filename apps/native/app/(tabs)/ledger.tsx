@@ -37,7 +37,7 @@ import { useTheme, useStyles } from '../ThemeContext';
 import { palette } from '../../constants/colors';
 import {
     PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, memberLevel, monthlyCirculation, CIRCULATION_FREE_BEANS, beans,
-    t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, type WordKey,
+    t, tn, word, formatDate, formatNumber, formatHundredths, parseHundredths, amountRefusalWords, isAmbiguousAmount, 
     ledgerBudget, formatHistoryLine, VOUCH_PRESET_WORDS, creditStandingCard, sentLine, walletListView, walletBalanceView, walletFigure, isHundredths, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, ledgerRowName, ledgerNoteListing,
     beansAmount, LEVEL_WORDS, LEVEL_NAME_WORDS, levelPlaceLine, trustPointsLine, trustPointsToGoLine, levelAboutLine, toReachLine, trustGrowsLine, moreToTradeLine, badgeWasGiven,
     WALLET_WORDS, monthlyFeeLine, highBalanceLine, helpTimeWords, sendButtonWords, getsWords,
@@ -688,7 +688,7 @@ export default function LedgerScreen() {
     // Open the Send flow from anywhere (Levels hero or Wallet). Surfaces the form in the Wallet tab. With Beans locked
     // and part of the credit line to give, it opens on the Credit line tab.
     /** Why Beans can't go yet: the first trade, else none held (the line under a quiet Send). */
-    const cantSendWords = () => t(sendGate === 'needsTrade' ? WALLET_WORDS.sendAfterTrade : WALLET_WORDS.sendNoneHeld);
+    const cantSendWords = () => sendGate === 'needsTrade' ? t(WALLET_WORDS.sendAfterTrade) : t(WALLET_WORDS.sendNoneHeld);
     const sayCantSendYet = () => {
         // No standing read: no reason is known, so none is given (the credit card says it is being read, or couldn't be).
         if (sendGate === 'unread') return;
@@ -830,11 +830,11 @@ export default function LedgerScreen() {
     // A level and nothing else (design §2.7): no credit line, no Send, no lock. Every sentence is core's (money-words.ts).
     const openLevelsGuide = () => router.push({ pathname: '/guide/[slug]', params: { slug: 'trust-badges' } });
     const renderTrustTab = () => {
-        const builders: Array<[WordKey, string]> = [
-            [LEVEL_WORDS.traded, standingUnread ? WALLET_NO_FIGURE : beansAmount(qualifiedValue)],
-            [LEVEL_WORDS.partners, standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners)],
-            [LEVEL_WORDS.reviews, standingUnread ? WALLET_NO_FIGURE : reviewCount > 0
-                ? `${formatNumber(avgRating, 1)} ★ · ${tn(reviewCount, '{n} review', '{n} reviews')}` : t(LEVEL_WORDS.noReviews)],
+        const builders: Array<[string, string]> = [
+            [t(LEVEL_WORDS.traded), standingUnread ? WALLET_NO_FIGURE : beansAmount(qualifiedValue)],
+            [t(LEVEL_WORDS.partners), standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners)],
+            [t(LEVEL_WORDS.reviews), standingUnread ? WALLET_NO_FIGURE : reviewCount > 0
+                ? t('{rating} ★ · {reviews}', { rating: formatNumber(avgRating, 1), reviews: tn(reviewCount, '{n} review', '{n} reviews') }) : t(LEVEL_WORDS.noReviews)],
         ];
         return (
         <View>
@@ -866,7 +866,7 @@ export default function LedgerScreen() {
                         <View style={{ flex: 1 }}>
                             <Text style={[styles.levelName, { color: lvl.color }]}>{t(LEVEL_NAME_WORDS[lvl.name])}</Text>
                             <Text style={styles.levelAbout}>{levelAboutLine(lvl.name)}</Text>
-                            {!standingUnread && tierIdx === i && <Text testID="level-here" style={[styles.levelHere, { color: lvl.color }]}>← {t(LEVEL_WORDS.youAreHere)}</Text>}
+                            {!standingUnread && tierIdx === i && <Text testID="level-here" style={[styles.levelHere, { color: lvl.color }]}>{t(LEVEL_WORDS.youAreHere)}</Text>}
                         </View>
                     </View>
                 ))}
@@ -886,7 +886,7 @@ export default function LedgerScreen() {
                 <Text style={styles.levelBlockTitle}>{t(LEVEL_WORDS.whatBuilds)}</Text>
                 {builders.map(([name, figure]) => (
                     <View key={name} style={styles.builderRow}>
-                        <Text style={styles.builderName}>{t(name)}</Text>
+                        <Text style={styles.builderName}>{name}</Text>
                         <Text style={styles.builderFigure}>{figure}</Text>
                     </View>
                 ))}
@@ -944,7 +944,7 @@ export default function LedgerScreen() {
                         <Pressable style={styles.walletMetric} accessibilityRole="button" onPress={() => setShowCommonsInfo(true)}>
                             <MaterialCommunityIcons name="sprout" size={14} color={colors.feedback.warning.fg} />
                             <CurrencyDisplay asView style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]} amount={fromStanding(balanceState.commons_c)} />
-                            <Text style={styles.walletMetricLabel}>{t(WALLET_WORDS.commons)} ⓘ</Text>
+                            <Text style={styles.walletMetricLabel}>{t(WALLET_WORDS.commons)}</Text>
                         </Pressable>
                         <View style={styles.walletMetricDivider} />
                         <View style={styles.walletMetric}>
@@ -988,7 +988,7 @@ export default function LedgerScreen() {
                         <View style={styles.circRow}>
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 }}>
                                 <MaterialCommunityIcons name="leaf" size={15} color={amber ? colors.feedback.warning.fg : colors.feedback.success.fg} />
-                                <Text style={[styles.circLabel, amber && { color: colors.feedback.warning.fg }]}>{t(WALLET_WORDS.monthlyFee)} ⓘ</Text>
+                                <Text style={[styles.circLabel, amber && { color: colors.feedback.warning.fg }]}>{t(WALLET_WORDS.monthlyFee)}</Text>
                             </View>
                         </View>
                         <View style={styles.circRow}>

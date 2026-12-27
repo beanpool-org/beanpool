@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "مارکیٹ فیس، {rate}: مارکیٹ کی ہر مکمل شدہ ادائیگی پر۔ یہ فروخت کنندہ کو ملنے والی رقم میں سے کٹتی ہے اور کامنز میں جاتی ہے۔ خریدار قیمت ادا کرتا ہے، اس سے زیادہ نہیں۔ تحفوں پر کچھ نہیں لگتا۔",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "ماہانہ فیس: صرف ان پھلیوں پر جو آپ کے پاس {free} سے اوپر ہوں، ہر حصہ اپنی شرح سے: {e1} تک {r1}، {e2} تک {r2}، {e3} تک {r3}، اس سے اوپر {r4}۔ یہ کامنز میں جاتی ہے۔ ذمے ہونے پر کچھ خرچ نہیں آتا: کوئی سود نہیں ہے۔",
   "balanced": "متوازن",
-  "monthly fee starts": "ماہانہ فیس شروع",
-  "no credit line yet": "ابھی کوئی کریڈٹ لائن نہیں",
   "Opens how this works.": "یہ کیسے کام کرتا ہے، یہ کھولتا ہے۔",
   "The lowest your balance can go.": "آپ کا بیلنس جتنا نیچے جا سکتا ہے، وہ سب سے کم حد۔",
   "You have given as much as you have received.": "آپ نے اتنا دیا ہے جتنا وصول کیا ہے۔",

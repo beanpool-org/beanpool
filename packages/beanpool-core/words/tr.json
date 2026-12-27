@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Pazar ücreti, {rate}: tamamlanan her pazar ödemesinde alınır. Satıcının aldığından düşülür ve Ortak'a gider. Alıcı fiyatı öder, fazlasını değil. Hediyeler hiçbir şey ödemez.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Aylık ücret: yalnızca {free} üzerinde tuttuğunuz fasulyelerden, her kısım kendi oranıyla: {e1} tutarına kadar {r1}, {e2} tutarına kadar {r2}, {e3} tutarına kadar {r3}, bunun üzeri {r4}. Ortak'a gider. Borçlu olmak hiçbir şeye mal olmaz: faiz yoktur.",
   "balanced": "dengede",
-  "monthly fee starts": "aylık ücret başlıyor",
-  "no credit line yet": "henüz kredi limiti yok",
   "Opens how this works.": "Bunun nasıl işlediğini açar.",
   "The lowest your balance can go.": "Bakiyenizin inebileceği en düşük nokta.",
   "You have given as much as you have received.": "Aldığınız kadar verdiniz.",

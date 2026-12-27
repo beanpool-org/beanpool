@@ -2496,8 +2496,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "市集費 {rate}：每筆完成的市集付款都會收取。它從賣方收到的款項中扣除，並撥入公共資金池。買方只付標價，不多付。贈送免費。",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "月費：只對你持有的超過 {free} 的豆子收取，每個部分按各自費率：{e1} 以內 {r1}，{e2} 以內 {r2}，{e3} 以內 {r3}，超出部分 {r4}。費用撥入公共資金池。欠款不收任何費用：沒有利息。",
   "balanced": "平衡",
-  "monthly fee starts": "月費起算",
-  "no credit line yet": "尚無信用額度",
   "Opens how this works.": "開啟說明，了解它如何運作。",
   "The lowest your balance can go.": "你的餘額最低能到的位置。",
   "You have given as much as you have received.": "你給出的和收到的一樣多。",

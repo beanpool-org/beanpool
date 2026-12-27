@@ -3046,8 +3046,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "رسوم السوق، {rate}: على كل دفعة مكتملة في السوق. تُخصم مما يستلمه البائع وتذهب إلى المشاع. يدفع المشتري السعر ولا شيء أكثر. الهدايا لا تدفع شيئًا.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "الرسوم الشهرية: فقط على الفاصوليا التي تملكها فوق {free}، كل جزء بمعدله: {r1} حتى {e1}، و{r2} حتى {e2}، و{r3} حتى {e3}، و{r4} فوق ذلك. تذهب إلى المشاع. الدَّين لا يكلّف شيئًا: لا توجد فائدة.",
   "balanced": "متوازن",
-  "monthly fee starts": "تبدأ الرسوم الشهرية",
-  "no credit line yet": "لا خط ائتماني بعد",
   "Opens how this works.": "يفتح شرح كيف يعمل هذا.",
   "The lowest your balance can go.": "أدنى ما يمكن أن يبلغه رصيدك.",
   "You have given as much as you have received.": "أعطيت بقدر ما استلمت.",

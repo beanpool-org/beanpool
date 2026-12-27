@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "Bayad sa merkado, {rate}: sa bawat natapos na bayad sa merkado. Kinukuha ito sa matatanggap ng nagbebenta at napupunta sa Komun. Ang presyo lang ang binabayaran ng mamimili. Walang bayad ang mga regalo.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "Buwanang bayad: sa munggo lang na hawak mo na lampas sa {free}, bawat bahagi sa sarili nitong rate: {r1} hanggang {e1}, {r2} hanggang {e2}, {r3} hanggang {e3}, {r4} sa itaas. Napupunta ito sa Komun. Walang bayad ang pagkakautang: walang interes.",
   "balanced": "patas",
-  "monthly fee starts": "simula ng buwanang bayad",
-  "no credit line yet": "wala pang credit line",
   "Opens how this works.": "Binubuksan kung paano ito gumagana.",
   "The lowest your balance can go.": "Ang pinakamababang maaabot ng balanse mo.",
   "You have given as much as you have received.": "Nagbigay ka ng kasing dami ng natanggap mo.",

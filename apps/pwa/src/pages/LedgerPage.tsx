@@ -40,7 +40,7 @@ import { creditLineCard, knownFrozenPartNote, frozenDebitLine, KNOWN_FROZEN } fr
 import { beansAmount, LEVEL_WORDS, LEVEL_NAME_WORDS, levelPlaceLine, trustPointsLine, trustPointsToGoLine, levelAboutLine, toReachLine, trustGrowsLine, moreToTradeLine, badgeWasGiven, WALLET_WORDS, monthlyFeeLine, highBalanceLine, helpTimeWords, sendButtonWords, getsWords } from '@beanpool/core';
 import { LocalCommunityAction, LocalCommunityStrip, type LocalCommunityWays } from '../components/LocalCommunityMark';
 import { SampleHeader, sampleLedger, type LedgerRowView } from '../components/ShowcasePreviews';
-import { t, tn, monthlyCirculation, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows, type WordKey } from '@beanpool/core';
+import { t, tn, monthlyCirculation, formatDate, formatNumber, formatHundredths, amountRefusalWords, isAmbiguousAmount, parseHundredths, enterpriseSendRecipient, sentLine, walletListView, walletBalanceView, walletFigure, walletSendGate, walletRowAmount, walletRowFeeLine, WALLET_TRUTH_WORDS, WALLET_NO_FIGURE, standingFigure, creditLineOf, HOLD_WORDS, giftInOffer, offerAfterGift, transferInRows } from '@beanpool/core';
 import { useReadsOwn, resetReaderFeaturesOnce } from '../lib/features';
 import { getCreditGiftOffer, giveCreditLine, type CreditGiftOffer } from '../lib/credit-gift';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
@@ -661,11 +661,11 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
         ? Math.max(1, Math.ceil(valueToNext / PER_COUNTERPARTY_CAP)) : 0;
 
     // What builds the trust points, a row each.
-    const builders: Array<[WordKey, string]> = [
-        [LEVEL_WORDS.traded, standingUnread ? WALLET_NO_FIGURE : beansAmount(qualifiedValue)],
-        [LEVEL_WORDS.partners, standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners)],
-        [LEVEL_WORDS.reviews, standingUnread ? WALLET_NO_FIGURE : reviewCount > 0
-            ? `${formatNumber(avgRating, 1)} ★ · ${tn(reviewCount, '{n} review', '{n} reviews')}` : t(LEVEL_WORDS.noReviews)],
+    const builders: Array<[string, string]> = [
+        [t(LEVEL_WORDS.traded), standingUnread ? WALLET_NO_FIGURE : beansAmount(qualifiedValue)],
+        [t(LEVEL_WORDS.partners), standingUnread ? WALLET_NO_FIGURE : formatNumber(uniquePartners)],
+        [t(LEVEL_WORDS.reviews), standingUnread ? WALLET_NO_FIGURE : reviewCount > 0
+            ? t('{rating} ★ · {reviews}', { rating: formatNumber(avgRating, 1), reviews: tn(reviewCount, '{n} review', '{n} reviews') }) : t(LEVEL_WORDS.noReviews)],
     ];
     // "about 40 minutes of help", from the credit line, never the balance (W17).
     const creditSize = standingUnread ? null : helpTimeWords(creditLine);
@@ -926,7 +926,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                                     <span className="min-w-0 [overflow-wrap:anywhere]">
                                         <span className="block text-[15px] font-black" style={{ color: lvl.color }}>{t(LEVEL_NAME_WORDS[lvl.name])}</span>
                                         <span className="block text-[13px] leading-snug text-nature-700 dark:text-nature-300">{levelAboutLine(lvl.name)}</span>
-                                        {!standingUnread && tierIdx === i && <span className="block text-xs font-extrabold mt-0.5" style={{ color: lvl.color }} data-testid="level-here">← {t(LEVEL_WORDS.youAreHere)}</span>}
+                                        {!standingUnread && tierIdx === i && <span className="block text-xs font-extrabold mt-0.5" style={{ color: lvl.color }} data-testid="level-here">{t(LEVEL_WORDS.youAreHere)}</span>}
                                     </span>
                                 </li>
                             ))}
@@ -947,7 +947,7 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                         <h3 className="m-0 mb-2 font-extrabold text-sm text-nature-950 dark:text-white">{t(LEVEL_WORDS.whatBuilds)}</h3>
                         {builders.map(([name, figure]) => (
                             <div key={name} className="flex flex-wrap justify-between gap-x-3 py-1 text-[13px]">
-                                <span className="text-nature-700 dark:text-nature-300">{t(name)}</span>
+                                <span className="text-nature-700 dark:text-nature-300">{name}</span>
                                 <span className="font-extrabold text-nature-950 dark:text-white">{figure}</span>
                             </div>
                         ))}

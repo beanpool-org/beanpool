@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "کارمزد بازار، {rate}: روی هر پرداخت تکمیل‌شده در بازار. از آنچه فروشنده دریافت می‌کند کم می‌شود و به مشاع می‌رود. خریدار قیمت را می‌پردازد و بیشتر نه. هدیه‌ها چیزی نمی‌پردازند.",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "کارمزد ماهانه: فقط روی لوبیاهایی که بالاتر از {free} دارید، هر بخش با نرخ خودش: {r1} تا {e1}، {r2} تا {e2}، {r3} تا {e3}، {r4} بالاتر. به مشاع می‌رود. بدهکار بودن هزینه‌ای ندارد: بهره‌ای در کار نیست.",
   "balanced": "متعادل",
-  "monthly fee starts": "شروع کارمزد ماهانه",
-  "no credit line yet": "هنوز خط اعتباری ندارید",
   "Opens how this works.": "توضیح کارکرد را باز می‌کند.",
   "The lowest your balance can go.": "پایین‌ترین جایی که موجودی شما می‌تواند برود.",
   "You have given as much as you have received.": "به همان اندازه که گرفته‌اید داده‌اید.",

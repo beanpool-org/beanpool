@@ -2606,8 +2606,6 @@
   "Market fee, {rate}: on every completed market payment. It comes out of what the seller receives and goes to the Commons. The buyer pays the price and no more. Gifts pay nothing.": "বাজার ফি, {rate}: প্রতিটি সম্পন্ন বাজার পেমেন্টে। এটি বিক্রেতা যা পান তা থেকে কাটা হয় এবং যৌথ তহবিলে যায়। ক্রেতা দাম দেন, তার বেশি নয়। উপহারে কোনো ফি নেই।",
   "Monthly fee: only on Beans you hold above {free}, each part at its own rate: {r1} up to {e1}, {r2} up to {e2}, {r3} up to {e3}, {r4} above. It goes to the Commons. Owing costs nothing: there is no interest.": "মাসিক ফি: শুধু {free}-এর উপরে আপনার কাছে থাকা শিমের ওপর, প্রতিটি অংশ নিজের হারে: {e1} পর্যন্ত {r1}, {e2} পর্যন্ত {r2}, {e3} পর্যন্ত {r3}, তার উপরে {r4}। এটি যৌথ তহবিলে যায়। ঋণে কোনো খরচ নেই: কোনো সুদ নেই।",
   "balanced": "ভারসাম্যে",
-  "monthly fee starts": "মাসিক ফি শুরু",
-  "no credit line yet": "এখনও ক্রেডিট লাইন নেই",
   "Opens how this works.": "এটি কীভাবে কাজ করে তা খোলে।",
   "The lowest your balance can go.": "আপনার ব্যালেন্স যতটা নামতে পারে তার সর্বনিম্ন।",
   "You have given as much as you have received.": "আপনি যতটা পেয়েছেন ততটাই দিয়েছেন।",

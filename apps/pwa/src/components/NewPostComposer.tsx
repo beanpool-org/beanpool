@@ -132,12 +132,13 @@ export function PostFieldBox({ field, label, required, children }: { field: stri
     );
 }
 
-/** Takes the member to a field: in view, and the cursor in its first control. */
+/** Takes the member to a field: in view, and the cursor in its first control, or where the field says to start (`data-field-start`). */
 export function goToPostField(field: string) {
     const box = document.querySelector<HTMLElement>(`[data-testid="map-new-post-panel"] [data-field="${field}"]`);
     if (!box) return;
     box.scrollIntoView?.({ block: 'start', behavior: 'smooth' });
-    box.querySelector<HTMLElement>('input:not([type="file"]), textarea, button, select')?.focus({ preventScroll: true });
+    (box.querySelector<HTMLElement>('[data-field-start]') ?? box.querySelector<HTMLElement>('input:not([type="file"]), textarea, button, select'))
+        ?.focus({ preventScroll: true });
 }
 
 /** After a press that was refused: to the first field, as the form lays them out, that holds one of these errors. */

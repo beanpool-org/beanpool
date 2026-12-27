@@ -3506,8 +3506,9 @@ describe("W2: the WELCOME TO BEANPOOL! tile and the community's welcome on the w
             expect(within(tile).getByTestId('home-welcome-where')).toHaveTextContent("You're in Riverside.");
             expect(within(tile).getAllByRole('listitem').map(li => li.querySelector('span:last-child')!.textContent)).toEqual([
                 'Offer something first. Then ask for anything.',
-                // The Beans line is the door to How Beans work: it ends with "›" (DESIGN-money-words §2.5).
-                "Beans keep score: about 40 for an hour's help. ›",
+                // The Beans line is the door to How Beans work: it ends with "›" (DESIGN-money-words §2.5), joined to the last word
+                // by a no-break space, so the arrow never takes a line of its own and the tile is no taller.
+                "Beans keep score: about 40 for an hour's help.\u00a0›",
                 'Zero is a good balance: you give as much as you get.',
             ]);
             // The shapes are out of the reader's way, and the fills are the brand's tokens: the same tile in light and dark.

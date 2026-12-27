@@ -104,7 +104,7 @@ function FullTile({ place, lines, tourLabel, colors, onTour, onGotIt, onHowBeans
                             <View style={[welcomeTileStyles.badge, { backgroundColor: PALE }]} importantForAccessibility="no-hide-descendants">
                                 <MaterialCommunityIcons name={ICONS[l.icon]} size={20} color={deep} />
                             </View>
-                            <Text style={[welcomeTileStyles.factText, { color: on }]}>{door ? `${l.text} ›` : l.text}</Text>
+                            <Text style={[welcomeTileStyles.factText, { color: on }]}>{door ? `${l.text}\u00a0›` : l.text}</Text>
                         </>
                     );
                     if (!door) return <View key={i} style={welcomeTileStyles.fact} testID={`home-welcome-fact-${l.icon}`}>{fact}</View>;

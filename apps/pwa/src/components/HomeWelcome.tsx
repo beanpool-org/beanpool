@@ -110,7 +110,8 @@ export function WelcomeTile({ shape, place, lines, tourLabel, onTour, onGotIt, o
                             </span>
                             <span className="min-w-0 flex-1 pt-[5px] text-base font-semibold break-words text-bp-commit-on">
                                 {l.text}
-                                {l.opensHowBeans && onHowBeans && <span aria-hidden="true"> ›</span>}
+                                {/* A no-break space: the arrow goes with the last word, never onto a line of its own. */}
+                                {l.opensHowBeans && onHowBeans && <span aria-hidden="true">{'\u00a0›'}</span>}
                             </span>
                         </>
                     );

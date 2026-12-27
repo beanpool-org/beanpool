@@ -5063,7 +5063,8 @@ describe('Getting started: a newcomer\'s Home is the card alone, the tour is the
         expect(document.querySelector('[data-testid="home-start-words"]')!.textContent).toBe("You're in Mullumbimby.");
         expect(Array.from(document.querySelectorAll('[data-testid^="home-welcome-fact-"]')).map(e => e.textContent)).toEqual([
             'Offer something first. Then ask for anything.',
-            "Beans keep score: about 40 for an hour's help. ›",
+            // The door to How Beans work: its "›" is joined by a no-break space, never on a line of its own.
+            "Beans keep score: about 40 for an hour's help.\u00a0›",
             'Zero is a good balance: you give as much as you get.',
         ]);
         expect(document.body.textContent).not.toContain(START_CARD_WORDS);

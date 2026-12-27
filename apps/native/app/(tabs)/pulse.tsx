@@ -59,6 +59,7 @@ import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { FAB_BAND_DP } from '../../utils/fab-band';
 import { useQuickReturn, QuickReturnBlock } from '../../components/QuickReturn';
+import { SWITCH_LABEL_MIN_SCALE, switchLabel, switchLines } from '../../utils/switch-label';
 
 type LaneId = 'neighbours' | 'local' | 'learn';
 
@@ -484,18 +485,17 @@ export default function PulseScreen() {
                                 accessibilityState={{ selected: active }}
                                 accessibilityLabel={laneSpoken(l.id, l.count)}
                             >
-                                {/* A third of the bar each: a longer name in another language shrinks to fit rather than
-                                    being cut. On a narrow, text-scaled screen the icon gives the name its room, as the
-                                    card's category pill does. "How it works" is the longest English name, and longer
-                                    in most languages: it may shrink to 0.4 so it still fits its third at 320 dp. */}
+                                {/* As wide as its name. On a narrow, text-scaled screen the icon gives the name its room;
+                                    a name too long to sit beside the others takes a second line of the bar, and only one
+                                    wider than the bar wraps or shrinks, 15 % at most (utils/switch-label.ts). */}
                                 <Text
                                     style={[styles.laneTabText, active && styles.laneTabTextActive]}
-                                    numberOfLines={1}
+                                    numberOfLines={switchLines(name)}
                                     ellipsizeMode="tail"
                                     adjustsFontSizeToFit
-                                    minimumFontScale={0.4}
+                                    minimumFontScale={SWITCH_LABEL_MIN_SCALE}
                                 >
-                                    {compactLanes ? name : `${l.icon}  ${name}`}
+                                    {switchLabel(`${l.icon} ${name}`, compactLanes)}
                                 </Text>
                                 {/* On the tab's corner, not beside the name: in the row it took the name's room at 320 dp
                                     (as Talk's switch learned). */}
@@ -704,6 +704,7 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
         },
         laneBar: {
             flexDirection: 'row',
+            flexWrap: 'wrap',
             marginHorizontal: 16,
             marginBottom: 12,
             backgroundColor: colors.surface.subtle,
@@ -712,7 +713,8 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
             gap: 3,
         },
         laneTab: {
-            flex: 1,
+            flexGrow: 1,
+            flexShrink: 1,
             flexDirection: 'row',
             alignItems: 'center',
             justifyContent: 'center',
@@ -731,6 +733,8 @@ const makeStyles = ({ colors, theme }: { colors: any; theme: string }) =>
         },
         laneTabText: {
             fontSize: 13,
+            textAlign: 'center',
+            flexShrink: 1,
             fontWeight: '600',
             color: colors.text.secondary,
         },

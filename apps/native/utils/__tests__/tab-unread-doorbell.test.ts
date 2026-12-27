@@ -29,6 +29,7 @@ vi.mock('react-native', () => {
     const el = (tag: string) => (props: Record<string, any>) => createElement(tag, null, props.children);
     return {
         Platform: { OS: 'android' },
+        useWindowDimensions: () => ({ width: 360, height: 640 }),
         View: el('div'), Text: el('span'),
         StyleSheet: { create: (s: unknown) => s, hairlineWidth: 1, absoluteFill: {} },
         I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: vi.fn(), forceRTL: vi.fn() },

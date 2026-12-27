@@ -235,8 +235,8 @@ describe('App mobile bottom nav labels on a 320px phone at 1.3x text', () => {
         expect(navTabWeight('Home')).toBe(5);
     });
 
-    it('caps the label size by viewport width so whole labels fit, full 0.6rem on wider screens', () => {
-        expect(NAV_LABEL_FONT_SIZE).toBe('min(0.6rem, 3.3vw)');
+    it('sizes the label by viewport width, not by the text setting: 11px at 320, up to 13px on wider screens', () => {
+        expect(NAV_LABEL_FONT_SIZE).toBe('clamp(11px, 3.4vw, 13px)');
     });
 
     it('lands a member on Home, the first tab, with the Market one tap away and no Pulse tab', async () => {

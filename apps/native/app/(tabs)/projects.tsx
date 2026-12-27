@@ -32,6 +32,7 @@ import { startRows, startTarget, type StartRowKey } from '../../utils/start-some
 import { formatHundredths, formatNumber, groupNameShown, inCapitalsOf, isHundredths, t, tn, word, type WordKey } from '@beanpool/core';
 import { memberShelves, phoneTools } from '../../tools/index';
 import { ToolRow } from '../../tools/ui';
+import { SWITCH_LABEL_MIN_SCALE, switchLines } from '../../utils/switch-label';
 
 /** A group's own role, kind and join policy as the node names them: word() keys, shown through t(). Any other name is
  *  shown as the node wrote it. The tables' own names only (a "constructor" is not one). */
@@ -185,7 +186,7 @@ export default function ProjectsScreen() {
         sectionTabsRow: { flexDirection: 'row', gap: 8, marginBottom: 16 },
         sectionTabBtn: { flex: 1, minWidth: 0, minHeight: 56, alignItems: 'center', justifyContent: 'center', gap: 2, paddingVertical: 8, paddingHorizontal: 4, borderRadius: 14, backgroundColor: colors.surface.card, borderWidth: 1, borderColor: colors.border.default },
         sectionTabBtnActive: { backgroundColor: colors.brand.tint, borderColor: colors.brand.primary },
-        sectionTabText: { fontSize: 13, fontWeight: '700', color: colors.text.secondary },
+        sectionTabText: { textAlign: 'center', fontSize: 13, fontWeight: '700', color: colors.text.secondary },
         sectionTabTextActive: { color: colors.brand.primary },
         sectionBadge: { position: 'absolute', top: 4, right: 6, paddingHorizontal: 6, paddingVertical: 1, borderRadius: 10, backgroundColor: colors.brand.fill },
         sectionBadgeText: { color: colors.text.inverse, fontSize: 11, fontWeight: '800' },
@@ -594,10 +595,9 @@ export default function ProjectsScreen() {
                                 />
                                 <Text
                                     style={[styles.sectionTabText, activeSection === 'decide' && styles.sectionTabTextActive]}
-                                    numberOfLines={1}
+                                    numberOfLines={switchLines(t('Decide'))}
                                     adjustsFontSizeToFit
-                                    minimumFontScale={0.8}
-                                    maxFontSizeMultiplier={1.1}
+                                    minimumFontScale={SWITCH_LABEL_MIN_SCALE}
                                 >
                                     {t('Decide')}
                                 </Text>
@@ -625,10 +625,9 @@ export default function ProjectsScreen() {
                                 />
                                 <Text
                                     style={[styles.sectionTabText, activeSection === 'groups' && styles.sectionTabTextActive]}
-                                    numberOfLines={1}
+                                    numberOfLines={switchLines(t('Groups'))}
                                     adjustsFontSizeToFit
-                                    minimumFontScale={0.8}
-                                    maxFontSizeMultiplier={1.1}
+                                    minimumFontScale={SWITCH_LABEL_MIN_SCALE}
                                 >
                                     {t('Groups')}
                                 </Text>

@@ -34,6 +34,18 @@ describe('People → Friends: who added you', () => {
         expect(screen.getByRole('button', { name: 'Add Ana back' })).toBeInTheDocument();
     });
 
+    it('is one row (slice SM9): the sentence takes two lines at most, then an ellipsis, and Add back sits beside it', async () => {
+        vi.spyOn(api as any, 'getAddedYou').mockResolvedValue({ addedYou: [ana], more: 0 });
+        render(<PeoplePage identity={identity} />);
+        const row = (await screen.findByTestId('added-you')).querySelector('li')!;
+        expect(row).toHaveClass('flex', 'items-center');
+        expect(row).not.toHaveClass('flex-wrap');
+        const sentence = screen.getByRole('button', { name: 'Ana added you. Open their profile' }).lastElementChild as HTMLElement;
+        expect(sentence).toHaveClass('line-clamp-2', 'min-w-0');
+        expect(screen.getByTestId('person-name')).toHaveClass('truncate', 'max-w-full');
+        expect(screen.getByRole('button', { name: 'Add Ana back' })).toHaveClass('shrink-0', 'min-h-[44px]', 'min-w-[44px]');
+    });
+
     it('Add back adds them and the line goes', async () => {
         vi.spyOn(api as any, 'getAddedYou').mockResolvedValue({ addedYou: [ana], more: 0 });
         const add = vi.spyOn(api, 'addFriendApi').mockResolvedValue({ success: true, friend: { publicKey: ana.publicKey, callsign: 'Ana', addedAt: '', isGuardian: false } as any });

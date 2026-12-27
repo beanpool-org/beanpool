@@ -154,7 +154,7 @@ Küresel topluluğun web sitesinde, katılmadan veya giriş yapmadan önce bir z
 
 ## Gizlilik ve çıkış yapma
 
-- Bir telefondan veya tarayıcıdan çıkış yaptığınızda (Ayarlar'da **Bu telefondan çıkış yap** veya **Bu tarayıcıdan çıkış yap**), orada tutulan Ana Sayfanızın kopyaları kaldırılır: son yanıtı, düzeniniz ve yıldızlarınız. Web uygulamasında **Veritabanını Zorla Temizle ve Yeniden Eşitle** ve hesabınızı silmek de aynı kopyaları temizler.
+- Bir telefondan veya tarayıcıdan çıkış yaptığınızda (Ayarlar'da **Sign out of this phone** veya **Sign out of this browser**), orada tutulan Ana Sayfanızın kopyaları kaldırılır: son yanıtı, düzeniniz ve yıldızlarınız. Web uygulamasında **Veritabanını Zorla Temizle ve Yeniden Eşitle** ve hesabınızı silmek de aynı kopyaları temizler.
 - Düzeniniz ve yıldızladıklarınız topluluğunuzdaki hesabınızda da kaydedilir. Bu cihazda veya başka bir cihazda yeniden giriş yaptığınızda onları geri alırsınız. Farklı bir hesap kendi düzeni ve yıldızlarıyla başlar.
 - Web uygulamasında, başka bir sekmede çıkış yapmak Ana Sayfa'yı tarayıcıdan hemen temizler.
 - Ana Sayfa'ya **Bir sohbet** koyarsanız, topluluğunuzun sunucusu hangi sohbetleri sabitlediğinizi (en fazla üç) tutar, asla ne söylediklerini değil. Hangi sohbetlerde olduğunuzu zaten bilir. İki kişi arasındaki bir sohbet veya kilitli bir grubun sohbeti hâlâ kilitli olarak gelir ve onu yalnızca telefonunuz veya tarayıcınız açar. Bir etkinliğin veya bir girişimin sohbeti ya da henüz grup sohbetlerini kilitleyemeyen bir sunucudaki bir grubun sohbeti, **Sohbet**'te olduğu gibi sunucu tarafından okunabilir. Bir cihazın tuttuğu Ana Sayfa kopyası kilitli olanları kilitli tutar, asla açmaz.

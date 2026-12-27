@@ -8,21 +8,21 @@ source-hash: 0b1f70ae4317fe59
 
 ## İki seçenek
 
-**Ayarlar**'ı açın. En altta, **Ayrılma** başlığı altında şunları yapabilirsiniz:
+**Ayarlar**'ı açın. En altta, **Leaving** (Ayrılma) başlığı altında şunları yapabilirsiniz:
 
-- **Bu telefondan çıkış yap** (web uygulamasında **Bu tarayıcıdan çıkış yap**): hesabınız bu telefondan kaldırılır ve topluluğunuzda kalır. 12 kelimenizle veya bağlı bir oturum açma hesabıyla geri dönebilirsiniz.
-- **Hesabımı sil:** bu topluluktaki hesabınızı kalıcı olarak silin. Telefon, diğer topluluklarınız için anahtarınızı saklar.
+- **Sign out of this phone** (Bu telefondan çıkış yap; web uygulamasında **Sign out of this browser**): hesabınız bu telefondan kaldırılır ve topluluğunuzda kalır. 12 kelimenizle veya bağlı bir oturum açma hesabıyla geri dönebilirsiniz.
+- **Delete my account** (Hesabımı sil): bu topluluktaki hesabınızı kalıcı olarak silin. Telefon, diğer topluluklarınız için anahtarınızı saklar.
 
 Bir süreliğine uzaklaşıyor musunuz? İstediğiniz Tatil Modu olabilir. "Tatil Modu" bölümüne bakın.
 
 ## Çıkış yapma
 
-**Bu telefondan çıkış yap** seçeneğine dokunun. Uygulama önce hesabınıza geri dönmenin bir yolu olduğunu kontrol eder: saklanmış 12 kelimeniz ya da bağlı bir oturum açma hesabı. Çıkış yapmanızı hiçbir zaman engellemez.
+**Sign out of this phone** seçeneğine dokunun. Uygulama önce hesabınıza geri dönmenin bir yolu olduğunu kontrol eder: saklanmış 12 kelimeniz ya da bağlı bir oturum açma hesabı. Çıkış yapmanızı hiçbir zaman engellemez.
 
-- **Geri dönüş yolunuz var.** Uygulama nasıl geri döneceğinizi söyler. **Çıkış yap**'a dokunun.
-- **12 kelimenizi sakladığınızı söylemediniz ve bağlı bir oturum açma hesabı yok.** Uygulama **Önce 12 kelimenizi saklayın** der. **12 kelimemi göster**'e dokunup yazın ya da kelimeler sizde varsa **12 kelimem hâlâ duruyor**'a dokunun.
-- **Bu telefonda 12 kelimenizin kopyası yok ve bağlı bir oturum açma hesabı da yok.** Uygulama **Önce geri dönmenin bir yolunu saklayın** der. Topluluğunuz destekliyorsa **Bir giriş bağlayın**'a, kelimeler kağıtta yazılıysa **12 kelimem hâlâ duruyor**'a dokunun.
-- **Geri dönüş yolu olmadan ayrılmak için** **Onlar olmadan çıkış yap**'a (ya da **Yine de çıkış yap**'a), ardından **Yine de çıkış yap**'a dokunun. Kendi başınıza tekrar giremezsiniz. Topluluğunuzun yöneticilerinden istemeniz gerekir ve yardım edemeyebilirler.
+- **Geri dönüş yolunuz var.** Uygulama nasıl geri döneceğinizi söyler. **Sign out** (Çıkış yap) seçeneğine dokunun.
+- **12 kelimenizi sakladığınızı söylemediniz ve bağlı bir oturum açma hesabı yok.** Uygulama **Keep your 12 words first** (Önce 12 kelimenizi saklayın) der. **12 kelimemi göster**'e dokunup yazın ya da kelimeler sizde varsa **12 kelimem hâlâ duruyor**'a dokunun.
+- **Bu telefonda 12 kelimenizin kopyası yok ve bağlı bir oturum açma hesabı da yok.** Uygulama **Keep a way back in first** (Önce geri dönmenin bir yolunu saklayın) der. Topluluğunuz destekliyorsa **Bir giriş bağlayın**'a, kelimeler kağıtta yazılıysa **12 kelimem hâlâ duruyor**'a dokunun.
+- **Geri dönüş yolu olmadan ayrılmak için** **Sign out without them** (Onlar olmadan çıkış yap; ya da **Yine de çıkış yap**) seçeneğine, ardından **Yine de çıkış yap**'a dokunun. Kendi başınıza tekrar giremezsiniz. Topluluğunuzun yöneticilerinden istemeniz gerekir ve yardım edemeyebilirler.
 
 Uygulama topluluğunuza ulaşamazsa kontrol edemez ve bunu söyler. O zaman, sizde bir geri dönüş yolu olsa bile, önce onu saklamanızı ister.
 
@@ -32,14 +32,14 @@ Hesabınız ve kaydettiğiniz her topluluk bu telefondan kaldırılır. Kanallar
 
 ## Hesabınızı silme
 
-- **Hesabımı sil**'e dokunun. Tek bir ekran neyin gideceğini ve bu telefonda neyin kalacağını söyler.
+- **Delete my account** seçeneğine dokunun. Tek bir ekran neyin gideceğini ve bu telefonda neyin kalacağını söyler.
 - Uygulama önce bu telefondaki diğer toplulukları kontrol eder. Bunu bekleyin.
 - Adınızı ekranda gösterildiği gibi ya da **DELETE** yazın.
-- **Hesabımı sil**'e dokunun, ardından telefonunuzun kilit ekranı kontrolünü geçin. Bundan sonra başka bir şey sorulmaz.
+- **Delete my account** seçeneğine dokunun, ardından telefonunuzun kilit ekranı kontrolünü geçin. Bundan sonra başka bir şey sorulmaz.
 
-Web uygulamasında aynı ekran vardır. Soracak bir kilit ekranı yoktur, bu yüzden **Hesabımı sil**'e dokunduğunuzda siler.
+Web uygulamasında aynı ekran vardır. Soracak bir kilit ekranı yoktur, bu yüzden **Delete my account** seçeneğine dokunduğunuzda siler.
 
-Ekranda iki daha yumuşak çıkış yolu da vardır: **Bunun yerine çıkış yap** ve **Tatil Modu**.
+Ekranda iki daha yumuşak çıkış yolu da vardır: **Sign out instead** (Bunun yerine çıkış yap) ve **Tatil Modu**.
 
 Bu işlem 12 kelimenizle bile geri alınamaz.
 
@@ -83,9 +83,9 @@ Topluluğunuzun sunucusu, birinin bildirdiği bir mesaj dışında, yukarıdakil
 - **Bu telefonda üye olduğunuz son topluluk buysa,** tıpkı çıkış yaptığınızda olduğu gibi anahtarınız ve 12 kelimeniz de telefondan kaldırılır. Önce 12 kelimenizi bir yere yazın: bu telefonun listelemediği herhangi bir topluluğa tekrar girmenizi sağlarlar.
 - **BeanPool'un anahtar kasası anahtarınızın bir kopyasını saklıyorsa,** bağladığınız bir oturum açma hesabından, anahtarınız hâlâ telefondayken uygulama önce onu kaldırır. Yalnızca sizin anahtarınız onu kaldırabilir, dolayısıyla sonrasında bunu kimse yapamaz. Kasa onu hemen siler ve yedeklerinden 30 gün içinde siler.
 - Kasa bunu onaylamazsa, uygulama bunu belirtir ve anahtarınız şimdilik telefonda kalır. **Tekrar Dene** veya **Yine de Sil** seçeneğine dokunun: anahtarınız telefondan ayrılır ve kasa kopyası oturum açma hesabınıza kilitli olarak kalır. Daha sonra kaldırmak için anahtarınızı 12 kelimenizle veya bu oturum açma hesabıyla geri almanız ve sizi barındıran bir topluluğunuz olması gerekir: **Hesap Koruması** bölümünde **Hesabının geri getirilebileceği yerler**'i açın ve kasanın yanındaki **Kaldır**'a dokunun.
-- BeanPool'u telefondan tamamen kaldırmak için **Bu telefondan çıkış yap** seçeneğini kullanın.
+- BeanPool'u telefondan tamamen kaldırmak için **Sign out of this phone** seçeneğini kullanın.
 - Topluluk silme işlemini reddederse veya 20 saniye içinde yanıt vermezse, telefonda hiçbir şey değişmez. Uygulama bunu belirtir ve tekrar deneyebilirsiniz.
-- Net bir yanıt gelmediyse uygulama oradaki hesabınızın silinip silinmediğini bilemez ve **Net bir yanıt yok** der. Yeniden deneyin: silindiyse bu, telefondaki işlemi tamamlar.
+- Net bir yanıt gelmediyse uygulama oradaki hesabınızın silinip silinmediğini bilemez ve **No clear answer** (Net bir yanıt yok) der. Yeniden deneyin: silindiyse bu, telefondaki işlemi tamamlar.
 
 Web uygulaması, her topluluğun web adresi için anahtarınızı tarayıcıda saklar ve silme işlemi anahtarı yalnızca o adres için kaldırır. Telefon uygulaması ve diğer toplulukların web adresleri kendi kopyalarını saklar. Web uygulamasını **Gelişmiş / Alt Sistem** altında başka bir topluluğa yönlendirdiyseniz ve web adresinin ait olduğu toplulukta hâlâ varsanız, anahtar kalır ve web uygulaması o topluluğa geri döner. Telefon uygulaması anahtarınızın bir kopyasını BeanPool'un anahtar kasasına yerleştirdiyse, web uygulamasında silmek onu kaldırmaz: önce telefon uygulamasında kaldırın: **Hesap Koruması** bölümünde **Hesabının geri getirilebileceği yerler**'i açın ve kasanın yanındaki **Kaldır**'a dokunun.
 
@@ -96,7 +96,7 @@ Telefonun ayarlandığı toplulukta bir üye olarak yoksanız, uygulama bu toplu
 - Herkesin katılabileceği küresel toplulukta **Henüz burada üye değilsin**. Hesabınızda bir sorun yoktur: hâlihazırda sahip olduğunuz anahtar ve 12 kelimeyle katılmak için **Bu hesapla katıl** seçeneğine dokunun veya topluluklarınızdan birine geçiş yapın. Farklı bir topluluğu denemek için **Bu topluluk değil mi? Başka bir adres gir** seçeneğine dokunun.
 - İnsanları davetle kabul eden bir toplulukta **Bu topluluk seni tanımıyor**. Genellikle adres yanlıştır veya henüz katılmamışsınızdır. Topluluklarınızdan birine geçin, başka bir adres girin ve **Yeniden bağlan** seçeneğine dokunun veya varsa bir davet için **Bir davet yapıştır** ve **Bu davetle katıl** seçeneğine dokunun. Küresel topluluk da, şu anda katılıp katılamayacağınızı belirten bir satırla birlikte sunulur.
 - Özel önizlemedeki bir toplulukta, kendi ifadesi olan **Bu topluluk özel önizlemede. Sahibinden bir davet iste.** ile birlikte sahibi veya bir yöneticisinden gelen bir davet yeri.
-- Orada sildiğinizde veya topluluk çıkardığında, **(topluluğun adı) topluluğundaki hesabın kapatıldı**. Diğer topluluklarınız etkilenmez: bunlardan birine geçiş yapın veya uygulamanın sunduğu yerlerde küresel topluluğa katılın. Topluluk sizi çıkardıysa profilinizi hâlâ saklar: silmek için **(adı) üzerindeki hesabımı sil** seçeneğine dokunun. Bu, **Ayarlar**'ı yukarıdaki adımlar olan **Hesabımı sil** bölümünde açar. Ayarlar, uygulamanın bu topluluk için hâlâ açtığı tek yerdir; diğer tüm ekranlar sizi bu sayfaya geri getirir.
+- Orada sildiğinizde veya topluluk çıkardığında, **(topluluğun adı) topluluğundaki hesabın kapatıldı**. Diğer topluluklarınız etkilenmez: bunlardan birine geçiş yapın veya uygulamanın sunduğu yerlerde küresel topluluğa katılın. Topluluk sizi çıkardıysa profilinizi hâlâ saklar: silmek için **(adı) üzerindeki hesabımı sil** seçeneğine dokunun. Bu, **Ayarlar**'ı yukarıdaki adımlar olan **Delete my account** bölümünde açar. Ayarlar, uygulamanın bu topluluk için hâlâ açtığı tek yerdir; diğer tüm ekranlar sizi bu sayfaya geri getirir.
 
 **Yeniden bağlan** ve topluluklarınızdan birini seçmek, önce o topluluğa sorar. Telefon yalnızca sizi bir üye olarak barındırıyorsa (veya konuk olarak ziyaret etmeyi seçtiyseniz) geçiş yapar. Barındırmıyorsa hiçbir şey değişmez: telefon bulunduğu toplulukta kalır, topluluk listeniz olduğu gibi kalır ve uygulama o topluluğun sayfasını göstererek telefonunuzun hâlâ olduğu yerde olduğunu ve hiçbir şeyin değiştirilmediğini belirtir.
 
@@ -104,7 +104,7 @@ Bu telefondaki başka bir toplulukta hâlâ varsanız veya ona ulaşılamıyorsa
 
 ### Topluluğunuz sizi çıkardıysa
 
-Bir topluluk bir üyeyi çıkardığında, bir oylamanın onları geri getirebilmesi için profillerini saklar. Hesabınızı yine de silebilirsiniz. Telefon uygulamasında oradaki hesabınızın kapatıldığını söyleyen sayfada, **Ayarlar**'da **Hesabımı sil** bölümünü (yukarıdaki adımlar) açan **(topluluğun adı) üzerindeki hesabımı sil** seçeneği bulunur. Ardından:
+Bir topluluk bir üyeyi çıkardığında, bir oylamanın onları geri getirebilmesi için profillerini saklar. Hesabınızı yine de silebilirsiniz. Telefon uygulamasında oradaki hesabınızın kapatıldığını söyleyen sayfada, **Ayarlar**'da **Delete my account** bölümünü (yukarıdaki adımlar) açan **(topluluğun adı) üzerindeki hesabımı sil** seçeneği bulunur. Ardından:
 
 - Adınız, fotoğrafınız, biyografiniz, iletişim bilgileriniz, arkadaşlarınız ve oturum açma kurtarma kopyalarınız silinir; anketleriniz hariç gönderilerinizin metinleri, fotoğrafları ve konumları da silinir.
 - Yazdığınız her mesajda **Bu mesaj silindi** yazar ve gönderdiğiniz fotoğraflar silinir.

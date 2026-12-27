@@ -103,7 +103,7 @@ Bir topluluk birden fazla adreste yanıt verebilir ve hangisinin ana adresi olac
 
 İkisi de oradaki hesabınızı silmez ve diğer topluluklarınız bundan etkilenmez.
 
-Bir topluluktaki hesabınızı silmek için o topluluğu açın ve Ayarlar'da **Hesabımı sil** seçeneğini kullanın. Telefon diğer topluluklarınız için anahtarınızı tutar. "Ayrılma veya hesabı silme" bölümüne bakın.
+Bir topluluktaki hesabınızı silmek için o topluluğu açın ve Ayarlar'da **Delete my account** (Hesabımı sil) seçeneğini kullanın. Telefon diğer topluluklarınız için anahtarınızı tutar. "Ayrılma veya hesabı silme" bölümüne bakın.
 
 ## Misafir olarak ziyaret etme
 

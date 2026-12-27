@@ -79,7 +79,7 @@ describe("the web's base variables are the library's roles, in every look", () =
     });
 
     it('the names that had their own hex, and those nothing used, are gone: declared nowhere, read nowhere', () => {
-        const gone = /--(?:tier|sync|post-type|credit)-[a-z]|--(?:on-danger|cta-go|success|legal-link|nav-bg|header-overlay)(?![\w-])/;
+        const gone = /--(?:tier|sync|post-type|credit)-[a-z]|--(?:text-faint|on-danger|cta-go|success|legal-link|nav-bg|header-overlay)(?![\w-])/;
         const files = (dir: string): string[] => fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
             const p = path.join(dir, e.name);
             if (e.isDirectory()) return files(p);

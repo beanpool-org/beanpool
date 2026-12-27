@@ -76,13 +76,13 @@ function resolve(vars: Record<string, string>, value: string, depth = 0): string
  */
 const MAIN_LIGHT: Record<string, string> = {
     '--bg-primary': '#f6f4f0', '--bg-secondary': '#fbfaf8', '--bg-card': '#ffffff', '--bg-input': '#ffffff',
-    '--text-primary': '#1d231d', '--text-secondary': '#384038', '--text-muted': '#5b6b5b', '--text-faint': '#9eaf9e',
+    '--text-primary': '#1d231d', '--text-secondary': '#384038', '--text-muted': '#5b6b5b',
     '--border-primary': '#dce3dc', '--border-secondary': '#eef1ee', '--border-input': '#748874',
     '--scrollbar-thumb': '#c0ccc0', '--header-bg': '#fbfaf8', '--pattern-bg': '#f1f1e4',
 };
 const MAIN_DARK: Record<string, string> = {
     '--bg-primary': '#1d231d', '--bg-secondary': '#384038', '--bg-card': '#2a322a', '--bg-input': '#2a322a', '--bg-hover': '#434e43',
-    '--text-secondary': '#dce3dc', '--text-muted': '#9eaf9e', '--text-faint': '#9eaf9e',
+    '--text-secondary': '#dce3dc', '--text-muted': '#9eaf9e',
     '--border-primary': '#434e43', '--border-secondary': '#384038', '--border-input': '#809380',
     '--scrollbar-thumb': '#526052', '--header-bg': '#1d231d', '--pattern-bg': '#141a1a',
 };

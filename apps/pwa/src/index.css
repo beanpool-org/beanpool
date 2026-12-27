@@ -97,9 +97,6 @@
   --text-primary: var(--bp-text-primary);
   --text-secondary: var(--bp-text-secondary);
   --text-muted: var(--bp-text-muted);     /* sage: captions, hints, times */
-  /* The chat's time under another member's message, and nothing else: that line is the chat ticks and times slice's
-     (CH1), which draws it in --text-muted and lets this name go. Words never take it (2.3:1 on a white card). */
-  --text-faint: rgb(var(--bp-n-400));
   --text-muted-on-hover: var(--text-muted); /* muted words on a --bg-hover pill (a removed group line) */
   --border-primary: rgb(var(--bp-n-200));
   --border-secondary: rgb(var(--bp-n-100));

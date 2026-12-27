@@ -176,20 +176,25 @@ describe('what is said of it', () => {
     });
 
     it('a report that did not go with the block is never said to have gone: kept, or not; Child safety adds what to do now', async () => {
-        for (const [report, line] of [['waiting', 'Your report has not gone yet. This phone keeps trying for 7 days.'], ['not sent', 'Your report could not be sent.']]) {
-            for (const reason of ['Other', 'Child safety']) {
-                phone.block = { made: true, report };
-                await open('block');
-                await tap('member-sheet-also');
-                await pick(reason);
-                await tap('member-sheet-submit');
-                const said = text('member-sheet-done')!;
-                expect(said).toContain('Sam is blocked.');
-                expect(said).toContain(line);
-                expect(said).not.toContain('Thanks');
-                expect(said.includes('If a child is in danger right now, call your local emergency number first.')).toBe(reason === 'Child safety');
-                await act(async () => { root.render(null); });
-            }
+        const again = "To send a report again, open the member's profile, tap ⋯ (More options), then Report.";
+        for (const [report, reason, line] of [
+            ['waiting', 'Other', 'Your report has not gone yet. This phone keeps trying for 7 days.'],
+            // Tried for as long as it takes, so no end is named.
+            ['waiting', 'Child safety', 'Your report has not gone yet. This phone keeps trying until it does.'],
+            ['not sent', 'Other', `Your report could not be sent. ${again}`],
+            ['not sent', 'Child safety', `Your report could not be sent. ${again}`],
+        ]) {
+            phone.block = { made: true, report };
+            await open('block');
+            await tap('member-sheet-also');
+            await pick(reason);
+            await tap('member-sheet-submit');
+            const said = text('member-sheet-done')!;
+            expect(said).toContain('Sam is blocked.');
+            expect(said).toContain(line);
+            expect(said).not.toContain('Thanks');
+            expect(said.includes('If a child is in danger right now, call your local emergency number first.')).toBe(reason === 'Child safety');
+            await act(async () => { root.render(null); });
         }
     });
 

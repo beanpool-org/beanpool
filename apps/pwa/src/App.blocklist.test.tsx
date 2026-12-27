@@ -5,12 +5,12 @@
  *
  * The node's routes are mocked at lib/api and the socket's subscriptions at lib/sync; lib/blocklist is the real one.
  */
-import { render, waitFor } from '@testing-library/react';
+import { act, render, screen, waitFor } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import React from 'react';
 import { App } from './App';
 import * as api from './lib/api';
-import { isUserBlocked, resetBlocklistForTests } from './lib/blocklist';
+import { blockUser, isUserBlocked, resetBlocklistForTests } from './lib/blocklist';
 
 const ME = 'a1'.repeat(32);
 const BO = 'b2'.repeat(32);
@@ -82,5 +82,23 @@ describe('The web app keeps no block list of its own: the community keeps it for
         expect(isUserBlocked(CY)).toBe(false);
         expect(api.addToBlockList).not.toHaveBeenCalled();
         expect(storedAboutBlocks()).toEqual([]);
+    });
+
+    it('a report that could not go is said in the app, and goes by itself within 5 minutes, with the network never having dropped', async () => {
+        vi.mocked(api.getBlockList).mockResolvedValue(listOf([]));
+        vi.mocked(api.addToBlockList).mockResolvedValue({ ...listOf([BO]), added: [BO] } as never);
+        vi.mocked(api.reportAbuse).mockRejectedValueOnce(new Error('Failed to fetch'));
+        const every = vi.spyOn(globalThis, 'setInterval');
+        render(<App />);
+        // Signed in: the list has been read for this account.
+        await waitFor(() => expect(api.getBlockList).toHaveBeenCalled());
+        await act(async () => { await blockUser(BO, ME, 'Child safety: a', undefined, 'Bo'); });
+        expect(screen.getByTestId('report-news').textContent).toContain('Your report about Bo has not gone yet.');
+        expect(api.reportAbuse).toHaveBeenCalledTimes(1);
+        // Five minutes on.
+        await act(async () => { every.mock.calls.filter(([, ms]) => ms === 5 * 60 * 1000).forEach(([run]) => (run as () => void)()); });
+        every.mockRestore();
+        expect(api.reportAbuse).toHaveBeenCalledTimes(2);
+        await waitFor(() => expect(screen.queryByTestId('report-news')).toBeNull());
     });
 });

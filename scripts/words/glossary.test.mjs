@@ -308,7 +308,10 @@ const DESIGN_TERMS = [
     'listing', 'deal', 'held in trust', 'credit line', 'circulation fee',
     // The money words (DESIGN-money-words-2612-fable.md §2.12, slice MW0).
     'market fee', 'monthly fee', 'trust points',
-    '12 words', 'recovery kit', 'key vault', 'sign-in', 'recovery code', 'invite',
+    '12 words', 'recovery kit', 'key vault', 'sign-in',
+    // The names the account-safety note settles (DESIGN-account-safety-words-2612-fable.md §2.1, slice AS15).
+    'your way back in', 'name', 'Account ID',
+    'recovery code', 'invite',
     'vouch', 'enterprise', 'steward', 'standby', 'level', 'tier',
     // The design's "+" rows, one term each.
     'Home', 'Market', 'Map', 'Chat', 'Ledger', 'People', 'Settings', 'group', 'channel', 'shop', 'event', 'assistant', 'claim code', 'CONFIRM', 'WIPE', 'DELETE',

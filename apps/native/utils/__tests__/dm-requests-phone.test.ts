@@ -405,7 +405,7 @@ describe('MessageRequestsPane on phone', () => {
         fireEvent.click(await screen.findByTestId('report-sheet-submit'));
         await waitFor(() => expect(alerts.said.length).toBe(1));
         expect(dbMocks.reportDmLine).not.toHaveBeenCalled();
-        expect(blockMocks.blockUser).toHaveBeenCalledWith('bob-pubkey', 'me-pubkey', 'Harassment');
+        expect(blockMocks.blockUser).toHaveBeenCalledWith('bob-pubkey', 'me-pubkey', 'Harassment', undefined, 'Bob');
         expect(alerts.said[0]).toMatchObject({ title: 'User Blocked', body: 'That message was deleted, so your report of them goes without its words. They are blocked.' });
         alerts.said[0].buttons?.[0].onPress();
         await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1));
@@ -430,7 +430,7 @@ describe('MessageRequestsPane on phone', () => {
         await reportFrom(onChanged);
         fireEvent.click(await screen.findByTestId('report-sheet-submit'));
         await waitFor(() => expect(alerts.said.length).toBe(1));
-        expect(blockMocks.blockUser).toHaveBeenCalledWith('bob-pubkey', 'me-pubkey', 'Harassment');
+        expect(blockMocks.blockUser).toHaveBeenCalledWith('bob-pubkey', 'me-pubkey', 'Harassment', undefined, 'Bob');
         expect(alerts.said[0]).toMatchObject({ title: 'User Blocked', body: 'Your community did not take that message, so your report of them goes without its words. They are blocked.' });
         alerts.said[0].buttons?.[0].onPress();
         await waitFor(() => expect(onChanged).toHaveBeenCalledTimes(1));
@@ -511,7 +511,7 @@ describe('MessageRequestsPane on phone', () => {
         fireEvent.click(screen.getByTestId('request-report'));
         fireEvent.click(await screen.findByTestId('report-sheet-submit'));
         await waitFor(() => expect(alerts.said.length).toBe(1));
-        expect(blockMocks.blockUser).toHaveBeenCalledWith('bob-pubkey', 'me-pubkey', 'Harassment');
+        expect(blockMocks.blockUser).toHaveBeenCalledWith('bob-pubkey', 'me-pubkey', 'Harassment', undefined, 'Bob');
     });
 
     it('a sender already on the list: reported, and the card drops', async () => {

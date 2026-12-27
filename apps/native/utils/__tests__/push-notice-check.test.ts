@@ -707,6 +707,16 @@ describe('no string from a push, nor a forged target from an answer, reaches the
         expect(noticeRoute('decision.open', null)).toBe('/(tabs)');
     });
 
+    it("someone several members have blocked: an owner's or admin's bell row opens that member's profile, their key in the node's own shape; anything else lands on Settings (slice R3)", () => {
+        const WHO = 'ab'.repeat(32);
+        expect(noticeRoute('owner.blocks', { screen: 'profile', publicKey: WHO })).toBe(`/public-profile?publicKey=${WHO}`);
+        expect(noticeHasDestination('owner.blocks', { screen: 'profile', publicKey: WHO })).toBe(true);
+        for (const bad of [...FORGED, WHO.toUpperCase(), WHO.slice(1), `${WHO}0`, `${WHO}&callsign=x`, 42, null, ['a'], { a: 1 }]) {
+            expect(noticeRoute('owner.blocks', { screen: 'profile', publicKey: bad })).toBe('/(tabs)/settings');
+        }
+        expect(noticeRoute('owner.blocks', null)).toBe('/(tabs)/settings');
+    });
+
     it('a removal vote, to its voters and to the member it is about, and their reply taken down, land on Commons, Decide; without it, on Home (removal by vote, Amendment A)', () => {
         for (const kind of ['decision.removal', 'account.removal-vote', 'account.reply-taken-down'] as const) {
             expect(noticeRoute(kind, { screen: 'decide' })).toBe('/(tabs)/projects?section=decide');

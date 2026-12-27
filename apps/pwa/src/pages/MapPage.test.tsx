@@ -5819,7 +5819,7 @@ describe('MapPage: New Post is a chooser, then a full-screen form (SM4)', () => 
         expect(localStorage.getItem('beanpool_composer_draft') ?? JSON.stringify(localStorage)).toContain('Lemons');
     });
 
-    it.each([['lands', true], ['fails', false]] as const)('closed while it is sending, a send that %s opens, asks and loses nothing', async (_name, lands) => {
+    it.each([['lands', true, 'Close new post'], ['fails', false, 'Close new post'], ['lands', true, 'Back']] as const)('left while it is sending, a send that %s opens, asks and loses nothing (%#)', async (_name, lands, way) => {
         let answer!: () => void;
         vi.spyOn(api, 'createMarketplacePost').mockImplementation(() => new Promise((resolve, reject) => {
             answer = () => (lands ? resolve({ success: true, post: { id: 'p1' } } as any) : reject(new Error('offline')));
@@ -5835,7 +5835,8 @@ describe('MapPage: New Post is a chooser, then a full-screen form (SM4)', () => 
         await confirmPin();
         type(panel, 'Beans', '2');
         await press(within(panel).getByRole('button', { name: 'Post Offer' }));
-        await press(within(panel).getByRole('button', { name: 'Close new post' }));
+        await press(within(panel).getByRole('button', { name: way }));
+        expect(view.queryByTestId('map-new-post-panel')).toBeNull();
         await act(async () => { answer(); });
         expect(onNavigate).not.toHaveBeenCalled();
         expect(window.alert).not.toHaveBeenCalled();

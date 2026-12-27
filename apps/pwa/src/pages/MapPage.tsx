@@ -332,6 +332,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null } | null>(null);
     // Which opening of the composer this is: a send that answers after the member left it asks and opens nothing.
     const composerSession = useRef(0);
+    // The page gone is the form left too.
+    useEffect(() => () => { composerSession.current += 1; }, []);
     // The New Post panel's fifth button, Local knowledge, shows only where Learn is on here (slice K4): asked once a member opens it.
     const learnLive = useLearn(!!identity && !visitor && showNewPost).mode === 'live';
     // Events (docs/events-on-the-map.md §3). Start and end hold <input type="datetime-local"> values.
@@ -3516,7 +3518,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 title={eventEdit ? t('Edit Event') : eventIsCopy ? t('Copy Event') : t('New Post')}
                 hidden={covered || pinDropMode}
                 onClose={closeNewPost}
-                onBack={kindPicked && !eventEdit ? backToChooser : undefined}
+                // While it is sending, Back leaves the form: there is no kind to change any more.
+                onBack={kindPicked && !eventEdit ? (posting ? closeNewPost : backToChooser) : undefined}
                 footer={kindPicked && !pollWeekHolds ? renderSubmit() : undefined}
             >
                 {/* A post started earlier and kept in this browser (lib/composer-draft.ts), back in the form: the phone's
@@ -4102,7 +4105,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             <CategoryField
                                 value={newPostCategory}
                                 invalid={validationErrors.has('category')}
-                                open={categorySheet.open}
+                                open={categorySheet.open && !covered}
                                 onOpen={categorySheet.show}
                                 onClose={categorySheet.hide}
                                 onSelect={id => {

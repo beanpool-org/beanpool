@@ -12,6 +12,7 @@ import {
     RefreshControl,
     type NativeSyntheticEvent,
     type NativeScrollEvent,
+    useWindowDimensions,
 } from 'react-native';
 import { Alert } from '../../utils/keyboard-alert';
 import { keyboardAwareList } from '../../components/keyboardAwareList';
@@ -22,6 +23,7 @@ import * as Sharing from 'expo-sharing';
 import { useIdentity } from '../IdentityContext';
 import { getBalance, getTransactions, getAllCommunityMembers, sendTransfer, getPledgeHistory, getEscrowTotal, signedRequest, refreshBalanceFromServer, getTreasuryDetail, readNodeTransactions, sentTransactionIds } from '../../utils/db';
 import { useOwnProfile } from '../../utils/use-own-profile';
+import { isSmallScreen } from '../../utils/small-screen';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { hapticSuccess, hapticWarning } from '../../utils/haptics';
 import { CurrencyDisplay } from '../../components/CurrencyDisplay';
@@ -291,11 +293,17 @@ export default function LedgerScreen() {
 
     // Labels drawn in capitals are written in capitals in the words themselves (never textTransform, which upper-cases a
     // translation by the phone's rules, not its language's).
+    // Three tiles side by side are 81 dp each on a small screen: a long word ("Treuhänderisch") runs out of its tile there, so
+    // they go one under another.
+    const { width, fontScale } = useWindowDimensions();
+    const stacked = isSmallScreen(width, fontScale);
+
     const styles = useStyles(({ colors }) => StyleSheet.create({
         root: { flex: 1, backgroundColor: colors.surface.page },
 
         // Top bar
-        topBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
+        // The balance goes on under the name where the two don't fit side by side (a large balance at 320 dp and 1.3× text).
+        topBar: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 8, alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 16, paddingVertical: 14, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
         // The figure couldn't be updated: its line goes on under it as one card, at its right, the words and the button side
         // by side or, in a longer language or at large text, one under the other.
         topBarOverStale: { paddingBottom: 4, borderBottomWidth: 0 },
@@ -305,7 +313,7 @@ export default function LedgerScreen() {
         howBeansDoor: { minHeight: 48, alignSelf: 'center', justifyContent: 'center', paddingHorizontal: 12, marginTop: 8 },
         howBeansDoorText: { fontSize: 14, fontWeight: '600', color: colors.text.secondary, textAlign: 'center' },
         balanceStaleRetryText: { fontSize: 13, fontWeight: '800', color: colors.feedback.info.fg, textDecorationLine: 'underline' },
-        profileChunk: { flexDirection: 'row', alignItems: 'center', gap: 10, flex: 1 },
+        profileChunk: { flexDirection: 'row', alignItems: 'center', gap: 10, flexGrow: 1, flexShrink: 1 },
         avatarRing: { width: 56, height: 56, borderRadius: 28, borderWidth: 2.5, borderColor: colors.brand.primary, overflow: 'hidden', shadowColor: colors.brand.primary, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.2, shadowRadius: 4, elevation: 3 },
         profileName: { fontSize: 17, fontWeight: '800', color: colors.text.heading, marginBottom: 3 },
         tierChip: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 12, borderWidth: 1, alignSelf: 'flex-start' },
@@ -313,7 +321,7 @@ export default function LedgerScreen() {
         tierChipText: { fontSize: 11, fontWeight: '700' },
 
         // Big balance — the whole point of this page
-        balanceChunk: { alignItems: 'flex-end', paddingLeft: 8 },
+        balanceChunk: { alignItems: 'flex-end', paddingLeft: 8, marginLeft: 'auto' },
         bigBalance: { fontSize: 34, fontWeight: '900', letterSpacing: -1 },
         balanceWord: { fontSize: 10, fontWeight: '800', color: colors.text.muted, letterSpacing: 1.5, marginTop: 0 },
 
@@ -386,8 +394,11 @@ export default function LedgerScreen() {
         walletHero: { borderRadius: 20, padding: 20, borderWidth: 1, marginBottom: 16 },
         walletBigBalance: { fontSize: 42, fontWeight: '900', letterSpacing: -2, marginVertical: 8 },
         walletMetricRow: { flexDirection: 'row', backgroundColor: colors.surface.subtle, borderRadius: 14, overflow: 'hidden', marginTop: 16 },
-        walletMetric: { flex: 1, alignItems: 'center', minHeight: 44, paddingVertical: 10, gap: 3 },
+        walletMetricStack: { flexDirection: 'column' },
+        walletMetric: { alignItems: 'center', minHeight: 44, paddingVertical: 10, paddingHorizontal: 4, gap: 3 },
+        walletMetricShare: { flex: 1 },
         walletMetricDivider: { width: 1, backgroundColor: colors.border.default },
+        walletMetricRule: { height: 1, backgroundColor: colors.border.default },
         walletMetricVal: { fontSize: 15, fontWeight: '800', color: colors.text.heading },
         walletMetricLabel: { fontSize: 10, fontWeight: '700', color: colors.text.muted, letterSpacing: 0.5, textAlign: 'center' },
         circRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4, gap: 8 },
@@ -853,13 +864,14 @@ export default function LedgerScreen() {
                 <Pressable accessibilityRole="button" accessibilityLabel={t('How trust works')} hitSlop={12} style={styles.heroInfo} onPress={openLevelsGuide}>
                     <MaterialCommunityIcons name="information-outline" size={18} color={colors.text.muted} />
                 </Pressable>
-                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14, marginBottom: 12 }}>
+                <View style={{ flexDirection: 'row', alignItems: 'center', gap: 14 }}>
                     {!standingUnread && <TrustBadge level={levelKey} size={60} />}
-                    <View style={{ flex: 1, paddingRight: 18 }}>
-                        <Text style={styles.tierHeroLabel}>{t(LEVEL_WORDS.yourLevel)}</Text>
-                        <Text testID="ledger-level-name" style={[styles.tierHeroName, { color: standingUnread ? colors.text.muted : tier.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{standingUnread ? WALLET_NO_FIGURE : t(LEVEL_NAME_WORDS[tier.name])}</Text>
-                        {!standingUnread && <Text testID="ledger-level-line" style={styles.heroSub}>{levelPlaceLine(tierIdx)}</Text>}
-                    </View>
+                    <Text style={[styles.tierHeroLabel, { flex: 1, paddingRight: 18 }]}>{t(LEVEL_WORDS.yourLevel)}</Text>
+                </View>
+                {/* The level's name has the card's width to itself: beside the badge a long one is cut at 320 dp and 1.3× text. */}
+                <View style={{ marginTop: 8, marginBottom: 12 }}>
+                    <Text testID="ledger-level-name" style={[styles.tierHeroName, { color: standingUnread ? colors.text.muted : tier.color }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{standingUnread ? WALLET_NO_FIGURE : t(LEVEL_NAME_WORDS[tier.name])}</Text>
+                    {!standingUnread && <Text testID="ledger-level-line" style={styles.heroSub}>{levelPlaceLine(tierIdx)}</Text>}
                 </View>
                 {!standingUnread && badgeWasGiven(tierIdx, totalCredit) && <Text testID="ledger-badge-given" style={styles.levelText}>{t(LEVEL_WORDS.badgeGiven)}</Text>}
                 {!standingUnread && <>
@@ -951,14 +963,14 @@ export default function LedgerScreen() {
                         amount={creditUnread ? walletFigure(null) : signedBalance(balanceState.balance_c)}
                     />
                     {/* Key metrics strip */}
-                    <View style={styles.walletMetricRow}>
-                        <Pressable style={styles.walletMetric} accessibilityRole="button" onPress={() => setShowCommonsInfo(true)}>
+                    <View testID="ledger-metrics" style={[styles.walletMetricRow, stacked && styles.walletMetricStack]}>
+                        <Pressable style={[styles.walletMetric, !stacked && styles.walletMetricShare]} accessibilityRole="button" onPress={() => setShowCommonsInfo(true)}>
                             <MaterialCommunityIcons name="sprout" size={14} color={colors.feedback.warning.fg} />
                             <CurrencyDisplay asView style={[styles.walletMetricVal, { color: colors.feedback.warning.fg }]} amount={fromStanding(balanceState.commons_c)} />
                             <Text style={styles.walletMetricLabel}>{t(WALLET_WORDS.commons)}</Text>
                         </Pressable>
-                        <View style={styles.walletMetricDivider} />
-                        <View style={styles.walletMetric}>
+                        <View style={stacked ? styles.walletMetricRule : styles.walletMetricDivider} />
+                        <View style={[styles.walletMetric, !stacked && styles.walletMetricShare]}>
                             <MaterialCommunityIcons name="scale-balance" size={14} color={colors.text.secondary} />
                             {/* One name everywhere (credit bar R4): the card's "credit line", as a figure: 500, not −500. */}
                             <Text testID="ledger-metric-credit-line" style={styles.walletMetricVal}>{fromStanding(creditLine)}</Text>
@@ -967,11 +979,11 @@ export default function LedgerScreen() {
                         </View>
                         {escrowTotal > 0 && (
                             <>
-                                <View style={styles.walletMetricDivider} />
+                                <View style={stacked ? styles.walletMetricRule : styles.walletMetricDivider} />
                                 {/* The total opens the deals that hold it: Your deals, In Progress (the Market's sheet, as the listing's "All your deals" does).
                                     In preview it is Example Valley's, and like every button there it opens the marker's sheet and goes nowhere. */}
                                 <Pressable
-                                    style={styles.walletMetric}
+                                    style={[styles.walletMetric, !stacked && styles.walletMetricShare]}
                                     accessibilityRole="button"
                                     accessibilityHint={t('Opens your deals in progress')}
                                     testID="ledger-in-escrow"

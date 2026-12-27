@@ -904,17 +904,16 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
 
                     {/* A level and nothing else (design §2.7): no credit line, no Send, no lock. */}
                     <div className="bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-800 rounded-2xl p-5 shadow-sm" style={standingUnread ? undefined : { borderColor: tier.border, backgroundColor: tier.bg }} data-testid="ledger-trust-card">
-                        <div className="flex items-start gap-3">
+                        <div className="flex items-center gap-3">
                             {!standingUnread && <span className="text-4xl leading-none shrink-0" aria-hidden="true">{tier.emoji}</span>}
-                            <div className="flex-1 min-w-0">
-                                <span className="block text-xs font-bold text-nature-700 dark:text-nature-300">{t(LEVEL_WORDS.yourLevel)}</span>
-                                <div className={`text-2xl font-black leading-tight [overflow-wrap:anywhere] ${standingUnread ? 'text-text-muted dark:text-nature-300' : ''}`} style={standingUnread ? undefined : { color: tier.color }} data-testid="ledger-level-name">{standingUnread ? WALLET_NO_FIGURE : t(LEVEL_NAME_WORDS[tier.name])}</div>
-                                {!standingUnread && <div className="text-xs font-semibold text-nature-700 dark:text-nature-300 mt-0.5" data-testid="ledger-level-line">{levelPlaceLine(tierIdx)}</div>}
-                            </div>
+                            <span className="flex-1 min-w-0 text-xs font-bold text-nature-700 dark:text-nature-300">{t(LEVEL_WORDS.yourLevel)}</span>
                             {onNavigate && (
-                                <button type="button" onClick={() => onNavigate('guide', 'trust-badges')} aria-label={t('How trust works')} className="shrink-0 min-w-[44px] min-h-[44px] -mt-2 -mr-2 bg-transparent border-0 cursor-pointer text-lg text-nature-600 dark:text-nature-300">ⓘ</button>
+                                <button type="button" onClick={() => onNavigate('guide', 'trust-badges')} aria-label={t('How trust works')} className="shrink-0 self-start min-w-[44px] min-h-[44px] -mt-2 -mr-2 bg-transparent border-0 cursor-pointer text-lg text-nature-600 dark:text-nature-300">ⓘ</button>
                             )}
                         </div>
+                        {/* The level's name has the card's width to itself: beside the badge it broke mid-word at 320 px and 130 % text. */}
+                        <div className={`mt-2 text-2xl font-black leading-tight [overflow-wrap:anywhere] ${standingUnread ? 'text-text-muted dark:text-nature-300' : ''}`} style={standingUnread ? undefined : { color: tier.color }} data-testid="ledger-level-name">{standingUnread ? WALLET_NO_FIGURE : t(LEVEL_NAME_WORDS[tier.name])}</div>
+                        {!standingUnread && <div className="text-xs font-semibold text-nature-700 dark:text-nature-300 mt-0.5" data-testid="ledger-level-line">{levelPlaceLine(tierIdx)}</div>}
                         {!standingUnread && (
                             <div className="mt-3 text-sm font-semibold text-nature-800 dark:text-nature-200">
                                 {badgeWasGiven(tierIdx, totalCredit) && <p className="m-0 mb-1" data-testid="ledger-badge-given">{t(LEVEL_WORDS.badgeGiven)}</p>}
@@ -1248,7 +1247,8 @@ export function LedgerPage({ identity, onNavigate, isMember, preview = false, wa
                     })()}
 
                     {/* Transaction history */}
-                    <div className={preview ? 'flex flex-wrap justify-between items-center gap-2 mb-1 px-1' : 'flex justify-between items-center mb-1 px-1'}>
+                    {/* The heading and Export wrap: side by side they ran past 320 px in Tamil at 130 % text. */}
+                    <div className="flex flex-wrap justify-between items-center gap-2 mb-1 px-1">
                         <h3 className="text-lg font-bold text-nature-950 dark:text-white">{t('Recent Transactions')}</h3>
                         {preview ? <LocalCommunityAction feature="beans" label={t('Export mine')} className="text-[11px]" {...ways} /> : <button
                             onClick={async () => {

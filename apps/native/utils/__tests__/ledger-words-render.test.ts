@@ -54,7 +54,7 @@ vi.mock('react-native', () => {
     return {
         Platform: { OS: 'android', select: (o: Record<string, unknown>) => o.android ?? o.default },
         Image: el('img'),
-        Dimensions: { get: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }) },
+        Dimensions: { get: () => ({ scale: 1.5, ...display }) },
         FlatList: ({ data, renderItem, keyExtractor, ListHeaderComponent, ListEmptyComponent }: Record<string, any>) => createElement('div', null,
             ListHeaderComponent,
             data.length
@@ -78,10 +78,12 @@ vi.mock('react-native', () => {
         LayoutAnimation: { configureNext() {}, create: () => ({}), Presets: { easeInEaseOut: {} } },
         I18nManager: { getConstants: () => ({ localeIdentifier: 'en_US' }), allowRTL: () => {}, forceRTL: () => {} },
         NativeModules: {},
-        useWindowDimensions: () => ({ width: 320, height: 569, scale: 1.5, fontScale: 1.3 }),
+        useWindowDimensions: () => ({ scale: 1.5, ...display }),
     };
 });
 const pushes = vi.hoisted(() => [] as unknown[]);
+// The phone's screen. The floor the app is drawn for: 320 dp with 1.3x text.
+const display = vi.hoisted(() => ({ width: 320, height: 569, fontScale: 1.3 }));
 vi.mock('expo-router', async () => {
     const { useEffect: effect } = await import('react');
     return {
@@ -190,6 +192,7 @@ beforeEach(() => {
     alerts.said.length = 0;
     alerts.buttons.length = 0;
     pushes.length = 0;
+    Object.assign(display, { width: 320, height: 569, fontScale: 1.3 });
     net.calls.length = 0;
     blocked.keys = ['rex-key'];
     ledger.balance = RESIDENT;
@@ -558,6 +561,18 @@ describe('the Ledger at 320 dp with 1.3× text, in the pseudo-locale', () => {
         for (const name of ['Traded in the Market', 'People you have traded with', 'Your reviews']) {
             expect(styleOf(spanSaying(xx(name))!.parentElement).flexWrap, name).toBe('wrap');
         }
+    });
+
+    it('the Wallet\'s tiles go one under another, and sit side by side on a wide screen', async () => {
+        const tiles = () => Array.from(byTestId('ledger-metrics')!.querySelectorAll(':scope > button, :scope > div'))
+            .filter((e) => e.textContent).map((e) => styleOf(e).flex);
+        await renderIn('xx');
+        expect(styleOf(byTestId('ledger-metrics')).flexDirection).toBe('column');
+        expect(tiles()).toEqual([undefined, undefined, undefined]);
+        Object.assign(display, { width: 412, fontScale: 1 });
+        await renderIn('xx');
+        expect(styleOf(byTestId('ledger-metrics')).flexDirection).toBe('row');
+        expect(tiles()).toEqual([1, 1, 1]);
     });
 
     it('the rows that hold words side by side let them wrap rather than run past the edge', async () => {

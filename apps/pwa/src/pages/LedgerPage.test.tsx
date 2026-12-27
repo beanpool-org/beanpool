@@ -117,7 +117,8 @@ describe('LedgerPage at 320px with 1.3x text', () => {
         await screen.findByTestId('ledger-level-badge');
         // The widest level name (Greek "Νεοεισερχόμενος") at 320 px with 1.3x text wraps, never running past the card.
         expect(screen.getByTestId('ledger-level-name')).toHaveClass('[overflow-wrap:anywhere]');
-        expect(screen.getByTestId('ledger-level-name').parentElement).toHaveClass('flex-1', 'min-w-0');
+        // It is the card's own child, with the card's width to itself: no longer a column beside the badge (MW5).
+        expect(screen.getByTestId('ledger-level-name').parentElement).toBe(screen.getByTestId('ledger-trust-card'));
         const here = screen.getByTestId('level-here');
         expect(here).toHaveTextContent('You are here');
         expect(here).toHaveClass('block');

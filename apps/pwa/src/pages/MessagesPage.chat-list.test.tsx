@@ -74,7 +74,7 @@ describe('a row', () => {
         await open();
         const lines: Array<[string, string]> = [
             ['Bo', '📷 Photo'], ['Cy', '🎤 Voice message'], ['Di', 'This message was deleted'],
-            ['Eve', 'Trust hold cancelled and funds refunded.'], ['Fay', 'Message'], ['Gil', 'No messages yet'],
+            ['Eve', 'Deal cancelled. The Beans went back to the buyer.'], ['Fay', 'Message'], ['Gil', 'No messages yet'],
         ];
         for (const [name, words] of lines) expect(within(row(name)).getByTestId('chat-row-last-line').textContent, name).toBe(words);
         expect(within(row('Bo')).getByTestId('chat-row-time').textContent).toBe(rowTime(LINE_AT));

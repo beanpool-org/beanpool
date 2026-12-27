@@ -1,16 +1,26 @@
 /**
  * The top of the web chat list (slice CH2, DESIGN-chat-whatsapp-2612-fable.md §4), the phone's app/(tabs)/chats.tsx in the
- * same words: the Messages · Groups panes, then one row of tools for Messages (search, Filter and sort, Contacts, New
+ * same words: the Messages · Groups · People panes (People is a pane of Chat, never a tab of its own), then one row of tools for Messages (search, Filter and sort, Contacts, New
  * message), never wrapping, each target 44 px, with the phone's Filter and sort sheet under it.
  */
 import { type CSSProperties, type ReactNode } from 'react';
-import { CHAT_LIST_PANES, chatListFiltersOn, NO_CHAT_LIST_FILTERS, t, type ChatListFilters, type ChatListPane, type ChatListSort } from '@beanpool/core';
+import { CHAT_LIST_PANES, chatListFiltersOn, NO_CHAT_LIST_FILTERS, t, word, type ChatListFilters, type ChatListPane, type ChatListSort, type WordKey } from '@beanpool/core';
 import { contactsHoverLine } from './ContactsInfo';
 
-export function ChatListPanes({ pane, onPane, groupsUnread }: { pane: ChatListPane; onPane: (pane: ChatListPane) => void; groupsUnread: number }) {
+/** A pane of the Chat tab: a chat list's two, and People. */
+export type ChatTabPane = ChatListPane | 'people';
+
+/** The phone's Talk switch (app/(tabs)/chats.tsx TALK_PANES), in the same words. */
+const PANES: ReadonlyArray<{ id: ChatTabPane; label: WordKey }> = [...CHAT_LIST_PANES, { id: 'people', label: word('People', 'talk pane') }];
+
+export function ChatListPanes({ pane, onPane, groupsUnread, people = false }: {
+    pane: ChatTabPane; onPane: (pane: ChatTabPane) => void; groupsUnread: number;
+    /** People is one of the panes (the Chat tab's own; a page drawn without it has the two chat lists alone). */
+    people?: boolean;
+}) {
     return (
-        <div data-testid="conversation-filter-chips" style={{ display: 'flex', gap: '3px', padding: '3px', marginBottom: '0.5rem', background: 'var(--bg-hover)', borderRadius: '12px' }}>
-            {CHAT_LIST_PANES.map((entry) => {
+        <div data-testid="conversation-filter-chips" style={{ display: 'flex', flexWrap: 'wrap', gap: '3px', padding: '3px', marginBottom: '0.5rem', background: 'var(--bg-hover)', borderRadius: '12px' }}>
+            {PANES.filter((entry) => people || entry.id !== 'people').map((entry) => {
                 const id = entry.id;
                 const active = pane === id;
                 const name = t(entry.label);
@@ -23,8 +33,10 @@ export function ChatListPanes({ pane, onPane, groupsUnread }: { pane: ChatListPa
                         aria-pressed={active}
                         aria-label={count > 0 ? t('{label}, {count} unread', { label: name, count }) : undefined}
                         style={{
-                            flex: '1 1 0', minWidth: 0, minHeight: '44px', padding: '0.25rem 0.5rem', border: 'none', borderRadius: '9px',
-                            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', overflowWrap: 'anywhere',
+                            // A name is never broken mid-word: a pane is at least as wide as its longest word, and where the panes
+                            // can't sit side by side (320px at 1.3x in a long language) the row wraps, as PeoplePage's panes do.
+                            flex: '1 1 min-content', maxWidth: '100%', minHeight: '44px', padding: '0.25rem 0.5rem', border: 'none', borderRadius: '9px',
+                            display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', wordBreak: 'keep-all', overflowWrap: 'break-word',
                             background: active ? 'var(--bg-card)' : 'transparent', color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
                             boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none', font: 'inherit', fontWeight: active ? 800 : 600, cursor: 'pointer',
                         }}

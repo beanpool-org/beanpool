@@ -1383,6 +1383,7 @@
   "Pending Wage Claims ({n})": "保留中の報酬請求（{n}）",
   "People": "メンバー",
   "People\u0004tab": "仲間",
+  "People\u0004talk pane": "仲間",
   "People asking to join this community. Invite makes an invite that only their key can use, and their app finds it by itself. Not now tells them nothing more than \"no answer yet\".": "このコミュニティへの参加を申請している人たち。「招待」を押すと、その人の鍵だけが使える招待が作成され、相手のアプリが自動で見つけます。「今はしない」を選ぶと、相手には「まだ返答はありません」とだけ表示されます。",
   "People navigation": "メンバーナビゲーション",
   "People who added you": "あなたを追加した人",

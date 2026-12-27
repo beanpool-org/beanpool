@@ -41,6 +41,8 @@ interface Props extends LocalCommunityWays {
     canSeeKnocks?: boolean;
     /** Opened from the bell's `credit` row or the Invites door: Community with Show credit on at this chip (App carries it). */
     creditStart?: CreditStart | null;
+    /** Drawn under the Chat tab's own switches (ChatTabPage), which have the space above it. */
+    inChat?: boolean;
 }
 
 type SubView = 'friends' | 'community' | 'invites';
@@ -123,7 +125,7 @@ function PersonButton({ person, avatarUrl, size = 36, line, onOpen }: { person: 
     );
 }
 
-export function PeoplePage({ identity, initialView = 'friends', navNonce, onViewChange, fromNotice, onNavigate, onOpenProfile, preview, canSeeKnocks, creditStart, ...ways }: Props) {
+export function PeoplePage({ identity, initialView = 'friends', navNonce, onViewChange, fromNotice, onNavigate, onOpenProfile, preview, canSeeKnocks, creditStart, inChat, ...ways }: Props) {
     const [view, setView] = useState<SubView>(initialView);
     // Invites was opened from the line "N people asked to join" (App carries it across a remount; it ends here with the next
     // pill the member picks, and in App with a tab-bar visit): WantsToJoin says so if nobody is waiting now.
@@ -437,7 +439,7 @@ export function PeoplePage({ identity, initialView = 'friends', navNonce, onView
     }, []);
 
     return (
-        <div className="p-4 md:p-6 max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full">
+        <div className={`${inChat ? 'px-4 pb-4 md:px-6 md:pb-6' : 'p-4 md:p-6'} max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full`}>
             {/* Sub-nav pills */}
             <div className="flex flex-wrap gap-1 mb-5 bg-oat-100 dark:bg-nature-900 rounded-xl p-1 shadow-inner border border-nature-200 dark:border-nature-800" role="tablist" aria-label={t('People navigation')}>
                 {SUB_VIEWS.map(v => (

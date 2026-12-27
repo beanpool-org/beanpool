@@ -67,7 +67,7 @@ import { PulsePage } from './pages/PulsePage';
 import { LearnPage, type LearnTarget } from './pages/LearnPage';
 import { HomePage } from './pages/HomePage';
 import { MobileHeader, SidebarStatus } from './components/AppHeader';
-import { KNOWLEDGE_NAMES, dealsNeedingMe, forumDoorOfSearch, helpSheetFor, hiddenTabsFor, t, tourStepForTab, tourSteps, webHelpKey, word, type Guide, type HomeSearchSettings, type WordKey } from '@beanpool/core';
+import { KNOWLEDGE_NAMES, MAIN_TABS, MAIN_TAB_ROUTES, dealsNeedingMe, forumDoorOfSearch, helpSheetFor, mainTabsFor, t, tourStepForTab, tourSteps, webHelpKey, word, type Guide, type HomeSearchSettings, type MainTabId, type WordKey } from '@beanpool/core';
 import { takeKeptLinkedTopic } from './lib/forum-public';
 import type { ForumDoor } from './pages/ForumPage';
 import { TourBar } from './components/TourBar';
@@ -116,6 +116,22 @@ export const NAV_LABEL_FONT_SIZE = 'clamp(11px, 3.4vw, 13px)';
 
 /** The smallest a tab's name is drawn to fit its share of the row: 15 % off at most (see useFitNavLabels). */
 export const NAV_LABEL_MIN_SCALE = 0.85;
+/** And never under this many px, whatever the scale says (a tab's name is read at arm's length, DESIGN-looks §5.2). */
+export const NAV_LABEL_MIN_PX = 11;
+/** A name's drawn size: the screen's, scaled to fit its tab, never under the floor. */
+export const NAV_LABEL_STYLE_SIZE = `max(${NAV_LABEL_MIN_PX}px, calc(${NAV_LABEL_FONT_SIZE} * var(--nav-label-scale, 1)))`;
+/** No tab is narrower than a thumb's target (DESIGN-web-phone-parity §4.2): six of them fit a 320px row with room to share. */
+export const NAV_TAB_MIN_WIDTH = 44;
+
+/** The main tabs' names and icons on the web, in its own words (the list and its order are core's MAIN_TABS). */
+const TAB_LOOK: Record<MainTabId, { label: WordKey; emoji: string }> = {
+    home: { label: word('Home', 'tab'), emoji: '🏠' },
+    market: { label: word('Market', 'tab'), emoji: '🤝' },
+    map: { label: word('Map', 'tab'), emoji: '🗺️' },
+    chat: { label: word('Chat', 'tab'), emoji: '💬' },
+    commons: { label: word('Commons', 'tab'), emoji: '🌱' },
+    ledger: { label: word('Ledger', 'tab'), emoji: '📊' },
+};
 
 /**
  * The room, in px, a name drawn smaller is left beside it. Letters don't shrink exactly with their size and the browser
@@ -157,15 +173,16 @@ function useFitNavLabels(drawn: string): (nav: HTMLElement | null) => void {
             for (const label of labels) {
                 label.style.removeProperty('--nav-label-scale');
                 const button = label.closest('button');
-                if (button) button.style.minWidth = '0px';
+                if (button) button.style.minWidth = `${NAV_TAB_MIN_WIDTH}px`;
             }
             // First the widest words take the room they need at the smallest size, measured at that size (the button
             // adds its own edge). That comes out of the others' room, which can put another word over, so look again
             // (a tab is widened once)…
+            const widened = new Set<HTMLButtonElement>();
             for (let pass = 0; pass < labels.length; pass++) {
                 const wider = labels.flatMap((label) => {
                     const button = label.closest('button');
-                    if (!button || button.style.minWidth !== '0px') return [];
+                    if (!button || widened.has(button)) return [];
                     label.style.setProperty('--nav-label-scale', String(NAV_LABEL_MIN_SCALE));
                     const { need, room } = navLabelWidths(label);
                     label.style.removeProperty('--nav-label-scale');
@@ -173,7 +190,10 @@ function useFitNavLabels(drawn: string): (nav: HTMLElement | null) => void {
                     return [{ button, width: Math.ceil(need + NAV_LABEL_SPARE + button.getBoundingClientRect().width - room) }];
                 });
                 if (wider.length === 0) break;
-                for (const { button, width } of wider) button.style.minWidth = `${width}px`;
+                for (const { button, width } of wider) {
+                    button.style.minWidth = `${Math.max(NAV_TAB_MIN_WIDTH, width)}px`;
+                    widened.add(button);
+                }
             }
             // …then each name is drawn to fit the share it ended with: a little under it, and a step smaller again
             // while it is still over.
@@ -352,7 +372,8 @@ function AppScreens() {
     // A tab the member opens during the tour moves the tour to that tab's step: it follows, never scolds.
     useEffect(() => {
         if (!tourRunning || activeTab === tourTab) return;
-        const at = tourStepForTab(steps, activeTab);
+        // People is a pane of Chat: it belongs to Chat's step.
+        const at = tourStepForTab(steps, activeTab === 'people' ? 'messages' : activeTab);
         if (at >= 0) moveTour(at);
     }, [activeTab]);
     const finishTour = (kind: 'done' | 'skipped') => {
@@ -402,6 +423,14 @@ function AppScreens() {
     // Whether a chat is on the Chat tab's screen (MessagesPage onChatPage).
     const [chatOpen, setChatOpen] = useState(false);
     useEffect(() => { if (activeTab !== 'messages') setOpenChatPane(null); }, [activeTab]);
+    // People is a pane of Chat, whose list stays mounted under it (ChatTabPage): a chat left open there is closed, as
+    // choosing Chat's list would close it, so it is never read behind People.
+    const tabBeforeRef = useRef(activeTab);
+    useEffect(() => {
+        const from = tabBeforeRef.current;
+        tabBeforeRef.current = activeTab;
+        if (from === 'messages' && activeTab === 'people') setChatHomeNonce(n => n + 1);
+    }, [activeTab]);
     // Learn's "🫘 Thank {name}" (K8), and an enterprise's Send Beans (stall slice 3): the Ledger's Send form opens with the
     // recipient and the note filled in, taken once.
     const [ledgerSend, setLedgerSend] = useState<LedgerSendStart | null>(null);
@@ -1345,30 +1374,25 @@ function AppScreens() {
         setTitleUnread(totalUnread);
     }, [totalUnread]);
 
-    // Home first; the Pulse is a card on Home with its page one tap away, so Home takes its slot (design §8, §13 Q1).
-    // The tabs' names are the phone's tab words (word(…, 'tab')), so one translation serves both; "Chat" is the web's own.
-    const TABS: { id: Tab; label: WordKey; emoji: string }[] = [
-        { id: 'home', label: word('Home', 'tab'), emoji: '🏠' },
-        { id: 'marketplace', label: word('Market', 'tab'), emoji: '🤝' },
-        { id: 'map', label: word('Map', 'tab'), emoji: '🗺️' },
-        { id: 'projects', label: word('Commons', 'tab'), emoji: '🌱' },
-        { id: 'messages', label: word('Chat', 'tab'), emoji: '💬' },
-        { id: 'people', label: word('People', 'tab'), emoji: '👥' },
-        { id: 'ledger', label: word('Ledger', 'tab'), emoji: '📊' },
-    ];
-    const activeTabEntry = TABS.find(tb => tb.id === activeTab);
+    // The six main tabs, the phone's and in its order (core's MAIN_TABS); People is a pane inside Chat, as on the phone.
+    // The tabs' names are the phone's tab words (word(…, 'tab')), so one translation serves both.
+    const tabOf = (id: MainTabId) => ({ id: MAIN_TAB_ROUTES[id].web as Tab, ...TAB_LOOK[id] });
+    // The screen's own title; People shows Chat's, being one of its panes.
+    const activeTabEntry = MAIN_TABS.map(tabOf).find(tb => tb.id === (activeTab === 'people' ? 'messages' : activeTab));
     // The tabs on the strips: a node with Beans off takes Ledger off (and Commons, where Decisions are off too) unless it
     // previews them, by core's one rule, which the phone's tab bar reads too. Only the strips change: the screens still
     // open from a link, and keep their header title (activeTabEntry). Before the node's info arrives, every tab is drawn.
-    const hiddenTabs: readonly string[] = hiddenTabsFor(nodeInfo?.features);
-    const STRIP_TABS = TABS.filter(tb => !hiddenTabs.includes(tb.id));
+    const STRIP_TABS = mainTabsFor(nodeInfo?.features).map(tabOf);
     // The bottom bar's names are fitted again when the words change, the tabs on the row do, or another tab is lit.
     const fitNavLabels = useFitNavLabels([lang, activeTab, showSettings, ...STRIP_TABS.map(tb => tb.id)].join(' '));
     // The side menu has its own Pulse, right after the Market (Marty's pick 2 of 14 Nov 2026, DESIGN-pulse-home-fable.md
-    // question 2). The bottom bar has no Pulse: there the Pulse's door is the Market's, and the Market stays lit on it.
+    // question 2), and its own People, right after Chat (it has the room: DESIGN-web-phone-parity §4.2). The bottom bar has
+    // neither: the Pulse's door is the Market's and People is a pane in Chat, and those tabs stay lit on them.
     const SIDE_TABS: { id: Tab; label: WordKey; emoji: string }[] = STRIP_TABS.flatMap(tb => (tb.id === 'marketplace'
         ? [tb, { id: 'pulse' as Tab, label: word('Pulse', 'tab'), emoji: '📡' }]
-        : [tb]));
+        : tb.id === 'messages'
+            ? [tb, { id: 'people' as Tab, label: word('People', 'tab'), emoji: '👥' }]
+            : [tb]));
 
     // The mobile header's title (none on the map, which shows the community's name); MobileHeader sends the sync chip to its
     // dot alone where the title wouldn't fit beside the chip's words.
@@ -1581,7 +1605,7 @@ function AppScreens() {
                                 onClick={() => {
                                     if (tab.id === 'marketplace') setMarketClickCount(c => c + 1);
                                     if (tab.id === 'people' && activeTab !== 'people') { setPeopleSubView('friends'); setPeopleFromNotice(false); }
-                                    if (tab.id === 'messages' && activeTab === 'messages') setChatHomeNonce(n => n + 1);
+                                    if (tab.id === 'messages' && (activeTab === 'messages' || activeTab === 'people')) setChatHomeNonce(n => n + 1);
                                     setActiveTab(tab.id);
                                     setShowSettings(false);
                                     closePagesOver();
@@ -1863,7 +1887,7 @@ function AppScreens() {
                                     onThank={beansMode === 'live' ? (send) => { setLedgerSend(send); setActiveTab('ledger'); } : undefined}
                                 />
                             )}
-                            {activeTab === 'messages' && (
+                            {(activeTab === 'messages' || activeTab === 'people') && (
                                 <ChatTabPage
                                     identity={identity}
                                     openConversationId={openConversationId}
@@ -1880,22 +1904,25 @@ function AppScreens() {
                                     onPaneOpened={() => setOpenChatPane(null)}
                                     onNavigate={(tab, ctxId, txId) => navigateToTab(tab, ctxId, txId)}
                                     onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
-                                />
-                            )}
-                            {activeTab === 'people' && (
-                                <PeoplePage
-                                    identity={identity}
-                                    initialView={peopleSubView}
-                                    navNonce={peopleNavNonce}
-                                    onViewChange={(v) => { setPeopleSubView(v); setPeopleFromNotice(false); }}
-                                    fromNotice={peopleFromNotice}
-                                    onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)}
-                                    onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
-                                    preview={invitesMode === 'preview'}
-                                    canSeeKnocks={canSeeKnocks}
-                                    creditStart={peopleCredit}
-                                    onNearYou={() => setActiveTab('home')}
-                                    onGuide={(slug) => navigateToTab('guide', slug)}
+                                    onPeople={() => { setPeopleSubView('friends'); setPeopleFromNotice(false); setActiveTab('people'); }}
+                                    onChatPane={(pane) => { setOpenChatPane(pane); setActiveTab('messages'); }}
+                                    people={activeTab !== 'people' ? undefined : (
+                                        <PeoplePage
+                                            inChat
+                                            identity={identity}
+                                            initialView={peopleSubView}
+                                            navNonce={peopleNavNonce}
+                                            onViewChange={(v) => { setPeopleSubView(v); setPeopleFromNotice(false); }}
+                                            fromNotice={peopleFromNotice}
+                                            onNavigate={(tab, ctxId) => navigateToTab(tab, ctxId)}
+                                            onOpenProfile={(pubkey) => setOpenProfilePubkey(pubkey)}
+                                            preview={invitesMode === 'preview'}
+                                            canSeeKnocks={canSeeKnocks}
+                                            creditStart={peopleCredit}
+                                            onNearYou={() => setActiveTab('home')}
+                                            onGuide={(slug) => navigateToTab('guide', slug)}
+                                        />
+                                    )}
                                 />
                             )}
                             {activeTab === 'ledger' && (
@@ -2111,8 +2138,9 @@ function AppScreens() {
                     <div className="absolute inset-0 bg-black/30 pointer-events-none" />
                     <div className="relative z-10 w-full flex gap-px sm:gap-1">
                     {STRIP_TABS.map((tab) => {
-                        // The Pulse opens from the Market's door: the Market stays lit while it is open.
-                        const isActive = (activeTab === tab.id || (tab.id === 'marketplace' && activeTab === 'pulse')) && !showSettings;
+                        // The Pulse opens from the Market's door and People is a pane of Chat: that tab stays lit while either shows.
+                        const isActive = (activeTab === tab.id || (tab.id === 'marketplace' && activeTab === 'pulse')
+                            || (tab.id === 'messages' && activeTab === 'people')) && !showSettings;
                         return (
                         <button
                             key={tab.id}
@@ -2120,11 +2148,7 @@ function AppScreens() {
                                 if (tab.id === 'marketplace') {
                                     setMarketClickCount(c => c + 1);
                                 }
-                                if (tab.id === 'people' && activeTab !== 'people') {
-                                    setPeopleSubView('friends');
-                                    setPeopleFromNotice(false);
-                                }
-                                if (tab.id === 'messages' && activeTab === 'messages') setChatHomeNonce(n => n + 1);
+                                if (tab.id === 'messages' && (activeTab === 'messages' || activeTab === 'people')) setChatHomeNonce(n => n + 1);
                                 setActiveTab(tab.id);
                                 setShowSettings(false);
                                 closePagesOver();
@@ -2135,7 +2159,7 @@ function AppScreens() {
                                 flexGrow: navTabWeight(t(tab.label)),
                                 flexShrink: 1,
                                 flexBasis: 0,
-                                minWidth: 0,
+                                minWidth: NAV_TAB_MIN_WIDTH,
                                 padding: 0,
                                 background: 'transparent',
                                 border: 'none',
@@ -2209,7 +2233,7 @@ function AppScreens() {
                                 </span>
                                 {/* Sized by the screen (NAV_LABEL_FONT_SIZE): a text-scaled rem cut "Market" and
                                     "Commons" on a 320px phone at 1.3x. White on the dark chip, full strength on every tab. */}
-                                <span data-nav-label className={`${isActive ? 'text-rainbow text-dark-aura font-extrabold' : 'text-dark-aura font-semibold'} truncate max-w-full text-center`} style={{ fontSize: `calc(${NAV_LABEL_FONT_SIZE} * var(--nav-label-scale, 1))`, lineHeight: 1.1 }}>
+                                <span data-nav-label className={`${isActive ? 'text-rainbow text-dark-aura font-extrabold' : 'text-dark-aura font-semibold'} truncate max-w-full text-center`} style={{ fontSize: NAV_LABEL_STYLE_SIZE, lineHeight: 1.1 }}>
                                     {t(tab.label)}
                                 </span>
                             </div>

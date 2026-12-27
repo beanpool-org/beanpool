@@ -2135,6 +2135,7 @@
   "See results ›": "Ona matokeo ›",
   "You answered ✓": "Umejibu ✓",
   "Tap to vote ›": "Piga kura ›",
+  "Vote ›": "Piga kura ›",
   "{n} answer|{n} answers": {
     "one": "jibu {n}",
     "other": "majibu {n}"
@@ -2194,6 +2195,7 @@
   "−{amount} budget stopped": "−{amount} bajeti imesitishwa",
   "Tap an answer to vote": "Gusa jibu ili kupiga kura",
   "Open poll ›": "Fungua kura ya maoni ›",
+  "Vote: {answer}": "Piga kura: {answer}",
   "Vote: {answer}, {rate}%": "Piga kura: {answer}, {rate}%",
   "Open poll: {title}": "Fungua kura ya maoni: {title}",
   "Someone in your community asked for something you're into.": "Mtu katika jumuiya yako ameomba kitu unachokipenda.",
@@ -3869,8 +3871,7 @@
   "Loading…": "Inapakia…",
   "Closed\u0004poll": "Imefungwa",
   "Active\u0004poll": "Amilifu",
-  "Closes in {n}h": "Inafungwa baada ya saa {n}",
-  "Closes in {n}d": "Inafungwa baada ya siku {n}",
+  "Closes {date}": "Inafungwa {date}",
   "Closing now": "Inafungwa sasa",
   "{n}m left|{n}m left": {
     "one": "imebaki dakika {n}",

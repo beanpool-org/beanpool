@@ -2403,6 +2403,7 @@
   "See results ›": "عرض النتائج ›",
   "You answered ✓": "لقد أجبت ✓",
   "Tap to vote ›": "صوّت ›",
+  "Vote ›": "صوّت ›",
   "{n} answer|{n} answers": {
     "zero": "{n} إجابة",
     "one": "{n} إجابة",
@@ -2470,6 +2471,7 @@
   "−{amount} budget stopped": "−{amount} تم إيقاف الميزانية",
   "Tap an answer to vote": "اضغط على إجابة للتصويت",
   "Open poll ›": "فتح الاستطلاع ›",
+  "Vote: {answer}": "صوّت: {answer}",
   "Vote: {answer}, {rate}%": "صوّت: {answer}، {rate}%",
   "Open poll: {title}": "فتح الاستطلاع: {title}",
   "Someone in your community asked for something you're into.": "طلب أحد أفراد مجتمعك شيئًا يهمّك.",
@@ -4537,8 +4539,7 @@
   "Loading…": "جارٍ التحميل…",
   "Closed\u0004poll": "مغلق",
   "Active\u0004poll": "نشط",
-  "Closes in {n}h": "يُغلق خلال {n} س",
-  "Closes in {n}d": "يُغلق خلال {n} ي",
+  "Closes {date}": "يُغلق في {date}",
   "Closing now": "يغلق الآن",
   "{n}m left|{n}m left": {
     "zero": "بقي {n} د",

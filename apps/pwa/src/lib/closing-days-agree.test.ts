@@ -47,18 +47,21 @@ describe("Home's day and the card's count agree, and Decide and a group vote cou
             expect(closingDaysAway(iso, n)).toBe(days);
             // Home names the day itself: its weekday within the week, its date after.
             expect(closesIn(iso, n), "Home's Decide card").toBe(days < 7 ? `closes ${formatDate(at, 'weekday')}` : `closes ${formatDate(at, 'day-month')}`);
-            expect(pollClosesWords(iso, false, n), "the poll's card, grid tile and page").toBe(`Closes in ${days}d`);
+            // The card names the day itself (one date style, "Closes 12 Feb"): the day `days` days on, the one Home counts to.
+            const from = new Date(n);
+            expect(pollClosesWords(iso, false, n), "the poll's card, grid tile and page")
+                .toBe(`Closes ${formatDate(new Date(from.getFullYear(), from.getMonth(), from.getDate() + days), 'day-month')}`);
             expect(decisionTimeLeft(iso, n), "Commons' Decide").toBe(`${days} days left`);
             expect(scopedClosesWords(iso, n), "a group's or an enterprise's vote").toBe(`closes in ${days} days`);
         });
     }
 
-    it('tomorrow is tomorrow on Home and 1 day on the card', () => {
+    it('tomorrow is tomorrow on Home and the next day on the card', () => {
         process.env.TZ = 'Australia/Sydney';
         const n = local([2026, 12, 25, 10, 0]);
         const iso = new Date(local([2026, 12, 26, 13, 0])).toISOString();
         expect(closesIn(iso, n)).toBe('closes tomorrow');
-        expect(pollClosesWords(iso, false, n)).toBe('Closes in 1d');
+        expect(pollClosesWords(iso, false, n)).toBe('Closes 26 Dec');
     });
 });
 
@@ -74,6 +77,9 @@ describe('each screen says it through core, with no day count of its own', () =>
         const decide = src('components/DecideSection.tsx');
         expect(decide).toMatch(/decisionTimeLeft\(item\.closesAt\)/);
         expect(decide).not.toMatch(/Math\.ceil\(diffMs/);
+    });
+    it("Home's poll line is the card's own words", () => {
+        expect(src('pages/HomePage.tsx')).toMatch(/const pollCloses = pollClosesWords\(d\.poll\.closesAt, false, now\)/);
     });
     it("Home's lines", () => {
         const home = src('lib/home-cards.ts');

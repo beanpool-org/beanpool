@@ -11,11 +11,14 @@
  *
  * Fails before the fix: closingDaysAway, pollClosesWords and decisionTimeLeft did not exist (each app had its own card rule,
  * whole 24 hours, and its own Decide rule, part days up), and scopedClosesWords counted whole 24 hours (the walk's row said 48).
+ *
+ * Since 27 Dec 2026 (DESIGN-market-small-screens-2612 §3.3) the poll's card says the day itself, "Closes 12 Feb": the day `days`
+ * days on from today, so it still names the day Home and Decide count to. Fails before that: the card said "Closes in 49d".
  */
 import { afterEach, beforeEach, describe, expect, it } from 'vitest';
 import { closingDaysAway, decisionTimeLeft, pollClosesWords } from '../closing-days.js';
 import { scopedClosesWords } from '../scoped-decision.js';
-import { setLanguage } from '../words.js';
+import { formatDate, setLanguage } from '../words.js';
 
 const savedTz = process.env.TZ;
 beforeEach(() => setLanguage('en'));
@@ -28,6 +31,11 @@ type At = [number, number, number, number, number];
 /** A moment on the reader's own clock (process.env.TZ), as ms. */
 const local = ([y, m, d, h, mi]: At) => new Date(y, m - 1, d, h, mi).getTime();
 const HOUR = 60 * 60 * 1000;
+/** "12 Feb": the day `days` days on from the day `now` falls on, on the reader's calendar. */
+const dayOn = (now: number, days: number) => {
+    const d = new Date(now);
+    return formatDate(new Date(d.getFullYear(), d.getMonth(), d.getDate() + days), 'day-month');
+};
 
 // [what it is, time zone, now on the reader's clock, the close on it, days on the calendar, whole 24 hours, part days up].
 const CLOSING_ROWS: Array<[string, string, At, At, number, number, number]> = [
@@ -53,9 +61,9 @@ describe('days until a close are days on the reader\'s calendar', () => {
             expect(closingDaysAway(new Date(at).toISOString(), n)).toBe(days);
             expect(closingDaysAway(at, n), 'as ms').toBe(days);
             expect(closingDaysAway(new Date(at), n), 'as a Date').toBe(days);
-            // The poll's card, Decide and a group's or an enterprise's vote say the same number (every row is two days or more away).
+            // The poll's card names the day, Decide and a group's or an enterprise's vote count to it (every row is two days or more away).
             const iso = new Date(at).toISOString();
-            expect(pollClosesWords(iso, false, n), "the poll's card").toBe(`Closes in ${days}d`);
+            expect(pollClosesWords(iso, false, n), "the poll's card").toBe(`Closes ${dayOn(n, days)}`);
             expect(decisionTimeLeft(iso, n), 'Decide').toBe(`${days} days left`);
             expect(scopedClosesWords(iso, n), "a group's vote").toBe(`closes in ${days} days`);
         });
@@ -64,13 +72,14 @@ describe('days until a close are days on the reader\'s calendar', () => {
     it("each line's hours stay its own: the card under a day, Decide and a group's vote under two", () => {
         process.env.TZ = 'Australia/Sydney';
         const n = local([2026, 12, 25, 22, 0]);
-        // 26 hours on, the day after tomorrow on the calendar: the card says days, the others hours.
+        // 26 hours on, the day after tomorrow on the calendar: the card says that day, the others hours.
         const soon = new Date(local([2026, 12, 27, 0, 0])).toISOString();
         expect(closingDaysAway(soon, n)).toBe(2);
-        expect(pollClosesWords(soon, false, n)).toBe('Closes in 2d');
+        expect(pollClosesWords(soon, false, n)).toBe('Closes 27 Dec');
         expect(decisionTimeLeft(soon, n)).toBe('26h left');
         expect(scopedClosesWords(soon, n)).toBe('closes in 26 hours');
-        expect(pollClosesWords(new Date(local([2026, 12, 26, 3, 0])).toISOString(), false, n)).toBe('Closes in 5h');
+        expect(pollClosesWords(new Date(local([2026, 12, 26, 3, 0])).toISOString(), false, n), 'one date style, under a day too').toBe('Closes 26 Dec');
+        expect(pollClosesWords('soon', false, n), 'no moment named').toBe('Active');
         expect(pollClosesWords(soon, true, n), 'closed').toBe('Closed');
         expect(pollClosesWords(null, false, n), 'no end').toBe('Active');
         expect(pollClosesWords(new Date(n - 1).toISOString(), false, n), 'past its close').toBe('Closed');
@@ -78,13 +87,13 @@ describe('days until a close are days on the reader\'s calendar', () => {
         expect(decisionTimeLeft(new Date(n).toISOString(), n)).toBe('Closing now');
     });
 
-    it('a day with a clock change never makes the card say 0 days', () => {
+    it('a day with a clock change still names the day it closes', () => {
         // Sydney's clocks go back at 03:00 on 4 Apr 2027: 24 hours after 00:30 is 23:30 the same day.
         process.env.TZ = 'Australia/Sydney';
         const n = local([2027, 4, 4, 0, 30]);
         const at = new Date(n + 24 * 60 * 60 * 1000 + 60_000).toISOString();
         expect(closingDaysAway(at, n)).toBe(0);
-        expect(pollClosesWords(at, false, n)).toBe('Closes in 1d');
+        expect(pollClosesWords(at, false, n)).toBe('Closes 4 Apr');
     });
 
     it('today is 0, tomorrow 1, yesterday -1; a time that names no moment is NaN', () => {

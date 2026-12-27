@@ -2068,6 +2068,7 @@
   "See results ›": "查看结果 ›",
   "You answered ✓": "你已回答 ✓",
   "Tap to vote ›": "去投票 ›",
+  "Vote ›": "去投票 ›",
   "{n} answer|{n} answers": {
     "other": "{n} 个选项"
   },
@@ -2125,6 +2126,7 @@
   "−{amount} vouched for @{name}": "−{amount} 已担保给 @{name}",
   "Tap an answer to vote": "点一个答案即可投票",
   "Open poll ›": "打开投票 ›",
+  "Vote: {answer}": "去投票：{answer}",
   "Vote: {answer}, {rate}%": "去投票：{answer}，{rate}%",
   "Open poll: {title}": "打开投票：{title}",
   "Someone in your community asked for something you're into.": "你的社区里有人在求助你感兴趣的事。",
@@ -3702,8 +3704,7 @@
   "Loading…": "加载中…",
   "Closed\u0004poll": "已截止",
   "Active\u0004poll": "进行中",
-  "Closes in {n}h": "{n} 小时后截止",
-  "Closes in {n}d": "{n} 天后截止",
+  "Closes {date}": "{date} 截止",
   "Closing now": "即将截止",
   "{n}m left|{n}m left": {
     "other": "剩余 {n} 分钟"

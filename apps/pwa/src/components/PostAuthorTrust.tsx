@@ -37,8 +37,11 @@ interface PostAuthorTrustProps {
     callsign: string;
     energyCycled?: number;
     rating?: { average: number; count: number };
-    /** 'compact' = grid cards, 'full' = list cards */
-    mode?: 'compact' | 'full';
+    /**
+     * 'compact' = grid cards, 'full' = list cards, 'floor' = the list card on a small screen: the badge is its picture only
+     * (its word is read out), no stars, and the name has the rest of the line (DESIGN-market-small-screens-2612 §3.3).
+     */
+    mode?: 'compact' | 'full' | 'floor';
     className?: string;
     /** Avatar URL (image) — the ready-made picture the author's key picks if missing */
     avatarUrl?: string | null;
@@ -90,6 +93,25 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
         ? { role: 'button', tabIndex: 0, onKeyDown: handleKeyDown, 'aria-label': t("View {name}'s profile", { name: callsign }) }
         : {};
     const focusRing = isInteractive ? 'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-nature-500 rounded-sm' : '';
+
+    if (mode === 'floor') {
+        return (
+            <div data-testid="author-floor" className={`flex items-center gap-1.5 min-w-0 ${className}`}>
+                <MiniAvatar callsign={callsign} avatarUrl={avatarUrl} publicKey={publicKey} size={20} />
+                {showTier && (
+                    <span data-testid="author-tier" role="img" aria-label={tierWords(tier.label)} title={tierWords(tier.label)} className={`w-[18px] h-[18px] shrink-0 rounded-full border flex items-center justify-center text-[10px] ${tier.bg} ${tier.border}`}>
+                        {tier.emoji}
+                    </span>
+                )}
+                <span data-testid="author-name" className="min-w-0 truncate text-[13px] font-semibold text-nature-600 dark:text-nature-300">
+                    {callsign}
+                </span>
+                {isFounding && !(rating && rating.count > 0) && (
+                    <span data-testid="author-founding" role="img" className="shrink-0 text-[11px]" title={t('Founding')} aria-label={t('Founding')}>🔑</span>
+                )}
+            </div>
+        );
+    }
 
     if (mode === 'compact') {
         return (

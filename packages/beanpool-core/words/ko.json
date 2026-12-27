@@ -2068,6 +2068,7 @@
   "See results ›": "결과 보기 ›",
   "You answered ✓": "응답함 ✓",
   "Tap to vote ›": "투표하기 ›",
+  "Vote ›": "투표하기 ›",
   "{n} answer|{n} answers": {
     "other": "답변 {n}개"
   },
@@ -2125,6 +2126,7 @@
   "−{amount} vouched for @{name}": "−{amount} @{name} 님을 위해 보증함",
   "Tap an answer to vote": "답을 눌러 투표하세요",
   "Open poll ›": "투표 열기 ›",
+  "Vote: {answer}": "투표하기: {answer}",
   "Vote: {answer}, {rate}%": "투표하기: {answer}, {rate}%",
   "Open poll: {title}": "투표 열기: {title}",
   "Someone in your community asked for something you're into.": "커뮤니티의 누군가가 관심 있는 것을 찾고 있어요.",
@@ -3702,8 +3704,7 @@
   "Loading…": "불러오는 중…",
   "Closed\u0004poll": "종료됨",
   "Active\u0004poll": "진행 중",
-  "Closes in {n}h": "{n}시간 후 마감",
-  "Closes in {n}d": "{n}일 후 마감",
+  "Closes {date}": "{date} 마감",
   "Closing now": "곧 마감",
   "{n}m left|{n}m left": {
     "other": "{n}분 남음"

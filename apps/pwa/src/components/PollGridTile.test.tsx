@@ -7,6 +7,7 @@
  * jsdom does no layout, so the answers' room is given here (its height and the page's text size); e2e/market-grid-shots.mjs
  * measures the real tile beside its row partners.
  */
+import { formatDate } from '@beanpool/core';
 import { act, render, screen, fireEvent, cleanup, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { PollGridTile } from './PollGridTile';
@@ -17,6 +18,9 @@ import * as api from '../lib/api';
 vi.mock('../lib/api', async () => ({ ...(await vi.importActual<object>('../lib/api')), votePoll: vi.fn(), closePoll: vi.fn() }));
 
 const DAY = 86_400_000;
+/** The day a poll closes, as its status says it: "Closes 12 Feb". */
+const closesWords = (p: any) => `Closes ${formatDate(new Date(p.pollClosesAt), 'day-month')}`;
+
 const four = [
     { id: 'a', text: 'Better matches with what people need', votes: 1, percentage: 100 },
     { id: 'b', text: 'Faster responses when I post an offer', votes: 0, percentage: 0 },
@@ -123,27 +127,49 @@ describe('the grid\'s poll tile', () => {
         expect(onOpen).toHaveBeenCalledTimes(4);
     });
 
-    it('draws the header, the question, every answer that fits with its percentage, and the footer', () => {
-        room = 200; // room for 8 rows of 22 with 4 between
+    it('before the member\'s vote: the answers that fit, with no percentage, no bar, and nothing read out as a result', () => {
+        room = 200;
         draw();
+        expect(answers()).toEqual(four.map(o => o.text));
+        expect(screen.queryByTestId('poll-grid-bar')).toBeNull();
+        expect(screen.queryAllByTestId('poll-grid-chosen')).toHaveLength(0);
+        // The room of "100% ✓" stays, so the vote does not change what fits.
+        expect(screen.getAllByTestId('poll-grid-pct').map(x => x.getAttribute('data-room'))).toEqual(['100%', '100%', '100%', '100%']);
+        expect(screen.getByTestId('poll-grid-summary').textContent).toBe('1 vote · Anonymous');
+        expect(screen.getByTestId('poll-grid-action').textContent).toBe('Tap to vote ›');
+    });
+
+    it('once the member has voted: the header, the question, every answer that fits with its percentage, and the footer', () => {
+        room = 200; // room for 8 rows of 22 with 4 between
+        draw({ ...poll, userVotedOptionId: 'b' });
         const head = screen.getByTestId('poll-grid-head');
         expect(within(head).getByTestId('poll-badge').textContent).toBe('🗳️ POLL');
-        expect(within(head).getByTestId('poll-status').textContent).toBe('Closes in 10d');
+        expect(within(head).getByTestId('poll-status').textContent).toBe(closesWords(poll));
         expect(within(head).getByText('Damo (The IT guy)')).toBeInTheDocument();
         expect(screen.getByTestId('poll-grid-question').className).toContain('line-clamp-2');
         expect(answers()).toEqual([
-            'Better matches with what people need100%', 'Faster responses when I post an offer0%',
+            'Better matches with what people need100%', 'Faster responses when I post an offer0% ✓',
             'A clearer idea of what beans are worth0%', "Not sure yet. I'm still finding my feet0%",
         ]);
+        expect(screen.getAllByTestId('poll-grid-bar')).toHaveLength(4);
         expect(screen.queryByTestId('poll-grid-more')).toBeNull();
         expect(screen.getByTestId('poll-grid-summary').textContent).toBe('1 vote · Anonymous');
         expect(screen.getByTestId('poll-grid-action').textContent).toBe('Tap to vote ›');
     });
 
+    const uneven = { ...poll, pollOptions: [four[1], four[2], { ...four[3], votes: 2, percentage: 67 }, { ...four[0], votes: 1, percentage: 33 }], totalVotes: 3 };
+
+    it('"+N more" before the member\'s vote: the card\'s own first answers, never the leading ones', () => {
+        room = 74;
+        draw(uneven);
+        expect(answers()).toEqual([four[1].text, four[2].text]);
+        expect(screen.getByTestId('poll-grid-more').textContent).toBe('+2 more');
+    });
+
     it('"+N more" when the room cannot hold every answer: the leading ones by votes, then the card\'s order', () => {
         room = 74; // three rows of 22 with 4 between: two answers and "+2 more"
-        draw({ ...poll, pollOptions: [four[1], four[2], { ...four[3], votes: 2, percentage: 67 }, { ...four[0], votes: 1, percentage: 33 }], totalVotes: 3 });
-        expect(answers()).toEqual(["Not sure yet. I'm still finding my feet67%", 'Better matches with what people need33%']);
+        draw({ ...uneven, userVotedOptionId: 'a' });
+        expect(answers()).toEqual(["Not sure yet. I'm still finding my feet67%", 'Better matches with what people need33% ✓']);
         expect(screen.getByTestId('poll-grid-more').textContent).toBe('+2 more');
         // The room grows (a wider window): every answer again, in the card's order.
         room = 200;
@@ -253,8 +279,10 @@ describe('the grid\'s poll tile, voted in place', () => {
         // The tile is no button now: its answers are, each named as the vote it casts, and the footer opens the poll.
         expect(tile().getAttribute('role')).toBeNull();
         expect(screen.getAllByRole('button').map(b => b.getAttribute('aria-label'))).toEqual([
-            'Vote: Saturday, 60%', 'Vote: Sunday, 40%', 'Vote: Either, 0%', 'Open poll: Market day?',
+            'Vote: Saturday', 'Vote: Sunday', 'Vote: Either', 'Open poll: Market day?',
         ]);
+        expect(answers()).toEqual(['Saturday', 'Sunday', 'Either']);
+        expect(screen.queryByTestId('poll-grid-bar')).toBeNull();
         // Each row a finger's press tall at least.
         for (const b of screen.getAllByTestId('poll-grid-answer')) expect(b.style.minHeight).toBe('44px');
         expect(screen.getByTestId('poll-grid-action').textContent).toBe('Tap an answer to vote · Open poll ›');
@@ -269,6 +297,9 @@ describe('the grid\'s poll tile, voted in place', () => {
         const chosen = screen.getAllByTestId('poll-grid-answer').find(a => a.getAttribute('data-chosen') === 'true')!;
         expect(chosen.textContent).toBe('Sunday50% ✓');
         expect(chosen.getAttribute('aria-pressed')).toBe('true');
+        expect(answers()).toEqual(['Saturday50%', 'Sunday50% ✓', 'Either0%']);
+        expect(screen.getAllByTestId('poll-grid-bar')).toHaveLength(3);
+        expect(chosen.getAttribute('aria-label')).toBe('Vote: Sunday, 50%');
     });
 
     it('the question, the author and the footer still open the poll; the footer by Enter and Space too', () => {

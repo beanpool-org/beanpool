@@ -2135,6 +2135,7 @@
   "See results ›": "नतीजे देखें ›",
   "You answered ✓": "आपने जवाब दिया ✓",
   "Tap to vote ›": "वोट करें ›",
+  "Vote ›": "वोट करें ›",
   "{n} answer|{n} answers": {
     "one": "{n} जवाब",
     "other": "{n} जवाब"
@@ -2194,6 +2195,7 @@
   "−{amount} budget stopped": "−{amount} बजट रोका गया",
   "Tap an answer to vote": "वोट करने के लिए किसी जवाब पर टैप करें",
   "Open poll ›": "पोल खोलें ›",
+  "Vote: {answer}": "वोट करें: {answer}",
   "Vote: {answer}, {rate}%": "वोट करें: {answer}, {rate}%",
   "Open poll: {title}": "पोल खोलें: {title}",
   "Someone in your community asked for something you're into.": "आपके समुदाय में किसी ने ऐसी चीज़ माँगी है जिसमें आपकी रुचि है।",
@@ -3869,8 +3871,7 @@
   "Loading…": "लोड हो रहा है…",
   "Closed\u0004poll": "बंद",
   "Active\u0004poll": "सक्रिय",
-  "Closes in {n}h": "{n} घंटे में बंद होगा",
-  "Closes in {n}d": "{n} दिन में बंद होगा",
+  "Closes {date}": "{date} को बंद होता है",
   "Closing now": "अभी समाप्त हो रहा है",
   "{n}m left|{n}m left": {
     "one": "{n} मिनट बाकी",

@@ -2135,6 +2135,7 @@
   "See results ›": "ফলাফল দেখুন ›",
   "You answered ✓": "আপনি উত্তর দিয়েছেন ✓",
   "Tap to vote ›": "ভোট দিন ›",
+  "Vote ›": "ভোট দিন ›",
   "{n} answer|{n} answers": {
     "one": "{n}টি উত্তর",
     "other": "{n}টি উত্তর"
@@ -2194,6 +2195,7 @@
   "−{amount} budget stopped": "−{amount} বাজেট বন্ধ করা হয়েছে",
   "Tap an answer to vote": "ভোট দিতে একটি উত্তরে ট্যাপ করুন",
   "Open poll ›": "ভোট খুলুন ›",
+  "Vote: {answer}": "ভোট দিন: {answer}",
   "Vote: {answer}, {rate}%": "ভোট দিন: {answer}, {rate}%",
   "Open poll: {title}": "ভোট খুলুন: {title}",
   "Someone in your community asked for something you're into.": "আপনার কমিউনিটির কেউ এমন কিছু চেয়েছেন যাতে আপনার আগ্রহ আছে।",
@@ -3869,8 +3871,7 @@
   "Splitting rounds and stacking cords for winter seasoning": "শীতকালে শুকানোর জন্য কাঠের গুঁড়ি ফাড়া ও স্তূপ করে সাজানো",
   "Closed\u0004poll": "বন্ধ",
   "Active\u0004poll": "সক্রিয়",
-  "Closes in {n}h": "{n} ঘণ্টার মধ্যে বন্ধ হবে",
-  "Closes in {n}d": "{n} দিনের মধ্যে বন্ধ হবে",
+  "Closes {date}": "শেষ হচ্ছে {date}",
   "Closing now": "এখনই শেষ হচ্ছে",
   "{n}m left|{n}m left": {
     "one": "{n} মিনিট বাকি",

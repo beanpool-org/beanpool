@@ -2135,6 +2135,7 @@
   "See results ›": "முடிவுகளைப் பார் ›",
   "You answered ✓": "நீங்கள் பதிலளித்தீர்கள் ✓",
   "Tap to vote ›": "வாக்களி ›",
+  "Vote ›": "வாக்களி ›",
   "{n} answer|{n} answers": {
     "one": "{n} பதில்",
     "other": "{n} பதில்கள்"
@@ -2194,6 +2195,7 @@
   "−{amount} vouched for @{name}": "@{name}-க்கு −{amount} உறுதியளிக்கப்பட்டது",
   "Tap an answer to vote": "வாக்களிக்க ஒரு பதிலைத் தட்டவும்",
   "Open poll ›": "வாக்கெடுப்பைத் திற ›",
+  "Vote: {answer}": "வாக்களி: {answer}",
   "Vote: {answer}, {rate}%": "வாக்களி: {answer}, {rate}%",
   "Open poll: {title}": "வாக்கெடுப்பைத் திற: {title}",
   "Someone in your community asked for something you're into.": "உங்கள் சமூகத்தில் ஒருவர் உங்களுக்கு விருப்பமான ஒன்றைக் கேட்டுள்ளார்.",
@@ -3869,8 +3871,7 @@
   "Loading…": "ஏற்றுகிறது…",
   "Closed\u0004poll": "முடிந்தது",
   "Active\u0004poll": "செயலில் உள்ளது",
-  "Closes in {n}h": "{n} மணியில் முடிவடையும்",
-  "Closes in {n}d": "{n} நாளில் முடிவடையும்",
+  "Closes {date}": "{date} அன்று முடிகிறது",
   "Closing now": "இப்போது முடிகிறது",
   "{n}m left|{n}m left": {
     "one": "{n} நிமிடம் மீதமுள்ளது",

@@ -2269,6 +2269,7 @@
   "See results ›": "Переглянути підсумки ›",
   "You answered ✓": "Ви відповіли ✓",
   "Tap to vote ›": "Голосувати ›",
+  "Vote ›": "Голосувати ›",
   "{n} answer|{n} answers": {
     "one": "{n} відповідь",
     "few": "{n} відповіді",
@@ -2332,6 +2333,7 @@
   "−{amount} vouched for @{name}": "−{amount} поручилися за @{name}",
   "Tap an answer to vote": "Торкніться відповіді, щоб проголосувати",
   "Open poll ›": "Відкрити опитування ›",
+  "Vote: {answer}": "Голосувати: {answer}",
   "Vote: {answer}, {rate}%": "Голосувати: {answer}, {rate}%",
   "Open poll: {title}": "Відкрити опитування: {title}",
   "Someone in your community asked for something you're into.": "Хтось у вашій спільноті попросив те, що вас цікавить.",
@@ -4203,8 +4205,7 @@
   "Loading…": "Завантаження…",
   "Closed\u0004poll": "Завершено",
   "Active\u0004poll": "Активне",
-  "Closes in {n}h": "Завершується через {n} год",
-  "Closes in {n}d": "Завершується через {n} дн",
+  "Closes {date}": "Закривається {date}",
   "Closing now": "Завершується зараз",
   "{n}m left|{n}m left": {
     "one": "залишилася {n} хв",

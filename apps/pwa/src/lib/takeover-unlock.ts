@@ -115,8 +115,9 @@ export async function lookupUnlock(qr: OwnerUnlockQr, identity: Keys, pin: Commu
     try {
         res = await fetch(`${qr.serverUrl}/api/local/admin/unlock/${qr.sessionId}`, { headers: { Accept: 'application/json' }, credentials: 'omit' });
         body = await res.json().catch(() => ({}));
-    } catch (e: any) {
-        return { kind: 'error', message: e?.message || `Could not reach ${host}.` };
+    } catch {
+        // Only the fetch can throw here: no answer, said by the server's name, never in the browser's words.
+        return { kind: 'error', message: `Could not reach ${host}.` };
     }
     if (!res.ok) {
         const message = typeof body?.error === 'string' ? body.error : `${host} did not answer (${res.status}).`;

@@ -3348,10 +3348,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Không thể giải thể doanh nghiệp đang thâm hụt ({amount} 🫘). Khoản nợ phải được giải quyết hoặc xóa nợ trước.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Hủy giải thể sẽ khôi phục trạng thái hoạt động của {name} ngay lập tức. Các cộng tác viên vẫn giữ nguyên vị trí và tin đăng có thể tiếp tục hoạt động.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Hủy giải thể sẽ khôi phục trạng thái hoạt động của {name} ngay lập tức. Các người quản lý vẫn giữ nguyên vị trí và tin đăng có thể tiếp tục hoạt động.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả cộng tác viên và đóng {name} vĩnh viễn."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả người quản lý và đóng {name} vĩnh viễn."
   },
   "Project closed permanently.": "Dự án đã đóng vĩnh viễn.",

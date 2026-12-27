@@ -2003,13 +2003,13 @@
     "other": "Введено {n} слова. Введите все 12 по порядку."
   },
   "The 14 days ran out before a majority said yes.": "14 дней истекли до того, как большинство высказалось «за».",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7-дневный льготный период истёк. Завершение переводит {n} боб в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "few": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "many": "7-дневный льготный период истёк. Завершение переводит {n} бобов в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}.",
     "other": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех сотрудников и навсегда закрывает {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7-дневный льготный период истёк. Завершение переводит {n} боб в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",
     "few": "7-дневный льготный период истёк. Завершение переводит {n} боба в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",
     "many": "7-дневный льготный период истёк. Завершение переводит {n} бобов в Общие проекты, освобождает всех хранителей и навсегда закрывает {name}.",

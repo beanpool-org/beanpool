@@ -3479,11 +3479,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Hindi maisasara ang isang negosyong may kakulangan ({amount} 🫘). Dapat munang ayusin o burahin ang utang.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Agad na ibinabalik ng pagkansela ng pagsasara ang {name} sa aktibong katayuan. Nananatiling nakatalaga ang mga katuwang at maaaring magpatuloy ang mga listing.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Agad na ibinabalik ng pagkansela ng pagsasara ang {name} sa aktibong katayuan. Nananatiling nakatalaga ang mga tagapangalaga at maaaring magpatuloy ang mga listing.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng katuwang, at nagsasara nang tuluyan sa {name}.",
     "other": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng katuwang, at nagsasara nang tuluyan sa {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng tagapangalaga, at nagsasara nang tuluyan sa {name}.",
     "other": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng tagapangalaga, at nagsasara nang tuluyan sa {name}."
   },

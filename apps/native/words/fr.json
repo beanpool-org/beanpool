@@ -3479,11 +3479,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Impossible de clôturer une entreprise en déficit ({amount} 🫘). La dette doit d'abord être réglée ou effacée.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "L'annulation de la clôture rétablit immédiatement le statut actif de {name}. Les collaborateurs restent en poste et les annonces peuvent reprendre.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "L'annulation de la clôture rétablit immédiatement le statut actif de {name}. Les gestionnaires restent en poste et les annonces peuvent reprendre.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Le délai de grâce de 7 jours est écoulé. La finalisation reverse {n} haricot aux Communs, libère tous les collaborateurs et ferme définitivement {name}.",
     "other": "Le délai de grâce de 7 jours est écoulé. La finalisation reverse {n} haricots aux Communs, libère tous les collaborateurs et ferme définitivement {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Le délai de grâce de 7 jours est écoulé. La finalisation reverse {n} haricot aux Communs, libère tous les gestionnaires et ferme définitivement {name}.",
     "other": "Le délai de grâce de 7 jours est écoulé. La finalisation reverse {n} haricots aux Communs, libère tous les gestionnaires et ferme définitivement {name}."
   },

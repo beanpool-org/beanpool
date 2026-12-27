@@ -3479,11 +3479,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "കമ്മിയിലായ സംരംഭം ({amount} 🫘) നിർത്തലാക്കാൻ കഴിയില്ല. കടം ആദ്യം തീർപ്പാക്കുകയോ എഴുതിത്തള്ളുകയോ വേണം.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "നിർത്തലാക്കൽ റദ്ദാക്കുന്നത് {name}-നെ ഉടനടി സജീവ നിലയിലേക്ക് പുനഃസ്ഥാപിക്കുന്നു. സഹകാരികൾ സ്ഥാനത്ത് തുടരുകയും ലിസ്റ്റിംഗുകൾ പുനരാരംഭിക്കുകയും ചെയ്യാം.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "നിർത്തലാക്കൽ റദ്ദാക്കുന്നത് {name}-നെ ഉടനടി സജീവ നിലയിലേക്ക് പുനഃസ്ഥാപിക്കുന്നു. സൂക്ഷിപ്പുകാർ സ്ഥാനത്ത് തുടരുകയും ലിസ്റ്റിംഗുകൾ പുനരാരംഭിക്കുകയും ചെയ്യാം.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },

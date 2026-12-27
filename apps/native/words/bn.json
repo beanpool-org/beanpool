@@ -3152,11 +3152,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "ঘাটতিতে থাকা কোনো উদ্যোগ গুটিয়ে নেওয়া যাবে না ({amount} 🫘)। ঋণ অবশ্যই প্রথমে নিষ্পত্তি বা মওকুফ করতে হবে।",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "গুটিয়ে নেওয়া বাতিল করলে {name} অবিলম্বে সক্রিয় অবস্থায় ফিরে আসে। সহযোগীরা নিযুক্ত থাকেন এবং তালিকাগুলি পুনরায় চালু হতে পারে।",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "গুটিয়ে নেওয়া বাতিল করলে {name} অবিলম্বে সক্রিয় অবস্থায় ফিরে আসে। কিপাররা নিযুক্ত থাকেন এবং তালিকাগুলি পুনরায় চালু হতে পারে।",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "৭ দিনের গ্রেস পিরিয়ড শেষ হয়েছে। চূড়ান্তকরণ {n} শিম কমনসে পাঠায়, সমস্ত সহযোগীকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে।",
     "other": "৭ দিনের গ্রেস পিরিয়ড শেষ হয়েছে। চূড়ান্তকরণ {n} শিম কমনসে পাঠায়, সমস্ত সহযোগীকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে।"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "৭ দিনের গ্রেস পিরিয়ড শেষ হয়েছে। চূড়ান্তকরণ {n} শিম কমনসে পাঠায়, সমস্ত কিপারকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে।",
     "other": "৭ দিনের গ্রেস পিরিয়ড শেষ হয়েছে। চূড়ান্তকরণ {n} শিম কমনসে পাঠায়, সমস্ত কিপারকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে।"
   },

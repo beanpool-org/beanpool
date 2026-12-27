@@ -1910,10 +1910,10 @@
     "other": "目前僅輸入了 {n} 個詞。請依序輸入全部 12 個詞。"
   },
   "The 14 days ran out before a majority said yes.": "14 天期限已過，未達過半數贊成。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7 天寬限期已過。完成清算會將 {n} 顆豆子劃轉至公共板塊，解除所有協作者身分，並永久關閉 {name}。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7 天寬限期已過。完成清算會將 {n} 顆豆子劃轉至公共板塊，解除所有管理人身分，並永久關閉 {name}。"
   },
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 天寬限期已過。已可完成清算。",

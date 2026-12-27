@@ -1941,11 +1941,11 @@
     "other": "این {n} کلمه است. هر ۱۲ کلمه را به ترتیب تایپ کنید."
   },
   "The 14 days ran out before a majority said yes.": "مهلت ۱۴ روزه پیش از رسیدن به اکثریت پایان یافت.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه همکاران را آزاد می‌کند، و {name} را برای همیشه می‌بندد.",
     "other": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه همکاران را آزاد می‌کند، و {name} را برای همیشه می‌بندد."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه مدیران را آزاد می‌کند، و {name} را برای همیشه می‌بندد.",
     "other": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه مدیران را آزاد می‌کند، و {name} را برای همیشه می‌بندد."
   },

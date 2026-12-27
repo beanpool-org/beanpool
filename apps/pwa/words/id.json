@@ -1910,10 +1910,10 @@
     "other": "Itu {n} kata. Ketik seluruh 12 kata, secara berurutan."
   },
   "The 14 days ran out before a majority said yes.": "14 hari telah habis sebelum mayoritas mengatakan ya.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Masa tenggang 7 hari telah berakhir. Menyelesaikan akan menyapu {n} kacang ke sarana bersama, melepaskan semua kolaborator, dan menutup {name} untuk selamanya."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Masa tenggang 7 hari telah berakhir. Menyelesaikan akan menyapu {n} kacang ke sarana bersama, melepaskan semua pengurus, dan menutup {name} untuk selamanya."
   },
   "The 7-day grace period has elapsed. Ready to be finalised.": "Masa tenggang 7 hari telah berakhir. Siap untuk diselesaikan.",

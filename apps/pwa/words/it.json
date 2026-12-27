@@ -1941,11 +1941,11 @@
     "other": "Sono presenti {n} parole. Digita tutte le 12 parole, in ordine."
   },
   "The 14 days ran out before a majority said yes.": "I 14 giorni sono scaduti prima che la maggioranza dicesse sì.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Il periodo di grazia di 7 giorni è trascorso. La finalizzazione trasferisce {n} fagiolo ai Beni comuni, libera tutti i collaboratori e chiude definitivamente {name}.",
     "other": "Il periodo di grazia di 7 giorni è trascorso. La finalizzazione trasferisce {n} fagioli ai Beni comuni, libera tutti i collaboratori e chiude definitivamente {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Il periodo di grazia di 7 giorni è trascorso. La finalizzazione trasferisce {n} fagiolo ai Beni comuni, libera tutti i custodi e chiude definitivamente {name}.",
     "other": "Il periodo di grazia di 7 giorni è trascorso. La finalizzazione trasferisce {n} fagioli ai Beni comuni, libera tutti i custodi e chiude definitivamente {name}."
   },

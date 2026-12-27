@@ -229,8 +229,8 @@ export function finaliseWindUpConfirmText(detail: any, name: string): string {
     // {n} written from whole hundredths ("12.50", "12"); its plural form read from the Beans.
     const values = { n: formatHundredths(back), name };
     return isProject(detail)
-        ? tn(back / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.', values)
-        : tn(back / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.', values);
+        ? tn(back / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.', values)
+        : tn(back / 100, 'The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.', 'The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.', values);
 }
 
 /** Posting new listings is refused while paused, winding up or completed; null when posting is open. */

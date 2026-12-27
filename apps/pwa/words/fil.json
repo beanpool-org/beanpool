@@ -1941,11 +1941,11 @@
     "other": "{n} na salita iyan. I-type ang lahat ng 12, ayon sa pagkakasunod-sunod."
   },
   "The 14 days ran out before a majority said yes.": "Naubos ang 14 araw bago mayorya ang nagsabi ng oo.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng katuwang, at nagsasara nang tuluyan sa {name}.",
     "other": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng katuwang, at nagsasara nang tuluyan sa {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng tagapangalaga, at nagsasara nang tuluyan sa {name}.",
     "other": "Lumipas na ang 7-araw na palugit. Ang pagtatapos ay naglilipat ng {n} munggo sa Komun, nagpapalaya sa lahat ng tagapangalaga, at nagsasara nang tuluyan sa {name}."
   },

@@ -3152,11 +3152,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Δεν είναι δυνατή η εκκαθάριση εγχειρήματος με έλλειμμα ({amount} 🫘). Το χρέος πρέπει πρώτα να διευθετηθεί ή να διαγραφεί.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Η ακύρωση της εκκαθάρισης επαναφέρει αμέσως το {name} σε ενεργή κατάσταση. Οι συνεργάτες παραμένουν ορισμένοι και οι καταχωρίσεις μπορούν να συνεχιστούν.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Η ακύρωση της εκκαθάρισης επαναφέρει αμέσως το {name} σε ενεργή κατάσταση. Οι υπεύθυνοι παραμένουν ορισμένοι και οι καταχωρίσεις μπορούν να συνεχιστούν.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλι στα Κοινά, αποδεσμεύει όλους τους συνεργάτες και κλείνει οριστικά το {name}.",
     "other": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλια στα Κοινά, αποδεσμεύει όλους τους συνεργάτες και κλείνει οριστικά το {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλι στα Κοινά, αποδεσμεύει όλους τους υπευθύνους και κλείνει οριστικά το {name}.",
     "other": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλια στα Κοινά, αποδεσμεύει όλους τους υπευθύνους και κλείνει οριστικά το {name}."
   },

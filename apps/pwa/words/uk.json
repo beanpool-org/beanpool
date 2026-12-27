@@ -2003,13 +2003,13 @@
     "other": "Це {n} слова. Введіть усі 12 по порядку."
   },
   "The 14 days ran out before a majority said yes.": "14 днів минули до того, як більшість сказала «так».",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7-денний пільговий період минув. Завершення переказує {n} біб до Спільного, звільняє всіх співавторів і назавжди закриває {name}.",
     "few": "7-денний пільговий період минув. Завершення переказує {n} боби до Спільного, звільняє всіх співавторів і назавжди закриває {name}.",
     "many": "7-денний пільговий період минув. Завершення переказує {n} бобів до Спільного, звільняє всіх співавторів і назавжди закриває {name}.",
     "other": "7-денний пільговий період минув. Завершення переказує {n} боба до Спільного, звільняє всіх співавторів і назавжди закриває {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7-денний пільговий період минув. Завершення переказує {n} біб до Спільного, звільняє всіх доглядачів і назавжди закриває {name}.",
     "few": "7-денний пільговий період минув. Завершення переказує {n} боби до Спільного, звільняє всіх доглядачів і назавжди закриває {name}.",
     "many": "7-денний пільговий період минув. Завершення переказує {n} бобів до Спільного, звільняє всіх доглядачів і назавжди закриває {name}.",

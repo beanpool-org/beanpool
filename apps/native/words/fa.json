@@ -3154,11 +3154,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "نمی‌توان طرح تجاری‌ای را که دارای کسری است ({amount} 🫘) تصفیه کرد. بدهی ابتدا باید تسویه یا بخشیده شود.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "لغو تصفیه فوراً {name} را به وضعیت فعال بازمی‌گرداند. همکاران در سمت خود باقی می‌مانند و آگهی‌ها می‌توانند از سر گرفته شوند.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "لغو تصفیه فوراً {name} را به وضعیت فعال بازمی‌گرداند. مدیران در سمت خود باقی می‌مانند و آگهی‌ها می‌توانند از سر گرفته شوند.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه همکاران را آزاد می‌کند، و {name} را برای همیشه می‌بندد.",
     "other": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه همکاران را آزاد می‌کند، و {name} را برای همیشه می‌بندد."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه مدیران را آزاد می‌کند، و {name} را برای همیشه می‌بندد.",
     "other": "مهلت ۷ روزه به پایان رسیده است. نهایی‌سازی {n} لوبیا را به مشاع منتقل می‌کند، همه مدیران را آزاد می‌کند، و {name} را برای همیشه می‌بندد."
   },

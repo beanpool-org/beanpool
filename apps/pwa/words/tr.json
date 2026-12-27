@@ -1941,11 +1941,11 @@
     "other": "Bu {n} kelime. 12 kelimenin tümünü sırayla yazın."
   },
   "The 14 days ran out before a majority said yes.": "Çoğunluk evet demeden önce 14 gün doldu.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 günlük ek süre doldu. Tamamlama işlemi {n} fasulyeyi Ortak'a aktarır, tüm iş birlikçileri serbest bırakır ve {name} projesini temelli kapatır.",
     "other": "7 günlük ek süre doldu. Tamamlama işlemi {n} fasulyeyi Ortak'a aktarır, tüm iş birlikçileri serbest bırakır ve {name} projesini temelli kapatır."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 günlük ek süre doldu. Tamamlama işlemi {n} fasulyeyi Ortak'a aktarır, tüm sorumluları serbest bırakır ve {name} girişimini temelli kapatır.",
     "other": "7 günlük ek süre doldu. Tamamlama işlemi {n} fasulyeyi Ortak'a aktarır, tüm sorumluları serbest bırakır ve {name} girişimini temelli kapatır."
   },

@@ -181,7 +181,7 @@ describe('plain words before the tap', () => {
 
     it('cancel and finalise', () => {
         expect(cancelWindUpConfirmText('Bread Co-op')).toBe('Cancelling wind-up restores Bread Co-op to active status immediately. Keepers remain appointed and listings can resume.');
-        expect(finaliseWindUpConfirmText(enterprise(), 'Bread Co-op')).toBe('The 7-day grace period has elapsed. Finalising sweeps 120.50 beans to the Commons, releases all keepers, and closes Bread Co-op for good.');
+        expect(finaliseWindUpConfirmText(enterprise(), 'Bread Co-op')).toBe('The 7-day grace period has elapsed. Finalising sweeps 120.50 Beans to the Commons, releases all keepers, and closes Bread Co-op for good.');
     });
 
     it('posting is closed while paused, winding up or completed', () => {

@@ -3350,10 +3350,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Tidak dapat menutup usaha dalam kondisi defisit ({amount} 🫘). Hutang harus diselesaikan atau dihapuskan terlebih dahulu.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Membatalkan penutupan akan memulihkan {name} ke status aktif dengan segera. Kolaborator tetap ditunjuk dan listing dapat dilanjutkan.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Membatalkan penutupan akan memulihkan {name} ke status aktif dengan segera. Pengurus tetap ditunjuk dan listing dapat dilanjutkan.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Masa tenggang 7 hari telah berakhir. Menyelesaikan akan menyapu {n} kacang ke sarana bersama, melepaskan semua kolaborator, dan menutup {name} untuk selamanya."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Masa tenggang 7 hari telah berakhir. Menyelesaikan akan menyapu {n} kacang ke sarana bersama, melepaskan semua pengurus, dan menutup {name} untuk selamanya."
   },
   "Project closed permanently.": "Proyek ditutup secara permanen.",

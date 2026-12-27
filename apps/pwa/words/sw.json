@@ -1941,11 +1941,11 @@
     "other": "Hayo ni maneno {n}. Andika yote 12, kwa mpangilio."
   },
   "The 14 days ran out before a majority said yes.": "Siku 14 ziliisha kabla ya wengi kusema ndiyo.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia washiriki wote, na kufunga {name} kabisa.",
     "other": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia washiriki wote, na kufunga {name} kabisa."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia wasimamizi wote, na kufunga {name} kabisa.",
     "other": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia wasimamizi wote, na kufunga {name} kabisa."
   },

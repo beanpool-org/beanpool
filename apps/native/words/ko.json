@@ -3348,10 +3348,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "적자 상태({amount} 🫘)인 기업은 정리할 수 없습니다. 부채를 먼저 해결하거나 탕감해야 해요.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "정리를 취소하면 {name}이(가) 즉시 정상 활동 상태로 복원돼요. 협력자 자격이 유지되며 등록 항목 게시가 재개될 수 있어요.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "정리를 취소하면 {name}이(가) 즉시 정상 활동 상태로 복원돼요. 운영자 자격이 유지되며 등록 항목 게시가 재개될 수 있어요.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7일간의 유예 기간이 지났습니다. 최종 완료 시 {n} 콩이 공유 공간으로 귀속되고, 모든 협력자가 해제되며 {name}이(가) 영구히 종료돼요."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7일간의 유예 기간이 지났습니다. 최종 완료 시 {n} 콩이 공유 공간으로 귀속되고, 모든 운영자가 해제되며 {name}이(가) 영구히 종료돼요."
   },
   "Project closed permanently.": "프로젝트가 영구히 종료되었습니다.",

@@ -3348,10 +3348,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "无法清算处于赤字状态的企业（{amount} 🫘）。必须先解决或注销债务。",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "取消清算将立即恢复 {name} 为活跃状态。协作者继续留任，刊登可恢复进行。",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "取消清算将立即恢复 {name} 为活跃状态。管理者继续留任，刊登可恢复进行。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7 天宽限期已过。最终清算将划转 {n} 豆子至公共资金池，解除所有协作者职务，并永久关闭 {name}。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7 天宽限期已过。最终清算将划转 {n} 豆子至公共资金池，解除所有管理者职务，并永久关闭 {name}。"
   },
   "Project closed permanently.": "项目已永久关闭。",

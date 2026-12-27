@@ -3479,11 +3479,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "خسارے میں موجود انٹرپرائز ({amount} 🫘) کو ختم نہیں کیا جا سکتا۔ قرض پہلے ادا یا معاف کیا جانا چاہیے۔",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "ختم کرنے کا عمل منسوخ کرنے سے {name} فوری طور پر فعال حالت میں بحال ہو جاتا ہے۔ معاونین مقرر رہتے ہیں اور لسٹنگز دوبارہ شروع ہو سکتی ہیں۔",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "ختم کرنے کا عمل منسوخ کرنے سے {name} فوری طور پر فعال حالت میں بحال ہو جاتا ہے۔ نگران مقرر رہتے ہیں اور لسٹنگز دوبارہ شروع ہو سکتی ہیں۔",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلی کامنز کو منتقل ہو جاتی ہے، تمام معاونین فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔",
     "other": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلیاں کامنز کو منتقل ہو جاتی ہیں، تمام معاونین فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلی کامنز کو منتقل ہو جاتی ہے، تمام نگران فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔",
     "other": "7 دن کی رعایتی مدت ختم ہو چکی ہے۔ حتمی شکل دینے سے {n} پھلیاں کامنز کو منتقل ہو جاتی ہیں، تمام نگران فارغ ہو جاتے ہیں، اور {name} ہمیشہ کے لیے بند ہو جاتا ہے۔"
   },

@@ -3348,10 +3348,10 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "赤字（{amount} 🫘）の事業体は解散できません。先に負債を解決または償却する必要があります。",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "解散を取り消すと、直ちに{name}が有効な状態に戻ります。協力者はそのまま留任し、出品を再開できます。",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "解散を取り消すと、直ちに{name}が有効な状態に戻ります。運営者はそのまま留任し、出品を再開できます。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7日間の猶予期間が経過しました。完了処理により{n}豆がコモンズに移転され、すべての協力者が解放され、{name}は完全に終了します。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7日間の猶予期間が経過しました。完了処理により{n}豆がコモンズに移転され、すべての運営者が解放され、{name}は完全に終了します。"
   },
   "Project closed permanently.": "プロジェクトは完全に終了しました。",

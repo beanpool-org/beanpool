@@ -1910,10 +1910,10 @@
     "other": "入力されたのは{n}単語です。順番通りに全12単語を入力してください。"
   },
   "The 14 days ran out before a majority said yes.": "過半数の賛成が得られないまま14日間が経過しました。",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7日間の猶予期間が経過しました。完了処理により{n}豆がコモンズに移転され、すべての協力者が解放され、{name}は完全に終了します。"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7日間の猶予期間が経過しました。完了処理により{n}豆がコモンズに移転され、すべての運営者が解放され、{name}は完全に終了します。"
   },
   "The 7-day grace period has elapsed. Ready to be finalised.": "7日間の猶予期間が経過しました。完了処理が可能です。",

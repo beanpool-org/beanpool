@@ -1910,10 +1910,10 @@
     "other": "Đó mới là {n} từ. Hãy nhập đủ 12 từ, theo thứ tự."
   },
   "The 14 days ran out before a majority said yes.": "Đã hết thời hạn 14 ngày trước khi đa số đồng ý.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả cộng tác viên và đóng {name} vĩnh viễn."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "Thời gian ân hạn 7 ngày đã kết thúc. Việc hoàn tất sẽ chuyển {n} đậu vào Commons, giải phóng tất cả người quản lý và đóng {name} vĩnh viễn."
   },
   "The 7-day grace period has elapsed. Ready to be finalised.": "Thời gian ân hạn 7 ngày đã trôi qua. Đã sẵn sàng để hoàn tất.",

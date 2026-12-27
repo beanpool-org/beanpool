@@ -3481,11 +3481,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "பற்றாக்குறையில் உள்ள ஒரு கூட்டு முயற்சியை ({amount} 🫘) முடித்துக்கொள்ள முடியாது. முதலில் கடன் தீர்க்கப்பட வேண்டும் அல்லது தள்ளுபடி செய்யப்பட வேண்டும்.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "முடித்துக்கொள்ளும் செயல்முறையை ரத்து செய்வது {name}-ஐ உடனடியாகச் செயலில் உள்ள நிலைக்கு மீட்டமைக்கிறது. பங்களிப்பாளர்கள் நியமிக்கப்பட்ட நிலையிலேயே தொடர்வார்கள் மற்றும் பதிவுகள் மீண்டும் தொடங்கலாம்.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "முடித்துக்கொள்ளும் செயல்முறையை ரத்து செய்வது {name}-ஐ உடனடியாகச் செயலில் உள்ள நிலைக்கு மீட்டமைக்கிறது. பொறுப்பாளர்கள் நியமிக்கப்பட்ட நிலையிலேயே தொடர்வார்கள் மற்றும் பதிவுகள் மீண்டும் தொடங்கலாம்.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },

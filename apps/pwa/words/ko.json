@@ -1910,10 +1910,10 @@
     "other": "현재 {n}개 단어입니다. 12개 단어를 순서대로 모두 입력하세요."
   },
   "The 14 days ran out before a majority said yes.": "과반수가 찬성하기 전에 14일의 기한이 만료되었습니다.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "other": "7일간의 유예 기간이 지났습니다. 최종 완료 시 {n} 콩이 공유 공간으로 귀속되고, 모든 협력자가 해제되며 {name}이(가) 영구히 종료돼요."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "other": "7일간의 유예 기간이 지났습니다. 최종 완료 시 {n} 콩이 공유 공간으로 귀속되고, 모든 운영자가 해제되며 {name}이(가) 영구히 종료돼요."
   },
   "The 7-day grace period has elapsed. Ready to be finalised.": "7일간의 유예 기간이 지났습니다. 최종 정리할 준비가 되었어요.",

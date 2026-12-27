@@ -3479,11 +3479,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "Haikuweza kufunga biashara iliyo kwenye nakisi ({amount} 🫘). Deni lazima lilipwe au lifutwe kwanza.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "Kughairi ufungaji kunarejesha {name} kuwa amilifu mara moja. Washiriki wanabaki wameteuliwa na matangazo yanaweza kuendelea.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "Kughairi ufungaji kunarejesha {name} kuwa amilifu mara moja. Wasimamizi wanabaki wameteuliwa na matangazo yanaweza kuendelea.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia washiriki wote, na kufunga {name} kabisa.",
     "other": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia washiriki wote, na kufunga {name} kabisa."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia wasimamizi wote, na kufunga {name} kabisa.",
     "other": "Kipindi cha siku 7 cha kusubiri kimekwisha. Kukamilisha kunahamisha maharagwe {n} kwenye Mali za Pamoja, kuwaachilia wasimamizi wote, na kufunga {name} kabisa."
   },

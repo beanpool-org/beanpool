@@ -1940,11 +1940,11 @@
     "other": "Αυτές είναι {n} λέξεις. Πληκτρολόγησε και τις 12, με τη σειρά."
   },
   "The 14 days ran out before a majority said yes.": "Οι 14 ημέρες παρήλθαν πριν η πλειοψηφία πει ναι.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλι στα Κοινά, αποδεσμεύει όλους τους συνεργάτες και κλείνει οριστικά το {name}.",
     "other": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλια στα Κοινά, αποδεσμεύει όλους τους συνεργάτες και κλείνει οριστικά το {name}."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλι στα Κοινά, αποδεσμεύει όλους τους υπευθύνους και κλείνει οριστικά το {name}.",
     "other": "Η 7ήμερη περίοδος χάριτος παρήλθε. Η οριστικοποίηση μεταφέρει {n} φασόλια στα Κοινά, αποδεσμεύει όλους τους υπευθύνους και κλείνει οριστικά το {name}."
   },

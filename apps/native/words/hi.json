@@ -3481,11 +3481,11 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "घाटे ({amount} 🫘) वाले उद्यम को समाप्त नहीं किया जा सकता। पहले कर्ज का समाधान या बट्टे खाते डालना होगा।",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "समापन रद्द करने से {name} तुरंत सक्रिय स्थिति में बहाल हो जाता है। सहयोगी नियुक्त रहते हैं और लिस्टिंग फिर से शुरू हो सकती हैं।",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "समापन रद्द करने से {name} तुरंत सक्रिय स्थिति में बहाल हो जाता है। व्यवस्थापक नियुक्त रहते हैं और लिस्टिंग फिर से शुरू हो सकती हैं।",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने पर {n} फलियाँ साझा संसाधन में स्थानांतरित हो जाती हैं, सभी सहयोगी मुक्त हो जाते हैं, और {name} हमेशा के लिए बंद हो जाता है।",
     "other": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने पर {n} फलियाँ साझा संसाधन में स्थानांतरित हो जाती हैं, सभी सहयोगी मुक्त हो जाते हैं, और {name} हमेशा के लिए बंद हो जाता है।"
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने पर {n} फलियाँ साझा संसाधन में स्थानांतरित हो जाती हैं, सभी व्यवस्थापक मुक्त हो जाते हैं, और {name} हमेशा के लिए बंद हो जाता है।",
     "other": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने पर {n} फलियाँ साझा संसाधन में स्थानांतरित हो जाती हैं, सभी व्यवस्थापक मुक्त हो जाते हैं, और {name} हमेशा के लिए बंद हो जाता है।"
   },

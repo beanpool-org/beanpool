@@ -1941,11 +1941,11 @@
     "other": "അത് {n} വാക്കുകളാണ്. ക്രമത്തിൽ 12 എണ്ണവും ടൈപ്പ് ചെയ്യുക."
   },
   "The 14 days ran out before a majority said yes.": "ഭൂരിപക്ഷം പേർ അനുകൂലിക്കുന്നതിന് മുമ്പ് 14 ദിവസത്തെ കാലാവധി കഴിഞ്ഞു.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സഹകാരികളെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു.",
     "other": "7 ദിവസത്തെ ഗ്രേസ് പിരീഡ് കഴിഞ്ഞു. പൂർത്തിയാക്കുമ്പോൾ {n} പയർ കോമൺസിലേക്ക് മാറ്റുകയും, എല്ലാ സൂക്ഷിപ്പുകാരെയും ഒഴിവാക്കുകയും, {name} എന്നെന്നേക്കുമായി അവസാനിപ്പിക്കുകയും ചെയ്യുന്നു."
   },

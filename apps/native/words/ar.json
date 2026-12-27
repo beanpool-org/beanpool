@@ -3680,7 +3680,7 @@
   "Cannot wind up an enterprise in deficit ({amount} 🫘). Debt must be resolved or written off first.": "لا يمكن تصفية مؤسسة تعاني من عجز ({amount} 🫘). يجب تسوية الدين أو شطبه أولاً.",
   "Cancelling wind-up restores {name} to active status immediately. Collaborators remain appointed and listings can resume.": "إلغاء التصفية يعيد {name} إلى الحالة النشطة فورًا. يظل المشاركون معينين ويمكن استئناف العروض.",
   "Cancelling wind-up restores {name} to active status immediately. Keepers remain appointed and listings can resume.": "إلغاء التصفية يعيد {name} إلى الحالة النشطة فورًا. يظل المسؤولون معينين ويمكن استئناف العروض.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "zero": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول {n} فاصوليا إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا.",
     "one": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول فاصوليا واحدة ({n}) إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا.",
     "two": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول فاصوليتين ({n}) إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا.",
@@ -3688,7 +3688,7 @@
     "many": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول {n} فاصوليا إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا.",
     "other": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول {n} فاصوليا إلى المشاع، ويعفي جميع المشاركين، ويغلق {name} نهائيًا."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "zero": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول {n} فاصوليا إلى المشاع، ويعفي جميع المسؤولين، ويغلق {name} نهائيًا.",
     "one": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول فاصوليا واحدة ({n}) إلى المشاع، ويعفي جميع المسؤولين، ويغلق {name} نهائيًا.",
     "two": "انتهت فترة السماح البالغة 7 أيام. الإنهاء يحول فاصوليتين ({n}) إلى المشاع، ويعفي جميع المسؤولين، ويغلق {name} نهائيًا.",

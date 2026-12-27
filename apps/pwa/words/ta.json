@@ -1940,11 +1940,11 @@
     "other": "அது {n} சொற்கள். அனைத்து 12 சொற்களையும் வரிசைப்படி தட்டச்சு செய்யவும்."
   },
   "The 14 days ran out before a majority said yes.": "பெரும்பான்மையினர் 'ஆம்' என்று சொல்வதற்குள் 14 நாட்கள் முடிந்துவிட்டன.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பங்களிப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது.",
     "other": "7 நாள் சலுகைக் காலம் முடிவடைந்துவிட்டது. இறுதி செய்வது {n} பயறுகளைப் பொதுவுக்கு மாற்றுகிறது, அனைத்துப் பொறுப்பாளர்களையும் விடுவிக்கிறது மற்றும் {name}-ஐ நிரந்தரமாக மூடுகிறது."
   },

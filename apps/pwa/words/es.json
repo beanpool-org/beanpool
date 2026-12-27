@@ -1941,11 +1941,11 @@
     "other": "Esas son {n} palabras. Escribe las 12, en orden."
   },
   "The 14 days ran out before a majority said yes.": "Los 14 días transcurrieron antes de que una mayoría votara que sí.",
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all collaborators, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all collaborators, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all collaborators, and closes {name} for good.": {
     "one": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijol a Bienes comunes, libera a todos los colaboradores y cierra {name} definitivamente.",
     "other": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijoles a Bienes comunes, libera a todos los colaboradores y cierra {name} definitivamente."
   },
-  "The 7-day grace period has elapsed. Finalising sweeps {n} bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} beans to the Commons, releases all keepers, and closes {name} for good.": {
+  "The 7-day grace period has elapsed. Finalising sweeps {n} Bean to the Commons, releases all keepers, and closes {name} for good.|The 7-day grace period has elapsed. Finalising sweeps {n} Beans to the Commons, releases all keepers, and closes {name} for good.": {
     "one": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijol a Bienes comunes, libera a todos los custodios y cierra {name} definitivamente.",
     "other": "El período de gracia de 7 días ha transcurrido. La finalización transfiere {n} frijoles a Bienes comunes, libera a todos los custodios y cierra {name} definitivamente."
   },

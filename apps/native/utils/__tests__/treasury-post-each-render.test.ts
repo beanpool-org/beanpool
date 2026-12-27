@@ -273,6 +273,37 @@ describe("an enterprise's Offer priced for each one, on the phone", () => {
         }]);
     });
 
+    // 0 is a price: the enterprise gives it away, as on the member's own form, and the node takes it (routes/treasury.ts). This
+    // screen refused it with "Add a title, category and price" over a form that had all three (test walk, 28 Dec 2026).
+    for (const [mode, call, label] of [['offer', 'treasuryPostOffer', 'POST OFFER'], ['need', 'treasuryPostNeed', 'POST NEED']] as const) {
+        it(`${mode} at 0: sent to the node at 0; with no price at all it is still refused`, async () => {
+            await open(mode);
+            await addPhoto();
+            await typeInto(byLabel('Title'), 'Spare seedlings', 'Title');
+            if (mode === 'need') { // a Need opens with no category
+                await click(byLabel('Choose a category'), 'Choose a category');
+                await click(byLabel('Food'), 'Food');
+            }
+            await click(button(label), label);
+            expect(net.args.get(call), 'no price typed').toBeUndefined();
+            expect(host.textContent).toContain('Add a title, category and price');
+            await typeInto(byLabel('Price in Beans'), '0', 'the price');
+            await click(button(label), label);
+            expect(net.args.get(call)).toEqual([ENT, expect.objectContaining({ title: 'Spare seedlings', price_c: 0, priceType: 'fixed' })]);
+        });
+    }
+
+    it('an Offer at 0 for each one: sent with how many there are', async () => {
+        await open('offer');
+        await addPhoto();
+        await typeInto(byLabel('Title'), 'Spare seedlings', 'Title');
+        await click(unitButton(), 'to Each');
+        await typeInto(byLabel('Price in Beans'), '0', 'the price for one');
+        await typeInto(byTestId('per-item-count'), '12', 'how many');
+        await click(button('POST OFFER'), 'POST OFFER');
+        expect(net.args.get('treasuryPostOffer')).toEqual([ENT, expect.objectContaining({ price_c: 0, priceType: 'each', unitsLeft: 12 })]);
+    });
+
     it('a Need never offers Each, and nor does a node that does not say perItem', async () => {
         await open('need');
         expect(await unitsCycled()).toEqual(['Total', '/hr', '/day', '/wk', '/mo']);

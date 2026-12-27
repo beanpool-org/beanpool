@@ -105,8 +105,11 @@ for (const view of VIEWS) {
         note(`cards ${tag}`, cards);
         await page.screenshot({ path: path.join(SHOTS_DIR, `cards-${tag}.png`), fullPage: true });
 
-        // 2. The New Post form's four choices.
+        // 2. New Post's four choices.
         await open('view=form');
+        // The harness opens the form on a Need; Back is the chooser, where the four choices are.
+        await page.getByTestId('map-new-post-panel').getByRole('button', { name: 'Back' }).click();
+        await page.getByTestId('new-post-type-line-offer').waitFor({ timeout: 10_000 });
         const form = await page.evaluate(() => {
             const problems = [];
             const panel = document.querySelector('[data-testid="map-new-post-panel"]');

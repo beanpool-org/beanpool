@@ -16,7 +16,7 @@ const ROB = 'a'.repeat(64);
 const post = (over: Partial<KeptPost> = {}): KeptPost => ({
     type: 'offer', title: 'Fresh eggs', description: 'A dozen a week', category: 'food', tags: ['eggs'], freeTags: ['free-range'],
     credits: '5', priceType: 'fixed', repeatable: true, cashAlsoNeeded: false, photos: ['data:image/jpeg;base64,AAA'], focus: { x: 0.5, y: 0.4 }, door: false,
-    topic: null, pin: null,
+    topic: null, pin: null, audience: { scope: 'public', groupId: '' },
     ...over,
 });
 const PIN = { lat: -28.554, lng: 153.503, approximate: true };
@@ -48,6 +48,27 @@ describe('the unfinished post kept in this browser', () => {
         // Approximate only when it says so.
         localStorage.setItem(COMPOSER_DRAFT_KEY, JSON.stringify({ here: `https://riverside.example|${KIM}`, post: { ...post(), pin: { lat: -28.5, lng: 153.5, approximate: 'yes' } } }));
         expect(readComposerPost(KIM)?.pin).toEqual({ lat: -28.5, lng: 153.5, approximate: false });
+    });
+
+    // [what the store holds, what it reads as]. Everyone only when it says so in so many words; a group with no id is one that
+    // can't be named, and the page asks the member (pages/MapPage.tsx THE AUDIENCE).
+    it.each<[string, unknown, KeptPost['audience']]>([
+        ['Everyone', { scope: 'public', groupId: '' }, { scope: 'public', groupId: '' }],
+        ['a group', { scope: 'group', groupId: 'g1' }, { scope: 'group', groupId: 'g1' }],
+        ['nothing (kept before it was stored)', undefined, { scope: 'group', groupId: '' }],
+        ['null', null, { scope: 'group', groupId: '' }],
+        ['a word', 'public', { scope: 'group', groupId: '' }],
+        ['no scope', { groupId: 'g1' }, { scope: 'group', groupId: '' }],
+        ['another scope', { scope: 'PUBLIC', groupId: '' }, { scope: 'group', groupId: '' }],
+        ['a group with no id', { scope: 'group' }, { scope: 'group', groupId: '' }],
+        ['a group whose id is no text', { scope: 'group', groupId: 7 }, { scope: 'group', groupId: '' }],
+        ['Everyone, with a group beside it', { scope: 'public', groupId: 'g1' }, { scope: 'public', groupId: '' }],
+    ])('who it is for, kept as %s', (_what, audience, reads) => {
+        localStorage.setItem(COMPOSER_DRAFT_KEY, JSON.stringify({ here: `https://riverside.example|${KIM}`, post: { ...post(), audience } }));
+        expect(readComposerPost(KIM)).toEqual(post({ audience: reads }));
+        // Closed, it is for whom it was.
+        keptPostClosed(KIM);
+        expect(readComposerPost(KIM)?.audience).toEqual(reads);
     });
 
     it("another account's page, or another community's, finds nothing; one post is kept, the newest", () => {
@@ -103,6 +124,8 @@ describe('the unfinished post kept in this browser', () => {
             // without the member choosing.
             type: 'need', title: 'Eggs', description: '', category: '', tags: ['a'], freeTags: [], credits: '', priceType: 'fixed',
             repeatable: false, cashAlsoNeeded: false, photos: ['p1', 'p2', 'p3', 'p4', 'p5'], focus: null, door: false, topic: null, pin: null,
+            // It says nothing of who it was for: a group that can't be named, never Everyone.
+            audience: { scope: 'group', groupId: '' },
         });
     });
 
@@ -115,6 +138,7 @@ describe('the unfinished post kept in this browser', () => {
             { type: 'need' }, { title: 'Eggs' }, { description: 'Two dozen' }, { category: 'home' }, { tags: [] }, { freeTags: [] },
             { credits: '6' }, { priceType: 'hour' }, { repeatable: false }, { cashAlsoNeeded: true }, { photos: [] },
             { pin: PIN }, { pin: { ...PIN, approximate: false } }, { pin: { ...PIN, lat: -28.555 } },
+            { audience: { scope: 'group', groupId: 'g1' } },
         ];
         for (const change of changes) expect(keptPostPrint(post(change)), JSON.stringify(change)).not.toBe(print);
     });

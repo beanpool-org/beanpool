@@ -157,7 +157,8 @@ export default function TreasuryPostScreen() {
         // which could be a thousand, and a third decimal are refused in words that say so.
         const price = parseHundredths(credits);
         const priceValue = price.ok ? price.value : NaN;
-        if (!credits.trim() || !isHundredths(priceValue) || priceValue <= 0) errs.add('credits');
+        // 0 is a price: the enterprise gives it away, as on the member's own form, and the node takes it.
+        if (!credits.trim() || !isHundredths(priceValue) || priceValue < 0) errs.add('credits');
         // Each: how many, and the optional price for all of them, held to the node's own rules (core per-item-form).
         const item = eachChosen ? perItemCreateFields({ price: credits, count: itemCount, lot: itemLot }) : null;
         setItemRefusal(item && !item.ok ? { field: item.refusal.field, text: item.refusal.text } : null);

@@ -104,7 +104,7 @@ export function ChatTabPage({ navNonce, openForum, openForumTopic = null, openFo
         <>
             <div data-testid="chat-side-chats-page" style={{ display: side === 'chats' ? 'contents' : 'none' }}>
                 {/* Only while Chats shows: the Forum side draws its own, so the page never holds two. */}
-                <MessagesPage {...props} homeNonce={homeNonce} frame={side === 'chats' ? frame : undefined} />
+                <MessagesPage {...props} homeNonce={homeNonce} frame={side === 'chats' ? frame : undefined} shown={side === 'chats'} />
             </div>
             {side === 'forum' && (
                 // MessagesPage's list padding and width, so the switch stays where it was.

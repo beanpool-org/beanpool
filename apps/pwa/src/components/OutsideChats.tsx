@@ -9,7 +9,7 @@
  * sendOutsideChange). A tap on a line of theirs offers Report message in every state of the chat, a request's included (design
  * §3.5: Accept, Decline, Report; lib/outside-mail.ts reportOutsideLine). One rule, the phone's too: core outsideLineActions.
  */
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
+import { Fragment, useCallback, useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react';
 import {
     ACROSS_FIRST_LINE_NOTE, OUTSIDE_LINE_TEXT_MAX, OUTSIDE_REACTIONS, OUTSIDE_WRITES_STAY_THERE, acrossFirstLineNoteUnder, outsideLineActions, outsideLineShown, rowTime, t,
     type OutsideChange, type OutsideChangeKind,
@@ -18,6 +18,10 @@ import { blockUser } from '../lib/blocklist';
 import { ChatConfirmDialog } from './ChatConfirmDialog';
 import { ReportModal } from './ReportModal';
 import { draftKey, draftSent, keepEdit, keptDraft, takeEdit, useKeptDraft } from '../lib/chat-drafts';
+import { chatDayStarts } from '../lib/chat-days';
+import { useOverChat } from '../lib/chat-back';
+import { ChatDayPill } from './ChatLineTimes';
+import { chatTopRow } from './chat-top-row';
 import {
     OUTSIDE_CHATS_EVENT, OUTSIDE_SEND_MS, OutsideMailError, heldReceiptsOn, outsideContext, outsideErrorWords, outsideQuiet, reportOutsideLine, ring, sendFromBox, sendOutsideChange,
     setOutsideQuiet, syncOutsideMailNow,
@@ -143,6 +147,8 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
     // During an edit the box holds the line's words, so the draft kept is what was set aside, never the line's words (which a
     // Send would post as a new line); the edit itself is kept beside it, and comes back with its Save and Cancel.
     const boxKey = draftKey(me, 'outside', chatId);
+    // Back closes a card over the chat before the chat (lib/chat-back.ts).
+    useOverChat(blocking || !!deleting || !!reporting, () => { setBlocking(false); setDeleting(null); setReporting(null); });
     useKeptDraft(boxKey, editing ? typedAside : text, setText);
     const editNow = useRef<{ lineId: string; words: string } | null>(null);
     editNow.current = editing ? { lineId: editing, words: text } : null;
@@ -308,10 +314,13 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
     const name = chat ? outsideName(chat) : '';
     const blockAsk = t("Block {name}?\n\nThey won't be told. Nothing more from them will reach you.", { name }).split('\n\n');
 
+    const dayStarts = chatDayStarts(lines.map((l) => ({ id: l.id, at: l.at })));
+
     return (
         <div data-testid="outside-chat" className="p-4 max-w-3xl mx-auto w-full" style={{ display: 'flex', flexDirection: 'column', gap: '0.75rem' }}>
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
-                <button type="button" onClick={onBack} style={{ ...button, flex: '0 0 auto', background: 'none', border: 'none', paddingLeft: 0 }}>
+            {/* Stays at the top as the chat scrolls: below 768 px there is no tab bar to leave by (slice CH3). */}
+            <div data-testid="chat-top-row" style={{ ...chatTopRow, display: 'flex', alignItems: 'flex-start', gap: '0.5rem', flexWrap: 'wrap' }}>
+                <button type="button" data-testid="chat-back" onClick={onBack} style={{ ...button, flex: '0 0 auto', background: 'none', border: 'none', paddingLeft: 0, minHeight: '44px', minWidth: '44px' }}>
                     <span aria-hidden="true">‹ </span>{t('Back to chats')}
                 </button>
                 {chat && chat.state === 'open' && (
@@ -361,7 +370,9 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                             const myReaction = shown.reactions.find((r) => r.mine)?.emoji ?? null;
                             const toggle = () => { if (canPick) setPicked((p) => (p === l.id ? null : l.id)); };
                             return (
-                                <div key={l.id} style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '85%', display: 'flex', flexDirection: 'column', alignItems: mine ? 'flex-end' : 'flex-start', gap: '0.25rem' }}>
+                                <Fragment key={l.id}>
+                                {dayStarts.has(l.id) && <ChatDayPill label={dayStarts.get(l.id)!} />}
+                                <div style={{ alignSelf: mine ? 'flex-end' : 'flex-start', maxWidth: '85%', display: 'flex', flexDirection: 'column', alignItems: mine ? 'flex-end' : 'flex-start', gap: '0.25rem' }}>
                                     <div data-testid={mine ? 'outside-line-mine' : 'outside-line-theirs'} role={canPick ? 'button' : undefined} tabIndex={canPick ? 0 : undefined}
                                         aria-expanded={canPick ? picked === l.id : undefined} onClick={toggle}
                                         onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); toggle(); } }} style={{
@@ -411,6 +422,7 @@ export function OutsideChatThread({ chatId, onBack, onAccepted }: { chatId: stri
                                         </div>
                                     )}
                                 </div>
+                                </Fragment>
                             );
                         })}
                     </div>

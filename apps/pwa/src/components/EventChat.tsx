@@ -11,7 +11,7 @@
  * the composer.
  */
 
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState, Fragment } from 'react';
 import { formatDate, messageActions, t, type ChatViewer } from '@beanpool/core';
 import { chatLineWords } from '../lib/chat-line-words';
 import {
@@ -29,6 +29,8 @@ import { blankedWithAccount } from '../lib/chat-tombstone';
 import { eventChatWaitingText, eventChatSystemText, isWaitingForHost } from '../lib/events';
 import { useGrowingComposer } from '../lib/use-growing-composer';
 import { draftKey, draftSent, useKeptDraft } from '../lib/chat-drafts';
+import { chatDayStarts } from '../lib/chat-days';
+import { ChatDayPill, ChatLineTime } from './ChatLineTimes';
 
 /**
  * Messages are stored base64 `plaintext-v1`: node-readable by design, not end-to-end encrypted. A removed one is the
@@ -48,11 +50,10 @@ export function decodeEventChatText(ciphertext: string, type: string, metadata?:
 
 export const EVENT_CHAT_MESSAGE_MAX = 2000;
 
-/** "28 Sep, 9:00", in the reader's language (the phone's date-and-time line). */
+/** "9:00", in the reader's language: the day is the pill above (slice CH3, as the phone's event chat). */
 function formatTime(iso: string): string {
     const d = new Date(iso);
-    if (isNaN(d.getTime())) return '';
-    return t('{date}, {time}', { date: formatDate(d, 'day-month'), time: formatDate(d, 'time') });
+    return isNaN(d.getTime()) ? '' : formatDate(d, 'time');
 }
 
 interface Props {
@@ -221,6 +222,14 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
     const canPost = view.canPost && !!identity;
     // Who this member is here, for core's rule on what a message offers (the phone's EventChatView says the same).
     const viewer: ChatViewer = { kind: 'event', myPubkey: identity?.publicKey ?? null, canPost, isModerator: view.isHost };
+    const dayStarts = chatDayStarts(view.messages.map(m => ({ id: m.id, at: m.timestamp })));
+    // One list for each day, its pill above it: the lists hold messages only.
+    const days: { key: string; label?: string; messages: EventThreadMessage[] }[] = [];
+    for (const m of view.messages) {
+        const label = dayStarts.get(m.id);
+        if (label !== undefined || days.length === 0) days.push({ key: m.id, label, messages: [] });
+        days[days.length - 1].messages.push(m);
+    }
 
     return (
         <div data-testid="event-chat" className="h-full max-w-4xl mx-auto w-full flex flex-col min-w-0">
@@ -255,14 +264,17 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                         {view.readOnly ? t('Nothing was said here.') : t('No messages yet. Say hello.')}
                     </p>
                 ) : (
+                    days.map(day => <Fragment key={day.key}>
+                    {day.label && <div className="flex justify-center"><ChatDayPill label={day.label} /></div>}
                     <ul className="m-0 p-0 list-none divide-y divide-nature-100 dark:divide-nature-800">
-                        {view.messages.map(m => {
+                        {day.messages.map(m => {
                             // The node's own line (the host opened the chat to everyone going): small, grey and centred, as
                             // the phone draws it, with no author and nothing to remove.
                             if (m.type === 'system' || m.authorPubkey === 'SYSTEM') {
                                 return (
                                     <li key={m.id} data-testid="event-chat-system-line" className="py-2 text-center text-xs text-nature-500 dark:text-nature-400 break-words">
                                         {eventChatSystemText(m.systemType, m.ciphertext)}
+                                        <ChatLineTime at={m.timestamp} />
                                     </li>
                                 );
                             }
@@ -310,6 +322,7 @@ export function EventChat({ postId, identity, onBack, onOpenEvent, onSent, refre
                             );
                         })}
                     </ul>
+                    </Fragment>)
                 )}
                 <div ref={bottomRef} />
             </div>

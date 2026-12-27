@@ -3329,7 +3329,7 @@ export function HomePage({ identity, visitor, onNavigate, onComposer, onSeeWords
                                             className={`min-h-[44px] max-w-full px-3 rounded-full text-sm font-semibold border cursor-pointer break-words text-left focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500 ${on
                                                 ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on'
                                                 : 'bg-transparent border-nature-300 dark:border-nature-700 text-nature-900 dark:text-nature-100'}`}>
-                                            <span className="emoji-disc me-0.5" aria-hidden="true">{item.emoji}</span> {t(item.short)}
+                                            <span className="emoji-disc" aria-hidden="true">{item.emoji}</span> {t(item.short)}
                                         </button>
                                     );
                                 })}

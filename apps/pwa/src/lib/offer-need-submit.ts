@@ -7,7 +7,7 @@
  * Every new Offer and Need carries at least one photo (Marty, 26 Oct: market-photo-required). The form starts with no
  * category, so a post never lands in General by accident (23 Dec sweep, P6).
  */
-import { postButton } from '@beanpool/core';
+import { postButton, type PostField } from '@beanpool/core';
 
 export type OfferNeedForm = {
     type: 'offer' | 'need';
@@ -24,8 +24,8 @@ export type OfferNeedForm = {
     posting: boolean;
 };
 
-export function offerNeedSubmit(f: OfferNeedForm): { disabled: boolean; label: string } {
-    const { disabled, label } = postButton({
+export function offerNeedSubmit(f: OfferNeedForm): { disabled: boolean; label: string; missing: PostField | null } {
+    return postButton({
         type: f.type,
         title: f.title,
         category: f.category,
@@ -35,5 +35,4 @@ export function offerNeedSubmit(f: OfferNeedForm): { disabled: boolean; label: s
         priceMissing: !f.priceMarked && f.credits === '',
         posting: f.posting,
     });
-    return { disabled, label };
 }

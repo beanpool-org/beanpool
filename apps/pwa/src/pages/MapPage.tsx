@@ -10,6 +10,7 @@
  */
 
 import { offerNeedSubmit } from '../lib/offer-need-submit';
+import { CategoryField, NewPostFrame, PinStepBar, PostFieldBox, goToPostField, useCategorySheet } from '../components/NewPostComposer';
 import { placelessListingNoteText, looksLikeStreetAddress, PLACE_WORDS, POLL_DAYS_DEFAULT, pollOtherLines, pollWeekGroupNote, pollWeekNotice, type PollDays } from '@beanpool/core';
 import { POST_TYPE_LINES, own, upperCase, parseHundredths, helperGetsLine, marketFeeLine, youGetLine } from '@beanpool/core';
 import { photoFocusByPhoto, photoFocusForPhotos, storedPhotoFocus, type PhotoFocus } from '@beanpool/core';
@@ -321,6 +322,14 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const [showCommonsInfo, setShowCommonsInfo] = useState(false);
     const [showPricingGuide, setShowPricingGuide] = useState(false);
     const [newPostType, setNewPostType] = useState<'offer' | 'need' | 'poll' | 'event'>('need');
+    // Nothing is preselected: with no kind picked, by the member or the door, the composer is the chooser (design §5.1).
+    // `newPostType` stands for nothing until this is true.
+    const [kindPicked, setKindPicked] = useState(false);
+    const categorySheet = useCategorySheet();
+    // The pin as it was when "Drop a pin" was tapped, for the pin step's Cancel.
+    const pinBeforeRef = useRef<{ lat: number; lng: number; approximate: boolean; exact: { lat: number; lng: number } | null } | null>(null);
+    // Which opening of the composer this is: a send that answers after the member left it asks and opens nothing.
+    const composerSession = useRef(0);
     // The New Post panel's fifth button, Local knowledge, shows only where Learn is on here (slice K4): asked once a member opens it.
     const learnLive = useLearn(!!identity && !visitor && showNewPost).mode === 'live';
     // Events (docs/events-on-the-map.md §3). Start and end hold <input type="datetime-local"> values.
@@ -500,6 +509,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const composerWasOpen = useRef(false);
     useEffect(() => {
         if (showNewPost) { composerWasOpen.current = true; return; }
+        composerSession.current += 1;
+        categorySheet.hide();
         draftTopicRef.current = null;
         // Closed with a door's question still open (D, below): the kept post goes back to wait outside the form, as it was,
         // its topic too, as the phone's Cancel leaves its draft; the next + or visit brings it back.
@@ -564,7 +575,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     function putKeptIn(kept: KeptPost) {
         keptAside.current = false;
         formKept.current = kept.type;
-        setNewPostType(kept.type);
+        setNewPostType(kept.type); setKindPicked(true);
         setNewPostTitle(kept.title); setNewPostDescription(kept.description); setNewPostCategory(kept.category);
         setNewPostTags(kept.tags); setNewPostFreeTags(kept.freeTags); setNewPostCredits(kept.credits);
         setNewPostPriceType(isPriceUnit(kept.priceType) ? kept.priceType : 'fixed');
@@ -721,6 +732,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     function openFromPlus() {
         composerForMap();
         doorMeetsKeptPost();
+        // The chooser, unless an unfinished post is in the form.
+        setKindPicked(!!formKept.current);
         tryOpenComposer();
     }
     // Kept as it is written: an Offer or a Need in the composer, never an event or a poll, an edit or a copy. Written after a
@@ -758,6 +771,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         newPostFreeTags, newPostCredits, newPostPriceType, newPostRepeatable, newPostCashAlsoNeeded, newPostPhotos, keptFocus, postLat, postLng,
         postApproximate]);
     useEffect(() => () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); }, []);
+    // A reload unmounts nothing, so what is still waiting to be written is written as the page goes.
+    useEffect(() => {
+        const flush = () => { const p = keptPending.current; if (p) keepComposerPost(p.author, p.post); };
+        window.addEventListener('pagehide', flush);
+        return () => window.removeEventListener('pagehide', flush);
+    }, []);
     /**
      * The post went up, or the member started fresh: nothing kept, nothing waiting to be written, no topic to link. A kept
      * post waiting outside the form (A) is never the one that went up: it stays.
@@ -770,6 +789,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         setResumed(false);
     }
     const [posting, setPosting] = useState(false);
+    // The form's words as they stand, for a send that answers after the member left it.
+    const formNow = useRef({ title: '', description: '' });
+    formNow.current = { title: newPostTitle, description: newPostDescription };
     // The node refused the post for a new account's limit or a moderation pause (G3): its own words, shown in the
     // form above the button, and the limits card for a limit. Cleared when the form closes.
     const [postRefusal, setPostRefusal] = useState<NodeRefusal | null>(null);
@@ -999,6 +1021,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 setTargetGroupId(initialGroupId);
             }
             if (initialPostType && !asks) setNewPostType(initialPostType);
+            setKindPicked(!!initialPostType || !!formKept.current);
             setNewPostPhotoHint(null);
             tryOpenComposer();
         }
@@ -1018,6 +1041,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         onDraftOpened?.();
         composerFromDoor();
         setKindAsk(null);
+        setKindPicked(true);
         const overNeed = !!needAsideRef.current && openDraft.type === 'offer';
         const author = identity?.publicKey;
         const own = keptPending.current?.post ?? (author ? readComposerPost(author) : null);
@@ -1638,15 +1662,19 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             return;
         }
         setPosting(true);
+        const session = composerSession.current;
+        const left = () => session !== composerSession.current;
         try {
             // The signed caller's own key: the node checks it against the host set (author, keeper, convenor).
             const res = await updateMarketplacePost(id, identity?.publicKey || '', payload);
-            tellAdjusted(res?.eventTimeAdjusted, res?.post);
-            closeEventForm();
             refreshPosts();
-            showSavedEvent(id);
+            if (!left()) {
+                tellAdjusted(res?.eventTimeAdjusted, res?.post);
+                closeEventForm();
+                showSavedEvent(id);
+            }
         } catch (e: any) {
-            showPostError(e, t('The event could not be saved.'));
+            if (!left()) showPostError(e, t('The event could not be saved.'));
         }
         setPosting(false);
     }
@@ -1682,6 +1710,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
         const hostEnterprise = eventHost.startsWith('ent:') ? eventHost.slice(4) : null;
         setPosting(true);
+        const session = composerSession.current;
+        const left = () => session !== composerSession.current;
         try {
             // The event as the node takes it, minus who is hosting — the two routes below differ only in
             // where the host goes.
@@ -1725,6 +1755,13 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     ...event,
                 });
             if (alsoOnGlobal && res?.post && identity) void showEventOnGlobal(res.post, identity).catch(() => {});
+            if (left()) {
+                // It went up after the member left the form: its words go, unless the form has been opened again since.
+                if (!showNewPostRef.current) { setNewPostTitle(''); setNewPostDescription(''); setNewPostPhotos([]); resetEventForm(); }
+                refreshPosts();
+                setPosting(false);
+                return;
+            }
             setAlsoOnGlobal(false);
             setNewPostTitle('');
             setNewPostDescription('');
@@ -1745,7 +1782,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             refreshPosts();
             if (onNavigate) onNavigate('marketplace', res?.post?.id);
         } catch (e: any) {
-            showPostError(e, t('Failed to create the event.'));
+            if (!left()) showPostError(e, t('Failed to create the event.'));
         }
         setPosting(false);
     }
@@ -1777,6 +1814,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             if (errors.size > 0) return;
 
             setPosting(true);
+            const session = composerSession.current;
+            const left = () => session !== composerSession.current;
             try {
                 await createMarketplacePost({
                     type: 'poll',
@@ -1794,6 +1833,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     audienceScope,
                     ...(audienceScope === 'group' && targetGroupId ? { targetGroupId } : {}),
                 });
+                // Left while it went up, and opened again since: what is in the form now is not touched.
+                if (left() && showNewPostRef.current) { refreshPosts(); setPosting(false); return; }
                 setNewPostTitle('');
                 setNewPostDescription('');
                 setPollOther(false);
@@ -1805,9 +1846,9 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 setShowNewPost(false);
                 setShowPricingGuide(false);
                 refreshPosts();
-                if (onNavigate) onNavigate('marketplace');
+                if (!left() && onNavigate) onNavigate('marketplace');
             } catch (e: any) {
-                showPostError(e, t('Failed to create poll.'));
+                if (!left()) showPostError(e, t('Failed to create poll.'));
             }
             setPosting(false);
             return;
@@ -1841,6 +1882,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         }
 
         setPosting(true);
+        const session = composerSession.current;
+        const left = () => session !== composerSession.current;
         let shopId: string | undefined = undefined;
         if (newPostType === 'offer' && composerInShop && audienceScope === 'public') {
             if (composerShop.kind === 'open') {
@@ -1850,13 +1893,14 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     const opened = await changeMyShop({}, { timeoutMs: 5000 });
                     shopId = opened.shop.id;
                 } catch (err: any) {
-                    showPostError(err, t("Couldn't open your shop. Try again."));
+                    if (!left()) showPostError(err, t("Couldn't open your shop. Try again."));
                     setPosting(false);
                     return;
                 }
             }
         }
         let afterPost: (() => void) | null = null;
+        const sentTopic = draftTopicRef.current;
         try {
             const made = await createMarketplacePost({
                 type: newPostType,
@@ -1882,12 +1926,28 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             });
             if (alsoOnGlobal && made?.post && identity) void showEventOnGlobal(made.post, identity, takesQuestions).catch(() => {});
             // Made from a forum topic (Make this a Need): linked there, and the member is back on the topic, its chip showing.
-            const fromTopic = draftTopicRef.current;
+            // The topic as the send began: a form closed since has let it go.
+            const fromTopic = sentTopic;
             draftTopicRef.current = null;
             if (fromTopic && made?.post?.id) {
                 // Said aloud, not in the composer's refusal row: the composer closes below, and that row closes with it.
-                const linked = await linkForumThing(fromTopic, 'listing', made.post.id).then(() => true, () => { alert(t('Your Need is posted, but it couldn’t be linked to the topic.')); return false; });
+                const linked = await linkForumThing(fromTopic, 'listing', made.post.id).then(() => true, () => { if (!left()) alert(t('Your Need is posted, but it couldn’t be linked to the topic.')); return false; });
                 if (linked) afterPost = () => onNavigate?.('forum-topic', fromTopic);
+            }
+            if (left()) {
+                // It went up after the member left the form (§5: nothing is asked, opened or lost). The sent post is dropped, so
+                // it is never offered back and posted twice. Anything else written since, in the form or kept, stays.
+                const sent = { title: newPostTitle, description: newPostDescription };
+                const same = (p: { title: string; description: string }) => p.title === sent.title && p.description === sent.description;
+                if (identity?.publicKey) {
+                    const stored = readComposerPost(identity.publicKey);
+                    if (keptPending.current && same(keptPending.current.post)) keptPending.current = null;
+                    if (stored && same(stored)) dropComposerPost(identity.publicKey);
+                }
+                if (same(formNow.current)) { formKept.current = null; setResumed(false); blankOverNeed(); takeKeptPinOff(); setKindPicked(false); }
+                refreshPosts();
+                setPosting(false);
+                return;
             }
             setAlsoOnGlobal(false);
             letKeptPostGo();
@@ -1939,7 +1999,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             }
         } catch (e: any) {
             // No rollback, as on the phone: closing "the shop" here could delete one the member opened elsewhere meanwhile.
-            showPostError(e, t('Failed to create post. Are you offline?'));
+            if (!left()) showPostError(e, t('Failed to create post. Are you offline?'));
         }
         setPosting(false);
     }
@@ -1966,7 +2026,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
     /** The Need set aside, back in the composer as it was typed, once the Offer written in its place has posted. */
     function putNeedBack(n: NeedAside) {
-        setNewPostType('need');
+        setNewPostType('need'); setKindPicked(true);
         setNewPostTitle(n.title); setNewPostDescription(n.description); setNewPostCategory(n.category); setNewPostTags(n.tags);
         setNewPostFreeTags(n.freeTags); setNewPostCredits(n.credits); setNewPostPriceType(n.priceType); setNewPostRepeatable(n.repeatable);
         setNewPostCashAlsoNeeded(n.cashAlsoNeeded); setNewPostReach(n.reach); setNewPostReachPeers(n.reachPeers);
@@ -1997,12 +2057,28 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
 
     // Enter pin-drop mode — tap map to place location
     function enterPinDrop() {
+        pinBeforeRef.current = postLat != null && postLng != null ? { lat: postLat, lng: postLng, approximate: postApproximate, exact: exactPinRef.current } : null;
         setPinDropMode(true);
         setPostLat(null);
         setPostLng(null);
         setPostApproximate(false);
         exactPinRef.current = null;
         if (pinDropMarkerRef.current) {
+            pinDropMarkerRef.current.remove();
+            pinDropMarkerRef.current = null;
+        }
+    }
+
+    /** The pin step's Cancel: the pin as it was before the step, or none. */
+    function cancelPinStep() {
+        const before = pinBeforeRef.current;
+        setPinDropMode(false);
+        setPostLat(before?.lat ?? null);
+        setPostLng(before?.lng ?? null);
+        setPostApproximate(before?.approximate ?? false);
+        exactPinRef.current = before?.exact ?? null;
+        if (before) placePreviewPin(before.lat, before.lng);
+        else if (pinDropMarkerRef.current) {
             pinDropMarkerRef.current.remove();
             pinDropMarkerRef.current = null;
         }
@@ -2044,8 +2120,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }
 
     // An address picked from the event form's search places the pin as a tap would (same rounding, Approximate
-    // off until tapped again) and names the place if the member hasn't yet. The sheet covers the lower part of
-    // the map, so the pin is nudged up into the part that shows.
+    // off until tapped again) and names the place if the member hasn't yet.
     function pickAddress(result: AddressResult) {
         const lat = Math.round(result.lat * 10000) / 10000;
         const lng = Math.round(result.lng * 10000) / 10000;
@@ -2057,8 +2132,6 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
         if (map) {
             centredRef.current = true;
             map.setView([lat, lng], Math.max(map.getZoom?.() ?? DEFAULT_ZOOM, 16), { animate: false });
-            const sheet = document.querySelector<HTMLElement>('[data-testid="map-new-post-panel"]');
-            if (sheet?.offsetHeight) map.panBy([0, Math.round(sheet.offsetHeight / 2)], { animate: false });
         }
     }
 
@@ -2462,6 +2535,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             setValidationErrors(new Set());
             setEventEdit(null);
             setEventIsCopy(true);
+            setKindPicked(true);
             setEventOnline(copy.online);
             setEventJoinLink(copy.link);
             // The copy keeps the zone its host's times were in; a moved pin looks it up again.
@@ -2512,7 +2586,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             }
             const form = eventEditForm(source);
             doorMeetsKeptPost('event', undefined, true); // an Edit brings its event's own place, or none
-            setNewPostType('event');
+            setNewPostType('event'); setKindPicked(true);
             setEventIsCopy(false);
             setNewPostTitle(form.title);
             setNewPostDescription(form.description);
@@ -2788,13 +2862,232 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     }
 
     const eventPhotoMissing = eventEdit ? (eventEdit.before.photos && eventEdit.before.photos.length > 0 && newPostPhotos.length === 0) : newPostPhotos.length === 0;
+    // An Offer's or a Need's button: core's words, and the first thing missing, where a press takes the member.
+    const offerNeed = newPostType === 'offer' || newPostType === 'need'
+        ? offerNeedSubmit({ type: newPostType, category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting })
+        : null;
     const submitDisabled = newPostType === 'event'
         // An online event has no pin (DESIGN-event-times §9).
         ? (posting || !newPostTitle.trim() || !eventStart || (!eventOnline && postLat == null) || eventPhotoMissing)
         : newPostType === 'poll'
             ? (posting || !newPostTitle.trim() || pollOptions.filter(o => o.trim()).length < 2)
-            : offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting }).disabled;
+            : !!offerNeed?.disabled;
 
+
+    /** A kind picked in the chooser, or on the Offer / Need switch. */
+    function pickKind(kind: 'offer' | 'need' | 'poll' | 'event') {
+        setValidationErrors(new Set());
+        // A kept post waiting outside a blank form (A): its Offer or Need is a door that asks for that kind (D).
+        if (keptAside.current && audienceScope !== 'group' && (kind === 'offer' || kind === 'need') && doorMeetsKeptPost(kind)) return;
+        // The member picked a kind themselves: the door's question is answered (never left over another form).
+        if (kindAskRef.current) setKindAsk(null);
+        setKindPicked(true);
+        setNewPostType(kind); if (kind !== 'event') setEventIsCopy(false);
+    }
+
+    function renderKinds() {
+        return (
+            <>
+            {/* One short line under each choice (core's POST_TYPE_LINES, as the phone's chooser says it): the button's own name stays
+                its title, and the line is its description. Two columns, so a line has room at 320 px with 1.3x text. */}
+            <div className="grid grid-cols-2 gap-2 mb-4">
+                {(['offer', 'need', 'poll', 'event'] as const).map(tName => (
+                    <div key={tName} className="min-w-0">
+                    <button
+                        type="button"
+                        aria-pressed={newPostType === tName}
+                        aria-describedby={`new-post-type-line-${tName}`}
+                        onClick={() => pickKind(tName)}
+                        className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
+                            newPostType === tName
+                                ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on shadow-md scale-[1.02]')
+                                : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                        }`}
+                    >
+                        {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
+                    </button>
+                    <p id={`new-post-type-line-${tName}`} data-testid={`new-post-type-line-${tName}`} className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
+                        {t(POST_TYPE_LINES[tName])}
+                    </p>
+                    </div>
+                ))}
+                {/* The fifth (slice K4): Local knowledge is written in Learn, never on the map, so this hands over to Learn's
+                    form (the `learn-suggest` door) and the panel holds no form of its own. Only where Learn is on. */}
+                {learnLive && onNavigate && !visitor && (
+                    <div className="min-w-0 col-span-2">
+                        <button type="button" data-testid="new-post-type-knowledge" aria-describedby="new-post-type-line-knowledge" onClick={() => onNavigate('learn-suggest')}
+                            className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
+                            {t('📖 Local knowledge')}
+                        </button>
+                        <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
+                            {t(POST_TYPE_LINES.knowledge)}
+                        </p>
+                    </div>
+                )}
+            </div>
+            </>
+        );
+    }
+
+    function renderAudience() {
+        if (eventEdit) return null;
+        return (
+            <div className="mb-4">
+                <label className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1.5">
+                    {t('Audience Scope')}
+                </label>
+                <div className="flex gap-2 mb-2">
+                    <button
+                        type="button"
+                        aria-pressed={audienceScope === 'public'}
+                        onClick={() => { setAudienceScope('public'); setTargetGroupId(''); if (eventHost.startsWith('group:')) setEventHost('me'); }}
+                        className={`flex-1 py-2 px-3 rounded-xl border text-xs font-bold transition-all ${
+                            audienceScope === 'public'
+                                ? 'bg-nature-900 dark:bg-white text-white dark:text-nature-950 border-nature-900 shadow-sm'
+                                : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                        }`}
+                    >
+                        {t('🌍 Everyone (Public)')}
+                    </button>
+                    {userGroups.length > 0 && (
+                        <button
+                            type="button"
+                            aria-pressed={audienceScope === 'group'}
+                            disabled={enterpriseHostsEvent}
+                            title={enterpriseHostsEvent ? t('An enterprise hosts for the whole community.') : undefined}
+                            onClick={() => {
+                                setAudienceScope('group');
+                                if (!targetGroupId && userGroups[0]) {
+                                    setTargetGroupId(userGroups[0].id);
+                                }
+                            }}
+                            className={`flex-1 py-2 px-3 rounded-xl border text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
+                                audienceScope === 'group'
+                                    ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-sm'
+                                    : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
+                            }`}
+                        >
+                            {t('👥 Group ({count})', { count: userGroups.length })}
+                        </button>
+                    )}
+                </div>
+                {/* Said plainly rather than left as a greyed-out button nobody can explain. */}
+                {enterpriseHostsEvent && (
+                    <p data-testid="event-enterprise-audience-note" className="m-0 mb-2 text-xs font-semibold text-nature-600 dark:text-nature-400">
+                        {t('{host} hosts for the whole community, so this event is not group-only.', { host: keeperNames[eventHost.slice(4)] || t('The enterprise') })}
+                    </p>
+                )}
+
+                {audienceScope === 'group' && userGroups.length > 0 && (
+                    <div className="mb-2">
+                        <select
+                            value={targetGroupId}
+                            onChange={(e) => setTargetGroupId(e.target.value)}
+                            className="w-full py-2 px-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400"
+                        >
+                            {userGroups.map((g) => (
+                                <option key={g.id} value={g.id}>
+                                    {g.name}
+                                </option>
+                            ))}
+                        </select>
+                    </div>
+                )}
+
+                {/* Unmistakable Scope Notice */}
+                {audienceScope === 'public' ? (
+                    <div className="p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl text-xs text-blue-900 dark:text-blue-200">
+                        <p className="font-bold flex items-center gap-1.5 mb-0.5">
+                            <span>🌍</span>
+                            <span>{t('Public — visible to everyone on BeanPool')}</span>
+                        </p>
+                        <p className="m-0 leading-relaxed text-[11px] opacity-90">
+                            {t('Anyone in the community can discover and respond to this listing.')}
+                        </p>
+                    </div>
+                ) : (
+                    <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 border-2 border-emerald-500 rounded-xl text-xs text-emerald-950 dark:text-emerald-200">
+                        <p className="font-black text-sm flex items-center gap-1.5 mb-1 text-emerald-800 dark:text-emerald-300">
+                            <span>🔒</span>
+                            <span>{t('Only {group} can see this', { group: userGroupsById.get(targetGroupId)?.name || t('Group') })}</span>
+                        </p>
+                        <p className="m-0 leading-relaxed text-[11px]">
+                            <Sentence
+                                text={t('This post will be visible only to active members of {group}. It will not appear in the public marketplace feed or on the public map.')}
+                                parts={{
+                                    group: <strong>{userGroupsById.get(targetGroupId)?.name || t('this group')}</strong>
+                                }}
+                            />
+                        </p>
+                    </div>
+                )}
+            </div>
+        );
+    }
+
+    /** The first thing missing, from the button: in view and, for the category, opened. */
+    function goToMissing(field: string) {
+        setValidationErrors(new Set([field === 'price' ? 'credits' : field]));
+        goToPostField(field);
+        if (field === 'category') categorySheet.show();
+    }
+
+    function renderSubmit() {
+        return (
+        <button
+            type="button"
+            data-testid="new-post-submit"
+            onClick={offerNeed?.missing && !posting ? () => goToMissing(offerNeed.missing!) : handleCreatePost}
+            // An Offer or a Need with something missing is greyed and still pressed: the press goes to it.
+            disabled={offerNeed ? posting : submitDisabled}
+            aria-disabled={submitDisabled}
+            className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
+                submitDisabled
+                    ? `bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-400 ${offerNeed && !posting ? 'cursor-pointer' : 'cursor-not-allowed'}`
+                    : (newPostType === 'poll' ? 'bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
+            }`}
+        >
+            {posting ? t('Posting...') :
+             newPostType === 'event' ? (!eventOnline && postLat == null ? t('📍 Map location required') : !newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : t('Create Event')) :
+             newPostType === 'poll' ? t('🗳️ Create Poll') :
+             offerNeed?.label}
+        </button>
+        );
+    }
+
+    /** The ✕ and the chooser's Cancel: the composer put away, and back where the member came from. */
+    function closeNewPost() {
+                draftTopicRef.current = null;
+                setShowNewPost(false);
+                setShowPricingGuide(false);
+                setPostApproximate(false);
+                setAudienceScope('public');
+                setTargetGroupId('');
+                setPinDropMode(false);
+                setPostLat(null);
+                setPostLng(null);
+                cancelDraftShopRef.current?.();
+                setComposerShop({ kind: 'hidden' });
+                setComposerInShop(false);
+                setEventIsCopy(false);
+                if (eventEdit || eventIsCopy) {
+                    // Leaving an edit drops what was typed: the next New Post starts empty, not as this event. A copy
+                    // the same: its words are the source event's, not the member's, so the next + brings the kept
+                    // post back and never writes the event's words over it (review of #3435, round 3).
+                    setNewPostTitle('');
+                    setNewPostDescription('');
+                    setNewPostPhotos([]);
+                    resetEventForm();
+                }
+                if (pinDropMarkerRef.current) {
+                    pinDropMarkerRef.current.remove();
+                    pinDropMarkerRef.current = null;
+                }
+                // Opened by a door on another tab: back there, as Back from the phone's new-listing (lib/door-return.ts).
+                closedBackIfDoor();
+                // Opened by the calendar's Start one: back on the calendar, open.
+                backToCalendarIfFromIt();
+    }
 
     return (
         <>
@@ -3110,7 +3403,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     newPostFromCalendar.current = true;
                     setCalendarOpen(false);
                     doorMeetsKeptPost('event');
-                    setNewPostType('event');
+                    setNewPostType('event'); setKindPicked(true);
                     tryOpenComposer();
                 }}
             />
@@ -3203,56 +3496,19 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             </div>
         )}
 
-        {/* Quick Post Panel — rendered OUTSIDE the map div so Leaflet touch handlers don't interfere.
-            It is fixed to the VIEWPORT, not to the map, so left-3/right-3 spanned a desktop screen end to end
-            and lay over the w-64 sidebar as well. On md+ it starts at the sidebar's edge plus the same 0.75rem
-            gutter and takes a card column's width (30rem), with the max-w so it still fits at exactly 768px.
-            Below md nothing changes: the phone sheet is full bleed as before. Edit Event and Copy Event are
-            this same panel under another title. */}
+        {/* New Post (components/NewPostComposer.tsx), outside the map div so Leaflet touch handlers don't interfere. Edit
+            Event and Copy Event are this same frame under another title. */}
+        {showNewPost && pinDropMode && (
+            <PinStepBar placed={postLat != null && postLng != null} hidden={covered} onCancel={cancelPinStep} onConfirm={() => setPinDropMode(false)} />
+        )}
         {showNewPost && (
-            <div
-                data-testid="map-new-post-panel"
-                className="fixed bottom-[calc(var(--bottom-nav-offset)+0.5rem)] md:bottom-4 left-3 right-3 md:left-[16.75rem] md:right-auto md:w-[30rem] md:max-w-[calc(100vw-17.5rem)] max-h-[60vh] supports-[height:100dvh]:max-h-[min(60vh,calc(100dvh_-_var(--bottom-nav-offset)_-_4.5rem))] overflow-y-auto bg-white/95 dark:bg-nature-900/95 backdrop-blur-xl rounded-3xl p-5 z-[1000] shadow-soft border border-nature-200 dark:border-nature-800 overscroll-contain"
-                style={{ bottom: 'calc(var(--bottom-nav-offset) + 0.5rem)', ...(covered ? { display: 'none' } : {}) }}
+            <NewPostFrame
+                title={eventEdit ? t('Edit Event') : eventIsCopy ? t('Copy Event') : t('New Post')}
+                hidden={covered || pinDropMode}
+                onClose={closeNewPost}
+                onBack={kindPicked && !eventEdit && !eventIsCopy ? () => { setValidationErrors(new Set()); setKindPicked(false); } : undefined}
+                footer={kindPicked && !pollWeekHolds ? renderSubmit() : undefined}
             >
-                <div className="flex justify-between items-center mb-4">
-                    <span className="font-bold text-lg text-nature-950 dark:text-white tracking-tight">{eventEdit ? t('Edit Event') : eventIsCopy ? t('Copy Event') : t('New Post')}</span>
-                    <button onClick={() => {
-                        draftTopicRef.current = null;
-                        setShowNewPost(false);
-                        setShowPricingGuide(false);
-                        setPostApproximate(false);
-                        setAudienceScope('public');
-                        setTargetGroupId('');
-                        setPinDropMode(false);
-                        setPostLat(null);
-                        setPostLng(null);
-                        cancelDraftShopRef.current?.();
-                        setComposerShop({ kind: 'hidden' });
-                        setComposerInShop(false);
-                        setEventIsCopy(false);
-                        if (eventEdit || eventIsCopy) {
-                            // Leaving an edit drops what was typed: the next New Post starts empty, not as this event. A copy
-                            // the same: its words are the source event's, not the member's, so the next + brings the kept
-                            // post back and never writes the event's words over it (review of #3435, round 3).
-                            setNewPostTitle('');
-                            setNewPostDescription('');
-                            setNewPostPhotos([]);
-                            resetEventForm();
-                        }
-                        if (pinDropMarkerRef.current) {
-                            pinDropMarkerRef.current.remove();
-                            pinDropMarkerRef.current = null;
-                        }
-                        // Opened by a door on another tab: back there, as Back from the phone's new-listing (lib/door-return.ts).
-                        closedBackIfDoor();
-                        // Opened by the calendar's Start one: back on the calendar, open.
-                        backToCalendarIfFromIt();
-                    }} aria-label={t('Close new post')} className="bg-transparent border-none text-nature-400 hover:text-nature-600 text-2xl cursor-pointer transition-colors leading-none w-8 h-8 flex items-center justify-center rounded-full hover:bg-nature-50 dark:hover:bg-nature-800 dark:hover:text-nature-200">
-                        ✕
-                    </button>
-                </div>
-
                 {/* A post started earlier and kept in this browser (lib/composer-draft.ts), back in the form: the phone's
                     "Unfinished post" with its Start fresh, which empties the form and lets the kept post go. */}
                 {/* A door's draft over that post: the phone's "Replace your unfinished post?", asked here in the form. */}
@@ -3300,145 +3556,31 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                     </p>
                 )}
 
-                {/* Type toggle */}
-                {!eventEdit && (<>
-                {/* One short line under each choice (core's POST_TYPE_LINES, as the phone's chooser says it): the button's own name stays
-                    its title, and the line is its description. Two columns, so a line has room at 320 px with 1.3x text. */}
-                <div className="grid grid-cols-2 gap-2 mb-4">
-                    {(['offer', 'need', 'poll', 'event'] as const).map(tName => (
-                        <div key={tName} className="min-w-0">
-                        <button
-                            type="button"
-                            aria-pressed={newPostType === tName}
-                            aria-describedby={`new-post-type-line-${tName}`}
-                            onClick={() => {
-                                setValidationErrors(new Set());
-                                // A kept post waiting outside a blank form (A): its Offer or Need is a door that asks for that kind (D).
-                                if (keptAside.current && audienceScope !== 'group' && (tName === 'offer' || tName === 'need') && doorMeetsKeptPost(tName)) return;
-                                // The member picked a kind themselves: the door's question is answered (never left over another form).
-                                if (kindAskRef.current) setKindAsk(null);
-                                setNewPostType(tName); if (tName !== 'event') setEventIsCopy(false);
-                            }}
-                            className={`w-full py-3 rounded-xl border text-[15px] font-bold capitalize transition-all shadow-sm ${
-                                newPostType === tName
-                                    ? (tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-md scale-[1.02]' : tName === 'need' ? 'bg-bp-action-fill border-bp-action-fill text-bp-action-on shadow-md scale-[1.02]' : tName === 'event' ? 'bg-violet-700 border-violet-700 text-white shadow-md scale-[1.02]' : 'bg-bp-poll-fill border-bp-ink-poll text-bp-poll-on shadow-md scale-[1.02]')
-                                    : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
-                            }`}
-                        >
-                            {tName === 'offer' ? t('🟢 Offer') : tName === 'need' ? t('🟠 Need') : tName === 'event' ? t('Event') : t('🗳️ Poll')}
+                {!kindPicked ? (
+                    // The chooser (design §5.1): the form opens once a kind is picked.
+                    <>
+                        {renderKinds()}
+                        <button type="button" onClick={closeNewPost}
+                            className="w-full min-h-[48px] rounded-xl border border-nature-200 dark:border-nature-700 bg-transparent font-bold text-nature-700 dark:text-nature-200 cursor-pointer">
+                            {t('Cancel')}
                         </button>
-                        <p id={`new-post-type-line-${tName}`} data-testid={`new-post-type-line-${tName}`} className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
-                            {t(POST_TYPE_LINES[tName])}
-                        </p>
-                        </div>
-                    ))}
-                    {/* The fifth (slice K4): Local knowledge is written in Learn, never on the map, so this hands over to Learn's
-                        form (the `learn-suggest` door) and the panel holds no form of its own. Only where Learn is on. */}
-                    {learnLive && onNavigate && !visitor && (
-                        <div className="min-w-0 col-span-2">
-                            <button type="button" data-testid="new-post-type-knowledge" aria-describedby="new-post-type-line-knowledge" onClick={() => onNavigate('learn-suggest')}
-                                className="w-full py-3 rounded-xl border text-[15px] font-bold transition-all shadow-sm bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200">
-                                {t('📖 Local knowledge')}
-                            </button>
-                            <p id="new-post-type-line-knowledge" className="m-0 mt-1 px-1 text-center text-xs leading-snug text-nature-600 dark:text-nature-300 break-words">
-                                {t(POST_TYPE_LINES.knowledge)}
-                            </p>
-                        </div>
-                    )}
-                </div>
-
-                {/* Audience Scope Selector — scope must be unmistakable before posting (Item 10) */}
-                <div className="mb-4">
-                    <label className="block text-xs font-bold text-nature-600 dark:text-nature-300 uppercase tracking-wider mb-1.5">
-                        {t('Audience Scope')}
-                    </label>
+                    </>
+                ) : (<>
+                {/* Offer or Need, on one line: the chooser has said what each is. */}
+                {!eventEdit && (newPostType === 'offer' || newPostType === 'need') && (
                     <div className="flex gap-2 mb-2">
-                        <button
-                            type="button"
-                            aria-pressed={audienceScope === 'public'}
-                            onClick={() => { setAudienceScope('public'); setTargetGroupId(''); if (eventHost.startsWith('group:')) setEventHost('me'); }}
-                            className={`flex-1 py-2 px-3 rounded-xl border text-xs font-bold transition-all ${
-                                audienceScope === 'public'
-                                    ? 'bg-nature-900 dark:bg-white text-white dark:text-nature-950 border-nature-900 shadow-sm'
-                                    : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
-                            }`}
-                        >
-                            {t('🌍 Everyone (Public)')}
-                        </button>
-                        {userGroups.length > 0 && (
-                            <button
-                                type="button"
-                                aria-pressed={audienceScope === 'group'}
-                                disabled={enterpriseHostsEvent}
-                                title={enterpriseHostsEvent ? t('An enterprise hosts for the whole community.') : undefined}
-                                onClick={() => {
-                                    setAudienceScope('group');
-                                    if (!targetGroupId && userGroups[0]) {
-                                        setTargetGroupId(userGroups[0].id);
-                                    }
-                                }}
-                                className={`flex-1 py-2 px-3 rounded-xl border text-xs font-bold transition-all disabled:opacity-50 disabled:cursor-not-allowed ${
-                                    audienceScope === 'group'
-                                        ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on shadow-sm'
-                                        : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300 hover:bg-oat-50 dark:hover:bg-nature-700 dark:hover:text-nature-200'
-                                }`}
-                            >
-                                {t('👥 Group ({count})', { count: userGroups.length })}
+                        {(['offer', 'need'] as const).map(tName => (
+                            <button key={tName} type="button" aria-pressed={newPostType === tName} onClick={() => pickKind(tName)}
+                                className={`flex-1 min-w-0 min-h-[44px] rounded-xl border text-[15px] font-bold cursor-pointer ${
+                                    newPostType !== tName ? 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-500 dark:text-nature-300'
+                                        : tName === 'offer' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on' : 'bg-bp-action-fill border-bp-action-fill text-bp-action-on'
+                                }`}>
+                                {tName === 'offer' ? t('🟢 Offer') : t('🟠 Need')}
                             </button>
-                        )}
+                        ))}
                     </div>
-                    {/* Said plainly rather than left as a greyed-out button nobody can explain. */}
-                    {enterpriseHostsEvent && (
-                        <p data-testid="event-enterprise-audience-note" className="m-0 mb-2 text-xs font-semibold text-nature-600 dark:text-nature-400">
-                            {t('{host} hosts for the whole community, so this event is not group-only.', { host: keeperNames[eventHost.slice(4)] || t('The enterprise') })}
-                        </p>
-                    )}
-
-                    {audienceScope === 'group' && userGroups.length > 0 && (
-                        <div className="mb-2">
-                            <select
-                                value={targetGroupId}
-                                onChange={(e) => setTargetGroupId(e.target.value)}
-                                className="w-full py-2 px-3 rounded-xl border border-nature-200 dark:border-nature-700 bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-xs font-bold focus:outline-none focus:ring-2 focus:ring-emerald-400"
-                            >
-                                {userGroups.map((g) => (
-                                    <option key={g.id} value={g.id}>
-                                        {g.name}
-                                    </option>
-                                ))}
-                            </select>
-                        </div>
-                    )}
-
-                    {/* Unmistakable Scope Notice */}
-                    {audienceScope === 'public' ? (
-                        <div className="p-3 bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800/60 rounded-xl text-xs text-blue-900 dark:text-blue-200">
-                            <p className="font-bold flex items-center gap-1.5 mb-0.5">
-                                <span>🌍</span>
-                                <span>{t('Public — visible to everyone on BeanPool')}</span>
-                            </p>
-                            <p className="m-0 leading-relaxed text-[11px] opacity-90">
-                                {t('Anyone in the community can discover and respond to this listing.')}
-                            </p>
-                        </div>
-                    ) : (
-                        <div className="p-3 bg-emerald-50 dark:bg-emerald-950/30 border-2 border-emerald-500 rounded-xl text-xs text-emerald-950 dark:text-emerald-200">
-                            <p className="font-black text-sm flex items-center gap-1.5 mb-1 text-emerald-800 dark:text-emerald-300">
-                                <span>🔒</span>
-                                <span>{t('Only {group} can see this', { group: userGroupsById.get(targetGroupId)?.name || t('Group') })}</span>
-                            </p>
-                            <p className="m-0 leading-relaxed text-[11px]">
-                                <Sentence
-                                    text={t('This post will be visible only to active members of {group}. It will not appear in the public marketplace feed or on the public map.')}
-                                    parts={{
-                                        group: <strong>{userGroupsById.get(targetGroupId)?.name || t('this group')}</strong>
-                                    }}
-                                />
-                            </p>
-                        </div>
-                    )}
-                </div>
-                </>)}
+                )}
+                {(newPostType === 'poll' || newPostType === 'event') && renderAudience()}
 
                 {newPostType === 'event' ? (
                     <div className="space-y-4 mb-4">
@@ -3925,24 +4067,34 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 ) : (
                     <>
 
-                        {/* Category. px-3, not px-4: at 320 px with 1.3x text the 8 px are what "Food & Produce" needed whole. A
-                            longer name ends at the box's edge (a native select can't wrap); its open list shows every name whole. */}
-                        <select
-                            data-testid="new-post-category"
-                            aria-label={t('Category')}
-                            value={newPostCategory}
-                            onChange={e => {
-                                setNewPostCategory(e.target.value);
-                                setValidationErrors(prev => { if (!prev.has('category')) return prev; const n = new Set(prev); n.delete('category'); return n; });
-                            }}
-                            className={`w-full mb-3 py-3 px-3 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm appearance-auto cursor-pointer ${validationErrors.has('category') ? 'border-red-400 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'}`}
-                        >
-                            {/* Nothing picked yet: the first line asks, and can't be chosen back (P6; the phone's picker the same). */}
-                            <option value="" disabled>{t('📂 Select a category')}</option>
-                            {MARKETPLACE_CATEGORIES.map(c => (
-                                <option key={c.id} value={c.id}>{t('{emoji} {label}', { emoji: c.emoji, label: t(c.label) })}</option>
-                            ))}
-                        </select>
+                        {/* The phone's order (design §5.2): what it is, the two things every post must have, then the price. */}
+                        <PostFieldBox field="title" label={t('Title')} required>
+                            <input
+                                placeholder={t('What do you need/offer?')}
+                                value={newPostTitle}
+                                onChange={e => { setNewPostTitle(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('title'); return n; }); }}
+                                aria-label={t('Title')}
+                                className={`w-full min-w-0 mb-3 py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all ${
+                                    validationErrors.has('title') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
+                                }`}
+                            />
+                        </PostFieldBox>
+
+                        {/* Category: nothing until the member picks one (P6); its tiles open in a sheet, with no "All". */}
+                        <PostFieldBox field="category" label={t('Category')} required>
+                            <CategoryField
+                                value={newPostCategory}
+                                invalid={validationErrors.has('category')}
+                                open={categorySheet.open}
+                                onOpen={categorySheet.show}
+                                onClose={categorySheet.hide}
+                                onSelect={id => {
+                                    setNewPostCategory(id);
+                                    categorySheet.hide();
+                                    setValidationErrors(prev => { if (!prev.has('category')) return prev; const n = new Set(prev); n.delete('category'); return n; });
+                                }}
+                            />
+                        </PostFieldBox>
 
                         {/* TagPicker (§4.4) */}
                         <div className="mb-3">
@@ -3957,23 +4109,31 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             />
                         </div>
 
-                        {renderLocationPicker()}
+                        <PostFieldBox field="description" label={t('Description')} required>
+                        {/* Description */}
+                        <textarea
+                            placeholder={t('Describe what you need/offer...')}
+                            value={newPostDescription}
+                            onChange={e => { setNewPostDescription(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('description'); return n; }); }}
+                            rows={2}
+                            className={`w-full mb-4 py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm min-h-[90px] resize-y transition-all ${
+                                validationErrors.has('description') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
+                            }`}
+                        />
+                        </PostFieldBox>
 
-                        {/* Title + Credits. Each wraps: the title on its own line, then PRICE FOR ONE with its box and unit (§2.4).
-                            Otherwise the price sits beside the title where the panel has room for both (12rem of title), and wraps
-                            under it where it hasn't: at 320 px with 1.3x text the panel is 220 px, and the title box alone, at its
-                            natural width, had pushed the price and its unit past the panel's edge, out of sight (walk of 6 Dec).
-                            min-w-0 on every box: an input's natural width never holds the row open. */}
-                        <div className={`flex flex-wrap gap-2 mb-3 ${eachChosen ? 'items-center' : ''}`}>
-                            <input
-                                placeholder={t('What do you need/offer?')}
-                                value={newPostTitle}
-                                onChange={e => { setNewPostTitle(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('title'); return n; }); }}
-                                className={`grow min-w-0 ${eachChosen ? 'basis-full' : 'basis-48'} py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm transition-all ${
-                                    validationErrors.has('title') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
-                                }`}
-                            />
-                            {!priceMarked && (<>
+                        <PostFieldBox field="photos" label={t('Photos')} required={photoRequired}>
+                            {renderPhotoPicker(photoRequired)}
+                        </PostFieldBox>
+
+                        <PostFieldBox field="location" label={t('Where')} required>
+                            {renderLocationPicker()}
+                        </PostFieldBox>
+
+                        <PostFieldBox field="price" label={priceMarked ? undefined : upperCase(eachChosen ? perItemLines.priceForOne() : t('Price'))} required={!priceMarked}>
+                        {!priceMarked && (
+                        <div className="flex flex-wrap gap-2 mb-3">
+                            {/* The box, "Beans" and the unit stay together on one line; Free wraps under them where there is no room. */}
                             {eachChosen && (
                                 <span className="basis-full text-xs font-bold text-nature-500 dark:text-nature-300 uppercase tracking-widest -mb-1">
                                     {upperCase(perItemLines.priceForOne())} <span className="text-bp-ink-danger">*</span>
@@ -3994,6 +4154,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     validationErrors.has('credits') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
                                 }`}
                             />
+                            <span className="self-center text-sm font-bold text-nature-600 dark:text-nature-300">{t('Beans')}</span>
                             <select
                                 value={postUnit}
                                 onChange={e => {
@@ -4026,8 +4187,20 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                 {postUnits.includes('per_kg') && <option value="per_kg">{t('/ kg', undefined, 'price per kilo')}</option>}
                             </select>
                             </div>
-                            </>)}
+                            {/* Free is a price of 0, as the phone's chip sends it. */}
+                            {!eachChosen && (
+                                <button
+                                    type="button"
+                                    data-testid="composer-free"
+                                    aria-pressed={newPostCredits === '0'}
+                                    onClick={() => { setNewPostCredits(newPostCredits === '0' ? '' : '0'); setValidationErrors(prev => { const n = new Set(prev); n.delete('credits'); return n; }); }}
+                                    className={`min-h-[48px] px-4 rounded-xl border text-sm font-bold cursor-pointer ${newPostCredits === '0' ? 'bg-bp-commit-fill border-bp-commit-fill text-bp-commit-on' : 'bg-white dark:bg-nature-800 border-nature-200 dark:border-nature-700 text-nature-600 dark:text-nature-300'}`}
+                                >
+                                    {t('FREE')}
+                                </button>
+                            )}
                         </div>
+                        )}
 
                         {/* Each: how many, and the optional price for all of them, with their live line (core per-item-form) */}
                         {eachChosen && (
@@ -4076,6 +4249,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             })()}{' '}<span className="text-amber-600 dark:text-amber-500 font-bold underline decoration-dotted underline-offset-2 ml-1">{t('Learn more ⓘ')}</span>
                             <span className="text-emerald-600 dark:text-emerald-400 font-bold ml-1">{t('(100% community owned)')}</span>
                         </p>}
+                        </PostFieldBox>
 
                         {/* Repeatable toggle: not on Each, where the count takes its place (DESIGN-per-item-price-fable.md D4) */}
                         {!eachChosen && (
@@ -4117,18 +4291,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             />
                         )}
 
-                        {/* Description */}
-                        <textarea
-                            placeholder={t('Describe what you need/offer...')}
-                            value={newPostDescription}
-                            onChange={e => { setNewPostDescription(e.target.value); setValidationErrors(prev => { const n = new Set(prev); n.delete('description'); return n; }); }}
-                            rows={2}
-                            className={`w-full mb-4 py-3 px-4 rounded-xl border bg-white dark:bg-nature-800 text-nature-900 dark:text-white text-[15px] focus:outline-none focus:ring-2 focus:ring-terra-300 shadow-sm min-h-[90px] resize-y transition-all ${
-                                validationErrors.has('description') ? 'border-red-400 bg-red-50 ring-1 ring-red-400' : 'border-nature-200 dark:border-nature-700'
-                            }`}
-                        />
-
-                        {renderPhotoPicker(photoRequired)}
+                        {/* Who sees it, near the end of an Offer or a Need. */}
+                        {renderAudience()}
                     </>
                 )}
 
@@ -4159,21 +4323,8 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 )}
                 {alsoOnGlobal && newPostType !== 'event' && newPostType !== 'poll' && <TakeQuestionsTick checked={takesQuestions} onChange={setTakesQuestions} />}
 
-                {!pollWeekHolds && <button
-                    onClick={handleCreatePost}
-                    disabled={submitDisabled}
-                    className={`w-full p-3 min-h-[48px] rounded-xl font-semibold transition-all ${
-                        submitDisabled
-                            ? 'bg-oat-200 text-oat-500 dark:bg-nature-800 dark:text-nature-400 cursor-not-allowed'
-                            : (newPostType === 'poll' ? 'bg-bp-poll-fill hover:bg-bp-poll-hover text-bp-poll-on shadow-md' : newPostType === 'event' ? 'bg-violet-700 hover:bg-violet-800 text-white shadow-md' : 'bg-nature-600 text-white hover:bg-nature-700 shadow-md')
-                    }`}
-                >
-                    {posting ? t('Posting...') :
-                     newPostType === 'event' ? (!eventOnline && postLat == null ? t('📍 Map location required') : !newPostTitle.trim() || !eventStart ? t('✏️ Add a title and start time') : eventPhotoMissing ? t('📷 Add a photo') : eventEdit ? t('Save changes') : t('Create Event')) :
-                     newPostType === 'poll' ? t('🗳️ Create Poll') :
-                     offerNeedSubmit({ type: newPostType === 'need' ? 'need' : 'offer', category: newPostCategory, title: newPostTitle, description: newPostDescription, credits: newPostCredits, priceMarked, hasLocation: postLat != null, photoCount: newPostPhotos.length, photoRequired, posting }).label}
-                </button>}
-            </div>
+                </>)}
+            </NewPostFrame>
         )}
         <CommonsInfoModal 
             isOpen={showCommonsInfo} 

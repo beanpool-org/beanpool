@@ -3,7 +3,7 @@
  * DESIGN-global-members-by-area §2.3, slice M3): what the page asks the node, with a stored area and without one, and
  * that a community without the switch asks exactly what it asked before.
  */
-import { render, screen, fireEvent, waitFor, act } from '@testing-library/react';
+import { render, screen, fireEvent, waitFor, act, within } from '@testing-library/react';
 import { describe, it, expect, vi, beforeEach, type MockInstance } from 'vitest';
 import { forgetRecentLookups } from '../lib/members-on-demand';
 
@@ -68,6 +68,9 @@ describe('People on a community with members on demand', () => {
         expect(rows.map(r => r.textContent)).toEqual([
             expect.stringContaining('Cleo'), expect.stringContaining('Dov'),
         ]);
+        // One line a person (slice SM9): the name is cut with an ellipsis, never wrapped, and the buttons stay beside it.
+        expect(rows[0]).not.toHaveClass('flex-wrap');
+        expect(within(rows[0]).getByTestId('person-name')).toHaveClass('truncate');
         expect(rows[0]).toHaveTextContent('Under 1 km away');
         expect(rows[1]).toHaveTextContent('About 12 km away');
     });

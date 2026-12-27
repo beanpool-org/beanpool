@@ -711,6 +711,22 @@ async function main(): Promise<void> {
             const areaMember = await get('/api/node/config', erin);
             assert(JSON.stringify(areaMember.body?.serviceRadius) === rounded,
                 `and so does a member's signed read (${JSON.stringify(areaMember.body?.serviceRadius)})`);
+            // Slice SM11: the node's settings keep the community's one pin twice (config/community-place.ts). Where only the
+            // service area has it (the settings page saves that alone), a member's Home still has the community's place, so
+            // the garden guide and the sun and moon card open on it. The node's own location wins where it is set.
+            const areaPlaced = (await get('/api/home?cards=community', erin)).body?.cards?.community;
+            assert(JSON.stringify(areaPlaced?.place) === JSON.stringify({ lat: -28.56, lng: 153.5 }),
+                `community.place comes from the service area's centre when the node has no location (${JSON.stringify(areaPlaced)})`);
+            updateNodeConfig({ publishLocation: false });
+            const areaHidden = (await get('/api/home?cards=community', erin)).body?.cards?.community;
+            assert(JSON.stringify(areaHidden?.place) === JSON.stringify({ lat: -28.56, lng: 153.5 }),
+                `a member gets it with Share Location & Radius off too, as for the location (${JSON.stringify(areaHidden)})`);
+            updateNodeConfig({ publishLocation: true });
+            updateLocalConfig({ location: { lat: 64.14655, lng: -21.94263 } });
+            const bothPlaced = (await get('/api/home?cards=community', erin)).body?.cards?.community;
+            assert(JSON.stringify(bothPlaced?.place) === JSON.stringify({ lat: 64.15, lng: -21.94 }),
+                `and the node's own location wins over the service area (${JSON.stringify(bothPlaced)})`);
+            updateLocalConfig({ location: null });
             const { grantNodeRole } = await import('./engine/node-roles.js');
             const { mintHandshakeToken, consumeHandshakeToken } = await import('./admin-key-auth.js');
             const owner = member('HomeAreaOwner');

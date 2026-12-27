@@ -3793,6 +3793,23 @@
   "{n} trade|{n} trades": {
     "other": "取引{n}件"
   },
+  "Market deal: {title}": "マーケットの取引: {title}",
+  "Market deal": "マーケットの取引",
+  "Sent back to you: {title}": "あなたに戻りました: {title}",
+  "{name} paid you: {title}": "{name}があなたに支払いました: {title}",
+  "The buyer paid you: {title}": "購入者があなたに支払いました: {title}",
+  "Held in trust: {title} (for {name})": "預かり中: {title}（{name}宛て）",
+  "Paid {name}: {title}": "{name}に支払い: {title}",
+  "Held, then sent back: {title}": "預かったあと戻りました: {title}",
+  "the seller": "出品者",
+  "The Commons": "コモンズ",
+  "Another community": "別のコミュニティ",
+  "Purchase in another community": "別のコミュニティでの購入",
+  "Pledge returned: the project was cancelled": "支援の返却: プロジェクトは中止されました",
+  "Pledges to the project": "プロジェクトへの支援",
+  "Pledge returned: {title} didn't reach its goal": "支援の返却: {title}は目標に届きませんでした",
+  "Pledge returned: {title} had already reached its goal": "支援の返却: {title}はすでに目標に達していました",
+  "Pledge to a project": "プロジェクトへの支援",
   "This one is free. No Beans move.": "これは無料です。豆は動きません。",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "{n}豆を支払います。仕事が終わったと伝えるまで預かり中になります。その後、{name}が{net}を受け取ります。{rate}の市場手数料はコモンズに送られます。"

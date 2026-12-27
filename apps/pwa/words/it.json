@@ -5112,5 +5112,13 @@
   "↑ Sent to {name}": "↑ Inviati a {name}",
   "↓ Received from {name}": "↓ Ricevuti da {name}",
   "an enterprise": "un'impresa",
-  "Unknown\u0004a host with no name": "Sconosciuto"
+  "Unknown\u0004a host with no name": "Sconosciuto",
+  "Online\u0004sync": "Online",
+  "Offline\u0004sync": "Offline",
+  "Guest": "Ospite",
+  "{n}s ago|{n}s ago": {
+    "one": "{n}s fa",
+    "other": "{n}s fa"
+  },
+  "{state}, last synced {ago}": "{state}, ultima sincronizzazione {ago}"
 }

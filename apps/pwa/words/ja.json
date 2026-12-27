@@ -4923,5 +4923,12 @@
   "↑ Sent to {name}": "↑ {name}に送金",
   "↓ Received from {name}": "↓ {name}から受取",
   "an enterprise": "事業体",
-  "Unknown\u0004a host with no name": "名前未設定"
+  "Unknown\u0004a host with no name": "名前未設定",
+  "Online\u0004sync": "オンライン",
+  "Offline\u0004sync": "オフライン",
+  "Guest": "ゲスト",
+  "{n}s ago|{n}s ago": {
+    "other": "{n}秒前"
+  },
+  "{state}, last synced {ago}": "{state}、最終同期 {ago}"
 }

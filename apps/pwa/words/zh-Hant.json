@@ -4923,5 +4923,12 @@
   "↑ Sent to {name}": "↑ 已傳送給 {name}",
   "↓ Received from {name}": "↓ 已收到 {name} 的付款",
   "an enterprise": "一個在地事業",
-  "Unknown\u0004a host with no name": "未知"
+  "Unknown\u0004a host with no name": "未知",
+  "Online\u0004sync": "連線中",
+  "Offline\u0004sync": "離線",
+  "Guest": "訪客",
+  "{n}s ago|{n}s ago": {
+    "other": "{n} 秒前"
+  },
+  "{state}, last synced {ago}": "{state}，上次同步於 {ago}"
 }

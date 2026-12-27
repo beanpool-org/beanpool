@@ -5118,5 +5118,13 @@
   "↑ Sent to {name}": "↑ {name} को भेजा गया",
   "↓ Received from {name}": "↓ {name} से प्राप्त हुआ",
   "an enterprise": "एक उद्यम",
-  "Unknown\u0004a host with no name": "अज्ञात आयोजक"
+  "Unknown\u0004a host with no name": "अज्ञात आयोजक",
+  "Online\u0004sync": "ऑनलाइन",
+  "Offline\u0004sync": "ऑफ़लाइन",
+  "Guest": "अतिथि",
+  "{n}s ago|{n}s ago": {
+    "one": "{n} से. पहले",
+    "other": "{n} से. पहले"
+  },
+  "{state}, last synced {ago}": "{state}, अंतिम सिंक {ago}"
 }

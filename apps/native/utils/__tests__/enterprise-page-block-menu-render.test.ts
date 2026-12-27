@@ -256,7 +256,7 @@ for (const dark of [false, true]) {
             await click(byTest('member-sheet-also'), 'Also report');
             await click(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Child safety'), 'Child safety');
             await click(byTest('member-sheet-submit'), 'Block and report');
-            expect(blocks.calls).toEqual([[ENT, { reporterPubkey: ME, reason: 'Child safety' }]]);
+            expect(blocks.calls).toEqual([[ENT, { reporterPubkey: ME, reason: 'Child safety', name: NAME }]]);
         });
 
         it('Cancel blocks nothing', async () => {

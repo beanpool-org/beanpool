@@ -17,6 +17,7 @@
  */
 process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';
 
+import { reportRefusedForGood } from '@beanpool/core';
 import crypto from 'node:crypto';
 import { db } from './db/db.js';
 import * as stateEngine from './state-engine.js';
@@ -132,6 +133,13 @@ async function main(): Promise<void> {
     assert(dupAtLimit.status === 200 && dupAtLimit.body?.success === true, 'A duplicate at the limit still succeeds');
     const other = await report(makeMember('Other'), { targetPubkey: target, reason: 'mine', targetPostId: 'post_over' });
     assert(other.status === 200, 'The limit is per reporter');
+
+    // What the apps read of a refusal (core report-retry.ts): one asking again can't change ends the report there, told to its
+    // member; the hourly limit is tried again. By its code, since the sentence goes out in the member's language.
+    const himself = await report(target, { targetPubkey: target, reason: 'Child safety' });
+    assert(himself.status === 400 && himself.body?.code === 'report_refused' && reportRefusedForGood({ status: himself.status, code: himself.body.code }),
+        'A report the community will never take carries a code the apps end it on');
+    assert(!reportRefusedForGood({ status: over.status, ...over.body }), 'The hourly limit does not end a report: the apps try it again');
 
     // ── 5. Status replicates ────────────────────────────────────────────────────
     console.log('\n--- 5. Status changes reach the delta export ---');

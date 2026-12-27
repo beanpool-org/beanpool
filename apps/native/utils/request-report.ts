@@ -48,7 +48,7 @@ export function wordsOfLine(line: { text?: string | null; unattributed?: boolean
  * Report `line` (null: none is left to hand over) and block `peer`: what became of the report, once they are blocked.
  * `myPubkey` is the account on this phone, which reports the person when the line's report can't go.
  */
-export async function reportRequestAndBlock(conversationId: string, line: { id: string; text?: string | null; unattributed?: boolean } | null, peer: string, reason: string, myPubkey: string, community?: string): Promise<RequestReportOutcome> {
+export async function reportRequestAndBlock(conversationId: string, line: { id: string; text?: string | null; unattributed?: boolean } | null, peer: string, reason: string, myPubkey: string, community?: string, name?: string | null): Promise<RequestReportOutcome> {
     // `community`: a request of another community this phone holds, answered there in place (slice S3): the line's report,
     // the person's report and the block each go to THAT community's server, signed for its name, never the one in use.
     // The community in use: each call exactly as before, with no community named.
@@ -65,7 +65,8 @@ export async function reportRequestAndBlock(conversationId: string, line: { id: 
         }
     }
     const blocked = await (outcome === 'no_line' || outcome === 'refused'
-        ? (community ? blockUser(peer, myPubkey, reason, community) : blockUser(peer, myPubkey, reason))
+        // `name`: theirs as the screen has it, so a report that never goes can say whose it was.
+        ? (name ? blockUser(peer, myPubkey, reason, community, name) : community ? blockUser(peer, myPubkey, reason, community) : blockUser(peer, myPubkey, reason))
         : (community ? blockUser(peer, undefined, undefined, community) : blockUser(peer)));
     // blockUser says false rather than throwing (no account on the phone, the list not written, or blocked already).
     if (!blocked && !(await isUserBlocked(peer))) {

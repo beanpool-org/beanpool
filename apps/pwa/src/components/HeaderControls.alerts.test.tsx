@@ -699,6 +699,11 @@ describe('goToNoticeTarget: where a row lands, as the phone\'s push tap', () => 
             ['market.request', { screen: 'post', postId: 'p1', txId: 't1' }, ['marketplace', 'p1', 't1']],
             ['market.request', { screen: 'post', postId: 'p1' }, ['marketplace', 'p1', undefined]],
             ['enterprise.vote', { screen: 'enterprise', publicKey: 'e'.repeat(64) }, ['enterprise', 'e'.repeat(64)]],
+            // Someone several members have blocked (slice R3): their profile; a key in any other shape, the kind's tab.
+            ['owner.blocks', { screen: 'profile', publicKey: 'ab'.repeat(32) }, ['member-profile', 'ab'.repeat(32)]],
+            ['owner.blocks', { screen: 'profile', publicKey: 'AB'.repeat(32) }, ['settings']],
+            ['owner.blocks', { screen: 'profile', publicKey: `${'ab'.repeat(32)}&x=1` }, ['settings']],
+            ['owner.blocks', {}, ['settings']],
             ['group.vote', { screen: 'group', groupId: 'g1' }, ['group', 'g1']],
             ['group.invite', { screen: 'invite', groupId: 'g2' }, ['group', 'g2']],
             ['community.removal-vote', { screen: 'decide' }, ['projects', 'decide']],

@@ -114,7 +114,7 @@ If your 12 words are your only way back (you joined with 12 words alone, or no s
 
 ## Putting your web account on a phone
 
-If you joined in a browser, bring the same account to the phone app. Don't join again on the phone: that makes a second account, and two accounts can never be joined into one. Settings has a **Use the phone app** row, and a card appears on Home after your first post or a week, with links to the App Store, Google Play and a direct Android download. **Safety Backup**, next to your 12 words, and the **Sign-in recovery** card in Settings say how:
+If you joined in a browser, bring the same account to the phone app. Don't join again on the phone: that makes a second account, and two accounts can never be joined into one. Settings has a **Use the phone app** row, and after your first post or a week Home shows one line, **Get the phone app ›**, which opens links to the App Store, Google Play and a direct Android download. **Safety Backup**, next to your 12 words, and the **Sign-in recovery** card in Settings say how:
 
 - Install the BeanPool app and open it.
 - On the first screen, tap **I've used BeanPool before**, then **Recover with 12 Words**.

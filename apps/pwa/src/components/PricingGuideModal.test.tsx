@@ -1,14 +1,109 @@
-import { render, screen } from '@testing-library/react';
+import { fireEvent, render, screen, waitFor } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, it, expect, vi } from 'vitest';
 import React from 'react';
-import type { PricingGuideItem } from '@beanpool/core';
+import { DEFAULT_PRICING_CATALOG, MARKET_CATEGORIES, type PricingGuideItem } from '@beanpool/core';
 import { PricingGuideModal } from './PricingGuideModal';
 
 vi.mock('../lib/api', () => ({
     getPricingGuideApi: vi.fn().mockResolvedValue({ items: [], config: {} }),
     submitPricingReportApi: vi.fn().mockResolvedValue({ success: true }),
 }));
+
+/** The guide opens on tiles: a category's rows are behind its tile. */
+const tile = (id: string) => waitFor(() => {
+    const button = document.querySelector<HTMLButtonElement>(`button[data-category="${id}"]`);
+    expect(button, id).not.toBeNull();
+    return button!;
+});
+const openCategory = async (id = 'food') => { fireEvent.click(await tile(id)); };
+const back = () => fireEvent.click(screen.getByRole('button', { name: 'All Categories' }));
+const rows = () => Array.from(document.querySelectorAll<HTMLElement>('[data-testid^="pricing-row-"]'));
+
+describe('PricingGuideModal opens on the categories (design SM8)', () => {
+    it('17 category tiles and no items', async () => {
+        render(<PricingGuideModal isOpen onClose={() => {}} />);
+        await tile('food');
+        expect(document.querySelectorAll('button[data-category]')).toHaveLength(17);
+        expect(rows()).toHaveLength(0);
+    });
+
+    it('every item of the catalog is on exactly one category\'s page, at its price and unit, under the category\'s full name', async () => {
+        render(<PricingGuideModal isOpen onClose={() => {}} />);
+        const seen: string[] = [];
+        for (const category of MARKET_CATEGORIES) {
+            await openCategory(category.id);
+            expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent(category.full);
+            for (const row of rows()) {
+                const id = row.dataset.testid!.slice('pricing-row-'.length);
+                const item = DEFAULT_PRICING_CATALOG.find((i) => i.id === id)!;
+                seen.push(id);
+                expect(item.category, id).toBe(category.id);
+                expect(row.querySelector('h4')!.textContent, id).toBe(item.name);
+                expect(row.textContent, id).toContain(`🫘 ${item.priceBeans}${item.priceBeans} Beans`);
+                expect(row.textContent, id).toContain(`/${item.unit}`);
+                expect(row.querySelector('.truncate, [class*="line-clamp"]'), `${id}: nothing cuts a name`).toBeNull();
+            }
+            back();
+        }
+        expect(seen.sort()).toEqual(DEFAULT_PRICING_CATALOG.map((i) => i.id).sort());
+    });
+
+    it('Escape goes from a category back to the tiles, then closes; opened again it is on the tiles', async () => {
+        const onClose = vi.fn();
+        const { rerender } = render(<PricingGuideModal isOpen onClose={onClose} />);
+        await openCategory('food');
+        await userEvent.keyboard('{Escape}');
+        expect(onClose).not.toHaveBeenCalled();
+        expect(rows()).toHaveLength(0);
+        await userEvent.keyboard('{Escape}');
+        expect(onClose).toHaveBeenCalledTimes(1);
+
+        await openCategory('food');
+        rerender(<PricingGuideModal isOpen={false} onClose={onClose} />);
+        rerender(<PricingGuideModal isOpen onClose={onClose} />);
+        await tile('food');
+        expect(rows()).toHaveLength(0);
+    });
+
+    it('a search looks through every category; an item of no known category is under General', async () => {
+        const api = await import('../lib/api');
+        vi.mocked(api.getPricingGuideApi).mockResolvedValueOnce({
+            items: [
+                { id: 'eggs', category: 'food', emoji: '🥚', name: 'Eggs', description: 'A dozen', priceBeans: 12 },
+                { id: 'odd', category: 'from-another-age', emoji: '📦', name: 'Odd one', description: 'Old', priceBeans: 3 },
+            ],
+            config: {},
+        } as any);
+        render(<PricingGuideModal isOpen onClose={() => {}} />);
+        await openCategory('general');
+        expect(rows().map((r) => r.dataset.testid)).toEqual(['pricing-row-odd']);
+        const search = screen.getByRole('textbox', { name: 'Search community price catalog' });
+        fireEvent.change(search, { target: { value: 'eggs' } });
+        expect(rows().map((r) => r.dataset.testid)).toEqual(['pricing-row-eggs']);
+        fireEvent.change(search, { target: { value: '' } });
+        expect(rows().map((r) => r.dataset.testid)).toEqual(['pricing-row-odd']);
+    });
+
+    it('a category with nothing in it says so', async () => {
+        render(<PricingGuideModal isOpen onClose={() => {}} />);
+        await openCategory('mindset');
+        expect(rows()).toHaveLength(0);
+        expect(screen.getByText('Nothing to show now')).toBeInTheDocument();
+    });
+
+    it('read-only, a row shows its description on a tap', async () => {
+        render(<PricingGuideModal isOpen onClose={() => {}} />);
+        await openCategory('food');
+        const item = DEFAULT_PRICING_CATALOG.find((i) => i.id === rows()[0].dataset.testid!.slice('pricing-row-'.length))!;
+        const row = screen.getByRole('button', { name: item.name });
+        expect(row).toHaveAttribute('aria-expanded', 'false');
+        expect(screen.getByText(item.description)).toHaveClass('sr-only');
+        fireEvent.click(row);
+        expect(row).toHaveAttribute('aria-expanded', 'true');
+        expect(screen.getByText(item.description)).not.toHaveClass('sr-only');
+    });
+});
 
 describe('PricingGuideModal Component', () => {
     it('renders with modal dialog ARIA attributes when open', () => {
@@ -24,13 +119,13 @@ describe('PricingGuideModal Component', () => {
         expect(title.id).toBe('pricing-guide-title');
     });
 
-    it('renders category filter buttons with aria-pressed and min-h-[44px] touch target classes', () => {
+    it('renders the category tiles as buttons with a touch target and a focus ring', async () => {
         render(<PricingGuideModal isOpen={true} onClose={() => {}} />);
 
-        const allItemsBtn = screen.getByRole('button', { name: /All Items/i });
-        expect(allItemsBtn).toHaveAttribute('aria-pressed', 'true');
-        expect(allItemsBtn.className).toContain('min-h-[44px]');
-        expect(allItemsBtn.className).toContain('focus-visible:ring-2');
+        const food = await tile('food');
+        expect(food.tagName).toBe('BUTTON');
+        expect(food.className).toContain('min-h-[56px]');
+        expect(food.className).toContain('focus-visible:ring-2');
     });
 
     // The 1.2 s "Feedback Submitted" timer, by its delay: the testing library's own timers use other delays.
@@ -48,6 +143,7 @@ describe('PricingGuideModal Component', () => {
         const clearTimeoutSpy = vi.spyOn(window, 'clearTimeout');
         try {
             const { unmount } = render(<PricingGuideModal isOpen={true} onClose={() => {}} />);
+            await openCategory();
             const reportBtns = await screen.findAllByRole('button', { name: /Report price for/i });
             await userEvent.click(reportBtns[0]);
             await userEvent.click(screen.getByRole('button', { name: 'Submit' }));
@@ -71,6 +167,7 @@ describe('PricingGuideModal Component', () => {
         const setTimeoutSpy = vi.spyOn(window, 'setTimeout');
         try {
             const { unmount } = render(<PricingGuideModal isOpen={true} onClose={() => {}} />);
+            await openCategory();
             const reportBtns = await screen.findAllByRole('button', { name: /Report price for/i });
             await userEvent.click(reportBtns[0]);
             await userEvent.click(screen.getByRole('button', { name: 'Submit' }));
@@ -85,6 +182,7 @@ describe('PricingGuideModal Component', () => {
 
     it('resets reporting feedback state when modal closes and reopens', async () => {
         const { rerender } = render(<PricingGuideModal isOpen={true} onClose={() => {}} />);
+        await openCategory();
         const reportBtns = await screen.findAllByRole('button', { name: /Report price for/i });
         await userEvent.click(reportBtns[0]);
 
@@ -100,6 +198,7 @@ describe('PricingGuideModal Component', () => {
         // Reopen modal: should be back in main catalog view, not stuck on Feedback Submitted
         rerender(<PricingGuideModal isOpen={true} onClose={() => {}} />);
         expect(screen.queryByRole('heading', { name: /Feedback Submitted/i })).not.toBeInTheDocument();
+        await openCategory();
 
         // Clicking report again should show the report form, not Feedback Submitted
         const reopenedReportBtns = await screen.findAllByRole('button', { name: /Report price for/i });
@@ -120,6 +219,7 @@ describe('PricingGuideModal price accessible text', () => {
             config: {},
         } as any);
         render(<PricingGuideModal isOpen={true} onClose={() => {}} />);
+        await openCategory();
 
         const rising = await screen.findByText(', price rising');
         expect(rising.parentElement?.textContent).toContain('12 Beans');
@@ -134,6 +234,7 @@ describe('PricingGuideModal price accessible text', () => {
             config: {},
         } as any);
         render(<PricingGuideModal isOpen={true} onClose={() => {}} onSelectOfferItem={() => {}} />);
+        await openCategory();
 
         expect(await screen.findByRole('button', { name: 'Select Eggs for offer at 12 Beans per dozen, price rising' })).toBeInTheDocument();
     });
@@ -158,6 +259,7 @@ describe('PricingGuideModal selectable row accessibility', () => {
             config: { showSeasonality: true },
         } as any);
         render(<PricingGuideModal isOpen={true} onClose={() => {}} onSelectOfferItem={onSelect} />);
+        await openCategory();
         const row = await screen.findByRole('button', { name: /^Select Heirloom Tomatoes/ });
         return { row, onSelect };
     }
@@ -176,6 +278,7 @@ describe('PricingGuideModal selectable row accessibility', () => {
             config: { showSeasonality: false },
         } as any);
         render(<PricingGuideModal isOpen={true} onClose={() => {}} onSelectOfferItem={() => {}} />);
+        await openCategory();
 
         const row = await screen.findByRole('button', { name: /^Select Heirloom Tomatoes/ });
         expect(row).toHaveAccessibleDescription(/Sun-ripened heritage varieties/);

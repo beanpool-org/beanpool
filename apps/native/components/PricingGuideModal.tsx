@@ -26,14 +26,15 @@ import { useScrollFieldIntoView } from './useScrollFieldIntoView';
 import { useTheme, useStyles } from '../app/ThemeContext';
 import { palette } from '../constants/colors';
 import {
+    MARKET_CATEGORIES,
     PRICING_CATEGORIES,
     DEFAULT_PRICING_CATALOG,
     DEFAULT_PRICING_CONFIG,
     type PricingGuideItem,
     type PricingCategory,
     type PricingConfig,
-    type WordKey,
     formatNumber,
+    normalizeCategory,
     pricingItemWords,
     t,
     tn,
@@ -44,12 +45,14 @@ import { lacksBeans } from '../utils/beans-words';
 import { thisPhone } from '../utils/glyphs-here';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import * as Haptics from 'expo-haptics';
+import { FilterChipPanel } from './FilterChipPicker';
 
-/** The chips: All Items (the guide's own words), then core's categories (word() keys). */
-const CATEGORY_CHIPS: ReadonlyArray<{ id: PricingCategory | 'all'; emoji: string; label: WordKey | null }> = [
-    { id: 'all', emoji: '🌟', label: null },
-    ...PRICING_CATEGORIES,
-];
+/**
+ * It opens on core's 17 categories as tiles (the Market's own panel, short names); a tile opens that category's items as
+ * plain rows under its full name (design SM8, DESIGN-market-small-screens-2612-fable.md §6). A search looks through every
+ * category. An item whose category is none of the 17 is under the one normalizeCategory gives it, so none is out of reach.
+ */
+const CATEGORY_TILES = MARKET_CATEGORIES.map((c) => ({ id: c.id, emoji: c.emoji, label: c.short }));
 
 interface Props {
     isOpen: boolean;
@@ -69,7 +72,10 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
     // The search box's room for its placeholder (utils/words-that-fit.ts): at 320 dp with 1.3× text the long one was cut.
     const [searchRoom, setSearchRoom] = useState(0);
     const { fontScale } = useWindowDimensions();
-    const [selectedCategory, setSelectedCategory] = useState<PricingCategory | 'all'>('all');
+    /** The category whose page is open; null is the tiles. */
+    const [selectedCategory, setSelectedCategory] = useState<PricingCategory | null>(null);
+    /** Read-only rows: the one whose description is showing. */
+    const [openItemId, setOpenItemId] = useState<string | null>(null);
     const [items, setItems] = useState<PricingGuideItem[]>(DEFAULT_PRICING_CATALOG);
     const [config, setConfig] = useState<PricingConfig>(DEFAULT_PRICING_CONFIG);
     const [loading, setLoading] = useState(false);
@@ -80,6 +86,14 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
     const [reportComment, setReportComment] = useState('');
     const [reportSubmitting, setReportSubmitting] = useState(false);
     const [reportSuccess, setReportSuccess] = useState(false);
+
+    // Opened again, it starts on the tiles.
+    useEffect(() => {
+        if (isOpen) return;
+        setSelectedCategory(null);
+        setSearchQuery('');
+        setOpenItemId(null);
+    }, [isOpen]);
 
     useEffect(() => {
         if (!isOpen) return;
@@ -123,10 +137,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
     const filteredItems = useMemo(() => {
         const query = searchQuery.trim().toLowerCase();
         return items.map((item) => ({ ...item, ...pricingItemWords(item, { catalogPicture }) })).filter((item) => {
-            const matchesCategory = selectedCategory === 'all' || item.category === selectedCategory;
-            if (!matchesCategory) return false;
-
-            if (!query) return true;
+            if (!query) return normalizeCategory(item.category) === selectedCategory;
             return (
                 item.name.toLowerCase().includes(query) ||
                 item.description.toLowerCase().includes(query) ||
@@ -134,6 +145,10 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
             );
         });
     }, [items, selectedCategory, searchQuery, catalogPicture]);
+
+    const searching = !!searchQuery.trim();
+    const category = searching ? undefined : PRICING_CATEGORIES.find((c) => c.id === selectedCategory);
+    const showTiles = !searching && !category;
 
     async function handleSubmitReport() {
         if (!reportingItem) return;
@@ -181,14 +196,27 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 alignItems: 'center',
                 justifyContent: 'space-between',
                 paddingHorizontal: 16,
-                paddingTop: Platform.OS === 'ios' ? 12 : 16,
-                paddingBottom: 12,
+                paddingTop: Platform.OS === 'ios' ? 12 : 8,
+                paddingBottom: 8,
                 borderBottomWidth: 1,
                 borderBottomColor: colors.border.default,
                 backgroundColor: theme === 'dark' ? colors.surface.card : '#ffffff',
             },
             headerTitleWrap: {
                 flex: 1,
+            },
+            backBtn: {
+                minWidth: 36,
+                minHeight: 44,
+                alignItems: 'center',
+                justifyContent: 'center',
+                marginLeft: -8,
+                marginRight: 4,
+            },
+            backBtnText: {
+                fontSize: 26,
+                fontWeight: '700',
+                color: colors.text.heading,
             },
             headerTitle: {
                 fontSize: 18,
@@ -215,8 +243,8 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 fontWeight: '700',
             },
             searchContainer: {
-                paddingHorizontal: 16,
-                paddingVertical: 10,
+                paddingHorizontal: 12,
+                paddingVertical: 6,
                 backgroundColor: theme === 'dark' ? colors.surface.card : '#ffffff',
                 borderBottomWidth: 1,
                 borderBottomColor: colors.border.default,
@@ -246,34 +274,9 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 fontSize: 14,
                 fontWeight: '700',
             },
-            categoriesScroll: {
+            tilesContent: {
                 paddingHorizontal: 12,
-                paddingVertical: 10,
-                backgroundColor: theme === 'dark' ? colors.surface.app : '#f9fafb',
-            },
-            categoryChip: {
-                flexDirection: 'row',
-                alignItems: 'center',
-                paddingHorizontal: 14,
-                paddingVertical: 8,
-                borderRadius: 20,
-                backgroundColor: theme === 'dark' ? colors.surface.card : '#ffffff',
-                marginRight: 8,
-                borderWidth: 1,
-                borderColor: colors.border.default,
-            },
-            categoryChipActive: {
-                backgroundColor: colors.brand.fill,
-                borderColor: palette.emerald600,
-            },
-            categoryChipText: {
-                fontSize: 13,
-                fontWeight: '600',
-                color: colors.text.heading,
-            },
-            categoryChipTextActive: {
-                color: '#ffffff',
-                fontWeight: '700',
+                paddingBottom: 24,
             },
             tipBanner: {
                 flexDirection: 'row',
@@ -284,9 +287,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 borderRadius: 12,
                 paddingHorizontal: 12,
                 paddingVertical: 9,
-                marginHorizontal: 16,
                 marginTop: 8,
-                marginBottom: 4,
                 gap: 8,
             },
             tipBannerText: {
@@ -297,71 +298,67 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 lineHeight: 17,
             },
             listContent: {
-                padding: 16,
+                paddingHorizontal: 10,
                 paddingBottom: 40,
             },
-            itemCard: {
+            // A plain row: picture (the report flag under it), the whole name, the price at the right.
+            itemRow: {
                 flexDirection: 'row',
+                alignItems: 'flex-start',
+                minHeight: 56,
+                paddingVertical: 4,
+                gap: 8,
+                borderBottomWidth: 1,
+                borderBottomColor: colors.border.default,
+            },
+            thumbCol: {
+                width: 28,
                 alignItems: 'center',
-                backgroundColor: theme === 'dark' ? colors.surface.card : '#ffffff',
-                borderRadius: 16,
-                padding: 14,
-                marginBottom: 10,
-                borderWidth: 1,
-                borderColor: colors.border.default,
-                shadowColor: '#000',
-                shadowOffset: { width: 0, height: 1 },
-                shadowOpacity: theme === 'dark' ? 0.2 : 0.05,
-                shadowRadius: 3,
-                elevation: 2,
             },
             thumbnailWrap: {
-                width: 48,
-                height: 48,
-                borderRadius: 12,
-                backgroundColor: theme === 'dark' ? colors.surface.subtle : palette.grayAlt100,
+                width: 28,
+                height: 24,
+                borderRadius: 6,
                 alignItems: 'center',
                 justifyContent: 'center',
-                marginRight: 14,
                 overflow: 'hidden',
             },
             thumbnailEmoji: {
-                fontSize: 26,
+                fontSize: 19,
             },
             thumbnailImage: {
                 width: '100%',
                 height: '100%',
             },
+            itemMain: {
+                flex: 1,
+                alignSelf: 'stretch',
+                flexDirection: 'row',
+                alignItems: 'flex-start',
+                gap: 8,
+            },
             itemInfo: {
                 flex: 1,
-                marginRight: 10,
-            },
-            itemTitleRow: {
-                flexDirection: 'row',
-                alignItems: 'center',
-                flexWrap: 'wrap',
-                gap: 6,
-                marginBottom: 3,
             },
             itemName: {
-                fontSize: 15,
+                fontSize: 13,
+                lineHeight: 17,
                 fontWeight: '700',
                 color: colors.text.heading,
             },
             confidenceDot: {
-                width: 7,
-                height: 7,
-                borderRadius: 4,
+                fontSize: 8,
             },
             itemDesc: {
                 fontSize: 12,
                 color: colors.text.secondary,
                 lineHeight: 17,
+                marginTop: 2,
             },
             seasonalityText: {
                 fontSize: 11,
                 color: colors.brand.primary,
-                marginTop: 3,
+                marginTop: 2,
                 fontWeight: '500',
             },
             priceCol: {
@@ -372,50 +369,36 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                 flexDirection: 'row',
                 alignItems: 'center',
                 backgroundColor: colors.feedback.success.bg,
-                paddingHorizontal: 10,
-                paddingVertical: 5,
-                borderRadius: 10,
+                paddingHorizontal: 6,
+                paddingVertical: 2,
+                borderRadius: 8,
                 borderWidth: 1,
                 borderColor: colors.feedback.success.border,
-                marginBottom: 6,
             },
             priceText: {
-                fontSize: 15,
+                fontSize: 13,
                 fontWeight: '900',
                 color: colors.feedback.success.fg,
             },
             unitText: {
-                fontSize: 11,
+                fontSize: 10,
                 color: colors.text.secondary,
                 fontWeight: '500',
-                marginLeft: 2,
+                marginTop: 2,
             },
             trendIndicator: {
-                fontSize: 11,
+                fontSize: 10,
                 fontWeight: '800',
-                marginLeft: 4,
-            },
-            actionsRow: {
-                flexDirection: 'row',
-                alignItems: 'center',
-                gap: 6,
-            },
-            offerBtn: {
-                backgroundColor: colors.brand.fill,
-                paddingHorizontal: 10,
-                paddingVertical: 4,
-                borderRadius: 8,
-            },
-            offerBtnText: {
-                color: '#ffffff',
-                fontSize: 11,
-                fontWeight: '700',
+                marginLeft: 2,
             },
             reportBtn: {
-                padding: 4,
+                width: 28,
+                height: 24,
+                alignItems: 'center',
+                justifyContent: 'center',
             },
             reportBtnText: {
-                fontSize: 13,
+                fontSize: 12,
                 color: colors.text.muted,
             },
             emptyWrap: {
@@ -515,87 +498,98 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
         const effectivePrice = item.priceBeans;
         const confidenceColor =
             (item.confidenceCount || 0) >= 3 ? palette.emerald500 : (item.confidenceCount || 0) >= 1 ? palette.amber500 : palette.red500;
+        // It picks the item for an Offer, or (read-only) shows its description under the name.
+        const open = !onSelectOfferItem && openItemId === item.id;
 
         return (
-            <Pressable
-                style={({ pressed }) => [
-                    styles.itemCard,
-                    onSelectOfferItem && pressed && { opacity: 0.75, transform: [{ scale: 0.99 }] },
-                ]}
-                onPress={() => {
-                    if (onSelectOfferItem) {
+            <View style={styles.itemRow} testID={`pricing-row-${item.id}`}>
+                <View style={styles.thumbCol}>
+                    <View style={styles.thumbnailWrap}>
+                        {item.thumbnailUrl ? (
+                            <Image source={{ uri: item.thumbnailUrl }} style={styles.thumbnailImage} resizeMode="cover" />
+                        ) : (
+                            // A picture, not text: it keeps its size at large text so the name gets the room.
+                            <Text style={styles.thumbnailEmoji} allowFontScaling={false}>{item.emoji}</Text>
+                        )}
+                    </View>
+                    <Pressable
+                        style={styles.reportBtn}
+                        hitSlop={{ top: 8, bottom: 12, left: 10, right: 6 }}
+                        onPress={() => setReportingItem(item)}
+                        accessibilityRole="button"
+                        accessibilityLabel={t('Report price estimate for {name}', { name: item.name })}
+                    >
+                        <Text style={styles.reportBtnText} allowFontScaling={false}>🚩</Text>
+                    </Pressable>
+                </View>
+
+                <Pressable
+                    style={({ pressed }) => [styles.itemMain, pressed && { opacity: 0.75 }]}
+                    onPress={() => {
+                        if (!onSelectOfferItem) {
+                            setOpenItemId(open ? null : item.id);
+                            return;
+                        }
                         Haptics.selectionAsync();
                         onSelectOfferItem(item, effectivePrice);
                         onClose();
-                    }
-                }}
-                disabled={!onSelectOfferItem}
-                accessibilityRole={onSelectOfferItem ? 'button' : undefined}
-                // The items in the member's words (pricingItemWords, above); the Beans in the language's numbers.
-                accessibilityLabel={onSelectOfferItem ? t('Select {name} for 🫘 {price}', { name: item.name, price: formatNumber(effectivePrice) }) : undefined}
-            >
-                <View style={styles.thumbnailWrap}>
-                    {item.thumbnailUrl ? (
-                        <Image source={{ uri: item.thumbnailUrl }} style={styles.thumbnailImage} resizeMode="cover" />
-                    ) : (
-                        <Text style={styles.thumbnailEmoji}>{item.emoji}</Text>
-                    )}
-                </View>
-
-                <View style={styles.itemInfo}>
-                    <View style={styles.itemTitleRow}>
-                        <Text style={styles.itemName}>{item.name}</Text>
-                        <View style={[styles.confidenceDot, { backgroundColor: confidenceColor }]} />
-                    </View>
-                    <Text style={styles.itemDesc} numberOfLines={2}>{item.description}</Text>
-                    {config.showSeasonality && !!item.seasonalityHint && (
-                        <Text style={styles.seasonalityText}>☀️ {item.seasonalityHint}</Text>
-                    )}
-                </View>
-
-                <View style={styles.priceCol}>
-                    <View style={styles.priceBadge}>
-                        {/* The bean is a picture a screen reader skips, so the Text says the price in words, as the web's row does. */}
-                        <Text style={styles.priceText} accessibilityLabel={tn(effectivePrice, '{n} Bean', '{n} Beans')}><BeansText text={`${BEANS_SIGN} ${formatNumber(effectivePrice)}`} size={styles.priceText.fontSize} /></Text>
-                        {item.unit && <Text style={styles.unitText}>/{item.unit}</Text>}
-                        {item.trend === 'up' && <Text style={[styles.trendIndicator, { color: colors.brand.primary }]}>▲</Text>}
-                        {item.trend === 'down' && <Text style={[styles.trendIndicator, { color: colors.feedback.danger.fg }]}>▼</Text>}
-                    </View>
-
-                    <View style={styles.actionsRow}>
-                        {onSelectOfferItem && (
-                            <View style={styles.offerBtn} pointerEvents="none">
-                                <Text style={styles.offerBtnText} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>{t('Offer →')}</Text>
-                            </View>
+                    }}
+                    accessibilityRole="button"
+                    accessibilityState={onSelectOfferItem ? undefined : { expanded: open }}
+                    // The items in the member's words (pricingItemWords, above); the Beans in the language's numbers.
+                    accessibilityLabel={onSelectOfferItem ? t('Select {name} for 🫘 {price}', { name: item.name, price: formatNumber(effectivePrice) }) : undefined}
+                    accessibilityHint={onSelectOfferItem ? item.description : undefined}
+                >
+                    <View style={styles.itemInfo}>
+                        {/* The dot is in the name's own line, held to its last word by a no-break space. */}
+                        <Text style={styles.itemName}>
+                            {item.name}{'\u00A0'}<Text style={[styles.confidenceDot, { color: confidenceColor }]}>●</Text>
+                        </Text>
+                        {open && <Text style={styles.itemDesc}>{item.description}</Text>}
+                        {config.showSeasonality && !!item.seasonalityHint && (
+                            <Text style={styles.seasonalityText}>☀️ {item.seasonalityHint}</Text>
                         )}
-                        <Pressable
-                            style={styles.reportBtn}
-                            hitSlop={{ top: 12, bottom: 12, left: 12, right: 12 }}
-                            onPress={(e) => {
-                                e?.stopPropagation?.();
-                                setReportingItem(item);
-                            }}
-                            accessibilityRole="button"
-                            accessibilityLabel={t('Report price estimate for {name}', { name: item.name })}
-                        >
-                            <Text style={styles.reportBtnText}>🚩</Text>
-                        </Pressable>
                     </View>
-                </View>
-            </Pressable>
+
+                    <View style={styles.priceCol}>
+                        <View style={styles.priceBadge}>
+                            {/* The bean is a picture a screen reader skips, so the Text says the price in words, as the web's row does. */}
+                            <Text style={styles.priceText} accessibilityLabel={tn(effectivePrice, '{n} Bean', '{n} Beans')}><BeansText text={`${BEANS_SIGN} ${formatNumber(effectivePrice)}`} size={styles.priceText.fontSize} /></Text>
+                            {item.trend === 'up' && <Text style={[styles.trendIndicator, { color: colors.brand.primary }]}>▲</Text>}
+                            {item.trend === 'down' && <Text style={[styles.trendIndicator, { color: colors.feedback.danger.fg }]}>▼</Text>}
+                        </View>
+                        {item.unit && <Text style={styles.unitText}>/{item.unit}</Text>}
+                    </View>
+                </Pressable>
+            </View>
         );
     }
 
     return (
-        <Modal visible={isOpen} animationType="slide" presentationStyle="pageSheet" onRequestClose={onClose}>
+        <Modal
+            visible={isOpen}
+            animationType="slide"
+            presentationStyle="pageSheet"
+            // Android's Back: from a category to the tiles, from the tiles out.
+            onRequestClose={() => (selectedCategory ? setSelectedCategory(null) : onClose())}
+        >
             <SafeAreaView style={styles.modalContainer} edges={['top', 'left', 'right', 'bottom']}>
                 {/* Header */}
                 <View style={styles.header}>
+                    {category && (
+                        <Pressable style={styles.backBtn} onPress={() => setSelectedCategory(null)} accessibilityRole="button" accessibilityLabel={t('All Categories')} testID="pricing-back">
+                            <Text style={styles.backBtnText}>‹</Text>
+                        </Pressable>
+                    )}
                     <View style={styles.headerTitleWrap}>
-                        <Text style={styles.headerTitle}>{t('💡 Community Pricing Guide')}</Text>
-                        <Text style={styles.headerSubtitle}>
-                            {tn(items.length, '{n} item or service benchmarked', '{n} items & services benchmarked')}
+                        <Text style={styles.headerTitle} accessibilityRole="header">
+                            {category ? t('{emoji} {name}', { emoji: category.emoji, name: t(category.label) }) : t('💡 Community Pricing Guide')}
                         </Text>
+                        {showTiles && (
+                            <Text style={styles.headerSubtitle}>
+                                {tn(items.length, '{n} item or service benchmarked', '{n} items & services benchmarked')}
+                            </Text>
+                        )}
                     </View>
                     <Pressable style={styles.closeBtn} onPress={onClose} accessibilityRole="button" accessibilityLabel={t('Close pricing guide')}>
                         <Text style={styles.closeBtnText}>✕</Text>
@@ -623,58 +617,39 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem }: Props)
                     </View>
                 </View>
 
-                {/* Horizontal Category Filter Pills */}
-                <View style={{ minHeight: 56 }}>
-                    <FlatList
-                        horizontal
-                        showsHorizontalScrollIndicator={false}
-                        contentContainerStyle={styles.categoriesScroll}
-                        data={CATEGORY_CHIPS}
-                        keyExtractor={(c) => c.id}
-                        renderItem={({ item: cat }) => {
-                            const active = selectedCategory === cat.id;
-                            return (
-                                <Pressable
-                                    style={[styles.categoryChip, active && styles.categoryChipActive]}
-                                    onPress={() => setSelectedCategory(cat.id)}
-                                    accessibilityRole="button"
-                                    accessibilityState={{ selected: active }}
-                                    testID={`category-chip-${cat.id}`}
-                                >
-                                    <Text style={[styles.categoryChipText, active && styles.categoryChipTextActive]}>
-                                        {t('{emoji} {name}', { emoji: cat.emoji, name: cat.label ? t(cat.label) : t('All Items') })}
-                                    </Text>
-                                </Pressable>
-                            );
-                        }}
-                    />
-                </View>
-
-                {/* Instructions Tip Banner */}
-                <View style={styles.tipBanner}>
-                    <Text style={{ fontSize: 16 }}>💡</Text>
-                    <Text style={styles.tipBannerText}>
-                        {onSelectOfferItem
-                            ? t('Tap any item to auto-fill your offer listing with community price estimates.')
-                            : t('Community estimates based on local marketplace trades and seasonal averages.')}
-                    </Text>
-                </View>
-
-                {/* Main Item List */}
+                {/* The tiles, or the rows. Keyed, so each page starts at its top. */}
                 {loading ? (
                     <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
                         <ActivityIndicator size="large" color={colors.brand.primary} />
                     </View>
+                ) : showTiles ? (
+                    <ScrollView key="tiles" contentContainerStyle={styles.tilesContent} keyboardShouldPersistTaps="handled">
+                        {/* Instructions Tip Banner */}
+                        <View style={styles.tipBanner}>
+                            <Text style={{ fontSize: 16 }}>💡</Text>
+                            <Text style={styles.tipBannerText}>
+                                {onSelectOfferItem
+                                    ? t('Tap any item to auto-fill your offer listing with community price estimates.')
+                                    : t('Community estimates based on local marketplace trades and seasonal averages.')}
+                            </Text>
+                        </View>
+                        <FilterChipPanel chips={CATEGORY_TILES} selected={'' as PricingCategory} onSelect={setSelectedCategory} activeColor={colors.brand.fill} />
+                    </ScrollView>
                 ) : (
                     <FlatList
+                        key={category?.id ?? 'search'}
                         data={filteredItems}
+                        extraData={openItemId}
                         keyExtractor={(i) => i.id}
                         renderItem={renderItem}
                         contentContainerStyle={styles.listContent}
+                        keyboardShouldPersistTaps="handled"
                         ListEmptyComponent={
                             <View style={styles.emptyWrap}>
                                 <Text style={{ fontSize: 36, marginBottom: 8 }}>🔍</Text>
-                                <Text style={styles.emptyText}>{t('No items match "{query}"', { query: searchQuery })}</Text>
+                                <Text style={styles.emptyText}>
+                                    {searching ? t('No items match "{query}"', { query: searchQuery }) : t('Nothing to show now')}
+                                </Text>
                             </View>
                         }
                     />

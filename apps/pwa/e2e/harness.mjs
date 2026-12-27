@@ -31,6 +31,13 @@ html { font-size: ${scale * 100}% !important; }
 ${[8, 9, 10, 11, 12, 13, 14, 15, 16].map(px => `.text-\\[${px}px\\] { font-size: ${px * scale}px !important; }`).join('\n')}
 `;
 
+/** For addInitScript: the text size (TEXT_SCALE_CSS) before the page draws anything, so nothing measured waits for a resize. */
+export function textSizeFromTheStart(css) {
+    const add = () => { const s = document.createElement('style'); s.textContent = css; document.documentElement.appendChild(s); };
+    if (document.documentElement) add();
+    else new MutationObserver((_, o) => { if (document.documentElement) { o.disconnect(); add(); } }).observe(document, { childList: true });
+}
+
 /** A production build of the harness page, in a temp folder, served by Vite's preview server. */
 export async function startServer() {
     const outDir = fs.mkdtempSync(path.join(os.tmpdir(), 'bp-market-grid-'));
@@ -86,13 +93,14 @@ export async function openMarket(browser, origin, { width, height = 1200, dark =
     // The app is LIGHT by default whatever the device is set to (useTheme, #930 and the day after): dark only
     // arrives from a stored Settings choice. So seed the choice itself, exactly as Settings would have written
     // it, rather than relying on the emulated colour scheme — otherwise every "dark" picture comes out light.
-    // `storage`: other keys a picture needs on the device, as the app would have written them (the view mode, a stamp).
+    // `storage`: other keys a picture needs on the device, as the app would have written them (the view mode, a stamp). The grid
+    // unless a picture asks for another view: on a phone's width the Market itself opens as a list.
     await context.addInitScript(([mode, extra]) => {
         try {
             localStorage.setItem('beanpool-theme-mode', mode);
             for (const [k, v] of Object.entries(extra)) localStorage.setItem(k, v);
         } catch { /* a picture of the default theme is still a picture */ }
-    }, [dark ? 'dark' : 'light', storage]);
+    }, [dark ? 'dark' : 'light', { marketplace_view_mode: 'grid', ...storage }]);
 
     const unrouted = [];
     await context.route('**/api/**', async (route) => {

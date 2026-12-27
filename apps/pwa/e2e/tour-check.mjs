@@ -25,18 +25,18 @@ const PWA = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const BIN = path.join(PWA, '..', '..', 'node_modules', '.bin');
 const DIR = fs.mkdtempSync(path.join(os.tmpdir(), 'tour-check-'));
 fs.writeFileSync(path.join(DIR, 'index.html'), '<!DOCTYPE html><html lang="en"><head><meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" /><link rel="stylesheet" href="app.css" /><title>tour check</title></head><body><div id="root"></div><script type="module" src="app.js"></script></body></html>');
-// Each tab's bottom button as its page draws it: the first fixed button riding on --bottom-nav-offset.
+// The Map's bottom button as its page draws it: the first fixed button riding on --bottom-nav-offset. The Market's is the real AddButton.
 const fabOf = (rel) => {
     const m = /className="(fixed bottom-\[calc\(var\(--bottom-nav-offset\)[^"]*)"\s*style=\{\{ bottom: '([^']+)' \}\}/.exec(fs.readFileSync(path.join(PWA, rel), 'utf8'));
     if (!m) throw new Error('no bottom button found in ' + rel);
     return { className: m[1], bottom: m[2] };
 };
-fs.writeFileSync(path.join(DIR, 'fabs.json'), JSON.stringify({ market: fabOf('src/pages/MarketplacePage.tsx'), map: fabOf('src/pages/MapPage.tsx') }));
+fs.writeFileSync(path.join(DIR, 'fabs.json'), JSON.stringify({ map: fabOf('src/pages/MapPage.tsx') }));
 execFileSync(path.join(BIN, 'esbuild'), [path.join(PWA, 'e2e', 'tour-harness.tsx'), '--bundle', '--format=esm', '--jsx=automatic', '--outfile=' + path.join(DIR, 'app.js'),
     '--define:process.env.NODE_ENV="production"', '--define:import.meta.env={"DEV":false,"PROD":true,"MODE":"production","BASE_URL":"/"}', '--define:__APP_VERSION__="harness"',
     '--banner:js=globalThis.process = globalThis.process || { env: {} };', '--loader:.png=dataurl', '--log-level=error'], { cwd: PWA, env: { ...process.env, NODE_PATH: path.join(PWA, 'node_modules') } });
 execFileSync(path.join(BIN, 'tailwindcss'), ['-c', 'tailwind.config.js', '-i', 'src/index.css', '-o', path.join(DIR, 'app.css'),
-    '--content', 'src/components/TourBar.tsx,src/components/HelpDialog.tsx,src/components/HeaderControls.tsx,src/components/SyncChip.tsx,src/components/LobbyHeader.tsx,e2e/tour-harness.tsx,' + path.join(DIR, 'fabs.json')], { cwd: PWA, stdio: 'ignore' });
+    '--content', 'src/components/TourBar.tsx,src/components/AddButton.tsx,src/components/HelpDialog.tsx,src/components/HeaderControls.tsx,src/components/SyncChip.tsx,src/components/LobbyHeader.tsx,e2e/tour-harness.tsx,' + path.join(DIR, 'fabs.json')], { cwd: PWA, stdio: 'ignore' });
 const AXE = fs.readFileSync(path.join(PWA, '..', '..', 'node_modules', 'axe-core', 'axe.min.js'), 'utf8');
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json' };
 const server = http.createServer((req, res) => {
@@ -68,7 +68,7 @@ const measure = () => {
         out.contrast = { words: ratio(w), caption: ratio(bar.querySelector('[data-testid="tour-step-caption"]')), skip: ratio(bar.querySelector('[data-testid="tour-skip"]')), next: ratio(bar.querySelector('[data-testid="tour-next"],[data-testid="tour-done"]')) };
         const b = document.getElementById('behind').getBoundingClientRect();
         out.behindTappable = document.elementFromPoint(b.left + 5, b.top + 5)?.id === 'behind';
-        const f = document.getElementById('fab').getBoundingClientRect();
+        const f = document.querySelector('#fab button').getBoundingClientRect();
         out.fab = { bottom: Math.round(f.bottom), barTop: Math.round(r.top), tappable: document.elementFromPoint(f.left + f.width / 2, f.top + f.height / 2)?.closest('#fab') != null };
     }
     const dlg = document.querySelector('[data-testid="help-dialog"]');

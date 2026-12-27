@@ -40,8 +40,8 @@ Bạn không cần phải nhấn. Nếu bạn phóng to đến đúng mức mà 
 
 Điện thoại và ứng dụng web có cùng các bộ lọc, ở phần trên cùng của bản đồ:
 
-- **Tất cả**, **Lời đề nghị**, **Nhu cầu** hoặc **Sự kiện**. Nhấn **✕** để xóa bộ lọc.
-- **Tất cả danh mục** để hiển thị một danh mục cụ thể. Nút này nằm dưới **Tất cả**, **Lời đề nghị** và **Nhu cầu**.
+- **Tất cả**, **Chia sẻ**, **Nhu cầu** hoặc **Sự kiện**. Nhấn **✕** để xóa bộ lọc.
+- **Tất cả danh mục** để hiển thị một danh mục cụ thể. Nút này nằm dưới **Tất cả**, **Chia sẻ** và **Nhu cầu**.
 - Dưới **Sự kiện**, các nút chọn ngày: **Tất cả** (**Tất cả sự kiện** trong ứng dụng web), **Hôm nay**, **Cuối tuần này** hoặc **7 ngày tới**. Bản đồ sẽ tự động căn chỉnh cho vừa với các sự kiện đó.
 
 ## Các nút ở bên trái

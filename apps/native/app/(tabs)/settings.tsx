@@ -392,7 +392,7 @@ export default function SettingsScreen() {
             setShownWords(words);
             setMode('protection');
         } catch {
-            Alert.alert(t("Couldn't show your 12 words"), t('Please try again.'));
+            Alert.alert(t('Something went wrong'), t('Please try again.'));
         } finally {
             setAskingLock(false);
         }
@@ -2085,7 +2085,7 @@ export default function SettingsScreen() {
                             <Text style={styles.menuText}>{t(WAY_BACK_SCREEN_WORDS.title)}</Text>
                             {wayBackLineNow && (
                                 <Text style={styles.menuSub}>
-                                    {wayBackNow?.kind === 'nothing' && <Text style={{ color: colors.feedback.warning.solid }}>{DOT} </Text>}
+                                    {wayBackNow?.kind === 'nothing' && <Text style={{ color: colors.feedback.warning.fg }}>{DOT} </Text>}
                                     {wayBackLineNow}
                                 </Text>
                             )}

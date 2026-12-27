@@ -1975,6 +1975,16 @@ describe('Settings at 320 dp with 1.3× text, in the pseudo-locale', () => {
         expect(tooWide()).toEqual([]);
     });
 
+    it.each([['nothing kept', { words: false, there: [] }], ['everything kept', { words: true, there: ['google', 'apple', 'facebook'] }]])(
+        'Your way back in and My key code, with %s: their names and lines fit beside the chevron', async (_, says) => {
+            Object.assign(kept, says);
+            await renderIn('xx');
+            expect(tooWide()).toEqual([]);
+            for (const id of ['settings-way-back', 'settings-my-key-code']) {
+                expect(host.querySelectorAll(`[data-testid="${id}"] span[data-font="12"]`).length, id).toBeGreaterThan(0);
+            }
+        });
+
     it('Notification Preferences\' "When someone posts a new event" (NEb): its name and line fit the column beside its switch, in light and dark', async () => {
         store.map.set('beanpool_node_profiles', JSON.stringify({
             [NODE]: { profile: 'local', features: { beans: true, escrow: true, newEventPush: true }, checkedAt: new Date().toISOString() },

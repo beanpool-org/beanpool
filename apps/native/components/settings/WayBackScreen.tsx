@@ -89,7 +89,7 @@ export function WayBackScreen({ colors, wordsHere, kept, signedIn, words, asking
                                 {words.map((word, i) => (
                                     <View key={i} accessible accessibilityLabel={t('Word {n}: {word}', { n: i + 1, word })} style={[styles.word, { backgroundColor: colors.surface.subtle }]}>
                                         <Text style={[styles.number, { color: colors.text.secondary }]}>{i + 1}.</Text>
-                                        <Text style={[styles.wordText, { color: colors.text.heading }]}>{word}</Text>
+                                        <Text style={[styles.wordText, { color: colors.text.heading }]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.75}>{word}</Text>
                                     </View>
                                 ))}
                             </NoScreenCapture>
@@ -129,11 +129,12 @@ const styles = StyleSheet.create({
     line: { fontSize: 14, lineHeight: 20 },
     note: { fontSize: 12, lineHeight: 17 },
     box: { borderWidth: 1, borderRadius: 12, padding: 12 },
-    // Two to a row: at 320 dp and 1.3x text an eight-letter word needs the width.
+    // Two to a row: at 320 dp and 1.3x text the longest words need the width. A word is never cut or broken in two: it is copied
+    // onto paper from here, so past that it shrinks (a bigger text setting).
     grid: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'space-between', rowGap: 8 },
-    word: { width: '48.5%', flexDirection: 'row', alignItems: 'center', borderRadius: 8, paddingHorizontal: 8, paddingVertical: 10 },
-    number: { fontSize: 12, marginRight: 6 },
-    wordText: { flexShrink: 1, fontSize: 15, fontWeight: '600' },
+    word: { width: '49%', flexDirection: 'row', alignItems: 'center', borderRadius: 8, paddingHorizontal: 4, paddingVertical: 10 },
+    number: { fontSize: 11, marginRight: 3 },
+    wordText: { flexShrink: 1, fontSize: 13.5, fontWeight: '600' },
     tick: { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48 },
     tickBox: { width: 24, height: 24, borderRadius: 6, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
     tickMark: { fontSize: 14, fontWeight: '800' },

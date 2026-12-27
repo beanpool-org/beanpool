@@ -461,3 +461,15 @@ describe("every way the account leaves this phone, or comes off it, asks the pho
         expect(own).toEqual([]);
     });
 });
+
+// Until AS4 the phone kept a note, `beanpool_identity_backed_up`, that nothing read: written as the words were confirmed at
+// joining, on the update screen and in Settings, and never taken back. What is kept safe is the member's own word now
+// (utils/words-kept.ts), read by one place (utils/sign-out-facts.ts), so a second record of it is never written again.
+it('nothing on the phone writes or reads a second note that the words are backed up', () => {
+    const NATIVE_ROOT = path.resolve(__dirname, '../..');
+    const files = ['app', 'components', 'utils', 'services', 'tools', 'constants'].flatMap((dir) =>
+        fs.readdirSync(path.join(NATIVE_ROOT, dir), { recursive: true }).map(String)
+            .filter((f) => /\.tsx?$/.test(f) && !f.includes('__tests__')).map((f) => path.join(dir, f)));
+    expect(files.length).toBeGreaterThan(400);
+    expect(files.filter((f) => /identity_backed_up/.test(fs.readFileSync(path.join(NATIVE_ROOT, f), 'utf8')))).toEqual([]);
+});

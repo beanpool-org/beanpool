@@ -211,6 +211,10 @@ export const PUSH_NOTICE_KINDS = {
     'forum.learn-ask': { body: word('You were asked to make your answer a Learn page.'), tab: 'chats' },
     'owner.standby': { body: word("Your community's standby server needs you."), tab: 'settings' },
     'owner.alert': { body: word("Your community's server needs you."), tab: 'settings' },
+    // To a community's owners and admins when several members have blocked the same person (server engine/blocked-by-count.ts,
+    // slice R3): a bell row, sent with no push. The row names the person and how many; never who blocked them. Its details open
+    // that person's profile.
+    'owner.blocks': { body: word('Several members have blocked the same person.'), tab: 'settings' },
 } as const satisfies Record<string, { body: string; tab: PushNoticeTab }>;
 
 export type PushNoticeKind = keyof typeof PUSH_NOTICE_KINDS;

@@ -18,7 +18,8 @@ import { initDB, clearDB, redeemInvite, pushProfileToServer } from '../utils/db'
 import { normaliseInviteCode, extractInviteToken, deepLinkNodeOrigin, isLinkWithoutInvite } from '../utils/invite-parser';
 import { parseRekeyLink } from '../utils/rekey-redeem';
 import { shouldBlockCleartextNodeUrl, UnsafeNodeAddressError } from '../utils/node-url';
-import { followRekeyedBlocks, retryPendingReports, syncBlocks } from '../utils/blocklist';
+import { followRekeyedBlocks, REPORTS_NOT_SENT_EVENT, retryPendingReports, syncBlocks } from '../utils/blocklist';
+import { tellReportsNotSent } from '../utils/reports-not-sent';
 import { loadIdentity } from '../utils/identity';
 import { presentLeaveStatements } from '../utils/push-leave';
 import { markNoticeShown } from '../utils/sync-notices';
@@ -1191,6 +1192,8 @@ export default function RootLayout() {
             }
         });
 
+        const notSentSub = DeviceEventEmitter.addListener(REPORTS_NOT_SENT_EVENT, () => { void tellReportsNotSent(); });
+
         initDB()
             .then(() => registerPillarSync())
             // Trigger Immediate foreground sync
@@ -1217,8 +1220,9 @@ export default function RootLayout() {
         void followRekeyedBlocks();
         void syncBlocks();
         // A report kept on the phone because its community couldn't be reached is tried again now, on each return, with the
-        // 5-minute sync below and with the background sync: the member was told the phone keeps trying for 7 days
-        // (utils/blocklist.ts retryPendingReports). The owners hear of a Child safety report only once it arrives.
+        // 5-minute sync below and with the background sync: the member was told the phone keeps trying (utils/blocklist.ts
+        // retryPendingReports). The owners hear of a Child safety report only once it arrives. One given up on is told to the
+        // member after the retry (utils/reports-not-sent.ts, listened for above).
         void retryPendingReports();
         // A push registration that didn't land (no connection, no answer, an error), and any community on the phone that
         // was never asked, is tried on each return and with the 5-minute sync, until it lands (utils/push-registrations.ts
@@ -1271,6 +1275,7 @@ export default function RootLayout() {
             clearInterval(intervalId);
             subscription.remove();
             wsSub.remove();
+            notSentSub.remove();
             // Stop and clean up the WebSocket connection
             stopWebSocketSync();
         };

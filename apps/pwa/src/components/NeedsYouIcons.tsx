@@ -80,9 +80,12 @@ export function goToWebNeedsTarget(target: NeedsTarget, onNavigate?: (tab: strin
  */
 const FORUM_NOTICE_KINDS: ReadonlySet<string> = new Set(['forum.reply', 'forum.mention', 'forum.first-look', 'forum.first-look-answer', 'forum.learn-ask']);
 
+/** A member's key as the node writes it: 32 bytes, lower-case hex. */
+const isMemberKey = (v: unknown): v is string => typeof v === 'string' && /^[0-9a-f]{64}$/.test(v);
+
 /**
  * Where a tap on a notice lands in the web app: parity with the phone's push tap (apps/native utils/push-notice-check.ts
- * noticeRoute). A post, a chat, an enterprise, a group or an invitation when the notice names one; the Forum side for the
+ * noticeRoute). A post, a chat, an enterprise, a member's profile, a group or an invitation when the notice names one; the Forum side for the
  * forum's; else its kind's tab.
  */
 export function goToNoticeTarget(kind: string, data: Record<string, unknown>, onNavigate?: (tab: string, ctxId?: string, txId?: string) => void): void {
@@ -93,6 +96,8 @@ export function goToNoticeTarget(kind: string, data: Record<string, unknown>, on
         case 'post': if (id(data.postId)) return onNavigate('marketplace', id(data.postId), id(data.txId)); break;
         case 'chat': if (id(data.conversationId)) return onNavigate('messages', id(data.conversationId)); break;
         case 'enterprise': if (id(data.publicKey)) return onNavigate('enterprise', id(data.publicKey)); break;
+        // Someone several members have blocked, to an owner or admin (owner.blocks): their profile, as on the phone.
+        case 'profile': if (isMemberKey(data.publicKey)) return onNavigate('member-profile', data.publicKey); break;
         case 'group': case 'invite': if (id(data.groupId)) return onNavigate('group', id(data.groupId)); break;
         case 'decide': return onNavigate(...DECIDE_DOOR);
         case 'settings': return onNavigate('settings');
@@ -104,7 +109,7 @@ export function goToNoticeTarget(kind: string, data: Record<string, unknown>, on
         case 'forum_topic': case 'forum_first_looks': return onNavigate('messages-forum');
         // A voucher's Ask for more (credit on the People list C3): People → Community, Show credit on, the Vouchers chip and that
         // voucher's row. A build without this screen lands on the kind's tab (People) through the default below.
-        case 'credit': return onNavigate('people-credit', typeof data.by === 'string' && /^[0-9a-f]{64}$/.test(data.by) ? `vouchers:${data.by}` : 'vouchers');
+        case 'credit': return onNavigate('people-credit', isMemberKey(data.by) ? `vouchers:${data.by}` : 'vouchers');
         default: break;
     }
     // The forum's, with no details or none in their shape: the Forum side, never the bare tab (which shows Chats).

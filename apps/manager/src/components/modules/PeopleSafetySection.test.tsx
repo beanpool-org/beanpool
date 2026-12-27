@@ -423,6 +423,19 @@ describe('PeopleSafetySection Component', () => {
         expect(badges[0].compareDocumentPosition(spam) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
     });
 
+    it('says how many members blocked the member a report is about, and nothing for none or where the server sent no number (slice R3)', async () => {
+        renderModeration([
+            { id: 'rep_three', targetPubkey: mockMembers[0].publicKey, reason: 'Pushy at pickup', outcome: 'open', status: 'pending', blockedByCount: 3 },
+            { id: 'rep_none', targetPubkey: mockMembers[1].publicKey, reason: 'Spam or scam', outcome: 'open', status: 'pending', blockedByCount: 0 },
+            { id: 'rep_own', targetPubkey: mockMembers[1].publicKey, reason: 'About the reader', outcome: 'open', status: 'pending' },
+        ]);
+        const three = await screen.findByText('Pushy at pickup');
+        const lines = screen.getAllByTestId('blocked-by');
+        expect(lines).toHaveLength(1);
+        expect(lines[0]).toHaveTextContent(/^Blocked by 3 members$/);
+        expect(lines[0].compareDocumentPosition(three) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    });
+
     it('displays post title, author callsign, and Removed badge when postRemoved is true', async () => {
         renderModeration([
             {

@@ -94,6 +94,9 @@ import { chatListAskBegins, chatListRowMovedAt, noteLineSentHere, orderChatList,
 import { ListPhoto } from '../components/ListPhoto';
 import { ChatListPanes, ChatListTools } from '../components/ChatListTools';
 import { lastLineKindWords } from '../lib/chat-list-row';
+import { useChatBack, useOverChat } from '../lib/chat-back';
+import { chatDayStarts } from '../lib/chat-days';
+import { ChatDayPill, ChatLineTime } from '../components/ChatLineTimes';
 import { bundledGroupEmblem, dealMoves, dealStep, dealsNeedingMe, formatDate, itemTrustLine, groupClosedShown, groupNameShown, ledgerPeerName, messageBackstopDue, MESSAGE_BACKSTOP_TICK_MS, removedRunText, t, tn, word, type WordKey } from '@beanpool/core';
 import { systemLineColours } from '../lib/systemLineColours';
 import { readsOwn, useCommunityInfo } from '../lib/features';
@@ -184,6 +187,10 @@ interface Props {
     /** A way in that names a pane ("your groups", unread messages, a request notice): taken once, over whatever is open. */
     openPane?: ConversationTab | null;
     onPaneOpened?: () => void;
+    /** False while the Chat tab shows its Forum side over this page: a chat left open here is not on the screen. */
+    shown?: boolean;
+    /** A chat came onto the screen or left it: below 768 px App gives it the whole screen (slice CH3). */
+    onChatPage?: (open: boolean) => void;
 }
 
 // ⚡ Bolt: O(1) Map lookup helper for transaction seller resolution in system messages
@@ -271,7 +278,7 @@ function dealsToActChip(deals: readonly MarketplaceTransaction[], me: string): s
     return tn(n, 'Action Required ({n})', 'Action Required ({n})');
 }
 
-export function MessagesPage({ identity, openConversationId, onConversationOpened, onNavigate, onOpenProfile, frame, homeNonce, openPane, onPaneOpened }: Props) {
+export function MessagesPage({ identity, openConversationId, onConversationOpened, onNavigate, onOpenProfile, frame, homeNonce, openPane, onPaneOpened, shown = true, onChatPage }: Props) {
     const [conversations, setConversations] = useState<Conversation[]>([]);
     // The message requests waiting for this member (lib/dm-requests.ts), as the node lists them apart from their chats;
     // null where the community has requests off (its list has no `requests`).
@@ -533,7 +540,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     const [reportingLine, setReportingLine] = useState<ApiMessage | null>(null);
     // The request whose Report is open: the report card reports its line and blocks its sender (lib/dm-line-report.ts).
     const [reportingRequest, setReportingRequest] = useState<(Conversation & { request: NonNullable<Conversation['request']> }) | null>(null);
-    const requestReported = useRef(false);
+    const requestReported = useRef<typeof reportingRequest>(null);
     const [chatMute, setChatMute] = useState<YourChatMute | null>(null);
     const [chatMenuOpen, setChatMenuOpen] = useState(false);
     const [muteDialogOpen, setMuteDialogOpen] = useState(false);
@@ -1069,6 +1076,23 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         void loadConversations();
     }
 
+    // A chat is on the screen (the render's own order below): Contacts is drawn over an outside or guest chat, and those
+    // two, the address cards and New message over a chat of this community's.
+    const chatOnScreen = shown && !showContacts && (!!openOutside || !!openGuest || (!showCard && !showNewDm && !!activeConv));
+    useLayoutEffect(() => {
+        if (!chatOnScreen) return;
+        onChatPage?.(true);
+        return () => onChatPage?.(false);
+    }, [chatOnScreen]);
+    // Back, the browser's and the phone's own, closes it as its arrow does; a photo or a sheet over it goes first.
+    useChatBack(chatOnScreen, backToList);
+    const overChat = !!viewerUri || !!memberSheet || !!reportingLine || !!reportingRequest || chatMenuOpen || muteDialogOpen
+        || !!confirmDeleteMsg || !!confirmRemoveMsg || !!activeEmojiPickerId;
+    useOverChat(chatOnScreen && overChat, () => {
+        setViewerUri(null); setMemberSheet(null); setReportingLine(null); if (reportingRequest) closeRequestReport(); setChatMenuOpen(false);
+        setMuteDialogOpen(false); setConfirmDeleteMsg(null); setConfirmRemoveMsg(null); setActiveEmojiPickerId(null);
+    });
+
     useEffect(() => {
         if (homeNonce === homeSeenRef.current) return;
         homeSeenRef.current = homeNonce;
@@ -1492,20 +1516,25 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         );
     }
 
+    /** The report on a request put away, by its own button or by Back: to the requests if it was sent, else to where it was opened. */
+    function closeRequestReport() {
+        // Only this report's own: one put away while it was still sending is marked later, with nothing up.
+        const sent = !!reportingRequest && requestReported.current === reportingRequest;
+        requestReported.current = null;
+        setReportingRequest(null);
+        if (!sent) return;
+        setActiveConv(null);
+        setActiveTab('requests');
+        void loadConversations();
+    }
+
     /** Report on a request, from its card or its chat: back to the requests once it is done, whichever it was from. */
     function requestReportCard() {
         if (!reportingRequest) return null;
         return (
             <ReportModal
                 isOpen
-                onClose={() => {
-                    setReportingRequest(null);
-                    if (!requestReported.current) return;
-                    requestReported.current = false;
-                    setActiveConv(null);
-                    setActiveTab('requests');
-                    void loadConversations();
-                }}
+                onClose={closeRequestReport}
                 reporterPubkey={identity.publicKey}
                 targetPubkey={reportingRequest.request.from}
                 targetName=""
@@ -1513,7 +1542,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 note={t("This community's moderators will see this one message and who sent it. Nothing else in this chat is shared with them. Reporting a request blocks its sender too.")}
                 onSubmitReason={async (reason) => {
                     const outcome = await reportRequestAndBlock(reportingRequest, identity, reason);
-                    requestReported.current = true;
+                    requestReported.current = reportingRequest;
                     if (outcome !== 'reported') throw new Error(requestReportNotSentWords(outcome));
                 }}
             />
@@ -2587,6 +2616,14 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
         // or while the opener's chat is still being read (its 📎 is hidden then too).
         const acceptsDrop = !isPeerBlocked && requestTakesPhoto(requestMode);
 
+        // The day pills (core chatDayLabel, the phone's words), over the lines as drawn: none for a line from before this
+        // member's membership, nor one folded into a run of removed lines. A line still going was written just now.
+        const drawnLines = searchedMessages
+            .filter((m) => !groupShown?.get(m.id)?.hidden && !(groupShown?.get(m.id)?.nodeLine && removedRuns.get(m.id) === null))
+            .map((m) => ({ id: m.id, at: m.timestamp as string | number }));
+        const goingLines = chatSearch?.trim() ? [] : pendingHere;
+        const dayStarts = chatDayStarts([...drawnLines, ...goingLines.map((l) => ({ id: l.id, at: Date.now() }))]);
+
         return (
             <div
                 className="h-full max-w-4xl lg:max-w-6xl xl:max-w-7xl mx-auto w-full flex flex-col"
@@ -2638,9 +2675,10 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                 )}
                 {/* Chat header. Report and Block move under the name when both can't sit beside it (at 320 px with 1.3x text
                     the name was cut to its first letter, and to nothing in a longer language). */}
-                <div style={{
-                    display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between', rowGap: '0.5rem',
-                    padding: '0.75rem 1rem', borderBottom: '1px solid var(--border-primary)',
+                {/* Under 768 px the rows sit close: the two rows of 44 px buttons leave the messages 400 px at 320 × 569 with 1.3x text. */}
+                <div data-testid="chat-header" className="px-4 py-0.5 md:py-3 gap-y-0 md:gap-y-2" style={{
+                    display: 'flex', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'space-between',
+                    borderBottom: '1px solid var(--border-primary)',
                 }}>
                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', minWidth: 'min(100%, 10rem)', flex: '1 1 auto' }}>
                         {/* Its own 44 x 44 target (a click anywhere in the square goes back), the arrow centred in it; the chat's
@@ -2957,7 +2995,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             {t('No messages in this chat match.')}
                         </p>
                     )}
-                    {searchedMessages.map((msg, index) => <Fragment key={msg.id}>{((): ReactNode => {
+                    {searchedMessages.map((msg, index) => <Fragment key={msg.id}>{dayStarts.has(msg.id) && <ChatDayPill label={dayStarts.get(msg.id)!} />}{((): ReactNode => {
                         const isSystem = msg.type === 'system' || msg.authorPubkey === 'SYSTEM';
                         const lineView = lineViews?.get(msg.id);
                         const groupLine = groupShown?.get(msg.id) ?? null;
@@ -2968,19 +3006,20 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                             // first line, which keeps every line's anchor so a reply's "show the message" still lands.
                             const run = removedRuns.get(msg.id);
                             if (run === null) return null;
-                            return (
+                            return (<>
                                 <div key={msg.id} id={`msg-${msg.id}`} data-testid="group-line-tombstone" data-removed-count={run ? run.ids.length : undefined} style={{ alignSelf: 'center', margin: '0.5rem 0', maxWidth: '90%' }}>
                                     {run?.ids.slice(1).map((id) => <span key={id} id={`msg-${id}`} />)}
                                     <div style={{ background: 'var(--bg-hover)', color: 'var(--text-muted-on-hover)', borderRadius: '16px', padding: '0.4rem 0.8rem', fontSize: '0.8rem', fontStyle: 'italic', textAlign: 'center' }}>
                                         {run ? removedRunText(run.kind, run.ids.length) : chatLineWords(groupLine.text)}
                                     </div>
                                 </div>
-                            );
+                                <ChatLineTime at={msg.timestamp} />
+                            </>);
                         }
                         if (groupLine?.unattributed) {
                             // Nobody's (lib/group-chat-lines.ts): a line that opened under no key, an unsealed row in a locked
                             // chat, or one whose key hasn't reached this browser. In the middle, never in a member's bubble.
-                            return (
+                            return (<>
                                 <div key={msg.id} id={`msg-${msg.id}`} data-testid="group-line-unattributed" style={{
                                     alignSelf: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '0.5rem 0', maxWidth: '90%',
                                 }}>
@@ -2999,14 +3038,15 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         </div>
                                     )}
                                 </div>
-                            );
+                                <ChatLineTime at={msg.timestamp} />
+                            </>);
                         }
                         if (!isSystem && dmLineIsUnattributed(lineView)) {
                             // A DM row shown as nobody's (e2e-crypto dmLineIsUnattributed): a line that didn't open, a row
                             // in a member's name that wasn't encrypted, or the admin page's message. In the middle of the
                             // chat, never in its named author's bubble, and with no actions.
                             const note = chatLineWords(dmLineMarkText(lineView?.mark));
-                            return (
+                            return (<>
                                 <div key={msg.id} id={`msg-${msg.id}`} data-testid="dm-line-unattributed" style={{
                                     alignSelf: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', margin: '0.5rem 0', maxWidth: '90%',
                                 }}>
@@ -3022,7 +3062,8 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                         </div>
                                     )}
                                 </div>
-                            );
+                                <ChatLineTime at={msg.timestamp} />
+                            </>);
                         }
                         
                         if (isSystem) {
@@ -3055,6 +3096,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                     }}>
                                         {icon} {formatSystemMessage(msg, identity.publicKey, userTransactionsByPostId, userTransactionsById)}
                                     </div>
+                                    <ChatLineTime at={msg.timestamp} inside />
                                     
                                     {msg.systemType === 'ESCROW_FUNDED' && metaObj?.postId && (
                                         <button
@@ -3648,8 +3690,9 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                     {!chatSearch?.trim() && pendingHere.map(line => {
                         const failed = line.state === 'failed';
                         return (
+                            <Fragment key={line.id}>
+                            {dayStarts.has(line.id) && <ChatDayPill label={dayStarts.get(line.id)!} />}
                             <div
-                                key={line.id}
                                 data-testid="chat-line-pending"
                                 className="max-w-[85%] md:max-w-[70%]"
                                 style={{ alignSelf: 'flex-end', display: 'flex', flexDirection: 'column', alignItems: 'flex-end', gap: '2px' }}
@@ -3708,6 +3751,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
                                 {/* Taken while still drawn here (its row not yet read back): the named line under it. */}
                                 {notify.view && notify.line?.anchor === line.id && !shownMessages.some(m => m.id === line.id) && namedLineUnder(notify.line.align)}
                             </div>
+                            </Fragment>
                         );
                     })}
                     <div ref={messagesEndRef} />

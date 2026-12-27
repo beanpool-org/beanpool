@@ -79,6 +79,7 @@ const READERS: Record<string, string> = {
     // The member's own deals: a deal with someone they later blocked still has to be finished, so it stays.
     'components/MyDealsSheet.tsx': 'not a list of others\' posts: the member\'s own deals',
     // Protected (memory protected-header-and-map): a block filter there waits for Marty's word. Named in the PR (sweep B7).
+    'app/(tabs)/projects.tsx': 'the count of open polls leaves blocked authors out (readOpenPolls, getBlockedUsers); enterprise-card-lines-render.test.ts',
     'app/(tabs)/map.tsx': 'OPEN: protected file, draws a blocked member\'s pins until it is allowed to filter',
 };
 

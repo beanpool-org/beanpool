@@ -14,7 +14,7 @@ const drafts = new Map<string, string>();
 const showing = new Map<string, (went: string) => void>();
 
 /** The key a chat's draft is kept under: the account, then what kind of chat, then its id. */
-export function draftKey(account: string | null | undefined, kind: 'chat' | 'event' | 'outside' | 'forum', id: string | null | undefined): string | null {
+export function draftKey(account: string | null | undefined, kind: 'chat' | 'event' | 'outside' | 'guest' | 'forum', id: string | null | undefined): string | null {
     return account && id ? `${account.toLowerCase()}|${kind}|${id}` : null;
 }
 

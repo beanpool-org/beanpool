@@ -1,14 +1,9 @@
-import { isHundredths, t, tn } from '@beanpool/core';
+import { enterpriseCardView, enterpriseRaised } from '@beanpool/core';
 import type { TreasurySummary } from './db';
-import { pledgeClosedLine } from './enterprise-pledge';
 
 /**
- * What an enterprise card on the Commons list says about the enterprise's state.
- *
- * Mirrors the PWA's ProjectsPage card so a paused or winding-up enterprise reads the same on both
- * clients: a state badge (Paused / Winding up / Closed), and a meta line
- * that names the state instead of a live-offer count nobody can buy from. Everything comes from the
- * /api/treasuries list row — no per-card detail fetch.
+ * An enterprise's state as the phone's screens ask it, read off what core says its Commons card shows
+ * (enterpriseCardView, the one rule for both apps): the badges, whether it takes pledges, and the line under its name.
  */
 
 export type EnterpriseStateBadge = 'paused' | 'winding_up' | 'closed' | null;
@@ -37,36 +32,17 @@ type CardInput = Pick<TreasurySummary, 'balance_c' | 'liveOffers' | 'goalAmount_
 
 /** Whole hundredths of a Bean, every figure (the node's `*_c` fields): compared as they are, never scaled. */
 export function enterpriseCardStatus(item: CardInput): EnterpriseCardStatus {
-    const hasGoal = isHundredths(item.goalAmount_c) && item.goalAmount_c > 0;
-    const raised = isHundredths(item.currentAmount_c) ? item.currentAmount_c : null;
-    const currentRaised = raised !== null ? raised : Math.max(0, isHundredths(item.balance_c) ? item.balance_c : 0);
-    const goalAmount = hasGoal ? item.goalAmount_c as number : 1;
-    const isFunded = hasGoal && (currentRaised >= goalAmount || item.status === 'funded' || item.status === 'completed');
-
-    let stateBadge: EnterpriseStateBadge = null;
-    if (item.status === 'completed') stateBadge = 'closed';
-    else if (item.status === 'winding_up') stateBadge = 'winding_up';
-    else if (item.paused) stateBadge = 'paused';
-
-    const kindBadge: EnterpriseKindBadge = isFunded
-        ? 'funded'
-        : hasGoal || item.lifecycle === 'bounded' ? 'project' : 'ongoing';
-
-    // Two facts side by side, each whole in the member's language.
-    const liveOffers = item.liveOffers ?? 0;
-    const stateText = item.status === 'completed'
-        ? t('Completed · Closed')
-        : item.status === 'winding_up'
-            ? t('Winding up')
-            : item.paused
-                ? t('Paused for season')
-                : tn(liveOffers, '{n} live offer', '{n} live offers');
-    const keeperCount = item.keepers?.length ?? 0;
-    const keeperText = keeperCount > 0 ? tn(keeperCount, '{n} keeper', '{n} keepers') : null;
-
-    const showKindBadge = stateBadge === null || kindBadge === 'funded';
-
-    const takesPledges = hasGoal && !isFunded && pledgeClosedLine(item.status, item.lifecycle, item.deadlineAt) === null;
-
-    return { stateBadge, kindBadge, showKindBadge, hasGoal, isFunded, takesPledges, currentRaised, meta: [stateText, keeperText].filter(Boolean).join(' · ') };
+    const view = enterpriseCardView(item);
+    const { goal_c, raised_c } = enterpriseRaised(item);
+    const stateBadge = view.badges.map(b => b.id).find(id => id === 'paused' || id === 'winding_up' || id === 'closed') ?? null;
+    return {
+        stateBadge: stateBadge as EnterpriseStateBadge,
+        kindBadge: view.funded ? 'funded' : view.project ? 'project' : 'ongoing',
+        showKindBadge: view.badges.some(b => b.id === 'funded' || b.id === 'project' || b.id === 'enterprise'),
+        hasGoal: goal_c !== null,
+        isFunded: view.funded,
+        takesPledges: view.lines.some(l => l.id === 'pledge'),
+        currentRaised: raised_c,
+        meta: view.lines.find(l => l.id === 'meta')!.text,
+    };
 }

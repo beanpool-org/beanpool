@@ -271,7 +271,6 @@
   "Background pattern": "배경 패턴",
   "Backing pledge: {amount}": "보증 서약: {amount}",
   "Bad Debt Payouts:": "부실 채권 대위 변제:",
-  "Balance": "잔액",
   "Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} bean.|Balances are private: only the members who can vote in this see {name}'s balance and any debt. The Commons pool holds {n} beans.": {
     "other": "잔액은 비공개예요. 이 투표에 참여할 수 있는 멤버에게만 {name}님의 잔액과 채무가 보여요. 공유 풀에는 현재 콩 {n}개가 보관되어 있어요."
   },
@@ -428,7 +427,6 @@
   "Close this tip": "이 팁 닫기",
   "Closed\u0004a group": "종료됨",
   "Closed\u0004a listing": "마감됨",
-  "Closed\u0004an enterprise": "종료됨",
   "Closes {date} — {time}.": "{date} {time}에 마감.",
   "Closing poll...": "설문 종료 중...",
   "Closing...": "마감 중...",
@@ -458,7 +456,6 @@
   "Community activity is for members": "커뮤니티 활동은 멤버 전용이에요",
   "Community address": "커뮤니티 주소",
   "Community address change alert": "커뮤니티 주소 변경 알림",
-  "Community enterprise": "커뮤니티 기업",
   "Community estimates based on local marketplace trades and seasonal averages.": "지역 장터 거래와 계절별 평균을 바탕으로 한 커뮤니티 예상 가격이에요.",
   "Community fund growing from all community and circulation fee contributions": "모든 커뮤니티 및 유통 수수료 기여금으로 조성되는 커뮤니티 기금",
   "Community name": "커뮤니티 이름",
@@ -468,7 +465,6 @@
   "Completed": "완료됨",
   "Completed\u0004enterprise state": "완료됨",
   "Completed or cancelled deals will show up here.": "완료되거나 취소된 거래는 여기에 표시돼요.",
-  "Completed · Closed": "완료됨 · 종료됨",
   "Completed · Wound up": "완료됨 · 정리됨",
   "Confidence: {n} listing|Confidence: {n} listings": {
     "other": "신뢰도: 등록 {n}건"
@@ -633,7 +629,6 @@
   "ESTIMATED UNITS": "예상 단위",
   "ESTIMATED WEEKS": "예상 주수",
   "Earned Surplus": "벌어들인 잉여금",
-  "Earned Surplus: {amount} 🫘": "벌어들인 잉여금: {amount} 🫘",
   "Edit": "수정",
   "Edit\u0004button: edit a message": "수정",
   "Edit Your Review": "내 후기 수정",
@@ -825,7 +820,6 @@
   "Goal Amount (🫘 Beans)": "목표 금액 (🫘 콩)",
   "Goes to the Commons each month: about {rate}% of your balance. It funds community projects.": "매달 잔액의 약 {rate}%가 공유 공간으로 보내져요. 커뮤니티 프로젝트 기금으로 쓰여요.",
   "Going": "참석",
-  "Got an idea that needs Beans? Start a project.": "콩이 필요한 좋은 아이디어가 있나요? 프로젝트를 시작해 보세요.",
   "Grant Amount (Beans)": "지원 금액 (콩)",
   "Grant Enterprise": "기업 지원금 지급",
   "Grant Hardship": "긴급 지원금 지급",
@@ -1191,7 +1185,6 @@
   "No conversations yet.": "아직 대화가 없어요.",
   "No deals in progress": "진행 중인 거래가 없어요",
   "No friends yet": "아직 친구가 없어요",
-  "No groups found": "모임이 없어요",
   "No groups yet": "아직 모임이 없어요",
   "No history records found": "이전 기록이 없어요",
   "No history yet": "아직 기록이 없어요",
@@ -1213,7 +1206,6 @@
   "No page has all of those words. Try one word, like \"gift\" or \"vote\".": "해당 단어를 모두 포함하는 페이지가 없어요. \"선물\"이나 \"투표\"처럼 단어 하나로 검색해 보세요.",
   "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.": "펜이 없나요? 계속 진행하세요. 나중에 언제든 설정 → 복구 문구에서 다시 볼 수 있어요.",
   "No posts in this category yet": "이 카테고리에는 아직 게시물이 없어요",
-  "No projects to back yet": "아직 후원할 프로젝트가 없어요",
   "No ratings yet": "아직 평가 없음",
   "No recent activity.": "최근 활동이 없어요.",
   "No reviews yet.": "아직 후기가 없어요.",
@@ -1362,7 +1354,6 @@
   "Pause": "일시 정지",
   "Pause for Season": "시즌 종료로 일시 중단",
   "Pause for season": "시즌 일시 중지",
-  "Paused for season": "시즌 일시 중단",
   "Paused for the season": "시즌 종료로 일시 중단",
   "Paused for the season — posting new listings is disabled.": "시즌 종료로 일시 중단 — 새로운 항목 등록이 비활성화되었습니다.",
   "Paused for the season. Credit held at {n} bean until {date}.|Paused for the season. Credit held at {n} beans until {date}.": {
@@ -1443,7 +1434,6 @@
   "Please say a few words about yourself.": "간단한 자기소개를 입력해 주세요.",
   "Please select which of your channels this post belongs to.": "이 게시물이 속한 채널을 선택해 주세요.",
   "Pledge": "약정",
-  "Pledge Beans": "콩 약정하기",
   "Pledge Beans 🌱": "콩 서약하기 🌱",
   "Pledging…": "서약 중…",
   "Point camera at this screen": "카메라를 이 화면에 향해 주세요",
@@ -1806,7 +1796,6 @@
   "Someone": "누군가",
   "Someone here is already called {name}. You can keep it (we'll add a number) or choose another.": "이곳에 이미 {name} 이름을 쓰는 멤버가 있어요. 그대로 사용하거나(번호가 붙음) 다른 이름을 선택할 수 있어요.",
   "Someone is recovering your account": "누군가 내 계정을 복구하고 있습니다",
-  "Something that keeps going and trades? Start an enterprise.": "지속적으로 거래하며 운영하고 싶다면? 기업을 시작해 보세요.",
   "Something went wrong on this page before we could finish. Your join is kept on this device: reload the page and it will check whether you're in.": "완료하기 전에 이 페이지에서 오류가 발생했어요. 가입 정보는 이 기기에 보관되어 있으니 새로고침하면 가입 여부를 확인할 수 있어요.",
   "Something went wrong on this page, so the sign-in didn't start. Try again.": "페이지에 문제가 발생하여 로그인을 시작하지 못했어요. 다시 시도해 주세요.",
   "Something went wrong on this page. Reload it to try again.": "이 페이지에서 오류가 발생했어요. 페이지를 새로고침하여 다시 시도해 주세요.",
@@ -1816,15 +1805,12 @@
   "Specific Action / Effect": "구체적 조치 / 효과",
   "Specific Action or Effect": "구체적 조치 또는 효과",
   "Sprout": "새싹",
-  "Square — nothing owed either way": "정산 완료 — 서로 빚진 것 없음",
   "Start": "시작하기",
   "Start Enterprise Wind-Up": "기업 정리 시작",
   "Start Project Wind-Up": "프로젝트 정리 시작",
   "Start Wind-Up": "정리 시작",
   "Start a community": "커뮤니티 시작하기",
-  "Start a working group, guild, or team to coordinate discussions.": "소통을 조율할 실무 그룹, 길드, 팀을 시작해 보세요.",
   "Start again": "다시 시작",
-  "Start one with +: a chat group, a project or an enterprise.": "+ 버튼으로 대화 모임, 프로젝트 또는 기업을 시작해 보세요.",
   "Start wind-up": "정리 절차 시작",
   "Starting Wind-Up…": "정리를 시작하는 중…",
   "Starting balance: {amount}": "시작 잔액: {amount}",
@@ -2072,9 +2058,6 @@
   "These take-over keys were not locked by your community's server, so this browser will not open them for {host}.": "이 인수 키들은 회원님의 커뮤니티 서버에서 잠긴 것이 아니므로, 이 브라우저는 {host}을(를) 위해 키를 열지 않아요.",
   "These translations are new.": "이 번역은 새로 만든 거예요.",
   "They bring your identity back if you lose this device.": "이 기기를 잃어버려도 계정을 되찾을 수 있어요.",
-  "They owe us {n} bean of work|They owe us {n} beans of work": {
-    "other": "상대 커뮤니티가 우리 커뮤니티에 {n} 콩의 노동을 빚지고 있어요"
-  },
   "They type it on their screen. Check the address above is your community's. Your old phone stops working for good.": "관리자가 화면에 이 번호를 입력합니다. 위 주소가 회원님의 커뮤니티 주소가 맞는지 확인하세요. 이전 휴대폰은 완전히 작동을 멈춥니다.",
   "Things you can do on your own, that make your community stronger.": "혼자서도 할 수 있고 커뮤니티를 더 튼튼하게 만드는 일이에요.",
   "Things you like": "좋아하는 것",
@@ -2349,9 +2332,6 @@
   "We can't tell yet whether you joined as {name}. Your account is kept on this device. Check your connection, then try again.": "{name}(으)로 가입되었는지 아직 확인할 수 없어요. 계정은 이 기기에 보관되어 있어요. 연결을 확인한 후 다시 시도해 주세요.",
   "We can't tell yet whether you joined. Your account is kept on this device. Check your connection, then try again.": "가입되었는지 아직 확인할 수 없어요. 계정은 이 기기에 보관되어 있어요. 연결을 확인한 후 다시 시도해 주세요.",
   "We keep only a scrambled reference to your sign-in, never your email or name from there. It also locks a copy of your account, so the sign-in can bring it back. The people who run this community's server can open that copy.": "로그인 정보는 암호화된 참조값만 보관하며 이메일이나 이름은 절대 저장하지 않아요. 또한 계정 사본을 잠가 보관하므로 로그인으로 복구할 수 있어요. 커뮤니티 서버 운영자가 그 사본을 열 수 있어요.",
-  "We owe them {n} bean of work|We owe them {n} beans of work": {
-    "other": "우리 커뮤니티가 상대 커뮤니티에 {n} 콩의 노동을 빚지고 있어요"
-  },
   "Welcome to BeanPool": "BeanPool에 오신 걸 환영해요",
   "Welcome to the Community": "커뮤니티에 오신 것을 환영해요",
   "Welcome. From day one you can browse, trade, receive credits and invite others — and your credit line is already open.": "환영합니다. 첫날부터 둘러보고, 거래하고, 크레딧을 받고, 다른 사람을 초대할 수 있어요 — 신용 한도도 이미 열려 있습니다.",
@@ -2402,7 +2382,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "정리가 완료되었습니다. {amount} 🫘을(를) 공유 공간으로 귀속하고 운영자 지정을 해제했습니다.",
   "Wind-up initiated. 7-day grace period has begun.": "정리 절차가 시작되었어요. 7일간의 유예 기간이 적용돼요.",
   "Winding Up": "정리 진행 중",
-  "Winding up": "정리 절차 진행 중",
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "정리 시 {amount} 콩이 공유 공간으로 반환되고, 협력자 {n}명이 해제되며, {name}이(가) 완전히 종료돼요. 향후 7일 동안 협력자 누구나 이를 중단할 수 있어요."
   },
@@ -2649,7 +2628,6 @@
   "in about {n} day|in about {n} days": {
     "other": "약 {n}일 후"
   },
-  "in deficit (keepers eat last)": "적자 상태 (운영자가 마지막에 정산)",
   "install icon": "설치 아이콘",
   "invite only\u0004join policy": "초대 전용",
   "just now": "방금",
@@ -2713,7 +2691,6 @@
   "{actor} traded with {target}": "{actor}님이 {target}님과 거래했어요",
   "{actor} traded with {target}: {title}": "{actor}님이 {target}님과 거래함: {title}",
   "{amount} Beans from the pool: {what}.": "기금에서 지원된 콩 {amount}개: {what}.",
-  "{amount} raised of {goal} 🫘": "{goal} 🫘 중 {amount} 모금됨",
   "{amount} · held in trust": "{amount} · 보관 중",
   "{amount} 🫘 held in trust": "에스크로 예치 {amount} 🫘",
   "{amount} 🫘 {raised}": "{amount} 🫘 {raised}",
@@ -2848,9 +2825,6 @@
   },
   "{n} keeper|{n} keepers": {
     "other": "관리자 {n}명"
-  },
-  "{n} live offer|{n} live offers": {
-    "other": "등록된 제안 {n}개"
   },
   "{n} member found (the first {limit}: type more of the name to narrow it)|{n} members found (the first {limit}: type more of the name to narrow it)": {
     "other": "멤버 {n}명을 찾았어요 (처음 {limit}명: 이름을 더 입력하여 좁혀보세요)"
@@ -3049,7 +3023,6 @@
   "🌳 Community Tree": "🌳 커뮤니티 나무",
   "🌳 Tree": "🌳 계보",
   "🌴 Holiday mode is on — turn it off in Settings before trading.": "🌴 휴가 모드가 켜져 있어요 — 거래하기 전에 설정에서 꺼 주세요.",
-  "🎉 Funded": "🎉 펀딩 완료",
   "🎉 This enterprise reached its funding goal! Pledged funds are held securely in the enterprise's account.": "🎉 이 기업이 모금 목표를 달성했어요! 약정된 자금은 기업 계정에 안전하게 보관돼요.",
   "🎉 This project reached its funding goal! Pledged funds are held securely in the project's account.": "🎉 이 프로젝트가 모금 목표를 달성했어요! 약정된 자금은 프로젝트 계정에 안전하게 보관돼요.",
   "🎟️ Invite Someone": "🎟️ 이웃 초대하기",
@@ -3249,7 +3222,6 @@
   "Backed by its collaborators": "협력자가 뒷받침해요",
   "Backed by its keepers": "운영자가 뒷받침해요",
   "Badges show what each person has done here. They gate nothing.": "배지는 각 사람이 여기서 한 일을 보여 줘요. 아무것도 막지 않아요.",
-  "Balance {amount} 🫘 · {offers}": "잔액 {amount} 🫘 · {offers}",
   "Balance {balance}": "잔액 {balance}",
   "Balance {balance} · {keepers}": "잔액 {balance} · {keepers}",
   "Banner photo": "배너 사진",
@@ -3502,14 +3474,11 @@
   "No Google Play? Download the app": "Google Play가 없나요? 앱 다운로드",
   "No category chosen yet": "아직 카테고리를 고르지 않았어요",
   "No date": "날짜 없음",
-  "No enterprises yet": "아직 기업이 없어요",
   "No groups of yours yet. Start one with +, or join one below.": "내 그룹이 아직 없어요. +로 시작하거나 아래에서 가입하세요.",
   "No listings right now": "지금은 게시물이 없어요",
   "No listings within {km} km right now": "지금은 {km} km 이내에 게시물이 없어요",
   "No live listings yet.": "아직 등록된 항목이 없어요.",
   "No matches. Try a street and town, or drop a pin.": "일치하는 항목이 없어요. 도로명과 동네를 입력하거나 핀을 꽂아 보세요.",
-  "No other groups to join": "가입할 다른 모임이 없어요",
-  "No others yet": "아직 다른 사람이 없어요",
   "No requests. A first message from someone you haven't added or talked to arrives here.": "요청이 없어요. 추가하거나 이야기한 적 없는 사람의 첫 메시지가 여기에 도착해요.",
   "No tags found": "태그를 찾을 수 없어요",
   "No {words} right now": "지금은 {words} 게시물이 없어요",
@@ -4019,7 +3988,6 @@
   "{n}+ polls open": "진행 중인 설문 {n}+개",
   "{open} · waiting on you: {title}": "{open} · 나를 기다리는 중: {title}",
   "{provider} is added, and your new-account limits are now the usual ones. This community keeps no copies of members' accounts, so your 12 words are still your way back.": "{provider}을(를) 추가했어요. 이제 내 새 계정 한도는 일반적인 한도예요. 이 커뮤니티는 멤버 계정의 사본을 보관하지 않으므로 내 12개 단어가 여전히 돌아오는 길이에요.",
-  "{raised} of {goal} 🫘 raised": "{goal} 🫘 중 {raised} 모금",
   "{shop}: {state}. Opens your shop.": "{shop}: {state}. 내 가게를 열어요.",
   "{title} · with {name}": "{title} · {name}님과",
   "{title} · {status}. Opens Commons.": "{title} · {status}. 공유지 열기.",

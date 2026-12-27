@@ -179,6 +179,7 @@ export * from './chat-fold.js';
 // A chat list's order, both apps (16 Nov 2026): newest line first, the sender's own included; unread is the badge, not the order.
 export * from './chat-list-order.js';
 export * from './chat-list-view.js';
+export * from './chat-day.js';
 export * from './chat-links.js';
 // What a chat message offers (Reply, Copy, Edit, Delete, Remove, Report…): the one rule both apps ask (slice CH6).
 export * from './message-actions.js';
@@ -218,6 +219,9 @@ export * from './deal-step.js';
 export * from './not-seen.js';
 export * from './standing-deal.js';
 export * from './enterprise-pledge.js';
+
+// What an enterprise's card on the Commons says, its list's order and its empty card, for both apps.
+export * from './enterprise-card.js';
 export * from './project-form.js';
 export * from './needs-you.js';
 export * from './needs-you-words.js';

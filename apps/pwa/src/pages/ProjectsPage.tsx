@@ -1166,7 +1166,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                         }`}
                                     >
                                         <span>{t('🌱 Project')}</span>
-                                        <span className="text-[10px] font-normal opacity-80">{t('A leader, a goal, an end date')}</span>
+                                        <span className="text-[10px] font-normal">{t('A leader, a goal, an end date')}</span>
                                     </button>
                                     <button
                                         type="button"
@@ -1179,7 +1179,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                         }`}
                                     >
                                         <span>{t('🏛️ Enterprise')}</span>
-                                        <span className="text-[10px] font-normal opacity-80">{t('Keepers; it keeps going')}</span>
+                                        <span className="text-[10px] font-normal">{t('Keepers; it keeps going')}</span>
                                     </button>
                                 </div>
                             </div>

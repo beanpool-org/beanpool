@@ -39,6 +39,13 @@ describe('the Commons screens name no dark-only colour', () => {
         }
     });
 
+    it('no small words are faded: a quiet line is a quieter ink, which the class check can measure', () => {
+        const faded = (line: string) => /\btext-(?:\[\d+px\]|xs|sm)(?=[\s"'`])/.test(line) && /(?:^|[\s"'`])opacity-\d/.test(line);
+        expect(faded('className="text-[10px] font-normal opacity-80"')).toBe(true);
+        expect(faded('className="text-xs disabled:opacity-50"')).toBe(false);
+        expect(SCREENS.flatMap((file) => read(file).split('\n').flatMap((line, i) => (faded(line) ? [`${file}:${i + 1}`] : [])))).toEqual([]);
+    });
+
     it("the info sheet types no word colour of its own: every one is a class that follows the look", () => {
         // The tier table's own `color` is the dark looks' bright one, read only through `dark:` (--rate).
         const drawn = read('components/CommonsInfoModal.tsx').replace(/const BRACKETS = \[[\s\S]*?\n\];/, '');

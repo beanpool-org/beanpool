@@ -317,6 +317,48 @@ describe('the Ledger in the pseudo-locale: every word on it came through t() (wo
         await click(byLabel(xx('How trust works')), 'How trust works');
         expect(pushes).toEqual([{ pathname: '/guide/[slug]', params: { slug: 'trust-badges' } }]);
     });
+
+    it('the credit card: one button labelled with core\'s spoken sentence, the known part frozen; it opens the sheet, six parts, every word through t()', async () => {
+        await renderIn('xx');
+        expect(host.querySelector('[data-later-sweep="CreditBar"]')).not.toBeNull();
+        expect(text()).toContain(xx(KNOWN_FROZEN.part));
+        // Slice R1: the card's sentences (spending paused among them) are core's, drawn by CreditBar (credit-bar-bubble-dark,
+        // rest-words-render); the button's label is core's spoken sentence, through the words layer.
+        expect(byTestId('credit-card')!.getAttribute('aria-label')).toMatch(/^\[.*\]$/s);
+        expect(bypassing(), 'the card').toEqual([]);
+        // Slice R2: the sheet "Your Beans and your credit line" (core's creditSheet) replaces Credit Slider Info.
+        expect(byTestId('credit-sheet')).toBeNull();
+        await click(byTestId('credit-card'), 'the credit card');
+        expect(byTestId('credit-sheet')).not.toBeNull();
+        expect(text()).toContain(xx('Your Beans and your credit line'));
+        expect(CREDIT_SHEET_PARTS.map((id) => byTestId(`credit-sheet-part-${id}`) !== null)).toEqual(CREDIT_SHEET_PARTS.map(() => true));
+        expect(text()).not.toMatch(/Credit Slider|Sweet Spot|Overdraft Floor|Fee-Free/);
+        expect(bypassing(), 'the sheet').toEqual([]);
+        expect(byLabel(xx('Close'))).not.toBeNull();
+    });
+
+    it('the credit sheet in English: the same six parts as core\'s, every row\'s words and figures core\'s own for the member', async () => {
+        await renderIn('en');
+        await click(byTestId('credit-card'), 'the credit card');
+        const b = ledger.balance;
+        const sheet = creditSheet(b, { qualifiedValue: b.qualifiedValue_c, avgRating: b.avgRating, reviewCount: b.reviewCount });
+        expect(byTestId('credit-sheet')!.textContent).toContain('Your Beans and your credit line');
+        for (const part of sheet.parts) {
+            const el = byTestId(`credit-sheet-part-${part.id}`)!;
+            expect(el, part.id).not.toBeNull();
+            expect(el.textContent, part.id).toContain(part.title);
+            for (const r of part.rows) {
+                expect(el.textContent, `${part.id}: ${r.text}`).toContain(r.text);
+                if (r.line) expect(el.textContent, `${part.id}: ${r.line}`).toContain(r.line);
+            }
+        }
+        expect(Array.from(host.querySelectorAll('[data-testid^="credit-sheet-part-"]')).map((e) => e.getAttribute('data-testid')))
+            .toEqual(CREDIT_SHEET_PARTS.map((id) => `credit-sheet-part-${id}`));
+        // Its ✕ closes it.
+        await click(byLabel('Close'), 'Close');
+        expect(byTestId('credit-sheet')).toBeNull();
+    });
+
     it('Trust & Reputation: the trust formula and the tiers, every number in place', async () => {
         await renderIn('xx', createElement(TrustInfoModal, { isOpen: true, onClose() {} }));
         expect(text()).toContain(xx('Trust & Reputation'));

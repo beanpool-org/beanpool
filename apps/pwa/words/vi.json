@@ -2401,15 +2401,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Đã hoàn tất giải thể. Đã chuyển {amount} 🫘 vào Commons và giải phóng các người quản lý.",
   "Wind-up initiated. 7-day grace period has begun.": "Đã khởi tạo giải thể. Thời gian ân hạn 7 ngày đã bắt đầu.",
   "Winding Up": "Đang giải thể",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi một cộng tác viên)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi một người quản lý)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "other": "Đang giải thể (còn {n} ngày · được bắt đầu bởi {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "other": "Giải thể sẽ hoàn trả {amount} đậu về Commons, giải phóng {n} cộng tác viên, và đóng {name} vĩnh viễn. Bất kỳ cộng tác viên nào cũng có thể dừng việc này trong vòng 7 ngày tới."
   },
@@ -4903,5 +4894,9 @@
   "Pricing Guide": "Hướng dẫn định giá",
   "Polls": "Thăm dò ý kiến",
   "Add a post": "Thêm bài đăng",
-  "Filters": "Bộ lọc"
+  "Filters": "Bộ lọc",
+  "↑ Sent to {name}": "↑ Đã gửi đến {name}",
+  "↓ Received from {name}": "↓ Đã nhận từ {name}",
+  "an enterprise": "một doanh nghiệp",
+  "Unknown\u0004a host with no name": "Không rõ"
 }

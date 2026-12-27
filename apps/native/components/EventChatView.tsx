@@ -202,7 +202,7 @@ export function EventChatView({ eventId, inPlace }: Props) {
     };
 
     const remove = (item: ChatMessage) => {
-        const author = item.authorName || (item.senderId || '').slice(0, 8);
+        const author = item.authorName || t('A member');
         Alert.alert(t('Remove this message?'), t('It will read "removed by the host" to everyone in the chat.'), [
             { text: t('Keep it'), style: 'cancel' },
             {
@@ -346,7 +346,7 @@ export function EventChatView({ eventId, inPlace }: Props) {
                 menuOpen={messageMenu.openId === item.id}
                 onCloseMenu={messageMenu.close}
                 bottomInset={insets.bottom}
-                menuAuthor={item.authorName || (item.senderId || '').slice(0, 8)}
+                menuAuthor={item.authorName || t('A member')}
                 onPressBubble={() => {
                     if (linkPressedRef.current) { linkPressedRef.current = false; return; }
                     // Nothing on offer (a tombstone): no empty sheet.
@@ -359,7 +359,7 @@ export function EventChatView({ eventId, inPlace }: Props) {
                 onRemove={() => remove(item)}
                 onPickEmoji={() => { }}
                 onPressUrl={openUrl}
-                authorLabel={showAuthorById.get(item.id) ? (item.authorName || (item.senderId || '').slice(0, 8)) : null}
+                authorLabel={showAuthorById.get(item.id) ? (item.authorName || t('A member')) : null}
             />
         );
     };

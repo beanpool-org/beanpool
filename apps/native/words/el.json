@@ -3332,18 +3332,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Αυτό το έργο ολοκλήρωσε τον σκοπό του και εκκαθαρίστηκε οριστικά. Το πλεόνασμα επιστράφηκε στα Κοινά, οι συνεργάτες αποδεσμεύτηκαν και οι καταχωρίσεις έκλεισαν.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Αυτό το εγχείρημα ολοκλήρωσε τον σκοπό του και εκκαθαρίστηκε οριστικά. Το πλεόνασμα επιστράφηκε στα Κοινά, οι υπεύθυνοι αποδεσμεύτηκαν και οι καταχωρίσεις έκλεισαν.",
   "Winding Up": "Υπό εκκαθάριση",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από {name})",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από έναν συνεργάτη)",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από έναν συνεργάτη)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Υπό εκκαθάριση (απομένει {n} ημέρα · ξεκίνησε από έναν υπεύθυνο)",
-    "other": "Υπό εκκαθάριση (απομένουν {n} ημέρες · ξεκίνησε από έναν υπεύθυνο)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Αυτό το έργο εκκαθαρίζεται. Οι καταχωρίσεις είναι ανενεργές και δεν μπορούν να αγοραστούν. Οποιοσδήποτε συνεργάτης μπορεί να το σταματήσει κατά τη διάρκεια της 7ήμερης περιόδου χάριτος.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Αυτό το εγχείρημα εκκαθαρίζεται. Οι καταχωρίσεις είναι ανενεργές και δεν μπορούν να αγοραστούν. Οποιοσδήποτε υπεύθυνος μπορεί να το σταματήσει κατά τη διάρκεια της 7ήμερης περιόδου χάριτος.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Η 7ήμερη περίοδος χάριτος παρήλθε. Έτοιμο για οριστικοποίηση.",

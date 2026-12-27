@@ -3661,18 +3661,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Ce projet a rempli sa mission et est définitivement clôturé. L'excédent a été reversé aux Communs, les collaborateurs ont été libérés et les annonces sont fermées.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Cette entreprise a rempli sa mission et est définitivement clôturée. L'excédent a été reversé aux Communs, les gestionnaires ont été libérés et les annonces sont fermées.",
   "Winding Up": "En clôture",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "En clôture (reste {n} jour · initiée par {name})",
-    "other": "En clôture (restent {n} jours · initiée par {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "En clôture (reste {n} jour · initiée par un collaborateur)",
-    "other": "En clôture (restent {n} jours · initiée par un collaborateur)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "En clôture (reste {n} jour · initiée par un gestionnaire)",
-    "other": "En clôture (restent {n} jours · initiée par un gestionnaire)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Ce projet est en cours de fermeture. Les annonces sont inactives et ne peuvent être achetées. Tout collaborateur peut interrompre ce processus pendant le délai de grâce de 7 jours.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Cette entreprise est en cours de fermeture. Les annonces sont inactives et ne peuvent être achetées. Tout gestionnaire peut interrompre ce processus pendant le délai de grâce de 7 jours.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Le délai de grâce de 7 jours est écoulé. Prêt pour la finalisation.",

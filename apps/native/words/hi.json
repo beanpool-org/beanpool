@@ -3663,18 +3663,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "इस प्रोजेक्ट ने अपना उद्देश्य पूरा कर लिया है और स्थायी रूप से समाप्त हो गया है। अधिशेष साझा संसाधन को वापस कर दिया गया, सहयोगियों को मुक्त कर दिया गया, और लिस्टिंग बंद कर दी गई हैं।",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "इस उद्यम ने अपना उद्देश्य पूरा कर लिया है और स्थायी रूप से समाप्त हो गया है। अधिशेष साझा संसाधन को वापस कर दिया गया, व्यवस्थापकों को मुक्त कर दिया गया, और लिस्टिंग बंद कर दी गई हैं।",
   "Winding Up": "समापन जारी",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · {name} द्वारा शुरू किया गया)"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · एक सहयोगी द्वारा शुरू किया गया)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)",
-    "other": "समापन जारी ({n} दिन शेष · एक व्यवस्थापक द्वारा शुरू किया गया)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "स्थायी समापन से पहले यह प्रोजेक्ट 7 दिनों की रियायती अवधि में है। कोई भी सहयोगी इसे किसी भी समय रद्द कर सकता है।",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "स्थायी समापन से पहले यह उद्यम 7 दिनों की रियायती अवधि में है। कोई भी व्यवस्थापक इसे किसी भी समय रद्द कर सकता है।",
   "The 7-day grace period has elapsed. Ready to be finalised.": "7 दिनों की रियायती अवधि समाप्त हो गई है। अंतिम रूप देने के लिए तैयार।",

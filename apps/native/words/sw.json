@@ -3660,18 +3660,6 @@
   "This project has completed its purpose and wound up permanently. Surplus was returned to the Commons, collaborators were released, and listings are closed.": "Mradi huu umekamilisha kusudi lake na kufungwa kabisa. Ziada ilirejeshwa kwenye Mali za Pamoja, washiriki waliachiliwa, na matangazo yamefungwa.",
   "This enterprise has completed its purpose and wound up permanently. Surplus was returned to the Commons, keepers were released, and listings are closed.": "Biashara hii imekamilisha kusudi lake na kufungwa kabisa. Ziada ilirejeshwa kwenye Mali za Pamoja, wasimamizi waliachiliwa, na matangazo yamefungwa.",
   "Winding Up": "Inafungwa",
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na {name})",
-    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na {name})"
-  },
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na mshiriki)",
-    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na mshiriki)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Inafungwa (siku {n} imebaki · ilianzishwa na msimamizi)",
-    "other": "Inafungwa (siku {n} zimebaki · ilianzishwa na msimamizi)"
-  },
   "This project is winding down. Listings are inactive and cannot be bought. Any collaborator can stop this during the 7-day grace period.": "Mradi huu unafungwa. Matangazo si amilifu na hayawezi kununuliwa. Mshiriki yeyote anaweza kusimamisha hili wakati wa kipindi cha siku 7 cha kusubiri.",
   "This enterprise is winding down. Listings are inactive and cannot be bought. Any keeper can stop this during the 7-day grace period.": "Biashara hii inafungwa. Matangazo si amilifu na hayawezi kununuliwa. Msimamizi yeyote anaweza kusimamisha hili wakati wa kipindi cha siku 7 cha kusubiri.",
   "The 7-day grace period has elapsed. Ready to be finalised.": "Kipindi cha siku 7 cha kusubiri kimekwisha. Tayari kukamilishwa.",

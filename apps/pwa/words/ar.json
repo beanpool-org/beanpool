@@ -2621,30 +2621,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "اكتملت التصفية. تم تحويل {amount} 🫘 إلى المشاع وإعفاء المسؤولين.",
   "Wind-up initiated. 7-day grace period has begun.": "تم بدء التصفية. بدأت فترة السماح البالغة 7 أيام.",
   "Winding Up": "قيد التصفية",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "zero": "قيد التصفية (بقي {n} يوم · بدأها مشارك)",
-    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها مشارك)",
-    "two": "قيد التصفية (بقي يومان ({n}) · بدأها مشارك)",
-    "few": "قيد التصفية (بقيت {n} أيام · بدأها مشارك)",
-    "many": "قيد التصفية (بقي {n} يومًا · بدأها مشارك)",
-    "other": "قيد التصفية (بقي {n} يوم · بدأها مشارك)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "zero": "قيد التصفية (بقي {n} يوم · بدأها مسؤول)",
-    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها مسؤول)",
-    "two": "قيد التصفية (بقي يومان ({n}) · بدأها مسؤول)",
-    "few": "قيد التصفية (بقيت {n} أيام · بدأها مسؤول)",
-    "many": "قيد التصفية (بقي {n} يومًا · بدأها مسؤول)",
-    "other": "قيد التصفية (بقي {n} يوم · بدأها مسؤول)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "zero": "قيد التصفية (بقي {n} يوم · بدأها {name})",
-    "one": "قيد التصفية (بقي يوم واحد ({n}) · بدأها {name})",
-    "two": "قيد التصفية (بقي يومان ({n}) · بدأها {name})",
-    "few": "قيد التصفية (بقيت {n} أيام · بدأها {name})",
-    "many": "قيد التصفية (بقي {n} يومًا · بدأها {name})",
-    "other": "قيد التصفية (بقي {n} يوم · بدأها {name})"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "zero": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي {n} مشارك، وتغلق {name} نهائيًا. يمكن لأي مشارك إيقاف هذا خلال الأيام الـ 7 القادمة.",
     "one": "التصفية تُرجع {amount} فاصوليا إلى المشاع، وتُعفي مشاركًا واحدًا ({n})، وتغلق {name} نهائيًا. يمكن لأي مشارك إيقاف هذا خلال الأيام الـ 7 القادمة.",
@@ -5846,5 +5822,9 @@
   "Pricing Guide": "دليل التسعير",
   "Polls": "استطلاعات",
   "Add a post": "إضافة منشور",
-  "Filters": "عوامل التصفية"
+  "Filters": "عوامل التصفية",
+  "↑ Sent to {name}": "↑ مُرسل إلى {name}",
+  "↓ Received from {name}": "↓ مُستلَم من {name}",
+  "an enterprise": "مؤسسة",
+  "Unknown\u0004a host with no name": "غير معروف"
 }

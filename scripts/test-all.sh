@@ -473,6 +473,9 @@ run_check "no_google_fonts" node --test scripts/no-google-fonts.test.mjs
 # toFixed, * 100) / 100, dust threshold, old fee rate or Number(amount) in a money file. Instant.
 run_check "no_float_money" node --test scripts/no-float-money.test.mjs
 
+# A bit of a key is never a name: where no name is known both apps say plain words ("An enterprise", "A member"). Instant.
+run_check "no_key_as_name" node --test scripts/no-key-as-name.test.mjs
+
 # The website follows the visitor's light or dark setting (Marty, 15 Oct 2026). Its every colour is in style.css's two
 # sets, and each light value is its role in core's brand-colours.ts (it reads core's dist, so it starts once build has
 # finished; instant). Then every page in headless Chromium, both themes, 320 and 1280 px: words under 4.5:1 (3:1 large)

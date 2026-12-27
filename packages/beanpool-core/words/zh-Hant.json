@@ -3852,6 +3852,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "你支付 {n} 顆豆子。這些豆子會先託管著，直到你說事情做完了。然後 {name} 收到 {net}。{rate} 的市場費歸入公共板塊。"
   },
+  "An enterprise": "一個在地事業",
+  "Someone": "某人",
+  "A member or an enterprise": "一位成員或一個在地事業",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "你確認後，豆子會代管。",
   "The Beans are held in trust when {name} says yes.": "{name} 同意後，豆子會代管。",
@@ -3909,5 +3912,17 @@
   "Earned Surplus: {amount}": "已賺取盈餘：{amount}",
   "{amount} raised of {goal}": "已籌集 {amount}（目標：{goal}）",
   "Balance {amount}": "餘額 {amount}",
-  "Polls open: {n}": "進行中的投票：{n}"
+  "Polls open: {n}": "進行中的投票：{n}",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "清算中（剩餘 {n} 天 · 由 {name} 發起）"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "清算中（剩餘 {n} 天 · 由管理人發起）"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "清算中（剩餘 {n} 天 · 由協作者發起）"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "清算中（剩餘 {n} 天）"
+  }
 }

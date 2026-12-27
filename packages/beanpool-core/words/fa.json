@@ -4046,6 +4046,9 @@
     "one": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
     "other": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
   },
+  "An enterprise": "یک طرح تجاری",
+  "Someone": "یک نفر",
+  "A member or an enterprise": "یک عضو یا یک طرح تجاری",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "وقتی تأیید کنید، لوبیا در امانت نگهداری می‌شود.",
   "The Beans are held in trust when {name} says yes.": "وقتی {name} موافقت کند، لوبیا در امانت نگهداری می‌شود.",
@@ -4108,5 +4111,21 @@
   "Earned Surplus: {amount}": "مازاد کسب‌شده: {amount}",
   "{amount} raised of {goal}": "{amount} از {goal} جمع‌آوری شد",
   "Balance {amount}": "موجودی {amount}",
-  "Polls open: {n}": "نظرسنجی‌های باز: {n}"
+  "Polls open: {n}": "نظرسنجی‌های باز: {n}",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})",
+    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)",
+    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک مدیر)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)",
+    "other": "در حال تصفیه ({n} روز باقی‌مانده · شروع‌شده توسط یک همکار)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "در حال تصفیه ({n} روز باقی‌مانده)",
+    "other": "در حال تصفیه ({n} روز باقی‌مانده)"
+  }
 }

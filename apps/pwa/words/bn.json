@@ -2445,18 +2445,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "গুটিয়ে নেওয়া চূড়ান্ত হয়েছে। {amount} 🫘 কমনসে পাঠানো হয়েছে এবং কিপারদের অব্যাহতি দেওয়া হয়েছে।",
   "Wind-up initiated. 7-day grace period has begun.": "গুটিয়ে নেওয়া শুরু হয়েছে। ৭ দিনের গ্রেস পিরিয়ড শুরু হয়েছে।",
   "Winding Up": "গুটিয়ে নেওয়া হচ্ছে",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন সহযোগী শুরু করেছেন)",
-    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন সহযোগী শুরু করেছেন)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন কিপার শুরু করেছেন)",
-    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · একজন কিপার শুরু করেছেন)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · {name} শুরু করেছেন)",
-    "other": "গুটিয়ে নেওয়া হচ্ছে ({n} দিন বাকি · {name} শুরু করেছেন)"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "গুটিয়ে নিলে {amount} শিম কমনসে ফেরত যায়, {n} সহযোগীকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে দেয়। যে কোনো সহযোগী পরবর্তী ৭ দিনের জন্য এটি বন্ধ করতে পারেন।",
     "other": "গুটিয়ে নিলে {amount} শিম কমনসে ফেরত যায়, {n} সহযোগীকে অব্যাহতি দেয় এবং {name}-কে চিরতরে বন্ধ করে দেয়। যে কোনো সহযোগী পরবর্তী ৭ দিনের জন্য এটি বন্ধ করতে পারেন।"
@@ -5098,5 +5086,9 @@
   "Pricing Guide": "মূল্য নির্দেশিকা",
   "Polls": "ভোট",
   "Add a post": "পোস্ট যোগ করুন",
-  "Filters": "ফিল্টার"
+  "Filters": "ফিল্টার",
+  "↑ Sent to {name}": "↑ {name}-কে পাঠানো হয়েছে",
+  "↓ Received from {name}": "↓ {name}-এর কাছ থেকে গ্রহণ করা হয়েছে",
+  "an enterprise": "একটি উদ্যোগ",
+  "Unknown\u0004a host with no name": "অজানা"
 }

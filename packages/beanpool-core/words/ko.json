@@ -3852,6 +3852,9 @@
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "콩 {n}개를 내요. 일이 끝났다고 말할 때까지 안전 보관돼요. 그다음 {name}님이 {net}를 받아요. {rate} 시장 수수료는 공유지로 가요."
   },
+  "An enterprise": "기업",
+  "Someone": "누군가",
+  "A member or an enterprise": "멤버 또는 기업",
   "{rate}%": "{rate}%",
   "The Beans are held in trust when you confirm.": "확인하면 콩이 신뢰 보관돼요.",
   "The Beans are held in trust when {name} says yes.": "{name}님이 수락하면 콩이 신뢰 보관돼요.",
@@ -3909,5 +3912,17 @@
   "Earned Surplus: {amount}": "벌어들인 잉여금: {amount}",
   "{amount} raised of {goal}": "{goal} 중 {amount} 모금됨",
   "Balance {amount}": "잔액 {amount}",
-  "Polls open: {n}": "진행 중인 투표: {n}"
+  "Polls open: {n}": "진행 중인 투표: {n}",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "other": "정리 진행 중 ({n}일 남음 · {name}님이 시작)"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "other": "정리 진행 중 ({n}일 남음 · 운영자가 시작)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "other": "정리 진행 중 ({n}일 남음 · 협력자가 시작)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "other": "정리 진행 중 ({n}일 남음)"
+  }
 }

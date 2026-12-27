@@ -223,6 +223,26 @@ describe('Enterprise Season & Lifecycle (PWA)', () => {
             expect(screen.getByText(/Listings are inactive and cannot be bought\./i)).toBeInTheDocument();
         });
 
+        // An admin who keeps nothing here can start a wind-up: no keeper is said to have (core windingUpLine).
+        it.each([
+            ['an admin who keeps nothing here', { windUpInitiatedBy: 'admin-pubkey' }, 'Winding up (6 days left)'],
+            ['an admin who keeps nothing here, a project', { windUpInitiatedBy: 'admin-pubkey', lifecycle: 'bounded' }, 'Winding up (6 days left)'],
+            ['a keeper with no name', { windUpInitiatedBy: 'keeper-bo-pubkey' }, 'Winding up (6 days left · started by a keeper)'],
+            ['a collaborator with no name', { windUpInitiatedBy: 'keeper-bo-pubkey', lifecycle: 'bounded' }, 'Winding up (6 days left · started by a collaborator)'],
+            ['no starter sent', {}, 'Winding up (6 days left · started by a keeper)'],
+        ])('the winding up banner, started by %s', async (_who, over, want) => {
+            vi.spyOn(api, 'getTreasury').mockResolvedValue({
+                publicKey: 'enterprise-garden-pubkey', name: 'Garden Crew', purpose: 'Community food production', avatar: null, balance_c: 4150, status: 'winding_up',
+                windUpInitiatedAt: new Date(Date.now() - 24 * 60 * 60 * 1000).toISOString(),
+                windUpGraceEndsAt: new Date(Date.now() + 6 * 24 * 60 * 60 * 1000).toISOString(),
+                keepers: [{ publicKey: 'keeper-alice-pubkey', callsign: 'Alice' }, { publicKey: 'keeper-bo-pubkey', callsign: null }],
+                posts: [], flow: [], ...over,
+            } as any);
+            vi.spyOn(api, 'getBalance').mockResolvedValue({ balance_c: 5000, keeperOf: [] } as any);
+            render(<TreasuryDetailPage identity={mockIdentity} pubkey="enterprise-garden-pubkey" onBack={vi.fn()} />);
+            expect(await screen.findByText(want)).toBeInTheDocument();
+        });
+
         it('displays plain words explanation before tapping destructive wind-up button', async () => {
             const mockTreasury = {
                 publicKey: 'enterprise-garden-pubkey',

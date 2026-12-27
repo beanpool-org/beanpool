@@ -4046,6 +4046,9 @@
     "one": "Du zahlst {n} Bohne. Sie wird treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut.",
     "other": "Du zahlst {n} Bohnen. Sie werden treuhänderisch verwahrt, bis du sagst, dass die Arbeit erledigt ist. Dann erhält {name} {net}. Die Marktgebühr von {rate} geht an das Gemeingut."
   },
+  "An enterprise": "Ein Betrieb",
+  "Someone": "Jemand",
+  "A member or an enterprise": "Ein Mitglied oder ein Betrieb",
   "{rate}%": "{rate} %",
   "The Beans are held in trust when you confirm.": "Die Bohnen werden treuhänderisch verwahrt, wenn du bestätigst.",
   "The Beans are held in trust when {name} says yes.": "Die Bohnen werden treuhänderisch verwahrt, wenn {name} Ja sagt.",
@@ -4108,5 +4111,21 @@
   "Earned Surplus: {amount}": "Erzielter Überschuss: {amount}",
   "{amount} raised of {goal}": "{amount} von {goal} gesammelt",
   "Balance {amount}": "Saldo {amount}",
-  "Polls open: {n}": "Offene Umfragen: {n}"
+  "Polls open: {n}": "Offene Umfragen: {n}",
+  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
+    "one": "Wird abgewickelt (noch {n} Tag · gestartet von {name})",
+    "other": "Wird abgewickelt (noch {n} Tage · gestartet von {name})"
+  },
+  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
+    "one": "Wird abgewickelt (noch {n} Tag · gestartet von einem Verwalter)",
+    "other": "Wird abgewickelt (noch {n} Tage · gestartet von einem Verwalter)"
+  },
+  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
+    "one": "Wird abgewickelt (noch {n} Tag · gestartet von einem Mitwirkenden)",
+    "other": "Wird abgewickelt (noch {n} Tage · gestartet von einem Mitwirkenden)"
+  },
+  "Winding up ({n} day left)|Winding up ({n} days left)": {
+    "one": "Wird abgewickelt (noch {n} Tag)",
+    "other": "Wird abgewickelt (noch {n} Tage)"
+  }
 }

@@ -6,7 +6,7 @@
  * search they always had. An answer is shown, not kept: a card is kept when the member opens it (the profile by key,
  * §2.2.4), so the held cards stay the people this member has dealt with.
  */
-import { isHundredths, seesReports } from '@beanpool/core';
+import { isHundredths, seesReports, t } from '@beanpool/core';
 import { applyDelta, copyForRead, signedGet } from './db';
 import { isMemberKey, membersKeysPath } from './members-on-demand';
 
@@ -36,7 +36,7 @@ export function asHeldRow(m: any): { public_key: string; callsign: string; avata
     if (typeof key !== 'string' || key === '') return null;
     return {
         public_key: key,
-        callsign: typeof m.callsign === 'string' && m.callsign !== '' ? m.callsign : key.slice(0, 8),
+        callsign: typeof m.callsign === 'string' && m.callsign !== '' ? m.callsign : t('A member'),
         avatar_url: m.avatarUrl ?? m.avatar_url ?? null,
         joined_at: m.joinedAt ?? m.joined_at ?? null,
         earned_credit_c: isHundredths(m.earnedCredit) ? m.earnedCredit : 0,

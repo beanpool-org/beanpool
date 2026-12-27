@@ -2445,18 +2445,6 @@
   "Wind-up finalised. Swept {amount} 🫘 to Commons and released keepers.": "Tasfiye tamamlandı. {amount} 🫘 Ortak'a aktarıldı ve sorumlular serbest bırakıldı.",
   "Wind-up initiated. 7-day grace period has begun.": "Tasfiye başlatıldı. 7 günlük ek süre başladı.",
   "Winding Up": "Tasfiye Ediliyor",
-  "Winding up ({n} day left · started by a collaborator)|Winding up ({n} days left · started by a collaborator)": {
-    "one": "Tasfiye ediliyor ({n} gün kaldı · bir iş birlikçi başlattı)",
-    "other": "Tasfiye ediliyor ({n} gün kaldı · bir iş birlikçi başlattı)"
-  },
-  "Winding up ({n} day left · started by a keeper)|Winding up ({n} days left · started by a keeper)": {
-    "one": "Tasfiye ediliyor ({n} gün kaldı · bir sorumlu başlattı)",
-    "other": "Tasfiye ediliyor ({n} gün kaldı · bir sorumlu başlattı)"
-  },
-  "Winding up ({n} day left · started by {name})|Winding up ({n} days left · started by {name})": {
-    "one": "Tasfiye ediliyor ({n} gün kaldı · {name} başlattı)",
-    "other": "Tasfiye ediliyor ({n} gün kaldı · {name} başlattı)"
-  },
   "Winding up returns {amount} beans to the Commons, releases {n} collaborator, and closes {name} for good. Any collaborator can stop this for the next 7 days.|Winding up returns {amount} beans to the Commons, releases {n} collaborators, and closes {name} for good. Any collaborator can stop this for the next 7 days.": {
     "one": "Tasfiye, {amount} fasulyeyi Ortak'a iade eder, {n} iş birlikçiyi serbest bırakır ve {name} projesini temelli kapatır. Önümüzdeki 7 gün boyunca herhangi bir iş birlikçi bunu durdurabilir.",
     "other": "Tasfiye, {amount} fasulyeyi Ortak'a iade eder, {n} iş birlikçiyi serbest bırakır ve {name} projesini temelli kapatır. Önümüzdeki 7 gün boyunca herhangi bir iş birlikçi bunu durdurabilir."
@@ -5090,5 +5078,9 @@
   "Pricing Guide": "Fiyatlandırma Kılavuzu",
   "Polls": "Anketler",
   "Add a post": "İlan ekle",
-  "Filters": "Filtreler"
+  "Filters": "Filtreler",
+  "↑ Sent to {name}": "↑ Gönderilen: {name}",
+  "↓ Received from {name}": "↓ Alınan: {name}",
+  "an enterprise": "bir girişim",
+  "Unknown\u0004a host with no name": "Bilinmiyor"
 }

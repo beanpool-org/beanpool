@@ -54,7 +54,7 @@ export function EditScreen({ host, params }: ThingsScreenProps) {
     if (params.key && !existing) {
         return (
             <div data-testid="thing-edit-screen" className="min-w-0">
-                <ToolEmpty icon="🧰" title={t('This thing is no longer in your Tool shed.')} testId="thing-missing" />
+                <ToolEmpty icon="🛠️" title={t('This thing is no longer in your Tool shed.')} testId="thing-missing" />
             </div>
         );
     }

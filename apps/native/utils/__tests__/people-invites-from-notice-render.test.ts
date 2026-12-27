@@ -139,7 +139,10 @@ vi.mock('../blocklist', () => ({ getBlockedUsers: async () => [], BLOCKLIST_UPDA
 vi.mock('../people-visit', () => ({ usePeopleVisitEnds: () => 0 }));
 import PeopleScreen from '../../app/(tabs)/people';
 import { t } from '@beanpool/core';
-import { unbreakable } from '../unbreakable';
+import { switchLabel } from '../switch-label';
+
+/** A People pill's name as drawn at 320 dp with text at 1.3×: too narrow for its emoji (utils/switch-label.ts). */
+const pillName = (words: string) => switchLabel(words, true);
 
 const NODE = 'https://node.example';
 const LOCAL = { beans: true, invites: true, showcase: false };
@@ -202,9 +205,9 @@ describe('People → Invites opened by the notice "someone asked to join"', () =
         nav.params = { view: 'invites', from: 'notice' };
         await open();
         expect(probe()).toBe('true');
-        await press(pill(unbreakable(t('👫 Friends'))));
+        await press(pill(pillName(t('👫 Friends'))));
         expect(probe()).toBeNull();
-        await press(pill(unbreakable(t('🎟️ Invites'))));
+        await press(pill(pillName(t('🎟️ Invites'))));
         expect(probe()).toBe('false');
     });
 

@@ -200,7 +200,7 @@ export function NodeAdminEntry({ styles, fallbackCommunityName, onAppLockTurnedO
                     accessibilityLabel={shapeLabel}
                     testID="settings-how-this-community-works"
                 >
-                    <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>🧭</Text></View>
+                    <View style={styles.menuIconWrap}><Text style={styles.menuIcon}>📜</Text></View>
                     <View style={{ flex: 1 }}>
                         <Text style={styles.menuText}>{shapeLabel}</Text>
                         <Text style={styles.menuSub}>{coreRow ? coreSettingsSubtitleWords(core) : howThisCommunityWorksSubtitleWords()}</Text>

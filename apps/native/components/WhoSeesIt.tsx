@@ -25,6 +25,7 @@ export interface WhoSeesIt {
     groups: readonly GroupToPostTo[];
     /** The list has answered, or couldn't be read: only then does the row say why it asks. */
     known: boolean;
+    /** The community couldn't be asked: "Try again" beside the question. */
     failed: boolean;
     /** Something to show: a group to pick, a question, or the member's answer to one. */
     shown: boolean;
@@ -49,15 +50,21 @@ export function useWhoSeesIt(open: boolean, me: string | undefined, door: GroupD
     const reload = useCallback(() => {
         if (!me) return;
         const turn = ++asked.current;
+        // The community couldn't be asked: the list is the copy this phone keeps, so what it lacks may still be there.
+        let kept = false;
         setFailed(false);
-        fetchGroups({ memberPubkey: me }).then(
-            (list) => { if (turn === asked.current) setRead(groupsToPostTo(list).map((g) => ({ id: g.id, name: groupNameShown(g), convenor: g.viewerRole === 'convenor' }))); },
+        fetchGroups({ memberPubkey: me }, { onStale: () => { kept = true; } }).then(
+            (list) => {
+                if (turn !== asked.current) return;
+                setRead(groupsToPostTo(list).map((g) => ({ id: g.id, name: groupNameShown(g), convenor: g.viewerRole === 'convenor' })));
+                setFailed(kept);
+            },
             () => { if (turn === asked.current) setFailed(true); },
         );
     }, [me]);
     useEffect(() => { if (open) reload(); }, [open, reload]);
-    // Until the list answers, the one group known is the one whose page this came from.
-    const groups = read ?? (door ? [{ ...door, convenor: false }] : []);
+    // Until the community answers, the group whose page this came from is one of them.
+    const groups = read && (!failed || !door || read.some((g) => g.id === door.id)) ? read : [...(read ?? []), ...(door ? [{ ...door, convenor: false }] : [])];
     const held = mustAskAudience(audience, groups);
     const put = (next: PostAudience) => { setAnswered(false); setAudience(next); };
     return {

@@ -135,7 +135,7 @@ vi.mock('../event-global', async (orig) => ({ ...(await orig<Record<string, unkn
 // The node: the member's groups (or a promise that never answers), and each post answered in turn from `refuse`.
 const node = vi.hoisted(() => ({
     groups: [] as unknown[] | Error | null, sent: [] as Record<string, unknown>[], refuse: [] as Array<Error | null>, patches: [] as unknown[],
-    keeps: [] as string[], nextPoll: null as number | null, calls: [] as string[],
+    keeps: [] as string[], offline: false, nextPoll: null as number | null, calls: [] as string[],
 }));
 vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(node.calls, (name, args) => {
     if (name === 'createPost') {
@@ -143,6 +143,7 @@ vi.mock('../db', async () => (await import('./net-spy-db')).dbStandIn(node.calls
         const refused = node.refuse.shift();
         return refused ? Promise.reject(refused) : Promise.resolve({ post: { id: `p${node.sent.length}` }, giftOpened: null });
     }
+    if (name === 'fetchGroups' && node.offline) (args[1] as { onStale?: () => void } | undefined)?.onStale?.(); // the copy the phone keeps
     if (name === 'fetchGroups') return node.groups === null ? undefined : node.groups instanceof Error ? Promise.reject(node.groups) : Promise.resolve(node.groups);
     if (name === 'updateEvent') { node.patches.push(args); return Promise.resolve({ eventState: 'scheduled' }); }
     if (name === 'getMemberProfile') return Promise.resolve({ avatar_url: 'https://riverside.example/a.jpg' });
@@ -179,7 +180,7 @@ beforeEach(() => {
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
-    Object.assign(node, { groups: [CREW, CHOIR], sent: [], refuse: [], patches: [], keeps: [], nextPoll: null });
+    Object.assign(node, { groups: [CREW, CHOIR], sent: [], refuse: [], patches: [], keeps: [], offline: false, nextPoll: null });
     node.calls.length = 0;
     roll.wait = null;
     params.now = {};
@@ -384,6 +385,31 @@ describe('Who sees it on the phone: a post goes to exactly who the row showed', 
         await pick(kind);
         await fill(kind);
         await post(kind, 'Garden Crew');
+    });
+
+    it.each(KINDS)("%s from the group's own door with no connection, the phone's own list without that group: it is still for the group", async (kind) => {
+        Object.assign(node, { groups: [CHOIR], offline: true, refuse: [new TypeError('Failed to fetch'), REFUSED()] });
+        await open(crewDoor);
+        await pick(kind);
+        await fill(kind);
+        await post(kind, 'Garden Crew');
+        await choose('Choir');
+        await choose('Garden Crew');
+        // The community answers, and they are not in it: only then is it not one of theirs.
+        node.offline = false;
+        await post(kind, 'Garden Crew');
+        expect(whoSees()).toBe('ask');
+    });
+
+    it('an unfinished offer for a group the phone does not have, with no connection: it asks, and Try again brings the group back', async () => {
+        await unfinished('offer', 'Choir');
+        Object.assign(node, { groups: [CREW], offline: true });
+        await open({ newPost: 'offer' });
+        await pressAlert('Continue');
+        expect(whoSees()).toBe('ask');
+        Object.assign(node, { groups: [CREW, CHOIR], offline: false });
+        await click(holding('Try again'), 'Try again');
+        await post('offer', 'Choir');
     });
 
     it("an event's Edit shows no row and sends no audience: who sees it is fixed when it is made", async () => {

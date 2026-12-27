@@ -202,7 +202,9 @@ function wordsMeasure(el: Element, fontScale: number) {
         if (!(el.textContent ?? '')) return { width: 0, height: 0 };
         const room = widthMode === Yoga.MEASURE_MODE_UNDEFINED ? Infinity : width;
         const { widths, heights } = linesOf(el, fontScale, room);
-        const w = Math.max(...widths);
+        // A one-line Text that does not fit is drawn across all the room it has, cut with "…" (a phone's text layout is given
+        // that width), not only as wide as its longest word.
+        const w = maxLines === 1 && widths.length > 1 && room !== Infinity ? room : Math.max(...widths);
         // Rounded up a hair, so a Text laid out at exactly its own width does not wrap on a rounding error.
         return { width: widthMode === Yoga.MEASURE_MODE_EXACTLY ? width : Math.min(room, w + 0.02), height: heights.slice(0, maxLines).reduce((a, b) => a + b, 0) };
     };

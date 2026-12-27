@@ -119,3 +119,20 @@ describe('a sealed poll answered somewhere else', () => {
         expect(await answerOf('post-fresh')).toBeUndefined();
     });
 });
+
+// A poll shows no result before the member's own vote (@beanpool/core pollResultShown), so a vote given on the web or another
+// phone has to reach this one, or the phone would ask them to vote again before showing anything.
+describe('an open vote answered somewhere else', () => {
+    it('reads as the answer they gave, on this phone', async () => {
+        node.posts = [poll('post-web', { userVotedOptionId: 'opt_a' })];
+        await sync();
+        expect(await answerOf('post-web')).toBe('opt_a');
+    });
+
+    it("takes the node's answer over an older one this phone had (they changed it on the web)", async () => {
+        sql.prepare('INSERT INTO poll_votes (post_id, voter_pubkey, option_id) VALUES (?, ?, ?)').run('post-changed', ME, 'opt_a');
+        node.posts = [poll('post-changed', { userVotedOptionId: 'opt_other' })];
+        await sync();
+        expect(await answerOf('post-changed')).toBe('opt_other');
+    });
+});

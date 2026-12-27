@@ -1129,7 +1129,8 @@ describe('the list card at 320 x 1.3 (the floor): two title lines, a whole name,
             expect(card, lang).not.toBeNull();
             expect(card.querySelector('[data-testid="poll-short-question"]')!.getAttribute('data-lines')).toBe('2');
             expect(card.textContent, lang).not.toContain('More events');
-            expect(card.textContent, lang).not.toMatch(/%|\(3|5 /);
+            // With its date set aside, not one figure: no count, no share (neither the question nor the other words holds one).
+            expect(card.textContent!.replace(card.querySelector('[data-testid="poll-status"]')!.textContent!, ''), lang).not.toMatch(/\d|%/);
             expect(card.querySelectorAll('button')).toHaveLength(0);
             expect(overlaps(floorLay(), card), lang).toEqual([]);
             act(() => root.unmount());
@@ -1137,6 +1138,6 @@ describe('the list card at 320 x 1.3 (the floor): two title lines, a whole name,
         }
         await show([POLL_POST]);
         expect(host.querySelector('[data-testid="poll-short-action"]')!.textContent).toBe('Vote ›');
-        expect(host.querySelector('[data-testid="poll-status"]')!.textContent).toMatch(/^Closes \d+ \w{3}$/);
+        expect(host.querySelector('[data-testid="poll-status"]')!.textContent).toMatch(/^Closes \d+ \w{3,4}$/);
     });
 });

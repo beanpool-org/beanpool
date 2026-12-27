@@ -98,6 +98,7 @@ import type { RemovalDecider } from '../config/removal-decider.js';
 import { getNodeProfile, getProfileSwitches, type NodeFeatures, type NodeProfile, type ProfileSwitches } from '../config/node-profile.js';
 import { getDoor, type Door } from '../config/door.js';
 import { getLocalConfig } from '../config/local-config.js';
+import { communityPin } from '../config/core-settings.js';
 import { readCommunityWelcome } from '../config/community-welcome.js';
 import { homeGift, type HomeGift } from '../engine/credit-unlock-tell.js';
 import { nodeRoleOf } from '../engine/node-roles.js';
@@ -458,7 +459,7 @@ export interface HomeCards {
      * to a member who reads as one, on a local community, who joined this week, the events coming up in the next fortnight
      * (running now or starting by then, as the Events card lists them)
      * and the Commons pot in whole Beans (where Beans are on), each null when it is zero (written by no app; §2.7).
-     * `place`: the node's own place (local-config `location`) to two decimals, for a member; absent when the node has none
+     * `place`: the community's pin (config/core-settings.ts communityPin) to two decimals, for a member; absent when it has none
      * and on the global profile. `knowledge`: the pages showing in Learn ("{n} things worth knowing", slice K7), to a member
      * where Learn is on, from 1; absent at 0, where Learn is off and to anyone else.
      * `welcome`: the owners' welcome for new members (config/community-welcome.ts, onboarding slice S6), as they wrote it, to a
@@ -1733,11 +1734,11 @@ function communityCard(c: Ctx): HomeCards['community'] {
         out.tradesThisMonth = (db.prepare("SELECT COUNT(*) AS c FROM marketplace_transactions WHERE status = 'completed' AND completed_at >= ?").get(monthStartOf(c.now)) as { c: number }).c;
     }
     if (c.switches.directoryMirror) out.communities = listedCommunityCount();
-    // The community's own place, rounded to about a kilometre, for the cards worked out on the device (sun and moon):
+    // The community's own place, rounded to about a kilometre, for what is worked out on the device (sun and moon, the garden):
     // to a member only, never in a visitor's answer. The worldwide community has no place of its own (wherever its
     // server sits), so there the card uses the member's area (decided by Marty, 9 Oct 2026).
-    const place = config.location;
-    if (c.member && getNodeProfile() !== 'global' && place && Number.isFinite(place.lat) && Number.isFinite(place.lng)) {
+    const place = communityPin();
+    if (c.member && getNodeProfile() !== 'global' && place) {
         out.place = { lat: Math.round(place.lat * 100) / 100, lng: Math.round(place.lng * 100) / 100 };
     }
     // W3 (§2): the public board's live listings (getActivePostCount, the same count /api/community/info gives), to anyone

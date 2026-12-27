@@ -257,6 +257,6 @@ describe('the table holds every place on the web that reports a person', () => {
     });
 
     it('a message request: its page says what became of it, as the card above does', () => {
-        expect(read('pages/MessagesPage.tsx')).toMatch(/const outcome = await reportRequestAndBlock\(reportingRequest, identity, reason\);\s*requestReported\.current = true;\s*if \(outcome !== 'reported'\) throw new Error\(requestReportNotSentWords\(outcome\)\);/);
+        expect(read('pages/MessagesPage.tsx')).toMatch(/const outcome = await reportRequestAndBlock\(reportingRequest, identity, reason\);\s*requestReported\.current = reportingRequest;\s*if \(outcome !== 'reported'\) throw new Error\(requestReportNotSentWords\(outcome\)\);/);
     });
 });

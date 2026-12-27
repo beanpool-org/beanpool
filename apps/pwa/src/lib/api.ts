@@ -1507,6 +1507,8 @@ export interface Conversation {
     postPhoto?: string | null;
     lastMsgType?: string;
     lastSysType?: string;
+    /** A deal's newest line's data (the figure, the two sides' keys, a ruling), when the newest line is a deal's. */
+    lastSysData?: Record<string, unknown>;
     unreadCount?: number;
     peerCallsign?: string;
     peerAvatar?: string | null;

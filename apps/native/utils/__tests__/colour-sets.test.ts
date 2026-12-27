@@ -38,11 +38,14 @@ const CHANGED: Record<string, (s: BrandSet) => unknown> = {
     'border.field': (s) => brandGreys(s).edge.field,
     'surface.bar': (s) => rgbaOf(brandGrounds(s).phone.card, 0.95),
     eventNote: (s) => ({ border: s === 'light' ? rgbaOf(brandColours(s).event.fill, 0.2) : brandColours(s).event.fill }),
+    // Slice S7: the poll plum, no longer the event violet.
     pollCard: (s) => ({
-        ink: brandColours(s).ink.event,
-        tint: brandColours(s).tile.event.tint,
-        chosenTint: rgbaOf(brandColours(s).event.fill, s === 'light' ? 0.15 : 0.45),
-        border: s === 'light' ? brandColours(s).tile.event.tint : brandColours(s).event.fill,
+        ink: brandColours(s).ink.poll,
+        tint: brandColours(s).chip.poll.tint,
+        chosenTint: rgbaOf(brandColours(s).poll.fill, s === 'light' ? 0.15 : 0.45),
+        border: s === 'light' ? brandColours(s).chip.poll.tint : brandColours(s).poll.fill,
+        fill: brandColours(s).poll.fill,
+        on: brandColours(s).poll.on,
     }),
     // Chat slice CH1 (Marty, 27 Dec 2026): the time and the sent tick on your own bubble read `bubble.meta` (they were
     // see-through inks under 4.5), and the read ticks got their own token, `bubble.read` (they were a cyan typed into the

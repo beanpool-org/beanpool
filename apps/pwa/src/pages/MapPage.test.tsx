@@ -2504,13 +2504,12 @@ describe("the poll form when the node says the next poll can't start yet", () =>
         expect(notice.getAttribute('role')).toBe('status');
     });
 
-    it('has the light and the dark theme in its classes, and wraps at 320 wide', async () => {
+    // The role's variables change with the look, so one class is every look's (pollColours.test.tsx works the contrast).
+    it('wears the poll plum from the library, and wraps at 320 wide', async () => {
         const { panel } = await openPoll(Date.now() + 2 * DAY);
         const notice = within(panel).getByTestId('poll-week-notice');
-        expect(notice.className).toMatch(/text-purple-900/);
-        expect(notice.className).toMatch(/dark:text-purple-100/);
-        expect(notice.className).toMatch(/bg-purple-50/);
-        expect(notice.className).toMatch(/dark:bg-purple-950/);
+        expect(notice.className).toMatch(/\btext-bp-ink-poll\b/);
+        expect(notice.className).toMatch(/\bbg-bp-chip-poll-tint\b/);
         expect(notice.style.overflowWrap).toBe('anywhere');
     });
 
@@ -2678,7 +2677,7 @@ describe("the poll form's lengths, by the signer's role", () => {
             // `flex-1` also sets a basis (0%); which of the two Tailwind writes last would win, so only `grow` is used beside 28%.
             expect(b.className).toMatch(/\bgrow\b/);
             expect(b.className).not.toMatch(/\bflex-1\b/);
-            expect(b.className).toMatch(/dark:bg-nature-800|bg-purple-600/);
+            expect(b.className).toMatch(/dark:bg-nature-800|bg-bp-poll-fill/);
         }
     });
 });

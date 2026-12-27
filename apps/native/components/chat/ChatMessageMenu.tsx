@@ -104,7 +104,8 @@ export function ChatMessageMenu({ item, author, note, actions, styles, bottomIns
                         </View>
                     )}
                     {/* Scrolls when a short phone or large text leaves the rows less than they need: none is ever cut off. */}
-                    <ScrollView testID="message-menu-rows" style={styles.messageMenuRows}>
+                    {/* "handled": on Android before 11 a box that still holds the cursor would otherwise have the first tap on a row. */}
+                    <ScrollView testID="message-menu-rows" style={styles.messageMenuRows} keyboardShouldPersistTaps="handled">
                         {actions.reply && row('reply', 'reply', t('Reply'), now(onReply))}
                         {actions.copy && row(
                             'copy', answer === 'copied' ? 'check' : 'content-copy',

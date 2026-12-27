@@ -1,0 +1,524 @@
+{
+  "_about": "Sentences a member reads that had a word on the plain-words list (scripts/words/plain-words.mjs) when the check came, per word and app. It only shrinks: WORDS_SHRINK=1 node --test scripts/words/plain-words.test.mjs takes off what is clean. A rise needs a `raises` entry { date, reason, rows } naming each new row.",
+  "entries": {
+    "node": {
+      "phone": [
+        "1. Members who have completed a trade, and node admins, can open a binding Decision",
+        "5. At close, passed Decisions execute automatically — the node transfers approved funds to the enterprise account.",
+        "Active Connection Node:",
+        "Active Node",
+        "An old laptop, a Mini PC, a NAS or a Raspberry Pi at home runs a node. It stays on, and it needs the internet.",
+        "Any member of this community can read this, and so can the node's operator.",
+        "Anyone on this node",
+        "Anyone who opens this node's map will see this spot.",
+        "Binding decisions execute automatically upon passing (§3.7). Open to members who have completed a trade, and to node admins.",
+        "Binding decisions execute automatically upon passing (§3.7). Open to node admins, and to members who completed a trade before Beans were switched off.",
+        "Community Node URL (Optional)",
+        "Community name or node address",
+        "Confirm authentication to permanently purge your account from the node.",
+        "Copied. Paste them into your node's settings app.",
+        "Could not reach the node.",
+        "Could not reach the node. Try again when you have signal.",
+        "Could not reach your community node: {reason}",
+        "Could not reach your node: {reason}",
+        "Couldn't reach your community node yet. Check your connection.",
+        "Discovering Node Connection...",
+        "End-to-end encrypted: only this group's members can read it. The node sees who wrote, when, mentions, what each line answers, and reactions.",
+        "Enter an invite code to join a different node. Once registered, you can switch between your accounts by tapping the title in the top banner.",
+        "Enter your community node address — you need it to connect to your community.",
+        "Enter your community node address — you need it to reconnect to your community.",
+        "Enter your community node address.",
+        "Every community runs on its own node: a small server that holds that community's members, posts and trades. Someone local runs it. If your town or valley doesn't have one yet, it could be you.",
+        "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.",
+        "Failed to remove post on Node",
+        "Forget Active Node",
+        "How to run a node",
+        "How to run a node, on beanpool.org",
+        "How to run a node, on {host}",
+        "Hub recovery piece was not returned by the node.",
+        "If your local profile data is mismatched or out of sync with the node's server (e.g. if the node was completely wiped or reinstalled), you can wipe this community's local database cache and start fresh. Your master key and other saved communities are safe.",
+        "Instagram Creator connection is pending Meta app review on this node.",
+        "Invite redeemed successfully on current node! Syncing data...",
+        "Irreversibly deletes account data from the community node and wipes this phone",
+        "Join Node",
+        "Local database rebuilt, ratings restored, and re-synced from the node.",
+        "Network request failed. You must be connected to a node to cancel initiatives.",
+        "Network request failed. You must be connected to a node to post.",
+        "Network request failed. You must be connected to a node.",
+        "No community node available.",
+        "No community node configured.",
+        "No community node connection found.",
+        "No community node yet.",
+        "No node configured yet.",
+        "No node configured.",
+        "Node Added",
+        "Node did not return a valid recovery session ID.",
+        "Node returned an empty sign-in nonce.",
+        "Node switched and invite redeemed successfully!",
+        "Not connected to a node.",
+        "Offline or anchor node unreachable: {reason}",
+        "Once your node is running, claim it with the BeanPool app on your phone: claiming is done from the phone app only. Then, in its settings app, confirm your Core settings, make a recovery code, add a second owner and invite your first members, and they invite the rest. Turn on \"publish location\" there, and people near you who asked to be told will hear about it.",
+        "Permanent Node Purge",
+        "Please enter your community node address.",
+        "Relay Node Offline: The selected community node is currently unreachable.",
+        "Required — the community node that holds your account. Your name and picture come back automatically once you're in. Ask whoever invited you if you're unsure.",
+        "Required — the community node you're joining. Ask whoever invited you if you're unsure.",
+        "Sign-in recovery piece was not returned by the node.",
+        "Submits code to community node to re-enroll this device",
+        "Switch Nodes?",
+        "Switched active node to {address}. You are already a registered member!",
+        "Sync with a node to populate your directory.",
+        "That address doesn't look right. Use something like node.yourcommunity.org",
+        "That code isn't right. Read it again on the server: docker compose exec beanpool-node cat /data/claim-code.txt",
+        "That node address doesn't look right. Use something like node.yourcommunity.org",
+        "That node address is insecure (http on a public host). Ask whoever invited you for the https:// address.",
+        "That node address is insecure (http on a public host). Ask your inviter for the https:// address.",
+        "That node address is insecure (http on a public host). Use https:// instead.",
+        "The community node did not confirm the invite. Please try again.",
+        "The community node rejected this profile update. Please try again.",
+        "The group chat is visible to its members and this node's operator. Private things belong in a direct message.",
+        "The lead keeper has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.",
+        "The leader has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.",
+        "The node answered {status}.",
+        "The node did not accept the change.",
+        "The node did not accept the event.",
+        "The node did not answer ({status}).",
+        "The node didn't answer. Check your signal and try again.",
+        "The node didn't hand over your earlier keys for {name}.",
+        "The node refused the sign-in.",
+        "The node you are connected to reports a recovery in progress for your account. Open Settings to review your account protection?",
+        "The signature inside this message matches nobody the node names as its sender.",
+        "This community's node does not offer time zones yet.",
+        "This community's node is older and can read this group's chat. It will be locked once the node is updated.",
+        "This node is serving an older key than one this app already holds.",
+        "This node now says this chat isn't locked. This phone has seen it locked, so it still locks every message, and sends nothing it can't lock.",
+        "This node says someone holds this chat's key who isn't in its members list. Nothing was sent.",
+        "This will permanently delete your profile, listings, and data from the community node and wipe this phone. Your Bean balance will be settled with the Commons Pool. This CANNOT be undone, even with your 12-word phrase.",
+        "This will permanently delete your profile, listings, and data from the community node and wipe this phone. Your Bean balance will be settled with the Commons Pool. This CANNOT be undone.",
+        "TikTok connection is not configured on this community node.",
+        "Type {word} or your callsign to confirm permanent node purge",
+        "Wipe Local Node Data & Start Fresh",
+        "With Beans switched off, nobody can complete a trade here, so you can't propose a Decision. Node admins can.",
+        "You are already a member of this community node.",
+        "You are currently connected to this node ({url}) in Guest Mode. Enter a valid invite code to register your identity and unlock full membership features.",
+        "You are currently connected to this node in **Guest Mode**. You cannot generate invites or participate in community trade until you register your identity.",
+        "You are currently connected to this node. To forget it, you will automatically be switched to your next saved node.",
+        "You are currently offline. Please connect to a BeanPool Node to broadcast your post.",
+        "You are currently offline. Please connect to a BeanPool Node to cancel your initiative.",
+        "You are off-grid. Please connect to a BeanPool Node to edit messages.",
+        "You are off-grid. Please connect to a BeanPool Node to perform this action.",
+        "You are off-grid. Please connect to a BeanPool Node to send messages.",
+        "You are off-grid. Please connect to a BeanPool Node.",
+        "You are off-grid. Please connect to a node first.",
+        "You cannot forget your only saved node. If you want to leave BeanPool completely, please use 'Delete Account' to destroy your identity.",
+        "You have been invited to a community node at {address}. Would you like to switch your active connection to this node and redeem your invite code?",
+        "You need to connect to a BeanPool community before posting. Go to Settings → Advanced to add a node.",
+        "You're an admin · opens the node's settings, signed in as you",
+        "You're an owner · opens the node's settings, signed in as you",
+        "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator.",
+        "Your account and profile have been permanently purged from the community node.",
+        "Your node did not send a sign-in nonce.",
+        "Your node does not accept {provider} sign-in.",
+        "Your node would not start a sign-in ({status}): {reason}",
+        "the node restarted after an unclean shutdown",
+        "{bond} Open to members who have completed a trade, and to node admins. Open for 7 days. Closes and executes automatically.",
+        "{name} has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.",
+        "{name} has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.",
+        "{n} members on this node. Tap {add} to follow as a friend.",
+        "⚠️ Node has {n}",
+        "⚠️ Warning: Irreversible Node Purge",
+        "⚠️ With Beans switched off, you can't complete a trade here, so you can't propose. Node admins can.",
+        "✅ Node History ({n})",
+        "✅ Node In Sync"
+      ],
+      "web": [
+        "1. Members who have completed a trade, and node admins, can propose a Decision",
+        "Active Node:",
+        "All members on this node. Tap {add} to add someone as a friend.",
+        "An invite code is required to join this node.",
+        "An old laptop, a Mini PC, a NAS or a Raspberry Pi at home runs a node. It stays on, and it needs the internet.",
+        "Anyone on this node",
+        "Anyone who opens this node's map will see this spot.",
+        "Are you sure you want to clear the local client cache and force a complete resync from this community node?",
+        "BeanPool Node",
+        "Binding decisions execute automatically upon passing (§3.7). Open to members who have completed a trade, and to node admins.",
+        "Connection issue with node relay",
+        "Copied. Paste them into your node's settings app.",
+        "Could not reach the node.",
+        "End-to-end encrypted: only this group's members can read it. The node sees who wrote, when, and who was mentioned.",
+        "Every community runs on its own node: a small server that holds that community's members, posts and trades. Someone local runs it. If your town or valley doesn't have one yet, it could be you.",
+        "Failed to initialize device pairing on node relay",
+        "Failed to purge account from node. Active deals holding Beans in trust may need to be resolved first.",
+        "Fund release is self-executing by the node when quorum and majority are met.",
+        "How to run a node, on beanpool.org",
+        "Invite redeemed successfully on current node!",
+        "Node API URL (e.g. https://riverside.example.org)",
+        "Node admins propose here.",
+        "Node management & cache controls",
+        "Node:",
+        "Node: {address}",
+        "Once your node is running, claim it with the BeanPool app on your phone: claiming is done from the phone app only. Then, in its settings app, confirm your Core settings, make a recovery code, add a second owner and invite your first members, and they invite the rest. Turn on \"publish location\" there, and people near you who asked to be told will hear about it.",
+        "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.",
+        "The lead keeper has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.",
+        "The leader has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.",
+        "The node answered {status}.",
+        "The signature inside this message matches nobody the node names as its sender.",
+        "This community's node is older and can read this group's chat. It will be locked once the node is updated.",
+        "This node answered with a locked group's chat, not a direct message, so nothing opened.",
+        "This node is serving an older key than one this app already holds.",
+        "This node now says this chat isn't locked. This browser has seen it locked, so it still locks every message, and sends nothing it can't lock.",
+        "This node says someone holds this chat's key who isn't in its members list. Nothing was sent.",
+        "Type your callsign {name} or {word} to confirm permanent deletion of your account from this community node:",
+        "{bond} Open to members who have completed a trade, and to node admins. Open for 7 days, executing automatically on pass.",
+        "{name} has recorded no node activity for 30+ days. More than half of the other collaborators saying yes moves the leader role. Each proposal is open for 14 days. If the leader returns first, the proposal closes.",
+        "{name} has recorded no node activity for 30+ days. More than half of the other keepers saying yes moves the lead role. Each proposal is open for 14 days. If the lead returns first, the proposal closes.",
+        "⚠️ Irreversible Node Purge",
+        "🌐 Sovereign Node Connection"
+      ],
+      "core": [
+        "Node admins propose here.",
+        "The list the node served doesn't match its own hash.",
+        "The names the node served aren't the first ones the draw picks."
+      ]
+    },
+    "callsign": {
+      "phone": [
+        "CALLSIGN",
+        "Callsign",
+        "Callsign must be at least 2 characters.",
+        "Enter PubKey or Callsign:",
+        "Enter member callsign or pubkey...",
+        "Enter the lead keeper or leader's callsign or pubkey...",
+        "Enter the lead keeper's callsign or pubkey...",
+        "Enter the leader's callsign or pubkey...",
+        "Please enter or select a valid member callsign or 64-character public key.",
+        "Please enter the lead keeper or leader's callsign or public key.",
+        "Please enter the lead keeper's callsign or public key.",
+        "Please enter the leader's callsign or public key.",
+        "Search by callsign or public key",
+        "Search by callsign or public key...",
+        "Search callsign or public key",
+        "Target Member Public Key or Callsign",
+        "The lead keeper or leader to remove: callsign or public key",
+        "The lead keeper to remove: callsign or public key",
+        "The leader to remove: callsign or public key",
+        "Try a different callsign or public key.",
+        "Type {word} or your callsign to confirm permanent node purge",
+        "Your callsign",
+        "🔍 Search callsign or public key..."
+      ],
+      "web": [
+        "Callsign must be at least 2 characters.",
+        "Callsign must be at most {max} characters.",
+        "Callsign ✏️",
+        "Changing your callsign updates your display name everywhere",
+        "Enter member callsign or pubkey...",
+        "Enter the lead keeper or leader's callsign or pubkey...",
+        "Enter the lead keeper's callsign or pubkey...",
+        "Enter the leader's callsign or pubkey...",
+        "Please enter a valid member callsign or 64-character public key.",
+        "Please enter the lead keeper or leader's callsign or public key.",
+        "Please enter the lead keeper's callsign or public key.",
+        "Please enter the leader's callsign or public key.",
+        "Target Member Callsign or Public Key",
+        "The lead keeper or leader to remove: callsign or public key",
+        "The lead keeper to remove: callsign or public key",
+        "The leader to remove: callsign or public key",
+        "Type callsign {name} or {word} to confirm permanent deletion",
+        "Type your callsign {name} or {word} to confirm permanent deletion of your account from this community node:"
+      ]
+    },
+    "pubkey": {
+      "phone": [
+        "Enter PubKey or Callsign:",
+        "Enter member callsign or pubkey...",
+        "Enter recipient pubkey...",
+        "Enter the lead keeper or leader's callsign or pubkey...",
+        "Enter the lead keeper's callsign or pubkey...",
+        "Enter the leader's callsign or pubkey..."
+      ],
+      "web": [
+        "Enter member callsign or pubkey...",
+        "Enter recipient pubkey...",
+        "Enter the lead keeper or leader's callsign or pubkey...",
+        "Enter the lead keeper's callsign or pubkey...",
+        "Enter the leader's callsign or pubkey..."
+      ]
+    },
+    "public key": {
+      "phone": [
+        "Copy public key",
+        "Enter its public key...",
+        "Or enter its public key...",
+        "Please enter or select a valid member callsign or 64-character public key.",
+        "Please enter the lead keeper or leader's callsign or public key.",
+        "Please enter the lead keeper's callsign or public key.",
+        "Please enter the leader's callsign or public key.",
+        "Please pick the project or enterprise, or enter its public key.",
+        "Project or enterprise public key",
+        "Public Key",
+        "Public key copied to clipboard.",
+        "Recipient Member Public Key",
+        "Search by callsign or public key",
+        "Search by callsign or public key...",
+        "Search callsign or public key",
+        "Target Member Public Key or Callsign",
+        "The lead keeper or leader to remove: callsign or public key",
+        "The lead keeper to remove: callsign or public key",
+        "The leader to remove: callsign or public key",
+        "Try a different callsign or public key.",
+        "🔍 Search callsign or public key..."
+      ],
+      "web": [
+        "Copy Public Key",
+        "Enter its public key...",
+        "Or enter its public key...",
+        "Please enter a valid member callsign or 64-character public key.",
+        "Please enter the lead keeper or leader's callsign or public key.",
+        "Please enter the lead keeper's callsign or public key.",
+        "Please enter the leader's callsign or public key.",
+        "Please pick the project or enterprise, or enter its public key.",
+        "Project or enterprise public key",
+        "Public Key",
+        "Public Key copied to clipboard",
+        "Recipient Member Public Key",
+        "Target Member Callsign or Public Key",
+        "The lead keeper or leader to remove: callsign or public key",
+        "The lead keeper to remove: callsign or public key",
+        "The leader to remove: callsign or public key"
+      ]
+    },
+    "purge": {
+      "phone": [
+        "Account Purged",
+        "Confirm authentication to permanently purge your account from the node.",
+        "Failed to purge account from node. Active deals holding Beans in trust may need to be completed or cancelled first.",
+        "Permanent Node Purge",
+        "Permanently Purge",
+        "Permanently Purge Account",
+        "Purge Failed",
+        "Purging Account...",
+        "Type {word} or your callsign to confirm permanent node purge",
+        "You must type exactly '{word}' or '{name}' to permanently purge your account.",
+        "Your account and profile have been permanently purged from the community node.",
+        "⚠️ Warning: Irreversible Node Purge"
+      ],
+      "web": [
+        "Account data purged. Reloading app...",
+        "Failed to purge account from node. Active deals holding Beans in trust may need to be resolved first.",
+        "Permanently purges your account from this community node. Cancels active posts, clears push tokens, and settles your balance with the Commons Pool. Your key leaves this browser unless another community this web app opens still has you. The phone app, and other communities' web addresses, keep their own copy.",
+        "Purging...",
+        "⚠️ Irreversible Node Purge",
+        "🔥 Purge Account"
+      ]
+    },
+    "seed": {
+      "phone": [
+        "Decrypted recovery seed has invalid length.",
+        "TYPE '{word}' TO VIEW SEED",
+        "This invite code has already been redeemed. If you are setting up on a new device, would you like to recover your account using your seed phrase?",
+        "View your 12-word backup seed",
+        "🔑 Recover an existing account with seed phrase →"
+      ],
+      "web": [
+        "View your 12-word backup seed"
+      ]
+    },
+    "recovery phrase": {
+      "phone": [
+        "BeanPool asks for Face ID before sensitive steps, such as opening your community's admin settings or showing your recovery phrase.",
+        "Can't find them? If this phone still has them, Settings → View Recovery Phrase shows them.",
+        "Confirm your security to view your recovery phrase.",
+        "Confirm your security to view {name}'s recovery phrase.",
+        "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.",
+        "Saved. Settings → View Recovery Phrase shows your 12 words on this phone now.",
+        "Show Recovery Phrase",
+        "They couldn't be saved on this phone. Nothing has changed. Settings → View Recovery Phrase lets you add them.",
+        "This phone has no copy of your 12 words. Save them here and Settings → View Recovery Phrase shows them.",
+        "Type your 12-word recovery phrase",
+        "Type {word} to view recovery phrase",
+        "View Recovery Phrase",
+        "Your 12 words are on this phone again, and Show Recovery Phrase works. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it under Account Protection.",
+        "Your 12-word recovery phrase allows you to restore your identity on any device. Anyone with these words can control your account.",
+        "🔑 Recovery Phrase"
+      ],
+      "web": [
+        "Can't find them? If this browser still has them, View Recovery Phrase (below) shows them.",
+        "Can't find them? They aren't saved in this browser, so View Recovery Phrase can't show them.",
+        "No pen handy? Carry on — you can come back to these any time under Settings → Recovery Phrase.",
+        "Reading your recovery phrase…",
+        "View & Save Recovery Phrase",
+        "View Recovery Phrase",
+        "You haven't saved your recovery phrase yet",
+        "Your 12-word recovery phrase allows you to restore your identity on any device. Anyone with these words can control your account. Keep them secret and offline.",
+        "🔑 Recovery Phrase"
+      ]
+    },
+    "recovery words": {
+      "phone": [
+        "Copy 12 recovery words to clipboard",
+        "Enter your 12 recovery words.",
+        "Error reading recovery words",
+        "Hide 12 recovery words",
+        "No recovery words found",
+        "Not on the list of recovery words",
+        "One or more of those words isn't a valid recovery word. Check your spelling — they're all lowercase, single words.",
+        "Paste 12 recovery words",
+        "Please enter all 12 recovery words.",
+        "Recovery word {n}",
+        "Recovery words copied to clipboard",
+        "Saves recovery words to this device",
+        "Show My 12 Recovery Words",
+        "The only way to get {name} back afterwards is with its own 12 recovery words. Save them now, before you continue:",
+        "View Recovery Words First",
+        "Word {n} is not on the list of recovery words. Check the spelling.",
+        "Words {numbers} are not on the list of recovery words. Check the spelling.",
+        "Your 12 recovery words can restore your account on any device. Keep them private and never share them with anyone.",
+        "Your account isn't lost — bring it to this device with your social sign-in or 12 recovery words.",
+        "🔑 12 Recovery Words"
+      ],
+      "web": [
+        "Enter your 12 recovery words.",
+        "Paste recovery words from clipboard",
+        "Recovery word {n}",
+        "This browser doesn't hold your 12 recovery words, so it can't send your account this way. On your phone, restore with your social sign-in or your community instead.",
+        "Unable to read clipboard. Please paste your recovery words directly into the inputs."
+      ]
+    },
+    "SQLite": {
+      "phone": [
+        "Finalizing Local SQLite Database Cache..."
+      ]
+    },
+    "subsystem": {
+      "web": [
+        "Advanced / Subsystem"
+      ]
+    },
+    "off-grid": {
+      "phone": [
+        "Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption natively.",
+        "You are off-grid. Please connect to a BeanPool Node to edit messages.",
+        "You are off-grid. Please connect to a BeanPool Node to perform this action.",
+        "You are off-grid. Please connect to a BeanPool Node to send messages.",
+        "You are off-grid. Please connect to a BeanPool Node.",
+        "You are off-grid. Please connect to a node first."
+      ],
+      "web": [
+        "Transparency metrics for your local off-grid database cache. Structural check verifies zero data corruption."
+      ]
+    },
+    "ticket": {
+      "phone": [
+        "A vouch or a voucher budget needs a connection: an offline ticket never carries one. Try again when you’re connected.",
+        "Failed to generate ticket",
+        "Invite links are single-use and valid for 30 days. If you are offline, an offline ticket will be generated instead.",
+        "The ticket could not be made.",
+        "You are currently offline. A temporary cryptographic offline invite ticket (valid for 30 days) will be generated instead.",
+        "✨ Generate Offline Ticket",
+        "✨ Generate Ticket"
+      ],
+      "web": [
+        "Failed to generate offline ticket"
+      ],
+      "core": [
+        "An invite from here needs a connection, because an offline ticket can’t take someone to this listing. Try again when you’re connected.",
+        "No answer came back, so it isn't known whether the invite was made. Try the same bill again when you're online: if it was made, you'll get that invite, not a second one. A bill can't go with an offline ticket.",
+        "You can’t vouch on an offline ticket. Choose None to make one, or try again when you’re connected."
+      ]
+    },
+    "your accounts": {
+      "phone": [
+        "Enter an invite code to join a different node. Once registered, you can switch between your accounts by tapping the title in the top banner."
+      ]
+    },
+    "Guest Mode": {
+      "phone": [
+        "You are currently connected to this node ({url}) in Guest Mode. Enter a valid invite code to register your identity and unlock full membership features.",
+        "You are currently connected to this node in **Guest Mode**. You cannot generate invites or participate in community trade until you register your identity."
+      ]
+    },
+    "register your identity": {
+      "phone": [
+        "You are currently connected to this node ({url}) in Guest Mode. Enter a valid invite code to register your identity and unlock full membership features.",
+        "You are currently connected to this node in **Guest Mode**. You cannot generate invites or participate in community trade until you register your identity."
+      ]
+    },
+    "master key": {
+      "phone": [
+        "If your local profile data is mismatched or out of sync with the node's server (e.g. if the node was completely wiped or reinstalled), you can wipe this community's local database cache and start fresh. Your master key and other saved communities are safe."
+      ]
+    },
+    "primary key": {
+      "phone": [
+        "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator."
+      ]
+    },
+    "recovery provider": {
+      "phone": [
+        "Sign-In Recovery Providers (1-of-N)",
+        "{provider} connected as a recovery provider"
+      ]
+    },
+    "sign-in provider": {
+      "phone": [
+        "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator."
+      ]
+    },
+    "re-enrolment": {
+      "phone": [
+        "Submits code to community node to re-enroll this device",
+        "Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator."
+      ]
+    },
+    "nonce": {
+      "phone": [
+        "Node returned an empty sign-in nonce.",
+        "Your node did not send a sign-in nonce."
+      ]
+    },
+    "subject claim": {
+      "phone": [
+        "ID token missing subject claim (sub).",
+        "Sign-in token does not contain a valid subject claim (sub)."
+      ]
+    },
+    "benchmark": {
+      "phone": [
+        "Search benchmark community prices & report feedback",
+        "{n} items & services benchmarked"
+      ],
+      "web": [
+        "{n} items & services benchmarked"
+      ]
+    },
+    "bond": {
+      "phone": [
+        "No bond required",
+        "No bond required."
+      ],
+      "web": [
+        "No bond required",
+        "No bond required."
+      ]
+    },
+    "N×N": {
+      "phone": [
+        "For money votes · from completed trades · N votes cost N×N"
+      ],
+      "web": [
+        "For money votes · from completed trades · N votes cost N×N"
+      ]
+    },
+    "confer": {
+      "phone": [
+        "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust or voting standing.",
+        "A group is a place to talk to some people rather than everyone. It does not hold beans and does not confer trust."
+      ],
+      "web": [
+        "It does not hold beans and does not confer trust or voting standing.",
+        "It does not hold beans and does not confer trust."
+      ]
+    }
+  }
+}

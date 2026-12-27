@@ -203,6 +203,8 @@ export * from './amount-input.js';
 export * from './report-kind.js';
 // Reporting and blocking a member: the reasons, both sheets' words and what a tap sends (both apps).
 export * from './member-report.js';
+// A report that waits to be sent: how long it is tried, what ends it, and what the member is told when it is given up on.
+export * from './report-retry.js';
 export * from './group-options.js';
 export * from './start-something.js';
 export * from './starter-offers.js';

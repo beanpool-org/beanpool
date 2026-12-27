@@ -274,7 +274,7 @@ What each is for, and its ratios (the same in both themes for fills; lowest page
 | `cta` | Start a community, + ADD POST, Save | 4.89 / hover 6.00 | same |
 | `commit` | Accept, Send Beans, Message, Join; the phone's `brand.fill` | 5.48 / 7.68 | same |
 | `event` | an event's answer: the chosen Going / Interested, Edit event, Let in ✓ (white words; `ink.event` is the same violet as words) | 7.10 / hover 8.98 | same |
-| `poll` | a poll's button and chosen answer (white words; `ink.poll` is the same plum as words). The poll cards draw violet until slice S7 | 8.24 / hover 10.03 | same |
+| `poll` | a poll's button and chosen answer (white words; `ink.poll` is the same plum as words). Both apps' poll cards and forms draw it; your own answer's bar is this fill at `POLL_CHOSEN_ALPHA` (0.15 light, 0.45 dark) | 8.24 / hover 10.03 | same |
 | `action` | the phone's floating + button, the Need toggle | 5.18 / 7.31 | same |
 | `danger` | Submit report, Remove, Delete, alert badges | 6.47 / 8.31 | same |
 | `info` | the web's onboarding blue: Next, Join, Open, Install, Save my area | 5.17 / hover 6.70 | same |

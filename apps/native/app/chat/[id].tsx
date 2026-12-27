@@ -1619,7 +1619,7 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         const { item, blocks } = reportingLine;
         try {
             let outcome: RequestReportOutcome = 'reported';
-            if (blocks) outcome = await reportRequestAndBlock(String(id), item, blocks, reason, identity?.publicKey ?? '', ...(at ? [at] as const : [] as const));
+            if (blocks) outcome = await reportRequestAndBlock(String(id), item, blocks, reason, identity?.publicKey ?? '', at ?? undefined, convRow ? peerName : null);
             else await reportDmLine(String(id), String(item.id), wordsOfLine(item), reason, at);
             hapticSuccess();
             const notSent = outcome === 'reported' ? null : requestReportNotSentWords(outcome);
@@ -1820,12 +1820,14 @@ function ChatScreen({ id, inPlace }: { id: string; inPlace?: { community: string
         const handleReplyPress = () => {
             setReplyToMessage(item);
             setEditingMessage(null);
+            messageMenu.backToBox(() => composerRef.current?.focus());
         };
 
         const handleEditPress = () => {
             // The box takes the line's words from the effect on editingMessage, once the composer is drawn.
             setEditingMessage(item);
             setReplyToMessage(null);
+            messageMenu.backToBox(() => composerRef.current?.focus());
         };
 
         const quote = item.metadata?.replyToId ? (() => {

@@ -62,6 +62,7 @@ import { communityCopyStatus, deleteCommunityCopy, type CommunityCopyStatus } fr
 import { moveKnocks } from './knocks.js';
 import { moveKeptNotices } from './kept-notices.js';
 import { moveBlocks } from './member-blocks.js';
+import { moveBlockNotice } from './blocked-by-count.js';
 import { moveMemberKeyRows } from './key-move.js';
 import { roleKeyReplacedAlert, accountMovedAlert, noteListedRoleStatus } from './node-roles.js';
 import { escapeLike } from '@beanpool/engine';
@@ -483,6 +484,8 @@ export function completeRekey(
         // (p4) Block lists (engine/member-blocks.ts): the member's own list is theirs on the new key, and every member who
         // blocked the old key has the new one blocked, so a re-key never unblocks anyone. Stamped, so the move replicates.
         blockListsMoved = moveBlocks(cleanOld, cleanNew);
+        // And the mark that the owners were told several members blocked them, so a re-key brings no second notice.
+        moveBlockNotice(cleanOld, cleanNew);
 
         // 3. Mark rekey request completed
         db.prepare("UPDATE rekey_requests SET status = 'completed', new_pubkey = ?, completed_at = ? WHERE id = ?").run(cleanNew, nowIso, req.id);

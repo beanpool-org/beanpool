@@ -68,6 +68,19 @@ describe('MembersModule flags', () => {
         expect(screen.queryByText('Member access rights frozen. Moderation event logged.')).not.toBeInTheDocument();
     });
 
+    it("a member's row, and a report about them, say how many members blocked them; the reader's own row and one nobody blocked say nothing (slice R3)", () => {
+        const data = nodeData([]) as any;
+        const base = data.members[0];
+        data.members = [
+            { ...base, publicKey: KEY_A, callsign: 'Sam', blockedByCount: 3 },
+            { ...base, publicKey: 'e1'.repeat(32), callsign: 'Robin', blockedByCount: 0 },
+            { ...base, publicKey: 'e2'.repeat(32), callsign: 'The reader' },
+        ];
+        data.reports = [{ id: 'r1', targetPubkey: KEY_A, reason: 'Pushy at pickup', status: 'pending', blockedByCount: 3 }];
+        render(<MembersModule nodeData={data} nodeDataLoading={false} onRefresh={vi.fn()} />);
+        expect(screen.getAllByTestId('blocked-by').map(e => e.textContent)).toEqual(['Blocked by 3 members', 'Blocked by 3 members']);
+    });
+
     it('a real flag opens a window that offers Freeze', () => {
         render(<MembersModule nodeData={nodeData([wash])} nodeDataLoading={false} onRefresh={vi.fn()} />);
         fireEvent.click(screen.getByRole('button', { name: 'Review' }));

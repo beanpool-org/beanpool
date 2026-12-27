@@ -229,6 +229,8 @@ export interface NodeReport {
     postAuthorCallsign?: string | null;
     /** The reported post's author's key, read by the node from the post (null when no post is reported). */
     postAuthorPubkey?: string | null;
+    /** How many members have blocked the member it is about, never who; not there on a report about the reader. */
+    blockedByCount?: number;
     postRemoved?: boolean | null;
     /** The reported post is an assistant's takedown on hold: dismissing the report doesn't keep it. */
     postOnHold?: boolean | null;
@@ -299,6 +301,8 @@ export interface MemberItem {
     isFrozen?: boolean;
     nodeRole?: MemberNodeRole | null;
     isTreasury?: boolean;
+    /** How many members have blocked them, never who; not there on the reader's own row (server engine/blocked-by-count.ts). */
+    blockedByCount?: number;
     [key: string]: unknown;
 }
 

@@ -1,5 +1,5 @@
 import plugin from 'tailwindcss/plugin';
-import { BRAND_SETS, brandCssVariableMap, brandGrounds, brandTailwindColours } from '@beanpool/core/brand-colours';
+import { BRAND_SETS, brandCssVariableMap, brandGreys, brandGrounds, brandTailwindColours } from '@beanpool/core/brand-colours';
 
 /*
  * Every colour that changes with the look comes from the shared library (packages/beanpool-core/src/brand-colours.ts,
@@ -9,8 +9,9 @@ import { BRAND_SETS, brandCssVariableMap, brandGrounds, brandTailwindColours } f
  *   - the brand roles (--bp-cta-fill …), which brandTailwindColours() names, so a control writes bg-bp-commit-fill
  *     hover:bg-bp-commit-hover text-bp-commit-on;
  *   - the web's base: the grey ramp as colour channels (--bp-n-900: 56 64 56), so the `nature` scale below keeps every
- *     `/50` opacity class working on old Android WebViews (rgb(r g b / a), no color-mix()), and the grounds the base
- *     variables in index.css read (--bp-web-page, --bp-web-card, --bp-web-sunken, --bp-web-banner, --bp-doodle-ground).
+ *     `/50` opacity class working on old Android WebViews (rgb(r g b / a), no color-mix()), and the grounds, words and
+ *     field edge the base variables in index.css read (--bp-web-page, -card, -sunken, -hover, -banner, --bp-doodle-ground,
+ *     --bp-text-primary, -secondary, -muted, --bp-edge-field).
  * Change a colour there, never here, in index.css or in a screen.
  */
 
@@ -24,7 +25,7 @@ export function channels(hex) {
     return [0, 2, 4].map((i) => parseInt(m[1].slice(i, i + 2), 16)).join(' ');
 }
 
-/** One set's web base: the ramp as channels, and the grounds index.css's base variables read. */
+/** One set's web base: the ramp as channels, and the grounds, words and field edge index.css's base variables read. */
 export function webBaseVariableMap(set) {
     const g = brandGrounds(set);
     const out = {};
@@ -32,8 +33,12 @@ export function webBaseVariableMap(set) {
     out['--bp-web-page'] = g.web.page;
     out['--bp-web-card'] = g.web.card;
     out['--bp-web-sunken'] = g.web.sunken;
+    out['--bp-web-hover'] = g.web.hover;
     out['--bp-web-banner'] = g.web.banner;
     out['--bp-doodle-ground'] = g.doodle.ground;
+    const greys = brandGreys(set);
+    for (const name of ['primary', 'secondary', 'muted']) out[`--bp-text-${name}`] = greys.text.web[name];
+    out['--bp-edge-field'] = greys.edge.field;
     return out;
 }
 
@@ -116,7 +121,6 @@ export default {
           primary: 'var(--text-primary)',
           secondary: 'var(--text-secondary)',
           muted: 'var(--text-muted)',
-          faint: 'var(--text-faint)',
         },
         border: {
           primary: 'var(--border-primary)',

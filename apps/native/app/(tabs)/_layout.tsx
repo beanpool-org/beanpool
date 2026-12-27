@@ -2,8 +2,8 @@ import { Tabs, ErrorBoundary } from 'expo-router';
 export { ErrorBoundary };
 import { ScreenStatusBar } from '../../components/ScreenStatusBar';
 import { GlobalHeader, HEADER_ROW_HEIGHT } from '../../components/GlobalHeader';
-import { View, Text, Platform, DeviceEventEmitter, AppState, type AppStateStatus } from 'react-native';
-import { useState, useEffect, useRef, useCallback } from 'react';
+import { View, Text, Platform, DeviceEventEmitter, AppState, useWindowDimensions, type AppStateStatus } from 'react-native';
+import { useState, useEffect, useRef, useCallback, createContext, useContext } from 'react';
 import { useIdentity } from '../IdentityContext';
 import { usePathname, router } from 'expo-router';
 import { useMemo } from 'react';
@@ -28,6 +28,7 @@ import { keepCommunityIdentity } from '../../utils/address-follow';
 import { verifyAddressInUse } from '../../utils/address-verify';
 import { HallBanner } from '../../components/HallBanner';
 import { marketTabLit } from '../../utils/pulse-door';
+import { TAB_LABEL_MIN, TAB_LABEL_MIN_SCALE, tabLabelSize } from '../../utils/tab-label';
 
 /** Each tour step's tab as a route, written out so every link into the app is checked (deep-links-resolve.test.ts). */
 const TOUR_ROUTES: Record<string, '/(tabs)' | '/(tabs)/market' | '/(tabs)/map' | '/(tabs)/chats' | '/(tabs)/projects' | '/(tabs)/ledger'> = {
@@ -53,18 +54,16 @@ const TAB = {
 
 // A small label sits ABOVE each icon,
 // so the text is buffered from the busy page below. Height is fixed here because the library
-// would add the status-bar inset a second time (GlobalHeader already consumes it).
+// would add the status-bar inset a second time (GlobalHeader already consumes it). A larger label
+// (a wider screen) makes the bar taller by the same amount, so the icon and underline keep their room.
 const TAB_BAR_HEIGHT = 52;
 const ICON_SIZE = 24;
-const LABEL_SIZE = 10;
-// Six tabs share 320dp, ~53dp each. "Commons" is the widest label; this cap was measured on
-// the emulator at 320dp + 1.3x text as the largest scale that keeps it on one unclipped line.
-const LABEL_MAX_SCALE = 1.1;
-// A longer word in another language shrinks to fit its tab rather than being cut off, down to this (as the welcome
-// screen's two big buttons do); the label stays one line, as the strip's fixed height needs. 0.6 (6.6 dp) is only the
-// safety net that keeps a label whole: every catalog's tab word must fit at 0.8, 8.8 dp, so a translator gives the
-// short `tab` word, never a full one that needs more shrink (tab-bar-words-render.test.ts; deciding review of #2152).
-const LABEL_MIN_SCALE = 0.6;
+// The label's size is the screen's (utils/tab-label.ts), not the text setting's: it stays one line in the bar's fixed
+// height. 3 dp of line above the size, as the strip always had.
+const labelLineHeight = (size: number) => Math.round(size) + 3;
+const BASE_LINE_HEIGHT = 13;
+const tabBarHeight = (size: number) => TAB_BAR_HEIGHT + labelLineHeight(size) - BASE_LINE_HEIGHT;
+const LabelSize = createContext(TAB_LABEL_MIN);
 const UNDERLINE_HEIGHT = 3;
 const TAB_BUTTON_INSET = 5;
 /** A doorbell this soon after the last network read of the messages waits for the gap to pass (TabLayout's ws_activity). */
@@ -80,20 +79,22 @@ function TabItem({ label, icon, focused, color, count, badge }: {
     badge?: React.ReactNode;
 }) {
     const { colors } = useTheme();
+    const size = useContext(LabelSize);
     return (
         <View style={{ width: '100%', height: '100%', alignItems: 'center', justifyContent: 'center', paddingBottom: UNDERLINE_HEIGHT }}>
-            {/* The emoji can't take a tint, so the inactive tabs are dimmed instead and the
-                active one gets full opacity, the accent label colour and the underline. */}
-            <View style={{ alignItems: 'center', opacity: focused ? 1 : 0.6 }}>
+            {/* The words are full strength on every tab (a tab you are not on is not switched off: 4.5:1 or more). The
+                emoji can't take a tint, so it alone is dimmed; the active tab gets it at full opacity, the accent label
+                colour and the underline. */}
+            <View style={{ alignItems: 'center' }}>
                 <Text
                     numberOfLines={1}
                     adjustsFontSizeToFit
-                    minimumFontScale={LABEL_MIN_SCALE}
-                    maxFontSizeMultiplier={LABEL_MAX_SCALE}
+                    minimumFontScale={TAB_LABEL_MIN_SCALE}
+                    allowFontScaling={false}
                     // The library's tab button pads 5dp a side (tabVerticalUiKit, not reachable via
                     // tabBarItemStyle), which left "Commons" 43dp of a 53dp tab at 320dp. The negative
                     // margin gives the centred label the tab's full width back.
-                    style={{ marginHorizontal: -TAB_BUTTON_INSET, fontSize: LABEL_SIZE, lineHeight: 13, fontWeight: '700', color, includeFontPadding: false }}
+                    style={{ marginHorizontal: -TAB_BUTTON_INSET, fontSize: size, lineHeight: labelLineHeight(size), fontWeight: '700', color, includeFontPadding: false }}
                 >
                     {label}
                 </Text>
@@ -102,6 +103,7 @@ function TabItem({ label, icon, focused, color, count, badge }: {
                     lineHeight: ICON_SIZE + 4,
                     marginTop: 1,
                     includeFontPadding: false,
+                    opacity: focused ? 1 : 0.6,
                 }}>
                     {icon}
                 </Text>
@@ -111,7 +113,7 @@ function TabItem({ label, icon, focused, color, count, badge }: {
                 top-right, below the label. */}
             {count !== undefined && count > 0 && (
                 <View style={{
-                    position: 'absolute', top: 16, left: '50%', marginLeft: 6, minWidth: 16, height: 16,
+                    position: 'absolute', top: labelLineHeight(size) + 3, left: '50%', marginLeft: 6, minWidth: 16, height: 16,
                     borderRadius: 8, paddingHorizontal: 4, backgroundColor: colors.feedback.danger.solid,
                     alignItems: 'center', justifyContent: 'center',
                 }}>
@@ -320,6 +322,9 @@ export default function TabLayout() {
     const guide = useGuide();
     const isGlobal = strip.profile?.profile === 'global';
     const moneyShown = !hiddenTabs.includes('ledger');
+    // Six tabs, less those this community hides (the visitor's Forum only takes Chat's place).
+    const shownTabs = 6 - (['projects', 'ledger'] as const).filter(name => hiddenTabs.includes(name)).length;
+    const labelSize = tabLabelSize(useWindowDimensions().width, shownTabs);
     // Where the forum is on, the Chat step names both sides of the tab's Chats · Forum switch (core tourSteps).
     const forumShown = forumOn(strip.profile?.features);
     const steps = useMemo(() => coreTourSteps('phone', { global: isGlobal, beans: moneyShown, forum: forumShown }), [isGlobal, moneyShown, forumShown]);
@@ -358,6 +363,7 @@ export default function TabLayout() {
     const helpWords = helpSheetFor(guide.guide, phoneHelpKey(pathname, helpContext()));
 
     return (
+        <LabelSize.Provider value={labelSize}>
         <View style={{ flex: 1 }}>
             {/* Tab screens always sit under the dark-green vine header, so the status-bar
                 text must be light regardless of the app's light/dark theme. Only while the tabs
@@ -401,7 +407,7 @@ export default function TabLayout() {
                     backgroundColor: colors.surface.chrome,
                     borderTopWidth: 0,
                     elevation: 0,
-                    height: TAB_BAR_HEIGHT,
+                    height: tabBarHeight(labelSize),
                     paddingTop: 0,
                 },
                 tabBarActiveTintColor: colors.accent.primary,
@@ -568,5 +574,6 @@ export default function TabLayout() {
                 }}
             />
         </View>
+        </LabelSize.Provider>
     );
 }

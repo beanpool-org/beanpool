@@ -965,20 +965,20 @@ describe('the Chat tab at 320 dp × 569 dp with text at 1.3×', () => {
         expect(worst.filter(([lang]) => lang === 'en').map(([, , s]) => s)).toEqual([1, 1]);
     });
 
-    // Each name is one Text with numberOfLines={1}: a line broken at a space draws the first word alone and cuts the rest, as
-    // People's "🏘️ Community" did on Android (Marty, 28 Oct and 28 Nov 2026). Drawn with no-break spaces (utils/unbreakable.ts),
-    // there is no place to break it. Vietnamese has a space in three of the five names.
-    it('a name with a space (Vietnamese: "Diễn đàn", "Tin nhắn", "Mọi người") is drawn with no ordinary space, on both switches', async () => {
+    // A name with a space wraps there, onto two lines, before it shrinks (DESIGN-looks-colour-roles §5.2, which Marty
+    // approved on 27 Dec 2026). One word stays on one line, so Android never cuts it in two. Vietnamese has a space in
+    // three of the five names.
+    it('a name with a space (Vietnamese: "Diễn đàn", "Tin nhắn", "Mọi người") may wrap at it, on both switches; one word keeps one line', async () => {
         rememberProfile(WITH_FORUM);
         await renderIn('vi');
-        const sides = tabs().map((tb) => tb.querySelector('span[data-shrinks]')!.textContent!);
-        const panes = radios().map((r) => r.querySelector('span[data-shrinks]')!.textContent!);
-        // The same words as the catalogs', each space drawn as a no-break space.
-        expect(sides.map((n) => n.replace(/\u00A0/g, ' '))).toEqual(CHAT_SIDES.map((entry) => t(entry.label)));
-        expect(panes.map((n) => n.replace(/\u00A0/g, ' '))).toEqual([t('Messages', undefined, 'talk pane'), t('Groups', undefined, 'talk pane'), t('People', undefined, 'talk pane')]);
-        const names = [...sides, ...panes];
-        expect(names.filter((n) => n.includes('\u00A0')).length, JSON.stringify(names)).toBeGreaterThanOrEqual(3);
-        for (const name of names) expect(name, JSON.stringify(name)).not.toMatch(/ /);
+        const labels = [...tabs(), ...radios()].map((el) => el.querySelector('span[data-shrinks]')!);
+        const names = labels.map((l) => l.textContent!);
+        expect(names).toEqual([...CHAT_SIDES.map((entry) => t(entry.label)), t('Messages', undefined, 'talk pane'), t('Groups', undefined, 'talk pane'), t('People', undefined, 'talk pane')]);
+        expect(names.filter((n) => n.includes(' ')).length, JSON.stringify(names)).toBeGreaterThanOrEqual(3);
+        for (const label of labels) {
+            expect(label.getAttribute('data-lines'), label.textContent!).toBe(label.textContent!.includes(' ') ? '2' : '1');
+            expect(label.getAttribute('data-min-scale'), label.textContent!).toBe('0.85');
+        }
     });
 });
 

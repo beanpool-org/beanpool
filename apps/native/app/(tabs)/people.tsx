@@ -26,7 +26,6 @@ import { normaliseInviteCode, redeemTargetUrl } from '../../utils/invite-parser'
 import { palette } from '../../constants/colors';
 import { useTheme, useStyles } from '../ThemeContext';
 import { initialPeopleView, isPeopleView, type PeopleView } from '../../utils/talk-views';
-import { unbreakable } from '../../utils/unbreakable';
 import { useNodeProfile } from '../../utils/use-node-profile';
 import { useShowcaseModeOnceKnown } from '../../utils/use-reader-features';
 import { LocalCommunityMark, ExampleHeader } from '../../components/showcase/LocalCommunityMark';
@@ -76,6 +75,7 @@ import { CREDIT_FILTERS, type CreditFilter } from '../../utils/credit-view';
 import { usePeopleVisitEnds } from '../../utils/people-visit';
 import { useShowCredit } from '../../utils/use-show-credit';
 import { useCommunityOnline, ONLINE_RETRY_MS } from '../../utils/use-community-online';
+import { SWITCH_LABEL_MIN_SCALE, narrowForSwitch, switchLabel, switchLines } from '../../utils/switch-label';
 
 type SubView = PeopleView;
 type SortOption = MemberSort;
@@ -124,14 +124,14 @@ export default function PeopleScreen() {
     
     const styles = useStyles(({ theme, colors }) => StyleSheet.create({
         safeArea: { flex: 1, backgroundColor: colors.surface.page },
-        navRow: { flexDirection: 'row', padding: 12, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
+        navRow: { flexDirection: 'row', flexWrap: 'wrap', rowGap: 4, padding: 12, backgroundColor: colors.surface.card, borderBottomWidth: 1, borderBottomColor: colors.border.default },
         // Each pill starts from its own words and shares what is left (no flex: 1, which is equal thirds): English's
         // "🏘️ Community" is ~96 dp at 11 sp × 1.3, more than the ~94 dp a third of 320 dp gives it.
         pill: { flexGrow: 1, flexShrink: 1, paddingVertical: 10, paddingHorizontal: 2, alignItems: 'center', borderRadius: 12, marginHorizontal: 2 },
         pillActive: { backgroundColor: colors.surface.subtle, shadowColor: '#000', shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.05, shadowRadius: 2, elevation: 1, borderWidth: 1, borderColor: colors.border.default },
         // The name's box is the pill's whole width (stretch), not just its own words' measured width, so a fraction of a dp
         // between how Android measures the words and how it draws them comes out of the pill's spare room, never the words.
-        pillText: { alignSelf: 'stretch', fontSize: 11, fontWeight: '600', color: colors.text.secondary },
+        pillText: { alignSelf: 'stretch', fontSize: 13, fontWeight: '600', color: colors.text.secondary },
         pillTextActive: { color: colors.text.body, fontWeight: '800' },
         
         emptyContainer: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 32 },
@@ -430,7 +430,8 @@ export default function PeopleScreen() {
     // The search box's room for its placeholder, and the member list's header height (its rows' places count it).
     const [searchRoom, setSearchRoom] = useState(0);
     const [memberHeaderHeight, setMemberHeaderHeight] = useState(0);
-    const { fontScale } = useWindowDimensions();
+    const { fontScale, width: windowWidth } = useWindowDimensions();
+    const narrow = narrowForSwitch(windowWidth, fontScale);
     const [sortOption, setSortOption] = useState<SortOption>('newest');
 
     const [friends, setFriends] = useState<any[]>([]);
@@ -1253,6 +1254,9 @@ export default function PeopleScreen() {
             <View style={styles.navRow}>
                 {(['friends', 'community', 'invites'] as SubView[]).map(v => {
                     const isActive = view === v;
+                    const name = switchLabel(v === 'invites'
+                        ? (isGuest ? t('🎟️ Register') : knockCount > 0 ? tn(knockCount, '🎟️ Invites ({n})', '🎟️ Invites ({n})') : t('🎟️ Invites'))
+                        : t(PANE_WORDS[v]), narrow);
                     return (
                         <Pressable
                             key={v}
@@ -1261,13 +1265,11 @@ export default function PeopleScreen() {
                             style={[styles.pill, isActive && styles.pillActive]}
                             onPress={() => { setView(v); setFromNotice(false); router.setParams({ view: v }); }}
                         >
-                            {/* One line each: a name too long for the row in another language shrinks, all three together. It never
-                                wraps and never breaks a word: its spaces are no-break spaces (utils/unbreakable.ts), so Android cannot
-                                put the emoji alone on a first line and cut the word below it (Marty, 28 Oct and 28 Nov 2026). */}
-                            <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} style={[styles.pillText, isActive && styles.pillTextActive, { textAlign: 'center' }]}>
-                                {unbreakable(v === 'invites'
-                                    ? (isGuest ? t('🎟️ Register') : knockCount > 0 ? tn(knockCount, '🎟️ Invites ({n})', '🎟️ Invites ({n})') : t('🎟️ Invites'))
-                                    : t(PANE_WORDS[v]))}
+                            {/* On a narrow screen the emoji goes. A name too long to sit beside the others takes a second line
+                                of the row; only one wider than the row wraps or shrinks, 15 % at most (utils/switch-label.ts).
+                                The emoji stays on the first word's line, so it is never alone above a cut word. */}
+                            <Text numberOfLines={switchLines(name)} adjustsFontSizeToFit minimumFontScale={SWITCH_LABEL_MIN_SCALE} style={[styles.pillText, isActive && styles.pillTextActive, { textAlign: 'center' }]}>
+                                {name}
                             </Text>
                         </Pressable>
                     );

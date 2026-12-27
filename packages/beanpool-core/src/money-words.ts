@@ -155,10 +155,10 @@ export function priceTip(): string {
 // ── Levels (§2.7) ────────────────────────────────────────────────────────────────────────────────────────────────
 
 export const LEVEL_NAME_WORDS: Readonly<Record<TierName, WordKey>> = {
-    Newcomer: word('Newcomer'),
-    Resident: word('Resident'),
-    Steward: word('Steward'),
-    Elder: word('Elder'),
+    Newcomer: word('Newcomer', 'trust tier'),
+    Resident: word('Resident', 'trust tier'),
+    Steward: word('Steward', 'trust tier'),
+    Elder: word('Elder', 'trust tier'),
 };
 
 export const LEVEL_WORDS = {

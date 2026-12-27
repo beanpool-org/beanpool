@@ -233,7 +233,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
         setRefusedField(field ? { field, words } : null);
     };
     const isBad = (field: FormField) => refusedField?.field === field && createError === refusedField.words;
-    const fieldBorder = (field: FormField) => (isBad(field) ? 'border-red-500' : 'border-nature-700');
+    const fieldBorder = (field: FormField) => (isBad(field) ? 'border-red-500' : 'border-border-input dark:border-nature-700');
     // The days the date field offers: today to the community's limit, on the member's calendar.
     const deadlineDays = projectDeadlineDays(maxProjectDays);
 
@@ -591,7 +591,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                         <button
                             ref={startButtonRef}
                             onClick={() => setShowStartSomething(true)}
-                            className="max-w-[50%] break-words leading-tight bg-bp-sage-fill hover:bg-bp-sage-hover text-bp-sage-on px-4 py-2 rounded-xl font-bold text-sm shadow-md transition-all active:scale-95"
+                            className="max-w-[50%] break-words leading-tight bg-bp-cta-fill hover:bg-bp-cta-hover text-bp-cta-on px-4 py-2 rounded-xl font-bold text-sm shadow-md transition-all active:scale-95"
                         >
                             <span aria-hidden="true">＋ </span>{t('Start something')}
                         </button>
@@ -649,15 +649,15 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
             <div className="sticky top-0 z-40 px-4 py-2" data-testid="commons-section-tabs">
                 {/* Emoji over label below `sm`: side by side, the three tabs need ~400px and pushed
                     Groups off a 320px screen at 1.3x text. */}
-                <div className="max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full flex bg-nature-950 p-1 rounded-xl border border-nature-800">
+                <div className="max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full flex gap-2 rounded-xl dark:gap-0 dark:bg-nature-950 dark:p-1 dark:border dark:border-nature-800">
                     {SECTION_TABS.map(tab => (
                         <button
                             key={tab.key}
                             onClick={() => setActiveSection(tab.key)}
-                            className={`flex-1 min-w-0 py-1.5 px-1 sm:py-2 sm:px-3 rounded-lg text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 transition-colors ${
+                            className={`flex-1 min-w-0 py-1.5 px-1 sm:py-2 sm:px-3 rounded-xl dark:rounded-lg border dark:border-0 text-xs sm:text-sm font-bold flex flex-col sm:flex-row items-center justify-center gap-0.5 sm:gap-2 transition-colors ${
                                 activeSection === tab.key
-                                    ? 'bg-nature-800 text-white shadow-sm'
-                                    : 'text-nature-400 hover:text-white'
+                                    ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink border-bp-commit-fill shadow-sm dark:bg-nature-800 dark:text-white'
+                                    : 'bg-bg-card border-border-primary text-text-secondary hover:text-text-primary dark:bg-transparent dark:text-text-muted dark:hover:text-white'
                             }`}
                         >
                             <span className="flex items-center gap-1">
@@ -712,11 +712,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 <>
                 {/* Block 1: Yours */}
                 <div className="p-4 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full" data-testid="commons-yours">
-                    <h2 className="text-xs font-black uppercase tracking-wider text-nature-600 dark:text-nature-400 mb-3">
+                    <h2 className="text-xs font-black uppercase tracking-wider text-text-muted mb-3">
                         {t('Yours')}
                     </h2>
                     {yourChatsError ? (
-                        <div className="py-6 text-center text-sm text-nature-600 dark:text-nature-400 space-y-2">
+                        <div className="py-6 text-center text-sm text-text-muted space-y-2">
                             <p role="alert">{yourChatsError}</p>
                             <button
                                 type="button"
@@ -727,7 +727,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             </button>
                         </div>
                     ) : loadingYourChats || yourChats === null ? (
-                        <div className="py-8 text-center text-sm text-nature-600 dark:text-nature-400" role="status">
+                        <div className="py-8 text-center text-sm text-text-muted" role="status">
                             {t('Loading groups...')}
                         </div>
                     ) : yourKeptRows.length > 0 || yourGroupRows.length > 0 ? (
@@ -802,7 +802,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                                 {t('⏳ WINDING UP')}
                                                             </span>
                                                         ) : summary?.status === 'completed' || summary?.status === 'closed' ? (
-                                                            <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-nature-800 text-nature-300 border border-transparent">
+                                                            <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-bp-chip-quiet-tint text-bp-chip-quiet-ink border border-transparent">
                                                                 {t('CLOSED')}
                                                             </span>
                                                         ) : null}
@@ -811,11 +811,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                                 {t('🎉 FUNDED')}
                                                             </span>
                                                         )}
-                                                        <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-nature-800 text-nature-300">
+                                                        <span className="px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider bg-bp-chip-quiet-tint text-bp-chip-quiet-ink">
                                                             {kindWord}
                                                         </span>
                                                         <span className={`px-2 py-0.5 rounded-md text-[10px] font-black uppercase tracking-wider ${
-                                                            isLead ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink' : 'bg-nature-800 text-nature-300'
+                                                            isLead ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink' : 'bg-bp-chip-quiet-tint text-bp-chip-quiet-ink'
                                                         }`}>
                                                             {roleWord}
                                                         </span>
@@ -823,7 +823,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                 </div>
                                             </div>
                                             {line2 && (
-                                                <div className="text-xs text-nature-600 dark:text-nature-400 mt-2">
+                                                <div className="text-xs text-text-muted mt-2">
                                                     {line2}
                                                 </div>
                                             )}
@@ -904,14 +904,14 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                     <h4 className="font-extrabold text-base text-nature-950 dark:text-white truncate">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
                                                     <div className="flex items-center gap-2 mt-1">
                                                         {category && (
-                                                            <span className="text-[11px] font-bold text-nature-600 dark:text-nature-400 capitalize">
+                                                            <span className="text-[11px] font-bold text-text-muted capitalize">
                                                                 🏷️ {named(CATEGORY_WORDS, category, category.replace(/_/g, ' '))}
                                                             </span>
                                                         )}
                                                         {memberCount != null && (
                                                             <>
-                                                                <span className="text-nature-600 dark:text-nature-400">•</span>
-                                                                <span className="text-[11px] text-nature-600 dark:text-nature-400">
+                                                                <span className="text-text-muted">•</span>
+                                                                <span className="text-[11px] text-text-muted">
                                                                     {tn(memberCount, '{n} member', '{n} members')}
                                                                 </span>
                                                             </>
@@ -922,7 +922,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                     <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                                                         role === 'convenor'
                                                             ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
-                                                            : 'bg-nature-800 text-nature-300'
+                                                            : 'bg-bp-chip-quiet-tint text-bp-chip-quiet-ink'
                                                     }`}>
                                                         {named(ROLE_WORDS, role, role)}
                                                     </span>
@@ -934,7 +934,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                                 </p>
                                             )}
                                         </div>
-                                        <div className="flex items-center justify-between pt-1 border-t border-nature-100 dark:border-nature-900 text-[11px] text-nature-600 dark:text-nature-400">
+                                        <div className="flex items-center justify-between pt-1 border-t border-nature-100 dark:border-nature-900 text-[11px] text-text-muted">
                                             <span>{t('Join: {policy}', { policy: named(JOIN_POLICY_WORDS, joinPolicy || '', joinPolicy?.replace(/_/g, ' ') || '') })}</span>
                                             <span className="text-emerald-700 dark:text-emerald-500 font-bold hover:underline">{t('Open chat →')}</span>
                                         </div>
@@ -943,7 +943,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             })}
                         </div>
                     ) : (
-                        <p className="text-sm text-nature-600 dark:text-nature-400">
+                        <p className="text-sm text-text-muted">
                             {t(emptyYoursLine.text)}
                         </p>
                     )}
@@ -969,7 +969,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     className={`px-3 py-1 rounded-full text-xs font-bold whitespace-nowrap transition-colors ${
                                         groupCategoryFilter === option.key
                                             ? 'bg-bp-commit-fill text-bp-commit-on shadow-sm'
-                                            : 'bg-nature-800 text-nature-300 hover:bg-nature-700'
+                                            : 'bg-bp-chip-quiet-tint text-bp-chip-quiet-ink hover:bg-nature-200 dark:hover:bg-nature-700 dark:hover:text-white'
                                     }`}
                                 >
                                     {t(option.label)}
@@ -989,12 +989,12 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 <div className="p-4 max-w-lg sm:max-w-2xl lg:max-w-4xl xl:max-w-7xl mx-auto w-full space-y-4 empty:hidden" data-testid="commons-chat-groups">
 
                     {loadingGroups ? (
-                        <div className="py-12 text-center text-sm text-nature-600 dark:text-nature-400">{t('Loading groups...')}</div>
+                        <div className="py-12 text-center text-sm text-text-muted">{t('Loading groups...')}</div>
                     ) : filteredGroups.length === 0 ? (
                         !chatEmptyCard ? null : <div className="text-center py-16 px-4 bg-white dark:bg-nature-950/40 rounded-2xl border border-nature-200 dark:border-nature-800/80">
                             <div className="text-4xl mb-3">👥</div>
                             <h3 className="text-base font-bold text-nature-950 dark:text-white mb-1">{t('No groups found')}</h3>
-                            <p className="text-xs text-nature-600 dark:text-nature-400 max-w-xs mx-auto mb-4">
+                            <p className="text-xs text-text-muted max-w-xs mx-auto mb-4">
                                 {t('Start a working group, guild, or team to coordinate discussions.')}
                             </p>
                             <button
@@ -1031,11 +1031,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                             <div className="min-w-0 flex-1">
                                                 <h4 className="font-extrabold text-base text-nature-950 dark:text-white truncate">{groupNameShown({ name: g.name, kind: (g as { groupKind?: string; kind?: string }).groupKind ?? (g as { kind?: string }).kind })}</h4>
                                                 <div className="flex items-center gap-2 mt-1">
-                                                    <span className="text-[11px] font-bold text-nature-600 dark:text-nature-400 capitalize">
+                                                    <span className="text-[11px] font-bold text-text-muted capitalize">
                                                         🏷️ {named(CATEGORY_WORDS, g.category, g.category.replace(/_/g, ' '))}
                                                     </span>
-                                                    <span className="text-nature-600 dark:text-nature-400">•</span>
-                                                    <span className="text-[11px] text-nature-600 dark:text-nature-400">
+                                                    <span className="text-text-muted">•</span>
+                                                    <span className="text-[11px] text-text-muted">
                                                         {tn(g.memberCount || 0, '{n} member', '{n} members')}
                                                     </span>
                                                 </div>
@@ -1053,7 +1053,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                             <span className={`px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider ${
                                                 g.viewerRole === 'convenor'
                                                     ? 'bg-bp-chip-ok-tint text-bp-chip-ok-ink'
-                                                    : 'bg-nature-800 text-nature-300'
+                                                    : 'bg-bp-chip-quiet-tint text-bp-chip-quiet-ink'
                                             }`}>
                                                 {named(ROLE_WORDS, g.viewerRole, g.viewerRole)}
                                             </span>
@@ -1066,7 +1066,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                         </p>
                                     )}
 
-                                    <div className="flex items-center justify-between pt-1 border-t border-nature-100 dark:border-nature-900 text-[11px] text-nature-600 dark:text-nature-400">
+                                    <div className="flex items-center justify-between pt-1 border-t border-nature-100 dark:border-nature-900 text-[11px] text-text-muted">
                                         <span>{t('Join: {policy}', { policy: named(JOIN_POLICY_WORDS, g.joinPolicy, g.joinPolicy.replace(/_/g, ' ')) })}</span>
                                         <span className="text-emerald-700 dark:text-emerald-500 font-bold hover:underline">{t('View Details →')}</span>
                                     </div>
@@ -1077,16 +1077,16 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                 </div>
                 )}
                 {!showEnterprises ? null : loading ? (
-                <div className="p-8 text-center text-nature-600 dark:text-nature-500">{t('Loading enterprises…')}</div>
+                <div className="p-8 text-center text-text-muted dark:text-nature-500">{t('Loading enterprises…')}</div>
                 ) : filteredEnterprises.length === 0 ? (
                     // Beans off (the global node): no enterprise can be proposed here, and the preview above already says
                     // what a local community's Commons holds, so no empty state offering one. Nor where a read failed, nor
                     // under All while the groups above are listed (enterprisesEmptyCard).
                     !enterprisesEmptyCard ? null : (
-                    <div className="p-8 text-center text-nature-500 max-w-md mx-auto my-12">
+                    <div className="p-8 text-center text-text-muted dark:text-nature-500 max-w-md mx-auto my-12">
                         <p className="text-4xl opacity-50 mb-3">🌱</p>
                         <p className="text-base font-bold text-nature-950 dark:text-white mb-1">{t(emptyFindLine.text)}</p>
-                        <p className="text-sm text-nature-600 dark:text-nature-400 mb-6">
+                        <p className="text-sm text-text-muted mb-6">
                             {groupCategoryFilter === 'projects'
                                 ? t('Got an idea that needs Beans? Start a project.')
                                 : groupCategoryFilter === 'enterprises'
@@ -1127,11 +1127,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                         aria-modal="true"
                         aria-labelledby="propose-modal-title"
                         onClick={(e) => e.stopPropagation()}
-                        className="bg-nature-900 border border-nature-800 rounded-2xl p-6 w-full max-w-lg shadow-xl space-y-4 animate-in zoom-in-95 duration-200 text-white max-h-[90vh] overflow-y-auto"
+                        className="bg-white dark:bg-nature-900 border border-border-primary rounded-2xl p-6 w-full max-w-lg shadow-xl space-y-4 animate-in zoom-in-95 duration-200 text-text-primary dark:text-white max-h-[90vh] overflow-y-auto"
                         style={{ paddingBottom: 'calc(var(--bottom-nav-offset) + 1.5rem)' }}
                     >
                         <div className="flex justify-between items-center">
-                            <h2 id="propose-modal-title" className="text-lg font-black text-white">
+                            <h2 id="propose-modal-title" className="text-lg font-black text-text-primary dark:text-white">
                                 {newLifecycle === 'bounded'
                                     ? t('Start a project')
                                     : newLifecycle === 'ongoing'
@@ -1142,7 +1142,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 type="button"
                                 aria-label={t('Close dialog')}
                                 onClick={() => setShowNewModal(false)}
-                                className="text-nature-400 hover:text-white text-lg font-bold min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2"
+                                className="text-text-muted hover:text-text-primary dark:hover:text-white text-lg font-bold min-w-[44px] min-h-[44px] flex items-center justify-center -mr-2"
                             >
                                 ✕
                             </button>
@@ -1151,7 +1151,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                         <form onSubmit={submitNewEnterprise} className="space-y-4">
                             {/* Lifecycle choice: Bounded Project vs Ongoing Enterprise */}
                             <div>
-                                <label className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-2">
+                                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-2">
                                     {t('WHAT IS IT?')}
                                 </label>
                                 <div className="grid grid-cols-2 gap-2">
@@ -1161,8 +1161,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                         onClick={() => setNewLifecycle('bounded')}
                                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all text-left flex flex-col gap-0.5 ${
                                             newLifecycle === 'bounded'
-                                                ? 'bg-emerald-950/60 border-emerald-500 text-emerald-300'
-                                                : 'bg-nature-800/60 border-nature-700 text-nature-400 hover:text-white'
+                                                ? 'bg-bp-chip-ok-tint border-bp-commit-fill text-bp-chip-ok-ink dark:bg-emerald-950/60 dark:border-emerald-500 dark:text-emerald-300'
+                                                : 'bg-bg-card border-border-input text-text-muted dark:text-nature-300 hover:text-text-primary dark:bg-nature-800/60 dark:border-nature-700 dark:hover:text-white'
                                         }`}
                                     >
                                         <span>{t('🌱 Project')}</span>
@@ -1174,8 +1174,8 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                         onClick={() => setNewLifecycle('ongoing')}
                                         className={`py-2 px-3 rounded-xl border text-xs font-bold transition-all text-left flex flex-col gap-0.5 ${
                                             newLifecycle === 'ongoing'
-                                                ? 'bg-emerald-950/60 border-emerald-500 text-emerald-300'
-                                                : 'bg-nature-800/60 border-nature-700 text-nature-400 hover:text-white'
+                                                ? 'bg-bp-chip-ok-tint border-bp-commit-fill text-bp-chip-ok-ink dark:bg-emerald-950/60 dark:border-emerald-500 dark:text-emerald-300'
+                                                : 'bg-bg-card border-border-input text-text-muted dark:text-nature-300 hover:text-text-primary dark:bg-nature-800/60 dark:border-nature-700 dark:hover:text-white'
                                         }`}
                                     >
                                         <span>{t('🏛️ Enterprise')}</span>
@@ -1186,7 +1186,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
 
                             {/* Title */}
                             <div>
-                                <label className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
+                                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1">
                                     {t('Name / Title')}
                                 </label>
                                 <input
@@ -1196,14 +1196,14 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     value={newTitle}
                                     onChange={(e) => setNewTitle(e.target.value)}
                                     aria-invalid={isBad('title') || undefined}
-                                    className={`w-full bg-nature-800 border ${fieldBorder('title')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                    className={`w-full bg-white dark:bg-nature-800 placeholder-text-muted dark:placeholder-gray-400 border ${fieldBorder('title')} rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                 />
                             </div>
 
                             {/* Purpose Statement (required per docs §2.1) */}
                             <div>
-                                <label className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
-                                    {t('Purpose Statement')} <span className="text-emerald-400">*</span>
+                                <label className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1">
+                                    {t('Purpose Statement')} <span className="text-bp-ink-success">*</span>
                                 </label>
                                 <textarea
                                     required
@@ -1212,7 +1212,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     value={newDescription}
                                     onChange={(e) => setNewDescription(e.target.value)}
                                     aria-invalid={isBad('description') || undefined}
-                                    className={`w-full bg-nature-800 border ${fieldBorder('description')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                    className={`w-full bg-white dark:bg-nature-800 placeholder-text-muted dark:placeholder-gray-400 border ${fieldBorder('description')} rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                 />
                             </div>
 
@@ -1220,7 +1220,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                             {newLifecycle === 'bounded' && (
                                 <div className="grid grid-cols-2 gap-3">
                                     <div>
-                                        <label htmlFor="propose-goal" className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
+                                        <label htmlFor="propose-goal" className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1">
                                             {t('Goal Amount (🫘 Beans)')}
                                         </label>
                                         {/* Text, not a number box: a number box's step refused 2.50 and reads only the browser's
@@ -1236,11 +1236,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                             value={newGoal}
                                             onChange={(e) => setNewGoal(e.target.value)}
                                             aria-invalid={isBad('goal') || undefined}
-                                            className={`w-full bg-nature-800 border ${fieldBorder('goal')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                            className={`w-full bg-white dark:bg-nature-800 placeholder-text-muted dark:placeholder-gray-400 border ${fieldBorder('goal')} rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                         />
                                     </div>
                                     <div>
-                                        <label htmlFor="propose-deadline" className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
+                                        <label htmlFor="propose-deadline" className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1">
                                             {t('Deadline (Optional)')}
                                         </label>
                                         {/* A day on the member's calendar, today to the community's limit, as the phone's picker
@@ -1253,7 +1253,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                             value={newDeadline}
                                             onChange={(e) => setNewDeadline(e.target.value)}
                                             aria-invalid={isBad('deadline') || undefined}
-                                            className={`w-full bg-nature-800 border ${fieldBorder('deadline')} rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
+                                            className={`w-full bg-white dark:bg-nature-800 placeholder-text-muted dark:placeholder-gray-400 border ${fieldBorder('deadline')} rounded-xl px-3 py-2 text-sm text-text-primary dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-500`}
                                         />
                                     </div>
                                 </div>
@@ -1263,11 +1263,11 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 "avatar and cover photo are different"): an enterprise is offered it right after Start, so only an
                                 enterprise's form says so; a project's is still chosen later in Manage. */}
                             <div>
-                                <label htmlFor="propose-logo" className="block text-xs font-bold text-nature-400 uppercase tracking-wider mb-1">
+                                <label htmlFor="propose-logo" className="block text-xs font-bold text-text-muted uppercase tracking-wider mb-1">
                                     {t('LOGO')}
                                 </label>
                                 {newLifecycle === 'ongoing' && (
-                                    <p className="m-0 mb-1 text-xs text-nature-400">{t('You can add a banner photo next.')}</p>
+                                    <p className="m-0 mb-1 text-xs text-text-muted">{t('You can add a banner photo next.')}</p>
                                 )}
                                 {/* With a logo chosen, no "Choose File · No file chosen" above it (owed web walk, 25 Dec 2026): Remove
                                     photo brings the box back, and a preset below still changes it. */}
@@ -1277,15 +1277,15 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                     accept="image/*"
                                     onChange={handlePhotoUpload}
                                     hidden={newPhotos.length > 0}
-                                    className="text-xs text-nature-400 file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-nature-800 file:text-nature-200 hover:file:bg-nature-700 cursor-pointer"
+                                    className="bg-transparent text-xs text-text-muted file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-bp-chip-quiet-tint file:text-text-secondary dark:file:bg-nature-800 hover:file:bg-nature-200 dark:hover:file:bg-nature-700 cursor-pointer"
                                 />
                                 {newPhotos.length > 0 && (
                                     <div className="mt-2 flex items-center gap-2">
-                                        <img src={resolveAvatarUrl(newPhotos[0]) || ''} alt={t('Preview')} className="w-12 h-12 rounded-full object-cover border border-nature-700" />
+                                        <img src={resolveAvatarUrl(newPhotos[0]) || ''} alt={t('Preview')} className="w-12 h-12 rounded-full object-cover border border-border-primary dark:border-nature-700" />
                                         <button
                                             type="button"
                                             onClick={() => setNewPhotos([])}
-                                            className="text-xs text-red-400 hover:underline"
+                                            className="text-xs text-bp-ink-danger hover:underline"
                                         >
                                             {t('Remove photo')}
                                         </button>
@@ -1293,7 +1293,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 )}
                                 <AvatarPresetPicker
                                     selected={newPhotos[0]}
-                                    headingClassName="text-nature-400"
+                                    headingClassName="text-text-muted"
                                     onSelect={(uri) => {
                                         // A photo still being read must not land over the preset chosen after it, nor open its crop.
                                         photoPick.current++;
@@ -1309,7 +1309,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 request failed: lib/no-answer.ts), in one line right above the button, where the member is: at the
                                 form's top, at 320 px it was out of sight (owed web walk, 25 Dec 2026). */}
                             {createError && (
-                                <div role="alert" data-testid="create-error" className="p-3 bg-red-950/40 border border-red-800 text-red-300 rounded-xl text-xs font-semibold break-words">
+                                <div role="alert" data-testid="create-error" className="p-3 bg-bp-chip-danger-tint border border-transparent text-bp-chip-danger-ink dark:bg-red-950/40 dark:border-red-800 dark:text-red-300 rounded-xl text-xs font-semibold break-words">
                                     {createError}
                                 </div>
                             )}
@@ -1318,7 +1318,7 @@ export function ProjectsPage({ identity, onOpenTreasury, initialSection = 'enter
                                 <button
                                     type="button"
                                     onClick={() => setShowNewModal(false)}
-                                    className="flex-1 py-2.5 rounded-xl border border-nature-700 text-nature-300 font-bold text-sm hover:bg-nature-800"
+                                    className="flex-1 py-2.5 rounded-xl border border-border-input dark:border-nature-700 text-text-secondary dark:text-nature-300 font-bold text-sm hover:bg-nature-100 dark:hover:bg-nature-800"
                                 >
                                     {t('Cancel')}
                                 </button>

@@ -3,7 +3,7 @@ slug: gifts
 title: Kutuma zawadi
 summary: Tuma maharagwe kwa mtu, bila kufanya biashara.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Kabla hujaweza
@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Unahitaji kuwa umekamilisha biashara sokoni, hata iwe ndogo kiasi gani.
 - Unaweza tu kutoa maharagwe unayoshikilia. Zawadi haiwezi kamwe kukupeleka chini ya sifuri.
 
-Hadi wakati huo kitufe husema kile kinachokosekana, kama vile **inahitaji biashara 1 iliyokamilika** au **inahitaji salio chanya**.
+Hadi hapo **Tuma Maharagwe** haifanyi kazi, na mstari chini yake unaeleza sababu: **Unaweza kutuma maharagwe baada ya biashara yako ya kwanza Sokoni.** au **Unaweza tu kutuma maharagwe uliyonayo. Kwa sasa huna.**
 
 Beji yako ya uaminifu haijalishi.
 
@@ -20,8 +20,8 @@ Beji yako ya uaminifu haijalishi.
 - Gusa **Leja**, kisha **Mkoba**, kisha **Tuma Maharagwe**.
 - Gusa **Chagua mpokeaji...**, tafuta jina lake na uliguse.
 - Andika **Kiasi**. Ongeza **Ujumbe** ukipenda, kama vile "Asante kwa nyanya".
-- Kagua **Mpokeaji anapokea**. Zawadi hazina ada, kwa hivyo anapata yote.
-- Gusa **Thibitisha Uhamisho**. Kwenye simu unaona **Imetumwa!**; kwenye programu ya wavuti fomu inafungwa na zawadi inaonekana katika miamala yako.
+- Kagua kiasi atakachopata, kinachoonyeshwa chini ya ujumbe. Zawadi hazina ada, kwa hivyo anapata yote.
+- Gusa **Tuma** (kitufe kinaonyesha ni Maharagwe mangapi). Kwenye simu unaona **Imetumwa!**; kwenye programu ya wavuti fomu inafungwa na zawadi inaonekana katika miamala yako.
 
 Zawadi haiwezi kurudishwa. Kagua jina kabla ya kutuma.
 

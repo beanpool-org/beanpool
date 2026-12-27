@@ -27,8 +27,8 @@ Ce que change votre confiance, c'est jusqu'où votre ligne de crédit peut desce
 
 ## Où les voir
 
-- **Registre**, puis **Niveaux :** votre badge, votre niveau de confiance actuel et ce qu'il vous manque pour atteindre le suivant. **Tous les niveaux** présente l'ensemble des badges. Un badge que vous n'avez pas encore atteint indique **Niveau suivant** ou **À venir**, avec le montant de confiance requis : une étape vers laquelle évoluer, jamais quelque chose qui vous est refusé.
-- **Ce qui bâtit votre confiance :** le volume de vos échanges, avec combien de personnes et votre évaluation.
+- **Registre**, puis **Niveaux :** votre badge, vos points de confiance et ce qu'il vous manque pour le niveau suivant. **Les quatre niveaux** montre chaque badge et où il commence : une étape vers laquelle évoluer, jamais quelque chose qui vous est refusé.
+- **Ce qui construit vos points de confiance :** ce que vous avez échangé sur le Marché, avec combien de personnes, et vos avis.
 - Sur les annonces et les profils, à côté du nom de chaque membre.
 
 Sur le téléphone, le filtre **Confiance** du Marché permet de n'afficher que les publications des membres ayant un badge donné ou supérieur, uniquement les **Arrivants**, ou uniquement les membres **Fondateurs**, qui n'ont pas encore conclu d'échange. Dans l'application web, **🌱 Nouveaux membres** affiche les publications des membres n'ayant pas encore échangé.

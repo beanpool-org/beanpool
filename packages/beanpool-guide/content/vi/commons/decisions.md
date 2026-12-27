@@ -3,7 +3,7 @@ slug: decisions
 title: Bỏ phiếu cho Quyết định
 summary: Tìm các Quyết định đang mở, bỏ phiếu, đổi phiếu bầu và xem kết quả.
 related: proposing-a-decision, rules, polls, commons-fund, the-top-bar, beans-and-the-global-community
-source-hash: 14515121c418382d
+source-hash: 452e31ef4dab0c7b
 ---
 
 ## Nơi tìm
@@ -59,4 +59,4 @@ Nhấn **Lịch sử quyết định**. Chọn **Tất cả**, **Đã thực thi
 
 ## Xem thêm
 
-Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh tiêu đề Commons để biết cách thức hoạt động của đậu trong Commons và việc bỏ phiếu. Trong ứng dụng web, mở **Sổ cái**, nhấn **Ví**, sau đó nhấn **Quỹ Commons ⓘ**.
+Trên điện thoại, nhấn vào biểu tượng **ⓘ** bên cạnh tiêu đề Commons để biết cách thức hoạt động của đậu trong Commons và việc bỏ phiếu. Trong ứng dụng web, mở **Sổ cái**, nhấn **Ví**, sau đó nhấn **Commons ⓘ**.

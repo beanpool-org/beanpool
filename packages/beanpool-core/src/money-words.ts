@@ -17,8 +17,8 @@ import { formatCount, formatNumber, t, tn, word, wordn, type WordKey } from './w
 import { FEE_DEN, FEE_NUM, dealAmountFor, feeOf, formatHundredths, isHundredths, isMoveAmount, type Hundredths } from './hundredths.js';
 import type { ParsedAmount } from './amount-input.js';
 import { priceUnitTakesQuantity } from './price-units.js';
-import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, type TierName } from './protocol.js';
-import { CIRCULATION_FREE_BEANS } from './circulation.js';
+import { PER_COUNTERPARTY_VOLUME_CAP, PROTOCOL_CONSTANTS, TIER_LEVELS, tierIndexForCredit, type TierName } from './protocol.js';
+import { CIRCULATION_BRACKETS, CIRCULATION_FREE_BEANS, monthlyCirculation } from './circulation.js';
 import type { DealQuantityUnit } from './lending.js';
 
 // ── How an amount is written (§2.2) ──────────────────────────────────────────────────────────────────────────────
@@ -181,10 +181,10 @@ export function priceTip(): string {
 // ── Levels (§2.7) ────────────────────────────────────────────────────────────────────────────────────────────────
 
 export const LEVEL_NAME_WORDS: Readonly<Record<TierName, WordKey>> = {
-    Newcomer: word('Newcomer'),
-    Resident: word('Resident'),
-    Steward: word('Steward'),
-    Elder: word('Elder'),
+    Newcomer: word('Newcomer', 'trust tier'),
+    Resident: word('Resident', 'trust tier'),
+    Steward: word('Steward', 'trust tier'),
+    Elder: word('Elder', 'trust tier'),
 };
 
 export const LEVEL_WORDS = {
@@ -261,6 +261,45 @@ export function moreToTradeLine(more_c: Hundredths, people: number): string {
         beans: beansAmount(more_c),
         people: tn(people, '{n} new person', '{n} new people', { n: formatCount(people) }),
     });
+}
+
+/** An owner or admin's badge raises the level shown above what the trust points read (protocol withBadge). */
+export function badgeWasGiven(index: number, credit_c: Hundredths): boolean {
+    return isHundredths(credit_c) && index > tierIndexForCredit(Math.max(0, credit_c));
+}
+
+// ── The Wallet (§2.7) ────────────────────────────────────────────────────────────────────────────────────────────
+
+export const WALLET_WORDS = {
+    yourBalance: word('Your balance'),
+    /** Under a quiet Send: the node sends only after a finished trade, and only Beans held (state-engine.ts). */
+    sendAfterTrade: word('You can send Beans after your first trade in the Market.'),
+    sendNoneHeld: word('You can only send Beans you hold. You hold none right now.'),
+    commons: word('The Commons'),
+    aboutCommons: word('About the Commons ›'),
+    creditLine: word('Credit line'),
+    heldInTrust: word('Held in trust'),
+    monthlyFee: word('Monthly fee'),
+} as const;
+
+/** Above this the Wallet says the fee takes more (circulation.ts: the 2% bracket starts here). */
+const HIGH_BALANCE: Hundredths = CIRCULATION_BRACKETS[0]!.maxInBracket + CIRCULATION_BRACKETS[1]!.maxInBracket + CIRCULATION_BRACKETS[2]!.maxInBracket;
+
+/** "3.00 Beans a month, to the Commons", or that nothing goes. The charge is the node's own (monthlyCirculation). */
+export function monthlyFeeLine(balance_c: Hundredths): string {
+    const fee = monthlyCirculation(balance_c);
+    if (fee > 0) return tn(counted(fee), '{n} Bean a month, to the Commons', '{n} Beans a month, to the Commons', { n: formatHundredths(fee) });
+    if (balance_c <= CIRCULATION_FREE_BEANS) return tn(counted(CIRCULATION_FREE_BEANS), 'None. You hold {free} Bean or less.', 'None. You hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS) });
+    return t('None this month.');
+}
+
+/** The line for a large balance, or null. */
+export function highBalanceLine(balance_c: Hundredths): string | null {
+    if (!isHundredths(balance_c) || balance_c <= HIGH_BALANCE) return null;
+    return tn(counted(HIGH_BALANCE),
+        'You hold more than {n} Bean. The monthly fee takes a bigger share here. Beans are for using.',
+        'You hold more than {n} Beans. The monthly fee takes a bigger share here. Beans are for using.',
+        { n: formatHundredths(HIGH_BALANCE) });
 }
 
 // ── Deals (§2.3, §2.4) ───────────────────────────────────────────────────────────────────────────────────────────

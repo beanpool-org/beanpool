@@ -2,8 +2,8 @@
 /**
  * The global-previews audit, part (a) (scratch/global-previews-audit/REPORT.md "#2020 against the rest" 1 and 3; PHONE.md
  * §3 item 3): the phone Ledger's words stay true in preview, and its marker actions fit at 320 dp and 1.3× text.
- *  - In preview (a node that previews Beans: global) the Levels perk "Invite Members" and the note's "Anyone can invite"
- *    are not shown: inviting is off there, and the Invites screen says so. Local keeps both.
+ *  - Levels shows a level and nothing else, in preview and local (design §2.7): no perk, no invite, no credit line, no
+ *    Send. So nothing on it promises inviting where inviting is off (global).
  *  - Local's send says "Send Beans" (its words and its accessibility label), not "Send Credits": Beans is the currency.
  *  - In preview "Export CSV" with its 🏘️ pill is a full-width row of its own under RECENT TRANSACTIONS, like Send Beans;
  *    beside the heading it ran off the right edge at 320 dp. Local's plain Export CSV stays in the heading row.
@@ -163,7 +163,11 @@ const buttonNamed = (re: RegExp) => Array.from(host.querySelectorAll('button')).
 const sheet = () => host.querySelector('[data-testid="local-community-sheet"]');
 const closeSheet = async () => { const close = host.querySelector('[data-modal] [aria-label="Close"]'); if (close) await press(close); };
 
-const perkPills = () => Array.from(host.querySelectorAll('span')).filter(s => s.textContent === 'Invite Members');
+const openLevels = async () => press(Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Levels')!);
+const levelsWords = () => ['ledger-trust-card', 'levels-list', 'ledger-trust-builders']
+    .map((id) => host.querySelector(`[data-testid="${id}"]`)!.textContent).join(' ');
+/** What a level never says: it gives nothing and gates nothing. */
+const NOT_ON_LEVELS = /Invite|credit line|Send|perk|Credits/i;
 /** The element carrying a testID, or the nearest one that does, from el up. */
 const withTestId = (el: Element | null, id: string): Element | null => (el ? (el.getAttribute('data-testid') === id ? el : withTestId(el.parentElement, id)) : null);
 
@@ -171,41 +175,36 @@ for (const scheme of ['light', 'dark'] as const) {
     describe(`the Ledger's words, ${scheme}`, () => {
         beforeEach(() => { theme.dark = scheme === 'dark'; });
 
-        it('in preview, Levels promises no inviting: no "Invite Members" perk, no "Anyone can invite"; the rest of the note stays', async () => {
+        it('in preview, Levels promises nothing: no inviting, no credit line, no Send', async () => {
             rememberProfile('global', WORLDWIDE);
             await render(createElement(LedgerScreen));
             expect(text()).toContain(SAMPLE_COMMUNITY.member);
-            expect(perkPills()).toEqual([]);
-            expect(text()).not.toMatch(/Invite others to join/);
-            expect(text()).not.toMatch(/Anyone can invite/);
-            expect(text()).toMatch(/Levels are merit badges — they don't gate any action and give no credit\. Direct sends require a positive balance/);
+            await openLevels();
+            expect(levelsWords()).not.toMatch(NOT_ON_LEVELS);
+            expect(levelsWords()).toContain('A level is recognition, not permission. It gives no credit.');
             // L3: a member visiting the preview ledger records saw_ledger: true once on mount
             expect(net.calls).toEqual(['db.signedRequest']);
         });
 
-        it('local: the perk and "Anyone can invite" stay, and the send says Send Beans in its words and its label', async () => {
+        it('local: Levels is the same, and the send says Send Beans in its words and its label', async () => {
             rememberProfile('local', { beans: true, showcase: false });
             net.answer = name => (name === 'getBalance' ? Promise.resolve({ ...sampleBalance(), balance: 20, earnedCredit: 9 }) : undefined);
             await render(createElement(LedgerScreen));
             expect(text()).toContain('RealMember');
-            expect(perkPills()).toHaveLength(1);
-            expect(text()).toContain('Invite others to join');
-            expect(text()).toMatch(/Anyone can invite\./);
-            expect(text()).toContain('Send Beans');
-            await press(host.querySelector('[data-testid="ledger-wallet-tab"]')!);
             const send = host.querySelector('button[aria-label="Send Beans"]');
             expect(send?.textContent).toBe('Send Beans');
             expect(text()).not.toMatch(/Send Credits/);
+            await openLevels();
+            expect(levelsWords()).not.toMatch(NOT_ON_LEVELS);
         });
 
-        it('local: "Invite Members" is a button that opens People at Invites (sweep A10: it looked tappable and did nothing)', async () => {
+        it('local: the ⓘ on the level card opens the guide\'s page on levels', async () => {
             rememberProfile('local', { beans: true, showcase: false });
             net.answer = name => (name === 'getBalance' ? Promise.resolve({ ...sampleBalance(), balance: 20, earnedCredit: 9 }) : undefined);
             await render(createElement(LedgerScreen));
-            const pill = withTestId(perkPills()[0] ?? null, 'ledger-invite-members');
-            expect(pill?.getAttribute('role')).toBe('button');
-            await press(pill!);
-            expect(routes.pushed).toEqual([{ pathname: '/(tabs)/people', params: { view: 'invites' } }]);
+            await openLevels();
+            await press(host.querySelector('button[aria-label="How trust works"]')!);
+            expect(routes.pushed).toEqual([{ pathname: '/guide/[slug]', params: { slug: 'trust-badges' } }]);
         });
     });
 

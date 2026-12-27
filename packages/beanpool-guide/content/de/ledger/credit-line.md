@@ -3,7 +3,7 @@ slug: credit-line
 title: Dein Kreditrahmen
 summary: Wie weit du ins Minus gehen kannst und wie dieser Rahmen wächst.
 related: trust-badges, trading-partner-limit, how-it-works, posting, credit-risk, what-the-admins-can-see
-source-hash: aff4b0e294266e83
+source-hash: a5f90f2afc41fcef
 ---
 
 ## Was es ist
@@ -12,24 +12,24 @@ Dein Kreditrahmen lässt dich mehr Bohnen ausgeben, als du hast, und unter null 
 
 ## Wo du ihn siehst
 
-Im **Buch** zeigt oben eine Karte, wo du stehst. Zwei Sätze nennen die Summen, zum Beispiel „Du schuldest 50 Bohnen“ und „Du kannst 450 mehr von deinem Kreditrahmen von 500 ausgeben.“
-
-Darunter ist eine Leiste in Regenbogenfarben:
+Im **Buch** zeigt oben eine Karte **Dein Kontostand** als Leiste in Regenbogenfarben. Sie steht über beiden Tabs:
 
 - der Punkt zeigt, wo dein Kontostand jetzt steht;
 - **0**, in der Mitte, ist **ausgeglichen**: Du hast so viel gegeben, wie du erhalten hast;
 - das linke Ende ist **dein Limit**: das Tiefste, bis zu dem dein Kontostand gehen kann;
-- bei **+200** steht **Monatsgebühr beginnt**: Hältst du mehr als 200 Bohnen, fällt auf den Teil darüber eine kleine Monatsgebühr an (siehe „Die Umlaufgebühr“);
+- bei **+200** steht **Gebühr beginnt**: Hältst du mehr als 200 Bohnen, fällt auf den Teil darüber eine kleine Monatsgebühr an (siehe „Die Umlaufgebühr“);
 - der dünne Streifen unter der linken Hälfte zeigt, woraus dein Kreditrahmen besteht: Ein voller Block ist Kredit, den du durch Handeln erarbeitet hast, ein umrandeter Block ist Kredit, für den jemand für dich einsteht;
 - ein gestreifter Teil ist vorerst geschlossen: Deine aktiven Angebote öffnen ihn.
 
-Eine Zeile unter der Leiste nennt die Teile und immer den ganzen Rahmen, zum Beispiel „Kreditrahmen 500: ■ Durch Handeln bisher erarbeitet 0 · □ @Jane hat mit 500 gebürgt“. Bevor du einen Kreditrahmen hast, ist die linke Hälfte gestreift und zeigt **noch kein Kreditrahmen**.
+Bevor du einen Kreditrahmen hast, ist die linke Hälfte gestreift und zeigt **noch kein Kredit**.
+
+Unter **Wallet**, unterhalb der Tabs, nennen zwei Sätze die Summen, zum Beispiel „Du schuldest 50 Bohnen“ und „Du kannst 450 mehr von deinem Kreditrahmen von 500 ausgeben.“ Darunter, und unter einem Hinweis, falls es einen gibt, nennt eine Zeile die Teile und immer den ganzen Rahmen, zum Beispiel „Kreditrahmen 500: ■ Durch Handeln bisher erarbeitet 0 · □ @Jane hat mit 500 gebürgt“.
 
 Tippe auf die Karte, auf dem Smartphone oder im Web, um **Deine Bohnen und dein Kreditrahmen** zu öffnen, wo jeder Teil erklärt wird.
 
 ## Wie er sich öffnet
 
-Er beginnt bei null. Er öffnet sich, sobald du deinen ersten Handel im Markt abschließt, wie klein er auch ist, oder wenn ein Bürge für dich bürgt, in der Einladung, über die du gekommen bist, oder auf deinem Profil. Bis dahin steht auf der Karte **noch kein Kreditrahmen**. Mit Bohnen, die du hältst, kannst du trotzdem handeln.
+Er beginnt bei null. Er öffnet sich, sobald du deinen ersten Handel im Markt abschließt, wie klein er auch ist, oder wenn ein Bürge für dich bürgt, in der Einladung, über die du gekommen bist, oder auf deinem Profil. Bis dahin steht auf der Karte **noch kein Kredit**. Mit Bohnen, die du hältst, kannst du trotzdem handeln.
 
 ## Wer ihn sehen kann
 
@@ -48,7 +48,7 @@ Wie viel von deinem Kreditrahmen du nutzen kannst, hängt von deinen Angeboten a
 - Dein erstes Angebot öffnet alles, wofür andere für dich einstehen (eine Bürgschaft, ein Geschenk an Kreditrahmen, den bekannten Kreditrahmen), und das bleibt offen: Nimmst du dieses Angebot später herunter, schließt es sich nicht wieder. Siehe „Kredit, den du bekommen hast“.
 - Was du durch Handeln erarbeitet hast, öffnet sich schrittweise mit deinen aktiven Angeboten: 1 aktives Angebot öffnet die ersten 200 davon, 2 öffnen 500, 3 öffnen 1.000, 4 öffnen 1.500 und 5 öffnen 2.000. Ohne aktives Angebot ist nichts davon offen.
 
-Die Karte sagt, was offen ist. Zum Beispiel: „Du kannst 380 mehr ausgeben: Dein aktives Angebot öffnet 500 von deinem Kreditrahmen von 900.“ und darunter „400 sind vorerst geschlossen. Ein weiteres aktives Angebot öffnet 800 von deinen 900, und 3 aktive Angebote öffnen alles.“ Vor deinem ersten Angebot steht dort zum Beispiel „Deine 100 Bohnen von Marty warten auf dich. Teile eine Sache, die du anbieten könntest, dann kannst du sie nutzen.“ oder „Dein Kreditrahmen von 500 ruht. Veröffentliche ein Angebot, und alles öffnet sich.“
+**Wallet** sagt, was offen ist. Zum Beispiel: „Du kannst 380 mehr ausgeben: Dein aktives Angebot öffnet 500 von deinem Kreditrahmen von 900.“ und darunter „400 sind vorerst geschlossen. Ein weiteres aktives Angebot öffnet 800 von deinen 900, und 3 aktive Angebote öffnen alles.“ Vor deinem ersten Angebot steht dort zum Beispiel „Deine 100 Bohnen von Marty warten auf dich. Teile eine Sache, die du anbieten könntest, dann kannst du sie nutzen.“ oder „Dein Kreditrahmen von 500 ruht. Veröffentliche ein Angebot, und alles öffnet sich.“
 
 ## In einer bekannten Community
 
@@ -68,7 +68,7 @@ In manchen Communitys kann jedes Mitglied Leute einladen, sodass die Admins nich
 Die Admins deiner Community können den Kreditrahmen eines Mitglieds einfrieren: den ganzen Rahmen oder, in einer bekannten Community, den Teil, der aus der Bestätigung als Mitglied stammt.
 
 - Frieren sie den ganzen Rahmen ein oder besteht dein Rahmen nur aus dem bestätigten Teil, steht im Buch **Dein Kreditrahmen ist eingefroren**: Solange das gilt, kannst du nicht ins Minus ausgeben, aber du kannst weiterhin verkaufen, Bohnen empfangen und ausgeben, was du über null hältst. Warst du im Minus, als sie ihn eingefroren haben, nennt das Buch auch, wie viele Bohnen du im Minus bist: Verkaufen oder Bohnen empfangen bringt dich wieder nach oben, und sobald du über null bist, kannst du ausgeben, was du hältst.
-- Frieren sie den bestätigten Teil ein und du hast auch Kredit aus einer Bürgschaft, einem Geschenk an Kreditrahmen, aus Handel oder einem Zuschuss, bleibt die Leiste, mit einem Hinweis darunter, dass der bestätigte Teil eingefroren ist und der Rest wie gewohnt funktioniert. Liegst du unter dem, was übrig bleibt, zeigt das Buch auch **Ausgaben pausiert** (unten).
+- Frieren sie den bestätigten Teil ein und du hast auch Kredit aus einer Bürgschaft, einem Geschenk an Kreditrahmen, aus Handel oder einem Zuschuss, bleibt die Leiste, mit einem Hinweis unter **Wallet**, dass der bestätigte Teil eingefroren ist und der Rest wie gewohnt funktioniert. Liegst du unter dem, was übrig bleibt, zeigt das Buch auch **Ausgaben pausiert** (unten).
 
 Solange dein Kreditrahmen eingefroren ist, kann niemand für dich bürgen, und die App sagt das allen, die es versuchen.
 

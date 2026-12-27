@@ -4,7 +4,7 @@ title: Bakiyeniz ve geçmişiniz
 summary: Kaç fasulyeniz var, ne kadarı bekletiliyor, her takas ve hediye, ve bakiyenizi kimlerin görebileceği.
 related: credit-line, gifts, circulation-fee, my-deals, beans-and-the-global-community
 help: Fasulyeleriniz: Sahip olduklarınız, takasta tutulanlar, her takas ve hediye. Herkes sıfırdan başlar.
-source-hash: 9a2cebf4cdf0ea95
+source-hash: 37384dacdaea39e0
 ---
 
 ## Açma
@@ -13,19 +13,18 @@ Sekme satırında **Defter** seçeneğine dokunun. Bakiyeniz sağ üstte **FASUL
 
 Küresel toplulukta Fasulye yoktur; bu nedenle Defter, yerel bir topluluk olan Örnek Vadi'den **🏘️ Yerel topluluk** olarak işaretlenmiş örnek bir üyeyi gösterir. Düğmeleri, Fasulyelerin neden yerel bir toplulukta yaşadığını açıklar ve hiçbir şey göndermez. "Fasulye ve küresel topluluk" bölümüne bakın.
 
-Defter'in iki sekmesi vardır: **Seviyeler** (güveniniz, "Güven rozetleri" bölümüne bakın) ve **Cüzdan**. Telefonda doğrudan Cüzdan'a gitmek için bakiyenize dokunun.
+Defter, **Cüzdan** sekmesinde açılır. İkinci sekmesi **Seviyeler** (güveniniz, bkz. "Güven rozetleri"). Bakiyeniz ve çubuğu ikisinin de üstündedir.
 
 ## Cüzdan sekmesi
 
-- **Bakiyeniz**, saat başına 40 fasulyeden yaklaşık kaç saatlik yardıma karşılık geldiği ve kredi limitiniz.
-- **Ortak:** topluluğunuzun paylaşılan havuzu.
-- **Kredi limiti:** sıfırın ne kadar altına inebileceğiniz, bir rakam olarak: 500, −500'e kadar inebileceğiniz anlamına gelir. "Kredi limitiniz" bölümüne bakın.
+- **Ortak Alan:** topluluğunuzun paylaşılan havuzu.
+- **Kredi limiti:** sıfırın ne kadar altına inebileceğiniz, bir rakam olarak: 500, −500'e kadar inebileceğiniz anlamına gelir. Ayrıca bunun yaklaşık ne kadar yardım ettiği de yazar; saati 40 fasulyeden. "Kredi limitiniz" bölümüne bakın.
 - Varsa, devam eden anlaşmalarda tutulan fasulyelerinizin kaç tane olduğu. **Anlaşmaların** ekranını bu anlaşmaların bulunduğu **Devam Ediyor** bölümünde açmak için ona dokunun. Web'de bu, **Güvencede tutuluyor** kutusudur.
-- **Topluluk Dolaşımı:** fasulye tuttuğunuzda görünür. "Dolaşım ücreti" bölümüne bakın.
+- **Aylık ücret:** fasulye tuttuğunuzda görünür. "Dolaşım ücreti" bölümüne bakın.
 - **Proje taahhütleri:** varsa projelere taahhüt ettiğiniz fasulyeler.
 - **Fasulye Gönder:** hediye gönderin. "Hediye gönderme" bölümüne bakın.
 
-Web uygulamasında Cüzdan sekmesi daha kısadır: **Kredi limiti**, **Ortak Havuz**, **Güvencede tutuluyor** (fasulye tutulduğunda), **Fasulye Gönder** ve **Topluluk Dolaşımı**. Bakiyeniz Defter'in üst kısmındadır.
+Web uygulamasında Cüzdan sekmesi daha kısadır: **Kredi limiti**, **Ortak Alan**, **Güvencede tutuluyor** (fasulye tutulduğunda), **Fasulye Gönder** ve **Aylık ücret**. Bakiyeniz Defter'in üst kısmındadır.
 
 ## Son işlemler
 
@@ -33,7 +32,7 @@ En yeniden başlayarak her takas, hediye ve ücret; bir not, zaman ve artı veya
 
 Bir anlaşmada tutulan (ya da bir anlaşmadan ödenen veya iade edilen) fasulyelere ait bir satır, telefonda ve web uygulamasında, ona dokunduğunuzda o anlaşmayı açar. Anlaşmayı serbest bıraktığınız veya iptal ettiğiniz gönderiye gelirsiniz.
 
-Burada kredi verenler (sahipler, yöneticiler ve kefiller) bakiyenizi ve kredi limitinizi görebilir, bu işlemleri ise asla göremez ve her bakış kaydedilir. Kredi vermeyen üyeler ikisini de göremez ve bu işlemler size aittir. Bu ekrandaki **Kredi verebilen kişilerin gördüğü**, onların sizin hakkınızda ne gördüğünü gösterir. Bu kural da dahil olmak üzere topluluğunuzun kuralları "Bu topluluk nasıl işler" altındadır. Geri kalanı için "Yöneticilerin görebildikleri" ve "Gizliliğiniz" bölümlerine bakın. **CSV Olarak Dışa Aktar** (web uygulamasında **Benimkileri dışa aktar**) kendi işlemlerinizi bir dosya olarak kaydeder.
+Burada kredi verenler (sahipler, yöneticiler ve kefiller) bakiyenizi ve kredi limitinizi görebilir, bu işlemleri ise asla göremez ve her bakış kaydedilir. Kredi vermeyen üyeler ikisini de göremez ve bu işlemler size aittir. **Seviyeler** sekmesindeki **Kredi verebilen kişilerin gördüğü**, onların sizin hakkınızda ne gördüğünü gösterir. Bu kural da dahil olmak üzere topluluğunuzun kuralları "Bu topluluk nasıl işler" altındadır. Geri kalanı için "Yöneticilerin görebildikleri" ve "Gizliliğiniz" bölümlerine bakın. **CSV Olarak Dışa Aktar** (web uygulamasında **Benimkileri dışa aktar**) kendi işlemlerinizi bir dosya olarak kaydeder.
 
 Listede henüz arama veya filtreler bulunmamaktadır.
 

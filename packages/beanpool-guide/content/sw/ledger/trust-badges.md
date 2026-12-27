@@ -27,8 +27,8 @@ Kile ambacho uaminifu wako hubadilisha ni jinsi kikomo chako cha mkopo kinavyowe
 
 ## Mahali pa kuziona
 
-- **Leja**, kisha **Viwango:** beji yako, kiasi gani cha uaminifu ulicho nacho, na kiasi gani zaidi kuelekea kile kinachofuata. **Viwango vyote** huonyesha kila beji. Kile ambacho bado hujakifikia husema **Kiwango kinachofuata** au **Mbele**, kikiwa na kiasi cha uaminifu kinachohitajika: kitu cha kukua kuelekea huko, kamwe si kitu ulichonyimwa.
-- **Kinachojenga uaminifu wako:** kiasi gani ulichofanyia biashara, na watu wangapi, na ukadiriaji wako.
+- **Leja**, kisha **Viwango:** beji yako, pointi zako za uaminifu, na ngapi zaidi hadi ngazi inayofuata. **Ngazi nne** huonyesha kila beji na inapoanzia: kitu cha kukua kuelekea huko, kamwe si kitu ulichonyimwa.
+- **Kinachojenga pointi zako za uaminifu:** kiasi ulichofanya biashara Sokoni, na watu wangapi, na maoni kukuhusu.
 - Kwenye machapisho na wasifu, kando ya jina la kila mwanachama.
 
 Kwenye simu, kichujio cha **Uaminifu** cha Soko kinaweza kuonyesha machapisho tu kutoka kwa wanachama wenye beji fulani au ya juu zaidi, **Wageni** pekee, au wanachama **Waanzilishi** pekee, ambao bado hawajafanya biashara. Kwenye programu ya wavuti, **🌱 Wanachama wapya** huonyesha machapisho kutoka kwa wanachama ambao bado hawajafanya biashara.

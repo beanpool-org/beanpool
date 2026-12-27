@@ -45,7 +45,6 @@ const MOVED = [
 
 /** [file, key]: one-form counted Beans on main before this slice, for the next words slice. Only shrinks. */
 const NEXT = [
-    ["apps/native/app/(tabs)/ledger.tsx", "Nothing goes to the Commons while you hold {free} Beans or less."],
     ["apps/native/app/names-list.tsx", "Made @{callsign} a voucher with a budget of {amount} Beans."],
     ["apps/native/app/names-list.tsx", "They get a budget of {amount} Beans to vouch for the people they invite, up to 100 each. Every owner and admin can see this in the known floor’s log."],
     ["apps/native/app/post/[id].tsx", "✅ You took this up on {date} · {n} Beans held in trust"],
@@ -68,7 +67,6 @@ const NEXT = [
     ["apps/pwa/src/lib/credit-sight.ts", "Raised the known floor for @{name} to {amount} Beans."],
     ["apps/pwa/src/lib/credit-sight.ts", "Raised vouch for @{name} to {total} Beans."],
     ["apps/pwa/src/lib/credit-sight.ts", "Vouched {amount} Beans for @{name}."],
-    ["apps/pwa/src/pages/LedgerPage.tsx", "Nothing goes to the Commons while you hold {free} Beans or less."],
     ["apps/pwa/src/pages/MarketplacePage.tsx", "✅ You took this up on {date} · {n} Beans held in trust"],
     ["apps/pwa/src/pages/PublicProfilePage.tsx", "Raised vouch for @{name} to {total} Beans."],
     ["apps/pwa/src/pages/PublicProfilePage.tsx", "Vouched {amount} Beans for @{name}."],

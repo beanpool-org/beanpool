@@ -22,12 +22,14 @@ describe("the phone Wallet's Community Circulation box", () => {
         expect(src).not.toMatch(/CIRC_TICKS/);
     });
 
-    it('shows the amount and the next run only above the line, and a sentence through t() at or under it', () => {
+    it('says the month in core\'s one sentence, with the next run only when something goes', () => {
         expect(box.length).toBeGreaterThan(0);
-        expect(box).toMatch(/\{monthly > 0 && \(\s*\/\/[^\n]*\n\s*<CurrencyDisplay/);
-        expect(box).toMatch(/\{monthly > 0 \? \(\s*<View style=\{styles\.circRow\}>\s*<Text[^>]*>\{t\('per month → commons pool'\)\}/);
-        // The line is whole hundredths (core's CIRCULATION_FREE_BEANS), written as every figure is.
-        expect(box).toContain("t('Nothing goes to the Commons while you hold {free} Beans or less.', { free: formatHundredths(CIRCULATION_FREE_BEANS) })");
+        // core monthlyFeeLine: the amount above the line, and "None. You hold 200 Beans or less." at or under it.
+        expect(box).toContain('{monthlyFeeLine(balanceState.balance_c)}');
+        expect(box).toContain("testID={monthly > 0 ? 'ledger-circulation-fee' : 'ledger-circulation-free'}");
+        expect(box).toMatch(/\{monthly > 0 && \(\s*<Text[^>]*>\s*\{tn\(daysUntil,/);
+        // The amount is said once: no figure of its own beside the sentence.
+        expect(box).not.toContain('<CurrencyDisplay');
     });
 
     it('is nothing for the example member (85 Beans) and at 200, something just above', () => {

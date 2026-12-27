@@ -58,4 +58,4 @@ Tap **Decisions History**. Choose **All**, **Executed**, **Failed** or **Void**.
 
 ## More
 
-On the phone, tap the **ⓘ** beside the Commons title for how the Commons' beans and voting work. In the web app, open the **Ledger**, tap **Wallet**, then **Commons Pool ⓘ**.
+On the phone, tap the **ⓘ** beside the Commons title for how the Commons' beans and voting work. In the web app, open the **Ledger**, tap **Wallet**, then **The Commons ⓘ**.

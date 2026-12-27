@@ -27,8 +27,8 @@ Güveninizin değiştirdiği şey, kredi limitinizin ne kadar derine inebileceğ
 
 ## Nerede görünürler
 
-- **Defter**, ardından **Seviyeler:** rozetiniz, ne kadar güveniniz olduğu ve bir sonrakine ne kadar kaldığı. **Tüm seviyeler** her rozeti gösterir. Henüz ulaşmadığınız bir seviye, ne kadar güven gerektirdiğiyle birlikte **Sonraki seviye** veya **İleride** der: içine doğru büyüyeceğiniz bir şeydir, sizden saklanan bir şey asla değildir.
-- **Güveninizi ne oluşturur:** ne kadar takas yaptığınız, kaç kişiyle yaptığınız ve değerlendirmeniz.
+- **Defter**, ardından **Seviyeler:** rozetiniz, güven puanınız ve sonraki düzeye ne kadar kaldığı. **Dört düzey** her rozeti ve nerede başladığını gösterir: büyüyerek ulaşacağınız bir şeydir, sizden saklanan bir şey değil.
+- **Güven puanınızı oluşturanlar:** Pazar'da ne kadar takas yaptığınız, kaç kişiyle yaptığınız ve hakkınızdaki yorumlar.
 - Gönderilerde ve profillerde her üyenin adının yanında.
 
 Telefonda Pazar'ın **Güven** filtresi yalnızca belirli bir rozete veya daha yükseğine sahip üyelerin gönderilerini, yalnızca **Yeni Gelenler**'i veya henüz takas yapmamış **Kurucu** üyeleri gösterebilir. Web uygulamasında **🌱 Yeni üyeler**, henüz takas yapmamış üyelerin gönderilerini gösterir.

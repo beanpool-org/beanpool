@@ -3,7 +3,7 @@ slug: gifts
 title: Enviar un regalo
 summary: Envía frijoles a alguien, sin ningún intercambio de por medio.
 related: your-balance, credit-line, how-it-works, a-deal-step-by-step
-source-hash: 9927e17d9a57c539
+source-hash: f68d4ba1248f428b
 ---
 
 ## Antes de que puedas
@@ -11,7 +11,7 @@ source-hash: 9927e17d9a57c539
 - Debes haber completado un intercambio en el mercado, por pequeño que sea.
 - Solo puedes regalar frijoles que tienes. Un regalo nunca puede dejarte por debajo de cero.
 
-Hasta entonces el botón indica qué falta, como **requiere 1 intercambio completado** o **requiere saldo positivo**.
+Hasta entonces **Enviar frijoles** está desactivado, y una línea debajo dice por qué: **Podrás enviar frijoles después de tu primer intercambio en el Mercado.** o **Solo puedes enviar los frijoles que tienes. Ahora no tienes ninguno.**
 
 Tu insignia de confianza no influye.
 
@@ -20,8 +20,8 @@ Tu insignia de confianza no influye.
 - Toca **Registro**, luego **Billetera**, luego **Enviar frijoles**.
 - Toca **Seleccionar destinatario...**, busca su nombre y tócalo.
 - Escribe el **Monto**. Añade una **Nota** si gustas, como "Gracias por los tomates".
-- Comprueba **El destinatario recibe**. Los regalos no tienen comisión, por lo que reciben todo.
-- Toca **Confirmar transferencia**. En el teléfono ves **¡Enviado!**; en la app web el formulario se cierra y el regalo aparece en tus transacciones.
+- Comprueba lo que recibe, que aparece debajo de la nota. Los regalos no tienen comisión, por lo que reciben todo.
+- Toca **Enviar** (el botón dice cuántos frijoles). En el teléfono ves **¡Enviado!**; en la app web el formulario se cierra y el regalo aparece en tus transacciones.
 
 Un regalo no se puede recuperar. Comprueba el nombre antes de enviar.
 

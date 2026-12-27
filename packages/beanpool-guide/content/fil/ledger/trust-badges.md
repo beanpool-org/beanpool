@@ -27,8 +27,8 @@ Ang binabago ng iyong tiwala ay kung gaano kalalim ang maaabot ng iyong credit l
 
 ## Saan makikita ang mga ito
 
-- **Talaan**, pagkatapos ay **Mga Antas:** iyong badge, gaano kalaking tiwala ang mayroon ka, at gaano pa karami hanggang sa susunod. Ipinapakita ng **Lahat ng antas** ang bawat badge. Ang isa na hindi mo pa naaabot ay nagsasabing **Susunod na antas** o **Sa unahan**, kasama ang kung gaano kalaking tiwala ang kailangan nito: isang bagay na lalaguin, hindi kailanman isang bagay na ipinagkait sa iyo.
-- **Kung ano ang bumubuo sa iyong tiwala:** gaano karami ang iyong ipinagpalit, sa gaano karaming tao, at ang iyong rating.
+- **Talaan**, pagkatapos ay **Mga Antas:** iyong badge, iyong trust points, at gaano pa karami hanggang sa susunod na antas. Ipinapakita ng **Ang apat na antas** ang bawat badge at kung saan ito nagsisimula: isang bagay na lalaguin, hindi kailanman ipinagkait sa iyo.
+- **Ang bumubuo sa trust points mo:** gaano karami ang ipinagpalit mo sa Merkado, sa ilang tao, at ang mga review sa iyo.
 - Sa mga post at profile, sa tabi ng pangalan ng bawat miyembro.
 
 Sa telepono, maipapakita ng filter na **Tiwala** ng Merkado ang mga post lamang mula sa mga miyembrong may partikular na badge o mas mataas, **Mga Baguhan** lamang, o **Tagapagtatag** na mga miyembro lamang, na hindi pa nakikipagkalakalan. Sa web app, ipinapakita ng **🌱 Mga bagong miyembro** ang mga post mula sa mga miyembrong hindi pa nakikipagkalakalan.

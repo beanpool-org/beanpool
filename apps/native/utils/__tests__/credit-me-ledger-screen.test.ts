@@ -146,6 +146,10 @@ afterEach(() => { act(() => root.unmount()); host.remove(); });
 const render = async () => {
     await act(async () => { root.render(createElement(LedgerScreen) as any); });
     for (let i = 0; i < 6; i++) await act(async () => {});
+    // The Ledger opens on the Wallet; what givers see is with the level, on the Levels tab.
+    const levels = Array.from(host.querySelectorAll('button')).find((b) => b.textContent === 'Levels');
+    if (levels) await act(async () => { (levels as HTMLElement).click(); });
+    for (let i = 0; i < 6; i++) await act(async () => {});
 };
 const text = () => host.textContent ?? '';
 const card = () => host.querySelector('[data-testid="credit-seen-by-givers"]');
@@ -199,8 +203,8 @@ describe('a community that trades in Beans: the member\'s own Ledger', () => {
     it('is on the Levels tab, under the trust figures, and asks nothing else of the credit routes (red when it asks for the list, a card or the looks)', async () => {
         serve(ANSWER());
         await render();
-        expect(text().indexOf('WHAT BUILDS YOUR TRUST')).toBeGreaterThan(-1);
-        expect(text().indexOf('What people who give credit see')).toBeGreaterThan(text().indexOf('WHAT BUILDS YOUR TRUST'));
+        expect(text().indexOf('What builds your trust points')).toBeGreaterThan(-1);
+        expect(text().indexOf('What people who give credit see')).toBeGreaterThan(text().indexOf('What builds your trust points'));
         const credit = net.calls.filter((c) => c.includes('/api/credit') || c.includes('/api/vouchers/ask'));
         expect(credit).toEqual(['signedGet /api/credit/me']);
     });
@@ -237,7 +241,7 @@ describe('a community that trades in Beans: the member\'s own Ledger', () => {
         net.credit = { status: 'offline', body: {} };
         await render();
         expect(card()).toBeNull();
-        expect(text()).toContain('WHAT BUILDS YOUR TRUST');
+        expect(text()).toContain('What builds your trust points');
     });
 
     it('keeps nothing: no phone storage write holds a figure, a word of the card or the answer (red when the answer is cached for offline)', async () => {

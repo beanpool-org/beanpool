@@ -540,7 +540,7 @@ export function MessagesPage({ identity, openConversationId, onConversationOpene
     }, [showNewDm, membersOnDemand, identity.publicKey]);
     const messagesEndRef = useRef<HTMLDivElement>(null);
     // A photo that loads after the thread was scrolled keeps it at its newest line (lib/chat-follow-end.ts).
-    const followsEnd = useChatFollowsEnd(messagesEndRef, activeConv?.id ?? null);
+    const followsEnd = useChatFollowsEnd(activeConv?.id ?? null);
     const pollRef = useRef<number | null>(null);
     const [replyToMessage, setReplyToMessage] = useState<ApiMessage | null>(null);
     const replyToRef = useRef(replyToMessage);

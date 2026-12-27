@@ -5,12 +5,12 @@
  * It follows until the member scrolls up, and again once they are back at the end. A load then puts the end back in view;
  * a member reading higher up is never pulled down.
  */
-import { useEffect, useRef, type RefObject, type UIEvent } from 'react';
+import { useEffect, useRef, type SyntheticEvent, type UIEvent } from 'react';
 
 /** As near the end as counts as at it, in px: a fraction of a line, for zoomed screens' half pixels. */
 const AT_END = 8;
 
-export function useChatFollowsEnd(end: RefObject<HTMLElement | null>, chatId: string | null) {
+export function useChatFollowsEnd(chatId: string | null) {
     const follows = useRef(true);
     const lastTop = useRef(0);
     useEffect(() => { follows.current = true; lastTop.current = 0; }, [chatId]);
@@ -24,7 +24,7 @@ export function useChatFollowsEnd(end: RefObject<HTMLElement | null>, chatId: st
             else if (s.scrollTop < lastTop.current) follows.current = false;
             lastTop.current = s.scrollTop;
         },
-        /** For the thread's scroller: an image's load doesn't bubble, so it is taken on the way down. */
-        onLoadCapture: () => { if (follows.current) end.current?.scrollIntoView?.({ block: 'end' }); },
+        /** For the thread's scroller: an image's load doesn't bubble, so it is taken on the way down. To the very end, under the thread's own padding. */
+        onLoadCapture: (e: SyntheticEvent<HTMLElement>) => { if (follows.current) e.currentTarget.scrollTop = e.currentTarget.scrollHeight; },
     };
 }

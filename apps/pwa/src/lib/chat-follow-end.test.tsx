@@ -1,62 +1,54 @@
 import { fireEvent, render, screen } from '@testing-library/react';
-import { useRef } from 'react';
-import { describe, expect, it, vi } from 'vitest';
+import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { useChatFollowsEnd } from './chat-follow-end';
 
 function Thread({ chat }: { chat: string }) {
-    const end = useRef<HTMLDivElement>(null);
-    const follow = useChatFollowsEnd(end, chat);
+    const follow = useChatFollowsEnd(chat);
     return (
         <div data-testid="scroller" onScroll={follow.onScroll} onLoadCapture={follow.onLoadCapture}>
             <img alt="Photo message" src="data:," />
-            <div ref={end} />
         </div>
     );
 }
 
+const scroller = () => screen.getByTestId('scroller');
 /** jsdom lays nothing out: the scroller's sizes are given, and a scroll is its event. */
 function scrollTo(top: number) {
-    const s = screen.getByTestId('scroller');
-    Object.defineProperties(s, { scrollHeight: { configurable: true, value: 1000 }, clientHeight: { configurable: true, value: 400 }, scrollTop: { configurable: true, value: top } });
-    fireEvent.scroll(s);
+    Object.defineProperties(scroller(), { scrollHeight: { configurable: true, value: 1000 }, clientHeight: { configurable: true, value: 400 }, scrollTop: { configurable: true, writable: true, value: top } });
+    fireEvent.scroll(scroller());
 }
-const photoLoads = () => fireEvent.load(screen.getByAltText('Photo message'));
+/** Where the thread is left when a photo gets its height, `from` where it stood. */
+function photoLoadsAt(from: number): number {
+    scroller().scrollTop = from;
+    fireEvent.load(screen.getByAltText('Photo message'));
+    return scroller().scrollTop;
+}
 
 describe('a chat thread and a photo still loading', () => {
     it('opens at its newest line once the photo has its height; reading higher up is never pulled down', () => {
-        const scrolled = vi.fn();
-        Element.prototype.scrollIntoView = scrolled;
         const { rerender } = render(<Thread chat="a" />);
-        photoLoads();
-        expect(scrolled).toHaveBeenLastCalledWith({ block: 'end' });
 
-        // The smooth scroll to the end, part way: still following.
-        scrolled.mockClear();
+        // The smooth scroll to the end, part way: still following, and taken to the very end.
         scrollTo(100);
         scrollTo(300);
-        photoLoads();
-        expect(scrolled).toHaveBeenCalledTimes(1);
+        expect(photoLoadsAt(300)).toBe(1000);
 
         // Scrolled up to read, even only 150 px above the end.
-        scrolled.mockClear();
         scrollTo(600);
         scrollTo(450);
-        photoLoads();
-        expect(scrolled).not.toHaveBeenCalled();
+        expect(photoLoadsAt(450)).toBe(450);
 
         // Back at the end: following again.
         scrollTo(600);
-        photoLoads();
-        expect(scrolled).toHaveBeenCalledTimes(1);
+        expect(photoLoadsAt(600)).toBe(1000);
 
         // Another chat opens at its end, whatever was read in the last.
-        scrolled.mockClear();
+        scrollTo(600);
         scrollTo(200);
         rerender(<Thread chat="b" />);
-        photoLoads();
-        expect(scrolled).toHaveBeenCalledTimes(1);
+        expect(photoLoadsAt(200)).toBe(1000);
     });
 
     it('is what the Chat page\'s thread uses', () => {

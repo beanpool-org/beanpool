@@ -113,7 +113,9 @@ export function PostAuthorTrust({ callsign, energyCycled = 0, rating, mode = 'fu
                     </span>
                     {/* Stars / Founding mark */}
                     {rating && rating.count > 0 ? (
-                        <span className="text-[9px] text-amber-400 tracking-tighter">
+                        // Not drawn below 360 px: five stars beside the picture and the tier left a tile's name no room at all
+                        // ("D"). The listing's page shows them (DESIGN-market-small-screens-2612 §3.3: the name wins the space).
+                        <span data-testid="author-stars" className="text-[9px] text-amber-400 tracking-tighter max-[359px]:hidden">
                             {'★'.repeat(Math.min(Math.round(rating.average), 5))}
                         </span>
                     ) : (

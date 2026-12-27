@@ -173,7 +173,7 @@ export function WebRekey({ initialCode, onBound, onBack, deps = defaultDeps }: P
                         : t("They type it on their screen. Check the address above is your community's. Your old phone stops working for good.")}
                 </p>
                 <p role="status" style={{ color: 'var(--text-muted)', fontSize: '0.85rem' }}>{t('Waiting for your admin…')}</p>
-                {error && <p role="alert" style={{ color: '#dc2626', fontSize: '0.85rem' }}>{saidWords(error)}</p>}
+                {error && <p role="alert" style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem' }}>{saidWords(error)}</p>}
             </div>
         );
     }
@@ -235,7 +235,7 @@ export function WebRekey({ initialCode, onBound, onBack, deps = defaultDeps }: P
             </p>
             <label style={{ display: 'block', fontSize: '0.8rem', fontWeight: 700, marginTop: '0.75rem', marginBottom: '0.25rem' }} htmlFor="web-rekey-code">{t('The code')}</label>
             <input id="web-rekey-code" style={box} value={code} onChange={(e) => setCode(e.target.value)} placeholder={REKEY_CODE_PLACEHOLDER} autoCapitalize="characters" autoComplete="off" spellCheck={false} />
-            {error && <p role="alert" style={{ color: '#dc2626', fontSize: '0.85rem', marginTop: '0.5rem', lineHeight: 1.5 }}>{saidWords(error)}</p>}
+            {error && <p role="alert" style={{ color: 'var(--bp-ink-danger)', fontSize: '0.85rem', marginTop: '0.5rem', lineHeight: 1.5 }}>{saidWords(error)}</p>}
             <button type="button" style={primary} onClick={ask} disabled={phase === 'asking'}>{phase === 'asking' ? t('One moment…') : t('Continue')}</button>
             <button type="button" style={secondary} onClick={onBack}>{t('← Back')}</button>
         </div>

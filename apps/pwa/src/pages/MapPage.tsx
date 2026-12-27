@@ -63,6 +63,8 @@ import {
     onLivePostChange, registerLivePostTie, heldPostTie, applyLivePostChange, liveChangeMark, replayLiveChanges, postFitsList,
 } from '../lib/live-posts';
 import { MapCalendar, CARD_STOPS_AT_CALENDAR_CLASS, CHIPS_STOP_AT_CALENDAR_CLASS, calendarPanelWidth } from '../components/MapCalendar';
+import { PANEL_MIN_PX } from '../lib/category-panel';
+import { useNarrowScreen } from '../lib/useWideScreen';
 import { ScrollHintRow } from '../components/ScrollHintRow';
 import { MapStackList } from '../components/MapStackList';
 import { bubblesOnMap, planBubbleTap, stackPins, stackPinFromPost, type StackPin } from '../lib/map-stack';
@@ -383,6 +385,17 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const mapFilterState: MapFilterState<EventWindow> = { type: mapType, category: mapCategory, eventWindow };
     // The filter bar's height, measured, so the notes about where the pins were read from sit under it (two rows, and more at large text).
     const filterBarRef = useRef<HTMLDivElement | null>(null);
+    const narrow = useNarrowScreen();
+    // The category panel, and the room from its top to the window's foot (measured as it opens, and on a resize).
+    const [categoryPanel, setCategoryPanel] = useState<HTMLDivElement | null>(null);
+    const [categoryRoom, setCategoryRoom] = useState<number | null>(null);
+    useLayoutEffect(() => {
+        if (!categoryPanel) return;
+        const measure = () => setCategoryRoom(Math.round(window.innerHeight - categoryPanel.getBoundingClientRect().top));
+        measure();
+        window.addEventListener('resize', measure);
+        return () => window.removeEventListener('resize', measure);
+    }, [categoryPanel]);
     const [filterH, setFilterH] = useState(0);
     // Offers and All fill with the brand green, Needs with the action orange: the phone's pill colours, from the central tokens.
     const categoryFill = mapType === 'needs' ? 'bg-bp-action-fill text-bp-action-on' : 'bg-bp-commit-fill text-bp-commit-on';
@@ -3110,6 +3123,122 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 backToCalendarIfFromIt();
     }
 
+    // The filter bar's pieces that stand on row one, or on row two below 360 px (never both: see useNarrowScreen).
+    const clearFiltersButton = mapFiltersActive(mapFilterState) && (
+        <button
+            type="button"
+            data-testid="map-filter-clear"
+            aria-label={t('Clear filters')}
+            onClick={clearMapFilters}
+            className={`flex-shrink-0 min-h-[44px] min-w-[44px] px-2 rounded-full text-sm font-extrabold text-nature-600 dark:text-nature-300 cursor-pointer ${
+                // On row two it stands outside the pill group, so it needs a ground of its own over the map.
+                narrow ? 'pointer-events-auto border border-nature-200 dark:border-nature-700 bg-white/95 dark:bg-nature-900/95 shadow-md' : ''
+            }`}
+        >
+            <span aria-hidden="true">✕</span>
+        </button>
+    );
+    const calendarButton = (
+        <button
+            type="button"
+            data-testid="map-calendar-button"
+            aria-label={t('Calendar')}
+            aria-pressed={calendarOpen}
+            onClick={() => {
+                calendarFromDoor.current = false;
+                setCalendarOpen(open => !open);
+                setPreviewPost(null);
+                setStackList(stackShut);
+            }}
+            className={`flex-shrink-0 pointer-events-auto min-h-[48px] min-w-[48px] ${narrow ? 'px-2' : 'px-3.5'} rounded-full border text-sm font-bold shadow-md transition-colors flex items-center justify-center cursor-pointer ${
+                calendarOpen
+                    ? 'bg-violet-700 border-violet-700 text-white'
+                    : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
+            }`}
+        >
+            <svg data-calendar-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
+                <path d="M3.5 10h17M8 3v4M16 3v4" />
+                <circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" />
+                <circle cx="12" cy="14.5" r="0.6" fill="currentColor" />
+                <circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" />
+            </svg>
+        </button>
+    );
+    const mapFilterSecondRow = mapType === 'events' ? (
+        <ScrollHintRow
+            testId="event-window-chips"
+            role="group"
+            aria-label={t('Filter events by date')}
+            className="max-w-full flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain py-1"
+        >
+            {MAP_EVENT_WINDOWS.map(w => (
+                <button
+                    key={w.id}
+                    type="button"
+                    aria-pressed={eventWindow === w.id}
+                    onClick={() => { setEventWindow(w.id); setPreviewPost(null); fitEventPins(w.id); }}
+                    // Below 360 px the calendar button and the ✕ take part of this row, so a chip is no wider than the
+                    // room beside the ›, in smaller words that wrap ("Alle Veranstaltungen" then reads whole).
+                    className={`flex-shrink-0 ${narrow ? 'max-w-[calc(100%-1.75rem)] px-1.5 text-left text-[0.75rem] leading-tight' : 'whitespace-nowrap px-3.5 text-sm'} min-h-[48px] rounded-full border font-bold shadow-md transition-colors cursor-pointer ${
+                        eventWindow === w.id
+                            ? 'bg-violet-700 border-violet-700 text-white'
+                            : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
+                    }`}
+                >
+                    {w.id === 'all' ? t('All events') : w.id === 'today' ? t('Today') : w.id === 'weekend' ? t('This weekend') : t('Next 7 days')}
+                </button>
+            ))}
+        </ScrollHintRow>
+    ) : (
+        <div className="relative pointer-events-auto max-w-full min-w-0">
+            <button
+                type="button"
+                data-testid="map-category-chip"
+                aria-expanded={categoryOpen}
+                onClick={() => setCategoryOpen(open => !open)}
+                // Below 360 px the calendar button shares this row: the panel tiles' size keeps one long word ("Самовдосконалення") off it.
+                className={`${narrow ? 'max-w-full px-2 text-[0.7rem] leading-[1.15] [overflow-wrap:anywhere]' : 'whitespace-nowrap px-3.5 text-sm'} min-h-[44px] rounded-full border font-bold shadow-md transition-colors cursor-pointer ${
+                    mapCategory !== 'all'
+                        ? `${categoryFill} border-transparent`
+                        : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
+                }`}
+            >
+                {mapCategoryChipLabel(mapCategory, categoryOpen)}
+            </button>
+            {categoryOpen && (
+                <div
+                    data-testid="map-category-panel"
+                    ref={setCategoryPanel}
+                    role="group"
+                    aria-label={t('Filter by category')}
+                    className="absolute left-0 top-full mt-1.5 w-[min(24rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain grid gap-1 p-1 rounded-2xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-700 shadow-xl"
+                    style={{
+                        gridTemplateColumns: 'repeat(auto-fill, minmax(4.5rem, 1fr))',
+                        // From the panel's top to the bottom bar's: the room it has, and no more (the rest scrolls). In a short window
+                        // (a phone on its side) it keeps PANEL_MIN_PX and draws over the bar, stopped at the window's foot.
+                        maxHeight: categoryRoom === null ? 'min(60vh, 28rem)' : `min(60vh, 28rem, max(calc(${categoryRoom}px - var(--bottom-nav-offset, 0px) - 8px), min(${PANEL_MIN_PX}px, ${categoryRoom - 8}px)))`,
+                    }}
+                >
+                    {MAP_CATEGORY_CHIPS.map(c => (
+                        <button
+                            key={c.id}
+                            type="button"
+                            aria-pressed={mapCategory === c.id}
+                            onClick={() => { setMapCategory(c.id); setCategoryOpen(false); setPreviewPost(null); }}
+                            className={`min-h-[48px] px-0.5 py-1 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer ${
+                                mapCategory === c.id ? `${categoryFill} font-extrabold` : 'bg-black/5 dark:bg-white/10 text-nature-800 dark:text-oat-50 font-semibold'
+                            }`}
+                        >
+                            <span className="emoji-disc text-lg leading-snug" aria-hidden="true">{c.emoji}</span>
+                            <span className="text-[0.7rem] leading-tight">{t(c.label)}</span>
+                        </button>
+                    ))}
+                </div>
+            )}
+        </div>
+    );
+
     return (
         <>
         <div className="relative w-full h-full">
@@ -3188,9 +3317,11 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
             {/* The map's filter (the phone's, apps/native map.tsx; the rule is @beanpool/core map-type-filter.ts) and the Calendar
                 button (DESIGN-map-calendar-fable.md §2, §6). Row one: the type pills (All · Offers · Needs · Events) with a ✕ while
                 a filter is on, then the calendar button. Row two, always under it: one chip naming the category (it opens every
-                category as tiles) for All / Offers / Needs, or the date chips under Events. Each row scrolls sideways rather than
-                wraps, so it holds at 320px with large text. It sits under the header at every width: the header draws on the
-                map at md and up too (see AppHeader), so at md:top-3 the bar stood on the header's sync chip. */}
+                category as tiles) for All / Offers / Needs, or the date chips under Events. A row of pills or date chips scrolls
+                sideways rather than wraps. Below 360 px the calendar button and the ✕ stand on row two, after the chip or the
+                date chips, so the bar stays two rows and ends above the locate / zoom pill. It sits under the header at every
+                width: the header draws on the map at md and up too (see AppHeader), so at md:top-3 the bar stood on the
+                header's sync chip. */}
             {/* Hidden while composing: at 320px the New Post panel leaves only a strip of map to drop a pin in. */}
             {!showNewPost && (
                 <div
@@ -3221,7 +3352,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                         data-testid={`map-type-${pill.id}`}
                                         aria-pressed={on}
                                         onClick={() => selectMapType(pill.id)}
-                                        className={`flex-shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-full text-sm cursor-pointer transition-colors ${
+                                        className={`flex-shrink-0 whitespace-nowrap min-h-[44px] min-w-[44px] ${narrow ? 'px-2' : 'px-3.5'} rounded-full text-sm cursor-pointer transition-colors ${
                                             on ? `${filled} font-extrabold` : 'text-nature-700 dark:text-oat-100 font-semibold'
                                         }`}
                                     >
@@ -3229,109 +3360,18 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                     </button>
                                 );
                             })}
-                            {mapFiltersActive(mapFilterState) && (
-                                <button
-                                    type="button"
-                                    data-testid="map-filter-clear"
-                                    aria-label={t('Clear filters')}
-                                    onClick={clearMapFilters}
-                                    className="flex-shrink-0 min-h-[44px] min-w-[44px] px-2 rounded-full text-sm font-extrabold text-nature-600 dark:text-nature-300 cursor-pointer"
-                                >
-                                    <span aria-hidden="true">✕</span>
-                                </button>
-                            )}
+                            {!narrow && clearFiltersButton}
                         </div>
-                        <button
-                            type="button"
-                            data-testid="map-calendar-button"
-                            aria-label={t('Calendar')}
-                            aria-pressed={calendarOpen}
-                            onClick={() => {
-                                calendarFromDoor.current = false;
-                                setCalendarOpen(open => !open);
-                                setPreviewPost(null);
-                                setStackList(stackShut);
-                            }}
-                            className={`flex-shrink-0 min-h-[48px] min-w-[48px] px-3.5 rounded-full border text-sm font-bold shadow-md transition-colors flex items-center justify-center cursor-pointer ${
-                                calendarOpen
-                                    ? 'bg-violet-700 border-violet-700 text-white'
-                                    : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
-                            }`}
-                        >
-                            <svg data-calendar-icon width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                                <rect x="3.5" y="5" width="17" height="15.5" rx="2.5" />
-                                <path d="M3.5 10h17M8 3v4M16 3v4" />
-                                <circle cx="8.5" cy="14.5" r="0.6" fill="currentColor" />
-                                <circle cx="12" cy="14.5" r="0.6" fill="currentColor" />
-                                <circle cx="15.5" cy="14.5" r="0.6" fill="currentColor" />
-                            </svg>
-                        </button>
+                        {!narrow && calendarButton}
                     </ScrollHintRow>
 
-                    {mapType === 'events' ? (
-                        <ScrollHintRow
-                            testId="event-window-chips"
-                            role="group"
-                            aria-label={t('Filter events by date')}
-                            className="max-w-full flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain py-1"
-                        >
-                            {MAP_EVENT_WINDOWS.map(w => (
-                                <button
-                                    key={w.id}
-                                    type="button"
-                                    aria-pressed={eventWindow === w.id}
-                                    onClick={() => { setEventWindow(w.id); setPreviewPost(null); fitEventPins(w.id); }}
-                                    className={`flex-shrink-0 whitespace-nowrap min-h-[48px] px-3.5 rounded-full border text-sm font-bold shadow-md transition-colors cursor-pointer ${
-                                        eventWindow === w.id
-                                            ? 'bg-violet-700 border-violet-700 text-white'
-                                            : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
-                                    }`}
-                                >
-                                    {w.id === 'all' ? t('All events') : w.id === 'today' ? t('Today') : w.id === 'weekend' ? t('This weekend') : t('Next 7 days')}
-                                </button>
-                            ))}
-                        </ScrollHintRow>
-                    ) : (
-                        <div className="relative pointer-events-auto max-w-full">
-                            <button
-                                type="button"
-                                data-testid="map-category-chip"
-                                aria-expanded={categoryOpen}
-                                onClick={() => setCategoryOpen(open => !open)}
-                                className={`whitespace-nowrap min-h-[44px] px-3.5 rounded-full border text-sm font-bold shadow-md transition-colors cursor-pointer ${
-                                    mapCategory !== 'all'
-                                        ? `${categoryFill} border-transparent`
-                                        : 'bg-white/95 dark:bg-nature-900/95 border-nature-200 dark:border-nature-700 text-nature-800 dark:text-oat-50'
-                                }`}
-                            >
-                                {mapCategoryChipLabel(mapCategory, categoryOpen)}
-                            </button>
-                            {categoryOpen && (
-                                <div
-                                    data-testid="map-category-panel"
-                                    role="group"
-                                    aria-label={t('Filter by category')}
-                                    className="absolute left-0 top-full mt-1.5 w-[min(24rem,calc(100vw-1.5rem))] max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain grid gap-1 p-1 rounded-2xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-700 shadow-xl"
-                                    style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(4.5rem, 1fr))' }}
-                                >
-                                    {MAP_CATEGORY_CHIPS.map(c => (
-                                        <button
-                                            key={c.id}
-                                            type="button"
-                                            aria-pressed={mapCategory === c.id}
-                                            onClick={() => { setMapCategory(c.id); setCategoryOpen(false); setPreviewPost(null); }}
-                                            className={`min-h-[48px] px-0.5 py-1 rounded-xl flex flex-col items-center justify-center text-center cursor-pointer ${
-                                                mapCategory === c.id ? `${categoryFill} font-extrabold` : 'bg-black/5 dark:bg-white/10 text-nature-800 dark:text-oat-50 font-semibold'
-                                            }`}
-                                        >
-                                            <span className="text-lg leading-snug" aria-hidden="true">{c.emoji}</span>
-                                            <span className="text-[0.7rem] leading-tight">{t(c.label)}</span>
-                                        </button>
-                                    ))}
-                                </div>
-                            )}
+                    {narrow ? (
+                        <div className="max-w-full flex items-center gap-1.5">
+                            {mapFilterSecondRow}
+                            {calendarButton}
+                            {clearFiltersButton}
                         </div>
-                    )}
+                    ) : mapFilterSecondRow}
                 </div>
             )}
 

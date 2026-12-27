@@ -46,7 +46,7 @@ function InviteLines({ inv, now, contactName }: { inv: InviteRowSource; now: num
             <span className="text-[13px] leading-snug text-nature-600 dark:text-nature-300 break-words" data-testid="invite-carries">{inviteCarries(inv)}</span>
             {left && (
                 <span
-                    className={`text-[12px] font-bold ${left.urgent ? 'text-bp-ink-danger' : 'text-nature-500 dark:text-nature-300'}`}
+                    className={`text-[12px] font-bold ${left.urgent ? 'text-bp-ink-danger' : 'text-text-muted dark:text-nature-300'}`}
                     data-testid="invite-left"
                 >
                     {left.text}
@@ -191,8 +191,8 @@ export function PendingInvites({ invites, now, linkFor, shareFor, onRevoke, cont
             className="w-full min-h-[44px] py-2 flex items-center justify-between gap-2 border-0 bg-transparent cursor-pointer text-left"
             data-testid={testId}
         >
-            <span className="text-[13px] font-bold text-nature-500 dark:text-nature-300 uppercase tracking-wider break-words">{label}</span>
-            <span aria-hidden="true" className="text-nature-400 dark:text-nature-300 font-bold">{open ? '⌄' : '›'}</span>
+            <span className="text-[13px] font-bold text-text-muted dark:text-nature-300 uppercase tracking-wider break-words">{label}</span>
+            <span aria-hidden="true" className="text-text-muted dark:text-nature-300 font-bold">{open ? '⌄' : '›'}</span>
         </button>
     );
 
@@ -210,7 +210,7 @@ export function PendingInvites({ invites, now, linkFor, shareFor, onRevoke, cont
                             data-testid="invite-pending-row"
                         >
                             <InviteLines inv={inv} now={now} contactName={contactFor(inv)} />
-                            <span aria-hidden="true" className="text-nature-400 dark:text-nature-300 font-bold">›</span>
+                            <span aria-hidden="true" className="text-text-muted dark:text-nature-300 font-bold">›</span>
                         </button>
                     ))}
                 </div>

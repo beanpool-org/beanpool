@@ -40,12 +40,12 @@ class ErrorBoundary extends Component<
                     alignItems: 'center',
                     minHeight: '100vh',
                     padding: '2rem',
-                    color: '#ef4444',
+                    color: 'var(--bp-ink-danger)',
                     textAlign: 'center',
                     fontFamily: 'monospace',
                 }}>
                     <h1>{t('⚠️ BeanPool Error')}</h1>
-                    <p style={{ color: '#888', margin: '1rem 0' }}>
+                    <p style={{ color: 'var(--text-muted)', margin: '1rem 0' }}>
                         {t('The app failed to load. Error details:')}
                     </p>
                     <pre style={{
@@ -85,11 +85,11 @@ function render() {
             // would be a script-execution → key-exfiltration sink.
             root.replaceChildren();
             const wrap = document.createElement('div');
-            wrap.setAttribute('style', 'color: #ef4444; padding: 2rem; font-family: monospace; text-align: center;');
+            wrap.setAttribute('style', 'color: var(--bp-ink-danger); padding: 2rem; font-family: monospace; text-align: center;');
             const h1 = document.createElement('h1');
             h1.textContent = '⚠️ BeanPool failed to start';
             const pre = document.createElement('pre');
-            pre.setAttribute('style', 'color: #ff6b6b; margin-top: 1rem;');
+            pre.setAttribute('style', 'color: var(--bp-ink-danger); margin-top: 1rem;');
             pre.textContent = (err as Error)?.message ?? String(err);
             wrap.append(h1, pre);
             root.append(wrap);

@@ -83,7 +83,7 @@ export function OwnerWordsCheck({ identity, startOpen = false, hasWords = true }
 
     return (
         <div data-testid="owner-words-check">
-            <div className="text-xs font-bold uppercase tracking-wider text-nature-400 dark:text-nature-400 mb-2 px-1">
+            <div className="text-xs font-bold uppercase tracking-wider text-text-muted mb-2 px-1">
                 {t('COMMUNITY KEYS')}
             </div>
             <div className="bg-white dark:bg-nature-900 rounded-2xl shadow-sm border border-nature-200 dark:border-nature-800 p-4 space-y-3">
@@ -108,7 +108,7 @@ export function OwnerWordsCheck({ identity, startOpen = false, hasWords = true }
                 ) : (
                     <div className="space-y-3">
                         <p className="text-sm leading-relaxed text-nature-700 dark:text-nature-200">{keyLineWords(COPY.why)}</p>
-                        <label className="block text-xs font-bold uppercase tracking-wider text-nature-500 dark:text-nature-400" htmlFor="owner-words-input">
+                        <label className="block text-xs font-bold uppercase tracking-wider text-text-muted" htmlFor="owner-words-input">
                             {t('Your 12 words, in order')}
                         </label>
                         <textarea
@@ -158,7 +158,7 @@ export function OwnerWordsCheck({ identity, startOpen = false, hasWords = true }
                                 {outcome === 'match' ? t('Done') : t('Close')}
                             </button>
                         </div>
-                        <p className="text-xs text-nature-500 dark:text-nature-400 leading-relaxed">{keyLineWords(hasWords ? COPY.findThem : COPY.findThemNotHere)}</p>
+                        <p className="text-xs text-text-muted leading-relaxed">{keyLineWords(hasWords ? COPY.findThem : COPY.findThemNotHere)}</p>
                     </div>
                 )}
             </div>

@@ -147,7 +147,7 @@ export function GiveCreditSheet({ person, myVouching, knownFloor_c, full, onClos
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] shrink-0 rounded-lg flex items-center justify-center text-base text-nature-500 hover:text-nature-900 dark:hover:text-white bg-transparent border-0 cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] shrink-0 rounded-lg flex items-center justify-center text-base text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-0 cursor-pointer"
                         aria-label={t(W.close)}
                     >
                         ✕

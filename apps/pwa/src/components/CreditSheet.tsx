@@ -88,7 +88,7 @@ export function CreditSheet({ answer, earning, onClose, onGivers, onGuide }: Cre
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] shrink-0 rounded-lg flex items-center justify-center text-base text-nature-500 hover:text-nature-900 dark:hover:text-white bg-transparent border-0 cursor-pointer"
+                        className="min-w-[44px] min-h-[44px] shrink-0 rounded-lg flex items-center justify-center text-base text-text-muted hover:text-nature-900 dark:hover:text-white bg-transparent border-0 cursor-pointer"
                         aria-label={t('Close')}
                     >
                         ✕
@@ -97,7 +97,7 @@ export function CreditSheet({ answer, earning, onClose, onGivers, onGuide }: Cre
                 {sheet.parts.map((part, i) => (
                     <section key={part.id} data-testid={`credit-sheet-part-${part.id}`} className={`${i > 0 ? 'mt-4 pt-4 border-0 border-t border-solid border-nature-200 dark:border-nature-800' : ''}`}>
                         <h3 className="m-0 mb-2 text-sm font-extrabold text-nature-950 dark:text-white">
-                            <span aria-hidden="true" className="mr-1.5 text-nature-500 dark:text-nature-300 tabular-nums">{i + 1}.</span>{part.title}
+                            <span aria-hidden="true" className="mr-1.5 text-text-muted dark:text-nature-300 tabular-nums">{i + 1}.</span>{part.title}
                         </h3>
                         <ul className="m-0 p-0 list-none flex flex-col gap-2">
                             {part.rows.map((row, j) => (

@@ -1529,7 +1529,7 @@ function AppScreens() {
             </div>
             <button
                 onClick={() => setShowCommunityStatus(false)}
-                className="mt-3 w-full py-1 text-xs font-semibold text-center text-nature-500 dark:text-nature-400 hover:text-nature-800 dark:hover:text-white transition-colors"
+                className="mt-3 w-full py-1 text-xs font-semibold text-center text-text-muted hover:text-nature-800 dark:hover:text-white transition-colors"
             >
                 {t('Close')}
             </button>
@@ -1640,7 +1640,7 @@ function AppScreens() {
                             </div>
                             <div className="flex flex-col truncate">
                                 <span className="font-bold text-xs truncate text-nature-900 dark:text-white">{identity.callsign || t('Anonymous')}</span>
-                                <span className="text-[10px] text-nature-500 dark:text-nature-400">{t('View Profile')}</span>
+                                <span className="text-[10px] text-text-muted">{t('View Profile')}</span>
                             </div>
                         </button>
                     )}

@@ -485,7 +485,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                             >
                                 {pollOtherLines.cancel()}
                             </button>
-                            <span className="ml-auto text-[10px] text-nature-500 dark:text-nature-400">{otherWords.length}/{POLL_OTHER_WORDS_MAX}</span>
+                            <span className="ml-auto text-[10px] text-text-muted">{otherWords.length}/{POLL_OTHER_WORDS_MAX}</span>
                         </div>
                     </div>
                 );
@@ -520,11 +520,11 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
 
             {/* Which ballot this is, said before anyone votes: anonymous unless its creator made it an open vote. */}
             {!visitor && (openVote ? (
-            <p className="mb-2 text-[11px] font-semibold text-nature-500 dark:text-nature-400" data-testid="poll-open-ballot-note">
+            <p className="mb-2 text-[11px] font-semibold text-text-muted" data-testid="poll-open-ballot-note">
                 <span aria-hidden="true">👁️ </span>{t('Open vote: members can see who chose what')}
             </p>
             ) : (
-            <p className="mb-2 text-[11px] font-semibold text-nature-500 dark:text-nature-400" data-testid="poll-anonymous-note">
+            <p className="mb-2 text-[11px] font-semibold text-text-muted" data-testid="poll-anonymous-note">
                 <span aria-hidden="true">🔒 </span>{t('Anonymous: everyone sees only the totals')}
             </p>
             ))}
@@ -537,7 +537,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
             )}
 
             {/* Footer: Turnout and Voter List Toggle */}
-            <div className="mt-auto pt-2 border-t border-nature-100 dark:border-nature-800 flex items-center justify-between text-xs text-nature-500 dark:text-nature-400">
+            <div className="mt-auto pt-2 border-t border-nature-100 dark:border-nature-800 flex items-center justify-between text-xs text-text-muted">
                 <span className="font-semibold">
                     <span aria-hidden="true">📊 </span>{tn(totalVotes, '{n} vote cast', '{n} votes cast')}
                 </span>
@@ -558,7 +558,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
             {/* Collapsible Open Ballot Public Voter List */}
             {!visitor && openVote && showVoters && votesList.length > 0 && (
                 <div id="poll-voters-list" className="mt-2.5 pt-2 border-t border-bp-chip-poll-tint max-h-36 overflow-y-auto space-y-1 text-xs">
-                    <p className="text-[10px] uppercase tracking-wider font-extrabold text-nature-400 mb-1">
+                    <p className="text-[10px] uppercase tracking-wider font-extrabold text-text-muted mb-1">
                         {t('Open vote')}
                     </p>
                     {votesList.map((vote, idx) => {
@@ -588,7 +588,7 @@ export function PollCard({ post, identity, onVoteSuccess, onOpenProfile, viewMod
                 square has no row to spare (§2.3); it stays in list and compact and on the poll's page. A sealed poll's line
                 stays everywhere: an answer there is final, and the grid's answers can be pressed. */}
             {!visitor && (!isGrid || sealed) && (
-            <p className="mt-2 text-[9px] text-nature-400 dark:text-nature-400 text-center">
+            <p className="mt-2 text-[9px] text-text-muted text-center">
                 <span aria-hidden="true">ℹ️ </span>{sealed ? pollOtherLines.sealedNote() : openVote ? t('Open vote · Re-voting overwrites choice') : t('Anonymous vote · Re-voting overwrites choice')}
             </p>
             )}

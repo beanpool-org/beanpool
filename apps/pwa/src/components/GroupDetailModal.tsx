@@ -377,7 +377,7 @@ export function GroupDetailModal({
                     <button
                         type="button"
                         onClick={onClose}
-                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-lg text-nature-500 hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-lg text-text-muted hover:text-nature-900 dark:hover:text-white hover:bg-nature-200 dark:hover:bg-nature-800 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                         aria-label={t('Close')}
                     >
                         ✕
@@ -599,7 +599,7 @@ export function GroupDetailModal({
                         )}
 
                         {loading ? (
-                            <div className="py-4 text-center text-xs text-nature-500">{t('Loading members...')}</div>
+                            <div className="py-4 text-center text-xs text-text-muted">{t('Loading members...')}</div>
                         ) : rosterRefused ? null : (
                             <div className="divide-y divide-nature-200 dark:divide-nature-800/80 border border-nature-200 dark:border-nature-800 rounded-xl overflow-hidden">
                                 {roster.rows.map((row) => {
@@ -613,9 +613,9 @@ export function GroupDetailModal({
                                                 <MemberAvatar avatarUrl={m.avatarUrl} pubkey={m.memberPubkey} callsign={m.callsign} size={32} alt="" />
                                                 <div className="min-w-0">
                                                     <div className="text-sm font-bold text-nature-900 dark:text-white truncate">
-                                                        {m.callsign || t('A member')} {row.isYou && <span className="text-xs text-nature-400">{t('(You)', undefined, 'roster: the viewer')}</span>}
+                                                        {m.callsign || t('A member')} {row.isYou && <span className="text-xs text-text-muted">{t('(You)', undefined, 'roster: the viewer')}</span>}
                                                     </div>
-                                                    <div className="text-[11px] text-nature-500 dark:text-nature-400">
+                                                    <div className="text-[11px] text-text-muted">
                                                         {row.roleLabel}
                                                     </div>
                                                 </div>
@@ -725,7 +725,7 @@ export function GroupDetailModal({
                                 {t('Closed', undefined, 'a group')}
                             </div>
                         ) : isPending ? (
-                            <div className="w-full py-2.5 px-4 rounded-xl bg-nature-200 dark:bg-nature-800 text-nature-500 dark:text-nature-300 font-bold text-sm text-center">
+                            <div className="w-full py-2.5 px-4 rounded-xl bg-nature-200 dark:bg-nature-800 text-text-secondary dark:text-nature-300 font-bold text-sm text-center">
                                 {t('Request Pending Approval')}
                             </div>
                         ) : isInvited ? (
@@ -750,7 +750,7 @@ export function GroupDetailModal({
                                 </button>
                             </>
                         ) : groupData.joinPolicy === 'invite_only' ? (
-                            <div className="w-full py-2.5 px-4 rounded-xl bg-nature-200 dark:bg-nature-800 text-nature-500 dark:text-nature-300 font-bold text-sm text-center">
+                            <div className="w-full py-2.5 px-4 rounded-xl bg-nature-200 dark:bg-nature-800 text-text-secondary dark:text-nature-300 font-bold text-sm text-center">
                                 {t('Invite Only')}
                             </div>
                         ) : (

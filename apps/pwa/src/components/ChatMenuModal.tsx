@@ -67,7 +67,7 @@ function ChatMenuModalContent({
                         type="button"
                         onClick={onClose}
                         aria-label={t('Close menu')}
-                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-xl text-nature-400 hover:text-nature-700 dark:hover:text-white border-none bg-transparent cursor-pointer text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
+                        className="min-w-[44px] min-h-[44px] w-11 h-11 flex items-center justify-center p-1 rounded-xl text-text-muted hover:text-nature-700 dark:hover:text-white border-none bg-transparent cursor-pointer text-base focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-500"
                     >
                         ✕
                     </button>
@@ -85,7 +85,7 @@ function ChatMenuModalContent({
                                 {t(c.label)}
                             </button>
                         ))}
-                        <p className="m-0 pt-2 text-xs text-nature-500 dark:text-nature-400 text-center">
+                        <p className="m-0 pt-2 text-xs text-text-muted text-center">
                             {t('@mentions still reach you.')}
                         </p>
                     </div>

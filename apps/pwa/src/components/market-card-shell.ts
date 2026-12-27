@@ -249,7 +249,7 @@ export const GRID_PHOTO = 'relative w-full aspect-[4/3] overflow-hidden shrink-0
  * 3 x 0.25rem` = 7.0625rem (core's MARKET_GRID_TEXT_BLOCK_REM; 113 px at 16 px text, 147 at 1.3x). Whatever a tile holds, its
  * block is this tall, so a tile with a row to spare is the same box with a blank line inside it, never a shorter tile.
  */
-export const GRID_TEXT = 'min-w-0 flex flex-col gap-1 p-3 h-[7.0625rem] shrink-0 overflow-hidden';
+export const GRID_TEXT = 'min-w-0 flex flex-col gap-1 p-3 max-[359px]:px-2 h-[7.0625rem] shrink-0 overflow-hidden';
 
 /** Rows 1 and 2: the title, two lines at most, and two rows reserved however short it is. 14/800 on 1.203125rem. */
 export const GRID_TITLE = 'm-0 shrink-0 text-sm font-extrabold leading-snug line-clamp-2 min-h-[2.40625rem]';
@@ -341,7 +341,13 @@ export const COMPACT_PICTURE = 'relative w-8 h-8 rounded-lg overflow-hidden shri
 export const COMPACT_TEXT = 'flex-1 min-w-0';
 
 /** §1.3 The title: 14/800, one line. */
-export const COMPACT_TITLE = 'm-0 font-extrabold text-sm text-nature-950 dark:text-white truncate';
+export const COMPACT_TITLE = 'm-0 font-extrabold text-sm text-nature-950 dark:text-white truncate max-[359px]:whitespace-normal max-[359px]:break-words max-[359px]:line-clamp-2';
+
+/**
+ * A listing's compact row below 360 px: the price and the type chip (its last child) take a line of their own under the
+ * words, which have the row's whole width. Beside them a title had 66 px at 320 px with 1.3x text ("Chai…").
+ */
+export const COMPACT_ROW_STACKS = 'max-[359px]:flex-col max-[359px]:items-stretch max-[359px]:gap-1 max-[359px]:[&>*:last-child]:max-w-full max-[359px]:[&>*:last-child]:ml-0';
 
 /**
  * §1.3 A short line under the title (an event's when, its place; a poll's status, its answer): core's compact line, 11 px, one

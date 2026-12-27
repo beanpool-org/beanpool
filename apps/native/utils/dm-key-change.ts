@@ -8,7 +8,7 @@
  * they checked the code with the person (pick 1). What the node says about a re-key is only a line of words here, never
  * a reason to continue (pick 4).
  */
-import { t, word, formatDate } from '@beanpool/core';
+import { t, word, formatDate, MY_KEY_CODE_ROW_WORDS } from '@beanpool/core';
 import { type AppColors } from '../constants/colors';
 
 /**
@@ -165,9 +165,7 @@ export function dmKeyCodeCopy(peerName: string | null | undefined, whilePaused =
     return {
         title: t('Key code'),
         heading: name ? t("{name}'s key code", { name }) : t("This chat's key code"),
-        howTo: name
-            ? t('Ask {name} to open Settings, then Account Protection, and read you My key code. Do it in person or on a call. If every digit matches, this chat is really with {name}.', { name })
-            : t('Ask the other person to open Settings, then Account Protection, and read you My key code. Do it in person or on a call. If every digit matches, this chat is really with them.'),
+        howTo: name ? t(MY_KEY_CODE_ROW_WORDS.ask, { name }) : t(MY_KEY_CODE_ROW_WORDS.askNoName),
         mark: t('Mark as verified'),
         // Verified is of the key, in every community on the phone (DESIGN-s7-blocks-verified-everywhere §3.4).
         markNote: name
@@ -196,7 +194,7 @@ export function dmKeyCodeCopy(peerName: string | null | undefined, whilePaused =
 
 /** Settings → "My key code": what the member reads next to their own code. */
 export const MY_KEY_CODE_COPY = {
-    title: word('My key code'),
+    title: MY_KEY_CODE_ROW_WORDS.title,
     body: word("If a chat with you ever says your key changed, the other person can check this code against the one their phone shows. It isn't secret: it's safe to read out."),
     unknown: word('Your key code shows here once this phone has your key.'),
 } as const;

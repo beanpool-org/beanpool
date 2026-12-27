@@ -4032,6 +4032,7 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "解散手続き中（残り{n}日）"
   },
+  "My key code": "マイキーコード",
   "✓ Sent {amount} to {name}": "✓ {name}に{amount}を送りました",
   "✓ Sent {amount}": "✓ {amount}を送りました",
   "Mark as done": "完了にする",

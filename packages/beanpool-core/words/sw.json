@@ -4255,6 +4255,7 @@
     "one": "Inafungwa (siku {n} imebaki)",
     "other": "Inafungwa (siku {n} zimebaki)"
   },
+  "My key code": "Msimbo wa ufunguo wangu",
   "✓ Sent {amount} to {name}": "✓ Imetumwa kwa {name}: {amount}",
   "✓ Sent {amount}": "✓ Imetumwa: {amount}",
   "Mark as done": "Weka kuwa imekamilika",

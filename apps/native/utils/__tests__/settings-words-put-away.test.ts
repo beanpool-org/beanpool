@@ -1,16 +1,16 @@
 /**
- * Settings' two reveals of the 12 words put them away when the member leaves (PR #1205 review 4112404314).
+ * Settings' one Show of the 12 words puts them away when the member leaves (PR #1205 review 4112404314).
  *
- * Account Protection's "Show My 12 Recovery Words" asks the phone's lock, but once it had passed the words stayed
- * drawn: only Hide or a second tap put them away, and the Settings tab stays mounted (no unmountOnBlur). A member who
- * left with Back or another tab without tapping Hide left them on screen, with Copy Words, for whoever next picked up
- * the unlocked phone.
+ * It asks the phone's lock, but once that had passed the words stayed drawn: only Hide put them away, and the Settings tab
+ * stays mounted (no unmountOnBlur). A member who left with Back or another tab without tapping Hide left them on screen,
+ * with Copy, for whoever next picked up the unlocked phone.
  *
- * - Leaving the section (Back, another section) or the tab puts the words away, so the next Show asks the lock again.
+ * - Leaving "Your way back in" (Back, another page) or the tab puts the words away, so the next Show asks the lock again.
  * - A check still answering when the member has left shows nothing.
- * - View Recovery Phrase's words go the same way.
  *
- * The screen cannot be rendered here (see vitest.config.ts): its wiring is read from its source.
+ * There were two reveals here until AS4 (Account Protection's, and View Recovery Phrase with a typed CONFIRM). Each had
+ * these same rules; the one that is left is held to all of them. What a member sees is rendered in
+ * settings-words-render.test.ts; here the wiring is read from the source, so no second way in can be added unseen.
  */
 import { describe, it, expect } from 'vitest';
 import * as fs from 'node:fs';
@@ -28,83 +28,57 @@ function slice(s: string, start: string, end: string): string {
     return s.slice(from, to);
 }
 const count = (s: string, needle: string) => s.split(needle).length - 1;
-const REASON = 'Confirm your security to view your recovery phrase.';
+const REASON = "Confirm it's you to show your 12 words.";
 
-describe("Account Protection's Show My 12 Recovery Words", () => {
-    const putAway = () => slice(settings(), 'const putProtectionWordsAway = React.useCallback(() => {', '}, []);');
-    const reveal = () => slice(settings(), 'const handleRevealWords = async () => {', '\n    };\n');
+describe('Your way back in: Show my 12 words', () => {
+    const putAway = () => slice(settings(), 'const putWordsAway = React.useCallback(() => {', '}, []);');
+    const show = () => slice(settings(), 'const handleShowWords = async () => {', '\n    };\n');
 
     it('putting them away takes the words out of state and moves the turn on', () => {
         const body = putAway();
-        expect(body).toContain('protectionWordsTurnRef.current += 1;');
-        expect(body).toContain('setRevealWords(false);');
-        expect(body).toContain('setMnemonicWords(null);');
+        expect(body).toContain('wordsTurnRef.current += 1;');
+        expect(body).toContain('setShownWords(null);');
     });
 
-    it('leaving the section puts them away: Back, or any other section', () => {
-        expect(settings()).toMatch(/useEffect\(\(\) => \{\s*if \(mode !== 'protection'\) putProtectionWordsAway\(\);/);
+    it('leaving the page puts them away: Back, or any other page', () => {
+        expect(settings()).toMatch(/useEffect\(\(\) => \{\s*if \(mode !== 'protection'\) \{ putWordsAway\(\);/);
     });
 
     it('leaving the Settings tab puts them away (the tab stays mounted, so its state would otherwise stay)', () => {
-        expect(settings()).toMatch(
-            /useFocusEffect\(\s*React\.useCallback\(\(\) => \(\) => \{\s*putProtectionWordsAway\(\);\s*putSeedWordsAway\(\);\s*\}, \[putProtectionWordsAway, putSeedWordsAway\]\)\s*\);/,
-        );
+        expect(settings()).toContain('useFocusEffect(React.useCallback(() => putWordsAway, [putWordsAway]));');
     });
 
-    it('Hide and the second tap put them away the same way, and nothing else hides them half-way', () => {
+    it('Hide puts them away the same way, and nothing else hides them half-way', () => {
         const s = settings();
-        expect(s).toContain('onPress={putProtectionWordsAway}');
-        expect(reveal()).toMatch(/if \(revealWords\) \{\s*putProtectionWordsAway\(\);\s*return;\s*\}/);
-        // The one place each is cleared is putProtectionWordsAway: every way out takes both, and the turn.
-        expect(count(s, 'setRevealWords(false)')).toBe(1);
-        expect(count(s, 'setMnemonicWords(null)')).toBe(1);
+        expect(s).toContain('onHide={putWordsAway}');
+        // The one place they are cleared is putWordsAway: every way out takes the words and the turn.
+        expect(count(s, 'setShownWords(null)')).toBe(1);
     });
 
     it('every Show asks the lock, and one that answers after the member left shows nothing', () => {
-        const body = reveal();
-        const turn = body.indexOf('const turn = protectionWordsTurnRef.current;');
-        const asked = body.indexOf(`await readWordsBehindLock(identity, t('${REASON}'))`);
-        const left = body.indexOf('if (turn !== protectionWordsTurnRef.current) return;');
-        const kept = body.indexOf('setMnemonicWords(words.join');
-        const shown = body.indexOf('setRevealWords(true)');
-        expect(turn).toBeGreaterThan(-1);
-        expect(asked).toBeGreaterThan(turn);
-        expect(left).toBeGreaterThan(asked);
-        expect(kept).toBeGreaterThan(left);
-        expect(shown).toBeGreaterThan(left);
-        // The words reach the screen nowhere else.
-        expect(count(settings(), 'setRevealWords(true)')).toBe(1);
-        expect(settings().match(/setMnemonicWords\((?!null\)|words\.join)/g)).toBeNull();
-    });
-});
-
-describe("View Recovery Phrase's words", () => {
-    const putAway = () => slice(settings(), 'const putSeedWordsAway = React.useCallback(() => {', '}, []);');
-    const show = () => slice(settings(), 'const handleShowSeedWords = async () => {', '\n    };\n');
-
-    it('go when the member leaves its section or the tab', () => {
-        const body = putAway();
-        expect(body).toContain('seedWordsTurnRef.current += 1;');
-        expect(body).toContain('setSeedVisible(false);');
-        expect(body).toContain('setSeedWords(null);');
-        expect(settings()).toMatch(/if \(mode !== 'seed'\) putSeedWordsAway\(\);/);
-    });
-
-    it('Show Recovery Phrase asks the lock each time, and one that answers after the member left shows nothing', () => {
-        const s = settings();
-        expect(s).toContain('onPress={handleShowSeedWords}');
         const body = show();
-        const turn = body.indexOf('const turn = seedWordsTurnRef.current;');
-        const asked = body.indexOf(`await readWordsBehindLock(identity, t('${REASON}'))`);
-        const left = body.indexOf('if (!words || turn !== seedWordsTurnRef.current) return;');
-        const kept = body.indexOf('setSeedWords(words)');
-        const shown = body.indexOf('setSeedVisible(true)');
+        const turn = body.indexOf('const turn = wordsTurnRef.current;');
+        const asked = body.indexOf(`await readWordsBehindLock(identity, t("${REASON}"))`);
+        const left = body.indexOf('if (!words || turn !== wordsTurnRef.current) return;');
+        const kept = body.indexOf('setShownWords(words)');
+        const page = body.indexOf("setMode('protection')");
         expect(turn).toBeGreaterThan(-1);
         expect(asked).toBeGreaterThan(turn);
         expect(left).toBeGreaterThan(asked);
         expect(kept).toBeGreaterThan(left);
-        expect(shown).toBeGreaterThan(left);
-        expect(count(s, 'setSeedVisible(true)')).toBe(1);
-        expect(count(s, 'setSeedWords(words)')).toBe(1);
+        expect(page).toBeGreaterThan(left);
+        // The words reach the screen nowhere else.
+        expect(settings().match(/setShownWords\((?!null\))/g)).toEqual(['setShownWords(']);
+    });
+
+    it('is the one door to them in Settings: the screen, the sign-out sheet and the delete page all open it', () => {
+        const s = settings();
+        expect(count(s, 'readWordsBehindLock(')).toBe(1);
+        expect(count(s, 'onShow={() => void handleShowWords()}')).toBe(1);
+        expect(count(s, 'onShowWords={() => void handleShowWords()}')).toBe(2);
+        expect(count(s, 'handleShowWords')).toBe(4);
+        // The words go to the one screen and to Copy, and no typed word stands in front of them.
+        expect(count(s, 'words={shownWords}')).toBe(1);
+        expect(s).not.toContain('CONFIRM');
     });
 });

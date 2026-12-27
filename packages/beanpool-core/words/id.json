@@ -4032,6 +4032,7 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "Sedang ditutup (tersisa {n} hari)"
   },
+  "My key code": "Kode kunci saya",
   "✓ Sent {amount} to {name}": "✓ Terkirim ke {name}: {amount}",
   "✓ Sent {amount}": "✓ Terkirim: {amount}",
   "Mark as done": "Tandai selesai",

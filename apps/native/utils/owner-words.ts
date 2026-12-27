@@ -173,14 +173,14 @@ export const OWNER_WORDS_COPY = {
     matchNotSaved: "These are the right words. We couldn't tell your community's server just now; check again later to record it.",
     mismatch: "These aren't the words for this account.",
     count: (n: number) => `That's ${n} word${n === 1 ? '' : 's'}. Type all 12, in order.`,
-    findThem: "Can't find them? If this phone still has them, Settings → View Recovery Phrase shows them.",
-    /** The same line on a phone with no copy of the words, where View Recovery Phrase has nothing to show. */
+    findThem: "Can't find them? If this phone still has them, Settings → Your way back in shows them.",
+    /** The same line on a phone with no copy of the words, where "Your way back in" has none to show. */
     findThemNoWords: "Can't find them? This phone has no copy of them to show you. When you find them, check them here, then save them on this phone.",
-    saveOffer: 'This phone has no copy of your 12 words. Save them here and Settings → View Recovery Phrase shows them.',
+    saveOffer: 'This phone has no copy of your 12 words. Save them here and Settings → Your way back in shows them.',
     saveButton: 'Save them on this phone',
     saving: 'Saving…',
-    saved: 'Saved. Settings → View Recovery Phrase shows your 12 words on this phone now.',
-    saveFailed: "They couldn't be saved on this phone. Nothing has changed. Settings → View Recovery Phrase lets you add them.",
+    saved: 'Saved. Settings → Your way back in shows your 12 words on this phone now.',
+    saveFailed: "They couldn't be saved on this phone. Nothing has changed. Settings → Your way back in lets you add them.",
     checkNow: 'Check now',
     later: 'Later',
 } as const;

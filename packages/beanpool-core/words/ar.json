@@ -5139,6 +5139,7 @@
     "many": "قيد التصفية (بقي {n} يومًا)",
     "other": "قيد التصفية (بقي {n} يوم)"
   },
+  "My key code": "رمز مفتاحي",
   "✓ Sent {amount} to {name}": "✓ تم الإرسال إلى {name}: {amount}",
   "✓ Sent {amount}": "✓ تم الإرسال: {amount}",
   "Mark as done": "علّمها كمكتملة",

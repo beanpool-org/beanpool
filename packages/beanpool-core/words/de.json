@@ -4255,6 +4255,7 @@
     "one": "Wird abgewickelt (noch {n} Tag)",
     "other": "Wird abgewickelt (noch {n} Tage)"
   },
+  "My key code": "Mein Schlüsselcode",
   "✓ Sent {amount} to {name}": "✓ Gesendet: {amount} an {name}",
   "✓ Sent {amount}": "✓ Gesendet: {amount}",
   "Mark as done": "Als erledigt markieren",

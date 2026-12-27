@@ -28,7 +28,7 @@ Your phone can't tell these apart by itself. You can, with the key code.
 
 - In the chat, tap **⋯** at the top, then **Key code**. Tapping the grey line opens it too.
 - You see their key code: 20 digits in five groups of four.
-- Ask the person to read you **My key code**. In the phone app it is in **Settings**, under **Account Protection**. In the web app it is in **Settings**, under **Account & Identity**.
+- Ask the person to read you **My key code**. It is in **Settings**, under **Account & Identity**, on the phone and in the web app.
 - Check it **in person, or on a phone or video call** where you know it's them. Don't check it by a message in BeanPool: if the key is wrong, so is whoever answers.
 - If every digit matches, this chat is really with them. You can then tap **Mark as verified**.
 

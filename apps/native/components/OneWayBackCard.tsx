@@ -20,7 +20,6 @@ import {
     readOneWayBackAsked,
     standingFromAsked,
     withAccountDismissal,
-    wordsSaidWrittenDown,
     type OneWayBack,
     type OneWayBackAsked,
     type OneWayBackStanding,
@@ -30,7 +29,8 @@ import { vaultSignInCopyKnown } from '../utils/vault';
 import { GLOBAL_NODE_URL } from '../utils/global-node-url';
 import { getSavedNodes } from '../utils/nodes';
 import { communityName } from '../utils/community-name';
-import { keepWords } from '../utils/words-kept';
+import { sayWordsKept } from '../utils/words-kept';
+import { readWayBack } from '../utils/way-back-answer';
 import { formatHundredths, t, tn, word, wayBackLine, WAY_BACK_WORDS } from '@beanpool/core';
 
 /** "40 Beans", "1 Bean" from whole hundredths, as utils/home-cards.ts `beansAmount` writes them (that file is Home's, and heavy to load here). */
@@ -63,13 +63,15 @@ export interface OneWayBackActionsAt {
  * the global community with 12 words. A plain card, never a dot and never a gate.
  *
  * - `landing`: the card on the landing screen while core's schedule says so (@beanpool/core way-back-schedule.ts, slice
- *   B1): Add a sign-in (where the node takes one), I still have my 12 words, Show my 12 words (Settings' Account
- *   Protection, behind the phone's lock), and ✕. It comes back once at the first Beans, once 30 days after joining, then
+ *   B1): Add a sign-in (where the node takes one), I still have my 12 words, Show my 12 words (Settings' "Your way back
+ *   in", behind the phone's lock), and ✕. It comes back once at the first Beans, once 30 days after joining, then
  *   every 90 days while there is something to lose (`toLose`). One sentence on every card, "If this phone is lost, this
- *   is how you get back in.", and at the first Beans the fact: "You have 40 Beans here now. …". Never while a way back is
- *   kept: a sign-in's copy at the key vault, or the words said written down (in Ways back, or I still have my 12 words).
- * - `settings`: Account Protection's block until a sign-in is added or the member says they still have their words;
- *   after "I still have my 12 words", adding a sign-in is still offered there, without the warning.
+ *   is how you get back in.", and at the first Beans the fact: "You have 40 Beans here now. …". Only while the one answer
+ *   (utils/way-back-answer.ts, a glance) says nothing is kept: never while a way back is, and never while that isn't known.
+ * - `settings`: the same card at the top of Settings, while nothing is kept as a way back (AS4). Settings decides that, by the
+ *   answer its "Your way back in" row shows, so the card is here even where Home's reminder is put away or never began.
+ * - `screen`: on "Your way back in" itself, Add a sign-in alone, quietly, for a 12-words account whose community takes one:
+ *   it lifts the 12-words limits too. The warning is never said a second time there.
  *
  * Who it is for is the community's own word (`GET /api/community/me`, utils/one-way-back.ts `askOneWayBackStanding`),
  * so it shows on ANY phone holding a 12-words account, not only the one the join was made on (#1454 review, finding
@@ -77,8 +79,8 @@ export interface OneWayBackActionsAt {
  * The asking is bounded (`oneWayBackAskNow`): at most once every 30 minutes per account, whatever the answer, and
  * never once a sign-in is known (PR #1452 re-review, finding 3).
  *
- * Where the key vault keeps a copy of the key, that copy is a way back in every community: the card never says "one
- * way back", and Settings only offers a sign-in quietly, as after "I still have my 12 words" (re-review, finding 2).
+ * Where a sign-in's copy is kept, at the key vault or at a community, Home's card is not up, and Settings only offers a
+ * sign-in quietly, as after "I still have my 12 words" (re-review, finding 2).
  *
  * `onActionsAt` (landing): where the actions rest on screen, so the "+ ADD POST" button can step aside while it would
  * float over them (re-review, finding 4); null when the card isn't up.
@@ -97,9 +99,12 @@ export interface OneWayBackActionsAt {
  * - `toLose`: what the member has here, from Home's answer: the balance (whole hundredths; null where Beans are off or no
  *   Your Beans card was asked) and something else to lose (an open deal, a role). A live listing is read here, from the
  *   phone's own posts.
+ *
+ * In Settings: `onShowWords` opens "Your way back in", `onStillHave` keeps the say-so (utils/words-kept.ts, as the card does by
+ * itself on Home), and `onLinked` tells Settings to read again what is kept.
  */
-export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeWord, accountDismissedAt, onDismiss, onUp, settleFor = null, onSettled, band, toLose }: {
-    place: 'landing' | 'settings';
+export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeWord, accountDismissedAt, onDismiss, onUp, settleFor = null, onSettled, band, toLose, onShowWords, onStillHave, onLinked }: {
+    place: 'landing' | 'settings' | 'screen';
     colors?: AppColors;
     onActionsAt?: (at: OneWayBackActionsAt | null) => void;
     homeWord?: { url: string; standing: OneWayBackStanding } | null;
@@ -114,13 +119,16 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
      * rest of the card goes quiet, dimmed and untouchable, until Done (DESIGN-home-arrange-in-place-fable.md §2.1).
      */
     band?: React.ReactNode;
+    onShowWords?: () => void;
+    onStillHave?: () => void;
+    onLinked?: () => void;
 }): React.JSX.Element | null {
     const { identity } = useIdentity();
     const [record, setRecord] = useState<OneWayBack | null>(null);
     const [listingLive, setListingLive] = useState(false);
-    const [writtenDown, setWrittenDown] = useState(false);
+    /** On Home: the one answer says nothing is kept as a way back. */
+    const [bare, setBare] = useState(false);
     const [linking, setLinking] = useState(false);
-    const [vaultCopy, setVaultCopy] = useState(false);
     /** The newest read that finished while it was still the newest (`latest`), for `onSettled`: equal to `latest` = no read out. */
     const [finished, setFinished] = useState(0);
     const s = styles(colors);
@@ -153,12 +161,11 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
     reportSettled.current = onSettled;
     const readFor = useCallback(async (call: number, askNode: 'kept' | 'now') => {
         const key = identity?.publicKey;
-        const [stored, vault, paper] = await Promise.all([
+        const [stored, vault] = await Promise.all([
             readOneWayBack(key),
-            // A sign-in's copy at the key vault, never a community's half there (review of #3330, round 2: half a pair opens nothing).
+            // For the record alone: none is started where the phone knows of a sign-in's copy at the key vault, never a
+            // community's half there (review of #3330, round 2: half a pair opens nothing).
             key ? vaultSignInCopyKnown(key).catch(() => false) : Promise.resolve(false),
-            // The words said written down in Ways back: kept, as S4's way-back step counts it (utils/way-back-kept.ts).
-            key ? wordsSaidWrittenDown(key).catch(() => false) : Promise.resolve(false),
         ]);
         if (call !== latest.current) return;
         // The phone's own record at once; then the node's word, which decides when it comes.
@@ -177,11 +184,13 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
                 // The first Beans seen here: kept once on the record, so the card comes back for them.
                 withBeans = (await noteOneWayBackBeans(key, balanceRef.current).catch(() => found)) ?? found;
             }
+            const word = homeWordRef.current;
+            const kind = place === 'landing' && identity && withBeans && !withBeans.done
+                ? (await readWayBack(identity, 'glance', word && { url: word.url, saidKept: word.standing.kept ?? null, signIn: !word.standing.words })).kind : null;
             if (call !== latest.current) return;
             // A dismissal on the account (another phone, the web app) counts as this phone's own.
             setRecord(withAccountDismissal(withBeans, accountDismissedRef.current));
-            setVaultCopy(vault);
-            setWrittenDown(paper);
+            setBare(kind === 'nothing');
             setListingLive(live);
         };
         await show(stored);
@@ -216,7 +225,7 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
         const standing = standingFromAsked(word);
         if (!standing || call !== latest.current) return;
         await show(await oneWayBackFromNode(key, where, standing, now, { vaultCopy: vault }));
-    }, [identity]);
+    }, [identity, place]);
     // Every read, whoever starts it (a landing, Home's answer, a tap here): Home hears it is deciding again, and that it has
     // decided only when the newest read ends; one a newer read replaced decides nothing (review of #3348).
     const refresh = useCallback(async (askNode: 'kept' | 'now' = 'kept') => {
@@ -260,35 +269,37 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
         void refresh();
     }, [wordKey, accountDismissedAt, beansKey, refresh]);
 
-    const quiet = record?.done === 'checked' || vaultCopy;
     // Core's schedule: whether the card is up now, and why (the first Beans bring their own sentence).
-    const schedule = oneWayBackSchedule(record, Date.now(), { balance_c: balance, holds: !!toLose?.holds || listingLive, kept: vaultCopy || writtenDown });
-    const shown = schedule?.show ? 'card' : 'settings';
+    const schedule = oneWayBackSchedule(record, Date.now(), { balance_c: balance, holds: !!toLose?.holds || listingLive, kept: !bare });
     // "Add a sign-in" only where the node takes one from this member (the 12-words door's rule; review of #3110, round 2):
     // Home's word says so where it is about this record's community, else the record's own kind.
     const homeHere = !!homeWord && !!record && sameCommunity(homeWord.url, record.url);
-    const canLink = homeHere ? homeWord!.standing.door !== false : record?.by !== 'wayBack';
-    const up = !!identity && !!record && record.done !== 'linked' && (place === 'settings' || (shown === 'card' && !quiet));
-    // The floating button learns when the landing card goes (put away, done, or a vault copy found).
+    const canLink = homeHere ? homeWord!.standing.door !== false : !!record && record.by !== 'wayBack' && record.done !== 'linked';
+    const up = !!identity && (place === 'settings' || (!!record && record.done !== 'linked' && (place === 'screen' || !!schedule?.show)));
+    // The floating button learns when the landing card goes (put away, done, or a way back found).
     useEffect(() => {
         if (place === 'landing' && !up) reportAt.current?.(null);
     }, [place, up]);
     const reportUp = useRef(onUp);
     reportUp.current = onUp;
-    useEffect(() => { reportUp.current?.(up && !(quiet && place !== 'settings')); }, [up, quiet, place]);
+    useEffect(() => { reportUp.current?.(up); }, [up]);
     // Settled on Home's landing: no read out, on that landing's answer. After the read Home's answer starts (above) and after
     // `onUp` in the same commit (effects run in order), so Home never hears "settled" before "up" or while a read is out.
     useEffect(() => { if (settleFor !== null && finished === latest.current) reportSettled.current?.(settleFor); }, [settleFor, finished]);
     useEffect(() => () => { if (place === 'landing') reportAt.current?.(null); }, [place]);
 
-    if (!identity || !record || !up) return null;
+    if (!identity || !up) return null;
     // One sentence, true on every card (core way-back-schedule.ts); at the first Beans, the fact with the amount.
     const bodyLine = wayBackLine(place === 'landing' ? schedule?.why ?? null : null, balance !== null && balance > 0 ? beansWords(balance) : null);
     const checkedLine = t(ONE_WAY_BACK_LINES.checked);
     // Said here, kept on the account so every device and the web agree (utils/words-kept.ts), then the card reads again.
-    const stillHave = async () => { await keepWords(record.url, identity); void refresh(); };
+    const stillHave = async () => {
+        if (onStillHave) return onStillHave();
+        await sayWordsKept(identity, true);
+        void refresh();
+    };
 
-    const sheet = (
+    const sheet = record && (
         <LinkSignInSheet
             visible={linking}
             identity={identity}
@@ -296,14 +307,12 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
             community={doorName}
             colors={colors}
             onClose={() => setLinking(false)}
-            onLinked={() => { void refresh('now'); }}
+            onLinked={() => { void refresh('now'); onLinked?.(); }}
         />
     );
 
-    // Settings, after the member said they still have their words, or where the key vault keeps a copy: the sign-in is
-    // still offered, quietly (it lifts the 12-words limits).
-    if (quiet) {
-        if (place !== 'settings' || !canLink) return null;
+    if (place === 'screen') {
+        if (!canLink) return null;
         return (
             <View style={s.quietCard}>
                 <Text style={s.body}>{t('A sign-in can be a second way back, and it lifts the limits on new 12-words accounts.')}</Text>
@@ -344,33 +353,19 @@ export function OneWayBackCard({ place, colors = lightColors, onActionsAt, homeW
                     <Text style={s.primaryText}>{t(ONE_WAY_BACK_LINES.addSignIn)}</Text>
                 </Pressable>
             )}
-            {place === 'landing' && (
-                // Saying the words are still kept ends the reminder on every device (§2.5 "Done when"), on every card: the
-                // 12-words door's own too, beside its sign-in, as the web's card offers it.
-                <Pressable style={s.secondary} onPress={() => { void stillHave(); }} accessibilityRole="button"
-                    accessibilityHint={t('Says you checked you still have your 12 words written down')} testID="one-way-back-still-have">
-                    <Text style={s.secondaryText}>✓ {checkedLine}</Text>
-                </Pressable>
-            )}
-            {place === 'landing' ? (
-                <Pressable
-                    style={s.secondary}
-                    onPress={() => router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } })}
-                    accessibilityRole="button"
-                >
-                    <Text style={s.secondaryText}>{t(ONE_WAY_BACK_LINES.checkWords)}</Text>
-                </Pressable>
-            ) : (
-                <Pressable
-                    style={s.secondary}
-                    onPress={() => { void stillHave(); }}
-                    accessibilityRole="button"
-                    accessibilityHint={t('Says you checked you still have your 12 words written down')}
-                    testID="one-way-back-still-have"
-                >
-                    <Text style={s.secondaryText}>✓ {checkedLine}</Text>
-                </Pressable>
-            )}
+            {/* Saying the words are still kept ends the reminder on every device (§2.5 "Done when"), on every card: the
+                12-words door's own too, beside its sign-in, as the web's card offers it. */}
+            <Pressable style={s.secondary} onPress={() => { void stillHave(); }} accessibilityRole="button"
+                accessibilityHint={t('Says you checked you still have your 12 words written down')} testID="one-way-back-still-have">
+                <Text style={s.secondaryText}>✓ {checkedLine}</Text>
+            </Pressable>
+            <Pressable
+                style={s.secondary}
+                onPress={onShowWords ?? (() => router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } }))}
+                accessibilityRole="button"
+            >
+                <Text style={s.secondaryText}>{t(ONE_WAY_BACK_LINES.checkWords)}</Text>
+            </Pressable>
             </View>
         </>
     );

@@ -1,5 +1,5 @@
 /**
- * Account Protection's third way back: "Your community's admins" (vault rethink VR3, community-held placement, and VR4,
+ * "Your way back in"'s third way back: "Your community's admins" (vault rethink VR3, community-held placement, and VR4,
  * shared placement; scratch/fable-design/DESIGN-vault-rethink-fable.md §4.3 and §4.5). Turn on, after the phone's lock; On
  * since when; Remove. Shown where the community's server says it offers it (its status answer's `offered`: its rule is
  * "this server" and anyone can't walk in; or `sharedOffered`, its rule the key vault, in a build that has one), and also
@@ -77,7 +77,7 @@ export const COMMUNITY_ADMINS_ROW = {
 
 /**
  * This phone turned it on at this community: the row asks the community about the copy only then, or where it is
- * offered, so no other community is asked on every visit to Account Protection.
+ * offered, so no other community is asked on every visit to "Your way back in".
  */
 const turnedOnKey = (url: string): string => `beanpool_community_copy_on_${url}`;
 
@@ -175,7 +175,7 @@ export function CommunityAdminsRow({ communityName }: { communityName?: string |
         // Forgotten only once nothing is kept at all: a copy the server can't open, or half of one, is still there to say and remove.
         if (!now.kept && !now.unopenable && nowSide !== 'differs' && turnedOnHere) await AsyncStorage.removeItem(turnedOnKey(at)).catch(() => {});
     }, [identity]);
-    // Asked again each time Account Protection comes into view: "Where your account can be brought back from" removes it too.
+    // Asked again each time "Your way back in" comes into view: "Where your account can be brought back from" removes it too.
     useFocusEffect(useCallback(() => { void read(); }, [read]));
     // And at once on a switch made while Settings shows (its Advanced switch stays on this screen).
     useEffect(() => onCommunitySwitched(() => { void read(); }), [read]);

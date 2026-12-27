@@ -203,10 +203,10 @@ export async function leaveThisCommunity(): Promise<void> {
 /**
  * At the last community: a copy at BeanPool's key vault, which only the phone app makes, stays. It is removed in
  * the phone app's "Where your account can be brought back from", whose list asks the vault whatever the community's rule
- * (apps/native/utils/delete-here.ts VAULT_COPIES_REMOVE_PATH, review of #3369): Account Protection's Disconnect reaches the
+ * (apps/native/utils/delete-here.ts VAULT_COPIES_REMOVE_PATH, review of #3369): "Your way back in"'s Disconnect reaches the
  * vault's copy only at a community whose rule is the vault's. Each step is the phone's own word for it.
  */
 export const WEB_VAULT_COPY_LINE =
     "If the phone app put a copy of your key in BeanPool's key vault, when you linked a sign-in there, deleting here " +
-    "doesn't remove it. Remove it in the phone app first: Settings → Account Protection → Where your account can be " +
+    "doesn't remove it. Remove it in the phone app first: Settings → Your way back in → Where your account can be " +
     'brought back from → Remove.';

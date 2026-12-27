@@ -23,6 +23,7 @@ import { useScreenShowing } from '../../components/NotifyLine';
 import { oneAskAtATime } from '../../utils/one-ask';
 import { closeTour, lendTourHome, readProgress, resendTourRecord, saveTourRecord, startTour, useTour } from '../../utils/tour-store';
 import { resendWordsKept } from '../../utils/words-kept';
+import type { WayBackAnswer } from '../../utils/way-back-answer';
 import { useTheme } from '../ThemeContext';
 import { useIdentity } from '../IdentityContext';
 import { PageTitle, useTabRetapScrollTop } from '../../components/PageTitle';
@@ -70,7 +71,7 @@ import {
     HOME_DOORBELL_SETTLE_MS, HOME_HINT_LINE, HOME_SAFETY_POLL_MS, NOT_ON_ACCOUNT_LINE, NOTHING_TO_SHOW_LINE, SKY_NO_PLACE_LINE, addCard, addedLine, arrangeCards, listOf, moveCardTo, searchCardFor, askPinned, canMoveCard, canRemoveCard, cardLabelName, cardOnNode, cardRowName,
     canTailor, cardCaption, cardName, cardOrder, cardsToAsk, cardsToDraw, changeCardSettings, createDoorbellDebounce, dismissCommunityWelcome, dismissSafety, stampDismissed, homeCrowdFor, isHomeDoorbellFor,
     effectiveInterests, shownLayout, firstSteps, homeBeansPreview, interestChips, invitesForReader, localNeeds, marketForward, marketInOrder, mergeNeeds, moveCard,
-    ownMarkedSave, pickLayout, pickerGroups, pinnedCards, rememberMarkSent, removeCard, removedLine, resetLayout, safetyWord, sameList, skyOf, starredFirst,
+    ownMarkedSave, pickLayout, pickerGroups, pinnedCards, heardAtHome, rememberMarkSent, removeCard, removedLine, resetLayout, safetyWord, sameList, skyOf, starredFirst,
     welcomeFacts, welcomeShapeFor, welcomeUp, LEARN_OPENS, isArrivingCard, keepCard, homeNotifyLive,
     type HomeAnswer, type HomeCardInstance, type HomeLayout, type HomeRole, type LocalNeeds, type MarkSent, type PickerRow, type StepLine,
 } from '../../utils/home-cards';
@@ -233,6 +234,19 @@ export default function HomeScreen() {
     // starred): the first star must not take away the card the member is picking "a few" on. It goes on leaving Home.
     const [tuneOpen, setTuneOpen] = useState(false);
     const [safetyUp, setSafetyUp] = useState(false);
+    // The one answer about the way back (utils/way-back-answer.ts, a glance), for First steps' "Keep your 12 words safe": read at
+    // each landing while Home has that line, as its own answer changes, and as the way-back card comes or goes (the word may
+    // have been said on it, or a sign-in added).
+    const [wayBack, setWayBack] = useState<WayBackAnswer | null>(null);
+    const heard = stored && typeof stored.answer.cards.steps?.words === 'boolean' ? heardAtHome(stored.url, stored.answer) : null;
+    const heardKey = heard && JSON.stringify(heard);
+    useFocusEffect(useCallback(() => {
+        if (!identity || !heardKey) { setWayBack(null); return; }
+        let live = true;
+        const say = (found: WayBackAnswer) => { if (live) setWayBack(found); };
+        void import('../../utils/way-back-answer').then(({ readWayBack }) => readWayBack(identity, 'glance', JSON.parse(heardKey), say)).then(say, () => undefined);
+        return () => { live = false; };
+    }, [identity, heardKey, safetyUp]));
     const [local, setLocal] = useState<LocalNeeds | null>(null);
     const [menuFor, setMenuFor] = useState<HomeCardInstance | null>(null);
     const [shapeSheetOpen, setShapeSheetOpen] = useState(false);
@@ -1132,7 +1146,7 @@ export default function HomeScreen() {
         else if (step === 'saidHello') router.push({ pathname: '/(tabs)/people', params: { view: 'community' } });
         else if (step === 'watch') router.push('/find-community');
         else if (step === 'name') { /* already done */ }
-        // Keep your 12 words safe: Account Protection, behind the phone's lock (DESIGN-home-default-fable.md §2.4).
+        // Keep your 12 words safe: "Your way back in", behind the phone's lock (DESIGN-home-default-fable.md §2.4).
         else if (step === 'words') router.push({ pathname: '/(tabs)/settings', params: { section: 'protection' } });
         // Hear when someone answers you: the line is the reason, the tap brings the phone's own question (§2.4, §2.5).
         else if (step === 'notify') {
@@ -1209,7 +1223,7 @@ export default function HomeScreen() {
         stars: interests, beans: answer.features.beans !== false, guide: giftGuide, expand: giftExpanded,
     }) : null;
     const giftUp = gift?.kind === 'card' || gift?.kind === 'band';
-    const drawn = answer ? cardsToDraw(answer, shown, { interests, tuneOpen, safetyUp, needs: needsEntries.length, role, knocked, hasOpenKnock, hasOpenWatch, now, tipsUp: !!tipsView, place, tourOver, tourOpen, notify, welcomeElsewhere, giftUp }) : [];
+    const drawn = answer ? cardsToDraw(answer, shown, { interests, tuneOpen, safetyUp, needs: needsEntries.length, role, knocked, hasOpenKnock, hasOpenWatch, now, tipsUp: !!tipsView, place, tourOver, tourOpen, notify, welcomeElsewhere, giftUp, wayBack }) : [];
     const welcomeDrawnHere = drawn.some(c => c.type === 'start');
     // The tile drawn here: the mark names this community, once, for the first community only.
     useEffect(() => {
@@ -1526,7 +1540,7 @@ export default function HomeScreen() {
             }
             case 'steps': {
                 if (!c.steps) return null;
-                const steps = firstSteps(answer, { interests, role, knocked, notify, giftUp });
+                const steps = firstSteps(answer, { interests, role, knocked, notify, giftUp, wayBack });
                 return frame(<StepsBody lines={steps.lines} left={steps.left} count={steps.count} note={steps.note} colors={colors} onStep={onStep} />);
             }
             case 'start': {

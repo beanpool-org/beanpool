@@ -2,7 +2,7 @@
  * KeeperProtectionPanel — SSO Enrolment Panel
  *
  * NOTE: Friend / keeper recovery has been removed. This panel now hosts SSO enrolment only
- * (Sign-In Recovery Providers: Apple, Google, Facebook).
+ * (Your sign-ins: Apple, Google, Facebook).
  *
  * Shown on welcome's Safety Backup and in Settings, in the member's language: its own sentences are word() keys or t(),
  * no-words-copy.ts's (on the 12 words' key path, so in English there) through components/welcome/welcome-lines.ts.
@@ -57,9 +57,9 @@ export const COMMUNITY_SSO_GROUP_NOTE =
 /**
  * The sign-in row in a build with a key vault, where the copy is at the vault (vault rethink VR0, design §4.5; Marty,
  * 27 Oct, picks 10 and 14: he signs these off on the 320 dp shots). It says where the copy goes before **Protect with**
- * is tapped, at Safety Backup and in Account Protection, and VAULT_COPY_OPENERS is one tap away under it ("Who can open
+ * is tapped, at Safety Backup and in "Your way back in", and VAULT_COPY_OPENERS is one tap away under it ("Who can open
  * it ›"). Each sentence its own Text. Apple is named only where it is offered (an iPhone). On a phone with no 12 words
- * the copy carries none, so the vault's sentence names the key alone. So does Account Protection under a sign-in already
+ * the copy carries none, so the vault's sentence names the key alone. So does "Your way back in" under a sign-in already
  * connected: that copy may be one sealed on an earlier version, without the words (the vault's status names the sign-ins
  * only), and SSO_WORDS_NOTE under the row says so (review 4397050625). At Safety Backup the copy was made a moment ago,
  * with them. Under a sign-in already connected the covered footnote says the first and the last (it brings the account
@@ -81,7 +81,7 @@ export const SIGN_IN_ROW = {
 /**
  * A community whose rule is that it keeps no copies (vault rethink VR2, design §5.3 "Nowhere"): its screens offer no
  * sign-in, at the vault or at the community, and say why; a copy the member made before, here or elsewhere, is theirs
- * (the community can't remove it). In place of the sign-in row, at Safety Backup and in Account Protection.
+ * (the community can't remove it). In place of the sign-in row, at Safety Backup and in "Your way back in".
  */
 export const NO_COPIES_ROW = {
     title: word('🔑 Your 12 words are your way back here'),
@@ -137,15 +137,15 @@ export function KeeperProtectionPanel({
 }: {
     protection: Protection;
     /**
-     * Account Protection in a build with a key vault (vault rethink VR0): the 12 words are the row above this panel
-     * there, so a phone with them that has no sign-in yet isn't told "your 12 words are your primary recovery" a
+     * "Your way back in" in a build with a key vault (vault rethink VR0): the 12 words are the row above this panel
+     * there, so a phone with them that has no sign-in yet isn't told "your 12 words are your way back in" a
      * second time; the panel is the sign-in row alone. Safety Backup leaves it off.
      */
     waysBack?: boolean;
     /**
      * The join's way back (welcome.tsx, onboarding slice S4): once "Link a sign-in" is tapped, the sign-in row alone, in any
      * build, with or without a key vault. The step's own title and sentence already say what a way back is, so the panel does
-     * not open again with "your 12 words are your primary recovery". Only where no sign-in covers the account yet and the
+     * not open again with "your 12 words are your way back in". Only where no sign-in covers the account yet and the
      * phone holds the words, as `waysBack`'s row alone; everything else draws as before.
      */
     rowAlone?: boolean;
@@ -191,7 +191,7 @@ export function KeeperProtectionPanel({
     listShown?: boolean;
     onListShown?: (on: boolean) => void;
     /**
-     * Account Protection only (recovery S4): the connected sign-ins whose copy at the community its server can't find from
+     * "Your way back in" only (recovery S4): the connected sign-ins whose copy at the community its server can't find from
      * the sign-in alone yet (@beanpool/core signInsToRefresh of the community's own answer). Each gets one Refresh, in
      * place of Connect again, on a phone with or without the 12 words: it is the same Connect (`onProtectSso`), which makes
      * that sign-in's copy again with its find hash. Never at the vault, whose copies aren't the community's.
@@ -213,8 +213,8 @@ export function KeeperProtectionPanel({
     const coveredHeading = community ? t("🛡️ You're covered on {community}", { community }) : t("🛡️ You're covered");
     const copyOpeners = atVault ? t(PANEL_WORDS.vaultCopyOpeners) : t(PANEL_WORDS.signInCopyOpeners);
     const covered = protection.state === 'covered';
-    // Account Protection's sign-in row on its own: the words row above it already says what the words are. Only in a build
-    // with a key vault, whose Account Protection puts the words first, at the vault or at a community that keeps copies
+    // "Your way back in"'s sign-in row on its own: the words row above it already says what the words are. Only in a build
+    // with a key vault, whose "Your way back in" puts the words first, at the vault or at a community that keeps copies
     // itself (its rule): a build without one draws the panel as it always did.
     const rowOnly = ((waysBack && hasVault()) || rowAlone) && !covered && hasWords;
 
@@ -231,7 +231,7 @@ export function KeeperProtectionPanel({
             </View>
         );
     }
-    // Whether the row may say the vault's copy holds the 12 words (SIGN_IN_ROW): not of a copy Account Protection finds.
+    // Whether the row may say the vault's copy holds the 12 words (SIGN_IN_ROW): not of a copy "Your way back in" finds.
     const copyHasWords = hasWords && !(covered && waysBack);
     const openersLine = (
         <Text style={styles.copyOpeners}>
@@ -258,7 +258,7 @@ export function KeeperProtectionPanel({
                         </Text>
                     </>
                 ) : (
-                    <Text style={styles.ssoGroupTitle}>{t('Sign-In Recovery Providers (1-of-N)')}</Text>
+                    <Text style={styles.ssoGroupTitle}>{t('Your sign-ins')}</Text>
                 )}
                 <Text style={styles.ssoGroupSubtitle}>
                     <Text>{atVault ? t(SIGN_IN_ROW.moreThanOne) : t(PANEL_WORDS.communityGroupNote)}</Text>
@@ -293,7 +293,7 @@ export function KeeperProtectionPanel({
                                 <View
                                     style={styles.providerInfo}
                                     accessible={true}
-                                    accessibilityLabel={t('{provider} connected as a recovery provider', { provider: PROVIDER_NAMES[prov] })}
+                                    accessibilityLabel={t('{provider} sign-in connected', { provider: PROVIDER_NAMES[prov] })}
                                 >
                                     <Text
                                         style={styles.tick}
@@ -390,7 +390,7 @@ export function KeeperProtectionPanel({
                 {atVault ? (
                     <WhoCanOpen label={t(SIGN_IN_ROW.whoCanOpenButton)} colors={colors}>{openersLine}</WhoCanOpen>
                 ) : enrolledSso.length > 0 && openersLine}
-                <Text style={styles.actionNote}>{t('This is not a login — your account stays your own key.')}</Text>
+                <Text style={styles.actionNote}>{t("You don't sign in with it day to day. It is only for getting your account back.")}</Text>
             </View>
         );
     };
@@ -436,9 +436,9 @@ export function KeeperProtectionPanel({
         <View style={[styles.panel, styles.wordsOnly]}>
             {hasWords ? (
                 <>
-                    <Text style={styles.heading} accessibilityRole="header">{t('🔑 Your 12 words are your primary recovery')}</Text>
+                    <Text style={styles.heading} accessibilityRole="header">{t('🔑 Your 12 words are your way back in')}</Text>
                     <Text style={styles.body}>
-                        {t('Your 12 words are your primary key to your account. Write them down safely. Without them or a connected sign-in provider, restoring your account requires operator-assisted re-enrolment by your node administrator.')}
+                        {t("Keep them written down somewhere safe. Without them, and with no sign-in connected, you can't get back into your account by yourself. You would have to ask your community's admins, and they may not be able to help.")}
                     </Text>
                 </>
             ) : (
@@ -488,7 +488,7 @@ const make = (colors: AppColors) => StyleSheet.create({
         color: colors.text.heading,
         marginBottom: 4,
     },
-    // The sign-in row alone in its card (Account Protection, waysBack): no rule above it.
+    // The sign-in row alone in its card ("Your way back in", waysBack): no rule above it.
     ssoGroupFirst: { marginTop: 0, paddingTop: 0, borderTopWidth: 0 },
     ssoGroupSubtitle: {
         fontSize: 12,

@@ -4251,6 +4251,7 @@
     "one": "Em encerramento (resta {n} dia)",
     "other": "Em encerramento (restam {n} dias)"
   },
+  "My key code": "Meu código de chave",
   "✓ Sent {amount} to {name}": "✓ Envio feito: {amount} para {name}",
   "✓ Sent {amount}": "✓ Envio feito: {amount}",
   "Mark as done": "Marcar como concluído",

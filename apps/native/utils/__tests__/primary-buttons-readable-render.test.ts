@@ -299,11 +299,10 @@ describe.each(SCHEMES)('Settings, %s scheme: its solid buttons read', (scheme, t
         expectReadableBrandPair(pairOf(buttonSaying('Save Profile'), 'Save Profile'), tree, `${scheme} Save Profile`);
     });
 
-    it('View Recovery Phrase: Show Recovery Phrase', async () => {
+    it('Your way back in: Show my 12 words', async () => {
         await renderSettings();
-        await click(buttonSaying('View Recovery Phrase') ?? Array.from(host.querySelectorAll('button')).find((b) => (b.textContent ?? '').includes('View Recovery Phrase')), 'View Recovery Phrase');
-        await type(host.querySelector('input'), 'CONFIRM');
-        expectReadableBrandPair(pairOf(buttonSaying('Show Recovery Phrase'), 'Show Recovery Phrase'), tree, `${scheme} Show Recovery Phrase`);
+        await click(host.querySelector('[data-testid="settings-way-back"]'), 'Your way back in');
+        expectReadableBrandPair(pairOf(buttonSaying('Show my 12 words'), 'Show my 12 words'), tree, `${scheme} Show my 12 words`);
     });
 
     it('Sign out of this phone: the main button of each sheet', async () => {

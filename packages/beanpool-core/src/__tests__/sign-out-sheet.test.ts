@@ -122,6 +122,22 @@ describe('the words', () => {
             .toMatchObject({ title: 'Sign out of this browser?', lines: ['Your account comes off this browser. It stays in your community, and nothing there changes.', 'To come back, you will need your 12 words.'] });
     });
 
+    it('ready, with a copy at another community: that community by name, never a plain "sign in with"', () => {
+        const back = (f: Partial<SignOutFacts>) => signOutSheet(facts(f)).lines.slice(1);
+        const elsewhere = { community: 'castle.example', signIns: ['Google'] };
+        for (const signIns of [[], null]) {
+            expect(signOutSheet(facts({ signIns, elsewhere })).kind).toBe('ready');
+            expect(back({ signIns, elsewhere })).toEqual(['To get back into castle.example, sign in with Google.']);
+            expect(back({ signIns, elsewhere, saidKept: true })).toEqual(['To come back, you will need your 12 words.', 'To get back into castle.example, sign in with Google.']);
+        }
+        expect(back({ elsewhere: { community: 'Castle Hill', signIns: ['Google', 'Apple'] } })).toEqual(['To get back into Castle Hill, sign in with Google or Apple.']);
+        for (const community of [null, ' ']) expect(back({ elsewhere: { community, signIns: ['Google'] } })).toEqual(['To get back into the global community, sign in with Google.']);
+        // One at the community in use, or at the key vault, opens the account wherever the member comes back: the plain line is true.
+        expect(back({ signIns: ['Apple'], elsewhere })).toEqual(['To come back, sign in with Apple.']);
+        // None kept there is not a way back: the careful sheet stands.
+        expect(signOutSheet(facts({ elsewhere: { community: 'castle.example', signIns: [] } })).kind).toBe('keep-words');
+    });
+
     it('keep your 12 words first', () => {
         expect(signOutSheet(facts({}))).toMatchObject({
             title: 'Keep your 12 words first',

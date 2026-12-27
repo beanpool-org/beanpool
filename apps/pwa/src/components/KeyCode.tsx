@@ -1,6 +1,6 @@
 /**
  * Key codes on the web (DESIGN-dm-key-signal-model §5, slice S3): the box that shows a key's 20 digits, and Settings →
- * "My key code", the same card the phone has under Settings → Account Protection, with the phone's words unchanged.
+ * "My key code", the same card the phone has under Settings → My key code, with the phone's words unchanged.
  *
  * Read only. The digits are worked out from the key each time they are shown (lib/key-code.ts, core's namesKeyCode, so they
  * match the phone's for the same key); nothing is stored or sent.

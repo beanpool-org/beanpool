@@ -542,7 +542,7 @@ export default function NodeMismatchScreen() {
                                     </>
                                 ) : (
                                     <>
-                                        {/* No way on to Account Protection from here: this community doesn't know the member. */}
+                                        {/* No way on to "Your way back in" from here: this community doesn't know the member. */}
                                         <NoWordsNotice kind="before-wipe" />
                                         <Text style={[styles.wipeBody, { marginTop: 10 }]}>
                                             {t('Switching communities above is almost certainly what you want instead.')}

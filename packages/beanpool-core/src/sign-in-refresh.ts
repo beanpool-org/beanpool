@@ -1,5 +1,5 @@
 /**
- * Which of a member's sign-ins Account Protection offers to Refresh, on the phone and on the web alike (recovery without a
+ * Which of a member's sign-ins Your way back in offers to Refresh, on the phone and on the web alike (recovery without a
  * typed name, slice S4: scratch design DESIGN-recovery-no-callsign-fable.md §8; Marty's decision 2 of 9 Nov 2026, his yes
  * of 15 Nov).
  *

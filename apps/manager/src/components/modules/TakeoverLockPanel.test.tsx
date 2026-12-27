@@ -422,7 +422,7 @@ describe('TakeoverLockPanel — an owner\'s way back is the community\'s (vault 
         render(<TakeoverLockPanel activeNode={node} />);
         const line = await screen.findByTestId('takeover-ways-back');
         expect(line).toHaveTextContent("Each owner's own key opens it, so an owner's way back is also the community's.");
-        expect(line).toHaveTextContent('Settings → Account Protection → Where your account can be brought back from');
+        expect(line).toHaveTextContent('Settings → Your way back in → Where your account can be brought back from');
         expect(line).toHaveTextContent('Only an owner can bring an owner back.');
     });
 });

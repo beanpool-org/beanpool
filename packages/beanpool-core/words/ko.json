@@ -4032,6 +4032,7 @@
   "Winding up ({n} day left)|Winding up ({n} days left)": {
     "other": "정리 진행 중 ({n}일 남음)"
   },
+  "My key code": "내 키 코드",
   "✓ Sent {amount} to {name}": "✓ {name} 님에게 보냈어요: {amount}",
   "✓ Sent {amount}": "✓ 보냈어요: {amount}",
   "Mark as done": "완료로 표시",

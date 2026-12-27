@@ -4255,6 +4255,7 @@
     "one": "समापन जारी ({n} दिन शेष)",
     "other": "समापन जारी ({n} दिन शेष)"
   },
+  "My key code": "मेरा चाबी कोड",
   "✓ Sent {amount} to {name}": "✓ {name} को भेजा गया: {amount}",
   "✓ Sent {amount}": "✓ भेजा गया: {amount}",
   "Mark as done": "पूरा हुआ मानें",

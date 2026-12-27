@@ -34,26 +34,28 @@ The recovery kit is one printable page: your 12 words in order, your community's
 
 ## Where to see them again
 
-Open **Settings** with the sliders button at the top of the screen. Then either:
+On the phone:
 
-- Under **Account & Identity**, tap **View Recovery Phrase**. Type **CONFIRM**, tap **Show Recovery Phrase**, and pass your phone's lock screen check.
-- Or tap **Account Protection**, then **Show My 12 Recovery Words**, and pass your phone's lock screen check. Tap **Hide** when you are done.
+- Open **Settings** with the sliders button at the top of the screen.
+- Under **Account & Identity**, tap **Your way back in**. The line under its name says what is kept: **12 words kept safe**, a sign-in, or **Not kept safe yet**.
+- Tap **Show my 12 words** and pass your phone's lock screen check.
+- Once they are on paper, tick **I've written them down**. Tap **Hide** when you are done.
 
-Either way, the words also hide when you leave that screen, or leave the app for 15 seconds or more, and the phone asks again next time. A lock screen check that takes more than two minutes shows nothing: tap again.
+The words also hide when you leave that screen, or leave the app for 15 seconds or more, and the phone asks again next time. A lock screen check that takes more than two minutes shows nothing: tap again.
 
 In the web app, **View Recovery Phrase** under **Account & Identity** shows them straight away.
 
-A phone restored with a sign-in account gets your 12 words back only if that sign-in account was linked from a phone that had them, on an up-to-date app. Otherwise the phone has no copy of them: they can't be rebuilt from a sign-in. **View Recovery Phrase** is still there, and says **No copy on this phone yet**. On that phone a linked sign-in account is how you get back in, so keep one linked under **Account Protection**.
+A phone restored with a sign-in account gets your 12 words back only if that sign-in account was linked from a phone that had them, on an up-to-date app. Otherwise the phone has no copy of them: they can't be rebuilt from a sign-in. **Your way back in** says **This phone has no copy of your 12 words**. On that phone a linked sign-in account is how you get back in, so keep one linked there.
 
 ## Put your 12 words back on this phone
 
 If this phone has no copy of your 12 words, and you have them written down, you can add them:
 
-- Open **Settings**. Under **Account & Identity**, tap **View Recovery Phrase**. (Or, in **Account Protection**, tap **Show My 12 Recovery Words**.) On a phone with no copy, either one opens **Add your 12 words to this phone**.
+- Open **Settings**. Under **Account & Identity**, tap **Your way back in**, then **Add my 12 words**. It opens **Add your 12 words to this phone**.
 - Type the 12 words in order, or tap **Paste**. Capitals and extra spaces don't matter. A word that is not on the list of recovery words is marked as you type.
 - Tap **Add these words**.
 
-Your phone checks that the words belong to your account, the same check as **Check your 12 words** for owners. They are not sent anywhere. If they belong to a different account, nothing changes and the app says so. Once they are added, **View Recovery Phrase** shows them, in every community on this phone.
+Your phone checks that the words belong to your account, the same check as **Check your 12 words** for owners. They are not sent anywhere. If they belong to a different account, nothing changes and the app says so. Once they are added, **Your way back in** shows them, in every community on this phone.
 
 ## If you joined the global community with 12 words
 
@@ -61,9 +63,9 @@ You can join the global community with 12 secret words alone, without a Google, 
 
 The app says so when you join, beside your words (**Keep a way back in**; in a web browser, **Safety Backup**). After you join, a card on **Home** says it again. On the phone it says **If this phone is lost, this is how you get back in.**; in the web app, **If this browser forgets your account, this is how you get back in.** It never stops you doing anything. On the phone:
 
-- **✕** puts the card away. It comes back once when you first have Beans, once 30 days after you joined, then every 90 days while you have something to lose here (see "When the phone reminds you" in "Getting your account back"). Between times it stays in **Settings**, under **Account Protection**.
-- **Show my 12 words** opens **Account Protection**, where you can see them again.
-- In **Account Protection**, **I still have my 12 words** puts the card away for good. **Add a sign-in** stays there.
+- **✕** puts the card away. It comes back once when you first have Beans, once 30 days after you joined, then every 90 days while you have something to lose here (see "When the phone reminds you" in "Getting your account back"). While you have no way back kept, it is at the top of **Settings** too.
+- **Show my 12 words** opens **Your way back in** in **Settings**, where you can see them again.
+- **I still have my 12 words** puts the card away for good. **Add a sign-in** stays in **Your way back in**.
 
 In the web app the card is headed **Your way back in**, with **See my 12 words**, **I still have my 12 words** and, where your community takes one, **Add a sign-in**. **✕** puts it away, there and on your phone: it comes back on the same days as on the phone, but for the 90 days only Beans or an open deal count (the web app's **Home** doesn't know your listings or your role). **See my 12 words** shows them, and the card stays: tap **I still have my 12 words** once they are written down. It stays at the top of **Settings** until you do, or until you add a sign-in.
 
@@ -73,23 +75,23 @@ An account made with 12 words also starts slower than one made with a sign-in, f
 
 You can add a sign-in later, from any phone or browser where you are in your account, not only the one you joined on. On a phone you restored your account onto with your 12 words, open the global community in the app: the community says your account has only its 12 words, and the card and **Add a sign-in** appear (it can take a moment). You can't add one while your account is suspended, or if the community has closed your account (the app says so, and nothing changes). It becomes a second way back, and it lifts the 12-words limits at once.
 
-Once BeanPool's key vault is live (see "A second way back" below), a copy it keeps of your account for a sign-in will be a way back too, and the app then won't show the one-way-back card. **Add a sign-in** will still be offered, quietly, in **Account Protection** in **Settings**, because it lifts the 12-words limits.
+Once BeanPool's key vault is live (see "A second way back" below), a copy it keeps of your account for a sign-in will be a way back too, and the app then won't show the one-way-back card. **Add a sign-in** will still be offered, quietly, in **Your way back in** in **Settings**, because it lifts the 12-words limits.
 
-- Tap **Add a sign-in**: on the card, or in **Settings** under **Account Protection**. When you join, **Keep a way back in** offers it as **Link a sign-in** (in a web browser, **Safety Backup**'s button says **Add a sign-in as a second way back**).
+- Tap **Add a sign-in**: on the card, or in **Settings** under **Your way back in**. When you join, **Keep a way back in** offers it as **Link a sign-in** (in a web browser, **Safety Backup**'s button says **Add a sign-in as a second way back**).
 - Tap **Continue with Google**, **Continue with Facebook** or, on an iPhone, **Continue with Apple**, and sign in once. The app may ask for your phone's lock first.
 - **Sign-in added** says it worked. Your account now has the usual new-account limits, and that sign-in brings it back if you lose your phone, as for someone who joined with it. See "Getting your account back" for who can open the copy kept for it.
 
 If the copy of your account can't be kept right then, the sign-in is still added and your limits still lift, but your 12 words stay your way back. The app says so. A sign-in account that already has another BeanPool account in the global community, or that belonged to an account the community removed, can't be added, and nothing changes.
 
-**Protect with**, lower down in **Account Protection** under **A sign-in you link**, also links a sign-in as a way back, but it leaves the 12-words limits and the card as they are. Use **Add a sign-in** for both.
+**Protect with**, in **Your way back in** under **A sign-in you link**, also links a sign-in as a way back, but it leaves the 12-words limits and the card as they are. Use **Add a sign-in** for both.
 
 ## A second way back: a sign-in account
 
-On the phone app you can also link a Google or Facebook account (and Apple on an iPhone). If you lose your phone, that account brings your account back on a new phone. For that, your community's own server keeps an encrypted copy of your account for it. The people who run that server could open that copy, and anyone who gets into your sign-in account could use it to get back in. **Account Protection** says so under a sign-in you have linked. See "Getting your account back".
+On the phone app you can also link a Google or Facebook account (and Apple on an iPhone). If you lose your phone, that account brings your account back on a new phone. For that, your community's own server keeps an encrypted copy of your account for it. The people who run that server could open that copy, and anyone who gets into your sign-in account could use it to get back in. **Your way back in** says so under a sign-in you have linked. See "Getting your account back".
 
 BeanPool is preparing a separate key vault, a server outside any community, to keep these copies instead. It is not running yet, and this page will say so when it is.
 
-A sign-in account you link from a phone that has your 12 words keeps them too, so restoring with it gives them back. One you linked on an older version of the app brings your account back without them: under **Account Protection**, tap **Connect again** next to it and pass your phone's lock screen check to include them. Keep the paper as well.
+A sign-in account you link from a phone that has your 12 words keeps them too, so restoring with it gives them back. One you linked on an older version of the app brings your account back without them: in **Your way back in**, tap **Connect again** next to it and pass your phone's lock screen check to include them. Keep the paper as well.
 
 ## In a web browser
 

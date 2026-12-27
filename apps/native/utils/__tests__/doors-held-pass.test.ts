@@ -658,8 +658,7 @@ describe('the 12 words, once on screen, are put away after 15 seconds or more aw
         const NATIVE = path.resolve(__dirname, '../..');
         const read = (f: string) => fs.readFileSync(path.join(NATIVE, f), 'utf-8');
         it.each([
-            ["Settings' Account Protection", 'app/(tabs)/settings.tsx', 'usePutAwayAfterLeave(revealWords, putProtectionWordsAway);'],
-            ["Settings' View Recovery Phrase", 'app/(tabs)/settings.tsx', 'usePutAwayAfterLeave(seedWords !== null, putSeedWordsAway);'],
+            ['Settings\' "Your way back in"', 'app/(tabs)/settings.tsx', 'usePutAwayAfterLeave(shownWords !== null, putWordsAway);'],
             ['"Replace this phone\'s account?"', 'app/welcome.tsx', 'usePutAwayAfterLeave(outgoingWords !== null, putOutgoingWordsAway);'],
             ["Safety Backup's Show for a key the phone already had", 'app/welcome.tsx', 'usePutAwayAfterLeave(pendingWords !== null, putPendingWordsAway);'],
             ["node-mismatch's delete", 'app/node-mismatch.tsx', 'usePutAwayAfterLeave(words !== null, putWipeWordsAway);'],

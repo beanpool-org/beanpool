@@ -113,7 +113,7 @@ function FullTile({ place, lines, tourLabel, colors, onTour, onGotIt, onHowBeans
                         <Pressable
                             key={i}
                             onPress={onHowBeans}
-                            style={({ pressed }) => [welcomeTileStyles.fact, pressed && { backgroundColor: deep }]}
+                            style={({ pressed }) => [welcomeTileStyles.fact, welcomeTileStyles.factDoor, pressed && { backgroundColor: deep }]}
                             accessibilityRole="button"
                             accessibilityLabel={l.text}
                             accessibilityHint={t(HOW_BEANS_WORDS.title)}
@@ -194,6 +194,8 @@ export const welcomeTileStyles = StyleSheet.create({
     place: { fontSize: 16, lineHeight: 22, fontWeight: '700', marginTop: 8 },
     facts: { marginTop: 14, marginBottom: 16, rowGap: 12 },
     fact: { flexDirection: 'row', alignItems: 'flex-start', columnGap: 12 },
+    // The line that opens How Beans work: a full target even where it fits one row (Korean at 365 dp).
+    factDoor: { minHeight: TARGET },
     badge: { width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center' },
     factText: { flex: 1, fontSize: 16, lineHeight: 22, fontWeight: '600', paddingTop: 5 },
     buttons: { flexDirection: 'row', flexWrap: 'wrap', gap: 10 },

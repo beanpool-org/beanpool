@@ -3,8 +3,9 @@
  * components/HowBeansSheet.tsx from the same core words (`howBeansCard`). It opens only from a tap (the welcome tile's
  * Beans line, the foot of the Wallet), never by itself, and nobody has to read it to go on.
  */
-import { useEffect, useId, useRef } from 'react';
+import { useId, useRef } from 'react';
 import { HOW_BEANS_GUIDE, HOW_BEANS_WORDS, howBeansCard, t } from '@beanpool/core';
+import { useDialogFocus } from './dialog-focus';
 
 export function HowBeansSheet({ deals, onClose, onGuide }: {
     /** Whether this community has deals on: "Held in trust." is left out where it has none. */
@@ -14,30 +15,19 @@ export function HowBeansSheet({ deals, onClose, onGuide }: {
     onGuide?: (slug: string) => void;
 }) {
     const titleId = useId();
-    const titleRef = useRef<HTMLHeadingElement>(null);
-    // Escape closes it; focus goes to its title, and back to what opened it when it goes.
-    const close = useRef(onClose);
-    close.current = onClose;
-    useEffect(() => {
-        const opener = document.activeElement as HTMLElement | null;
-        titleRef.current?.focus();
-        const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close.current(); };
-        window.addEventListener('keydown', onKey);
-        return () => {
-            window.removeEventListener('keydown', onKey);
-            if (opener?.isConnected) opener.focus();
-        };
-    }, []);
+    const dialog = useRef<HTMLDivElement>(null);
+    // Focus to its title, Tab kept inside, Escape closes it, and focus back to what opened it.
+    useDialogFocus(dialog, onClose);
     // Offered only where there are Beans: the doors aren't drawn elsewhere.
     const card = howBeansCard({ beans: true, deals });
     if (!card) return null;
     return (
-        <div className="fixed inset-0 z-[300] flex items-end sm:items-center justify-center" onClick={onClose}
+        <div ref={dialog} className="fixed inset-0 z-[300] flex items-end sm:items-center justify-center" onClick={onClose}
             role="dialog" aria-modal="true" aria-labelledby={titleId} data-testid="how-beans-sheet">
             <div className="absolute inset-0 bg-black/60" />
             <div onClick={(e) => e.stopPropagation()}
                 className="relative flex flex-col w-full sm:max-w-md max-h-[92dvh] rounded-t-2xl sm:rounded-2xl bg-bg-card">
-                <h2 id={titleId} ref={titleRef} tabIndex={-1} className="m-0 px-5 pt-4 pb-1 text-lg font-extrabold text-nature-950 dark:text-white break-words focus:outline-none">
+                <h2 id={titleId} tabIndex={-1} className="m-0 px-5 pt-4 pb-1 text-lg font-extrabold text-nature-950 dark:text-white break-words focus:outline-none">
                     {card.title}
                 </h2>
                 <div className="min-h-0 overflow-y-auto px-5 pt-2" data-testid="how-beans-lines">

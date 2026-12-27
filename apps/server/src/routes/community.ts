@@ -107,7 +107,7 @@ import { cleanLabel } from '../config/clean-label.js';
 import { placeAs, placeShownTo } from '../config/community-place.js';
 import { getPlatformFloor } from '../app-store-versions.js';
 import { APP_VERSION_HEADER, parseAppVersionHeader } from '../app-version-counts.js';
-import { memberErrorText, SERVER_FAULT_TEXT } from './member-error-text.js';
+import { isServerFault, memberErrorText, SERVER_FAULT_TEXT } from './member-error-text.js';
 import { heavyRead, heavyReadKey } from '../heavy-reads.js';
 import { chargeNearestPeopleRead, chargePeopleSearch } from '../nearest-people-budget.js';
 import { membersSnapshotKey, sendMembersSnapshot, snapshotSendWeight, storeMembersSnapshot, usableMembersSnapshot } from '../members-snapshot.js';
@@ -1599,6 +1599,8 @@ router.post('/api/profile/update', async (ctx) => {
 
 // Delete account, for the signer alone (never a key the body names): a member, an account the community closed (the
 // signature middleware's one exception for its key) or a visitor's row (visitor-allowlist.ts). purgeMemberSelf.
+// A 400 is a no: the account is still there, and the words say why. A fault is a 500, never a 400: it may have come after
+// the delete was written, so both apps read it as "can't tell" (core delete-account.ts readDeleteAnswer) and keep their copy.
 router.post('/api/member/purge', async (ctx) => {
     const activeKey = ctx.state.actor;
     if (!activeKey) {
@@ -1611,8 +1613,8 @@ router.post('/api/member/purge', async (ctx) => {
         const result = purgeMemberSelf(activeKey);
         ctx.body = result;
     } catch (e: any) {
-        ctx.status = 400;
-        ctx.body = { error: memberErrorText(e, word('Failed to purge account')) };
+        ctx.status = isServerFault(e) ? 500 : 400;
+        ctx.body = { error: memberErrorText(e, SERVER_FAULT_TEXT) };
     }
 });
 

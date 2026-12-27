@@ -2584,7 +2584,7 @@ export const OWNER_DELETED_REFUSAL = word('This account was deleted by its owner
  * purgeMemberSelf's answer to an account the community closed that still has a deal in escrow or a payment between
  * communities in flight: its key can't close either (the signature middleware refuses it), so the words say who can.
  */
-const CLOSED_ACCOUNT_DEAL_UNDER_WAY = 'This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.';
+const CLOSED_ACCOUNT_DEAL_UNDER_WAY = word('This account can’t be erased while a deal or a payment between communities is still under way. Once the other member or an admin closes it, it can be.');
 
 export function updateProfile(publicKey: string, update: any): MemberProfile | null {
     return updateProfileEngine(broadcast, publicKey, update);
@@ -9780,7 +9780,7 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
              WHERE nr.role = 'owner' AND ${NODE_ROLE_ACTS} AND nr.member_pubkey != ?`
         ).get(publicKey) as any)?.c || 0;
         if (ownerCount === 0) {
-            throw new Error(word('Cannot purge the sole node owner; appoint another owner first'));
+            throw new Error(word("You are this community's only owner. Make someone else an owner first."));
         }
     }
 
@@ -9808,7 +9808,7 @@ export function purgeMemberSelf(publicKey: string): { ok: boolean; message: stri
 
     if (activeSettlements && activeSettlements.c > 0) {
         throw new Error(closed ? CLOSED_ACCOUNT_DEAL_UNDER_WAY
-            : 'Cannot delete account while you have cross-node settlements in flight. Please wait for pending settlements to finalize.');
+            : word('A payment between communities is still going through. Try again when it has finished.'));
     }
 
     // The enterprises they leave (step 7), announced once the transaction has committed.

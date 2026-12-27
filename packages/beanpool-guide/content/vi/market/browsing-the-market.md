@@ -32,13 +32,13 @@ Nhập nội dung vào ô **Tìm kiếm trên chợ...** ở trên cùng. Trên 
 
 Tìm kiếm cũng tìm các từ trong thẻ mà mọi người đã gõ trên bài đăng của họ. Một thẻ trên bài đăng, bên dưới phần mô tả, là một nút: nhấn vào một thẻ và Chợ sẽ hiển thị các bài đăng có thẻ đó. Thẻ do ai đó tự gõ hiển thị dưới dạng **#** cùng các từ của họ, và chỉ tìm đúng những từ đó, bằng ngôn ngữ mà họ đã gõ. Nhấn **✕** trên thẻ để quay lại.
 
-Khi có từ trong ô tìm kiếm, nút **Lưu tìm kiếm này vào Trang chủ** sẽ xuất hiện. Nút này mở Trang chủ với một tìm kiếm đã lưu sẵn sàng để thêm: các từ của bạn, **Lời đề nghị** hoặc **Nhu cầu** nếu bạn chỉ đang xem một loại, danh mục và khoảng cách. Không có nút này dưới mục **Sự kiện** hoặc **Thăm dò**. Xem "Trang chủ".
+Khi có từ trong ô tìm kiếm, nút **Lưu tìm kiếm này vào Trang chủ** sẽ xuất hiện. Nút này mở Trang chủ với một tìm kiếm đã lưu sẵn sàng để thêm: các từ của bạn, **Chia sẻ** hoặc **Nhu cầu** nếu bạn chỉ đang xem một loại, danh mục và khoảng cách. Không có nút này dưới mục **Sự kiện** hoặc **Thăm dò**. Xem "Trang chủ".
 
 ## Bộ lọc
 
 Hàng nút bên dưới ô tìm kiếm chọn những gì bạn thấy:
 
-- **Tất cả**, **Lời đề nghị** hoặc **Nhu cầu**.
+- **Tất cả**, **Chia sẻ** hoặc **Nhu cầu**.
 - **Dành cho bạn:** các bài đăng khớp với những gì bạn gắn dấu sao dưới mục **Tùy chỉnh sở thích** (cùng các dấu sao bạn đã đặt trên Trang chủ), và các sự kiện sắp diễn ra của bạn, những sự kiện bạn đã đánh dấu là sẽ tham gia hoặc quan tâm.
 - **Sự kiện** và **Thăm dò**.
 
@@ -62,7 +62,7 @@ Nút bên cạnh **Giao dịch của bạn** thay đổi cách hiển thị danh
 ## Bài đăng hiển thị những gì
 
 - một bức ảnh, hoặc một ô màu có hình và tên của danh mục;
-- **ĐỀ NGHỊ** hoặc **CẦN**;
+- **CHIA SẺ** hoặc **NHU CẦU**;
 - giá tính bằng đậu, kèm theo **/giờ** nếu tính giá theo giờ;
 - **ĐỊNH KỲ** nếu bài đăng vẫn mở sau mỗi giao dịch;
 - **KÈM TIỀN MẶT** nếu cũng có một ít tiền mặt được trao tay, để trả tiền xăng hoặc nguyên vật liệu: trên một Lời đề nghị, người đăng cũng cần khoản đó; trên một Nhu cầu, người đăng sẽ trả khoản đó;

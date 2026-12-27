@@ -14,7 +14,7 @@ import { chromium } from 'playwright';
 import { fileURLToPath } from 'node:url';
 import fs from 'node:fs';
 import path from 'node:path';
-import { TEXT_SCALE_CSS } from './harness.mjs';
+import { TEXT_SCALE_CSS, textSizeFromTheStart } from './harness.mjs';
 
 const PWA_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 process.chdir(PWA_DIR);
@@ -36,13 +36,14 @@ try {
     for (const scale of [1, 1.3]) {
         const page = await (await browser.newContext({ viewport: { width: 320, height: 640 } })).newPage();
         await page.route('**/api/**', (r) => r.fulfill({ json: {} }));
+        await page.addInitScript(textSizeFromTheStart, TEXT_SCALE_CSS(scale));
         const breaks = [];
         for (const lang of LANGS) {
+            // The first fit, at this text size from the start, and no resize to put it right.
             await page.goto(`${origin}/e2e/category-picker-harness.html?lang=${lang}`);
-            await page.waitForSelector('[role="dialog"] button[aria-pressed]');
-            await page.addStyleTag({ content: TEXT_SCALE_CSS(scale) });
-            await page.evaluate(async () => { await document.fonts.ready; window.dispatchEvent(new Event('resize')); await new Promise((r) => requestAnimationFrame(() => r())); });
-            const tiles = await page.evaluate(() => [...document.querySelectorAll('[role="dialog"] button[aria-pressed]')].map((b) => {
+            await page.waitForSelector('button[data-category]');
+            await page.evaluate(async () => { await document.fonts.ready; await new Promise((r) => requestAnimationFrame(() => r())); });
+            const tiles = await page.evaluate(() => [...document.querySelectorAll('button[data-category]')].map((b) => {
                 const label = b.querySelector('span:last-child');
                 const text = label.firstChild;
                 const tile = b.getBoundingClientRect();
@@ -60,7 +61,7 @@ try {
                     }
                     if (tops.size > 1) broken.push(m[0]);
                 }
-                return { name: text.data, past: box.left < tile.left - 0.5 || box.right > tile.right + 0.5, broken, scale: Number(label.style.getPropertyValue('--tile-label-scale') || 1) };
+                return { name: text.data, past: box.left < tile.left - 0.5 || box.right > tile.right + 0.5, broken, scale: Number(label.style.getPropertyValue('--fit-scale') || 1) };
             }));
             if (tiles.length !== 18) { failed++; console.error(`  ✗ ${lang}: ${tiles.length} tiles, not 18 (All and the 17)`); }
             for (const t of tiles) {
@@ -68,6 +69,15 @@ try {
                 if (!t.broken.length || NO_SPACES.has(lang)) continue;
                 if (lang === 'en' || t.scale > 0.7) { failed++; console.error(`  ✗ ${lang} ${scale}x: "${t.broken.join(' ')}" breaks inside the word at size ${t.scale.toFixed(2)}`); }
                 else breaks.push(`${lang} "${t.broken.join(' ')}"`);
+            }
+            // Another language while the tiles are open: fitted again, with no resize.
+            if (lang === 'de') {
+                await page.evaluate(() => window.showLanguageForTest('en'));
+                await page.waitForFunction(() => document.querySelector('[data-category="food"] [data-tile-label]').textContent === 'Food');
+                await page.evaluate(() => window.showLanguageForTest('ml'));
+                await page.waitForFunction(() => document.querySelector('[data-category="food"] [data-tile-label]').textContent !== 'Food');
+                const past = await page.evaluate(() => [...document.querySelectorAll('[data-tile-label]')].filter((l) => l.scrollWidth > l.clientWidth).map((l) => l.textContent));
+                if (past.length) { failed++; console.error(`  ✗ English to Malayalam ${scale}x while open: ${past.join(', ')} past the tile`); }
             }
             if (SHOTS && ['en', 'de', 'ml'].includes(lang)) await page.screenshot({ path: path.join(SHOTS, `category-picker-${lang}-${scale}.png`) });
         }

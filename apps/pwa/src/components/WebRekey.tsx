@@ -8,13 +8,14 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import { t } from '@beanpool/core';
 import {
     completePendingJoin, importIdentity, loadIdentity, loadPendingJoin, markPendingJoinSent, releaseSentPendingJoin, IdentityHeldError,
-    PendingJoinHeldError, type BeanPoolIdentity,
+    PendingJoinHeldError, seedViewedKey, type BeanPoolIdentity,
 } from '../lib/identity';
 import { signReEnrollAsk, signedFetchWithKey } from '../lib/api';
 import {
     abandonWebRekey, askWebRekey, endsWebRekey, finishWebBringBack, finishWebRekey, isBringBackCode, isRekeyCode, openWebBringBack, pollWebRekey,
     webRekeyKey, WEB_BRING_BACK_NOT_OPENED, WEB_REKEY_POLL_MS, WEB_REKEY_TEXT, type WebRekeyAnswer, type WebRekeyDeps, type WebRekeyKey,
 } from '../lib/web-rekey';
+import { keepWordsOnAccount } from '../lib/words-kept';
 import { saidWords, type Said } from './WebJoin';
 
 // Each default reads its import only when called: other screens' tests mock ../lib/identity and ../lib/api without
@@ -129,6 +130,19 @@ export function WebRekey({ initialCode, onBound, onBack, deps = defaultDeps }: P
         return () => clearInterval(id);
     }, [phase, code, deps, apply]);
 
+    /**
+     * On from the new words. Ticked: the member has them, kept on the account as sign-up's tick is (WelcomePage
+     * keepWordsChoice; one that doesn't land is sent again from Home). Not ticked: nothing is said, and Home and signing out
+     * ask, since the node keeps nothing said of the old key's words (engine/rekey-preferences.ts).
+     */
+    const onFromNewWords = () => {
+        if (wroteThemDown && member) {
+            try { localStorage.setItem(seedViewedKey(member.publicKey), 'true'); } catch { /* storage off: Settings asks once */ }
+            keepWordsOnAccount(member.publicKey, 'Re-key');
+        }
+        setPhase('linkAgain');
+    };
+
     const ask = async () => {
         setError(null);
         if (!isRekeyCode(code)) { setError(() => () => t('That isn’t a whole code. It starts RK- or BB- and has eight letters and numbers.')); return; }
@@ -177,7 +191,7 @@ export function WebRekey({ initialCode, onBound, onBack, deps = defaultDeps }: P
                 <label style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', marginTop: '0.75rem', fontSize: '0.9rem' }}>
                     <input type="checkbox" checked={wroteThemDown} onChange={(e) => setWroteThemDown(e.target.checked)} /> {t('I’ve written my 12 words down')}
                 </label>
-                <button type="button" style={primary} onClick={() => setPhase('linkAgain')}>{t('Continue')}</button>
+                <button type="button" style={primary} onClick={onFromNewWords}>{t('Continue')}</button>
             </div>
         );
     }

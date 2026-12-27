@@ -2,13 +2,13 @@
  * Settings → Account & Identity: whether a sign-in also brings this account back (G11-c), read from the node's own
  * list. Both states, and the case where the node could not be asked, which draws nothing rather than a guess. A browser
  * restored from a copy without words has no `mnemonic`: it is never told to rely on, save or view its 12 words, and
- * each place that promised them (the sign-in line, the banner, View Recovery Phrase, signing out) says what is true.
+ * each place that promised them (the sign-in line, the banner, View Recovery Phrase; signing out has its own sheet, components/SignOutSheet.test.tsx) says what is true.
  */
 import { cleanup, fireEvent, render, screen, waitFor, within } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { SettingsPage } from './SettingsPage';
 import * as api from '../lib/api';
-import { NO_WORDS_HERE, SIGN_IN_COPY_OPENERS, SIGN_IN_COPY_WORDS_ONLY, waysBackWithoutWords } from '../components/SignInRecoveryLine';
+import { SIGN_IN_COPY_OPENERS, SIGN_IN_COPY_WORDS_ONLY, waysBackWithoutWords } from '../components/SignInRecoveryLine';
 import { resetCommunityInfoOnce } from '../lib/visitor-lobby-gate';
 import { ONE_WAY_BACK_WORDS } from '../components/OneWayBack';
 
@@ -193,18 +193,13 @@ describe('Settings: sign-in recovery', () => {
         expect(screen.getByText('only', { selector: 'strong' })).toBeInTheDocument();
     });
 
-    it('with the words: the banner, View Recovery Phrase and signing out say what they always said', async () => {
+    it('with the words: the banner and View Recovery Phrase say what they always said', async () => {
         vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
         renderSettings();
         await screen.findByTestId('signin-recovery');
         expect(screen.getByText(/You haven't saved your recovery phrase yet/)).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /View & Save Recovery Phrase/ })).toBeInTheDocument();
         expect(screen.getByRole('button', { name: /View Recovery Phrase.*View your 12-word backup seed/ })).toBeInTheDocument();
-
-        fireEvent.click(screen.getByRole('button', { name: /Account Deletion & Sign Out/ }));
-        expect(screen.getByTestId('sign-out-device-way-back').textContent).toBe('Signs out and clears local browser storage. Your account and listings remain safely stored on the community node and can be restored anytime with your 12-word recovery phrase.');
-        fireEvent.click(screen.getByRole('button', { name: 'Sign Out (Device Only)' }));
-        expect(screen.getByTestId('sign-out-device-confirm').textContent).toBe('Are you sure you want to remove your account from this device? Ensure you have written down your 12-word recovery phrase if you plan to sign in again later.');
     });
 
     it('with the words, the words screen shows them and says to write them down', async () => {
@@ -273,20 +268,6 @@ describe('Settings: sign-in recovery', () => {
             expect(screen.queryByText(/generated without seed phrase storage/)).toBeNull();
             expect(screen.queryByText(/Write these words on paper/)).toBeNull();
             expect(screen.queryByRole('button', { name: /Copy All Words/ })).toBeNull();
-        });
-
-        it('signing out of this device says the words are not here, and what brings the account back', async () => {
-            vi.mocked(api.getSignInRecovery).mockResolvedValue(['google']);
-            renderSettings(noWordsIdentity);
-            await screen.findByTestId('signin-recovery');
-            fireEvent.click(screen.getByRole('button', { name: /Account Deletion & Sign Out/ }));
-            const option = screen.getByTestId('sign-out-device-way-back');
-            expect(option.textContent).toBe(`Signs out and clears local browser storage. Your account and listings remain safely stored on the community node. ${NO_WORDS_HERE} If you have them written down, they bring your account back. If you don't, signing in with Google does.`);
-            expect(option).not.toHaveTextContent(/restored anytime with your 12-word/);
-            fireEvent.click(within(option.parentElement!).getByRole('button', { name: 'Sign Out (Device Only)' }));
-            const confirm = screen.getByTestId('sign-out-device-confirm');
-            expect(confirm.textContent).toBe(`Are you sure you want to remove your account from this device? ${NO_WORDS_HERE} If you have them written down, they bring your account back. If you don't, signing in with Google does.`);
-            expect(confirm).not.toHaveTextContent(/Ensure you have written down/);
         });
     });
 });

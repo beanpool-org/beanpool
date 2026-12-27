@@ -34,10 +34,17 @@ describe('the rename in the catalogs', () => {
         }
     });
 
-    it('the web\'s pill is "🤝 Your deals" in every language, built on that language\'s own word', () => {
+    // The web's pill draws the 🤝 over the words, as the phone's does (#3504, 27 Dec 2026), so it says core's own "Your deals" and
+    // there is no sentence with the picture in it left to drift from that word.
+    it('the web\'s pill says core\'s "Your deals" in every language: no catalog still has a "🤝 Your deals"', () => {
+        const pill = fs.readFileSync(path.join(root, 'apps/pwa/src/components/MarketSearchBox.tsx'), 'utf8').split('export function MarketDealsPill')[1];
+        expect(pill).toContain("const words = t('Your deals');");
+        expect(pill).toMatch(/>\{words\}<\/span>/);
         for (const lang of langs) {
-            const core = readCatalog('packages/beanpool-core/words', lang)['Your deals'] as string;
-            expect(readCatalog('apps/pwa/words', lang)['🤝 Your deals'], lang).toContain(core);
+            expect(readCatalog('packages/beanpool-core/words', lang)['Your deals'], lang).toMatch(/\p{L}/u);
+            for (const dir of ['apps/pwa/words', 'apps/native/words', 'packages/beanpool-core/words']) {
+                expect(readCatalog(dir, lang)['🤝 Your deals'], `${dir}/${lang}`).toBeUndefined();
+            }
         }
     });
 });

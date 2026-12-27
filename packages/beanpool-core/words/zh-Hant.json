@@ -3763,6 +3763,12 @@
   "{n} day left|{n} days left": {
     "other": "剩餘 {n} 天"
   },
+  "Show my 12 words": "顯示我的 12 個助記詞",
+  "I still have my 12 words": "我仍保存著 12 個助記詞",
+  "Add a sign-in": "新增登入方式",
+  "Connect a sign-in": "連接登入方式",
+  "Sign out anyway": "仍要登出",
+  "Go back": "返回",
   "Block {name}": "封鎖 {name}",
   "Unblock {name}": "解除封鎖 {name}",
   "Approve and hold in trust": "核准並託管",
@@ -3785,6 +3791,23 @@
   "{n} trade|{n} trades": {
     "other": "{n} 筆交易"
   },
+  "Market deal: {title}": "市集交易：{title}",
+  "Market deal": "市集交易",
+  "Sent back to you: {title}": "已退回給你：{title}",
+  "{name} paid you: {title}": "{name} 付給了你：{title}",
+  "The buyer paid you: {title}": "買家付給了你：{title}",
+  "Held in trust: {title} (for {name})": "安全託管中：{title}（給 {name}）",
+  "Paid {name}: {title}": "已付給 {name}：{title}",
+  "Held, then sent back: {title}": "託管後已退回：{title}",
+  "the seller": "賣家",
+  "The Commons": "公共板塊",
+  "Another community": "另一個社群",
+  "Purchase in another community": "在另一個社群的購買",
+  "Pledge returned: the project was cancelled": "認捐已退回：專案已取消",
+  "Pledges to the project": "給專案的認捐",
+  "Pledge returned: {title} didn't reach its goal": "認捐已退回：{title} 未達到目標",
+  "Pledge returned: {title} had already reached its goal": "認捐已退回：{title} 先前已達到目標",
+  "Pledge to a project": "對專案的認捐",
   "This one is free. No Beans move.": "這個是免費的。不會轉移任何豆子。",
   "You pay {n} Bean. It is held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.|You pay {n} Beans. They are held in trust until you say the job is done. Then {name} gets {net}. The {rate} market fee goes to the Commons.": {
     "other": "你支付 {n} 顆豆子。這些豆子會先託管著，直到你說事情做完了。然後 {name} 收到 {net}。{rate} 的市場費歸入公共板塊。"

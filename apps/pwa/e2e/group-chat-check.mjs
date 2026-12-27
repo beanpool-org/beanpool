@@ -536,7 +536,7 @@ async function main() {
             if (process.env.GC_REQLOG_DIR) fs.writeFileSync(path.join(process.env.GC_REQLOG_DIR, `storage-${who}.json`), JSON.stringify(d, null, 1));
         }
 
-        console.log('R5. Sign Out (Device Only) with a second tab of Ana open');
+        console.log('R5. Sign out of this browser with a second tab of Ana open');
         const a2 = await a.context.newPage();
         await a2.goto(`${node.origin}/app`, { waitUntil: 'load' });
         await a2.getByRole('button', { name: /Chat/ }).first().click({ timeout: 30_000 }).catch(() => {});
@@ -546,9 +546,12 @@ async function main() {
         let signedOut = false;
         try {
             await a.page.getByRole('button', { name: 'Settings' }).first().click({ timeout: 15_000 });
-            await a.page.getByText('Account Deletion & Sign Out').first().click({ timeout: 15_000 });
-            await a.page.getByText('Sign Out (Device Only)').first().click({ timeout: 15_000 });
-            await a.page.getByText('Confirm Sign Out').first().click({ timeout: 15_000 });
+            await a.page.getByText('Sign out of this browser').first().click({ timeout: 15_000 });
+            // With no way back kept: the quiet link, then its question.
+            const anyway = a.page.getByTestId('sign-out-leave-anyway');
+            await a.page.getByTestId('sign-out-sign-out').or(anyway).first().waitFor({ timeout: 15_000 });
+            if (await anyway.isVisible()) await anyway.click();
+            await a.page.getByTestId('sign-out-sign-out').click({ timeout: 15_000 });
             signedOut = true;
         } catch (e) { console.error('    R5: could not reach Sign Out:', e?.message?.split('\n')[0]); }
         await new Promise((r) => setTimeout(r, 4_000));

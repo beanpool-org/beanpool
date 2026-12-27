@@ -92,6 +92,17 @@ describe('the check itself', () => {
         ['handed to JSON.stringify() whole', '<pre>{JSON.stringify({ ...identity })}</pre>'],
         ['handed to JSON.stringify() whole', '<pre>{JSON.stringify(account)}</pre>'],
         ['handed to JSON.stringify()', '<pre>{JSON.stringify({ privateKey: identity.privateKey })}</pre>'],
+        // …wrapped in another object or array (review of #3491).
+        ['handed to JSON.stringify() whole', '<pre>{JSON.stringify({ identity })}</pre>'],
+        ['handed to JSON.stringify() whole', '<pre>{JSON.stringify([identity])}</pre>'],
+        ['handed to JSON.stringify() whole', '<pre>{JSON.stringify([...accounts, { me: { ...props.identity! } }])}</pre>'],
+        ['handed to JSON.stringify() whole', '<pre>{JSON.stringify({ me: shown ? identity : null })}</pre>'],
+        ['handed to JSON.stringify() whole', '<pre>{JSON.stringify(shown && { identity })}</pre>'],
+        ['handed to String() whole', '<b>{String(identity[k])}</b>'],
+        ['handed to JSON.stringify() whole', '<pre>{JSON.stringify({ value: props.identity[field] })}</pre>'],
+        ['handed to Object.values() whole', '<div>{Object.values({ identity }).length}</div>'],
+        ['handed to t() whole', "<div>{t('Key: {k}', { k: identity[k] })}</div>"],
+        ['handed to console.log() whole', "console.log('me', { identity });"],
         ['handed to Object.entries() whole', '<div>{Object.entries(props.identity).length}</div>'],
     ])('refuses: %s: %s', (how, code) => {
         const said = check(code);
@@ -122,6 +133,9 @@ describe('the check itself', () => {
         "<h4>{t('Recover Identity')}</h4>",
         '<h4>{t(WORDS.badAccount)}</h4>',
         "<div>{mnemonic.join(' ')}</div>",
+        '<pre>{JSON.stringify({ name: identity.callsign, key: identity.publicKey })}</pre>',
+        "<div>{t('Hi {name}', { name: identity['callsign'] })}</div>",
+        '<b>{String(identity === account)}</b>',
     ])('allows: %s', (code) => {
         expect(check(code)).toEqual([]);
     });
@@ -134,5 +148,7 @@ describe('the check itself', () => {
         expect(check("Alert.alert('Key', identity.privateKey);", 'lib.ts')).toEqual(['handed to Alert.alert()']);
         expect(check('Share.share({ message: identity.privateKey });', 'lib.ts')).toEqual(['handed to Share.share()']);
         expect(check("alert(t('Key: {privateKey}', identity));", 'lib.ts')).toEqual(['handed to t() whole']);
+        expect(check('Share.share({ message: identity[k] });', 'lib.ts')).toEqual(['handed to Share.share() whole']);
+        expect(check('navigator.clipboard.writeText([identity]);', 'lib.ts')).toEqual(['handed to navigator.clipboard.writeText() whole']);
     });
 });

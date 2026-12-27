@@ -14,7 +14,7 @@
  *
  * A community's or the vault's own words (a refusal's reason, a node's message) are shown exactly as they came.
  */
-import { formatDate, t, tn, word, type WordKey } from '@beanpool/core';
+import { formatDate, SIGN_OUT_WORDS, t, tn, word, type WordKey } from '@beanpool/core';
 import type { DeleteOutcome, DeletePlan, KeptCommunity } from '../../utils/delete-here';
 import type { ManageRole } from '../../utils/node-role';
 import type { CoreSettingsState } from '../../utils/node-admin';
@@ -22,7 +22,7 @@ import type { CoreSettingsState } from '../../utils/node-admin';
 /** Whole sentences, by their English. */
 const FIXED: Readonly<Record<string, WordKey>> = {
     // utils/no-words-copy.ts: the View Recovery Phrase row, the line above the add form, the buttons to Account Protection,
-    // the sign-out alert and the line before a wipe.
+    // the line before the account goes.
     'View Recovery Phrase': word('View Recovery Phrase'),
     'View your 12-word backup seed': word('View your 12-word backup seed'),
     'No copy on this phone yet. Tap to add your 12 words.': word('No copy on this phone yet. Tap to add your 12 words.'),
@@ -30,7 +30,6 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     'Connect a sign-in': word('Connect a sign-in'),
     'Check Account Protection first': word('Check Account Protection first'),
     'This phone was restored with a sign-in, so it has no 12 words. Without a connected sign-in, you cannot get this account back.': word('This phone was restored with a sign-in, so it has no 12 words. Without a connected sign-in, you cannot get this account back.'),
-    'This removes your private key and local database from this phone. This phone was restored with a sign-in, so it has no 12 words. Without a connected sign-in, you cannot get this account back.': word('This removes your private key and local database from this phone. This phone was restored with a sign-in, so it has no 12 words. Without a connected sign-in, you cannot get this account back.'),
     // utils/add-words.ts ADD_WORDS_COPY.done: the words were just saved.
     'Your 12 words are on this phone again, and Show Recovery Phrase works. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it under Account Protection.': word('Your 12 words are on this phone again, and Show Recovery Phrase works. A sign-in you connected before still brings back your account without them. To include them, tap Connect again next to it under Account Protection.'),
     // utils/LocalAuth.ts APP_LOCK_NEEDS_SCREEN_LOCK.
@@ -40,7 +39,6 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     // utils/delete-here.ts: the Permanently Delete Account card, while the other communities are asked, and the way out.
     'Permanently deletes your account at this community. Cancels your posts there, clears its push alerts, and settles your balance with its Commons Pool. If this phone has other communities you are a member of, it keeps your key for them. At your last one, it clears this phone.': word('Permanently deletes your account at this community. Cancels your posts there, clears its push alerts, and settles your balance with its Commons Pool. If this phone has other communities you are a member of, it keeps your key for them. At your last one, it clears this phone.'),
     'Checking your other communities on this phone…': word('Checking your other communities on this phone…'),
-    'To take BeanPool off this phone altogether, use Sign Out (Device Only).': word('To take BeanPool off this phone altogether, use Sign Out (Device Only).'),
     // utils/delete-here.ts vaultCopyFailure: why the vault kept its copy, said inside the brackets of vaultCopyStaysWords.
     'the vault is paused for a little while': word('the vault is paused for a little while', 'why the key vault kept its copy'),
     "its answer didn't check out: check that your phone's date and time are right": word("its answer didn't check out: check that your phone's date and time are right", 'why the key vault kept its copy'),
@@ -108,6 +106,16 @@ const FIXED: Readonly<Record<string, WordKey>> = {
 
 /** Sentences with a number in them, by their English pattern. */
 const FILLED: ReadonlyArray<{ pattern: RegExp; words: (m: RegExpMatchArray) => string }> = [
+    // utils/delete-here.ts SIGN_OUT_INSTEAD_LINE and SIGN_OUT_FROM_SETTINGS_LINE: they name Settings' row by its own words, as
+    // that row is drawn in the member's language (core sign-out-sheet.ts).
+    {
+        pattern: /^To take BeanPool off this phone altogether, use Sign out of this phone\.$/,
+        words: () => t('To take BeanPool off this phone altogether, use {signOut}.', { signOut: t(SIGN_OUT_WORDS.row.phone) }),
+    },
+    {
+        pattern: /^To take BeanPool off this phone altogether, switch, then use Settings → Sign out of this phone\.$/,
+        words: () => t('To take BeanPool off this phone altogether, switch, then use Settings → {signOut}.', { signOut: t(SIGN_OUT_WORDS.row.phone) }),
+    },
     // utils/node-version-gate.ts NodeTooOldError: a request this phone did not send, because the community's server is older
     // than this app talks to (a join, a Settings read): the server card's sentence, with its version and the minimum.
     {
@@ -227,7 +235,7 @@ export function vaultCopyStaysWords(hereName: string, outcome: Extract<DeleteOut
 /** delete-here.ts deletedButLine: the node deleted the account, the phone could not finish. */
 export function deletedButWords(hereName: string, reason: string, keyStays: boolean, hasWords: boolean): string {
     const values = { here: hereName, reason: settingsLineWords(reason) };
-    if (!keyStays) return t("Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use Sign Out (Device Only) to finish.", values);
+    if (!keyStays) return t("Your account at {here} was deleted, but this phone couldn't be cleared ({reason}). Use {signOut} to finish.", { ...values, signOut: t(SIGN_OUT_WORDS.row.phone) });
     return hasWords
         ? t("Your account at {here} was deleted, but this phone couldn't finish moving on ({reason}). This phone's key and 12 words are still on it.", values)
         : t("Your account at {here} was deleted, but this phone couldn't finish moving on ({reason}). This phone's key is still on it.", values);

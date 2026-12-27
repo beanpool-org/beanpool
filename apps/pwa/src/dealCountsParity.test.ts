@@ -124,7 +124,7 @@ describe('Deals S3b count parity between web and phone', () => {
         expect(PWA_APP_SRC).toMatch(/dealsNeedingMe\(/);
         expect(PWA_APP_SRC).not.toMatch(/activeDeals \+ pendingRequests/);
         // Sidebar Market badge color matches bottom nav's danger color
-        expect(PWA_APP_SRC).toMatch(/tab\.id === 'marketplace'[\s\S]*?var\(--danger\)/);
+        expect(PWA_APP_SRC).toMatch(/tab\.id === 'marketplace'[\s\S]*?var\(--bp-danger-fill\)/);
     });
 
     it('web MarketplacePage.tsx uses dealsNeedingMe for the Your deals pill', () => {

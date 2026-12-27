@@ -44,29 +44,32 @@ afterEach(() => { info.value = { profile: 'local', features: {} }; });
 
 const settle = () => act(async () => { await new Promise(r => setTimeout(r, 20)); });
 
-describe('MarketplacePage: the "New members" chip', () => {
+describe('MarketplacePage: the "New members" switch in More', () => {
     // The chip follows the cards' own test (MarketplaceCard's `beansMarked`, #2022): Beans marked, as global ships.
     for (const [name, features] of [
         ['Beans a preview (showcase on)', { beans: false, escrow: false, showcase: true }],
     ] as const) {
-        it(`on the worldwide community, ${name}: no chip; every listing shows`, async () => {
+        it(`on the worldwide community, ${name}: no switch; every listing shows`, async () => {
             info.value = { profile: 'global', features };
             render(<MarketplacePage identity={identity} isMember />);
             await screen.findByText('Bicycle Repair');
             await settle();
-            expect(screen.queryByRole('button', { name: /New members/ })).toBeNull();
+            // No row of the sheet belongs there, so there is no More to open.
+            expect(screen.queryByTestId('market-more-chip')).toBeNull();
+            expect(screen.queryByRole('switch', { name: /New members/ })).toBeNull();
             expect(screen.getByText('Sourdough starter')).toBeInTheDocument();
         });
     }
 
-    it('on a local community: the chip, as before, and it narrows to authors with no trade yet', async () => {
+    it('on a local community: the switch, and it narrows to authors with no trade yet', async () => {
         render(<MarketplacePage identity={identity} isMember />);
         await screen.findByText('Bicycle Repair');
         await settle();
-        const chip = screen.getByRole('button', { name: /New members/ });
-        expect(chip).toHaveAttribute('aria-pressed', 'false');
+        await act(async () => { screen.getByTestId('market-more-chip').click(); });
+        const chip = screen.getByRole('switch', { name: /New members/ });
+        expect(chip).toHaveAttribute('aria-checked', 'false');
         await act(async () => { chip.click(); });
-        expect(screen.getByRole('button', { name: /New members/ })).toHaveAttribute('aria-pressed', 'true');
+        expect(screen.getByRole('switch', { name: /New members/ })).toHaveAttribute('aria-checked', 'true');
         await waitFor(() => expect(screen.queryByText('Sourdough starter')).toBeNull());
         expect(screen.getByText('Bicycle Repair')).toBeInTheDocument();
     });

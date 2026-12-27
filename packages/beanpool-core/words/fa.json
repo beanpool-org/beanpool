@@ -4034,8 +4034,44 @@
     "one": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود.",
     "other": "{n} لوبیا می‌پردازید. در امانت نگه داشته می‌شود تا وقتی بگویید کار انجام شده است. سپس {name} {net} دریافت می‌کند. کارمزد بازار {rate} به مشاع می‌رود."
   },
+  "{n} report to review|{n} reports to review": {
+    "one": "{n} گزارش برای بررسی",
+    "other": "{n} گزارش برای بررسی"
+  },
+  "{n} stalled trade awaiting a ruling|{n} stalled trades awaiting a ruling": {
+    "one": "{n} معامله متوقف در انتظار داوری",
+    "other": "{n} معامله متوقف در انتظار داوری"
+  },
+  "{n} emergency suspension in its 7 days|{n} emergency suspensions in their 7 days": {
+    "one": "{n} تعلیق اضطراری در دوره ۷ روزه خود",
+    "other": "{n} تعلیق اضطراری در دوره ۷ روزه خود"
+  },
+  "{n} emergency suspension the community is voting on|{n} emergency suspensions the community is voting on": {
+    "one": "{n} تعلیق اضطراری که جامعه در حال رأی‌گیری درباره آن است",
+    "other": "{n} تعلیق اضطراری که جامعه در حال رأی‌گیری درباره آن‌هاست"
+  },
+  "{n} removal in its 7-day grace period|{n} removals in their 7-day grace period": {
+    "one": "{n} اخراج در دوره مهلت ۷ روزه خود",
+    "other": "{n} اخراج در دوره مهلت ۷ روزه خود"
+  },
+  "your community's server restarted after an unclean shutdown": "سرور جامعه شما پس از خاموش شدن نامناسب دوباره راه‌اندازی شد",
+  "{n} person asked to join|{n} people asked to join": {
+    "one": "{n} نفر درخواست پیوستن داد",
+    "other": "{n} نفر درخواست پیوستن دادند"
+  },
+  "{n} new line in {name}|{n} new lines in {name}": {
+    "one": "{n} پیام جدید در {name}",
+    "other": "{n} پیام جدید در {name}"
+  },
+  "New lines in {n} of your groups|New lines in {n} of your groups": {
+    "one": "پیام‌های جدید در {n} گروه شما",
+    "other": "پیام‌های جدید در {n} گروه شما"
+  },
   "Checking your other communities on this phone…": "در حال بررسی سایر جوامع شما در این تلفن…",
   "{items} and {last}": "{items} و {last}",
+  "your standby server needs attention": "سرور پشتیبان شما به رسیدگی نیاز دارد",
+  "this server has alerts: {n}": "هشدارهای این سرور: {n}",
+  "suggestions from your AI assistant to approve: {n}": "پیشنهادهای دستیار هوش مصنوعی شما در انتظار تأیید: {n}",
   "Holiday Mode": "حالت تعطیلات",
   "Not deleted": "حذف نشد",
   "or all for {n} Bean|or all for {n} Beans": {

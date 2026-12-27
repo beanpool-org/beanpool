@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "Şimdilik hepsi alındı",
   "Sold out": "Tükendi",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "tanesi {n} 🫘",
-    "other": "tanesi {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "ya da hepsi {n} 🫘",
-    "other": "ya da hepsi {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "hepsi: {n} 🫘",
-    "other": "hepsi: {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} KALDI",
     "other": "{n} KALDI"
@@ -4050,6 +4038,17 @@
   "{items} and {last}": "{items} ve {last}",
   "Holiday Mode": "Tatil Modu",
   "Not deleted": "Silinmedi",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "ya da hepsi {n} fasulye",
+    "other": "ya da hepsi {n} fasulye"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "hepsi: {n} fasulye",
+    "other": "hepsi: {n} fasulye"
+  },
+  "This month: {trades} · {in} in · {out} out": "Bu ay: {trades} · {in} giren · {out} çıkan",
+  "This month so far: {trades} · {in} in · {out} out": "Bu ay (kısmi): {trades} · {in} giren · {out} çıkan",
+  "This month: no trades yet.": "Bu ay: henüz takas yok.",
   "An enterprise": "Bir girişim",
   "Someone": "Biri",
   "A member or an enterprise": "Bir üye veya bir girişim",

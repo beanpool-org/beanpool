@@ -86,13 +86,15 @@ describe('Phone Market S5 requirements (app/(tabs)/market.tsx)', () => {
         // The frame is the style box's since P3' (components/market-card-shell.ts), so the event tile draws the listing's own:
         // core's 4 by 3, read in the box, and both tiles draw their picture in it.
         expect(MARKET_CARD_SHELL.photo.grid.aspectWidth / MARKET_CARD_SHELL.photo.grid.aspectHeight).toBe(4 / 3);
-        expect(shellSrc).toMatch(/gridImageWrapper:\s*\{[^}]*aspectRatio:\s*GRID_PHOTO\.aspectWidth\s*\/\s*GRID_PHOTO\.aspectHeight[^}]*\}/);
+        // 4:3 at the least: the frame is as tall as core's ratio of its width, or as the words on it need (#3519 r2).
+        expect(shellSrc).toMatch(/gridPhotoHeight:\s*\{\s*width:\s*0,\s*paddingTop:\s*`\$\{\(100 \* GRID_PHOTO\.aspectHeight\) \/ GRID_PHOTO\.aspectWidth\}%`\s*\}/);
         expect(shellSrc).toContain('const GRID_PHOTO = SHELL.photo.grid;');
         for (const src of [marketSrc, source('components/EventCard.tsx')]) {
-            expect(src).toContain('<View style={shell.gridImageWrapper}>');
-            expect(src).not.toMatch(/gridImageWrapper:\s*\{/);
+            expect(src).toContain('<View style={shell.gridPhoto} testID="grid-photo">');
+            expect(src).toContain('<View style={shell.gridPhotoHeight} />');
+            expect(src).not.toMatch(/gridPhoto(Height)?:\s*\{/);
         }
-        expect(shellSrc).not.toMatch(/gridImageWrapper:\s*\{[^}]*aspectRatio:\s*1[, \t\r\n\}]/);
+        expect(shellSrc).not.toMatch(/gridPhoto:\s*\{[^}]*aspectRatio/);
     });
 
     it('only the grid card anchors its crop towards the top third; the 32 and 80 dp thumbnails stay centred, as on the web (market-card-43)', () => {

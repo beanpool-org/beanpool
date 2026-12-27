@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "Όλα έχουν παρθεί προς το παρόν",
   "Sold out": "Εξαντλήθηκε",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘 το ένα",
-    "other": "{n} 🫘 το ένα"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "ή όλα για {n} 🫘",
-    "other": "ή όλα για {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "όλα: {n} 🫘",
-    "other": "όλα: {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "ΜΕΝΕΙ {n}",
     "other": "ΜΕΝΟΥΝ {n}"
@@ -4050,6 +4038,17 @@
   "{items} and {last}": "{items} και {last}",
   "Holiday Mode": "Λειτουργία διακοπών",
   "Not deleted": "Δεν διαγράφηκε",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "ή όλα για {n} φασόλι",
+    "other": "ή όλα για {n} φασόλια"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "όλα: {n} φασόλι",
+    "other": "όλα: {n} φασόλια"
+  },
+  "This month: {trades} · {in} in · {out} out": "Αυτόν τον μήνα: {trades} · {in} εισροές · {out} εκροές",
+  "This month so far: {trades} · {in} in · {out} out": "Αυτόν τον μήνα (μερικά): {trades} · {in} εισροές · {out} εκροές",
+  "This month: no trades yet.": "Αυτόν τον μήνα: καμία συναλλαγή ακόμη.",
   "An enterprise": "Ένα εγχείρημα",
   "Someone": "Κάποιος",
   "A member or an enterprise": "Ένα μέλος ή ένα εγχείρημα",

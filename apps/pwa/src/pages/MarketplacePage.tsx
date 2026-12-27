@@ -32,7 +32,7 @@ import { MarketDealsPill, MarketSearchBox } from '../components/MarketSearchBox'
 import { useWideScreen } from '../lib/useWideScreen';
 import { MyDealsModal, type DealsTab } from '../components/MyDealsModal';
 import { BILL_DOOR } from '../lib/bill-door';
-import { actualWorkedLabel, estimatedLabel, priceUnitSuffix, requestQuantityWords } from '../lib/price-unit-words';
+import { actualWorkedLabel, estimatedLabel, requestQuantityWords } from '../lib/price-unit-words';
 import { StandingPanel, StandingTakeUp, type StandingChoice, type StandingLowerStep } from '../components/StandingDeal';
 import { LocalCommunityAction, LocalCommunityLine } from '../components/LocalCommunityMark';
 import { MarketCircleLine } from '../components/MarketCircleLine';
@@ -85,6 +85,7 @@ import { INTERESTS, INTERESTS_WORDS, interestsShown, isStarred } from '@beanpool
 import { PhotoFocusDialog } from '../components/PhotoFocusDialog';
 import { usePhotoFocusByPhoto } from '../lib/photo-focus';
 import { LISTING_AFTER_JOIN_WORDS } from '@beanpool/core';
+import { BeansAmount } from '../components/BeansAmount';
 import { BeansText } from '../components/BeansText';
 import {
     carryTotalToEach, itemsHeldIn, perItemAfterUnitsChanged, perItemEditFields, perItemEditStart, perItemFeeLine, perItemHeldNote, perItemLines,
@@ -2387,13 +2388,7 @@ export function MarketplacePage({ identity, marketClickCount = 0, openPostId, on
                                     {freePriceLabel(selectedPost.price_c, selectedPost.type) ?? (selectedPost.type === 'offer' ? t('Asking Price') : t('Willing to Pay'))}
                                 </p>
                                 <div className={`flex flex-row flex-wrap items-center gap-x-1 min-w-0 ${PAGE_TYPE.price} text-nature-950 dark:text-white`}>
-                                    {freePriceWords(selectedPost.price_c, selectedPost.type, 'box') ?? (perItemCard(selectedPost) ? <BeansText text={perItemCard(selectedPost)!.price!} px={20} /> : (<>
-                                        <span>{formatHundredths(selectedPost.price_c)}</span>
-                                        <span className={`inline-flex items-center shrink-0 ${PAGE_TYPE.priceUnit} ${PAGE_INK.secondary}`}>
-                                            <img src="/assets/bean.png" style={{ width: '20px', height: '20px', marginRight: '2px', flexShrink: 0 }} alt={t('Beans')} />
-                                            {priceUnitSuffix(selectedPost.priceType)}
-                                        </span>
-                                    </>))}
+                                    {freePriceWords(selectedPost.price_c, selectedPost.type, 'box') ?? (perItemCard(selectedPost) ? <BeansAmount amount_c={selectedPost.price_c} words={perItemCard(selectedPost)!.price!} /> : <BeansAmount amount_c={selectedPost.price_c} per={selectedPost.priceType} />)}
                                 </div>
                                 {/* An Offer priced for each one (DESIGN-per-item-price-fable.md §2.2): how many are left, then the price
                                     for all of them while it is on offer. The hours it comes to is for a price of a person's time, so an item

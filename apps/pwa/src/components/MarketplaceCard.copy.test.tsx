@@ -31,10 +31,10 @@ describe('a copy of a listing on the web', () => {
     it.each(['grid', 'list', 'compact'] as const)('where Beans are on, its %s card draws no 0 beside the line, and a plain listing keeps its price (the control)', (viewMode) => {
         const { unmount } = render(<MarketplaceCard post={copy} viewMode={viewMode} beansMarked={false} />);
         expect(screen.getByTestId('listing-copy-line').textContent).toBe(LINE);
-        expect(document.querySelector('img[alt="Beans"]')).toBeNull();
+        expect(document.querySelector('[data-amount-word]')).toBeNull();
         unmount();
         render(<MarketplaceCard post={plain} viewMode={viewMode} beansMarked={false} />);
-        expect(document.querySelector('img[alt="Beans"]')).not.toBeNull();
+        expect(document.querySelector('[data-amount-word]')?.textContent).toMatch(/Beans/);
     });
 
     it.each(['grid', 'list', 'compact'] as const)('a Need\'s %s card says it can\'t be answered, not bought', (viewMode) => {

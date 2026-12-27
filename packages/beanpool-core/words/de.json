@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "Vorerst alles vergeben",
   "Sold out": "Ausverkauft",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "{n} 🫘 je Stück",
-    "other": "{n} 🫘 je Stück"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "oder alle für {n} 🫘",
-    "other": "oder alle für {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "alle für {n} 🫘",
-    "other": "alle für {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} ÜBRIG",
     "other": "{n} ÜBRIG"
@@ -4050,6 +4038,17 @@
   "{items} and {last}": "{items} und {last}",
   "Holiday Mode": "Urlaubsmodus",
   "Not deleted": "Nicht gelöscht",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "oder alle für {n} Bohne",
+    "other": "oder alle für {n} Bohnen"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "alle für {n} Bohne",
+    "other": "alle für {n} Bohnen"
+  },
+  "This month: {trades} · {in} in · {out} out": "Dieser Monat: {trades} · {in} ein · {out} aus",
+  "This month so far: {trades} · {in} in · {out} out": "Dieser Monat (teilweise): {trades} · {in} ein · {out} aus",
+  "This month: no trades yet.": "Dieser Monat: noch keine Tausche.",
   "An enterprise": "Ein Betrieb",
   "Someone": "Jemand",
   "A member or an enterprise": "Ein Mitglied oder ein Betrieb",

@@ -2387,18 +2387,6 @@
   },
   "All taken for now": "തൽക്കാലം എല്ലാം ഏറ്റെടുത്തു",
   "Sold out": "വിറ്റുതീർന്നു",
-  "{n} 🫘 each|{n} 🫘 each": {
-    "one": "ഒന്നിന് {n} 🫘",
-    "other": "ഒന്നിന് {n} 🫘"
-  },
-  "or all for {n} 🫘|or all for {n} 🫘": {
-    "one": "അഥവാ എല്ലാം {n} 🫘",
-    "other": "അഥവാ എല്ലാം {n} 🫘"
-  },
-  "all {n} 🫘|all {n} 🫘": {
-    "one": "എല്ലാം {n} 🫘",
-    "other": "എല്ലാം {n} 🫘"
-  },
   "{n} LEFT|{n} LEFT": {
     "one": "{n} ബാക്കി",
     "other": "{n} ബാക്കി"
@@ -4046,6 +4034,17 @@
   "{items} and {last}": "{items}, {last} എന്നിവ",
   "Holiday Mode": "അവധി മോഡ്",
   "Not deleted": "ഇല്ലാതാക്കിയില്ല",
+  "or all for {n} Bean|or all for {n} Beans": {
+    "one": "അഥവാ എല്ലാം {n} പയർ",
+    "other": "അഥവാ എല്ലാം {n} പയർ"
+  },
+  "all {n} Bean|all {n} Beans": {
+    "one": "എല്ലാം {n} പയർ",
+    "other": "എല്ലാം {n} പയർ"
+  },
+  "This month: {trades} · {in} in · {out} out": "ഈ മാസം: {trades} · {in} വന്നു · {out} പോയി",
+  "This month so far: {trades} · {in} in · {out} out": "ഈ മാസം (ഭാഗികം): {trades} · {in} വന്നു · {out} പോയി",
+  "This month: no trades yet.": "ഈ മാസം: ഇതുവരെ ഇടപാടുകളൊന്നുമില്ല.",
   "An enterprise": "ഒരു സംരംഭം",
   "Someone": "ആരോ",
   "A member or an enterprise": "ഒരു അംഗം അല്ലെങ്കിൽ ഒരു സംരംഭം",

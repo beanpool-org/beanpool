@@ -130,8 +130,7 @@ describe('Your deals in the pseudo-locale', () => {
         expect(screen.getByText('Tama').closest('p')!.textContent).toBe('Sold to Tama');
         // The date as core writes it, as the phone's Your deals does (it was the browser's toLocaleDateString()).
         expect(screen.getByText('15 Oct 2026')).toBeInTheDocument();
-        expect(screen.getByText('- 20')).toBeInTheDocument();
-        expect(screen.getAllByAltText('Beans').length).toBeGreaterThan(0);
+        expect(screen.getByText('−20').textContent).toBe('−20 Beans');
         expect(screen.getByAltText('Cover')).toBeInTheDocument();
         expect(screen.getByRole('button', { name: 'View deal: Bike tune-up' })).toBeInTheDocument();
         expect(screen.queryByRole('button', { name: /View enlarged photo/ })).toBeNull();

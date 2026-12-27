@@ -57,7 +57,7 @@ export function ToolRow({ icon, image, title, wrap, state, onClick, testId }: {
                 : icon && <span aria-hidden="true" className="shrink-0 w-8 text-center text-xl leading-none">{icon}</span>}
             <span className="min-w-0 flex-1">
                 <span className={`block min-w-0 break-words ${wrap ? '' : 'line-clamp-2'} text-[0.95rem] font-semibold text-nature-900 dark:text-white`}>{title}</span>
-                {state && <span className="block min-w-0 break-words line-clamp-2 text-xs text-nature-600 dark:text-nature-300">{state}</span>}
+                {state && <span className="block min-w-0 truncate text-xs text-nature-600 dark:text-nature-300">{state}</span>}
             </span>
             {onClick && <span aria-hidden="true" className="shrink-0 text-lg text-nature-500 dark:text-nature-400">›</span>}
         </>

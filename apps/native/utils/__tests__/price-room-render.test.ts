@@ -383,7 +383,7 @@ describe.each(PLACES.map((p) => [p.name, p] as const))('%s: every price and ever
 describe.each(PLACES.filter((p) => p.name === 'Your deals, My Posts' || p.name === "a member's public profile").map((p) => [p.name, p] as const))('%s: a poll has no price', (_name, place) => {
     it('never reads Free, nor 0 Beans', async () => {
         const { post } = place.posts[0];
-        const poll = { ...post, id: 'a-poll', type: 'poll', title: 'Which day for the swap?', price_c: 0, price_type: 'fixed' } as Listing;
+        const poll = { ...post, id: 'a-poll', type: 'poll', title: 'Which day for the swap?', price_c: 0, price_type: 'fixed' } as unknown as Listing;
         await place.draw('en', [poll]);
         const words = place.card(poll)!.textContent!;
         expect(words).toContain(poll.title);

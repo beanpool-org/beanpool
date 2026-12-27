@@ -124,11 +124,12 @@ describe('the screens draw Beans only behind beansOn (source check)', () => {
         const lines = src.split('\n');
         const beans = lines.flatMap((l, i) => (/<(CurrencyDisplay|ListingPrice) /.test(l) ? [i] : []));
         expect(beans.length).toBe(2);
-        for (const i of beans) expect(lines.slice(i - 5, i).join('\n')).toContain('{showsBeans && (');
+        // The gate comes first; the listing's row adds that a poll has no price.
+        for (const i of beans) expect(lines.slice(i - 5, i).join('\n')).toMatch(/\{showsBeans && (item\.type !== 'poll' && )?\(/);
         // Each figure is whole hundredths of a Bean (a deal's amount_c, a listing's price_c), written by formatHundredths.
         expect(block(src, '{showsBeans && (')).toContain("amount={`${movedNothing(item.status) || !item.amount_c ? '' : isBuyer ? '−' : '+'}${formatHundredths(item.amount_c)}`}");
         // The listing's is ListingPrice's, as on every card: "?" for a price never sent, Free at 0.
-        expect(src.split('{showsBeans && (')[2]).toContain('<ListingPrice price_c={item.price_c} type={item.type}');
+        expect(block(src, "{showsBeans && item.type !== 'poll' && (")).toContain('<ListingPrice price_c={item.price_c} type={item.type}');
         const market = read('app/(tabs)/market.tsx');
         const mount = market.slice(market.indexOf('<MyDealsSheet'), market.indexOf('/>', market.indexOf('<MyDealsSheet')));
         // Where deals are previewed, the sample's amounts are Example Valley's Beans, drawn as a local community's are.

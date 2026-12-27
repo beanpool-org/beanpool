@@ -362,12 +362,12 @@ describe("every way the account leaves this phone, or comes off it, asks the pho
         const doors: Record<string, number> = {
             // View Recovery Phrase and Account Protection's Show (above; settings-words-put-away.test.ts).
             'app/(tabs)/settings.tsx:readWordsBehindLock(': 2,
-            // Sign out of this phone (on every path and every try, one handler), and Permanent Node Purge (which wipes the phone at the member's last community,
+            // Sign out of this phone (on every path and every try, one handler), and Delete my account (which wipes the phone at the member's last community,
             // utils/delete-here.ts): authenticateUser first, as they always have.
             'app/(tabs)/settings.tsx:signOutOfThisPhone(': 1,
             'app/(tabs)/settings.tsx:deleteAccountHere(': 1,
             // Its Try Again or Delete Anyway, when the key vault did not remove its copy: the wipe at the last community,
-            // inside the same purge, after its check (below).
+            // asked for by the delete's own answer, after its check (below).
             'app/(tabs)/settings.tsx:finishLastDelete(': 1,
             // The replace screen's Show (above); Safety Backup's Show for the phone's own key (join-words-behind-lock.test.ts).
             'app/welcome.tsx:readWordsBehindLock(': 2,
@@ -413,12 +413,11 @@ describe("every way the account leaves this phone, or comes off it, asks the pho
         expect(slice(s, 'async function handleGlobalSignIn(provider: SsoProvider) {', '\n    }\n')).toContain('setDoorSignIn(result.signin);');
     });
 
-    it("Sign Out and Permanent Node Purge ask the check before anything goes, as they always have", () => {
+    it("Sign out and Delete my account ask the check before anything goes, as they always have", () => {
         const s = source('(tabs)/settings.tsx');
         for (const [start, reason, removal] of [
             ['async function handleSignOut(anyway: boolean): Promise<NamesNote | null> {', "Confirm it's you to sign out of this phone.", 'await signOutOfThisPhone(identity, { namesCopiesSaved: true });'],
-            ['async function handleNodePurge() {', 'Confirm authentication to permanently purge your account from the node.', 'await deleteAccountHere(identity, plan);'],
-            ['async function handleNodePurge() {', 'Confirm authentication to permanently purge your account from the node.', 'await finishLastDelete(identity, choice);'],
+            ['async function handleDeleteAccount() {', "Confirm it's you to delete your account.", 'await deleteAccountHere(identity, plan)'],
         ] as const) {
             const body = slice(s, start, '\n    }\n');
             const quoted = reason.includes("'") ? `"${reason}"` : `'${reason}'`;
@@ -428,6 +427,14 @@ describe("every way the account leaves this phone, or comes off it, asks the pho
             expect(refused).toBeGreaterThan(asked);
             expect(body.indexOf(removal)).toBeGreaterThan(refused);
         }
+        // The wipe after a key vault's copy that stayed is reached only from the delete's own answer, so only after that check.
+        const count = (needle: string) => s.split(needle).length - 1;
+        const stays = slice(s, "case 'vault-copy-stays':", 'return;');
+        expect(count('finishLastDelete(')).toBe(1);
+        expect(slice(s, 'async function finishDeleteAtLast(plan: DeletePlan, choice: VaultCopyChoice) {', '\n    }\n')).toContain('await finishLastDelete(identity, choice)');
+        expect(count('finishDeleteAtLast(plan, ')).toBe(stays.split('finishDeleteAtLast(plan, ').length - 1);
+        expect(count('showDeleteOutcome(plan, await ')).toBe(2);
+        expect(count('showDeleteOutcome(plan')).toBe(3);
     });
 
     it("every check is Settings' own (LocalAuth.authenticateUser): no screen asks the phone's lock its own way", () => {

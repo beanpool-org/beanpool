@@ -67,6 +67,8 @@ export * from './notify-reach.js';
 export * from './need-answer-words.js';
 export * from './listing-price.js';
 export * from './price-units.js';
+// The words on the Offer / Need form's button, one rule for both apps.
+export * from './post-button.js';
 export * from './post-type-lines.js';
 export * from './knowledge.js';
 export * from './knowledge-write-words.js';
@@ -305,3 +307,5 @@ export * from './pulse-knowledge-card.js';
 export * from './photos-that-fit.js';
 // Signing out: one question (is a way back kept?), the three sheets and their words, both apps (account safety slice AS2).
 export * from './sign-out-sheet.js';
+// Deleting your account: the one screen, its words, the typed check, and what the community's answer means, both apps (slice AS3).
+export * from './delete-account.js';

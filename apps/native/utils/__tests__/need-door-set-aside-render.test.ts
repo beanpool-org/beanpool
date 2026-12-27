@@ -266,7 +266,7 @@ async function writeNeedFromTopic() {
     expect(titleBox()?.value).toBe(NEED_TITLE);
     expect(wordsBox()?.value).toBe(NEED_WORDS);
     await click(buttonHolding('Select a category...'), 'the category field');
-    await click(Array.from(host.querySelectorAll('[data-modal] button')).filter((b) => b.textContent?.includes('Tools')).pop(), 'Tools');
+    await click(Array.from(host.querySelectorAll('[data-testid="category-tiles-sheet"] button')).filter((b) => b.textContent?.includes('Tools')).pop(), 'Tools');
     await dropPin();
     await addPhoto(NEED_FOCUS);
     await type(byLabel('Price'), '5');

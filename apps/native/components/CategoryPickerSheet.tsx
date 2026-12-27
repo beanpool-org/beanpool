@@ -1,22 +1,59 @@
 import React from 'react';
 import { View, Text, Pressable, Modal, ScrollView, StyleSheet, Dimensions } from 'react-native';
-import { palette } from '../constants/colors';
-import { useTheme, useStyles } from '../app/ThemeContext';
+import { useStyles } from '../app/ThemeContext';
 
-import { CATEGORY_META } from '../constants/categories';
-import { t, word, type WordKey } from '@beanpool/core';
+import { POST_CATEGORIES } from '../constants/categories';
+import { t } from '@beanpool/core';
 
-const { width: SCREEN_WIDTH } = Dimensions.get('window');
-
-/** Each category's words marked here (core word() keys), translated where the tile is drawn. */
-const CATEGORIES: Array<{ id: string; emoji: string; label: WordKey }> = Object.entries(CATEGORY_META).map(([id, m]) => ({
-    id,
-    emoji: m.emoji,
-    label: id === 'all' ? word('All') : m.label,
-}));
-
-// Grid: 4 columns
-const ITEM_SIZE = (SCREEN_WIDTH - 48 - 36) / 4; // padding + gaps
+/**
+ * The tiles a post picks its category from: each category, and no "All" (a post is in one). Four across, three on a small
+ * screen (width over text size under 360, as the Market reads "small"), so a long name in another language keeps its room.
+ * Drawn here, in the Modal sheet below, and on New Post in a sheet of the screen's own (components/ScreenSheet.tsx).
+ */
+export function CategoryTiles({ selected, onSelect, inset = 24 }: { selected: string; onSelect: (categoryId: string) => void; /** The sheet's padding at each side. */ inset?: number }) {
+    const { width, fontScale } = Dimensions.get('window');
+    const across = width / (fontScale || 1) < 360 ? 3 : 4;
+    const size = Math.floor((width - 2 * inset - (across - 1) * 12) / across);
+    const styles = useStyles(({ colors }) => StyleSheet.create({
+        grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 12 },
+        item: {
+            alignItems: 'center',
+            justifyContent: 'center',
+            paddingVertical: 10,
+            borderRadius: 16,
+            borderWidth: 1,
+            borderColor: colors.border.default,
+            backgroundColor: colors.surface.app,
+        },
+        itemActive: { backgroundColor: colors.accent.tint, borderColor: colors.accent.primary },
+        itemEmoji: { fontSize: 24, marginBottom: 4 },
+        itemLabel: { fontSize: 11, fontWeight: '700', color: colors.text.secondary },
+        itemLabelActive: { color: colors.accent.primary, fontWeight: '800' },
+    }));
+    return (
+        <View style={styles.grid}>
+            {POST_CATEGORIES.map(cat => {
+                const isActive = selected === cat.id;
+                return (
+                    <Pressable
+                        key={cat.id}
+                        testID={`category-tile-${cat.id}`}
+                        style={[styles.item, { width: size }, isActive && styles.itemActive]}
+                        accessibilityRole="button"
+                        accessibilityLabel={t(cat.label)}
+                        accessibilityState={{ selected: isActive }}
+                        onPress={() => onSelect(cat.id)}
+                    >
+                        <Text style={styles.itemEmoji}>{cat.emoji}</Text>
+                        <Text style={[styles.itemLabel, isActive && styles.itemLabelActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
+                            {t(cat.label)}
+                        </Text>
+                    </Pressable>
+                );
+            })}
+        </View>
+    );
+}
 
 interface CategoryPickerSheetProps {
     visible: boolean;
@@ -60,38 +97,6 @@ export function CategoryPickerSheet({ visible, selected, onSelect, onClose }: Ca
             marginBottom: 20,
             textAlign: 'center',
         },
-        grid: {
-            flexDirection: 'row',
-            flexWrap: 'wrap',
-            gap: 12,
-        },
-        item: {
-            width: ITEM_SIZE,
-            alignItems: 'center',
-            justifyContent: 'center',
-            paddingVertical: 12,
-            borderRadius: 16,
-            borderWidth: 1,
-            borderColor: colors.border.default,
-            backgroundColor: colors.surface.app,
-        },
-        itemActive: {
-            backgroundColor: colors.accent.tint,
-            borderColor: colors.accent.primary,
-        },
-        itemEmoji: {
-            fontSize: 24,
-            marginBottom: 4,
-        },
-        itemLabel: {
-            fontSize: 11,
-            fontWeight: '700',
-            color: colors.text.secondary,
-        },
-        itemLabelActive: {
-            color: colors.accent.primary,
-            fontWeight: '800',
-        },
     }));
 
     return (
@@ -103,25 +108,8 @@ export function CategoryPickerSheet({ visible, selected, onSelect, onClose }: Ca
 
                     <Text style={styles.title}>{t('Category')}</Text>
 
-                    <ScrollView showsVerticalScrollIndicator={false} contentContainerStyle={styles.grid}>
-                        {CATEGORIES.map(cat => {
-                            const isActive = selected === cat.id;
-                            return (
-                                <Pressable
-                                    key={cat.id}
-                                    style={[styles.item, isActive && styles.itemActive]}
-                                    accessibilityRole="button"
-                                    accessibilityLabel={t(cat.label)}
-                                    accessibilityState={{ selected: isActive }}
-                                    onPress={() => { onSelect(cat.id); onClose(); }}
-                                >
-                                    <Text style={styles.itemEmoji}>{cat.emoji}</Text>
-                                    <Text style={[styles.itemLabel, isActive && styles.itemLabelActive]} numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7}>
-                                        {t(cat.label)}
-                                    </Text>
-                                </Pressable>
-                            );
-                        })}
+                    <ScrollView showsVerticalScrollIndicator={false}>
+                        <CategoryTiles selected={selected} onSelect={(id) => { onSelect(id); onClose(); }} />
                     </ScrollView>
                 </Pressable>
             </Pressable>

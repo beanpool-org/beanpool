@@ -10,6 +10,7 @@ import type { RepeatPattern, ScopedDecisionList, ScopedEffect, GroupEffect, Tour
 import { POLL_NEXT_START_PATH, isPersonAccount, pollNextStartMs, readCommunityCard, readKnockForum, readKnockVia, signInsToRefresh, t, type DmLineDisclosure, type KnockForum, type KnockVia } from '@beanpool/core';
 import { readGroupInvitations, type GroupInvitations } from '@beanpool/core';
 import { PULSE_KNOWLEDGE_WITH, type PulseKnowledgeCard } from '@beanpool/core';
+import { readDeleteAnswer, type DeleteAnswer } from '@beanpool/core';
 import { busyError, isBusyAnswer, isBusyError, waitBeforeRetry, unseenBellNotices, type BellNotice } from '@beanpool/core';
 import { communityTagsOf, libraryTagOf, type CommunityTag, type LibraryLabel } from '@beanpool/core';
 import { hexToBytes } from '@noble/hashes/utils.js';
@@ -349,7 +350,8 @@ export async function signedRequestWithKey<T>(
 /**
  * `signedRequestWithKey` without the reading: the Response as the node sent it, whatever its status. For a caller
  * that decides by the status, the answer's `code` and its headers (the open door's 409s and 429s, a `Retry-After`),
- * which the throwing helper folds into one message.
+ * which the throwing helper folds into one message. `leaving`: a last check once the request is ready to go, after every
+ * other wait; one that throws sends nothing.
  */
 export async function signedFetchWithKey(
     method: string,
@@ -358,6 +360,7 @@ export async function signedFetchWithKey(
     privateKeyHex: string,
     publicKeyHex: string,
     signal?: AbortSignal,
+    leaving?: () => Promise<void>,
 ): Promise<Response> {
     const opts: RequestInit = {
         method,
@@ -382,6 +385,7 @@ export async function signedFetchWithKey(
     if (baseUrl) await refuseIfNodeTooOld(baseUrl, signal);
     // A read's fetch that throws is said as no answer, as request() says it; a write's comes back as it came (lib/no-answer.ts).
     // The caller's own abort stays its own. No limit here: the callers keep their own.
+    await leaving?.();
     return answerWait(method, signal, null).reach(fetch(`${baseUrl}${path}`, opts));
 }
 
@@ -4219,13 +4223,15 @@ export async function getActivityFeedApi(limit: number = 50, offset: number = 0)
 // ===================== ACCOUNT DELETION & PURGE (#99) =====================
 
 /**
- * Settings' Delete account: the node the web app talks to deletes the account. Callers go through lib/delete-here.ts
- * `purgeHere`, which gives up after a timeout (`signal`) and counts only `{ ok: true }` as a delete.
+ * Settings' Delete my account: the node the web app talks to deletes `identity`'s account. Signed with that identity's key,
+ * as the phone does, never with the one this browser holds by the time it goes: another tab can have signed another account
+ * in. What its answer means is core's readDeleteAnswer; a request that failed on the way throws. Callers go through
+ * lib/delete-here.ts `purgeHere`, which gives up after a timeout (`signal`) and has the last word before it goes (`leaving`),
+ * and only `deleted` lets it touch this browser.
  */
-export async function purgeAccountApi(signal?: AbortSignal): Promise<{ ok: boolean; message: string }> {
-    return request<{ ok: boolean; message: string }>('POST', '/api/member/purge', {
-        action: 'purge_account',
-    }, signal);
+export async function purgeAccountApi(identity: BeanPoolIdentity, signal?: AbortSignal, leaving?: () => Promise<void>): Promise<DeleteAnswer> {
+    const res = await signedFetchWithKey('POST', '/api/member/purge', { action: 'purge_account' }, identity.privateKey, identity.publicKey, signal, leaving);
+    return readDeleteAnswer(res.status, await res.json().catch(() => undefined));
 }
 
 

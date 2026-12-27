@@ -9,17 +9,13 @@ import { CommunityShapeModal } from '../components/CommunityShapeModal';
 import { AreaStep, areaFailureWords } from '../components/AreaStep';
 import { readMyArea, recallAreaPlace, rememberAreaPlace, senderForMe, useNearbyLimits, writeArea, type MemberArea } from '../lib/member-area';
 import { Fragment, useState, useEffect, useRef } from 'react';
-import { type BeanPoolIdentity, wipeIdentity, getMnemonic, hasMnemonic, seedViewedKey } from '../lib/identity';
-import { letGoOfWebPushAt, stopEveryTellMeAtHome, turnOffWebPush, webPushOrigin } from '../lib/web-push';
+import { type BeanPoolIdentity, getMnemonic, hasMnemonic, seedViewedKey } from '../lib/identity';
+import { letGoOfWebPushAt, webPushOrigin } from '../lib/web-push';
 import { WebPushRow } from '../components/WebPushRow';
 import { ForumLabelRow } from '../components/ForumLabelRow';
-import { clearAccountStorage } from '../lib/device-prefs';
-import { forgetThisBrowserAtSignOut } from '../lib/outside-mail';
 import { clearHomeCache } from '../lib/home-cache';
-import {
-    WEB_DELETE_CARD_LINE, WEB_DELETE_CHECKING_LINE, hostOf, leaveThisCommunity, planWebDelete, purgeHere, webDeleteFailedLine,
-    webDeletedButLine, webKeepsKeyLine, webLastCommunityLine, WEB_VAULT_COPY_LINE, type WebDeletePlan,
-} from '../lib/delete-here';
+import { deleteIsUp } from '../lib/delete-run';
+import { signOutHere } from '../lib/leave-browser';
 import {
     getMemberProfile, redeemInvite, getMemberPreferences, setHolidayModeApi, getProfilePrivacy, setProfilePrivacy, type MemberProfile,
     getFriends, removeFriendApi,
@@ -62,7 +58,6 @@ import { OwnerUnlockCard } from '../components/OwnerUnlockCard';
 import { NewAccountCard } from '../components/NewAccountCard';
 import { OneWayBackCard } from '../components/OneWayBack';
 import { keyLineWords } from '../components/key-lines';
-import { saidWords, type Said } from '../components/WebJoin';
 import type { LinkResult } from '../lib/link-signin';
 import { ModerationPauseCard } from '../components/ModerationPauseCard';
 import { ArchetypeQuizModal } from '../components/ArchetypeQuizModal';
@@ -77,11 +72,12 @@ import { loadBlocklist, unblockUser, clearBlocklist, onBlocklistUpdated } from '
 import { clearSyncCursor } from '../lib/sync';
 import { WEB_COPY_CLEARS_LINE, anotherCopyMade, copyWordsForAMinute, leftTheWordsScreen } from '../lib/words-clipboard';
 import { SignOutSheet } from '../components/SignOutSheet';
+import { DeleteAccountPanel } from '../components/DeleteAccountPanel';
+import { beansOn } from '../lib/visitor-lobby';
 import { contactsHost } from '../lib/contacts-store';
 import { useOpensAtTop } from '../lib/opens-at-top';
 import { friendNotRemovedWords } from '../lib/lost-answer';
 
-const PURGE_CONFIRM_WORD = 'DELETE';
 const BEANPOOL_DOMAIN = 'beanpool.org';
 
 interface Props {
@@ -383,22 +379,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
         } finally {
             setHolidayLoading(false);
         }
-    };
-
-    /**
-     * Sign-out and delete-everything: this community lets go of this browser while the key is still here (web push W2). Where
-     * the key leaves this browser (`keyGoes`), so does every community asked from Home and told to tell it (Tell me, global
-     * yes Y2), and their registrations end: nothing for the account that has gone can arrive here. With the key, this
-     * browser's mail from other communities goes too (X2b): its mail id is read before the store is cleared, and this
-     * community is asked to forget it, 4 s at most, alongside the rest (lib/outside-mail.ts forgetThisBrowserForMail).
-     */
-    const stopWebPushHere = async (keyGoes: boolean) => {
-        const origin = webPushOrigin(getNodeApiUrl());
-        await Promise.all([
-            origin ? turnOffWebPush(origin, identity).catch(() => {}) : undefined,
-            keyGoes ? stopEveryTellMeAtHome(identity, origin).catch(() => {}) : undefined,
-            keyGoes ? forgetThisBrowserAtSignOut(identity).then(({ done }) => done).catch(() => {}) : undefined,
-        ]);
     };
 
     // Notification Preferences. Only a read the community answered is shown as switches: a read that failed says so with Try
@@ -743,38 +723,20 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
             throw e;
         }
     };
-    const [deletionMode, setDeletionMode] = useState<'none' | 'sign_out' | 'signed_out' | 'confirm_purge' | 'purged'>('none');
-    // A lib/delete-here sentence as it came, or this screen's own (Said: held as a function, set with () => …).
-    const [purgeError, setPurgeError] = useState<Said | null>(null);
-    const [purgeCallsignInput, setPurgeCallsignInput] = useState('');
-    const [isPurging, setIsPurging] = useState(false);
-    // What Permanently Delete Account does in this browser (lib/delete-here): asked as the member opens it, so the
-    // screen says whether the key stays. Null while the page's own node is asked.
-    const [deletePlan, setDeletePlan] = useState<WebDeletePlan | null>(null);
-    const [purgedNote, setPurgedNote] = useState<string | null>(null);
-    const deletePlanTurn = useRef(0);
-    const openPurge = () => {
-        setDeletionMode('confirm_purge');
-        setPurgeError(null);
-        setPurgeCallsignInput('');
-        setDeletePlan(null);
-        const turn = ++deletePlanTurn.current;
-        void planWebDelete(identity.publicKey).then((plan) => {
-            if (turn === deletePlanTurn.current) setDeletePlan(plan);
-        });
-    };
+    const [deletionMode, setDeletionMode] = useState<'none' | 'sign_out' | 'signed_out' | 'delete'>('none');
+    const [isSigningOut, setIsSigningOut] = useState(false);
+    const holidayRow = useRef<HTMLDivElement>(null);
 
     const signOutOfThisBrowser = async () => {
-        setIsPurging(true);
+        // A delete that is out says what goes from here, and only on the community's yes (lib/delete-run.ts).
+        if (deleteIsUp()) return;
+        setIsSigningOut(true);
         try {
-            // The community lets go of this browser first, signed while the key is here (web push W2).
-            await stopWebPushHere(true);
-            await wipeIdentity();
-            await clearAccountStorage();
+            await signOutHere(identity);
             setDeletionMode('signed_out');
             setTimeout(() => window.location.reload(), 1500);
         } finally {
-            setIsPurging(false);
+            setIsSigningOut(false);
         }
     };
 
@@ -1257,7 +1219,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 </div>
 
                                 {/* Holiday Mode */}
-                                <div className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center gap-3">
+                                <div ref={holidayRow} className="bg-white dark:bg-nature-900 rounded-2xl px-5 py-4 shadow-sm border border-nature-200 dark:border-nature-800 flex justify-between items-center gap-3">
                                     <div className="flex items-center gap-3 min-w-0">
                                         <span className="text-xl">🌴</span>
                                         <div className="min-w-0">
@@ -1301,7 +1263,6 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             onOpenShape={() => setShapeModalOpen(true)}
                             onRemoveHere={() => {
                                 setDeletionMode('sign_out');
-                                setPurgeError(null);
                                 setTimeout(() => document.querySelector('[data-testid="sign-out-sheet"]')?.scrollIntoView?.({ block: 'center' }), 0);
                             }}
                         />
@@ -1421,7 +1382,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                         <span aria-hidden="true">→</span>
                                     </button>
                                     <button
-                                        onClick={openPurge}
+                                        onClick={() => setDeletionMode('delete')}
                                         className="w-full p-4 rounded-2xl bg-red-50 dark:bg-red-900/20 text-red-700 dark:text-red-400 font-bold border border-red-200 dark:border-red-800 shadow-sm hover:bg-red-100 dark:hover:bg-red-900/30 transition-colors text-left flex items-center gap-3 cursor-pointer"
                                     >
                                         <span className="text-xl" aria-hidden="true">🗑️</span>
@@ -1437,7 +1398,7 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                             {deletionMode === 'sign_out' && (
                                 <SignOutSheet
                                     identity={identity}
-                                    busy={isPurging}
+                                    busy={isSigningOut}
                                     keepsNoCopies={communityInfo?.recoveryCopies === 'none'}
                                     onShowWords={() => setMode('seed')}
                                     onStillHave={() => keepWordsOnAccount(identity.publicKey, 'Settings')}
@@ -1453,124 +1414,22 @@ export function SettingsPage({ identity, onIdentityUpdated, onBack, themePrefere
                                 </div>
                             )}
 
-                            {deletionMode === 'confirm_purge' && (() => {
-                                const isPurgeConfirmed =
-                                    purgeCallsignInput.trim().toUpperCase() === 'DELETE' ||
-                                    purgeCallsignInput.trim().toLowerCase() === (identity?.callsign || '').trim().toLowerCase();
-
-                                return (
-                                    <div className="bg-red-50 dark:bg-red-900/20 rounded-2xl p-5 border-2 border-red-300 dark:border-red-700 space-y-3">
-                                        <h4 className="text-red-900 dark:text-red-300 font-bold text-sm m-0">
-                                            {t('⚠️ Irreversible Node Purge')}
-                                        </h4>
-                                        <p data-testid="delete-card-line" className="text-xs text-red-800 dark:text-red-400 leading-relaxed m-0">
-                                            {keyLineWords(WEB_DELETE_CARD_LINE)} <strong>{t('Cannot be undone, even with your 12-word phrase.')}</strong>
-                                        </p>
-                                        <p className="text-xs text-red-800 dark:text-red-400 leading-relaxed m-0">
-                                            {/* DELETE is what the member types (the code compares it), so it is never translated. */}
-                                            <Sentence
-                                                text={t('Type your callsign {name} or {word} to confirm permanent deletion of your account from this community node:')}
-                                                parts={{ name: <strong>{identity?.callsign || 'CALLSIGN'}</strong>, word: <strong>{PURGE_CONFIRM_WORD}</strong> }}
-                                            />
-                                        </p>
-                                        <input
-                                            id="purge-callsign-input"
-                                            type="text"
-                                            value={purgeCallsignInput}
-                                            onChange={(e) => setPurgeCallsignInput(e.target.value)}
-                                            placeholder={t('Type "{name}" or "{word}"', { name: identity?.callsign || '', word: 'DELETE' })}
-                                            aria-label={t('Type callsign {name} or {word} to confirm permanent deletion', { name: identity?.callsign || '', word: 'DELETE' })}
-                                            aria-invalid={Boolean(purgeError)}
-                                            aria-describedby={purgeError ? 'purge-error-alert' : undefined}
-                                            disabled={isPurging}
-                                            className="w-full py-2.5 px-3 rounded-xl border border-red-300 dark:border-red-800 bg-white dark:bg-nature-950 text-nature-900 dark:text-white font-mono text-xs disabled:opacity-50"
-                                            autoCapitalize="none"
-                                        />
-                                        {/* What stays in this browser: the key for the page's own community, or nothing. */}
-                                        <p data-testid="delete-key-plan" aria-live="polite" className="text-xs text-nature-700 dark:text-nature-300 leading-relaxed m-0">
-                                            {!deletePlan
-                                                ? keyLineWords(WEB_DELETE_CHECKING_LINE)
-                                                : deletePlan.kind === 'this-one'
-                                                    ? `🔑 ${keyLineWords(webKeepsKeyLine(deletePlan, hasWords))}`
-                                                    : keyLineWords(webLastCommunityLine(hasWords))}
-                                        </p>
-                                        {deletePlan?.kind === 'last' && (
-                                            <p data-testid="delete-vault-copy" className="text-xs text-nature-700 dark:text-nature-300 leading-relaxed m-0">
-                                                {keyLineWords(WEB_VAULT_COPY_LINE)}
-                                            </p>
-                                        )}
-                                        {purgeError && (
-                                            <div id="purge-error-alert" role="alert" className="p-3 rounded-xl bg-red-100 dark:bg-red-950/60 border border-red-300 dark:border-red-800 text-red-800 dark:text-red-300 text-xs font-semibold">
-                                                {saidWords(purgeError)}
-                                            </div>
-                                        )}
-                                        <div className="flex gap-3 pt-2">
-                                            <button
-                                                onClick={() => setDeletionMode('none')}
-                                                disabled={isPurging}
-                                                className="flex-1 py-2.5 rounded-xl bg-white dark:bg-nature-900 text-nature-700 dark:text-nature-300 font-bold border border-nature-200 dark:border-nature-700 cursor-pointer disabled:cursor-not-allowed text-xs"
-                                            >
-                                                {t('Cancel')}
-                                            </button>
-                                            <button
-                                                onClick={async () => {
-                                                    if (!isPurgeConfirmed) {
-                                                        setPurgeError(() => () => t('Please type "{name}" or "{word}" exactly to confirm.', { name: identity?.callsign || '', word: 'DELETE' }));
-                                                        return;
-                                                    }
-                                                    // The screen said what stays; exactly that happens.
-                                                    const plan = deletePlan;
-                                                    if (!plan) return;
-                                                    setIsPurging(true);
-                                                    setPurgeError(null);
-                                                    try {
-                                                        // Until the node the panel named answers { ok: true }, nothing in this browser changes:
-                                                        // purgeHere sends nothing when the web app now talks to another node, and gives up
-                                                        // after 20 seconds.
-                                                        const purged = await purgeHere(plan);
-                                                        if (!purged.ok) {
-                                                            setPurgeError(webDeleteFailedLine(purged.reason));
-                                                            return;
-                                                        }
-                                                        if (plan.kind === 'this-one') {
-                                                            // The page's own community keeps the key: back to it, key and settings kept.
-                                                            // The key stays here, and Home's Tell me with it: the page's own Home lets those go.
-                                                            await stopWebPushHere(false);
-                                                            await leaveThisCommunity();
-                                                            setPurgedNote(t('Account deleted at {here}. This browser keeps your key for {kept}. Reloading app...', { here: hostOf(plan.here), kept: hostOf(plan.keeps.url) }));
-                                                        } else {
-                                                            try {
-                                                                await stopWebPushHere(true);
-                                                                await wipeIdentity();
-                                                                await clearAccountStorage();
-                                                            } catch (e) {
-                                                                setPurgeError(webDeletedButLine(e instanceof Error ? e.message : String(e)));
-                                                                return;
-                                                            }
-                                                            setPurgedNote(null);
-                                                        }
-                                                        setDeletionMode('purged');
-                                                        setTimeout(() => window.location.reload(), 1500);
-                                                    } finally {
-                                                        setIsPurging(false);
-                                                    }
-                                                }}
-                                                disabled={isPurging || !isPurgeConfirmed || !deletePlan}
-                                                className="flex-1 py-2.5 rounded-xl bg-bp-danger-fill hover:bg-bp-danger-hover text-bp-danger-on font-bold border-none transition-colors text-xs shadow-sm cursor-pointer disabled:cursor-not-allowed disabled:opacity-50"
-                                            >
-                                                {isPurging ? t('Purging...') : t('🔥 Purge Account')}
-                                            </button>
-                                        </div>
-                                    </div>
-                                );
-                            })()}
-
-                            {deletionMode === 'purged' && (
-                                <div className="bg-red-100 dark:bg-red-900/30 rounded-2xl p-4 text-center border border-red-200 dark:border-red-800">
-                                    <p className="text-red-800 dark:text-red-400 font-bold text-xs m-0">
-                                        {purgedNote ?? t('Account data purged. Reloading app...')}
-                                    </p>
-                                </div>
+                            {deletionMode === 'delete' && (
+                                <DeleteAccountPanel
+                                    identity={identity}
+                                    community={contactsHost()}
+                                    names={[profile?.callsign, identity.callsign]}
+                                    beans={beansOn(communityInfo)}
+                                    wordsHere={hasWords}
+                                    onShowWords={() => setMode('seed')}
+                                    onSignOut={() => setDeletionMode('sign_out')}
+                                    onHoliday={() => {
+                                        setDeletionMode('none');
+                                        holidayRow.current?.scrollIntoView?.({ block: 'center' });
+                                        holidayRow.current?.querySelector('button')?.focus({ preventScroll: true });
+                                    }}
+                                    onClose={() => setDeletionMode('none')}
+                                />
                             )}
                         </div>
                     </div>

@@ -50,11 +50,11 @@ describe('the doors to the listing form', () => {
         expect(doors).toEqual({
             // The map's + (the chooser), and its own `?newPost=` link, passed on as it came.
             'app/(tabs)/map.tsx': ['params.newPost', "'true'"],
-            // Only the chooser's pick. "Post your first Offer", the activity list's create and the empty Market's "+ Post a Deal"
-            // open the Market's own chooser instead of pushing this screen with `newPost=true` (iOS froze on that, 9 Nov).
-            'app/(tabs)/market.tsx': ['type'],
-            // First steps' "Ask for one thing" (N2), Home's "post an Offer" steps (their sheet's "Something else"), and Home's chooser's pick.
-            'app/(tabs)/index.tsx': ["'need'", "'offer'", 'type'],
+            // Every + on the Market, "Post your first Offer", the activity list's create and the empty Market's "+ Post a Deal":
+            // the one New Post screen, on its chooser (a view there, not a Modal, so iOS has nothing to refuse).
+            'app/(tabs)/market.tsx': ["'true'"],
+            // First steps' "Ask for one thing" (N2), Home's "post an Offer" steps (their sheet's "Something else"), and Home's ADD POST.
+            'app/(tabs)/index.tsx': ["'need'", "'offer'", "'true'"],
             // A month with no events: "No events coming up yet. Start one ›"
             'app/calendar.tsx': ["'event'"],
             // "Contribution Required" and its "➕ Create an Offer" went with D1 (Marty, 5 Dec 2026): the listing's spending sheet opens

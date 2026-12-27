@@ -4626,7 +4626,7 @@
   "Block {name}": "حظر {name}",
   "Unblock {name}": "إلغاء حظر {name}",
   "Approve and hold in trust": "الموافقة والحفظ في الأمانة",
-  "Approve": "الموافقة",
+  "Approve": "موافقة",
   "Cancel deal": "إلغاء الصفقة",
   "{n} week|{n} weeks": {
     "zero": "{n} أسبوع",

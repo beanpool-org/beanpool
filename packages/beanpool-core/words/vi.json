@@ -3761,7 +3761,7 @@
   "Block {name}": "Chặn {name}",
   "Unblock {name}": "Bỏ chặn {name}",
   "Approve and hold in trust": "Duyệt và giữ an toàn",
-  "Approve": "Duyệt",
+  "Approve": "Phê duyệt",
   "Cancel deal": "Hủy giao dịch",
   "{n} hour|{n} hours": {
     "other": "{n} giờ"

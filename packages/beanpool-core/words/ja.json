@@ -3761,7 +3761,7 @@
   "Block {name}": "{name}をブロック",
   "Unblock {name}": "{name}のブロックを解除",
   "Approve and hold in trust": "承認して預かり保管する",
-  "Approve": "承認する",
+  "Approve": "承認",
   "Cancel deal": "取引をキャンセル",
   "{n} hour|{n} hours": {
     "other": "{n}時間"

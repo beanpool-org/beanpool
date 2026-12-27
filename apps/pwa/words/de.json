@@ -3098,7 +3098,7 @@
   "{provider} sign-in couldn't be checked or took too long. Try again.": "Anmeldung mit {provider} konnte nicht geprüft werden oder dauerte zu lange. Versuche es erneut.",
   "{provider} sign-in isn't available here.": "Anmeldung mit {provider} ist hier nicht verfügbar.",
   "{qv} ensures fair allocation — many small voices outweigh a few large ones.": "{qv} sorgt für eine faire Verteilung — viele kleine Stimmen wiegen schwerer als wenige große.",
-  "{rate}%": "{rate}%",
+  "{rate}%": "{rate} %",
   "{reason} Choose a sign-in below.": "{reason} Wähle unten eine Anmeldung.",
   "{reason}: {hint}": "{reason}: {hint}",
   "{repeats} — kept unless you choose another": "{repeats} — bleibt bestehen, außer du wählst eine andere",

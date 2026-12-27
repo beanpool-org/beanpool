@@ -3934,7 +3934,7 @@
   "Block {name}": "{name} blockieren",
   "Unblock {name}": "{name} freigeben",
   "Approve and hold in trust": "Bestätigen und treuhänderisch verwahren",
-  "Approve": "Bestätigen",
+  "Approve": "Genehmigen",
   "Cancel deal": "Deal abbrechen",
   "{n} hour|{n} hours": {
     "one": "{n} Stunde",

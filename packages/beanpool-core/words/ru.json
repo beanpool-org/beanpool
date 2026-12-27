@@ -4280,7 +4280,7 @@
   "Block {name}": "Заблокировать {name}",
   "Unblock {name}": "Разблокировать {name}",
   "Approve and hold in trust": "Подтвердить и удержать",
-  "Approve": "Подтвердить",
+  "Approve": "Одобрить",
   "Cancel deal": "Отменить сделку",
   "{n} hour|{n} hours": {
     "one": "{n} час",

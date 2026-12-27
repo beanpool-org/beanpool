@@ -2529,7 +2529,7 @@
   "Circulation Fees": "Umlaufgebühren",
   "Circulation Fee is a {contribution} from positive balances. Like progressive fee brackets, only the portion of your balance within each tier is charged at that tier's rate.": "Die Umlaufgebühr ist ein {contribution} von positiven Guthaben. Wie bei progressiven Gebührenstufen wird nur der Teil deines Guthabens innerhalb jeder Stufe mit dem jeweiligen Satz berechnet.",
   "progressive monthly contribution": "progressiver monatlicher Beitrag",
-  "{rate}%": "{rate}%",
+  "{rate}%": "{rate} %",
   "EXAMPLE": "BEISPIEL",
   "A balance of {amount} {currency} pays:": "Ein Guthaben von {amount} {currency} zahlt:",
   "{working} = {total} {currency}/month": "{working} = {total} {currency}/Monat",

@@ -365,6 +365,8 @@ const page = (status: number) => () => new Response('<html>Bad gateway</html>', 
 const NOTHING = 'Nothing on this phone changed.';
 const AGAIN = 'Try again. If it was deleted, that finishes it on this phone.';
 const refusedWith = (reason: string): [DeleteNotDone, string, string[]] => [{ kind: 'refused', reason }, 'Not deleted', [reason, NOTHING]];
+/** Turned away before the delete route: the same words on a first ask, but it settles nothing of an earlier one (below). */
+const turnedAwayWith = (reason: string): [DeleteNotDone, string, string[]] => [{ kind: 'turned-away', reason }, 'Not deleted', [reason, NOTHING]];
 const NO_ANSWER: [DeleteNotDone, string, string[]] =
     [{ kind: 'no-answer' }, 'No clear answer', ["Mullum didn't answer, so we can't tell whether your account there was deleted.", NOTHING, AGAIN]];
 const UNREADABLE: [DeleteNotDone, string, string[]] =
@@ -376,8 +378,8 @@ const NOT_A_YES: Array<[string, Purge, [DeleteNotDone, string, string[]]]> = [
     ['refused: a deal under way', 'refused', refusedWith(ESCROW_REFUSAL)],
     ['refused: a payment between communities on its way', json(400, { error: PAYMENT }), refusedWith(PAYMENT)],
     ['refused: the only owner', json(400, { error: ONLY_OWNER }), refusedWith(ONLY_OWNER)],
-    ['refused: the signature', json(401, { error: 'Sign in again.' }), refusedWith('Sign in again.')],
-    ['busy, before it reached the community', page(429), refusedWith('Busy right now. Try again in a moment.')],
+    ['refused: the signature', json(401, { error: 'Sign in again.' }), turnedAwayWith('Sign in again.')],
+    ['busy, before it reached the community', page(429), turnedAwayWith('Busy right now. Try again in a moment.')],
     ['no answer: the connection dropped', 'down', NO_ANSWER],
     ['no answer in time', 'silent', NO_ANSWER],
     ['a Wi-Fi sign-in page, 200', 'not-json', UNREADABLE],
@@ -444,6 +446,51 @@ describe('any answer but a yes: nothing on the phone changes, and what is known 
         expect(outcome).toEqual({ kind: 'not-deleted', why: { kind: 'moved' } });
         expect(purges(sent)).toEqual([]);
         expect((await loadIdentity())?.publicKey).toBe(kim.publicKey);
+    });
+});
+
+/** Review of #3520: the rule is core's (delete-account.ts afterEarlierAsk); here, Delete my account tapped again on the phone. */
+describe('once an ask had no clear answer, only a yes or the delete route\'s own no settles it', () => {
+    const STILL = "An earlier try had no clear answer, so we still can't tell whether your account in Mullum was deleted.";
+    const THE_ROUTES_OWN = ['refused: a deal under way', 'refused: a payment between communities on its way', 'refused: the only owner'];
+    const BUSY = turnedAwayWith('Busy right now. Try again in a moment.');
+    async function asked(purge: Purge) {
+        nodes({ [BELLINGEN]: 'stranger' }, purge);
+        const plan = await planDelete(kim.publicKey);
+        const outcome = await deleteAccountHere(kim, plan, 50);
+        return outcome.kind === 'not-deleted' ? notDoneWords('phone', plan.hereName, outcome.why) : outcome;
+    }
+
+    it.each(NOT_A_YES)('then: %s', async (what, purge, [, title, lines]) => {
+        await kimsPhone();
+        expect(await asked('down')).toEqual({ title: NO_ANSWER[1], lines: NO_ANSWER[2] });
+        const settled = THE_ROUTES_OWN.includes(what);
+        const unclear = settled || title === 'No clear answer' ? lines : [lines[0], STILL, NOTHING, AGAIN];
+        expect(await asked(purge)).toEqual({ title: settled ? 'Not deleted' : 'No clear answer', lines: unclear });
+        // And so for every ask after that, until one is settled.
+        expect(await asked(page(429))).toEqual({ title: settled ? 'Not deleted' : 'No clear answer', lines: settled ? BUSY[2] : [BUSY[2][0], STILL, NOTHING, AGAIN] });
+        await untouched();
+        expect(await asked('already')).toEqual({ kind: 'wiped' });
+    });
+
+    it('the phone set to another community since: nothing is sent, and the first ask is still unclear', async () => {
+        await kimsPhone();
+        await asked('down');
+        const plan = await planDelete(kim.publicKey);
+        mem.async.set(ANCHOR, BELLINGEN);
+        expect(await deleteAccountHere(kim, plan)).toEqual({ kind: 'not-deleted', why: { kind: 'still-unclear', now: { kind: 'moved' } } });
+    });
+
+    it('it is that account in that community, and no other', async () => {
+        await kimsPhone();
+        await asked('down');
+        mem.async.set(ANCHOR, BELLINGEN);
+        nodes({ [MULLUM]: 'stranger' }, page(429));
+        expect(await deleteAccountHere(kim, await planDelete(kim.publicKey))).toEqual({ kind: 'not-deleted', why: BUSY[0] });
+        mem.async.set(ANCHOR, MULLUM);
+        nodes({ [BELLINGEN]: 'stranger' }, page(429));
+        const ana = await draftIdentity('Ana');
+        expect(await deleteAccountHere(ana, await planDelete(ana.publicKey))).toEqual({ kind: 'not-deleted', why: BUSY[0] });
     });
 });
 

@@ -348,6 +348,7 @@ vi.mock('../use-global-guest-visit', () => ({
 }));
 
 import { pseudoLocalise, setLanguage, type DeleteAnswer, type DeleteNotDone, type UiLang } from '@beanpool/core';
+import { resetUnclearAsksForTest } from '../delete-here';
 import { LanguageProvider, DrawnInLanguage } from '../../components/LanguageProvider';
 import { ownerRowWords } from '../../components/OwnerWordsCard';
 import { holdEndsWords } from '../../components/RecoveryAlertBanner';
@@ -376,6 +377,7 @@ const OTHERS = [
 let host: HTMLDivElement;
 let root: Root;
 beforeEach(() => {
+    resetUnclearAsksForTest();
     host = document.createElement('div');
     document.body.appendChild(host);
     root = createRoot(host);
@@ -949,6 +951,25 @@ describe('Settings in the pseudo-locale: every word on it came through t() (word
                 expect(deleteButton().getAttribute('aria-disabled')).toBe('false');
             });
         }
+
+        // Review of #3520: the rule is core's (delete-account.ts afterEarlierAsk), over every answer in delete-leaves-one-community.test.ts.
+        it("Delete my account tapped again after No clear answer: one that never reached the community's delete settles nothing", async () => {
+            const BUSY = 'Busy right now. Try again in a moment.';
+            const STILL = `An earlier try had no clear answer, so we still can't tell whether your account in ${HERE_NAME} was deleted.`;
+            const again = async (answer: typeof deleting.answer) => {
+                alerts.said.length = 0;
+                deleting.answer = answer;
+                await click(deleteButton(), 'Delete my account');
+                await settle();
+                return [...alerts.said];
+            };
+            await run({ kind: 'no-answer' }, true);
+            expect(await again({ kind: 'turned-away', reason: BUSY })).toEqual(['No clear answer', `${BUSY}\n\n${STILL}\n\n${NOTHING}\n\n${AGAIN}`]);
+            expect(await again({ kind: 'not-sent', reason: TOO_OLD })).toEqual(['No clear answer', `${TOO_OLD}\n\n${STILL}\n\n${NOTHING}\n\n${AGAIN}`]);
+            expect(await again({ kind: 'refused', reason: DEAL })).toEqual(['Not deleted', `${DEAL}\n\n${NOTHING}`]);
+            expect(await again({ kind: 'turned-away', reason: BUSY })).toEqual(['Not deleted', `${BUSY}\n\n${NOTHING}`]);
+            expect(leaving.left).toBe(0);
+        });
 
         it('yes, at the last community: the account comes off the phone, and it says so', async () => {
             await run({ kind: 'deleted' }, true);

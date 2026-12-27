@@ -142,6 +142,19 @@
 /* ——— The base, dark: Classic, and every dark look on top of it (Dark is :root.dark-theme[data-bp-theme="night"], whose
    block the plugin writes with only the library variables it changes). Only what the dark looks say differently from the
    light block above; the rest follows because the library's variables change with the look. */
+/* A light disc behind a category's picture in the dark looks: the dark ones (🐾, 🚲, 🎵) all but vanished on a dark tile.
+   Nothing in Light. */
+.dark-theme .emoji-disc {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.4em;
+  height: 1.4em;
+  line-height: 1;
+  border-radius: 9999px;
+  background: rgb(255 255 255 / 0.82);
+}
+
 :root.dark-theme {
   --bg-primary: var(--bp-web-page);
   --bg-secondary: var(--bp-web-sunken);

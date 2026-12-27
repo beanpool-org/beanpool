@@ -253,7 +253,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                 </div>
 
                 {/* Categories Pills */}
-                <div className="flex gap-2 p-2 sm:px-4 overflow-x-auto border-b border-zinc-200 dark:border-zinc-800 scrollbar-none bg-zinc-50/50 dark:bg-zinc-900/30">
+                <div data-testid="pricing-category-row" className="flex shrink-0 gap-2 p-2 sm:px-4 overflow-x-auto border-b border-zinc-200 dark:border-zinc-800 scrollbar-none bg-zinc-50/50 dark:bg-zinc-900/30">
                     <button
                         type="button"
                         aria-pressed={selectedCategory === 'all'}
@@ -286,18 +286,18 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                     })}
                 </div>
 
-                {/* Instructions Tip Banner */}
-                <div className="mx-4 mt-3 mb-1 p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-2.5 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
-                    <span className="text-sm" aria-hidden="true">💡</span>
-                    <span>
-                        {onSelectOfferItem
-                            ? t('Tap any item to auto-fill your offer listing with community price estimates.')
-                            : t('Community estimates based on local marketplace trades and seasonal averages.')}
-                    </span>
-                </div>
-
                 {/* Items List */}
-                <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+                <div data-testid="pricing-items" className="flex-1 min-h-0 overflow-y-auto p-4 space-y-2.5">
+                    {/* Instructions Tip Banner: it scrolls with the items, so on a short phone with large text it never takes their room. */}
+                    <div className="p-2.5 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800/60 flex items-center gap-2.5 text-xs text-emerald-800 dark:text-emerald-300 font-medium">
+                        <span className="text-sm" aria-hidden="true">💡</span>
+                        <span>
+                            {onSelectOfferItem
+                                ? t('Tap any item to auto-fill your offer listing with community price estimates.')
+                                : t('Community estimates based on local marketplace trades and seasonal averages.')}
+                        </span>
+                    </div>
+
                     {loading ? (
                         <div className="flex items-center justify-center py-12 text-zinc-400 text-sm">
                             <span className="animate-spin mr-2" aria-hidden="true">⏳</span> {t('Loading community estimates...')}
@@ -359,7 +359,7 @@ export function PricingGuideModal({ isOpen, onClose, onSelectOfferItem, reporter
                                         text the price took the whole row and left the name 0 px wide, in English too). */}
                                     <div className="flex-1 min-w-[6rem]">
                                         <div className="flex items-center gap-2">
-                                            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 truncate">{item.name}</h3>
+                                            <h3 className="text-sm font-bold text-zinc-900 dark:text-zinc-100 min-w-0 break-words">{item.name}</h3>
                                             {/* relative z-10 for the same reason as the Report button: the select overlay is a
                                                 positioned sibling, so it would otherwise paint over this dot and swallow the
                                                 hover its title tooltip needs. */}

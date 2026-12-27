@@ -249,7 +249,7 @@ export const GRID_PHOTO = 'relative w-full aspect-[4/3] overflow-hidden shrink-0
  * 3 x 0.25rem` = 7.0625rem (core's MARKET_GRID_TEXT_BLOCK_REM; 113 px at 16 px text, 147 at 1.3x). Whatever a tile holds, its
  * block is this tall, so a tile with a row to spare is the same box with a blank line inside it, never a shorter tile.
  */
-export const GRID_TEXT = 'min-w-0 flex flex-col gap-1 p-3 h-[7.0625rem] shrink-0 overflow-hidden';
+export const GRID_TEXT = 'min-w-0 flex flex-col gap-1 p-3 max-[359px]:px-2 h-[7.0625rem] shrink-0 overflow-hidden';
 
 /** Rows 1 and 2: the title, two lines at most, and two rows reserved however short it is. 14/800 on 1.203125rem. */
 export const GRID_TITLE = 'm-0 shrink-0 text-sm font-extrabold leading-snug line-clamp-2 min-h-[2.40625rem]';
@@ -342,6 +342,9 @@ export const COMPACT_TEXT = 'flex-1 min-w-0';
 
 /** §1.3 The title: 14/800, one line. */
 export const COMPACT_TITLE = 'm-0 font-extrabold text-sm text-nature-950 dark:text-white truncate';
+
+/** A listing's compact title: two lines at most, as its list card's. One line left "Foldi…" at 320 px with 1.3x text. */
+export const COMPACT_LISTING_TITLE = 'm-0 font-extrabold text-sm text-nature-950 dark:text-white break-words line-clamp-2';
 
 /**
  * §1.3 A short line under the title (an event's when, its place; a poll's status, its answer): core's compact line, 11 px, one

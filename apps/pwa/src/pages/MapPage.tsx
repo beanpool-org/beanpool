@@ -366,6 +366,16 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
     const mapFilterState: MapFilterState<EventWindow> = { type: mapType, category: mapCategory, eventWindow };
     // The filter bar's height, measured, so the notes about where the pins were read from sit under it (two rows, and more at large text).
     const filterBarRef = useRef<HTMLDivElement | null>(null);
+    // The category panel, and the room from its top to the window's foot (measured as it opens, and on a resize).
+    const [categoryPanel, setCategoryPanel] = useState<HTMLDivElement | null>(null);
+    const [categoryRoom, setCategoryRoom] = useState<number | null>(null);
+    useLayoutEffect(() => {
+        if (!categoryPanel) return;
+        const measure = () => setCategoryRoom(Math.round(window.innerHeight - categoryPanel.getBoundingClientRect().top));
+        measure();
+        window.addEventListener('resize', measure);
+        return () => window.removeEventListener('resize', measure);
+    }, [categoryPanel]);
     const [filterH, setFilterH] = useState(0);
     // Offers and All fill with the brand green, Needs with the action orange: the phone's pill colours, from the central tokens.
     const categoryFill = mapType === 'needs' ? 'bg-bp-action-fill text-bp-action-on' : 'bg-bp-commit-fill text-bp-commit-on';
@@ -2887,12 +2897,12 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                 >
                     <ScrollHintRow
                         testId="map-filter-row"
-                        className="max-w-full flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain py-1"
+                        className="max-w-full flex flex-nowrap items-center gap-2 overflow-x-auto overscroll-x-contain py-1 max-[359px]:flex-wrap"
                     >
                         <div
                             data-testid="map-type-pills"
                             role="group"
-                            className="flex-shrink-0 flex flex-nowrap items-center p-0.5 rounded-full border border-nature-200 dark:border-nature-700 bg-white/95 dark:bg-nature-900/95 shadow-md"
+                            className="flex-shrink-0 flex flex-nowrap items-center p-0.5 max-[359px]:flex-shrink max-[359px]:max-w-full max-[359px]:flex-wrap max-[359px]:rounded-3xl rounded-full border border-nature-200 dark:border-nature-700 bg-white/95 dark:bg-nature-900/95 shadow-md"
                         >
                             {MAP_TYPE_PILLS.map(pill => {
                                 const on = mapType === pill.id;
@@ -2907,7 +2917,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                         data-testid={`map-type-${pill.id}`}
                                         aria-pressed={on}
                                         onClick={() => selectMapType(pill.id)}
-                                        className={`flex-shrink-0 whitespace-nowrap min-h-[44px] px-3.5 rounded-full text-sm cursor-pointer transition-colors ${
+                                        className={`flex-shrink-0 whitespace-nowrap min-h-[44px] min-w-[44px] px-3.5 max-[359px]:px-2 rounded-full text-sm cursor-pointer transition-colors ${
                                             on ? `${filled} font-extrabold` : 'text-nature-700 dark:text-oat-100 font-semibold'
                                         }`}
                                     >
@@ -2995,10 +3005,15 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                             {categoryOpen && (
                                 <div
                                     data-testid="map-category-panel"
+                                    ref={setCategoryPanel}
                                     role="group"
                                     aria-label={t('Filter by category')}
-                                    className="absolute left-0 top-full mt-1.5 w-[min(24rem,calc(100vw-1.5rem))] max-h-[min(60vh,28rem)] overflow-y-auto overscroll-contain grid gap-1 p-1 rounded-2xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-700 shadow-xl"
-                                    style={{ gridTemplateColumns: 'repeat(auto-fill, minmax(4.5rem, 1fr))' }}
+                                    className="absolute left-0 top-full mt-1.5 w-[min(24rem,calc(100vw-1.5rem))] overflow-y-auto overscroll-contain grid gap-1 p-1 rounded-2xl bg-white dark:bg-nature-900 border border-nature-200 dark:border-nature-700 shadow-xl"
+                                    style={{
+                                        gridTemplateColumns: 'repeat(auto-fill, minmax(4.5rem, 1fr))',
+                                        // From the panel's top to the bottom bar's: the room it has, and no more (the rest scrolls).
+                                        maxHeight: categoryRoom === null ? 'min(60vh, 28rem)' : `min(60vh, 28rem, calc(${categoryRoom}px - var(--bottom-nav-offset, 0px) - 8px))`,
+                                    }}
                                 >
                                     {MAP_CATEGORY_CHIPS.map(c => (
                                         <button
@@ -3010,7 +3025,7 @@ export function MapPage({ identity, openNewPost, initialGroupId, initialPostType
                                                 mapCategory === c.id ? `${categoryFill} font-extrabold` : 'bg-black/5 dark:bg-white/10 text-nature-800 dark:text-oat-50 font-semibold'
                                             }`}
                                         >
-                                            <span className="text-lg leading-snug" aria-hidden="true">{c.emoji}</span>
+                                            <span className="emoji-disc text-lg leading-snug" aria-hidden="true">{c.emoji}</span>
                                             <span className="text-[0.7rem] leading-tight">{t(c.label)}</span>
                                         </button>
                                     ))}

@@ -40,7 +40,7 @@ export function CategoryTiles({ selected, onSelect, all = true }: { selected: st
                                 : 'bg-nature-50 dark:bg-nature-900 border-nature-200 dark:border-nature-800 hover:bg-nature-100 dark:hover:bg-nature-800'
                         }`}
                     >
-                        <span className="text-2xl mb-1" aria-hidden="true">{cat.emoji}</span>
+                        <span className="emoji-disc text-2xl mb-1" aria-hidden="true">{cat.emoji}</span>
                         <span data-tile-label style={{ fontSize: 'calc(0.6875rem * var(--fit-scale, 1))' }} className={`w-full text-center font-bold ${
                             isActive
                                 ? 'text-indigo-700 dark:text-indigo-300'

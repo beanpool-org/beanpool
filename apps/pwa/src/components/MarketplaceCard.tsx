@@ -19,7 +19,7 @@ import { BeansText } from './BeansText';
 import { CategoryTile } from './CategoryTile';
 import { styleUntilDrawn, useListPhotoSteps } from '../lib/use-list-photo-steps';
 import { cardObjectPosition } from '../lib/photo-focus';
-import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_TEXT, COMPACT_TITLE, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
+import { CARD_INK, COMPACT_END, COMPACT_LEAD, COMPACT_PICTURE, COMPACT_ROW, COMPACT_LISTING_TITLE, COMPACT_TEXT, GRID_PHOTO, GRID_ROW, GRID_SCRIM_PILL, GRID_TEXT, GRID_TITLE, LIST_PHOTO, LIST_PHOTO_FILL, LIST_TEXT, LIST_TYPE, POP_UP_CLOSE_ROOM, chip, gridChip, gridTile, listCard } from './market-card-shell';
 
 /** The grid's 4:3 frame anchors upright photos towards the top third (market-card-43). */
 const GRID_CROP: CSSProperties = { objectPosition: '50% 33%' };
@@ -197,7 +197,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
                     {/* Title and Author */}
                     <div className={COMPACT_TEXT}>
-                        <h3 dir="auto" className={COMPACT_TITLE}>
+                        <h3 dir="auto" data-testid="listing-compact-title" className={COMPACT_LISTING_TITLE}>
                             {post.title}
                         </h3>
                         <span className="text-[10px] text-nature-500 flex items-center gap-1 flex-wrap min-w-0 break-words">
@@ -232,7 +232,7 @@ export function MarketplaceCard({ post, authorRating, authorEnergy = 0, authorAv
 
                 {/* The price and the type pill: side by side while there is room; on a narrow screen (320 px, 1.3x text) or
                     in a longer language the pill drops under the price, so the title keeps its width. */}
-                <div className={COMPACT_END}>
+                <div className={`${COMPACT_END} max-[359px]:max-w-[38%]`}>
                     {/* Compact Price */}
                     {showPrice && (
                         <span data-testid={each ? 'compact-each-price' : undefined} className={`font-black text-sm leading-tight text-right text-nature-950 dark:text-white flex ${each ? 'flex-col items-end' : 'items-center'}`}>

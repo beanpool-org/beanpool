@@ -3882,6 +3882,7 @@
   "Checking your Ledger…": "Sinusuri ang Talaan mo…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "Hindi makikita sa Talaan mo ang bayad na ito, kaya hindi ito natuloy. Maaari kang magbayad muli ngayon.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Hindi sumagot ang server ng komunidad mo, kaya walang naipadala. Subukan muli kapag may signal ka.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Hindi sumagot ang server ng komunidad mo, kaya maaaring na-save o hindi na-save ang mga binago mo sa event. Buksan ang event para tingnan.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Hindi sumagot ang server ng komunidad mo, kaya maaaring naalis na sila sa mga kaibigan mo. Pindutin muli ang Alisin para malaman.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Hindi sumagot ang server ng komunidad mo, kaya maaaring nakasali ka na. Subukan muli para malaman: hindi ka kailanman maisasali nang dalawang beses.",
   "{fee} fee to the Commons": "{fee} bayad sa Komun",

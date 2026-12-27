@@ -67,7 +67,7 @@ export function CommonsInfoModal({ isOpen, onClose, commonsBalance }: Props) {
 
     return (
         <div
-            className="fixed inset-0 z-[300] flex items-end sm:items-center justify-center"
+            className="fixed inset-0 z-[1100] flex items-end sm:items-center justify-center"
             onClick={onClose}
             role="dialog"
             aria-modal="true"

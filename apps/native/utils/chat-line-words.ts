@@ -28,6 +28,8 @@ const FIXED: Readonly<Record<string, WordKey>> = {
     '[Encrypted — update your app to read]': word('[Encrypted — update your app to read]'),
     // utils/db.ts formatSystemMessage: a trade's lines.
     'Beans held in trust.': word('Beans held in trust.'),
+    'This one is free. No Beans move.': word('This one is free. No Beans move.'),
+    'That deal is done.': word('That deal is done.'),
     'Payment of Beans released to you.': word('Payment of Beans released to you.'),
     'Payment of Beans released to the provider.': word('Payment of Beans released to the provider.'),
     // core dm-crypto.ts: what stands in for a DM line, the one line under a marked one, and who a quote is from.

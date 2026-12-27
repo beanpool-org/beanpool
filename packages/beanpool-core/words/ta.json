@@ -3882,6 +3882,7 @@
   "Checking your Ledger…": "உங்கள் பேரேட்டைச் சரிபார்க்கிறது…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "உங்கள் பேரேட்டில் இந்தச் செலுத்துதல் இல்லை, எனவே அது நடக்கவில்லை. இப்போது மீண்டும் செலுத்தலாம்.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "உங்கள் சமூகத்தின் சர்வர் பதிலளிக்கவில்லை, எனவே எதுவும் அனுப்பப்படவில்லை. சிக்னல் இருக்கும்போது மீண்டும் முயற்சிக்கவும்.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "உங்கள் சமூகத்தின் சர்வர் பதிலளிக்கவில்லை, எனவே நிகழ்வில் நீங்கள் செய்த மாற்றங்கள் சேமிக்கப்பட்டிருக்கலாம், சேமிக்கப்படாமலும் இருக்கலாம். சரிபார்க்க நிகழ்வைத் திறக்கவும்.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "உங்கள் சமூகத்தின் சர்வர் பதிலளிக்கவில்லை, எனவே அவர்கள் ஏற்கெனவே உங்கள் நண்பர்களிலிருந்து நீக்கப்பட்டிருக்கலாம். அறிய அவர்களை மீண்டும் நீக்குங்கள்.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "உங்கள் சமூகத்தின் சர்வர் பதிலளிக்கவில்லை, எனவே நீங்கள் ஏற்கெனவே சேர்ந்திருக்கலாம். அறிய மீண்டும் முயற்சிக்கவும்: நீங்கள் ஒருபோதும் இருமுறை சேர்க்கப்பட மாட்டீர்கள்.",
   "{fee} fee to the Commons": "பொதுவுக்கு {fee} கட்டணம்",

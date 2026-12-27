@@ -4220,6 +4220,7 @@
   "Checking your Ledger…": "Проверяем ваш Реестр…",
   "Your Ledger doesn’t show this payment, so it didn’t go through. You can pay again now.": "В вашем Реестре нет этого платежа, значит, он не прошёл. Теперь можно заплатить снова.",
   "Your community’s server didn’t answer, so nothing was sent. Try again when you have signal.": "Сервер вашего сообщества не ответил, поэтому ничего не отправлено. Попробуйте снова, когда появится связь.",
+  "Your community’s server didn’t answer, so your changes to the event may or may not have been saved. Open the event to check.": "Сервер вашего сообщества не ответил, поэтому ваши изменения в событии могли сохраниться, а могли и не сохраниться. Откройте событие, чтобы проверить.",
   "Your community’s server didn’t answer, so they may have been removed from your friends. Remove them again to find out.": "Сервер вашего сообщества не ответил, поэтому удаление из друзей, возможно, уже прошло. Нажмите «Удалить» ещё раз, чтобы узнать.",
   "Your community’s server didn’t answer, so you may have joined already. Try again to find out: you are never joined twice.": "Сервер вашего сообщества не ответил, поэтому вы, возможно, уже вступили. Попробуйте снова, чтобы узнать: дважды вступить нельзя.",
   "{fee} fee to the Commons": "{fee} — комиссия в Общие проекты",

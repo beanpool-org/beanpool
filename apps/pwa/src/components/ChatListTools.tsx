@@ -35,10 +35,11 @@ export function ChatListPanes({ pane, onPane, groupsUnread, people = false }: {
                         style={{
                             // A name is never broken mid-word: a pane is at least as wide as its longest word, and where the panes
                             // can't sit side by side (320px at 1.3x in a long language) the row wraps, as PeoplePage's panes do.
-                            flex: '1 1 min-content', maxWidth: '100%', minHeight: '44px', padding: '0.25rem 0.5rem', border: 'none', borderRadius: '9px',
+                            // Three panes take a step smaller type and less padding, so they stay on one row in most languages.
+                            flex: '1 1 min-content', maxWidth: '100%', minHeight: '44px', padding: people ? '0.25rem' : '0.25rem 0.5rem', border: 'none', borderRadius: '9px',
                             display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', wordBreak: 'keep-all', overflowWrap: 'break-word',
                             background: active ? 'var(--bg-card)' : 'transparent', color: active ? 'var(--text-primary)' : 'var(--text-secondary)',
-                            boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none', font: 'inherit', fontWeight: active ? 800 : 600, cursor: 'pointer',
+                            boxShadow: active ? '0 1px 3px rgba(0, 0, 0, 0.12)' : 'none', font: 'inherit', fontSize: people ? '0.875rem' : undefined, fontWeight: active ? 800 : 600, cursor: 'pointer',
                         }}
                     >
                         {name}
